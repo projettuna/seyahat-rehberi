@@ -15,6 +15,11 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-save cheerio@1.0.0
+      - name: Bağlantı tanısı
+        run: |
+          curl -sS -o /dev/null -w "cd %{http_code}\n" --max-time 30 https://cd.mfa.gov.tr/mission/mission-list?clickedId=13 || true
+          curl -sS -o /dev/null -w "www %{http_code}\n" --max-time 30 https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa || true
+          echo | openssl s_client -connect cd.mfa.gov.tr:443 -servername cd.mfa.gov.tr 2>&1 | grep -E "Verify return|verify error|depth" | head -8 || true
       - run: node scripts/konsolosluk.mjs
       - name: Değişiklik varsa kaydet
         run: |

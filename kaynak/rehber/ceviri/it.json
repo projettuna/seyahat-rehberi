@@ -59,7 +59,8 @@
   "pratik": "Denaro e carburante",
   "esim": "Internet mobile all'estero",
   "hava": "Meteo e scioperi",
-  "saglik": "Epidemie e salute"
+  "saglik": "Epidemie e salute",
+  "havalimani": "Quando arrivare in aeroporto?"
  },
  "f": {
   "dogrulayici": [
@@ -241,6 +242,10 @@
   "yesil-pasaport": [
    "Visti per tipo di passaporto: verde, grigio, nero",
    "Visti per tipo di passaporto turco: speciale (verde), di servizio (grigio), diplomatico (nero); testo del Ministero e elenco ufficiale UE delle esenzioni."
+  ],
+  "havalimani": [
+   "Quando arrivare in aeroporto?",
+   "Consiglio ufficiale di arrivo per gli aeroporti di Istanbul, Sabiha Gökçen, Ankara, Smirne e Antalya, calcolo dell’orario limite e link a voli, parcheggi e mappe."
   ]
  }
 }

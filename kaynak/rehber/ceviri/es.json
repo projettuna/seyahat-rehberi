@@ -59,7 +59,8 @@
   "pratik": "Dinero y combustible",
   "esim": "Internet móvil en el extranjero",
   "hava": "Tiempo y huelgas",
-  "saglik": "Brotes y salud"
+  "saglik": "Brotes y salud",
+  "havalimani": "¿Cuándo llegar al aeropuerto?"
  },
  "f": {
   "dogrulayici": [
@@ -241,6 +242,10 @@
   "yesil-pasaport": [
    "Visados según pasaporte: verde, gris, negro",
    "Visados según el tipo de pasaporte turco: especial (verde), de servicio (gris), diplomático (negro); texto del Ministerio y lista oficial de exenciones de la UE."
+  ],
+  "havalimani": [
+   "¿Cuándo llegar al aeropuerto?",
+   "Recomendación oficial de llegada para los aeropuertos de Estambul, Sabiha Gökçen, Ankara, Esmirna y Antalya, cálculo de la hora límite y enlaces a vuelos, aparcamiento y planos."
   ]
  }
 }

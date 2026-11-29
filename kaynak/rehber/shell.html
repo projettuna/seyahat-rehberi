@@ -363,7 +363,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin"};
+const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin","havalimani":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
@@ -371,7 +371,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 // Yol tabanlı adresler (SEO): verotrip.com statik sayfaları window.VT_PAGE tanımlar, adres /<dil>/<rota>/ olur.
@@ -431,6 +431,7 @@ const SECTIONS = [
     {k:"firmalar-ulasim", ad:"Güvenilir otobüs ve feribot firmaları", d:"Belgesi doğrulanmış firmalar listesi.", s:"plan"}
   ]},
   {id:"planlama", ad:"Planlama", kisa:"Uçuş kampanyaları, döviz, konaklama, yeme içme, etkinlikler ve gezilecek yerler.", ozellik:[
+    {k:"havalimani", ad:"Havalimanına ne zaman gitmeli?", d:"İstanbul, Sabiha Gökçen, Ankara, İzmir ve Antalya havalimanları: resmî varış önerisi, en geç varış saati hesabı; uçuş, otopark, ulaşım ve harita bağlantıları.", s:"live", mod:"havalimani", hash:""},
     {k:"ucus", ad:"Uçuş kampanya takibi", d:"Havayollarının kampanyalarını izleyip haber verme.", s:"plan"},
     {k:"doviz", ad:"Döviz", d:"Banka mı döviz bürosu mu, kart mı nakit mi gibi kritik bilgiler; güncel kurlar ve yolculukta para kullanımı.", s:"plan"},
     {k:"para-ipucu", ad:"Yolda para: kart mı nakit mi, banka mı döviz bürosu mu", d:"AB'de kartla öderken dönüşüm ücreti kuralı, euro ödemeleri, Türkiye'de yetkili döviz büroları, nakit beyan sınırları; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"para"},

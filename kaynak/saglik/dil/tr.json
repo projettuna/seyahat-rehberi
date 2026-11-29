@@ -1,0 +1,92 @@
+{
+ "_ui": {
+  "eb": "Salgın ve sağlık · resmî kaynaklar",
+  "h1": "Yolculukta sağlık",
+  "lede": "Gideceğiniz yerde salgın var mı, hangi aşıya ihtiyacınız olabilir, belgeyi nereden alırsınız? Resmî kaynaklarla, tarihli.",
+  "salgin": "Salgın uyarıları",
+  "asi": "Aşı ve hazırlık",
+  "kural": "Resmî bilgi",
+  "oneri": "Öneri",
+  "src": "Kaynak",
+  "open": "Rehberde aç",
+  "chk": "Son kontrol",
+  "m1": "\"Resmî bilgi\" etiketli her madde altındaki resmî kaynağa dayanır; salgın uyarılarının güncel hâli o sayfalardadır. \"Öneri\" etiketliler bizim tavsiyemizdir.",
+  "ara": "Ülke ya da hastalık arayın",
+  "say": "{n} uyarı",
+  "bos": "Bu aramayla eşleşen uyarı yok. Listede olmayan bir ülke için de kaynağı kontrol edin.",
+  "lvl": "CDC düzeyi",
+  "tarih": "CDC tarihi",
+  "cdcnot": "Düzeyler ABD vatandaşlarına yöneliktir. Liste son kontrol tarihindeki hâlidir."
+ },
+ "_h": {
+  "ebola_bdbv": "Ebola (Bundibugyo virüsü)",
+  "ebola": "Ebola",
+  "malaria": "Sıtma",
+  "yf": "Sarı humma",
+  "polio": "Çocuk felci (polio)",
+  "chik": "Chikungunya",
+  "zika": "Zika",
+  "mening": "Meningokok hastalığı",
+  "mdrtyph": "Çoklu ilaca dirençli tifo",
+  "dengue": "Dang humması",
+  "hepa": "Hepatit A",
+  "paraty": "Paratifo",
+  "diph": "Difteri",
+  "rmsf": "Kayalık Dağlar benekli ateşi",
+  "measles": "Kızamık"
+ },
+ "_lv": {
+  "4": "Tüm seyahatlerden kaçının",
+  "3": "Zorunlu olmayan seyahati yeniden düşünün",
+  "2": "Ek önlem alın",
+  "1": "Olağan önlemleri alın"
+ },
+ "_yer": {
+  "GLOBAL": "Küresel (birçok ülke)",
+  "SSA": "Sahra Altı Afrika"
+ },
+ "cdc": [
+  "ABD CDC seyahat sağlık uyarıları",
+  "ABD Hastalık Kontrol ve Önleme Merkezleri (CDC), salgın görülen yerler için dört düzeyli seyahat uyarısı yayınlar. Düzeyler ABD vatandaşları içindir, ama hastalığın nerede yayıldığını görmek için herkese yararlıdır. Aşağıdaki liste CDC sayfasından alındı; güncel hâli kaynakta."
+ ],
+ "ecdc": [
+  "Avrupa: ECDC güncel tehditler",
+  "AB'nin Hastalık Önleme ve Kontrol Merkezi (ECDC), Avrupa'yı ilgilendiren salgınları izler. Ekim 2026'dan beri güncellemeler haftalık rapor yerine her gün \"Public health events\" sayfasında yayınlanıyor. Son kontrolde güncel tehditler sayfasında 2026 çok ülkeli Ebola salgını yer alıyordu."
+ ],
+ "teyit": [
+  "Haberi resmî kaynaktan teyit edin",
+  "Salgın haberlerini gideceğiniz ülkenin sağlık bakanlığından ve yukarıdaki kaynaklardan kontrol edin. Hükümetlerin ülke ülke seyahat tavsiyeleri de sağlık başlığı içerir."
+ ],
+ "sigorta": [
+  "Sağlık sigortanızı kontrol edin",
+  "Yurt dışında tedavi pahalı olabilir. Seyahat sağlık sigortanızın gideceğiniz ülkeyi ve gerekirse hasta nakli ile eve dönüşü kapsayıp kapsamadığına bakın."
+ ],
+ "merkez": [
+  "Türkiye'de seyahat sağlığı merkezleri",
+  "Sağlık Bakanlığı'na bağlı Türkiye Hudut ve Sahiller Sağlık Genel Müdürlüğü'nün seyahat sağlığı merkezleri, yurt dışına çıkmadan önce gideceğiniz yerin sağlık riskleri hakkında danışmanlık verir, aşı yapar ve koruyucu ilaç önerir. Ankara, Antalya, İstanbul (Karaköy ve Kartal), İzmir ve Samsun'da merkez var; resmî listede ayrıca yetkili havalimanı ve liman sağlık birimleri yer alır."
+ ],
+ "zaman": [
+  "Yolculuktan 4–6 hafta önce başvurun",
+  "Resmî tavsiye, merkezlere yolculuktan 4–6 hafta önce başvurmanız; bazı aşıların koruması ancak haftalar içinde oluşur. Sarı humma aşısı en geç yolculuktan 10 gün önce yapılmalıdır."
+ ],
+ "sertifika": [
+  "Uluslararası aşı sertifikası",
+  "Bazı ülkeler girişte sarı humma aşısı belgesi ister. Uluslararası aşı sertifikası İngilizce, Fransızca ve Türkçe düzenlenir ve Türkiye'de yalnızca bu Genel Müdürlüğün seyahat sağlığı merkezleri verir. Sarı humma sertifikası aşıdan 10 gün sonra geçerli olur ve ömür boyu geçerlidir."
+ ],
+ "hat": [
+  "Danışma hattı: 444 77 34",
+  "Seyahat Sağlığı Danışma Hattı, yolculuk öncesi sağlık riskleri ve aşılar hakkında 7 gün 24 saat bilgi verir. Merkezler mesai saatlerinde çalışır."
+ ],
+ "ucret": [
+  "Bazı aşı ve ilaçlar ücretli",
+  "Genel Müdürlüğün 2025 faaliyet raporuna göre seyahat sağlığı merkezlerinde sarı humma ve tifo aşıları ile sıtma ilaçları için Türk vatandaşlarından ücret alınıyor. Güncel ücreti merkeze ya da danışma hattına sorun."
+ ],
+ "giris": [
+  "Ülkenin aşı şartına bakın",
+  "Gideceğiniz ülkenin girişte aşı belgesi isteyip istemediğini o ülkenin resmî kaynağından ve rehberdeki ülke tavsiyelerinden kontrol edin; aktarma yaptığınız ülke de belge isteyebilir."
+ ],
+ "ilac": [
+  "İlaçlarınızı hazırlayın",
+  "Düzenli kullandığınız ilaçları yolculuk boyunca yetecek kadar, orijinal kutusunda ve reçetesiyle taşıyın. Bazı ilaçlar bazı ülkelerde kısıtlı olabilir; gitmeden kontrol edin."
+ ]
+}

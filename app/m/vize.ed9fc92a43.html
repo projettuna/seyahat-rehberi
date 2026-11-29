@@ -144,15 +144,15 @@ const trDur = s => !s ? "" : s.donem ? `${s.donem} gün içinde ${s.gun} gün` :
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const linkify = s => esc(s).replace(/(https?:\/\/[^\s"]+[^\s".,)]|www\.[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s"]*[^\s".,)])?)/gi, m => `<a href="${m.startsWith('http')?m:'https://'+m}" target="_blank" rel="noopener">${m}</a>`);
 const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
-let tf = null;
+let tf = null, tIso = null, gIso = null; // tIso/gIso: aramadan gelen ülke bağlantısı (#turk-gr, #giris-de)
 function renderTurk(){
   const q = norm(document.getElementById("tq").value.trim());
   const cnt = {}; TR.ulkeler.forEach(u => cnt[u.durum]=(cnt[u.durum]||0)+1);
   document.getElementById("tchips").innerHTML = TORDER.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${tf===k}">${TL[k]} <b>${cnt[k]}</b></button>`).join("");
-  const rows = TR.ulkeler.filter(u => (!tf||u.durum===tf) && (!q||norm(u.ulke).includes(q)));
+  const rows = TR.ulkeler.filter(u => (!tf||u.durum===tf) && (tIso ? u.iso===tIso : (!q||norm(u.ulke).includes(q))));
   document.getElementById("tlist").innerHTML = rows.length ? rows.map(u=>`<li><details class="row"><summary><span class="name">${esc(u.ulke)}</span><span class="pill p-${u.durum}">${TL[u.durum]}</span>${u.sure?`<span class="dur">${trDur(u.sure)}</span>`:""}</summary><div class="body"><div class="official">Dışişleri Bakanlığı metni</div><p>${linkify(u.resmi_metin)}</p></div></details></li>`).join("") : `<li class="empty">Bu aramayla eşleşen ülke yok.</li>`;
 }
-document.getElementById("tq").addEventListener("input", renderTurk);
+document.getElementById("tq").addEventListener("input", () => { tIso = null; renderTurk(); });
 document.getElementById("tchips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; tf = tf===b.dataset.k?null:b.dataset.k; renderTurk(); });
 document.getElementById("tsrc").innerHTML = `Kaynak: <a href="${TR.kaynak}" target="_blank" rel="noopener">${TR.kaynak_adi}, Türk Vatandaşlarının Tabi Olduğu Vize Uygulamaları</a> · son kontrol ${TR.son_kontrol.split("-").reverse().join(".")}. Durum ve süre etiketleri metinden bizim özetimiz; bağlayıcı olan Dışişleri'nin metnidir. ${esc(TR.genel_not.replace(/^Açıklamalar:\s*/,""))}`;
 
@@ -265,20 +265,29 @@ function renderGiris(){
   const cnt = {}; GI.ulkeler.forEach(u => cnt[u.durum]=(cnt[u.durum]||0)+1);
   document.getElementById("gchips").innerHTML = GORDER.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${gf===k}">${U.S[k]} <b>${cnt[k]}</b></button>`).join("");
   const rows = GI.ulkeler.map(u => ({u, n: cname(u)}))
-    .filter(r => (!gf||r.u.durum===gf) && (!q || norm(r.n).includes(q) || norm(r.u.ulke_en).includes(q)))
+    .filter(r => (!gf||r.u.durum===gf) && (gIso ? r.u.iso===gIso : (!q || norm(r.n).includes(q) || norm(r.u.ulke_en).includes(q))))
     .sort((a,b) => a.n.localeCompare(b.n, L));
   document.getElementById("glist").innerHTML = rows.length ? rows.map(({u,n})=>`<li><details class="row"><summary><span class="name">${esc(n)}</span><span class="pill p-${u.durum}">${U.S[u.durum]}</span>${u.sure?`<span class="dur">${U.dur(u.sure)}</span>`:""}</summary><div class="body" lang="en" dir="ltr"><div class="official">${esc(U.official)}</div><p>${linkify(u.resmi_metin_en)}</p></div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
-document.getElementById("gq").addEventListener("input", renderGiris);
+document.getElementById("gq").addEventListener("input", () => { gIso = null; renderGiris(); });
 document.getElementById("gchips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; gf = gf===b.dataset.k?null:b.dataset.k; renderGiris(); });
 
 /* ---------- Sekmeler ---------- */
 function route(){
-  const k = (location.hash||"").slice(1) === "giris" ? "giris" : "turk";
+  const h = (location.hash||"").slice(1), m = h.match(/^(turk|giris)-([a-z]{2}|kktc)$/i);
+  const k = m ? m[1].toLowerCase() : h === "giris" ? "giris" : "turk";
+  if (m) focusCountry(k, m[2].toUpperCase());
   document.getElementById("turk").hidden = k!=="turk";
   document.getElementById("giris").hidden = k!=="giris";
   document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+// Aramadan gelen ülke bağlantısı: listeyi o ülkeye süz, satırı aç.
+function focusCountry(k, iso){
+  const u = (k==="turk" ? TR.ulkeler : GI.ulkeler).find(x => String(x.iso).toUpperCase()===iso); if (!u) return;
+  if (k==="turk"){ tf = null; tIso = u.iso; document.getElementById("tq").value = u.ulke; renderTurk(); }
+  else { gf = null; gIso = u.iso; document.getElementById("gq").value = cname(u); renderGiris(); }
+  const d = document.querySelector("#"+(k==="turk"?"tlist":"glist")+" details"); if (d) d.open = true;
 }
 window.addEventListener("hashchange", route);
 renderTurk(); setLang(L); route();

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const P = '/mnt/project-files/';
 const MODULES = {
+  'seyahatim':   {ad: 'Seyahatim', bolum: 'uyarilar', dosya: P + 'seyahatim/seyahatim.html'},
   'dogrulayici': {ad: 'Bu site resmi mi?', bolum: 'guven', dosya: P + 'dogrulayici/bu-site-resmi-mi.html'},
   'kara-yolu':   {ad: 'Avrupa kara yolu ve sıla yolu rehberi', bolum: 'yol', dosya: P + 'sila-yolu/sila-yolu.html'},
   'vize':        {ad: 'Vize bilgisi', bolum: 'guven', dosya: P + 'vize/vize-bilgisi.html'},
@@ -14,7 +15,8 @@ const MODULES = {
   'kontrol':     {ad: 'Yolculuk kontrol listesi', bolum: 'guven', dosya: P + 'kontrol/kontrol-listesi.html'},
   'pratik':      {ad: 'Para ve yakıt', bolum: 'planlama', dosya: P + 'pratik/para-yakit.html'},
   'esim':        {ad: 'eSIM ve yurt dışında internet', bolum: 'planlama', dosya: P + 'esim/esim.html'},
-  'hava':        {ad: 'Hava ve grev uyarıları', bolum: 'uyarilar', dosya: P + 'hava/uyarilar.html'}
+  'hava':        {ad: 'Hava ve grev uyarıları', bolum: 'uyarilar', dosya: P + 'hava/uyarilar.html'},
+  'saglik':      {ad: 'Salgın ve sağlık', bolum: 'uyarilar', dosya: P + 'saglik/saglik.html'}
 };
 // Ortak tema (tema.css): kabuğa ve her modülün sonuna eklenir; modüller aynı token adlarını kullandığı için tek görünüm olur.
 const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap';

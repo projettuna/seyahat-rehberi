@@ -665,6 +665,39 @@
    "siklik": "aylik",
    "son_kontrol": "2026-11-29",
    "durum": "kismi"
+  },
+  {
+   "id": "saglik-cdc",
+   "modul": "saglik",
+   "konu": "ABD CDC Travel Health Notices listesi (düzey, hastalık, ülke, tarih); saglik/kaynak/maddeler.py CDC dizisini güncelle",
+   "url": "https://wwwnc.cdc.gov/travel/notices",
+   "son_bilinen": "23 uyarı: düzey 4 Ebola Bundibugyo CD (04.08.2026), düzey 3 Ebola CD, 11 düzey 2, 10 düzey 1; en yenisi MDR tifo SN 18.11.2026",
+   "yontem": "web",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "saglik-ecdc",
+   "modul": "saglik",
+   "konu": "ECDC current threats sayfasındaki güncel salgınlar (Ekim 2026'dan beri günlük Public health events)",
+   "url": "https://www.ecdc.europa.eu/en/current-threats",
+   "son_bilinen": "Recent outbreaks: Ebola disease multi-country outbreak 2026; haftalık CDTR son sayı hafta 42 (16.10.2026)",
+   "yontem": "web",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "saglik-thssgm",
+   "modul": "saglik",
+   "konu": "seyahatsagligi.gov.tr: merkez listesi, 4-6 hafta, uluslararası aşı sertifikası, 444 77 34 danışma hattı; THSSGM faaliyet raporu ücret notu",
+   "url": "https://www.seyahatsagligi.gov.tr/Site/YetkiliMerkezler",
+   "son_bilinen": "6 seyahat sağlığı merkezi (Ankara, Antalya, İstanbul Karaköy, Anadolu/Kartal, İzmir, Samsun) + yetkili havalimanı/liman birimleri (64 satır); 444 77 34 7/24; sarı humma sertifikası 10 gün sonra, ömür boyu; 2025 raporu: sarı humma, tifo aşısı ve sıtma ilacı vatandaşa ücretli",
+   "yontem": "web",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

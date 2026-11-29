@@ -1,0 +1,779 @@
+<title>Seyahatim</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Seyahatim: kullanıcının girdiği seyahatlere göre resmi kaynaklı uyarılar. Veri cihazda (IndexedDB "verotrip") kalır.
+   Renk ve yazı tipi token'ları rehberin tema.css'iyle aynı adlarda; rehbere gömülünce tema.css bunları ezer. */
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6; --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --radius:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#4f9be8; --accent-ink:#06121f; --accent-soft:#14263a; --link:#8cc0f5;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a80; --risk-soft:#33161b; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#4f9be8; --accent-ink:#06121f; --accent-soft:#14263a; --link:#8cc0f5;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a80; --risk-soft:#33161b; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-top:1.6rem}
+.eyebrow{font-size:13.5px;color:var(--muted);font-weight:500}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,2.8rem);line-height:1.08;margin:.3rem 0 .5rem;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.25rem;margin:0 0 .4rem}
+h3{font-size:1rem;margin:0 0 .3rem}
+.lede{max-width:62ch;margin:0 0 1rem;color:var(--muted)}
+main{padding-block:.6rem 3rem;display:grid;gap:1.1rem}
+main>*{min-width:0}
+a{color:var(--link);overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}
+.btn{cursor:pointer;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:6px 12px;min-height:36px;font-weight:500;font-size:14px}
+.btn.ghost{background:none}
+.btn:disabled{opacity:.55;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.tools{display:grid;gap:10px}
+.perm{display:grid;gap:10px}
+.perm .pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.perm .pi:first-of-type{border-top:0}
+.perm .pi p{margin:0;font-size:14px;color:var(--muted);grid-column:1}
+.perm .pi b{grid-column:1}
+.perm .pi .btn{grid-column:2;grid-row:1 / span 2}
+@media (max-width:520px){.perm .pi{grid-template-columns:minmax(0,1fr)}.perm .pi .btn{grid-column:1;grid-row:auto;justify-self:start}}
+form.trip-f{display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+legend,label.l{font-weight:600;padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{cursor:pointer;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);min-height:40px}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+select,input[type=date]{width:100%;max-width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.vias{display:flex;flex-wrap:wrap;gap:6px}
+.vias span{display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.vias button{border:0;background:none;cursor:pointer;font-size:16px;line-height:1;padding:4px 6px;color:var(--muted)}
+.trip{padding:0;overflow:hidden}
+.trip>header{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.trip>header h2{margin:0;overflow-wrap:anywhere}
+.trip>header .meta{grid-column:1;font-size:14px;color:var(--muted)}
+.trip>header .cd{grid-row:1 / span 2;grid-column:2;font:600 13px var(--f-body);padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.trip>header .cd.past{background:var(--surface-2);color:var(--muted)}
+.trip .acts{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.sec{border-top:1px solid var(--line)}
+.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:8px;align-items:center;font-weight:600;min-height:48px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.sec[open]>summary::after{transform:rotate(-135deg)}
+.sec .n{font:600 12px var(--f-body);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:2px 8px}
+.sec .n.hot{background:var(--risk-soft);color:var(--risk)}
+.sec .n.w{background:var(--warn-soft);color:var(--warn)}
+.sec .b{padding:0 16px 14px;display:grid;gap:10px}
+.al{border-radius:12px;padding:10px 12px;background:var(--surface-2);font-size:15px;display:grid;gap:4px}
+.al.risk{background:var(--risk-soft)} .al.warn{background:var(--warn-soft)} .al.ok{background:var(--ok-soft)} .al.info{background:var(--info-soft)}
+.al b{font-weight:600}
+.al p{margin:0}
+.src{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px}
+.lvl{font:600 12.5px var(--f-body)!important;padding:3px 9px;border-radius:999px;white-space:nowrap!important;display:inline-block;letter-spacing:0!important}
+.p0{background:var(--ok-soft);color:var(--ok)} .p1{background:var(--info-soft);color:var(--info)} .p2{background:var(--warn-soft);color:var(--warn)} .p3{background:var(--risk-soft);color:var(--risk)}
+.govs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.govs li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
+.govs li:first-child{border-top:0}
+.govs li>span:first-child{min-width:8.5rem;font-weight:500}
+.govs li>span:last-child{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.govs a{font-size:13px}
+details.ot summary{cursor:pointer;font-size:14px;color:var(--link)}
+details.ot p{margin:6px 0 0;font-size:14px;white-space:pre-line}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start}
+.todo input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+.todo label{font-weight:600;cursor:pointer}
+.todo .ok label{text-decoration:line-through;color:var(--muted)}
+.todo p,.todo .src{grid-column:2;margin:0;font-size:14px}
+.tag{font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap;margin-inline-start:6px;font-weight:500}
+.tag.kural{background:var(--ok-soft);color:var(--ok)} .tag.oneri{background:var(--surface-2);color:var(--muted)}
+.empty{color:var(--muted);padding:6px 0}
+.note{font-size:14px;color:var(--muted);display:grid;gap:6px}
+.note p{margin:0}
+/* Modül, yüksekliği içeriğe göre ayarlanan bir iframe içinde çalışır; sabit konumlu pencere görünmez kalır. Onay paneli tıklanan öğenin hemen altında açılır. */
+.dlg .card{border:2px solid var(--accent);display:grid;gap:10px}
+.dlg p{margin:0;font-size:15px}
+.priv{font-size:14px;display:grid;gap:8px}
+.priv p{margin:0}
+.toast{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px}
+.loc{display:grid;gap:8px}
+[dir="rtl"] .sec>summary::after{transform:rotate(45deg) scaleX(-1)}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="eyebrow" id="eb"></div>
+  <h1 id="h1"></h1>
+  <p class="lede" id="lede"></p>
+</div></header>
+<main class="wrap" id="main">
+  <div id="off" class="toast" hidden></div>
+  <section class="card perm" id="perm" aria-labelledby="perm-h"></section>
+  <div class="row"><button class="btn pri" id="addb" type="button"></button></div>
+  <section class="card" id="formc" hidden></section>
+  <div id="loc" class="loc"></div>
+  <div id="trips" style="display:grid;gap:14px"></div>
+  <section class="card note" id="notes"></section>
+</main>
+<div id="dlg" class="dlg" hidden role="dialog" aria-labelledby="dlg-h"><div class="card" id="dlgc"></div></div>
+
+<script>
+"use strict";
+const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
+// Arayüz metinleri. {n},{m},{c} yer tutucu. Seviye adları (lv) tavsiye modülüyle aynı.
+const UI = {
+tr:{eb:"Seyahatim · bilgileriniz yalnızca bu cihazda",h1:"Seyahatim",lede:"Nereye, ne zaman ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır, hava ve grev bilgileri resmi kaynaklarıyla tek yerde toplansın.",
+add:"Seyahat ekle",who:"Kimsiniz?",whoTr:"Türk vatandaşıyım, yurt dışına gidiyorum",whoYab:"Türkiye'ye geliyorum",nat:"Vatandaşlığınız",dest:"Nereye gidiyorsunuz?",via:"Yolda geçeceğiniz ülkeler (isteğe bağlı)",viaAdd:"Ülke ekle",start:"Gidiş",end:"Dönüş",how:"Nasıl gidiyorsunuz?",ucak:"Uçak",arac:"Araç",otobus:"Otobüs",feribot:"Feribot",save:"Kaydet",cancel:"Vazgeç",del:"Sil",edit:"Düzenle",pick:"Seçin",
+none:"Henüz seyahat eklemediniz. İlk seyahatinizi ekleyin; uyarılar burada görünsün.",left:"{n} gün kaldı",today:"Bugün yola çıkıyorsunuz",during:"Yolculuktasınız",past:"Tamamlandı",
+sNew:"Yeni resmi değişiklikler",sVize:"Vize",sTav:"Hükümetlerin seyahat uyarıları",sHava:"Hava ve grev",sYol:"Yol ve sınır kapıları",sList:"Yapılacaklar",
+gov:{us:"ABD",uk:"Birleşik Krallık",de:"Almanya",ca:"Kanada"},nd:"Tavsiye yok",warnN:"{n} hükümet bu ülke için \"gitmeyin\" diyor.",warn2:"En az bir hükümet ek dikkat istiyor.",
+offTxt:"Resmi metni göster",src:"Kaynak",chk:"Son kontrol",open:"Rehberde aç",noNew:"Bu seyahatin ülkeleri için yeni bir resmi değişiklik yok.",
+perm:"Bildirimler ve konum",nOn:"Bildirimleri aç",nIsOn:"Açık",nDen:"Bildirimler tarayıcı ayarlarında engellenmiş. İzni tarayıcının site ayarlarından verebilirsiniz.",nTxt:"Seyahatinizin ülkelerinde resmi bir değişiklik bulunduğunda, ayrıca yola çıkmadan 7 gün ve 1 gün önce haber veririz.",nUnsup:"Bu tarayıcı bildirimleri desteklemiyor.",nIos:"iPhone ve iPad'de bildirimler yalnızca siteyi ana ekrana ekleyip oradan açınca çalışır.",
+locBtn:"Konumumu kullan",locTxt:"Hangi ülkede olduğunuzu cihazınızda bulur, o ülkenin uyarılarını gösteririz. Konumunuz hiçbir yere gönderilmez ve kaydedilmez.",locRes:"Şu an bulunduğunuz ülke (yaklaşık): {c}",locNone:"Konumunuzdan ülke bulunamadı.",locFail:"Konum alınamadı.",locShow:"Bu ülkenin uyarılarını göster",
+inst:"Ana ekrana ekle",instTxt:"VeroTrip'i uygulama gibi açın; çevrimdışıyken de son bilgiler görünsün.",instIos:"iPhone/iPad: Safari'de Paylaş düğmesine, ardından \"Ana Ekrana Ekle\"ye dokunun.",instDone:"Uygulama olarak açıksınız.",
+offline:"Çevrimdışısınız; son kaydedilen bilgiler gösteriliyor.",err:"Veriler yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.",
+cT:"İzin vermeden önce",cN:"Bildirim izni: Seyahatlerinizin ülkelerini ve tarihlerini kullanarak bu cihazda size bildirim göstereceğiz. Seyahat bilgileriniz cihazınızda kalır, sunucumuza gönderilmez.",cL:"Konum izni: Konumunuzu yalnızca bu cihazda, bulunduğunuz ülkeyi bulmak için bir kez kullanacağız. Konumunuz gönderilmez ve saklanmaz.",agree:"Okudum, izin veriyorum",no:"Vazgeç",
+wipe:"Bu cihazdaki tüm verilerimi sil",wipeQ:"Tüm seyahatleriniz, işaretleriniz ve izin kayıtlarınız bu cihazdan silinsin mi?",wiped:"Bu cihazdaki verileriniz silindi.",off:"İzni geri al",privT:"Aydınlatma metni (KVKK ve GDPR)",
+m1:"Vize durumu etiketleri resmi metinden bizim çıkarımımızdır; esas olan resmi metindir. Hükümet uyarıları ABD, Birleşik Krallık, Almanya ve Kanada'nın açık verilerinden alınır. Kurallar değişebilir; yola çıkmadan önce kaynağı açıp kontrol edin.",
+kapiTxt:"Türkiye'nin bu ülkeyle kara sınır kapıları (Türkiye tarafı – karşı taraf):",yolGo:"Rota, vinyet ve ücretler",now:"Şimdi kontrol et",checked:"Kontrol edildi.",
+vs:{vizesiz:"Vizesiz",on_izin:"Vizesiz, önceden elektronik izin gerekir",evize:"Vize gerekir, e-vize alınabilir",kapida:"Vize gerekir, kapıda alınabilir",vize:"Önceden konsolosluktan vize gerekir",ozel:"Özel durum, resmi metne bakın",kosullu_evize:"Vize gerekir; şartlı e-vize"},
+noVize:"Bu ülke için vize kaydı bulunamadı; Dışişleri sayfasına bakın.",trSelf:"Türkiye'ye Türk vatandaşı olarak vize gerekmez.",
+lv:{donot:"Gitmeyin",most:"Ülkenin büyük bölümüne gitmeyin",noness:"Zorunlu değilse gitmeyin",recon:"Gitmeyi yeniden düşünün",caution:"Daha dikkatli olun",parts:"Bazı bölgelere gitmeyin",normal:"Olağan önlemler",none:"Uyarı yok"},
+hv:"Resmi hava uyarı kaynağı",soon7:"Yola çıkmaya bir hafta kaldı: hava ve grev uyarılarına bakın."},
+en:{eb:"My trips · your data stays on this device",h1:"My trips",lede:"Enter where, when and how you are travelling; visa rules, government travel advice, border, weather and strike information are collected in one place with their official sources.",
+add:"Add a trip",who:"Who are you?",whoTr:"Turkish citizen travelling abroad",whoYab:"Coming to Türkiye",nat:"Your nationality",dest:"Where are you going?",via:"Countries you pass through (optional)",viaAdd:"Add country",start:"Departure",end:"Return",how:"How are you travelling?",ucak:"Plane",arac:"Car",otobus:"Bus",feribot:"Ferry",save:"Save",cancel:"Cancel",del:"Delete",edit:"Edit",pick:"Choose",
+none:"You have not added a trip yet. Add your first trip and alerts will appear here.",left:"{n} days to go",today:"You leave today",during:"You are travelling",past:"Completed",
+sNew:"New official changes",sVize:"Visa",sTav:"Government travel advice",sHava:"Weather and strikes",sYol:"Road and border crossings",sList:"To do",
+gov:{us:"United States",uk:"United Kingdom",de:"Germany",ca:"Canada"},nd:"No advice",warnN:"{n} governments advise against all travel to this country.",warn2:"At least one government advises extra caution.",
+offTxt:"Show official text",src:"Source",chk:"Last checked",open:"Open in guide",noNew:"No new official changes for this trip's countries.",
+perm:"Notifications and location",nOn:"Turn on notifications",nIsOn:"On",nDen:"Notifications are blocked in your browser settings. You can allow them in the site settings.",nTxt:"We notify you when an official change is found for your trip's countries, and 7 days and 1 day before you leave.",nUnsup:"This browser does not support notifications.",nIos:"On iPhone and iPad, notifications only work after you add the site to your Home Screen and open it from there.",
+locBtn:"Use my location",locTxt:"We find which country you are in on your device and show that country's alerts. Your location is never sent or stored.",locRes:"Country you are in now (approx.): {c}",locNone:"No country found for your location.",locFail:"Could not get your location.",locShow:"Show alerts for this country",
+inst:"Add to Home Screen",instTxt:"Open VeroTrip like an app; the latest information stays available offline.",instIos:"iPhone/iPad: in Safari tap Share, then \"Add to Home Screen\".",instDone:"You are using the app.",
+offline:"You are offline; showing the last saved information.",err:"Could not load the data. Check your connection and try again.",
+cT:"Before you allow",cN:"Notification permission: we use your trips' countries and dates to show notifications on this device. Your trip data stays on your device and is not sent to our server.",cL:"Location permission: we use your location once, only on this device, to find the country you are in. It is not sent or stored.",agree:"I have read this and agree",no:"Cancel",
+wipe:"Delete all my data on this device",wipeQ:"Delete all your trips, ticks and consent records from this device?",wiped:"Your data on this device was deleted.",off:"Withdraw",privT:"Privacy notice (KVKK and GDPR)",
+m1:"Visa status labels are our reading of the official text; the official text prevails. Government advice comes from the open data of the United States, United Kingdom, Germany and Canada. Rules can change; check the source before you travel.",
+kapiTxt:"Türkiye's land border crossings with this country (Turkish side – other side):",yolGo:"Route, vignettes and tolls",now:"Check now",checked:"Checked.",
+vs:{vizesiz:"Visa-free",on_izin:"Visa-free, prior electronic authorisation needed",evize:"Visa required, e-Visa available",kapida:"Visa required, available on arrival",vize:"Visa required in advance from a consulate",ozel:"Special case, read the official text",kosullu_evize:"Visa required; conditional e-Visa"},
+noVize:"No visa record found for this country; see the Ministry page.",trSelf:"Turkish citizens need no visa for Türkiye.",
+lv:{donot:"Do not travel",most:"Avoid travel to most of the country",noness:"Avoid non-essential travel",recon:"Reconsider travel",caution:"Increased caution",parts:"Avoid some areas",normal:"Normal precautions",none:"No warning"},
+hv:"Official weather warning source",soon7:"One week to go: check weather and strike warnings."},
+de:{eb:"Meine Reisen · Ihre Daten bleiben auf diesem Gerät",h1:"Meine Reisen",lede:"Geben Sie an, wohin, wann und wie Sie reisen; Visaregeln, Reisehinweise von Regierungen, Grenz-, Wetter- und Streikinformationen werden mit amtlichen Quellen an einem Ort gesammelt.",
+add:"Reise hinzufügen",who:"Wer sind Sie?",whoTr:"Türkischer Staatsbürger, Reise ins Ausland",whoYab:"Ich reise in die Türkei",nat:"Ihre Staatsangehörigkeit",dest:"Wohin reisen Sie?",via:"Durchreiseländer (optional)",viaAdd:"Land hinzufügen",start:"Hinreise",end:"Rückreise",how:"Wie reisen Sie?",ucak:"Flugzeug",arac:"Auto",otobus:"Bus",feribot:"Fähre",save:"Speichern",cancel:"Abbrechen",del:"Löschen",edit:"Bearbeiten",pick:"Auswählen",
+none:"Sie haben noch keine Reise angelegt. Legen Sie Ihre erste Reise an, dann erscheinen hier die Hinweise.",left:"noch {n} Tage",today:"Heute geht es los",during:"Sie sind unterwegs",past:"Abgeschlossen",
+sNew:"Neue amtliche Änderungen",sVize:"Visum",sTav:"Reisehinweise der Regierungen",sHava:"Wetter und Streiks",sYol:"Straße und Grenzübergänge",sList:"Zu erledigen",
+gov:{us:"USA",uk:"Vereinigtes Königreich",de:"Deutschland",ca:"Kanada"},nd:"Kein Hinweis",warnN:"{n} Regierungen raten von allen Reisen in dieses Land ab.",warn2:"Mindestens eine Regierung rät zu erhöhter Vorsicht.",
+offTxt:"Amtlichen Text zeigen",src:"Quelle",chk:"Zuletzt geprüft",open:"Im Reiseführer öffnen",noNew:"Keine neuen amtlichen Änderungen für die Länder dieser Reise.",
+perm:"Benachrichtigungen und Standort",nOn:"Benachrichtigungen einschalten",nIsOn:"Ein",nDen:"Benachrichtigungen sind in den Browsereinstellungen blockiert. Sie können sie in den Website-Einstellungen erlauben.",nTxt:"Wir benachrichtigen Sie, wenn für die Länder Ihrer Reise eine amtliche Änderung gefunden wird, sowie 7 Tage und 1 Tag vor der Abreise.",nUnsup:"Dieser Browser unterstützt keine Benachrichtigungen.",nIos:"Auf iPhone und iPad funktionieren Benachrichtigungen nur, wenn Sie die Seite zum Home-Bildschirm hinzufügen und von dort öffnen.",
+locBtn:"Meinen Standort verwenden",locTxt:"Wir ermitteln auf Ihrem Gerät, in welchem Land Sie sind, und zeigen dessen Hinweise. Ihr Standort wird weder gesendet noch gespeichert.",locRes:"Ihr aktuelles Land (ungefähr): {c}",locNone:"Für Ihren Standort wurde kein Land gefunden.",locFail:"Standort nicht verfügbar.",locShow:"Hinweise für dieses Land zeigen",
+inst:"Zum Home-Bildschirm",instTxt:"Öffnen Sie VeroTrip wie eine App; die letzten Informationen bleiben offline verfügbar.",instIos:"iPhone/iPad: in Safari auf Teilen tippen, dann \"Zum Home-Bildschirm\".",instDone:"Sie nutzen die App.",
+offline:"Sie sind offline; die zuletzt gespeicherten Informationen werden angezeigt.",err:"Daten konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+cT:"Bevor Sie zustimmen",cN:"Benachrichtigungen: Wir nutzen Länder und Daten Ihrer Reisen, um auf diesem Gerät Benachrichtigungen anzuzeigen. Ihre Reisedaten bleiben auf Ihrem Gerät und werden nicht an unseren Server gesendet.",cL:"Standort: Wir verwenden Ihren Standort einmalig und nur auf diesem Gerät, um Ihr Land zu ermitteln. Er wird weder gesendet noch gespeichert.",agree:"Gelesen, ich stimme zu",no:"Abbrechen",
+wipe:"Alle meine Daten auf diesem Gerät löschen",wipeQ:"Alle Reisen, Häkchen und Einwilligungen auf diesem Gerät löschen?",wiped:"Ihre Daten auf diesem Gerät wurden gelöscht.",off:"Widerrufen",privT:"Datenschutzhinweis (KVKK und DSGVO)",
+m1:"Die Visa-Kennzeichnungen sind unsere Lesart des amtlichen Textes; maßgeblich ist der amtliche Text. Die Reisehinweise stammen aus offenen Daten der USA, des Vereinigten Königreichs, Deutschlands und Kanadas. Regeln können sich ändern; prüfen Sie vor der Reise die Quelle.",
+kapiTxt:"Landgrenzübergänge der Türkei zu diesem Land (türkische Seite – andere Seite):",yolGo:"Route, Vignetten und Maut",now:"Jetzt prüfen",checked:"Geprüft.",
+vs:{vizesiz:"Visumfrei",on_izin:"Visumfrei, vorherige elektronische Genehmigung nötig",evize:"Visum nötig, e-Visum möglich",kapida:"Visum nötig, bei Ankunft erhältlich",vize:"Visum vorab beim Konsulat nötig",ozel:"Sonderfall, amtlichen Text lesen",kosullu_evize:"Visum nötig; e-Visum unter Bedingungen"},
+noVize:"Kein Visumeintrag für dieses Land; siehe Seite des Ministeriums.",trSelf:"Türkische Staatsbürger brauchen für die Türkei kein Visum.",
+lv:{donot:"Nicht reisen",most:"Nicht in den Großteil des Landes reisen",noness:"Nur notwendige Reisen",recon:"Reise überdenken",caution:"Erhöhte Vorsicht",parts:"Einige Gebiete meiden",normal:"Übliche Vorsicht",none:"Keine Warnung"},
+hv:"Amtliche Wetterwarnungen",soon7:"Noch eine Woche: Wetter- und Streikwarnungen prüfen."},
+fr:{eb:"Mes voyages · vos données restent sur cet appareil",h1:"Mes voyages",lede:"Indiquez où, quand et comment vous voyagez ; règles de visa, conseils aux voyageurs des gouvernements, frontières, météo et grèves sont réunis avec leurs sources officielles.",
+add:"Ajouter un voyage",who:"Qui êtes-vous ?",whoTr:"Citoyen turc voyageant à l'étranger",whoYab:"Je viens en Türkiye",nat:"Votre nationalité",dest:"Où allez-vous ?",via:"Pays traversés (facultatif)",viaAdd:"Ajouter un pays",start:"Départ",end:"Retour",how:"Comment voyagez-vous ?",ucak:"Avion",arac:"Voiture",otobus:"Bus",feribot:"Ferry",save:"Enregistrer",cancel:"Annuler",del:"Supprimer",edit:"Modifier",pick:"Choisir",
+none:"Vous n'avez encore ajouté aucun voyage. Ajoutez-en un et les alertes s'afficheront ici.",left:"J-{n}",today:"Départ aujourd'hui",during:"Vous êtes en voyage",past:"Terminé",
+sNew:"Nouveaux changements officiels",sVize:"Visa",sTav:"Conseils des gouvernements",sHava:"Météo et grèves",sYol:"Route et postes-frontières",sList:"À faire",
+gov:{us:"États-Unis",uk:"Royaume-Uni",de:"Allemagne",ca:"Canada"},nd:"Pas de conseil",warnN:"{n} gouvernements déconseillent tout voyage dans ce pays.",warn2:"Au moins un gouvernement demande une prudence accrue.",
+offTxt:"Afficher le texte officiel",src:"Source",chk:"Dernière vérification",open:"Ouvrir dans le guide",noNew:"Aucun nouveau changement officiel pour les pays de ce voyage.",
+perm:"Notifications et localisation",nOn:"Activer les notifications",nIsOn:"Activées",nDen:"Les notifications sont bloquées dans votre navigateur. Autorisez-les dans les paramètres du site.",nTxt:"Nous vous prévenons lorsqu'un changement officiel concerne les pays de votre voyage, ainsi que 7 jours et 1 jour avant le départ.",nUnsup:"Ce navigateur ne gère pas les notifications.",nIos:"Sur iPhone et iPad, les notifications ne fonctionnent qu'après avoir ajouté le site à l'écran d'accueil et l'avoir ouvert depuis celui-ci.",
+locBtn:"Utiliser ma position",locTxt:"Nous déterminons sur votre appareil le pays où vous êtes et affichons ses alertes. Votre position n'est ni envoyée ni conservée.",locRes:"Pays où vous êtes (approx.) : {c}",locNone:"Aucun pays trouvé pour votre position.",locFail:"Position indisponible.",locShow:"Afficher les alertes de ce pays",
+inst:"Ajouter à l'écran d'accueil",instTxt:"Ouvrez VeroTrip comme une application ; les dernières informations restent disponibles hors ligne.",instIos:"iPhone/iPad : dans Safari, touchez Partager puis « Sur l'écran d'accueil ».",instDone:"Vous utilisez l'application.",
+offline:"Vous êtes hors ligne ; affichage des dernières informations enregistrées.",err:"Impossible de charger les données. Vérifiez votre connexion et réessayez.",
+cT:"Avant d'autoriser",cN:"Notifications : nous utilisons les pays et dates de vos voyages pour afficher des notifications sur cet appareil. Vos données de voyage restent sur l'appareil et ne sont pas envoyées à notre serveur.",cL:"Localisation : nous utilisons votre position une seule fois, uniquement sur cet appareil, pour trouver votre pays. Elle n'est ni envoyée ni conservée.",agree:"J'ai lu et j'accepte",no:"Annuler",
+wipe:"Supprimer toutes mes données sur cet appareil",wipeQ:"Supprimer tous vos voyages, coches et consentements de cet appareil ?",wiped:"Vos données sur cet appareil ont été supprimées.",off:"Retirer",privT:"Information sur les données (KVKK et RGPD)",
+m1:"Les libellés de visa sont notre lecture du texte officiel, qui fait foi. Les conseils proviennent des données ouvertes des États-Unis, du Royaume-Uni, de l'Allemagne et du Canada. Les règles peuvent changer ; vérifiez la source avant de partir.",
+kapiTxt:"Postes-frontières terrestres de la Türkiye avec ce pays (côté turc – autre côté) :",yolGo:"Itinéraire, vignettes et péages",now:"Vérifier maintenant",checked:"Vérifié.",
+vs:{vizesiz:"Sans visa",on_izin:"Sans visa, autorisation électronique préalable",evize:"Visa requis, e-visa possible",kapida:"Visa requis, délivré à l'arrivée",vize:"Visa requis au consulat avant le départ",ozel:"Cas particulier, lire le texte officiel",kosullu_evize:"Visa requis ; e-visa sous conditions"},
+noVize:"Aucune donnée de visa pour ce pays ; voir la page du ministère.",trSelf:"Les citoyens turcs n'ont pas besoin de visa pour la Türkiye.",
+lv:{donot:"N’y allez pas",most:"Évitez la majeure partie du pays",noness:"Évitez les voyages non essentiels",recon:"Reconsidérez le voyage",caution:"Prudence accrue",parts:"Évitez certaines zones",normal:"Précautions habituelles",none:"Pas d’alerte"},
+hv:"Source officielle d'alertes météo",soon7:"Départ dans une semaine : consultez les alertes météo et grèves."},
+nl:{eb:"Mijn reizen · uw gegevens blijven op dit apparaat",h1:"Mijn reizen",lede:"Vul in waar, wanneer en hoe u reist; visumregels, reisadviezen van overheden, grens-, weer- en stakingsinformatie staan met officiële bronnen op één plek.",
+add:"Reis toevoegen",who:"Wie bent u?",whoTr:"Turks staatsburger, reis naar het buitenland",whoYab:"Ik reis naar Türkiye",nat:"Uw nationaliteit",dest:"Waar gaat u heen?",via:"Doorreislanden (optioneel)",viaAdd:"Land toevoegen",start:"Vertrek",end:"Terugreis",how:"Hoe reist u?",ucak:"Vliegtuig",arac:"Auto",otobus:"Bus",feribot:"Veerboot",save:"Opslaan",cancel:"Annuleren",del:"Verwijderen",edit:"Bewerken",pick:"Kiezen",
+none:"U hebt nog geen reis toegevoegd. Voeg uw eerste reis toe; de meldingen verschijnen hier.",left:"nog {n} dagen",today:"U vertrekt vandaag",during:"U bent onderweg",past:"Afgerond",
+sNew:"Nieuwe officiële wijzigingen",sVize:"Visum",sTav:"Reisadviezen van overheden",sHava:"Weer en stakingen",sYol:"Weg en grensovergangen",sList:"Te doen",
+gov:{us:"Verenigde Staten",uk:"Verenigd Koninkrijk",de:"Duitsland",ca:"Canada"},nd:"Geen advies",warnN:"{n} overheden raden alle reizen naar dit land af.",warn2:"Minstens één overheid vraagt extra voorzichtigheid.",
+offTxt:"Officiële tekst tonen",src:"Bron",chk:"Laatst gecontroleerd",open:"Openen in de gids",noNew:"Geen nieuwe officiële wijzigingen voor de landen van deze reis.",
+perm:"Meldingen en locatie",nOn:"Meldingen aanzetten",nIsOn:"Aan",nDen:"Meldingen zijn geblokkeerd in uw browser. U kunt ze toestaan in de site-instellingen.",nTxt:"We melden het wanneer er een officiële wijziging is voor de landen van uw reis, en 7 dagen en 1 dag voor vertrek.",nUnsup:"Deze browser ondersteunt geen meldingen.",nIos:"Op iPhone en iPad werken meldingen alleen als u de site aan het beginscherm toevoegt en vandaar opent.",
+locBtn:"Mijn locatie gebruiken",locTxt:"We bepalen op uw apparaat in welk land u bent en tonen de meldingen van dat land. Uw locatie wordt niet verzonden of bewaard.",locRes:"Uw huidige land (bij benadering): {c}",locNone:"Geen land gevonden voor uw locatie.",locFail:"Locatie niet beschikbaar.",locShow:"Meldingen voor dit land tonen",
+inst:"Aan beginscherm toevoegen",instTxt:"Open VeroTrip als een app; de laatste informatie blijft offline beschikbaar.",instIos:"iPhone/iPad: tik in Safari op Delen en dan op \"Zet op beginscherm\".",instDone:"U gebruikt de app.",
+offline:"U bent offline; de laatst opgeslagen informatie wordt getoond.",err:"Gegevens konden niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
+cT:"Voordat u toestemming geeft",cN:"Meldingen: we gebruiken de landen en data van uw reizen om op dit apparaat meldingen te tonen. Uw reisgegevens blijven op uw apparaat en gaan niet naar onze server.",cL:"Locatie: we gebruiken uw locatie één keer en alleen op dit apparaat om uw land te bepalen. Ze wordt niet verzonden of bewaard.",agree:"Gelezen, ik ga akkoord",no:"Annuleren",
+wipe:"Al mijn gegevens op dit apparaat wissen",wipeQ:"Alle reizen, vinkjes en toestemmingen van dit apparaat wissen?",wiped:"Uw gegevens op dit apparaat zijn gewist.",off:"Intrekken",privT:"Privacyverklaring (KVKK en AVG)",
+m1:"De visumlabels zijn onze lezing van de officiële tekst; de officiële tekst is leidend. Reisadviezen komen uit open data van de VS, het VK, Duitsland en Canada. Regels kunnen veranderen; controleer de bron voor vertrek.",
+kapiTxt:"Landgrensovergangen van Türkiye met dit land (Turkse kant – andere kant):",yolGo:"Route, vignetten en tol",now:"Nu controleren",checked:"Gecontroleerd.",
+vs:{vizesiz:"Visumvrij",on_izin:"Visumvrij, vooraf elektronische toestemming",evize:"Visum nodig, e-visum mogelijk",kapida:"Visum nodig, bij aankomst verkrijgbaar",vize:"Visum vooraf bij consulaat nodig",ozel:"Bijzonder geval, lees de officiële tekst",kosullu_evize:"Visum nodig; e-visum onder voorwaarden"},
+noVize:"Geen visumgegevens voor dit land; zie de pagina van het ministerie.",trSelf:"Turkse burgers hebben voor Türkiye geen visum nodig.",
+lv:{donot:"Niet reizen",most:"Grootste deel van het land vermijden",noness:"Alleen noodzakelijke reizen",recon:"Reis heroverwegen",caution:"Extra voorzichtig",parts:"Sommige gebieden vermijden",normal:"Normale voorzorg",none:"Geen waarschuwing"},
+hv:"Officiële weerwaarschuwingen",soon7:"Nog een week: bekijk weer- en stakingswaarschuwingen."},
+es:{eb:"Mis viajes · sus datos se quedan en este dispositivo",h1:"Mis viajes",lede:"Indique adónde, cuándo y cómo viaja; normas de visado, avisos de viaje de los gobiernos, fronteras, meteorología y huelgas, reunidos con sus fuentes oficiales.",
+add:"Añadir viaje",who:"¿Quién es usted?",whoTr:"Ciudadano turco que viaja al extranjero",whoYab:"Viajo a Türkiye",nat:"Su nacionalidad",dest:"¿Adónde va?",via:"Países de tránsito (opcional)",viaAdd:"Añadir país",start:"Ida",end:"Vuelta",how:"¿Cómo viaja?",ucak:"Avión",arac:"Coche",otobus:"Autobús",feribot:"Ferri",save:"Guardar",cancel:"Cancelar",del:"Eliminar",edit:"Editar",pick:"Elegir",
+none:"Aún no ha añadido ningún viaje. Añada el primero y los avisos aparecerán aquí.",left:"faltan {n} días",today:"Sale hoy",during:"Está de viaje",past:"Terminado",
+sNew:"Nuevos cambios oficiales",sVize:"Visado",sTav:"Avisos de los gobiernos",sHava:"Meteorología y huelgas",sYol:"Carretera y pasos fronterizos",sList:"Pendiente",
+gov:{us:"Estados Unidos",uk:"Reino Unido",de:"Alemania",ca:"Canadá"},nd:"Sin aviso",warnN:"{n} gobiernos desaconsejan todo viaje a este país.",warn2:"Al menos un gobierno pide más precaución.",
+offTxt:"Ver texto oficial",src:"Fuente",chk:"Última comprobación",open:"Abrir en la guía",noNew:"No hay cambios oficiales nuevos para los países de este viaje.",
+perm:"Notificaciones y ubicación",nOn:"Activar notificaciones",nIsOn:"Activadas",nDen:"Las notificaciones están bloqueadas en su navegador. Puede permitirlas en la configuración del sitio.",nTxt:"Le avisamos cuando haya un cambio oficial para los países de su viaje, y 7 días y 1 día antes de salir.",nUnsup:"Este navegador no admite notificaciones.",nIos:"En iPhone y iPad las notificaciones solo funcionan si añade el sitio a la pantalla de inicio y lo abre desde allí.",
+locBtn:"Usar mi ubicación",locTxt:"Averiguamos en su dispositivo en qué país está y mostramos sus avisos. Su ubicación no se envía ni se guarda.",locRes:"País en el que está (aprox.): {c}",locNone:"No se encontró un país para su ubicación.",locFail:"No se pudo obtener la ubicación.",locShow:"Ver avisos de este país",
+inst:"Añadir a pantalla de inicio",instTxt:"Abra VeroTrip como una app; la última información sigue disponible sin conexión.",instIos:"iPhone/iPad: en Safari toque Compartir y luego \"Añadir a pantalla de inicio\".",instDone:"Está usando la app.",
+offline:"Está sin conexión; se muestra la última información guardada.",err:"No se pudieron cargar los datos. Compruebe la conexión e inténtelo de nuevo.",
+cT:"Antes de permitir",cN:"Notificaciones: usamos los países y fechas de sus viajes para mostrar notificaciones en este dispositivo. Sus datos de viaje se quedan en el dispositivo y no se envían a nuestro servidor.",cL:"Ubicación: usamos su ubicación una vez, solo en este dispositivo, para saber en qué país está. No se envía ni se guarda.",agree:"Lo he leído y acepto",no:"Cancelar",
+wipe:"Borrar todos mis datos de este dispositivo",wipeQ:"¿Borrar todos sus viajes, marcas y consentimientos de este dispositivo?",wiped:"Sus datos de este dispositivo se han borrado.",off:"Retirar",privT:"Información sobre datos (KVKK y RGPD)",
+m1:"Las etiquetas de visado son nuestra lectura del texto oficial, que prevalece. Los avisos proceden de datos abiertos de EE. UU., Reino Unido, Alemania y Canadá. Las normas pueden cambiar; compruebe la fuente antes de viajar.",
+kapiTxt:"Pasos fronterizos terrestres de Türkiye con este país (lado turco – otro lado):",yolGo:"Ruta, viñetas y peajes",now:"Comprobar ahora",checked:"Comprobado.",
+vs:{vizesiz:"Sin visado",on_izin:"Sin visado, autorización electrónica previa",evize:"Visado necesario, e-visado disponible",kapida:"Visado necesario, a la llegada",vize:"Visado previo en el consulado",ozel:"Caso especial, lea el texto oficial",kosullu_evize:"Visado necesario; e-visado con condiciones"},
+noVize:"No hay datos de visado para este país; vea la página del ministerio.",trSelf:"Los ciudadanos turcos no necesitan visado para Türkiye.",
+lv:{donot:"No viaje",most:"Evite la mayor parte del país",noness:"Evite viajes no esenciales",recon:"Reconsidere el viaje",caution:"Más precaución",parts:"Evite algunas zonas",normal:"Precauciones normales",none:"Sin aviso"},
+hv:"Fuente oficial de avisos meteorológicos",soon7:"Falta una semana: revise los avisos de meteorología y huelgas."},
+it:{eb:"I miei viaggi · i dati restano su questo dispositivo",h1:"I miei viaggi",lede:"Indica dove, quando e come viaggi; regole sui visti, avvisi di viaggio dei governi, frontiere, meteo e scioperi raccolti con le fonti ufficiali.",
+add:"Aggiungi viaggio",who:"Chi sei?",whoTr:"Cittadino turco in viaggio all'estero",whoYab:"Vengo in Türkiye",nat:"La tua cittadinanza",dest:"Dove vai?",via:"Paesi di transito (facoltativo)",viaAdd:"Aggiungi paese",start:"Andata",end:"Ritorno",how:"Come viaggi?",ucak:"Aereo",arac:"Auto",otobus:"Autobus",feribot:"Traghetto",save:"Salva",cancel:"Annulla",del:"Elimina",edit:"Modifica",pick:"Scegli",
+none:"Non hai ancora aggiunto viaggi. Aggiungi il primo e gli avvisi compariranno qui.",left:"mancano {n} giorni",today:"Parti oggi",during:"Sei in viaggio",past:"Concluso",
+sNew:"Nuove modifiche ufficiali",sVize:"Visto",sTav:"Avvisi dei governi",sHava:"Meteo e scioperi",sYol:"Strada e valichi di frontiera",sList:"Da fare",
+gov:{us:"Stati Uniti",uk:"Regno Unito",de:"Germania",ca:"Canada"},nd:"Nessun avviso",warnN:"{n} governi sconsigliano ogni viaggio in questo paese.",warn2:"Almeno un governo chiede maggiore prudenza.",
+offTxt:"Mostra testo ufficiale",src:"Fonte",chk:"Ultimo controllo",open:"Apri nella guida",noNew:"Nessuna nuova modifica ufficiale per i paesi di questo viaggio.",
+perm:"Notifiche e posizione",nOn:"Attiva le notifiche",nIsOn:"Attive",nDen:"Le notifiche sono bloccate nel browser. Puoi consentirle nelle impostazioni del sito.",nTxt:"Ti avvisiamo quando c'è una modifica ufficiale per i paesi del tuo viaggio, e 7 giorni e 1 giorno prima della partenza.",nUnsup:"Questo browser non supporta le notifiche.",nIos:"Su iPhone e iPad le notifiche funzionano solo se aggiungi il sito alla schermata Home e lo apri da lì.",
+locBtn:"Usa la mia posizione",locTxt:"Troviamo sul tuo dispositivo in quale paese ti trovi e mostriamo i suoi avvisi. La posizione non viene inviata né salvata.",locRes:"Paese in cui ti trovi (circa): {c}",locNone:"Nessun paese trovato per la tua posizione.",locFail:"Posizione non disponibile.",locShow:"Mostra gli avvisi di questo paese",
+inst:"Aggiungi a Home",instTxt:"Apri VeroTrip come un'app; le ultime informazioni restano disponibili offline.",instIos:"iPhone/iPad: in Safari tocca Condividi, poi \"Aggiungi alla schermata Home\".",instDone:"Stai usando l'app.",
+offline:"Sei offline; vengono mostrate le ultime informazioni salvate.",err:"Impossibile caricare i dati. Controlla la connessione e riprova.",
+cT:"Prima di consentire",cN:"Notifiche: usiamo paesi e date dei tuoi viaggi per mostrare notifiche su questo dispositivo. I dati di viaggio restano sul dispositivo e non vengono inviati al nostro server.",cL:"Posizione: usiamo la tua posizione una sola volta, solo su questo dispositivo, per trovare il paese. Non viene inviata né salvata.",agree:"Ho letto e acconsento",no:"Annulla",
+wipe:"Cancella tutti i miei dati su questo dispositivo",wipeQ:"Cancellare tutti i viaggi, le spunte e i consensi da questo dispositivo?",wiped:"I tuoi dati su questo dispositivo sono stati cancellati.",off:"Revoca",privT:"Informativa privacy (KVKK e GDPR)",
+m1:"Le etichette sui visti sono la nostra lettura del testo ufficiale, che prevale. Gli avvisi provengono dai dati aperti di Stati Uniti, Regno Unito, Germania e Canada. Le regole possono cambiare; verifica la fonte prima di partire.",
+kapiTxt:"Valichi terrestri della Türkiye con questo paese (lato turco – altro lato):",yolGo:"Percorso, vignette e pedaggi",now:"Controlla ora",checked:"Controllato.",
+vs:{vizesiz:"Senza visto",on_izin:"Senza visto, autorizzazione elettronica preventiva",evize:"Visto necessario, e-visa disponibile",kapida:"Visto necessario, all'arrivo",vize:"Visto preventivo al consolato",ozel:"Caso particolare, leggi il testo ufficiale",kosullu_evize:"Visto necessario; e-visa a condizioni"},
+noVize:"Nessun dato sul visto per questo paese; vedi la pagina del ministero.",trSelf:"I cittadini turchi non hanno bisogno di visto per la Türkiye.",
+lv:{donot:"Non andare",most:"Evitare gran parte del paese",noness:"Solo viaggi essenziali",recon:"Riconsiderare il viaggio",caution:"Maggiore prudenza",parts:"Evitare alcune zone",normal:"Precauzioni normali",none:"Nessun avviso"},
+hv:"Fonte ufficiale di allerta meteo",soon7:"Manca una settimana: controlla allerte meteo e scioperi."},
+ru:{eb:"Мои поездки · данные остаются на этом устройстве",h1:"Мои поездки",lede:"Укажите, куда, когда и как вы едете: визовые правила, рекомендации правительств, границы, погода и забастовки собраны в одном месте с официальными источниками.",
+add:"Добавить поездку",who:"Кто вы?",whoTr:"Гражданин Турции, еду за границу",whoYab:"Еду в Турцию",nat:"Ваше гражданство",dest:"Куда вы едете?",via:"Страны транзита (необязательно)",viaAdd:"Добавить страну",start:"Отъезд",end:"Возвращение",how:"Как вы едете?",ucak:"Самолёт",arac:"Автомобиль",otobus:"Автобус",feribot:"Паром",save:"Сохранить",cancel:"Отмена",del:"Удалить",edit:"Изменить",pick:"Выберите",
+none:"Вы ещё не добавили поездку. Добавьте первую, и предупреждения появятся здесь.",left:"осталось дней: {n}",today:"Сегодня отъезд",during:"Вы в пути",past:"Завершено",
+sNew:"Новые официальные изменения",sVize:"Виза",sTav:"Рекомендации правительств",sHava:"Погода и забастовки",sYol:"Дорога и пункты пропуска",sList:"Что сделать",
+gov:{us:"США",uk:"Великобритания",de:"Германия",ca:"Канада"},nd:"Нет рекомендации",warnN:"Правительств, не рекомендующих любые поездки: {n}.",warn2:"Хотя бы одно правительство советует повышенную осторожность.",
+offTxt:"Показать официальный текст",src:"Источник",chk:"Проверено",open:"Открыть в путеводителе",noNew:"Новых официальных изменений для стран этой поездки нет.",
+perm:"Уведомления и геолокация",nOn:"Включить уведомления",nIsOn:"Включены",nDen:"Уведомления заблокированы в браузере. Разрешите их в настройках сайта.",nTxt:"Мы сообщим, если для стран вашей поездки появится официальное изменение, а также за 7 дней и за 1 день до отъезда.",nUnsup:"Этот браузер не поддерживает уведомления.",nIos:"На iPhone и iPad уведомления работают, только если добавить сайт на экран «Домой» и открывать его оттуда.",
+locBtn:"Использовать моё местоположение",locTxt:"Мы определяем на вашем устройстве, в какой стране вы находитесь, и показываем её предупреждения. Местоположение не отправляется и не сохраняется.",locRes:"Страна, где вы сейчас (примерно): {c}",locNone:"Для вашего местоположения страна не найдена.",locFail:"Не удалось получить местоположение.",locShow:"Показать предупреждения этой страны",
+inst:"На экран «Домой»",instTxt:"Открывайте VeroTrip как приложение; последние данные доступны и без интернета.",instIos:"iPhone/iPad: в Safari нажмите «Поделиться», затем «На экран „Домой“».",instDone:"Вы используете приложение.",
+offline:"Нет подключения; показаны последние сохранённые данные.",err:"Не удалось загрузить данные. Проверьте подключение и повторите.",
+cT:"Прежде чем разрешить",cN:"Уведомления: мы используем страны и даты ваших поездок, чтобы показывать уведомления на этом устройстве. Данные о поездках остаются на устройстве и не отправляются на наш сервер.",cL:"Геолокация: мы используем ваше местоположение один раз и только на этом устройстве, чтобы определить страну. Оно не отправляется и не сохраняется.",agree:"Прочитал(а) и согласен(на)",no:"Отмена",
+wipe:"Удалить все мои данные на этом устройстве",wipeQ:"Удалить с этого устройства все поездки, отметки и согласия?",wiped:"Ваши данные на этом устройстве удалены.",off:"Отозвать",privT:"Уведомление о данных (KVKK и GDPR)",
+m1:"Визовые метки — наше прочтение официального текста; приоритет у официального текста. Рекомендации взяты из открытых данных США, Великобритании, Германии и Канады. Правила меняются; перед поездкой проверьте источник.",
+kapiTxt:"Сухопутные пункты пропуска Турции с этой страной (турецкая сторона – другая сторона):",yolGo:"Маршрут, виньетки и сборы",now:"Проверить сейчас",checked:"Проверено.",
+vs:{vizesiz:"Без визы",on_izin:"Без визы, нужно предварительное электронное разрешение",evize:"Нужна виза, есть электронная виза",kapida:"Нужна виза, по прибытии",vize:"Нужна виза заранее в консульстве",ozel:"Особый случай, см. официальный текст",kosullu_evize:"Нужна виза; электронная виза при условиях"},
+noVize:"Нет данных о визе для этой страны; см. страницу министерства.",trSelf:"Гражданам Турции виза в Турцию не нужна.",
+lv:{donot:"Не ездить",most:"Не ездить в большую часть страны",noness:"Только необходимые поездки",recon:"Пересмотреть поездку",caution:"Повышенная осторожность",parts:"Избегать некоторых районов",normal:"Обычные меры",none:"Нет предупреждения"},
+hv:"Официальные штормовые предупреждения",soon7:"До отъезда неделя: проверьте предупреждения о погоде и забастовках."},
+ar:{eb:"رحلاتي · بياناتك تبقى على هذا الجهاز",h1:"رحلاتي",lede:"أدخل وجهتك وموعدها ووسيلة سفرك، فتُجمع لك قواعد التأشيرة ونصائح الحكومات للسفر ومعلومات الحدود والطقس والإضرابات في مكان واحد مع مصادرها الرسمية.",
+add:"أضف رحلة",who:"من أنت؟",whoTr:"مواطن تركي مسافر إلى الخارج",whoYab:"قادم إلى تركيا",nat:"جنسيتك",dest:"إلى أين تسافر؟",via:"دول العبور (اختياري)",viaAdd:"أضف دولة",start:"الذهاب",end:"العودة",how:"كيف تسافر؟",ucak:"طائرة",arac:"سيارة",otobus:"حافلة",feribot:"عبّارة",save:"حفظ",cancel:"إلغاء",del:"حذف",edit:"تعديل",pick:"اختر",
+none:"لم تضف أي رحلة بعد. أضف رحلتك الأولى لتظهر التنبيهات هنا.",left:"باقٍ {n} يوم",today:"تسافر اليوم",during:"أنت في رحلة",past:"انتهت",
+sNew:"تغييرات رسمية جديدة",sVize:"التأشيرة",sTav:"نصائح الحكومات للسفر",sHava:"الطقس والإضرابات",sYol:"الطريق والمعابر الحدودية",sList:"مهام",
+gov:{us:"الولايات المتحدة",uk:"المملكة المتحدة",de:"ألمانيا",ca:"كندا"},nd:"لا نصيحة",warnN:"{n} حكومات تنصح بعدم السفر إلى هذا البلد.",warn2:"حكومة واحدة على الأقل تطلب حذرًا إضافيًا.",
+offTxt:"اعرض النص الرسمي",src:"المصدر",chk:"آخر تحقق",open:"افتح في الدليل",noNew:"لا تغييرات رسمية جديدة لدول هذه الرحلة.",
+perm:"الإشعارات والموقع",nOn:"فعّل الإشعارات",nIsOn:"مفعّلة",nDen:"الإشعارات محظورة في إعدادات المتصفح. يمكنك السماح بها من إعدادات الموقع.",nTxt:"ننبهك عند وجود تغيير رسمي يخص دول رحلتك، وقبل السفر بسبعة أيام وبيوم واحد.",nUnsup:"هذا المتصفح لا يدعم الإشعارات.",nIos:"على iPhone وiPad تعمل الإشعارات فقط بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها.",
+locBtn:"استخدم موقعي",locTxt:"نحدد على جهازك البلد الذي أنت فيه ونعرض تنبيهاته. لا يُرسل موقعك ولا يُحفظ.",locRes:"البلد الذي أنت فيه الآن (تقريبًا): {c}",locNone:"لم يُعثر على بلد لموقعك.",locFail:"تعذّر الحصول على الموقع.",locShow:"اعرض تنبيهات هذا البلد",
+inst:"أضف إلى الشاشة الرئيسية",instTxt:"افتح VeroTrip كتطبيق؛ تبقى آخر المعلومات متاحة دون اتصال.",instIos:"iPhone/iPad: في Safari اضغط مشاركة ثم \"إضافة إلى الشاشة الرئيسية\".",instDone:"أنت تستخدم التطبيق.",
+offline:"أنت غير متصل؛ تُعرض آخر المعلومات المحفوظة.",err:"تعذّر تحميل البيانات. تحقق من الاتصال وحاول مجددًا.",
+cT:"قبل أن تسمح",cN:"إذن الإشعارات: نستخدم دول رحلاتك وتواريخها لعرض الإشعارات على هذا الجهاز. تبقى بيانات رحلاتك على جهازك ولا تُرسل إلى خادمنا.",cL:"إذن الموقع: نستخدم موقعك مرة واحدة وعلى هذا الجهاز فقط لمعرفة البلد الذي أنت فيه. لا يُرسل ولا يُحفظ.",agree:"قرأت وأوافق",no:"إلغاء",
+wipe:"احذف كل بياناتي من هذا الجهاز",wipeQ:"هل تحذف كل رحلاتك وعلاماتك وسجلات الموافقة من هذا الجهاز؟",wiped:"حُذفت بياناتك من هذا الجهاز.",off:"اسحب الموافقة",privT:"إشعار الخصوصية (KVKK وGDPR)",
+m1:"تسميات حالة التأشيرة قراءتنا للنص الرسمي، والنص الرسمي هو المعتمد. نصائح الحكومات مأخوذة من البيانات المفتوحة للولايات المتحدة والمملكة المتحدة وألمانيا وكندا. قد تتغير القواعد؛ راجع المصدر قبل السفر.",
+kapiTxt:"المعابر البرية لتركيا مع هذا البلد (الجانب التركي – الجانب الآخر):",yolGo:"الطريق والملصقات والرسوم",now:"تحقق الآن",checked:"تم التحقق.",
+vs:{vizesiz:"دون تأشيرة",on_izin:"دون تأشيرة، مع إذن إلكتروني مسبق",evize:"تأشيرة مطلوبة، تتوفر تأشيرة إلكترونية",kapida:"تأشيرة مطلوبة، عند الوصول",vize:"تأشيرة مسبقة من القنصلية",ozel:"حالة خاصة، راجع النص الرسمي",kosullu_evize:"تأشيرة مطلوبة؛ إلكترونية بشروط"},
+noVize:"لا توجد بيانات تأشيرة لهذا البلد؛ راجع صفحة الوزارة.",trSelf:"لا يحتاج المواطنون الأتراك إلى تأشيرة لتركيا.",
+lv:{donot:"لا تسافر",most:"تجنّب معظم أنحاء البلد",noness:"تجنّب السفر غير الضروري",recon:"أعد النظر في السفر",caution:"حذر أكبر",parts:"تجنّب بعض المناطق",normal:"احتياطات عادية",none:"لا تحذير"},
+hv:"المصدر الرسمي لتحذيرات الطقس",soon7:"بقي أسبوع على السفر: راجع تحذيرات الطقس والإضرابات."},
+zh:{eb:"我的行程 · 数据仅保存在本设备",h1:"我的行程",lede:"填写目的地、日期和出行方式，签证规定、各国政府旅行建议、边境、天气和罢工信息将连同官方来源集中显示。",
+add:"添加行程",who:"您的身份",whoTr:"土耳其公民出国",whoYab:"前往土耳其",nat:"您的国籍",dest:"您要去哪里？",via:"途经国家（可选）",viaAdd:"添加国家",start:"出发",end:"返回",how:"出行方式",ucak:"飞机",arac:"自驾",otobus:"大巴",feribot:"渡轮",save:"保存",cancel:"取消",del:"删除",edit:"编辑",pick:"请选择",
+none:"您还没有添加行程。添加第一个行程后，提醒会显示在这里。",left:"还有 {n} 天",today:"今天出发",during:"旅行中",past:"已结束",
+sNew:"新的官方变更",sVize:"签证",sTav:"各国政府旅行建议",sHava:"天气与罢工",sYol:"道路与边境口岸",sList:"待办",
+gov:{us:"美国",uk:"英国",de:"德国",ca:"加拿大"},nd:"无建议",warnN:"有 {n} 个政府建议不要前往该国。",warn2:"至少一个政府建议提高警惕。",
+offTxt:"查看官方原文",src:"来源",chk:"最后核实",open:"在指南中打开",noNew:"本行程所涉国家暂无新的官方变更。",
+perm:"通知与定位",nOn:"开启通知",nIsOn:"已开启",nDen:"浏览器已阻止通知。您可以在网站设置中允许。",nTxt:"当您行程所涉国家出现官方变更时，以及出发前 7 天和 1 天，我们会通知您。",nUnsup:"此浏览器不支持通知。",nIos:"在 iPhone 和 iPad 上，需先将网站添加到主屏幕并从主屏幕打开，通知才会生效。",
+locBtn:"使用我的位置",locTxt:"我们在您的设备上判断您所在的国家并显示该国提醒。您的位置不会被发送或保存。",locRes:"您当前所在国家（大致）：{c}",locNone:"未能根据您的位置找到国家。",locFail:"无法获取位置。",locShow:"显示该国提醒",
+inst:"添加到主屏幕",instTxt:"像应用一样打开 VeroTrip；离线时也能查看最新信息。",instIos:"iPhone/iPad：在 Safari 中点“共享”，再点“添加到主屏幕”。",instDone:"您正在使用应用。",
+offline:"您处于离线状态；显示最近保存的信息。",err:"数据加载失败。请检查网络后重试。",
+cT:"授权之前",cN:"通知权限：我们使用您行程的国家和日期在本设备上显示通知。行程数据保留在您的设备上，不会发送到我们的服务器。",cL:"定位权限：我们仅在本设备上使用一次您的位置以判断所在国家，不会发送或保存。",agree:"我已阅读并同意",no:"取消",
+wipe:"删除本设备上的全部数据",wipeQ:"要从本设备删除所有行程、勾选和授权记录吗？",wiped:"本设备上的数据已删除。",off:"撤回",privT:"隐私告知（KVKK 与 GDPR）",
+m1:"签证状态标签是我们对官方原文的理解，以官方原文为准。政府建议来自美国、英国、德国和加拿大的开放数据。规定可能变化，出发前请核对来源。",
+kapiTxt:"土耳其与该国的陆路口岸（土耳其一侧 – 对方一侧）：",yolGo:"路线、通行费与贴标",now:"立即检查",checked:"已检查。",
+vs:{vizesiz:"免签",on_izin:"免签，需事先电子许可",evize:"需签证，可办电子签证",kapida:"需签证，可落地签",vize:"需提前在领事馆办理签证",ozel:"特殊情况，请看官方原文",kosullu_evize:"需签证；有条件电子签证"},
+noVize:"没有该国的签证记录；请查看外交部页面。",trSelf:"土耳其公民进入土耳其无需签证。",
+lv:{donot:"不要前往",most:"避免前往该国大部分地区",noness:"避免非必要旅行",recon:"重新考虑行程",caution:"提高警惕",parts:"避免部分地区",normal:"正常防范",none:"无警告"},
+hv:"官方天气预警来源",soon7:"距出发还有一周：请查看天气和罢工预警。"},
+ja:{eb:"マイ旅行 · データはこの端末にのみ保存",h1:"マイ旅行",lede:"行き先、日程、移動手段を入力すると、ビザ規則、各国政府の渡航情報、国境、天気、ストライキの情報が公式の出典とともに一か所にまとまります。",
+add:"旅行を追加",who:"あなたは",whoTr:"トルコ国民（海外へ）",whoYab:"トルコへ行く",nat:"国籍",dest:"行き先は？",via:"経由国（任意）",viaAdd:"国を追加",start:"出発",end:"帰着",how:"移動手段",ucak:"飛行機",arac:"車",otobus:"バス",feribot:"フェリー",save:"保存",cancel:"キャンセル",del:"削除",edit:"編集",pick:"選択",
+none:"まだ旅行が登録されていません。最初の旅行を追加すると、ここに注意情報が表示されます。",left:"あと {n} 日",today:"今日出発",during:"旅行中",past:"終了",
+sNew:"新しい公式の変更",sVize:"ビザ",sTav:"各国政府の渡航情報",sHava:"天気とストライキ",sYol:"道路と国境検問所",sList:"やること",
+gov:{us:"米国",uk:"英国",de:"ドイツ",ca:"カナダ"},nd:"情報なし",warnN:"{n} か国の政府がこの国への渡航中止を勧告しています。",warn2:"少なくとも1か国の政府が注意を求めています。",
+offTxt:"公式の原文を表示",src:"出典",chk:"最終確認",open:"ガイドで開く",noNew:"この旅行の国について新しい公式の変更はありません。",
+perm:"通知と位置情報",nOn:"通知をオンにする",nIsOn:"オン",nDen:"ブラウザの設定で通知がブロックされています。サイト設定から許可できます。",nTxt:"旅行先の国で公式の変更が見つかったとき、また出発の7日前と1日前にお知らせします。",nUnsup:"このブラウザは通知に対応していません。",nIos:"iPhone と iPad では、サイトをホーム画面に追加してそこから開いた場合のみ通知が届きます。",
+locBtn:"現在地を使う",locTxt:"端末上でいる国を判定し、その国の注意情報を表示します。位置情報は送信も保存もされません。",locRes:"現在いる国（おおよそ）：{c}",locNone:"現在地から国が見つかりませんでした。",locFail:"位置情報を取得できませんでした。",locShow:"この国の注意情報を表示",
+inst:"ホーム画面に追加",instTxt:"VeroTrip をアプリのように開けます。オフラインでも最新情報を表示します。",instIos:"iPhone/iPad：Safari で共有をタップし、「ホーム画面に追加」を選びます。",instDone:"アプリとして利用中です。",
+offline:"オフラインです。最後に保存した情報を表示しています。",err:"データを読み込めませんでした。接続を確認して再試行してください。",
+cT:"許可する前に",cN:"通知の許可：旅行の国と日程を使い、この端末に通知を表示します。旅行データは端末に残り、当社のサーバーには送信されません。",cL:"位置情報の許可：いる国を判定するため、この端末上で一度だけ位置情報を使います。送信も保存もしません。",agree:"読んで同意します",no:"キャンセル",
+wipe:"この端末の自分のデータをすべて削除",wipeQ:"この端末からすべての旅行、チェック、同意記録を削除しますか？",wiped:"この端末のデータを削除しました。",off:"取り消す",privT:"個人情報の取扱い（KVKK・GDPR）",
+m1:"ビザの区分は公式原文に基づく当サイトの解釈で、原文が優先します。渡航情報は米国・英国・ドイツ・カナダのオープンデータによります。規則は変わることがあるため、出発前に出典をご確認ください。",
+kapiTxt:"この国とのトルコの陸路国境検問所（トルコ側 – 相手側）：",yolGo:"ルート、ビニエット、通行料",now:"今すぐ確認",checked:"確認しました。",
+vs:{vizesiz:"ビザ不要",on_izin:"ビザ不要、事前の電子渡航認証が必要",evize:"ビザ必要、電子ビザ可",kapida:"ビザ必要、到着時に取得可",vize:"事前に領事館でビザが必要",ozel:"特別なケース、原文を参照",kosullu_evize:"ビザ必要、条件付き電子ビザ"},
+noVize:"この国のビザ情報がありません。外務省のページをご覧ください。",trSelf:"トルコ国民はトルコへのビザは不要です。",
+lv:{donot:"渡航中止",most:"国の大部分への渡航中止",noness:"不要不急の渡航中止",recon:"渡航の再検討",caution:"十分注意",parts:"一部地域は避ける",normal:"通常の注意",none:"警告なし"},
+hv:"公式の気象警報",soon7:"出発まで1週間：天気とストライキの警報を確認してください。"}
+};
+// Aydınlatma metni: Türkçe, İngilizce ve Almanca tam metin; diğer dillerde İngilizce gösterilir.
+const PRIV = {
+tr:["Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) md. 10 ve AB Genel Veri Koruma Tüzüğü (GDPR) md. 13 kapsamında \"Seyahatim\" özelliği için hazırlanmıştır. Veri sorumlusu: VeroTrip (verotrip.com).",
+"İşlenen veriler: girdiğiniz seyahatlerin ülkeleri, tarihleri ve ulaşım şekli; vatandaşlık seçiminiz; kontrol listesi işaretleriniz; izin kayıtlarınız (hangi izni hangi tarihte verdiğiniz). Konum izni verirseniz konumunuz yalnızca o an bulunduğunuz ülkeyi bulmak için kullanılır, kaydedilmez.",
+"Nerede saklanır: Bu verilerin tamamı yalnızca sizin cihazınızda, tarayıcınızın yerel deposunda (IndexedDB) tutulur. Sunucumuza gönderilmez, üçüncü kişilerle paylaşılmaz, yurt dışına aktarılmaz. Cihazınız resmi kaynak listemizi (uyarilar.json) indirir; bu istek kişisel veri içermez.",
+"Amaç ve hukuki sebep: Size seyahatinize özel uyarı ve hatırlatma göstermek. Bildirim ve konum için hukuki sebep açık rızanızdır (KVKK md. 5/1, GDPR md. 6/1-a); rızanızı istediğiniz an bu sayfadan geri alabilirsiniz.",
+"Haklarınız: KVKK md. 11 ve GDPR md. 15-21 kapsamındaki haklarınızı (bilgi alma, düzeltme, silme, itiraz) kullanabilirsiniz. Veriler cihazınızda olduğundan, \"Bu cihazdaki tüm verilerimi sil\" düğmesiyle hepsini anında silebilirsiniz."],
+en:["This notice is given under Article 10 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK) and Article 13 of the EU General Data Protection Regulation (GDPR), for the \"My trips\" feature. Controller: VeroTrip (verotrip.com).",
+"Data processed: the countries, dates and mode of transport of the trips you enter; your nationality choice; your checklist ticks; your consent records (which permission you gave and when). If you allow location, it is used only to find the country you are in at that moment and is not stored.",
+"Where it is kept: all of this data is kept only on your device, in your browser's local storage (IndexedDB). It is not sent to our server, not shared with third parties and not transferred abroad. Your device downloads our list of official changes (uyarilar.json); this request contains no personal data.",
+"Purpose and legal basis: to show alerts and reminders specific to your trip. The legal basis for notifications and location is your explicit consent (KVKK Art. 5(1), GDPR Art. 6(1)(a)); you can withdraw it on this page at any time.",
+"Your rights: you can exercise your rights under KVKK Art. 11 and GDPR Arts. 15-21 (access, rectification, erasure, objection). As the data is on your device, the \"Delete all my data on this device\" button erases it immediately."],
+de:["Dieser Hinweis erfolgt nach Art. 10 des türkischen Datenschutzgesetzes Nr. 6698 (KVKK) und Art. 13 der EU-Datenschutz-Grundverordnung (DSGVO) für die Funktion \"Meine Reisen\". Verantwortlicher: VeroTrip (verotrip.com).",
+"Verarbeitete Daten: Länder, Daten und Verkehrsmittel der eingegebenen Reisen; Ihre Staatsangehörigkeitsauswahl; Ihre Häkchen in der Checkliste; Ihre Einwilligungen (welche Erlaubnis Sie wann erteilt haben). Wenn Sie den Standort erlauben, wird er nur verwendet, um Ihr aktuelles Land zu ermitteln, und nicht gespeichert.",
+"Speicherort: Alle diese Daten liegen ausschließlich auf Ihrem Gerät im lokalen Speicher Ihres Browsers (IndexedDB). Sie werden nicht an unseren Server gesendet, nicht an Dritte weitergegeben und nicht ins Ausland übermittelt. Ihr Gerät lädt unsere Liste amtlicher Änderungen (uyarilar.json); diese Anfrage enthält keine personenbezogenen Daten.",
+"Zweck und Rechtsgrundlage: Anzeige von Hinweisen und Erinnerungen zu Ihrer Reise. Rechtsgrundlage für Benachrichtigungen und Standort ist Ihre ausdrückliche Einwilligung (KVKK Art. 5 Abs. 1, DSGVO Art. 6 Abs. 1 lit. a); Sie können sie hier jederzeit widerrufen.",
+"Ihre Rechte: Sie können Ihre Rechte nach KVKK Art. 11 und DSGVO Art. 15-21 (Auskunft, Berichtigung, Löschung, Widerspruch) ausüben. Da die Daten auf Ihrem Gerät liegen, löscht die Schaltfläche \"Alle meine Daten auf diesem Gerät löschen\" sie sofort."]
+};
+const SCH = ["AT","BE","BG","HR","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH"];
+const MA = ["AT","BE","BA","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IL","IT","LV","LT","LU","MT","MD","ME","NL","MK","NO","PL","PT","RO","RS","SK","SI","ES","SE","CH","GB","UA"];
+const SITE = "https://verotrip.com/";
+const MODES = ["ucak","arac","otobus","feribot"];
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
+let L = "tr";
+try { const s = localStorage.getItem("site-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = UI[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
+const U = (k, o) => { let s = (UI[L][k] != null ? UI[L][k] : UI.en[k]); if (o) for (const [a,b] of Object.entries(o)) s = String(s).split("{"+a+"}").join(b); return s; };
+let DN = null;
+const cname = iso => { if (iso === "KKTC") return L==="tr" ? "KKTC" : "TRNC"; try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
+const dfmt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const daysTo = s => Math.round((new Date(s+"T12:00:00") - new Date(today()+"T12:00:00")) / 864e5);
+// Rehberin içindeyken PWA yetenekleri üst sayfadaki pwa.js'ten (window.VTPWA) gelir.
+const PWA = () => { try { if (window.parent !== window && window.parent.VTPWA) return window.parent.VTPWA; } catch(e) {} return window.VTPWA || null; };
+
+// ---- IndexedDB: "verotrip" veritabanı, "kv" deposu. sw.js aynı şemayı okur. ----
+const idb = (() => {
+  let p = null;
+  const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open("verotrip", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = (m, f) => open().then(db => new Promise((res, rej) => { const t = db.transaction("kv", m); const s = t.objectStore("kv"); const r = f(s); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }));
+  return { get: k => tx("readonly", s => s.get(k)), set: (k, v) => tx("readwrite", s => s.put(v, k)), clear: () => tx("readwrite", s => s.clear()) };
+})();
+const mem = {};
+const store = {
+  async get(k, d){ try { const v = await idb.get(k); return v === undefined ? d : v; } catch(e) { return k in mem ? mem[k] : d; } },
+  async set(k, v){ mem[k] = v; try { await idb.set(k, v); } catch(e) {} }
+};
+
+let D = null, FEED = null, trips = [], consent = {}, done = {}, editing = null, form = null, locIso = null;
+const $ = id => document.getElementById(id);
+
+async function loadData(){
+  try { const r = await fetch("/veri/seyahatim.json"); if (!r.ok) throw 0; D = await r.json(); } catch(e) { D = null; }
+  try { const r = await fetch("/uyarilar.json", {cache:"no-cache"}); if (r.ok) FEED = await r.json(); } catch(e) {}
+}
+
+// ---- Uyarı üretimi ----
+function lev(g, v){
+  if (!v) return null;
+  if (g==="us") return [["normal","caution","recon","donot"][v[0]-1], v[0]-1];
+  if (g==="ca") return [["normal","caution","noness","donot"][v[0]], v[0]];
+  if (g==="de") return v[0] ? ["donot",3] : v[1] ? ["parts",1] : ["none",0];
+  if (g==="uk") { const s=v[0]; return s==="A"?["donot",3] : s==="Am"?["most",3] : (s==="E"||s==="Em")?["noness",2] : s==="P"?["parts",1] : ["none",0]; }
+}
+function govUrl(g, v){
+  if (g==="us") return "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination."+v[2]+".html";
+  if (g==="ca") return "https://travel.gc.ca/destinations/"+v[3];
+  if (g==="uk") return "https://www.gov.uk/foreign-travel-advice/"+v[2];
+  return D.tv.kaynaklar.de.url;
+}
+const tripCountries = t => t.kim === "yab" ? ["TR"].concat(t.via||[]) : [t.ulke].concat(t.via||[]);
+const tx = o => o ? (o[L] || o.en || o.tr || "") : "";
+function feedFor(t){
+  if (!FEED || !FEED.kayitlar) return [];
+  const cs = tripCountries(t);
+  return FEED.kayitlar.filter(k => (k.ulke||[]).some(u => u==="*" || cs.includes(u)) && (!k.kitle || k.kitle==="hepsi" || k.kitle===t.kim) && (!k.ulasim || k.ulasim.includes(t.ulasim)) && (!k.bitis || k.bitis >= t.bas))
+    .sort((a,b) => (b.tarih||"").localeCompare(a.tarih||""));
+}
+const srcLine = (u, ad, chk) => '<div class="src">'+(u?'<span>'+esc(U("src"))+': <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(ad || host(u))+'</a></span>':'')+(chk?'<span>'+esc(U("chk"))+': '+esc(dfmt(chk))+'</span>':'')+'</div>';
+const go = h => '<a href="'+SITE+h+'" data-rehber="'+h+'" target="_top">'+esc(U("open"))+' →</a>';
+
+function secNew(t){
+  const its = feedFor(t);
+  const body = its.length ? its.map(k => '<div class="al '+(k.onem==="yuksek"?"risk":"warn")+'"><b>'+esc(cname((k.ulke||[])[0]==="*"?"":k.ulke[0]))+(k.ulke&&k.ulke[0]!=="*"?" · ":"")+esc(tx(k.baslik))+'</b><p>'+esc(tx(k.metin))+'</p>'+srcLine(k.kaynak, k.kaynak_adi)+'<div class="src">'+esc(dfmt(k.tarih))+'</div>'+'</div>').join("") : '<p class="empty">'+esc(U("noNew"))+'</p>';
+  return ['sNew', its.length, its.length ? (its.some(k=>k.onem==="yuksek")?"hot":"w") : "", body, its.length > 0];
+}
+function secVize(t){
+  const cs = t.kim === "yab" ? ["TR"] : [t.ulke];
+  let h = "", warn = 0;
+  if (t.kim === "yab"){
+    const v = D.vg.u[t.vat];
+    if (t.vat === "TR") h = '<div class="al ok"><b>'+esc(U("trSelf"))+'</b></div>';
+    else if (!v) h = '<div class="al"><p>'+esc(U("noVize"))+'</p>'+srcLine(D.vg.kaynak, null, D.vg.son)+'</div>';
+    else { warn = v[0] !== "vizesiz"; h = '<div class="al '+(warn?"warn":"ok")+'"><b>'+esc(cname("TR"))+': '+esc(U("vs")[v[0]]||v[0])+'</b><details class="ot"><summary>'+esc(U("offTxt"))+'</summary><p lang="en" dir="ltr">'+esc(v[1])+'</p></details>'+(v[0].indexOf("evize")>=0?'<div class="src"><a href="'+esc(D.vg.evize)+'" target="_blank" rel="noopener">evisa.gov.tr</a></div>':'')+srcLine(D.vg.kaynak, null, D.vg.son)+'</div>'; }
+    h += '<div class="src">'+go("#vize-giris")+'</div>';
+  } else {
+    const all = [t.ulke].concat(t.via||[]);
+    h = all.map(c => { const v = D.vt.u[c]; if (!v) return '<div class="al"><b>'+esc(cname(c))+'</b><p>'+esc(U("noVize"))+'</p>'+srcLine(D.vt.kaynak, null, D.vt.son)+'</div>';
+      const w = v[0] !== "vizesiz"; if (w) warn++;
+      return '<div class="al '+(w?"warn":"ok")+'"><b>'+esc(cname(c))+': '+esc(U("vs")[v[0]]||v[0])+(v[1]?' · '+esc(v[1]):'')+'</b><details class="ot"><summary>'+esc(U("offTxt"))+'</summary><p lang="tr">'+esc(v[2])+'</p></details>'+srcLine(D.vt.kaynak, null, D.vt.son)+'</div>'; }).join("");
+    h += '<div class="src">'+go("#vize")+'</div>';
+  }
+  return ['sVize', warn ? (warn===true?1:warn) : 0, warn ? "w" : "", h, !!warn];
+}
+function secTav(t){
+  const cs = tripCountries(t);
+  let red = 0, any = 0;
+  const h = cs.map(c => {
+    const o = D.tv.u[c]; if (!o) return "";
+    const rows = ["us","uk","de","ca"].map(g => { const v = o[g], l = lev(g, v); if (l && l[1]===3) red++; if (l && l[1]>=1) any++;
+      return '<li><span>'+esc(U("gov")[g])+'</span><span>'+(l?'<span class="lvl p'+l[1]+'">'+esc(U("lv")[l[0]])+'</span> <a href="'+esc(govUrl(g,v))+'" target="_blank" rel="noopener">'+esc(host(govUrl(g,v)))+'</a>':'<span class="muted small">'+esc(U("nd"))+'</span>')+'</span></li>'; }).join("");
+    const r = ["us","uk","de","ca"].filter(g => { const l = lev(g, o[g]); return l && l[1]===3; }).length;
+    return '<div class="al '+(r?"risk":"")+'"><b>'+esc(cname(c))+'</b>'+(r?'<p>'+esc(U("warnN",{n:r}))+'</p>':'')+'<ul class="govs">'+rows+'</ul></div>';
+  }).join("");
+  return ['sTav', red || any, red ? "hot" : any ? "w" : "", h + '<div class="src"><span>'+esc(U("chk"))+': '+esc(dfmt(D.tv.son))+'</span>'+go("#tavsiye")+'</div>', red > 0];
+}
+function secHava(t){
+  const cs = tripCountries(t), M = D.h ? (D.h.metin[L] || D.h.metin.en) : null, K = D.h ? D.h.kaynaklar : {};
+  const item = (id, cls) => M && M[id] ? '<div class="al '+(cls||"")+'"><b>'+esc(M[id][0])+'</b><p>'+esc(M[id][1])+'</p></div>' : "";
+  let h = "";
+  const soon = daysTo(t.bas) <= 7 && daysTo(t.bit || t.bas) >= 0;
+  if (soon) h += '<div class="al info"><b>'+esc(U("soon7"))+'</b></div>';
+  const links = []; const seen = {};
+  for (const c of cs){
+    const k = c==="TR" ? "mgm" : MA.includes(c) ? "ma" : "wmo";
+    if (seen[k]) continue; seen[k]=1;
+    if (K[k]) links.push('<a href="'+esc(K[k][1])+'" target="_blank" rel="noopener">'+esc(K[k][0])+'</a>');
+  }
+  if (t.kim === "tr" && !seen.mgm && K.mgm) links.unshift('<a href="'+esc(K.mgm[1])+'" target="_blank" rel="noopener">'+esc(K.mgm[0])+'</a>');
+  h += '<div class="al"><b>'+esc(U("hv"))+'</b><div class="src">'+links.join("")+'</div></div>';
+  if (t.ulasim === "ucak") h += item("ucak") + item("c28");
+  else h += item("yol");
+  if (cs.includes("IT")) h += item("italya");
+  h += item("teyit");
+  return ['sHava', soon ? 1 : 0, soon ? "w" : "", h + '<div class="src">'+go("#hava")+'</div>', soon];
+}
+function secYol(t){
+  if (t.ulasim === "ucak") return null;
+  const cs = tripCountries(t);
+  let h = "";
+  for (const c of ["BG","GR"]) if (cs.includes(c) || (t.kim==="yab" && (t.via||[]).includes(c))) {
+    h += '<div class="al"><b>'+esc(cname(c))+'</b><p>'+esc(U("kapiTxt"))+'</p><p>'+D.kapilar[c].map(g => esc(g[0])+' – '+esc(g[1])).join("<br>")+'</p>'+srcLine(D.kapilar.kaynak)+'</div>';
+  }
+  if (t.ulasim === "arac") h += '<div class="src"><a href="'+SITE+'#kara-yolu" data-rehber="#kara-yolu" target="_top">'+esc(U("yolGo"))+' →</a></div>';
+  if (!h) return null;
+  return ['sYol', 0, "", h, false];
+}
+function secList(t){
+  const K = D.k, T = K.metin[L] || K.metin.en, isSch = tripCountries(t).some(c => SCH.includes(c)) && t.kim === "tr";
+  const how = t.ulasim === "otobus" ? "arac_yok" : t.ulasim;
+  const vis = K.maddeler.filter(m => m.kim.includes(t.kim) && (!m.ulasim || m.ulasim.includes(how)) &&
+    (m.sch === null || t.kim !== "tr" || m.sch === isSch) && !(t.kim==="yab" && m.sch===true) && !(m.id==="ada" && !tripCountries(t).includes("GR")));
+  const dn = done[t.id] || {};
+  const n = vis.filter(m => dn[m.id]).length;
+  const h = '<ul class="todo">'+vis.map(m => { const tt = T[m.id] || K.metin.en[m.id]; if (!tt) return ""; const on = !!dn[m.id];
+    const src = m.kaynak.map(k => { const [ad,u] = K.kaynaklar[k]; return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(L==="tr"?ad:host(u))+'</a>'; }).join(" · ");
+    return '<li class="'+(on?"ok":"")+'"><input type="checkbox" id="c-'+t.id+'-'+m.id+'" data-trip="'+t.id+'" data-m="'+m.id+'"'+(on?" checked":"")+'><label for="c-'+t.id+'-'+m.id+'">'+esc(tt[0])+'<span class="tag '+m.tur+'">'+esc((K.metin[L]||K.metin.en)._ui[m.tur])+'</span></label><p>'+esc(tt[1])+'</p>'+(src?'<div class="src"><span>'+esc(U("src"))+': '+src+'</span></div>':'')+'</li>'; }).join("")+'</ul>';
+  return ['sList', vis.length - n, vis.length - n ? "" : "", h, false];
+}
+function countdown(t){
+  const a = daysTo(t.bas), b = daysTo(t.bit || t.bas);
+  if (b < 0) return ['past', U("past")];
+  if (a > 0) return ['', U("left",{n:a})];
+  if (a === 0) return ['', U("today")];
+  return ['', U("during")];
+}
+function tripCard(t, first, temp){
+  const [cc, ct] = countdown(t);
+  const dest = t.kim === "yab" ? cname("TR") : cname(t.ulke);
+  const meta = (t.bas ? dfmt(t.bas) + (t.bit ? " – " + dfmt(t.bit) : "") : "") + " · " + U(t.ulasim) + (t.via && t.via.length ? " · " + t.via.map(cname).join(", ") : "") + (t.kim === "yab" && t.vat ? " · " + cname(t.vat) : "");
+  const secs = [secNew(t), secVize(t), secTav(t), secHava(t), secYol(t), secList(t)].filter(Boolean);
+  return '<article class="card trip" data-id="'+t.id+'"><header><h2>'+esc(dest)+'</h2><span class="cd '+cc+'">'+esc(ct)+'</span><div class="meta">'+esc(meta)+'</div>'+
+    (temp ? '' : '<div class="acts"><button class="btn sm ghost" data-edit="'+t.id+'" type="button">'+esc(U("edit"))+'</button><button class="btn sm ghost" data-del="'+t.id+'" type="button">'+esc(U("del"))+'</button></div>')+'</header>'+
+    secs.map(([k, n, cls, body, hot]) => '<details class="sec"'+((first && cc!=="past") || hot ? " open" : "")+'><summary>'+esc(U(k))+(n?' <span class="n '+cls+'">'+n+'</span>':'')+'</summary><div class="b">'+body+'</div></details>').join("")+'</article>';
+}
+
+// ---- İzinler ----
+function permHtml(){
+  const P = PWA(), st = P ? P.state() : {notif:"unsupported", standalone:false, installable:false, ios:false};
+  let n;
+  if (st.notif === "unsupported") n = '<span class="muted small">'+esc(st.ios && !st.standalone ? U("nIos") : U("nUnsup"))+'</span>';
+  else if (st.notif === "denied") n = '<span class="muted small">'+esc(U("nDen"))+'</span>';
+  else if (st.notif === "granted" && consent.bildirim) n = '<button class="btn sm" data-off="bildirim" type="button">'+esc(U("off"))+'</button>';
+  else n = '<button class="btn pri sm" id="nOn" type="button">'+esc(U("nOn"))+'</button>';
+  let inst = "";
+  if (st.standalone) inst = '<div class="pi"><b>'+esc(U("instDone"))+'</b><p></p></div>';
+  else if (st.installable) inst = '<div class="pi"><b>'+esc(U("inst"))+'</b><p>'+esc(U("instTxt"))+'</p><button class="btn sm" id="inst" type="button">'+esc(U("inst"))+'</button></div>';
+  else if (st.ios) inst = '<div class="pi"><b>'+esc(U("inst"))+'</b><p>'+esc(U("instTxt"))+' '+esc(U("instIos"))+'</p></div>';
+  const l = consent.konum ? '<button class="btn sm" id="locB" type="button">'+esc(U("locBtn"))+'</button>' : '<button class="btn sm" id="locB" type="button">'+esc(U("locBtn"))+'</button>';
+  return '<h2 id="perm-h">'+esc(U("perm"))+'</h2>'+inst+
+    '<div class="pi"><b>'+esc(U("sNew"))+(st.notif==="granted"&&consent.bildirim?' · <span class="lvl p0">'+esc(U("nIsOn"))+'</span>':'')+'</b><p>'+esc(U("nTxt"))+'</p>'+n+'</div>'+
+    (navigator.geolocation ? '<div class="pi"><b>'+esc(U("locBtn"))+'</b><p>'+esc(U("locTxt"))+'</p>'+l+'</div>' : '');
+}
+function place(anchor){ const d = $("dlg"); const at = (anchor && (anchor.closest(".card") || anchor)) || $("perm"); at.after(d); d.hidden = false; d.scrollIntoView({block:"center"}); }
+function ask(kind, anchor){
+  return new Promise(res => {
+    $("dlgc").innerHTML = '<h2 id="dlg-h">'+esc(U("cT"))+'</h2><p>'+esc(kind==="bildirim"?U("cN"):U("cL"))+'</p><details class="ot"><summary>'+esc(U("privT"))+'</summary><div class="priv">'+(PRIV[L]||PRIV.en).map(p=>'<p>'+esc(p)+'</p>').join("")+'</div></details><div class="row"><button class="btn pri" id="dY" type="button">'+esc(U("agree"))+'</button><button class="btn" id="dN" type="button">'+esc(U("no"))+'</button></div>';
+    place(anchor); $("dY").focus({preventScroll:true});
+    const end = v => { $("dlg").hidden = true; res(v); };
+    $("dY").onclick = () => end(true); $("dN").onclick = () => end(false);
+  });
+}
+async function giveConsent(kind){ consent[kind] = {v:1, t:new Date().toISOString()}; await store.set("consent", consent); }
+async function notifOn(){
+  const P = PWA(); if (!P) return;
+  if (!(await ask("bildirim", $("perm")))) return;
+  const r = await P.askNotify();
+  if (r === "granted") { await giveConsent("bildirim"); await store.set("lang", L); P.check && P.check(); }
+  renderPerm();
+}
+// Ülke sınırları (Natural Earth 1:110m, kamu malı) ilk kullanımda indirilir; nokta-çokgen testi cihazda yapılır.
+let GEO = null;
+function inRing(x, y, r){ let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2){ const xi=r[i], yi=r[i+1], xj=r[j], yj=r[j+1]; if (((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) c = !c; } return c; }
+async function countryAt(lat, lon){
+  if (!GEO) { const r = await fetch("/veri/ulkeler-110m.json"); GEO = await r.json(); }
+  const x = lon*10, y = lat*10; let best = null, area = Infinity;
+  for (const [iso, rings] of Object.entries(GEO)) for (const r of rings) if (inRing(x, y, r)) {
+    let a = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) a += (r[j]+r[i])*(r[j+1]-r[i+1]);
+    a = Math.abs(a); if (a < area) { area = a; best = iso; }
+  }
+  return best;
+}
+async function locate(){
+  if (!consent.konum) { if (!(await ask("konum", $("perm")))) return; await giveConsent("konum"); }
+  $("loc").innerHTML = '<p class="muted small">…</p>';
+  navigator.geolocation.getCurrentPosition(async p => {
+    let iso = null; try { iso = await countryAt(p.coords.latitude, p.coords.longitude); } catch(e) {}
+    locIso = iso;
+    if (!iso) { $("loc").innerHTML = '<p class="muted small">'+esc(U("locNone"))+'</p>'; return; }
+    const t = iso === "TR" ? {id:"loc", kim:"yab", vat:null, ulke:"TR", via:[], bas:today(), bit:today(), ulasim:"arac"} : {id:"loc", kim:"tr", ulke:iso, via:[], bas:today(), bit:today(), ulasim:"arac"};
+    $("loc").innerHTML = '<div class="card"><p style="margin:0 0 8px"><b>'+esc(U("locRes",{c:cname(iso)}))+'</b></p><button class="btn sm" id="locShow" type="button">'+esc(U("locShow"))+'</button></div><div id="locT"></div>';
+    $("locShow").onclick = () => { $("locT").innerHTML = tripCard(t, true, true); $("locShow").hidden = true; };
+  }, () => { $("loc").innerHTML = '<p class="muted small">'+esc(U("locFail"))+'</p>'; }, {enableHighAccuracy:false, timeout:15000, maximumAge:600000});
+}
+function renderPerm(){ $("perm").innerHTML = permHtml(); }
+
+// ---- Form ----
+function countryOptions(sel, excl){
+  const list = Object.keys(D.tv.u).concat(Object.keys(D.vt.u), Object.keys(D.vg.u)).filter((c,i,a) => a.indexOf(c)===i && c !== excl && (c.length===2 || c==="KKTC"));
+  return '<option value="">'+esc(U("pick"))+'</option>' + list.map(c => [c, cname(c)]).sort((a,b) => a[1].localeCompare(b[1], L)).map(([c,n]) => '<option value="'+c+'"'+(c===sel?" selected":"")+'>'+esc(n)+'</option>').join("");
+}
+function renderForm(){
+  const f = form;
+  const chip = (k, v, lab) => '<button type="button" class="chip" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(f[k]===v)+'">'+esc(lab)+'</button>';
+  $("formc").innerHTML = '<form class="trip-f" id="tf" novalidate>'+
+    '<fieldset><legend>'+esc(U("who"))+'</legend><div class="chips">'+chip("kim","tr",U("whoTr"))+chip("kim","yab",U("whoYab"))+'</div></fieldset>'+
+    (f.kim==="yab" ? '<div><label class="l" for="fvat">'+esc(U("nat"))+'</label><select id="fvat" required>'+countryOptions(f.vat, null)+'</select></div>'
+                   : '<div><label class="l" for="fdest">'+esc(U("dest"))+'</label><select id="fdest" required>'+countryOptions(f.ulke, "TR")+'</select></div>')+
+    '<div class="two"><div><label class="l" for="fbas">'+esc(U("start"))+'</label><input type="date" id="fbas" value="'+esc(f.bas||"")+'" required></div><div><label class="l" for="fbit">'+esc(U("end"))+'</label><input type="date" id="fbit" value="'+esc(f.bit||"")+'"></div></div>'+
+    '<fieldset><legend>'+esc(U("how"))+'</legend><div class="chips">'+MODES.map(m => chip("ulasim", m, U(m))).join("")+'</div></fieldset>'+
+    '<div><label class="l" for="fvia">'+esc(U("via"))+'</label><div class="vias">'+(f.via||[]).map(c => '<span>'+esc(cname(c))+'<button type="button" data-rm="'+c+'" aria-label="'+esc(U("del"))+' '+esc(cname(c))+'">×</button></span>').join("")+'</div><select id="fvia" style="margin-top:6px">'+countryOptions(null, null).replace(esc(U("pick")), esc(U("viaAdd")))+'</select></div>'+
+    '<div class="row"><button class="btn pri" type="submit">'+esc(U("save"))+'</button><button class="btn" type="button" id="fc">'+esc(U("cancel"))+'</button></div></form>';
+  $("formc").hidden = false;
+}
+function openForm(t){
+  editing = t ? t.id : null;
+  form = t ? JSON.parse(JSON.stringify(t)) : {kim: L==="tr" ? "tr" : "yab", ulke:"", vat:"", via:[], bas:"", bit:"", ulasim:"ucak"};
+  renderForm(); $("addb").hidden = true;
+  $("formc").scrollIntoView({block:"start"});
+}
+function closeForm(){ $("formc").hidden = true; $("formc").innerHTML = ""; $("addb").hidden = false; form = null; editing = null; }
+function readForm(){
+  const v = id => $(id) ? $(id).value : "";
+  if (form.kim === "yab") form.vat = v("fvat"); else form.ulke = v("fdest");
+  form.bas = v("fbas"); form.bit = v("fbit");
+}
+async function saveForm(){
+  readForm();
+  const bad = form.kim==="yab" ? !form.vat : !form.ulke;
+  if (bad) { (form.kim==="yab"?$("fvat"):$("fdest")).focus(); return; }
+  if (!form.bas) { $("fbas").focus(); return; }
+  if (form.bit && form.bit < form.bas) form.bit = form.bas;
+  const t = {id: editing || ("t" + Date.now().toString(36)), kim: form.kim, ulke: form.kim==="yab" ? "TR" : form.ulke, vat: form.kim==="yab" ? form.vat : "TR", via: (form.via||[]).filter(c => c !== form.ulke), bas: form.bas, bit: form.bit || "", ulasim: form.ulasim, olusturma: (trips.find(x=>x.id===editing)||{}).olusturma || today()};
+  trips = trips.filter(x => x.id !== t.id).concat([t]).sort((a,b) => a.bas.localeCompare(b.bas));
+  await store.set("trips", trips); await store.set("lang", L);
+  closeForm(); render();
+  const P = PWA(); if (P && P.check) P.check();
+}
+
+// ---- Ana çizim ----
+function render(){
+  document.documentElement.lang = L; document.documentElement.dir = L==="ar" ? "rtl" : "ltr";
+  try { DN = new Intl.DisplayNames([L], {type:"region"}); } catch(e) { DN = null; }
+  $("eb").textContent = U("eb"); $("h1").textContent = U("h1"); $("lede").textContent = U("lede"); $("addb").textContent = U("add");
+  renderPerm();
+  if (!D) { $("trips").innerHTML = '<p class="card">'+esc(U("err"))+'</p>'; return; }
+  const up = trips.filter(t => daysTo(t.bit || t.bas) >= 0), past = trips.filter(t => daysTo(t.bit || t.bas) < 0);
+  $("trips").innerHTML = trips.length ? up.concat(past).map((t,i) => tripCard(t, i===0)).join("") : '<p class="empty">'+esc(U("none"))+'</p>';
+  $("notes").innerHTML = '<p>'+esc(U("m1"))+'</p><details class="ot"><summary>'+esc(U("privT"))+'</summary><div class="priv">'+(PRIV[L]||PRIV.en).map(p=>'<p>'+esc(p)+'</p>').join("")+'</div></details><div class="row"><button class="btn sm" id="wipe" type="button">'+esc(U("wipe"))+'</button></div>';
+  if (form) renderForm();
+}
+function setLang(l){ L = UI[l] ? l : "en"; render(); }
+window.onSiteLang = setLang;
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "addb") return openForm(null);
+  if (b.id === "fc") return closeForm();
+  if (b.id === "nOn") return notifOn();
+  if (b.id === "inst") { const P = PWA(); if (P) { await P.install(); renderPerm(); } return; }
+  if (b.id === "locB") return locate();
+  if (b.id === "wipe") { if (!(await confirmDlg(U("wipeQ"), b))) return; trips = []; consent = {}; done = {}; try { await idb.clear(); } catch(e) {} render(); toast(U("wiped")); return; }
+  if (b.dataset.off) { delete consent[b.dataset.off]; await store.set("consent", consent); renderPerm(); return; }
+  if (b.dataset.edit) return openForm(trips.find(t => t.id === b.dataset.edit));
+  if (b.dataset.del) { trips = trips.filter(t => t.id !== b.dataset.del); delete done[b.dataset.del]; await store.set("trips", trips); await store.set("done", done); render(); return; }
+  if (b.dataset.k && form) { readForm(); form[b.dataset.k] = b.dataset.v; renderForm(); return; }
+  if (b.dataset.rm && form) { readForm(); form.via = form.via.filter(c => c !== b.dataset.rm); renderForm(); return; }
+});
+document.addEventListener("change", async e => {
+  const c = e.target;
+  if (c.id === "fvia" && form) { readForm(); if (c.value && !form.via.includes(c.value)) form.via.push(c.value); renderForm(); return; }
+  if (c.dataset && c.dataset.trip) { const d = done[c.dataset.trip] = done[c.dataset.trip] || {}; if (c.checked) d[c.dataset.m] = 1; else delete d[c.dataset.m]; await store.set("done", done); c.closest("li").className = c.checked ? "ok" : ""; }
+});
+document.addEventListener("submit", e => { if (e.target.id === "tf") { e.preventDefault(); saveForm(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dlg").hidden) { const n = $("dN"); if (n) n.click(); } });
+function confirmDlg(q, anchor){
+  return new Promise(res => { $("dlgc").innerHTML = '<p id="dlg-h">'+esc(q)+'</p><div class="row"><button class="btn pri" id="dY" type="button">'+esc(U("del"))+'</button><button class="btn" id="dN" type="button">'+esc(U("cancel"))+'</button></div>'; place(anchor); $("dN").focus({preventScroll:true});
+    const end = v => { $("dlg").hidden = true; res(v); }; $("dY").onclick = () => end(true); $("dN").onclick = () => end(false); });
+}
+function toast(s){ const o = $("off"); o.textContent = s; o.hidden = false; setTimeout(() => { o.hidden = true; }, 4000); }
+const offState = () => { if (!navigator.onLine) { $("off").textContent = U("offline"); $("off").hidden = false; } else if ($("off").textContent === U("offline")) $("off").hidden = true; };
+window.addEventListener("online", offState); window.addEventListener("offline", offState);
+try { window.parent.addEventListener("vtpwa", () => renderPerm()); } catch(e) {}
+window.addEventListener("vtpwa", () => renderPerm());
+
+(async () => {
+  render();
+  [trips, consent, done] = await Promise.all([store.get("trips", []), store.get("consent", {}), store.get("done", {})]);
+  await loadData();
+  render(); offState();
+  const P = PWA(); if (P && P.check && consent.bildirim) P.check();
+})();
+</script>
+<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
+   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
+   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
+:root{
+  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
+  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:lang(ar) body,:lang(fa) body{line-height:1.75}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
+.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
+th,td,.tbl th,.tbl td{text-align:start}
+.tips ul{padding-left:0;padding-inline-start:18px}
+.chips span{margin-right:0;margin-inline-end:4px}
+.dot{margin-left:0;margin-inline-start:4px}
+/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
+[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
+/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
+.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
+.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
+
+/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
+   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
+   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
+.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+@media (min-width:720px){.vtm{--gut:32px}}
+@media (min-width:1100px){.vtm{--gut:40px}}
+.vtm[data-theme="dark"]{--lift:none}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
+.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
+.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
+.vtm main{padding-block:32px 64px!important;gap:32px!important}
+/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
+.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
+.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
+.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
+.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
+.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
+.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
+.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
+.vtm .intro{font-size:15.5px;max-width:68ch}
+.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
+.vtm .band nav::-webkit-scrollbar{display:none}
+.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.vtm .band nav a:hover{color:var(--ink)!important}
+.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
+.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
+/* Bantta form (doğrulayıcı) */
+.vtm .band form{margin-bottom:12px}
+.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
+.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
+.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
+.vtm .band .chips{padding-bottom:24px}
+.vtm .band .chips span{color:var(--muted)}
+/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
+.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
+.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
+.vtm .row summary{padding:14px 18px!important;min-height:52px}
+.vtm .row .body{padding:14px 18px 16px!important}
+.vtm .list{gap:8px!important}
+.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
+/* Arama kutuları ve süzgeçler */
+.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
+.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
+.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
+.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
+.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
+.vtm .chips,.vtm .tabs{gap:8px!important}
+.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
+/* Tablolar: yatay kaydırmalı, sade çizgili */
+.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.vtm table{font-size:15px}
+.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
+.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
+/* Kaynak satırları ve alt bilgi */
+.vtm .src,.vtm small{font-size:13px!important}
+.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
+.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
+</style>

@@ -1,14 +1,28 @@
 {
+  "id": "/",
   "name": "VeroTrip",
   "short_name": "VeroTrip",
-  "description": "Resmi kaynaklı seyahat bilgisi · Official-source travel information",
-  "start_url": "/",
+  "description": "Resmi kaynaklı seyahat bilgisi ve seyahatinize özel uyarılar · Official-source travel information and alerts for your trip",
+  "lang": "tr",
+  "dir": "auto",
+  "start_url": "/?kaynak=uygulama",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#faf8f4",
   "theme_color": "#14365f",
+  "categories": ["travel", "navigation", "utilities"],
   "icons": [
-    {"src": "marka/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "marka/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "marka/verotrip-uygulama-ikonu.svg", "sizes": "any", "type": "image/svg+xml"}
+    {"src": "/marka/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/marka/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/marka/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/marka/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "/marka/verotrip-uygulama-ikonu.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Seyahatim", "short_name": "Seyahatim", "description": "Seyahatlerim ve uyarılar / My trips and alerts", "url": "/#seyahatim", "icons": [{"src": "/marka/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Vize bilgisi", "short_name": "Vize", "url": "/#vize", "icons": [{"src": "/marka/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Bu site resmi mi?", "short_name": "Doğrula", "url": "/#dogrulayici", "icons": [{"src": "/marka/icon-192.png", "sizes": "192x192"}]}
   ]
 }

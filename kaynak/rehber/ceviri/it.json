@@ -58,7 +58,8 @@
   "kontrol": "Lista di controllo del viaggio",
   "pratik": "Denaro e carburante",
   "esim": "Internet mobile all'estero",
-  "hava": "Meteo e scioperi"
+  "hava": "Meteo e scioperi",
+  "saglik": "Epidemie e salute"
  },
  "f": {
   "dogrulayici": [
@@ -224,6 +225,18 @@
   "para-ipucu": [
    "Denaro in viaggio: carta o contanti, banca o cambiavalute",
    "Regola UE sulle commissioni di conversione con carta, pagamenti in euro, cambiavalute autorizzati in Turchia, soglie di dichiarazione dei contanti; fonti ufficiali."
+  ],
+  "salgin": [
+   "Avvisi di epidemia e salute",
+   "Gli avvisi di epidemia attuali dei CDC statunitensi (23) con il livello, cercabili per paese o malattia; l'ECDC per l'Europa. Fonti ufficiali, datate."
+  ],
+  "seyahat-asi": [
+   "Vaccini per il viaggio e centri sanitari",
+   "Centri di medicina dei viaggi del ministero della Salute turco, rivolgersi 4–6 settimane prima, certificato internazionale di vaccinazione e linea 444 77 34."
+  ],
+  "seyahatim": [
+   "I miei viaggi: avvisi per il tuo viaggio",
+   "Inserisci paese, date e mezzo; visto, avvisi dei governi, valichi, meteo, scioperi e nuove modifiche ufficiali in un'unica schermata. Notifiche e posizione facoltative; i dati restano sul tuo dispositivo."
   ]
  }
 }

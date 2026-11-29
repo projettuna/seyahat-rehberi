@@ -58,7 +58,8 @@
   "kontrol": "Lista de comprobación del viaje",
   "pratik": "Dinero y combustible",
   "esim": "Internet móvil en el extranjero",
-  "hava": "Tiempo y huelgas"
+  "hava": "Tiempo y huelgas",
+  "saglik": "Brotes y salud"
  },
  "f": {
   "dogrulayici": [
@@ -224,6 +225,18 @@
   "para-ipucu": [
    "Dinero en ruta: tarjeta o efectivo, banco o casa de cambio",
    "Norma de la UE sobre comisiones de conversión con tarjeta, pagos en euros, casas de cambio autorizadas en Turquía, límites de declaración de efectivo; fuentes oficiales."
+  ],
+  "salgin": [
+   "Avisos de brotes y salud",
+   "Los avisos de brotes actuales de los CDC de EE. UU. (23) con su nivel, por país o enfermedad; el ECDC para Europa. Fuentes oficiales, con fecha."
+  ],
+  "seyahat-asi": [
+   "Vacunas del viajero y centros de salud",
+   "Centros de salud del viajero del Ministerio de Sanidad turco, acudir 4–6 semanas antes, certificado internacional de vacunación y línea 444 77 34."
+  ],
+  "seyahatim": [
+   "Mis viajes: avisos para su viaje",
+   "Indique país, fechas y medio de transporte; visado, avisos de los gobiernos, pasos fronterizos, meteorología, huelgas y nuevos cambios oficiales en una pantalla. Notificaciones y ubicación opcionales; sus datos se quedan en su dispositivo."
   ]
  }
 }

@@ -247,9 +247,9 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .st{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f-body);padding:4px 10px;border-radius:999px;white-space:nowrap;justify-self:start;align-self:start}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .st.ok{background:var(--ok-soft);color:var(--ok)} .st.info{background:var(--info-soft);color:var(--info)} .st.warn{background:var(--warn-soft);color:var(--warn)} .st.risk{background:var(--risk-soft);color:var(--risk)} .st.plan{background:var(--plan-soft);color:var(--plan)}
-.chero{margin-inline:calc(50% - 50vw);padding:var(--s4) var(--gut) var(--s7);background:linear-gradient(180deg,var(--hero-a),var(--bg))}
+.chero{margin-inline:calc(50% - 50vw);padding:var(--s4) var(--gut) var(--s5);background:linear-gradient(180deg,var(--hero-a),var(--bg))}
 .chero>*{max-width:var(--w);margin-inline:auto}
-.chero>.back{display:flex;width:max-content;margin-bottom:var(--s6)}
+.cnav{margin-bottom:var(--s6)}
 .ctop{display:flex;align-items:center;gap:var(--s5);margin-bottom:var(--s6)}
 .ctop h1{font-size:var(--t-display);letter-spacing:-.035em;line-height:1.02}
 .ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
@@ -586,7 +586,7 @@ const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
-  let h = '<section class="chero"><a class="back" href="#ana">'+ico("back")+esc(ui("home"))+'</a><div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1>'+esc(nm)+'</h1></div></div>';
+  let h = '<section class="chero"><div class="cnav"><a class="back" href="#ana">'+ico("back")+esc(ui("home"))+'</a></div><div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1>'+esc(nm)+'</h1></div></div>';
   // Özet kartları: iki yönlü vize, resmi tavsiye, temsilcilik
   const k = [];
   if (o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+(o.vt[1]?'<span class="ks">'+esc(o.vt[1])+'</span>':'')+'</a>');
@@ -616,7 +616,7 @@ function viewCountry(iso){
   t.push(["#hava", uu("weather"), "uyarilar"]);
   t.push(["#tavsiye", uu("advices"), "uyarilar"]);
   if (o.sg) t.push(["#saglik", uu("health")+" · "+fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}), "uyarilar"]);
-  h += '<section class="cblock"><h2>'+esc(uu("trip"))+' · '+esc(uu("safety"))+'</h2><div class="tiles">'+t.filter(x=>MODULES[x[0].slice(1).split("-")[0]]).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("")+'</div></section>';
+  h += '<section class="cblock"><h2>'+esc(uu("trip"))+' · '+esc(uu("safety"))+'</h2><div class="tiles">'+t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("")+'</div></section>';
   h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+'</p>';
   return h;
 }

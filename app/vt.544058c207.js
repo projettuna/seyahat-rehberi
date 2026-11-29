@@ -2330,6 +2330,43 @@ if (PATHS){
   });
   window.addEventListener("popstate", ()=>show());
 }
+// ===== "Hata mı gördünüz?" (Kalite + Hukuk onaylı): sunucu ve çerez yok; mailto ile iletisim@verotrip.com'a gider. Pencere tıklanınca oluşturulur. =====
+const REP = {
+ tr:["Hata mı gördünüz?","Bu sayfada bir hata bildirin","Ne yanlış?","Doğrusunun kaynağı (bağlantı, isteğe bağlı)","E-postayı hazırla","Vazgeç","Teşekkürler. E-posta uygulamanız açıldı; gönderdiğinizde bilgiyi resmî kaynaktan kontrol edeceğiz.","Bildiriminiz hatayı düzeltmek için kullanılır. Ad, telefon gibi kişisel bilgi yazmayın. E-posta yazarsanız yalnızca size dönüş için kullanılır. Ayrıntı:","Gizlilik","Kapat"],
+ en:["Spotted a mistake?","Report a mistake on this page","What is wrong?","Source for the correct information (link, optional)","Prepare the email","Cancel","Thank you. Your email app has opened; once you send it we will check the information against the official source.","Your report is used only to fix the mistake. Do not include personal details such as your name or phone number. If you write an email address, it is used only to reply to you. Details:","Privacy","Close"],
+ de:["Fehler entdeckt?","Einen Fehler auf dieser Seite melden","Was ist falsch?","Quelle für die richtige Angabe (Link, optional)","E-Mail vorbereiten","Abbrechen","Danke. Ihre E-Mail-App hat sich geöffnet; nach dem Senden prüfen wir die Angabe anhand der amtlichen Quelle.","Ihre Meldung dient nur der Korrektur. Bitte keine persönlichen Daten wie Name oder Telefonnummer angeben. Eine E-Mail-Adresse nutzen wir nur für die Antwort. Details:","Datenschutz","Schließen"],
+ fr:["Une erreur ?","Signaler une erreur sur cette page","Qu'est-ce qui est faux ?","Source de l'information correcte (lien, facultatif)","Préparer l'e-mail","Annuler","Merci. Votre messagerie s'est ouverte ; après l'envoi, nous vérifierons l'information auprès de la source officielle.","Votre signalement sert uniquement à corriger l'erreur. N'indiquez pas de données personnelles comme votre nom ou téléphone. Une adresse e-mail ne sert qu'à vous répondre. Détails :","Confidentialité","Fermer"],
+ nl:["Fout gezien?","Een fout op deze pagina melden","Wat klopt er niet?","Bron voor de juiste informatie (link, optioneel)","E-mail voorbereiden","Annuleren","Bedankt. Uw e-mailapp is geopend; na verzending controleren we de informatie bij de officiële bron.","Uw melding wordt alleen gebruikt om de fout te herstellen. Vermeld geen persoonsgegevens zoals naam of telefoonnummer. Een e-mailadres gebruiken we alleen om te antwoorden. Details:","Privacy","Sluiten"],
+ es:["¿Ha visto un error?","Informar de un error en esta página","¿Qué está mal?","Fuente de la información correcta (enlace, opcional)","Preparar el correo","Cancelar","Gracias. Se ha abierto su aplicación de correo; cuando lo envíe, comprobaremos la información con la fuente oficial.","Su aviso solo se usa para corregir el error. No incluya datos personales como su nombre o teléfono. Si escribe un correo, solo se usará para responderle. Detalles:","Privacidad","Cerrar"],
+ it:["Hai visto un errore?","Segnala un errore in questa pagina","Che cosa è sbagliato?","Fonte dell'informazione corretta (link, facoltativo)","Prepara l'email","Annulla","Grazie. Si è aperta la tua app di posta; dopo l'invio verificheremo l'informazione sulla fonte ufficiale.","La segnalazione serve solo a correggere l'errore. Non inserire dati personali come nome o telefono. Un indirizzo email viene usato solo per risponderti. Dettagli:","Privacy","Chiudi"],
+ ru:["Заметили ошибку?","Сообщить об ошибке на этой странице","Что не так?","Источник верной информации (ссылка, необязательно)","Подготовить письмо","Отмена","Спасибо. Открылось почтовое приложение; после отправки мы проверим информацию по официальному источнику.","Сообщение используется только для исправления ошибки. Не указывайте личные данные, например имя или телефон. Адрес почты используется только для ответа вам. Подробнее:","Конфиденциальность","Закрыть"],
+ ar:["هل لاحظت خطأً؟","الإبلاغ عن خطأ في هذه الصفحة","ما الخطأ؟","مصدر المعلومة الصحيحة (رابط، اختياري)","تجهيز البريد","إلغاء","شكراً لك. فُتح تطبيق البريد؛ بعد الإرسال سنتحقق من المعلومة من المصدر الرسمي.","يُستخدم بلاغك فقط لتصحيح الخطأ. لا تكتب بيانات شخصية مثل الاسم أو الهاتف. إذا كتبت بريداً إلكترونياً فسيُستخدم فقط للرد عليك. التفاصيل:","الخصوصية","إغلاق"],
+ zh:["发现错误？","报告本页错误","哪里有误？","正确信息的来源（链接，可选）","准备邮件","取消","谢谢。您的邮件应用已打开；发送后我们会对照官方来源核实。","您的报告仅用于更正错误。请勿填写姓名、电话等个人信息。如填写电子邮箱，仅用于回复您。详情：","隐私","关闭"],
+ ja:["誤りを見つけましたか？","このページの誤りを報告","何が間違っていますか？","正しい情報の出典（リンク、任意）","メールを作成","キャンセル","ありがとうございます。メールアプリが開きました。送信後、公式情報で確認します。","報告は誤りの修正にのみ使います。氏名や電話番号などの個人情報は書かないでください。メールアドレスは返信にのみ使います。詳細：","プライバシー","閉じる"]};
+const rp = i => (REP[L]||REP.en)[i];
+// Sayfanın son kontrol tarihi: ülke/sihirbaz verisinden, yoksa sayfa ya da modül metnindeki ilk "gg.aa.yyyy".
+function repDate(){ const r = parse(); if (r.ulke) return dmy(ULKE.son_kontrol); if (r.wiz !== undefined && SHZ) return dmy(SHZ.son_kontrol);
+  const docs = [document.getElementById("view")]; try { Object.values(frames).forEach(f=>{ if (!f.hidden && f.contentDocument) docs.push(f.contentDocument.body); }); } catch(e) {}
+  for (const d of docs){ const t = d && d.innerText || ""; const k = /(son kontrol|last checked|checked|letzte prüfung|stand)[:\s]*([^\n·|]{0,16}?\d{4})/i.exec(t); if (k) return k[2].trim(); const m = /(\d{2}\.\d{2}\.\d{4})/.exec(t); if (m) return m[1]; } return "-"; }
+function openReport(){
+  let d = document.getElementById("repdlg");
+  if (!d){ d = document.createElement("dialog"); d.id = "repdlg"; d.className = "repdlg"; document.body.appendChild(d); }
+  d.setAttribute("dir", document.documentElement.dir || "ltr");
+  d.innerHTML = '<form method="dialog" id="repform"><h2>'+esc(rp(1))+'</h2><label>'+esc(rp(2))+'<textarea id="repwhat" required rows="4" maxlength="1500"></textarea></label><label>'+esc(rp(3))+'<input id="repsrc" type="url" inputmode="url" dir="ltr" placeholder="https://"></label>'+
+    '<p class="repnote">'+esc(rp(7))+' <a href="/'+L+'/gizlilik/" target="_blank" rel="noopener">'+esc(rp(8))+'</a></p><div class="repact"><button type="button" class="lrow" value="cancel" id="repcancel">'+esc(rp(5))+'</button><button type="submit" class="primary">'+esc(rp(4))+'</button></div></form>';
+  d.querySelector("#repcancel").onclick = () => d.close();
+  d.querySelector("#repform").addEventListener("submit", e=>{
+    const w = d.querySelector("#repwhat").value.trim(); if (!w){ e.preventDefault(); return; }
+    const path = location.pathname + (location.hash||""), src = d.querySelector("#repsrc").value.trim();
+    const body = "Sayfa / Page: " + location.href + "\nBölüm / Section: " + (document.title||"") + "\nSon kontrol / Last checked: " + repDate() + "\nDil / Language: " + L + "\n\nNe yanlış / What is wrong:\n" + w + (src ? "\n\nKaynak / Source: " + src : "") + "\n";
+    location.href = "mailto:iletisim@verotrip.com?subject=" + encodeURIComponent("[VeroTrip hata] " + path) + "&body=" + encodeURIComponent(body);
+    e.preventDefault(); d.innerHTML = '<div class="repthanks"><p>'+esc(rp(6))+'</p><div class="repact"><button type="button" class="primary" id="repclose">'+esc(rp(9))+'</button></div></div>'; d.querySelector("#repclose").onclick = () => d.close();
+  });
+  if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  const t = d.querySelector("#repwhat"); if (t) t.focus();
+}
+document.getElementById("repbtn").addEventListener("click", openReport);
+const _rc = renderChrome; renderChrome = function(){ _rc(); document.getElementById("repbtn").innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>'+esc(rp(0))+'</span>'; };
 renderChrome(); show();
 // Tema seçimi: otomatik (sistem) → açık → koyu. Modül çerçevelerine de uygulanır.
 const TH_IC = {auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',

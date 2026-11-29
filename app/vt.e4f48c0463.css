@@ -148,8 +148,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--surface)}
 .top .wrap{display:flex;align-items:center;gap:var(--s2);min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap;flex:1;min-width:0}
-.brand .mark{width:32px;height:32px;flex:none;display:block}
-.brand .mark svg{width:32px;height:32px;display:block}
+.brand .mark{width:36px;height:36px;flex:none;display:block}
+.brand .mark svg{width:36px;height:36px;display:block}
 .brand i{font-style:normal;color:var(--link)}
 .brand span{overflow:hidden;text-overflow:ellipsis}
 .themebtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:0;background:var(--surface-2);color:var(--ink);cursor:pointer;padding:0}
@@ -162,7 +162,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Bölüm menüsü: telefonda alt sekme çubuğu */
 .menu{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
 .menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;line-height:1.15;text-align:center;overflow:hidden}
-.menu a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu a span{max-width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .menu{grid-template-columns:repeat(5,1fr)!important}
 .menu .mx{display:none}
 .mmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border:0;background:none;border-radius:10px;color:var(--muted);font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer}
@@ -181,7 +181,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .goback svg{width:18px;height:18px}
 button.back{border:0;font:inherit;cursor:pointer}
 .modhead .crumbl{background:none;padding-inline:4px;color:var(--muted)}
-@media (min-width:720px) and (max-width:1279px){.top .menu .mx{display:none}.top .mmore{display:flex;flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;color:var(--ink);opacity:.78}.mmore:hover{opacity:1;background:var(--surface-2)}}
+@media (min-width:720px){.top .mmore{display:none;flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;color:var(--ink);opacity:.78}.top .mmore.need{display:flex}.mmore:hover{opacity:1;background:var(--surface-2)}}
 .goback:hover{background:var(--surface-2)}
 [dir="rtl"] .goback svg{transform:scaleX(-1)}
 .backbar+.sechead{margin-top:calc(-1 * var(--s8))}
@@ -194,9 +194,12 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   body{padding-bottom:0}
   .top{background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
   .top .wrap{gap:var(--s3);min-height:64px}
-  .brand{flex:none}
-  .menu .mx{display:flex}.mmore{display:none}
-  .menu{position:static;display:flex;gap:2px;flex:1;min-width:0;justify-content:center;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;overflow-x:auto;scrollbar-width:none}
+  .brand{flex:none;font-size:1.45rem;gap:12px;margin-inline-end:var(--s3)}
+  .brand .mark,.brand .mark svg{width:40px;height:40px}
+  .menu .mx{display:flex}.menu .hid{display:none!important}
+  .menu{position:static;display:flex;gap:2px;flex:1;min-width:0;justify-content:safe center;gap:4px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;overflow:hidden}
+  .menu a span{white-space:nowrap}
+  .menu a,.top .mmore{flex:none}
   .menu a{flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;white-space:nowrap;color:var(--ink);opacity:.78}
   .menu a:hover{opacity:1;background:var(--surface-2)}
   .menu a[aria-current="page"]{opacity:1;background:var(--accent-soft)}
@@ -254,6 +257,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .hero{isolation:isolate}
 .hero>.hbg{max-width:none;margin:0;position:absolute;inset:-24px;z-index:-1;background:center/cover no-repeat;filter:blur(5px) saturate(1.05);opacity:0;transition:opacity .7s ease}
 .hbg.on{opacity:1}
+.hero>.hbg.fl{filter:saturate(.8) brightness(.85);opacity:0}.hero>.hbg.fl.on{opacity:.9}
 .hero.ph::before{background-image:linear-gradient(180deg,rgba(8,14,26,.55),rgba(8,14,26,.72) 70%,var(--bg));-webkit-mask-image:none;mask-image:none;background-size:auto;z-index:0}
 .hero.ph{color:#fff}
 .hero.ph .lede,.hero.ph .eyebrow,.hero.ph .trust li{opacity:.9}
@@ -418,6 +422,9 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .fydisc{margin:0 0 var(--s2);padding:10px 14px;border-radius:12px;background:var(--surface);border:1px dashed var(--line);font-size:14px;line-height:1.5;color:var(--muted)}
 .fydisc b{color:var(--ink)}
 .fycard{gap:var(--s3);max-width:560px}
+.adsep{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.fycard .vt-ad-tag{align-self:flex-start}
+.fyad{font-size:13px;color:var(--muted);line-height:1.45}
 .fytag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .fygo{align-self:flex-start;margin-top:auto;padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
 .fygo:hover{filter:brightness(1.08)}

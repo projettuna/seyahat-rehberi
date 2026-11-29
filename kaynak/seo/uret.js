@@ -79,7 +79,7 @@ body = body.replace(/(href|src)="(?!https?:|data:|\/|#|mailto:)([^"]+\.(png|svg|
 // Büyük satır içi betikler (ör. arama dizini) her sayfaya gömülmesin: önbelleklenen ayrı dosyaya taşınır (sıra korunur).
 const extScripts = t => t.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { if (c.length < 8000) return m; const f = 'app/x.' + hash(c) + '.js'; write(f, c); return '<script src="/' + f + '"></script>'; });
 head = extScripts(head); body = extScripts(body);
-if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) body = body.replace(/<\/body>|$/, '<script src="/pwa.js" defer></script>\n');
+if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) { const i = body.lastIndexOf('</body>'); const tag = '<script src="/pwa.js" defer></script>\n'; body = i < 0 ? body + tag : body.slice(0, i) + tag + body.slice(i); }
 
 // ---------- 2. Rehber yapısı (kabuktaki mantığın aynısı) ----------
 const INV = {}; SECTIONS.forEach(s => s.ozellik.forEach(f => { INV[f.k] = Object.assign({orig: s.id}, f); }));
@@ -100,7 +100,7 @@ const sfx = t => t.length > 52 ? t : t + ' | VeroTrip';
 for (const l of LANGS) {
   add({path: '/' + l + '/', lang: l, key: 'ana', group: 'ana', title: evd(l)[0], desc: evd(l)[1], crumbs: []});
   for (const b of YAPI.bolumler) {
-    const bt = (M.bolum && M.bolum[b.id] && M.bolum[b.id][l]) || tL(l, b.ad);
+    const bt = fill((M.bolum && M.bolum[b.id] && M.bolum[b.id][l]) || tL(l, b.ad), {y: yil});
     add({path: '/' + l + '/' + b.id + '/', lang: l, key: b.id, group: 'b:' + b.id, title: sfx(bt), desc: tL(l, b.kisa), noindex: !!b.gizli,
       crumbs: [[ui(l).ana, '/' + l + '/']]});
   }

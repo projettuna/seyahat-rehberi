@@ -25,11 +25,12 @@ Object.keys(O).forEach(iso => { const o = O[iso];
   if (SCH.includes(iso)) o.sch = 1; if (EU.includes(iso)) o.eu = 1; if (SILA.includes(iso)) o.sila = 1;
   if (iso === 'GR' || iso === 'BG') o.kapi = 1; if (iso === 'GR') o.ada = 1;
   if (ek[iso]) o.ek = ek[iso]; });
+const FTEK = {}; // listede olmayan ülkeler (ör. TR) için fotoğraf
 // Ülke fotoğrafları (Tasarım: depo foto/ iş akışı çıktısı, rehber/foto/fotolar.json): ft = [yer, sahip, lisans, lisans_url, commons sayfası]
-Object.entries((J('rehber/foto/fotolar.json') || {}).ulkeler || {}).forEach(([iso, f]) => { if (O[iso]) O[iso].ft = [f.yer, f.sahip, f.lisans, f.lisans_url, f.sayfa]; });
+Object.entries((J('rehber/foto/fotolar.json') || {}).ulkeler || {}).forEach(([iso, f]) => { const ft = [f.yer, f.sahip, f.lisans, f.lisans_url, f.sayfa]; if (O[iso]) O[iso].ft = ft; else FTEK[iso] = ft; });
 const PT = pt ? {turler: Object.fromEntries(Object.entries(pt.turler).map(([k, v]) => [k, {renk: v.renk, ad: v.ad}])), kaynaklar: pt.kaynaklar, kanun: pt.kanun, son_kontrol: pt.son_kontrol} : null;
 // Ortaklık kutuları (Ticaret: rehber/kaynak/ortaklar.json); yalnızca aktif olanlar
 const ORT = ((J('rehber/kaynak/ortaklar.json') || {}).ortaklar || []).filter(o => o.aktif);
-const out = {ort: ORT, pt: PT, son_kontrol: [vt, vg, bv, tk, yk, tv, sg].map(x => x && x.son_kontrol).filter(Boolean).sort().pop(), ulkeler: O};
+const out = {ort: ORT, pt: PT, son_kontrol: [vt, vg, bv, tk, yk, tv, sg].map(x => x && x.son_kontrol).filter(Boolean).sort().pop(), ulkeler: O, ftek: FTEK};
 fs.writeFileSync(__dirname + '/ulkeler-ozet.json', JSON.stringify(out));
 console.log('ülke özeti:', Object.keys(O).length, 'ülke,', Math.round(JSON.stringify(out).length / 1024), 'KB');

@@ -143,6 +143,7 @@ for (const t of turkList) {
   extra += '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(TRV.kaynak) + '" rel="noopener">' + esc(TRV.kaynak_adi) + '</a> · ' + esc(ui('tr').kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
   if (basIso.has(u.iso)) extra += '<p><a href="/tr/basvuru-' + u.iso.toLowerCase() + '/">' + esc(fill(S.basvuru, {c})) + '</a></p>';
   if (ULKE_ISO.has(u.iso)) extra += '<p><a href="/tr/ulke-' + u.iso.toLowerCase() + '/">' + esc(fill(S.ulke, {c})) + '</a></p>';
+  if (u.iso === 'GR' && M.ada) extra += '<p><a href="' + M.ada.tr.p + '">' + esc(fill(M.ada.tr.t, {y: yil})) + '</a></p>';
   extra += '<p class="seo-not">' + esc(TRV.genel_not) + '</p>';
   add({path: '/tr/vize/' + t.sl + '/', lang: 'tr', key: 'vize', group: 'tv:' + u.iso, title: sfx(title), h1: fill(S.t, {c, y: yil}).replace(/ \(\d{4}\)$/, ''), desc, extra,
     crumbs: [[ui('tr').ana, '/tr/'], [S.liste, '/tr/vize/']], dateModified: TRV.son_kontrol, basedOn: TRV.kaynak, country: true});
@@ -198,6 +199,41 @@ if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.u
     const t = M.ulke[l] || M.ulke.en;
     add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill(t[1], {c}),
       crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol});
+  }
+}
+// Yunan adalarına kapıda vize (TR/EN/DE): veri Seyahatim uyarılarından (resmi mfa.gr kaynağı).
+const ADAF = P + 'seyahatim/kok/uyarilar.json';
+const findAda = o => { if (o && typeof o === 'object') { if (typeof o.kaynak === 'string' && /lana-zochiou/.test(o.kaynak) && o.metin) return o; for (const v of Object.values(o)) { const r = findAda(v); if (r) return r; } } return null; };
+const ADA = fs.existsSync(ADAF) && M.ada ? findAda(JSON.parse(fs.readFileSync(ADAF, 'utf8'))) : null;
+if (ADA) for (const [l, a] of Object.entries(M.ada)) {
+  const own = modLangs('vize').includes(l) && a.p.startsWith('/' + l + '/vize/');
+  const gr = l === 'tr' ? turkList.find(t => t.u.iso === 'GR') : null;
+  let extra = '<p class="seo-durum"><b>' + esc(ADA.metin[l] || ADA.metin.en) + '</b></p>' + a.n.map(x => '<p>' + esc(x) + '</p>').join('');
+  extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(ADA.kaynak) + '" rel="noopener">' + esc(ADA.kaynak_adi) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
+  extra += '<p><a href="' + (l === 'tr' ? '/tr/basvuru-gr/' : '/' + l + '/sihirbaz-gr/') + '">' + esc(a.v) + '</a>' + (gr ? ' · <a href="/tr/vize/' + gr.sl + '/">' + esc(gr.ad) + '</a>' : '') + '</p>';
+  add({path: a.p, lang: l, key: 'vize', group: 'ada', title: sfx(fill(a.t, {y: yil})), h1: fill(a.t, {y: yil}).replace(/ \(\d{4}\)/, ''), desc: a.d, extra,
+    crumbs: [[ui(l).ana, '/' + l + '/']], dateModified: TRV.son_kontrol, basedOn: ADA.kaynak, country: own, noRoute: !own, top: !own});
+}
+// Vize başvuru sihirbazı (/<dil>/sihirbaz/ ve /<dil>/sihirbaz-<iso>/): içerik kabuktaki viewWizard() ile çizilir.
+const SHZF = P + 'sihirbaz/kurallar.json';
+const SHZD = fs.existsSync(SHZF) && /viewWizard/.test(code) ? JSON.parse(fs.readFileSync(SHZF, 'utf8')) : null;
+if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr', 'en']).includes(x))) {
+  const t = M.sihirbaz[l] || M.sihirbaz.en, kap = (SHZD.kapsam || {})[l] || (SHZD.kapsam || {}).en || '';
+  const kay = Object.values(SHZD.kaynaklar || {}).filter(k => Array.isArray(k) && /^https:/.test(k[1]));
+  const src = kay.length ? '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': ' + kay.map(k => '<a href="' + esc(k[1]) + '" rel="noopener">' + esc(k[0]) + '</a>').join(' · ') + ' · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>' : '';
+  let dn; try { dn = new Intl.DisplayNames([l], {type: 'region'}); } catch (e) { dn = null; }
+  const ul = Object.keys(SHZD.sonuclar).map(iso => [iso, l === 'tr' ? SHZD.sonuclar[iso].ad : ((dn && dn.of(iso)) || SHZD.sonuclar[iso].ad)]).sort((a, b) => a[1].localeCompare(b[1], l));
+  add({path: '/' + l + '/sihirbaz/', lang: l, key: 'sihirbaz', group: 'sz', title: sfx(fill(t[0], {y: yil})), h1: fill(t[0], {y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), desc: t[1], lede: kap,
+    extra: '<ul>' + ul.map(([iso, c]) => '<li><a href="/' + l + '/sihirbaz-' + iso.toLowerCase() + '/">' + esc(fill(t[2], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, '')) + '</a></li>').join('') + '</ul>' + src,
+    crumbs: [[ui(l).ana, '/' + l + '/']], dateModified: SHZD.son_kontrol});
+  for (const [iso, c] of ul) {
+    const r = SHZD.sonuclar[iso];
+    let extra = '';
+    if (l === 'tr' && r.nereye) extra += '<p>' + esc(r.nereye) + '</p>';
+    if (r.resmi) extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(r.resmi.url) + '" rel="noopener">' + esc(r.resmi.ad) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>';
+    if (ULKE_ISO.has(iso)) extra += '<p><a href="/' + l + '/ulke-' + iso.toLowerCase() + '/">' + esc(fill((M.ulke[l] || M.ulke.en)[0], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, '')) + '</a></p>';
+    add({path: '/' + l + '/sihirbaz-' + iso.toLowerCase() + '/', lang: l, key: 'sihirbaz-' + iso.toLowerCase(), group: 'sz:' + iso, title: sfx(fill(t[2], {c, y: yil})), h1: fill(t[2], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), desc: fill(t[3], {c}), extra,
+      crumbs: [[ui(l).ana, '/' + l + '/'], [fill(t[0], {y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), '/' + l + '/sihirbaz/']], dateModified: SHZD.son_kontrol, basedOn: r.resmi && r.resmi.url});
   }
 }
 // Çerez sayfaları (her dilde)

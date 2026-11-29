@@ -367,6 +367,12 @@ write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title
 // 404: tanımsız adresler (ör. modülün hazır olmadığı dil) kabuğa düşer, dizine eklenmez.
 write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
 
+// Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
+for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
+  if (YAPI.bolumler.some(x => x.id === o)) continue;
+  for (const l of LANGS) { const to = '/' + l + '/' + b.id + '/';
+    write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
+}
 // ---------- 4. sitemap.xml ve robots.txt ----------
 const today = new Date().toISOString().slice(0, 10);
 let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';

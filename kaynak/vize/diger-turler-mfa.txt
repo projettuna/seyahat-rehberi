@@ -1,0 +1,201 @@
+# Dışişleri "Türk Vatandaşlarının Tabi Olduğu Vize Uygulamaları" sayfasından (29.11.2026, Tuna'nın bilgisayarındaki tarayıcıda okundu,
+# sayfa metni SHA-256 2d8d21a81a9895e38ad80bc950abad700525c8b80112bbb3fc3f693377a2d15e). Her ülke için hususi (h), hizmet (z) ve
+# diplomatik (d) pasaportun adının geçtiği cümlelerden otomatik çıkarılan durum: muaf -> vizesiz; tabi -> vize; tabi + sınır kapısı -> kapida;
+# tabi + e-vize -> evize; '-' = metinde ayrıca geçmiyor; '+' ve '?' = karışık, pasaport_turleri.py içinde elle karara bağlanır.
+Afganistan|h:vize|z:vize|d:vize
+Almanya Federal Cumhuriyeti|h:vizesiz|z:vizesiz|d:vizesiz
+Amerika Birleşik Devletleri|h:vize|z:vize|d:vize
+Andorra|h:-|z:-|d:-
+Angola|h:vizesiz|z:vizesiz|d:vizesiz
+Antigua-Barbuda|h:vizesiz|z:vizesiz|d:vizesiz
+Arjantin|h:vizesiz|z:vizesiz|d:vizesiz
+Arnavutluk|h:vizesiz|z:vizesiz|d:vizesiz
+Avustralya|h:vize|z:vize|d:vize
+Avusturya|h:vizesiz|z:vizesiz|d:vizesiz
+Azerbaycan|h:vizesiz|z:vizesiz|d:vizesiz
+Bağımsız Samoa|h:vizesiz|z:vizesiz|d:vizesiz
+Bahamalar|h:vizesiz|z:vizesiz|d:vizesiz
+Bahreyn|h:vizesiz|z:vizesiz|d:vizesiz
+Bangladeş|h:vizesiz|z:vizesiz|d:vizesiz
+Barbados|h:vizesiz|z:vizesiz|d:vizesiz
+Belarus|h:vizesiz|z:vizesiz|d:vizesiz
+Belçika|h:vizesiz|z:vizesiz|d:vizesiz
+Belize|h:vizesiz|z:vizesiz|d:vizesiz
+Benin|h:vize|z:vize|d:vizesiz
+Birleşik Arap Emirlikleri|h:vizesiz|z:vizesiz|d:vizesiz
+Bolivya|h:vizesiz|z:vizesiz|d:vizesiz
+Bosna-Hersek|h:vizesiz|z:vizesiz|d:vizesiz
+Botsvana|h:vizesiz|z:vizesiz|d:vizesiz
+Brezilya|h:vizesiz|z:vizesiz|d:vizesiz
+Brunei|h:vizesiz|z:vizesiz|d:vizesiz
+Bulgaristan|h:vizesiz|z:vizesiz|d:vizesiz
+Burkina Faso|h:vize|z:vize|d:vizesiz
+Burundi|h:vize|z:vize|d:vizesiz
+Butan|h:vize|z:vize|d:vize
+Cabo Verde|h:vize|z:vize|d:vize
+Cezayir|h:vizesiz|z:vizesiz|d:vizesiz
+Cibuti|h:vizesiz|z:vizesiz|d:vizesiz
+Çad|h:vizesiz|z:vizesiz|d:vizesiz
+Çek Cumhuriyeti|h:vizesiz|z:vizesiz|d:vizesiz
+Çin Halk Cumhuriyeti|h:vizesiz|z:vizesiz|d:vizesiz
+Danimarka|h:vizesiz|z:vizesiz|d:vizesiz
+Doğu Timor|h:vize|z:vize|d:vize
+Dominika|h:vizesiz|z:vizesiz|d:vizesiz
+Dominik Cumhuriyeti|h:vizesiz|z:vizesiz|d:vizesiz
+Ekvator|h:vizesiz|z:vizesiz|d:vizesiz
+Ekvator Ginesi|h:vizesiz|z:vizesiz|d:vizesiz
+El Salvador|h:vizesiz|z:vizesiz|d:vizesiz
+Endonezya|h:vizesiz|z:vizesiz|d:vizesiz
+Eritre|h:vize|z:vize|d:vize
+Ermenistan|h:vize|z:vize|d:vize
+Estonya|h:vizesiz|z:vizesiz|d:vizesiz
+Etiyopya|h:vize|z:vize|d:vizesiz
+Esvatini|h:-|z:-|d:-
+Fas|h:vizesiz|z:vizesiz|d:vizesiz
+Fiji|h:vizesiz|z:vizesiz|d:vizesiz
+Fildişi Sahili|h:vizesiz|z:vizesiz|d:vizesiz
+Filipinler|h:vizesiz|z:vizesiz|d:vizesiz
+Filistin|h:-|z:-|d:-
+Finlandiya|h:vizesiz|z:vizesiz|d:vizesiz
+Fransa|h:vizesiz|z:vizesiz|d:vizesiz
+Gabon|h:vizesiz|z:vizesiz|d:vizesiz
+Gambiya|h:vize|z:vize|d:vizesiz
+Gana|h:vize|z:vize|d:vizesiz
+Gine|h:vize|z:vize|d:vizesiz
+Gine Bissau|h:vizesiz|z:vizesiz|d:vizesiz
+Grenada|h:vizesiz|z:vizesiz|d:vizesiz
+Guatemala|h:vizesiz|z:vizesiz|d:vizesiz
+Guyana|h:vizesiz|z:vizesiz|d:vizesiz
+Güney Afrika Cumhuriyeti|h:vizesiz|z:vizesiz|d:vizesiz
+Güney Sudan|h:vize|z:vize|d:vizesiz
+Gürcistan|h:vizesiz|z:vizesiz|d:vizesiz
+Haiti|h:vize|z:vize|d:vize
+Hırvatistan|h:vizesiz|z:vizesiz|d:vizesiz
+Hindistan|h:vize|z:vize|d:vizesiz
+Hollanda|h:vizesiz+vize|z:vizesiz|d:vizesiz
+Hollanda Antilleri (Curacao,St. Maarten, Bonaire, St. Eustatius ve Saba)|h:vizesiz|z:vize|d:vizesiz
+Honduras|h:vizesiz|z:vizesiz|d:vizesiz
+Hong Kong Özel İdare Bölgesi|h:vizesiz|z:vizesiz|d:vizesiz
+Irak|h:vizesiz|z:vizesiz|d:vizesiz
+İngiltere|h:vize|z:vize|d:vize
+İran|h:vizesiz|z:vizesiz|d:vizesiz
+İrlanda|h:vize+vizesiz|z:vize+vizesiz|d:vizesiz
+İspanya|h:vizesiz|z:vizesiz|d:vizesiz
+İsrail|h:vizesiz|z:vizesiz|d:vizesiz
+İsveç|h:vizesiz|z:vizesiz|d:vizesiz
+İsviçre|h:vizesiz|z:vizesiz|d:vizesiz
+İtalya|h:vizesiz|z:vizesiz|d:vizesiz
+İzlanda|h:vizesiz|z:vizesiz|d:vizesiz
+Jamaika|h:vizesiz|z:vizesiz|d:vizesiz
+Japonya|h:vizesiz|z:vizesiz|d:vizesiz
+Kamboçya|h:vizesiz|z:vizesiz|d:vizesiz
+Kamerun|h:vizesiz+vize|z:vizesiz+vize|d:vizesiz+vize
+Kanada|h:vize|z:vize|d:vize
+Karadağ|h:vizesiz|z:vizesiz|d:vizesiz
+Katar|h:vizesiz|z:vizesiz|d:vizesiz
+Kazakistan|h:vizesiz|z:vizesiz|d:vizesiz
+Kenya|h:vizesiz|z:vizesiz|d:vizesiz
+Kıbrıs Rum Kesimi (GKRY)|h:vize|z:vize|d:vize
+Kırgızistan|h:vizesiz|z:vizesiz|d:vizesiz
+Kiribati|h:vize|z:vize|d:vizesiz
+KKTC|h:vizesiz|z:vizesiz|d:vizesiz
+Kolombiya|h:vizesiz|z:vizesiz|d:vizesiz
+Komorlar Birliği|h:kapida|z:kapida|d:kapida
+Kongo|h:vize|z:vize|d:vizesiz
+Kongo Demokratik Cumhuriyeti|h:vize|z:vize|d:vizesiz
+Kore Cumhuriyeti (Güney Kore)|h:vizesiz|z:vizesiz|d:vizesiz
+Kore Demokratik Halk Cumhuriyeti (Kuzey)|h:vize|z:vize|d:vize
+Kosova|h:vizesiz|z:vizesiz|d:vizesiz
+Kosta Rika|h:vizesiz|z:vizesiz|d:vizesiz
+Kuveyt|h:vizesiz|z:vizesiz|d:vizesiz
+Kuzey Makedonya|h:vizesiz|z:vizesiz|d:vizesiz
+Küba|h:vizesiz|z:vizesiz|d:vizesiz
+Laos|h:vize|z:vize|d:vizesiz
+Lesotho|h:vize|z:vize|d:vize
+Letonya|h:vizesiz|z:vizesiz|d:vizesiz
+Liberya|h:vize|z:vize|d:vizesiz
+Libya|h:vizesiz|z:vizesiz|d:vizesiz
+Lihtenştayn|h:vizesiz|z:vizesiz|d:vizesiz
+Litvanya|h:vizesiz|z:vizesiz|d:vizesiz
+Lübnan|h:vizesiz|z:vizesiz|d:vizesiz
+Lüksemburg|h:vizesiz|z:vizesiz|d:vizesiz
+Macaristan|h:vizesiz|z:vizesiz|d:vizesiz
+Madagaskar|h:kapida|z:kapida|d:kapida
+Makao Özel İdare Bölgesi|h:vizesiz|z:vizesiz|d:vizesiz
+Malavi|h:?|z:?|d:?
+Maldivler|h:-|z:-|d:-
+Malezya|h:vizesiz|z:vizesiz|d:vizesiz
+Mali|h:vize|z:vize|d:vizesiz
+Malta|h:vizesiz|z:vizesiz|d:vizesiz
+Marşal Adaları|h:-|z:-|d:-
+Mauritius|h:vizesiz|z:vizesiz|d:vizesiz
+Meksika|h:vize+evize|z:vize+evize|d:vizesiz+evize+vize
+Mısır|h:vizesiz|z:vizesiz|d:vizesiz
+Mikronezya|h:vize|z:vize|d:vize
+Moğolistan|h:vizesiz|z:vizesiz|d:vizesiz
+Moldova|h:vizesiz|z:vizesiz|d:vizesiz
+Monako|h:vizesiz|z:vizesiz|d:vizesiz
+Moritanya|h:vizesiz|z:vizesiz|d:vizesiz
+Mozambik|h:vizesiz|z:vizesiz|d:vizesiz
+Myanmar (Burma veya Birmanya)|h:vize|z:vize|d:vize
+Namibya|h:vize|z:vizesiz|d:vizesiz
+Nauru|h:vize|z:vize|d:vize
+Nepal|h:vize|z:vize|d:vize
+Nijer|h:vizesiz|z:vizesiz|d:vizesiz
+Nijerya|h:vize|z:vize|d:vizesiz
+Nikaragua|h:vizesiz|z:vizesiz|d:vizesiz
+Norveç|h:vizesiz|z:vizesiz|d:vizesiz
+Oman (Umman)|h:vizesiz|z:vizesiz|d:vizesiz
+Orta Afrika Cumhuriyeti|h:vize|z:vize|d:vize
+Özbekistan|h:vizesiz|z:vizesiz|d:vizesiz
+Pakistan|h:vizesiz|z:vizesiz|d:vizesiz
+Palau Cumhuriyeti|h:vizesiz|z:vizesiz|d:vizesiz
+Panama|h:vizesiz|z:vizesiz|d:vizesiz
+Papua Yeni Gine|h:vize|z:vize|d:vize
+Paraguay|h:vizesiz|z:vizesiz|d:vizesiz
+Peru|h:vizesiz|z:vizesiz|d:vizesiz
+Polonya|h:vizesiz|z:vizesiz|d:vizesiz
+Portekiz|h:vizesiz|z:vizesiz|d:vizesiz
+Romanya|h:vizesiz|z:vizesiz|d:vizesiz
+Ruanda|h:vizesiz|z:vizesiz|d:vizesiz
+Rusya Federasyonu|h:vizesiz|z:vizesiz|d:vizesiz
+Sao Tome ve Principe|h:vizesiz|z:vizesiz|d:vizesiz
+St. Christopher (St. Kitts) ve Nevis|h:vizesiz|z:vizesiz|d:vizesiz
+St. Lucia|h:vizesiz|z:vizesiz|d:vizesiz
+St. Vincent-Grenadines|h:vizesiz|z:vizesiz|d:vizesiz
+Senegal|h:vize|z:vize|d:vizesiz
+Seyşeller|h:-|z:-|d:-
+Sırbistan|h:vizesiz|z:vizesiz|d:vizesiz
+Sierra Leone|h:vizesiz|z:vizesiz|d:vizesiz
+Singapur|h:vizesiz|z:vizesiz|d:vizesiz
+Slovakya|h:vizesiz|z:vizesiz|d:vizesiz
+Slovenya|h:vizesiz|z:vizesiz|d:vizesiz
+Solomon Adaları|h:vize|z:vize|d:vize
+Somali|h:vizesiz|z:vizesiz|d:vizesiz
+Sri Lanka|h:kapida|z:kapida|d:kapida
+Sudan|h:vize|z:vize|d:vizesiz
+Surinam|h:vizesiz|z:vizesiz|d:vizesiz
+Suriye|h:-|z:-|d:-
+Suudi Arabistan|h:vizesiz|z:kapida|d:vizesiz
+Şili|h:vizesiz|z:vizesiz|d:vizesiz
+Tacikistan|h:vizesiz|z:vizesiz|d:vizesiz
+Tanzanya|h:vizesiz|z:vizesiz|d:vizesiz
+Tayland|h:vizesiz|z:vizesiz|d:vizesiz
+Tayvan|h:vize|z:vize|d:vize
+Togo|h:vize|z:vize|d:vizesiz
+Tonga|h:vizesiz|z:vizesiz|d:vizesiz
+Trinidad-Tobago|h:vizesiz|z:vizesiz|d:vizesiz
+Tunus|h:vizesiz|z:vizesiz|d:vizesiz
+Tuvalu|h:vizesiz|z:vizesiz|d:vizesiz
+Uganda|h:vize|z:vize|d:vizesiz
+Ukrayna|h:vizesiz|z:vizesiz|d:vizesiz
+Uruguay|h:vizesiz|z:vizesiz|d:vizesiz
+Ürdün|h:vizesiz|z:vizesiz|d:vizesiz
+Vanuatu|h:vizesiz|z:vizesiz|d:vizesiz
+Venezuella|h:vizesiz|z:vizesiz|d:vizesiz
+Vietnam|h:vizesiz|z:vizesiz|d:vizesiz
+Yemen|h:vizesiz|z:vizesiz|d:vizesiz
+Yeni Zelanda|h:vize|z:vize|d:vize
+Yunanistan|h:vizesiz|z:vizesiz|d:vizesiz
+Zambiya|h:vizesiz|z:vizesiz|d:vizesiz
+Zimbabve|h:vizesiz|z:vizesiz|d:vizesiz

@@ -39,7 +39,51 @@
     "baslik": "Kaydet, yola çıkmadan bak.",
     "alt": "11 dilde, ücretsiz"
    }
-  ]
+  ],
+  "aciklama": "Yola çıkmadan önce doğru bilgi. VeroTrip vize, sınır kapısı, gümrük ve sahte vize sitesi uyarılarını resmi kaynaklardan derleyen ücretsiz bir seyahat rehberi. Her bilginin yanında kaynağı ve son kontrol tarihi var. Vize, randevu ya da sigorta satmıyoruz ve hiçbir resmi kurumla bağlantılı değiliz.\n\nverotrip.com, 11 dilde.\n\n#seyahat #vize #schengen #sılayolu #gurbetçi",
+  "en": {
+   "kaynak": "verotrip.com",
+   "kareler": [
+    {
+     "tip": "kapak",
+     "ust": "A travel guide you can trust",
+     "baslik": "We check official sources before we share travel information.",
+     "alt": "Visas · border crossings · customs · fake website alerts"
+    },
+    {
+     "tip": "liste",
+     "ust": "What you'll find",
+     "baslik": "Everything to check before you travel, in one place",
+     "maddeler": [
+      "Visas: the rules for Turkish citizens in 198 countries",
+      "Is this site official? Spot fake visa and appointment websites",
+      "Road trips: vignettes, motorway tolls, border crossings",
+      "Customs allowances and a travel checklist"
+     ]
+    },
+    {
+     "tip": "liste",
+     "ust": "Our rules",
+     "baslik": "How we earn your trust",
+     "maddeler": [
+      "Every fact comes from an official source",
+      "Every fact shows when we last checked it",
+      "We do not sell visas, appointments or insurance",
+      "We update when an official source changes",
+      "We are not affiliated with any government body"
+     ]
+    },
+    {
+     "tip": "son",
+     "ust": "verotrip.com",
+     "baslik": "Save this and check before you go.",
+     "alt": "Free, in 11 languages"
+    }
+   ],
+   "aciklama": "The right information before you travel. VeroTrip is a free travel guide that brings together visa rules, border crossings, customs allowances and fake visa website alerts from official sources. Every fact shows its source and the date we last checked it. We do not sell visas, appointments or insurance, and we are not affiliated with any government body.\n\nverotrip.com, in 11 languages.\n\n#travel #visa #schengen #turkiye #traveltips",
+   "kontrol": "29 Nov 2026",
+   "dil": "en"
+  }
  },
  "g02-almanya-idata": {
   "baslik": "Almanya vizesi resmi başvuru adresi",
@@ -88,7 +132,58 @@
     "baslik": "Kaydet, arkadaşına gönder.",
     "alt": "VeroTrip hiçbir resmi kurumla bağlantılı değildir"
    }
-  ]
+  ],
+  "aciklama": "Almanya'nın Türkiye'deki temsilciliklerine göre vize başvurularında dış hizmet sağlayıcı olarak yalnızca iDATA çalışıyor. Randevu satan sitelere ve hesaplara itibar etme; başvurmadan önce adresi kontrol et.\n\nKaynak: tuerkei.diplo.de, son kontrol 29.11.2026.\nAdres kontrolü: verotrip.com\n\n#almanyavizesi #schengen #vize #seyahat",
+  "en": {
+   "kaynak": "German missions in Türkiye (tuerkei.diplo.de)",
+   "kareler": [
+    {
+     "tip": "kapak",
+     "ust": "Is this site official?",
+     "baslik": "German visa applications in Türkiye go through one provider: iDATA",
+     "alt": "Check the address before you apply"
+    },
+    {
+     "tip": "liste",
+     "ust": "What the official source says",
+     "baslik": "German missions in Türkiye",
+     "maddeler": [
+      "iDATA is the only external service provider for visa applications",
+      "Official website: idata.com.tr",
+      "Details on the missions' own page: tuerkei.diplo.de"
+     ]
+    },
+    {
+     "tip": "liste",
+     "ust": "Warning signs",
+     "baslik": "Stop if you see any of these",
+     "maddeler": [
+      "A website or account selling appointments for a fee",
+      "An application form that is not on idata.com.tr",
+      "Someone asking for passport or card details by message"
+     ]
+    },
+    {
+     "tip": "liste",
+     "ust": "Check it yourself",
+     "baslik": "Find out whether a website is official",
+     "maddeler": [
+      "Paste the address into the website checker on verotrip.com",
+      "30 official domains, each with its source",
+      "Free, no sign-up needed"
+     ]
+    },
+    {
+     "tip": "son",
+     "ust": "verotrip.com",
+     "baslik": "Save this and share it with a friend.",
+     "alt": "VeroTrip is not affiliated with any government body"
+    }
+   ],
+   "aciklama": "According to Germany's missions in Türkiye, iDATA is the only external service provider for visa applications. Do not trust websites or accounts that sell appointments, and check the address before you apply.\n\nSource: tuerkei.diplo.de, last checked 29 Nov 2026.\nWebsite checker: verotrip.com\n\n#germanyvisa #schengen #visa #travel",
+   "kontrol": "29 Nov 2026",
+   "dil": "en"
+  }
  },
  "g03-gumruk": {
   "baslik": "Gümrük muafiyeti",
@@ -116,8 +211,8 @@
     "ust": "Hediyelik eşya",
     "baslik": "Kişisel ve hediyelik eşya",
     "maddeler": [
-     "Toplam değeri 430 €'ya kadar",
-     "15 yaşından küçükler için 150 €'ya kadar"
+     "Toplam değeri 430 avroya kadar",
+     "15 yaşından küçükler için 150 avroya kadar"
     ]
    },
    {
@@ -126,7 +221,47 @@
     "baslik": "Yola çıkmadan kontrol listene ekle.",
     "alt": "Sınırlar değişirse sitede güncelleriz"
    }
-  ]
+  ],
+  "aciklama": "Türkiye'ye dönerken yolcu beraberinde vergisiz getirebileceğin miktarlar: 600 sigara; alkol oranı %22'nin üstündeyse 1 litre, altındaysa 2 litre (18 yaş ve üstü); hediyelik eşyada 430 avro (15 yaş altı 150 avro).\n\nKaynak: Ticaret Bakanlığı, son kontrol 29.11.2026.\nTüm kontrol listesi: verotrip.com\n\n#gümrük #sılayolu #gurbetçi #seyahat",
+  "en": {
+   "kaynak": "Ministry of Trade of Türkiye, passenger goods FAQ",
+   "kareler": [
+    {
+     "tip": "kapak",
+     "ust": "Coming back to Türkiye",
+     "baslik": "How much can you bring through customs duty-free?",
+     "alt": "Personal allowances for travellers"
+    },
+    {
+     "tip": "liste",
+     "ust": "Tobacco and alcohol (18 and over)",
+     "baslik": "Tobacco and alcohol",
+     "maddeler": [
+      "600 cigarettes",
+      "1 litre of drinks over 22% alcohol",
+      "2 litres of drinks at 22% or below"
+     ]
+    },
+    {
+     "tip": "liste",
+     "ust": "Gifts",
+     "baslik": "Personal items and gifts",
+     "maddeler": [
+      "Total value up to €430",
+      "Up to €150 for children under 15"
+     ]
+    },
+    {
+     "tip": "son",
+     "ust": "verotrip.com",
+     "baslik": "Add it to your travel checklist.",
+     "alt": "If the limits change, we update the site"
+    }
+   ],
+   "aciklama": "What you can bring into Türkiye duty-free as a passenger: 600 cigarettes; 1 litre of drinks over 22% alcohol or 2 litres at 22% or below (18 and over); gifts and personal items up to €430 (€150 for children under 15).\n\nSource: Ministry of Trade of Türkiye, last checked 29 Nov 2026.\nFull checklist: verotrip.com\n\n#customs #turkiye #travel #traveltips",
+   "kontrol": "29 Nov 2026",
+   "dil": "en"
+  }
  },
  "g04-cikis-harci": {
   "baslik": "Yurt dışı çıkış harcı",
@@ -137,7 +272,7 @@
     "tip": "kapak",
     "ust": "Yurt dışı çıkış harcı",
     "baslik": "2026'da 1.250 TL",
-    "alt": "Kimler muaf? Yanda."
+    "alt": "Kimler muaf? Kaydırarak gör."
    },
    {
     "tip": "liste",
@@ -156,7 +291,39 @@
     "baslik": "Tutar her yıl yeniden değerlemeyle değişir.",
     "alt": "2027 tutarı açıklanınca güncelleyeceğiz"
    }
-  ]
+  ],
+  "aciklama": "Yurt dışı çıkış harcı 2026'da 1.250 TL. Yurt dışında oturma izni olanlar, 7 yaşından küçükler, KKTC'ye kimlik kartıyla gidenler ve pasavanla çıkanlar muaf. Tutar her yıl yeniden değerlemeyle değişiyor; 2027 tutarı açıklanınca güncelleyeceğiz.\n\nKaynak: Resmî Gazete, 31.12.2025, sayı 33124.\nverotrip.com\n\n#yurtdışıçıkışharcı #seyahat #pasaport",
+  "en": {
+   "kaynak": "Official Gazette of Türkiye, 31.12.2025, no. 33124",
+   "kareler": [
+    {
+     "tip": "kapak",
+     "ust": "Türkiye departure fee",
+     "baslik": "1,250 TL in 2026",
+     "alt": "Who is exempt? Swipe to see."
+    },
+    {
+     "tip": "liste",
+     "ust": "Exempt",
+     "baslik": "Who does not pay",
+     "maddeler": [
+      "Holders of a residence permit abroad",
+      "Children under 7",
+      "Travellers to the TRNC with an ID card",
+      "Travellers leaving with a border pass (pasavan)"
+     ]
+    },
+    {
+     "tip": "son",
+     "ust": "verotrip.com",
+     "baslik": "The amount is revalued every year.",
+     "alt": "We will update it when the 2027 amount is announced"
+    }
+   ],
+   "aciklama": "Türkiye's departure fee for its citizens is 1,250 TL in 2026. Holders of a residence permit abroad, children under 7, travellers to the TRNC with an ID card and travellers leaving with a border pass are exempt. The amount is revalued every year; we will update it when the 2027 amount is announced.\n\nSource: Official Gazette of Türkiye, 31.12.2025, no. 33124.\nverotrip.com\n\n#turkiye #travel #passport",
+   "kontrol": "29 Nov 2026",
+   "dil": "en"
+  }
  },
  "g05-nakit": {
   "baslik": "Nakit beyan sınırı",
@@ -175,7 +342,7 @@
     "baslik": "Beyan gerekir",
     "maddeler": [
      "185.000 TL'nin üstünde Türk parası",
-     "10.000 €'nun üstünde döviz"
+     "10.000 avronun üstünde döviz"
     ]
    },
    {
@@ -183,10 +350,42 @@
     "ust": "AB'ye girerken",
     "baslik": "Beyan gerekir",
     "maddeler": [
-     "10.000 € ve üzeri nakit"
+     "10.000 avro ve üzeri nakit"
     ]
    }
-  ]
+  ],
+  "aciklama": "Nakit taşıyorsan: Türkiye'den çıkarken 185.000 TL'nin üstündeki Türk parasını ve 10.000 avronun üstündeki dövizi beyan etmen gerekiyor. AB'ye girerken 10.000 avro ve üzeri nakit beyan ediliyor.\n\nKaynak: Resmî Gazete 28.03.2025; 32 Sayılı Karar Tebliği; AB Tüzüğü 2018/1672. Son kontrol 29.11.2026.\nverotrip.com\n\n#gümrük #seyahat #gurbetçi",
+  "en": {
+   "kaynak": "Official Gazette 28.03.2025; Decree No. 32 Communiqué; EU Regulation 2018/1672",
+   "kareler": [
+    {
+     "tip": "kapak",
+     "ust": "Carrying cash?",
+     "baslik": "Know the customs declaration limits",
+     "alt": "Leaving Türkiye and entering the EU"
+    },
+    {
+     "tip": "liste",
+     "ust": "Leaving Türkiye",
+     "baslik": "You must declare",
+     "maddeler": [
+      "Turkish lira over 185,000 TL",
+      "Foreign currency over €10,000"
+     ]
+    },
+    {
+     "tip": "liste",
+     "ust": "Entering the EU",
+     "baslik": "You must declare",
+     "maddeler": [
+      "Cash of €10,000 or more"
+     ]
+    }
+   ],
+   "aciklama": "Carrying cash? When leaving Türkiye, you must declare Turkish lira over 185,000 TL and foreign currency over €10,000. When entering the EU, cash of €10,000 or more must be declared.\n\nSources: Official Gazette of Türkiye, 28.03.2025; Decree No. 32 Communiqué; EU Regulation 2018/1672. Last checked 29 Nov 2026.\nverotrip.com\n\n#customs #travel #turkiye",
+   "kontrol": "29 Nov 2026",
+   "dil": "en"
+  }
  },
  "g06-yunan-adalari": {
   "baslik": "Yunan adaları kapıda vize",
@@ -196,8 +395,8 @@
    {
     "tip": "kapak",
     "ust": "Yunan adaları",
-    "baslik": "12 adaya kapıda vize devam ediyor",
-    "alt": "31 Mart 2026'dan itibaren 1 yıl"
+    "baslik": "12 adada kapıda vize sürüyor",
+    "alt": "Türk vatandaşları için, 31 Mart 2026'dan itibaren 1 yıl"
    },
    {
     "tip": "liste",
@@ -225,6 +424,47 @@
     "baslik": "Mart 2027'de uzatmayı yeniden kontrol edeceğiz.",
     "alt": "Kaydet, tatilden önce bak"
    }
-  ]
+  ],
+  "aciklama": "Türk vatandaşları için 12 Yunan adasında kapıda vize uygulaması 31 Mart 2026'dan itibaren 1 yıl uzatıldı. En fazla 7 gün kalış, yalnızca resmi giriş noktalarında. Ücret resmi metinde yer almıyor.\n\nKaynak: Yunanistan Dışişleri Bakanlığı sözcü brifingi, 31.03.2026. Son kontrol 29.11.2026.\nverotrip.com\n\n#yunanadaları #kapıdavize #rodos #midilli #seyahat",
+  "en": {
+   "kaynak": "Hellenic Ministry of Foreign Affairs spokesperson briefing, 31.03.2026",
+   "kareler": [
+    {
+     "tip": "kapak",
+     "ust": "Greek islands",
+     "baslik": "Visa on arrival continues on 12 islands",
+     "alt": "For Turkish citizens, for one year from 31 March 2026"
+    },
+    {
+     "tip": "liste",
+     "ust": "Islands",
+     "baslik": "Which islands?",
+     "maddeler": [
+      "Rhodes, Kos, Kalymnos, Leros, Patmos",
+      "Lesbos, Chios, Samos, Lemnos",
+      "Kastellorizo, Symi, Samothrace"
+     ]
+    },
+    {
+     "tip": "liste",
+     "ust": "Rules",
+     "baslik": "What you need to know",
+     "maddeler": [
+      "Stays of up to 7 days",
+      "Only at official entry points",
+      "The fee is not stated in the official text"
+     ]
+    },
+    {
+     "tip": "son",
+     "ust": "verotrip.com",
+     "baslik": "We will check for a new extension in March 2027.",
+     "alt": "Save this and check before your holiday"
+    }
+   ],
+   "aciklama": "Visa on arrival for Turkish citizens on 12 Greek islands has been extended for one year from 31 March 2026. Stays of up to 7 days, only at official entry points. The fee is not stated in the official text.\n\nSource: Hellenic Ministry of Foreign Affairs spokesperson briefing, 31.03.2026. Last checked 29 Nov 2026.\nverotrip.com\n\n#greekislands #visaonarrival #rhodes #travel",
+   "kontrol": "29 Nov 2026",
+   "dil": "en"
+  }
  }
 }

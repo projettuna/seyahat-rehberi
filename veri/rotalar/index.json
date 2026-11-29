@@ -1,0 +1,109 @@
+{
+ "son_kontrol": "2026-11-29",
+ "hedefler": {
+  "TR": "TR",
+  "AT": "schengen",
+  "BE": "schengen",
+  "BG": "schengen",
+  "HR": "schengen",
+  "CZ": "schengen",
+  "DK": "schengen",
+  "EE": "schengen",
+  "FI": "schengen",
+  "FR": "schengen",
+  "DE": "schengen",
+  "GR": "schengen",
+  "HU": "schengen",
+  "IS": "schengen",
+  "IT": "schengen",
+  "LV": "schengen",
+  "LI": "schengen",
+  "LT": "schengen",
+  "LU": "schengen",
+  "MT": "schengen",
+  "NL": "schengen",
+  "NO": "schengen",
+  "PL": "schengen",
+  "PT": "schengen",
+  "RO": "schengen",
+  "SK": "schengen",
+  "SI": "schengen",
+  "ES": "schengen",
+  "SE": "schengen",
+  "CH": "schengen",
+  "CY": "schengen",
+  "GB": "GB"
+ },
+ "schengen": [
+  "AT",
+  "BE",
+  "BG",
+  "HR",
+  "CZ",
+  "DK",
+  "EE",
+  "FI",
+  "FR",
+  "DE",
+  "GR",
+  "HU",
+  "IS",
+  "IT",
+  "LV",
+  "LI",
+  "LT",
+  "LU",
+  "MT",
+  "NL",
+  "NO",
+  "PL",
+  "PT",
+  "RO",
+  "SK",
+  "SI",
+  "ES",
+  "SE",
+  "CH"
+ ],
+ "pasaport_listeleri": {
+  "TR": "vize/turk-vatandaslari.json"
+ },
+ "durumlar": {
+  "serbest_dolasim": {
+   "tr": "Serbest dolaşım (AB/AEA/İsviçre vatandaşı)",
+   "en": "Free movement (EU/EEA/Swiss citizen)"
+  },
+  "vizesiz": {
+   "tr": "Vize gerekmez",
+   "en": "Visa-free"
+  },
+  "on_izin": {
+   "tr": "Vizesiz, ama yola çıkmadan elektronik izin/kayıt gerekir",
+   "en": "Visa-free, but an electronic travel authorisation is needed before departure"
+  },
+  "evize": {
+   "tr": "Vize gerekir, e-vize alınabilir",
+   "en": "Visa required, e-Visa available"
+  },
+  "kosullu_evize": {
+   "tr": "Vize gerekir; e-vize yalnızca koşullar sağlanırsa",
+   "en": "Visa required; e-Visa only if conditions are met"
+  },
+  "kapida": {
+   "tr": "Vize gerekir, varışta alınabilir",
+   "en": "Visa required, available on arrival"
+  },
+  "vize": {
+   "tr": "Önceden vize gerekir",
+   "en": "Visa required in advance"
+  },
+  "ozel": {
+   "tr": "Özel durum, resmî metne bakın",
+   "en": "Special case, read the official text"
+  },
+  "bilgi_yok": {
+   "tr": "Resmî bilgi bulunamadı",
+   "en": "No official information found"
+  }
+ }
+}

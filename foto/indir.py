@@ -18,9 +18,9 @@ for iso, s in src.items():
     artist = html.unescape(re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", ""))).strip().split("\n")[0].strip()
     raw = os.path.join("/tmp", iso + ".jpg"); open(raw, "wb").write(get(i["thumburl"]))
     for w in (1600, 800):
-        subprocess.run(["convert", raw, "-resize", f"{w}x>", "-strip", "-quality", "72", "-define", "webp:method=6",
+        subprocess.run(["convert", raw, "-resize", f"{w}x>", "-strip", "-quality", "60" if w > 1000 else "66", "-define", "webp:method=6",
                         os.path.join(D, f"{iso.lower()}-{w}.webp")], check=True)
-    out[iso] = {"dosya": s["dosya"], "yer": s["yer"], "sahip": artist[:120], "lisans": lic,
+    out[iso] = {"dosya": s["dosya"], "yer": s["yer"], "sahip": s.get("sahip") or artist[:120], "lisans": lic,
                 "lisans_url": m.get("LicenseUrl", {}).get("value", ""), "sayfa": i["descriptionurl"], "en": i["width"], "boy": i["height"]}
     print("OK", iso, lic, artist[:40])
 json.dump({"kaynak": "Wikimedia Commons", "ulkeler": out}, open(os.path.join(D, "fotolar.json"), "w"), ensure_ascii=False, indent=1)

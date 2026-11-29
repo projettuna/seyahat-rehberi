@@ -423,6 +423,44 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .tool2 .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-top:var(--s3)} .tool2 .go svg{width:16px;height:16px;transition:transform .2s} .tool2:hover .go svg{transform:translateX(3px)}
 @media (max-width:640px){.dests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding:var(--s1) var(--gut) var(--s4);scrollbar-width:none}.dests::-webkit-scrollbar{display:none}.dest{flex:0 0 140px;scroll-snap-align:start}.tool2{min-height:0}}
 main>*,.cblock>*,.wzres>*{min-width:0}
+/* Ülke fotoğrafı (Wikimedia Commons, özgür lisans; sahip ve lisans fotoğrafın üstünde) */
+.chero.has-ph{background:var(--bg);padding-top:0}
+.cph{position:relative;margin:0 calc(50% - 50vw);max-width:none;height:clamp(230px,42vw,480px);overflow:hidden;background:var(--surface-2)}
+.cph img{display:block;width:100%;height:100%;object-fit:cover}
+.cph::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+.cph .back{position:absolute;z-index:1;top:var(--s4);inset-inline-start:max(var(--gut),calc(50% - var(--w)/2));color:#fff;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:7px 14px 7px 10px;border-radius:999px;text-decoration:none;font-size:var(--t-s)}
+.cph figcaption{position:absolute;z-index:1;top:var(--s4);inset-inline-end:max(var(--gut),calc(50% - var(--w)/2));max-width:min(60%,420px);font-size:11px;line-height:1.35;color:#fff;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:5px 10px;border-radius:12px;text-align:end}
+.cph figcaption a{color:inherit}
+.has-ph .ctop{position:relative;margin-top:calc(-1*var(--s8))}
+.has-ph .flag.big{box-shadow:0 0 0 3px var(--bg),0 10px 28px rgba(20,54,95,.22)}
+.dest.ph{padding:0 0 var(--s4);overflow:hidden;gap:var(--s2)}
+.dest.ph{align-content:start}
+.dest.ph .dimg{position:relative;display:block;height:0;padding-bottom:75%;background:var(--surface-2);margin-bottom:var(--s1)}
+.dest.ph .dimg img:first-child{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.dest .dimg .flag{position:absolute;inset-inline-start:10px;bottom:10px;width:30px;height:22px;aspect-ratio:auto;border-radius:5px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.25)}
+.dest.ph>b,.dest.ph>.st{margin-inline:var(--s4)}
+.dest.ph>.st{justify-self:start}
+/* Pasaport türleri (bordo, yeşil, gri, siyah) */
+.pp{display:inline-block;flex:none;width:22px;height:30px;border-radius:3px 5px 5px 3px;background:radial-gradient(circle at 50% 40%,#d9b65c 0 3.5px,transparent 4px),var(--ppc,#7b1e2b);box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.2)}
+.pp.bordo{--ppc:#7b1e2b}.pp.yesil{--ppc:#1f6b43}.pp.gri{--ppc:#6b7280}.pp.siyah{--ppc:#1d1d1f}
+.ppt{display:grid;gap:var(--s3)}
+.ppt>p{margin:0}
+.pplist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.pplist li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s2) var(--s3);background:var(--surface);border-radius:var(--r-s);box-shadow:var(--lift);padding:var(--s3) var(--s4)}
+.pplist .pn{font-weight:600}
+.pplist small{grid-column:2/-1;color:var(--muted);font-size:var(--t-xs);line-height:1.45}
+.pplist .st{justify-self:end}
+.ppt .src2{font-size:var(--t-xs);color:var(--muted)}
+.ppt .src2 a{color:inherit}
+.wzopt .pp{width:18px;height:25px}
+.wzopt:has(.pp){display:flex;align-items:center;gap:var(--s3)}
+.wzfree{display:flex;gap:var(--s4);align-items:flex-start;background:color-mix(in srgb,var(--ok,#1f8a4c) 10%,var(--surface));border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--lift)}
+.wzfree h3{margin:0 0 var(--s2)}
+.wzfree p{margin:0 0 var(--s2)}
+@media (max-width:360px){.pplist li{grid-template-columns:auto 1fr}}
+@media (max-width:560px){.pplist .st{grid-column:2;justify-self:start}.cph figcaption{max-width:52%}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pp.siyah{box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.28)}}
+:root[data-theme="dark"] .pp.siyah{box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.28)}
 .ctop h1{overflow-wrap:anywhere}
 .facts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin-top:var(--s4)}
 .facts span{display:inline-flex;align-items:baseline;gap:8px}.facts small{font-size:var(--t-xs);color:var(--muted);font-weight:600}.facts b{font-family:var(--f-display);font-size:1.1rem}

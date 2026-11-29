@@ -1,0 +1,149 @@
+<title>Dil Bilme Oranları</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bordo bant + iki ölçü sekmesi; her sekmede ülke başına yatay çubuk listesi (tek seri, tek renk), altında kaynak ve yöntem notu. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .sub{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:8px 14px 12px;display:grid;gap:10px}
+.m{font-size:15px;display:grid;gap:3px;padding-top:8px;border-top:1px dashed var(--line)}
+.m:first-child{border-top:0;padding-top:2px}
+.m .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.m .t b{font-weight:600}
+.m .k{color:var(--muted);font-size:13px;font-family:var(--f-mono);margin-inline-end:4px}
+.m .h{color:var(--muted);font-size:14px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap;background:var(--info-soft);color:var(--info)}
+.pill.fk{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+.bars{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.bar{display:grid;grid-template-columns:minmax(7.5rem,11rem) minmax(0,1fr) 4.2rem;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:15px}
+.bar:hover{background:var(--surface)}
+.bar.tr{background:var(--accent-soft);font-weight:600}
+.bar .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:10px;background:var(--line);border-radius:0 4px 4px 0;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0}
+:root[data-theme="dark"] .bar .fill{background:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar .fill{background:var(--link)}}
+.bar .v{font-family:var(--f-mono);font-size:14px;text-align:right;white-space:nowrap}
+.bar .v small{color:var(--muted)}
+.hero{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:9rem;flex:1 1 9rem}
+.tile b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.1}
+.tile span{font-size:14px;color:var(--muted)}
+.method{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.method p{margin:0}
+@media (max-width:480px){.bar{grid-template-columns:minmax(6rem,8.5rem) minmax(0,1fr) 4rem;gap:8px}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow">Dil · Avrupa Komisyonu ve Eurostat verisi</div>
+    <h1>Hangi ülkede İngilizce konuşulur?</h1>
+    <p class="lede">Ülke ülke İngilizce ve yabancı dil bilme oranları. Rakamlar kişilerin kendi beyanına dayanan resmi anketlerden.</p>
+    <nav aria-label="Ölçüler">
+      <a href="#ingilizce" data-tab="ingilizce">İngilizce konuşabilenler</a>
+      <a href="#yabanci" data-tab="yabanci">Yabancı dil (Türkiye dahil)</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="view"></main>
+</div>
+
+<script>
+const D = __DATA__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DN = (()=>{ try { return new Intl.DisplayNames(["tr"], {type:"region"}); } catch(e) { return null; } })();
+const ad = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
+const fmt = v => String(v).replace(".", ",");
+const EB = D.kaynaklar.eb, AES = D.kaynaklar.aes;
+function bars(rows, key, note){
+  const max = 100;
+  return `<ul class="bars">${rows.map(u => { const v = u[key]; const n = note && u[note] ? ` <small title="${esc(AES.notlar[u[note]]||"")}">${u[note]}</small>` : "";
+    return `<li class="bar${u.iso==="TR"?" tr":""}" title="${esc(ad(u.iso))}: %${fmt(v)}"><span class="n">${esc(ad(u.iso))}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v/max*100}%"></span></span><span class="v">%${fmt(v)}${n}</span></li>`; }).join("")}</ul>`;
+}
+function viewEn(){
+  const rows = D.ulkeler.filter(u => u.eb_ingilizce != null).sort((a,b) => b.eb_ingilizce - a.eb_ingilizce || ad(a.iso).localeCompare(ad(b.iso),"tr"));
+  const top = rows[0], low = rows[rows.length-1];
+  return `<section><h2>İngilizce'yi sohbet edecek kadar konuşanlar</h2><p class="intro">15 yaş üstü nüfusta, İngilizce'yi yabancı dil olarak sohbet edebilecek düzeyde konuştuğunu söyleyenlerin oranı. AB'nin 27 ülkesi.</p></section>
+  <div class="hero"><div class="tile"><b>%${EB.ab27.eb_ingilizce}</b><span>AB ortalaması</span></div><div class="tile"><b>%${top.eb_ingilizce}</b><span>En yüksek: ${esc(ad(top.iso))}</span></div><div class="tile"><b>%${low.eb_ingilizce}</b><span>En düşük: ${esc(ad(low.iso))}</span></div></div>
+  ${bars(rows, "eb_ingilizce")}
+  <div class="note"><p>İrlanda ve Malta'da İngilizce çoğunluğun ana dili olduğu için yabancı dil oranı düşük görünür. Ana dili İngilizce olanlar dahil edildiğinde İrlanda %${D.ulkeler.find(u=>u.iso==="IE").eb_ingilizce_ana_dil_dahil}, Malta %${D.ulkeler.find(u=>u.iso==="MT").eb_ingilizce_ana_dil_dahil}.</p></div>
+  <div class="method"><p>Kaynak: <a href="${EB.url}" target="_blank" rel="noopener">${esc(EB.ad)}</a>, <a href="${EB.veri}" target="_blank" rel="noopener">veri tabloları</a> (${esc(EB.tablo)}).</p><p>${esc(EB.kapsam)}. Türkiye bu ankete dahil değil; Türkiye için "Yabancı dil bilenler" sekmesine bakın. Son kontrol ${D.son_kontrol.split("-").reverse().join(".")}.</p></div>`;
+}
+function viewAes(){
+  const rows = D.ulkeler.filter(u => u.aes_yabanci_dil != null).sort((a,b) => b.aes_yabanci_dil - a.aes_yabanci_dil || ad(a.iso).localeCompare(ad(b.iso),"tr"));
+  const tr = D.ulkeler.find(u=>u.iso==="TR");
+  return `<section><h2>En az bir yabancı dil bilenler</h2><p class="intro">25–64 yaş arasında en az bir yabancı dil bildiğini söyleyenlerin oranı. Dil ayrımı yoktur; İngilizce'ye özel bir ölçü değildir. Avrupa'nın çoğunda bilinen ilk yabancı dil İngilizce'dir.</p></section>
+  <div class="hero"><div class="tile"><b>%${fmt(tr.aes_yabanci_dil)}</b><span>Türkiye</span></div><div class="tile"><b>%${fmt(AES.ab27)}</b><span>AB ortalaması</span></div></div>
+  ${bars(rows, "aes_yabanci_dil", "aes_not")}
+  <div class="method"><p>Kaynak: <a href="${AES.url}" target="_blank" rel="noopener">${esc(AES.ad)}</a>, veri güncellemesi ${AES.guncelleme.split("-").reverse().join(".")}.</p><p>b: ${esc(AES.notlar.b)}. u: ${esc(AES.notlar.u)}. İsviçre, Birleşik Krallık, Bosna-Hersek, Kuzey Makedonya ve Arnavutluk için 2022 verisi yayımlanmadı. Son kontrol ${D.son_kontrol.split("-").reverse().join(".")}.</p></div>`;
+}
+function route(){
+  const k = (location.hash||"").slice(1) === "yabanci" ? "yabanci" : "ingilizce";
+  document.getElementById("view").innerHTML = k === "yabanci" ? viewAes() : viewEn();
+  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+window.addEventListener("hashchange", route);
+route();
+</script>

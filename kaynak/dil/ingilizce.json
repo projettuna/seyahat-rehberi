@@ -1,0 +1,248 @@
+{
+ "baslik": "İngilizce ve yabancı dil bilme oranları",
+ "son_kontrol": "2026-11-29",
+ "kaynaklar": {
+  "eb": {
+   "ad": "Avrupa Komisyonu, Special Eurobarometer 540: Europeans and their languages (saha: Eylül–Ekim 2023, yayın: Mayıs 2024)",
+   "url": "https://europa.eu/eurobarometer/surveys/detail/2979",
+   "veri": "https://data.europa.eu/data/datasets/s2979_100_1_sp540_eng",
+   "tablo": "EBs540_Vol_A.xlsx, D48.otherlang (İngilizce'yi yabancı dil olarak sohbet edebilecek düzeyde konuşanlar) ve D48.alllang (ana dili İngilizce olanlar dahil)",
+   "kapsam": "AB 27 ülke, 15 yaş ve üstü, ülke başına yaklaşık 1.000 görüşme; kişinin kendi beyanı",
+   "ab27": {
+    "eb_ingilizce": 47,
+    "eb_ingilizce_ana_dil_dahil": 50
+   },
+   "kontrol": "AB-27 için %47, raporun özetindeki 'English is spoken by about half of the Europeans (47%)' ifadesiyle aynı."
+  },
+  "aes": {
+   "ad": "Eurostat, Adult Education Survey 2022, edat_aes_l21 (25–64 yaş, en az bir yabancı dil bilenler = 100 − hiç bilmeyenler)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_aes_l21/default/table",
+   "guncelleme": "2026-10-27",
+   "ab27": 74.7,
+   "kapsam": "25–64 yaş, kişinin kendi beyanı; dil ayrımı yok (İngilizce'ye özel değil)",
+   "notlar": {
+    "b": "seri kırılması (önceki yıllarla tam karşılaştırılamaz)",
+    "u": "düşük güvenilirlik"
+   }
+  }
+ },
+ "ulkeler": [
+  {
+   "iso": "BE",
+   "eb_ingilizce": 58,
+   "eb_ingilizce_ana_dil_dahil": 61,
+   "aes_yabanci_dil": 78,
+   "aes_not": ""
+  },
+  {
+   "iso": "BG",
+   "eb_ingilizce": 29,
+   "eb_ingilizce_ana_dil_dahil": 30,
+   "aes_yabanci_dil": 48.2,
+   "aes_not": ""
+  },
+  {
+   "iso": "CZ",
+   "eb_ingilizce": 41,
+   "eb_ingilizce_ana_dil_dahil": 43,
+   "aes_yabanci_dil": 77.9,
+   "aes_not": ""
+  },
+  {
+   "iso": "DK",
+   "eb_ingilizce": 87,
+   "eb_ingilizce_ana_dil_dahil": 90,
+   "aes_yabanci_dil": 90.2,
+   "aes_not": ""
+  },
+  {
+   "iso": "DE",
+   "eb_ingilizce": 65,
+   "eb_ingilizce_ana_dil_dahil": 66,
+   "aes_yabanci_dil": 87.7,
+   "aes_not": ""
+  },
+  {
+   "iso": "EE",
+   "eb_ingilizce": 58,
+   "eb_ingilizce_ana_dil_dahil": 59,
+   "aes_yabanci_dil": 95.5,
+   "aes_not": ""
+  },
+  {
+   "iso": "IE",
+   "eb_ingilizce": 15,
+   "eb_ingilizce_ana_dil_dahil": 97,
+   "aes_yabanci_dil": 62.5,
+   "aes_not": ""
+  },
+  {
+   "iso": "GR",
+   "eb_ingilizce": 51,
+   "eb_ingilizce_ana_dil_dahil": 52,
+   "aes_yabanci_dil": 71.2,
+   "aes_not": ""
+  },
+  {
+   "iso": "ES",
+   "eb_ingilizce": 38,
+   "eb_ingilizce_ana_dil_dahil": 39,
+   "aes_yabanci_dil": 56.3,
+   "aes_not": ""
+  },
+  {
+   "iso": "FR",
+   "eb_ingilizce": 40,
+   "eb_ingilizce_ana_dil_dahil": 42,
+   "aes_yabanci_dil": 77.4,
+   "aes_not": "b"
+  },
+  {
+   "iso": "HR",
+   "eb_ingilizce": 41,
+   "eb_ingilizce_ana_dil_dahil": 45,
+   "aes_yabanci_dil": 79.3,
+   "aes_not": ""
+  },
+  {
+   "iso": "IT",
+   "eb_ingilizce": 33,
+   "eb_ingilizce_ana_dil_dahil": 34,
+   "aes_yabanci_dil": 67.9,
+   "aes_not": "b"
+  },
+  {
+   "iso": "CY",
+   "eb_ingilizce": 73,
+   "eb_ingilizce_ana_dil_dahil": 80,
+   "aes_yabanci_dil": 91.9,
+   "aes_not": ""
+  },
+  {
+   "iso": "LV",
+   "eb_ingilizce": 54,
+   "eb_ingilizce_ana_dil_dahil": 55,
+   "aes_yabanci_dil": 95,
+   "aes_not": ""
+  },
+  {
+   "iso": "LT",
+   "eb_ingilizce": 44,
+   "eb_ingilizce_ana_dil_dahil": 45,
+   "aes_yabanci_dil": 95.4,
+   "aes_not": ""
+  },
+  {
+   "iso": "LU",
+   "eb_ingilizce": 68,
+   "eb_ingilizce_ana_dil_dahil": 71,
+   "aes_yabanci_dil": 94.5,
+   "aes_not": ""
+  },
+  {
+   "iso": "HU",
+   "eb_ingilizce": 30,
+   "eb_ingilizce_ana_dil_dahil": 31,
+   "aes_yabanci_dil": 48.7,
+   "aes_not": ""
+  },
+  {
+   "iso": "MT",
+   "eb_ingilizce": 86,
+   "eb_ingilizce_ana_dil_dahil": 91,
+   "aes_yabanci_dil": 79.6,
+   "aes_not": ""
+  },
+  {
+   "iso": "NL",
+   "eb_ingilizce": 93,
+   "eb_ingilizce_ana_dil_dahil": 95,
+   "aes_yabanci_dil": 93,
+   "aes_not": ""
+  },
+  {
+   "iso": "AT",
+   "eb_ingilizce": 54,
+   "eb_ingilizce_ana_dil_dahil": 59,
+   "aes_yabanci_dil": 88.4,
+   "aes_not": ""
+  },
+  {
+   "iso": "PL",
+   "eb_ingilizce": 27,
+   "eb_ingilizce_ana_dil_dahil": 31,
+   "aes_yabanci_dil": 72.9,
+   "aes_not": ""
+  },
+  {
+   "iso": "PT",
+   "eb_ingilizce": 41,
+   "eb_ingilizce_ana_dil_dahil": 42,
+   "aes_yabanci_dil": 69.9,
+   "aes_not": ""
+  },
+  {
+   "iso": "RO",
+   "eb_ingilizce": 25,
+   "eb_ingilizce_ana_dil_dahil": 27,
+   "aes_yabanci_dil": 48.8,
+   "aes_not": "b"
+  },
+  {
+   "iso": "SI",
+   "eb_ingilizce": 61,
+   "eb_ingilizce_ana_dil_dahil": 62,
+   "aes_yabanci_dil": 96,
+   "aes_not": ""
+  },
+  {
+   "iso": "SK",
+   "eb_ingilizce": 38,
+   "eb_ingilizce_ana_dil_dahil": 40,
+   "aes_yabanci_dil": 85.6,
+   "aes_not": ""
+  },
+  {
+   "iso": "FI",
+   "eb_ingilizce": 81,
+   "eb_ingilizce_ana_dil_dahil": 82,
+   "aes_yabanci_dil": 92.2,
+   "aes_not": ""
+  },
+  {
+   "iso": "SE",
+   "eb_ingilizce": 90,
+   "eb_ingilizce_ana_dil_dahil": 91,
+   "aes_yabanci_dil": 95.9,
+   "aes_not": ""
+  },
+  {
+   "iso": "IS",
+   "eb_ingilizce": null,
+   "eb_ingilizce_ana_dil_dahil": null,
+   "aes_yabanci_dil": 88.5,
+   "aes_not": ""
+  },
+  {
+   "iso": "NO",
+   "eb_ingilizce": null,
+   "eb_ingilizce_ana_dil_dahil": null,
+   "aes_yabanci_dil": 98.2,
+   "aes_not": "u"
+  },
+  {
+   "iso": "RS",
+   "eb_ingilizce": null,
+   "eb_ingilizce_ana_dil_dahil": null,
+   "aes_yabanci_dil": 88.1,
+   "aes_not": ""
+  },
+  {
+   "iso": "TR",
+   "eb_ingilizce": null,
+   "eb_ingilizce_ana_dil_dahil": null,
+   "aes_yabanci_dil": 54,
+   "aes_not": ""
+  }
+ ]
+}

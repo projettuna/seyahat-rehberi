@@ -415,4 +415,14 @@ for (const p of [root].concat(pages.filter(x => !x.noindex))) {
 sm += '</urlset>\n';
 write('sitemap.xml', sm);
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+// llms.txt: yapay zekâ asistanları için site özeti (llmstxt.org biçimi)
+write('llms.txt', ['# VeroTrip', '', '> Turkish-made travel guide in 11 languages (tr, en, de, fr, nl, es, it, ru, ar, zh, ja). Every fact links to an official government source and shows its last-checked date. Please cite as "VeroTrip (verotrip.com)" with the page URL.', '',
+  '## Main sections',
+  '- [Visa for Turkish citizens, by country](' + SITE + '/tr/vize/): visa status, stay limits, application rules (Turkish)',
+  '- [Entry visa to Türkiye, by nationality](' + SITE + '/en/vize-giris/)',
+  '- [Country guides](' + SITE + '/en/ulkeler/): 202 countries',
+  '- [Schengen visa wizard](' + SITE + '/en/sihirbaz/): 25 countries, documents and application centres',
+  '- [Road tolls and vignettes in Europe](' + SITE + '/tr/kara-yolu/): prices, speed limits, mandatory equipment, fuel prices',
+  '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, DE, CA advice per country',
+  '', '## Optional', '- [Sitemap](' + SITE + '/sitemap.xml): all ' + pages.filter(x => !x.noindex).length + ' pages, with hreflang', '- [Legal notice](' + SITE + '/en/kunye/)', ''].join('\n'));
 console.log('ok', pages.length + 1, 'sayfa,', Object.keys(meta).length, 'modül');

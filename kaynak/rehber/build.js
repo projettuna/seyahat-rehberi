@@ -20,9 +20,10 @@ const MODULES = {
   'havalimani':  {ad: 'Havalimanı rehberi', bolum: 'planlama', dosya: P + 'havalimani/havalimani-rehberi.html'}
 };
 // Ortak tema (tema.css): kabuğa ve her modülün sonuna eklenir; modüller aynı token adlarını kullandığı için tek görünüm olur.
-const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap';
+// Yazı tipleri kendi sunucumuzdan (depo font/, 'Yazı tipleri' iş akışı). Google'a bağlantı yok: ziyaretçi IP'si dışarı gitmez (Hukuk), sayfa hızlanır.
+const FONTS = '/font/fonts.css';
 const TEMA = fs.readFileSync(__dirname + '/tema.css', 'utf8');
-const temaModul = html => html.replace(/https:\/\/fonts\.googleapis\.com\/css2\?family=Bricolage[^"']*/g, FONTS) + '<style id="rehber-tema">' + TEMA + '</style>';
+const temaModul = html => html.replace(/<link[^>]+rel="preconnect"[^>]+fonts\.(googleapis|gstatic)\.com[^>]*>\s*/g, '').replace(/https:\/\/fonts\.googleapis\.com\/css2\?family=[^"']*/g, FONTS) + '<style id="rehber-tema">' + TEMA + '</style>';
 require('./ulke-ozet.js');
 const ULKE = fs.readFileSync(__dirname + '/ulkeler-ozet.json', 'utf8').replace(/<\//g, '<\\/'), ULKEUI = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/ulke-ui.json', 'utf8'))).replace(/<\//g, '<\\/');
 const SHZ = (()=>{ try { return fs.readFileSync(P + 'sihirbaz/kurallar.json', 'utf8').replace(/<\//g, '<\\/'); } catch(e) { return 'null'; } })();

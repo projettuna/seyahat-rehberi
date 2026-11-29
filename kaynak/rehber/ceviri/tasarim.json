@@ -1,0 +1,180 @@
+{
+"_not": "Tasarım ve marka katmanının metinleri (VeroTrip markası, kısa menü adları, güven şeridi, alt bilgi). build.js her dilin ui nesnesine ekler; o dilde yoksa İngilizce kullanılır.",
+"tr": {
+"nav": {
+"guven": "Güven",
+"yol": "Yol",
+"planlama": "Planlama",
+"topluluk": "Topluluk",
+"firmalar": "Firmalar"
+},
+"trust": [
+"Her bilgi resmi kaynağa bağlı",
+"Her satırda son kontrol tarihi",
+"Satış yok, tarafsız karşılaştırma"
+],
+"skip": "İçeriğe geç",
+"footer": "VeroTrip prototipi. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi \"doğrulanacak\" diye işaretlenir. VeroTrip hiçbir resmi kurumla bağlantılı değildir."
+},
+"en": {
+"nav": {
+"guven": "Trust",
+"yol": "Roads",
+"planlama": "Planning",
+"topluluk": "Community",
+"firmalar": "Companies"
+},
+"trust": [
+"Every fact linked to an official source",
+"Last-checked date on every line",
+"No sales, neutral comparisons"
+],
+"skip": "Skip to content",
+"footer": "VeroTrip prototype. Every piece of information is linked to an official source; anything without one is marked “to be verified”. VeroTrip is not affiliated with any official body."
+},
+"de": {
+"nav": {
+"guven": "Vertrauen",
+"yol": "Straße",
+"planlama": "Planung",
+"topluluk": "Community",
+"firmalar": "Firmen"
+},
+"trust": [
+"Jede Angabe mit amtlicher Quelle",
+"Prüfdatum in jeder Zeile",
+"Kein Verkauf, neutrale Vergleiche"
+],
+"skip": "Zum Inhalt",
+"footer": "VeroTrip-Prototyp. Jede Angabe ist mit einer amtlichen Quelle verknüpft; Angaben ohne Quelle sind als „wird geprüft“ gekennzeichnet. VeroTrip steht mit keiner Behörde in Verbindung."
+},
+"fr": {
+"nav": {
+"guven": "Confiance",
+"yol": "Route",
+"planlama": "Planifier",
+"topluluk": "Communauté",
+"firmalar": "Entreprises"
+},
+"trust": [
+"Chaque information liée à une source officielle",
+"Date de dernière vérification sur chaque ligne",
+"Aucune vente, comparaisons neutres"
+],
+"skip": "Aller au contenu",
+"footer": "Prototype VeroTrip. Chaque information renvoie à une source officielle ; à défaut, elle est marquée « à vérifier ». VeroTrip n’est affilié à aucun organisme officiel."
+},
+"nl": {
+"nav": {
+"guven": "Vertrouwen",
+"yol": "Weg",
+"planlama": "Planning",
+"topluluk": "Community",
+"firmalar": "Bedrijven"
+},
+"trust": [
+"Elk gegeven met een officiële bron",
+"Controledatum bij elke regel",
+"Geen verkoop, neutrale vergelijkingen"
+],
+"skip": "Naar de inhoud",
+"footer": "VeroTrip-prototype. Elk gegeven is gekoppeld aan een officiële bron; zonder bron staat het als „nog te controleren”. VeroTrip is niet verbonden aan een officiële instantie."
+},
+"es": {
+"nav": {
+"guven": "Confianza",
+"yol": "Carretera",
+"planlama": "Planificar",
+"topluluk": "Comunidad",
+"firmalar": "Empresas"
+},
+"trust": [
+"Cada dato enlazado a una fuente oficial",
+"Fecha de última revisión en cada línea",
+"Sin ventas, comparaciones neutrales"
+],
+"skip": "Ir al contenido",
+"footer": "Prototipo de VeroTrip. Cada dato está vinculado a una fuente oficial; lo que no la tiene se marca «por verificar». VeroTrip no está afiliado a ningún organismo oficial."
+},
+"it": {
+"nav": {
+"guven": "Fiducia",
+"yol": "Strada",
+"planlama": "Pianificare",
+"topluluk": "Comunità",
+"firmalar": "Aziende"
+},
+"trust": [
+"Ogni dato collegato a una fonte ufficiale",
+"Data dell'ultimo controllo su ogni riga",
+"Nessuna vendita, confronti neutrali"
+],
+"skip": "Vai al contenuto",
+"footer": "Prototipo di VeroTrip. Ogni informazione è collegata a una fonte ufficiale; se manca, è indicata come «da verificare». VeroTrip non è affiliato ad alcun ente ufficiale."
+},
+"ru": {
+"nav": {
+"guven": "Доверие",
+"yol": "Дорога",
+"planlama": "Планы",
+"topluluk": "Сообщество",
+"firmalar": "Компании"
+},
+"trust": [
+"Каждый факт со ссылкой на официальный источник",
+"Дата последней проверки в каждой строке",
+"Ничего не продаём, сравниваем нейтрально"
+],
+"skip": "К содержанию",
+"footer": "Прототип VeroTrip. Каждое сведение связано с официальным источником; без источника оно помечено «требует проверки». VeroTrip не связан ни с одним государственным органом."
+},
+"ar": {
+"nav": {
+"guven": "الثقة",
+"yol": "الطريق",
+"planlama": "التخطيط",
+"topluluk": "المجتمع",
+"firmalar": "الشركات"
+},
+"trust": [
+"كل معلومة مرتبطة بمصدر رسمي",
+"تاريخ آخر تحقق في كل سطر",
+"لا نبيع شيئًا، مقارنات محايدة"
+],
+"skip": "انتقل إلى المحتوى",
+"footer": "نسخة تجريبية من VeroTrip. كل معلومة مرتبطة بمصدر رسمي، وما ليس له مصدر يحمل علامة «قيد التحقق». ‏VeroTrip غير تابع لأي جهة رسمية."
+},
+"zh": {
+"nav": {
+"guven": "可信信息",
+"yol": "公路",
+"planlama": "规划",
+"topluluk": "社区",
+"firmalar": "企业"
+},
+"trust": [
+"每条信息都链接官方来源",
+"每行都注明最后核对日期",
+"不做销售，中立比较"
+],
+"skip": "跳到正文",
+"footer": "VeroTrip 原型版本。每条信息都链接到官方来源；没有来源的标注为“待核实”。VeroTrip 与任何官方机构无关。"
+},
+"ja": {
+"nav": {
+"guven": "信頼",
+"yol": "道路",
+"planlama": "計画",
+"topluluk": "コミュニティ",
+"firmalar": "企業"
+},
+"trust": [
+"すべての情報に公式の出典",
+"各行に最終確認日",
+"販売なし、中立的な比較"
+],
+"skip": "本文へ移動",
+"footer": "VeroTrip 試作版です。すべての情報は公式の出典にリンクしています。出典のないものは「確認中」と表示します。VeroTrip はいかなる公的機関とも関係ありません。"
+},
+"brand": "Vero<i>Trip</i>"
+}

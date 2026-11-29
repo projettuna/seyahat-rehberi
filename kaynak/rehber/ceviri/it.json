@@ -1,68 +1,220 @@
 {
-"ad": "Italiano", "dir": "ltr",
-"ui": {
- "brand": "Guida di <i>viaggio</i>", "home": "Home", "nav": "Sezioni", "lang": "Lingua",
- "live": "Online", "prep": "In lavorazione", "plan": "Previsto",
- "eyebrow": "Per chi parte dalla Turchia, i turchi all’estero e chi visita la Turchia",
- "h1": "Le informazioni giuste prima di partire",
- "lede": "Visti, frontiere, strade e pianificazione del viaggio in un unico posto. Ogni informazione riporta la fonte ufficiale e la data dell’ultimo controllo.",
- "now": "Disponibile ora", "sections": "Le sezioni della guida",
- "principle": "<b>Il nostro principio:</b> non pubblichiamo informazioni che non possiamo verificare su un sito ufficiale; ciò che non è ancora verificato è indicato chiaramente come «da verificare». Non vendiamo assicurazioni né carte verdi: le confrontiamo soltanto.",
- "secEyebrow": "Sezione della guida", "legLive": "disponibile", "legPrep": "in lavorazione", "legPlan": "in programma", "open": "Apri",
- "footer": "Prototipo. Ogni informazione è collegata a una fonte ufficiale; se manca, è indicata come «da verificare». Questa guida non è affiliata ad alcun ente ufficiale. Nome e dominio da definire.",
- "onlyIn": "Questa sezione è per ora disponibile in:", "back": "Indietro"
-},
-"sec": {
- "guven": ["Affidabilità e informazioni ufficiali", "Visti, paesi senza visto, siti ufficiali, dogana, assicurazione e avvisi di viaggio."],
- "yol": ["La strada e il viaggio verso casa", "In auto e in aereo: itinerari, pedaggi, valichi di frontiera, allerte meteo e scioperi."],
- "planlama": ["Pianificazione", "Offerte di volo, valuta, alloggi, cibo, eventi e luoghi da visitare."],
- "topluluk": ["Comunità", "Canali in cui i viaggiatori condividono esperienze e consigliano luoghi."],
- "firmalar": ["Aziende", "Agenzie e aziende con licenza verificata; il modello di ricavo del sito."]
-},
-"mod": {
- "dogrulayici": "Questo sito è ufficiale?", "kara-yolu": "Strade d’Europa e viaggio verso casa", "vize": "Informazioni sui visti",
- "konsolosluk": "Consolati", "basvuru": "Indirizzi ufficiali per la domanda di visto", "dil": "Conoscenza delle lingue", "etkinlik": "Eventi in corso"
-},
-"f": {
- "dogrulayici": ["Questo sito è ufficiale?", "Verifica se il sito aperto per un appuntamento per il visto, una vignetta o un e-visa è quello ufficiale."],
- "gumruk": ["Franchigie doganali", "Limiti per sigarette, alcol, profumi, telefoni e regali all’ingresso in Turchia; secondo il Ministero del Commercio turco."],
- "basvuru": ["Indirizzi ufficiali per la domanda di visto, per paese", "10 paesi Schengen: pagina ufficiale dei visti, dove presentare la domanda, domini ufficiali e rappresentanze in Turchia; tutto con fonte ufficiale."],
- "evrak": ["Elenchi dei documenti per il visto", "Documenti richiesti per paese e tipo di visto; ogni riga con fonte ufficiale e data."],
- "sigorta": ["Prezzi delle assicurazioni sanitarie di viaggio", "Nessuna vendita; prezzi delle compagnie confrontati con fonte e data."],
- "vize-turk": ["Visti per passaporti turchi", "198 paesi: senza visto, visto all’arrivo, e-visa o visto consolare; il testo del Ministero degli Esteri turco, parola per parola."],
- "yunan-adalari": ["Visto all’arrivo nelle isole greche", "Aperto: 12 isole, fino a 7 giorni, per un anno dal 31 marzo 2026; secondo il Ministero degli Esteri greco."],
- "vize-giris": ["Visto per visitare la Turchia", "Quali nazionalità entrano in Turchia senza visto, con e-visa o con visto consolare."],
- "tr-konsolosluk": ["Consolati e ambasciate turchi", "256 rappresentanze turche in 146 paesi, per paese o città, ciascuna con il proprio sito ufficiale. Elenco del Ministero degli Esteri turco."],
- "yabanci-konsolosluk": ["Consolati stranieri in Turchia", "Ambasciate e consolati di 169 paesi in Turchia: indirizzo, telefono, e-mail, orari; filtro per città."],
- "uyari-turk": ["Avvisi di viaggio per i cittadini turchi", "Avvisi per paese del Ministero degli Esteri turco: sicurezza, epidemie, calamità naturali."],
- "tavsiye": ["Avvisi di viaggio ufficiali dei governi", "Se un paese chiede ai propri cittadini di lasciare un luogo o di non andarci (es. Afghanistan), lo vedrai qui; dalle pagine dei ministeri degli Esteri, con data."],
- "uyari-yabanci": ["Consigli per chi visita la Turchia", "Avvisi attuali e consigli pratici per i turisti in Turchia, in molte lingue."],
- "pratik": ["Consigli pratici per paese", "Consigli come «in Egitto porta contanti e contratta» o «non portare troppi contanti», ognuno con la sua fonte."],
- "kontrol": ["Checklist per tipo di viaggio", "Scegli aereo, auto, autobus o traghetto; biglietto, passaporto, visto, tassa di uscita turca, carta verde e altro compaiono da soli. Elenchi separati per cittadini turchi e visitatori."],
- "giris-sorun": ["Problemi all’ingresso", "Problemi frequenti a frontiere e aeroporti e le soluzioni ufficiali."],
- "esim": ["Confronto eSIM", "Confronto neutrale dei prezzi dei piani eSIM utilizzabili in Turchia e all’estero; i fornitori bloccati in Turchia sono segnalati."],
- "sila": ["Guida alle strade d’Europa e al viaggio verso casa", "Tre itinerari; vignette e pedaggi, limiti di velocità, dotazioni e prezzi del carburante paese per paese."],
- "kapilar": ["Valichi di frontiera", "Valichi verso Bulgaria e Grecia, con il loro nome dall’altra parte."],
- "yol-liste": ["Checklist prima della partenza", "Passaporto, carta verde, vignetta, dispositivo di pedaggio HGS, dotazioni; spunta man mano."],
- "yakit": ["Fare rifornimento all’estero", "Nomi dei carburanti, pagamento e consigli al distributore paese per paese; da fonti ufficiali."],
- "kapi-yogunluk": ["Avvisi di attesa ai valichi", "Avvisi come «İpsala è congestionato, usa Pazarkule». Stiamo cercando una fonte ufficiale in tempo reale."],
- "yesil-kart": ["Prezzi della carta verde", "Nessuna vendita; confronto dei prezzi con fonte e data."],
- "meteoroloji": ["Allerte meteo", "Allerte meteo ufficiali dei paesi lungo il percorso; per chi guida e per chi vola."],
- "grev": ["Scioperi e disagi ai trasporti", "Scioperi in aeroporti, compagnie aeree, traghetti, treni e frontiere; secondo gli annunci ufficiali."],
- "firmalar-ulasim": ["Compagnie di autobus e traghetti affidabili", "Aziende con licenza verificata."],
- "ucus": ["Monitoraggio offerte di volo", "Seguiamo le promozioni delle compagnie aeree e ti avvisiamo."],
- "doviz": ["Soldi e valuta", "Consigli chiave: banca o cambiavalute, carta o contanti; tassi attuali e denaro in viaggio."],
- "otel": ["Hotel affidabili", "Alloggi in Europa consigliati dai viaggiatori."],
- "yemek": ["Mangiare e bere", "Locali affidabili lungo il percorso."],
- "turistik": ["Luoghi storici e turistici", "Cosa vedere lungo il percorso e in città."],
- "etkinlik": ["Eventi, città per città", "Prossimi concerti, festival, mostre ed eventi sportivi in Turchia, per città (Ministero turco della Cultura e del Turismo, GoTürkiye). Altri paesi seguiranno quando le fonti turistiche ufficiali saranno verificate."],
- "ingilizce": ["Quante persone parlano inglese", "Quota di persone che parlano inglese nei 27 paesi UE (Commissione europea, Eurobarometro 2024) e conoscenza delle lingue straniere in 31 paesi, Turchia inclusa (Eurostat 2022)."],
- "guvenli-yerler": ["Luoghi e zone affidabili in Turchia", "Luoghi affidabili per città e regione, a partire da Istanbul; anche per i visitatori stranieri, in molte lingue."],
- "sohbet": ["Canali di chat", "Canali per titolari di passaporto verde, turchi all’estero, paesi e itinerari."],
- "yol-uyari": ["Avvisi lungo il viaggio", "Avvisi in tempo reale scritti dai viaggiatori (focolai, malattie, frontiere, scioperi); moderati."],
- "bulusma": ["Incontri", "Incontri città per città per gruppi come studenti Erasmus e universitari."],
- "paylasim": ["Condivisione di luoghi e itinerari", "I viaggiatori condividono hotel, itinerari e locali; moderato."],
- "acente": ["Agenzie con licenza verificata", "Agenzie il cui numero di licenza TÜRSAB è stato controllato; abbonamento a pagamento."],
- "ortaklik": ["Link di affiliazione", "Canali di vendita ufficiali e partnership indicate chiaramente nei confronti neutrali."]
-}
+ "ad": "Italiano",
+ "dir": "ltr",
+ "ui": {
+  "brand": "Vero<i>Trip</i>",
+  "home": "Home",
+  "nav": "Sezioni",
+  "lang": "Lingua",
+  "live": "Online",
+  "prep": "In lavorazione",
+  "plan": "Previsto",
+  "eyebrow": "Per chi parte dalla Turchia, i turchi all’estero e chi visita la Turchia",
+  "h1": "Le informazioni giuste prima di partire",
+  "lede": "Visti, frontiere, strade e pianificazione del viaggio in un unico posto. Ogni informazione riporta la fonte ufficiale e la data dell’ultimo controllo.",
+  "now": "Disponibile ora",
+  "sections": "Le sezioni della guida",
+  "principle": "<b>Il nostro principio:</b> non pubblichiamo informazioni che non possiamo verificare su un sito ufficiale; ciò che non è ancora verificato è indicato chiaramente come «da verificare». Non vendiamo assicurazioni né carte verdi: le confrontiamo soltanto.",
+  "secEyebrow": "Sezione della guida",
+  "legLive": "disponibile",
+  "legPrep": "in lavorazione",
+  "legPlan": "in programma",
+  "open": "Apri",
+  "footer": "Prototipo. Ogni informazione è collegata a una fonte ufficiale; se manca, è indicata come «da verificare». Questa guida non è affiliata ad alcun ente ufficiale.",
+  "onlyIn": "Questa sezione è per ora disponibile in:",
+  "back": "Indietro"
+ },
+ "sec": {
+  "guven": [
+   "Affidabilità e informazioni ufficiali",
+   "Visti, paesi senza visto, siti ufficiali, dogana, assicurazione e avvisi di viaggio."
+  ],
+  "yol": [
+   "La strada e il viaggio verso casa",
+   "In auto e in aereo: itinerari, pedaggi, valichi di frontiera, allerte meteo e scioperi."
+  ],
+  "planlama": [
+   "Pianificazione",
+   "Offerte di volo, valuta, alloggi, cibo, eventi e luoghi da visitare."
+  ],
+  "topluluk": [
+   "Comunità",
+   "Canali in cui i viaggiatori condividono esperienze e consigliano luoghi."
+  ],
+  "firmalar": [
+   "Aziende",
+   "Agenzie e aziende con licenza verificata; il modello di ricavo del sito."
+  ]
+ },
+ "mod": {
+  "dogrulayici": "Questo sito è ufficiale?",
+  "kara-yolu": "Strade d’Europa e viaggio verso casa",
+  "vize": "Informazioni sui visti",
+  "konsolosluk": "Consolati",
+  "basvuru": "Indirizzi ufficiali per la domanda di visto",
+  "dil": "Conoscenza delle lingue",
+  "etkinlik": "Eventi in corso"
+ },
+ "f": {
+  "dogrulayici": [
+   "Questo sito è ufficiale?",
+   "Verifica se il sito aperto per un appuntamento per il visto, una vignetta o un e-visa è quello ufficiale."
+  ],
+  "gumruk": [
+   "Franchigie doganali",
+   "Limiti per sigarette, alcol, profumi, telefoni e regali all’ingresso in Turchia; secondo il Ministero del Commercio turco."
+  ],
+  "basvuru": [
+   "Indirizzi ufficiali per la domanda di visto, per paese",
+   "10 paesi Schengen: pagina ufficiale dei visti, dove presentare la domanda, domini ufficiali e rappresentanze in Turchia; tutto con fonte ufficiale."
+  ],
+  "evrak": [
+   "Elenchi dei documenti per il visto",
+   "Documenti richiesti per paese e tipo di visto; ogni riga con fonte ufficiale e data."
+  ],
+  "sigorta": [
+   "Prezzi delle assicurazioni sanitarie di viaggio",
+   "Nessuna vendita; prezzi delle compagnie confrontati con fonte e data."
+  ],
+  "vize-turk": [
+   "Visti per passaporti turchi",
+   "198 paesi: senza visto, visto all’arrivo, e-visa o visto consolare; il testo del Ministero degli Esteri turco, parola per parola."
+  ],
+  "yunan-adalari": [
+   "Visto all’arrivo nelle isole greche",
+   "Aperto: 12 isole, fino a 7 giorni, per un anno dal 31 marzo 2026; secondo il Ministero degli Esteri greco."
+  ],
+  "vize-giris": [
+   "Visto per visitare la Turchia",
+   "Quali nazionalità entrano in Turchia senza visto, con e-visa o con visto consolare."
+  ],
+  "tr-konsolosluk": [
+   "Consolati e ambasciate turchi",
+   "256 rappresentanze turche in 146 paesi, per paese o città, ciascuna con il proprio sito ufficiale. Elenco del Ministero degli Esteri turco."
+  ],
+  "yabanci-konsolosluk": [
+   "Consolati stranieri in Turchia",
+   "Ambasciate e consolati di 169 paesi in Turchia: indirizzo, telefono, e-mail, orari; filtro per città."
+  ],
+  "uyari-turk": [
+   "Avvisi di viaggio per i cittadini turchi",
+   "Avvisi per paese del Ministero degli Esteri turco: sicurezza, epidemie, calamità naturali."
+  ],
+  "tavsiye": [
+   "Avvisi di viaggio ufficiali dei governi",
+   "Se un paese chiede ai propri cittadini di lasciare un luogo o di non andarci (es. Afghanistan), lo vedrai qui; dalle pagine dei ministeri degli Esteri, con data."
+  ],
+  "uyari-yabanci": [
+   "Consigli per chi visita la Turchia",
+   "Avvisi attuali e consigli pratici per i turisti in Turchia, in molte lingue."
+  ],
+  "pratik": [
+   "Consigli pratici per paese",
+   "Consigli come «in Egitto porta contanti e contratta» o «non portare troppi contanti», ognuno con la sua fonte."
+  ],
+  "kontrol": [
+   "Checklist per tipo di viaggio",
+   "Scegli aereo, auto, autobus o traghetto; biglietto, passaporto, visto, tassa di uscita turca, carta verde e altro compaiono da soli. Elenchi separati per cittadini turchi e visitatori."
+  ],
+  "giris-sorun": [
+   "Problemi all’ingresso",
+   "Problemi frequenti a frontiere e aeroporti e le soluzioni ufficiali."
+  ],
+  "esim": [
+   "Confronto eSIM",
+   "Confronto neutrale dei prezzi dei piani eSIM utilizzabili in Turchia e all’estero; i fornitori bloccati in Turchia sono segnalati."
+  ],
+  "sila": [
+   "Guida alle strade d’Europa e al viaggio verso casa",
+   "Tre itinerari; vignette e pedaggi, limiti di velocità, dotazioni e prezzi del carburante paese per paese."
+  ],
+  "kapilar": [
+   "Valichi di frontiera",
+   "Valichi verso Bulgaria e Grecia, con il loro nome dall’altra parte."
+  ],
+  "yol-liste": [
+   "Checklist prima della partenza",
+   "Passaporto, carta verde, vignetta, dispositivo di pedaggio HGS, dotazioni; spunta man mano."
+  ],
+  "yakit": [
+   "Fare rifornimento all’estero",
+   "Nomi dei carburanti, pagamento e consigli al distributore paese per paese; da fonti ufficiali."
+  ],
+  "kapi-yogunluk": [
+   "Avvisi di attesa ai valichi",
+   "Avvisi come «İpsala è congestionato, usa Pazarkule». Stiamo cercando una fonte ufficiale in tempo reale."
+  ],
+  "yesil-kart": [
+   "Prezzi della carta verde",
+   "Nessuna vendita; confronto dei prezzi con fonte e data."
+  ],
+  "meteoroloji": [
+   "Allerte meteo",
+   "Allerte meteo ufficiali dei paesi lungo il percorso; per chi guida e per chi vola."
+  ],
+  "grev": [
+   "Scioperi e disagi ai trasporti",
+   "Scioperi in aeroporti, compagnie aeree, traghetti, treni e frontiere; secondo gli annunci ufficiali."
+  ],
+  "firmalar-ulasim": [
+   "Compagnie di autobus e traghetti affidabili",
+   "Aziende con licenza verificata."
+  ],
+  "ucus": [
+   "Monitoraggio offerte di volo",
+   "Seguiamo le promozioni delle compagnie aeree e ti avvisiamo."
+  ],
+  "doviz": [
+   "Soldi e valuta",
+   "Consigli chiave: banca o cambiavalute, carta o contanti; tassi attuali e denaro in viaggio."
+  ],
+  "otel": [
+   "Hotel affidabili",
+   "Alloggi in Europa consigliati dai viaggiatori."
+  ],
+  "yemek": [
+   "Mangiare e bere",
+   "Locali affidabili lungo il percorso."
+  ],
+  "turistik": [
+   "Luoghi storici e turistici",
+   "Cosa vedere lungo il percorso e in città."
+  ],
+  "etkinlik": [
+   "Eventi, città per città",
+   "Prossimi concerti, festival, mostre ed eventi sportivi in Turchia, per città (Ministero turco della Cultura e del Turismo, GoTürkiye). Altri paesi seguiranno quando le fonti turistiche ufficiali saranno verificate."
+  ],
+  "ingilizce": [
+   "Quante persone parlano inglese",
+   "Quota di persone che parlano inglese nei 27 paesi UE (Commissione europea, Eurobarometro 2024) e conoscenza delle lingue straniere in 31 paesi, Turchia inclusa (Eurostat 2022)."
+  ],
+  "guvenli-yerler": [
+   "Luoghi e zone affidabili in Turchia",
+   "Luoghi affidabili per città e regione, a partire da Istanbul; anche per i visitatori stranieri, in molte lingue."
+  ],
+  "sohbet": [
+   "Canali di chat",
+   "Canali per titolari di passaporto verde, turchi all’estero, paesi e itinerari."
+  ],
+  "yol-uyari": [
+   "Avvisi lungo il viaggio",
+   "Avvisi in tempo reale scritti dai viaggiatori (focolai, malattie, frontiere, scioperi); moderati."
+  ],
+  "bulusma": [
+   "Incontri",
+   "Incontri città per città per gruppi come studenti Erasmus e universitari."
+  ],
+  "paylasim": [
+   "Condivisione di luoghi e itinerari",
+   "I viaggiatori condividono hotel, itinerari e locali; moderato."
+  ],
+  "acente": [
+   "Agenzie con licenza verificata",
+   "Agenzie il cui numero di licenza TÜRSAB è stato controllato; abbonamento a pagamento."
+  ],
+  "ortaklik": [
+   "Link di affiliazione",
+   "Canali di vendita ufficiali e partnership indicate chiaramente nei confronti neutrali."
+  ]
+ }
 }

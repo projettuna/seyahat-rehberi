@@ -12,7 +12,7 @@ const ALL=['tr','en','de','fr','nl','es','it','ru','ar','zh','ja'];
 const LANGS=process.env.HIZLI?['tr','ar']:ALL;
 const VP={mobil:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1},masaustu:{viewport:{width:1280,height:800}}};
 const sonuc=[];// {alan, sahip, ad, ok, ayrinti}
-const kaydet=(alan,sahip,ad,ok,ayrinti='')=>{sonuc.push({alan,sahip,ad,ok,ayrinti:String(ayrinti).slice(0,500)});if(!ok)console.log('HATA',alan,'|',ad,'|',ayrinti);};
+const kaydet=(alan,sahip,ad,ok,ayrinti='')=>{sonuc.push({alan,sahip,ad,ok,ayrinti:String(ayrinti).slice(0,2500)});if(!ok)console.log('HATA',alan,'|',ad,'|',ayrinti);};
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 
 // Bir dildeki ana rotalar: üretilmiş klasörlerden (ülke, vize, başvuru, sihirbaz alt sayfaları hariç)
@@ -40,6 +40,8 @@ async function yeniSayfa(ctx,hatalar){
 async function modul(p){const h=await p.$('iframe');return h?await h.contentFrame():null;}
 
 // 1) Tarama: her sayfa açılıyor mu, JS hatası, kırık istek, yatay taşma, dil/yön, boş içerik
+const TRK=/(?<![\p{L}])(için|ile|bir|değil|olan|gibi|daha|göster|karşılaştır|fiyatları|kaynak|ülke|bilgi|seyahat|başvuru|yolculuk|sayfa|resmi|resmî|nasıl|nerede|hakkında|tarihi|kontrol|arama|uyarı|ayrıntı)(?![\p{L}])/gu;
+const bos=new Set(),ceviri=new Map();
 async function tarama(b){
   const kombinasyon=[['mobil','light'],['masaustu','dark']];
   for(const [cihaz,tema] of kombinasyon){
@@ -54,8 +56,15 @@ async function tarama(b){
           document.querySelectorAll('iframe').forEach((f,i)=>{try{f.contentDocument&&chk(f.contentDocument,'modül')}catch(e){}});
           const txt=(document.querySelector('#view')?.innerText||'')+(document.querySelector('iframe')?.contentDocument?.body?.innerText||'');
           if(txt.trim().length<80&&!document.querySelector('main')?.innerText)o.push('içerik boş');
-          return {o,lang:document.documentElement.lang,dir:document.documentElement.dir};});
+          // Görünen metin satırları (sayfa + modül): çeviri ve boş alan denetimi için
+          const vis=[];const al=doc=>{const w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const e=n.parentElement;if(!e||!e.offsetParent&&e.tagName!=='BODY')continue;if(e.closest('script,style,noscript,select,[translate=no],.vt-cz,code'))continue;const t=n.textContent.trim();if(t)vis.push(t);}};
+          al(document);document.querySelectorAll('iframe').forEach(f=>{try{f.contentDocument&&al(f.contentDocument)}catch(e){}});
+          return {o,lang:document.documentElement.lang,dir:document.documentElement.dir,vis};});
         d.o.forEach(x=>hatalar.push([p._cur,'görünüm',x]));
+        // Boş/yarım alan: şablon artığı ya da tanımsız değer görünüyor mu
+        for(const t of d.vis){if(/\bundefined\b|\bNaN\b|\[object Object\]|\{\{|\}\}|__[A-Z_]{3,}__|^null$/.test(t))bos.add(`${r}: "${t.slice(0,80)}"`);}
+        // Çevrilmemiş metin: Türkçe dışındaki dillerde Türkçe cümle (en az iki Türkçe işaret sözcüğü)
+        if(L!=='tr')for(const t of d.vis){const m=(t.toLocaleLowerCase('tr').match(TRK)||[]);if(new Set(m).size>=2){const k=t.slice(0,90);if(!ceviri.has(k))ceviri.set(k,new Set());ceviri.get(k).add(L+':'+r);}}
         if(r!=='/404.html'){if(d.lang.slice(0,2)!==L)hatalar.push([p._cur,'dil etiketi',`html lang=${d.lang}`]);if((L==='ar')!==(d.dir==='rtl'))hatalar.push([p._cur,'yön',`dir=${d.dir}`]);}
       }
     }
@@ -63,6 +72,9 @@ async function tarama(b){
     if(hatalar.length>25)kaydet('Tarama','Tasarım',`… ve ${hatalar.length-25} hata daha`,false);
     await ctx.close();
   }
+  kaydet('Yarım iş','Kalite',`Boş ya da şablon artığı alan (undefined, NaN, {{…}})`,bos.size===0,[...bos].slice(0,25).join('\n'));
+  const cv=[...ceviri].sort((a,b)=>b[1].size-a[1].size);
+  kaydet('Çeviri','İçerik',`Türkçe dışındaki dillerde çevrilmemiş Türkçe metin`,cv.length===0,cv.slice(0,25).map(([t,y])=>`"${t}" → ${y.size} sayfa (ör. ${[...y].slice(0,3).join(', ')})`).join('\n'));
 }
 
 // 2) İç bağlantılar: tüm üretilmiş HTML'lerdeki /… bağlantıları dosya olarak var mı (ağsız, hızlı)

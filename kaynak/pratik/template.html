@@ -1,0 +1,167 @@
+<title>Para ve Yakıt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bant; iki sekme (Para, Yakıt); madde kartları (etiket, açıklama, kaynak, rehber bağlantısı); yakıt sekmesinde AB yakıt etiketlerinin şekil örnekleri. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .sub{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:8px 14px 12px;display:grid;gap:10px}
+.m{font-size:15px;display:grid;gap:3px;padding-top:8px;border-top:1px dashed var(--line)}
+.m:first-child{border-top:0;padding-top:2px}
+.m .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.m .t b{font-weight:600}
+.m .k{color:var(--muted);font-size:13px;font-family:var(--f-mono);margin-inline-end:4px}
+.m .h{color:var(--muted);font-size:14px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap;background:var(--info-soft);color:var(--info)}
+.pill.fk{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+.bars{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.bar{display:grid;grid-template-columns:minmax(7.5rem,11rem) minmax(0,1fr) 4.2rem;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:15px}
+.bar:hover{background:var(--surface)}
+.bar.tr{background:var(--accent-soft);font-weight:600}
+.bar .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:10px;background:var(--line);border-radius:0 4px 4px 0;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0}
+:root[data-theme="dark"] .bar .fill{background:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar .fill{background:var(--link)}}
+.bar .v{font-family:var(--f-mono);font-size:14px;text-align:end;white-space:nowrap}
+[dir="rtl"] .bar .track,[dir="rtl"] .bar .fill{border-radius:4px 0 0 4px}
+[dir="rtl"] .bar .fill{inset:0 0 0 auto}
+.modlang select{font:inherit;padding:6px 10px;border-radius:8px;border:0;max-width:100%}
+.bar .v small{color:var(--muted)}
+.hero{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:9rem;flex:1 1 9rem}
+.tile b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.1}
+.tile span{font-size:14px;color:var(--muted)}
+.method{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.method p{margin:0}
+@media (max-width:480px){.bar{grid-template-columns:minmax(6rem,8.5rem) minmax(0,1fr) 4rem;gap:8px}}
+
+
+
+.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,var(--bg));display:grid;gap:4px}
+.it .t{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.it .t b{font-weight:600}
+.it p{margin:0;font-size:15px}
+.it .src{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px}
+.tag{font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.tag.kural{background:var(--ok-soft);color:var(--ok)} .tag.oneri{background:var(--line);color:var(--muted)}
+.lab{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}
+.lab span{display:inline-grid;place-items:center;width:46px;height:46px;border:2.5px solid currentColor;font:700 13px var(--f-mono,monospace);color:var(--ink,inherit)}
+.lab .c{border-radius:50%} .lab .s{border-radius:6px} .lab .d{transform:rotate(45deg);width:36px;height:36px;margin:5px} .lab .d i{transform:rotate(-45deg);font-style:normal;font-size:11px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <div class="tabs chips" id="tabs" role="tablist"></div>
+    <ul class="items" id="list"></ul>
+    <div class="method" id="method"></div>
+  </main>
+</div>
+<script>
+const D = __DATA__;
+const SITE = "https://verotrip.com/";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = D.metin;
+let L = "tr";
+try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(T[l] ? l : "en");
+const U = k => T[L]._ui[k];
+const tab = () => (location.hash||"").slice(1) === "yakit" ? "yakit" : "para";
+const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
+const LABELS = () => `<div class="lab" role="img" aria-label="${esc(U("lab"))}: E5, E10, E85, B7, B10, XTL, LPG, CNG"><span class="c">E5</span><span class="c">E10</span><span class="c">E85</span><span class="s">B7</span><span class="s">B10</span><span class="s">XTL</span><span class="d"><i>LPG</i></span><span class="d"><i>CNG</i></span></div>`;
+function render(){
+  const k = tab();
+  document.getElementById("tabs").innerHTML = ["para","yakit"].map(t => `<a class="chip" role="tab" href="#${t}" aria-selected="${t===k}" aria-pressed="${t===k}">${esc(U(t))}</a>`).join("");
+  document.getElementById("list").innerHTML = D.maddeler.filter(m => m.sekme === k).map(m => {
+    const [t, d] = T[L][m.id];
+    const src = m.kaynak.map(x => { const [ad,u] = D.kaynaklar[x]; return `<a href="${u}" target="_blank" rel="noopener">${esc(L==="tr"?ad:host(u))}</a>`; }).join(" · ");
+    const go = m.rehber ? `<a href="${SITE}${m.rehber}" data-rehber="${m.rehber}" target="_top">${esc(U("open"))} →</a>` : "";
+    const meta = (src ? `<span>${esc(U("src"))}: ${src}</span>` : "") + go;
+    return `<li class="it"><div class="t"><b>${esc(t)}</b><span class="tag ${m.tur}">${esc(U(m.tur))}</span></div><p>${esc(d)}</p>${m.id==="etiket"?LABELS():""}${meta?`<div class="src">${meta}</div>`:""}</li>`;
+  }).join("");
+}
+function setLang(l){
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U(k));
+  document.getElementById("tabs").setAttribute("aria-label", U("h1"));
+  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p>`;
+  render();
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+window.addEventListener("hashchange", render);
+setLang(L);
+</script>

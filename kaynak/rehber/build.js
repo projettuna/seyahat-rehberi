@@ -11,7 +11,8 @@ const MODULES = {
   'dil':         {ad: 'Dil bilme oranları', bolum: 'planlama', dosya: P + 'dil/dil-oranlari.html'},
   'etkinlik':    {ad: 'Güncel etkinlikler', bolum: 'planlama', dosya: P + 'etkinlik/etkinlikler.html'},
   'tavsiye':     {ad: 'Resmi seyahat tavsiyeleri', bolum: 'guven', dosya: P + 'tavsiye/tavsiyeler.html'},
-  'kontrol':     {ad: 'Yolculuk kontrol listesi', bolum: 'guven', dosya: P + 'kontrol/kontrol-listesi.html'}
+  'kontrol':     {ad: 'Yolculuk kontrol listesi', bolum: 'guven', dosya: P + 'kontrol/kontrol-listesi.html'},
+  'pratik':      {ad: 'Para ve yakıt', bolum: 'planlama', dosya: P + 'pratik/para-yakit.html'}
 };
 // Ortak tema (tema.css): kabuğa ve her modülün sonuna eklenir; modüller aynı token adlarını kullandığı için tek görünüm olur.
 const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap';

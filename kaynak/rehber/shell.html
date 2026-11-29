@@ -244,7 +244,7 @@ footer{border-top:0;text-align:center;padding-block:2rem 2.4rem}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":""};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para"};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
@@ -252,7 +252,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 const T = () => CEVIRI[L] || CEVIRI.tr;
@@ -289,7 +289,7 @@ const SECTIONS = [
     {k:"sila", ad:"Avrupa kara yolu ve sıla yolu rehberi", d:"Üç rota; ülke ülke vinyet ve otoyol ücretleri, hız limitleri, ekipman, yakıt fiyatları.", s:"live", mod:"kara-yolu", hash:"rota"},
     {k:"kapilar", ad:"Sınır kapıları", d:"Bulgaristan ve Yunanistan kapıları, karşı taraftaki adlarıyla.", s:"live", mod:"kara-yolu", hash:"kapilar"},
     {k:"yol-liste", ad:"Yola çıkmadan kontrol listesi", d:"Pasaport, yeşil kart, vinyet, HGS, ekipman; işaretleyerek ilerleyin.", s:"live", mod:"kara-yolu", hash:"liste"},
-    {k:"yakit", ad:"Yakıt alırken dikkat edilecekler", d:"Ülke ülke yakıt türü adları, ödeme ve istasyon uyarıları; resmi kaynaklardan.", s:"plan"},
+    {k:"yakit", ad:"Yakıt alırken dikkat edilecekler", d:"AB pompa etiketleri (daire benzin, kare dizel, eşkenar dörtgen gaz), aracınıza uygun yakıtı seçme, yanlış yakıtta ne yapılır; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"yakit"},
     {k:"kapi-yogunluk", ad:"Kapı yoğunluğu uyarıları ve anlık bildirim", d:"\"İpsala yoğun, Pazarkule'yi kullanın\" gibi uyarılar. Resmi anlık veri kaynağı aranıyor.", s:"plan"},
     {k:"yesil-kart", ad:"Yeşil kart fiyatları", d:"Satış yok; fiyat karşılaştırması, kaynak ve tarihle.", s:"plan"},
     {k:"meteoroloji", ad:"Meteoroloji uyarıları", d:"Rotadaki ülkelerin resmi meteoroloji uyarıları; araçla ve uçakla gidenler için.", s:"plan"},
@@ -299,6 +299,7 @@ const SECTIONS = [
   {id:"planlama", ad:"Planlama", kisa:"Uçuş kampanyaları, döviz, konaklama, yeme içme, etkinlikler ve gezilecek yerler.", ozellik:[
     {k:"ucus", ad:"Uçuş kampanya takibi", d:"Havayollarının kampanyalarını izleyip haber verme.", s:"plan"},
     {k:"doviz", ad:"Döviz", d:"Banka mı döviz bürosu mu, kart mı nakit mi gibi kritik bilgiler; güncel kurlar ve yolculukta para kullanımı.", s:"plan"},
+    {k:"para-ipucu", ad:"Yolda para: kart mı nakit mi, banka mı döviz bürosu mu", d:"AB'de kartla öderken dönüşüm ücreti kuralı, euro ödemeleri, Türkiye'de yetkili döviz büroları, nakit beyan sınırları; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"para"},
     {k:"otel", ad:"Güvenilir oteller", d:"Avrupa'da gezginlerin önerdiği konaklama yerleri.", s:"plan"},
     {k:"yemek", ad:"Yeme içme", d:"Rotadaki güvenilir yemek yerleri.", s:"plan"},
     {k:"turistik", ad:"Tarihi ve turistik yerler", d:"Rotadaki ve şehirlerdeki görülecek yerler.", s:"plan"},

@@ -1,0 +1,56 @@
+{
+"_ui": {
+"eb": "Yolda para ve yakıt · resmî kaynaklı ipuçları",
+"h1": "Para ve yakıt",
+"lede": "Kart mı nakit mi, banka mı döviz bürosu mu, pompada hangi yakıt? Kurallar resmî metinlerden, öneriler ayrıca işaretli.",
+"para": "Para",
+"yakit": "Yakıt",
+"kural": "Resmî kural",
+"oneri": "Öneri",
+"src": "Kaynak",
+"open": "Rehberde aç",
+"chk": "Son kontrol",
+"m1": "\"Resmî kural\" etiketli her madde altında bağlantısı verilen resmî metinden alınmıştır; \"Öneri\" etiketliler bizim tavsiyemizdir.",
+"lab": "Pompa ve depo kapağındaki etiketler"
+},
+"dcc": [
+"Kartla öderken ya da ATM'de para birimi sorulursa",
+"AB'de ATM ya da kasa size kendi para biriminizle ödemeyi önerirse, toplam dönüşüm ücretini Avrupa Merkez Bankası kuruna göre yüzde kaç fazla olarak ödemeden önce göstermek zorunda. Bu oranı bankanızın uygulayacağı kurla karşılaştırıp öyle seçin."
+],
+"euro": [
+"AB'de euro ödemeleri yurt içi ücretiyle",
+"AB'deki bir hesaptan euro ile yapılan sınır ötesi ödemelerin ücreti, bankanızın aynı tutardaki yurt içi ödeme ücretiyle aynı olmak zorunda."
+],
+"buro": [
+"Türkiye'de döviz: banka ya da yetkili döviz bürosu",
+"Döviz alıp satmayı bankalarda ya da Hazine ve Maliye Bakanlığı'ndan izinli yetkili müesseselerde (döviz bürolarında) yapın. Yetkili müesseseler kredi kartıyla işlem yapamaz, taksit uygulayamaz ve şube adreslerini internet sitelerinde yayımlamak zorundadır."
+],
+"nakit": [
+"Nakit beyan sınırları",
+"Türkiye'den çıkarken 185.000 TL'yi aşan Türk parası ya da 10.000 €'yu aşan döviz, AB'ye giriş ve çıkışta 10.000 € ve üzeri nakit beyan edilir. Ayrıntılar kontrol listesinde."
+],
+"iki-kart": [
+"İki ayrı ödeme aracı, az nakit",
+"Bir banka kartı ile bir kredi kartını ayrı yerlerde taşıyın, kartlarınızın yurt dışında kullanıma açık olduğunu yola çıkmadan bankanızdan kontrol edin, yanınızda çok nakit taşımayın."
+],
+"sokak": [
+"Resmî olmayan döviz tekliflerini geri çevirin",
+"Sokakta ya da sosyal medyada döviz bozma teklif edenlerle işlem yapmayın; işlem yaptığınız yerden belge isteyin."
+],
+"etiket": [
+"Pompadaki yakıt etiketleri",
+"AB'de etiket şekli yakıt türünü gösterir: daire benzin (E5, E10, E85), kare dizel (B7, B10, XTL), eşkenar dörtgen gaz yakıt (LPG, CNG, LNG, H2). Etiket pompada ve tabancada bulunur; 18 Kasım 2016'dan sonra satılan araçlarda depo kapağının üstünde ya da yanında ve kullanım kılavuzunda da yer alır."
+],
+"uyum": [
+"Depo kapağındaki etiketle eşleştirin",
+"Pompadaki etiketin aracınızın depo kapağındaki ya da kılavuzundaki etiketle aynı olduğundan emin olun; aracınızın E10 ile uyumlu olduğundan emin değilseniz E5 seçin."
+],
+"yanlis": [
+"Yanlış yakıt koyduysanız motoru çalıştırmayın",
+"Kontağı açmadan aracı itip pompadan uzaklaştırın ve yol yardımı ya da servis çağırın."
+],
+"fiyat": [
+"Ülke ülke yakıt fiyatları",
+"Avrupa ülkelerinde güncel benzin ve dizel fiyatları (AB haftalık petrol bülteni) sıla yolu rehberinde."
+]
+}

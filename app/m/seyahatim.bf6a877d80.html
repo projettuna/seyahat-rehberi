@@ -389,8 +389,11 @@ let D = null, FEED = null, trips = [], consent = {}, done = {}, editing = null, 
 const $ = id => document.getElementById(id);
 
 async function loadData(){
-  try { const r = await fetch("/veri/seyahatim.json"); if (!r.ok) throw 0; D = await r.json(); } catch(e) { D = null; }
-  try { const r = await fetch("/uyarilar.json", {cache:"no-cache"}); if (r.ok) FEED = await r.json(); } catch(e) {}
+  // Mobil uygulamada (PWA().base) güncel veri verotrip.com'dan, olmazsa uygulamanın içindeki kopyadan okunur.
+  const P = PWA(), BASE = (P && P.base) || "";
+  const get = async (u, o) => { if (BASE) { try { const r = await fetch(BASE + u, o); if (r.ok) return r.json(); } catch(e) {} } const r = await fetch(u, o); if (!r.ok) throw 0; return r.json(); };
+  try { D = await get("/veri/seyahatim.json"); } catch(e) { D = null; }
+  try { FEED = await get("/uyarilar.json", {cache:"no-cache"}); } catch(e) {}
 }
 
 // ---- Uyarı üretimi ----

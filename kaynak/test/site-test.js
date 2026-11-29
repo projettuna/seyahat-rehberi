@@ -74,6 +74,7 @@ async function tarama(b){
   }
   kaydet('Yarım iş','Kalite',`Boş ya da şablon artığı alan (undefined, NaN, {{…}})`,bos.size===0,[...bos].slice(0,25).join('\n'));
   const cv=[...ceviri].sort((a,b)=>b[1].size-a[1].size);
+  fs.writeFileSync('ceviri-sonuc.json',JSON.stringify(cv.map(([t,y])=>({metin:t,sayfalar:[...y]})),null,1));// tam liste
   kaydet('Çeviri','İçerik',`Türkçe dışındaki dillerde çevrilmemiş Türkçe metin`,cv.length===0,cv.slice(0,25).map(([t,y])=>`"${t}" → ${y.size} sayfa (ör. ${[...y].slice(0,3).join(', ')})`).join('\n'));
 }
 

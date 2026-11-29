@@ -430,6 +430,28 @@
    "siklik": "aylik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "konsolosluk-tr-yurtdisi",
+   "modul": "konsolosluk",
+   "konu": "Yurt dışındaki Türk temsilcilikleri listesi (ülke panelleri, alt alan adları)",
+   "url": "https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa",
+   "son_bilinen": "146 ülke, 256 temsilcilik (145 BE, 96 BK, 12 DT, 1 TO, 1 KA, 1 KB). Veri: konsolosluk/yurtdisindaki-turk-temsilcilikleri.json",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "konsolosluk-yabanci-turkiye",
+   "modul": "konsolosluk",
+   "konu": "Türkiye'deki yabancı temsilcilikler (Diplomatik Portal ülke detayları)",
+   "url": "https://cd.mfa.gov.tr/mission/mission-list?clickedId=13",
+   "son_bilinen": "169 ülke, 284 kayıt (fahri konsolosluk yalnızca başka temsilciliği olmayan ülkeler için). Detay: /mission/MissionDetail?CountryId=N. Veri: konsolosluk/turkiyedeki-yabanci-temsilcilikler.json. GitHub Actions IP'leri WAF'a takılıyor; yalnızca yerleşik tarayıcı.",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

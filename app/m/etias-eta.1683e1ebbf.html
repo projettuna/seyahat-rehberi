@@ -1,0 +1,202 @@
+<title>ETIAS ve UK ETA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/font/fonts.css">
+<style>
+
+/* Layout: bant; uyarı formu kartı (yer, konu, tarih, açıklama, kaynak bağlantısı); gönder düğmesi e-posta uygulamasını hazır doldurulmuş açar; altta nasıl işlediği. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);padding:2rem 0 1.4rem}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1rem;opacity:.92}
+.modlang select{font:inherit;padding:6px 10px;border-radius:8px;border:0;max-width:100%}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.2rem}
+main>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:8px}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:1.4rem;margin:0;text-wrap:balance}
+.st{display:inline-flex;align-self:start;justify-self:start;font-weight:600;font-size:14px;padding:4px 10px;border-radius:8px}
+.st.no{background:var(--risk-soft);color:var(--risk)} .st.ok{background:var(--ok-soft);color:var(--ok)}
+.card ul{margin:0;padding-inline-start:1.2em;display:grid;gap:4px}
+.card p{margin:0}
+.src{font-size:13px;color:var(--muted)}
+a{color:var(--link);overflow-wrap:anywhere}
+.kim{border-color:var(--warn);background:var(--warn-soft)}
+.kim .trn{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--warn-soft);border-radius:12px;padding:12px 14px}
+.cta a{font-weight:600}
+a:focus-visible,select:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+</style>
+<header class="band"><div class="wrap">
+<div class="eyebrow" id="eb"></div><h1 id="h1"></h1><p class="lede" id="lede"></p>
+<div class="modlang"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+</div></header>
+<div class="wrap"><main>
+<section class="card kim" id="kim"></section>
+<section class="card" id="etias"></section>
+<section class="card" id="eta"></section>
+<div class="cta" id="cta"></div>
+<p class="src" id="chk"></p>
+</main></div>
+<script>
+const M = {"tr":{"eb":"Resmî bilgi · sahte sitelere dikkat","h1":"ETIAS henüz yok, UK ETA var","lede":"Avrupa'nın ETIAS izni henüz başlamadı; şu an kimse bunun için ödeme alamaz. Birleşik Krallık'ın ETA izni ise yürürlükte ve yalnızca resmî adresten alınır.","etias":{"h":"ETIAS (Avrupa)","st":"Henüz başlamadı, ödeme yapmayın","li":["AB, ETIAS'ın şu an çalışmadığını ve başvuru toplanmadığını açıklıyor.","Başlangıç tarihi, yürürlüğe girmeden birkaç ay önce resmî olarak duyurulacak.","Başladığında vizesiz gelen yolcular için olacak: 30 Avrupa ülkesi, 90 güne kadar kalış, 20 euro ücret.","Bugün 'ETIAS başvurusu' için para isteyen her site resmî değildir."]},"eta":{"h":"UK ETA (Birleşik Krallık)","st":"Yürürlükte: 20 sterlin","li":["Resmî başvuru yalnızca UK ETA uygulaması ya da apply-for-an-eta.homeoffice.gov.uk adresinden yapılır.","İzin 2 yıl ya da pasaport süresi bitene kadar geçerlidir; her ziyarette 6 aya kadar kalınabilir.","Çocuklar dahil her yolcunun kendi ETA'sı olmalıdır. İngiliz ve İrlanda vatandaşları muaftır.","Başka siteler daha fazla ücret alabilir ve kararı hızlandıramaz."]},"src":"Resmî kaynak","cta":"Bir başvuru sitesinin resmî olup olmadığından emin değil misiniz?","ctaa":"Bu site resmî mi? Kontrol edin","chk":"Son kontrol","kim":{"h":"Kimin için?","g":"ETIAS ve ETA yalnız vizesiz seyahat edebilen yolcular içindir; size uygulanıp uygulanmadığı pasaportunuza bağlıdır.","tr":"Türk pasaportuyla ikisi de size uygulanmaz: Birleşik Krallık için ETA değil vize, Schengen ülkeleri için ETIAS değil Schengen vizesi gerekir.","a":"Birleşik Krallık kontrol aracı"}},"en":{"eb":"Official information · beware of fake sites","h1":"ETIAS is not live yet, UK ETA is","lede":"Europe's ETIAS authorisation has not started, so nobody can take payment for it today. The UK's ETA is in force and is only issued through the official channels.","etias":{"h":"ETIAS (Europe)","st":"Not started yet, do not pay","li":["The EU states that ETIAS is not operating and is not collecting applications.","The start date will be announced officially several months before launch.","Once running it will apply to visa-exempt travellers: 30 European countries, stays up to 90 days, a 20 euro fee.","Any site asking for money for an 'ETIAS application' today is not official."]},"eta":{"h":"UK ETA (United Kingdom)","st":"In force: 20 pounds","li":["Apply only through the UK ETA app or apply-for-an-eta.homeoffice.gov.uk.","It lasts 2 years or until your passport expires, with stays of up to 6 months per visit.","Every traveller, children included, needs their own ETA. British and Irish citizens are exempt.","Other websites may charge more and cannot speed up the decision."]},"src":"Official source","cta":"Not sure whether an application site is official?","ctaa":"Is this site official? Check it","chk":"Last checked","kim":{"h":"Who is it for?","g":"ETIAS and the ETA are only for travellers who can visit without a visa; whether they apply to you depends on your passport.","tr":"With a Turkish passport neither applies: you need a visa for the UK, not an ETA, and a Schengen visa for Schengen countries, not ETIAS.","a":"UK eligibility checker"}},"de":{"eb":"Amtliche Information · Vorsicht vor gefälschten Seiten","h1":"ETIAS gibt es noch nicht, UK ETA schon","lede":"Die europäische ETIAS-Genehmigung ist noch nicht gestartet, niemand darf heute Geld dafür verlangen. Die britische ETA gilt bereits und wird nur über die offiziellen Wege erteilt.","etias":{"h":"ETIAS (Europa)","st":"Noch nicht gestartet, nicht bezahlen","li":["Die EU erklärt, dass ETIAS nicht in Betrieb ist und keine Anträge annimmt.","Der Starttermin wird einige Monate vorher offiziell bekannt gegeben.","Danach gilt es für visumfreie Reisende: 30 europäische Länder, Aufenthalte bis 90 Tage, 20 Euro Gebühr.","Jede Seite, die heute Geld für einen 'ETIAS-Antrag' verlangt, ist nicht offiziell."]},"eta":{"h":"UK ETA (Vereinigtes Königreich)","st":"In Kraft: 20 Pfund","li":["Beantragung nur über die UK-ETA-App oder apply-for-an-eta.homeoffice.gov.uk.","Gültig 2 Jahre oder bis zum Ablauf des Passes, je Besuch bis zu 6 Monate Aufenthalt.","Jeder Reisende, auch Kinder, braucht eine eigene ETA. Britische und irische Staatsangehörige sind befreit.","Andere Websites können mehr verlangen und die Entscheidung nicht beschleunigen."]},"src":"Amtliche Quelle","cta":"Unsicher, ob eine Antragsseite offiziell ist?","ctaa":"Ist diese Seite offiziell? Prüfen","chk":"Zuletzt geprüft","kim":{"h":"Für wen?","g":"ETIAS und ETA gelten nur für Reisende ohne Visumpflicht; ob sie für Sie gelten, hängt von Ihrem Pass ab.","tr":"Mit türkischem Pass gilt keines von beiden: Für das Vereinigte Königreich brauchen Sie ein Visum statt einer ETA, für Schengen-Länder ein Schengen-Visum statt ETIAS.","a":"Britische Prüfhilfe"}},"fr":{"eb":"Information officielle · attention aux faux sites","h1":"L'ETIAS n'existe pas encore, l'ETA britannique oui","lede":"L'autorisation européenne ETIAS n'a pas démarré : personne ne peut encaisser de paiement pour elle aujourd'hui. L'ETA du Royaume-Uni est en vigueur et ne s'obtient que par les canaux officiels.","etias":{"h":"ETIAS (Europe)","st":"Pas encore lancé, ne payez pas","li":["L'UE indique que l'ETIAS ne fonctionne pas et ne reçoit aucune demande.","La date de lancement sera annoncée officiellement plusieurs mois à l'avance.","Une fois lancé, il concernera les voyageurs exemptés de visa : 30 pays européens, séjours jusqu'à 90 jours, 20 euros.","Tout site qui demande de l'argent pour une « demande ETIAS » aujourd'hui n'est pas officiel."]},"eta":{"h":"ETA (Royaume-Uni)","st":"En vigueur : 20 livres","li":["Demande uniquement via l'application UK ETA ou apply-for-an-eta.homeoffice.gov.uk.","Valable 2 ans ou jusqu'à l'expiration du passeport, séjours jusqu'à 6 mois par visite.","Chaque voyageur, enfants compris, doit avoir sa propre ETA. Les citoyens britanniques et irlandais en sont dispensés.","D'autres sites peuvent facturer davantage et ne peuvent pas accélérer la décision."]},"src":"Source officielle","cta":"Vous doutez qu'un site de demande soit officiel ?","ctaa":"Ce site est-il officiel ? Vérifier","chk":"Dernière vérification","kim":{"h":"Pour qui ?","g":"L'ETIAS et l'ETA concernent uniquement les voyageurs dispensés de visa ; tout dépend de votre passeport.","tr":"Avec un passeport turc, aucun des deux ne s'applique : il faut un visa pour le Royaume-Uni, pas une ETA, et un visa Schengen pour l'espace Schengen, pas l'ETIAS.","a":"Outil de vérification britannique"}},"nl":{"eb":"Officiële informatie · pas op voor nepsites","h1":"ETIAS bestaat nog niet, de Britse ETA wel","lede":"De Europese ETIAS-toestemming is nog niet gestart, dus niemand kan er vandaag geld voor vragen. De Britse ETA geldt al en wordt alleen via de officiële kanalen verstrekt.","etias":{"h":"ETIAS (Europa)","st":"Nog niet gestart, niet betalen","li":["De EU meldt dat ETIAS niet werkt en geen aanvragen aanneemt.","De startdatum wordt enkele maanden van tevoren officieel bekendgemaakt.","Daarna geldt het voor visumvrije reizigers: 30 Europese landen, verblijf tot 90 dagen, 20 euro.","Elke site die vandaag geld vraagt voor een 'ETIAS-aanvraag' is niet officieel."]},"eta":{"h":"ETA (Verenigd Koninkrijk)","st":"Van kracht: 20 pond","li":["Aanvragen alleen via de UK ETA-app of apply-for-an-eta.homeoffice.gov.uk.","Geldig 2 jaar of tot je paspoort verloopt, per bezoek tot 6 maanden verblijf.","Elke reiziger, ook kinderen, heeft een eigen ETA nodig. Britse en Ierse burgers zijn vrijgesteld.","Andere websites kunnen meer rekenen en kunnen de beslissing niet versnellen."]},"src":"Officiële bron","cta":"Twijfel je of een aanvraagsite officieel is?","ctaa":"Is deze site officieel? Controleer","chk":"Laatst gecontroleerd","kim":{"h":"Voor wie?","g":"ETIAS en ETA gelden alleen voor reizigers zonder visumplicht; of ze voor jou gelden, hangt af van je paspoort.","tr":"Met een Turks paspoort geldt geen van beide: voor het VK heb je een visum nodig in plaats van een ETA, voor Schengenlanden een Schengenvisum in plaats van ETIAS.","a":"Britse controletool"}},"es":{"eb":"Información oficial · cuidado con las webs falsas","h1":"ETIAS aún no existe, la ETA británica sí","lede":"La autorización europea ETIAS no ha empezado, así que hoy nadie puede cobrar por ella. La ETA del Reino Unido está en vigor y solo se obtiene por los canales oficiales.","etias":{"h":"ETIAS (Europa)","st":"Aún no ha empezado, no pague","li":["La UE indica que ETIAS no está en funcionamiento y no recoge solicitudes.","La fecha de inicio se anunciará oficialmente varios meses antes.","Cuando funcione, será para viajeros exentos de visado: 30 países europeos, estancias de hasta 90 días, 20 euros.","Cualquier web que hoy pida dinero por una «solicitud ETIAS» no es oficial."]},"eta":{"h":"ETA (Reino Unido)","st":"En vigor: 20 libras","li":["Solicítela solo en la app UK ETA o en apply-for-an-eta.homeoffice.gov.uk.","Vale 2 años o hasta que caduque el pasaporte, con estancias de hasta 6 meses por visita.","Cada viajero, también los niños, necesita su propia ETA. Los ciudadanos británicos e irlandeses están exentos.","Otras webs pueden cobrar más y no pueden acelerar la decisión."]},"src":"Fuente oficial","cta":"¿Duda de si una web de solicitud es oficial?","ctaa":"¿Es oficial esta web? Compruébelo","chk":"Última comprobación","kim":{"h":"¿Para quién?","g":"ETIAS y la ETA son solo para viajeros exentos de visado; si le afectan depende de su pasaporte.","tr":"Con pasaporte turco no se aplica ninguno: para el Reino Unido necesita visado, no ETA, y para el espacio Schengen un visado Schengen, no ETIAS.","a":"Comprobador del Reino Unido"}},"it":{"eb":"Informazione ufficiale · attenzione ai siti falsi","h1":"ETIAS non c'è ancora, l'ETA britannica sì","lede":"L'autorizzazione europea ETIAS non è partita: oggi nessuno può farsi pagare per essa. L'ETA del Regno Unito è in vigore e si ottiene solo dai canali ufficiali.","etias":{"h":"ETIAS (Europa)","st":"Non ancora attivo, non pagate","li":["L'UE dichiara che ETIAS non è operativo e non raccoglie domande.","La data di avvio sarà annunciata ufficialmente alcuni mesi prima.","Quando partirà riguarderà i viaggiatori esenti da visto: 30 paesi europei, soggiorni fino a 90 giorni, 20 euro.","Qualsiasi sito che oggi chiede soldi per una «domanda ETIAS» non è ufficiale."]},"eta":{"h":"ETA (Regno Unito)","st":"In vigore: 20 sterline","li":["Si richiede solo con l'app UK ETA o su apply-for-an-eta.homeoffice.gov.uk.","Vale 2 anni o fino alla scadenza del passaporto, con soggiorni fino a 6 mesi per visita.","Ogni viaggiatore, bambini compresi, deve avere la propria ETA. I cittadini britannici e irlandesi sono esenti.","Altri siti possono chiedere di più e non possono accelerare la decisione."]},"src":"Fonte ufficiale","cta":"Non sapete se un sito di richiesta è ufficiale?","ctaa":"Questo sito è ufficiale? Verificate","chk":"Ultimo controllo","kim":{"h":"Per chi?","g":"ETIAS ed ETA riguardano solo i viaggiatori esenti da visto; dipende dal vostro passaporto.","tr":"Con passaporto turco nessuno dei due si applica: per il Regno Unito serve un visto, non l'ETA, e per l'area Schengen un visto Schengen, non l'ETIAS.","a":"Verifica del Regno Unito"}},"ru":{"eb":"Официальная информация · осторожно, поддельные сайты","h1":"ETIAS ещё не работает, британская ETA уже действует","lede":"Европейское разрешение ETIAS ещё не запущено, поэтому сегодня никто не может брать за него деньги. Британская ETA действует и выдаётся только через официальные каналы.","etias":{"h":"ETIAS (Европа)","st":"Ещё не запущено, не платите","li":["ЕС сообщает, что ETIAS не работает и заявки не принимаются.","Дата запуска будет официально объявлена за несколько месяцев.","После запуска оно будет нужно путешественникам без визы: 30 европейских стран, пребывание до 90 дней, сбор 20 евро.","Любой сайт, который сегодня берёт деньги за «заявку ETIAS», неофициальный."]},"eta":{"h":"ETA (Великобритания)","st":"Действует: 20 фунтов","li":["Подавайте заявку только через приложение UK ETA или apply-for-an-eta.homeoffice.gov.uk.","Действует 2 года или до окончания срока паспорта, до 6 месяцев за одну поездку.","Каждому путешественнику, включая детей, нужна своя ETA. Граждане Великобритании и Ирландии освобождены.","Другие сайты могут брать больше и не могут ускорить решение."]},"src":"Официальный источник","cta":"Не уверены, что сайт для заявки официальный?","ctaa":"Этот сайт официальный? Проверить","chk":"Последняя проверка","kim":{"h":"Для кого?","g":"ETIAS и ETA нужны только тем, кто может въехать без визы; это зависит от вашего паспорта.","tr":"С турецким паспортом ни то ни другое не применяется: в Великобританию нужна виза, а не ETA, в страны Шенгена — шенгенская виза, а не ETIAS.","a":"Проверка на сайте GOV.UK"}},"ar":{"eb":"معلومات رسمية · احذر المواقع المزيفة","h1":"نظام ETIAS لم يبدأ بعد، أما ETA البريطاني فقائم","lede":"لم يبدأ العمل بتصريح ETIAS الأوروبي، لذلك لا يحق لأحد اليوم أن يأخذ مالاً مقابله. أما تصريح ETA البريطاني فساري المفعول ولا يُمنح إلا عبر القنوات الرسمية.","etias":{"h":"ETIAS (أوروبا)","st":"لم يبدأ بعد، لا تدفع","li":["يعلن الاتحاد الأوروبي أن ETIAS لا يعمل حالياً ولا يستقبل طلبات.","سيُعلن موعد البدء رسمياً قبل عدة أشهر من انطلاقه.","عند بدئه سيشمل المسافرين المعفيين من التأشيرة: 30 دولة أوروبية، إقامة حتى 90 يوماً، ورسوم 20 يورو.","أي موقع يطلب اليوم مالاً مقابل «طلب ETIAS» ليس رسمياً."]},"eta":{"h":"ETA (المملكة المتحدة)","st":"ساري: 20 جنيهاً إسترلينياً","li":["قدّم الطلب فقط عبر تطبيق UK ETA أو apply-for-an-eta.homeoffice.gov.uk.","صالح لمدة سنتين أو حتى انتهاء جواز السفر، والإقامة حتى 6 أشهر في كل زيارة.","يحتاج كل مسافر، بمن فيهم الأطفال، إلى ETA خاص به. المواطنون البريطانيون والإيرلنديون معفيون.","قد تفرض مواقع أخرى رسوماً أعلى ولا يمكنها تسريع القرار."]},"src":"المصدر الرسمي","cta":"لست متأكداً من أن موقع الطلب رسمي؟","ctaa":"هل هذا الموقع رسمي؟ تحقق","chk":"آخر تحقق","kim":{"h":"لمن؟","g":"ETIAS وETA مخصصان فقط للمسافرين المعفيين من التأشيرة؛ ويعتمد ذلك على جواز سفرك.","tr":"لا ينطبق أي منهما على حاملي الجواز التركي: يلزمهم تأشيرة للمملكة المتحدة بدلاً من ETA، وتأشيرة شنغن لدول شنغن بدلاً من ETIAS.","a":"أداة التحقق البريطانية"}},"zh":{"eb":"官方信息 · 谨防虚假网站","h1":"ETIAS 尚未启用，英国 ETA 已实施","lede":"欧洲的 ETIAS 旅行许可尚未启动，目前任何人都不能为此收费。英国 ETA 已经实施，只能通过官方渠道申请。","etias":{"h":"ETIAS（欧洲）","st":"尚未启动，请勿付款","li":["欧盟表示 ETIAS 目前未运行，也不接受申请。","启动日期将在正式启用前数月官方公布。","启用后适用于免签旅客：30 个欧洲国家，停留最长 90 天，费用 20 欧元。","今天任何为“ETIAS 申请”收费的网站都不是官方网站。"]},"eta":{"h":"ETA（英国）","st":"已实施：20 英镑","li":["只能通过 UK ETA 应用或 apply-for-an-eta.homeoffice.gov.uk 申请。","有效期 2 年或至护照到期，每次访问最长停留 6 个月。","每位旅客（包括儿童）都需要自己的 ETA。英国和爱尔兰公民免办。","其他网站可能收费更高，也无法加快审批。"]},"src":"官方来源","cta":"不确定某个申请网站是否官方？","ctaa":"这个网站是官方的吗？立即核查","chk":"最后核查","kim":{"h":"适用对象","g":"ETIAS 和 ETA 仅适用于免签旅客；是否适用取决于您的护照。","tr":"持土耳其护照两者都不适用：去英国需要签证而不是 ETA，去申根国家需要申根签证而不是 ETIAS。","a":"英国资格查询工具"}},"ja":{"eb":"公式情報 · 偽サイトに注意","h1":"ETIASはまだ始まっていません、英国ETAは実施中","lede":"欧州のETIAS渡航認証はまだ始まっておらず、現在これに料金を請求できる人はいません。英国のETAは実施中で、公式の窓口からのみ取得できます。","etias":{"h":"ETIAS（欧州）","st":"未開始、支払わないでください","li":["EUはETIASが稼働しておらず、申請も受け付けていないと発表しています。","開始日は運用開始の数か月前に公式に発表されます。","開始後はビザ免除の旅行者が対象です：欧州30か国、最長90日の滞在、手数料20ユーロ。","現在「ETIAS申請」の料金を求めるサイトはすべて公式ではありません。"]},"eta":{"h":"ETA（英国）","st":"実施中：20ポンド","li":["申請はUK ETAアプリまたはapply-for-an-eta.homeoffice.gov.ukのみで行います。","有効期間は2年または旅券の有効期限まで、1回の訪問で最長6か月滞在できます。","子どもを含む旅行者一人ひとりにETAが必要です。英国・アイルランド国民は不要です。","他のサイトは高い料金を取ることがあり、審査を早めることもできません。"]},"src":"公式情報源","cta":"申請サイトが公式かどうか分かりませんか？","ctaa":"このサイトは公式？確認する","chk":"最終確認","kim":{"h":"対象者","g":"ETIASとETAはビザ免除の旅行者のみが対象で、該当するかは旅券によります。","tr":"トルコ旅券ではどちらも対象外です。英国にはETAではなくビザ、シェンゲン諸国にはETIASではなくシェンゲンビザが必要です。","a":"英国の確認ツール"}}};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let L = "tr";
+try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (M[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = M[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = M[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(M[l] ? l : "en");
+window.onSiteRoute = () => setLang(L);
+const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const kart = (k, cls, url, srcAd) => { const t = M[L][k]; return `<h2>${esc(t.h)}</h2><span class="st ${cls}">${esc(t.st)}</span><ul>${t.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="src">${esc(M[L].src)}: <a href="${url}" target="_blank" rel="noopener">${esc(srcAd)}</a></p>`; };
+function setLang(l){
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = M[L][k]);
+  let from = ""; try { from = String((JSON.parse(localStorage.getItem("vt-rota")||"{}")).from||"").toUpperCase(); } catch(e) {}
+  if (window.SITE_FROM) from = String(window.SITE_FROM).toUpperCase();
+  const k = M[L].kim, trGoster = from === "TR" || (!from && L === "tr");
+  document.getElementById("kim").innerHTML = `<h2>${esc(k.h)}</h2><p>${esc(k.g)}</p>${trGoster ? `<p class="trn">${esc(k.tr)}</p>` : ""}<p class="src"><a href="https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta" target="_blank" rel="noopener">${esc(k.a)}</a> · <a href="https://travel-europe.europa.eu/etias" target="_blank" rel="noopener">travel-europe.europa.eu</a></p>`;
+  document.getElementById("etias").innerHTML = kart("etias", "no", "https://travel-europe.europa.eu/etias", "travel-europe.europa.eu/etias");
+  document.getElementById("eta").innerHTML = kart("eta", "ok", "https://www.gov.uk/eta", "gov.uk/eta");
+  document.getElementById("cta").innerHTML = `<span>${esc(M[L].cta)}</span><a href="#dogrulayici" data-rehber="#dogrulayici" target="_top">${esc(M[L].ctaa)}</a>`;
+  document.getElementById("chk").textContent = M[L].chk + ": " + dt("2026-11-29");
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+setLang(L);
+</script>
+<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
+   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
+   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
+:root{
+  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
+  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:lang(ar) body,:lang(fa) body{line-height:1.75}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
+.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
+th,td,.tbl th,.tbl td{text-align:start}
+.tips ul{padding-left:0;padding-inline-start:18px}
+.chips span{margin-right:0;margin-inline-end:4px}
+.dot{margin-left:0;margin-inline-start:4px}
+/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
+[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
+/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
+.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
+.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
+
+/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
+   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
+   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
+.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+@media (min-width:720px){.vtm{--gut:32px}}
+@media (min-width:1100px){.vtm{--gut:40px}}
+.vtm[data-theme="dark"]{--lift:none}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
+.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
+.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
+.vtm main{padding-block:32px 64px!important;gap:32px!important}
+/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
+.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
+.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
+.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
+.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
+.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
+.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
+.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
+.vtm .intro{font-size:15.5px;max-width:68ch}
+.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
+.vtm .band nav::-webkit-scrollbar{display:none}
+.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.vtm .band nav a:hover{color:var(--ink)!important}
+.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
+.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
+/* Bantta form (doğrulayıcı) */
+.vtm .band form{margin-bottom:12px}
+.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
+.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
+.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
+.vtm .band .chips{padding-bottom:24px}
+.vtm .band .chips span{color:var(--muted)}
+/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
+.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
+.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
+.vtm .row summary{padding:14px 18px!important;min-height:52px}
+.vtm .row .body{padding:14px 18px 16px!important}
+.vtm .list{gap:8px!important}
+.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
+/* Arama kutuları ve süzgeçler */
+.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
+.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
+.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
+.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
+.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
+.vtm .chips,.vtm .tabs{gap:8px!important}
+.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
+/* Tablolar: yatay kaydırmalı, sade çizgili */
+.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.vtm table{font-size:15px}
+.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
+.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
+/* Kaynak satırları ve alt bilgi */
+.vtm .src,.vtm small{font-size:13px!important}
+.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
+.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
+
+/* Ortaklık kutusu (Ticaret): reklam olduğu ilk bakışta belli, resmî bilgi kartlarından ayrı, göze batmayan. Görsel/logo yok.
+   HTML: <aside class="vt-ad" aria-label="Reklam"><span class="vt-ad-tag">Reklam · Advertisement</span><p class="vt-ad-d">VeroTrip, X ortağıdır…</p><a class="vt-ad-go" href="…" target="_blank" rel="sponsored nofollow noopener">…</a></aside> */
+.vt-ad{display:grid;gap:10px;justify-items:start;margin:20px 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:16px;background:transparent;max-width:100%;box-sizing:border-box}
+.vt-ad-tag{display:inline-flex;align-items:center;font:700 11.5px/1.2 var(--f-body,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:4px 8px}
+.vt-ad-d{margin:0;font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.vt-ad-go{display:inline-flex;align-items:center;gap:8px;max-width:100%;font:600 14.5px/1.3 var(--f-body,system-ui);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;overflow-wrap:anywhere}
+.vt-ad-go:hover{background:var(--surface-2)}
+.vt-ad-go::after{content:"↗";font-size:.9em;opacity:.7}
+@media print{.vt-ad{display:none}}
+</style>

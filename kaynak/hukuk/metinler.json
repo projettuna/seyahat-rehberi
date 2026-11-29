@@ -1,11 +1,20 @@
 {
  "_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
  "guncelleme": "2026-11-29",
+ "kunye_veri": {
+  "ad": "Tuna Coşkun",
+  "adres": "Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye",
+  "tel": "+90 542 538 17 17",
+  "tel_href": "+905425381717",
+  "eposta": "iletisim@verotrip.com",
+  "yer": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA · github.com"
+ },
  "tr": {
   "nav": {
    "gizlilik": "Gizlilik ve KVKK",
    "kosullar": "Kullanım koşulları",
-   "cerez": "Çerezler"
+   "cerez": "Çerezler",
+   "kunye": "İletişim ve künye"
   },
   "guncel": "Son güncelleme",
   "ceviri_notu": "",
@@ -16,7 +25,7 @@
     [
      "Veri sorumlusu",
      [
-      "Veri sorumlusu Tuna Coşkun'dur (VeroTrip, verotrip.com). İletişim: iletisim@verotrip.com.",
+      "Veri sorumlusu Tuna Coşkun'dur (VeroTrip, verotrip.com). İletişim: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) md. 10 ve AB Genel Veri Koruma Tüzüğü (GDPR) md. 13 kapsamında hazırlanmıştır."
      ]
     ],
@@ -137,13 +146,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Google Analytics verileri Google Ireland Ltd. ve Google LLC tarafından işlenir ve yurt dışına (ABD dahil) aktarılır. Bu ülkeler için Türk hukukunda yeterlilik kararı bulunmaması durumunda verileriniz Türkiye'deki kadar korunmayabilir, o ülkenin makamları verilere erişebilir ve haklarınızı orada kullanmanız zorlaşabilir. \"Kabul et\"i seçerek bu riskleri bilerek işlemeye ve aktarıma açık rıza vermiş olursunuz (KVKK md. 5/1 ve 9/6-a, GDPR md. 6/1-a); rızanızı aşağıdaki düğmeyle her zaman geri alabilirsiniz. Ayrıntılar gizlilik metnindedir."
+  "cerez_aktarim": "Google Analytics verileri Google Ireland Ltd. ve Google LLC tarafından işlenir ve yurt dışına (ABD dahil) aktarılır. Bu ülkeler için Türk hukukunda yeterlilik kararı bulunmaması durumunda verileriniz Türkiye'deki kadar korunmayabilir, o ülkenin makamları verilere erişebilir ve haklarınızı orada kullanmanız zorlaşabilir. \"Kabul et\"i seçerek bu riskleri bilerek işlemeye ve aktarıma açık rıza vermiş olursunuz (KVKK md. 5/1 ve 9/6-a, GDPR md. 6/1-a); rızanızı aşağıdaki düğmeyle her zaman geri alabilirsiniz. Ayrıntılar gizlilik metnindedir.",
+  "kunye": {
+   "nav": "İletişim ve künye",
+   "baslik": "İletişim ve künye",
+   "desc": "VeroTrip'in sahibi, adresi, telefonu, e-postası ve barındırma sağlayıcısı.",
+   "ad": "Site sahibi ve içerik sağlayıcı",
+   "adres": "Adres",
+   "tel": "Telefon",
+   "eposta": "E-posta",
+   "yer": "Yer sağlayıcı (barındırma)",
+   "not": "Bu bilgiler 5651 sayılı Kanun md. 3 uyarınca yayınlanır. VeroTrip hiçbir resmi kurumla bağlantılı değildir; vize, randevu ve resmi başvurular için bize değil, ilgili kuruma başvurun."
+  }
  },
  "en": {
   "nav": {
    "gizlilik": "Privacy",
    "kosullar": "Terms of use",
-   "cerez": "Cookies"
+   "cerez": "Cookies",
+   "kunye": "Contact and imprint"
   },
   "guncel": "Last updated",
   "ceviri_notu": "This is a translation for information. If it differs from the Turkish text, the Turkish text prevails.",
@@ -154,7 +175,7 @@
     [
      "Controller",
      [
-      "The controller is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com.",
+      "The controller is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "This notice is given under Article 10 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK) and Article 13 of the EU General Data Protection Regulation (GDPR)."
      ]
     ],
@@ -275,13 +296,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Google Analytics data is processed by Google Ireland Ltd. and Google LLC and transferred abroad (including to the USA). Where Turkish law has no adequacy decision for these countries, your data may not be protected as well as in Turkey, authorities there may access it and it may be harder to exercise your rights there. By choosing \"Accept\" you give explicit consent to this processing and transfer knowing these risks (KVKK Art. 5(1) and 9(6)(a), GDPR Art. 6(1)(a)); you can withdraw it at any time with the button below. Details are in the privacy notice."
+  "cerez_aktarim": "Google Analytics data is processed by Google Ireland Ltd. and Google LLC and transferred abroad (including to the USA). Where Turkish law has no adequacy decision for these countries, your data may not be protected as well as in Turkey, authorities there may access it and it may be harder to exercise your rights there. By choosing \"Accept\" you give explicit consent to this processing and transfer knowing these risks (KVKK Art. 5(1) and 9(6)(a), GDPR Art. 6(1)(a)); you can withdraw it at any time with the button below. Details are in the privacy notice.",
+  "kunye": {
+   "nav": "Contact and imprint",
+   "baslik": "Contact and imprint",
+   "desc": "Owner, address, phone, email and hosting provider of VeroTrip.",
+   "ad": "Site owner and content provider",
+   "adres": "Address",
+   "tel": "Phone",
+   "eposta": "Email",
+   "yer": "Hosting provider",
+   "not": "Published under Article 3 of Turkish Law No. 5651. VeroTrip is not affiliated with any official body; for visas, appointments and official applications contact the competent authority, not us."
+  }
  },
  "de": {
   "nav": {
    "gizlilik": "Datenschutz",
    "kosullar": "Nutzungsbedingungen",
-   "cerez": "Cookies"
+   "cerez": "Cookies",
+   "kunye": "Kontakt und Impressum"
   },
   "guncel": "Zuletzt aktualisiert",
   "ceviri_notu": "Dies ist eine Übersetzung zur Information. Bei Abweichungen gilt der türkische Text.",
@@ -292,7 +325,7 @@
     [
      "Verantwortlicher",
      [
-      "Verantwortlicher ist Tuna Coşkun (VeroTrip, verotrip.com). Kontakt: iletisim@verotrip.com.",
+      "Verantwortlicher ist Tuna Coşkun (VeroTrip, verotrip.com). Kontakt: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Diese Hinweise erfolgen nach Art. 10 des türkischen Datenschutzgesetzes Nr. 6698 (KVKK) und Art. 13 der Datenschutz-Grundverordnung (DSGVO)."
      ]
     ],
@@ -413,13 +446,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Die Daten von Google Analytics werden von Google Ireland Ltd. und Google LLC verarbeitet und ins Ausland (auch in die USA) übermittelt. Besteht dafür nach türkischem Recht kein Angemessenheitsbeschluss, sind Ihre Daten dort möglicherweise weniger geschützt, Behörden können darauf zugreifen und die Ausübung Ihrer Rechte kann schwieriger sein. Mit \"Akzeptieren\" willigen Sie in Kenntnis dieser Risiken ausdrücklich in Verarbeitung und Übermittlung ein (KVKK Art. 5 Abs. 1 und Art. 9 Abs. 6 lit. a, DSGVO Art. 6 Abs. 1 lit. a); Sie können dies jederzeit mit der Schaltfläche unten widerrufen. Einzelheiten in den Datenschutzhinweisen."
+  "cerez_aktarim": "Die Daten von Google Analytics werden von Google Ireland Ltd. und Google LLC verarbeitet und ins Ausland (auch in die USA) übermittelt. Besteht dafür nach türkischem Recht kein Angemessenheitsbeschluss, sind Ihre Daten dort möglicherweise weniger geschützt, Behörden können darauf zugreifen und die Ausübung Ihrer Rechte kann schwieriger sein. Mit \"Akzeptieren\" willigen Sie in Kenntnis dieser Risiken ausdrücklich in Verarbeitung und Übermittlung ein (KVKK Art. 5 Abs. 1 und Art. 9 Abs. 6 lit. a, DSGVO Art. 6 Abs. 1 lit. a); Sie können dies jederzeit mit der Schaltfläche unten widerrufen. Einzelheiten in den Datenschutzhinweisen.",
+  "kunye": {
+   "nav": "Kontakt und Impressum",
+   "baslik": "Kontakt und Impressum",
+   "desc": "Betreiber, Anschrift, Telefon, E-Mail und Hosting-Anbieter von VeroTrip.",
+   "ad": "Betreiber und Inhaltsanbieter",
+   "adres": "Anschrift",
+   "tel": "Telefon",
+   "eposta": "E-Mail",
+   "yer": "Hosting-Anbieter",
+   "not": "Angaben nach Art. 3 des türkischen Gesetzes Nr. 5651. VeroTrip ist mit keiner Behörde verbunden; für Visa, Termine und amtliche Anträge wenden Sie sich an die zuständige Stelle, nicht an uns."
+  }
  },
  "fr": {
   "nav": {
    "gizlilik": "Confidentialité",
    "kosullar": "Conditions d’utilisation",
-   "cerez": "Cookies"
+   "cerez": "Cookies",
+   "kunye": "Contact et mentions légales"
   },
   "guncel": "Dernière mise à jour",
   "ceviri_notu": "Traduction fournie à titre d’information. En cas de divergence, le texte turc prévaut.",
@@ -430,7 +475,7 @@
     [
      "Responsable du traitement",
      [
-      "Le responsable du traitement est Tuna Coşkun (VeroTrip, verotrip.com). Contact : iletisim@verotrip.com.",
+      "Le responsable du traitement est Tuna Coşkun (VeroTrip, verotrip.com). Contact : iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Cette information est fournie au titre de l’article 10 de la loi turque n° 6698 sur la protection des données personnelles (KVKK) et de l’article 13 du Règlement général sur la protection des données (RGPD)."
      ]
     ],
@@ -551,13 +596,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Les données de Google Analytics sont traitées par Google Ireland Ltd. et Google LLC et transférées à l’étranger (y compris aux États-Unis). En l’absence de décision d’adéquation en droit turc pour ces pays, vos données peuvent y être moins protégées, les autorités peuvent y accéder et l’exercice de vos droits peut être plus difficile. En choisissant « Accepter », vous consentez explicitement à ce traitement et à ce transfert en connaissance de ces risques (KVKK art. 5/1 et 9/6-a, RGPD art. 6, par. 1, a) ; vous pouvez retirer ce consentement à tout moment avec le bouton ci-dessous. Détails dans la notice de confidentialité."
+  "cerez_aktarim": "Les données de Google Analytics sont traitées par Google Ireland Ltd. et Google LLC et transférées à l’étranger (y compris aux États-Unis). En l’absence de décision d’adéquation en droit turc pour ces pays, vos données peuvent y être moins protégées, les autorités peuvent y accéder et l’exercice de vos droits peut être plus difficile. En choisissant « Accepter », vous consentez explicitement à ce traitement et à ce transfert en connaissance de ces risques (KVKK art. 5/1 et 9/6-a, RGPD art. 6, par. 1, a) ; vous pouvez retirer ce consentement à tout moment avec le bouton ci-dessous. Détails dans la notice de confidentialité.",
+  "kunye": {
+   "nav": "Contact et mentions légales",
+   "baslik": "Contact et mentions légales",
+   "desc": "Éditeur, adresse, téléphone, e-mail et hébergeur de VeroTrip.",
+   "ad": "Éditeur du site",
+   "adres": "Adresse",
+   "tel": "Téléphone",
+   "eposta": "E-mail",
+   "yer": "Hébergeur",
+   "not": "Informations publiées au titre de l’article 3 de la loi turque n° 5651. VeroTrip n’est affilié à aucun organisme officiel ; pour les visas, rendez-vous et démarches officielles, adressez-vous à l’autorité compétente, pas à nous."
+  }
  },
  "nl": {
   "nav": {
    "gizlilik": "Privacy",
    "kosullar": "Gebruiksvoorwaarden",
-   "cerez": "Cookies"
+   "cerez": "Cookies",
+   "kunye": "Contact en colofon"
   },
   "guncel": "Laatst bijgewerkt",
   "ceviri_notu": "Dit is een vertaling ter informatie. Bij verschillen geldt de Turkse tekst.",
@@ -568,7 +625,7 @@
     [
      "Verwerkingsverantwoordelijke",
      [
-      "Verwerkingsverantwoordelijke is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com.",
+      "Verwerkingsverantwoordelijke is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Deze informatie wordt gegeven op grond van art. 10 van de Turkse wet nr. 6698 op de bescherming van persoonsgegevens (KVKK) en art. 13 van de Algemene Verordening Gegevensbescherming (AVG)."
      ]
     ],
@@ -689,13 +746,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Gegevens van Google Analytics worden verwerkt door Google Ireland Ltd. en Google LLC en naar het buitenland (ook de VS) doorgegeven. Zonder adequaatheidsbesluit naar Turks recht zijn uw gegevens daar mogelijk minder beschermd, kunnen autoriteiten er toegang toe krijgen en is het uitoefenen van uw rechten lastiger. Met \"Accepteren\" geeft u, met kennis van deze risico’s, uitdrukkelijk toestemming voor verwerking en doorgifte (KVKK art. 5 lid 1 en 9 lid 6 a, AVG art. 6 lid 1 a); u kunt die altijd intrekken met de knop hieronder. Zie de privacyverklaring."
+  "cerez_aktarim": "Gegevens van Google Analytics worden verwerkt door Google Ireland Ltd. en Google LLC en naar het buitenland (ook de VS) doorgegeven. Zonder adequaatheidsbesluit naar Turks recht zijn uw gegevens daar mogelijk minder beschermd, kunnen autoriteiten er toegang toe krijgen en is het uitoefenen van uw rechten lastiger. Met \"Accepteren\" geeft u, met kennis van deze risico’s, uitdrukkelijk toestemming voor verwerking en doorgifte (KVKK art. 5 lid 1 en 9 lid 6 a, AVG art. 6 lid 1 a); u kunt die altijd intrekken met de knop hieronder. Zie de privacyverklaring.",
+  "kunye": {
+   "nav": "Contact en colofon",
+   "baslik": "Contact en colofon",
+   "desc": "Eigenaar, adres, telefoon, e-mail en hostingprovider van VeroTrip.",
+   "ad": "Eigenaar en inhoudsaanbieder",
+   "adres": "Adres",
+   "tel": "Telefoon",
+   "eposta": "E-mail",
+   "yer": "Hostingprovider",
+   "not": "Gepubliceerd op grond van art. 3 van de Turkse wet nr. 5651. VeroTrip is niet verbonden aan een officiële instantie; neem voor visa, afspraken en officiële aanvragen contact op met de bevoegde instantie, niet met ons."
+  }
  },
  "es": {
   "nav": {
    "gizlilik": "Privacidad",
    "kosullar": "Condiciones de uso",
-   "cerez": "Cookies"
+   "cerez": "Cookies",
+   "kunye": "Contacto y aviso legal"
   },
   "guncel": "Última actualización",
   "ceviri_notu": "Traducción con fines informativos. En caso de discrepancia prevalece el texto turco.",
@@ -706,7 +775,7 @@
     [
      "Responsable del tratamiento",
      [
-      "El responsable es Tuna Coşkun (VeroTrip, verotrip.com). Contacto: iletisim@verotrip.com.",
+      "El responsable es Tuna Coşkun (VeroTrip, verotrip.com). Contacto: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Esta información se facilita conforme al artículo 10 de la Ley turca n.º 6698 de Protección de Datos Personales (KVKK) y al artículo 13 del Reglamento General de Protección de Datos (RGPD)."
      ]
     ],
@@ -827,13 +896,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Los datos de Google Analytics los tratan Google Ireland Ltd. y Google LLC y se transfieren al extranjero (incluido EE. UU.). Si el derecho turco no tiene una decisión de adecuación para esos países, sus datos pueden estar menos protegidos, las autoridades pueden acceder a ellos y ejercer sus derechos puede ser más difícil. Al elegir «Aceptar» consiente explícitamente este tratamiento y transferencia conociendo estos riesgos (KVKK art. 5.1 y 9.6.a, RGPD art. 6.1.a); puede retirarlo en cualquier momento con el botón de abajo. Más detalles en la política de privacidad."
+  "cerez_aktarim": "Los datos de Google Analytics los tratan Google Ireland Ltd. y Google LLC y se transfieren al extranjero (incluido EE. UU.). Si el derecho turco no tiene una decisión de adecuación para esos países, sus datos pueden estar menos protegidos, las autoridades pueden acceder a ellos y ejercer sus derechos puede ser más difícil. Al elegir «Aceptar» consiente explícitamente este tratamiento y transferencia conociendo estos riesgos (KVKK art. 5.1 y 9.6.a, RGPD art. 6.1.a); puede retirarlo en cualquier momento con el botón de abajo. Más detalles en la política de privacidad.",
+  "kunye": {
+   "nav": "Contacto y aviso legal",
+   "baslik": "Contacto y aviso legal",
+   "desc": "Titular, dirección, teléfono, correo y proveedor de alojamiento de VeroTrip.",
+   "ad": "Titular del sitio",
+   "adres": "Dirección",
+   "tel": "Teléfono",
+   "eposta": "Correo",
+   "yer": "Proveedor de alojamiento",
+   "not": "Datos publicados conforme al artículo 3 de la Ley turca n.º 5651. VeroTrip no está vinculado a ningún organismo oficial; para visados, citas y trámites oficiales diríjase a la autoridad competente, no a nosotros."
+  }
  },
  "it": {
   "nav": {
    "gizlilik": "Privacy",
    "kosullar": "Condizioni d’uso",
-   "cerez": "Cookie"
+   "cerez": "Cookie",
+   "kunye": "Contatti e note legali"
   },
   "guncel": "Ultimo aggiornamento",
   "ceviri_notu": "Traduzione a scopo informativo. In caso di divergenza prevale il testo turco.",
@@ -844,7 +925,7 @@
     [
      "Titolare del trattamento",
      [
-      "Il titolare è Tuna Coşkun (VeroTrip, verotrip.com). Contatto: iletisim@verotrip.com.",
+      "Il titolare è Tuna Coşkun (VeroTrip, verotrip.com). Contatto: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Questa informativa è resa ai sensi dell’art. 10 della legge turca n. 6698 sulla protezione dei dati personali (KVKK) e dell’art. 13 del Regolamento generale sulla protezione dei dati (GDPR)."
      ]
     ],
@@ -965,13 +1046,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i suoi diritti potrebbe essere più difficile. Scegliendo «Accetta» presta consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); può revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy."
+  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i suoi diritti potrebbe essere più difficile. Scegliendo «Accetta» presta consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); può revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy.",
+  "kunye": {
+   "nav": "Contatti e note legali",
+   "baslik": "Contatti e note legali",
+   "desc": "Titolare, indirizzo, telefono, e-mail e fornitore di hosting di VeroTrip.",
+   "ad": "Titolare del sito",
+   "adres": "Indirizzo",
+   "tel": "Telefono",
+   "eposta": "E-mail",
+   "yer": "Fornitore di hosting",
+   "not": "Dati pubblicati ai sensi dell’art. 3 della legge turca n. 5651. VeroTrip non è affiliato ad alcun ente ufficiale; per visti, appuntamenti e pratiche ufficiali rivolgersi all’autorità competente, non a noi."
+  }
  },
  "ru": {
   "nav": {
    "gizlilik": "Конфиденциальность",
    "kosullar": "Условия использования",
-   "cerez": "Cookie"
+   "cerez": "Cookie",
+   "kunye": "Контакты и реквизиты"
   },
   "guncel": "Последнее обновление",
   "ceviri_notu": "Перевод носит информационный характер. При расхождении действует текст на турецком языке.",
@@ -982,7 +1075,7 @@
     [
      "Оператор данных",
      [
-      "Оператор данных: Туна Джошкун (Tuna Coşkun; VeroTrip, verotrip.com). Связь: iletisim@verotrip.com.",
+      "Оператор данных: Туна Джошкун (Tuna Coşkun; VeroTrip, verotrip.com). Связь: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "Это уведомление предоставляется согласно ст. 10 Закона Турции № 6698 о защите персональных данных (KVKK) и ст. 13 Общего регламента ЕС по защите данных (GDPR)."
      ]
     ],
@@ -1103,13 +1196,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Данные Google Analytics обрабатываются Google Ireland Ltd. и Google LLC и передаются за рубеж (в том числе в США). Если по праву Турции для этих стран нет решения об адекватности, ваши данные там могут быть защищены хуже, местные органы могут получить к ним доступ, а реализовать права может быть сложнее. Выбирая «Принять», вы даёте явное согласие на такую обработку и передачу, зная об этих рисках (KVKK ст. 5 ч. 1 и ст. 9 ч. 6 п. a, GDPR ст. 6 ч. 1 п. a); его можно отозвать в любой момент кнопкой ниже. Подробнее — в уведомлении о конфиденциальности."
+  "cerez_aktarim": "Данные Google Analytics обрабатываются Google Ireland Ltd. и Google LLC и передаются за рубеж (в том числе в США). Если по праву Турции для этих стран нет решения об адекватности, ваши данные там могут быть защищены хуже, местные органы могут получить к ним доступ, а реализовать права может быть сложнее. Выбирая «Принять», вы даёте явное согласие на такую обработку и передачу, зная об этих рисках (KVKK ст. 5 ч. 1 и ст. 9 ч. 6 п. a, GDPR ст. 6 ч. 1 п. a); его можно отозвать в любой момент кнопкой ниже. Подробнее — в уведомлении о конфиденциальности.",
+  "kunye": {
+   "nav": "Контакты и реквизиты",
+   "baslik": "Контакты и реквизиты",
+   "desc": "Владелец, адрес, телефон, e-mail и хостинг-провайдер VeroTrip.",
+   "ad": "Владелец сайта",
+   "adres": "Адрес",
+   "tel": "Телефон",
+   "eposta": "E-mail",
+   "yer": "Хостинг-провайдер",
+   "not": "Сведения опубликованы согласно ст. 3 Закона Турции № 5651. VeroTrip не связан с государственными органами; по визам, записи и официальным заявлениям обращайтесь в уполномоченный орган, а не к нам."
+  }
  },
  "ar": {
   "nav": {
    "gizlilik": "الخصوصية",
    "kosullar": "شروط الاستخدام",
-   "cerez": "ملفات تعريف الارتباط"
+   "cerez": "ملفات تعريف الارتباط",
+   "kunye": "التواصل وبيانات الموقع"
   },
   "guncel": "آخر تحديث",
   "ceviri_notu": "هذه ترجمة لأغراض إعلامية. عند الاختلاف يُعتمد النص التركي.",
@@ -1120,7 +1225,7 @@
     [
      "المسؤول عن البيانات",
      [
-      "المسؤول عن البيانات هو Tuna Coşkun (‏VeroTrip، verotrip.com). للتواصل: iletisim@verotrip.com.",
+      "المسؤول عن البيانات هو Tuna Coşkun (‏VeroTrip، verotrip.com). للتواصل: iletisim@verotrip.com. Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "يُقدَّم هذا الإشعار وفق المادة 10 من القانون التركي رقم 6698 لحماية البيانات الشخصية (KVKK) والمادة 13 من اللائحة العامة لحماية البيانات في الاتحاد الأوروبي (GDPR)."
      ]
     ],
@@ -1241,13 +1346,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "تعالج Google Ireland Ltd. وGoogle LLC بيانات Google Analytics وتُنقل إلى الخارج (بما في ذلك الولايات المتحدة). في غياب قرار كفاية بموجب القانون التركي لهذه الدول قد تكون بياناتك أقل حماية، وقد تصل إليها السلطات هناك، وقد يصعب عليك ممارسة حقوقك. باختيار «قبول» تمنح موافقة صريحة على هذه المعالجة والنقل مع علمك بهذه المخاطر (KVKK المادة 5/1 و9/6-أ، GDPR المادة 6/1-أ)، ويمكنك سحبها في أي وقت بالزر أدناه. التفاصيل في إشعار الخصوصية."
+  "cerez_aktarim": "تعالج Google Ireland Ltd. وGoogle LLC بيانات Google Analytics وتُنقل إلى الخارج (بما في ذلك الولايات المتحدة). في غياب قرار كفاية بموجب القانون التركي لهذه الدول قد تكون بياناتك أقل حماية، وقد تصل إليها السلطات هناك، وقد يصعب عليك ممارسة حقوقك. باختيار «قبول» تمنح موافقة صريحة على هذه المعالجة والنقل مع علمك بهذه المخاطر (KVKK المادة 5/1 و9/6-أ، GDPR المادة 6/1-أ)، ويمكنك سحبها في أي وقت بالزر أدناه. التفاصيل في إشعار الخصوصية.",
+  "kunye": {
+   "nav": "التواصل وبيانات الموقع",
+   "baslik": "التواصل وبيانات الموقع",
+   "desc": "مالك VeroTrip وعنوانه وهاتفه وبريده الإلكتروني ومزوّد الاستضافة.",
+   "ad": "مالك الموقع",
+   "adres": "العنوان",
+   "tel": "الهاتف",
+   "eposta": "البريد الإلكتروني",
+   "yer": "مزوّد الاستضافة",
+   "not": "تُنشر هذه البيانات وفق المادة 3 من القانون التركي رقم 5651. ‏VeroTrip غير تابع لأي جهة رسمية؛ للتأشيرات والمواعيد والطلبات الرسمية تواصل مع الجهة المختصة لا معنا."
+  }
  },
  "zh": {
   "nav": {
    "gizlilik": "隐私",
    "kosullar": "使用条款",
-   "cerez": "Cookie"
+   "cerez": "Cookie",
+   "kunye": "联系方式与网站信息"
   },
   "guncel": "最后更新",
   "ceviri_notu": "本译文仅供参考。如有出入，以土耳其语文本为准。",
@@ -1258,7 +1375,7 @@
     [
      "数据控制者",
      [
-      "数据控制者为 Tuna Coşkun（VeroTrip，verotrip.com）。联系方式：iletisim@verotrip.com。",
+      "数据控制者为 Tuna Coşkun（VeroTrip，verotrip.com）。联系方式：iletisim@verotrip.com。 Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "本说明依据土耳其第 6698 号《个人数据保护法》（KVKK）第 10 条和欧盟《通用数据保护条例》（GDPR）第 13 条提供。"
      ]
     ],
@@ -1379,13 +1496,25 @@
     ]
    ]
   },
-  "cerez_aktarim": "Google Analytics 的数据由 Google Ireland Ltd. 和 Google LLC 处理，并传输至境外（包括美国）。如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到同等保护，当地机关可能访问这些数据，您行使权利也可能更困难。选择“接受”即表示您在知悉上述风险的情况下明确同意该处理和传输（KVKK 第 5 条第 1 款及第 9 条第 6 款 a 项，GDPR 第 6 条第 1 款 a 项）；您可随时通过下方按钮撤回。详见隐私说明。"
+  "cerez_aktarim": "Google Analytics 的数据由 Google Ireland Ltd. 和 Google LLC 处理，并传输至境外（包括美国）。如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到同等保护，当地机关可能访问这些数据，您行使权利也可能更困难。选择“接受”即表示您在知悉上述风险的情况下明确同意该处理和传输（KVKK 第 5 条第 1 款及第 9 条第 6 款 a 项，GDPR 第 6 条第 1 款 a 项）；您可随时通过下方按钮撤回。详见隐私说明。",
+  "kunye": {
+   "nav": "联系方式与网站信息",
+   "baslik": "联系方式与网站信息",
+   "desc": "VeroTrip 的所有者、地址、电话、电子邮箱和托管服务商。",
+   "ad": "网站所有者",
+   "adres": "地址",
+   "tel": "电话",
+   "eposta": "电子邮箱",
+   "yer": "托管服务商",
+   "not": "依据土耳其第 5651 号法律第 3 条公布。VeroTrip 与任何官方机构无关；签证、预约和官方申请请联系主管机关，而非本站。"
+  }
  },
  "ja": {
   "nav": {
    "gizlilik": "プライバシー",
    "kosullar": "利用規約",
-   "cerez": "Cookie"
+   "cerez": "Cookie",
+   "kunye": "連絡先・運営者情報"
   },
   "guncel": "最終更新",
   "ceviri_notu": "この翻訳は参考用です。内容に相違がある場合はトルコ語の原文が優先します。",
@@ -1396,7 +1525,7 @@
     [
      "データ管理者",
      [
-      "データ管理者は Tuna Coşkun（VeroTrip、verotrip.com）です。連絡先：iletisim@verotrip.com。",
+      "データ管理者は Tuna Coşkun（VeroTrip、verotrip.com）です。連絡先：iletisim@verotrip.com。 Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
       "この通知は、トルコ個人データ保護法（第 6698 号、KVKK）第 10 条および EU 一般データ保護規則（GDPR）第 13 条に基づくものです。"
      ]
     ],
@@ -1517,6 +1646,17 @@
     ]
    ]
   },
-  "cerez_aktarim": "Google Analytics のデータは Google Ireland Ltd. と Google LLC が取り扱い、国外（米国を含む）に移転されます。トルコ法上これらの国に十分性認定がない場合、データが同等に保護されない、現地当局がアクセスする可能性がある、権利を行使しにくいといったおそれがあります。「同意する」を選ぶと、これらのリスクを理解した上でこの取扱いと移転に明示的に同意したことになります（KVKK 第 5 条第 1 項・第 9 条第 6 項 a、GDPR 第 6 条第 1 項 a）。下のボタンでいつでも撤回できます。詳しくはプライバシー通知をご覧ください。"
+  "cerez_aktarim": "Google Analytics のデータは Google Ireland Ltd. と Google LLC が取り扱い、国外（米国を含む）に移転されます。トルコ法上これらの国に十分性認定がない場合、データが同等に保護されない、現地当局がアクセスする可能性がある、権利を行使しにくいといったおそれがあります。「同意する」を選ぶと、これらのリスクを理解した上でこの取扱いと移転に明示的に同意したことになります（KVKK 第 5 条第 1 項・第 9 条第 6 項 a、GDPR 第 6 条第 1 項 a）。下のボタンでいつでも撤回できます。詳しくはプライバシー通知をご覧ください。",
+  "kunye": {
+   "nav": "連絡先・運営者情報",
+   "baslik": "連絡先・運営者情報",
+   "desc": "VeroTrip の運営者、住所、電話、メール、ホスティング事業者。",
+   "ad": "運営者",
+   "adres": "住所",
+   "tel": "電話",
+   "eposta": "メール",
+   "yer": "ホスティング事業者",
+   "not": "トルコ法第 5651 号第 3 条に基づき掲載しています。VeroTrip は公的機関と関係ありません。ビザ、予約、公的申請は当方ではなく所管の機関にお問い合わせください。"
+  }
  }
 }

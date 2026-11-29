@@ -431,7 +431,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin","havalimani":""};
+const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin","havalimani":"","yol-uyari":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
@@ -439,7 +439,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}, "yol-uyari":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 // Yol tabanlı adresler (SEO): verotrip.com statik sayfaları window.VT_PAGE tanımlar, adres /<dil>/<rota>/ olur.
@@ -512,7 +512,7 @@ const SECTIONS = [
   ]},
   {id:"topluluk", ad:"Topluluk", kisa:"Gezginlerin deneyim paylaştığı kanallar ve yer önerileri.", ozellik:[
     {k:"sohbet", ad:"Sohbet kanalları", d:"Yeşil pasaportlular, gurbetçiler, ülke ve rota kanalları.", s:"plan"},
-    {k:"yol-uyari", ad:"Yolda uyarı paylaşımı", d:"Yolculuk sırasında gezginlerin yazdığı anlık uyarılar (salgın, hastalık, kapı, grev); moderasyonlu.", s:"plan"},
+    {k:"yol-uyari", ad:"Yolda uyarı gönder", d:"Sınır kapısında uzun bekleme, salgın, grev, sahte site ya da kapanan yol gördüyseniz bize yazın; resmî kaynakla doğruladıklarımızı yayınlıyoruz. Kişisel bilgi istemiyoruz.", s:"live", mod:"yol-uyari", hash:""},
     {k:"bulusma", ad:"Buluşmalar", d:"Erasmus ve üniversite öğrencileri gibi grupların şehir şehir buluşmaları.", s:"plan"},
     {k:"paylasim", ad:"Yer ve rota paylaşımı", d:"Otel, rota ve yemek önerilerini gezginlerin kendisi paylaşır; moderasyonlu.", s:"plan"}
   ]},

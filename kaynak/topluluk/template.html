@@ -1,0 +1,132 @@
+<title>Yolda uyarı gönder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bant; uyarı formu kartı (yer, konu, tarih, açıklama, kaynak bağlantısı); gönder düğmesi e-posta uygulamasını hazır doldurulmuş açar; altta nasıl işlediği. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.f{display:grid;gap:5px}
+.f label{font-weight:600;font-size:15px}
+.f small{color:var(--muted);font-size:13px}
+.f input,.f select,.f textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.btn{all:unset;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:12px 18px;border-radius:10px;text-align:center}
+.btn:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+.err{color:var(--risk);font-size:14px}
+.how{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:15px}
+.src{font-size:13px;color:var(--muted)}
+.okmsg{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--ok-soft);color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.modlang select{font:inherit;padding:8px 10px;border-radius:10px;border:0}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <div class="warn" id="warn"></div>
+    <form class="card" id="form" novalidate>
+      <div class="row2">
+        <div class="f"><label for="yer" id="l_yer"></label><input id="yer" type="text" maxlength="120" autocomplete="off"><small id="h_yer"></small></div>
+        <div class="f"><label for="tur" id="l_tur"></label><select id="tur"></select></div>
+      </div>
+      <div class="f" style="max-width:240px"><label for="tarih" id="l_tarih"></label><input id="tarih" type="date"></div>
+      <div class="f"><label for="aciklama" id="l_aciklama"></label><textarea id="aciklama" maxlength="1500"></textarea><small id="h_aciklama"></small></div>
+      <div class="f"><label for="kaynak" id="l_kaynak"></label><input id="kaynak" type="url" inputmode="url" maxlength="300" placeholder="https://"><small id="h_kaynak"></small></div>
+      <div class="hp" aria-hidden="true"><label for="web">web</label><input id="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <p class="okmsg" id="ok" role="status" hidden></p>
+      <button class="btn" id="send" type="submit"></button>
+      <p class="src" id="after"></p>
+    </form>
+    <section><h2 id="howh"></h2><ol class="how" id="how"></ol></section>
+  </main>
+</div>
+<script>
+const TO = "iletisim@verotrip.com";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = __METIN__;
+let L = "tr";
+try { const s = localStorage.getItem("site-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(T[l] ? l : "en");
+const U = k => T[L][k];
+const TURLER = ["kapi","salgin","dolandiricilik","grev","hava","diger"];
+const $ = id => document.getElementById(id);
+function setLang(l){
+  L = l; document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr"; $("lang").value = l;
+  ["eb","h1","lede","l_yer","h_yer","l_tur","l_tarih","l_aciklama","h_aciklama","l_kaynak","h_kaynak","send","after","howh"].forEach(k => $(k).textContent = U(k));
+  $("warn").innerHTML = "<b>" + esc(U("warn_b")) + "</b> " + esc(U("warn"));
+  const v = $("tur").value;
+  $("tur").innerHTML = TURLER.map(k => `<option value="${k}">${esc(U("t_"+k))}</option>`).join("");
+  if (v) $("tur").value = v;
+  $("how").innerHTML = U("how").map(x => `<li>${esc(x)}</li>`).join("");
+  $("err").hidden = true; $("ok").hidden = true;
+}
+$("lang").addEventListener("change", e => setLang(e.target.value));
+{ const d=new Date(); $("tarih").value = new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("web").value) return;
+  const yer = $("yer").value.trim(), ac = $("aciklama").value.trim(), kay = $("kaynak").value.trim();
+  const er = !yer ? U("e_yer") : ac.length < 15 ? U("e_aciklama") : (kay && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(kay)) ? U("e_kaynak") : "";
+  if (er) { $("err").textContent = er; $("err").hidden = false; return; }
+  $("err").hidden = true;
+  const tur = $("tur").value, tl = T.tr["t_"+tur];
+  const subj = `[Uyarı] ${tl} - ${yer}`.slice(0,140);
+  const body = [`Yer: ${yer}`, `Konu: ${tl} (${tur})`, `Tarih: ${$("tarih").value}`, `Dil: ${L}`, `Resmî kaynak: ${kay || "-"}`, "", ac, "", "---", U("mailnote")].join("\n");
+  const u = `mailto:${TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  window.__lastMail = u;
+  const a = document.createElement("a"); a.href = u; a.target = "_top"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+  $("ok").textContent = U("fallback").replace("{e}", TO); $("ok").hidden = false;
+});
+setLang(L);
+</script>

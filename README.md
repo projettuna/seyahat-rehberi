@@ -3,6 +3,11 @@
 Türkiye'den çıkanlar, gurbetçiler ve Türkiye'ye gelenler için resmi kaynaklı seyahat rehberi.
 Her bilgi satırı resmi kaynağını ve son kontrol tarihini taşır.
 
-- `index.html`: yayındaki site (GitHub Pages). `kaynak/rehber/build.js` ile üretilir.
+- Yayındaki site (GitHub Pages, verotrip.com) üretilir, elle düzenlenmez. Depo kökünde:
+  `node /mnt/project-files/rehber/kaynak/build.js && node /mnt/project-files/seo/kaynak/uret.js /mnt/project-files/rehber/seyahat-rehberi.html .`
+  Çıktı: `index.html` (dil seçimi, x-default), `/<dil>/<rota>/` ve ülke sayfaları (`/tr/vize/yunanistan/`, `/en/vize-giris/germany/`),
+  `app/` (ortak CSS/JS ve modüller), `404.html`, `sitemap.xml`, `robots.txt`. Üretici `tr/ … ja/` ve `app/` klasörlerini silip yeniden yazar.
+- `kaynak/seo/`: SEO üreticisi, sayfa başlıkları ve açıklamaları (`metinler.json`), çerez onayı ve GA4 (`cerez.json`, `cerez.js`).
+- `google*.html`: Search Console doğrulama dosyası, silinmemeli.
 - `kaynak/`: modüllerin kaynak dosyaları ve veri setleri.
 - `kaynak/nobetci/kaynaklar.json`: günlük nöbetçinin izlediği resmi kaynaklar.

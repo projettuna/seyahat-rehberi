@@ -1,0 +1,275 @@
+// VeroTrip statik site üretici (SEO). Rehberin tek dosyalık artifact çıktısını alır, verotrip.com için
+// her bilgiye kendi adresini veren statik sayfalar üretir: /<dil>/, /<dil>/<rota>/, ülke sayfaları,
+// hreflang, canonical, og, schema.org, sitemap.xml, robots.txt, 404.html, çerez onayı + GA4.
+//
+// Kullanım (depo kökünde):  node kaynak/rehber/build.js && node kaynak/seo/uret.js
+//   1. argüman: artifact çıktısı (varsayılan /mnt/project-files/rehber/seyahat-rehberi.html)
+//   2. argüman: çıktı klasörü = depo kökü (varsayılan: çalışılan klasör)
+// Veri: /mnt/project-files/{vize,basvuru}/..., metinler: bu klasördeki metinler.json, cerez.json
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+const P = '/mnt/project-files/';
+const SRC = process.argv[2] || P + 'rehber/seyahat-rehberi.html';
+const OUT = path.resolve(process.argv[3] || process.cwd());
+const SITE = 'https://verotrip.com';
+const GA_ID = 'G-PTVZFXXRLL';
+const LANGS = ['tr','en','de','fr','nl','es','it','ru','ar','zh','ja'];
+const RTL = new Set(['ar']);
+const M = JSON.parse(fs.readFileSync(__dirname + '/metinler.json', 'utf8'));
+const CZ = JSON.parse(fs.readFileSync(__dirname + '/cerez.json', 'utf8'));
+const TRV = JSON.parse(fs.readFileSync(P + 'vize/turk-vatandaslari.json', 'utf8'));
+const GIR = JSON.parse(fs.readFileSync(P + 'vize/turkiyeye-giris.json', 'utf8'));
+const BAS = JSON.parse(fs.readFileSync(P + 'basvuru/ulkeler.json', 'utf8'));
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hash = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);
+const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k] ?? m);
+const trDate = d => d.split('-').reverse().join('.');
+const slug = s => s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, data); };
+
+// ---------- 1. Artifact çıktısını parçala ----------
+const html = fs.readFileSync(SRC, 'utf8');
+const mStart = html.indexOf('const MODULES = ');
+const sOpen = html.lastIndexOf('<script>', mStart), sClose = html.indexOf('</script>', mStart);
+let code = html.slice(sOpen + 8, sClose);
+const lit = (name, end) => { const a = code.indexOf('const ' + name + ' = ') + ('const ' + name + ' = ').length; const b = code.indexOf(end, a); return [a, b, code.slice(a, b)]; };
+const ev = (src, ctx) => vm.runInNewContext('(' + src + ')', Object.assign({}, ctx));
+const [ma, mb, mlit] = lit('MODULES', ';\nconst DEF_SUB');
+const MODULES = ev(mlit);
+const CEVIRI = ev(lit('CEVIRI', ';\n')[2]);
+const YAPI = ev(lit('YAPI', ';\n')[2]);
+const DEF_SUB = ev(lit('DEF_SUB', ';\n')[2]);
+const MODLANG = ev(lit('MODLANG', ';\nlet L')[2], {ALL: LANGS, LANGS});
+const SECTIONS = ev(lit('SECTIONS', ';\n\n')[2]);
+
+// Eski çıktıları temizle (yalnızca üreticinin sahip olduğu yollar).
+for (const d of [...LANGS, 'app']) fs.rmSync(path.join(OUT, d), {recursive: true, force: true});
+
+// Modüller ayrı dosyalara: ilk açılışta yüklenir, tarayıcı önbelleğinde kalır.
+const meta = {};
+for (const [id, m] of Object.entries(MODULES)) {
+  const f = 'app/m/' + id + '.' + hash(m.html) + '.html';
+  write(f, m.html);
+  meta[id] = {ad: m.ad, bolum: m.bolum, src: '/' + f};
+}
+code = code.slice(0, ma) + JSON.stringify(meta) + code.slice(mb);
+const jsFile = 'app/vt.' + hash(code) + '.js';
+write(jsFile, code);
+
+// Baş (head) ve gövde ayrımı; stiller tek CSS dosyasına.
+let rest = html.slice(0, sOpen) + '<script src="/' + jsFile + '"></script>' + html.slice(sClose + 9);
+const bodyAt = rest.search(/\n<(a|div|header|main|nav)\b/);
+let head = rest.slice(0, bodyAt), body = rest.slice(bodyAt + 1);
+let css = ''; head = head.replace(/<style>([\s\S]*?)<\/style>\n?/g, (m, c) => { css += c + '\n'; return ''; });
+const cssFile = 'app/vt.' + hash(css) + '.css';
+write(cssFile, css);
+head = head
+  .replace(/<title>[\s\S]*?<\/title>\n?/, '')
+  .replace(/<meta (name="description"|property="og:(title|description|url|image:alt)"|name="twitter:card")[^>]*>\n?/g, '')
+  .replace(/<link rel="canonical"[^>]*>\n?/, '')
+  .replace(/<meta name="claude:[^>]*>\n?/g, '')
+  .replace(/(href|src)="(?!https?:|data:|\/|#)([^"]+)"/g, '$1="/$2"')
+  + '<link rel="stylesheet" href="/' + cssFile + '">\n';
+body = body.replace(/(href|src)="(?!https?:|data:|\/|#|mailto:)([^"]+\.(png|svg|webmanifest|js|json))"/g, '$1="/$2"');
+if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) body = body.replace(/<\/body>|$/, '<script src="/pwa.js" defer></script>\n');
+
+// ---------- 2. Rehber yapısı (kabuktaki mantığın aynısı) ----------
+const INV = {}; SECTIONS.forEach(s => s.ozellik.forEach(f => { INV[f.k] = Object.assign({orig: s.id}, f); }));
+const tL = (l, o) => o ? (o[l] ?? o.en ?? o.tr) : '';
+const fAd = (f, l) => l === 'tr' ? f.ad : ((CEVIRI[l].f || {})[f.k] || CEVIRI.en.f[f.k] || [f.ad])[0];
+const fD = (f, l) => l === 'tr' ? f.d : ((CEVIRI[l].f || {})[f.k] || CEVIRI.en.f[f.k] || [0, f.d])[1];
+const modLangs = (id, sub) => { const m = MODLANG[id] || {'*': ['tr']}; return m[sub || DEF_SUB[id]] || m['*'] || ['tr']; };
+const yil = TRV.son_kontrol.slice(0, 4);
+
+const pages = []; // {path, lang, key, title, desc, h1, lede, extra, group, crumbs, ld}
+const alt = {};   // group -> {lang: path}
+const add = p => { pages.push(p); (alt[p.group] = alt[p.group] || {})[p.lang] = p.path; };
+const evd = l => M.ev[l] || M.ev.en;
+const ui = l => M.ui[l] || M.ui.en;
+const sfx = t => t.length > 52 ? t : t + ' | VeroTrip';
+
+// Ana sayfalar ve bölümler
+for (const l of LANGS) {
+  add({path: '/' + l + '/', lang: l, key: 'ana', group: 'ana', title: evd(l)[0], desc: evd(l)[1], crumbs: []});
+  for (const b of YAPI.bolumler) {
+    add({path: '/' + l + '/' + b.id + '/', lang: l, key: b.id, group: 'b:' + b.id, title: sfx(tL(l, b.ad)), desc: tL(l, b.kisa),
+      crumbs: [[ui(l).ana, '/' + l + '/']]});
+  }
+}
+// Modül rotaları (yalnızca hazır olan dillerde; diğer dillerde kopya içerik olmasın)
+const routes = {};
+for (const f of Object.values(INV)) {
+  if (f.s !== 'live' || !f.mod || !MODULES[f.mod]) continue;
+  const key = f.mod + (f.hash && f.hash !== DEF_SUB[f.mod] ? '-' + f.hash : '');
+  const exact = (f.hash || DEF_SUB[f.mod] || '') === (key === f.mod ? (DEF_SUB[f.mod] || '') : f.hash);
+  if (!routes[key] || (exact && !routes[key].exact && routes[key].f.k !== key)) routes[key] = {f, exact, sub: f.hash || DEF_SUB[f.mod] || ''};
+  if (f.k === key) routes[key] = {f, exact: true, sub: f.hash || DEF_SUB[f.mod] || ''};
+}
+const secOf = f => { for (const b of YAPI.bolumler) if (b.gruplar.some(g => g.ozellik.includes(f.k))) return b; return YAPI.bolumler.find(b => b.id === f.orig || (b.eski || []).includes(f.orig)); };
+for (const [key, r] of Object.entries(routes)) {
+  const b = secOf(r.f);
+  for (const l of modLangs(r.f.mod, r.sub)) {
+    const o = (M.rota[key] || {})[l];
+    const t = o ? fill(o[0], {y: yil}) : fAd(r.f, l);
+    const d = o ? fill(o[1], {y: yil, d: trDate(TRV.son_kontrol)}) : fD(r.f, l);
+    add({path: '/' + l + '/' + key + '/', lang: l, key, group: 'r:' + key, title: sfx(t), h1: t.replace(/ \(\d{4}\)$/, ''), desc: d, lede: fD(r.f, l),
+      crumbs: [[ui(l).ana, '/' + l + '/']].concat(b ? [[tL(l, b.ad), '/' + l + '/' + b.id + '/']] : [])});
+  }
+}
+
+// Türk vatandaşları: ülke ülke vize (yalnızca Türkçe)
+const trName = u => { try { return /^[A-Z]{2}$/.test(u.iso) ? new Intl.DisplayNames(['tr'], {type: 'region'}).of(u.iso) : u.ulke; } catch (e) { return u.ulke; } };
+const TL = {vizesiz: 'Vizesiz', on_izin: 'Vizesiz, önceden e-kayıt', kapida: 'Kapıda vize', evize: 'e-Vize', vize: 'Vize gerekli', ozel: 'Özel durum'};
+const basIso = new Set(BAS.ulkeler.map(u => u.iso));
+const turkList = [];
+for (const u of TRV.ulkeler) {
+  const ad = u.iso === 'CY' ? 'Güney Kıbrıs (GKRY)' : u.iso === 'KKTC' ? 'KKTC' : trName(u);
+  const sl = slug(ad);
+  turkList.push({ad, sl, u});
+}
+const usedTr = new Set();
+for (const t of turkList) {
+  if (usedTr.has(t.sl)) t.sl += '-' + t.u.iso.toLowerCase(); usedTr.add(t.sl);
+  const u = t.u, c = t.ad, S = M.turk;
+  const durum = TRV.durum_anlami[u.durum] || TL[u.durum];
+  const title = fill(S.t, {c, y: yil});
+  const desc = c + ': ' + durum + (u.sure_metin ? ' (' + u.sure_metin + ')' : '') + '. Dışişleri Bakanlığı\'nın resmi metni, son kontrol ' + trDate(TRV.son_kontrol) + '.';
+  let extra = '<p class="seo-durum"><b>' + esc(S.durum) + ':</b> ' + esc(TL[u.durum] || u.durum) + ' — ' + esc(durum) + '</p>';
+  if (u.sure_metin) extra += '<p><b>' + esc(S.sure) + ':</b> ' + esc(u.sure_metin) + '</p>';
+  extra += '<blockquote lang="tr">' + esc(u.resmi_metin) + '</blockquote>';
+  extra += '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(TRV.kaynak) + '" rel="noopener">' + esc(TRV.kaynak_adi) + '</a> · ' + esc(ui('tr').kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
+  if (basIso.has(u.iso)) extra += '<p><a href="/tr/basvuru-' + u.iso.toLowerCase() + '/">' + esc(fill(S.basvuru, {c})) + '</a></p>';
+  extra += '<p class="seo-not">' + esc(TRV.genel_not) + '</p>';
+  add({path: '/tr/vize/' + t.sl + '/', lang: 'tr', key: 'vize', group: 'tv:' + u.iso, title: sfx(title), h1: fill(S.t, {c, y: yil}).replace(/ \(\d{4}\)$/, ''), desc, extra,
+    crumbs: [[ui('tr').ana, '/tr/'], [S.liste, '/tr/vize/']], dateModified: TRV.son_kontrol, basedOn: TRV.kaynak, country: true});
+}
+// /tr/vize/ sayfasına tüm ülke bağlantıları
+const vizePage = pages.find(p => p.path === '/tr/vize/');
+if (vizePage) vizePage.extra = '<details class="seo-ulkeler"><summary>' + esc(M.turk.liste) + ' (' + turkList.length + ')</summary><ul>' +
+  turkList.slice().sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(t => '<li><a href="/tr/vize/' + t.sl + '/">' + esc(t.ad) + '</a> · ' + esc(TL[t.u.durum] || '') + '</li>').join('') + '</ul></details>';
+// Başvuru adresleri: ülke sayfaları (Türkçe)
+for (const u of BAS.ulkeler) {
+  const key = 'basvuru-' + u.iso.toLowerCase();
+  const c = u.ad;
+  add({path: '/tr/' + key + '/', lang: 'tr', key, group: 'r:' + key, title: sfx(fill(M.turk.basvuru, {c})), h1: fill(M.turk.basvuru, {c}),
+    desc: (u.nereye || '').slice(0, 155), lede: u.nereye || '', crumbs: [[ui('tr').ana, '/tr/'], [fill(M.rota.basvuru.tr[0], {y: yil}).split(':')[0], '/tr/basvuru/']],
+    extra: u.resmi ? '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(u.resmi.url) + '" rel="noopener">' + esc(u.resmi.ad) + '</a> · ' + esc(ui('tr').kontrol) + ' ' + trDate(BAS.son_kontrol) + '</p>' : ''});
+}
+
+// Türkiye'ye giriş: ülke ülke (vize modülünün hazır olduğu tüm dillerde)
+const VUI = (() => { const t = fs.readFileSync(P + 'vize/kaynak/template.html', 'utf8'); const a = t.indexOf('const UI = {'), b = t.indexOf('const GORDER'); return vm.runInNewContext(t.slice(a, b).replace('const UI =', 'UI =') + ';UI', {}); })();
+const girLangs = modLangs('vize', 'giris');
+const enName = u => { try { return new Intl.DisplayNames(['en'], {type: 'region'}).of(u.iso); } catch (e) { return u.ulke_en; } };
+const usedG = new Set();
+const girList = GIR.ulkeler.map(u => { let sl = slug(u.iso === 'KKTC' ? 'northern cyprus' : enName(u) || u.ulke_en); if (usedG.has(sl)) sl += '-' + u.iso.toLowerCase(); usedG.add(sl); return {u, sl}; });
+for (const l of girLangs) {
+  const G = M.giris[l] || M.giris.en, U = VUI[l] || VUI.en;
+  let dn; try { dn = new Intl.DisplayNames([l], {type: 'region'}); } catch (e) { dn = null; }
+  const name = u => { if (u.iso === 'KKTC') return l === 'tr' ? 'KKTC' : u.ulke_en; try { return (dn && dn.of(u.iso)) || u.ulke_en; } catch (e) { return u.ulke_en; } };
+  const items = [];
+  for (const {u, sl} of girList) {
+    const c = name(u), st = (U.S || {})[u.durum] || u.durum, du = u.sure && U.dur ? U.dur(u.sure) : '';
+    const title = fill(G.t, {c, y: yil});
+    const desc = c + ': ' + st + (du ? ' · ' + du : '') + '. ' + (U.official || '') + ' · ' + (U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol);
+    let extra = '<p class="seo-durum"><b>' + esc(st) + '</b>' + (du ? ' · ' + esc(du) : '') + '</p>';
+    extra += '<div class="seo-resmi"><div>' + esc(U.official || '') + '</div><blockquote lang="en" dir="ltr">' + esc(u.resmi_metin_en) + '</blockquote></div>';
+    if (U.warn) extra += '<p class="seo-uyari">' + U.warn.replace(/<(?!\/?b>)[^>]*>/g, '') + '</p>';
+    extra += '<p class="seo-kaynak">' + esc(U.src || ui(l).kaynak) + ': <a href="' + esc(GIR.kaynak) + '" rel="noopener">' + esc(GIR.kaynak_adi) + '</a> · ' + esc(U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol) + '</p>';
+    add({path: '/' + l + '/vize-giris/' + sl + '/', lang: l, key: 'vize-giris', group: 'gv:' + u.iso, title: sfx(title), h1: title.replace(/ [（(]\d{4}.*[)）]$/, ''), desc, extra,
+      crumbs: [[ui(l).ana, '/' + l + '/'], [G.liste, '/' + l + '/vize-giris/']], dateModified: GIR.son_kontrol, basedOn: GIR.kaynak, country: true});
+    items.push([c, sl, st]);
+  }
+  const lp = pages.find(p => p.path === '/' + l + '/vize-giris/');
+  if (lp) lp.extra = '<details class="seo-ulkeler"><summary>' + esc(G.liste) + ' (' + items.length + ')</summary><ul>' +
+    items.sort((a, b) => a[0].localeCompare(b[0], l)).map(([c, sl, st]) => '<li><a href="/' + l + '/vize-giris/' + sl + '/">' + esc(c) + '</a> · ' + esc(st) + '</li>').join('') + '</ul></details>';
+}
+
+// Çerez sayfaları (her dilde)
+for (const l of LANGS) {
+  const z = CZ[l] || CZ.en;
+  add({path: '/' + l + '/cerez/', lang: l, key: 'ana', group: 'cerez', title: sfx(z.sayfa_baslik), h1: z.sayfa_baslik, desc: z.sayfa[0], lede: '',
+    extra: z.sayfa.map(p => '<p>' + esc(p) + '</p>').join('') + '<p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
+}
+
+// ---------- 3. Sayfa yazımı ----------
+const hreflang = p => {
+  const a = alt[p.group] || {}; const ls = Object.keys(a); if (ls.length < 2 && p.group !== 'ana') return ls.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + SITE + a[l] + '">').join('\n');
+  const xd = p.group === 'ana' ? '/' : (a.en || a.tr);
+  return ls.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + SITE + a[l] + '">').join('\n') + '\n<link rel="alternate" hreflang="x-default" href="' + SITE + xd + '">';
+};
+const OGL = {tr:'tr_TR', en:'en_US', de:'de_DE', fr:'fr_FR', nl:'nl_NL', es:'es_ES', it:'it_IT', ru:'ru_RU', ar:'ar_AR', zh:'zh_CN', ja:'ja_JP'};
+const ld = p => {
+  const g = [];
+  const crumbs = (p.crumbs || []).concat([[p.h1 || p.title.replace(/ \| VeroTrip$/, ''), p.path]]);
+  if (crumbs.length > 1) g.push({'@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({'@type': 'ListItem', position: i + 1, name: c[0], item: SITE + c[1]}))});
+  const wp = {'@type': 'WebPage', '@id': SITE + p.path, url: SITE + p.path, name: p.title, description: p.desc, inLanguage: p.lang, isPartOf: {'@id': SITE + '/#website'}};
+  if (p.dateModified) wp.dateModified = p.dateModified;
+  if (p.basedOn) wp.isBasedOn = p.basedOn;
+  g.push(wp);
+  if (p.key === 'ana' && !p.noRoute) {
+    g.push({'@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'VeroTrip', inLanguage: LANGS, publisher: {'@id': SITE + '/#org'}});
+    g.push({'@type': 'Organization', '@id': SITE + '/#org', name: 'VeroTrip', url: SITE + '/', logo: SITE + '/marka/icon-512.png'});
+  }
+  return '<script type="application/ld+json">' + JSON.stringify({'@context': 'https://schema.org', '@graph': g}).replace(/</g, '\\u003c') + '</script>';
+};
+const crumbHtml = p => (p.crumbs && p.crumbs.length) ? '<nav class="seo-yol" aria-label="breadcrumb">' + p.crumbs.map(c => '<a href="' + c[1] + '">' + esc(c[0]) + '</a>').join(' › ') + '</nav>' : '';
+const consent = l => {
+  const z = CZ[l] || CZ.en;
+  return '<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="' + esc(z.baslik) + '" hidden><div class="vt-cz-in"><p><b>' + esc(z.baslik) + '</b> ' + esc(z.metin) +
+    ' <a href="/' + (CZ[l] ? l : 'en') + '/cerez/">' + esc(z.detay) + '</a></p><div class="vt-cz-b"><button type="button" data-cz="0">' + esc(z.reddet) + '</button><button type="button" data-cz="1">' + esc(z.kabul) + '</button></div></div></div>' +
+    '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></div>';
+};
+const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID);
+const czFile = 'app/cerez.' + hash(CZJS) + '.js';
+write(czFile, CZJS);
+const CZCSS = fs.readFileSync(__dirname + '/seo.css', 'utf8');
+const seoCss = 'app/seo.' + hash(CZCSS) + '.css';
+write(seoCss, CZCSS);
+
+function page(p, opt = {}) {
+  const l = p.lang, dir = RTL.has(l) ? 'rtl' : 'ltr';
+  const vt = {path: p.path, key: p.key, title: p.title};
+  let h = '<!doctype html>\n<html lang="' + l + '" dir="' + dir + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n';
+  h += '<title>' + esc(p.title) + '</title>\n<meta name="description" content="' + esc(p.desc) + '">\n';
+  if (opt.noindex) h += '<meta name="robots" content="noindex">\n';
+  else h += '<link rel="canonical" href="' + SITE + p.path + '">\n' + hreflang(p) + '\n';
+  h += '<meta property="og:title" content="' + esc(p.title) + '">\n<meta property="og:description" content="' + esc(p.desc) + '">\n<meta property="og:url" content="' + SITE + p.path + '">\n<meta property="og:locale" content="' + OGL[l] + '">\n<meta property="og:image:alt" content="VeroTrip">\n<meta name="twitter:card" content="summary_large_image">\n';
+  h += head + '<link rel="stylesheet" href="/' + seoCss + '">\n' + (opt.noindex ? '' : ld(p) + '\n');
+  h += '<script>window.VT_PAGE=' + JSON.stringify(opt.vt || vt).replace(/</g, '\\u003c') + ';</script>\n</head>\n<body>\n';
+  let blk = '';
+  if (!opt.noBlock) {
+    blk = '<div class="wrap" id="seoblok"><article class="seo">' + crumbHtml(p) + '<h1>' + esc(p.h1 || p.title.replace(/ \| VeroTrip$/, '')) + '</h1>' +
+      (p.lede && p.lede !== p.desc ? '<p class="seo-lede">' + esc(p.lede) + '</p>' : (p.extra ? '' : '<p class="seo-lede">' + esc(p.desc) + '</p>')) + (p.extra || '') + '</article></div>\n';
+  }
+  let b = body;
+  // Sıra: içerik özeti modülün üstünde (ülke sayfaları) ya da altında (genel sayfalar).
+  const at = p.top ? b.indexOf('<div class="wrap" id="shell">') : p.country ? b.indexOf('<div class="wrap modwrap" id="modhost"') : b.indexOf('<div class="foot">');
+  if (blk) b = at > -1 ? b.slice(0, at) + blk + b.slice(at) : blk + b;
+  b = b.replace('<script src="/' + jsFile + '"></script>', consent(l) + '\n<script src="/' + czFile + '"></script>\n<script src="/' + jsFile + '"></script>');
+  return h + b + (/<\/body>/.test(b) ? '' : '</body>\n</html>\n');
+}
+// Ana sayfa (/) ve bölüm sayfaları için özet bloğu yok; kabuk zaten başlık ve kartları çizer.
+for (const p of pages) {
+  const noBlock = (p.key === 'ana' && !p.noRoute) || p.group.startsWith('b:');
+  write(p.path.slice(1) + 'index.html', page(p, {noBlock, vt: p.noRoute ? {path: p.path, key: '__yok', title: p.title} : null}));
+}
+// Kök: dil seçimi tarayıcıdan (x-default)
+const root = {path: '/', lang: 'en', key: 'ana', group: 'ana', title: 'VeroTrip: official-source visa and travel guide in 11 languages', desc: M.ev.en[1] + ' ' + M.ev.tr[1], crumbs: []};
+write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title: null}}).replace('<html lang="en" dir="ltr">', '<html lang="tr" dir="ltr">'));
+// 404: tanımsız adresler (ör. modülün hazır olmadığı dil) kabuğa düşer, dizine eklenmez.
+write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
+
+// ---------- 4. sitemap.xml ve robots.txt ----------
+const today = new Date().toISOString().slice(0, 10);
+let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+for (const p of [root].concat(pages)) {
+  const a = alt[p.group] || {};
+  sm += '<url><loc>' + SITE + p.path + '</loc><lastmod>' + (p.dateModified || today) + '</lastmod>';
+  if (Object.keys(a).length > 1) sm += Object.entries(a).map(([l, u]) => '<xhtml:link rel="alternate" hreflang="' + l + '" href="' + SITE + u + '"/>').join('');
+  sm += '</url>\n';
+}
+sm += '</urlset>\n';
+write('sitemap.xml', sm);
+write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+console.log('ok', pages.length + 1, 'sayfa,', Object.keys(meta).length, 'modül');

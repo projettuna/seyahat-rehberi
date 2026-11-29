@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VeroTrip</title>
 <meta name="description" content="VeroTrip: resmi kaynaklı vize, sınır, yol ve seyahat bilgisi. Her bilginin yanında resmi kaynağı ve son kontrol tarihi. Official-source visa, border and travel information in 11 languages.">
 <meta property="og:site_name" content="VeroTrip">
@@ -12,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="marka/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VeroTrip">
 <script>/* Tema: otomatik (sistem), açık ya da koyu. Sayfa çizilmeden uygulanır, yanıp sönme olmaz. */
 try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")document.documentElement.setAttribute("data-theme",vt);}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='u4'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23u4%29'%3E%3Crect width='64' height='64' fill='%23cfe4f7'/%3E%3Ccircle cx='21' cy='21' r='9' fill='%23e0773a'/%3E%3Crect y='36' width='64' height='28' fill='%230b5cad'/%3E%3C/g%3E%3Cpath d='M16 34 L28 46 L48 19' fill='none' stroke='%23fff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -237,6 +240,63 @@ body.mod .wrap.modwrap{max-width:none;padding:0}
 .foot nav a:hover{color:var(--ink)}
 footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:1.55}
 @media (min-width:860px){.foot .wrap{grid-template-columns:auto 1fr;align-items:center}.foot nav{justify-content:end}footer#foot{grid-column:1/-1}}
+
+/* Ülke sayfası, popüler yerler, son değişiklikler */
+.flag{display:block;width:40px;height:30px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none;background:var(--surface-2)}
+.flag.big{width:88px;height:66px;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 28px rgba(20,54,95,.16)}
+.st{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f-body);padding:4px 10px;border-radius:999px;white-space:nowrap;justify-self:start;align-self:start}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{background:var(--ok-soft);color:var(--ok)} .st.info{background:var(--info-soft);color:var(--info)} .st.warn{background:var(--warn-soft);color:var(--warn)} .st.risk{background:var(--risk-soft);color:var(--risk)} .st.plan{background:var(--plan-soft);color:var(--plan)}
+.chero{margin-inline:calc(50% - 50vw);padding:var(--s4) var(--gut) var(--s7);background:linear-gradient(180deg,var(--hero-a),var(--bg))}
+.chero>*{max-width:var(--w);margin-inline:auto}
+.chero>.back{display:flex;width:max-content;margin-bottom:var(--s6)}
+.ctop{display:flex;align-items:center;gap:var(--s5);margin-bottom:var(--s6)}
+.ctop h1{font-size:var(--t-display);letter-spacing:-.035em;line-height:1.02}
+.ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
+.kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.kpi{display:grid;gap:var(--s2);align-content:start;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;color:var(--ink);transition:transform .2s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .kl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.kpi b{font-family:var(--f-display);font-size:1.75rem;line-height:1;letter-spacing:-.02em}
+.kpi .ks{font-size:14px;color:var(--muted);line-height:1.4}
+.cblock{display:grid;gap:var(--s4)}
+.cblock h2{margin-bottom:var(--s1)}
+.quote{margin:0;background:var(--surface);border-radius:var(--r-m);padding:var(--s5);border-inline-start:4px solid var(--accent);font-size:var(--t-body);box-shadow:var(--lift)}
+.quote cite{display:block;margin-top:var(--s2);font-style:normal;font-size:var(--t-xs);color:var(--muted)}
+.where{background:var(--surface);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--lift);display:grid;gap:var(--s2)}
+.where p{margin:0} .muted{color:var(--muted);font-size:var(--t-sm)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:48px;padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t-sm)}
+.lrow:hover{background:var(--line)} .lrow svg{width:16px;height:16px;color:var(--muted)}
+.wiz{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);border:1px dashed var(--line);border-radius:var(--r-m);padding:var(--s5)}
+.wiz p{margin:4px 0 0;color:var(--muted);font-size:var(--t-sm)}
+.ecols{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.ecol{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);display:grid;gap:var(--s3);align-content:start}
+.mlist{list-style:none;margin:0;padding:0;columns:2 180px;column-gap:var(--s5)}
+.mlist li{break-inside:avoid;padding:6px 0;font-size:var(--t-sm);border-bottom:1px solid var(--line)}
+.mlist a{text-decoration:none;font-weight:500}
+.tiles{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.tile{display:flex;align-items:center;gap:var(--s3);background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s4) var(--s5);min-height:64px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t-sm);transition:transform .2s}
+.tile:hover{transform:translateY(-2px)} .tile>svg:first-child{color:var(--accent)} .tile span{flex:1} .tile svg.arrow{width:16px;height:16px;color:var(--muted)}
+.checked{font-size:var(--t-xs);color:var(--muted);margin:0}
+.dests{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.dest{display:grid;gap:var(--s2);background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s4);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.dest:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 16px 40px rgba(29,29,31,.12)}
+.dest .flag{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
+.dest b{font-family:var(--f-display);font-size:1.05rem;letter-spacing:-.01em;line-height:1.25}
+.dest .st{font-size:12px;padding:3px 8px}
+.news{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);overflow:hidden}
+.news li+li{border-top:1px solid var(--line)}
+.news a{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s4);align-items:center;padding:var(--s4) var(--s5);color:var(--ink);text-decoration:none;font-size:var(--t-sm)}
+.news a:hover{background:var(--surface-2)}
+.news time{font:600 13px var(--f-body);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.news svg{width:16px;height:16px;color:var(--muted)}
+@media (max-width:560px){.news a{grid-template-columns:1fr auto}.news time{grid-column:1/-1;justify-self:start}.ctop{gap:var(--s4)}.flag.big{width:64px;height:48px}}
+.results a.hc{grid-template-columns:auto 1fr auto;align-items:center}
+.results a.hc .flag{grid-row:1/3;width:36px;height:27px}
+.results a.hc .w{grid-column:2}
+.results a.hc .st{grid-row:1/3;grid-column:3;align-self:center}
+:root[data-theme="dark"] .kpi,:root[data-theme="dark"] .dest,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .ecol,:root[data-theme="dark"] .where,:root[data-theme="dark"] .news,:root[data-theme="dark"] .quote{border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi,:root:not([data-theme="light"]) .dest,:root:not([data-theme="light"]) .tile,:root:not([data-theme="light"]) .ecol,:root:not([data-theme="light"]) .where,:root:not([data-theme="light"]) .news,:root:not([data-theme="light"]) .quote{border:1px solid var(--line)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -253,17 +313,24 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava"};
+const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin"};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 // Modüllerin hangi dillerde hazır olduğu; "*" tüm alt sekmeler. Hazır olmayan dilde modül Türkçe açılır ve not gösterilir.
 const ALL = LANGS;
-const MODLANG = {"dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
+const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
+// Yol tabanlı adresler (SEO): verotrip.com statik sayfaları window.VT_PAGE tanımlar, adres /<dil>/<rota>/ olur.
+// Artifact önizlemesinde VT_PAGE yoktur, eski # adresleri kullanılır. Ayrıntı: kaynak/seo/uret.js
+const VT = window.VT_PAGE || null, PATHS = !!VT;
+const pathSeg = () => location.pathname.split("/").filter(Boolean);
+if (PATHS && LANGS.includes(pathSeg()[0])) L = pathSeg()[0];
+const pathFor = k => "/"+L+"/"+(k&&k!=="ana" ? k+"/" : "");
+const toUrl = k => PATHS ? pathFor(k) : "#"+k;
 const T = () => CEVIRI[L] || CEVIRI.tr;
 const ui = k => (T().ui[k] ?? CEVIRI.en.ui[k] ?? CEVIRI.tr.ui[k]);
 const fAd = f => L==="tr" ? f.ad : ((T().f||{})[f.k]||(CEVIRI.en.f[f.k])||[f.ad])[0];
@@ -291,10 +358,13 @@ const SECTIONS = [
     {k:"tr-konsolosluk", ad:"Türk konsoloslukları ve büyükelçilikleri", d:"146 ülkedeki 256 Türk temsilciliği, ülke ya da şehirle arayın; her birinin resmi sitesine bağlantı. Dışişleri Bakanlığı listesi.", s:"live", mod:"konsolosluk", hash:"yurtdisi"},
     {k:"yabanci-konsolosluk", ad:"Türkiye'deki yabancı konsolosluklar", d:"169 ülkenin Türkiye'deki büyükelçilik ve konsoloslukları: adres, telefon, e-posta, saatler; şehre göre süzülür. Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"konsolosluk", hash:"turkiyede"},
     {k:"uyari-turk", ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
+    {k:"seyahatim", ad:"Seyahatim: seyahatinize özel uyarılar", d:"Ülkeyi, tarihleri ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır kapıları, hava, grev ve nöbetçinin bulduğu resmi değişiklikler tek ekranda. İsterseniz bildirim ve konum; bilgileriniz yalnızca cihazınızda.", s:"live", mod:"seyahatim"},
     {k:"tavsiye", ad:"Ülkelerin resmi seyahat tavsiyeleri", d:"ABD, Birleşik Krallık, Almanya ve Kanada'nın kendi vatandaşlarına verdiği tavsiyeler, ülke ülke ve tarihli (238 ülke). Bir hükümet \"gitmeyin\" diyorsa (ör. Afganistan) burada görünür. T.C. Dışişleri uyarıları için konsolosluk.gov.tr.", s:"live", mod:"tavsiye"},
     {k:"uyari-yabanci", ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
+    {k:"salgin", ad:"Salgın ve sağlık uyarıları", d:"ABD CDC'nin güncel salgın uyarıları (23) düzeyleriyle, ülkeye ya da hastalığa göre aranır; Avrupa için ECDC. Resmî kaynaklı ve tarihli.", s:"live", mod:"saglik", hash:"salgin"},
     {k:"pratik", ad:"Ülke ülke pratik uyarılar", d:"226 ülke için para, dolandırıcılık, taksi, alkol, kıyafet, fotoğraf ve suç gibi konularda resmî tavsiyeye doğrudan bağlantı; seçili ülkelerde para ve nakit notu.", s:"live", mod:"tavsiye"},
     {k:"kontrol", ad:"Yolculuk türüne göre kontrol listesi", d:"Uçak, araç, otobüs ya da feribot seçin; pasaport, vize, yurt dışı çıkış harcı (1.250 TL), nakit beyanı, yeşil kart, gümrük muafiyeti gibi adımlar resmî kaynaklarıyla listelenir. Türk vatandaşları ve Türkiye'ye gelen ziyaretçiler için ayrı.", s:"live", mod:"kontrol"},
+    {k:"seyahat-asi", ad:"Seyahat aşıları ve sağlık merkezleri", d:"Sağlık Bakanlığı seyahat sağlığı merkezleri, yolculuktan 4–6 hafta önce başvuru, uluslararası aşı sertifikası ve 444 77 34 danışma hattı.", s:"live", mod:"saglik", hash:"asi"},
     {k:"giris-sorun", ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
     {k:"esim", ad:"eSIM ve yurt dışında internet", d:"Türk operatörlerinin yurt dışı paketleri ve eSIM uygulamaları fiyatlarıyla, TL karşılığına göre sıralı; Türkiye'den erişimi engelli sağlayıcılar işaretli.", s:"live", mod:"esim"}
   ]},
@@ -377,6 +447,7 @@ function langNote(id, sub){
 function setSiteLang(l){
   if (!LANGS.includes(l)) return; L = l;
   try { localStorage.setItem("site-lang", l); localStorage.setItem("vize-lang", l); } catch(e) {}
+  if (PATHS) history.replaceState(null,"",pathFor(routeKey()));
   renderChrome();
   Object.values(frames).forEach(f=>{ try { f.contentDocument.documentElement.lang = l; f.contentWindow.postMessage({siteLang:l}, "*"); } catch(e) {} });
   show(true);
@@ -408,6 +479,7 @@ function viewHome(){
   let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
   h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("searchPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
   h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul>'+SCENE+'</section>';
+  h += viewPopular() + viewNews();
   // Kitle yolları: üç kitle eşit ağırlıkta; Türkçe dışındaki dillerde ziyaretçi yolu önce.
   const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen"));
   const KI = {cikis:"ucak", sila:"yol", gelen:"pin"};
@@ -426,12 +498,22 @@ function runSearch(q){
   const r = document.getElementById("results"); if(!r) return;
   const w = norm(q).split(/\s+/).filter(Boolean);
   if (!w.length){ r.innerHTML = ""; r.hidden = true; return; }
-  const hits = Object.values(INV).map(f=>{ const loc = LOC[f.k]; const hay = norm([fAd(f), fD(f), f.ad, loc?sAd(loc.s):"", loc?gAd(loc.g):""].join(" "));
-    return {f, loc, ok: w.every(x=>hay.includes(x)), sc:(isLive(f)?0:1) + (norm(fAd(f)).includes(w[0])?0:.5)}; }).filter(x=>x.ok).sort((a,b)=>a.sc-b.sc).slice(0,8);
   r.hidden = false;
-  r.innerHTML = hits.length ? '<ul>'+hits.map(({f,loc})=>{ const where = loc ? esc(sAd(loc.s))+' · '+esc(gAd(loc.g)) : '';
+  // Arama motoru (arama/arama.js) yüklüyse onu kullan. Sözleşme: sıralı dizi, her öğe {tur, baslik, alt, href, skor}.
+  if (window.VTSearch && window.VTSearch.search){
+    let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}
+    r.innerHTML = res.length ? '<ul>'+res.slice(0,8).map(x=>{ const m = /#ulke-([a-z]{2})$/.exec(x.href||"");
+      return '<li><a href="'+esc(x.href)+'"'+(m?' class="hc"':'')+'>'+(m?flag(m[1].toUpperCase()):'')+'<b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
+    return;
+  }
+  const cs = countryHits(q).map(({i})=>{ const o = ULKE.ulkeler[i], d = L==="tr" ? (o.vt||[])[0] : (o.vg||[])[0];
+    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+stPill(d)+'</a></li>'; });
+  const hits = Object.values(INV).map(f=>{ const loc = LOC[f.k]; const hay = norm([fAd(f), fD(f), f.ad, loc?sAd(loc.s):"", loc?gAd(loc.g):""].join(" "));
+    return {f, loc, ok: w.every(x=>hay.includes(x)), sc:(isLive(f)?0:1) + (norm(fAd(f)).includes(w[0])?0:.5)}; }).filter(x=>x.ok).sort((a,b)=>a.sc-b.sc).slice(0, cs.length ? 4 : 8);
+  const fs = hits.map(({f,loc})=>{ const where = loc ? esc(sAd(loc.s))+' · '+esc(gAd(loc.g)) : '';
     const inner = '<b>'+esc(fAd(f))+'</b><span class="w">'+where+'</span>'+(isLive(f)?'':'<span class="pill plan">'+esc(yui("soon"))+'</span>');
-    return '<li>'+(isLive(f)?'<a href="'+featLink(f)+'">'+inner+'</a>':'<a href="#'+(loc?loc.s.id:"ana")+'">'+inner+'</a>')+'</li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
+    return '<li>'+(isLive(f)?'<a href="'+featLink(f)+'">'+inner+'</a>':'<a href="#'+(loc?loc.s.id:"ana")+'">'+inner+'</a>')+'</li>'; });
+  r.innerHTML = (cs.length||fs.length) ? '<ul>'+cs.join("")+fs.join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
 }
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
@@ -457,9 +539,11 @@ function frameFor(id){
   const t = themeAttr();
   // Dil seçimi rehberin üst çubuğunda; modül kendi dil seçicisini gizler, SITE_LANG ve postMessage ile dili alır.
   const pre = '<script>window.SITE_LANG='+JSON.stringify(L)+';window.addEventListener("message",function(e){if(e.data&&e.data.siteLang){window.SITE_LANG=e.data.siteLang;if(window.onSiteLang)window.onSiteLang(e.data.siteLang);}});<\/script><style>#lang,#langlbl,.modlang{display:none!important}</style>';
-  f.srcdoc = '<!doctype html><html class="vtm" lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+m.html+'</body></html>';
+  const doc = h => '<!doctype html><html class="vtm" lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+h+'</body></html>';
+  // Sitede modül HTML'i ayrı dosyadan, ilk açılışta yüklenir (m.src); artifact'te gömülüdür (m.html).
+  if (m.html != null) f.srcdoc = doc(m.html); else fetch(m.src).then(r=>r.text()).then(h=>{ m.html = h; f.srcdoc = doc(h); });
   f.addEventListener("load", ()=>{
-    const d = f.contentDocument; if(!d) return;
+    const d = f.contentDocument; if(!d || String(f.contentWindow.location.href).indexOf("srcdoc")<0) return;
     const fit = ()=>{ f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
     new ResizeObserver(fit).observe(d.body); fit();
     // Modül içindeki doğrulayıcı bağlantısı rehberin içinde açılsın.
@@ -473,21 +557,100 @@ function frameFor(id){
       if (a.href.indexOf(VERIFIER_URL)===0){ e.preventDefault(); location.hash = "#dogrulayici"; }
     }, true);
     // Modülün kendi sekmesi değişince rehberin adresi de değişsin.
-    f.contentWindow.addEventListener("hashchange", ()=>{ if (Date.now() < topUntil) window.scrollTo(0,0); const k=(f.contentWindow.location.hash||"").slice(1); const want="#"+id+(k&&k!==DEF_SUB[id]?"-"+k:""); if(location.hash!==want) history.replaceState(null,"",want); });
+    f.contentWindow.addEventListener("hashchange", ()=>{ if (Date.now() < topUntil) window.scrollTo(0,0); const k=(f.contentWindow.location.hash||"").slice(1); const key=id+(k&&k!==DEF_SUB[id]?"-"+k:""); if (PATHS ? routeKey()!==key : location.hash!=="#"+key) history.replaceState(null,"",toUrl(key)); });
     if (f.dataset.pending){ f.contentWindow.location.hash = f.dataset.pending; delete f.dataset.pending; window.scrollTo(0,0); }
   });
   host.appendChild(f); frames[id] = f; return f;
 }
+function isRoute(k){ return k==="ana" || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0); }
+function routeKey(){
+  const h = (location.hash||"").slice(1);
+  if (!PATHS) return h || "ana";
+  if (h && isRoute(h)){ history.replaceState(null,"",pathFor(h)); return h; }
+  const s = pathSeg(); return (LANGS.includes(s[0]) ? s[1] : s[0]) || "ana";
+}
+// Ekrandaki # bağlantılarını gerçek adrese çevirir (arama motoru bağlantıları izleyebilsin).
+function pathLinks(){ if (!PATHS) return; document.querySelectorAll('a[href^="#"]').forEach(a=>{ const k = a.getAttribute("href").slice(1); if (k && isRoute(k)) a.setAttribute("href", pathFor(k)); }); }
+// ===== Ülke sayfaları (#ulke-gr): vize, başvuru, temsilcilik, uyarı ve yolculuk bilgisi tek sayfada. Veri: ulke-ozet.js çıktısı. =====
+const ULKE = __ULKE__;
+const ULKEUI = __ULKEUI__;
+const uu = k => ((ULKEUI[L]||{})[k] ?? ULKEUI.en[k]);
+const fmt = (s, o) => String(s).replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
+let _dn = {};
+const cName = iso => { try { _dn[L] = _dn[L] || new Intl.DisplayNames([L], {type:"region"}); const n = _dn[L].of(iso); if (n && n !== iso) return n; } catch(e) {} const o = ULKE.ulkeler[iso]||{}; return (L==="tr" ? o.ad : o.en) || o.en || o.ad || iso; };
+const flag = (iso, cls) => '<img class="flag'+(cls?' '+cls:'')+'" src="bayrak/'+iso.toLowerCase()+'.svg" alt="" loading="lazy" width="40" height="30">';
+const ST_CLS = {vizesiz:"ok", on_izin:"info", evize:"info", kosullu_evize:"info", kapida:"info", vize:"warn", ozel:"plan"};
+const stPill = d => d ? '<span class="st '+(ST_CLS[d]||"plan")+'">'+esc((uu("st")||{})[d]||d)+'</span>' : "";
+const dmy = t => t ? t.split("-").reverse().join(".") : "";
+const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
+function viewCountry(iso){
+  const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
+  const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
+  let h = '<section class="chero"><a class="back" href="#ana">'+ico("back")+esc(ui("home"))+'</a><div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1>'+esc(nm)+'</h1></div></div>';
+  // Özet kartları: iki yönlü vize, resmi tavsiye, temsilcilik
+  const k = [];
+  if (o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+(o.vt[1]?'<span class="ks">'+esc(o.vt[1])+'</span>':'')+'</a>');
+  if (o.vg) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
+  if (o.tv) k.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
+  if (o.tk) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(x=>x[0]).join(", "))+'</span></a>');
+  h += '<div class="kpis">'+k.join("")+'</div></section>';
+  // Vize ve başvuru
+  let v = '';
+  if (o.vt && L==="tr") v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
+  else if (o.vg && L!=="tr") v += '<blockquote class="quote">'+esc(o.vg[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
+  if (o.ada) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
+  if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(o.bv.nereye)+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (o.sch) v += '<div class="wiz"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="pill plan">'+esc(uu("soon"))+'</span></div>';
+  h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
+  // Temsilcilikler
+  let e = '';
+  if (o.tk) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></li>').join("")+'</ul></div>';
+  if (o.yk) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (e) h += '<section class="cblock"><h2>'+esc(uu("embassies"))+'</h2><div class="ecols">'+e+'</div></section>';
+  // Yolculuk, güvenlik
+  const t = [];
+  if (o.sila) t.push(["#kara-yolu", uu("sila"), "yol"]);
+  if (o.kapi) t.push(["#kara-yolu-kapilar", uu("gates"), "yol"]);
+  if (o.eu) t.push(["#pratik", uu("money"), "planlama"]);
+  t.push(["#esim", uu("esim"), "planlama"]);
+  t.push(["#hava", uu("weather"), "uyarilar"]);
+  t.push(["#tavsiye", uu("advices"), "uyarilar"]);
+  if (o.sg) t.push(["#saglik", uu("health")+" · "+fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}), "uyarilar"]);
+  h += '<section class="cblock"><h2>'+esc(uu("trip"))+' · '+esc(uu("safety"))+'</h2><div class="tiles">'+t.filter(x=>MODULES[x[0].slice(1).split("-")[0]]).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("")+'</div></section>';
+  h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+'</p>';
+  return h;
+}
+function viewPopular(){
+  const ls = (YAPI.populer||[]).filter(i=>ULKE.ulkeler[i]);
+  return '<section><div class="shead"><h2>'+esc(uu("popular"))+'</h2><p>'+esc(uu("popularD"))+'</p></div><div class="dests">'+ls.map(i=>{ const o = ULKE.ulkeler[i], d = L==="tr" ? (o.vt||[])[0] : (o.vg||[])[0];
+    return '<a class="dest" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b>'+stPill(d)+'</a>'; }).join("")+'</div></section>';
+}
+function viewNews(){
+  const g = YAPI.guncel||[]; if (!g.length) return "";
+  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+n.href+'"><time>'+esc(dmy(n.t))+'</time><span>'+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
+}
+// Arama: ülke adları (11 dil + Türkçe resmi ad + İngilizce ad) en üstte.
+function countryHits(q){
+  const w = norm(q).trim(); if (w.length < 2) return [];
+  return Object.keys(ULKE.ulkeler).map(i=>{ const o = ULKE.ulkeler[i]; const ns = [cName(i), o.ad, o.en].filter(Boolean).map(norm);
+    const sc = ns.some(n=>n===w) ? 3 : ns.some(n=>n.startsWith(w)) ? 2 : ns.some(n=>n.includes(w)) ? 1 : 0; return {i, sc}; })
+    .filter(x=>x.sc).sort((a,b)=>b.sc-a.sc || cName(a.i).localeCompare(cName(b.i), L)).slice(0,4);
+}
 function parse(){
-  const k = (location.hash||"#ana").slice(1);
+  const k = routeKey();
+  if (/^ulke-[a-z]{2}$/.test(k) && ULKE.ulkeler[k.slice(5).toUpperCase()]) return {ulke:k.slice(5).toUpperCase()};
   if (DSEC.some(s=>s.id===k)) return {sec:k};
-  if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"","#"+OLDSEC[k]); return {sec:OLDSEC[k]}; }
+  if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"",toUrl(OLDSEC[k])); return {sec:OLDSEC[k]}; }
   for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
   return {};
 }
+// Modül açılınca sayfanın başına git; iframe hash değişimi kısa süre kaydırmayı tekrar başa alır.
+let topUntil = 0;
+// Modülün iç bağlantısı (hash) ayarlanınca tarayıcı üst sayfayı o noktaya kaydırır; sayfa başından açılsın.
+const topNow = () => { topUntil = Date.now() + 1500; window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); setTimeout(()=>window.scrollTo(0,0), 120); setTimeout(()=>window.scrollTo(0,0), 400); setTimeout(()=>{ if (scrollY && Date.now() < topUntil) window.scrollTo(0,0); }, 900); };
 function show(keepScroll){
   const r = parse();
-  let cur = "ana";
+  let cur = "ana", ttl = null;
   Object.values(frames).forEach(f=>f.hidden=true);
   if (r.mod){
     const want0 = r.sub || DEF_SUB[r.mod] || "";
@@ -495,7 +658,7 @@ function show(keepScroll){
     const loc = fm && LOC[fm.k];
     cur = loc ? loc.s.id : (OLDSEC[MODULES[r.mod].bolum] || "ana");
     host.hidden = false; document.body.classList.add("mod");
-    const sec = DSEC.find(s=>s.id===cur);
+    const sec = DSEC.find(s=>s.id===cur); ttl = fm ? fAd(fm) : mAd(r.mod);
     view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">'+ico("back")+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+langNote(r.mod, r.sub)+'</div>';
     const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) topNow();
     const want = r.sub || DEF_SUB[r.mod] || "";
@@ -504,12 +667,30 @@ function show(keepScroll){
     else if (want) f.dataset.pending = want;
   } else {
     host.hidden = true; document.body.classList.remove("mod");
-    if (r.sec){ cur = r.sec; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
+    if (r.ulke){ cur = "pasaport"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
+    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
     if(!keepScroll) window.scrollTo(0,0);
   }
-  document.querySelectorAll("#menu a").forEach(a=>{ if (a.getAttribute("href")==="#"+cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
+  const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
+  if (sb) sb.hidden = !own;
+  document.title = own && VT.title ? VT.title : (ttl ? ttl+" · VeroTrip" : "VeroTrip · "+ui("h1"));
+  pathLinks();
 }
-window.addEventListener("hashchange", ()=>show()); renderChrome(); show();
+window.addEventListener("hashchange", ()=>show());
+if (PATHS){
+  // Site içi bağlantılar sayfayı yeniden yüklemeden açılır; ülke sayfaları (/tr/vize/yunanistan/) kendi statik içerikleri için tam yüklenir.
+  document.addEventListener("click", e=>{
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href); if (u.origin!==location.origin || u.hash) return;
+    const s = u.pathname.split("/").filter(Boolean); if (s[0]!==L || s.length>2 || !isRoute(s[1]||"ana")) return;
+    e.preventDefault(); history.pushState(null,"",u.pathname); show();
+  });
+  window.addEventListener("popstate", ()=>show());
+}
+renderChrome(); show();
 // Tema seçimi: otomatik (sistem) → açık → koyu. Modül çerçevelerine de uygulanır.
 const TH_IC = {auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
   light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
@@ -533,3 +714,4 @@ renderThemeBtn();
 // "İçeriğe geç" bağlantısı adresi değiştirmeden içeriğe odaklanır (hash yönlendirmesini tetiklemesin).
 document.getElementById("skip").addEventListener("click", e=>{ e.preventDefault(); (document.body.classList.contains("mod") ? host.querySelector("iframe:not([hidden])") : view).focus(); });
 </script>
+<script src="/pwa.js" defer></script>

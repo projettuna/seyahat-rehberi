@@ -1,0 +1,20 @@
+# Yazı tipleri: font/kaynak.txt değişince Google Fonts'tan woff2 dosyalarını indirip depoya işler (site Google'a bağlanmasın).
+name: Yazı tipleri
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["font/kaynak.txt", "font/indir.py", ".github/workflows/font.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 font/indir.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add font/
+          git diff --cached --quiet || (git commit -m "Yazı tipleri (kendi sunucumuzdan)" && git push)

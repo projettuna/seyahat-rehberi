@@ -1,0 +1,152 @@
+<title>Havalimanı rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bant; havalimanı seçici (chip); seçili havalimanı kartı: en geç varış hesaplayıcı, resmî bağlantılar, notlar, kaynak; altta havayolu uçuş durumu bağlantıları. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.card h2{margin:0}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.calc{display:grid;gap:10px;background:var(--bg);border-radius:10px;padding:12px}
+.calc .f{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-width:0}
+.res{font-size:17px}
+.res b{font-family:var(--f-display);font-size:1.6rem;font-weight:600}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.links a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--surface);font-weight:500}
+.links a small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.notes{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
+.src{font-size:13px;color:var(--muted)}
+.al{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.al li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.modlang select{font:inherit;padding:8px 10px;border-radius:10px;border:0}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <div class="warn" id="warn"></div>
+    <div class="chips" id="aps" role="group"></div>
+    <section class="card" id="card"></section>
+    <section><h2 id="alh"></h2><p class="sub" id="ali"></p></section>
+    <ul class="al" id="al"></ul>
+    <p class="src" id="method"></p>
+  </main>
+</div>
+<script>
+const D = __DATA__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = {
+ tr:{eb:"Uçuş günü · resmî kaynaklı", h1:"Havalimanına ne zaman gitmeli?", lede:"Türkiye'nin büyük havalimanları için resmî varış önerisi, en geç varış saati hesabı ve uçuş, otopark, ulaşım, harita sayfalarına doğrudan bağlantılar.",
+  warn:"<b>Canlı uçuş verisi göstermiyoruz.</b> Gecikme ve kapı bilgisi için havalimanının ya da havayolunuzun resmî uçuş durumu sayfasını kullanın; bağlantılar aşağıda.",
+  ap:"Havalimanı seçin", dep:"Kalkış saati", typ:"Uçuş türü", ic:"İç hat", dis:"Dış hat", res:"En geç varış", range:"Resmî öneri: kalkıştan {a} önce", calcnote:"Hesap, resmî önerinin üst sınırına göre. Bagaj, kalabalık dönem ve havayolunuzun kuralları için daha erken çıkın.",
+  giden:"Giden uçuşlar", gelen:"Gelen uçuşlar", ic_giden:"İç hat giden uçuşlar", ic_gelen:"İç hat gelen uçuşlar", bekleme:"Canlı bekleme süreleri", otopark:"Otopark", ulasim:"Ulaşım", harita:"Terminal haritası", terminal:"Terminal listesi (havayoluna göre)", site:"Resmî site", call:"Çağrı merkezi",
+  notes:"Bilinmesi gerekenler", src:"Kaynak", chk:"son kontrol", alh:"Havayolları: uçuş durumu ve check-in", ali:"Uçuşunuzun gecikme durumunu havayolunun kendi sayfasından sorgulayın.", ckin:"Online check-in: kalkıştan {g} gün önce açılır; iç hatta {i} dk, dış hatta {d} dk önce kapanır.", open:"Sayfayı aç",
+  method:"Bilgiler havalimanlarının ve havayollarının resmî sitelerinden alındı; süreler havalimanının kendi tavsiyesi. Bağlayıcı olan havayolunuzun kurallarıdır.", h:"sa", m:"dk"},
+ en:{eb:"Flight day · official sources", h1:"When should I get to the airport?", lede:"Official arrival advice for Türkiye's main airports, a latest-arrival calculator and direct links to flight, parking, transport and map pages.",
+  warn:"<b>We do not show live flight data.</b> For delays and gates use the official flight status page of the airport or your airline; links below.",
+  ap:"Choose an airport", dep:"Departure time", typ:"Flight type", ic:"Domestic", dis:"International", res:"Arrive by", range:"Official advice: {a} before departure", calcnote:"Calculated from the upper end of the official advice. Leave earlier with checked bags, at busy times or if your airline asks.",
+  giden:"Departures", gelen:"Arrivals", ic_giden:"Domestic departures", ic_gelen:"Domestic arrivals", bekleme:"Live waiting times", otopark:"Parking", ulasim:"Getting there", harita:"Terminal map", terminal:"Terminal list (by airline)", site:"Official site", call:"Call centre",
+  notes:"Good to know", src:"Source", chk:"last checked", alh:"Airlines: flight status and check-in", ali:"Check delays on your airline's own flight status page.", ckin:"Online check-in opens {g} days before departure and closes {i} min (domestic) / {d} min (international) before.", open:"Open page",
+  method:"Information comes from the official websites of the airports and airlines; times are each airport's own advice. Your airline's rules prevail.", h:"h", m:"min"}
+};
+let L = "tr";
+try { const s = localStorage.getItem("site-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(T[l] ? l : "en");
+const U = k => T[L][k];
+const KODS = Object.keys(D.havalimanlari);
+let AP = KODS[0], TYP = "dis", DEP = "";
+const hm = dk => { const h = Math.floor(dk/60), m = dk%60; return (h?h+" "+U("h"):"") + (h&&m?" ":"") + (m?m+" "+U("m"):""); };
+const rng = (a, t) => { const r = (a.onerilen_varis_aralik_dk||{})[t]; return r ? (r[0]===r[1] ? hm(r[0]) : hm(r[0]) + "–" + hm(r[1])) : hm(a.onerilen_varis_dk[t]); };
+const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+function calc(){
+  const a = D.havalimanlari[AP], el = document.getElementById("out");
+  if (!DEP) { el.innerHTML = ""; return; }
+  const [h, m] = DEP.split(":").map(Number), t = (h*60 + m - a.onerilen_varis_dk[TYP] + 1440) % 1440;
+  el.innerHTML = `${esc(U("res"))}: <b>${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</b>`;
+}
+function card(){
+  const a = D.havalimanlari[AP], u = a.resmi_ucus_durumu_url || {};
+  const L2 = [["giden",u.giden],["gelen",u.gelen],["ic_giden",u.ic_giden],["ic_gelen",u.ic_gelen],["bekleme",a.canli_bekleme_url],["terminal",a.terminal_listesi_url],["otopark",a.otopark_url],["ulasim",a.ulasim_url],["harita",a.harita_url],["site",a.resmi_site]].filter(x => x[1]);
+  const host = x => { try { return new URL(x).hostname.replace(/^www\./,""); } catch(e) { return ""; } };
+  const notes = (a.notlar[L] || a.notlar.en || []);
+  document.getElementById("card").innerHTML = `<div><h2>${esc(a.ad[L]||a.ad.en)} <span class="sub" style="display:inline">(${esc(AP)})</span></h2><p class="sub">${esc(U("range").replace("{a}", rng(a, TYP)))}</p></div>
+   <div class="calc"><div class="f"><label>${esc(U("dep"))}<input id="dep" type="time" value="${esc(DEP)}"></label><label>${esc(U("typ"))}<select id="typ"><option value="dis"${TYP==="dis"?" selected":""}>${esc(U("dis"))} · ${esc(rng(a,"dis"))}</option><option value="ic"${TYP==="ic"?" selected":""}>${esc(U("ic"))} · ${esc(rng(a,"ic"))}</option></select></label></div><div class="res" id="out" aria-live="polite"></div><p class="sub">${esc(U("calcnote"))}</p></div>
+   <ul class="links">${L2.map(([k,x]) => `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(U(k))}<small>${esc(host(x))}</small></a></li>`).join("")}${a.cagri_merkezi?`<li><a href="tel:${esc(a.cagri_merkezi.replace(/\s/g,""))}">${esc(U("call"))}<small>${esc(a.cagri_merkezi)}</small></a></li>`:""}</ul>
+   ${notes.length?`<div><b>${esc(U("notes"))}</b><ul class="notes">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
+   <p class="src">${esc(U("src"))}: ${a.kaynak.map(([ad,x]) => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(ad)}</a>`).join(" · ")} · ${esc(U("chk"))} ${dt(a.son_kontrol)}</p>`;
+  document.getElementById("dep").addEventListener("input", e => { DEP = e.target.value; calc(); });
+  document.getElementById("typ").addEventListener("change", e => { TYP = e.target.value; card(); });
+  calc();
+}
+function render(){
+  document.getElementById("aps").setAttribute("aria-label", U("ap"));
+  document.getElementById("aps").innerHTML = KODS.map(k => `<button class="chip" data-k="${k}" aria-pressed="${k===AP}">${esc(D.havalimanlari[k].sehir)} <b>${k}</b></button>`).join("");
+  card();
+  document.getElementById("al").innerHTML = Object.entries(D.havayollari).map(([k,h]) => { const c = h.online_checkin; return `<li><b>${esc(h.ad)}</b> · <a href="${esc(h.ucus_durumu_url)}" target="_blank" rel="noopener">${esc(U("open"))}</a><br><span class="sub">${esc((h.not||{})[L]||(h.not||{}).en||"")}</span>${c?`<br><span class="sub">${esc(U("ckin").replace("{g}",c.acilis_gun).replace("{i}",c.kapanis_dk.ic).replace("{d}",c.kapanis_dk.dis))} <a href="${esc(c.kaynak)}" target="_blank" rel="noopener">${esc(U("src"))}</a></span>`:""}</li>`; }).join("");
+}
+document.getElementById("aps").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; AP = b.dataset.k; render(); });
+function setLang(l){
+  L = l; document.documentElement.lang = l; document.documentElement.dir = "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede","alh","ali","method"].forEach(k => document.getElementById(k).textContent = U(k));
+  document.getElementById("warn").innerHTML = U("warn");
+  render();
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+const h0 = (location.hash||"").slice(1).toUpperCase(); if (D.havalimanlari[h0]) AP = h0;
+setLang(L);
+</script>

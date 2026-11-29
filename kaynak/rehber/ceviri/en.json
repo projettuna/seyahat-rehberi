@@ -59,7 +59,8 @@
   "pratik": "Money and fuel",
   "esim": "Mobile data abroad",
   "hava": "Weather and strikes",
-  "saglik": "Outbreaks and health"
+  "saglik": "Outbreaks and health",
+  "havalimani": "When to get to the airport"
  },
  "f": {
   "dogrulayici": [
@@ -241,6 +242,10 @@
   "yesil-pasaport": [
    "Visas by passport type: green, grey, black",
    "Visas by Turkish passport type: special (green), service (grey), diplomatic (black); Foreign Ministry text and the EU's official exemption list."
+  ],
+  "havalimani": [
+   "When to get to the airport",
+   "Official arrival advice for Istanbul, Sabiha Gökçen, Ankara, İzmir and Antalya airports, a latest-arrival calculator and links to flights, parking and maps."
   ]
  }
 }

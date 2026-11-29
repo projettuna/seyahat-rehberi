@@ -20,3 +20,7 @@
 .vt-cz-link{padding:4px 16px 24px;text-align:center}
 .vt-cz-link .vt-cz-ac{border:0;padding:4px 8px;font-size:13px;text-decoration:underline;color:var(--muted,#666)}
 @media (max-width:719px){body.vt-cz-acik{padding-bottom:180px}}
+.seo table{border-collapse:collapse;margin:8px 0 12px;min-width:240px}
+.seo caption{text-align:start;font-weight:600;padding:0 0 6px}
+.seo th,.seo td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25));text-align:start;font-weight:400}
+.seo td{font-variant-numeric:tabular-nums;font-weight:600}

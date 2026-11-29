@@ -13,7 +13,8 @@ const MODULES = {
   'tavsiye':     {ad: 'Resmi seyahat tavsiyeleri', bolum: 'guven', dosya: P + 'tavsiye/tavsiyeler.html'},
   'kontrol':     {ad: 'Yolculuk kontrol listesi', bolum: 'guven', dosya: P + 'kontrol/kontrol-listesi.html'},
   'pratik':      {ad: 'Para ve yakıt', bolum: 'planlama', dosya: P + 'pratik/para-yakit.html'},
-  'esim':        {ad: 'eSIM ve yurt dışında internet', bolum: 'planlama', dosya: P + 'esim/esim.html'}
+  'esim':        {ad: 'eSIM ve yurt dışında internet', bolum: 'planlama', dosya: P + 'esim/esim.html'},
+  'hava':        {ad: 'Hava ve grev uyarıları', bolum: 'uyarilar', dosya: P + 'hava/uyarilar.html'}
 };
 // Ortak tema (tema.css): kabuğa ve her modülün sonuna eklenir; modüller aynı token adlarını kullandığı için tek görünüm olur.
 const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap';

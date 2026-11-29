@@ -643,6 +643,28 @@
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi",
    "not": "Engel kalkarsa ya da yeni sağlayıcı engellenirse veri.py ENGELLI kümesini güncelle."
+  },
+  {
+   "id": "hava-kaynaklar",
+   "modul": "hava",
+   "konu": "MGM MeteoUyarı, Meteoalarm, WMO SWIC sayfalarının erişilebilirliği ve renk tanımları",
+   "url": "https://www.mgm.gov.tr/Meteouyari/meteouyari-nedir.aspx",
+   "son_bilinen": "MGM: sarı potansiyel tehlikeli, turuncu tehlikeli, kırmızı çok tehlikeli; Meteoalarm 36 ülke (FMI sayfası), WMO >130 üye",
+   "yontem": "web",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "hava-grev-italya",
+   "modul": "hava",
+   "konu": "İtalya MIT resmî grev takvimi bağlantısı",
+   "url": "https://www.mit.gov.it/calendario-scioperi",
+   "son_bilinen": "Sayfa başlığı Calendario Scioperi (arama sonucu); içerik buluttan okunamadı (robots)",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "kismi"
   }
  ]
 }

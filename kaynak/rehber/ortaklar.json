@@ -1,0 +1,7 @@
+{
+ "_not": "Ortaklık (affiliate) kutuları. Ticaret ekler, İçerik yerleştirir, Tasarım bileşeni sağlar. 'aktif': false olan gösterilmez. 'yer.ulke': ISO kodları ya da ['*'] (tüm ülke sayfaları). Modüllerde (ör. kara-yolu) aynı görünüm için tema.css'teki .vt-ad HTML kalıbını kullanın; rel=\"sponsored nofollow noopener\" zorunlu. Logo/görsel yok (firmanın yazılı onayı gerekir).",
+ "ortaklar": [
+  {"id": "ornek", "aktif": false, "ad": "Örnek Ortak", "url": "https://example.com/", "yer": {"ulke": []},
+   "cta": {"tr": "Fiyatları karşılaştır", "en": "Compare prices"}}
+ ]
+}

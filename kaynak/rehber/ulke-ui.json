@@ -70,7 +70,9 @@
   "ptAsk": "Bu pasaport türü için resmî bir muafiyet bilgisi bulamadık. Yola çıkmadan önce ülkenin büyükelçiliğine ya da konsolosluğuna sorun.",
   "ptVisa": "Bu pasaport türü için vize muafiyeti yok; normal başvuru akışı geçerli.",
   "photo": "Fotoğraf",
-  "findC": "Ülke adı yazın"
+  "findC": "Ülke adı yazın",
+  "adTag": "Reklam",
+  "adD": "VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez."
  },
  "en": {
   "country": "Country",
@@ -143,7 +145,9 @@
   "ptAsk": "We found no official exemption for this passport type. Ask the country's embassy or consulate before you travel.",
   "ptVisa": "No visa exemption for this passport type; the normal application applies.",
   "photo": "Photo",
-  "findC": "Type a country"
+  "findC": "Type a country",
+  "adTag": "Reklam · Advertisement",
+  "adD": "VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change."
  },
  "de": {
   "country": "Land",
@@ -216,7 +220,9 @@
   "ptAsk": "Für diese Passart haben wir keine amtliche Befreiung gefunden. Fragen Sie vor der Reise die Botschaft oder das Konsulat.",
   "ptVisa": "Für diese Passart keine Visumbefreiung; es gilt das normale Verfahren.",
   "photo": "Foto",
-  "findC": "Land eingeben"
+  "findC": "Land eingeben",
+  "adTag": "Reklam · Anzeige",
+  "adD": "VeroTrip ist Partner von {a}. Bei einem Kauf über diesen Link erhalten wir eventuell eine Provision; Ihr Preis ändert sich nicht."
  },
  "fr": {
   "country": "Pays",
@@ -289,7 +295,9 @@
   "ptAsk": "Nous n'avons trouvé aucune exemption officielle pour ce type de passeport. Renseignez-vous auprès de l'ambassade ou du consulat avant de partir.",
   "ptVisa": "Pas d'exemption de visa pour ce type de passeport ; la demande normale s'applique.",
   "photo": "Photo",
-  "findC": "Saisissez un pays"
+  "findC": "Saisissez un pays",
+  "adTag": "Reklam · Publicité",
+  "adD": "VeroTrip est partenaire de {a}. Si vous achetez via ce lien, nous pouvons toucher une commission ; votre prix ne change pas."
  },
  "nl": {
   "country": "Land",
@@ -362,7 +370,9 @@
   "ptAsk": "We vonden geen officiële vrijstelling voor dit paspoorttype. Vraag het de ambassade of het consulaat vóór vertrek.",
   "ptVisa": "Geen visumvrijstelling voor dit paspoorttype; de gewone aanvraag geldt.",
   "photo": "Foto",
-  "findC": "Typ een land"
+  "findC": "Typ een land",
+  "adTag": "Reklam · Advertentie",
+  "adD": "VeroTrip is partner van {a}. Koopt u via deze link, dan kunnen wij commissie ontvangen; uw prijs verandert niet."
  },
  "es": {
   "country": "País",
@@ -435,7 +445,9 @@
   "ptAsk": "No encontramos una exención oficial para este tipo de pasaporte. Consulte a la embajada o al consulado antes de viajar.",
   "ptVisa": "No hay exención de visado para este tipo de pasaporte; se aplica la solicitud normal.",
   "photo": "Foto",
-  "findC": "Escriba un país"
+  "findC": "Escriba un país",
+  "adTag": "Reklam · Publicidad",
+  "adD": "VeroTrip es socio de {a}. Si compra a través de este enlace, podemos recibir una comisión; su precio no cambia."
  },
  "it": {
   "country": "Paese",
@@ -508,7 +520,9 @@
   "ptAsk": "Non abbiamo trovato un'esenzione ufficiale per questo tipo di passaporto. Chiedi all'ambasciata o al consolato prima di partire.",
   "ptVisa": "Nessuna esenzione dal visto per questo tipo di passaporto; vale la domanda normale.",
   "photo": "Foto",
-  "findC": "Scrivi un paese"
+  "findC": "Scrivi un paese",
+  "adTag": "Reklam · Pubblicità",
+  "adD": "VeroTrip è partner di {a}. Se acquisti tramite questo link possiamo ricevere una commissione; il tuo prezzo non cambia."
  },
  "ru": {
   "country": "Страна",
@@ -581,7 +595,9 @@
   "ptAsk": "Мы не нашли официального освобождения для этого типа паспорта. Уточните в посольстве или консульстве до поездки.",
   "ptVisa": "Для этого типа паспорта безвизового режима нет; действует обычная подача.",
   "photo": "Фото",
-  "findC": "Введите страну"
+  "findC": "Введите страну",
+  "adTag": "Reklam · Реклама",
+  "adD": "VeroTrip — партнёр {a}. При покупке по этой ссылке мы можем получить комиссию; ваша цена не меняется."
  },
  "ar": {
   "country": "الدولة",
@@ -654,7 +670,9 @@
   "ptAsk": "لم نجد إعفاءً رسمياً لهذا النوع من الجوازات. اسأل سفارة الدولة أو قنصليتها قبل السفر.",
   "ptVisa": "لا يوجد إعفاء من التأشيرة لهذا النوع من الجوازات؛ يسري التقديم العادي.",
   "photo": "صورة",
-  "findC": "اكتب اسم الدولة"
+  "findC": "اكتب اسم الدولة",
+  "adTag": "Reklam · إعلان",
+  "adD": "VeroTrip شريك لـ {a}. إذا اشتريت عبر هذا الرابط فقد نحصل على عمولة؛ ولا يتغير السعر الذي تدفعه."
  },
  "zh": {
   "country": "国家",
@@ -727,7 +745,9 @@
   "ptAsk": "我们未找到此类护照的官方免签信息。出行前请咨询该国大使馆或领事馆。",
   "ptVisa": "此类护照无免签；适用普通申请流程。",
   "photo": "照片",
-  "findC": "输入国家名称"
+  "findC": "输入国家名称",
+  "adTag": "Reklam · 广告",
+  "adD": "VeroTrip 是 {a} 的合作伙伴。通过此链接购买，我们可能获得佣金；您的价格不变。"
  },
  "ja": {
   "country": "国",
@@ -800,6 +820,8 @@
   "ptAsk": "この旅券の種類について公式の免除情報は見つかりませんでした。出発前に大使館か領事館に確認してください。",
   "ptVisa": "この旅券の種類にはビザ免除がありません。通常の申請が必要です。",
   "photo": "写真",
-  "findC": "国名を入力"
+  "findC": "国名を入力",
+  "adTag": "Reklam · 広告",
+  "adD": "VeroTrip は {a} のパートナーです。このリンクから購入すると当サイトに手数料が入る場合がありますが、価格は変わりません。"
  }
 }

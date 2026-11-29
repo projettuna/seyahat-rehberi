@@ -741,6 +741,8 @@ const ST_CLS = {vizesiz:"ok", on_izin:"info", evize:"info", kosullu_evize:"info"
 const stPill = d => d ? '<span class="st '+(ST_CLS[d]||"plan")+'">'+esc((uu("st")||{})[d]||d)+'</span>' : "";
 const dmy = t => t ? t.split("-").reverse().join(".") : "";
 const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
+// Ortaklık kutusu: "Reklam" etiketi en üstte, açıklama, düz bağlantı; görsel yok (Ticaret + Hukuk şartı)
+const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><p class="vt-ad-d">'+esc(fmt(uu("adD"),{a:a.ad}))+'</p><a class="vt-ad-go" href="'+esc(a.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc((a.cta||{})[L]||(a.cta||{}).en||a.ad)+'</a></aside>';
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
@@ -778,6 +780,7 @@ function viewCountry(iso){
   t.push(["#tavsiye", uu("advices"), "uyarilar"]);
   if (o.sg) t.push(["#saglik", uu("health")+" · "+fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}), "uyarilar"]);
   h += '<section class="cblock"><h2>'+esc(uu("trip"))+' · '+esc(uu("safety"))+'</h2><div class="tiles">'+t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("")+'</div></section>';
+  h += (ULKE.ort||[]).filter(a=>((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso)).map(adBox).join("");
   h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+'</p>';
   return h;
 }

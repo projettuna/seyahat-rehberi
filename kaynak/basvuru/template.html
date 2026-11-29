@@ -1,0 +1,175 @@
+<title>Resmi Başvuru Adresleri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bordo bant + ülke çipleri. Varsayılan görünüm 10 ülkenin özet listesi; ülke seçilince resmi sayfa, başvuru yeri, resmi alan adları, temsilcilikler ve vize durumu kartları. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .sub{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:8px 14px 12px;display:grid;gap:10px}
+.m{font-size:15px;display:grid;gap:3px;padding-top:8px;border-top:1px dashed var(--line)}
+.m:first-child{border-top:0;padding-top:2px}
+.m .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.m .t b{font-weight:600}
+.m .k{color:var(--muted);font-size:13px;font-family:var(--f-mono);margin-inline-end:4px}
+.m .h{color:var(--muted);font-size:14px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap;background:var(--info-soft);color:var(--info)}
+.pill.fk{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.card h3{font-family:var(--f-display);font-weight:600;font-size:1.15rem;margin:0}
+.card p{margin:0}
+.big{font-size:1.05rem}
+.dom{font-family:var(--f-mono);font-size:14px}
+.dl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.dl li{display:grid;gap:2px;padding-top:8px;border-top:1px dashed var(--line)}
+.dl li:first-child{border-top:0;padding-top:0}
+.ok{color:var(--muted);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:500}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:560px){.tbl thead{display:none}.tbl tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:2px 0}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow">Resmi başvuru adresleri · ülkelerin kendi sayfalarından</div>
+    <h1 id="h1">Vize başvurusu nereye yapılır?</h1>
+    <p class="lede" id="lede">Türkiye'den Schengen vizesi için 10 ülkenin resmi başvuru kanalları. Her bilgi o ülkenin kendi resmi sayfasına bağlı.</p>
+    <nav aria-label="Ülkeler" id="nav"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="view"></main>
+</div>
+
+<script>
+const DATA = __DATA__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gen = w => { const v = (w.match(/[aeıioöuü]/gi)||["a"]).pop().toLowerCase(); const e = {a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v]; return w + "'" + (/[aeıioöuü]$/i.test(w) ? "n" : "") + e; };
+const tarih = d => d.split("-").reverse().join(".");
+const SITE = "https://projettuna.github.io/seyahat-rehberi/";
+const VERIFIER = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
+const TUR = {be:"Büyükelçilik", bk:"Başkonsolosluk", k:"Konsolosluk", fk:"Fahri konsolosluk"};
+const go = (h, t) => `<a href="${SITE}${h}" data-rehber="${h}" target="_top">${t}</a>`;
+const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const telHref = t => { const d = t.replace(/[^\d+]/g,""); if (/[a-zğüşıöç]{4,}/i.test(t) || d.replace(/\D/g,"").length < 7) return null; const n = d.startsWith("+") ? d : d.startsWith("0") ? "+90"+d.slice(1) : d.length===10 ? "+90"+d : null; return n ? "tel:"+n : null; };
+const mails = arr => arr.flatMap(s => s.split(/[\s,;/]+/)).filter(s => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s));
+const webHref = w => { const s = w.replace(/\s+/g,""); if (/[^\x00-\x7f]/.test(s)) return null; if (/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) return s; if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(s)) return "https://"+s; return null; };
+const DURUM = {dogrulandi:"Resmi kaynakta adıyla geçiyor", yeniden_dogrulanmali:"Yeniden doğrulanacak"};
+
+function navHtml(cur){
+  return `<a href="#liste" ${cur==="liste"?'aria-current="page"':""}>Tümü</a>` + DATA.ulkeler.map(u => `<a href="#${u.iso.toLowerCase()}" ${cur===u.iso.toLowerCase()?'aria-current="page"':""}>${esc(u.ad)}</a>`).join("");
+}
+function viewList(){
+  return `<section><h2>10 ülkenin resmi başvuru kanalları</h2><p class="intro">Ülkeye dokunun: resmi sayfa, başvurunun nereye yapıldığı, resmi alan adları ve Türkiye'deki temsilcilikleri tek sayfada.</p></section>
+  <div class="warn"><b>Randevu satan sitelere dikkat.</b> Aşağıdaki resmi adresler dışında randevu, "hızlı vize" ya da form doldurma için ücret isteyen siteler bu ülkelerin resmi kanalı değildir. Emin değilseniz adresi ${ext(VERIFIER,"Bu site resmi mi?")} aracında sorgulayın.</div>
+  <table class="tbl"><thead><tr><th>Ülke</th><th>Başvuru nereye</th><th>Resmi alan adları</th></tr></thead><tbody>
+  ${DATA.ulkeler.map(u => `<tr><td><a href="#${u.iso.toLowerCase()}">${esc(u.ad)}</a></td><td>${u.araci ? esc(u.araci.ad) : "France-Visas portalı ve gösterilen vize merkezi"}</td><td class="dom">${u.alanlar.map(a=>esc(a.alan)).join(", ")}</td></tr>`).join("")}
+  </tbody></table>
+  <p class="src">Son kontrol ${tarih(DATA.son_kontrol)}. Başvuru yeri özetleri bizim Türkçe özetimizdir; bağlayıcı olan, ülke sayfasında bağlantısı verilen resmi metindir.</p>`;
+}
+function mcard(m){
+  const p = [];
+  if (m.a) p.push(`<div>${esc(m.a)}</div>`);
+  if (m.t && m.t.length) p.push(`<div><span class="k">Tel</span>${m.t.map(t => { const h = telHref(t); return h ? `<a href="${h}" dir="ltr">${esc(t)}</a>` : esc(t); }).join(" · ")}</div>`);
+  const em = mails(m.e||[]); if (em.length) p.push(`<div><span class="k">E-posta</span>${em.map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(" · ")}</div>`);
+  if (m.w && m.w.length) p.push(`<div><span class="k">Web</span>${m.w.map(w => { const h = webHref(w); return h ? ext(h, w.replace(/^https?:\/\//,"").replace(/\/$/,"")) : esc(w); }).join(" · ")}</div>`);
+  if (m.h) p.push(`<div class="h"><span class="k">Saatler</span>${esc(m.h)}</div>`);
+  return `<div class="m"><div class="t"><span class="pill${m.tur==="fk"?" fk":""}">${TUR[m.tur]}</span><b>${esc(m.s)}</b></div><div lang="en">${p.join("")}</div></div>`;
+}
+function viewCountry(u){
+  const ar = u.araci;
+  return `<section><h2>${esc(u.ad)} vizesi: resmi başvuru adresleri</h2><p class="intro">Türk vatandaşları için kısa süreli (Schengen) vize başvurusu. Son kontrol ${tarih(DATA.son_kontrol)}.</p></section>
+  <div class="card"><h3>Başvuru nereye yapılır?</h3>
+    <p class="big">${esc(u.nereye)}</p>
+    ${ar ? `<p>Resmi aracı: <b>${esc(ar.ad)}</b>, alan adı <span class="dom">${esc(ar.alan)}</span>${ar.url ? ` (${ext(ar.url, ar.url.replace(/^https:\/\//,"").replace(/\/$/,""))})` : ""}</p>` : ""}
+    <p class="src">Kaynak: ${ext(u.resmi.url, u.resmi.ad)}</p>
+  </div>
+  ${u.ek_uyari ? `<div class="note"><p>${esc(u.ek_uyari)}</p></div>` : ""}
+  <div class="card"><h3>Resmi alan adları</h3>
+    <p class="intro">Bu ülkenin vize işlerinde kullanılan resmi adresler. Alt alan adları da kapsanır (ör. visa.vfsglobal.com). Bunların dışındaki siteler resmi kanal değildir.</p>
+    <ul class="dl">${u.alanlar.map(a => `<li><span><span class="dom"><b>${esc(a.alan)}</b></span> · ${esc(a.kurum)}</span>${a.not ? `<span class="ok">${esc(a.not)}</span>` : ""}<span class="ok">${DURUM[a.durum]||esc(a.durum)}: ${ext(a.kaynak.url, a.kaynak.ad)}</span></li>`).join("")}</ul>
+    <p class="src">Bir adresten emin değil misiniz? ${ext(VERIFIER,"Bu site resmi mi?")} aracında sorgulayın.</p>
+  </div>
+  <div class="card"><h3>Türk vatandaşları için vize durumu</h3>
+    <p>${esc(u.vize_metin)}</p>
+    <p class="src">Dışişleri Bakanlığı metni. Tüm ülkeler: ${go("#vize","Vize bilgisi")}.</p>
+  </div>
+  <div class="card"><h3>${esc(gen(u.ad))} Türkiye'deki temsilcilikleri</h3>
+    ${u.temsilcilikler.map(mcard).join("")}
+    <p class="src">Diplomatik Portal'daki gibi (İngilizce). Vize başvurusu genellikle temsilciliğe değil, yukarıdaki kanala yapılır. Tüm ülkeler: ${go("#konsolosluk-turkiyede","Konsolosluklar")}.</p>
+  </div>`;
+}
+function route(){
+  const k = (location.hash||"").slice(1).toLowerCase();
+  const u = DATA.ulkeler.find(x => x.iso.toLowerCase() === k);
+  const cur = u ? k : "liste";
+  const nav = document.getElementById("nav"); nav.innerHTML = navHtml(cur);
+  const on = nav.querySelector("[aria-current]"); if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+  document.getElementById("view").innerHTML = u ? viewCountry(u) : viewList();
+  document.getElementById("h1").textContent = u ? u.ad + " vizesi nereye başvurulur?" : "Vize başvurusu nereye yapılır?";
+}
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0,0); });
+route();
+</script>

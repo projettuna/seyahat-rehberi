@@ -80,7 +80,7 @@ body.mod .wrap.modwrap{max-width:none;padding:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi"};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste"};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const ST = {live:["live","Yayında"], prep:["prep","Hazırlanıyor"], plan:["plan","Planlandı"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
@@ -88,7 +88,7 @@ const SECTIONS = [
   {id:"guven", ad:"Güven ve resmi bilgi", kisa:"Vize, vizesiz ülkeler, resmi siteler, gümrük, sigorta ve seyahat uyarıları.", ozellik:[
     {ad:"Bu site resmi mi?", d:"Vize randevusu, vinyet ya da e-vize için açtığınız sitenin resmi olup olmadığını kontrol edin.", s:"live", mod:"dogrulayici"},
     {ad:"Gümrük limitleri", d:"Türkiye'ye girişte sigara, alkol, parfüm, telefon ve hediyelik eşya sınırları; Ticaret Bakanlığı kaynaklı.", s:"live", mod:"kara-yolu", hash:"giris"},
-    {ad:"Ülke ülke resmi başvuru adresleri", d:"Her ülkenin konsolosluğu ve yetkili vize aracı kurumu, kaynak ve son kontrol tarihiyle.", s:"prep"},
+    {ad:"Ülke ülke resmi başvuru adresleri", d:"10 Schengen ülkesi: resmi vize sayfası, başvurunun yapıldığı yer, resmi alan adları ve Türkiye'deki temsilcilikler; her bilgi resmi kaynağa bağlı.", s:"live", mod:"basvuru", hash:"liste"},
     {ad:"Vize evrak listeleri", d:"Ülkeye ve başvuru türüne göre evrak listesi; her satırda resmi kaynak ve tarih.", s:"plan"},
     {ad:"Seyahat sağlık sigortası fiyatları", d:"Satış yok; şirketlerin fiyatlarını kaynak ve tarihle karşılaştırma.", s:"plan"},
     {ad:"Türk pasaportuyla vize durumu", d:"198 ülke: vizesiz, kapıda vize, e-vize ya da konsolosluktan vize; Dışişleri Bakanlığı'nın metni kelimesi kelimesine.", s:"live", mod:"vize", hash:"turk"},
@@ -178,6 +178,8 @@ function frameFor(id){
       const a = e.target.closest && e.target.closest("a"); if(!a) return;
       const raw = a.getAttribute("href")||"";
       // srcdoc belgesinde "#x" bağlantısı rehberin adresine gider; modülün içinde kalsın diye yakalıyoruz.
+      // data-rehber="#modul" bağlantısı rehberin başka bir bölümünü açar.
+      const g = a.getAttribute("data-rehber"); if (g){ e.preventDefault(); location.hash = g; return; }
       if (raw.charAt(0)==="#"){ e.preventDefault(); f.contentWindow.location.hash = raw; return; }
       if (a.href.indexOf(VERIFIER_URL)===0){ e.preventDefault(); location.hash = "#dogrulayici"; }
     }, true);

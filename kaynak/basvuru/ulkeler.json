@@ -1,0 +1,186 @@
+{
+ "baslik": "Ülke ülke resmi vize başvuru adresleri (Türkiye'den)",
+ "son_kontrol": "2026-11-29",
+ "aciklama": "Her ülke için resmi bilgi sayfası, başvurunun nereye yapıldığı ve resmi alan adları. 'nereye' metni bizim Türkçe özetimizdir; bağlayıcı olan bağlantı verilen resmi sayfadır. Alan adı kaynakları dogrulayici/resmi-alan-adlari.json'dan, temsilcilikler konsolosluk/, vize durumu vize/ verisinden derlenir.",
+ "ulkeler": [
+  {
+   "iso": "DE",
+   "ad": "Almanya",
+   "resmi": {
+    "ad": "Almanya'nın Türkiye temsilcilikleri, Vize başvurusu",
+    "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"
+   },
+   "nereye": "Schengen vizesi başvuruları, Almanya'nın vize bölümleri adına yalnızca iDATA tarafından alınır.",
+   "araci": {
+    "ad": "iDATA",
+    "alan": "idata.com.tr"
+   },
+   "alanlar": [
+    "diplo.de",
+    "idata.com.tr"
+   ]
+  },
+  {
+   "iso": "IT",
+   "ad": "İtalya",
+   "resmi": {
+    "ad": "İtalya Ankara Büyükelçiliği, Dove chiedere un visto",
+    "url": "https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+   },
+   "nereye": "Vize başvuruları İtalya temsilciliklerinin yetkilendirdiği iDATA merkezlerinden yapılır.",
+   "araci": {
+    "ad": "iDATA",
+    "alan": "idata.com.tr"
+   },
+   "alanlar": [
+    "esteri.it",
+    "idata.com.tr"
+   ]
+  },
+  {
+   "iso": "ES",
+   "ad": "İspanya",
+   "resmi": {
+    "ad": "İspanya İstanbul Başkonsolosluğu, vize başvuru yeri",
+    "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"
+   },
+   "nereye": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
+   "araci": {
+    "ad": "BLS International",
+    "alan": "blsspainvisa.com",
+    "url": "https://turkey.blsspainvisa.com/"
+   },
+   "alanlar": [
+    "exteriores.gob.es",
+    "blsspainvisa.com"
+   ],
+   "ek_uyari": "İspanya İstanbul Başkonsolosluğu, ispanyakonsoloslugu.com adresinin resmi site olmadığını duyurmuştur."
+  },
+  {
+   "iso": "FR",
+   "ad": "Fransa",
+   "resmi": {
+    "ad": "Fransa'nın Türkiye Büyükelçiliği, Vize Başvurusu",
+    "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa"
+   },
+   "nereye": "Başvuru formu France-Visas portalında doldurulur, dosya bağlı olduğunuz vize merkezine teslim edilir. Hangi merkeze gideceğiniz France-Visas'ta gösterilir.",
+   "araci": null,
+   "alanlar": [
+    "france-visas.gouv.fr",
+    "diplomatie.gouv.fr"
+   ]
+  },
+  {
+   "iso": "NL",
+   "ad": "Hollanda",
+   "resmi": {
+    "ad": "Netherlands Worldwide, Applying for a Schengen visa in Türkiye",
+    "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"
+   },
+   "nereye": "Başvuru formu Hollanda Dışişleri'nin çevrimiçi sisteminde doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "netherlandsworldwide.nl",
+    "mfaservices.nl",
+    "vfsglobal.com"
+   ]
+  },
+  {
+   "iso": "GR",
+   "ad": "Yunanistan",
+   "resmi": {
+    "ad": "Yunanistan Dışişleri, Türkiye vize sayfası",
+    "url": "https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"
+   },
+   "nereye": "Yunanistan, Türkiye'deki tüm Schengen vizesi başvurularının alınmasını Kosmos Vize'ye devretmiştir.",
+   "araci": {
+    "ad": "Kosmos Vize",
+    "alan": "kosmosvize.com.tr"
+   },
+   "alanlar": [
+    "mfa.gr",
+    "kosmosvize.com.tr"
+   ],
+   "ek_uyari": "12 Doğu Ege adasında kısa süreli kapıda vize ayrı bir uygulamadır; ayrıntısı Vize bilgisi sayfasında."
+  },
+  {
+   "iso": "PL",
+   "ad": "Polonya",
+   "resmi": {
+    "ad": "Polonya'nın Türkiye temsilcilikleri, Schengen vizesi başvurusu",
+    "url": "https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"
+   },
+   "nereye": "Başvuru formu e-konsulat.gov.pl'de doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "gov.pl",
+    "vfsglobal.com",
+    "vfshelpline.com"
+   ],
+   "ek_uyari": "Polonya temsilcilikleri, ücret karşılığında vize randevusu sunan aracıların hileli faaliyetleri hakkında uyarı yayımlamıştır."
+  },
+  {
+   "iso": "CZ",
+   "ad": "Çekya",
+   "resmi": {
+    "ad": "Çekya Ankara Büyükelçiliği, Visas",
+    "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"
+   },
+   "nereye": "Schengen vizesi başvuruları VFS Global merkezlerinden yapılır; başvurunun durumu frs.gov.cz'den sorgulanır.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "mzv.gov.cz",
+    "frs.gov.cz",
+    "vfsglobal.com"
+   ]
+  },
+  {
+   "iso": "BE",
+   "ad": "Belçika",
+   "resmi": {
+    "ad": "Belçika'nın Türkiye Büyükelçiliği, Visa for Belgium",
+    "url": "https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"
+   },
+   "nereye": "Başvuru formu Visa on Web'de (visaonweb.diplomatie.be) doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "diplomatie.belgium.be",
+    "diplomatie.be",
+    "vfsglobal.com"
+   ]
+  },
+  {
+   "iso": "HU",
+   "ad": "Macaristan",
+   "resmi": {
+    "ad": "Macaristan İstanbul Başkonsolosluğu, Tourist",
+    "url": "https://istanbul.mfa.gov.hu/en/turistik-amac"
+   },
+   "nereye": "Turistik vize başvuruları AS Visa Solutions merkezlerinden yapılır.",
+   "araci": {
+    "ad": "AS Visa Solutions",
+    "alan": "as-visa.com"
+   },
+   "alanlar": [
+    "mfa.gov.hu",
+    "as-visa.com"
+   ]
+  }
+ ]
+}

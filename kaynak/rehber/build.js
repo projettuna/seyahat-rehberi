@@ -6,7 +6,8 @@ const MODULES = {
   'dogrulayici': {ad: 'Bu site resmi mi?', bolum: 'guven', dosya: P + 'dogrulayici/bu-site-resmi-mi.html'},
   'kara-yolu':   {ad: 'Avrupa kara yolu ve sıla yolu rehberi', bolum: 'yol', dosya: P + 'sila-yolu/sila-yolu.html'},
   'vize':        {ad: 'Vize bilgisi', bolum: 'guven', dosya: P + 'vize/vize-bilgisi.html'},
-  'konsolosluk': {ad: 'Konsolosluklar', bolum: 'guven', dosya: P + 'konsolosluk/konsolosluklar.html'}
+  'konsolosluk': {ad: 'Konsolosluklar', bolum: 'guven', dosya: P + 'konsolosluk/konsolosluklar.html'},
+  'basvuru':     {ad: 'Resmi başvuru adresleri', bolum: 'guven', dosya: P + 'basvuru/basvuru-adresleri.html'}
 };
 const out = {};
 for (const [id, m] of Object.entries(MODULES)) out[id] = {ad: m.ad, bolum: m.bolum, html: fs.readFileSync(m.dosya, 'utf8')};

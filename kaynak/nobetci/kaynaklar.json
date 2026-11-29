@@ -452,6 +452,28 @@
    "siklik": "haftalik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "basvuru-es",
+   "modul": "basvuru",
+   "konu": "İspanya: vize başvuru yeri / yetkili aracı (BLS International)",
+   "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado",
+   "son_bilinen": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "basvuru-fr",
+   "modul": "basvuru",
+   "konu": "Fransa: vize başvuru yeri / yetkili aracı (France-Visas)",
+   "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa",
+   "son_bilinen": "Başvuru formu France-Visas portalında doldurulur, dosya bağlı olduğunuz vize merkezine teslim edilir. Hangi merkeze gideceğiniz France-Visas'ta gösterilir.",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

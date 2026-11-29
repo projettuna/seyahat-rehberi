@@ -124,6 +124,8 @@ const trName = u => { try { return /^[A-Z]{2}$/.test(u.iso) ? new Intl.DisplayNa
 const TL = {vizesiz: 'Vizesiz', on_izin: 'Vizesiz, önceden e-kayıt', kapida: 'Kapıda vize', evize: 'e-Vize', vize: 'Vize gerekli', ozel: 'Özel durum'};
 const basIso = new Set(BAS.ulkeler.map(u => u.iso));
 const ULKE_ISO = new Set(fs.existsSync(P + 'rehber/kaynak/ulkeler-ozet.json') ? Object.keys(JSON.parse(fs.readFileSync(P + 'rehber/kaynak/ulkeler-ozet.json', 'utf8')).ulkeler) : []);
+const PTF = P + 'vize/pasaport-turleri.json';
+const PT = fs.existsSync(PTF) ? (d => ({d, m: Object.fromEntries(d.ulkeler.map(x => [x.iso, x]))}))(JSON.parse(fs.readFileSync(PTF, 'utf8'))) : null;
 const turkList = [];
 for (const u of TRV.ulkeler) {
   const ad = u.iso === 'CY' ? 'Güney Kıbrıs (GKRY)' : u.iso === 'KKTC' ? 'KKTC' : trName(u);
@@ -144,6 +146,15 @@ for (const t of turkList) {
   if (basIso.has(u.iso)) extra += '<p><a href="/tr/basvuru-' + u.iso.toLowerCase() + '/">' + esc(fill(S.basvuru, {c})) + '</a></p>';
   if (ULKE_ISO.has(u.iso)) extra += '<p><a href="/tr/ulke-' + u.iso.toLowerCase() + '/">' + esc(fill(S.ulke, {c})) + '</a></p>';
   if (u.iso === 'GR' && M.ada) extra += '<p><a href="' + M.ada.tr.p + '">' + esc(fill(M.ada.tr.t, {y: yil})) + '</a></p>';
+  if (PT && PT.m[u.iso]) {
+    const tt = PT.m[u.iso].turler || {}, ks = Object.keys(PT.d.turler).filter(k => tt[k]);
+    if (ks.some(k => k !== 'umuma' && tt[k].durum !== 'bilgi_yok')) {
+      extra += '<div class="tablewrap"><table><caption>Pasaport türüne göre</caption><tbody>' + ks.map(k => {
+        const r = tt[k], kay = r.kaynak && PT.d.kaynaklar[r.kaynak];
+        return '<tr><th scope="row">' + esc(PT.d.turler[k].ad) + ' (' + esc(PT.d.turler[k].renk) + ')</th><td>' + esc(r.durum === 'bilgi_yok' ? 'Resmi bilgi yok' : (TL[r.durum] || r.durum)) + (r.not ? '<br><small>' + esc(r.not) + '</small>' : '') + (kay ? ' <a href="' + esc(kay.url) + '" rel="noopener"><small>kaynak</small></a>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div><p><a href="/tr/vize-yesil/">Yeşil (hususi) pasaportla vizesiz gidilen ülkeler</a></p>';
+    }
+  }
   extra += '<p class="seo-not">' + esc(TRV.genel_not) + '</p>';
   add({path: '/tr/vize/' + t.sl + '/', lang: 'tr', key: 'vize', group: 'tv:' + u.iso, title: sfx(title), h1: fill(S.t, {c, y: yil}).replace(/ \(\d{4}\)$/, ''), desc, extra,
     crumbs: [[ui('tr').ana, '/tr/'], [S.liste, '/tr/vize/']], dateModified: TRV.son_kontrol, basedOn: TRV.kaynak, country: true});
@@ -206,6 +217,8 @@ const SYF = P + 'sila-yolu/sila-yolu.html';
 const YOLC = (() => { if (!fs.existsSync(SYF) || !M.yol) return null; const s = fs.readFileSync(SYF, 'utf8'); const e = s.indexOf('const EU'), a = s.indexOf('const C = {'); if (e < 0 || a < 0) return null;
   let d = 0, i = a + 10; for (; i < s.length; i++) { if (s[i] === '{') d++; else if (s[i] === '}' && !--d) break; }
   try { return vm.runInNewContext(s.slice(e, s.indexOf('\n', e)) + ';C=' + s.slice(a + 10, i + 1), {}); } catch (x) { return null; } })();
+const YAK = (() => { if (!fs.existsSync(SYF)) return null; const s = fs.readFileSync(SYF, 'utf8'); const g = re => (s.match(re) || [])[1];
+  try { return {t: g(/const YAKIT_TARIH = "([^"]+)"/), y: vm.runInNewContext('(' + g(/const YAKIT = (\{[^\n]*\});/) + ')', {}), u: g(/const WOB = "([^"]+)"/) || 'https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en'}; } catch (x) { return null; } })();
 const YOLK = '2026-11-29';
 if (YOLC && modLangs('kara-yolu').includes('tr')) {
   const Y = M.yol, items = [];
@@ -219,6 +232,7 @@ if (YOLC && modLangs('kara-yolu').includes('tr')) {
     if (u.resmi) extra += '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(u.resmi) + '" rel="noopener">' + esc(u.resmiAd || u.resmi) + '</a> · ' + esc(ui('tr').kontrol) + ' ' + trDate(YOLK) + '</p>';
     if (o.hiz) extra += '<p><b>' + esc(Y.hiz) + ':</b> ' + esc(Y.sehir) + ' ' + esc(o.hiz.sehir) + ' · ' + esc(Y.disi) + ' ' + esc(o.hiz.disi) + ' · ' + esc(Y.otoyol) + ' ' + esc(o.hiz.otoyol) + (o.hiz.otoyolNot ? ' (' + esc(o.hiz.otoyolNot) + ')' : '') + '</p>' +
       (o.hizKaynak ? '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(o.hizKaynak[0]) + '" rel="noopener">' + esc(o.hizKaynak[1]) + '</a></p>' : '');
+    if (YAK && YAK.y && YAK.y[id]) extra += '<p><b>Yakıt (ülke ortalaması, €/L):</b> Benzin 95: ' + esc(YAK.y[id][0]) + ' · Dizel: ' + esc(YAK.y[id][1]) + '. <a href="' + esc(YAK.u) + '" rel="noopener">AB Haftalık Petrol Bülteni</a>, ' + esc(YAK.t) + ' fiyatları. İstasyona göre değişir.</p>';
     if (o.ekipman) extra += '<p><b>' + esc(Y.ekipman) + ':</b> ' + esc(o.ekipman) + '</p>';
     if (ULKE_ISO.has(id.toUpperCase())) extra += '<p><a href="/tr/ulke-' + id + '/">' + esc(fill(Y.ulke, {c})) + '</a></p>';
     add({path: '/tr/kara-yolu/' + sl + '/', lang: 'tr', key: 'kara-yolu', group: 'ky:' + id, title: sfx(t), h1: t.replace(/ \(\d{4}\)/, ''), desc: fill(Y.d, {c, u: u.tip, k: trDate(YOLK)}).slice(0, 160), extra,

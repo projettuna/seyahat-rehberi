@@ -136,7 +136,7 @@ details.ot p{margin:6px 0 0;font-size:14px;white-space:pre-line}
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 // Arayüz metinleri. {n},{m},{c} yer tutucu. Seviye adları (lv) tavsiye modülüyle aynı.
 const UI = {
-tr:{eb:"Seyahatim · bilgileriniz yalnızca bu cihazda",h1:"Seyahatim",lede:"Nereye, ne zaman ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır, hava ve grev bilgileri resmi kaynaklarıyla tek yerde toplansın.",
+tr:{sUcus:"Uçuş ve havalimanı",fAp:"Kalkış havalimanı (isteğe bağlı)",fNo:"Uçuş kodu (isteğe bağlı, ör. TK1234)",fSaat:"Kalkış saati (isteğe bağlı)",other:"Listede yok",varis:"Havalimanının resmi önerisi: kalkıştan en az {n} saat önce orada olun.",varisT:"Havalimanında olmanız gereken en geç saat: {t}.",lGiden:"Giden uçuşlar (resmi)",lBekle:"Canlı bekleme süreleri",lOtopark:"Otopark",lUlasim:"Havalimanına ulaşım",lHarita:"Havalimanı haritası",lDurum:"{a}: uçuş durumu",chkin:"Online check-in {g} gün önce açılır, kalkıştan {d} dakika önce kapanır.",kont:"Kontuar, dış hatlarda kalkıştan {d} dakika önce kapanır.",noLive:"Canlı uçuş durumu (gecikme, kapı) havayolunun ve havalimanının resmi sayfasında.",eb:"Seyahatim · bilgileriniz yalnızca bu cihazda",h1:"Seyahatim",lede:"Nereye, ne zaman ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır, hava ve grev bilgileri resmi kaynaklarıyla tek yerde toplansın.",
 add:"Seyahat ekle",who:"Kimsiniz?",whoTr:"Türk vatandaşıyım, yurt dışına gidiyorum",whoYab:"Türkiye'ye geliyorum",nat:"Vatandaşlığınız",dest:"Nereye gidiyorsunuz?",via:"Yolda geçeceğiniz ülkeler (isteğe bağlı)",viaAdd:"Ülke ekle",start:"Gidiş",end:"Dönüş",how:"Nasıl gidiyorsunuz?",ucak:"Uçak",arac:"Araç",otobus:"Otobüs",feribot:"Feribot",save:"Kaydet",cancel:"Vazgeç",del:"Sil",edit:"Düzenle",pick:"Seçin",
 none:"Henüz seyahat eklemediniz. İlk seyahatinizi ekleyin; uyarılar burada görünsün.",left:"{n} gün kaldı",today:"Bugün yola çıkıyorsunuz",during:"Yolculuktasınız",past:"Tamamlandı",
 sNew:"Yeni resmi değişiklikler",sVize:"Vize",sTav:"Hükümetlerin seyahat uyarıları",sHava:"Hava ve grev",sYol:"Yol ve sınır kapıları",sList:"Yapılacaklar",
@@ -154,7 +154,7 @@ vs:{vizesiz:"Vizesiz",on_izin:"Vizesiz, önceden elektronik izin gerekir",evize:
 noVize:"Bu ülke için vize kaydı bulunamadı; Dışişleri sayfasına bakın.",trSelf:"Türkiye'ye Türk vatandaşı olarak vize gerekmez.",
 lv:{donot:"Gitmeyin",most:"Ülkenin büyük bölümüne gitmeyin",noness:"Zorunlu değilse gitmeyin",recon:"Gitmeyi yeniden düşünün",caution:"Daha dikkatli olun",parts:"Bazı bölgelere gitmeyin",normal:"Olağan önlemler",none:"Uyarı yok"},
 hv:"Resmi hava uyarı kaynağı",soon7:"Yola çıkmaya bir hafta kaldı: hava ve grev uyarılarına bakın."},
-en:{eb:"My trips · your data stays on this device",h1:"My trips",lede:"Enter where, when and how you are travelling; visa rules, government travel advice, border, weather and strike information are collected in one place with their official sources.",
+en:{sUcus:"Flight and airport",fAp:"Departure airport (optional)",fNo:"Flight number (optional, e.g. TK1234)",fSaat:"Departure time (optional)",other:"Not listed",varis:"The airport's official advice: be there at least {n} hours before departure.",varisT:"Be at the airport by {t} at the latest.",lGiden:"Departures (official)",lBekle:"Live waiting times",lOtopark:"Car park",lUlasim:"Getting to the airport",lHarita:"Airport map",lDurum:"{a}: flight status",chkin:"Online check-in opens {g} days before and closes {d} minutes before departure.",kont:"International check-in counters close {d} minutes before departure.",noLive:"Live flight status (delays, gate) is on the airline's and airport's official pages.",eb:"My trips · your data stays on this device",h1:"My trips",lede:"Enter where, when and how you are travelling; visa rules, government travel advice, border, weather and strike information are collected in one place with their official sources.",
 add:"Add a trip",who:"Who are you?",whoTr:"Turkish citizen travelling abroad",whoYab:"Coming to Türkiye",nat:"Your nationality",dest:"Where are you going?",via:"Countries you pass through (optional)",viaAdd:"Add country",start:"Departure",end:"Return",how:"How are you travelling?",ucak:"Plane",arac:"Car",otobus:"Bus",feribot:"Ferry",save:"Save",cancel:"Cancel",del:"Delete",edit:"Edit",pick:"Choose",
 none:"You have not added a trip yet. Add your first trip and alerts will appear here.",left:"{n} days to go",today:"You leave today",during:"You are travelling",past:"Completed",
 sNew:"New official changes",sVize:"Visa",sTav:"Government travel advice",sHava:"Weather and strikes",sYol:"Road and border crossings",sList:"To do",
@@ -172,7 +172,7 @@ vs:{vizesiz:"Visa-free",on_izin:"Visa-free, prior electronic authorisation neede
 noVize:"No visa record found for this country; see the Ministry page.",trSelf:"Turkish citizens need no visa for Türkiye.",
 lv:{donot:"Do not travel",most:"Avoid travel to most of the country",noness:"Avoid non-essential travel",recon:"Reconsider travel",caution:"Increased caution",parts:"Avoid some areas",normal:"Normal precautions",none:"No warning"},
 hv:"Official weather warning source",soon7:"One week to go: check weather and strike warnings."},
-de:{eb:"Meine Reisen · Ihre Daten bleiben auf diesem Gerät",h1:"Meine Reisen",lede:"Geben Sie an, wohin, wann und wie Sie reisen; Visaregeln, Reisehinweise von Regierungen, Grenz-, Wetter- und Streikinformationen werden mit amtlichen Quellen an einem Ort gesammelt.",
+de:{sUcus:"Flug und Flughafen",fAp:"Abflughafen (optional)",fNo:"Flugnummer (optional, z. B. TK1234)",fSaat:"Abflugzeit (optional)",other:"Nicht aufgeführt",varis:"Offizielle Empfehlung des Flughafens: mindestens {n} Stunden vor Abflug dort sein.",varisT:"Spätestens um {t} am Flughafen sein.",lGiden:"Abflüge (amtlich)",lBekle:"Aktuelle Wartezeiten",lOtopark:"Parken",lUlasim:"Anreise zum Flughafen",lHarita:"Flughafenplan",lDurum:"{a}: Flugstatus",chkin:"Online-Check-in öffnet {g} Tage vorher und schließt {d} Minuten vor Abflug.",kont:"Schalter für Auslandsflüge schließen {d} Minuten vor Abflug.",noLive:"Den aktuellen Flugstatus (Verspätung, Gate) finden Sie auf den offiziellen Seiten der Airline und des Flughafens.",eb:"Meine Reisen · Ihre Daten bleiben auf diesem Gerät",h1:"Meine Reisen",lede:"Geben Sie an, wohin, wann und wie Sie reisen; Visaregeln, Reisehinweise von Regierungen, Grenz-, Wetter- und Streikinformationen werden mit amtlichen Quellen an einem Ort gesammelt.",
 add:"Reise hinzufügen",who:"Wer sind Sie?",whoTr:"Türkischer Staatsbürger, Reise ins Ausland",whoYab:"Ich reise in die Türkei",nat:"Ihre Staatsangehörigkeit",dest:"Wohin reisen Sie?",via:"Durchreiseländer (optional)",viaAdd:"Land hinzufügen",start:"Hinreise",end:"Rückreise",how:"Wie reisen Sie?",ucak:"Flugzeug",arac:"Auto",otobus:"Bus",feribot:"Fähre",save:"Speichern",cancel:"Abbrechen",del:"Löschen",edit:"Bearbeiten",pick:"Auswählen",
 none:"Sie haben noch keine Reise angelegt. Legen Sie Ihre erste Reise an, dann erscheinen hier die Hinweise.",left:"noch {n} Tage",today:"Heute geht es los",during:"Sie sind unterwegs",past:"Abgeschlossen",
 sNew:"Neue amtliche Änderungen",sVize:"Visum",sTav:"Reisehinweise der Regierungen",sHava:"Wetter und Streiks",sYol:"Straße und Grenzübergänge",sList:"Zu erledigen",
@@ -190,7 +190,7 @@ vs:{vizesiz:"Visumfrei",on_izin:"Visumfrei, vorherige elektronische Genehmigung 
 noVize:"Kein Visumeintrag für dieses Land; siehe Seite des Ministeriums.",trSelf:"Türkische Staatsbürger brauchen für die Türkei kein Visum.",
 lv:{donot:"Nicht reisen",most:"Nicht in den Großteil des Landes reisen",noness:"Nur notwendige Reisen",recon:"Reise überdenken",caution:"Erhöhte Vorsicht",parts:"Einige Gebiete meiden",normal:"Übliche Vorsicht",none:"Keine Warnung"},
 hv:"Amtliche Wetterwarnungen",soon7:"Noch eine Woche: Wetter- und Streikwarnungen prüfen."},
-fr:{eb:"Mes voyages · vos données restent sur cet appareil",h1:"Mes voyages",lede:"Indiquez où, quand et comment vous voyagez ; règles de visa, conseils aux voyageurs des gouvernements, frontières, météo et grèves sont réunis avec leurs sources officielles.",
+fr:{sUcus:"Vol et aéroport",fAp:"Aéroport de départ (facultatif)",fNo:"Numéro de vol (facultatif, ex. TK1234)",fSaat:"Heure de départ (facultatif)",other:"Non listé",varis:"Conseil officiel de l'aéroport : arriver au moins {n} heures avant le départ.",varisT:"Soyez à l'aéroport au plus tard à {t}.",lGiden:"Départs (officiel)",lBekle:"Temps d'attente en direct",lOtopark:"Parking",lUlasim:"Accès à l'aéroport",lHarita:"Plan de l'aéroport",lDurum:"{a} : statut du vol",chkin:"L'enregistrement en ligne ouvre {g} jours avant et ferme {d} minutes avant le départ.",kont:"Les comptoirs internationaux ferment {d} minutes avant le départ.",noLive:"Le statut du vol en direct (retard, porte) est sur les pages officielles de la compagnie et de l'aéroport.",eb:"Mes voyages · vos données restent sur cet appareil",h1:"Mes voyages",lede:"Indiquez où, quand et comment vous voyagez ; règles de visa, conseils aux voyageurs des gouvernements, frontières, météo et grèves sont réunis avec leurs sources officielles.",
 add:"Ajouter un voyage",who:"Qui êtes-vous ?",whoTr:"Citoyen turc voyageant à l'étranger",whoYab:"Je viens en Türkiye",nat:"Votre nationalité",dest:"Où allez-vous ?",via:"Pays traversés (facultatif)",viaAdd:"Ajouter un pays",start:"Départ",end:"Retour",how:"Comment voyagez-vous ?",ucak:"Avion",arac:"Voiture",otobus:"Bus",feribot:"Ferry",save:"Enregistrer",cancel:"Annuler",del:"Supprimer",edit:"Modifier",pick:"Choisir",
 none:"Vous n'avez encore ajouté aucun voyage. Ajoutez-en un et les alertes s'afficheront ici.",left:"J-{n}",today:"Départ aujourd'hui",during:"Vous êtes en voyage",past:"Terminé",
 sNew:"Nouveaux changements officiels",sVize:"Visa",sTav:"Conseils des gouvernements",sHava:"Météo et grèves",sYol:"Route et postes-frontières",sList:"À faire",
@@ -208,7 +208,7 @@ vs:{vizesiz:"Sans visa",on_izin:"Sans visa, autorisation électronique préalabl
 noVize:"Aucune donnée de visa pour ce pays ; voir la page du ministère.",trSelf:"Les citoyens turcs n'ont pas besoin de visa pour la Türkiye.",
 lv:{donot:"N’y allez pas",most:"Évitez la majeure partie du pays",noness:"Évitez les voyages non essentiels",recon:"Reconsidérez le voyage",caution:"Prudence accrue",parts:"Évitez certaines zones",normal:"Précautions habituelles",none:"Pas d’alerte"},
 hv:"Source officielle d'alertes météo",soon7:"Départ dans une semaine : consultez les alertes météo et grèves."},
-nl:{eb:"Mijn reizen · uw gegevens blijven op dit apparaat",h1:"Mijn reizen",lede:"Vul in waar, wanneer en hoe u reist; visumregels, reisadviezen van overheden, grens-, weer- en stakingsinformatie staan met officiële bronnen op één plek.",
+nl:{sUcus:"Vlucht en luchthaven",fAp:"Vertrekluchthaven (optioneel)",fNo:"Vluchtnummer (optioneel, bv. TK1234)",fSaat:"Vertrektijd (optioneel)",other:"Niet in de lijst",varis:"Officieel advies van de luchthaven: minstens {n} uur voor vertrek aanwezig zijn.",varisT:"Uiterlijk om {t} op de luchthaven zijn.",lGiden:"Vertrekkende vluchten (officieel)",lBekle:"Actuele wachttijden",lOtopark:"Parkeren",lUlasim:"Naar de luchthaven",lHarita:"Plattegrond",lDurum:"{a}: vluchtstatus",chkin:"Online inchecken opent {g} dagen vooraf en sluit {d} minuten voor vertrek.",kont:"Internationale incheckbalies sluiten {d} minuten voor vertrek.",noLive:"De actuele vluchtstatus (vertraging, gate) staat op de officiële pagina's van de maatschappij en de luchthaven.",eb:"Mijn reizen · uw gegevens blijven op dit apparaat",h1:"Mijn reizen",lede:"Vul in waar, wanneer en hoe u reist; visumregels, reisadviezen van overheden, grens-, weer- en stakingsinformatie staan met officiële bronnen op één plek.",
 add:"Reis toevoegen",who:"Wie bent u?",whoTr:"Turks staatsburger, reis naar het buitenland",whoYab:"Ik reis naar Türkiye",nat:"Uw nationaliteit",dest:"Waar gaat u heen?",via:"Doorreislanden (optioneel)",viaAdd:"Land toevoegen",start:"Vertrek",end:"Terugreis",how:"Hoe reist u?",ucak:"Vliegtuig",arac:"Auto",otobus:"Bus",feribot:"Veerboot",save:"Opslaan",cancel:"Annuleren",del:"Verwijderen",edit:"Bewerken",pick:"Kiezen",
 none:"U hebt nog geen reis toegevoegd. Voeg uw eerste reis toe; de meldingen verschijnen hier.",left:"nog {n} dagen",today:"U vertrekt vandaag",during:"U bent onderweg",past:"Afgerond",
 sNew:"Nieuwe officiële wijzigingen",sVize:"Visum",sTav:"Reisadviezen van overheden",sHava:"Weer en stakingen",sYol:"Weg en grensovergangen",sList:"Te doen",
@@ -226,7 +226,7 @@ vs:{vizesiz:"Visumvrij",on_izin:"Visumvrij, vooraf elektronische toestemming",ev
 noVize:"Geen visumgegevens voor dit land; zie de pagina van het ministerie.",trSelf:"Turkse burgers hebben voor Türkiye geen visum nodig.",
 lv:{donot:"Niet reizen",most:"Grootste deel van het land vermijden",noness:"Alleen noodzakelijke reizen",recon:"Reis heroverwegen",caution:"Extra voorzichtig",parts:"Sommige gebieden vermijden",normal:"Normale voorzorg",none:"Geen waarschuwing"},
 hv:"Officiële weerwaarschuwingen",soon7:"Nog een week: bekijk weer- en stakingswaarschuwingen."},
-es:{eb:"Mis viajes · sus datos se quedan en este dispositivo",h1:"Mis viajes",lede:"Indique adónde, cuándo y cómo viaja; normas de visado, avisos de viaje de los gobiernos, fronteras, meteorología y huelgas, reunidos con sus fuentes oficiales.",
+es:{sUcus:"Vuelo y aeropuerto",fAp:"Aeropuerto de salida (opcional)",fNo:"Número de vuelo (opcional, p. ej. TK1234)",fSaat:"Hora de salida (opcional)",other:"No está en la lista",varis:"Recomendación oficial del aeropuerto: llegar al menos {n} horas antes de la salida.",varisT:"Esté en el aeropuerto a las {t} como tarde.",lGiden:"Salidas (oficial)",lBekle:"Tiempos de espera en directo",lOtopark:"Aparcamiento",lUlasim:"Cómo llegar al aeropuerto",lHarita:"Plano del aeropuerto",lDurum:"{a}: estado del vuelo",chkin:"La facturación en línea abre {g} días antes y cierra {d} minutos antes de la salida.",kont:"Los mostradores internacionales cierran {d} minutos antes de la salida.",noLive:"El estado del vuelo en directo (retrasos, puerta) está en las páginas oficiales de la aerolínea y del aeropuerto.",eb:"Mis viajes · sus datos se quedan en este dispositivo",h1:"Mis viajes",lede:"Indique adónde, cuándo y cómo viaja; normas de visado, avisos de viaje de los gobiernos, fronteras, meteorología y huelgas, reunidos con sus fuentes oficiales.",
 add:"Añadir viaje",who:"¿Quién es usted?",whoTr:"Ciudadano turco que viaja al extranjero",whoYab:"Viajo a Türkiye",nat:"Su nacionalidad",dest:"¿Adónde va?",via:"Países de tránsito (opcional)",viaAdd:"Añadir país",start:"Ida",end:"Vuelta",how:"¿Cómo viaja?",ucak:"Avión",arac:"Coche",otobus:"Autobús",feribot:"Ferri",save:"Guardar",cancel:"Cancelar",del:"Eliminar",edit:"Editar",pick:"Elegir",
 none:"Aún no ha añadido ningún viaje. Añada el primero y los avisos aparecerán aquí.",left:"faltan {n} días",today:"Sale hoy",during:"Está de viaje",past:"Terminado",
 sNew:"Nuevos cambios oficiales",sVize:"Visado",sTav:"Avisos de los gobiernos",sHava:"Meteorología y huelgas",sYol:"Carretera y pasos fronterizos",sList:"Pendiente",
@@ -244,7 +244,7 @@ vs:{vizesiz:"Sin visado",on_izin:"Sin visado, autorización electrónica previa"
 noVize:"No hay datos de visado para este país; vea la página del ministerio.",trSelf:"Los ciudadanos turcos no necesitan visado para Türkiye.",
 lv:{donot:"No viaje",most:"Evite la mayor parte del país",noness:"Evite viajes no esenciales",recon:"Reconsidere el viaje",caution:"Más precaución",parts:"Evite algunas zonas",normal:"Precauciones normales",none:"Sin aviso"},
 hv:"Fuente oficial de avisos meteorológicos",soon7:"Falta una semana: revise los avisos de meteorología y huelgas."},
-it:{eb:"I miei viaggi · i dati restano su questo dispositivo",h1:"I miei viaggi",lede:"Indica dove, quando e come viaggi; regole sui visti, avvisi di viaggio dei governi, frontiere, meteo e scioperi raccolti con le fonti ufficiali.",
+it:{sUcus:"Volo e aeroporto",fAp:"Aeroporto di partenza (facoltativo)",fNo:"Numero di volo (facoltativo, es. TK1234)",fSaat:"Orario di partenza (facoltativo)",other:"Non in elenco",varis:"Consiglio ufficiale dell'aeroporto: arrivare almeno {n} ore prima della partenza.",varisT:"Sii in aeroporto entro le {t}.",lGiden:"Partenze (ufficiale)",lBekle:"Tempi di attesa in diretta",lOtopark:"Parcheggio",lUlasim:"Come arrivare in aeroporto",lHarita:"Mappa dell'aeroporto",lDurum:"{a}: stato del volo",chkin:"Il check-in online apre {g} giorni prima e chiude {d} minuti prima della partenza.",kont:"I banchi per i voli internazionali chiudono {d} minuti prima della partenza.",noLive:"Lo stato del volo in diretta (ritardi, gate) è sulle pagine ufficiali della compagnia e dell'aeroporto.",eb:"I miei viaggi · i dati restano su questo dispositivo",h1:"I miei viaggi",lede:"Indica dove, quando e come viaggi; regole sui visti, avvisi di viaggio dei governi, frontiere, meteo e scioperi raccolti con le fonti ufficiali.",
 add:"Aggiungi viaggio",who:"Chi sei?",whoTr:"Cittadino turco in viaggio all'estero",whoYab:"Vengo in Türkiye",nat:"La tua cittadinanza",dest:"Dove vai?",via:"Paesi di transito (facoltativo)",viaAdd:"Aggiungi paese",start:"Andata",end:"Ritorno",how:"Come viaggi?",ucak:"Aereo",arac:"Auto",otobus:"Autobus",feribot:"Traghetto",save:"Salva",cancel:"Annulla",del:"Elimina",edit:"Modifica",pick:"Scegli",
 none:"Non hai ancora aggiunto viaggi. Aggiungi il primo e gli avvisi compariranno qui.",left:"mancano {n} giorni",today:"Parti oggi",during:"Sei in viaggio",past:"Concluso",
 sNew:"Nuove modifiche ufficiali",sVize:"Visto",sTav:"Avvisi dei governi",sHava:"Meteo e scioperi",sYol:"Strada e valichi di frontiera",sList:"Da fare",
@@ -262,7 +262,7 @@ vs:{vizesiz:"Senza visto",on_izin:"Senza visto, autorizzazione elettronica preve
 noVize:"Nessun dato sul visto per questo paese; vedi la pagina del ministero.",trSelf:"I cittadini turchi non hanno bisogno di visto per la Türkiye.",
 lv:{donot:"Non andare",most:"Evitare gran parte del paese",noness:"Solo viaggi essenziali",recon:"Riconsiderare il viaggio",caution:"Maggiore prudenza",parts:"Evitare alcune zone",normal:"Precauzioni normali",none:"Nessun avviso"},
 hv:"Fonte ufficiale di allerta meteo",soon7:"Manca una settimana: controlla allerte meteo e scioperi."},
-ru:{eb:"Мои поездки · данные остаются на этом устройстве",h1:"Мои поездки",lede:"Укажите, куда, когда и как вы едете: визовые правила, рекомендации правительств, границы, погода и забастовки собраны в одном месте с официальными источниками.",
+ru:{sUcus:"Рейс и аэропорт",fAp:"Аэропорт вылета (необязательно)",fNo:"Номер рейса (необязательно, напр. TK1234)",fSaat:"Время вылета (необязательно)",other:"Нет в списке",varis:"Официальная рекомендация аэропорта: прибыть не менее чем за {n} ч до вылета.",varisT:"Будьте в аэропорту не позднее {t}.",lGiden:"Вылеты (официально)",lBekle:"Время ожидания онлайн",lOtopark:"Парковка",lUlasim:"Как добраться до аэропорта",lHarita:"Схема аэропорта",lDurum:"{a}: статус рейса",chkin:"Онлайн-регистрация открывается за {g} дн. и закрывается за {d} мин до вылета.",kont:"Стойки международных рейсов закрываются за {d} мин до вылета.",noLive:"Актуальный статус рейса (задержки, выход) — на официальных страницах авиакомпании и аэропорта.",eb:"Мои поездки · данные остаются на этом устройстве",h1:"Мои поездки",lede:"Укажите, куда, когда и как вы едете: визовые правила, рекомендации правительств, границы, погода и забастовки собраны в одном месте с официальными источниками.",
 add:"Добавить поездку",who:"Кто вы?",whoTr:"Гражданин Турции, еду за границу",whoYab:"Еду в Турцию",nat:"Ваше гражданство",dest:"Куда вы едете?",via:"Страны транзита (необязательно)",viaAdd:"Добавить страну",start:"Отъезд",end:"Возвращение",how:"Как вы едете?",ucak:"Самолёт",arac:"Автомобиль",otobus:"Автобус",feribot:"Паром",save:"Сохранить",cancel:"Отмена",del:"Удалить",edit:"Изменить",pick:"Выберите",
 none:"Вы ещё не добавили поездку. Добавьте первую, и предупреждения появятся здесь.",left:"осталось дней: {n}",today:"Сегодня отъезд",during:"Вы в пути",past:"Завершено",
 sNew:"Новые официальные изменения",sVize:"Виза",sTav:"Рекомендации правительств",sHava:"Погода и забастовки",sYol:"Дорога и пункты пропуска",sList:"Что сделать",
@@ -280,7 +280,7 @@ vs:{vizesiz:"Без визы",on_izin:"Без визы, нужно предва�
 noVize:"Нет данных о визе для этой страны; см. страницу министерства.",trSelf:"Гражданам Турции виза в Турцию не нужна.",
 lv:{donot:"Не ездить",most:"Не ездить в большую часть страны",noness:"Только необходимые поездки",recon:"Пересмотреть поездку",caution:"Повышенная осторожность",parts:"Избегать некоторых районов",normal:"Обычные меры",none:"Нет предупреждения"},
 hv:"Официальные штормовые предупреждения",soon7:"До отъезда неделя: проверьте предупреждения о погоде и забастовках."},
-ar:{eb:"رحلاتي · بياناتك تبقى على هذا الجهاز",h1:"رحلاتي",lede:"أدخل وجهتك وموعدها ووسيلة سفرك، فتُجمع لك قواعد التأشيرة ونصائح الحكومات للسفر ومعلومات الحدود والطقس والإضرابات في مكان واحد مع مصادرها الرسمية.",
+ar:{sUcus:"الرحلة والمطار",fAp:"مطار المغادرة (اختياري)",fNo:"رقم الرحلة (اختياري، مثل TK1234)",fSaat:"وقت الإقلاع (اختياري)",other:"غير موجود في القائمة",varis:"التوصية الرسمية للمطار: كن هناك قبل الإقلاع بـ {n} ساعات على الأقل.",varisT:"كن في المطار في موعد أقصاه {t}.",lGiden:"الرحلات المغادرة (رسمي)",lBekle:"أوقات الانتظار المباشرة",lOtopark:"موقف السيارات",lUlasim:"الوصول إلى المطار",lHarita:"خريطة المطار",lDurum:"{a}: حالة الرحلة",chkin:"يفتح تسجيل الوصول عبر الإنترنت قبل {g} أيام ويغلق قبل الإقلاع بـ {d} دقيقة.",kont:"تغلق مكاتب الرحلات الدولية قبل الإقلاع بـ {d} دقيقة.",noLive:"حالة الرحلة المباشرة (التأخير، البوابة) في الصفحات الرسمية لشركة الطيران والمطار.",eb:"رحلاتي · بياناتك تبقى على هذا الجهاز",h1:"رحلاتي",lede:"أدخل وجهتك وموعدها ووسيلة سفرك، فتُجمع لك قواعد التأشيرة ونصائح الحكومات للسفر ومعلومات الحدود والطقس والإضرابات في مكان واحد مع مصادرها الرسمية.",
 add:"أضف رحلة",who:"من أنت؟",whoTr:"مواطن تركي مسافر إلى الخارج",whoYab:"قادم إلى تركيا",nat:"جنسيتك",dest:"إلى أين تسافر؟",via:"دول العبور (اختياري)",viaAdd:"أضف دولة",start:"الذهاب",end:"العودة",how:"كيف تسافر؟",ucak:"طائرة",arac:"سيارة",otobus:"حافلة",feribot:"عبّارة",save:"حفظ",cancel:"إلغاء",del:"حذف",edit:"تعديل",pick:"اختر",
 none:"لم تضف أي رحلة بعد. أضف رحلتك الأولى لتظهر التنبيهات هنا.",left:"باقٍ {n} يوم",today:"تسافر اليوم",during:"أنت في رحلة",past:"انتهت",
 sNew:"تغييرات رسمية جديدة",sVize:"التأشيرة",sTav:"نصائح الحكومات للسفر",sHava:"الطقس والإضرابات",sYol:"الطريق والمعابر الحدودية",sList:"مهام",
@@ -298,7 +298,7 @@ vs:{vizesiz:"دون تأشيرة",on_izin:"دون تأشيرة، مع إذن إ�
 noVize:"لا توجد بيانات تأشيرة لهذا البلد؛ راجع صفحة الوزارة.",trSelf:"لا يحتاج المواطنون الأتراك إلى تأشيرة لتركيا.",
 lv:{donot:"لا تسافر",most:"تجنّب معظم أنحاء البلد",noness:"تجنّب السفر غير الضروري",recon:"أعد النظر في السفر",caution:"حذر أكبر",parts:"تجنّب بعض المناطق",normal:"احتياطات عادية",none:"لا تحذير"},
 hv:"المصدر الرسمي لتحذيرات الطقس",soon7:"بقي أسبوع على السفر: راجع تحذيرات الطقس والإضرابات."},
-zh:{eb:"我的行程 · 数据仅保存在本设备",h1:"我的行程",lede:"填写目的地、日期和出行方式，签证规定、各国政府旅行建议、边境、天气和罢工信息将连同官方来源集中显示。",
+zh:{sUcus:"航班与机场",fAp:"出发机场（可选）",fNo:"航班号（可选，如 TK1234）",fSaat:"起飞时间（可选）",other:"不在列表中",varis:"机场官方建议：至少在起飞前 {n} 小时到达。",varisT:"最晚 {t} 到达机场。",lGiden:"出港航班（官方）",lBekle:"实时排队时间",lOtopark:"停车场",lUlasim:"前往机场",lHarita:"机场地图",lDurum:"{a}：航班状态",chkin:"网上值机于 {g} 天前开放，起飞前 {d} 分钟关闭。",kont:"国际航班柜台在起飞前 {d} 分钟关闭。",noLive:"实时航班状态（延误、登机口）请看航空公司和机场的官方页面。",eb:"我的行程 · 数据仅保存在本设备",h1:"我的行程",lede:"填写目的地、日期和出行方式，签证规定、各国政府旅行建议、边境、天气和罢工信息将连同官方来源集中显示。",
 add:"添加行程",who:"您的身份",whoTr:"土耳其公民出国",whoYab:"前往土耳其",nat:"您的国籍",dest:"您要去哪里？",via:"途经国家（可选）",viaAdd:"添加国家",start:"出发",end:"返回",how:"出行方式",ucak:"飞机",arac:"自驾",otobus:"大巴",feribot:"渡轮",save:"保存",cancel:"取消",del:"删除",edit:"编辑",pick:"请选择",
 none:"您还没有添加行程。添加第一个行程后，提醒会显示在这里。",left:"还有 {n} 天",today:"今天出发",during:"旅行中",past:"已结束",
 sNew:"新的官方变更",sVize:"签证",sTav:"各国政府旅行建议",sHava:"天气与罢工",sYol:"道路与边境口岸",sList:"待办",
@@ -316,7 +316,7 @@ vs:{vizesiz:"免签",on_izin:"免签，需事先电子许可",evize:"需签证�
 noVize:"没有该国的签证记录；请查看外交部页面。",trSelf:"土耳其公民进入土耳其无需签证。",
 lv:{donot:"不要前往",most:"避免前往该国大部分地区",noness:"避免非必要旅行",recon:"重新考虑行程",caution:"提高警惕",parts:"避免部分地区",normal:"正常防范",none:"无警告"},
 hv:"官方天气预警来源",soon7:"距出发还有一周：请查看天气和罢工预警。"},
-ja:{eb:"マイ旅行 · データはこの端末にのみ保存",h1:"マイ旅行",lede:"行き先、日程、移動手段を入力すると、ビザ規則、各国政府の渡航情報、国境、天気、ストライキの情報が公式の出典とともに一か所にまとまります。",
+ja:{sUcus:"フライトと空港",fAp:"出発空港（任意）",fNo:"便名（任意、例 TK1234）",fSaat:"出発時刻（任意）",other:"一覧にない",varis:"空港の公式の目安：出発の{n}時間前までに到着してください。",varisT:"遅くとも{t}までに空港へ。",lGiden:"出発便（公式）",lBekle:"リアルタイムの待ち時間",lOtopark:"駐車場",lUlasim:"空港へのアクセス",lHarita:"空港マップ",lDurum:"{a}：運航状況",chkin:"オンラインチェックインは{g}日前に開始し、出発{d}分前に締め切り。",kont:"国際線カウンターは出発{d}分前に締め切り。",noLive:"運航状況（遅延・ゲート）は航空会社と空港の公式ページで確認できます。",eb:"マイ旅行 · データはこの端末にのみ保存",h1:"マイ旅行",lede:"行き先、日程、移動手段を入力すると、ビザ規則、各国政府の渡航情報、国境、天気、ストライキの情報が公式の出典とともに一か所にまとまります。",
 add:"旅行を追加",who:"あなたは",whoTr:"トルコ国民（海外へ）",whoYab:"トルコへ行く",nat:"国籍",dest:"行き先は？",via:"経由国（任意）",viaAdd:"国を追加",start:"出発",end:"帰着",how:"移動手段",ucak:"飛行機",arac:"車",otobus:"バス",feribot:"フェリー",save:"保存",cancel:"キャンセル",del:"削除",edit:"編集",pick:"選択",
 none:"まだ旅行が登録されていません。最初の旅行を追加すると、ここに注意情報が表示されます。",left:"あと {n} 日",today:"今日出発",during:"旅行中",past:"終了",
 sNew:"新しい公式の変更",sVize:"ビザ",sTav:"各国政府の渡航情報",sHava:"天気とストライキ",sYol:"道路と国境検問所",sList:"やること",
@@ -487,6 +487,30 @@ function secYol(t){
   if (!h) return null;
   return ['sYol', 0, "", h, false];
 }
+function secUcus(t){
+  if (t.ulasim !== "ucak" || !D.hv) return null;
+  const A = t.ap && D.hv.havalimanlari[t.ap], al = t.no && D.hv.havayollari[t.no.slice(0,2)];
+  if (!A && !al) return null;
+  const lk = (u, k) => u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(U(k))+'</a>' : "";
+  let h = "";
+  if (A){
+    const dk = (A.onerilen_varis_dk||{}).dis, n = dk ? Math.round(dk/60*10)/10 : null;
+    let at = "";
+    if (dk && t.saat){ const [hh, mm] = t.saat.split(":").map(Number); const m = ((hh*60+mm-dk)%1440+1440)%1440; at = String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); }
+    h += '<div class="al info"><b>'+esc(A.ad[L]||A.ad.en)+'</b>'+(n?'<p>'+esc(U("varis",{n:n}))+'</p>':'')+(at?'<p><b>'+esc(U("varisT",{t:at}))+'</b></p>':'')+
+      (A.kontuar_kapanis_dk ? '<p>'+esc(U("kont",{d:A.kontuar_kapanis_dk.dis}))+'</p>' : '')+
+      '<div class="src">'+[lk((A.resmi_ucus_durumu_url||{}).giden,"lGiden"), lk(A.canli_bekleme_url,"lBekle"), lk(A.otopark_url,"lOtopark"), lk(A.ulasim_url,"lUlasim"), lk(A.harita_url,"lHarita")].filter(Boolean).join("")+'</div>'+
+      ((A.notlar && (A.notlar[L]||A.notlar.en)) ? '<ul class="small" style="margin:4px 0 0;padding-inline-start:18px">'+(A.notlar[L]||A.notlar.en).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>' : '')+
+      (A.kaynak||[]).map(k => srcLine(k[1], k[0], A.son_kontrol)).join("")+'</div>';
+  }
+  if (al){
+    const c = al.online_checkin;
+    h += '<div class="al"><b>'+esc(t.no)+' · '+esc(al.ad)+'</b><div class="src"><a href="'+esc(al.ucus_durumu_url)+'" target="_blank" rel="noopener">'+esc(U("lDurum",{a:al.ad}))+'</a></div>'+(al.not?'<p class="small">'+esc(al.not[L]||al.not.en)+'</p>':'')+
+      (c ? '<p>'+esc(U("chkin",{g:c.acilis_gun, d:(c.kapanis_dk||{}).dis}))+'</p>'+srcLine(c.kaynak, null, al.son_kontrol) : srcLine(null, null, al.son_kontrol))+'</div>';
+  }
+  h += '<p class="small muted">'+esc(U("noLive"))+'</p>';
+  return ['sUcus', 0, "", h, daysTo(t.bas) <= 1 && daysTo(t.bas) >= 0];
+}
 function secList(t){
   const K = D.k, T = K.metin[L] || K.metin.en, isSch = tripCountries(t).some(c => SCH.includes(c)) && t.kim === "tr";
   const how = t.ulasim === "otobus" ? "arac_yok" : t.ulasim;
@@ -509,8 +533,8 @@ function countdown(t){
 function tripCard(t, first, temp){
   const [cc, ct] = countdown(t);
   const dest = t.kim === "yab" ? cname("TR") : cname(t.ulke);
-  const meta = (t.bas ? dfmt(t.bas) + (t.bit ? " – " + dfmt(t.bit) : "") : "") + " · " + U(t.ulasim) + (t.via && t.via.length ? " · " + t.via.map(cname).join(", ") : "") + (t.kim === "yab" && t.vat ? " · " + cname(t.vat) : "");
-  const secs = [secNew(t), secVize(t), secTav(t), secHava(t), secYol(t), secList(t)].filter(Boolean);
+  const meta = (t.bas ? dfmt(t.bas) + (t.bit ? " – " + dfmt(t.bit) : "") : "") + " · " + U(t.ulasim) + (t.no ? " " + t.no : "") + (t.ap && t.ap !== "-" ? " · " + t.ap + (t.saat ? " " + t.saat : "") : "") + (t.via && t.via.length ? " · " + t.via.map(cname).join(", ") : "") + (t.kim === "yab" && t.vat ? " · " + cname(t.vat) : "");
+  const secs = [secNew(t), secUcus(t), secVize(t), secTav(t), secHava(t), secYol(t), secList(t)].filter(Boolean);
   return '<article class="card trip" data-id="'+t.id+'"><header><h2>'+esc(dest)+'</h2><span class="cd '+cc+'">'+esc(ct)+'</span><div class="meta">'+esc(meta)+'</div>'+
     (temp ? '' : '<div class="acts"><button class="btn sm ghost" data-edit="'+t.id+'" type="button">'+esc(U("edit"))+'</button><button class="btn sm ghost" data-del="'+t.id+'" type="button">'+esc(U("del"))+'</button></div>')+'</header>'+
     secs.map(([k, n, cls, body, hot]) => '<details class="sec"'+((first && cc!=="past") || hot ? " open" : "")+'><summary>'+esc(U(k))+(n?' <span class="n '+cls+'">'+n+'</span>':'')+'</summary><div class="b">'+body+'</div></details>').join("")+'</article>';
@@ -590,6 +614,7 @@ function renderForm(){
                    : '<div><label class="l" for="fdest">'+esc(U("dest"))+'</label><select id="fdest" required>'+countryOptions(f.ulke, "TR")+'</select></div>')+
     '<div class="two"><div><label class="l" for="fbas">'+esc(U("start"))+'</label><input type="date" id="fbas" value="'+esc(f.bas||"")+'" required></div><div><label class="l" for="fbit">'+esc(U("end"))+'</label><input type="date" id="fbit" value="'+esc(f.bit||"")+'"></div></div>'+
     '<fieldset><legend>'+esc(U("how"))+'</legend><div class="chips">'+MODES.map(m => chip("ulasim", m, U(m))).join("")+'</div></fieldset>'+
+    (f.ulasim==="ucak" && D.hv ? '<div class="two"><div><label class="l" for="fap">'+esc(U("fAp"))+'</label><select id="fap"><option value="">'+esc(U("pick"))+'</option>'+Object.entries(D.hv.havalimanlari).map(([k,o]) => '<option value="'+k+'"'+(f.ap===k?" selected":"")+'>'+esc(k+" · "+(o.ad[L]||o.ad.en))+'</option>').join("")+'<option value="-"'+(f.ap==="-"?" selected":"")+'>'+esc(U("other"))+'</option></select></div><div><label class="l" for="fsaat">'+esc(U("fSaat"))+'</label><input type="time" id="fsaat" value="'+esc(f.saat||"")+'"></div></div><div><label class="l" for="fno">'+esc(U("fNo"))+'</label><input id="fno" autocomplete="off" autocapitalize="characters" maxlength="8" value="'+esc(f.no||"")+'" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:44px"></div>' : '')+
     '<div><label class="l" for="fvia">'+esc(U("via"))+'</label><div class="vias">'+(f.via||[]).map(c => '<span>'+esc(cname(c))+'<button type="button" data-rm="'+c+'" aria-label="'+esc(U("del"))+' '+esc(cname(c))+'">×</button></span>').join("")+'</div><select id="fvia" style="margin-top:6px">'+countryOptions(null, null).replace(esc(U("pick")), esc(U("viaAdd")))+'</select></div>'+
     '<div class="row"><button class="btn pri" type="submit">'+esc(U("save"))+'</button><button class="btn" type="button" id="fc">'+esc(U("cancel"))+'</button></div></form>';
   $("formc").hidden = false;
@@ -605,6 +630,14 @@ function readForm(){
   const v = id => $(id) ? $(id).value : "";
   if (form.kim === "yab") form.vat = v("fvat"); else form.ulke = v("fdest");
   form.bas = v("fbas"); form.bit = v("fbit");
+  if ($("fap")) { form.ap = v("fap"); form.saat = v("fsaat"); form.no = v("fno").toUpperCase().replace(/\s+/g, ""); }
+}
+// Havalimanında olunması gereken saat (kalkış − havalimanının resmi önerisi); bildirim motoru kullanır.
+function varisSaat(f){
+  const A = f.ulasim==="ucak" && f.ap && D.hv && D.hv.havalimanlari[f.ap], dk = A && (A.onerilen_varis_dk||{}).dis;
+  if (!dk || !f.saat) return "";
+  const [hh, mm] = f.saat.split(":").map(Number); const m = hh*60+mm-dk; if (m < 0) return "";
+  return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 }
 async function saveForm(){
   readForm();
@@ -612,7 +645,7 @@ async function saveForm(){
   if (bad) { (form.kim==="yab"?$("fvat"):$("fdest")).focus(); return; }
   if (!form.bas) { $("fbas").focus(); return; }
   if (form.bit && form.bit < form.bas) form.bit = form.bas;
-  const t = {id: editing || ("t" + Date.now().toString(36)), kim: form.kim, ulke: form.kim==="yab" ? "TR" : form.ulke, vat: form.kim==="yab" ? form.vat : "TR", via: (form.via||[]).filter(c => c !== form.ulke), bas: form.bas, bit: form.bit || "", ulasim: form.ulasim, olusturma: (trips.find(x=>x.id===editing)||{}).olusturma || today()};
+  const t = {id: editing || ("t" + Date.now().toString(36)), kim: form.kim, ulke: form.kim==="yab" ? "TR" : form.ulke, vat: form.kim==="yab" ? form.vat : "TR", via: (form.via||[]).filter(c => c !== form.ulke), bas: form.bas, bit: form.bit || "", ulasim: form.ulasim, varis: varisSaat(form), ap: form.ulasim==="ucak" ? (form.ap||"") : "", saat: form.ulasim==="ucak" ? (form.saat||"") : "", no: form.ulasim==="ucak" ? (form.no||"") : "", olusturma: (trips.find(x=>x.id===editing)||{}).olusturma || today()};
   trips = trips.filter(x => x.id !== t.id).concat([t]).sort((a,b) => a.bas.localeCompare(b.bas));
   await store.set("trips", trips); await store.set("lang", L);
   closeForm(); render();

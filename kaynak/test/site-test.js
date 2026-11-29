@@ -202,6 +202,26 @@ async function ozellikler(b){
   await dene('eSIM','Ticaret','eSIM karşılaştırması tabloyla yükleniyor',async()=>{await p.goto(BASE+'/tr/esim/');const f=await modul(p);const n=await f.$$eval('tr,li,.card',e=>e.length);if(n<5)return `Yalnızca ${n} satır`;});
   await dene('Vinyet','İçerik','Kara yolu ülke sayfasında (Avusturya) vinyet fiyatları ve kaynak var',async()=>{await p.goto(BASE+'/tr/kara-yolu/avusturya/');await bekle(400);const t=await p.evaluate(()=>document.body.innerText+(document.querySelector('iframe')?.contentDocument?.body?.innerText||''));if(!/€/.test(t)||!/asfinag/i.test(t))return 'Fiyat ya da ASFINAG kaynağı yok';});
   await dene('Künye','Hukuk','Künye sayfasında iletişim adresi var',async()=>{await p.goto(BASE+'/tr/kunye/');const t=await p.innerText('body');if(!/@verotrip\.com/.test(t))return 'İletişim e-postası yok';});
+  // Ortaklık bağlantıları (DiscoverCars): her dilde görünür, ortaklık kodu ve rel=sponsored taşıyor, hedef kodu koruyor
+  for(const L of LANGS){
+    await dene('Ortaklık','Ticaret',`DiscoverCars bağlantısı (${L}): Fiyat karşılaştır ve Yol sayfalarında a_aid=verotrip ile`,async()=>{
+      const kotu=[];
+      for(const r of ['fiyat','yol']){
+        const res=await p.goto(BASE+`/${L}/${r}/`);if(!res||res.status()>=400){kotu.push(`/${L}/${r}/ açılmadı`);continue;}await bekle(300);
+        const a=await p.evaluate(()=>{let o=[...document.querySelectorAll('a[href*="discovercars"]')];document.querySelectorAll('iframe').forEach(f=>{try{o=o.concat([...f.contentDocument.querySelectorAll('a[href*="discovercars"]')])}catch(e){}});return o.map(x=>({h:x.href,rel:x.rel,vis:x.offsetParent!==null}))});
+        if(!a.length)kotu.push(`/${L}/${r}/: bağlantı yok`);
+        for(const x of a){if(new URL(x.h).searchParams.get('a_aid')!=='verotrip')kotu.push(`/${L}/${r}/: kod yok ${x.h}`);if(!/sponsored/.test(x.rel))kotu.push(`/${L}/${r}/: rel=sponsored yok`);}
+        if(a.length&&!a.some(x=>x.vis))kotu.push(`/${L}/${r}/: bağlantı görünmüyor`);
+      }
+      return kotu.length?kotu.join('\n'):true;
+    });
+  }
+  await dene('Ortaklık','Ticaret','DiscoverCars hedefi açılıyor ve yönlendirmede ortaklık kodu kaybolmuyor',async()=>{
+    let r;try{r=await p.request.get('https://www.discovercars.com/?a_aid=verotrip',{timeout:20000,maxRedirects:10});}catch(e){console.log('uyarı: discovercars erişilemedi',String(e).slice(0,80));return true;}
+    if(r.status()===403||r.status()===429){console.log('uyarı: discovercars bot engeli',r.status());return true;}
+    if(r.status()>=400)return `HTTP ${r.status()}`;
+    if(!/a_aid=verotrip/.test(r.url()))return `Yönlendirme sonrası kod kayboldu: ${r.url()}`;
+  });
   // PWA
   await dene('PWA','Mobil','Manifest geçerli, ikonlar ve service worker dosyası erişilebilir',async()=>{
     const m=await (await p.request.get(BASE+'/site.webmanifest')).json();if(!m.name||!m.icons?.length||!m.start_url)return 'Manifest eksik alan';

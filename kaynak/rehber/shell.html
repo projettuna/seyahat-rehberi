@@ -132,6 +132,65 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .trust{list-style:none;margin:var(--s5) auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s5)}
 .trust li{display:flex;align-items:center;gap:7px;font-size:14px;opacity:.8}
 .trust li svg{color:var(--ok);width:18px;height:18px}
+/* Giriş: sade gradyan, ince rota yayı (SVG, 1 KB), nereden-nereye seçici ortada */
+.hero{position:relative;padding-bottom:clamp(40px,6vw,72px);background:radial-gradient(900px 420px at 50% -8%,color-mix(in srgb,#5fa3e0 22%,transparent),transparent 70%),radial-gradient(700px 260px at 88% 108%,rgba(224,119,58,.16),transparent 70%),linear-gradient(180deg,var(--hero-a) 0%,var(--hero-b) 100%)}
+.hero>*{position:relative;z-index:1}
+.rtwrap{position:relative}
+.hero .harc{position:absolute;z-index:0;left:-8%;top:-48px;width:116%;max-width:none;height:200px;pointer-events:none;opacity:.7}
+.rtwrap .rt{position:relative;z-index:1}
+@media (max-width:640px){.hero .harc{display:none}}
+.harc-dots{fill:none;stroke:currentColor;stroke-opacity:.16;stroke-width:2;stroke-dasharray:1 10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.harc-line{fill:none;stroke:url(#harc-g);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:.18 1;stroke-dashoffset:.18;animation:harc 7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes harc{from{stroke-dashoffset:.18}to{stroke-dashoffset:-1}}
+@media (prefers-reduced-motion:reduce){.harc-line{animation:none;stroke-dasharray:none;stroke-opacity:.5}}
+.rt{max-width:44rem;margin:var(--s6) auto 0;text-align:start;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--r-l);box-shadow:0 1px 2px rgba(20,54,95,.06),0 22px 60px rgba(20,54,95,.14);padding:var(--s4);color:var(--ink)}
+.rtbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:var(--s3)}
+.rtc{display:grid;gap:6px;min-width:0}
+.rtl{font-size:var(--t-xs);font-weight:600;color:var(--muted);padding-inline-start:4px}
+.rtsel{position:relative;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px}
+.rtsel:focus-within{outline:3px solid var(--ring);outline-offset:1px}
+.rtsel .flag{width:30px;height:22px;border-radius:5px;flex:none}
+.rtsel .flag.any{display:grid;place-items:center;background:none;box-shadow:none;color:var(--muted)}
+.rtsel .flag.any svg{width:22px;height:22px}
+.rtsel select{flex:1;min-width:0;font:600 16px var(--f-body);color:var(--ink);background:transparent;border:0;padding:14px 22px 14px 0;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;text-overflow:ellipsis}
+.rtsel::after{content:"";position:absolute;inset-inline-end:14px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.rtarrow{display:grid;place-items:center;width:36px;height:52px;color:var(--muted)}
+.rtarrow svg{width:20px;height:20px}
+[dir="rtl"] .rtarrow svg,[dir="rtl"] .rtroute i{transform:scaleX(-1)}
+.rtmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;min-height:20px}
+.rtguess{font-size:var(--t-xs);color:var(--muted)}
+.rtloc{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font:600 var(--t-xs) var(--f-body);color:var(--link);background:none;border:0;padding:4px 2px;cursor:pointer}
+.rtloc svg{width:16px;height:16px}
+.rtres:empty{display:none}
+.rtcard{display:grid;gap:var(--s3);margin-top:var(--s3);padding:var(--s4);background:var(--bg);border-radius:var(--r-m);animation:rtin .25s ease-out}
+@keyframes rtin{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.rtcard{animation:none}}
+.rtroute{display:flex;align-items:center;gap:10px}
+.rtroute .flag{width:34px;height:25px;border-radius:5px}
+.rtroute i{flex:1;max-width:90px;height:2px;background:repeating-linear-gradient(90deg,var(--muted) 0 3px,transparent 3px 8px);opacity:.6;position:relative}
+.rtroute i::after{content:"";position:absolute;inset-inline-end:-2px;top:-4px;border:solid var(--muted);border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(-45deg)}
+.rtbig{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+.rtbig .st{font-size:15px;padding:6px 14px}
+.rtstay{font-size:var(--t-s);color:var(--muted)}
+.rtstay b{color:var(--ink)}
+.rtcard blockquote{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--line);color:var(--ink);font-size:var(--t-s);line-height:1.55}
+.rtcard p{margin:0}
+.rtnote,.rtsrc,.rtpriv{font-size:var(--t-xs);color:var(--muted);line-height:1.5}
+.rtsrc a{color:var(--link)}
+.rtpriv{margin:var(--s3) 0 0;padding-inline-start:4px}
+.rtact{display:flex;flex-wrap:wrap;gap:8px}
+.rtact .lrow{flex:1 1 220px}
+.rtsum{font:700 var(--t-h3,19px)/1.3 var(--f-display);letter-spacing:-.01em}
+.rtcounts{display:flex;flex-wrap:wrap;gap:8px}
+.rtcounts span{display:inline-flex;align-items:center;gap:6px}
+.rtcounts b{font-size:var(--t-s)}
+.rtflags{display:flex;flex-wrap:wrap;gap:6px}
+.rtflags .flag{width:30px;height:22px;border-radius:4px}
+.rtlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rtlist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;background:var(--surface)}
+.rtlist .flag{width:28px;height:21px;border-radius:4px}
+.rtlist span{font-weight:600}
+@media (max-width:640px){.rtbar{grid-template-columns:minmax(0,1fr)}.rtarrow{height:18px;width:auto;margin:-2px 0 -6px;transform:rotate(90deg)}[dir="rtl"] .rtarrow{transform:rotate(90deg)}.rt{padding:var(--s3);margin-inline:calc(-1*var(--s1))}.rtlist a{grid-template-columns:auto minmax(0,1fr)}.rtlist .st{grid-column:2;justify-self:start}}
 .hero .scene{display:block;width:100vw;max-width:none;margin:clamp(32px,5vw,56px) calc(50% - 50vw) 0;height:min(18.3vw,230px)}
 :root[data-theme="dark"] .hero .scene{filter:brightness(.8)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero .scene{filter:brightness(.8)}}
@@ -351,11 +410,12 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .tools2{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 @media (min-width:1000px){.tools2{grid-template-columns:repeat(4,1fr)}}
 .clist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.clist a{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:var(--r-s);background:var(--surface);box-shadow:var(--lift);color:var(--ink);text-decoration:none;min-height:56px}
+.clist a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--s3);row-gap:6px;padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--surface);box-shadow:var(--lift);color:var(--ink);text-decoration:none;min-height:64px;height:100%;box-sizing:border-box}
 .clist a:hover{transform:translateY(-1px)}
-.clist .flag{width:32px;height:24px;border-radius:5px}
-.clist span{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
-.clist .st{flex:none;font-size:11.5px;padding:3px 8px}
+.clist .flag{grid-row:1/span 2;width:32px;height:24px;border-radius:5px}
+/* Ülke adı asla kelime ortasından bölünmez; yalnızca boşlukta satır atlar. Etiket adın altında kendi satırında. */
+.clist span{grid-column:2;min-width:0;font-weight:600;line-height:1.3;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.clist .st{grid-column:2;justify-self:start;max-width:100%;white-space:normal;font-size:11.5px;padding:3px 8px;line-height:1.3}
 .soonlist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .soonlist li{display:grid;gap:var(--s1);background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s4) var(--s5)}
 .soonlist span{color:var(--muted);font-size:var(--t-s);line-height:1.5}
@@ -372,6 +432,9 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .tool2 .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-top:var(--s3)} .tool2 .go svg{width:16px;height:16px;transition:transform .2s} .tool2:hover .go svg{transform:translateX(3px)}
 @media (max-width:640px){.dests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding:var(--s1) var(--gut) var(--s4);scrollbar-width:none}.dests::-webkit-scrollbar{display:none}.dest{flex:0 0 140px;scroll-snap-align:start}.tool2{min-height:0}}
 main>*,.cblock>*,.wzres>*{min-width:0}
+/* Görsel QA: etiketler ve kart içerikleri dar ekranda taşmaz, kendi satırına iner */
+.kpi,.kpis>*,.dest,.clist li{min-width:0}
+.st,.pill{max-width:100%;white-space:normal;overflow-wrap:break-word}
 /* Ülke fotoğrafı (Wikimedia Commons, özgür lisans; sahip ve lisans fotoğrafın üstünde) */
 .chero.has-ph{background:var(--bg);padding-top:0}
 .cph{position:relative;margin:0 calc(50% - 50vw);max-width:none;height:clamp(230px,42vw,480px);overflow:hidden;background:var(--surface-2)}
@@ -410,7 +473,10 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 @media (max-width:560px){.pplist .st{grid-column:2;justify-self:start}.cph figcaption{max-width:52%}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pp.siyah{box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.28)}}
 :root[data-theme="dark"] .pp.siyah{box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 0 0 1px rgba(255,255,255,.28)}
-.ctop h1{overflow-wrap:anywhere}
+.ctop h1{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.ctop h1.lg{font-size:clamp(26px,7vw,var(--t-h1))}
+.ctop h1.xl{font-size:clamp(22px,5.6vw,var(--t-h1))}
+.ctop>div{min-width:0}
 .facts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin-top:var(--s4)}
 .facts span{display:inline-flex;align-items:baseline;gap:8px}.facts small{font-size:var(--t-xs);color:var(--muted);font-weight:600}.facts b{font-family:var(--f-display);font-size:1.1rem}
 .wzwarn li.top{font-weight:700;color:var(--risk);list-style:none;margin-inline-start:-1.2em;background:var(--risk-soft);border-radius:var(--r-s);padding:var(--s3)}
@@ -605,8 +671,9 @@ const SCENE = '<svg class="scene" viewBox="0 80 1200 220" preserveAspectRatio="x
 function viewHome(){
   const c1 = INV["dogrulayici"];
   let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
+  h += '<div class="rtwrap">'+HERO_ARC+viewRoute()+'</div>';
   h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("searchPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
-  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul>'+SCENE+'</section>';
+  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></section>';
   h += viewPopular() + viewNews();
   // Kitle yolları: üç kitle eşit ağırlıkta; Türkçe dışındaki dillerde ziyaretçi yolu önce.
   const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen"));
@@ -737,17 +804,98 @@ function viewPassports(o){
     '<p class="src2">'+esc(uu("ptSrc"))+': '+(mfa?'<a href="'+esc(mfa.url)+'" target="_blank" rel="noopener">'+esc(L==="tr"?"T.C. Dışişleri Bakanlığı":"MFA Türkiye")+'</a>':'')+(ab?' · <a href="'+esc(ab.url)+'" target="_blank" rel="noopener">'+esc(L==="tr"?"AB Resmî Gazetesi":"Official Journal of the EU")+' '+esc(dmy(ab.tarih))+'</a>':'')+' · '+esc(uu("checked"))+' '+esc(dmy(ULKE.pt.son_kontrol))+'</p></div>';
 }
 const flag = (iso, cls) => '<img class="flag'+(cls?' '+cls:'')+'" src="'+(location.protocol==="file:"?"":"/")+'bayrak/'+iso.toLowerCase()+'.svg" alt="" loading="lazy" width="40" height="30">';
-const ST_CLS = {vizesiz:"ok", on_izin:"info", evize:"info", kosullu_evize:"info", kapida:"info", vize:"warn", ozel:"plan"};
+const ST_CLS = {serbest_dolasim:"ok", bilgi_yok:"plan", vizesiz:"ok", on_izin:"info", evize:"info", kosullu_evize:"info", kapida:"info", vize:"warn", ozel:"plan"};
 const stPill = d => d ? '<span class="st '+(ST_CLS[d]||"plan")+'">'+esc((uu("st")||{})[d]||d)+'</span>' : "";
 const dmy = t => t ? t.split("-").reverse().join(".") : "";
 const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
 // Ortaklık kutusu: "Reklam" etiketi en üstte, açıklama, düz bağlantı; görsel yok (Ticaret + Hukuk şartı)
 const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><p class="vt-ad-d">'+esc(fmt(uu("adD"),{a:a.ad}))+'</p><a class="vt-ad-go" href="'+esc(a.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc((a.cta||{})[L]||(a.cta||{}).en||a.ad)+'</a></aside>';
+// ===== Nereden, nereye (Tuna): pasaport + varış ülkesi seçici. Seçim yalnızca bu cihazda (localStorage "vt-rota").
+// Veri: Türk pasaportu -> tüm ülkeler (ULKE.vt), tüm pasaportlar -> Türkiye (ULKE.vg), diğer hedefler İçerik'in veri/rotalar/<dosya>.json'u (tıklanınca yüklenir).
+const VPATH = location.protocol==="file:" ? "veri/" : "/veri/";
+const RT = {files:{}};
+const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).catch(()=>null));
+let RS = {}; try { RS = JSON.parse(localStorage.getItem("vt-rota")||"{}") || {}; } catch(e) {}
+const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||""})); } catch(e) {} };
+const HERO_ARC = '<svg class="harc" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="harc-g" x1="0" x2="1"><stop offset="0" stop-color="#5fa3e0" stop-opacity="0"/><stop offset=".25" stop-color="#5fa3e0"/><stop offset=".8" stop-color="#e0773a"/><stop offset="1" stop-color="#e0773a" stop-opacity="0"/></linearGradient></defs><path class="harc-dots" d="M-20 240 C 300 20, 900 20, 1220 240"/><path class="harc-line" pathLength="1" d="M-20 240 C 300 20, 900 20, 1220 240"/></svg>';
+function rtOpts(sel, any){ const ks = ["TR"].concat(Object.keys(ULKE.ulkeler).filter(i=>i!=="TR")).sort((a,b)=>cName(a).localeCompare(cName(b), L));
+  return (any?'<option value="">'+esc(uu("rtAny"))+'</option>':'')+ks.map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(cName(i))+'</option>').join(""); }
+function viewRoute(){
+  if (RS.from===undefined || RS.from===null) RS.from = rtGuess();
+  const f = RS.from || "", t = RS.to || "";
+  return '<div class="rt" id="rt"><div class="rtbar">'+
+    '<label class="rtc"><span class="rtl">'+esc(uu("rtFrom"))+'</span><span class="rtsel">'+(f?flag(f):'<span class="flag"></span>')+'<select id="rtfrom">'+(f?'':'<option value=""></option>')+rtOpts(f)+'</select></span></label>'+
+    '<span class="rtarrow" aria-hidden="true">'+ico("arrow")+'</span>'+
+    '<label class="rtc"><span class="rtl">'+esc(uu("rtTo"))+'</span><span class="rtsel">'+(t?flag(t):'<span class="flag any">'+ico("ulkeler")+'</span>')+'<select id="rtto">'+rtOpts(t, true)+'</select></span></label></div>'+
+    '<div class="rtmeta">'+(RS.guess&&!RS.touched?'<span class="rtguess">'+esc(uu("rtGuess"))+'</span>':'')+(navigator.geolocation?'<button type="button" id="rtloc" class="rtloc">'+ico("pin")+'<span>'+esc(uu("rtLoc"))+'</span></button>':'')+'</div>'+
+    '<div id="rtres" class="rtres" aria-live="polite"></div><p class="rtpriv">'+esc(uu("rtPriv"))+'</p></div>';
+}
+// İlk ziyaret: cihazın dil bölgesi, sonra saat dilimi (izin istemeden). Konum yalnızca düğmeyle ve yalnızca cihazda ülkeye çevrilir.
+function rtGuess(){
+  for (const l of (navigator.languages||[navigator.language||""])){ const m = /-([A-Z]{2})$/i.exec(l||""); if (m && ULKE.ulkeler[m[1].toUpperCase()]){ RS.guess = 1; return m[1].toUpperCase(); } }
+  rtGet("tz.json").then(z=>{ let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch(e) {}
+    const c = z && z.tz[tz]; if (c && ULKE.ulkeler[c] && !RS.touched && !RS.from){ RS.from = c; RS.guess = 1; rtRefresh(); } });
+  return L==="tr" ? "TR" : "";
+}
+function rtRefresh(){ const el = document.getElementById("rt"); if (!el) return; el.outerHTML = viewRoute(); pathLinks(); rtShow(); }
+async function rtStatus(f, t){
+  if (f===t) return {same:1};
+  const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
+  if (f==="TR" && o.vt) return {d:o.vt[0], stay:o.vt[1], txt:L==="tr"?o.vt[2]:null, src:["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol};
+  if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2], src:["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol};
+  const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
+  if (!fn) return null;
+  const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
+  if (!p) return null;
+  const k = (j.kaynaklar||[])[0] || {};
+  return {d:p.durum, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:p.not?(p.not[L]||p.not.en||p.not.tr):null, note:j.not_genel?(j.not_genel[L]||j.not_genel.en):null, src:[k.ad||"", k.url||""], date:j.son_kontrol};
+}
+async function rtShow(){
+  const box = document.getElementById("rtres"); if (!box) return;
+  const f = RS.from, t = RS.to; if (!f){ box.innerHTML = ""; return; }
+  if (t){
+    const r = await rtStatus(f, t); if (RS.from!==f || RS.to!==t) return;
+    let h = '<div class="rtcard"><div class="rtroute">'+flag(f)+'<i></i>'+flag(t)+'</div>';
+    if (r && r.same) h += '<p class="rtbig">'+stPill("vizesiz")+'</p><p>'+esc(uu("rtSame"))+'</p>';
+    else if (r) h += '<p class="rtbig">'+stPill(r.d)+(r.stay?'<span class="rtstay">'+esc(uu("rtStay"))+': <b>'+esc(r.stay)+'</b></span>':'')+'</p>'+(r.txt?'<blockquote>'+esc(r.txt)+'</blockquote>':'')+(r.note?'<p class="rtnote">'+esc(r.note)+'</p>':'')+
+      '<p class="rtsrc">'+(r.src[1]?'<a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||uu("ptSrc"))+'</a> · ':'')+esc(uu("checked"))+' '+esc(dmy(r.date))+'</p>';
+    else h += '<p>'+esc(uu("rtNo"))+'</p>';
+    h += '<div class="rtact"><a class="lrow" href="'+(t==="TR"?"#vize-giris":ulkeLink(t))+'"><span>'+esc(cName(t))+'</span>'+ico("arrow","arrow")+'</a>'+(f==="TR"&&SHZ&&SHZ.sonuclar[t]&&r&&r.d!=="vizesiz"?'<a class="lrow" href="#sihirbaz-'+t.toLowerCase()+'"><span>'+esc(uu("rtWiz"))+'</span>'+ico("arrow","arrow")+'</a>':'')+'</div></div>';
+    box.innerHTML = h; pathLinks(); return;
+  }
+  // Yalnızca pasaport: Türk pasaportu için tüm ülkeler özeti; diğerleri için elimizdeki doğrulanmış hedefler.
+  if (f==="TR"){
+    const all = Object.keys(ULKE.ulkeler).filter(i=>ULKE.ulkeler[i].vt), c = {};
+    all.forEach(i=>{ const d = ULKE.ulkeler[i].vt[0]; c[d] = (c[d]||0)+1; });
+    const easy = all.filter(i=>["vizesiz","on_izin","evize","kapida"].includes(ULKE.ulkeler[i].vt[0])).length;
+    const free = all.filter(i=>ULKE.ulkeler[i].vt[0]==="vizesiz").sort((a,b)=>cName(a).localeCompare(cName(b), L));
+    box.innerHTML = '<div class="rtcard"><p class="rtsum">'+esc(fmt(uu("rtSum"),{n:easy}))+'</p><div class="rtcounts">'+["vizesiz","on_izin","evize","kapida","kosullu_evize","vize"].filter(d=>c[d]).map(d=>'<span>'+stPill(d)+'<b>'+c[d]+'</b></span>').join("")+'</div>'+
+      '<div class="rtflags">'+free.slice(0,14).map(i=>'<a href="'+ulkeLink(i)+'" title="'+esc(cName(i))+'">'+flag(i)+'</a>').join("")+'</div><div class="rtact"><a class="lrow" href="#vize"><span>'+esc(uu("rtAll"))+'</span>'+ico("arrow","arrow")+'</a></div></div>';
+    pathLinks(); return;
+  }
+  const idx = await rtGet("rotalar/index.json"); if (RS.from!==f || RS.to) return;
+  const dests = ["TR"].concat([...new Set(Object.entries((idx&&idx.hedefler)||{}).filter(([k,v])=>k!=="TR").map(([k,v])=>v==="schengen"?"schengen":k))]);
+  const rows = await Promise.all(dests.map(async d=>{ const iso = d==="schengen" ? "GR" : d; const r = await rtStatus(f, iso);
+    const nm = d==="schengen" ? uu("schengen") : cName(d), fl = flag(d==="schengen" ? "EU" : d);
+    return r ? '<li><a href="'+(d==="schengen"?"#ulkeler":ulkeLink(iso))+'">'+fl+'<span>'+esc(nm)+'</span>'+stPill(r.same?"vizesiz":r.d)+'</a></li>' : ''; }));
+  if (RS.from!==f || RS.to) return;
+  box.innerHTML = '<div class="rtcard"><ul class="rtlist">'+rows.join("")+'</ul><p class="rtnote">'+esc(uu("rtMore"))+'</p></div>'; pathLinks();
+}
+view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" && id!=="rtto") return;
+  RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();
+  const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico("ulkeler")+'</span>';
+  const g = document.querySelector(".rtguess"); if (g) g.remove(); rtShow(); });
+view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("#rtloc"); if (!b) return;
+  b.disabled = true; navigator.geolocation.getCurrentPosition(async pos=>{ const z = await rtGet("tz.json"); b.disabled = false; if (!z) return;
+    const la = pos.coords.latitude, lo = pos.coords.longitude; let best = null, bd = 1e9;
+    z.pts.forEach(p=>{ const dx = (p[1]-lo)*Math.cos(la*Math.PI/180), dy = p[0]-la, dd = dx*dx+dy*dy; if (dd<bd){ bd = dd; best = p[2]; } });
+    if (best && ULKE.ulkeler[best]){ RS.from = best; RS.guess = 1; RS.touched = 0; rtSave(); rtRefresh(); } },
+  ()=>{ b.disabled = false; const s = b.querySelector("span"); if (s) s.textContent = uu("rtLocErr"); }, {maximumAge:600000, timeout:10000, enableHighAccuracy:false}); });
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
   const ft = o.ft, back = '<a class="back" href="#ana">'+ico("back")+esc(ui("home"))+'</a>';
-  let h = '<section class="chero'+(ft?' has-ph':'')+'">'+(ft?'<figure class="cph">'+back+'<img src="'+fotoP(iso)+'-1600.webp" srcset="'+fotoP(iso)+'-800.webp 800w, '+fotoP(iso)+'-1600.webp 1600w" sizes="100vw" alt="'+esc(ft[0])+'" fetchpriority="high" decoding="async"><figcaption>'+esc(ft[0])+' · '+esc(uu("photo"))+': <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>, <a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a></figcaption></figure>':'<div class="cnav">'+back+'</div>')+'<div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1>'+esc(nm)+'</h1></div></div>';
+  let h = '<section class="chero'+(ft?' has-ph':'')+'">'+(ft?'<figure class="cph">'+back+'<img src="'+fotoP(iso)+'-1600.webp" srcset="'+fotoP(iso)+'-800.webp 800w, '+fotoP(iso)+'-1600.webp 1600w" sizes="100vw" alt="'+esc(ft[0])+'" fetchpriority="high" decoding="async"><figcaption>'+esc(ft[0])+' · '+esc(uu("photo"))+': <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>, <a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a></figcaption></figure>':'<div class="cnav">'+back+'</div>')+'<div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1'+(()=>{ const w = Math.max(...nm.split(/\s+/).map(x=>x.length)); return w>15?' class="xl"':w>10||nm.length>22?' class="lg"':''; })()+'>'+esc(nm)+'</h1></div></div>';
   // Özet kartları: iki yönlü vize, resmi tavsiye, temsilcilik
   const k = [];
   if (o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+(o.vt[1]?'<span class="ks">'+esc(o.vt[1])+'</span>':'')+'</a>');
@@ -919,7 +1067,7 @@ function show(keepScroll){
     host.hidden = true; document.body.classList.remove("mod");
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
     else if (r.ulke){ cur = "ulkeler"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
-    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
+    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);
   }
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });

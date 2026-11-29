@@ -346,7 +346,7 @@ const consent = l => {
     ' <a href="/' + (CZ[l] ? l : 'en') + '/cerez/">' + esc(z.detay) + '</a></p><div class="vt-cz-b"><button type="button" data-cz="0">' + esc(z.reddet) + '</button><button type="button" data-cz="1">' + esc(z.kabul) + '</button></div></div></div>' +
     '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button> · <a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a> · <a href="/' + l + '/kunye/">' + esc(hk(l).nav.kunye) + '</a></div>';
 };
-const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID);
+const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID).replace('__CZ__', () => JSON.stringify(Object.fromEntries(Object.entries(CZ).map(([l, z]) => [l, {baslik: z.baslik, metin: z.metin, detay: z.detay, kabul: z.kabul, reddet: z.reddet, ayarlar: z.ayarlar}]))).replace(/</g, '\\u003c'));
 const czFile = 'app/cerez.' + hash(CZJS) + '.js';
 write(czFile, CZJS);
 const CZCSS = fs.readFileSync(__dirname + '/seo.css', 'utf8');

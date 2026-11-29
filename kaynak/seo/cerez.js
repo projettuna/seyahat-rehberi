@@ -17,6 +17,20 @@
   }
   function open(){ if (box){ box.hidden = false; document.body.classList.add("vt-cz-acik"); } }
   function close(){ if (box){ box.hidden = true; document.body.classList.remove("vt-cz-acik"); } }
+
+  // Bant dili sayfa dilini izler (kök sayfa ve dil değiştirme): metinler üretimde cerez.json dosyasından gömülür.
+  var CZ = __CZ__;
+  function loc(){
+    var l = (document.documentElement.lang || "en").slice(0,2), z = CZ[l] || CZ.en; if (!box || !z) return;
+    var p = box.querySelector("p"), bs = box.querySelectorAll("[data-cz]");
+    if (p) { p.innerHTML = ""; var b = document.createElement("b"); b.textContent = z.baslik; p.appendChild(b); p.appendChild(document.createTextNode(" " + z.metin + " "));
+      var a = document.createElement("a"); a.href = "/" + (CZ[l] ? l : "en") + "/cerez/"; a.textContent = z.detay; p.appendChild(a); }
+    bs.forEach(function(x){ x.textContent = x.getAttribute("data-cz") === "1" ? z.kabul : z.reddet; });
+    document.querySelectorAll(".vt-cz-link .vt-cz-ac").forEach(function(x){ x.textContent = z.ayarlar; });
+    box.setAttribute("aria-label", z.baslik); box.dir = l === "ar" ? "rtl" : "ltr";
+  }
+  try { new MutationObserver(loc).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]}); } catch(e){}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loc); else setTimeout(loc, 0);
   var v = get();
   if (v === "1") ga(); else if (v !== "0") open();
   document.addEventListener("click", function(e){

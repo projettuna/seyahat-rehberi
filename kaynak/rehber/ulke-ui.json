@@ -51,7 +51,9 @@
    "kosullu_evize": "Koşullu e-Vize",
    "kapida": "Kapıda vize",
    "vize": "Vize gerekli",
-   "ozel": "Özel durum"
+   "ozel": "Özel durum",
+   "serbest_dolasim": "Serbest dolaşım",
+   "bilgi_yok": "Resmî bilgi yok"
   },
   "cur": "Para birimi",
   "sos": "Acil numara",
@@ -72,7 +74,22 @@
   "photo": "Fotoğraf",
   "findC": "Ülke adı yazın",
   "adTag": "Reklam",
-  "adD": "VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez."
+  "adD": "VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
+  "rtFrom": "Pasaportum",
+  "rtTo": "Gideceğim yer",
+  "rtAny": "Tüm ülkeler",
+  "rtLoc": "Konumumu kullan",
+  "rtPriv": "Seçiminiz yalnızca bu cihazda saklanır; konumunuz cihazdan dışarı gönderilmez.",
+  "rtGuess": "Cihazınızın ayarlarına göre tahmin ettik; pasaportunuz farklıysa değiştirin.",
+  "rtSame": "Kendi ülkeniz: vize gerekmez.",
+  "rtNo": "Bu rota için henüz resmî kaynaktan doğrulanmış verimiz yok. Ülke sayfasında başvuru ve temsilcilik bilgisi var.",
+  "rtStay": "Kalış",
+  "rtSum": "Bu pasaportla vizesiz ya da kolay giriş: {n} ülke",
+  "rtAll": "Tüm listeyi gör",
+  "rtMore": "Diğer rotalar resmî kaynaktan doğrulandıkça eklenecek.",
+  "rtWiz": "Başvuru sihirbazını aç",
+  "rtLocErr": "Konum alınamadı; listeden seçin.",
+  "rtDays": "{n} gün"
  },
  "en": {
   "country": "Country",
@@ -126,7 +143,9 @@
    "kosullu_evize": "Conditional e-Visa",
    "kapida": "Visa on arrival",
    "vize": "Visa required",
-   "ozel": "Special case"
+   "ozel": "Special case",
+   "serbest_dolasim": "Free movement",
+   "bilgi_yok": "No official info"
   },
   "cur": "Currency",
   "sos": "Emergency number",
@@ -147,7 +166,22 @@
   "photo": "Photo",
   "findC": "Type a country",
   "adTag": "Reklam · Advertisement",
-  "adD": "VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change."
+  "adD": "VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change.",
+  "rtFrom": "My passport",
+  "rtTo": "Going to",
+  "rtAny": "All countries",
+  "rtLoc": "Use my location",
+  "rtPriv": "Your choice is stored only on this device; your location never leaves it.",
+  "rtGuess": "Guessed from your device settings; change it if your passport is different.",
+  "rtSame": "Your own country: no visa needed.",
+  "rtNo": "We do not yet have data verified from an official source for this route. The country page has application and embassy details.",
+  "rtStay": "Stay",
+  "rtSum": "Visa-free or easy entry with this passport: {n} countries",
+  "rtAll": "See the full list",
+  "rtMore": "More routes are added as they are verified from official sources.",
+  "rtWiz": "Open the application wizard",
+  "rtLocErr": "Location unavailable; pick from the list.",
+  "rtDays": "{n} days"
  },
  "de": {
   "country": "Land",
@@ -201,7 +235,9 @@
    "kosullu_evize": "Bedingtes E-Visum",
    "kapida": "Visum bei Ankunft",
    "vize": "Visumpflicht",
-   "ozel": "Sonderfall"
+   "ozel": "Sonderfall",
+   "serbest_dolasim": "Freizügigkeit",
+   "bilgi_yok": "Keine amtliche Angabe"
   },
   "cur": "Währung",
   "sos": "Notruf",
@@ -222,7 +258,22 @@
   "photo": "Foto",
   "findC": "Land eingeben",
   "adTag": "Reklam · Anzeige",
-  "adD": "VeroTrip ist Partner von {a}. Bei einem Kauf über diesen Link erhalten wir eventuell eine Provision; Ihr Preis ändert sich nicht."
+  "adD": "VeroTrip ist Partner von {a}. Bei einem Kauf über diesen Link erhalten wir eventuell eine Provision; Ihr Preis ändert sich nicht.",
+  "rtFrom": "Mein Pass",
+  "rtTo": "Reiseziel",
+  "rtAny": "Alle Länder",
+  "rtLoc": "Meinen Standort nutzen",
+  "rtPriv": "Ihre Auswahl bleibt nur auf diesem Gerät; Ihr Standort verlässt es nicht.",
+  "rtGuess": "Anhand Ihrer Geräteeinstellungen geschätzt; ändern Sie es, falls Ihr Pass ein anderer ist.",
+  "rtSame": "Ihr eigenes Land: kein Visum nötig.",
+  "rtNo": "Für diese Strecke haben wir noch keine amtlich geprüften Daten. Auf der Länderseite finden Sie Antrag und Vertretungen.",
+  "rtStay": "Aufenthalt",
+  "rtSum": "Visumfrei oder einfache Einreise mit diesem Pass: {n} Länder",
+  "rtAll": "Ganze Liste ansehen",
+  "rtMore": "Weitere Strecken folgen, sobald sie amtlich geprüft sind.",
+  "rtWiz": "Visum-Assistent öffnen",
+  "rtLocErr": "Standort nicht verfügbar; bitte aus der Liste wählen.",
+  "rtDays": "{n} Tage"
  },
  "fr": {
   "country": "Pays",
@@ -276,7 +327,9 @@
    "kosullu_evize": "e-Visa conditionnel",
    "kapida": "Visa à l'arrivée",
    "vize": "Visa requis",
-   "ozel": "Cas particulier"
+   "ozel": "Cas particulier",
+   "serbest_dolasim": "Libre circulation",
+   "bilgi_yok": "Pas d'info officielle"
   },
   "cur": "Monnaie",
   "sos": "Numéro d'urgence",
@@ -297,7 +350,22 @@
   "photo": "Photo",
   "findC": "Saisissez un pays",
   "adTag": "Reklam · Publicité",
-  "adD": "VeroTrip est partenaire de {a}. Si vous achetez via ce lien, nous pouvons toucher une commission ; votre prix ne change pas."
+  "adD": "VeroTrip est partenaire de {a}. Si vous achetez via ce lien, nous pouvons toucher une commission ; votre prix ne change pas.",
+  "rtFrom": "Mon passeport",
+  "rtTo": "Destination",
+  "rtAny": "Tous les pays",
+  "rtLoc": "Utiliser ma position",
+  "rtPriv": "Votre choix reste sur cet appareil ; votre position n'en sort jamais.",
+  "rtGuess": "Deviné d'après les réglages de l'appareil ; modifiez-le si votre passeport est différent.",
+  "rtSame": "Votre propre pays : pas de visa.",
+  "rtNo": "Nous n'avons pas encore de données vérifiées auprès d'une source officielle pour ce trajet. La page du pays indique la demande et les ambassades.",
+  "rtStay": "Séjour",
+  "rtSum": "Sans visa ou entrée facile avec ce passeport : {n} pays",
+  "rtAll": "Voir la liste complète",
+  "rtMore": "D'autres trajets seront ajoutés une fois vérifiés.",
+  "rtWiz": "Ouvrir l'assistant visa",
+  "rtLocErr": "Position indisponible ; choisissez dans la liste.",
+  "rtDays": "{n} jours"
  },
  "nl": {
   "country": "Land",
@@ -351,7 +419,9 @@
    "kosullu_evize": "Voorwaardelijk e-visum",
    "kapida": "Visum bij aankomst",
    "vize": "Visum verplicht",
-   "ozel": "Bijzonder geval"
+   "ozel": "Bijzonder geval",
+   "serbest_dolasim": "Vrij verkeer",
+   "bilgi_yok": "Geen officiële info"
   },
   "cur": "Munteenheid",
   "sos": "Alarmnummer",
@@ -372,7 +442,22 @@
   "photo": "Foto",
   "findC": "Typ een land",
   "adTag": "Reklam · Advertentie",
-  "adD": "VeroTrip is partner van {a}. Koopt u via deze link, dan kunnen wij commissie ontvangen; uw prijs verandert niet."
+  "adD": "VeroTrip is partner van {a}. Koopt u via deze link, dan kunnen wij commissie ontvangen; uw prijs verandert niet.",
+  "rtFrom": "Mijn paspoort",
+  "rtTo": "Bestemming",
+  "rtAny": "Alle landen",
+  "rtLoc": "Mijn locatie gebruiken",
+  "rtPriv": "Uw keuze blijft alleen op dit apparaat; uw locatie verlaat het niet.",
+  "rtGuess": "Geschat op basis van uw apparaatinstellingen; wijzig het als uw paspoort anders is.",
+  "rtSame": "Uw eigen land: geen visum nodig.",
+  "rtNo": "Voor deze route hebben we nog geen officieel gecontroleerde gegevens. De landpagina toont aanvraag en ambassades.",
+  "rtStay": "Verblijf",
+  "rtSum": "Visumvrij of eenvoudige toegang met dit paspoort: {n} landen",
+  "rtAll": "Volledige lijst bekijken",
+  "rtMore": "Meer routes volgen zodra ze officieel zijn gecontroleerd.",
+  "rtWiz": "Visumwizard openen",
+  "rtLocErr": "Locatie niet beschikbaar; kies uit de lijst.",
+  "rtDays": "{n} dagen"
  },
  "es": {
   "country": "País",
@@ -426,7 +511,9 @@
    "kosullu_evize": "e-Visado condicional",
    "kapida": "Visado a la llegada",
    "vize": "Visado obligatorio",
-   "ozel": "Caso especial"
+   "ozel": "Caso especial",
+   "serbest_dolasim": "Libre circulación",
+   "bilgi_yok": "Sin información oficial"
   },
   "cur": "Moneda",
   "sos": "Número de emergencia",
@@ -447,7 +534,22 @@
   "photo": "Foto",
   "findC": "Escriba un país",
   "adTag": "Reklam · Publicidad",
-  "adD": "VeroTrip es socio de {a}. Si compra a través de este enlace, podemos recibir una comisión; su precio no cambia."
+  "adD": "VeroTrip es socio de {a}. Si compra a través de este enlace, podemos recibir una comisión; su precio no cambia.",
+  "rtFrom": "Mi pasaporte",
+  "rtTo": "Destino",
+  "rtAny": "Todos los países",
+  "rtLoc": "Usar mi ubicación",
+  "rtPriv": "Su elección se guarda solo en este dispositivo; su ubicación nunca sale de él.",
+  "rtGuess": "Estimado según los ajustes del dispositivo; cámbielo si su pasaporte es otro.",
+  "rtSame": "Su propio país: no necesita visado.",
+  "rtNo": "Aún no tenemos datos verificados de fuente oficial para esta ruta. La página del país tiene la solicitud y las embajadas.",
+  "rtStay": "Estancia",
+  "rtSum": "Sin visado o entrada fácil con este pasaporte: {n} países",
+  "rtAll": "Ver la lista completa",
+  "rtMore": "Se añadirán más rutas a medida que se verifiquen.",
+  "rtWiz": "Abrir el asistente de visado",
+  "rtLocErr": "Ubicación no disponible; elija de la lista.",
+  "rtDays": "{n} días"
  },
  "it": {
   "country": "Paese",
@@ -501,7 +603,9 @@
    "kosullu_evize": "e-Visto condizionato",
    "kapida": "Visto all'arrivo",
    "vize": "Visto richiesto",
-   "ozel": "Caso particolare"
+   "ozel": "Caso particolare",
+   "serbest_dolasim": "Libera circolazione",
+   "bilgi_yok": "Nessuna info ufficiale"
   },
   "cur": "Valuta",
   "sos": "Numero di emergenza",
@@ -522,7 +626,22 @@
   "photo": "Foto",
   "findC": "Scrivi un paese",
   "adTag": "Reklam · Pubblicità",
-  "adD": "VeroTrip è partner di {a}. Se acquisti tramite questo link possiamo ricevere una commissione; il tuo prezzo non cambia."
+  "adD": "VeroTrip è partner di {a}. Se acquisti tramite questo link possiamo ricevere una commissione; il tuo prezzo non cambia.",
+  "rtFrom": "Il mio passaporto",
+  "rtTo": "Destinazione",
+  "rtAny": "Tutti i paesi",
+  "rtLoc": "Usa la mia posizione",
+  "rtPriv": "La scelta resta solo su questo dispositivo; la posizione non lo lascia mai.",
+  "rtGuess": "Stimato dalle impostazioni del dispositivo; cambialo se il passaporto è diverso.",
+  "rtSame": "Il tuo paese: nessun visto.",
+  "rtNo": "Non abbiamo ancora dati verificati da fonte ufficiale per questa tratta. La pagina del paese indica domanda e ambasciate.",
+  "rtStay": "Soggiorno",
+  "rtSum": "Senza visto o ingresso facile con questo passaporto: {n} paesi",
+  "rtAll": "Vedi l'elenco completo",
+  "rtMore": "Altre tratte arriveranno dopo la verifica ufficiale.",
+  "rtWiz": "Apri la procedura guidata",
+  "rtLocErr": "Posizione non disponibile; scegli dall'elenco.",
+  "rtDays": "{n} giorni"
  },
  "ru": {
   "country": "Страна",
@@ -576,7 +695,9 @@
    "kosullu_evize": "Э-виза с условиями",
    "kapida": "Виза по прибытии",
    "vize": "Нужна виза",
-   "ozel": "Особый случай"
+   "ozel": "Особый случай",
+   "serbest_dolasim": "Свободное передвижение",
+   "bilgi_yok": "Нет официальных данных"
   },
   "cur": "Валюта",
   "sos": "Экстренный номер",
@@ -597,7 +718,22 @@
   "photo": "Фото",
   "findC": "Введите страну",
   "adTag": "Reklam · Реклама",
-  "adD": "VeroTrip — партнёр {a}. При покупке по этой ссылке мы можем получить комиссию; ваша цена не меняется."
+  "adD": "VeroTrip — партнёр {a}. При покупке по этой ссылке мы можем получить комиссию; ваша цена не меняется.",
+  "rtFrom": "Мой паспорт",
+  "rtTo": "Куда еду",
+  "rtAny": "Все страны",
+  "rtLoc": "Определить по местоположению",
+  "rtPriv": "Выбор хранится только на этом устройстве; местоположение никуда не отправляется.",
+  "rtGuess": "Определено по настройкам устройства; измените, если паспорт другой.",
+  "rtSame": "Ваша страна: виза не нужна.",
+  "rtNo": "Для этого маршрута пока нет данных, проверенных по официальному источнику. На странице страны есть сведения о подаче и посольствах.",
+  "rtStay": "Пребывание",
+  "rtSum": "Без визы или с упрощённым въездом по этому паспорту: {n} стран",
+  "rtAll": "Весь список",
+  "rtMore": "Новые маршруты появятся после проверки по официальным источникам.",
+  "rtWiz": "Открыть визовый мастер",
+  "rtLocErr": "Местоположение недоступно; выберите из списка.",
+  "rtDays": "{n} дн."
  },
  "ar": {
   "country": "الدولة",
@@ -651,7 +787,9 @@
    "kosullu_evize": "تأشيرة إلكترونية مشروطة",
    "kapida": "تأشيرة عند الوصول",
    "vize": "تأشيرة مطلوبة",
-   "ozel": "حالة خاصة"
+   "ozel": "حالة خاصة",
+   "serbest_dolasim": "حرية التنقل",
+   "bilgi_yok": "لا توجد معلومات رسمية"
   },
   "cur": "العملة",
   "sos": "رقم الطوارئ",
@@ -672,7 +810,22 @@
   "photo": "صورة",
   "findC": "اكتب اسم الدولة",
   "adTag": "Reklam · إعلان",
-  "adD": "VeroTrip شريك لـ {a}. إذا اشتريت عبر هذا الرابط فقد نحصل على عمولة؛ ولا يتغير السعر الذي تدفعه."
+  "adD": "VeroTrip شريك لـ {a}. إذا اشتريت عبر هذا الرابط فقد نحصل على عمولة؛ ولا يتغير السعر الذي تدفعه.",
+  "rtFrom": "جواز سفري",
+  "rtTo": "وجهتي",
+  "rtAny": "كل الدول",
+  "rtLoc": "استخدم موقعي",
+  "rtPriv": "يُحفظ اختيارك على هذا الجهاز فقط؛ ولا يغادر موقعك الجهاز.",
+  "rtGuess": "قدّرناه من إعدادات جهازك؛ غيّره إذا كان جوازك مختلفاً.",
+  "rtSame": "بلدك: لا حاجة إلى تأشيرة.",
+  "rtNo": "لا تتوفر لدينا بعد بيانات موثقة من مصدر رسمي لهذا المسار. صفحة الدولة فيها معلومات التقديم والسفارات.",
+  "rtStay": "مدة الإقامة",
+  "rtSum": "دخول بلا تأشيرة أو ميسّر بهذا الجواز: {n} دولة",
+  "rtAll": "عرض القائمة كاملة",
+  "rtMore": "ستُضاف مسارات أخرى بعد التحقق منها من مصادر رسمية.",
+  "rtWiz": "افتح معالج التأشيرة",
+  "rtLocErr": "تعذّر تحديد الموقع؛ اختر من القائمة.",
+  "rtDays": "{n} يوماً"
  },
  "zh": {
   "country": "国家",
@@ -726,7 +879,9 @@
    "kosullu_evize": "有条件电子签证",
    "kapida": "落地签",
    "vize": "需要签证",
-   "ozel": "特殊情况"
+   "ozel": "特殊情况",
+   "serbest_dolasim": "自由流动",
+   "bilgi_yok": "无官方信息"
   },
   "cur": "货币",
   "sos": "紧急电话",
@@ -747,7 +902,22 @@
   "photo": "照片",
   "findC": "输入国家名称",
   "adTag": "Reklam · 广告",
-  "adD": "VeroTrip 是 {a} 的合作伙伴。通过此链接购买，我们可能获得佣金；您的价格不变。"
+  "adD": "VeroTrip 是 {a} 的合作伙伴。通过此链接购买，我们可能获得佣金；您的价格不变。",
+  "rtFrom": "我的护照",
+  "rtTo": "目的地",
+  "rtAny": "所有国家",
+  "rtLoc": "使用我的位置",
+  "rtPriv": "您的选择仅保存在本设备；位置信息不会离开设备。",
+  "rtGuess": "根据设备设置推测；如护照不同请修改。",
+  "rtSame": "您的本国：无需签证。",
+  "rtNo": "此路线暂无经官方来源核实的数据。国家页面有申请和使领馆信息。",
+  "rtStay": "停留",
+  "rtSum": "持此护照免签或便利入境：{n} 个国家",
+  "rtAll": "查看完整列表",
+  "rtMore": "更多路线经官方来源核实后陆续添加。",
+  "rtWiz": "打开签证向导",
+  "rtLocErr": "无法获取位置；请从列表选择。",
+  "rtDays": "{n} 天"
  },
  "ja": {
   "country": "国",
@@ -801,7 +971,9 @@
    "kosullu_evize": "条件付き電子ビザ",
    "kapida": "到着ビザ",
    "vize": "ビザ必要",
-   "ozel": "特別なケース"
+   "ozel": "特別なケース",
+   "serbest_dolasim": "移動の自由",
+   "bilgi_yok": "公式情報なし"
   },
   "cur": "通貨",
   "sos": "緊急番号",
@@ -822,6 +994,21 @@
   "photo": "写真",
   "findC": "国名を入力",
   "adTag": "Reklam · 広告",
-  "adD": "VeroTrip は {a} のパートナーです。このリンクから購入すると当サイトに手数料が入る場合がありますが、価格は変わりません。"
+  "adD": "VeroTrip は {a} のパートナーです。このリンクから購入すると当サイトに手数料が入る場合がありますが、価格は変わりません。",
+  "rtFrom": "私のパスポート",
+  "rtTo": "行き先",
+  "rtAny": "すべての国",
+  "rtLoc": "現在地を使う",
+  "rtPriv": "選択はこの端末にのみ保存され、位置情報が外部に送られることはありません。",
+  "rtGuess": "端末の設定から推定しました。パスポートが異なる場合は変更してください。",
+  "rtSame": "ご自身の国：ビザは不要です。",
+  "rtNo": "このルートについて公式情報で確認したデータはまだありません。国のページに申請先と在外公館があります。",
+  "rtStay": "滞在",
+  "rtSum": "このパスポートでビザなし・簡単に入国できる国：{n}",
+  "rtAll": "全リストを見る",
+  "rtMore": "ほかのルートも公式情報で確認しだい追加します。",
+  "rtWiz": "ビザ申請ウィザードを開く",
+  "rtLocErr": "位置情報を取得できません。リストから選んでください。",
+  "rtDays": "{n} 日"
  }
 }

@@ -7,6 +7,7 @@ const P = '/mnt/project-files/';
 const J = f => JSON.parse(fs.readFileSync(P + f, 'utf8'));
 const vt = J('vize/turk-vatandaslari.json'), vg = J('vize/turkiyeye-giris.json');
 const tv = J('tavsiye/tavsiyeler.json'), k = J('kontrol/kontrol.json');
+let hv = null; try { hv = J('havalimani/havalimanlari.json'); delete hv._not; } catch (e) { console.warn('havalimanlari.json yok'); }
 let h = null; try { h = J('hava/hava.json'); } catch (e) { console.warn('hava.json yok, hava bölümü bağlantıyla sınırlı'); }
 const D = {
   uretim: new Date().toISOString().slice(0, 10),
@@ -14,6 +15,7 @@ const D = {
   vg: {kaynak: vg.kaynak, son: vg.son_kontrol, evize: vg.resmi_evize, u: {}},
   tv: {son: tv.son_kontrol, kaynaklar: Object.fromEntries(Object.entries(tv.kaynaklar).map(([g, o]) => [g, {ad: o.ad, url: o.url}])), u: {}},
   k: {son: k.son_kontrol, maddeler: k.maddeler, kaynaklar: k.kaynaklar, metin: {}},
+  hv: hv,
   h: h ? {son: h.son_kontrol, kaynaklar: h.kaynaklar, metin: {}} : null,
   kapilar: {
     kaynak: 'https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/kara-hudut-kapilari',

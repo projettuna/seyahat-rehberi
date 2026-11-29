@@ -11,11 +11,18 @@ const MODULES = {
   'dil':         {ad: 'Dil bilme oranları', bolum: 'planlama', dosya: P + 'dil/dil-oranlari.html'},
   'etkinlik':    {ad: 'Güncel etkinlikler', bolum: 'planlama', dosya: P + 'etkinlik/etkinlikler.html'}
 };
+// Ortak tema (tema.css): kabuğa ve her modülün sonuna eklenir; modüller aynı token adlarını kullandığı için tek görünüm olur.
+const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap';
+const TEMA = fs.readFileSync(__dirname + '/tema.css', 'utf8');
+const temaModul = html => html.replace(/https:\/\/fonts\.googleapis\.com\/css2\?family=Bricolage[^"']*/g, FONTS) + '<style id="rehber-tema">' + TEMA + '</style>';
 const out = {};
-for (const [id, m] of Object.entries(MODULES)) out[id] = {ad: m.ad, bolum: m.bolum, html: fs.readFileSync(m.dosya, 'utf8')};
+for (const [id, m] of Object.entries(MODULES)) out[id] = {ad: m.ad, bolum: m.bolum, html: temaModul(fs.readFileSync(m.dosya, 'utf8'))};
 const json = JSON.stringify(out).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const C = {};
 for (const l of ['tr','en','de','fr','nl','es','it','ru','ar','zh','ja']) C[l] = JSON.parse(fs.readFileSync(__dirname + '/ceviri/' + l + '.json', 'utf8'));
-const t = fs.readFileSync(__dirname + '/shell.html', 'utf8').replace('__CEVIRI__', () => JSON.stringify(C).replace(/<\//g, '<\\/'));
+// Tasarım katmanının metinleri (kısa menü adları, güven şeridi) ayrı dosyada; her dilin ui nesnesine eklenir.
+const TAS = JSON.parse(fs.readFileSync(__dirname + '/ceviri/tasarim.json', 'utf8'));
+for (const l of Object.keys(C)) { const d = TAS[l] || TAS.en; C[l].ui.navs = d.nav; C[l].ui.trust = d.trust; C[l].ui.skip = d.skip; }
+const t = fs.readFileSync(__dirname + '/shell.html', 'utf8').replace('/*__TEMA__*/', () => TEMA).replace('__FONTS__', FONTS).replace('__CEVIRI__', () => JSON.stringify(C).replace(/<\//g, '<\\/'));
 fs.writeFileSync(P + 'rehber/seyahat-rehberi.html', t.replace('__MODULES__', () => json));
 console.log('ok', (fs.statSync(P + 'rehber/seyahat-rehberi.html').size / 1024).toFixed(1) + ' KB');

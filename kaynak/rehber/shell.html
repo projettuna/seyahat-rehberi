@@ -1,88 +1,162 @@
 <title>Seyahat Rehberi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#14365f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="__FONTS__">
 <style>
-/* Layout: ince üst çubuk (marka + bölüm menüsü), altında görünüm. Ana sayfa: kısa giriş, yayındaki araçlar, beş bölüm kartı.
-   Bölüm sayfası: o bölümün tüm özellikleri ve durumları. Modül görünümü: özellik, kendi sayfası olarak iframe içinde. */
-:root{
-  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
-  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
-  --ok:#1d6b45; --ok-soft:#e3f2ea; --warn:#8a5a00; --warn-soft:#fbf0d9; --plan:#475569; --plan-soft:#e8ebf0;
-  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
-  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
-  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --plan:#a7b0bf; --plan-soft:#232832; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
-  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
-  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --plan:#a7b0bf; --plan-soft:#232832; color-scheme:dark}
+/*__TEMA__*/
+</style>
+<style>
+/* Kabuk düzeni. Mobil öncelikli: telefonda üstte marka + dil, altta sabit sekme çubuğu (bölümler).
+   720px üstünde bölümler üst çubuğa geçer. Tüm yön kuralları mantıksal (inline-start/end), Arapçada kendiliğinden döner.
+   Renk ve yazı tipi tokenları tema.css'te (build.js ekler). */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
-.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
-.brand{font-family:var(--f-display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand i{font-style:normal;color:var(--link)}
-.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
-.menu a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px;white-space:nowrap}
-.menu a[aria-current="page"]{color:var(--ink);background:var(--accent-soft)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:30;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;text-decoration:none}
+.skip:focus{top:8px}
 a{color:var(--link)}
-a:focus-visible,button:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
-main{padding-block:1.6rem 3rem;display:grid;gap:1.8rem}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5.5vw,3rem);line-height:1.05;margin:0 0 .6rem;text-wrap:balance}
-h2{font-family:var(--f-display);font-weight:600;font-size:1.45rem;margin:0 0 .4rem;text-wrap:balance}
-h3{font-family:var(--f-display);font-weight:600;font-size:1.12rem;margin:0}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.lede{max-width:62ch;margin:0;color:var(--muted);font-size:17px}
-.hero{padding-top:.6rem}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.tool{display:grid;gap:6px;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:18px;text-decoration:none}
-.tool span{opacity:.9;font-size:15px}
-.tool b{font-family:var(--f-display);font-size:1.25rem}
-.tool em{font:500 12px var(--f-mono);font-style:normal;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
-.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.sec{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Üst çubuk */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--surface)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.12rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;flex:1;min-width:0}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.brand .mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brand i{font-style:normal;color:var(--link)}
+.brand span{overflow:hidden;text-overflow:ellipsis}
+.langpick{flex:none;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.langpick select{font:500 14px var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;max-width:9rem;cursor:pointer}
+.langpick select:hover{border-color:var(--link)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Bölüm menüsü: telefonda alt sekme çubuğu */
+.menu{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;line-height:1.15;text-align:center;overflow:hidden}
+.menu a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu a[aria-current="page"]{color:var(--accent);font-weight:600}
+.menu a[aria-current="page"] svg{background:var(--accent-soft);border-radius:999px;padding:2px 12px;width:46px;box-sizing:border-box;height:26px}
+:root[data-theme="dark"] .menu a[aria-current="page"]{color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .menu a[aria-current="page"]{color:var(--link)}}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+@media (min-width:720px){
+  body{padding-bottom:0}
+  /* backdrop-filter sabit alt menünün kapsayıcısını bozar; yalnızca menü üstteyken. */
+  .top{background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+  .brand{flex:none}
+  .menu{position:static;display:flex;gap:2px;flex:1;min-width:0;justify-content:center;background:none;border:0;padding:0;overflow-x:auto;scrollbar-width:none}
+  .menu a{flex-direction:row;gap:7px;min-height:40px;padding:8px 12px;font-size:14.5px;white-space:nowrap}
+  .menu a:hover{color:var(--ink);background:var(--surface-2)}
+  .menu a[aria-current="page"]{background:var(--accent-soft)}
+  .menu a[aria-current="page"] svg{background:none;padding:0;width:20px;height:20px}
+  .menu a svg{width:18px;height:18px}
+}
+
+/* Tipografi */
+main{padding-block:1.4rem 3rem;display:grid;gap:2rem}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6.4vw,3.3rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 .7rem;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;margin:0 0 .8rem;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:1.08rem;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow,:lang(ru) .eyebrow{font-family:var(--f-body);letter-spacing:0;text-transform:none;font-size:13.5px;font-weight:500}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(zh) h1,:lang(ja) h1{letter-spacing:0}
+:lang(ar) h1{line-height:1.3}
+:lang(ja) h1,:lang(zh) h1,:lang(ja) h2,:lang(zh) h2{text-wrap:wrap;word-break:auto-phrase}
+.lede{max-width:60ch;margin:0;color:var(--muted);font-size:clamp(16px,2.2vw,18px)}
+
+/* Giriş alanı */
+.hero{position:relative;padding:clamp(1.4rem,4vw,2.6rem) clamp(1.1rem,4vw,2.4rem);border-radius:22px;background:
+  radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 14%,transparent) 0%,transparent 55%),
+  linear-gradient(180deg,var(--surface),var(--surface));border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+[dir="rtl"] .hero{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--accent) 14%,transparent) 0%,transparent 55%),var(--surface)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:.9rem}
+.hero .eyebrow::before{flex:none;content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.3rem}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--link)}
+[dir="rtl"] svg.arrow{transform:scaleX(-1)}
+.trust{list-style:none;margin:1.4rem 0 0;padding:1.1rem 0 0;border-top:1px dashed var(--line);display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.trust li{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;color:var(--ink)}
+.trust li svg{color:var(--ok);margin-top:1px}
+
+/* Araç kartları */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tool{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--link);transform:translateY(-1px)}
+.tool .ico{grid-row:span 3;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+:root[data-theme="dark"] .tool .ico{color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tool .ico{color:var(--link)}}
+.tool b{font-family:var(--f-display);font-size:1.05rem;line-height:1.3}
+.tool .d{color:var(--muted);font-size:14.5px}
+.tool em{font-style:normal;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tool.feature{grid-column:1/-1;background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.tool.feature .ico{background:rgba(255,255,255,.14);color:#fff}
+.tool.feature .d{color:color-mix(in srgb,var(--accent-ink) 82%,transparent)}
+.tool.feature b{font-size:1.25rem}
+.tool.feature .pill.live{background:rgba(255,255,255,.16);color:#fff}
+.tool.feature .tag{color:color-mix(in srgb,var(--accent-ink) 80%,transparent)}
+.tool .tag{font:500 12px var(--f-mono);color:var(--muted)}
+
+/* Bölüm kartları */
+.sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.sec{display:grid;gap:10px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s}
 .sec:hover{border-color:var(--link)}
-.sec p{margin:0;color:var(--muted);font-size:15px}
-.sec .num{font:500 12px var(--f-mono);color:var(--muted)}
+.sec .h{display:flex;align-items:center;gap:10px}
+.sec .h svg{color:var(--link)}
+.sec p{margin:0;color:var(--muted);font-size:14.5px}
+.bar{height:6px;border-radius:99px;background:var(--plan-soft);overflow:hidden;display:flex}
+.bar i{display:block;background:var(--ok)} .bar i.p{background:var(--warn)}
 .counts{display:flex;flex-wrap:wrap;gap:6px}
-.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:4px;font:500 12px var(--f-mono);padding:3px 8px;border-radius:999px;white-space:nowrap}
+:lang(ar) .pill,:lang(zh) .pill,:lang(ja) .pill,:lang(ru) .pill{font-family:var(--f-body)}
 .pill.live{background:var(--ok-soft);color:var(--ok)} .pill.prep{background:var(--warn-soft);color:var(--warn)} .pill.plan{background:var(--plan-soft);color:var(--plan)}
-.feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.feat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.pill.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Bölüm sayfası */
+.sechead{display:grid;gap:4px}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:8px;align-content:start}
+.feat.live{box-shadow:var(--shadow)}
+.feat.plan{background:transparent;border-style:dashed}
 .feat header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
-.feat p{margin:0;color:var(--muted);font-size:15px}
-.feat .go{font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);align-items:center}
-.back{font-size:15px}
-.modhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.feat p{margin:0;color:var(--muted);font-size:14.5px}
+.feat .go{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;min-height:40px;justify-self:start;padding:6px 14px;border-radius:10px;background:var(--accent-soft)}
+.feat .go:hover{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--muted);align-items:center}
+
+/* Modül görünümü */
+.modhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;text-decoration:none;min-height:40px;padding:6px 12px 6px 8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.back:hover{border-color:var(--link)}
+[dir="rtl"] .back svg{transform:scaleX(-1)}
+[dir="rtl"] .back{unicode-bidi:plaintext}
+.langnote{font-size:14px;color:var(--muted);background:var(--plan-soft);border-radius:8px;padding:6px 10px}
 .frame{width:100%;border:0;display:block;min-height:70vh;background:var(--bg)}
 .frame[hidden]{display:none}
-.principle{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:15px}
-footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
-body.mod main{padding-top:1rem;gap:.8rem}
+body.mod main{padding-block:.8rem .6rem;gap:.8rem}
 body.mod .wrap.modwrap{max-width:none;padding:0}
-.langpick{flex:none}
-.langpick select{font:500 14px var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;max-width:8.5rem}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.langnote{font-size:14px;color:var(--muted);background:var(--plan-soft);border-radius:8px;padding:6px 10px}
-.tool .tag{font:500 12px var(--f-mono);opacity:.85}
-[dir="rtl"] .back{unicode-bidi:plaintext}
-@media (max-width:520px){.top .wrap{flex-wrap:wrap;gap:4px 10px;padding-block:8px}.menu{order:3;flex-basis:100%}.brand{flex:1}}
+
+/* İlke kutusu ve alt bilgi */
+.principle{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--ok);border-radius:var(--radius);padding:16px 18px;font-size:15px;margin:0}
+.principle svg{color:var(--ok);width:24px;height:24px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
+<a class="skip" href="#view" id="skip">İçeriğe geç</a>
 <div class="top"><div class="wrap">
-  <a class="brand" href="#ana" id="brand">Seyahat <i>Rehberi</i></a>
+  <a class="brand" href="#ana" aria-label="Seyahat Rehberi"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span id="brand">Seyahat <i>Rehberi</i></span></a>
   <nav class="menu" aria-label="Bölümler" id="menu"></nav>
   <label class="langpick"><span class="vh" id="langlbl">Dil</span><select id="sitelang"></select></label>
 </div></div>
-<div class="wrap" id="shell"><main id="view"></main></div>
+<div class="wrap" id="shell"><main id="view" tabindex="-1"></main></div>
 <div class="wrap modwrap" id="modhost" hidden></div>
 <div class="wrap"><footer id="foot">Prototip. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. Bu rehber hiçbir resmi kurumla bağlantılı değildir. Ad ve alan adı sonra belirlenecek.</footer></div>
 
@@ -162,6 +236,20 @@ const SECTIONS = [
   ]}
 ];
 
+// Simgeler (çizgi, 24px). Bölüm kimliğine göre.
+const IC = {
+  ana:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+  guven:'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>',
+  yol:'<path d="M8 3L4 21"/><path d="M16 3l4 18"/><path d="M12 4v2.5M12 10.5v3M12 17.5V20"/>',
+  planlama:'<path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  topluluk:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M15.5 5.6a3 3 0 010 5.8M17.6 14.9c1.8.7 3 2.5 3.4 5.1"/>',
+  firmalar:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/><path d="M2.5 21h19"/>',
+  arrow:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+  back:'<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-4.9"/>'
+};
+const ico = (k, cls) => '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
+const navAd = id => ((ui("navs")||{})[id]) || id;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
@@ -169,8 +257,10 @@ const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.h
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
+  document.getElementById("brand").parentNode.setAttribute("aria-label", document.getElementById("brand").textContent);
+  document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
-  m.innerHTML = '<a href="#ana">'+esc(ui("home"))+'</a>' + SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(sAd(s))+'</a>').join("");
+  m.innerHTML = '<a href="#ana">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>' + SECTIONS.map(s=>'<a href="#'+s.id+'" title="'+esc(sAd(s))+'">'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("");
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
@@ -189,23 +279,30 @@ function setSiteLang(l){
 document.getElementById("sitelang").addEventListener("change", e=>setSiteLang(e.target.value));
 
 function viewHome(){
-  const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&(!f.hash||f.hash===DEF_SUB[f.mod])));
-  let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p></section>';
-  h += '<section><h2>'+esc(ui("now"))+'</h2><div class="tools">' + live.map(f=>{ const ls = modLangs(f.mod, f.hash); return '<a class="tool" href="'+featLink(f)+'"><em>'+esc(ui("live"))+(ls.includes(L)?'':' · '+ls.map(x=>CEVIRI[x].ad).join(", "))+'</em><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></a>'; }).join("") + '</div></section>';
-  h += '<section><h2>'+esc(ui("sections"))+'</h2><div class="sections">' + SECTIONS.map((s,i)=>{
-    const c = {live:0,prep:0,plan:0}; s.ozellik.forEach(f=>c[f.s]++);
-    return '<a class="sec" href="#'+s.id+'"><h3>'+esc(sAd(s))+'</h3><p>'+esc(sKisa(s))+'</p><div class="counts">'+["live","prep","plan"].filter(k=>c[k]).map(k=>'<span class="pill '+k+'">'+c[k]+' · '+esc(ui(k))+'</span>').join("")+'</div></a>';
+  const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&(!f.hash||f.hash===DEF_SUB[f.mod])).map(f=>Object.assign({sec:s.id}, f)));
+  // Öne çıkan araç: doğrulayıcı. İkinci düğme: Türkçede Türk vatandaşları için vize, diğer dillerde Türkiye'ye giriş vizesi.
+  const all = SECTIONS.flatMap(s=>s.ozellik);
+  const fk = k => all.find(f=>f.k===k);
+  const c1 = fk("dogrulayici"), c2 = fk(L==="tr" ? "vize-turk" : "vize-giris");
+  let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
+  h += '<div class="cta">'+(c1?'<a class="btn primary" href="'+featLink(c1)+'">'+ico("guven")+esc(fAd(c1))+'</a>':'')+(c2?'<a class="btn ghost" href="'+featLink(c2)+'">'+esc(fAd(c2))+ico("arrow","arrow")+'</a>':'')+'</div>';
+  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></section>';
+  h += '<section><h2>'+esc(ui("now"))+'</h2><div class="tools">' + live.map((f,i)=>{ const ls = modLangs(f.mod, f.hash);
+    return '<a class="tool'+(f.k==="dogrulayici"?' feature':'')+'" href="'+featLink(f)+'"><span class="ico">'+ico(f.sec)+'</span><b>'+esc(fAd(f))+'</b><span class="d">'+esc(fD(f))+'</span><em><span class="pill live">'+esc(ui("live"))+'</span>'+(ls.includes(L)?'':'<span class="tag">'+esc(ls.map(x=>CEVIRI[x].ad).join(", "))+'</span>')+'</em></a>'; }).join("") + '</div></section>';
+  h += '<section><h2>'+esc(ui("sections"))+'</h2><div class="sections">' + SECTIONS.map(s=>{
+    const c = {live:0,prep:0,plan:0}; s.ozellik.forEach(f=>c[f.s]++); const n = s.ozellik.length || 1;
+    return '<a class="sec" href="#'+s.id+'"><div class="h">'+ico(s.id)+'<h3>'+esc(sAd(s))+'</h3></div><p>'+esc(sKisa(s))+'</p><div class="bar" aria-hidden="true"><i style="width:'+(100*c.live/n)+'%"></i><i class="p" style="width:'+(100*c.prep/n)+'%"></i></div><div class="counts">'+["live","prep","plan"].filter(k=>c[k]).map(k=>'<span class="pill '+k+'">'+c[k]+' · '+esc(ui(k))+'</span>').join("")+'</div></a>';
   }).join("") + '</div></section>';
-  h += '<p class="principle">'+ui("principle")+'</p>';
+  h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
   return h;
 }
 function viewSection(id){
   const s = SECTIONS.find(x=>x.id===id); if(!s) return viewHome();
-  let h = '<section><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section>';
+  let h = '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section>';
   h += '<div class="legend">'+pill("live")+' '+esc(ui("legLive"))+' '+pill("prep")+' '+esc(ui("legPrep"))+' '+pill("plan")+' '+esc(ui("legPlan"))+'</div>';
   h += '<ul class="feats">' + s.ozellik.map(f=>{
     const l = featLink(f);
-    return '<li class="feat"><header><h3>'+esc(fAd(f))+'</h3>'+pill(f.s)+'</header><p>'+esc(fD(f))+'</p>'+(l?'<a class="go" href="'+l+'">'+esc(ui("open"))+'</a>'+(f.mod?' '+langNote(f.mod,f.hash):''):'')+'</li>';
+    return '<li class="feat '+f.s+'"><header><h3>'+esc(fAd(f))+'</h3>'+pill(f.s)+'</header><p>'+esc(fD(f))+'</p>'+(l?'<a class="go" href="'+l+'">'+esc(ui("open"))+ico("arrow","arrow")+'</a>'+(f.mod?' '+langNote(f.mod,f.hash):''):'')+'</li>';
   }).join("") + '</ul>';
   return h;
 }
@@ -256,7 +353,7 @@ function show(keepScroll){
     cur = MODULES[r.mod].bolum;
     host.hidden = false; document.body.classList.add("mod");
     const sec = SECTIONS.find(s=>s.id===cur);
-    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">'+(T().dir==="rtl"?"→ ":"← ")+esc(sAd(sec))+'</a><span class="eyebrow">'+esc(mAd(r.mod))+'</span>'+langNote(r.mod, r.sub)+'</div>';
+    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">'+ico("back")+esc(sAd(sec))+'</a><span class="eyebrow">'+esc(mAd(r.mod))+'</span>'+langNote(r.mod, r.sub)+'</div>';
     const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) window.scrollTo(0,0);
     const want = r.sub || DEF_SUB[r.mod] || "";
     const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;
@@ -270,4 +367,6 @@ function show(keepScroll){
   document.querySelectorAll("#menu a").forEach(a=>{ if (a.getAttribute("href")==="#"+cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 window.addEventListener("hashchange", ()=>show()); renderChrome(); show();
+// "İçeriğe geç" bağlantısı adresi değiştirmeden içeriğe odaklanır (hash yönlendirmesini tetiklemesin).
+document.getElementById("skip").addEventListener("click", e=>{ e.preventDefault(); (document.body.classList.contains("mod") ? host.querySelector("iframe:not([hidden])") : view).focus(); });
 </script>

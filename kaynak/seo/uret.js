@@ -258,7 +258,7 @@ if (ADA) for (const [l, a] of Object.entries(M.ada)) {
   const own = modLangs('vize').includes(l) && a.p.startsWith('/' + l + '/vize/');
   const gr = l === 'tr' ? turkList.find(t => t.u.iso === 'GR') : null;
   let extra = '<p class="seo-durum"><b>' + esc(ADA.metin[l] || ADA.metin.en) + '</b></p>' + a.n.map(x => '<p>' + esc(x) + '</p>').join('');
-  extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(ADA.kaynak) + '" rel="noopener">' + esc(ADA.kaynak_adi) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
+  extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(ADA.kaynak) + '" rel="noopener">' + esc(((M.ada[l] || {}).kaynak_adi ? M.ada[l].kaynak_adi + (ADA.kaynak_adi.match(/, [\d.]+$/) || [''])[0] : ADA.kaynak_adi)) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
   extra += '<p><a href="' + (l === 'tr' ? '/tr/basvuru-gr/' : '/' + l + '/sihirbaz-gr/') + '">' + esc(a.v) + '</a>' + (gr ? ' · <a href="/tr/vize/' + gr.sl + '/">' + esc(gr.ad) + '</a>' : '') + '</p>';
   add({path: a.p, lang: l, key: 'vize', group: 'ada', title: sfx(fill(a.t, {y: yil})), h1: fill(a.t, {y: yil}).replace(/ \(\d{4}\)/, ''), desc: a.d, extra,
     crumbs: [[ui(l).ana, '/' + l + '/']], dateModified: TRV.son_kontrol, basedOn: ADA.kaynak, country: own, noRoute: !own, top: !own});

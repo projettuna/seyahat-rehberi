@@ -10,4 +10,5 @@ Her bilgi satırı resmi kaynağını ve son kontrol tarihini taşır.
 - `kaynak/seo/`: SEO üreticisi, sayfa başlıkları ve açıklamaları (`metinler.json`), çerez onayı ve GA4 (`cerez.json`, `cerez.js`).
 - `google*.html`: Search Console doğrulama dosyası, silinmemeli.
 - `kaynak/`: modüllerin kaynak dosyaları ve veri setleri.
+- `.well-known/security.txt`: güvenlik açığı bildirim adresi (Expires yılda bir yenilenmeli).
 - `kaynak/nobetci/kaynaklar.json`: günlük nöbetçinin izlediği resmi kaynaklar.

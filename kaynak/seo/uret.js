@@ -100,7 +100,8 @@ const sfx = t => t.length > 52 ? t : t + ' | VeroTrip';
 for (const l of LANGS) {
   add({path: '/' + l + '/', lang: l, key: 'ana', group: 'ana', title: evd(l)[0], desc: evd(l)[1], crumbs: []});
   for (const b of YAPI.bolumler) {
-    add({path: '/' + l + '/' + b.id + '/', lang: l, key: b.id, group: 'b:' + b.id, title: sfx(tL(l, b.ad)), desc: tL(l, b.kisa),
+    const bt = (M.bolum && M.bolum[b.id] && M.bolum[b.id][l]) || tL(l, b.ad);
+    add({path: '/' + l + '/' + b.id + '/', lang: l, key: b.id, group: 'b:' + b.id, title: sfx(bt), desc: tL(l, b.kisa), noindex: !!b.gizli,
       crumbs: [[ui(l).ana, '/' + l + '/']]});
   }
 }
@@ -376,7 +377,7 @@ function page(p, opt = {}) {
 // Ana sayfa (/) ve bölüm sayfaları için özet bloğu yok; kabuk zaten başlık ve kartları çizer.
 for (const p of pages) {
   const noBlock = p.noBlock || (p.key === 'ana' && !p.noRoute) || p.group.startsWith('b:');
-  write(p.path.slice(1) + 'index.html', page(p, {noBlock, vt: p.noRoute ? {path: p.path, key: '__yok', title: p.title} : null}));
+  write(p.path.slice(1) + 'index.html', page(p, {noBlock, noindex: !!p.noindex, vt: p.noRoute ? {path: p.path, key: '__yok', title: p.title} : null}));
 }
 // Kök: dil seçimi tarayıcıdan (x-default)
 const root = {path: '/', lang: 'en', key: 'ana', group: 'ana', title: 'VeroTrip: official-source visa and travel guide in 11 languages', desc: M.ev.en[1] + ' ' + M.ev.tr[1], crumbs: []};
@@ -393,7 +394,7 @@ for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
 // ---------- 4. sitemap.xml ve robots.txt ----------
 const today = new Date().toISOString().slice(0, 10);
 let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
-for (const p of [root].concat(pages)) {
+for (const p of [root].concat(pages.filter(x => !x.noindex))) {
   const a = alt[p.group] || {};
   sm += '<url><loc>' + SITE + p.path + '</loc><lastmod>' + (p.dateModified || today) + '</lastmod>';
   if (Object.keys(a).length > 1) sm += Object.entries(a).map(([l, u]) => '<xhtml:link rel="alternate" hreflang="' + l + '" href="' + SITE + u + '"/>').join('');

@@ -50,6 +50,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .perm .pi p{margin:0;font-size:14px;color:var(--muted);grid-column:1}
 .perm .pi b{grid-column:1}
 .perm .pi .btn{grid-column:2;grid-row:1 / span 2}
+.perm .pi > span{grid-column:1 / -1}
+.perm .pi .btn{max-width:14em;white-space:normal;text-align:center}
 @media (max-width:520px){.perm .pi{grid-template-columns:minmax(0,1fr)}.perm .pi .btn{grid-column:1;grid-row:auto;justify-self:start}}
 form.trip-f{display:grid;gap:14px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}

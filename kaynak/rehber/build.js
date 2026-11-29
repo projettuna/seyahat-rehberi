@@ -22,6 +22,9 @@ const MODULES = {
 const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap';
 const TEMA = fs.readFileSync(__dirname + '/tema.css', 'utf8');
 const temaModul = html => html.replace(/https:\/\/fonts\.googleapis\.com\/css2\?family=Bricolage[^"']*/g, FONTS) + '<style id="rehber-tema">' + TEMA + '</style>';
+require('./ulke-ozet.js');
+const ULKE = fs.readFileSync(__dirname + '/ulkeler-ozet.json', 'utf8').replace(/<\//g, '<\\/'), ULKEUI = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/ulke-ui.json', 'utf8'))).replace(/<\//g, '<\\/');
+const SHZ = (()=>{ try { return fs.readFileSync(P + 'sihirbaz/kurallar.json', 'utf8').replace(/<\//g, '<\\/'); } catch(e) { return 'null'; } })();
 const out = {};
 for (const [id, m] of Object.entries(MODULES)) out[id] = {ad: m.ad, bolum: m.bolum, html: temaModul(fs.readFileSync(m.dosya, 'utf8'))};
 const json = JSON.stringify(out).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
@@ -30,6 +33,8 @@ for (const l of ['tr','en','de','fr','nl','es','it','ru','ar','zh','ja']) C[l] =
 // Tasarım katmanının metinleri (kısa menü adları, güven şeridi) ayrı dosyada; her dilin ui nesnesine eklenir.
 const TAS = JSON.parse(fs.readFileSync(__dirname + '/ceviri/tasarim.json', 'utf8'));
 for (const l of Object.keys(C)) { const d = TAS[l] || TAS.en; C[l].ui.navs = d.nav; C[l].ui.trust = d.trust; C[l].ui.skip = d.skip; C[l].ui.footer = d.footer; C[l].ui.brand = TAS.brand; C[l].ui.theme = d.theme; }
-const t = fs.readFileSync(__dirname + '/shell.html', 'utf8').replace('/*__TEMA__*/', () => TEMA).replace('__FONTS__', FONTS).replace('__YAPI__', () => JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/yapi.json', 'utf8'))).replace(/<\//g, '<\\/')).replace('__CEVIRI__', () => JSON.stringify(C).replace(/<\//g, '<\\/'));
-fs.writeFileSync(P + 'rehber/seyahat-rehberi.html', t.replace('__MODULES__', () => json));
+const t = fs.readFileSync(__dirname + '/shell.html', 'utf8').replace('/*__TEMA__*/', () => TEMA).replace('__FONTS__', FONTS).replace('__YAPI__', () => JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/yapi.json', 'utf8'))).replace(/<\//g, '<\\/')).replace('__ULKE__', () => ULKE).replace('__ULKEUI__', () => ULKEUI).replace('__SIHIRBAZ__', () => SHZ).replace('__CEVIRI__', () => JSON.stringify(C).replace(/<\//g, '<\\/'));
+// Site araması (arama/kaynak/build.js üretir): ayrı script olarak kabuğun sonuna eklenir.
+const ARAMA = fs.existsSync(P + 'arama/arama.js') ? fs.readFileSync(P + 'arama/arama.js', 'utf8').replace(/<\/script/gi, '<\\/script') : '';
+fs.writeFileSync(P + 'rehber/seyahat-rehberi.html', t.replace('__MODULES__', () => json).replace('/*__ARAMA__*/', () => ARAMA));
 console.log('ok', (fs.statSync(P + 'rehber/seyahat-rehberi.html').size / 1024).toFixed(1) + ' KB');

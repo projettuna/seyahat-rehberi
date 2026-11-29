@@ -496,6 +496,17 @@
    "siklik": "aylik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "etkinlik-goturkiye",
+   "modul": "etkinlik",
+   "konu": "Türkiye'deki yaklaşan etkinlikler, GoTürkiye (Kültür ve Turizm Bakanlığı)",
+   "url": "https://goturkiye.com/tr/turkiye-events",
+   "son_bilinen": "29.11.2026: 40 yaklaşan etkinlik (İstanbul 33, Ankara 4, İzmir 1, Konya 1, Trabzon 1). Yeni etkinlikleri etkinlikler.json'a ekle, bitenler sayfada kendiliğinden gizlenir.",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

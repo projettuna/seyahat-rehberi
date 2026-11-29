@@ -1,7 +1,7 @@
 /* VeroTrip service worker: çevrimdışı çalışma, seyahat uyarıları için cihazda bildirim, ileride push.
    Seyahatler ve izinler IndexedDB "verotrip"/"kv" deposunda (Seyahatim modülü yazar); hiçbiri sunucuya gitmez.
    Yayında bir dosya değişince SURUM'ü artırın. */
-const SURUM = "vt-2026-11-29l";
+const SURUM = "vt-2026-11-29m";
 const CORE = ["/", "/uyari-motoru.js", "/site.webmanifest", "/pwa.js", "/marka/icon-192.png", "/marka/icon-512.png", "/marka/bildirim-rozet-96.png", "/veri/seyahatim.json", "/uyarilar.json"];
 const FONT = "vt-font";
 

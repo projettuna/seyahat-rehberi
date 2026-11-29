@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
   issues: write
-concurrency: { group: islev-testi, cancel-in-progress: true }
+concurrency: { group: "islev-testi-${{ github.ref }}", cancel-in-progress: true }   # PR başına ayrı; bir PR diğerinin testini iptal etmesin (main koruması "test" başarısını şart koşuyor)
 jobs:
   test:
     runs-on: ubuntu-latest

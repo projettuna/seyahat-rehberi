@@ -25,7 +25,7 @@ jobs:
       - run: npm run android
       - run: ./gradlew assembleDebug --no-daemon
         working-directory: uygulama/android
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: verotrip-android-debug, path: uygulama/android/app/build/outputs/apk/debug/app-debug.apk }
 
   ios:
@@ -42,5 +42,5 @@ jobs:
         working-directory: uygulama/ios/App
       - run: cd build/Build/Products/Debug-iphonesimulator && zip -qr ../../../../VeroTrip-simulator.zip App.app
         working-directory: uygulama/ios/App
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: verotrip-ios-simulator, path: uygulama/ios/App/VeroTrip-simulator.zip }

@@ -187,6 +187,8 @@ function countryCard(id){
   return h+'</div>';
 }
 
+// Reklam kutusu metni sitenin diline göre (kaynak: rehber/kaynak/ulke-ui.json adTag/adD, ortaklar.json cta).
+const AD = {"tr": ["Reklam", "VeroTrip, DiscoverCars ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.", "Araç kiralama fiyatlarını karşılaştır"], "en": ["Reklam · Advertisement", "VeroTrip is a DiscoverCars partner. If you buy through this link we may earn a commission; your price does not change.", "Compare car rental prices"], "de": ["Reklam · Anzeige", "VeroTrip ist Partner von DiscoverCars. Bei einem Kauf über diesen Link erhalten wir eventuell eine Provision; Ihr Preis ändert sich nicht.", "Mietwagenpreise vergleichen"], "fr": ["Reklam · Publicité", "VeroTrip est partenaire de DiscoverCars. Si vous achetez via ce lien, nous pouvons toucher une commission ; votre prix ne change pas.", "Comparer les prix de location de voiture"], "nl": ["Reklam · Advertentie", "VeroTrip is partner van DiscoverCars. Koopt u via deze link, dan kunnen wij commissie ontvangen; uw prijs verandert niet.", "Vergelijk autohuurprijzen"], "es": ["Reklam · Publicidad", "VeroTrip es socio de DiscoverCars. Si compra a través de este enlace, podemos recibir una comisión; su precio no cambia.", "Comparar precios de alquiler de coches"], "it": ["Reklam · Pubblicità", "VeroTrip è partner di DiscoverCars. Se acquisti tramite questo link possiamo ricevere una commissione; il tuo prezzo non cambia.", "Confronta i prezzi del noleggio auto"], "ru": ["Reklam · Реклама", "VeroTrip — партнёр DiscoverCars. При покупке по этой ссылке мы можем получить комиссию; ваша цена не меняется.", "Сравнить цены на аренду авто"], "ar": ["Reklam · إعلان", "VeroTrip شريك لـ DiscoverCars. إذا اشتريت عبر هذا الرابط فقد نحصل على عمولة؛ ولا يتغير السعر الذي تدفعه.", "قارن أسعار تأجير السيارات"], "zh": ["Reklam · 广告", "VeroTrip 是 DiscoverCars 的合作伙伴。通过此链接购买，我们可能获得佣金；您的价格不变。", "比较租车价格"], "ja": ["Reklam · 広告", "VeroTrip は DiscoverCars のパートナーです。このリンクから購入すると当サイトに手数料が入る場合がありますが、価格は変わりません。", "レンタカー料金を比較"]};
 function viewRota(){
   let h = '<section><h2>Rotanızı seçin</h2><p class="intro">Ülkeler yol sırasıyla gösteriliyor. Seçiminiz bu tarayıcıda hatırlanır.</p><div class="routes">';
   for (const [k,r] of Object.entries(ROUTES)) h += '<button class="route" data-r="'+k+'" aria-pressed="'+(k===route)+'"><b>'+esc(r.ad)+'</b><span>'+esc(r.alt)+'</span></button>';
@@ -196,7 +198,8 @@ function viewRota(){
     h += '<li class="stop"><div class="rail"><span class="node"></span></div><div>'+countryCard(id)+(r.feribot===id?'<div class="ferry">Feribot: İtalya limanlarından Yunanistan\'a. Firma ve sefer bilgisi Faz 2\'de eklenecek.</div>':'')+'</div></li>';
   });
   // Reklam (Ticaret, 29.11.2026; kaynak rehber/kaynak/ortaklar.json "discovercars"): yalnız bu rota görünümünde, script/görsel yok.
-  h += '</ol></section><aside class="vt-ad" aria-label="Reklam"><span class="vt-ad-tag">Reklam · Advertisement</span><p class="vt-ad-d">VeroTrip, DiscoverCars ortağıdır; bu bağlantıdan komisyon alabiliriz, fiyat sizin için değişmez.</p><a class="vt-ad-go" href="https://www.discovercars.com/?a_aid=verotrip" target="_blank" rel="sponsored nofollow noopener">Araç kiralama fiyatlarını karşılaştır</a></aside>';
+  { const a = AD[window.SITE_LANG] || AD.tr;
+    h += '</ol></section><aside class="vt-ad" aria-label="'+esc(a[0])+'"><span class="vt-ad-tag">'+esc(a[0])+'</span><p class="vt-ad-d">'+esc(a[1])+'</p><a class="vt-ad-go" href="https://www.discovercars.com/?a_aid=verotrip" target="_blank" rel="sponsored nofollow noopener">'+esc(a[2])+'</a></aside>'; }
   h += '<div class="cta"><span>Vinyet ya da randevu için açtığınız site resmi mi?</span><a href="https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d" target="_blank" rel="noopener">Bu site resmi mi? aracını açın</a></div>';
   return h;
 }
@@ -244,7 +247,7 @@ document.getElementById("view").addEventListener("change", e => {
   done[i.dataset.k]=i.checked; try{localStorage.setItem("sy-check",JSON.stringify(done));}catch(_){}
   document.getElementById("prog").textContent = CHECK.filter(c=>done[c[0]]).length+" / "+CHECK.length+" hazır";
 });
-window.addEventListener("hashchange", show); show();
+window.addEventListener("hashchange", show); window.onSiteLang = () => show(); show();
 </script>
 <style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
    build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.

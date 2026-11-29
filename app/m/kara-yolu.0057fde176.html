@@ -195,7 +195,9 @@ function viewRota(){
   r.yol.forEach(id => {
     h += '<li class="stop"><div class="rail"><span class="node"></span></div><div>'+countryCard(id)+(r.feribot===id?'<div class="ferry">Feribot: İtalya limanlarından Yunanistan\'a. Firma ve sefer bilgisi Faz 2\'de eklenecek.</div>':'')+'</div></li>';
   });
-  h += '</ol></section><div class="cta"><span>Vinyet ya da randevu için açtığınız site resmi mi?</span><a href="https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d" target="_blank" rel="noopener">Bu site resmi mi? aracını açın</a></div>';
+  // Reklam (Ticaret, 29.11.2026; kaynak rehber/kaynak/ortaklar.json "discovercars"): yalnız bu rota görünümünde, script/görsel yok.
+  h += '</ol></section><aside class="vt-ad" aria-label="Reklam"><span class="vt-ad-tag">Reklam · Advertisement</span><p class="vt-ad-d">VeroTrip, DiscoverCars ortağıdır; bu bağlantıdan komisyon alabiliriz, fiyat sizin için değişmez.</p><a class="vt-ad-go" href="https://www.discovercars.com/?a_aid=verotrip" target="_blank" rel="sponsored nofollow noopener">Araç kiralama fiyatlarını karşılaştır</a></aside>';
+  h += '<div class="cta"><span>Vinyet ya da randevu için açtığınız site resmi mi?</span><a href="https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d" target="_blank" rel="noopener">Bu site resmi mi? aracını açın</a></div>';
   return h;
 }
 

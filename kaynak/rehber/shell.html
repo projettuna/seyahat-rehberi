@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://verotrip.com/">
 <meta property="og:image" content="https://verotrip.com/marka/verotrip-paylasim.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VeroTrip – Yola çıkmadan önce doğru bilgi">
+<meta property="og:image:alt" content="VeroTrip – Seyahat bilgisi, resmi kaynağından">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="marka/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -136,7 +136,25 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .hero{position:relative;padding-bottom:clamp(40px,6vw,72px);background:radial-gradient(900px 420px at 50% -8%,color-mix(in srgb,#5fa3e0 22%,transparent),transparent 70%),radial-gradient(700px 260px at 88% 108%,rgba(224,119,58,.16),transparent 70%),linear-gradient(180deg,var(--hero-a) 0%,var(--hero-b) 100%)}
 .hero>*{position:relative;z-index:1}
 .rtwrap{position:relative}
-.hero .harc{position:absolute;z-index:0;left:-8%;top:-48px;width:116%;max-width:none;height:200px;pointer-events:none;opacity:.7}
+/* Hero v3: iki sütun (metin + seçici), yanlarda boşluk yok; arka planda hafif nokta dokusu (harita hissi), görsel dosya yok. */
+.hero{background:linear-gradient(180deg,var(--hero-a,#eaf2fb),var(--bg) 92%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--hero-ink) 18%,transparent) 1px,transparent 1.6px);background-size:20px 20px;-webkit-mask-image:radial-gradient(70% 80% at 78% 30%,#000 0,transparent 75%);mask-image:radial-gradient(70% 80% at 78% 30%,#000 0,transparent 75%)}
+.hero .hgrid{max-width:var(--w);margin-inline:auto}
+@media (min-width:1000px){
+ .hero{text-align:start;padding-top:clamp(56px,6vw,88px)}
+ .hero .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31rem);gap:clamp(40px,5vw,72px);align-items:start}
+ .hero .hcopy>*{margin-inline:0}
+ .hero h1{max-width:12ch}
+ .hero .lede{max-width:40ch}
+ .hero .search{margin-inline:0;max-width:34rem}
+ .hero .trust{justify-content:flex-start;max-width:34rem}
+ .hero .rt{margin:0;max-width:none}
+ .hero .rtbar{grid-template-columns:minmax(0,1fr)}
+ .hero .rtarrow{height:18px;width:auto;margin:-2px 0 -6px;transform:rotate(90deg)}
+ .hero h1{max-width:13ch}
+ .hero .hcopy{padding-top:var(--s5)}
+}
+
 .rtwrap .rt{position:relative;z-index:1}
 @media (max-width:640px){.hero .harc{display:none}}
 .harc-dots{fill:none;stroke:currentColor;stroke-opacity:.16;stroke-width:2;stroke-dasharray:1 10;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -198,6 +216,22 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .rthead small{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .rthead b{font-family:var(--f-display);font-size:1.35rem;letter-spacing:-.01em}
 .dest .st.dwait{opacity:.5}
+.ppan{min-width:0;margin:0}
+.ppan h2{font-size:var(--t-h3,19px);margin:0 0 var(--s3)}
+.pphsel{max-width:460px;margin-bottom:var(--s4)}
+.ppchips{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0}
+.ppchips button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px 4px 4px;font:inherit;font-size:13px;cursor:pointer}
+.ppchips button:first-child{padding-inline-start:12px}
+.ppchips button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--ring)}
+.ppq{width:100%;box-sizing:border-box;margin:0 0 var(--s3);padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.pplist{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pplist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;background:var(--surface);min-height:52px;box-sizing:border-box;height:100%}
+.pplist a:hover{box-shadow:var(--lift)}
+.pplist .flag{width:28px;height:21px;border-radius:4px}
+.pplist .rtn{display:grid;gap:2px;min-width:0}.pplist .rtn b{font-weight:600}.pplist .rtn small{font-size:12.5px;color:var(--muted)}
+.pplist .st{font-size:12px;padding:3px 8px;text-align:center}
+.ppnone{color:var(--muted);padding:8px}
+@media (max-width:640px){.pplist a{grid-template-columns:auto minmax(0,1fr);row-gap:4px}.pplist .st{grid-column:2;justify-self:start}}
 @media (max-width:640px){.rtlist a{grid-template-columns:auto minmax(0,1fr);row-gap:6px}.rtlist .st{grid-column:2;justify-self:start}}
 @media (max-width:640px){.rtbar{grid-template-columns:minmax(0,1fr)}.rtarrow{height:18px;width:auto;margin:-2px 0 -6px;transform:rotate(90deg)}[dir="rtl"] .rtarrow{transform:rotate(90deg)}.rt{padding:var(--s3);margin-inline:calc(-1*var(--s1))}.rtlist a{grid-template-columns:auto minmax(0,1fr)}.rtlist .st{grid-column:2;justify-self:start}}
 .hero .scene{display:block;width:100vw;max-width:none;margin:clamp(32px,5vw,56px) calc(50% - 50vw) 0;height:min(18.3vw,230px)}
@@ -564,10 +598,10 @@ const SECTIONS = [
     {k:"giris-sorun", ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
     {k:"esim", ad:"eSIM ve yurt dışında internet", d:"Türk operatörlerinin yurt dışı paketleri ve eSIM uygulamaları fiyatlarıyla, TL karşılığına göre sıralı; Türkiye'den erişimi engelli sağlayıcılar işaretli.", s:"live", mod:"esim"}
   ]},
-  {id:"yol", ad:"Yol ve sıla yolu", kisa:"Arabayla ve uçakla yolculuk: rotalar, ücretler, sınır kapıları, hava durumu ve grev uyarıları.", ozellik:[
-    {k:"sila", ad:"Avrupa kara yolu ve sıla yolu rehberi", d:"Üç rota; ülke ülke vinyet ve otoyol ücretleri, hız limitleri, ekipman, yakıt fiyatları.", s:"live", mod:"kara-yolu", hash:"rota"},
-    {k:"kapilar", ad:"Sınır kapıları", d:"Bulgaristan ve Yunanistan kapıları, karşı taraftaki adlarıyla.", s:"live", mod:"kara-yolu", hash:"kapilar"},
-    {k:"yol-liste", ad:"Yola çıkmadan kontrol listesi", d:"Pasaport, yeşil kart, vinyet, HGS, ekipman; işaretleyerek ilerleyin.", s:"live", mod:"kara-yolu", hash:"liste"},
+  {id:"yol", ad:"Arabayla Avrupa'da yolculuk", kisa:"Arabayla ve uçakla yolculuk: rotalar, ücretler, sınır kapıları, hava durumu ve grev uyarıları.", ozellik:[
+    {k:"sila", ad:"Ülke ülke vinyet, otoyol ücreti ve hız limitleri", d:"Avrupa'nın transit ülkelerinde resmî vinyet ve otoyol ücretleri, hız limitleri, zorunlu ekipman ve haftalık yakıt fiyatları; Türkiye'ye uzanan üç rota.", s:"live", mod:"kara-yolu", hash:"rota"},
+    {k:"kapilar", ad:"Türkiye ile Avrupa arası: sınır kapıları", d:"Türkiye'nin Bulgaristan ve Yunanistan kara kapıları, karşı taraftaki adlarıyla.", s:"live", mod:"kara-yolu", hash:"kapilar"},
+    {k:"yol-liste", ad:"Türkiye ile Avrupa arası: yola çıkmadan kontrol listesi", d:"Pasaport, yeşil kart, vinyet, Türkiye otoyolları için HGS, ekipman; işaretleyerek ilerleyin.", s:"live", mod:"kara-yolu", hash:"liste"},
     {k:"yakit", ad:"Yakıt alırken dikkat edilecekler", d:"AB pompa etiketleri (daire benzin, kare dizel, eşkenar dörtgen gaz), aracınıza uygun yakıtı seçme, yanlış yakıtta ne yapılır; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"yakit"},
     {k:"kapi-yogunluk", ad:"Kapı yoğunluğu uyarıları ve anlık bildirim", d:"\"İpsala yoğun, Pazarkule'yi kullanın\" gibi uyarılar. Resmi anlık veri kaynağı aranıyor.", s:"plan"},
     {k:"yesil-kart", ad:"Yeşil kart fiyatları", d:"Satış yok; fiyat karşılaştırması, kaynak ve tarihle.", s:"plan"},
@@ -681,10 +715,10 @@ function featCard(f){
 const SCENE = '<svg class="scene" viewBox="0 80 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="vt-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9ad6"/><stop offset="1" stop-color="#0b5cad"/></linearGradient></defs><path d="M0 170 L120 120 L190 150 L290 90 L380 140 L470 110 L560 160 L1200 160 L1200 300 L0 300Z" fill="#c9dbee" opacity=".55"/><circle cx="910" cy="150" r="62" fill="#f0955c" opacity=".92"/><rect x="0" y="178" width="1200" height="122" fill="url(#vt-sea)"/><path d="M640 205h120M820 232h160M560 258h90M1010 268h110" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><path d="M0 300 L0 196 C70 176 140 168 210 172 C300 176 360 150 430 148 C470 147 500 160 520 178 L560 300Z" fill="#f2e4cc"/><g fill="#fff"><rect x="120" y="150" width="46" height="34" rx="3"/><rect x="176" y="140" width="40" height="44" rx="3"/><rect x="232" y="152" width="52" height="30" rx="3"/><rect x="300" y="128" width="44" height="52" rx="3"/><rect x="356" y="138" width="40" height="40" rx="3"/></g><g fill="#0b5cad"><path d="M176 140a20 20 0 0 1 40 0z"/><path d="M300 128a22 22 0 0 1 44 0z"/></g><g fill="#c45a2c"><rect x="132" y="162" width="9" height="12" rx="4"/><rect x="244" y="162" width="9" height="12" rx="4"/><rect x="366" y="152" width="9" height="12" rx="4"/></g><path d="M760 214 L760 170 L790 212Z" fill="#fff"/><path d="M752 216 L800 216 L794 224 L758 224Z" fill="#fff"/></svg>';
 function viewHome(){
   const c1 = INV["dogrulayici"];
-  let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
-  h += '<div class="rtwrap">'+HERO_ARC+viewRoute()+'</div>';
+  let h = '<section class="hero"><div class="hgrid"><div class="hcopy"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
   h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("searchPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
-  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></section>';
+  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></div>';
+  h += '<div class="rtwrap">'+viewRoute()+'</div></div></section>';
   h += viewPopular() + viewNews();
   // Kitle yolları: üç kitle eşit ağırlıkta; Türkçe dışındaki dillerde ziyaretçi yolu önce.
   const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen"));
@@ -742,9 +776,15 @@ function viewSection(id){
   if (id==="ulkeler") return viewCountries(s);
   if (s.gizli) return '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
   let h = '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
-  if (s.gruplar.length>1) h += '<nav class="jump" aria-label="'+esc(sAd(s))+'">'+s.gruplar.map(g=>'<button type="button" data-jump="g-'+g.id+'">'+esc(gAd(g))+'</button>').join("")+'</nav>';
+  let gruplar = s.gruplar;
+  if (id==="pasaport"){ const f = RS.from || "";
+    if (f && f!=="TR"){ const tr = []; gruplar = s.gruplar.map(g=>({...g, feats:g.feats.filter(x=>x.kitle==="cikis" ? (tr.push(x), false) : true)})).filter(g=>g.feats.length);
+      if (tr.length) gruplar = gruplar.concat([{id:"tr", ad:Object.fromEntries(Object.keys(ULKEUI).map(l=>[l, ULKEUI[l].forTR])), feats:tr}]); }
+    else if (f==="TR") gruplar = s.gruplar.map(g=>({...g, feats:g.feats.slice().sort((a,b)=>(b.kitle==="cikis")-(a.kitle==="cikis"))})); }
+  if (gruplar.length>1) h += '<nav class="jump" aria-label="'+esc(sAd(s))+'">'+gruplar.map(g=>'<button type="button" data-jump="g-'+g.id+'">'+esc(gAd(g))+'</button>').join("")+'</nav>';
   h += '</section>';
-  h += s.gruplar.map(g=>{
+  if (id==="pasaport"){ h += viewPass(); setTimeout(ppShow, 0); }
+  h += gruplar.map(g=>{
     const live = g.feats.filter(isLive), soon = g.feats.filter(f=>!isLive(f));
     return '<section class="grp" id="g-'+g.id+'"><h2>'+esc(gAd(g))+'</h2>'+(live.length?'<div class="cards">'+live.map(featCard).join("")+'</div>':'')+
       (soon.length?'<details class="soon"'+(live.length?'':' open')+'><summary>'+esc(yui("soon"))+' <span class="n">'+soon.length+'</span></summary><ul>'+soon.map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></details>':'')+'</section>';
@@ -853,11 +893,50 @@ function rtGuess(){
   return L==="tr" ? "TR" : "";
 }
 function rtRefresh(){ const el = document.getElementById("rt"); if (!el) return; el.outerHTML = viewRoute(); pathLinks(); rtShow(); }
+// Pasaport merkezli veri (İçerik): /veri/pasaport/<ISO>.json, yalnız seçilen pasaport yüklenir.
+async function ppGet(f){ if (!f) return null; const [ix, j] = await Promise.all([rtGet("pasaport/index.json"), rtGet("pasaport/"+f+".json")]); return j && j.hedefler ? {ix:ix||{}, j} : null; }
+const ppStay = v => !v ? null : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
+function pvSrc(ix, k){ if (k==="turk-vatandaslari") return ["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
+  const a = ((ix.kaynaklar||{})[k]||[])[0]; return a ? [a.ad, a.url] : ["",""]; }
+const PP = {st:"", q:""};
+function viewPass(){
+  const f = RS.from || "";
+  return '<section class="ppan" id="ppan"><h2>'+esc(uu("ppH"))+'</h2><div class="rtsel pphsel">'+(f?flag(f):'<span class="flag any">'+ico("ulkeler")+'</span>')+
+    '<select id="ppfrom" aria-label="'+esc(uu("rtFrom"))+'"><option value="">'+esc(uu("rtFrom"))+'</option>'+rtOpts(f).replace(/<option value="">[^<]*<\/option>/,"")+'</select></div><div id="ppres" aria-live="polite"></div></section>';
+}
+async function ppShow(){
+  const box = document.getElementById("ppres"); if (!box) return; const f = RS.from;
+  if (!f){ box.innerHTML = ""; return; }
+  const pr = await ppGet(f); if (RS.from!==f) return;
+  if (!pr){ box.innerHTML = '<p class="rtnote">'+esc(uu("rtNo"))+'</p>'; return; }
+  const H = pr.j.hedefler, ks = Object.keys(H).filter(k=>k!==f), c = {};
+  ks.forEach(k=>{ const d = H[k].durum; c[d] = (c[d]||0)+1; });
+  const easy = ks.filter(k=>["vizesiz","serbest_dolasim","on_izin","evize","kapida"].includes(H[k].durum)).length;
+  const srcs = [...new Set(ks.map(k=>H[k].kaynak))].map(k=>pvSrc(pr.ix,k)).filter(x=>x[1]);
+  const q = PP.q.toLocaleLowerCase(L), list = ks.filter(k=>(!PP.st || H[k].durum===PP.st) && (!q || cName(k).toLocaleLowerCase(L).includes(q))).sort((a,b)=>cName(a).localeCompare(cName(b), L));
+  box.innerHTML = '<div class="rtcard"><div class="rthead">'+flag(f)+'<div><small>'+esc(uu("rtFrom"))+'</small><b>'+esc(cName(f))+'</b></div></div>'+
+    '<p class="rtsum">'+esc(fmt(uu("rtSum2"),{n:ks.length, m:easy}))+'</p>'+
+    '<div class="ppchips" role="group"><button type="button" data-pst=""'+(PP.st?'':' aria-pressed="true"')+'>'+esc(uu("ppAll"))+' <b>'+ks.length+'</b></button>'+
+      Object.keys(c).sort((a,b)=>c[b]-c[a]).map(d=>'<button type="button" data-pst="'+d+'"'+(PP.st===d?' aria-pressed="true"':'')+'>'+stPill(d)+' <b>'+c[d]+'</b></button>').join("")+'</div>'+
+    '<input id="ppq" type="search" class="ppq" placeholder="'+esc(uu("ppQ"))+'" value="'+esc(PP.q)+'" autocomplete="off">'+
+    '<ul class="pplist">'+(list.length?list.map(k=>{ const x = H[k], st = ppStay(x.sure);
+      return '<li><a href="'+ulkeLink(k)+'">'+flag(k)+'<span class="rtn"><b>'+esc(cName(k))+'</b>'+(st?'<small>'+esc(uu("rtStay"))+': '+esc(st)+'</small>':'')+'</span>'+stPill(x.durum)+'</a></li>'; }).join(""):'<li class="ppnone">'+esc(uu("ppNone"))+'</li>')+'</ul>'+
+    '<p class="rtnote">'+esc(fmt(uu("ppCov"),{n:ks.length}))+'</p>'+
+    '<p class="rtsrc">'+srcs.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(" · ")+' · '+esc(uu("checked"))+' '+esc(dmy(pr.j.son_kontrol))+age(pr.j.son_kontrol, 45)+'</p></div>';
+  pathLinks();
+  if (PP.focus){ const i = document.getElementById("ppq"); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } PP.focus = 0; }
+}
+view.addEventListener("change", e=>{ if (e.target.id!=="ppfrom") return; RS.from = e.target.value; RS.touched = 1; RS.guess = 0; rtSave(); PP.st = ""; PP.q = "";
+  view.innerHTML = viewSection("pasaport"); pathLinks(); ppShow(); });
+view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-pst]"); if (!b) return; PP.st = b.dataset.pst; ppShow(); });
+view.addEventListener("input", e=>{ if (e.target.id!=="ppq") return; PP.q = e.target.value; PP.focus = 1; ppShow(); });
 async function rtStatus(f, t){
   if (f===t) return {same:1};
   const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
   if (f==="TR" && o.vt) return {d:o.vt[0], stay:o.vt[1], txt:L==="tr"?o.vt[2]:null, src:["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3};
   if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2], src:["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14};
+  const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
+  if (ph) return {d:ph.durum, stay:ppStay(ph.sure), txt:ph.not?(ph.not[L]||ph.not.en||ph.not.tr):null, src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
@@ -909,7 +988,7 @@ async function rtShow(){
   const easy = ok.filter(x=>["vizesiz","serbest_dolasim","on_izin","evize","kapida"].includes(x.st)).length;
   box.innerHTML = '<div class="rtcard"><div class="rthead">'+flag(f)+'<div><small>'+esc(uu("rtFrom"))+'</small><b>'+esc(cName(f))+'</b></div></div>'+
     '<p class="rtsum">'+esc(fmt(uu("rtSum2"),{n:ok.length, m:easy}))+'</p><div class="rtcounts">'+Object.keys(c).map(d=>'<span>'+stPill(d)+'<b>'+c[d]+'</b></span>').join("")+'</div>'+
-    '<ul class="rtlist">'+ok.map(x=>x.h).join("")+'</ul><p class="rtnote">'+esc(uu("rtMore"))+'</p></div>'; pathLinks();
+    '<ul class="rtlist">'+ok.slice(0,4).map(x=>x.h).join("")+'</ul><div class="rtact"><a class="lrow" href="#pasaport"><span>'+esc(uu("rtAll"))+'</span>'+ico("arrow","arrow")+'</a></div></div>'; pathLinks();
 }
 view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" && id!=="rtto") return;
   RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();

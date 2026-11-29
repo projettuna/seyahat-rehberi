@@ -1,5 +1,5 @@
 {
- "_not": "Ortaklık (affiliate) kutuları. Ticaret ekler, İçerik yerleştirir, Tasarım bileşeni sağlar. 'aktif': false olan gösterilmez. 'yer.ulke': ISO kodları ya da ['*'] (tüm ülke sayfaları). Modüllerde (ör. kara-yolu) aynı görünüm için tema.css'teki .vt-ad HTML kalıbını kullanın; rel=\"sponsored nofollow noopener\" zorunlu. Logo/görsel yok (firmanın yazılı onayı gerekir).",
+ "_not": "Ortaklık (affiliate) kutuları. Ticaret ekler, İçerik yerleştirir, Tasarım bileşeni sağlar. 'aktif': false olan gösterilmez. 'yer.ulke': ISO kodları ya da ['*'] (tüm ülke sayfaları). Modüllerde (ör. kara-yolu) aynı görünüm için tema.css'teki .vt-ad HTML kalıbını kullanın; rel=\"sponsored nofollow noopener\" zorunlu. Logo/görsel yok (firmanın yazılı onayı gerekir). 'yer.bolum': bölüm sayfası id'leri (ör. ['yol']), Tasarım bölüm sayfasında gösterir. 'yer.modul': modül id'leri (ör. ['esim']), modül kendi içinde gösterir.",
  "ortaklar": [
   {
    "id": "ornek",
@@ -22,6 +22,9 @@
    "yer": {
     "ulke": [
      "*"
+    ],
+    "bolum": [
+     "yol"
     ]
    },
    "cta": {

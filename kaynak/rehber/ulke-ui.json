@@ -93,7 +93,13 @@
   "rtDays": "{n} gün",
   "ageOld": "doğrulanıyor",
   "rtSum2": "Doğrulanmış {n} rotanın {m} tanesinde vizesiz ya da kolay giriş",
-  "rtSchN": "{n} ülke, ortak kural"
+  "rtSchN": "{n} ülke, ortak kural",
+  "ppH": "Pasaportunuzu seçin, hangi ülkeye nasıl girebileceğinizi görün",
+  "ppCov": "{n} ülke için resmî kaynaktan doğrulanmış bilgi. Listede olmayan ülkeler için bilgi yakında.",
+  "ppQ": "Ülke ara",
+  "ppAll": "Tümü",
+  "forTR": "Türk vatandaşları için",
+  "ppNone": "Sonuç yok"
  },
  "en": {
   "country": "Country",
@@ -189,7 +195,13 @@
   "rtDays": "{n} days",
   "ageOld": "being re-checked",
   "rtSum2": "Visa-free or easy entry on {m} of {n} verified routes",
-  "rtSchN": "{n} countries, one rule"
+  "rtSchN": "{n} countries, one rule",
+  "ppH": "Choose your passport and see how you can enter each country",
+  "ppCov": "Verified from official sources for {n} countries. Other countries are coming soon.",
+  "ppQ": "Search country",
+  "ppAll": "All",
+  "forTR": "For Turkish citizens",
+  "ppNone": "No results"
  },
  "de": {
   "country": "Land",
@@ -285,7 +297,13 @@
   "rtDays": "{n} Tage",
   "ageOld": "wird geprüft",
   "rtSum2": "Visumfrei oder einfache Einreise auf {m} von {n} geprüften Strecken",
-  "rtSchN": "{n} Länder, eine Regel"
+  "rtSchN": "{n} Länder, eine Regel",
+  "ppH": "Wählen Sie Ihren Pass und sehen Sie, wie Sie in jedes Land einreisen",
+  "ppCov": "Für {n} Länder aus amtlichen Quellen geprüft. Weitere Länder folgen.",
+  "ppQ": "Land suchen",
+  "ppAll": "Alle",
+  "forTR": "Für türkische Staatsangehörige",
+  "ppNone": "Keine Treffer"
  },
  "fr": {
   "country": "Pays",
@@ -381,7 +399,13 @@
   "rtDays": "{n} jours",
   "ageOld": "en cours de vérification",
   "rtSum2": "Sans visa ou entrée facile sur {m} des {n} itinéraires vérifiés",
-  "rtSchN": "{n} pays, une règle commune"
+  "rtSchN": "{n} pays, une règle commune",
+  "ppH": "Choisissez votre passeport et voyez comment entrer dans chaque pays",
+  "ppCov": "Vérifié auprès de sources officielles pour {n} pays. Les autres pays arrivent bientôt.",
+  "ppQ": "Rechercher un pays",
+  "ppAll": "Tous",
+  "forTR": "Pour les citoyens turcs",
+  "ppNone": "Aucun résultat"
  },
  "nl": {
   "country": "Land",
@@ -477,7 +501,13 @@
   "rtDays": "{n} dagen",
   "ageOld": "wordt gecontroleerd",
   "rtSum2": "Visumvrij of eenvoudige toegang op {m} van {n} gecontroleerde routes",
-  "rtSchN": "{n} landen, één regel"
+  "rtSchN": "{n} landen, één regel",
+  "ppH": "Kies uw paspoort en zie hoe u elk land binnenkomt",
+  "ppCov": "Voor {n} landen gecontroleerd bij officiële bronnen. Andere landen volgen.",
+  "ppQ": "Land zoeken",
+  "ppAll": "Alle",
+  "forTR": "Voor Turkse staatsburgers",
+  "ppNone": "Geen resultaten"
  },
  "es": {
   "country": "País",
@@ -573,7 +603,13 @@
   "rtDays": "{n} días",
   "ageOld": "en revisión",
   "rtSum2": "Sin visado o entrada fácil en {m} de {n} rutas verificadas",
-  "rtSchN": "{n} países, una regla común"
+  "rtSchN": "{n} países, una regla común",
+  "ppH": "Elija su pasaporte y vea cómo entrar en cada país",
+  "ppCov": "Verificado con fuentes oficiales para {n} países. Los demás, pronto.",
+  "ppQ": "Buscar país",
+  "ppAll": "Todos",
+  "forTR": "Para ciudadanos turcos",
+  "ppNone": "Sin resultados"
  },
  "it": {
   "country": "Paese",
@@ -669,7 +705,13 @@
   "rtDays": "{n} giorni",
   "ageOld": "in verifica",
   "rtSum2": "Senza visto o ingresso facile su {m} di {n} rotte verificate",
-  "rtSchN": "{n} paesi, una regola comune"
+  "rtSchN": "{n} paesi, una regola comune",
+  "ppH": "Scegli il passaporto e scopri come entrare in ogni paese",
+  "ppCov": "Verificato da fonti ufficiali per {n} paesi. Gli altri paesi in arrivo.",
+  "ppQ": "Cerca paese",
+  "ppAll": "Tutti",
+  "forTR": "Per i cittadini turchi",
+  "ppNone": "Nessun risultato"
  },
  "ru": {
   "country": "Страна",
@@ -765,7 +807,13 @@
   "rtDays": "{n} дн.",
   "ageOld": "проверяется",
   "rtSum2": "Без визы или упрощённый въезд: {m} из {n} проверенных направлений",
-  "rtSchN": "{n} стран, общие правила"
+  "rtSchN": "{n} стран, общие правила",
+  "ppH": "Выберите паспорт и узнайте условия въезда в каждую страну",
+  "ppCov": "Проверено по официальным источникам для {n} стран. Остальные страны скоро.",
+  "ppQ": "Поиск страны",
+  "ppAll": "Все",
+  "forTR": "Для граждан Турции",
+  "ppNone": "Ничего не найдено"
  },
  "ar": {
   "country": "الدولة",
@@ -861,7 +909,13 @@
   "rtDays": "{n} يوماً",
   "ageOld": "قيد التحقق",
   "rtSum2": "دخول بلا تأشيرة أو ميسّر في {m} من {n} وجهات تم التحقق منها",
-  "rtSchN": "{n} دولة بقاعدة واحدة"
+  "rtSchN": "{n} دولة بقاعدة واحدة",
+  "ppH": "اختر جواز سفرك واعرف كيف تدخل كل دولة",
+  "ppCov": "تم التحقق من مصادر رسمية لـ {n} دولة. بقية الدول قريبًا.",
+  "ppQ": "ابحث عن دولة",
+  "ppAll": "الكل",
+  "forTR": "للمواطنين الأتراك",
+  "ppNone": "لا نتائج"
  },
  "zh": {
   "country": "国家",
@@ -957,7 +1011,13 @@
   "rtDays": "{n} 天",
   "ageOld": "正在核实",
   "rtSum2": "已核实的 {n} 条路线中，{m} 条免签或便利入境",
-  "rtSchN": "{n} 个国家，统一规则"
+  "rtSchN": "{n} 个国家，统一规则",
+  "ppH": "选择您的护照，查看各国入境方式",
+  "ppCov": "已根据官方来源核实 {n} 个国家，其他国家即将提供。",
+  "ppQ": "搜索国家",
+  "ppAll": "全部",
+  "forTR": "土耳其公民适用",
+  "ppNone": "无结果"
  },
  "ja": {
   "country": "国",
@@ -1053,6 +1113,12 @@
   "rtDays": "{n} 日",
   "ageOld": "確認中",
   "rtSum2": "確認済み {n} ルート中 {m} ルートでビザなし・簡単入国",
-  "rtSchN": "{n} か国、共通ルール"
+  "rtSchN": "{n} か国、共通ルール",
+  "ppH": "パスポートを選ぶと、各国への入国条件がわかります",
+  "ppCov": "{n} か国を公式情報で確認済み。その他の国は準備中です。",
+  "ppQ": "国を検索",
+  "ppAll": "すべて",
+  "forTR": "トルコ国民向け",
+  "ppNone": "該当なし"
  }
 }

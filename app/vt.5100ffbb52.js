@@ -149,7 +149,7 @@ function renderChrome(){
   // Telefonda alt çubuk: Ana sayfa + 3 ana bölüm + Menü (tüm bölümler açılır sayfada). Masaüstünde hepsi üst menüde.
   m.innerHTML = '<a href="#ana" class="mhome" title="'+esc(ui("home"))+'">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>'+
     DSEC.filter(s=>!s.gizli).map(s=>'<a href="#'+s.id+'" data-s="'+s.id+'" title="'+esc(sAd(s))+'"'+(NAV1.includes(s.id)?'':' class="mx"')+'>'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("")+
-    '<button type="button" class="mmore" id="mmore" aria-haspopup="dialog">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
+    '<button type="button" class="mmore" id="mmore" aria-haspopup="true" aria-expanded="false">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
@@ -476,7 +476,7 @@ function heroBg(){
       el.classList.add("on","fl"); hero.classList.add("ph"); });
     return;
   }
-  const src = fotoP(iso)+"-480.webp", ft = u.ft, im = new Image();
+  const src = fotoP(iso)+(innerWidth*(devicePixelRatio||1) > 1100 ? "-1600.webp" : "-800.webp"), ft = u.ft, im = new Image();
   im.onload = ()=>{ if (el.dataset.iso!==iso) return; el.classList.remove("fl"); el.style.backgroundImage = 'url("'+src+'")'; el.classList.add("on"); hero.classList.add("ph");
     cap.innerHTML = esc(ft[0])+' · '+esc(uu("photo"))+': '+(ft[4]?'<a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>':esc(ft[1]))+', '+(ft[3]?'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a>':esc(ft[2])); };
   im.src = src;
@@ -2819,14 +2819,23 @@ function show(keepScroll){
   pathLinks();
 }
 window.addEventListener("hashchange", ()=>show());
+function mClose(){ const d = document.getElementById("mdrop"); if (d) d.remove(); const b = document.getElementById("mmore"); if (b) b.setAttribute("aria-expanded","false"); }
+addEventListener("keydown", e=>{ if (e.key==="Escape" && document.getElementById("mdrop")){ mClose(); const b = document.getElementById("mmore"); if (b) b.focus(); } });
+addEventListener("resize", mClose); addEventListener("hashchange", mClose);
 document.addEventListener("click", e=>{
   const mb = e.target.closest && e.target.closest("#mmore");
-  if (mb){ let d = document.getElementById("msheet"); if (!d){ d = document.createElement("dialog"); d.id = "msheet"; d.className = "msheet"; document.body.appendChild(d);
-      d.addEventListener("click", ev=>{ if (ev.target===d || (ev.target.closest && (ev.target.closest("a") || ev.target.closest(".mclose")))) d.close(); }); }
-    d.innerHTML = '<div class="mshead"><b>'+esc(uu("more"))+'</b><button type="button" class="mclose" aria-label="'+esc(uu("close"))+'">×</button></div><nav>'+
-      '<a href="#ana">'+ico("ana")+'<span><b>'+esc(ui("home"))+'</b></span></a>'+
-      DSEC.filter(s=>!s.gizli).map(s=>'<a href="#'+s.id+'">'+ico(s.id)+'<span><b>'+esc(sAd(s))+'</b><small>'+esc(sKisa(s))+'</small></span></a>').join("")+'</nav>';
-    pathLinks(); d.showModal(); return; }
+  const dd = document.getElementById("mdrop");
+  if (mb){ if (dd){ mClose(); return; }
+    const m = document.getElementById("menu"), wide = innerWidth >= 720, cur = (m.querySelector('a[aria-current="page"]')||{}).dataset;
+    const ids = DSEC.filter(s=>!s.gizli).map(s=>s.id).filter(id=>{ const a = m.querySelector('a[data-s="'+id+'"]'); return !a || !a.offsetParent; });
+    const d = document.createElement("nav"); d.id = "mdrop"; d.className = "mdrop"; d.setAttribute("aria-label", uu("more"));
+    d.innerHTML = ids.map(id=>'<a href="#'+id+'"'+(cur&&cur.s===id?' aria-current="page"':'')+'>'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("");
+    document.body.appendChild(d); pathLinks();
+    const r = mb.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl";
+    if (wide){ d.style.top = (r.bottom + 8)+"px"; if (rtl) d.style.left = Math.max(12, r.left)+"px"; else d.style.right = Math.max(12, innerWidth - r.right)+"px"; }
+    else { d.style.bottom = (innerHeight - r.top + 8)+"px"; d.style[rtl ? "left" : "right"] = "12px"; }
+    mb.setAttribute("aria-expanded", "true"); const f = d.querySelector("a"); if (f) f.focus({preventScroll:true}); return; }
+  if (dd && !(e.target.closest && e.target.closest("#mdrop") && !e.target.closest("a"))) mClose();
   const gb = e.target.closest && e.target.closest("#goback");
   if (gb){ if (NAVD.n > 0) history.back(); else location.hash = gb.dataset.up || "ana"; }
 });

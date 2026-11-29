@@ -114,7 +114,7 @@ a{color:var(--link)}
       <div class="search" style="margin-bottom:10px">
         <label for="lang" id="langlbl" class="src">Dil</label>
         <select id="lang">
-          <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ar">العربية</option>
+          <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option>
         </select>
       </div>
       <div id="gbox">
@@ -182,20 +182,70 @@ const UI = {
   warn:"<b>احصل على التأشيرة الإلكترونية من www.evisa.gov.tr فقط.</b> المواقع المشابهة ليست رسمية وقد تطلب رسومًا أعلى. يجب أن يكون جواز سفرك صالحًا لمدة 60 يومًا على الأقل بعد انتهاء مدة الإقامة المسموح بها.",
   notes:"ملاحظات عامة من وزارة الخارجية (النص الأصلي بالإنجليزية)", official:"النص الرسمي (بالإنجليزية، وزارة الخارجية التركية)", empty:"لا توجد دولة مطابقة.", src:"المصدر", checked:"آخر تحقق",
   S:{vizesiz:"لا حاجة إلى تأشيرة", evize:"تأشيرة إلكترونية", kosullu_evize:"تأشيرة مطلوبة؛ إلكترونية بشروط", vize:"تأشيرة من السفارة أو القنصلية", ozel:"حسب الشروط"},
-  dur:s=>s.cok_giris?`3 أشهر، تأشيرة إلكترونية متعددة الدخول`:s.donem?`حتى ${s.gun} يومًا خلال ${s.donem} يومًا`:`حتى ${s.gun} يومًا`}
+  dur:s=>s.cok_giris?`3 أشهر، تأشيرة إلكترونية متعددة الدخول`:s.donem?`حتى ${s.gun} يومًا خلال ${s.donem} يومًا`:`حتى ${s.gun} يومًا`},
+ fr:{h2:"Ai-je besoin d’un visa pour la Turquie ?", intro:"Choisissez le pays qui a délivré votre passeport. Ces informations concernent les passeports ordinaires et reposent sur la liste du ministère turc des Affaires étrangères.", q:"Rechercher un pays…", lang:"Langue",
+  warn:"<b>Demandez l’e-Visa uniquement sur www.evisa.gov.tr.</b> Les sites qui lui ressemblent ne sont pas officiels et peuvent facturer plus cher. Votre passeport doit être valide au moins 60 jours après la fin du séjour autorisé.",
+  notes:"Notes générales du ministère des Affaires étrangères (original en anglais)", official:"Texte officiel (anglais, ministère turc des Affaires étrangères)", empty:"Aucun pays correspondant.", src:"Source", checked:"dernière vérification",
+  S:{vizesiz:"Pas de visa", evize:"e-Visa", kosullu_evize:"Visa requis ; e-Visa sous conditions", vize:"Visa à l’ambassade ou au consulat", ozel:"Selon les conditions"},
+  dur:s=>s.cok_giris?`3 mois, e-Visa à entrées multiples`:s.donem?`jusqu’à ${s.gun} jours sur ${s.donem} jours`:`jusqu’à ${s.gun} jours`},
+ nl:{h2:"Heb ik een visum nodig voor Turkije?", intro:"Kies het land dat je paspoort heeft afgegeven. Dit geldt voor gewone paspoorten en is gebaseerd op de lijst van het Turkse ministerie van Buitenlandse Zaken.", q:"Land zoeken…", lang:"Taal",
+  warn:"<b>Vraag een e-Visum alleen aan via www.evisa.gov.tr.</b> Sites die erop lijken zijn niet officieel en kunnen meer rekenen. Je paspoort moet nog minstens 60 dagen geldig zijn na het einde van je toegestane verblijf.",
+  notes:"Algemene opmerkingen van het ministerie van Buitenlandse Zaken (Engelse tekst)", official:"Officiële tekst (Engels, Turks ministerie van Buitenlandse Zaken)", empty:"Geen land gevonden.", src:"Bron", checked:"laatst gecontroleerd",
+  S:{vizesiz:"Geen visum nodig", evize:"e-Visum", kosullu_evize:"Visum nodig; e-Visum alleen onder voorwaarden", vize:"Visum via ambassade of consulaat", ozel:"Afhankelijk van voorwaarden"},
+  dur:s=>s.cok_giris?`3 maanden, e-Visum voor meerdere inreizen`:s.donem?`tot ${s.gun} dagen binnen ${s.donem} dagen`:`tot ${s.gun} dagen`},
+ es:{h2:"¿Necesito visado para Turquía?", intro:"Elige el país que expidió tu pasaporte. Se aplica a pasaportes ordinarios y se basa en la lista del Ministerio de Asuntos Exteriores de Turquía.", q:"Buscar país…", lang:"Idioma",
+  warn:"<b>Solicita el e-Visa solo en www.evisa.gov.tr.</b> Los sitios parecidos no son oficiales y pueden cobrar de más. Tu pasaporte debe ser válido al menos 60 días después del final de la estancia permitida.",
+  notes:"Notas generales del Ministerio de Asuntos Exteriores (original en inglés)", official:"Texto oficial (inglés, Ministerio de Asuntos Exteriores de Turquía)", empty:"Ningún país coincide.", src:"Fuente", checked:"última comprobación",
+  S:{vizesiz:"Sin visado", evize:"e-Visa", kosullu_evize:"Visado necesario; e-Visa solo con condiciones", vize:"Visado en embajada o consulado", ozel:"Según condiciones"},
+  dur:s=>s.cok_giris?`3 meses, e-Visa de entradas múltiples`:s.donem?`hasta ${s.gun} días en un periodo de ${s.donem} días`:`hasta ${s.gun} días`},
+ it:{h2:"Mi serve il visto per la Turchia?", intro:"Scegli il paese che ha rilasciato il tuo passaporto. Vale per i passaporti ordinari e si basa sull’elenco del Ministero degli Esteri turco.", q:"Cerca un paese…", lang:"Lingua",
+  warn:"<b>Richiedi l’e-Visa solo su www.evisa.gov.tr.</b> I siti simili non sono ufficiali e possono chiedere di più. Il passaporto deve essere valido almeno 60 giorni oltre la fine del soggiorno consentito.",
+  notes:"Note generali del Ministero degli Esteri (originale in inglese)", official:"Testo ufficiale (inglese, Ministero degli Esteri turco)", empty:"Nessun paese corrispondente.", src:"Fonte", checked:"ultimo controllo",
+  S:{vizesiz:"Visto non necessario", evize:"e-Visa", kosullu_evize:"Visto necessario; e-Visa solo a condizioni", vize:"Visto presso ambasciata o consolato", ozel:"Dipende dalle condizioni"},
+  dur:s=>s.cok_giris?`3 mesi, e-Visa per ingressi multipli`:s.donem?`fino a ${s.gun} giorni in ${s.donem} giorni`:`fino a ${s.gun} giorni`},
+ zh:{h2:"去土耳其需要签证吗？", intro:"请选择签发您护照的国家。信息适用于普通护照，依据土耳其外交部的名单。", q:"搜索国家…", lang:"语言",
+  warn:"<b>电子签证只能在 www.evisa.gov.tr 办理。</b>外观相似的网站并非官方网站，可能多收费用。护照有效期须比获准停留期结束日至少多出60天。",
+  notes:"土耳其外交部一般说明（英文原文）", official:"官方原文（英文，土耳其外交部）", empty:"没有匹配的国家。", src:"来源", checked:"最近核实",
+  S:{vizesiz:"免签", evize:"电子签证", kosullu_evize:"需要签证；有条件可办电子签证", vize:"向使领馆申请签证", ozel:"视条件而定"},
+  dur:s=>s.cok_giris?`3个月多次入境电子签证`:s.donem?`${s.donem}天内最多停留${s.gun}天`:`最多停留${s.gun}天`},
+ ja:{h2:"トルコにビザは必要？", intro:"パスポートを発行した国を選んでください。一般旅券を対象とし、トルコ外務省のリストに基づいています。", q:"国を検索…", lang:"言語",
+  warn:"<b>電子ビザは www.evisa.gov.tr でのみ取得してください。</b>よく似たサイトは公式ではなく、高い料金を請求されることがあります。パスポートは許可された滞在期間の終了後も60日以上有効である必要があります。",
+  notes:"トルコ外務省の一般的な注意事項（英語原文）", official:"公式原文（英語、トルコ外務省）", empty:"該当する国はありません。", src:"出典", checked:"最終確認",
+  S:{vizesiz:"ビザ不要", evize:"電子ビザ", kosullu_evize:"ビザ必要（条件付きで電子ビザ）", vize:"大使館・領事館でビザ申請", ozel:"条件による"},
+  dur:s=>s.cok_giris?`3か月、数次入国の電子ビザ`:s.donem?`${s.donem}日間のうち最長${s.gun}日`:`最長${s.gun}日`}
 };
 const GORDER = ["vizesiz","evize","kosullu_evize","vize","ozel"];
-const KKTC = {tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية"};
+const KKTC = {tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية", fr:"République turque de Chypre du Nord", nl:"Turkse Republiek Noord-Cyprus", es:"República Turca del Norte de Chipre", it:"Repubblica Turca di Cipro del Nord", zh:"北塞浦路斯土耳其共和国", ja:"北キプロス・トルコ共和国"};
 let L = "tr", gf = null, DN = null;
 try { const s = localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); if (UI[n] && n!=="tr") L = n; } } catch(e) {}
+// Rehberin içinde açıldığında dil, rehberin üst çubuğundaki seçimden gelir; bu modülde olmayan dilde İngilizce gösterilir.
+if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(UI[l] ? l : "en");
 function cname(u){
   if (u.iso === "KKTC") return KKTC[L];
   if (u.iso === "CY" && (L === "tr" || L === "en")) return L === "tr" ? "Güney Kıbrıs Rum Yönetimi (GKRY)" : u.ulke_en;
   try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
   return u.ulke_en;
 }
+const BAND = {
+ tr:["Vize bilgisi · Dışişleri Bakanlığı kaynaklı","Vize gerekiyor mu?","Türk pasaportuyla gidilen ülkeler ve Türkiye'ye gelen yabancılar için vize durumu. Her satırda Dışişleri Bakanlığı'nın kendi metni var.","Türk vatandaşları","Visiting Türkiye"],
+ en:["Visa information · from the Turkish Foreign Ministry","Do I need a visa?","Visa rules for Turkish passport holders and for foreigners visiting Türkiye. Every line carries the Foreign Ministry's own text.","Turkish citizens","Visiting Türkiye"],
+ de:["Visa-Informationen · Quelle: türkisches Außenministerium","Brauche ich ein Visum?","Visabestimmungen für türkische Pässe und für Ausländer, die in die Türkei reisen. Jede Zeile mit dem Originaltext des Außenministeriums.","Türkische Staatsbürger","Einreise in die Türkei"],
+ fr:["Informations visa · source : ministère turc des Affaires étrangères","Ai-je besoin d’un visa ?","Règles de visa pour les passeports turcs et pour les étrangers qui visitent la Turquie. Chaque ligne reprend le texte du ministère.","Citoyens turcs","Visiter la Turquie"],
+ nl:["Visuminformatie · bron: Turks ministerie van Buitenlandse Zaken","Heb ik een visum nodig?","Visumregels voor Turkse paspoorten en voor buitenlanders die Turkije bezoeken. Elke regel met de tekst van het ministerie zelf.","Turkse burgers","Turkije bezoeken"],
+ es:["Información de visados · fuente: Ministerio de Asuntos Exteriores turco","¿Necesito visado?","Normas de visado para pasaportes turcos y para extranjeros que visitan Turquía. Cada línea con el texto del propio ministerio.","Ciudadanos turcos","Visitar Turquía"],
+ it:["Informazioni sui visti · fonte: Ministero degli Esteri turco","Mi serve il visto?","Regole sui visti per i passaporti turchi e per gli stranieri che visitano la Turchia. Ogni riga riporta il testo del ministero.","Cittadini turchi","Visitare la Turchia"],
+ ru:["Визовая информация · источник: МИД Турции","Нужна ли виза?","Визовые правила для турецкого паспорта и для иностранцев, едущих в Турцию. В каждой строке текст самого МИД.","Граждане Турции","Поездка в Турцию"],
+ ar:["معلومات التأشيرة · المصدر: وزارة الخارجية التركية","هل أحتاج إلى تأشيرة؟","قواعد التأشيرة لحاملي الجواز التركي وللأجانب الزائرين لتركيا. كل سطر بنص وزارة الخارجية نفسه.","المواطنون الأتراك","زيارة تركيا"],
+ zh:["签证信息 · 来源：土耳其外交部","需要签证吗？","土耳其护照持有人出国及外国人来土耳其的签证规定。每一行都引用外交部原文。","土耳其公民","来土耳其"],
+ ja:["ビザ情報 · 出典：トルコ外務省","ビザは必要？","トルコ旅券での渡航と、トルコを訪れる外国人のビザ規定。各行にトルコ外務省の原文を掲載。","トルコ国民","トルコを訪れる"]
+};
+function setBand(l){ const b = BAND[l]||BAND.en, h = document.querySelector(".band");
+  h.querySelector(".eyebrow").textContent = b[0]; h.querySelector("h1").textContent = b[1]; h.querySelector(".lede").textContent = b[2];
+  const t = h.querySelectorAll("nav a"); t[0].textContent = b[3]; t[1].textContent = b[4]; t[1].lang = l; h.dir = l==="ar"?"rtl":"ltr"; }
 function setLang(l){
-  L = l; try { localStorage.setItem("vize-lang", l); } catch(e) {}
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  setBand(l);
   try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
   const g = document.getElementById("giris");
   ["gbox","gtools","glist","gwarn"].forEach(id => { const el=document.getElementById(id); el.dir = l==="ar"?"rtl":"ltr"; el.lang = l; });

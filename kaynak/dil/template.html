@@ -83,7 +83,10 @@ a{color:var(--link);overflow-wrap:anywhere}
 .bar .fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0}
 :root[data-theme="dark"] .bar .fill{background:var(--link)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar .fill{background:var(--link)}}
-.bar .v{font-family:var(--f-mono);font-size:14px;text-align:right;white-space:nowrap}
+.bar .v{font-family:var(--f-mono);font-size:14px;text-align:end;white-space:nowrap}
+[dir="rtl"] .bar .track,[dir="rtl"] .bar .fill{border-radius:4px 0 0 4px}
+[dir="rtl"] .bar .fill{inset:0 0 0 auto}
+.modlang select{font:inherit;padding:6px 10px;border-radius:8px;border:0;max-width:100%}
 .bar .v small{color:var(--muted)}
 .hero{display:flex;flex-wrap:wrap;gap:10px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:9rem;flex:1 1 9rem}
@@ -96,12 +99,13 @@ a{color:var(--link);overflow-wrap:anywhere}
 
 <header class="band">
   <div class="wrap">
-    <div class="eyebrow">Dil · Avrupa Komisyonu ve Eurostat verisi</div>
-    <h1>Hangi ülkede İngilizce konuşulur?</h1>
-    <p class="lede">Ülke ülke İngilizce ve yabancı dil bilme oranları. Rakamlar kişilerin kendi beyanına dayanan resmi anketlerden.</p>
-    <nav aria-label="Ölçüler">
-      <a href="#ingilizce" data-tab="ingilizce">İngilizce konuşabilenler</a>
-      <a href="#yabanci" data-tab="yabanci">Yabancı dil (Türkiye dahil)</a>
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:12px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+    <nav id="tabs">
+      <a href="#ingilizce" data-tab="ingilizce"></a>
+      <a href="#yabanci" data-tab="yabanci"></a>
     </nav>
   </div>
 </header>
@@ -113,39 +117,129 @@ a{color:var(--link);overflow-wrap:anywhere}
 <script>
 const D = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const DN = (()=>{ try { return new Intl.DisplayNames(["tr"], {type:"region"}); } catch(e) { return null; } })();
-const ad = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
-const fmt = v => String(v).replace(".", ",");
 const EB = D.kaynaklar.eb, AES = D.kaynaklar.aes;
+const EBN = "European Commission, Special Eurobarometer 540 “Europeans and their languages” (2024)";
+const AESN = "Eurostat, Adult Education Survey 2022 (edat_aes_l21)";
+// {ie} {mt} {ief} {mtf}: İrlanda/Malta ana dil dahil ve yalnızca yabancı dil oranları.
+const UI = {
+tr:{eb:"Dil · Avrupa Komisyonu ve Eurostat verisi", h1:"Hangi ülkede İngilizce konuşulur?", lede:"Ülke ülke İngilizce ve yabancı dil bilme oranları. Rakamlar kişilerin kendi beyanına dayanan resmi anketlerden.", tabEn:"İngilizce konuşabilenler", tabAes:"Yabancı dil (Türkiye dahil)",
+ enT:"İngilizce'yi sohbet edecek kadar konuşanlar", enI:"15 yaş üstü nüfusta İngilizce'yi sohbet edebilecek düzeyde konuştuğunu söyleyenlerin oranı; ana dili İngilizce olanlar dahil. AB'nin 27 ülkesi.", avg:"AB ortalaması", top:"En yüksek", low:"En düşük",
+ enN:"İrlanda ve Malta'da İngilizce resmi dildir ve çoğunluk için ana dildir; bu yüzden oranları yüksektir. Ankette yalnızca İngilizce'yi yabancı dil olarak konuşanlar sayıldığında İrlanda %{ief}, Malta %{mtf} çıkar; bu, İngilizce bilmedikleri anlamına gelmez.",
+ src:"Kaynak", tables:"veri tabloları", ebS:"AB'nin 27 ülkesi, 15 yaş ve üstü, ülke başına yaklaşık 1.000 görüşme; kişinin kendi beyanı.", noTr:"Türkiye bu ankete dahil değil; Türkiye için \"Yabancı dil\" sekmesine bakın.", chk:"Son kontrol",
+ aesT:"En az bir yabancı dil bilenler", aesI:"25–64 yaş arasında en az bir yabancı dil bildiğini söyleyenlerin oranı. Dil ayrımı yoktur; İngilizce'ye özel bir ölçü değildir. Avrupa'nın çoğunda bilinen ilk yabancı dil İngilizce'dir.", upd:"veri güncellemesi",
+ b:"seri kırılması (önceki yıllarla tam karşılaştırılamaz)", u:"düşük güvenilirlik", miss:"İsviçre, Birleşik Krallık, Bosna-Hersek, Kuzey Makedonya ve Arnavutluk için 2022 verisi yayımlanmadı."},
+en:{eb:"Languages · European Commission and Eurostat data", h1:"Where do people speak English?", lede:"English and foreign-language skills country by country. Figures come from official surveys based on what people say about themselves.", tabEn:"Speak English", tabAes:"Foreign languages (incl. Türkiye)",
+ enT:"People who can hold a conversation in English", enI:"Share of people aged 15+ who say they can hold a conversation in English, native speakers included. The 27 EU countries.", avg:"EU average", top:"Highest", low:"Lowest",
+ enN:"English is an official language in Ireland and Malta and the mother tongue of most people, so their figures are high. Counting only those who speak English as a foreign language gives Ireland {ief}% and Malta {mtf}%; that does not mean the others don't speak English.",
+ src:"Source", tables:"data tables", ebS:"27 EU countries, aged 15+, about 1,000 interviews per country; self-reported.", noTr:"Türkiye is not covered by this survey; see the “Foreign languages” tab for Türkiye.", chk:"Last checked",
+ aesT:"People who know at least one foreign language", aesI:"Share of people aged 25–64 who say they know at least one foreign language. Any language counts; this is not specific to English. In most of Europe the first foreign language is English.", upd:"data updated",
+ b:"break in series (not fully comparable with earlier years)", u:"low reliability", miss:"No 2022 data published for Switzerland, the United Kingdom, Bosnia and Herzegovina, North Macedonia or Albania."},
+de:{eb:"Sprachen · Daten der Europäischen Kommission und von Eurostat", h1:"Wo spricht man Englisch?", lede:"Englisch- und Fremdsprachenkenntnisse nach Land. Die Zahlen stammen aus amtlichen Umfragen und beruhen auf Selbstauskunft.", tabEn:"Englisch sprechen", tabAes:"Fremdsprachen (mit Türkei)",
+ enT:"Menschen, die sich auf Englisch unterhalten können", enI:"Anteil der Menschen ab 15 Jahren, die sagen, dass sie sich auf Englisch unterhalten können, Muttersprachler eingeschlossen. Die 27 EU-Staaten.", avg:"EU-Durchschnitt", top:"Höchster Wert", low:"Niedrigster Wert",
+ enN:"In Irland und Malta ist Englisch Amtssprache und für die meisten Muttersprache, daher die hohen Werte. Zählt man nur Englisch als Fremdsprache, ergeben sich für Irland {ief} % und Malta {mtf} %; das heißt nicht, dass die übrigen kein Englisch sprechen.",
+ src:"Quelle", tables:"Datentabellen", ebS:"27 EU-Staaten, ab 15 Jahren, rund 1.000 Interviews pro Land; Selbstauskunft.", noTr:"Die Türkei ist nicht Teil dieser Umfrage; für die Türkei siehe den Reiter „Fremdsprachen“.", chk:"Zuletzt geprüft",
+ aesT:"Menschen mit mindestens einer Fremdsprache", aesI:"Anteil der 25- bis 64-Jährigen, die mindestens eine Fremdsprache beherrschen. Jede Sprache zählt, nicht nur Englisch. In den meisten Ländern Europas ist die erste Fremdsprache Englisch.", upd:"Daten aktualisiert",
+ b:"Zeitreihenbruch (nicht voll mit früheren Jahren vergleichbar)", u:"geringe Zuverlässigkeit", miss:"Für die Schweiz, das Vereinigte Königreich, Bosnien und Herzegowina, Nordmazedonien und Albanien wurden keine Daten für 2022 veröffentlicht."},
+fr:{eb:"Langues · données de la Commission européenne et d’Eurostat", h1:"Où parle-t-on anglais ?", lede:"Connaissance de l’anglais et des langues étrangères, pays par pays. Les chiffres viennent d’enquêtes officielles fondées sur les déclarations des personnes.", tabEn:"Parler anglais", tabAes:"Langues étrangères (avec la Turquie)",
+ enT:"Personnes capables de tenir une conversation en anglais", enI:"Part des 15 ans et plus qui déclarent pouvoir tenir une conversation en anglais, locuteurs natifs compris. Les 27 pays de l’UE.", avg:"Moyenne UE", top:"Le plus élevé", low:"Le plus bas",
+ enN:"En Irlande et à Malte, l’anglais est langue officielle et langue maternelle de la plupart des habitants, d’où des chiffres élevés. Si l’on ne compte que l’anglais langue étrangère, on obtient {ief} % pour l’Irlande et {mtf} % pour Malte ; cela ne veut pas dire que les autres ne parlent pas anglais.",
+ src:"Source", tables:"tableaux de données", ebS:"27 pays de l’UE, 15 ans et plus, environ 1 000 entretiens par pays ; déclaratif.", noTr:"La Turquie n’est pas couverte par cette enquête ; voir l’onglet « Langues étrangères ».", chk:"Dernière vérification",
+ aesT:"Personnes connaissant au moins une langue étrangère", aesI:"Part des 25-64 ans qui déclarent connaître au moins une langue étrangère. Toutes les langues comptent, pas seulement l’anglais. Dans la plupart des pays d’Europe, la première langue étrangère est l’anglais.", upd:"données mises à jour",
+ b:"rupture de série (pas entièrement comparable aux années précédentes)", u:"fiabilité faible", miss:"Aucune donnée 2022 publiée pour la Suisse, le Royaume-Uni, la Bosnie-Herzégovine, la Macédoine du Nord et l’Albanie."},
+nl:{eb:"Talen · gegevens van de Europese Commissie en Eurostat", h1:"Waar spreekt men Engels?", lede:"Kennis van Engels en vreemde talen per land. De cijfers komen uit officiële enquêtes op basis van wat mensen zelf aangeven.", tabEn:"Engels spreken", tabAes:"Vreemde talen (incl. Turkije)",
+ enT:"Mensen die een gesprek in het Engels kunnen voeren", enI:"Aandeel 15-plussers dat zegt een gesprek in het Engels te kunnen voeren, moedertaalsprekers meegeteld. De 27 EU-landen.", avg:"EU-gemiddelde", top:"Hoogste", low:"Laagste",
+ enN:"In Ierland en Malta is Engels een officiële taal en voor de meesten de moedertaal, vandaar de hoge cijfers. Tel je alleen Engels als vreemde taal, dan krijg je Ierland {ief}% en Malta {mtf}%; dat betekent niet dat de rest geen Engels spreekt.",
+ src:"Bron", tables:"datatabellen", ebS:"27 EU-landen, 15+, ongeveer 1.000 interviews per land; zelfrapportage.", noTr:"Turkije valt niet onder deze enquête; zie het tabblad „Vreemde talen”.", chk:"Laatst gecontroleerd",
+ aesT:"Mensen die minstens één vreemde taal kennen", aesI:"Aandeel 25- tot 64-jarigen dat zegt minstens één vreemde taal te kennen. Elke taal telt, niet alleen Engels. In het grootste deel van Europa is de eerste vreemde taal Engels.", upd:"gegevens bijgewerkt",
+ b:"breuk in de reeks (niet volledig vergelijkbaar met eerdere jaren)", u:"lage betrouwbaarheid", miss:"Geen gegevens over 2022 gepubliceerd voor Zwitserland, het Verenigd Koninkrijk, Bosnië en Herzegovina, Noord-Macedonië en Albanië."},
+es:{eb:"Idiomas · datos de la Comisión Europea y Eurostat", h1:"¿Dónde se habla inglés?", lede:"Conocimiento de inglés e idiomas extranjeros por país. Las cifras proceden de encuestas oficiales basadas en lo que declara cada persona.", tabEn:"Hablar inglés", tabAes:"Idiomas extranjeros (con Turquía)",
+ enT:"Personas que pueden mantener una conversación en inglés", enI:"Porcentaje de mayores de 15 años que dicen poder mantener una conversación en inglés, nativos incluidos. Los 27 países de la UE.", avg:"Media UE", top:"Más alto", low:"Más bajo",
+ enN:"En Irlanda y Malta el inglés es lengua oficial y materna de la mayoría, de ahí sus cifras altas. Si solo se cuenta el inglés como lengua extranjera, Irlanda da un {ief} % y Malta un {mtf} %; eso no significa que los demás no hablen inglés.",
+ src:"Fuente", tables:"tablas de datos", ebS:"27 países de la UE, 15 años o más, unas 1.000 entrevistas por país; autodeclarado.", noTr:"Turquía no está incluida en esta encuesta; consulta la pestaña «Idiomas extranjeros».", chk:"Última comprobación",
+ aesT:"Personas que saben al menos un idioma extranjero", aesI:"Porcentaje de personas de 25 a 64 años que dicen saber al menos un idioma extranjero. Cuenta cualquier idioma, no solo el inglés. En casi toda Europa el primer idioma extranjero es el inglés.", upd:"datos actualizados",
+ b:"ruptura de serie (no del todo comparable con años anteriores)", u:"baja fiabilidad", miss:"No se publicaron datos de 2022 para Suiza, Reino Unido, Bosnia y Herzegovina, Macedonia del Norte ni Albania."},
+it:{eb:"Lingue · dati della Commissione europea e di Eurostat", h1:"Dove si parla inglese?", lede:"Conoscenza dell’inglese e delle lingue straniere paese per paese. I dati provengono da indagini ufficiali basate su quanto dichiarato dalle persone.", tabEn:"Parlare inglese", tabAes:"Lingue straniere (Turchia inclusa)",
+ enT:"Persone in grado di conversare in inglese", enI:"Quota di persone dai 15 anni in su che dichiarano di saper conversare in inglese, madrelingua inclusi. I 27 paesi UE.", avg:"Media UE", top:"Il più alto", low:"Il più basso",
+ enN:"In Irlanda e a Malta l’inglese è lingua ufficiale e lingua madre della maggioranza, per questo i valori sono alti. Contando solo l’inglese come lingua straniera, l’Irlanda risulta al {ief}% e Malta al {mtf}%; ciò non significa che gli altri non parlino inglese.",
+ src:"Fonte", tables:"tabelle dati", ebS:"27 paesi UE, 15 anni e più, circa 1.000 interviste per paese; dati dichiarati.", noTr:"La Turchia non rientra in questa indagine; vedi la scheda «Lingue straniere».", chk:"Ultimo controllo",
+ aesT:"Persone che conoscono almeno una lingua straniera", aesI:"Quota di persone tra 25 e 64 anni che dichiarano di conoscere almeno una lingua straniera. Vale qualsiasi lingua, non solo l’inglese. Nella maggior parte d’Europa la prima lingua straniera è l’inglese.", upd:"dati aggiornati",
+ b:"interruzione di serie (non pienamente confrontabile con gli anni precedenti)", u:"bassa affidabilità", miss:"Nessun dato 2022 pubblicato per Svizzera, Regno Unito, Bosnia ed Erzegovina, Macedonia del Nord e Albania."},
+ru:{eb:"Языки · данные Европейской комиссии и Евростата", h1:"Где говорят по-английски?", lede:"Знание английского и иностранных языков по странам. Данные из официальных опросов, основанных на самооценке.", tabEn:"Говорят по-английски", tabAes:"Иностранные языки (с Турцией)",
+ enT:"Могут поддержать разговор на английском", enI:"Доля людей от 15 лет, которые говорят, что могут поддержать разговор на английском, включая носителей языка. 27 стран ЕС.", avg:"Среднее по ЕС", top:"Больше всего", low:"Меньше всего",
+ enN:"В Ирландии и на Мальте английский — официальный язык и родной для большинства, поэтому показатели высокие. Если считать только английский как иностранный, у Ирландии получается {ief}%, у Мальты {mtf}%; это не значит, что остальные не говорят по-английски.",
+ src:"Источник", tables:"таблицы данных", ebS:"27 стран ЕС, от 15 лет, около 1000 интервью на страну; самооценка.", noTr:"Турция не входит в этот опрос; для Турции см. вкладку «Иностранные языки».", chk:"Последняя проверка",
+ aesT:"Знают хотя бы один иностранный язык", aesI:"Доля людей 25–64 лет, которые знают хотя бы один иностранный язык. Учитывается любой язык, не только английский. В большинстве стран Европы первый иностранный язык — английский.", upd:"данные обновлены",
+ b:"разрыв ряда (не полностью сопоставимо с прежними годами)", u:"низкая надёжность", miss:"Данные за 2022 год не опубликованы для Швейцарии, Великобритании, Боснии и Герцеговины, Северной Македонии и Албании."},
+ar:{eb:"اللغات · بيانات المفوضية الأوروبية ويوروستات", h1:"أين يتحدث الناس الإنجليزية؟", lede:"معرفة الإنجليزية واللغات الأجنبية حسب الدولة. الأرقام من استطلاعات رسمية تعتمد على ما يصرّح به الأشخاص.", tabEn:"يتحدثون الإنجليزية", tabAes:"اللغات الأجنبية (مع تركيا)",
+ enT:"من يستطيعون إجراء محادثة بالإنجليزية", enI:"نسبة من تبلغ أعمارهم 15 عامًا فأكثر ويقولون إنهم يستطيعون إجراء محادثة بالإنجليزية، بمن فيهم الناطقون بها كلغة أم. دول الاتحاد الأوروبي الـ27.", avg:"متوسط الاتحاد الأوروبي", top:"الأعلى", low:"الأدنى",
+ enN:"الإنجليزية لغة رسمية في أيرلندا ومالطا ولغة أم لمعظم السكان، ولذلك نسبتهما مرتفعة. إذا احتُسبت الإنجليزية كلغة أجنبية فقط تكون النسبة {ief}% لأيرلندا و{mtf}% لمالطا؛ وهذا لا يعني أن البقية لا يتحدثون الإنجليزية.",
+ src:"المصدر", tables:"جداول البيانات", ebS:"27 دولة في الاتحاد الأوروبي، 15 عامًا فأكثر، نحو 1000 مقابلة لكل دولة؛ تصريح ذاتي.", noTr:"تركيا غير مشمولة في هذا الاستطلاع؛ انظر تبويب «اللغات الأجنبية».", chk:"آخر تحقق",
+ aesT:"من يعرفون لغة أجنبية واحدة على الأقل", aesI:"نسبة من تتراوح أعمارهم بين 25 و64 عامًا ويعرفون لغة أجنبية واحدة على الأقل. تُحتسب أي لغة، وليس الإنجليزية فقط. في معظم أوروبا تكون الإنجليزية أول لغة أجنبية.", upd:"تحديث البيانات",
+ b:"انقطاع في السلسلة (غير قابل للمقارنة الكاملة مع السنوات السابقة)", u:"موثوقية منخفضة", miss:"لم تُنشر بيانات 2022 لسويسرا والمملكة المتحدة والبوسنة والهرسك ومقدونيا الشمالية وألبانيا."},
+zh:{eb:"语言 · 欧盟委员会和欧盟统计局数据", h1:"哪些国家的人会说英语？", lede:"各国的英语和外语能力。数据来自基于受访者自述的官方调查。", tabEn:"会说英语", tabAes:"外语（含土耳其）",
+ enT:"能用英语交谈的人", enI:"15岁及以上自称能用英语交谈的人口比例，包括以英语为母语者。欧盟27国。", avg:"欧盟平均", top:"最高", low:"最低",
+ enN:"英语是爱尔兰和马耳他的官方语言，也是多数人的母语，因此比例很高。如果只统计把英语当作外语的人，爱尔兰为{ief}%，马耳他为{mtf}%；这并不意味着其他人不会说英语。",
+ src:"来源", tables:"数据表", ebS:"欧盟27国，15岁及以上，每国约1000次访谈；受访者自述。", noTr:"土耳其不在此调查范围内；土耳其数据请看“外语”标签。", chk:"最近核实",
+ aesT:"至少会一门外语的人", aesI:"25–64岁自称至少会一门外语的人口比例。任何语言都计入，不限于英语。在欧洲大部分地区，第一外语是英语。", upd:"数据更新",
+ b:"序列中断（与以往年份不完全可比）", u:"可靠性低", miss:"瑞士、英国、波黑、北马其顿和阿尔巴尼亚未公布2022年数据。"},
+ja:{eb:"言語 · 欧州委員会とユーロスタットのデータ", h1:"英語が通じる国は？", lede:"国別の英語・外国語の能力。数値は本人の申告に基づく公式調査によるものです。", tabEn:"英語を話せる人", tabAes:"外国語（トルコを含む）",
+ enT:"英語で会話ができる人", enI:"15歳以上で英語で会話ができると答えた人の割合（母語話者を含む）。EU27か国。", avg:"EU平均", top:"最も高い", low:"最も低い",
+ enN:"アイルランドとマルタでは英語が公用語で、多くの人の母語のため、割合が高くなります。英語を外国語として話す人だけを数えるとアイルランドは{ief}%、マルタは{mtf}%ですが、ほかの人が英語を話せないという意味ではありません。",
+ src:"出典", tables:"データ表", ebS:"EU27か国、15歳以上、各国約1,000件の面接調査。本人の申告。", noTr:"トルコはこの調査に含まれていません。トルコについては「外国語」タブをご覧ください。", chk:"最終確認",
+ aesT:"外国語を1つ以上知っている人", aesI:"25〜64歳で外国語を1つ以上知っていると答えた人の割合。英語に限らずどの言語も含みます。ヨーロッパの大半では最初の外国語は英語です。", upd:"データ更新",
+ b:"系列の断絶（過去の年と完全には比較できない）", u:"信頼性が低い", miss:"スイス、英国、ボスニア・ヘルツェゴビナ、北マケドニア、アルバニアは2022年のデータが公表されていません。"}
+};
+let L = "tr";
+try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = UI[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(UI[l] ? l : "en");
+let DN = null;
+const U = k => UI[L][k];
+const ad = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
+const pct = v => new Intl.NumberFormat(L, {style:"percent", maximumFractionDigits:1}).format(v/100);
+const dt = s => new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00"));
+const cmp = (a,b) => ad(a.iso).localeCompare(ad(b.iso), L);
 function bars(rows, key, note){
-  const max = 100;
-  return `<ul class="bars">${rows.map(u => { const v = u[key]; const n = note && u[note] ? ` <small title="${esc(AES.notlar[u[note]]||"")}">${u[note]}</small>` : "";
-    return `<li class="bar${u.iso==="TR"?" tr":""}" title="${esc(ad(u.iso))}: %${fmt(v)}"><span class="n">${esc(ad(u.iso))}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v/max*100}%"></span></span><span class="v">%${fmt(v)}${n}</span></li>`; }).join("")}</ul>`;
+  return `<ul class="bars">${rows.map(u => { const v = u[key]; const n = note && u[note] ? ` <small title="${esc(U(u[note])||"")}">${u[note]}</small>` : "";
+    return `<li class="bar${u.iso==="TR"?" tr":""}" title="${esc(ad(u.iso))}: ${pct(v)}"><span class="n">${esc(ad(u.iso))}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v}%"></span></span><span class="v">${pct(v)}${n}</span></li>`; }).join("")}</ul>`;
 }
 function viewEn(){
   const K = "eb_ingilizce_ana_dil_dahil";
-  const rows = D.ulkeler.filter(u => u[K] != null).sort((a,b) => b[K] - a[K] || ad(a.iso).localeCompare(ad(b.iso),"tr"));
+  const rows = D.ulkeler.filter(u => u[K] != null).sort((a,b) => b[K] - a[K] || cmp(a,b));
   const top = rows[0], low = rows[rows.length-1];
   const ie = D.ulkeler.find(u=>u.iso==="IE"), mt = D.ulkeler.find(u=>u.iso==="MT");
-  return `<section><h2>İngilizce'yi sohbet edecek kadar konuşanlar</h2><p class="intro">15 yaş üstü nüfusta İngilizce'yi sohbet edebilecek düzeyde konuştuğunu söyleyenlerin oranı; ana dili İngilizce olanlar dahil. AB'nin 27 ülkesi.</p></section>
-  <div class="hero"><div class="tile"><b>%${EB.ab27[K]}</b><span>AB ortalaması</span></div><div class="tile"><b>%${top[K]}</b><span>En yüksek: ${esc(ad(top.iso))}</span></div><div class="tile"><b>%${low[K]}</b><span>En düşük: ${esc(ad(low.iso))}</span></div></div>
+  const note = U("enN").replace("{ief}", ie.eb_ingilizce).replace("{mtf}", mt.eb_ingilizce);
+  const srcName = L==="tr" ? EB.ad : EBN;
+  return `<section><h2>${esc(U("enT"))}</h2><p class="intro">${esc(U("enI"))}</p></section>
+  <div class="hero"><div class="tile"><b>${pct(EB.ab27[K])}</b><span>${esc(U("avg"))}</span></div><div class="tile"><b>${pct(top[K])}</b><span>${esc(U("top"))}: ${esc(ad(top.iso))}</span></div><div class="tile"><b>${pct(low[K])}</b><span>${esc(U("low"))}: ${esc(ad(low.iso))}</span></div></div>
   ${bars(rows, K)}
-  <div class="note"><p>İrlanda ve Malta'da İngilizce resmi dildir ve çoğunluk için ana dildir. Bu yüzden oranları yüksektir. Ankette yalnızca İngilizce'yi yabancı dil olarak konuşanlar sayıldığında İrlanda %${ie.eb_ingilizce}, Malta %${mt.eb_ingilizce} çıkar; bu, İngilizce bilmedikleri anlamına gelmez.</p></div>
-  <div class="method"><p>Kaynak: <a href="${EB.url}" target="_blank" rel="noopener">${esc(EB.ad)}</a>, <a href="${EB.veri}" target="_blank" rel="noopener">veri tabloları</a> (${esc(EB.tablo)}).</p><p>${esc(EB.kapsam)}. Türkiye bu ankete dahil değil; Türkiye için "Yabancı dil bilenler" sekmesine bakın. Son kontrol ${D.son_kontrol.split("-").reverse().join(".")}.</p></div>`;
+  <div class="note"><p>${esc(note)}</p></div>
+  <div class="method"><p>${esc(U("src"))}: <a href="${EB.url}" target="_blank" rel="noopener">${esc(srcName)}</a>, <a href="${EB.veri}" target="_blank" rel="noopener">${esc(U("tables"))}</a> (EBs540_Vol_A.xlsx, D48).</p><p>${esc(U("ebS"))} ${esc(U("noTr"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p></div>`;
 }
 function viewAes(){
-  const rows = D.ulkeler.filter(u => u.aes_yabanci_dil != null).sort((a,b) => b.aes_yabanci_dil - a.aes_yabanci_dil || ad(a.iso).localeCompare(ad(b.iso),"tr"));
+  const rows = D.ulkeler.filter(u => u.aes_yabanci_dil != null).sort((a,b) => b.aes_yabanci_dil - a.aes_yabanci_dil || cmp(a,b));
   const tr = D.ulkeler.find(u=>u.iso==="TR");
-  return `<section><h2>En az bir yabancı dil bilenler</h2><p class="intro">25–64 yaş arasında en az bir yabancı dil bildiğini söyleyenlerin oranı. Dil ayrımı yoktur; İngilizce'ye özel bir ölçü değildir. Avrupa'nın çoğunda bilinen ilk yabancı dil İngilizce'dir.</p></section>
-  <div class="hero"><div class="tile"><b>%${fmt(tr.aes_yabanci_dil)}</b><span>Türkiye</span></div><div class="tile"><b>%${fmt(AES.ab27)}</b><span>AB ortalaması</span></div></div>
+  const srcName = L==="tr" ? AES.ad : AESN;
+  return `<section><h2>${esc(U("aesT"))}</h2><p class="intro">${esc(U("aesI"))}</p></section>
+  <div class="hero"><div class="tile"><b>${pct(tr.aes_yabanci_dil)}</b><span>${esc(ad("TR"))}</span></div><div class="tile"><b>${pct(AES.ab27)}</b><span>${esc(U("avg"))}</span></div></div>
   ${bars(rows, "aes_yabanci_dil", "aes_not")}
-  <div class="method"><p>Kaynak: <a href="${AES.url}" target="_blank" rel="noopener">${esc(AES.ad)}</a>, veri güncellemesi ${AES.guncelleme.split("-").reverse().join(".")}.</p><p>b: ${esc(AES.notlar.b)}. u: ${esc(AES.notlar.u)}. İsviçre, Birleşik Krallık, Bosna-Hersek, Kuzey Makedonya ve Arnavutluk için 2022 verisi yayımlanmadı. Son kontrol ${D.son_kontrol.split("-").reverse().join(".")}.</p></div>`;
+  <div class="method"><p>${esc(U("src"))}: <a href="${AES.url}" target="_blank" rel="noopener">${esc(srcName)}</a>, ${esc(U("upd"))} ${dt(AES.guncelleme)}.</p><p>b: ${esc(U("b"))}. u: ${esc(U("u"))}. ${esc(U("miss"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p></div>`;
 }
 function route(){
   const k = (location.hash||"").slice(1) === "yabanci" ? "yabanci" : "ingilizce";
   document.getElementById("view").innerHTML = k === "yabanci" ? viewAes() : viewEn();
-  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
+function setLang(l){
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
+  document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U(k));
+  const t = document.querySelectorAll("#tabs a"); t[0].textContent = U("tabEn"); t[1].textContent = U("tabAes");
+  route();
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
 window.addEventListener("hashchange", route);
-route();
+setLang(L);
 </script>

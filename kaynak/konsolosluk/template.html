@@ -111,7 +111,7 @@ a{color:var(--link);overflow-wrap:anywhere}
       <div class="search" style="margin-bottom:10px">
         <label for="lang" id="langlbl" class="src">Dil</label>
         <select id="lang">
-          <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ar">العربية</option>
+          <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option>
         </select>
       </div>
       <div id="tbox">
@@ -172,13 +172,35 @@ const UI = {
  ar:{h2:"السفارات والقنصليات في تركيا", intro:"اكتب اسم دولتك أو اختر مدينة. العناوين وأرقام الهاتف والبريد الإلكتروني وساعات العمل كما نُشرت في البوابة الدبلوماسية لوزارة الخارجية التركية.", q:"ابحث عن دولة…", lang:"اللغة", all:"كل المدن",
   warn:"<b>تحقق قبل الزيارة.</b> قد تتغير ساعات العمل وقواعد المواعيد؛ راجع موقع البعثة أو اتصل بها. تُدرج القنصليات الفخرية فقط إذا لم يكن للدولة بعثة أخرى في تركيا.",
   T:{be:"سفارة", bk:"قنصلية عامة", k:"قنصلية", fk:"قنصلية فخرية"}, tel:"هاتف", mail:"بريد", web:"موقع", hrs:"الساعات", empty:"لا توجد دولة مطابقة.", src:"المصدر", checked:"آخر تحقق", note:"المعلومات كما نُشرت في البوابة (غالبًا بالإنجليزية)."}
+,
+ fr:{h2:"Ambassades et consulats en Turquie", intro:"Saisissez votre pays ou choisissez une ville. Adresses, téléphones, e-mails et horaires tels que publiés sur le portail diplomatique du ministère turc des Affaires étrangères.", q:"Rechercher un pays…", lang:"Langue", all:"Toutes les villes",
+  warn:"<b>Vérifiez avant de vous déplacer.</b> Horaires et règles de rendez-vous peuvent changer ; consultez le site de la représentation ou appelez. Les consulats honoraires ne figurent que si le pays n’a pas d’autre représentation en Turquie.",
+  T:{be:"Ambassade", bk:"Consulat général", k:"Consulat", fk:"Consulat honoraire"}, tel:"Tél.", mail:"E-mail", web:"Site", hrs:"Horaires", empty:"Aucun pays correspondant.", src:"Source", checked:"dernière vérification", note:"Informations telles que publiées sur le portail (surtout en anglais)."},
+ nl:{h2:"Ambassades en consulaten in Turkije", intro:"Typ je land of kies een stad. Adressen, telefoonnummers, e-mails en openingstijden zoals gepubliceerd op het diplomatieke portaal van het Turkse ministerie van Buitenlandse Zaken.", q:"Land zoeken…", lang:"Taal", all:"Alle steden",
+  warn:"<b>Controleer vóór je gaat.</b> Openingstijden en afspraakregels kunnen veranderen; kijk op de website van de vertegenwoordiging of bel. Honoraire consulaten staan er alleen als het land geen andere vertegenwoordiging in Turkije heeft.",
+  T:{be:"Ambassade", bk:"Consulaat-generaal", k:"Consulaat", fk:"Honorair consulaat"}, tel:"Tel.", mail:"E-mail", web:"Web", hrs:"Openingstijden", empty:"Geen land gevonden.", src:"Bron", checked:"laatst gecontroleerd", note:"Gegevens zoals op het portaal gepubliceerd (meestal Engels)."},
+ es:{h2:"Embajadas y consulados en Turquía", intro:"Escribe tu país o elige una ciudad. Direcciones, teléfonos, correos y horarios tal como aparecen en el portal diplomático del Ministerio de Asuntos Exteriores de Turquía.", q:"Buscar país…", lang:"Idioma", all:"Todas las ciudades",
+  warn:"<b>Confírmalo antes de ir.</b> Los horarios y las normas de cita pueden cambiar; consulta la web de la representación o llama. Los consulados honorarios solo aparecen si el país no tiene otra representación en Turquía.",
+  T:{be:"Embajada", bk:"Consulado general", k:"Consulado", fk:"Consulado honorario"}, tel:"Tel.", mail:"Correo", web:"Web", hrs:"Horario", empty:"Ningún país coincide.", src:"Fuente", checked:"última comprobación", note:"Datos tal como se publican en el portal (sobre todo en inglés)."},
+ it:{h2:"Ambasciate e consolati in Turchia", intro:"Scrivi il tuo paese o scegli una città. Indirizzi, telefoni, e-mail e orari come pubblicati sul portale diplomatico del Ministero degli Esteri turco.", q:"Cerca un paese…", lang:"Lingua", all:"Tutte le città",
+  warn:"<b>Verifica prima di andare.</b> Orari e regole per gli appuntamenti possono cambiare; consulta il sito della rappresentanza o telefona. I consolati onorari sono elencati solo se il paese non ha altre rappresentanze in Turchia.",
+  T:{be:"Ambasciata", bk:"Consolato generale", k:"Consolato", fk:"Consolato onorario"}, tel:"Tel.", mail:"E-mail", web:"Sito", hrs:"Orari", empty:"Nessun paese corrispondente.", src:"Fonte", checked:"ultimo controllo", note:"Dati come pubblicati sul portale (perlopiù in inglese)."},
+ zh:{h2:"在土耳其的大使馆和领事馆", intro:"输入您的国家或选择城市。地址、电话、电子邮件和办公时间与土耳其外交部外交门户网站公布的一致。", q:"搜索国家…", lang:"语言", all:"全部城市",
+  warn:"<b>前往前请先确认。</b>办公时间和预约规定可能变化；请查看使领馆官网或致电。名誉领事馆仅在该国在土耳其没有其他使领馆时列出。",
+  T:{be:"大使馆", bk:"总领事馆", k:"领事馆", fk:"名誉领事馆"}, tel:"电话", mail:"邮箱", web:"网站", hrs:"时间", empty:"没有匹配的国家。", src:"来源", checked:"最近核实", note:"信息按门户网站公布的原文显示（多为英文）。"},
+ ja:{h2:"トルコにある大使館・領事館", intro:"国名を入力するか、都市を選んでください。住所、電話、メール、受付時間はトルコ外務省の外交ポータルの掲載どおりです。", q:"国を検索…", lang:"言語", all:"すべての都市",
+  warn:"<b>お出かけ前にご確認ください。</b>受付時間や予約のルールは変わることがあります。在外公館の公式サイトを見るか、電話で確認してください。名誉領事館は、その国にトルコで他の公館がない場合のみ掲載しています。",
+  T:{be:"大使館", bk:"総領事館", k:"領事館", fk:"名誉領事館"}, tel:"電話", mail:"メール", web:"ウェブ", hrs:"受付時間", empty:"該当する国はありません。", src:"出典", checked:"最終確認", note:"情報はポータルの掲載どおりです（主に英語）。"}
 };
 const SPECIAL = {
-  KKTC:{tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية"},
-  EU:{tr:"Avrupa Birliği Türkiye Delegasyonu", en:"Delegation of the European Union to Türkiye", de:"Delegation der Europäischen Union in der Türkei", ru:"Представительство Европейского союза в Турции", ar:"بعثة الاتحاد الأوروبي في تركيا"}
+  KKTC:{tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية", fr:"République turque de Chypre du Nord", nl:"Turkse Republiek Noord-Cyprus", es:"República Turca del Norte de Chipre", it:"Repubblica Turca di Cipro del Nord", zh:"北塞浦路斯土耳其共和国", ja:"北キプロス・トルコ共和国"},
+  EU:{tr:"Avrupa Birliği Türkiye Delegasyonu", en:"Delegation of the European Union to Türkiye", de:"Delegation der Europäischen Union in der Türkei", ru:"Представительство Европейского союза в Турции", ar:"بعثة الاتحاد الأوروبي في تركيا", fr:"Délégation de l’Union européenne en Turquie", nl:"Delegatie van de Europese Unie in Turkije", es:"Delegación de la Unión Europea en Turquía", it:"Delegazione dell’Unione europea in Turchia", zh:"欧盟驻土耳其代表团", ja:"駐トルコ欧州連合代表部"}
 };
 let L = "tr", DN = null, city = "";
 try { const s = localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); if (UI[n] && n!=="tr") L = n; } } catch(e) {}
+// Rehberin içinde açıldığında dil, rehberin üst çubuğundaki seçimden gelir; bu modülde olmayan dilde İngilizce gösterilir.
+if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(UI[l] ? l : "en");
 function cname(u){
   if (SPECIAL[u.iso]) return SPECIAL[u.iso][L];
   try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
@@ -197,8 +219,25 @@ function mcard(m, U){
   return `<div class="m"><div class="t"><span class="pill${m.tur==="fk"?" fk":""}">${U.T[m.tur]}</span><b>${esc(m.s)}</b></div><div>${parts.join("")}</div></div>`;
 }
 const CITIES = (() => { const c = {}; TY.ulkeler.forEach(u => u.temsilcilikler.forEach(m => c[m.s] = (c[m.s]||0)+1)); return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"tr")); })();
+const BAND = {
+ tr:["Konsolosluklar · Dışişleri Bakanlığı kaynaklı","Konsolosluk ve büyükelçilikler","Yurt dışındaki Türk temsilcilikleri ve Türkiye'deki yabancı temsilcilikler. Liste Dışişleri Bakanlığı'nın kendi sayfalarından alındı.","Yurt dışındaki Türk temsilcilikleri","Embassies in Türkiye"],
+ en:["Consulates · from the Turkish Foreign Ministry","Consulates and embassies","Turkish missions abroad and foreign missions in Türkiye. Taken from the Turkish Foreign Ministry's own pages.","Turkish missions abroad","Embassies in Türkiye"],
+ de:["Konsulate · Quelle: türkisches Außenministerium","Konsulate und Botschaften","Türkische Vertretungen im Ausland und ausländische Vertretungen in der Türkei. Aus den Seiten des türkischen Außenministeriums.","Türkische Vertretungen im Ausland","Botschaften in der Türkei"],
+ fr:["Consulats · source : ministère turc des Affaires étrangères","Consulats et ambassades","Représentations turques à l’étranger et représentations étrangères en Turquie. D’après les pages du ministère turc des Affaires étrangères.","Représentations turques à l’étranger","Ambassades en Turquie"],
+ nl:["Consulaten · bron: Turks ministerie van Buitenlandse Zaken","Consulaten en ambassades","Turkse vertegenwoordigingen in het buitenland en buitenlandse vertegenwoordigingen in Turkije. Van de pagina’s van het Turkse ministerie.","Turkse vertegenwoordigingen in het buitenland","Ambassades in Turkije"],
+ es:["Consulados · fuente: Ministerio de Asuntos Exteriores turco","Consulados y embajadas","Representaciones turcas en el extranjero y representaciones extranjeras en Turquía. De las páginas del Ministerio de Asuntos Exteriores turco.","Representaciones turcas en el extranjero","Embajadas en Turquía"],
+ it:["Consolati · fonte: Ministero degli Esteri turco","Consolati e ambasciate","Rappresentanze turche all’estero e rappresentanze straniere in Turchia. Dalle pagine del Ministero degli Esteri turco.","Rappresentanze turche all’estero","Ambasciate in Turchia"],
+ ru:["Консульства · источник: МИД Турции","Консульства и посольства","Представительства Турции за рубежом и иностранные представительства в Турции. Со страниц МИД Турции.","Представительства Турции за рубежом","Посольства в Турции"],
+ ar:["القنصليات · المصدر: وزارة الخارجية التركية","القنصليات والسفارات","البعثات التركية في الخارج والبعثات الأجنبية في تركيا. من صفحات وزارة الخارجية التركية.","البعثات التركية في الخارج","السفارات في تركيا"],
+ zh:["领事馆 · 来源：土耳其外交部","领事馆和大使馆","土耳其驻外使领馆及外国驻土耳其使领馆。取自土耳其外交部官网。","土耳其驻外使领馆","驻土耳其使领馆"],
+ ja:["領事館 · 出典：トルコ外務省","領事館と大使館","海外のトルコ在外公館と、トルコにある外国公館。トルコ外務省のページより。","海外のトルコ在外公館","トルコにある大使館"]
+};
+function setBand(l){ const b = BAND[l]||BAND.en, h = document.querySelector(".band");
+  h.querySelector(".eyebrow").textContent = b[0]; h.querySelector("h1").textContent = b[1]; h.querySelector(".lede").textContent = b[2];
+  const t = h.querySelectorAll("nav a"); t[0].textContent = b[3]; t[1].textContent = b[4]; t[1].lang = l; h.dir = l==="ar"?"rtl":"ltr"; }
 function setLang(l){
-  L = l; try { localStorage.setItem("vize-lang", l); } catch(e) {}
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  setBand(l);
   try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
   ["tbox","ttools","tlist","twarn"].forEach(id => { const el=document.getElementById(id); el.dir = l==="ar"?"rtl":"ltr"; el.lang = l; });
   const U = UI[l];

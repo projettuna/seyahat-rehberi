@@ -14,6 +14,8 @@ const MODULES = {
 const out = {};
 for (const [id, m] of Object.entries(MODULES)) out[id] = {ad: m.ad, bolum: m.bolum, html: fs.readFileSync(m.dosya, 'utf8')};
 const json = JSON.stringify(out).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
-const t = fs.readFileSync(__dirname + '/shell.html', 'utf8');
+const C = {};
+for (const l of ['tr','en','de','fr','nl','es','it','ru','ar','zh','ja']) C[l] = JSON.parse(fs.readFileSync(__dirname + '/ceviri/' + l + '.json', 'utf8'));
+const t = fs.readFileSync(__dirname + '/shell.html', 'utf8').replace('__CEVIRI__', () => JSON.stringify(C).replace(/<\//g, '<\\/'));
 fs.writeFileSync(P + 'rehber/seyahat-rehberi.html', t.replace('__MODULES__', () => json));
 console.log('ok', (fs.statSync(P + 'rehber/seyahat-rehberi.html').size / 1024).toFixed(1) + ' KB');

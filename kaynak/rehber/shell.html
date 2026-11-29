@@ -68,93 +68,144 @@ h3{font-family:var(--f-display);font-weight:600;font-size:1.12rem;margin:0}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
 body.mod main{padding-top:1rem;gap:.8rem}
 body.mod .wrap.modwrap{max-width:none;padding:0}
+.langpick{flex:none}
+.langpick select{font:500 14px var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;max-width:8.5rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.langnote{font-size:14px;color:var(--muted);background:var(--plan-soft);border-radius:8px;padding:6px 10px}
+.tool .tag{font:500 12px var(--f-mono);opacity:.85}
+[dir="rtl"] .back{unicode-bidi:plaintext}
+@media (max-width:520px){.top .wrap{flex-wrap:wrap;gap:4px 10px;padding-block:8px}.menu{order:3;flex-basis:100%}.brand{flex:1}}
 </style>
 
 <div class="top"><div class="wrap">
-  <a class="brand" href="#ana">Seyahat <i>Rehberi</i></a>
+  <a class="brand" href="#ana" id="brand">Seyahat <i>Rehberi</i></a>
   <nav class="menu" aria-label="Bölümler" id="menu"></nav>
+  <label class="langpick"><span class="vh" id="langlbl">Dil</span><select id="sitelang"></select></label>
 </div></div>
 <div class="wrap" id="shell"><main id="view"></main></div>
 <div class="wrap modwrap" id="modhost" hidden></div>
-<div class="wrap"><footer>Prototip. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. Bu rehber hiçbir resmi kurumla bağlantılı değildir. Ad ve alan adı sonra belirlenecek.</footer></div>
+<div class="wrap"><footer id="foot">Prototip. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. Bu rehber hiçbir resmi kurumla bağlantılı değildir. Ad ve alan adı sonra belirlenecek.</footer></div>
 
 <script>
 const MODULES = __MODULES__;
 const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
-const ST = {live:["live","Yayında"], prep:["prep","Hazırlanıyor"], plan:["plan","Planlandı"]};
+const CEVIRI = __CEVIRI__;
+const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
+// Modüllerin hangi dillerde hazır olduğu; "*" tüm alt sekmeler. Hazır olmayan dilde modül Türkçe açılır ve not gösterilir.
+const ALL = LANGS;
+const MODLANG = {"dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
+  "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}};
+let L = "tr";
+try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
+const T = () => CEVIRI[L] || CEVIRI.tr;
+const ui = k => (T().ui[k] ?? CEVIRI.en.ui[k] ?? CEVIRI.tr.ui[k]);
+const fAd = f => L==="tr" ? f.ad : ((T().f||{})[f.k]||(CEVIRI.en.f[f.k])||[f.ad])[0];
+const fD = f => L==="tr" ? f.d : ((T().f||{})[f.k]||(CEVIRI.en.f[f.k])||[0,f.d])[1];
+const sAd = s => L==="tr" ? s.ad : ((T().sec||{})[s.id]||[s.ad])[0];
+const sKisa = s => L==="tr" ? s.kisa : ((T().sec||{})[s.id]||[0,s.kisa])[1];
+const mAd = id => L==="tr" ? MODULES[id].ad : ((T().mod||{})[id] || MODULES[id].ad);
+const modLangs = (id, sub) => { const m = MODLANG[id]||{"*":["tr"]}; return m[sub || DEF_SUB[id]] || m["*"] || ["tr"]; };
+const ST = {live:["live","live"], prep:["prep","prep"], plan:["plan","plan"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
 const SECTIONS = [
   {id:"guven", ad:"Güven ve resmi bilgi", kisa:"Vize, vizesiz ülkeler, resmi siteler, gümrük, sigorta ve seyahat uyarıları.", ozellik:[
-    {ad:"Bu site resmi mi?", d:"Vize randevusu, vinyet ya da e-vize için açtığınız sitenin resmi olup olmadığını kontrol edin.", s:"live", mod:"dogrulayici"},
-    {ad:"Gümrük limitleri", d:"Türkiye'ye girişte sigara, alkol, parfüm, telefon ve hediyelik eşya sınırları; Ticaret Bakanlığı kaynaklı.", s:"live", mod:"kara-yolu", hash:"giris"},
-    {ad:"Ülke ülke resmi başvuru adresleri", d:"10 Schengen ülkesi: resmi vize sayfası, başvurunun yapıldığı yer, resmi alan adları ve Türkiye'deki temsilcilikler; her bilgi resmi kaynağa bağlı.", s:"live", mod:"basvuru", hash:"liste"},
-    {ad:"Vize evrak listeleri", d:"Ülkeye ve başvuru türüne göre evrak listesi; her satırda resmi kaynak ve tarih.", s:"plan"},
-    {ad:"Seyahat sağlık sigortası fiyatları", d:"Satış yok; şirketlerin fiyatlarını kaynak ve tarihle karşılaştırma.", s:"plan"},
-    {ad:"Türk pasaportuyla vize durumu", d:"198 ülke: vizesiz, kapıda vize, e-vize ya da konsolosluktan vize; Dışişleri Bakanlığı'nın metni kelimesi kelimesine.", s:"live", mod:"vize", hash:"turk"},
-    {ad:"Yunan adalarında kapıda vize", d:"Açık: 12 ada, en fazla 7 gün, 31 Mart 2026'dan itibaren bir yıl; Yunanistan Dışişleri'nin duyurusuna göre.", s:"live", mod:"vize", hash:"turk"},
-    {ad:"Türkiye'ye giriş vizesi (Visiting Türkiye)", d:"Hangi ülke vatandaşı Türkiye'ye vizesiz, e-vize ile ya da konsolosluktan vizeyle gelir; Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"vize", hash:"giris"},
-    {ad:"Türk konsoloslukları ve büyükelçilikleri", d:"146 ülkedeki 256 Türk temsilciliği, ülke ya da şehirle arayın; her birinin resmi sitesine bağlantı. Dışişleri Bakanlığı listesi.", s:"live", mod:"konsolosluk", hash:"yurtdisi"},
-    {ad:"Türkiye'deki yabancı konsolosluklar", d:"169 ülkenin Türkiye'deki büyükelçilik ve konsoloslukları: adres, telefon, e-posta, saatler; şehre göre süzülür. Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"konsolosluk", hash:"turkiyede"},
-    {ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
-    {ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
-    {ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
-    {ad:"eSIM karşılaştırması", d:"Türkiye'de erişilebilen sağlayıcıların tarafsız karşılaştırması.", s:"plan"}
+    {k:"dogrulayici", ad:"Bu site resmi mi?", d:"Vize randevusu, vinyet ya da e-vize için açtığınız sitenin resmi olup olmadığını kontrol edin.", s:"live", mod:"dogrulayici"},
+    {k:"gumruk", ad:"Gümrük limitleri", d:"Türkiye'ye girişte sigara, alkol, parfüm, telefon ve hediyelik eşya sınırları; Ticaret Bakanlığı kaynaklı.", s:"live", mod:"kara-yolu", hash:"giris"},
+    {k:"basvuru", ad:"Ülke ülke resmi başvuru adresleri", d:"10 Schengen ülkesi: resmi vize sayfası, başvurunun yapıldığı yer, resmi alan adları ve Türkiye'deki temsilcilikler; her bilgi resmi kaynağa bağlı.", s:"live", mod:"basvuru", hash:"liste"},
+    {k:"evrak", ad:"Vize evrak listeleri", d:"Ülkeye ve başvuru türüne göre evrak listesi; her satırda resmi kaynak ve tarih.", s:"plan"},
+    {k:"sigorta", ad:"Seyahat sağlık sigortası fiyatları", d:"Satış yok; şirketlerin fiyatlarını kaynak ve tarihle karşılaştırma.", s:"plan"},
+    {k:"vize-turk", ad:"Türk pasaportuyla vize durumu", d:"198 ülke: vizesiz, kapıda vize, e-vize ya da konsolosluktan vize; Dışişleri Bakanlığı'nın metni kelimesi kelimesine.", s:"live", mod:"vize", hash:"turk"},
+    {k:"yunan-adalari", ad:"Yunan adalarında kapıda vize", d:"Açık: 12 ada, en fazla 7 gün, 31 Mart 2026'dan itibaren bir yıl; Yunanistan Dışişleri'nin duyurusuna göre.", s:"live", mod:"vize", hash:"turk"},
+    {k:"vize-giris", ad:"Türkiye'ye giriş vizesi (Visiting Türkiye)", d:"Hangi ülke vatandaşı Türkiye'ye vizesiz, e-vize ile ya da konsolosluktan vizeyle gelir; Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"vize", hash:"giris"},
+    {k:"tr-konsolosluk", ad:"Türk konsoloslukları ve büyükelçilikleri", d:"146 ülkedeki 256 Türk temsilciliği, ülke ya da şehirle arayın; her birinin resmi sitesine bağlantı. Dışişleri Bakanlığı listesi.", s:"live", mod:"konsolosluk", hash:"yurtdisi"},
+    {k:"yabanci-konsolosluk", ad:"Türkiye'deki yabancı konsolosluklar", d:"169 ülkenin Türkiye'deki büyükelçilik ve konsoloslukları: adres, telefon, e-posta, saatler; şehre göre süzülür. Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"konsolosluk", hash:"turkiyede"},
+    {k:"uyari-turk", ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
+    {k:"tavsiye", ad:"Ülkelerin resmi seyahat tavsiyeleri", d:"Bir ülke vatandaşlarına bir yeri terk etmesini ya da gitmemesini söylüyorsa (ör. Afganistan) burada görünür; Dışişleri bakanlıklarının kendi sayfalarından, tarihli.", s:"plan"},
+    {k:"uyari-yabanci", ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
+    {k:"pratik", ad:"Ülke ülke pratik uyarılar", d:"\"Mısır'da nakit taşıyın, pazarlık yapın\", \"çok nakit taşımayın\" gibi uyarılar; her biri kaynağıyla.", s:"plan"},
+    {k:"kontrol", ad:"Seyahat türüne göre kontrol listesi", d:"Uçak, araba, otobüs ya da feribot seçin; bilet, pasaport, vize, yurt dışı çıkış harcı, yeşil kart gibi adımlar kendiliğinden listelenir. Türkler ve yabancılar için ayrı.", s:"plan"},
+    {k:"giris-sorun", ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
+    {k:"esim", ad:"eSIM karşılaştırması", d:"Türkiye'de ve yurt dışında kullanılabilen eSIM paketlerinin fiyatlarıyla tarafsız karşılaştırması; Türkiye'de engelli sağlayıcılar ayrıca belirtilir.", s:"plan"}
   ]},
   {id:"yol", ad:"Yol ve sıla yolu", kisa:"Arabayla ve uçakla yolculuk: rotalar, ücretler, sınır kapıları, hava durumu ve grev uyarıları.", ozellik:[
-    {ad:"Avrupa kara yolu ve sıla yolu rehberi", d:"Üç rota; ülke ülke vinyet ve otoyol ücretleri, hız limitleri, ekipman, yakıt fiyatları.", s:"live", mod:"kara-yolu", hash:"rota"},
-    {ad:"Sınır kapıları", d:"Bulgaristan ve Yunanistan kapıları, karşı taraftaki adlarıyla.", s:"live", mod:"kara-yolu", hash:"kapilar"},
-    {ad:"Yola çıkmadan kontrol listesi", d:"Pasaport, yeşil kart, vinyet, HGS, ekipman; işaretleyerek ilerleyin.", s:"live", mod:"kara-yolu", hash:"liste"},
-    {ad:"Kapı yoğunluğu uyarıları ve anlık bildirim", d:"\"İpsala yoğun, Pazarkule'yi kullanın\" gibi uyarılar. Resmi anlık veri kaynağı aranıyor.", s:"plan"},
-    {ad:"Yeşil kart fiyatları", d:"Satış yok; fiyat karşılaştırması, kaynak ve tarihle.", s:"plan"},
-    {ad:"Meteoroloji uyarıları", d:"Rotadaki ülkelerin resmi meteoroloji uyarıları; araçla ve uçakla gidenler için.", s:"plan"},
-    {ad:"Grevler ve ulaşım aksamaları", d:"Havalimanı, havayolu, feribot, demiryolu ve sınır grevleri; resmi duyurulara göre.", s:"plan"},
-    {ad:"Güvenilir otobüs ve feribot firmaları", d:"Belgesi doğrulanmış firmalar listesi.", s:"plan"}
+    {k:"sila", ad:"Avrupa kara yolu ve sıla yolu rehberi", d:"Üç rota; ülke ülke vinyet ve otoyol ücretleri, hız limitleri, ekipman, yakıt fiyatları.", s:"live", mod:"kara-yolu", hash:"rota"},
+    {k:"kapilar", ad:"Sınır kapıları", d:"Bulgaristan ve Yunanistan kapıları, karşı taraftaki adlarıyla.", s:"live", mod:"kara-yolu", hash:"kapilar"},
+    {k:"yol-liste", ad:"Yola çıkmadan kontrol listesi", d:"Pasaport, yeşil kart, vinyet, HGS, ekipman; işaretleyerek ilerleyin.", s:"live", mod:"kara-yolu", hash:"liste"},
+    {k:"yakit", ad:"Yakıt alırken dikkat edilecekler", d:"Ülke ülke yakıt türü adları, ödeme ve istasyon uyarıları; resmi kaynaklardan.", s:"plan"},
+    {k:"kapi-yogunluk", ad:"Kapı yoğunluğu uyarıları ve anlık bildirim", d:"\"İpsala yoğun, Pazarkule'yi kullanın\" gibi uyarılar. Resmi anlık veri kaynağı aranıyor.", s:"plan"},
+    {k:"yesil-kart", ad:"Yeşil kart fiyatları", d:"Satış yok; fiyat karşılaştırması, kaynak ve tarihle.", s:"plan"},
+    {k:"meteoroloji", ad:"Meteoroloji uyarıları", d:"Rotadaki ülkelerin resmi meteoroloji uyarıları; araçla ve uçakla gidenler için.", s:"plan"},
+    {k:"grev", ad:"Grevler ve ulaşım aksamaları", d:"Havalimanı, havayolu, feribot, demiryolu ve sınır grevleri; resmi duyurulara göre.", s:"plan"},
+    {k:"firmalar-ulasim", ad:"Güvenilir otobüs ve feribot firmaları", d:"Belgesi doğrulanmış firmalar listesi.", s:"plan"}
   ]},
   {id:"planlama", ad:"Planlama", kisa:"Uçuş kampanyaları, döviz, konaklama, yeme içme, etkinlikler ve gezilecek yerler.", ozellik:[
-    {ad:"Uçuş kampanya takibi", d:"Havayollarının kampanyalarını izleyip haber verme.", s:"plan"},
-    {ad:"Döviz", d:"Güncel kurlar ve yolculukta para kullanımı.", s:"plan"},
-    {ad:"Güvenilir oteller", d:"Avrupa'da gezginlerin önerdiği konaklama yerleri.", s:"plan"},
-    {ad:"Yeme içme", d:"Rotadaki güvenilir yemek yerleri.", s:"plan"},
-    {ad:"Tarihi ve turistik yerler", d:"Rotadaki ve şehirlerdeki görülecek yerler.", s:"plan"},
-    {ad:"Güncel etkinlikler, şehir şehir", d:"Türkiye'de yaklaşan konser, festival, sergi ve spor etkinlikleri, şehir şehir, Türkçe ve İngilizce (Kültür ve Turizm Bakanlığı, GoTürkiye). Diğer ülkeler resmi turizm kaynakları doğrulandıkça eklenecek.", s:"live", mod:"etkinlik"},
-    {ad:"İngilizce bilme oranı", d:"AB'nin 27 ülkesinde İngilizce konuşabilenlerin yüzdesi (Avrupa Komisyonu, Eurobarometer 2024) ve Türkiye dahil 31 ülkede yabancı dil bilenler (Eurostat 2022).", s:"live", mod:"dil", hash:"ingilizce"},
-    {ad:"Türkiye'de güvenilir yerler ve bölgeler", d:"İstanbul başta olmak üzere şehir ve bölgelere göre güvenilir yerler; yabancı turistler için de, birçok dilde.", s:"plan"}
+    {k:"ucus", ad:"Uçuş kampanya takibi", d:"Havayollarının kampanyalarını izleyip haber verme.", s:"plan"},
+    {k:"doviz", ad:"Döviz", d:"Banka mı döviz bürosu mu, kart mı nakit mi gibi kritik bilgiler; güncel kurlar ve yolculukta para kullanımı.", s:"plan"},
+    {k:"otel", ad:"Güvenilir oteller", d:"Avrupa'da gezginlerin önerdiği konaklama yerleri.", s:"plan"},
+    {k:"yemek", ad:"Yeme içme", d:"Rotadaki güvenilir yemek yerleri.", s:"plan"},
+    {k:"turistik", ad:"Tarihi ve turistik yerler", d:"Rotadaki ve şehirlerdeki görülecek yerler.", s:"plan"},
+    {k:"etkinlik", ad:"Güncel etkinlikler, şehir şehir", d:"Türkiye'de yaklaşan konser, festival, sergi ve spor etkinlikleri, şehir şehir, Türkçe ve İngilizce (Kültür ve Turizm Bakanlığı, GoTürkiye). Diğer ülkeler resmi turizm kaynakları doğrulandıkça eklenecek.", s:"live", mod:"etkinlik"},
+    {k:"ingilizce", ad:"İngilizce bilme oranı", d:"AB'nin 27 ülkesinde İngilizce konuşabilenlerin yüzdesi (Avrupa Komisyonu, Eurobarometer 2024) ve Türkiye dahil 31 ülkede yabancı dil bilenler (Eurostat 2022).", s:"live", mod:"dil", hash:"ingilizce"},
+    {k:"guvenli-yerler", ad:"Türkiye'de güvenilir yerler ve bölgeler", d:"İstanbul başta olmak üzere şehir ve bölgelere göre güvenilir yerler; yabancı turistler için de, birçok dilde.", s:"plan"}
   ]},
   {id:"topluluk", ad:"Topluluk", kisa:"Gezginlerin deneyim paylaştığı kanallar ve yer önerileri.", ozellik:[
-    {ad:"Sohbet kanalları", d:"Yeşil pasaportlular, gurbetçiler, ülke ve rota kanalları.", s:"plan"},
-    {ad:"Yer ve rota paylaşımı", d:"Otel, rota ve yemek önerilerini gezginlerin kendisi paylaşır; moderasyonlu.", s:"plan"}
+    {k:"sohbet", ad:"Sohbet kanalları", d:"Yeşil pasaportlular, gurbetçiler, ülke ve rota kanalları.", s:"plan"},
+    {k:"yol-uyari", ad:"Yolda uyarı paylaşımı", d:"Yolculuk sırasında gezginlerin yazdığı anlık uyarılar (salgın, hastalık, kapı, grev); moderasyonlu.", s:"plan"},
+    {k:"bulusma", ad:"Buluşmalar", d:"Erasmus ve üniversite öğrencileri gibi grupların şehir şehir buluşmaları.", s:"plan"},
+    {k:"paylasim", ad:"Yer ve rota paylaşımı", d:"Otel, rota ve yemek önerilerini gezginlerin kendisi paylaşır; moderasyonlu.", s:"plan"}
   ]},
   {id:"firmalar", ad:"Firmalar", kisa:"Belgesi doğrulanmış acenteler ve firmalar; sitenin gelir modeli.", ozellik:[
-    {ad:"Belgesi doğrulanmış acenteler", d:"TÜRSAB belge numarası kontrol edilmiş acenteler; ücretli abonelik.", s:"plan"},
-    {ad:"Ortaklık bağlantıları", d:"Resmi satış kanalları ve tarafsız karşılaştırmalarda açıkça belirtilen ortaklıklar.", s:"plan"}
+    {k:"acente", ad:"Belgesi doğrulanmış acenteler", d:"TÜRSAB belge numarası kontrol edilmiş acenteler; ücretli abonelik.", s:"plan"},
+    {k:"ortaklik", ad:"Ortaklık bağlantıları", d:"Resmi satış kanalları ve tarafsız karşılaştırmalarda açıkça belirtilen ortaklıklar.", s:"plan"}
   ]}
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pill = s => '<span class="pill '+ST[s][0]+'">'+ST[s][1]+'</span>';
+const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
 
-document.getElementById("menu").innerHTML = '<a href="#ana">Ana sayfa</a>' + SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(s.ad)+'</a>').join("");
+function renderChrome(){
+  const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
+  document.getElementById("brand").innerHTML = ui("brand");
+  const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
+  m.innerHTML = '<a href="#ana">'+esc(ui("home"))+'</a>' + SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(sAd(s))+'</a>').join("");
+  document.getElementById("langlbl").textContent = ui("lang");
+  document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
+  document.getElementById("foot").textContent = ui("footer");
+}
+function langNote(id, sub){
+  const ls = modLangs(id, sub); if (ls.includes(L)) return "";
+  return '<span class="langnote">'+esc(ui("onlyIn"))+' '+ls.map(l=>esc(CEVIRI[l].ad)).join(", ")+'</span>';
+}
+function setSiteLang(l){
+  if (!LANGS.includes(l)) return; L = l;
+  try { localStorage.setItem("site-lang", l); localStorage.setItem("vize-lang", l); } catch(e) {}
+  renderChrome();
+  Object.values(frames).forEach(f=>{ try { f.contentWindow.postMessage({siteLang:l}, "*"); } catch(e) {} });
+  show(true);
+}
+document.getElementById("sitelang").addEventListener("change", e=>setSiteLang(e.target.value));
 
 function viewHome(){
   const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&(!f.hash||f.hash===DEF_SUB[f.mod])));
-  let h = '<section class="hero"><div class="eyebrow">Türkiye\'den çıkanlar, gurbetçiler ve Türkiye\'ye gelenler için</div><h1>Yola çıkmadan önce doğru bilgi</h1><p class="lede">Vize, sınır, yol ve planlama bilgilerini tek yerde topluyoruz. Her bilginin yanında resmi kaynağı ve son kontrol tarihi var.</p></section>';
-  h += '<section><h2>Şimdi kullanabilecekleriniz</h2><div class="tools">' + live.map(f=>'<a class="tool" href="'+featLink(f)+'"><em>Yayında</em><b>'+esc(f.ad)+'</b><span>'+esc(f.d)+'</span></a>').join("") + '</div></section>';
-  h += '<section><h2>Rehberin bölümleri</h2><div class="sections">' + SECTIONS.map((s,i)=>{
+  let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p></section>';
+  h += '<section><h2>'+esc(ui("now"))+'</h2><div class="tools">' + live.map(f=>{ const ls = modLangs(f.mod, f.hash); return '<a class="tool" href="'+featLink(f)+'"><em>'+esc(ui("live"))+(ls.includes(L)?'':' · '+ls.map(x=>CEVIRI[x].ad).join(", "))+'</em><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></a>'; }).join("") + '</div></section>';
+  h += '<section><h2>'+esc(ui("sections"))+'</h2><div class="sections">' + SECTIONS.map((s,i)=>{
     const c = {live:0,prep:0,plan:0}; s.ozellik.forEach(f=>c[f.s]++);
-    return '<a class="sec" href="#'+s.id+'"><h3>'+esc(s.ad)+'</h3><p>'+esc(s.kisa)+'</p><div class="counts">'+["live","prep","plan"].filter(k=>c[k]).map(k=>'<span class="pill '+k+'">'+c[k]+' '+ST[k][1].toLowerCase()+'</span>').join("")+'</div></a>';
+    return '<a class="sec" href="#'+s.id+'"><h3>'+esc(sAd(s))+'</h3><p>'+esc(sKisa(s))+'</p><div class="counts">'+["live","prep","plan"].filter(k=>c[k]).map(k=>'<span class="pill '+k+'">'+c[k]+' · '+esc(ui(k))+'</span>').join("")+'</div></a>';
   }).join("") + '</div></section>';
-  h += '<p class="principle"><b>İlkemiz:</b> Kaynağını resmi bir sitede doğrulayamadığımız bilgiyi yayınlamayız; doğrulanamayanı açıkça "doğrulanacak" diye işaretleriz. Sigorta ve yeşil kart satmıyoruz, yalnızca karşılaştırıyoruz.</p>';
+  h += '<p class="principle">'+ui("principle")+'</p>';
   return h;
 }
 function viewSection(id){
   const s = SECTIONS.find(x=>x.id===id); if(!s) return viewHome();
-  let h = '<section><div class="eyebrow">Rehberin bölümü</div><h1>'+esc(s.ad)+'</h1><p class="lede">'+esc(s.kisa)+'</p></section>';
-  h += '<div class="legend">'+pill("live")+' kullanılabilir '+pill("prep")+' üzerinde çalışılıyor '+pill("plan")+' sıraya alındı</div>';
+  let h = '<section><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section>';
+  h += '<div class="legend">'+pill("live")+' '+esc(ui("legLive"))+' '+pill("prep")+' '+esc(ui("legPrep"))+' '+pill("plan")+' '+esc(ui("legPlan"))+'</div>';
   h += '<ul class="feats">' + s.ozellik.map(f=>{
     const l = featLink(f);
-    return '<li class="feat"><header><h3>'+esc(f.ad)+'</h3>'+pill(f.s)+'</header><p>'+esc(f.d)+'</p>'+(l?'<a class="go" href="'+l+'">Aç</a>':'')+'</li>';
+    return '<li class="feat"><header><h3>'+esc(fAd(f))+'</h3>'+pill(f.s)+'</header><p>'+esc(fD(f))+'</p>'+(l?'<a class="go" href="'+l+'">'+esc(ui("open"))+'</a>'+(f.mod?' '+langNote(f.mod,f.hash):''):'')+'</li>';
   }).join("") + '</ul>';
   return h;
 }
@@ -166,9 +217,11 @@ function frameFor(id){
   if (frames[id]) return frames[id];
   const m = MODULES[id];
   const f = document.createElement("iframe");
-  f.className = "frame"; f.title = m.ad;
+  f.className = "frame"; f.title = mAd(id);
   const t = themeAttr();
-  f.srcdoc = '<!doctype html><html lang="tr"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">'+m.html+'</body></html>';
+  // Dil seçimi rehberin üst çubuğunda; modül kendi dil seçicisini gizler, SITE_LANG ve postMessage ile dili alır.
+  const pre = '<script>window.SITE_LANG='+JSON.stringify(L)+';window.addEventListener("message",function(e){if(e.data&&e.data.siteLang){window.SITE_LANG=e.data.siteLang;if(window.onSiteLang)window.onSiteLang(e.data.siteLang);}});<\/script><style>#lang,#langlbl,.modlang{display:none!important}</style>';
+  f.srcdoc = '<!doctype html><html lang="tr"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+m.html+'</body></html>';
   f.addEventListener("load", ()=>{
     const d = f.contentDocument; if(!d) return;
     const fit = ()=>{ f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
@@ -195,7 +248,7 @@ function parse(){
   for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
   return {};
 }
-function show(){
+function show(keepScroll){
   const r = parse();
   let cur = "ana";
   Object.values(frames).forEach(f=>f.hidden=true);
@@ -203,8 +256,8 @@ function show(){
     cur = MODULES[r.mod].bolum;
     host.hidden = false; document.body.classList.add("mod");
     const sec = SECTIONS.find(s=>s.id===cur);
-    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">← '+esc(sec.ad)+'</a><span class="eyebrow">'+esc(MODULES[r.mod].ad)+'</span></div>';
-    const f = frameFor(r.mod); f.hidden = false; window.scrollTo(0,0);
+    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">'+(T().dir==="rtl"?"→ ":"← ")+esc(sAd(sec))+'</a><span class="eyebrow">'+esc(mAd(r.mod))+'</span>'+langNote(r.mod, r.sub)+'</div>';
+    const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) window.scrollTo(0,0);
     const want = r.sub || DEF_SUB[r.mod] || "";
     const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;
     if (ready){ if (want && f.contentWindow.location.hash.slice(1) !== want) f.contentWindow.location.hash = want; }
@@ -212,9 +265,9 @@ function show(){
   } else {
     host.hidden = true; document.body.classList.remove("mod");
     if (r.sec){ cur = r.sec; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
-    window.scrollTo(0,0);
+    if(!keepScroll) window.scrollTo(0,0);
   }
   document.querySelectorAll("#menu a").forEach(a=>{ if (a.getAttribute("href")==="#"+cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
-window.addEventListener("hashchange", show); show();
+window.addEventListener("hashchange", ()=>show()); renderChrome(); show();
 </script>

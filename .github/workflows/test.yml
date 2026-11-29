@@ -1,5 +1,5 @@
 # Test ve Nöbet: sitenin işlev testi. Her yayında (main'e push), her gün 05:20 İstanbul ve elle çalışır.
-# 11 dil, mobil + masaüstü, açık + koyu tema; arama, sihirbaz, doğrulayıcı, Seyahatim, formlar, çerez bandı, menü, bağlantılar.
+# 11 dil, mobil + masaüstü, açık + koyu tema, görsel düzen (360-1440 px: kesilen/üst üste binen metin); arama, sihirbaz, doğrulayıcı, Seyahatim, formlar, çerez bandı, menü, bağlantılar.
 # Başarısız olursa "İşlev testi başarısız (otomatik)" issue'su açar/günceller (GitHub e-postayla bildirir), düzelince kapatır.
 # Erişim (site kapalı, SSL, yönlendirme) BT'nin uptime.yml işidir; burada tekrarlanmaz.
 name: Islev testi
@@ -10,8 +10,7 @@ on:
   schedule:
     - cron: "20 2 * * *"
   workflow_dispatch:
-  pull_request:
-    paths: [".github/workflows/test.yml", "kaynak/test/**"]
+  pull_request:   # her PR'da: hata varsa PR kırmızı düşer (yayın öncesi kapı)
 permissions:
   contents: read
   issues: write
@@ -34,14 +33,16 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           set +e
-          node kaynak/test/site-test.js
-          echo "kod=$?" >> "$GITHUB_OUTPUT"
-          cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          node kaynak/test/site-test.js; k1=$?
+          node kaynak/test/duzen-test.js; k2=$?
+          echo "kod=$(( k1 || k2 ))" >> "$GITHUB_OUTPUT"
+          cat test-sonuc.md duzen-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          exit $(( k1 || k2 ))
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: test-sonuc, path: "test-sonuc.*", retention-days: 14 }
+        with: { name: test-sonuc, path: "*-sonuc.*", retention-days: 14 }
       - name: Issue aç / kapat
-        if: github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           KOD: ${{ steps.t.outputs.kod }}
@@ -50,7 +51,7 @@ jobs:
           n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [ "$KOD" != "0" ]; then
-            body=$(printf '%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 60000)" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
+            body=$(printf '%s\n\n%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 40000)" "$(head -c 20000 duzen-sonuc.md)" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
             if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$body"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"; fi
             exit 1
           elif [ -n "$n" ]; then

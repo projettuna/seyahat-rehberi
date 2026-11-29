@@ -1,0 +1,21 @@
+# Ülke fotoğrafları: foto/kaynak.json değişince Wikimedia Commons'tan görselleri ve lisans bilgisini çeker, aynı dala işler.
+name: Fotoğraflar
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["foto/kaynak.json", "foto/indir.py", ".github/workflows/foto.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
+      - run: python3 foto/indir.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add foto/
+          git diff --cached --quiet || (git commit -m "Ülke fotoğrafları (Wikimedia Commons)" && git push)

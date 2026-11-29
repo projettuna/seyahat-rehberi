@@ -1,0 +1,17 @@
+{
+  "_not": "Ülke fotoğrafları. Yalnızca Wikimedia Commons'taki seçkin/kaliteli ve özgür lisanslı görseller. 'Fotoğraflar' iş akışı bu listeyi okur, görseli ve lisans/sahip bilgisini Commons API'sinden çeker, foto/<iso>-1600.webp, foto/<iso>-800.webp ve foto/fotolar.json üretir. Yeni ülke eklemek için buraya satır ekleyin.",
+  "ulkeler": {
+    "GR": {"dosya": "Panoramic view of Oia, Santorini island (Thira), Greece.jpg", "yer": "Oia, Santorini"},
+    "IT": {"dosya": "Rom (IT), Kolosseum -- 2024 -- 0610.jpg", "yer": "Colosseum, Roma"},
+    "DE": {"dosya": "Brandenburger Tor morgens.jpg", "yer": "Brandenburger Tor, Berlin"},
+    "FR": {"dosya": "Paris - The Eiffel Tower in spring - 2307.jpg", "yer": "Tour Eiffel, Paris"},
+    "ES": {"dosya": "Sagrada Familia March 2015-10a.jpg", "yer": "Sagrada Família, Barcelona"},
+    "NL": {"dosya": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg", "yer": "Damrak, Amsterdam"},
+    "GB": {"dosya": "Palace of Westminster from the dome on Methodist Central Hall.jpg", "yer": "Palace of Westminster, London"},
+    "US": {"dosya": "Lower Manhattan from Jersey City July 2014 002.jpg", "yer": "Lower Manhattan, New York"},
+    "GE": {"dosya": "2014 Tbilisi, Domy na Starym Mieście (04).jpg", "yer": "Tbilisi"},
+    "AE": {"dosya": "Jaddaf Skyline View Dubai Jul23 A7C 05226.jpg", "yer": "Dubai"},
+    "JP": {"dosya": "Kiyomizu-dera, Kyoto, November 2016 -01.jpg", "yer": "Kiyomizu-dera, Kyoto"},
+    "TH": {"dosya": "Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 30.jpg", "yer": "Wat Arun, Bangkok"}
+  }
+}

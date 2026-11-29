@@ -397,6 +397,39 @@
    "siklik": "haftalik",
    "son_kontrol": "2026-11-29",
    "durum": "yeniden_dogrulanmali"
+  },
+  {
+   "id": "vize-tc-vatandas",
+   "modul": "vize",
+   "konu": "Türk vatandaşlarının tabi olduğu vize uygulamaları (198 ülke)",
+   "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa",
+   "son_bilinen": "198 ülke; vizesiz 67, on_izin 3, kapida 17, evize 14, vize 95, ozel 2; metinler vize/turk-vatandaslari.json resmi_metin",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "vize-yabanci-giris",
+   "modul": "vize",
+   "konu": "Visa Information For Foreigners (200 ülke, ordinary passport)",
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+   "son_bilinen": "200 ülke; vizesiz 97, evize 18, kosullu_evize 16, vize 65, ozel 4; metinler vize/turkiyeye-giris.json resmi_metin_en",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "vize-yunan-adalari",
+   "modul": "vize",
+   "konu": "Yunan adalarında kapıda vize (Visa Express) 2026-2027 resmi duyurusu",
+   "url": "https://www.mfa.gr/en/briefing-of-diplomatic-correspondents-by-the-spokesperson-of-the-ministry-of-foreign-affairs-lana-zochiou-athens-31-03-2026/",
+   "son_bilinen": "31.03.2026 sözcü duyurusu: 31 Mart 2026'dan itibaren 1 yıl uzatma; 12 ada; en fazla 7 gün; resmi giriş noktalarında. Mart 2027'de yeni uzatma duyurusunu ara (mfa.gr briefing).",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

@@ -12,8 +12,8 @@ const O = {};
 const u = iso => (O[iso] = O[iso] || {});
 (vt?.ulkeler || []).forEach(x => { if (!x.iso || x.iso.length !== 2) return; Object.assign(u(x.iso), {ad: x.ulke, vt: [x.durum, x.sure_metin || null, x.resmi_metin]}); });
 (vg?.ulkeler || []).forEach(x => { if (!x.iso || x.iso.length !== 2) return; Object.assign(u(x.iso), {en: x.ulke_en, vg: [x.durum, x.sure && x.sure.gun || null, x.resmi_metin_en]}); });
-(bv?.ulkeler || []).forEach(x => { u(x.iso).bv = {nereye: x.nereye, araci: x.araci && x.araci.ad, resmi: x.resmi}; });
-(tk?.ulkeler || []).forEach(x => { if (x.iso) u(x.iso).tk = x.temsilcilikler.map(t => [t.ad, t.tur, t.web]); });
+(bv?.ulkeler || []).forEach(x => { u(x.iso).bv = {nereye: x.nereye, en: (x.nereye_i18n || {}).en, araci: x.araci && x.araci.ad, resmi: x.resmi}; });
+(tk?.ulkeler || []).forEach(x => { if (x.iso) u(x.iso).tk = x.temsilcilikler.map(t => t.ad_i18n && t.ad_i18n.en ? [t.ad, t.tur, t.web, t.ad_i18n.en] : [t.ad, t.tur, t.web]); });
 (yk?.ulkeler || []).forEach(x => { if (x.iso) u(x.iso).yk = x.temsilcilikler.map(t => [t.tur, t.s]); });
 // Pasaport türleri (içerik: vize/pasaport-turleri.json): pt = {hususi:[durum, kaynak, not], ...}; bilgi_yok olanlar atlanır.
 (pt?.ulkeler || []).forEach(x => { if (!x.iso || x.iso.length !== 2 || !O[x.iso]) return; const r = {};

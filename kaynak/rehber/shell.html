@@ -616,6 +616,10 @@ const sAd = s => yT(s.ad);
 const sKisa = s => yT(s.kisa);
 const mAd = id => L==="tr" ? MODULES[id].ad : ((T().mod||{})[id] || MODULES[id].ad);
 const modLangs = (id, sub) => { const m = MODLANG[id]||{"*":["tr"]}; return m[sub || DEF_SUB[id]] || m[String(sub||"").split("-")[0]] || m["*"] || ["tr"]; };
+// Bu dilde olmayan modüle giden bağlantıyı gösterme (kart ise bağlantısız kutuya çevir).
+const tkAd = x => L!=="tr" && x[3] ? x[3] : x[0];
+const okL = k => { const id = Object.keys(MODULES).filter(m=>k===m||k.indexOf(m+"-")===0).sort((a,b)=>b.length-a.length)[0]; return !id || modLangs(id, k.slice(id.length+1)||undefined).includes(L); };
+const langLinks = h => h.replace(/<a ([^>]*?)href="#([a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, a1, k, a2, inner)=> okL(k) ? m : (/class="kpi/.test(a1+a2) ? '<div '+a1+a2+'>'+inner+'</div>' : ''));
 const ST = {live:["live","live"], prep:["prep","prep"], plan:["plan","plan"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
 const SECTIONS = [
@@ -1082,24 +1086,30 @@ function viewCountry(iso){
   let h = '<section class="chero'+(ft?' has-ph':'')+'">'+(ft?'<figure class="cph">'+back+'<img src="'+fotoP(iso)+'-1600.webp" srcset="'+fotoP(iso)+'-800.webp 800w, '+fotoP(iso)+'-1600.webp 1600w" sizes="100vw" alt="'+esc(ft[0])+'" fetchpriority="high" decoding="async"><figcaption>'+esc(ft[0])+' · '+esc(uu("photo"))+': <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>, <a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a></figcaption></figure>':'<div class="cnav">'+back+'</div>')+'<div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1'+(()=>{ const w = Math.max(...nm.split(/\s+/).map(x=>x.length)); return w>15?' class="xl"':w>10||nm.length>22?' class="lg"':''; })()+'>'+esc(nm)+'</h1></div></div>';
   // Özet kartları: iki yönlü vize, resmi tavsiye, temsilcilik
   const k = [];
-  if (o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+(o.vt[1]?'<span class="ks">'+esc(o.vt[1])+'</span>':'')+'</a>');
+  // Seçili pasaporta göre (vt-rota.from); Türk pasaportu varsayılmaz.
+  const pf = RS.from || "";
+  if (pf==="TR" && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+(o.vt[1]?'<span class="ks">'+esc(o.vt[1])+'</span>':'')+'</a>');
+  else if (pf && pf!==iso){ k.push('<a class="kpi" id="kpipp" href="#pasaport"><span class="kl">'+esc(fmt(uu("withPass"),{c:cName(pf)}))+'</span><span class="st plan dwait">…</span></a>');
+    setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("kpipp"); if (!el) return;
+      el.innerHTML = '<span class="kl">'+esc(fmt(uu("withPass"),{c:cName(pf)}))+'</span>'+stPill(r ? r.d : "yakinda")+(r&&r.stay?'<span class="ks">'+esc(r.stay)+'</span>':''); }, 0); }
+  else if (!pf) k.push('<a class="kpi" href="#pasaport"><span class="kl">'+esc(uu("rtFrom"))+'</span><span class="st plan">'+esc(uu("pickPass"))+'</span></a>');
   if (o.vg) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
   if (o.tv) k.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
-  if (o.tk) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(x=>x[0]).join(", "))+'</span></a>');
+  if (o.tk) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
   const ek = o.ek || {}, facts = [ek.para?[uu("cur"), ek.para]:null, ek.acil?[uu("sos"), ek.acil]:null].filter(Boolean);
   h += '<div class="kpis">'+k.join("")+'</div>'+(facts.length?'<div class="facts">'+facts.map(f=>'<span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></span>').join("")+(ek.kaynak?ek.kaynak.map(x=>'<a class="src" href="'+esc(x[1])+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(uu("checked"))+' '+esc(dmy(ek.son_kontrol))+'</a>').slice(0,1).join(""):'')+'</div>':'')+'</section>';
   // Vize ve başvuru
   let v = '';
-  if (o.vt && L==="tr") v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
+  if (o.vt && L==="tr" && pf==="TR") v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
   else if (o.vg && L!=="tr") v += '<blockquote class="quote">'+esc(o.vg[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
   v += viewPassports(o);
   if (o.ada) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
-  if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(o.bv.nereye)+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : (o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (SHZ && SHZ.sonuclar[iso]) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
   h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
   // Temsilcilikler
   let e = '';
-  if (o.tk) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></li>').join("")+'</ul></div>';
+  if (o.tk) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
   if (o.yk) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (e) h += '<section class="cblock"><h2>'+esc(uu("embassies"))+'</h2><div class="ecols">'+e+'</div></section>';
   // Yolculuk, güvenlik
@@ -1255,7 +1265,7 @@ function show(keepScroll){
     host.hidden = true; document.body.classList.remove("mod");
     const bb = up => '<div class="backbar">'+backBtn(up)+'</div>';
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
-    else if (r.ulke){ cur = "ulkeler"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
+    else if (r.ulke){ cur = "ulkeler"; ttl = cName(r.ulke); view.innerHTML = langLinks(viewCountry(r.ulke)); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);
   }

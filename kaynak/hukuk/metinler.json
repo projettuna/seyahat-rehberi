@@ -1,0 +1,1522 @@
+{
+ "_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
+ "guncelleme": "2026-11-29",
+ "tr": {
+  "nav": {
+   "gizlilik": "Gizlilik ve KVKK",
+   "kosullar": "Kullanım koşulları",
+   "cerez": "Çerezler"
+  },
+  "guncel": "Son güncelleme",
+  "ceviri_notu": "",
+  "gizlilik": {
+   "baslik": "Gizlilik ve kişisel verilerin korunması (KVKK aydınlatma metni)",
+   "desc": "VeroTrip hangi kişisel verileri, hangi amaçla ve hangi hukuki sebeple işler; verilerin kimlere aktarıldığı ve KVKK ile GDPR kapsamındaki haklarınız.",
+   "bolumler": [
+    [
+     "Veri sorumlusu",
+     [
+      "Veri sorumlusu Tuna Coşkun'dur (VeroTrip, verotrip.com). İletişim: iletisim@verotrip.com.",
+      "Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) md. 10 ve AB Genel Veri Koruma Tüzüğü (GDPR) md. 13 kapsamında hazırlanmıştır."
+     ]
+    ],
+    [
+     "Kısaca",
+     [
+      "Siteyi kullanmak için hesap açmanız, adınızı veya e-postanızı vermeniz gerekmez. İzniniz olmadan ölçüm çerezi kullanmayız, reklam çerezi hiç kullanmayız ve verilerinizi satmayız."
+     ]
+    ],
+    [
+     "1. Siteyi ziyaret ettiğinizde (barındırma kayıtları)",
+     [
+      "Site GitHub Pages (GitHub, Inc., ABD) üzerinde yayınlanır. Bir sayfayı açtığınızda tarayıcınız, her web sitesinde olduğu gibi, IP adresinizi, istenen sayfa adresini, tarayıcı ve cihaz bilgisini ve zamanı GitHub sunucularına iletir. GitHub bu kayıtları güvenlik ve hizmetin işletilmesi için tutar; VeroTrip bu kayıtlara erişmez.",
+      "Amaç: sitenin güvenli ve kesintisiz sunulması. Hukuki sebep: meşru menfaat (KVKK md. 5/2-f, GDPR md. 6/1-f). Toplama yöntemi: otomatik, elektronik."
+     ]
+    ],
+    [
+     "2. Ziyaret istatistikleri (yalnızca izin verirseniz)",
+     [
+      "Çerez penceresinde \"Kabul et\"i seçerseniz Google Analytics 4 yüklenir; ziyaret ettiğiniz sayfaları, yaklaşık konumunuzu (ülke/şehir), cihaz ve tarayıcı türünü ve sitede geçirdiğiniz süreyi ölçer. Veriler hangi bilgilerin işe yaradığını görmek için toplu istatistik olarak kullanılır; reklam, profil çıkarma veya satış için kullanılmaz. Google Analytics'te olay verileri en fazla 14 ay saklanır.",
+      "Hukuki sebep: açık rızanız (KVKK md. 5/1, GDPR md. 6/1-a). \"Reddet\"i seçerseniz Google Analytics hiç yüklenmez ve site aynı şekilde çalışır. Rızanızı her sayfadaki \"Çerez tercihleri\" düğmesiyle geri alabilirsiniz. Ayrıntılar çerez politikasındadır."
+     ]
+    ],
+    [
+     "3. Yalnızca cihazınızda kalan bilgiler",
+     [
+      "Dil, tema ve çerez tercihiniz tarayıcınızın yerel deposunda tutulur. \"Seyahatim\" özelliğine girdiğiniz seyahatler, kontrol listesi işaretleri ve izin kayıtları yalnızca cihazınızda (IndexedDB) saklanır; sunucumuza gönderilmez. Konum izni verirseniz konumunuz cihazınızda yalnızca bulunduğunuz ülkeyi bulmak için kullanılır ve kaydedilmez. Bu bilgileri tarayıcı verilerini silerek ya da \"Seyahatim\"deki silme düğmesiyle istediğiniz an silebilirsiniz."
+     ]
+    ],
+    [
+     "4. Bize e-posta yazdığınızda",
+     [
+      "iletisim@verotrip.com adresine yazdığınızda e-posta adresiniz, adınız (yazdıysanız) ve mesajınızın içeriği işlenir. Gelen e-postalar Forward Email hizmeti üzerinden Google'ın Gmail hizmetindeki kutumuza iletilir.",
+      "Amaç: sorunuzu yanıtlamak ve talebinizi yerine getirmek. Hukuki sebep: talebinizin yerine getirilmesi için gerekli olması ve meşru menfaat (KVKK md. 5/2-c ve f, GDPR md. 6/1-b ve f). Yazışmalar, talep sonuçlandıktan sonra en fazla 2 yıl saklanır ve sonra silinir; bir hukuki uyuşmazlık varsa ilgili zamanaşımı süresince saklanabilir."
+     ]
+    ],
+    [
+     "5. Instagram ve diğer dış hizmetler",
+     [
+      "@verotrip.official Instagram hesabımızla etkileşime geçerseniz (takip, yorum, mesaj) verileriniz Meta Platforms Ireland Ltd. tarafından kendi gizlilik politikasına göre işlenir; biz yalnızca herkese açık profilinizi ve bize yazdıklarınızı görürüz.",
+      "Sitede resmi kurumlara ve firmalara bağlantılar vardır. Bir bağlantıya tıkladığınızda o sitenin kendi gizlilik kuralları geçerlidir. Bir ortaklık (affiliate) bağlantısına tıklarsanız iş ortağı, yönlendirmenin bizden geldiğini kendi sitesinde tanıyabilir; ortakların izleme kodlarını izniniz olmadan kendi sitemize koymayız."
+     ]
+    ],
+    [
+     "6. Verilerin aktarıldığı kişiler ve yurt dışına aktarım",
+     [
+      "Yukarıdaki hizmet sağlayıcıların (GitHub, Google, Forward Email, Meta) sunucuları yurt dışında, çoğunlukla ABD'dedir. Kişisel verilerinizi bunlar dışında kimseyle paylaşmayız; kanunen yetkili kamu kurumları usulüne uygun talep ederse yasal yükümlülük gereği paylaşabiliriz.",
+      "Türkiye için bu ülkelerle ilgili bir yeterlilik kararı bulunmaması durumunda verileriniz Türkiye'deki kadar korunmayabilir, o ülkelerin yetkili makamları verilere erişebilir ve haklarınızı orada kullanmanız zorlaşabilir. İstatistik ölçümü için yapılan aktarım, bu riskler hakkında bilgilendirildikten sonra verdiğiniz açık rızaya dayanır (KVKK md. 9/6-a). AB/AEA'dan yapılan aktarımlarda sağlayıcıların kendi aktarım güvenceleri (AB standart sözleşme maddeleri, AB-ABD Veri Gizliliği Çerçevesi gibi) uygulanır."
+     ]
+    ],
+    [
+     "7. Haklarınız",
+     [
+      "KVKK md. 11 uyarınca; kişisel verinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK md. 7'deki şartlarla silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini isteme haklarına sahipsiniz.",
+      "AB'deyseniz GDPR md. 15-22 kapsamında erişim, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği ve itiraz haklarınız ile rızanızı her zaman geri alma hakkınız vardır.",
+      "Başvurunuzu iletisim@verotrip.com adresine yazabilirsiniz; kimliğinizi doğrulamak için ek bilgi isteyebiliriz. Başvurunuz en geç 30 gün içinde ücretsiz sonuçlandırılır (KVKK md. 13). Yanıtımızı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu'na, AB'deyseniz bulunduğunuz ülkenin veri koruma otoritesine şikâyette bulunabilirsiniz."
+     ]
+    ],
+    [
+     "8. Güvenlik, çocuklar ve değişiklikler",
+     [
+      "Site yalnızca HTTPS ile sunulur ve sunucuda kişisel veri tutan bir veri tabanımız yoktur. Site çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamayız.",
+      "Bu metni hizmetlerimiz değiştikçe güncelleriz; en üstteki tarih son güncellemeyi gösterir. Yeni bir veri işleme (ör. bildirim hizmeti, hesap) başlamadan önce bu metin güncellenir."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Kullanım koşulları ve sorumluluk reddi",
+   "desc": "VeroTrip'in niteliği, bilgilerin doğruluğu ve sınırları, reklam ve ortaklık bağlantıları, fikri haklar ve uygulanacak hukuk.",
+   "bolumler": [
+    [
+     "1. VeroTrip nedir, ne değildir",
+     [
+      "VeroTrip ücretsiz bir seyahat bilgi rehberidir. Hiçbir devlet kurumu, büyükelçilik, konsolosluk veya vize başvuru merkezi adına hareket etmez; onlarla bağlantılı değildir. Vize başvurusu almaz, randevu satmaz veya ayarlamaz, belge düzenlemez, sigorta satmaz ve sigorta aracılığı yapmaz."
+     ]
+    ],
+    [
+     "2. Bilgilerin doğruluğu ve sınırları",
+     [
+      "Bilgileri resmi kaynaklardan derleriz ve her bilginin yanında kaynağını ve son kontrol tarihini gösteririz. Ancak kurallar, ücretler ve uygulamalar önceden haber verilmeden değişebilir ve resmi kaynakların kendisi de hatalı ya da eksik olabilir.",
+      "Sitedeki bilgiler hukuki, göç, vergi, gümrük veya sağlık danışmanlığı değildir. Bir başvuru yapmadan, bilet almadan veya yola çıkmadan önce bilgiyi bağlantısı verilen resmi kaynaktan kontrol edin. Sınırda ve başvuruda son kararı her zaman yetkili makam verir.",
+      "Kanunen sınırlandırılamayan sorumluluklar (kast, ağır ihmal ve tüketicinin kanundan doğan hakları) saklı kalmak üzere, sitedeki bilgilere dayanılarak verilen kararlardan doğan zararlardan VeroTrip sorumlu tutulamaz. Bir hata görürseniz iletisim@verotrip.com adresine yazın; en kısa sürede kontrol edip düzeltiriz."
+     ]
+    ],
+    [
+     "3. \"Bu site resmi mi?\" doğrulayıcısı",
+     [
+      "Doğrulayıcı, adresleri resmi kaynaklardan derlediğimiz listeyle karşılaştırır. Listede bulunmayan bir site sahte demek değildir, listede bulunan bir site için de tarayıcınızdaki adresi harfi harfine kontrol edin. Ödeme ve kimlik bilgilerinizi yalnızca resmi kurumun kendi sitesinden ulaştığınız adreslere girin."
+     ]
+    ],
+    [
+     "4. Dış bağlantılar",
+     [
+      "Sitede başka sitelere bağlantılar vardır. Bu sitelerin içeriğinden, güvenliğinden ve hizmetlerinden o sitelerin sahipleri sorumludur (5651 sayılı Kanun md. 4/2)."
+     ]
+    ],
+    [
+     "5. Reklam, ortaklık bağlantıları ve ücretli listeler",
+     [
+      "VeroTrip bazı sayfalarda reklam ve ortaklık (affiliate) bağlantıları gösterebilir. Böyle bir bağlantı üzerinden alışveriş yaparsanız size ek ücret yansımaz; VeroTrip komisyon alabilir. Reklam, sponsorlu içerik ve ortaklık bağlantıları içeriğin başında, kaydırmaya gerek kalmadan görünecek şekilde \"Reklam\" ifadesiyle işaretlenir.",
+      "Resmi bilgiler, güvenlik uyarıları ve doğrulayıcı sonuçları satılmaz ve hiçbir ticari ilişkiden etkilenmez. Karşılaştırmalardaki sıralama ölçütleri sayfada açıklanır; ücret ödeyen firma sıralamada öne alınmaz. Bir firmanın \"belgesi doğrulanmış\" olması yalnızca belgesini resmi kaynaktan kontrol ettiğimiz anlamına gelir; hizmet kalitesine garanti değildir."
+     ]
+    ],
+    [
+     "6. Fikri haklar ve kaynaklar",
+     [
+      "VeroTrip adı, logosu, tasarımı ve özgün metinleri VeroTrip'e aittir. Kaynak göstererek ve bağlantı vererek kısa alıntı yapabilirsiniz; içeriğin toplu olarak kopyalanması, otomatik olarak toplanması veya yeniden yayımlanması için önce yazılı izin alın.",
+      "Resmi kurumlardan alınan metin ve veriler, kaynağı ve bağlantısı belirtilerek kullanılır; bu içeriklerin hakları ilgili kurumlara aittir. Avrupa Komisyonu ve Eurostat verileri, Komisyonun yeniden kullanım kurallarına (2011/833/AB) göre kaynak gösterilerek kullanılır. Ülke bayrakları flag-icons projesinden MIT lisansıyla alınmıştır. Kurum logolarını kullanmayız."
+     ]
+    ],
+    [
+     "7. Uygulanacak hukuk ve iletişim",
+     [
+      "Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır; tüketicilerin kendi ülkelerindeki zorunlu tüketici koruma kuralları saklıdır. Koşulları güncelleyebiliriz; en üstteki tarih son güncellemeyi gösterir.",
+      "İletişim: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Kişisel verilerle ilgili ayrıntılar için gizlilik metnine bakın."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Google Analytics verileri Google Ireland Ltd. ve Google LLC tarafından işlenir ve yurt dışına (ABD dahil) aktarılır. Bu ülkeler için Türk hukukunda yeterlilik kararı bulunmaması durumunda verileriniz Türkiye'deki kadar korunmayabilir, o ülkenin makamları verilere erişebilir ve haklarınızı orada kullanmanız zorlaşabilir. \"Kabul et\"i seçerek bu riskleri bilerek işlemeye ve aktarıma açık rıza vermiş olursunuz (KVKK md. 5/1 ve 9/6-a, GDPR md. 6/1-a); rızanızı aşağıdaki düğmeyle her zaman geri alabilirsiniz. Ayrıntılar gizlilik metnindedir."
+ },
+ "en": {
+  "nav": {
+   "gizlilik": "Privacy",
+   "kosullar": "Terms of use",
+   "cerez": "Cookies"
+  },
+  "guncel": "Last updated",
+  "ceviri_notu": "This is a translation for information. If it differs from the Turkish text, the Turkish text prevails.",
+  "gizlilik": {
+   "baslik": "Privacy and personal data notice",
+   "desc": "Which personal data VeroTrip processes, why and on what legal basis, who receives it, and your rights under Turkish data protection law (KVKK) and the GDPR.",
+   "bolumler": [
+    [
+     "Controller",
+     [
+      "The controller is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com.",
+      "This notice is given under Article 10 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK) and Article 13 of the EU General Data Protection Regulation (GDPR)."
+     ]
+    ],
+    [
+     "In short",
+     [
+      "You do not need an account, your name or your email to use the site. We do not use analytics cookies without your consent, we use no advertising cookies at all, and we do not sell your data."
+     ]
+    ],
+    [
+     "1. When you visit the site (hosting logs)",
+     [
+      "The site is served by GitHub Pages (GitHub, Inc., USA). As with any website, when you open a page your browser sends your IP address, the requested address, browser and device information and the time to GitHub's servers. GitHub keeps these logs for security and to operate the service; VeroTrip has no access to them.",
+      "Purpose: delivering the site securely and reliably. Legal basis: legitimate interest (KVKK Art. 5(2)(f), GDPR Art. 6(1)(f)). Collection: automatic, electronic."
+     ]
+    ],
+    [
+     "2. Visit statistics (only with your consent)",
+     [
+      "If you choose \"Accept\" in the cookie banner, Google Analytics 4 is loaded. It measures the pages you visit, your approximate location (country/city), device and browser type and time spent on the site. The data is used as aggregate statistics to see which information is useful; it is not used for advertising, profiling or sale. Google Analytics keeps event data for at most 14 months.",
+      "Legal basis: your explicit consent (KVKK Art. 5(1), GDPR Art. 6(1)(a)). If you choose \"Reject\", Google Analytics is never loaded and the site works the same. You can withdraw consent at any time with the \"Cookie preferences\" button on every page. See the cookie policy for details."
+     ]
+    ],
+    [
+     "3. Information that stays on your device",
+     [
+      "Your language, theme and cookie choice are kept in your browser's local storage. Trips, checklist ticks and consent records you enter in \"My trips\" are stored only on your device (IndexedDB) and are not sent to our server. If you allow location, it is used on your device only to find the country you are in and is not stored. You can delete this information at any time by clearing your browser data or with the delete button in \"My trips\"."
+     ]
+    ],
+    [
+     "4. When you email us",
+     [
+      "When you write to iletisim@verotrip.com we process your email address, your name (if given) and the content of your message. Incoming email is forwarded through the Forward Email service to our mailbox at Google's Gmail.",
+      "Purpose: answering your question and handling your request. Legal basis: necessity for handling your request and legitimate interest (KVKK Art. 5(2)(c) and (f), GDPR Art. 6(1)(b) and (f)). Correspondence is kept for at most 2 years after the request is closed and then deleted; if there is a legal dispute it may be kept for the relevant limitation period."
+     ]
+    ],
+    [
+     "5. Instagram and other external services",
+     [
+      "If you interact with our Instagram account @verotrip.official (follow, comment, message), your data is processed by Meta Platforms Ireland Ltd. under its own privacy policy; we only see your public profile and what you send us.",
+      "The site links to official bodies and companies. When you follow a link, that site's own privacy rules apply. If you click an affiliate link, the partner may recognise on its own site that you came from us; we do not place partners' tracking code on our site without your consent."
+     ]
+    ],
+    [
+     "6. Recipients and transfers abroad",
+     [
+      "The servers of the providers above (GitHub, Google, Forward Email, Meta) are located abroad, mostly in the USA. We share your personal data with no one else, except where competent public authorities lawfully require it.",
+      "Where there is no adequacy decision for these countries under Turkish law, your data may not be protected as well as in Turkey, authorities there may access it and it may be harder for you to exercise your rights there. The transfer for visit statistics relies on the explicit consent you give after being informed of these risks (KVKK Art. 9(6)(a)). For transfers from the EU/EEA, the providers' own transfer safeguards apply (such as EU standard contractual clauses or the EU-U.S. Data Privacy Framework)."
+     ]
+    ],
+    [
+     "7. Your rights",
+     [
+      "Under KVKK Art. 11 you may learn whether your personal data is processed and request information about it, learn the purpose of processing and whether it is used accordingly, know the third parties in Turkey or abroad to whom it is transferred, request correction of incomplete or inaccurate data, request erasure or destruction under KVKK Art. 7, request that such actions be notified to recipients, object to a result against you arising solely from automated analysis, and claim compensation for damage caused by unlawful processing.",
+      "If you are in the EU, you have the rights of access, rectification, erasure, restriction, data portability and objection under GDPR Arts. 15-22, and the right to withdraw consent at any time.",
+      "Send your request to iletisim@verotrip.com; we may ask for information to verify your identity. Requests are answered free of charge within 30 days at the latest (KVKK Art. 13). If you are not satisfied with our answer, you may complain to the Turkish Personal Data Protection Board or, in the EU, to the data protection authority of your country."
+     ]
+    ],
+    [
+     "8. Security, children and changes",
+     [
+      "The site is served only over HTTPS and we run no server database holding personal data. The site is not directed at children and we do not knowingly collect personal data from children.",
+      "We update this notice as our services change; the date at the top shows the last update. It will be updated before any new processing (for example a notification service or accounts) starts."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Terms of use and disclaimer",
+   "desc": "What VeroTrip is, how accurate the information is and its limits, advertising and affiliate links, intellectual property and governing law.",
+   "bolumler": [
+    [
+     "1. What VeroTrip is and is not",
+     [
+      "VeroTrip is a free travel information guide. It does not act for, and is not affiliated with, any government body, embassy, consulate or visa application centre. It does not accept visa applications, sell or arrange appointments, issue documents, sell insurance or act as an insurance intermediary."
+     ]
+    ],
+    [
+     "2. Accuracy and limits of the information",
+     [
+      "We compile information from official sources and show the source and the last-checked date next to each item. However, rules, fees and practices can change without notice, and official sources themselves may be wrong or incomplete.",
+      "The information on this site is not legal, immigration, tax, customs or medical advice. Before applying, booking or travelling, check the information at the linked official source. At the border and in any application the competent authority always makes the final decision.",
+      "Except for liability that cannot be limited by law (intent, gross negligence and consumers' statutory rights), VeroTrip cannot be held liable for damage arising from decisions made on the basis of information on the site. If you spot an error, write to iletisim@verotrip.com and we will check and correct it as soon as possible."
+     ]
+    ],
+    [
+     "3. The \"Is this site official?\" checker",
+     [
+      "The checker compares addresses with a list we compile from official sources. A site that is not on the list is not necessarily fake, and for a site on the list you should still check the address in your browser letter by letter. Enter payment and identity details only on addresses you reached from the official body's own website."
+     ]
+    ],
+    [
+     "4. External links",
+     [
+      "The site links to other websites. Their owners are responsible for their content, security and services (Turkish Law No. 5651, Art. 4(2))."
+     ]
+    ],
+    [
+     "5. Advertising, affiliate links and paid listings",
+     [
+      "VeroTrip may show advertising and affiliate links on some pages. If you buy through such a link it costs you nothing extra; VeroTrip may earn a commission. Advertising, sponsored content and affiliate links are labelled \"Ad\" (in Turkish \"Reklam\") at the start of the content, visible without scrolling.",
+      "Official information, safety alerts and checker results are not for sale and are not influenced by any commercial relationship. Ranking criteria in comparisons are explained on the page; paying companies are not moved up. A company marked \"documents verified\" only means we checked its licence at an official source; it is not a guarantee of service quality."
+     ]
+    ],
+    [
+     "6. Intellectual property and sources",
+     [
+      "The VeroTrip name, logo, design and original texts belong to VeroTrip. You may quote short extracts with attribution and a link; ask for written permission before bulk copying, automated collection or republishing of the content.",
+      "Texts and data from official bodies are used with their source and a link; the rights in them belong to those bodies. European Commission and Eurostat data are reused with attribution under the Commission's reuse rules (Decision 2011/833/EU). Country flags come from the flag-icons project under the MIT licence. We do not use official bodies' logos."
+     ]
+    ],
+    [
+     "7. Governing law and contact",
+     [
+      "These terms are governed by the law of the Republic of Türkiye; mandatory consumer protection rules of the consumer's own country remain unaffected. We may update these terms; the date at the top shows the last update.",
+      "Contact: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. See the privacy notice for details on personal data."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Google Analytics data is processed by Google Ireland Ltd. and Google LLC and transferred abroad (including to the USA). Where Turkish law has no adequacy decision for these countries, your data may not be protected as well as in Turkey, authorities there may access it and it may be harder to exercise your rights there. By choosing \"Accept\" you give explicit consent to this processing and transfer knowing these risks (KVKK Art. 5(1) and 9(6)(a), GDPR Art. 6(1)(a)); you can withdraw it at any time with the button below. Details are in the privacy notice."
+ },
+ "de": {
+  "nav": {
+   "gizlilik": "Datenschutz",
+   "kosullar": "Nutzungsbedingungen",
+   "cerez": "Cookies"
+  },
+  "guncel": "Zuletzt aktualisiert",
+  "ceviri_notu": "Dies ist eine Übersetzung zur Information. Bei Abweichungen gilt der türkische Text.",
+  "gizlilik": {
+   "baslik": "Datenschutzhinweise",
+   "desc": "Welche personenbezogenen Daten VeroTrip zu welchem Zweck und auf welcher Rechtsgrundlage verarbeitet, wer sie erhält und Ihre Rechte nach dem türkischen Datenschutzgesetz (KVKK) und der DSGVO.",
+   "bolumler": [
+    [
+     "Verantwortlicher",
+     [
+      "Verantwortlicher ist Tuna Coşkun (VeroTrip, verotrip.com). Kontakt: iletisim@verotrip.com.",
+      "Diese Hinweise erfolgen nach Art. 10 des türkischen Datenschutzgesetzes Nr. 6698 (KVKK) und Art. 13 der Datenschutz-Grundverordnung (DSGVO)."
+     ]
+    ],
+    [
+     "Kurz gesagt",
+     [
+      "Sie brauchen kein Konto, keinen Namen und keine E-Mail-Adresse, um die Website zu nutzen. Analyse-Cookies setzen wir nur mit Ihrer Einwilligung, Werbe-Cookies gar nicht, und wir verkaufen keine Daten."
+     ]
+    ],
+    [
+     "1. Beim Besuch der Website (Hosting-Protokolle)",
+     [
+      "Die Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Wie bei jeder Website übermittelt Ihr Browser beim Aufruf einer Seite Ihre IP-Adresse, die aufgerufene Adresse, Browser- und Geräteinformationen sowie die Uhrzeit an die Server von GitHub. GitHub speichert diese Protokolle für Sicherheit und Betrieb; VeroTrip hat keinen Zugriff darauf.",
+      "Zweck: sichere und zuverlässige Bereitstellung der Website. Rechtsgrundlage: berechtigtes Interesse (KVKK Art. 5 Abs. 2 lit. f, DSGVO Art. 6 Abs. 1 lit. f). Erhebung: automatisch, elektronisch."
+     ]
+    ],
+    [
+     "2. Besuchsstatistik (nur mit Einwilligung)",
+     [
+      "Wenn Sie im Cookie-Hinweis \"Akzeptieren\" wählen, wird Google Analytics 4 geladen. Es misst die besuchten Seiten, Ihren ungefähren Standort (Land/Stadt), Geräte- und Browsertyp und die Verweildauer. Die Daten dienen als zusammengefasste Statistik, um zu sehen, welche Informationen nützlich sind; sie werden nicht für Werbung, Profilbildung oder Verkauf genutzt. Google Analytics speichert Ereignisdaten höchstens 14 Monate.",
+      "Rechtsgrundlage: Ihre ausdrückliche Einwilligung (KVKK Art. 5 Abs. 1, DSGVO Art. 6 Abs. 1 lit. a). Wählen Sie \"Ablehnen\", wird Google Analytics nie geladen und die Website funktioniert genauso. Sie können die Einwilligung jederzeit über die Schaltfläche \"Cookie-Einstellungen\" auf jeder Seite widerrufen. Einzelheiten in der Cookie-Richtlinie."
+     ]
+    ],
+    [
+     "3. Daten, die auf Ihrem Gerät bleiben",
+     [
+      "Sprache, Design und Cookie-Wahl werden im lokalen Speicher Ihres Browsers abgelegt. Reisen, Checklisten-Häkchen und Einwilligungen, die Sie unter \"Meine Reisen\" eingeben, werden nur auf Ihrem Gerät (IndexedDB) gespeichert und nicht an unseren Server gesendet. Erlauben Sie den Standort, wird er auf Ihrem Gerät nur zur Bestimmung Ihres Landes verwendet und nicht gespeichert. Sie können diese Daten jederzeit durch Löschen der Browserdaten oder mit der Löschtaste unter \"Meine Reisen\" entfernen."
+     ]
+    ],
+    [
+     "4. Wenn Sie uns schreiben",
+     [
+      "Schreiben Sie an iletisim@verotrip.com, verarbeiten wir Ihre E-Mail-Adresse, Ihren Namen (falls angegeben) und den Inhalt Ihrer Nachricht. Eingehende E-Mails werden über den Dienst Forward Email an unser Postfach bei Gmail (Google) weitergeleitet.",
+      "Zweck: Beantwortung Ihrer Frage und Bearbeitung Ihres Anliegens. Rechtsgrundlage: Erforderlichkeit zur Bearbeitung Ihres Anliegens und berechtigtes Interesse (KVKK Art. 5 Abs. 2 lit. c und f, DSGVO Art. 6 Abs. 1 lit. b und f). Korrespondenz wird höchstens 2 Jahre nach Abschluss aufbewahrt und dann gelöscht; bei einem Rechtsstreit ggf. für die Dauer der Verjährungsfrist."
+     ]
+    ],
+    [
+     "5. Instagram und andere externe Dienste",
+     [
+      "Wenn Sie mit unserem Instagram-Konto @verotrip.official interagieren (folgen, kommentieren, Nachrichten), verarbeitet Meta Platforms Ireland Ltd. Ihre Daten nach eigener Datenschutzrichtlinie; wir sehen nur Ihr öffentliches Profil und was Sie uns senden.",
+      "Die Website verlinkt auf Behörden und Unternehmen. Nach dem Klick gelten die Datenschutzregeln der jeweiligen Website. Bei einem Partnerlink (Affiliate) kann der Partner auf seiner Website erkennen, dass Sie von uns kommen; Tracking-Code von Partnern binden wir ohne Ihre Einwilligung nicht auf unserer Website ein."
+     ]
+    ],
+    [
+     "6. Empfänger und Übermittlungen ins Ausland",
+     [
+      "Die Server der genannten Anbieter (GitHub, Google, Forward Email, Meta) stehen im Ausland, meist in den USA. Darüber hinaus geben wir Ihre Daten an niemanden weiter, außer wenn zuständige Behörden dies rechtmäßig verlangen.",
+      "Besteht für diese Länder nach türkischem Recht kein Angemessenheitsbeschluss, sind Ihre Daten dort möglicherweise weniger geschützt, Behörden können darauf zugreifen und die Ausübung Ihrer Rechte kann schwieriger sein. Die Übermittlung für die Besuchsstatistik beruht auf Ihrer ausdrücklichen Einwilligung nach Aufklärung über diese Risiken (KVKK Art. 9 Abs. 6 lit. a). Für Übermittlungen aus der EU/dem EWR gelten die Garantien der Anbieter (z. B. EU-Standardvertragsklauseln oder das EU-US Data Privacy Framework)."
+     ]
+    ],
+    [
+     "7. Ihre Rechte",
+     [
+      "Nach KVKK Art. 11 können Sie erfahren, ob Daten über Sie verarbeitet werden, Auskunft verlangen, den Zweck und dessen Einhaltung erfahren, die Empfänger im In- und Ausland kennen, Berichtigung unvollständiger oder falscher Daten, Löschung oder Vernichtung nach KVKK Art. 7 und die Mitteilung dieser Schritte an Empfänger verlangen, einem allein durch automatisierte Auswertung entstandenen nachteiligen Ergebnis widersprechen und Ersatz eines durch rechtswidrige Verarbeitung entstandenen Schadens verlangen.",
+      "In der EU haben Sie die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch nach Art. 15-22 DSGVO sowie das Recht, Ihre Einwilligung jederzeit zu widerrufen.",
+      "Senden Sie Ihren Antrag an iletisim@verotrip.com; zur Identitätsprüfung können wir Angaben erbitten. Anträge werden kostenlos spätestens innerhalb von 30 Tagen beantwortet (KVKK Art. 13). Sind Sie mit der Antwort nicht zufrieden, können Sie sich an die türkische Datenschutzbehörde (Kişisel Verileri Koruma Kurulu) oder in der EU an die Datenschutzaufsicht Ihres Landes wenden."
+     ]
+    ],
+    [
+     "8. Sicherheit, Kinder und Änderungen",
+     [
+      "Die Website wird nur über HTTPS ausgeliefert; wir betreiben keine Server-Datenbank mit personenbezogenen Daten. Die Website richtet sich nicht an Kinder, und wir erheben wissentlich keine Daten von Kindern.",
+      "Wir aktualisieren diese Hinweise, wenn sich unsere Dienste ändern; das Datum oben zeigt den letzten Stand. Vor jeder neuen Verarbeitung (z. B. Benachrichtigungsdienst oder Konten) werden sie aktualisiert."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Nutzungsbedingungen und Haftungsausschluss",
+   "desc": "Was VeroTrip ist, Genauigkeit und Grenzen der Informationen, Werbung und Partnerlinks, geistiges Eigentum und anwendbares Recht.",
+   "bolumler": [
+    [
+     "1. Was VeroTrip ist und was nicht",
+     [
+      "VeroTrip ist ein kostenloser Reiseinformationsführer. Er handelt nicht im Namen von Behörden, Botschaften, Konsulaten oder Visa-Antragszentren und ist nicht mit ihnen verbunden. Er nimmt keine Visumanträge an, verkauft oder vermittelt keine Termine, stellt keine Dokumente aus, verkauft keine Versicherungen und vermittelt keine Versicherungen."
+     ]
+    ],
+    [
+     "2. Genauigkeit und Grenzen der Informationen",
+     [
+      "Wir stellen Informationen aus amtlichen Quellen zusammen und zeigen bei jedem Eintrag Quelle und Datum der letzten Prüfung. Regeln, Gebühren und Praxis können sich jedoch ohne Vorankündigung ändern, und auch amtliche Quellen können fehlerhaft oder unvollständig sein.",
+      "Die Informationen sind keine Rechts-, Migrations-, Steuer-, Zoll- oder medizinische Beratung. Prüfen Sie vor Antrag, Buchung oder Reise die verlinkte amtliche Quelle. An der Grenze und im Verfahren entscheidet stets die zuständige Behörde.",
+      "Vorbehaltlich gesetzlich nicht beschränkbarer Haftung (Vorsatz, grobe Fahrlässigkeit und gesetzliche Verbraucherrechte) haftet VeroTrip nicht für Schäden aus Entscheidungen, die auf Informationen dieser Website beruhen. Wenn Sie einen Fehler finden, schreiben Sie an iletisim@verotrip.com; wir prüfen und korrigieren ihn so schnell wie möglich."
+     ]
+    ],
+    [
+     "3. Der Prüfer \"Ist diese Website offiziell?\"",
+     [
+      "Der Prüfer vergleicht Adressen mit einer Liste, die wir aus amtlichen Quellen zusammenstellen. Eine Website, die nicht auf der Liste steht, ist nicht unbedingt gefälscht; auch bei gelisteten Websites sollten Sie die Adresse im Browser Buchstabe für Buchstabe prüfen. Geben Sie Zahlungs- und Ausweisdaten nur auf Adressen ein, die Sie über die Website der Behörde selbst erreicht haben."
+     ]
+    ],
+    [
+     "4. Externe Links",
+     [
+      "Für Inhalt, Sicherheit und Dienste verlinkter Websites sind deren Betreiber verantwortlich (türkisches Gesetz Nr. 5651, Art. 4 Abs. 2)."
+     ]
+    ],
+    [
+     "5. Werbung, Partnerlinks und bezahlte Einträge",
+     [
+      "VeroTrip kann auf manchen Seiten Werbung und Partnerlinks (Affiliate) zeigen. Kaufen Sie über einen solchen Link, zahlen Sie nicht mehr; VeroTrip kann eine Provision erhalten. Werbung, gesponserte Inhalte und Partnerlinks werden am Anfang des Inhalts ohne Scrollen sichtbar als \"Anzeige\" (türkisch \"Reklam\") gekennzeichnet.",
+      "Amtliche Informationen, Sicherheitshinweise und Prüfergebnisse sind nicht käuflich und werden von keiner Geschäftsbeziehung beeinflusst. Die Kriterien von Vergleichen werden auf der Seite erklärt; zahlende Unternehmen werden nicht höher eingestuft. \"Dokumente geprüft\" bedeutet nur, dass wir die Zulassung bei einer amtlichen Quelle kontrolliert haben; es ist keine Garantie für die Qualität der Leistung."
+     ]
+    ],
+    [
+     "6. Geistiges Eigentum und Quellen",
+     [
+      "Name, Logo, Gestaltung und eigene Texte von VeroTrip gehören VeroTrip. Kurze Zitate mit Quellenangabe und Link sind erlaubt; für massenhaftes Kopieren, automatisiertes Auslesen oder Wiederveröffentlichen holen Sie bitte vorher eine schriftliche Erlaubnis ein.",
+      "Texte und Daten von Behörden werden mit Quelle und Link verwendet; die Rechte daran liegen bei diesen Stellen. Daten der Europäischen Kommission und von Eurostat werden nach den Weiterverwendungsregeln der Kommission (Beschluss 2011/833/EU) mit Quellenangabe genutzt. Länderflaggen stammen aus dem Projekt flag-icons (MIT-Lizenz). Wir verwenden keine Logos von Behörden."
+     ]
+    ],
+    [
+     "7. Anwendbares Recht und Kontakt",
+     [
+      "Es gilt das Recht der Republik Türkei; zwingende Verbraucherschutzvorschriften Ihres Heimatlandes bleiben unberührt. Wir können diese Bedingungen aktualisieren; das Datum oben zeigt den letzten Stand.",
+      "Kontakt: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Einzelheiten zu personenbezogenen Daten finden Sie in den Datenschutzhinweisen."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Die Daten von Google Analytics werden von Google Ireland Ltd. und Google LLC verarbeitet und ins Ausland (auch in die USA) übermittelt. Besteht dafür nach türkischem Recht kein Angemessenheitsbeschluss, sind Ihre Daten dort möglicherweise weniger geschützt, Behörden können darauf zugreifen und die Ausübung Ihrer Rechte kann schwieriger sein. Mit \"Akzeptieren\" willigen Sie in Kenntnis dieser Risiken ausdrücklich in Verarbeitung und Übermittlung ein (KVKK Art. 5 Abs. 1 und Art. 9 Abs. 6 lit. a, DSGVO Art. 6 Abs. 1 lit. a); Sie können dies jederzeit mit der Schaltfläche unten widerrufen. Einzelheiten in den Datenschutzhinweisen."
+ },
+ "fr": {
+  "nav": {
+   "gizlilik": "Confidentialité",
+   "kosullar": "Conditions d’utilisation",
+   "cerez": "Cookies"
+  },
+  "guncel": "Dernière mise à jour",
+  "ceviri_notu": "Traduction fournie à titre d’information. En cas de divergence, le texte turc prévaut.",
+  "gizlilik": {
+   "baslik": "Confidentialité et données personnelles",
+   "desc": "Quelles données personnelles VeroTrip traite, pourquoi et sur quelle base juridique, qui les reçoit et vos droits selon la loi turque (KVKK) et le RGPD.",
+   "bolumler": [
+    [
+     "Responsable du traitement",
+     [
+      "Le responsable du traitement est Tuna Coşkun (VeroTrip, verotrip.com). Contact : iletisim@verotrip.com.",
+      "Cette information est fournie au titre de l’article 10 de la loi turque n° 6698 sur la protection des données personnelles (KVKK) et de l’article 13 du Règlement général sur la protection des données (RGPD)."
+     ]
+    ],
+    [
+     "En bref",
+     [
+      "Aucun compte, nom ou e-mail n’est nécessaire pour utiliser le site. Nous n’utilisons pas de cookies de mesure sans votre consentement, aucun cookie publicitaire, et nous ne vendons pas vos données."
+     ]
+    ],
+    [
+     "1. Lors de votre visite (journaux d’hébergement)",
+     [
+      "Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Comme pour tout site web, votre navigateur transmet aux serveurs de GitHub votre adresse IP, l’adresse demandée, des informations sur le navigateur et l’appareil et l’heure. GitHub conserve ces journaux pour la sécurité et le fonctionnement du service ; VeroTrip n’y a pas accès.",
+      "Finalité : fournir le site de manière sûre et fiable. Base juridique : intérêt légitime (KVKK art. 5/2-f, RGPD art. 6, par. 1, f). Collecte : automatique, électronique."
+     ]
+    ],
+    [
+     "2. Statistiques de visite (uniquement avec votre accord)",
+     [
+      "Si vous choisissez « Accepter » dans le bandeau cookies, Google Analytics 4 est chargé. Il mesure les pages consultées, votre localisation approximative (pays/ville), le type d’appareil et de navigateur et la durée de visite. Ces données servent de statistiques agrégées pour savoir quelles informations sont utiles ; elles ne servent ni à la publicité, ni au profilage, ni à la vente. Google Analytics conserve les données d’événements au maximum 14 mois.",
+      "Base juridique : votre consentement explicite (KVKK art. 5/1, RGPD art. 6, par. 1, a). Si vous choisissez « Refuser », Google Analytics n’est jamais chargé et le site fonctionne de la même façon. Vous pouvez retirer votre consentement à tout moment avec le bouton « Préférences cookies » présent sur chaque page. Détails dans la politique cookies."
+     ]
+    ],
+    [
+     "3. Informations qui restent sur votre appareil",
+     [
+      "Votre langue, votre thème et votre choix de cookies sont conservés dans le stockage local du navigateur. Les voyages, cases cochées et consentements saisis dans « Mes voyages » sont stockés uniquement sur votre appareil (IndexedDB) et ne sont pas envoyés à notre serveur. Si vous autorisez la localisation, elle sert uniquement, sur votre appareil, à déterminer le pays où vous êtes et n’est pas enregistrée. Vous pouvez effacer ces informations à tout moment en supprimant les données du navigateur ou avec le bouton de suppression de « Mes voyages »."
+     ]
+    ],
+    [
+     "4. Lorsque vous nous écrivez",
+     [
+      "Lorsque vous écrivez à iletisim@verotrip.com, nous traitons votre adresse e-mail, votre nom (si indiqué) et le contenu de votre message. Les e-mails reçus sont transférés via le service Forward Email vers notre boîte Gmail (Google).",
+      "Finalité : répondre à votre question et traiter votre demande. Base juridique : nécessité pour traiter votre demande et intérêt légitime (KVKK art. 5/2-c et f, RGPD art. 6, par. 1, b et f). La correspondance est conservée au maximum 2 ans après la clôture de la demande puis supprimée ; en cas de litige, elle peut l’être pendant le délai de prescription applicable."
+     ]
+    ],
+    [
+     "5. Instagram et autres services externes",
+     [
+      "Si vous interagissez avec notre compte Instagram @verotrip.official (abonnement, commentaire, message), vos données sont traitées par Meta Platforms Ireland Ltd. selon sa propre politique ; nous ne voyons que votre profil public et ce que vous nous envoyez.",
+      "Le site renvoie vers des organismes officiels et des entreprises. En suivant un lien, les règles de confidentialité de ce site s’appliquent. Si vous cliquez sur un lien d’affiliation, le partenaire peut reconnaître sur son site que vous venez de chez nous ; nous n’intégrons pas de code de suivi de partenaires sur notre site sans votre consentement."
+     ]
+    ],
+    [
+     "6. Destinataires et transferts hors de Turquie",
+     [
+      "Les serveurs des prestataires ci-dessus (GitHub, Google, Forward Email, Meta) se trouvent à l’étranger, surtout aux États-Unis. Nous ne partageons vos données avec personne d’autre, sauf demande légale d’une autorité compétente.",
+      "En l’absence de décision d’adéquation pour ces pays au titre du droit turc, vos données peuvent y être moins protégées, les autorités peuvent y accéder et l’exercice de vos droits peut y être plus difficile. Le transfert pour les statistiques repose sur votre consentement explicite donné après information sur ces risques (KVKK art. 9/6-a). Pour les transferts depuis l’UE/EEE, les garanties propres aux prestataires s’appliquent (clauses contractuelles types de l’UE, cadre UE–États-Unis de protection des données, etc.)."
+     ]
+    ],
+    [
+     "7. Vos droits",
+     [
+      "Selon l’article 11 de la KVKK, vous pouvez savoir si vos données sont traitées et demander des informations, connaître la finalité et vérifier son respect, connaître les destinataires en Turquie ou à l’étranger, demander la rectification de données incomplètes ou inexactes, leur effacement ou destruction selon l’article 7, la notification de ces mesures aux destinataires, vous opposer à un résultat défavorable issu uniquement d’une analyse automatisée et demander réparation d’un dommage causé par un traitement illicite.",
+      "Dans l’UE, vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition (RGPD art. 15 à 22) et du droit de retirer votre consentement à tout moment.",
+      "Adressez votre demande à iletisim@verotrip.com ; nous pouvons demander des informations pour vérifier votre identité. Les demandes sont traitées gratuitement dans un délai maximal de 30 jours (KVKK art. 13). Si notre réponse ne vous satisfait pas, vous pouvez saisir l’autorité turque de protection des données (Kişisel Verileri Koruma Kurulu) ou, dans l’UE, l’autorité de votre pays."
+     ]
+    ],
+    [
+     "8. Sécurité, enfants et modifications",
+     [
+      "Le site est servi uniquement en HTTPS et nous n’exploitons aucune base de données serveur contenant des données personnelles. Le site ne s’adresse pas aux enfants et nous ne collectons pas sciemment de données les concernant.",
+      "Nous mettons cette notice à jour lorsque nos services évoluent ; la date en haut indique la dernière mise à jour. Elle sera mise à jour avant tout nouveau traitement (service de notifications, comptes, etc.)."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Conditions d’utilisation et avertissement",
+   "desc": "Ce qu’est VeroTrip, l’exactitude et les limites des informations, la publicité et les liens d’affiliation, la propriété intellectuelle et le droit applicable.",
+   "bolumler": [
+    [
+     "1. Ce que VeroTrip est et n’est pas",
+     [
+      "VeroTrip est un guide gratuit d’information sur les voyages. Il n’agit pour aucune administration, ambassade, consulat ou centre de demande de visa et n’y est pas affilié. Il n’accepte pas de demandes de visa, ne vend ni n’organise de rendez-vous, ne délivre pas de documents, ne vend pas d’assurances et n’est pas intermédiaire d’assurance."
+     ]
+    ],
+    [
+     "2. Exactitude et limites des informations",
+     [
+      "Nous rassemblons les informations à partir de sources officielles et indiquons pour chacune la source et la date de dernière vérification. Les règles, frais et pratiques peuvent toutefois changer sans préavis, et les sources officielles elles-mêmes peuvent être erronées ou incomplètes.",
+      "Les informations du site ne constituent pas un conseil juridique, migratoire, fiscal, douanier ou médical. Avant de faire une demande, de réserver ou de partir, vérifiez l’information à la source officielle indiquée. À la frontière et dans toute procédure, l’autorité compétente décide toujours.",
+      "Sous réserve des responsabilités qui ne peuvent être limitées par la loi (faute intentionnelle, faute lourde et droits légaux des consommateurs), VeroTrip ne peut être tenu responsable des dommages résultant de décisions prises sur la base des informations du site. Si vous constatez une erreur, écrivez à iletisim@verotrip.com ; nous la vérifierons et la corrigerons au plus vite."
+     ]
+    ],
+    [
+     "3. Le vérificateur « Ce site est-il officiel ? »",
+     [
+      "Le vérificateur compare les adresses à une liste établie à partir de sources officielles. Un site absent de la liste n’est pas forcément faux, et pour un site de la liste, vérifiez quand même l’adresse lettre par lettre dans votre navigateur. Ne saisissez vos données de paiement et d’identité que sur des adresses atteintes depuis le site de l’organisme officiel lui-même."
+     ]
+    ],
+    [
+     "4. Liens externes",
+     [
+      "Les propriétaires des sites liés sont responsables de leur contenu, de leur sécurité et de leurs services (loi turque n° 5651, art. 4/2)."
+     ]
+    ],
+    [
+     "5. Publicité, liens d’affiliation et annonces payantes",
+     [
+      "VeroTrip peut afficher de la publicité et des liens d’affiliation sur certaines pages. Un achat via un tel lien ne vous coûte rien de plus ; VeroTrip peut percevoir une commission. La publicité, les contenus sponsorisés et les liens d’affiliation sont signalés par la mention « Publicité » (en turc « Reklam ») au début du contenu, visible sans défiler.",
+      "Les informations officielles, alertes de sécurité et résultats du vérificateur ne sont pas à vendre et ne sont influencés par aucune relation commerciale. Les critères de classement des comparatifs sont expliqués sur la page ; les entreprises payantes ne sont pas avantagées. La mention « documents vérifiés » signifie seulement que nous avons contrôlé l’agrément auprès d’une source officielle ; ce n’est pas une garantie de qualité."
+     ]
+    ],
+    [
+     "6. Propriété intellectuelle et sources",
+     [
+      "Le nom, le logo, la conception et les textes originaux de VeroTrip appartiennent à VeroTrip. Vous pouvez citer de courts extraits avec la source et un lien ; demandez une autorisation écrite avant toute copie en masse, collecte automatisée ou republication.",
+      "Les textes et données d’organismes officiels sont utilisés avec leur source et un lien ; les droits appartiennent à ces organismes. Les données de la Commission européenne et d’Eurostat sont réutilisées avec mention de la source conformément aux règles de réutilisation de la Commission (décision 2011/833/UE). Les drapeaux proviennent du projet flag-icons sous licence MIT. Nous n’utilisons pas les logos d’organismes officiels."
+     ]
+    ],
+    [
+     "7. Droit applicable et contact",
+     [
+      "Ces conditions sont régies par le droit de la République de Türkiye ; les règles impératives de protection des consommateurs de votre pays restent applicables. Nous pouvons les mettre à jour ; la date en haut indique la dernière mise à jour.",
+      "Contact : Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Voir la notice de confidentialité pour les données personnelles."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Les données de Google Analytics sont traitées par Google Ireland Ltd. et Google LLC et transférées à l’étranger (y compris aux États-Unis). En l’absence de décision d’adéquation en droit turc pour ces pays, vos données peuvent y être moins protégées, les autorités peuvent y accéder et l’exercice de vos droits peut être plus difficile. En choisissant « Accepter », vous consentez explicitement à ce traitement et à ce transfert en connaissance de ces risques (KVKK art. 5/1 et 9/6-a, RGPD art. 6, par. 1, a) ; vous pouvez retirer ce consentement à tout moment avec le bouton ci-dessous. Détails dans la notice de confidentialité."
+ },
+ "nl": {
+  "nav": {
+   "gizlilik": "Privacy",
+   "kosullar": "Gebruiksvoorwaarden",
+   "cerez": "Cookies"
+  },
+  "guncel": "Laatst bijgewerkt",
+  "ceviri_notu": "Dit is een vertaling ter informatie. Bij verschillen geldt de Turkse tekst.",
+  "gizlilik": {
+   "baslik": "Privacy en persoonsgegevens",
+   "desc": "Welke persoonsgegevens VeroTrip verwerkt, waarom en op welke grondslag, wie ze ontvangt en uw rechten volgens de Turkse privacywet (KVKK) en de AVG.",
+   "bolumler": [
+    [
+     "Verwerkingsverantwoordelijke",
+     [
+      "Verwerkingsverantwoordelijke is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com.",
+      "Deze informatie wordt gegeven op grond van art. 10 van de Turkse wet nr. 6698 op de bescherming van persoonsgegevens (KVKK) en art. 13 van de Algemene Verordening Gegevensbescherming (AVG)."
+     ]
+    ],
+    [
+     "In het kort",
+     [
+      "U hebt geen account, naam of e-mailadres nodig om de site te gebruiken. Zonder uw toestemming gebruiken we geen analytische cookies, advertentiecookies gebruiken we nooit, en we verkopen uw gegevens niet."
+     ]
+    ],
+    [
+     "1. Bij uw bezoek (hostinglogs)",
+     [
+      "De site wordt geleverd via GitHub Pages (GitHub, Inc., VS). Zoals bij elke website stuurt uw browser bij het openen van een pagina uw IP-adres, het gevraagde adres, browser- en apparaatgegevens en het tijdstip naar de servers van GitHub. GitHub bewaart deze logs voor beveiliging en werking van de dienst; VeroTrip heeft er geen toegang toe.",
+      "Doel: de site veilig en betrouwbaar aanbieden. Grondslag: gerechtvaardigd belang (KVKK art. 5 lid 2 f, AVG art. 6 lid 1 f). Verzameling: automatisch, elektronisch."
+     ]
+    ],
+    [
+     "2. Bezoekstatistieken (alleen met toestemming)",
+     [
+      "Kiest u \"Accepteren\" in de cookiemelding, dan wordt Google Analytics 4 geladen. Het meet de bezochte pagina’s, uw globale locatie (land/stad), apparaat- en browsertype en de bezoekduur. De gegevens dienen als totaalstatistiek om te zien welke informatie nuttig is; niet voor reclame, profilering of verkoop. Google Analytics bewaart gebeurtenisgegevens maximaal 14 maanden.",
+      "Grondslag: uw uitdrukkelijke toestemming (KVKK art. 5 lid 1, AVG art. 6 lid 1 a). Kiest u \"Weigeren\", dan wordt Google Analytics nooit geladen en werkt de site hetzelfde. U kunt uw toestemming altijd intrekken met de knop \"Cookievoorkeuren\" op elke pagina. Zie het cookiebeleid."
+     ]
+    ],
+    [
+     "3. Gegevens die op uw apparaat blijven",
+     [
+      "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\"."
+     ]
+    ],
+    [
+     "4. Als u ons e-mailt",
+     [
+      "Als u schrijft naar iletisim@verotrip.com, verwerken we uw e-mailadres, uw naam (indien vermeld) en de inhoud van uw bericht. Inkomende e-mail wordt via de dienst Forward Email doorgestuurd naar onze Gmail-postbus (Google).",
+      "Doel: uw vraag beantwoorden en uw verzoek afhandelen. Grondslag: noodzaak voor de afhandeling en gerechtvaardigd belang (KVKK art. 5 lid 2 c en f, AVG art. 6 lid 1 b en f). Correspondentie wordt tot 2 jaar na afhandeling bewaard en dan gewist; bij een geschil zo nodig gedurende de verjaringstermijn."
+     ]
+    ],
+    [
+     "5. Instagram en andere externe diensten",
+     [
+      "Als u reageert op ons Instagram-account @verotrip.official (volgen, reacties, berichten), verwerkt Meta Platforms Ireland Ltd. uw gegevens volgens zijn eigen beleid; wij zien alleen uw openbare profiel en wat u ons stuurt.",
+      "De site linkt naar overheden en bedrijven. Na het klikken gelden de privacyregels van die site. Bij een affiliatelink kan de partner op zijn eigen site zien dat u via ons komt; trackingcode van partners plaatsen we niet zonder uw toestemming op onze site."
+     ]
+    ],
+    [
+     "6. Ontvangers en doorgifte naar het buitenland",
+     [
+      "De servers van bovengenoemde aanbieders (GitHub, Google, Forward Email, Meta) staan in het buitenland, meestal in de VS. Verder delen we uw gegevens met niemand, tenzij een bevoegde overheid dit wettig vereist.",
+      "Als er naar Turks recht geen adequaatheidsbesluit voor deze landen is, zijn uw gegevens daar mogelijk minder beschermd, kunnen autoriteiten er toegang toe krijgen en is het uitoefenen van uw rechten er lastiger. De doorgifte voor bezoekstatistieken berust op uw uitdrukkelijke toestemming na informatie over deze risico’s (KVKK art. 9 lid 6 a). Voor doorgifte vanuit de EU/EER gelden de waarborgen van de aanbieders (zoals EU-modelcontractbepalingen of het EU-VS Data Privacy Framework)."
+     ]
+    ],
+    [
+     "7. Uw rechten",
+     [
+      "Volgens KVKK art. 11 kunt u vragen of uw gegevens worden verwerkt en informatie opvragen, het doel en de naleving daarvan kennen, de ontvangers in binnen- en buitenland kennen, correctie van onvolledige of onjuiste gegevens, wissing of vernietiging volgens art. 7 en melding hiervan aan ontvangers vragen, bezwaar maken tegen een nadelig resultaat uitsluitend op basis van geautomatiseerde analyse en vergoeding vragen van schade door onrechtmatige verwerking.",
+      "In de EU hebt u de rechten op inzage, rectificatie, wissing, beperking, overdraagbaarheid en bezwaar (AVG art. 15-22) en het recht uw toestemming altijd in te trekken.",
+      "Stuur uw verzoek naar iletisim@verotrip.com; we kunnen informatie vragen om uw identiteit te controleren. Verzoeken worden kosteloos binnen uiterlijk 30 dagen afgehandeld (KVKK art. 13). Bent u niet tevreden, dan kunt u klagen bij de Turkse toezichthouder (Kişisel Verileri Koruma Kurulu) of, in de EU, bij de toezichthouder van uw land."
+     ]
+    ],
+    [
+     "8. Beveiliging, kinderen en wijzigingen",
+     [
+      "De site wordt alleen via HTTPS geleverd en we hebben geen serverdatabase met persoonsgegevens. De site is niet bedoeld voor kinderen en we verzamelen niet bewust gegevens van kinderen.",
+      "We werken deze informatie bij als onze diensten veranderen; de datum bovenaan toont de laatste wijziging. Vóór elke nieuwe verwerking (bijv. meldingen of accounts) wordt ze bijgewerkt."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Gebruiksvoorwaarden en disclaimer",
+   "desc": "Wat VeroTrip is, juistheid en grenzen van de informatie, reclame en affiliatelinks, intellectueel eigendom en toepasselijk recht.",
+   "bolumler": [
+    [
+     "1. Wat VeroTrip wel en niet is",
+     [
+      "VeroTrip is een gratis reisinformatiegids. Het handelt niet namens en is niet verbonden aan een overheid, ambassade, consulaat of visumaanvraagcentrum. Het neemt geen visumaanvragen aan, verkoopt of regelt geen afspraken, geeft geen documenten af, verkoopt geen verzekeringen en bemiddelt er niet in."
+     ]
+    ],
+    [
+     "2. Juistheid en grenzen van de informatie",
+     [
+      "We verzamelen informatie uit officiële bronnen en tonen bij elk gegeven de bron en de datum van de laatste controle. Regels, tarieven en praktijk kunnen echter zonder aankondiging wijzigen, en ook officiële bronnen kunnen fouten bevatten of onvolledig zijn.",
+      "De informatie is geen juridisch, migratie-, belasting-, douane- of medisch advies. Controleer vóór een aanvraag, boeking of reis de gelinkte officiële bron. Aan de grens en in elke procedure beslist altijd de bevoegde autoriteit.",
+      "Behoudens aansprakelijkheid die wettelijk niet kan worden beperkt (opzet, grove nalatigheid en wettelijke consumentenrechten) is VeroTrip niet aansprakelijk voor schade door beslissingen op basis van informatie op de site. Ziet u een fout, schrijf dan naar iletisim@verotrip.com; we controleren en corrigeren die zo snel mogelijk."
+     ]
+    ],
+    [
+     "3. De controle \"Is deze site officieel?\"",
+     [
+      "De controle vergelijkt adressen met een lijst die we uit officiële bronnen samenstellen. Een site die niet op de lijst staat, is niet per se nep, en controleer ook bij een site op de lijst het adres letter voor letter in uw browser. Vul betaal- en identiteitsgegevens alleen in op adressen die u via de eigen site van de officiële instantie bereikte."
+     ]
+    ],
+    [
+     "4. Externe links",
+     [
+      "Voor inhoud, beveiliging en diensten van gelinkte sites zijn hun eigenaars verantwoordelijk (Turkse wet nr. 5651, art. 4 lid 2)."
+     ]
+    ],
+    [
+     "5. Reclame, affiliatelinks en betaalde vermeldingen",
+     [
+      "VeroTrip kan op sommige pagina’s reclame en affiliatelinks tonen. Koopt u via zo’n link, dan betaalt u niets extra; VeroTrip kan een commissie ontvangen. Reclame, gesponsorde inhoud en affiliatelinks worden aan het begin van de inhoud, zonder scrollen zichtbaar, gemarkeerd met \"Advertentie\" (in het Turks \"Reklam\").",
+      "Officiële informatie, veiligheidswaarschuwingen en controleresultaten zijn niet te koop en worden door geen enkele zakelijke relatie beïnvloed. Rangschikkingscriteria van vergelijkingen worden op de pagina uitgelegd; betalende bedrijven komen niet hoger te staan. \"Documenten gecontroleerd\" betekent alleen dat we de vergunning bij een officiële bron hebben gecontroleerd; het is geen kwaliteitsgarantie."
+     ]
+    ],
+    [
+     "6. Intellectueel eigendom en bronnen",
+     [
+      "Naam, logo, ontwerp en eigen teksten van VeroTrip behoren toe aan VeroTrip. Korte citaten met bron en link zijn toegestaan; vraag schriftelijk toestemming voor massaal kopiëren, geautomatiseerd verzamelen of herpubliceren.",
+      "Teksten en gegevens van officiële instanties worden gebruikt met bron en link; de rechten berusten bij die instanties. Gegevens van de Europese Commissie en Eurostat worden met bronvermelding hergebruikt volgens de hergebruikregels van de Commissie (Besluit 2011/833/EU). Vlaggen komen van het project flag-icons onder de MIT-licentie. We gebruiken geen logo’s van officiële instanties."
+     ]
+    ],
+    [
+     "7. Toepasselijk recht en contact",
+     [
+      "Op deze voorwaarden is het recht van de Republiek Türkiye van toepassing; dwingende consumentenregels van uw eigen land blijven gelden. We kunnen de voorwaarden bijwerken; de datum bovenaan toont de laatste wijziging.",
+      "Contact: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Zie de privacyverklaring voor persoonsgegevens."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Gegevens van Google Analytics worden verwerkt door Google Ireland Ltd. en Google LLC en naar het buitenland (ook de VS) doorgegeven. Zonder adequaatheidsbesluit naar Turks recht zijn uw gegevens daar mogelijk minder beschermd, kunnen autoriteiten er toegang toe krijgen en is het uitoefenen van uw rechten lastiger. Met \"Accepteren\" geeft u, met kennis van deze risico’s, uitdrukkelijk toestemming voor verwerking en doorgifte (KVKK art. 5 lid 1 en 9 lid 6 a, AVG art. 6 lid 1 a); u kunt die altijd intrekken met de knop hieronder. Zie de privacyverklaring."
+ },
+ "es": {
+  "nav": {
+   "gizlilik": "Privacidad",
+   "kosullar": "Condiciones de uso",
+   "cerez": "Cookies"
+  },
+  "guncel": "Última actualización",
+  "ceviri_notu": "Traducción con fines informativos. En caso de discrepancia prevalece el texto turco.",
+  "gizlilik": {
+   "baslik": "Privacidad y datos personales",
+   "desc": "Qué datos personales trata VeroTrip, con qué fin y base jurídica, quién los recibe y sus derechos según la ley turca (KVKK) y el RGPD.",
+   "bolumler": [
+    [
+     "Responsable del tratamiento",
+     [
+      "El responsable es Tuna Coşkun (VeroTrip, verotrip.com). Contacto: iletisim@verotrip.com.",
+      "Esta información se facilita conforme al artículo 10 de la Ley turca n.º 6698 de Protección de Datos Personales (KVKK) y al artículo 13 del Reglamento General de Protección de Datos (RGPD)."
+     ]
+    ],
+    [
+     "En resumen",
+     [
+      "No necesita cuenta, nombre ni correo para usar el sitio. No usamos cookies de medición sin su consentimiento, no usamos ninguna cookie publicitaria y no vendemos sus datos."
+     ]
+    ],
+    [
+     "1. Al visitar el sitio (registros de alojamiento)",
+     [
+      "El sitio se sirve mediante GitHub Pages (GitHub, Inc., EE. UU.). Como en cualquier web, al abrir una página su navegador envía a los servidores de GitHub su dirección IP, la dirección solicitada, datos del navegador y del dispositivo y la hora. GitHub guarda estos registros por seguridad y para operar el servicio; VeroTrip no tiene acceso a ellos.",
+      "Finalidad: ofrecer el sitio de forma segura y fiable. Base jurídica: interés legítimo (KVKK art. 5.2.f, RGPD art. 6.1.f). Recogida: automática, electrónica."
+     ]
+    ],
+    [
+     "2. Estadísticas de visitas (solo con su consentimiento)",
+     [
+      "Si elige «Aceptar» en el aviso de cookies, se carga Google Analytics 4, que mide las páginas visitadas, su ubicación aproximada (país/ciudad), el tipo de dispositivo y navegador y el tiempo de visita. Los datos se usan como estadística agregada para saber qué información es útil; no para publicidad, perfiles ni venta. Google Analytics conserva los datos de eventos como máximo 14 meses.",
+      "Base jurídica: su consentimiento explícito (KVKK art. 5.1, RGPD art. 6.1.a). Si elige «Rechazar», Google Analytics nunca se carga y el sitio funciona igual. Puede retirar el consentimiento en cualquier momento con el botón «Preferencias de cookies» de cada página. Más detalles en la política de cookies."
+     ]
+    ],
+    [
+     "3. Información que se queda en su dispositivo",
+     [
+      "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes»."
+     ]
+    ],
+    [
+     "4. Cuando nos escribe",
+     [
+      "Si escribe a iletisim@verotrip.com, tratamos su correo, su nombre (si lo indica) y el contenido del mensaje. Los correos se reenvían mediante el servicio Forward Email a nuestro buzón de Gmail (Google).",
+      "Finalidad: responder y atender su solicitud. Base jurídica: necesidad para atender su solicitud e interés legítimo (KVKK art. 5.2.c y f, RGPD art. 6.1.b y f). La correspondencia se conserva como máximo 2 años tras cerrarse la solicitud y luego se borra; si hay un litigio, puede conservarse durante el plazo de prescripción."
+     ]
+    ],
+    [
+     "5. Instagram y otros servicios externos",
+     [
+      "Si interactúa con nuestra cuenta de Instagram @verotrip.official (seguir, comentar, mensajes), Meta Platforms Ireland Ltd. trata sus datos según su propia política; nosotros solo vemos su perfil público y lo que nos envía.",
+      "El sitio enlaza a organismos oficiales y empresas. Al seguir un enlace se aplican las normas de privacidad de ese sitio. Si hace clic en un enlace de afiliado, el socio puede reconocer en su propio sitio que llega desde nosotros; no colocamos código de seguimiento de socios en nuestro sitio sin su consentimiento."
+     ]
+    ],
+    [
+     "6. Destinatarios y transferencias al extranjero",
+     [
+      "Los servidores de los proveedores citados (GitHub, Google, Forward Email, Meta) están en el extranjero, sobre todo en EE. UU. No compartimos sus datos con nadie más, salvo requerimiento legal de una autoridad competente.",
+      "Si no existe una decisión de adecuación para esos países según el derecho turco, sus datos pueden estar menos protegidos, las autoridades pueden acceder a ellos y ejercer sus derechos allí puede ser más difícil. La transferencia para estadísticas se basa en su consentimiento explícito tras ser informado de estos riesgos (KVKK art. 9.6.a). En las transferencias desde la UE/EEE se aplican las garantías de los proveedores (cláusulas contractuales tipo de la UE, Marco de Privacidad de Datos UE-EE. UU., etc.)."
+     ]
+    ],
+    [
+     "7. Sus derechos",
+     [
+      "Según el artículo 11 de la KVKK, puede saber si se tratan sus datos y pedir información, conocer la finalidad y si se respeta, conocer los destinatarios en Turquía o en el extranjero, pedir la rectificación de datos incompletos o inexactos, su supresión o destrucción según el artículo 7 y que se notifique a los destinatarios, oponerse a un resultado desfavorable derivado solo de un análisis automatizado y reclamar la indemnización de daños por tratamiento ilícito.",
+      "En la UE tiene los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición (RGPD arts. 15-22) y el derecho a retirar el consentimiento en cualquier momento.",
+      "Envíe su solicitud a iletisim@verotrip.com; podemos pedir datos para verificar su identidad. Las solicitudes se atienden gratis en un máximo de 30 días (KVKK art. 13). Si no está satisfecho, puede reclamar ante la autoridad turca de protección de datos (Kişisel Verileri Koruma Kurulu) o, en la UE, ante la autoridad de su país."
+     ]
+    ],
+    [
+     "8. Seguridad, menores y cambios",
+     [
+      "El sitio se sirve solo por HTTPS y no tenemos ninguna base de datos de servidor con datos personales. El sitio no está dirigido a menores y no recogemos a sabiendas datos de menores.",
+      "Actualizamos esta información cuando cambian nuestros servicios; la fecha de arriba indica la última actualización. Se actualizará antes de iniciar cualquier nuevo tratamiento (por ejemplo, notificaciones o cuentas)."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Condiciones de uso y aviso legal",
+   "desc": "Qué es VeroTrip, exactitud y límites de la información, publicidad y enlaces de afiliado, propiedad intelectual y ley aplicable.",
+   "bolumler": [
+    [
+     "1. Qué es y qué no es VeroTrip",
+     [
+      "VeroTrip es una guía gratuita de información de viaje. No actúa en nombre de ningún organismo público, embajada, consulado o centro de solicitud de visados ni está vinculada a ellos. No acepta solicitudes de visado, no vende ni gestiona citas, no expide documentos, no vende seguros ni actúa como mediador de seguros."
+     ]
+    ],
+    [
+     "2. Exactitud y límites de la información",
+     [
+      "Recopilamos la información de fuentes oficiales y mostramos en cada dato la fuente y la fecha de la última comprobación. No obstante, las normas, tasas y prácticas pueden cambiar sin aviso y las propias fuentes oficiales pueden contener errores u omisiones.",
+      "La información del sitio no es asesoramiento jurídico, migratorio, fiscal, aduanero ni médico. Antes de solicitar, reservar o viajar, compruebe la información en la fuente oficial enlazada. En la frontera y en cualquier trámite decide siempre la autoridad competente.",
+      "Salvo la responsabilidad que la ley no permite limitar (dolo, culpa grave y derechos legales de los consumidores), VeroTrip no responde de los daños derivados de decisiones tomadas con base en la información del sitio. Si ve un error, escriba a iletisim@verotrip.com y lo revisaremos y corregiremos cuanto antes."
+     ]
+    ],
+    [
+     "3. El comprobador «¿Es oficial este sitio?»",
+     [
+      "El comprobador compara direcciones con una lista elaborada a partir de fuentes oficiales. Un sitio que no está en la lista no es necesariamente falso y, aunque esté, compruebe la dirección letra por letra en su navegador. Introduzca datos de pago e identidad solo en direcciones a las que llegó desde la web del propio organismo oficial."
+     ]
+    ],
+    [
+     "4. Enlaces externos",
+     [
+      "Los titulares de los sitios enlazados son responsables de su contenido, seguridad y servicios (Ley turca n.º 5651, art. 4.2)."
+     ]
+    ],
+    [
+     "5. Publicidad, enlaces de afiliado y fichas de pago",
+     [
+      "VeroTrip puede mostrar publicidad y enlaces de afiliado en algunas páginas. Comprar a través de ellos no le cuesta más; VeroTrip puede recibir una comisión. La publicidad, el contenido patrocinado y los enlaces de afiliado se marcan con «Publicidad» (en turco «Reklam») al inicio del contenido, visible sin desplazarse.",
+      "La información oficial, las alertas de seguridad y los resultados del comprobador no se venden ni dependen de ninguna relación comercial. Los criterios de orden de las comparativas se explican en la página; las empresas que pagan no suben en la clasificación. «Documentos verificados» solo significa que comprobamos la licencia en una fuente oficial; no garantiza la calidad del servicio."
+     ]
+    ],
+    [
+     "6. Propiedad intelectual y fuentes",
+     [
+      "El nombre, logotipo, diseño y textos originales de VeroTrip pertenecen a VeroTrip. Puede citar fragmentos breves indicando la fuente con enlace; pida permiso por escrito antes de copiar de forma masiva, recopilar automáticamente o republicar el contenido.",
+      "Los textos y datos de organismos oficiales se usan con su fuente y enlace; los derechos pertenecen a dichos organismos. Los datos de la Comisión Europea y Eurostat se reutilizan citando la fuente según las normas de reutilización de la Comisión (Decisión 2011/833/UE). Las banderas proceden del proyecto flag-icons con licencia MIT. No usamos logotipos de organismos oficiales."
+     ]
+    ],
+    [
+     "7. Ley aplicable y contacto",
+     [
+      "Estas condiciones se rigen por el derecho de la República de Türkiye; se mantienen las normas imperativas de protección del consumidor de su país. Podemos actualizarlas; la fecha de arriba indica la última actualización.",
+      "Contacto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Consulte la política de privacidad para los datos personales."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Los datos de Google Analytics los tratan Google Ireland Ltd. y Google LLC y se transfieren al extranjero (incluido EE. UU.). Si el derecho turco no tiene una decisión de adecuación para esos países, sus datos pueden estar menos protegidos, las autoridades pueden acceder a ellos y ejercer sus derechos puede ser más difícil. Al elegir «Aceptar» consiente explícitamente este tratamiento y transferencia conociendo estos riesgos (KVKK art. 5.1 y 9.6.a, RGPD art. 6.1.a); puede retirarlo en cualquier momento con el botón de abajo. Más detalles en la política de privacidad."
+ },
+ "it": {
+  "nav": {
+   "gizlilik": "Privacy",
+   "kosullar": "Condizioni d’uso",
+   "cerez": "Cookie"
+  },
+  "guncel": "Ultimo aggiornamento",
+  "ceviri_notu": "Traduzione a scopo informativo. In caso di divergenza prevale il testo turco.",
+  "gizlilik": {
+   "baslik": "Privacy e dati personali",
+   "desc": "Quali dati personali tratta VeroTrip, per quali finalità e con quale base giuridica, chi li riceve e i suoi diritti secondo la legge turca (KVKK) e il GDPR.",
+   "bolumler": [
+    [
+     "Titolare del trattamento",
+     [
+      "Il titolare è Tuna Coşkun (VeroTrip, verotrip.com). Contatto: iletisim@verotrip.com.",
+      "Questa informativa è resa ai sensi dell’art. 10 della legge turca n. 6698 sulla protezione dei dati personali (KVKK) e dell’art. 13 del Regolamento generale sulla protezione dei dati (GDPR)."
+     ]
+    ],
+    [
+     "In breve",
+     [
+      "Per usare il sito non servono account, nome o e-mail. Non usiamo cookie di misurazione senza il suo consenso, non usiamo alcun cookie pubblicitario e non vendiamo i suoi dati."
+     ]
+    ],
+    [
+     "1. Quando visita il sito (log di hosting)",
+     [
+      "Il sito è servito da GitHub Pages (GitHub, Inc., USA). Come per qualsiasi sito, aprendo una pagina il browser invia ai server di GitHub l’indirizzo IP, l’indirizzo richiesto, informazioni su browser e dispositivo e l’orario. GitHub conserva questi log per sicurezza e funzionamento del servizio; VeroTrip non vi ha accesso.",
+      "Finalità: fornire il sito in modo sicuro e affidabile. Base giuridica: legittimo interesse (KVKK art. 5, c. 2, lett. f; GDPR art. 6, par. 1, lett. f). Raccolta: automatica, elettronica."
+     ]
+    ],
+    [
+     "2. Statistiche di visita (solo con consenso)",
+     [
+      "Se sceglie «Accetta» nel banner dei cookie, viene caricato Google Analytics 4, che misura le pagine visitate, la posizione approssimativa (paese/città), il tipo di dispositivo e browser e il tempo di permanenza. I dati servono come statistiche aggregate per capire quali informazioni sono utili; non per pubblicità, profilazione o vendita. Google Analytics conserva i dati sugli eventi al massimo 14 mesi.",
+      "Base giuridica: il suo consenso esplicito (KVKK art. 5, c. 1; GDPR art. 6, par. 1, lett. a). Se sceglie «Rifiuta», Google Analytics non viene mai caricato e il sito funziona allo stesso modo. Può revocare il consenso in qualsiasi momento con il pulsante «Preferenze cookie» in ogni pagina. Dettagli nella cookie policy."
+     ]
+    ],
+    [
+     "3. Informazioni che restano sul suo dispositivo",
+     [
+      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi»."
+     ]
+    ],
+    [
+     "4. Quando ci scrive",
+     [
+      "Se scrive a iletisim@verotrip.com trattiamo il suo indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio Forward Email alla nostra casella Gmail (Google).",
+      "Finalità: rispondere e gestire la sua richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione."
+     ]
+    ],
+    [
+     "5. Instagram e altri servizi esterni",
+     [
+      "Se interagisce con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i suoi dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il suo profilo pubblico e ciò che ci invia.",
+      "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se clicca su un link di affiliazione, il partner può riconoscere sul proprio sito che arriva da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il suo consenso."
+     ]
+    ],
+    [
+     "6. Destinatari e trasferimenti all’estero",
+     [
+      "I server dei fornitori sopra indicati (GitHub, Google, Forward Email, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
+      "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i suoi diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che lei presta dopo essere stato informato di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."
+     ]
+    ],
+    [
+     "7. I suoi diritti",
+     [
+      "Ai sensi dell’art. 11 KVKK può sapere se i suoi dati sono trattati e chiedere informazioni, conoscere la finalità e se è rispettata, conoscere i destinatari in Turchia o all’estero, chiedere la rettifica di dati incompleti o inesatti, la cancellazione o distruzione ai sensi dell’art. 7 e la comunicazione di tali operazioni ai destinatari, opporsi a un esito sfavorevole derivante solo da analisi automatizzate e chiedere il risarcimento del danno causato da un trattamento illecito.",
+      "Nell’UE ha i diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione (GDPR artt. 15-22) e il diritto di revocare il consenso in qualsiasi momento.",
+      "Invii la richiesta a iletisim@verotrip.com; potremmo chiedere informazioni per verificare la sua identità. Le richieste sono evase gratuitamente entro 30 giorni (KVKK art. 13). Se non è soddisfatto, può rivolgersi all’autorità turca per la protezione dei dati (Kişisel Verileri Koruma Kurulu) o, nell’UE, all’autorità del suo paese."
+     ]
+    ],
+    [
+     "8. Sicurezza, minori e modifiche",
+     [
+      "Il sito è servito solo via HTTPS e non gestiamo alcun database server con dati personali. Il sito non è rivolto ai minori e non raccogliamo consapevolmente dati di minori.",
+      "Aggiorniamo questa informativa quando cambiano i nostri servizi; la data in alto indica l’ultimo aggiornamento. Sarà aggiornata prima di ogni nuovo trattamento (ad es. notifiche o account)."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Condizioni d’uso ed esclusione di responsabilità",
+   "desc": "Che cos’è VeroTrip, accuratezza e limiti delle informazioni, pubblicità e link di affiliazione, proprietà intellettuale e legge applicabile.",
+   "bolumler": [
+    [
+     "1. Che cosa è e non è VeroTrip",
+     [
+      "VeroTrip è una guida gratuita di informazioni di viaggio. Non agisce per conto di enti pubblici, ambasciate, consolati o centri visti e non è affiliata ad essi. Non accetta domande di visto, non vende né organizza appuntamenti, non rilascia documenti, non vende assicurazioni e non svolge intermediazione assicurativa."
+     ]
+    ],
+    [
+     "2. Accuratezza e limiti delle informazioni",
+     [
+      "Raccogliamo le informazioni da fonti ufficiali e indichiamo per ciascuna la fonte e la data dell’ultimo controllo. Regole, tariffe e prassi possono però cambiare senza preavviso e anche le fonti ufficiali possono essere errate o incomplete.",
+      "Le informazioni del sito non costituiscono consulenza legale, migratoria, fiscale, doganale o medica. Prima di presentare una domanda, prenotare o partire, verifichi l’informazione presso la fonte ufficiale collegata. Alla frontiera e in ogni procedura decide sempre l’autorità competente.",
+      "Salvo le responsabilità non limitabili per legge (dolo, colpa grave e diritti dei consumatori previsti dalla legge), VeroTrip non risponde dei danni derivanti da decisioni prese sulla base delle informazioni del sito. Se nota un errore, scriva a iletisim@verotrip.com: lo verificheremo e correggeremo al più presto."
+     ]
+    ],
+    [
+     "3. Il controllo «Questo sito è ufficiale?»",
+     [
+      "Il controllo confronta gli indirizzi con un elenco ricavato da fonti ufficiali. Un sito non presente nell’elenco non è necessariamente falso e, anche per un sito presente, verifichi l’indirizzo lettera per lettera nel browser. Inserisca dati di pagamento e di identità solo su indirizzi raggiunti dal sito dell’ente ufficiale stesso."
+     ]
+    ],
+    [
+     "4. Link esterni",
+     [
+      "Dei contenuti, della sicurezza e dei servizi dei siti collegati rispondono i rispettivi titolari (legge turca n. 5651, art. 4, c. 2)."
+     ]
+    ],
+    [
+     "5. Pubblicità, link di affiliazione e inserzioni a pagamento",
+     [
+      "VeroTrip può mostrare pubblicità e link di affiliazione in alcune pagine. Acquistando tramite tali link non paga di più; VeroTrip può ricevere una commissione. Pubblicità, contenuti sponsorizzati e link di affiliazione sono indicati con «Pubblicità» (in turco «Reklam») all’inizio del contenuto, visibile senza scorrere.",
+      "Informazioni ufficiali, avvisi di sicurezza e risultati del controllo non sono in vendita e non sono influenzati da alcun rapporto commerciale. I criteri di ordinamento dei confronti sono spiegati nella pagina; le aziende paganti non vengono favorite. «Documenti verificati» significa solo che abbiamo controllato l’autorizzazione presso una fonte ufficiale; non è una garanzia di qualità."
+     ]
+    ],
+    [
+     "6. Proprietà intellettuale e fonti",
+     [
+      "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chieda prima un’autorizzazione scritta.",
+      "Testi e dati di enti ufficiali sono usati con fonte e link; i diritti appartengono a tali enti. I dati della Commissione europea e di Eurostat sono riutilizzati con citazione della fonte secondo le regole di riutilizzo della Commissione (decisione 2011/833/UE). Le bandiere provengono dal progetto flag-icons con licenza MIT. Non usiamo loghi di enti ufficiali."
+     ]
+    ],
+    [
+     "7. Legge applicabile e contatti",
+     [
+      "Queste condizioni sono regolate dal diritto della Repubblica di Türkiye; restano salve le norme inderogabili di tutela dei consumatori del suo paese. Possiamo aggiornarle; la data in alto indica l’ultimo aggiornamento.",
+      "Contatto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Per i dati personali veda l’informativa privacy."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i suoi diritti potrebbe essere più difficile. Scegliendo «Accetta» presta consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); può revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy."
+ },
+ "ru": {
+  "nav": {
+   "gizlilik": "Конфиденциальность",
+   "kosullar": "Условия использования",
+   "cerez": "Cookie"
+  },
+  "guncel": "Последнее обновление",
+  "ceviri_notu": "Перевод носит информационный характер. При расхождении действует текст на турецком языке.",
+  "gizlilik": {
+   "baslik": "Конфиденциальность и персональные данные",
+   "desc": "Какие персональные данные обрабатывает VeroTrip, зачем и на каком правовом основании, кому они передаются и ваши права по закону Турции о защите данных (KVKK) и GDPR.",
+   "bolumler": [
+    [
+     "Оператор данных",
+     [
+      "Оператор данных: Туна Джошкун (Tuna Coşkun; VeroTrip, verotrip.com). Связь: iletisim@verotrip.com.",
+      "Это уведомление предоставляется согласно ст. 10 Закона Турции № 6698 о защите персональных данных (KVKK) и ст. 13 Общего регламента ЕС по защите данных (GDPR)."
+     ]
+    ],
+    [
+     "Коротко",
+     [
+      "Для пользования сайтом не нужны учётная запись, имя или e-mail. Без вашего согласия мы не используем аналитические cookie, рекламные cookie не используем вообще и не продаём ваши данные."
+     ]
+    ],
+    [
+     "1. При посещении сайта (журналы хостинга)",
+     [
+      "Сайт размещён на GitHub Pages (GitHub, Inc., США). Как и на любом сайте, при открытии страницы браузер передаёт серверам GitHub ваш IP-адрес, запрошенный адрес, сведения о браузере и устройстве и время. GitHub хранит эти журналы для безопасности и работы сервиса; у VeroTrip нет к ним доступа.",
+      "Цель: безопасная и надёжная работа сайта. Правовое основание: законный интерес (KVKK ст. 5 ч. 2 п. f, GDPR ст. 6 ч. 1 п. f). Способ сбора: автоматически, электронно."
+     ]
+    ],
+    [
+     "2. Статистика посещений (только с согласия)",
+     [
+      "Если в окне cookie вы выберете «Принять», загружается Google Analytics 4. Он измеряет посещённые страницы, приблизительное местоположение (страна/город), тип устройства и браузера и время на сайте. Данные используются как обобщённая статистика, чтобы понять, какая информация полезна; не для рекламы, профилирования или продажи. Google Analytics хранит данные о событиях не более 14 месяцев.",
+      "Правовое основание: ваше явное согласие (KVKK ст. 5 ч. 1, GDPR ст. 6 ч. 1 п. a). Если вы выберете «Отклонить», Google Analytics не загружается и сайт работает так же. Согласие можно отозвать в любой момент кнопкой «Настройки cookie» на каждой странице. Подробнее в политике cookie."
+     ]
+    ],
+    [
+     "3. Данные, которые остаются на вашем устройстве",
+     [
+      "Язык, тема и выбор по cookie хранятся в локальном хранилище браузера. Поездки, отметки и согласия в разделе «Мои поездки» хранятся только на вашем устройстве (IndexedDB) и не отправляются на наш сервер. Если вы разрешите геолокацию, она используется на устройстве только для определения страны и не сохраняется. Эти данные можно удалить в любой момент, очистив данные браузера или кнопкой удаления в «Мои поездки»."
+     ]
+    ],
+    [
+     "4. Когда вы пишете нам",
+     [
+      "Когда вы пишете на iletisim@verotrip.com, мы обрабатываем ваш адрес e-mail, имя (если указано) и содержание сообщения. Входящие письма пересылаются через сервис Forward Email в наш ящик Gmail (Google).",
+      "Цель: ответить и выполнить ваш запрос. Правовое основание: необходимость для выполнения запроса и законный интерес (KVKK ст. 5 ч. 2 п. c и f, GDPR ст. 6 ч. 1 п. b и f). Переписка хранится не более 2 лет после закрытия запроса и затем удаляется; при правовом споре — в течение срока исковой давности."
+     ]
+    ],
+    [
+     "5. Instagram и другие внешние сервисы",
+     [
+      "Если вы взаимодействуете с нашим аккаунтом Instagram @verotrip.official (подписка, комментарии, сообщения), ваши данные обрабатывает Meta Platforms Ireland Ltd. по своей политике; мы видим только ваш публичный профиль и то, что вы нам отправляете.",
+      "На сайте есть ссылки на официальные органы и компании. После перехода действуют правила конфиденциальности того сайта. При переходе по партнёрской ссылке партнёр может распознать на своём сайте, что вы пришли от нас; код отслеживания партнёров мы не размещаем на своём сайте без вашего согласия."
+     ]
+    ],
+    [
+     "6. Получатели и передача за рубеж",
+     [
+      "Серверы указанных поставщиков (GitHub, Google, Forward Email, Meta) находятся за рубежом, в основном в США. Больше мы ни с кем не делимся вашими данными, кроме случаев законного требования уполномоченных органов.",
+      "Если по праву Турции для этих стран нет решения об адекватности, ваши данные там могут быть защищены хуже, местные органы могут получить к ним доступ, а реализовать свои права там может быть сложнее. Передача для статистики основана на вашем явном согласии, данном после информирования об этих рисках (KVKK ст. 9 ч. 6 п. a). Для передачи из ЕС/ЕЭЗ действуют гарантии поставщиков (стандартные договорные условия ЕС, Рамочная программа ЕС–США по защите данных и т. п.)."
+     ]
+    ],
+    [
+     "7. Ваши права",
+     [
+      "Согласно ст. 11 KVKK вы можете узнать, обрабатываются ли ваши данные, и запросить сведения, узнать цель обработки и соблюдается ли она, узнать получателей в Турции и за рубежом, потребовать исправить неполные или неверные данные, удалить или уничтожить их по ст. 7 и уведомить об этом получателей, возразить против неблагоприятного результата исключительно автоматизированного анализа и потребовать возмещения вреда от незаконной обработки.",
+      "В ЕС у вас есть права на доступ, исправление, удаление, ограничение, переносимость и возражение (GDPR ст. 15-22) и право в любой момент отозвать согласие.",
+      "Направляйте запрос на iletisim@verotrip.com; для подтверждения личности мы можем запросить сведения. Запросы рассматриваются бесплатно не позднее 30 дней (KVKK ст. 13). Если ответ вас не устроит, вы можете обратиться в турецкий орган по защите данных (Kişisel Verileri Koruma Kurulu), а в ЕС — в надзорный орган вашей страны."
+     ]
+    ],
+    [
+     "8. Безопасность, дети и изменения",
+     [
+      "Сайт работает только по HTTPS, серверной базы данных с персональными данными у нас нет. Сайт не предназначен для детей, и мы сознательно не собираем данные детей.",
+      "Мы обновляем это уведомление при изменении сервисов; дата вверху показывает последнее обновление. Перед началом любой новой обработки (например, уведомлений или учётных записей) оно будет обновлено."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "Условия использования и отказ от ответственности",
+   "desc": "Что такое VeroTrip, точность и пределы информации, реклама и партнёрские ссылки, интеллектуальная собственность и применимое право.",
+   "bolumler": [
+    [
+     "1. Чем VeroTrip является и чем не является",
+     [
+      "VeroTrip — бесплатный информационный путеводитель. Он не действует от имени государственных органов, посольств, консульств или визовых центров и не связан с ними. Он не принимает визовые заявления, не продаёт и не организует записи, не выдаёт документы, не продаёт страховки и не является страховым посредником."
+     ]
+    ],
+    [
+     "2. Точность и пределы информации",
+     [
+      "Мы собираем информацию из официальных источников и указываем у каждого пункта источник и дату последней проверки. Однако правила, сборы и практика могут меняться без предупреждения, а сами официальные источники могут содержать ошибки или быть неполными.",
+      "Информация на сайте не является юридической, миграционной, налоговой, таможенной или медицинской консультацией. Перед подачей заявления, бронированием или поездкой проверьте информацию в указанном официальном источнике. На границе и в любой процедуре окончательное решение всегда принимает уполномоченный орган.",
+      "За исключением ответственности, которую нельзя ограничить по закону (умысел, грубая неосторожность и законные права потребителей), VeroTrip не несёт ответственности за ущерб от решений, принятых на основе информации сайта. Если вы заметили ошибку, напишите на iletisim@verotrip.com — мы проверим и исправим её как можно скорее."
+     ]
+    ],
+    [
+     "3. Проверка «Официальный ли это сайт?»",
+     [
+      "Проверка сравнивает адреса со списком, который мы составляем по официальным источникам. Сайт, которого нет в списке, не обязательно поддельный, а для сайта из списка всё равно сверьте адрес в браузере по буквам. Вводите платёжные и личные данные только на адресах, на которые вы перешли с сайта самого официального органа."
+     ]
+    ],
+    [
+     "4. Внешние ссылки",
+     [
+      "За содержание, безопасность и услуги сайтов по ссылкам отвечают их владельцы (Закон Турции № 5651, ст. 4 ч. 2)."
+     ]
+    ],
+    [
+     "5. Реклама, партнёрские ссылки и платные размещения",
+     [
+      "VeroTrip может показывать рекламу и партнёрские ссылки на некоторых страницах. Покупка по такой ссылке не стоит вам дороже; VeroTrip может получить комиссию. Реклама, спонсорские материалы и партнёрские ссылки помечаются словом «Реклама» (по-турецки «Reklam») в начале материала, видимом без прокрутки.",
+      "Официальная информация, предупреждения о безопасности и результаты проверки не продаются и не зависят от коммерческих отношений. Критерии ранжирования в сравнениях объяснены на странице; платящие компании не поднимаются выше. Отметка «документы проверены» означает лишь, что мы проверили лицензию по официальному источнику; это не гарантия качества услуг."
+     ]
+    ],
+    [
+     "6. Интеллектуальная собственность и источники",
+     [
+      "Название, логотип, дизайн и оригинальные тексты VeroTrip принадлежат VeroTrip. Короткие цитаты допускаются с указанием источника и ссылкой; для массового копирования, автоматического сбора или повторной публикации запросите письменное разрешение.",
+      "Тексты и данные официальных органов используются с указанием источника и ссылкой; права на них принадлежат этим органам. Данные Европейской комиссии и Eurostat используются с указанием источника по правилам повторного использования Комиссии (Решение 2011/833/ЕС). Флаги взяты из проекта flag-icons по лицензии MIT. Логотипы официальных органов мы не используем."
+     ]
+    ],
+    [
+     "7. Применимое право и контакты",
+     [
+      "К этим условиям применяется право Турецкой Республики; обязательные нормы защиты потребителей вашей страны сохраняют силу. Мы можем обновлять условия; дата вверху показывает последнее обновление.",
+      "Контакт: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. О персональных данных см. уведомление о конфиденциальности."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Данные Google Analytics обрабатываются Google Ireland Ltd. и Google LLC и передаются за рубеж (в том числе в США). Если по праву Турции для этих стран нет решения об адекватности, ваши данные там могут быть защищены хуже, местные органы могут получить к ним доступ, а реализовать права может быть сложнее. Выбирая «Принять», вы даёте явное согласие на такую обработку и передачу, зная об этих рисках (KVKK ст. 5 ч. 1 и ст. 9 ч. 6 п. a, GDPR ст. 6 ч. 1 п. a); его можно отозвать в любой момент кнопкой ниже. Подробнее — в уведомлении о конфиденциальности."
+ },
+ "ar": {
+  "nav": {
+   "gizlilik": "الخصوصية",
+   "kosullar": "شروط الاستخدام",
+   "cerez": "ملفات تعريف الارتباط"
+  },
+  "guncel": "آخر تحديث",
+  "ceviri_notu": "هذه ترجمة لأغراض إعلامية. عند الاختلاف يُعتمد النص التركي.",
+  "gizlilik": {
+   "baslik": "الخصوصية والبيانات الشخصية",
+   "desc": "ما البيانات الشخصية التي يعالجها VeroTrip، ولأي غرض وعلى أي أساس قانوني، ومن يتلقاها، وحقوقك بموجب قانون حماية البيانات التركي (KVKK) واللائحة الأوروبية العامة لحماية البيانات (GDPR).",
+   "bolumler": [
+    [
+     "المسؤول عن البيانات",
+     [
+      "المسؤول عن البيانات هو Tuna Coşkun (‏VeroTrip، verotrip.com). للتواصل: iletisim@verotrip.com.",
+      "يُقدَّم هذا الإشعار وفق المادة 10 من القانون التركي رقم 6698 لحماية البيانات الشخصية (KVKK) والمادة 13 من اللائحة العامة لحماية البيانات في الاتحاد الأوروبي (GDPR)."
+     ]
+    ],
+    [
+     "باختصار",
+     [
+      "لا تحتاج إلى حساب أو اسم أو بريد إلكتروني لاستخدام الموقع. لا نستخدم ملفات القياس دون موافقتك، ولا نستخدم أي ملفات إعلانية، ولا نبيع بياناتك."
+     ]
+    ],
+    [
+     "1. عند زيارة الموقع (سجلات الاستضافة)",
+     [
+      "يُقدَّم الموقع عبر GitHub Pages ‏(GitHub, Inc.، الولايات المتحدة). كما في أي موقع، يرسل متصفحك عند فتح صفحة عنوان IP الخاص بك والعنوان المطلوب ومعلومات المتصفح والجهاز والوقت إلى خوادم GitHub. يحتفظ GitHub بهذه السجلات للأمان وتشغيل الخدمة، ولا يمكن لـ VeroTrip الوصول إليها.",
+      "الغرض: تقديم الموقع بأمان وموثوقية. الأساس القانوني: المصلحة المشروعة (KVKK المادة 5/2-و، GDPR المادة 6/1-و). طريقة الجمع: آلية وإلكترونية."
+     ]
+    ],
+    [
+     "2. إحصاءات الزيارة (بموافقتك فقط)",
+     [
+      "إذا اخترت «قبول» في نافذة ملفات الارتباط يُحمَّل Google Analytics 4، فيقيس الصفحات التي تزورها وموقعك التقريبي (البلد/المدينة) ونوع الجهاز والمتصفح ومدة الزيارة. تُستخدم البيانات إحصاءات مجمّعة لمعرفة المعلومات المفيدة، ولا تُستخدم للإعلان أو التنميط أو البيع. يحتفظ Google Analytics ببيانات الأحداث 14 شهرًا كحد أقصى.",
+      "الأساس القانوني: موافقتك الصريحة (KVKK المادة 5/1، GDPR المادة 6/1-أ). إذا اخترت «رفض» لا يُحمَّل Google Analytics أبدًا ويعمل الموقع بالطريقة نفسها. يمكنك سحب موافقتك في أي وقت عبر زر «تفضيلات ملفات الارتباط» في كل صفحة. التفاصيل في سياسة ملفات الارتباط."
+     ]
+    ],
+    [
+     "3. معلومات تبقى على جهازك",
+     [
+      "تُحفظ لغتك والمظهر واختيارك لملفات الارتباط في التخزين المحلي للمتصفح. الرحلات والعلامات والموافقات التي تدخلها في «رحلاتي» تُحفظ على جهازك فقط (IndexedDB) ولا تُرسل إلى خادمنا. إذا سمحت بالموقع الجغرافي فيُستخدم على جهازك فقط لمعرفة البلد الذي أنت فيه ولا يُحفظ. يمكنك حذف هذه المعلومات في أي وقت بمسح بيانات المتصفح أو بزر الحذف في «رحلاتي»."
+     ]
+    ],
+    [
+     "4. عندما تراسلنا",
+     [
+      "عندما تكتب إلى iletisim@verotrip.com نعالج بريدك الإلكتروني واسمك (إن ذكرته) ومحتوى رسالتك. تُعاد توجيه الرسائل الواردة عبر خدمة Forward Email إلى صندوقنا في Gmail ‏(Google).",
+      "الغرض: الرد على سؤالك وتنفيذ طلبك. الأساس القانوني: ضرورة ذلك لتنفيذ طلبك والمصلحة المشروعة (KVKK المادة 5/2-ج و-و، GDPR المادة 6/1-ب و-و). تُحفظ المراسلات سنتين كحد أقصى بعد إغلاق الطلب ثم تُحذف، وقد تُحفظ طوال مدة التقادم إذا وُجد نزاع قانوني."
+     ]
+    ],
+    [
+     "5. إنستغرام والخدمات الخارجية الأخرى",
+     [
+      "إذا تفاعلت مع حسابنا على إنستغرام ‎@verotrip.official (متابعة، تعليق، رسالة) تعالج Meta Platforms Ireland Ltd. بياناتك وفق سياستها الخاصة، ولا نرى إلا ملفك العام وما ترسله إلينا.",
+      "يحتوي الموقع على روابط لجهات رسمية وشركات. عند فتح رابط تنطبق قواعد الخصوصية لذلك الموقع. إذا نقرت على رابط شراكة (Affiliate) فقد يتعرّف الشريك في موقعه على أنك جئت من عندنا، ولا نضع شيفرات التتبع الخاصة بالشركاء في موقعنا دون موافقتك."
+     ]
+    ],
+    [
+     "6. الجهات المتلقية والنقل إلى الخارج",
+     [
+      "تقع خوادم مقدمي الخدمات المذكورين (GitHub وGoogle وForward Email وMeta) خارج تركيا، وغالبًا في الولايات المتحدة. لا نشارك بياناتك مع أي جهة أخرى إلا إذا طلبتها السلطات المختصة طلبًا قانونيًا.",
+      "في غياب قرار كفاية لهذه الدول بموجب القانون التركي، قد تكون بياناتك أقل حماية هناك، وقد تصل إليها السلطات المحلية، وقد يصعب عليك ممارسة حقوقك هناك. يستند النقل لأغراض الإحصاء إلى موافقتك الصريحة بعد إعلامك بهذه المخاطر (KVKK المادة 9/6-أ). وفي النقل من الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية تُطبَّق ضمانات مقدمي الخدمات (مثل البنود التعاقدية القياسية للاتحاد الأوروبي أو إطار خصوصية البيانات بين الاتحاد الأوروبي والولايات المتحدة)."
+     ]
+    ],
+    [
+     "7. حقوقك",
+     [
+      "بموجب المادة 11 من KVKK يحق لك معرفة ما إذا كانت بياناتك تُعالج وطلب معلومات عنها، ومعرفة غرض المعالجة ومدى الالتزام به، ومعرفة المتلقين داخل تركيا أو خارجها، وطلب تصحيح البيانات الناقصة أو الخاطئة، وحذفها أو إتلافها وفق المادة 7، وإبلاغ المتلقين بذلك، والاعتراض على نتيجة ضارة بك ناتجة حصرًا عن تحليل آلي، والمطالبة بالتعويض عن الضرر الناتج عن معالجة غير قانونية.",
+      "إذا كنت في الاتحاد الأوروبي فلديك حقوق الوصول والتصحيح والمحو والتقييد وقابلية النقل والاعتراض (GDPR المواد 15-22) والحق في سحب الموافقة في أي وقت.",
+      "أرسل طلبك إلى iletisim@verotrip.com، وقد نطلب معلومات للتحقق من هويتك. يُبتّ في الطلبات مجانًا خلال 30 يومًا كحد أقصى (KVKK المادة 13). إذا لم تكن راضيًا عن ردنا يمكنك تقديم شكوى إلى هيئة حماية البيانات التركية (Kişisel Verileri Koruma Kurulu) أو، في الاتحاد الأوروبي، إلى سلطة حماية البيانات في بلدك."
+     ]
+    ],
+    [
+     "8. الأمان والأطفال والتغييرات",
+     [
+      "يُقدَّم الموقع عبر HTTPS فقط، وليس لدينا قاعدة بيانات على الخادم تحتوي بيانات شخصية. الموقع غير موجّه للأطفال ولا نجمع عن علم بيانات الأطفال.",
+      "نحدّث هذا الإشعار عند تغيّر خدماتنا، ويشير التاريخ في الأعلى إلى آخر تحديث. سيُحدَّث قبل بدء أي معالجة جديدة (مثل خدمة الإشعارات أو الحسابات)."
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "شروط الاستخدام وإخلاء المسؤولية",
+   "desc": "ما هو VeroTrip، ودقة المعلومات وحدودها، والإعلانات وروابط الشراكة، والملكية الفكرية، والقانون الواجب التطبيق.",
+   "bolumler": [
+    [
+     "1. ما هو VeroTrip وما ليس هو",
+     [
+      "‏VeroTrip دليل مجاني لمعلومات السفر. لا يعمل باسم أي جهة حكومية أو سفارة أو قنصلية أو مركز طلبات تأشيرة، ولا ينتمي إليها. لا يستقبل طلبات التأشيرة، ولا يبيع المواعيد أو يرتبها، ولا يصدر وثائق، ولا يبيع التأمين ولا يعمل وسيطًا للتأمين."
+     ]
+    ],
+    [
+     "2. دقة المعلومات وحدودها",
+     [
+      "نجمع المعلومات من مصادر رسمية ونعرض بجانب كل معلومة مصدرها وتاريخ آخر تحقق. ومع ذلك قد تتغير القواعد والرسوم والممارسات دون إشعار، وقد تكون المصادر الرسمية نفسها خاطئة أو ناقصة.",
+      "المعلومات في الموقع ليست استشارة قانونية أو متعلقة بالهجرة أو الضرائب أو الجمارك أو الصحة. تحقق من المعلومة في المصدر الرسمي المرتبط قبل التقديم أو الحجز أو السفر. وعلى الحدود وفي أي إجراء يكون القرار النهائي دائمًا للسلطة المختصة.",
+      "مع مراعاة المسؤولية التي لا يجوز قانونًا تقييدها (العمد والإهمال الجسيم وحقوق المستهلك القانونية)، لا يتحمّل VeroTrip مسؤولية الأضرار الناتجة عن قرارات اتُّخذت استنادًا إلى معلومات الموقع. إذا لاحظت خطأ فاكتب إلى iletisim@verotrip.com وسنتحقق منه ونصححه في أقرب وقت."
+     ]
+    ],
+    [
+     "3. أداة «هل هذا الموقع رسمي؟»",
+     [
+      "تقارن الأداة العناوين بقائمة نعدّها من مصادر رسمية. الموقع غير المدرج ليس مزيفًا بالضرورة، وحتى لو كان مدرجًا فتحقق من العنوان في المتصفح حرفًا حرفًا. لا تُدخل بيانات الدفع والهوية إلا في عناوين وصلت إليها من موقع الجهة الرسمية نفسها."
+     ]
+    ],
+    [
+     "4. الروابط الخارجية",
+     [
+      "أصحاب المواقع المرتبطة مسؤولون عن محتواها وأمانها وخدماتها (القانون التركي رقم 5651، المادة 4/2)."
+     ]
+    ],
+    [
+     "5. الإعلانات وروابط الشراكة والإدراجات المدفوعة",
+     [
+      "قد يعرض VeroTrip إعلانات وروابط شراكة في بعض الصفحات. الشراء عبر هذه الروابط لا يكلّفك أكثر، وقد يحصل VeroTrip على عمولة. تُعلَّم الإعلانات والمحتوى الممول وروابط الشراكة بكلمة «إعلان» (وبالتركية «Reklam») في بداية المحتوى بحيث تظهر دون تمرير.",
+      "المعلومات الرسمية وتنبيهات السلامة ونتائج أداة التحقق ليست للبيع ولا تتأثر بأي علاقة تجارية. تُشرح معايير الترتيب في المقارنات على الصفحة، ولا تُرفع الشركات التي تدفع في الترتيب. عبارة «الوثائق متحقَّق منها» تعني فقط أننا تحققنا من الترخيص في مصدر رسمي، وليست ضمانًا لجودة الخدمة."
+     ]
+    ],
+    [
+     "6. الملكية الفكرية والمصادر",
+     [
+      "اسم VeroTrip وشعاره وتصميمه ونصوصه الأصلية ملك لـ VeroTrip. يمكنك اقتباس مقتطفات قصيرة مع ذكر المصدر ورابط، واطلب إذنًا كتابيًا قبل النسخ الجماعي أو الجمع الآلي أو إعادة النشر.",
+      "تُستخدم نصوص الجهات الرسمية وبياناتها مع ذكر مصدرها ورابطها، وحقوقها لتلك الجهات. تُعاد استخدام بيانات المفوضية الأوروبية ويوروستات مع ذكر المصدر وفق قواعد إعادة الاستخدام لدى المفوضية (القرار 2011/833/EU). الأعلام مأخوذة من مشروع flag-icons بترخيص MIT. لا نستخدم شعارات الجهات الرسمية."
+     ]
+    ],
+    [
+     "7. القانون الواجب التطبيق والتواصل",
+     [
+      "تخضع هذه الشروط لقانون الجمهورية التركية، مع بقاء قواعد حماية المستهلك الإلزامية في بلدك سارية. قد نحدّث الشروط، ويشير التاريخ في الأعلى إلى آخر تحديث.",
+      "للتواصل: Tuna Coşkun (‏VeroTrip) · iletisim@verotrip.com. راجع إشعار الخصوصية لتفاصيل البيانات الشخصية."
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "تعالج Google Ireland Ltd. وGoogle LLC بيانات Google Analytics وتُنقل إلى الخارج (بما في ذلك الولايات المتحدة). في غياب قرار كفاية بموجب القانون التركي لهذه الدول قد تكون بياناتك أقل حماية، وقد تصل إليها السلطات هناك، وقد يصعب عليك ممارسة حقوقك. باختيار «قبول» تمنح موافقة صريحة على هذه المعالجة والنقل مع علمك بهذه المخاطر (KVKK المادة 5/1 و9/6-أ، GDPR المادة 6/1-أ)، ويمكنك سحبها في أي وقت بالزر أدناه. التفاصيل في إشعار الخصوصية."
+ },
+ "zh": {
+  "nav": {
+   "gizlilik": "隐私",
+   "kosullar": "使用条款",
+   "cerez": "Cookie"
+  },
+  "guncel": "最后更新",
+  "ceviri_notu": "本译文仅供参考。如有出入，以土耳其语文本为准。",
+  "gizlilik": {
+   "baslik": "隐私与个人数据说明",
+   "desc": "VeroTrip 处理哪些个人数据、目的与法律依据、接收方，以及您依据土耳其个人数据保护法（KVKK）和欧盟《通用数据保护条例》（GDPR）享有的权利。",
+   "bolumler": [
+    [
+     "数据控制者",
+     [
+      "数据控制者为 Tuna Coşkun（VeroTrip，verotrip.com）。联系方式：iletisim@verotrip.com。",
+      "本说明依据土耳其第 6698 号《个人数据保护法》（KVKK）第 10 条和欧盟《通用数据保护条例》（GDPR）第 13 条提供。"
+     ]
+    ],
+    [
+     "简要说明",
+     [
+      "使用本网站无需注册账户，也无需提供姓名或电子邮箱。未经您同意我们不使用统计 Cookie，从不使用广告 Cookie，也不出售您的数据。"
+     ]
+    ],
+    [
+     "1. 访问网站时（托管日志）",
+     [
+      "本网站由 GitHub Pages（GitHub, Inc.，美国）托管。与任何网站一样，打开页面时您的浏览器会向 GitHub 服务器发送您的 IP 地址、所请求的网址、浏览器和设备信息以及时间。GitHub 为安全和服务运行保存这些日志；VeroTrip 无法访问。",
+      "目的：安全、稳定地提供网站。法律依据：正当利益（KVKK 第 5 条第 2 款 f 项，GDPR 第 6 条第 1 款 f 项）。收集方式：自动、电子方式。"
+     ]
+    ],
+    [
+     "2. 访问统计（仅在您同意时）",
+     [
+      "如果您在 Cookie 提示中选择“接受”，将加载 Google Analytics 4，统计您访问的页面、大致位置（国家/城市）、设备和浏览器类型以及停留时间。这些数据仅作为汇总统计，用于了解哪些信息有用；不用于广告、画像或出售。Google Analytics 最多保存事件数据 14 个月。",
+      "法律依据：您的明确同意（KVKK 第 5 条第 1 款，GDPR 第 6 条第 1 款 a 项）。如果选择“拒绝”，Google Analytics 不会加载，网站功能不受影响。您可随时通过每页的“Cookie 偏好”按钮撤回同意。详见 Cookie 政策。"
+     ]
+    ],
+    [
+     "3. 仅保存在您设备上的信息",
+     [
+      "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。"
+     ]
+    ],
+    [
+     "4. 当您给我们写信时",
+     [
+      "当您发送邮件至 iletisim@verotrip.com 时，我们会处理您的邮箱地址、姓名（如提供）和邮件内容。来信通过 Forward Email 服务转发到我们在 Google Gmail 的邮箱。",
+      "目的：回复问题、处理请求。法律依据：处理您的请求所必需及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。通信在请求结束后最多保存 2 年，随后删除；如存在法律纠纷，可在相应诉讼时效期内保存。"
+     ]
+    ],
+    [
+     "5. Instagram 及其他外部服务",
+     [
+      "如果您与我们的 Instagram 账号 @verotrip.official 互动（关注、评论、私信），您的数据由 Meta Platforms Ireland Ltd. 按其自身政策处理；我们只能看到您的公开资料和您发给我们的内容。",
+      "网站包含指向官方机构和企业的链接。点击后适用该网站自身的隐私规则。如果您点击联盟（affiliate）链接，合作方可在其网站上识别您来自本站；未经您同意，我们不会在本站放置合作方的跟踪代码。"
+     ]
+    ],
+    [
+     "6. 数据接收方与跨境传输",
+     [
+      "上述服务商（GitHub、Google、Forward Email、Meta）的服务器位于境外，主要在美国。除主管机关依法要求外，我们不与任何其他方共享您的数据。",
+      "如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到与土耳其同等的保护，当地机关可能访问这些数据，您在当地行使权利也可能更困难。用于访问统计的传输，基于您在知悉上述风险后作出的明确同意（KVKK 第 9 条第 6 款 a 项）。自欧盟/欧洲经济区的传输适用服务商自身的保障措施（如欧盟标准合同条款、欧美数据隐私框架等）。"
+     ]
+    ],
+    [
+     "7. 您的权利",
+     [
+      "依据 KVKK 第 11 条，您有权了解您的数据是否被处理并要求获取相关信息，了解处理目的及是否按目的使用，知悉境内外接收方，要求更正不完整或不准确的数据，依据第 7 条要求删除或销毁并通知接收方，对仅通过自动化分析得出的不利结果提出异议，以及就违法处理造成的损害要求赔偿。",
+      "如您在欧盟，您还享有 GDPR 第 15-22 条规定的访问、更正、删除、限制处理、数据可携和反对权，并可随时撤回同意。",
+      "请将申请发送至 iletisim@verotrip.com；我们可能要求提供信息以核实身份。申请将在最迟 30 天内免费处理（KVKK 第 13 条）。如对答复不满意，您可向土耳其个人数据保护委员会（Kişisel Verileri Koruma Kurulu）投诉，在欧盟可向所在国数据保护机构投诉。"
+     ]
+    ],
+    [
+     "8. 安全、儿童与变更",
+     [
+      "本网站仅通过 HTTPS 提供，我们没有存储个人数据的服务器数据库。本网站不面向儿童，我们不会故意收集儿童的数据。",
+      "服务变化时我们会更新本说明，顶部日期为最后更新日期。在开始任何新的数据处理（如通知服务或账户）之前，将先更新本说明。"
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "使用条款与免责声明",
+   "desc": "VeroTrip 的性质、信息的准确性与局限、广告与联盟链接、知识产权及适用法律。",
+   "bolumler": [
+    [
+     "1. VeroTrip 是什么，不是什么",
+     [
+      "VeroTrip 是免费的旅行信息指南。它不代表任何政府机构、使领馆或签证申请中心，也与之无关。它不受理签证申请，不出售或代约预约，不签发文件，不销售保险，也不从事保险中介。"
+     ]
+    ],
+    [
+     "2. 信息的准确性与局限",
+     [
+      "我们从官方来源整理信息，并在每条信息旁注明来源和最后核实日期。但规则、费用和做法可能在未通知的情况下变更，官方来源本身也可能有误或不完整。",
+      "本网站的信息不构成法律、移民、税务、海关或医疗建议。在申请、预订或出行前，请在所附官方来源核实信息。在边境和任何程序中，最终决定始终由主管机关作出。",
+      "除法律不允许限制的责任（故意、重大过失及消费者的法定权利）外，VeroTrip 不对依据本网站信息作出的决定所造成的损失承担责任。如发现错误，请发送邮件至 iletisim@verotrip.com，我们会尽快核实并更正。"
+     ]
+    ],
+    [
+     "3. “这个网站是官方的吗？”核查工具",
+     [
+      "核查工具将网址与我们依据官方来源整理的列表进行比对。不在列表中的网站不一定是假冒的；即使在列表中，也请在浏览器中逐字核对网址。仅在通过官方机构自身网站进入的网址上输入支付和身份信息。"
+     ]
+    ],
+    [
+     "4. 外部链接",
+     [
+      "被链接网站的内容、安全和服务由其所有者负责（土耳其第 5651 号法律第 4 条第 2 款）。"
+     ]
+    ],
+    [
+     "5. 广告、联盟链接与付费展示",
+     [
+      "VeroTrip 可能在部分页面展示广告和联盟链接。通过此类链接购买不会让您多付费用；VeroTrip 可能获得佣金。广告、赞助内容和联盟链接会在内容开头、无需滚动即可看到的位置标注“广告”（土耳其语“Reklam”）。",
+      "官方信息、安全提醒和核查结果不出售，也不受任何商业关系影响。比较中的排序标准会在页面上说明；付费企业不会被排在前面。“证件已核实”仅表示我们在官方来源核对了其资质，并不保证服务质量。"
+     ]
+    ],
+    [
+     "6. 知识产权与来源",
+     [
+      "VeroTrip 的名称、标志、设计和原创文本归 VeroTrip 所有。您可在注明来源并附链接的情况下简短引用；批量复制、自动采集或转载前请先取得书面许可。",
+      "官方机构的文本和数据在注明来源并附链接的情况下使用，相关权利归各机构所有。欧盟委员会和欧盟统计局的数据依据委员会再利用规则（第 2011/833/EU 号决定）注明来源使用。国旗图标来自 flag-icons 项目（MIT 许可）。我们不使用官方机构的标志。"
+     ]
+    ],
+    [
+     "7. 适用法律与联系方式",
+     [
+      "本条款适用土耳其共和国法律；您所在国家的强制性消费者保护规定不受影响。我们可能更新本条款，顶部日期为最后更新日期。",
+      "联系方式：Tuna Coşkun（VeroTrip）· iletisim@verotrip.com。个人数据详情请见隐私说明。"
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Google Analytics 的数据由 Google Ireland Ltd. 和 Google LLC 处理，并传输至境外（包括美国）。如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到同等保护，当地机关可能访问这些数据，您行使权利也可能更困难。选择“接受”即表示您在知悉上述风险的情况下明确同意该处理和传输（KVKK 第 5 条第 1 款及第 9 条第 6 款 a 项，GDPR 第 6 条第 1 款 a 项）；您可随时通过下方按钮撤回。详见隐私说明。"
+ },
+ "ja": {
+  "nav": {
+   "gizlilik": "プライバシー",
+   "kosullar": "利用規約",
+   "cerez": "Cookie"
+  },
+  "guncel": "最終更新",
+  "ceviri_notu": "この翻訳は参考用です。内容に相違がある場合はトルコ語の原文が優先します。",
+  "gizlilik": {
+   "baslik": "プライバシーと個人データについて",
+   "desc": "VeroTrip が取り扱う個人データ、その目的と法的根拠、提供先、トルコ個人データ保護法（KVKK）および EU 一般データ保護規則（GDPR）に基づくあなたの権利。",
+   "bolumler": [
+    [
+     "データ管理者",
+     [
+      "データ管理者は Tuna Coşkun（VeroTrip、verotrip.com）です。連絡先：iletisim@verotrip.com。",
+      "この通知は、トルコ個人データ保護法（第 6698 号、KVKK）第 10 条および EU 一般データ保護規則（GDPR）第 13 条に基づくものです。"
+     ]
+    ],
+    [
+     "概要",
+     [
+      "サイトの利用にアカウント、氏名、メールアドレスは不要です。同意なしに計測用 Cookie は使わず、広告用 Cookie は一切使わず、データを販売しません。"
+     ]
+    ],
+    [
+     "1. サイト訪問時（ホスティングのログ）",
+     [
+      "本サイトは GitHub Pages（GitHub, Inc.、米国）で配信されています。他のウェブサイトと同様、ページを開くとブラウザが IP アドレス、要求したアドレス、ブラウザと端末の情報、時刻を GitHub のサーバーに送信します。GitHub はこれらのログをセキュリティとサービス運営のために保存し、VeroTrip はアクセスできません。",
+      "目的：サイトを安全かつ安定して提供するため。法的根拠：正当な利益（KVKK 第 5 条第 2 項 f、GDPR 第 6 条第 1 項 f）。取得方法：自動・電子的。"
+     ]
+    ],
+    [
+     "2. アクセス統計（同意した場合のみ）",
+     [
+      "Cookie の案内で「同意する」を選ぶと Google Analytics 4 が読み込まれ、閲覧ページ、おおよその位置（国・都市）、端末とブラウザの種類、滞在時間を計測します。データはどの情報が役立つかを知るための集計統計に使い、広告、プロファイリング、販売には使いません。Google Analytics はイベントデータを最長 14 か月保存します。",
+      "法的根拠：あなたの明示的な同意（KVKK 第 5 条第 1 項、GDPR 第 6 条第 1 項 a）。「拒否する」を選ぶと Google Analytics は読み込まれず、サイトは同じように動作します。各ページの「Cookie の設定」ボタンからいつでも同意を撤回できます。詳しくは Cookie ポリシーをご覧ください。"
+     ]
+    ],
+    [
+     "3. 端末内にのみ残る情報",
+     [
+      "言語、テーマ、Cookie の選択はブラウザのローカルストレージに保存されます。「マイトリップ」に入力した旅行、チェック、同意の記録は端末内（IndexedDB）にのみ保存され、当方のサーバーには送信されません。位置情報を許可した場合も、端末上で現在いる国を判定するためだけに使い、保存しません。これらはブラウザのデータ削除または「マイトリップ」の削除ボタンでいつでも消去できます。"
+     ]
+    ],
+    [
+     "4. メールでご連絡いただいた場合",
+     [
+      "iletisim@verotrip.com にご連絡いただくと、メールアドレス、氏名（記載がある場合）、本文を取り扱います。受信メールは Forward Email サービスを通じて Google の Gmail の受信箱に転送されます。",
+      "目的：ご質問への回答とご依頼への対応。法的根拠：ご依頼への対応に必要であることおよび正当な利益（KVKK 第 5 条第 2 項 c・f、GDPR 第 6 条第 1 項 b・f）。やり取りは対応完了後最長 2 年保存して削除します。法的紛争がある場合は該当する時効期間中保存することがあります。"
+     ]
+    ],
+    [
+     "5. Instagram とその他の外部サービス",
+     [
+      "当方の Instagram アカウント @verotrip.official をフォロー、コメント、メッセージなどで利用すると、データは Meta Platforms Ireland Ltd. が自社のポリシーに基づき取り扱います。当方が見られるのは公開プロフィールと送信いただいた内容のみです。",
+      "サイトには公的機関や企業へのリンクがあります。リンク先ではそのサイトのプライバシー規則が適用されます。アフィリエイトリンクをクリックすると、提携先は自社サイト上で当方経由の訪問と認識することがあります。同意なしに提携先のトラッキングコードを当サイトに設置することはありません。"
+     ]
+    ],
+    [
+     "6. 提供先と国外移転",
+     [
+      "上記の事業者（GitHub、Google、Forward Email、Meta）のサーバーは国外、主に米国にあります。権限のある公的機関から適法な要求があった場合を除き、他の誰とも共有しません。",
+      "トルコ法上これらの国について十分性認定がない場合、データがトルコと同等に保護されない、現地当局がアクセスする可能性がある、現地で権利を行使しにくいといったおそれがあります。アクセス統計のための移転は、これらのリスクの説明を受けた上でのあなたの明示的な同意に基づきます（KVKK 第 9 条第 6 項 a）。EU/EEA からの移転には各事業者の保護措置（EU 標準契約条項、EU・米国データプライバシーフレームワークなど）が適用されます。"
+     ]
+    ],
+    [
+     "7. あなたの権利",
+     [
+      "KVKK 第 11 条に基づき、個人データが取り扱われているかを知り情報を求めること、目的とその遵守を知ること、国内外の提供先を知ること、不完全・不正確なデータの訂正、第 7 条に基づく削除・廃棄とその提供先への通知を求めること、自動化された分析のみによる不利な結果に異議を述べること、違法な取扱いによる損害の賠償を求めることができます。",
+      "EU にお住まいの場合、GDPR 第 15〜22 条に基づくアクセス、訂正、消去、制限、データポータビリティ、異議の権利と、いつでも同意を撤回する権利があります。",
+      "請求は iletisim@verotrip.com へお送りください。本人確認のため情報をお願いすることがあります。請求には最長 30 日以内に無料で対応します（KVKK 第 13 条）。回答にご満足いただけない場合は、トルコ個人データ保護委員会（Kişisel Verileri Koruma Kurulu）、EU ではお住まいの国のデータ保護機関に申し立てることができます。"
+     ]
+    ],
+    [
+     "8. セキュリティ、子ども、変更",
+     [
+      "本サイトは HTTPS でのみ配信され、個人データを保存するサーバー側データベースはありません。本サイトは子ども向けではなく、子どものデータを故意に収集しません。",
+      "サービスの変更に応じて本通知を更新し、上部の日付が最終更新日を示します。新たな取扱い（通知サービスやアカウントなど）を始める前に更新します。"
+     ]
+    ]
+   ]
+  },
+  "kosullar": {
+   "baslik": "利用規約と免責事項",
+   "desc": "VeroTrip の性質、情報の正確性と限界、広告とアフィリエイトリンク、知的財産、準拠法。",
+   "bolumler": [
+    [
+     "1. VeroTrip とは何か、何ではないか",
+     [
+      "VeroTrip は無料の旅行情報ガイドです。政府機関、大使館、領事館、ビザ申請センターを代理せず、これらと提携していません。ビザ申請の受付、予約の販売・手配、書類の発行、保険の販売・仲介は行いません。"
+     ]
+    ],
+    [
+     "2. 情報の正確性と限界",
+     [
+      "情報は公式の情報源から集め、各項目に出典と最終確認日を表示しています。ただし、規則、料金、運用は予告なく変わることがあり、公式情報源自体に誤りや不足がある場合もあります。",
+      "本サイトの情報は法律、出入国、税務、税関、医療に関する助言ではありません。申請、予約、出発の前に、リンク先の公式情報源で確認してください。国境や各手続きでの最終判断は常に権限のある当局が行います。",
+      "法律上制限できない責任（故意、重過失、消費者の法定の権利）を除き、VeroTrip は本サイトの情報に基づく判断から生じた損害について責任を負いません。誤りにお気づきの場合は iletisim@verotrip.com までご連絡ください。速やかに確認し修正します。"
+     ]
+    ],
+    [
+     "3.「このサイトは公式？」チェッカー",
+     [
+      "チェッカーは、公式情報源から作成したリストとアドレスを照合します。リストにないサイトが偽物とは限らず、リストにあるサイトでもブラウザのアドレスを一文字ずつ確認してください。支払い情報や本人情報は、公的機関自身のサイトからたどったアドレスでのみ入力してください。"
+     ]
+    ],
+    [
+     "4. 外部リンク",
+     [
+      "リンク先サイトの内容、安全性、サービスについてはその運営者が責任を負います（トルコ法第 5651 号第 4 条第 2 項）。"
+     ]
+    ],
+    [
+     "5. 広告、アフィリエイトリンク、有料掲載",
+     [
+      "VeroTrip は一部のページに広告やアフィリエイトリンクを表示することがあります。そのリンク経由で購入しても追加料金はかかりませんが、VeroTrip が手数料を受け取る場合があります。広告、スポンサーコンテンツ、アフィリエイトリンクには、コンテンツの冒頭、スクロールせずに見える位置に「広告」（トルコ語「Reklam」）と表示します。",
+      "公式情報、安全に関する注意、チェッカーの結果は販売せず、いかなる商業関係にも左右されません。比較の並び順の基準はページで説明し、料金を払った企業を上位にすることはありません。「書類確認済み」は公式情報源で許認可を確認したことのみを意味し、サービス品質を保証するものではありません。"
+     ]
+    ],
+    [
+     "6. 知的財産と出典",
+     [
+      "VeroTrip の名称、ロゴ、デザイン、オリジナルの文章は VeroTrip に帰属します。出典とリンクを示せば短い引用は可能です。大量の複製、自動収集、再公開の前には書面で許可を得てください。",
+      "公的機関の文章とデータは出典とリンクを示して使用しており、その権利は各機関に帰属します。欧州委員会とユーロスタットのデータは、欧州委員会の再利用規則（決定 2011/833/EU）に従い出典を示して利用しています。国旗は flag-icons プロジェクト（MIT ライセンス）のものです。公的機関のロゴは使用しません。"
+     ]
+    ],
+    [
+     "7. 準拠法と連絡先",
+     [
+      "本規約はトルコ共和国法に準拠します。お住まいの国の強行的な消費者保護規定は影響を受けません。本規約は更新することがあり、上部の日付が最終更新日を示します。",
+      "連絡先：Tuna Coşkun（VeroTrip）· iletisim@verotrip.com。個人データの詳細はプライバシー通知をご覧ください。"
+     ]
+    ]
+   ]
+  },
+  "cerez_aktarim": "Google Analytics のデータは Google Ireland Ltd. と Google LLC が取り扱い、国外（米国を含む）に移転されます。トルコ法上これらの国に十分性認定がない場合、データが同等に保護されない、現地当局がアクセスする可能性がある、権利を行使しにくいといったおそれがあります。「同意する」を選ぶと、これらのリスクを理解した上でこの取扱いと移転に明示的に同意したことになります（KVKK 第 5 条第 1 項・第 9 条第 6 項 a、GDPR 第 6 条第 1 項 a）。下のボタンでいつでも撤回できます。詳しくはプライバシー通知をご覧ください。"
+ }
+}

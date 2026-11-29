@@ -333,7 +333,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .ctop{display:flex;align-items:center;gap:var(--s5);margin-bottom:var(--s6)}
 .ctop h1{font-size:var(--t-display);letter-spacing:-.035em;line-height:1.02}
 .ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
-.kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(45%,230px),1fr))}
 .kpi{display:grid;gap:var(--s2);align-content:start;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;color:var(--ink);transition:transform .2s}
 .kpi:hover{transform:translateY(-2px)}
 .kpi .kl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
@@ -421,5 +421,10 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .tool2 .ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.16);margin-bottom:var(--s3)}
 .tool2 h3{color:#fff;font-size:1.35rem} .tool2 p{margin:0;opacity:.85;font-size:var(--t-sm);flex:1}
 .tool2 .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-top:var(--s3)} .tool2 .go svg{width:16px;height:16px;transition:transform .2s} .tool2:hover .go svg{transform:translateX(3px)}
+@media (max-width:640px){.dests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding:var(--s1) var(--gut) var(--s4);scrollbar-width:none}.dests::-webkit-scrollbar{display:none}.dest{flex:0 0 140px;scroll-snap-align:start}.tool2{min-height:0}}
+main>*,.cblock>*,.wzres>*{min-width:0}
+.ctop h1{overflow-wrap:anywhere}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin-top:var(--s4)}
+.facts span{display:inline-flex;align-items:baseline;gap:8px}.facts small{font-size:var(--t-xs);color:var(--muted);font-weight:600}.facts b{font-family:var(--f-display);font-size:1.1rem}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 

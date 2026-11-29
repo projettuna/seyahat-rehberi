@@ -130,7 +130,7 @@ for (const [key, r] of Object.entries(routes)) {
 const trName = u => { try { return /^[A-Z]{2}$/.test(u.iso) ? new Intl.DisplayNames(['tr'], {type: 'region'}).of(u.iso) : u.ulke; } catch (e) { return u.ulke; } };
 const TL = {vizesiz: 'Vizesiz', on_izin: 'Vizesiz, önceden e-kayıt', kapida: 'Kapıda vize', evize: 'e-Vize', vize: 'Vize gerekli', ozel: 'Özel durum'};
 const basIso = new Set(BAS.ulkeler.map(u => u.iso));
-const ULKE_ISO = new Set(fs.existsSync(P + 'rehber/kaynak/ulkeler-ozet.json') ? Object.keys(JSON.parse(fs.readFileSync(P + 'rehber/kaynak/ulkeler-ozet.json', 'utf8')).ulkeler) : []);
+const ULKE_ISO = new Set(fs.existsSync(P + 'rehber/kaynak/ulkeler-ozet.json') ? Object.keys(JSON.parse(fs.readFileSync(P + 'rehber/kaynak/ulkeler-ozet.json', 'utf8')).ulkeler).filter(k => /^[A-Z]{2}$/.test(k)) : []);
 const PTF = P + 'vize/pasaport-turleri.json';
 const PT = fs.existsSync(PTF) ? (d => ({d, m: Object.fromEntries(d.ulkeler.map(x => [x.iso, x]))}))(JSON.parse(fs.readFileSync(PTF, 'utf8'))) : null;
 const turkList = [];

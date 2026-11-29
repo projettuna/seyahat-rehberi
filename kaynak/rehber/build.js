@@ -3,6 +3,7 @@
 const fs = require('fs');
 const P = '/mnt/project-files/';
 const MODULES = {
+  'seyahatim':   {ad: 'Seyahatim', bolum: 'uyarilar', dosya: P + 'seyahatim/seyahatim.html'},
   'dogrulayici': {ad: 'Bu site resmi mi?', bolum: 'guven', dosya: P + 'dogrulayici/bu-site-resmi-mi.html'},
   'kara-yolu':   {ad: 'Avrupa kara yolu ve sıla yolu rehberi', bolum: 'yol', dosya: P + 'sila-yolu/sila-yolu.html'},
   'vize':        {ad: 'Vize bilgisi', bolum: 'guven', dosya: P + 'vize/vize-bilgisi.html'},

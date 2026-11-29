@@ -108,7 +108,7 @@ const DATA = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const gen = w => { const v = (w.match(/[aeıioöuü]/gi)||["a"]).pop().toLowerCase(); const e = {a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v]; return w + "'" + (/[aeıioöuü]$/i.test(w) ? "n" : "") + e; };
 const tarih = d => d.split("-").reverse().join(".");
-const SITE = "https://projettuna.github.io/seyahat-rehberi/";
+const SITE = "https://verotrip.com/";
 const VERIFIER = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const TUR = {be:"Büyükelçilik", bk:"Başkonsolosluk", k:"Konsolosluk", fk:"Fahri konsolosluk"};
 const go = (h, t) => `<a href="${SITE}${h}" data-rehber="${h}" target="_top">${t}</a>`;

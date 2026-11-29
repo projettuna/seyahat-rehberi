@@ -1,0 +1,385 @@
+<title>Bu site resmi mi?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/font/fonts.css">
+<style>
+/* Layout: tek sütun, üstte pasaport bordosu bir sorgu bandı; altında sonuç kartı, sonra kaynaklı resmi liste ve yöntem. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9;
+  --ok:#1d6b45; --ok-soft:#e3f2ea; --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3261b; --risk-soft:#fbe5e2;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a7d; --risk-soft:#2f1816; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a7d; --risk-soft:#2f1816; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2.2rem}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;margin:.35rem 0 .6rem;text-wrap:balance}
+.lede{max-width:60ch;margin:0 0 1.4rem;opacity:.92}
+form{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 280px;min-width:0;font:500 17px var(--f-mono);padding:14px 16px;border-radius:10px;border:2px solid transparent;background:var(--surface);color:var(--ink)}
+#q:focus{outline:none;border-color:#f0c9d2}
+button{font:600 16px var(--f-body);cursor:pointer;border-radius:10px;border:0}
+#go{padding:14px 22px;background:var(--ink);color:var(--surface)}
+:root[data-theme="dark"] #go{background:#fbeef1;color:#3a0f19}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #go{background:#fbeef1;color:#3a0f19}}
+button:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.chips span{font-size:13px;opacity:.85;margin-right:4px}
+.chip{font:400 13px var(--f-mono);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:inherit;border:1px solid rgba(255,255,255,.25)}
+.chip:hover{background:rgba(255,255,255,.24)}
+main{padding-block:1.6rem 3rem;display:grid;gap:2.2rem}
+main > *{min-width:0}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.verdict{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-bottom:1px solid var(--line)}
+.verdict.ok{background:var(--ok-soft)} .verdict.warn{background:var(--warn-soft)} .verdict.risk{background:var(--risk-soft)} .verdict.neutral{background:var(--bg)}
+.badge{flex:none;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:6px;border:1.5px solid currentColor;margin-top:3px}
+.ok .badge,.ok h2{color:var(--ok)} .warn .badge,.warn h2{color:var(--warn)} .risk .badge,.risk h2{color:var(--risk)} .neutral .badge{color:var(--muted)}
+.verdict{flex-wrap:wrap}.verdict > div{flex:1 1 240px;min-width:0}
+.verdict h2{font-family:var(--f-display);font-weight:600;font-size:1.35rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.verdict p{margin:0;max-width:62ch}
+.host{font-family:var(--f-mono);font-size:14px;word-break:break-all;color:var(--muted);margin-bottom:6px}
+.host b{color:var(--ink);font-weight:500}
+.body{padding:16px 20px;display:grid;gap:14px}
+.signals{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.signals li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px;margin-left:4px}
+.dot.risk{background:var(--risk)} .dot.warn{background:var(--warn)} .dot.ok{background:var(--ok)} .dot.info{background:var(--muted)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0}
+.src a{color:var(--accent)} :root[data-theme="dark"] .src a{color:#f0a9b9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .src a{color:#f0a9b9}}
+.note{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.tips{font-size:14px;background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.tips ul{margin:6px 0 0;padding-left:18px}
+section h3{font-family:var(--f-display);font-weight:600;font-size:1.4rem;margin:0 0 .3rem}
+section > p{margin:0 0 1rem;color:var(--muted);max-width:65ch}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#f{font:15px var(--f-body);padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);flex:1 1 220px;min-width:0}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+td.d{font-family:var(--f-mono);white-space:nowrap}
+.st{font:500 12px var(--f-mono);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.st.v{background:var(--ok-soft);color:var(--ok)} .st.r{background:var(--warn-soft);color:var(--warn)}
+tr:last-child td{border-bottom:0}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.method div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.method h4{margin:0 0 4px;font-size:15px}
+.method p{margin:0;font-size:14px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
+@media (prefers-reduced-motion:no-preference){.result{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="eyebrow">Türk pasaportuyla vize başvurusu · prototip v0.1</div>
+  <h1>Bu site resmi mi?</h1>
+  <p class="lede">Vize randevusu ya da başvurusu için açtığınız adresi yapıştırın. Konsoloslukların kendi sitelerinde adını verdiği resmi kanallarla karşılaştırıyoruz ve resmi bir adrese benzetilmiş olabilecek işaretleri gösteriyoruz.</p>
+  <form id="form" autocomplete="off">
+    <label for="q" class="eyebrow" style="position:absolute;left:-9999px">Site adresi</label>
+    <input id="q" name="q" type="text" inputmode="url" spellcheck="false" placeholder="ör. visa.vfsglobal.com/tur/tr/nld" value="vfsglobal-randevu.com">
+    <button id="go" type="submit">Kontrol et</button>
+  </form>
+  <div class="chips" id="chips"><span>Örnekler:</span></div>
+</div></div>
+
+<div class="wrap"><main>
+  <div id="out" aria-live="polite"></div>
+
+  <section>
+    <h3>Resmi kanallar listesi</h3>
+    <p>Her satır, o alan adını adıyla veren resmi bir sayfaya bağlıdır. Bir alan adı listedeyse alt alan adları da kapsanır (ör. <code>visa.vfsglobal.com</code>, <code>vfsglobal.com</code> altındadır). Son kontrol: <b id="checked"></b>.</p>
+    <div class="filter"><label for="f" style="position:absolute;left:-9999px">Listede ara</label><input id="f" type="search" placeholder="Ülke, kurum ya da alan adı ara"></div>
+    <div class="tablewrap"><table><thead><tr><th>Alan adı</th><th>Kurum</th><th>Ülke</th><th>Durum</th><th>Kaynak</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section>
+    <h3>Nasıl değerlendiriyoruz</h3>
+    <p>Sonuç bir hüküm değildir. "Resmi listede yok" demek, sitenin sahte olduğu anlamına gelmez; yalnızca resmi kaynaklarda bu adresi bulamadığımızı söyler.</p>
+    <div class="method">
+      <div><h4>Resmi listede mi?</h4><p>Adres, konsolosluk ya da bakanlık sayfasında adıyla geçen bir alan adı ya da onun alt alan adı mı.</p></div>
+      <div><h4>Resmi bir ada benziyor mu?</h4><p>Bir ya da iki harf farkı (idata → ldata), farklı uzantı (idata.com.tr → idata.com), araya tire ya da kelime eklenmesi, resmi adın başka bir sitenin başına yazılması.</p></div>
+      <div><h4>Adres gizleniyor mu?</h4><p>Latin harfine benzeyen başka alfabe harfleri (xn-- ile başlayan adresler), @ hilesi, kısa bağlantı servisleri, doğrudan IP adresi.</p></div>
+      <div><h4>Alan adı yaşı</h4><p>Yeni açılmış alan adları daha riskli olabilir. Bu prototipte otomatik sorgu yok; sonuçta bir sorgu bağlantısı veriyoruz. Sonraki sürümde sunucu tarafında yapılacak.</p></div>
+    </div>
+  </section>
+
+  <footer>Bu araç bilgilendirme amaçlıdır, resmi bir kurumla bağlantısı yoktur ve hukuki görüş değildir. Kesin bilgi için ilgili ülkenin büyükelçilik ya da konsolosluk sitesine bakın. Şüpheli bir siteyi Ulusal Siber Olaylara Müdahale Merkezi'ne (USOM, usom.gov.tr) bildirebilirsiniz.</footer>
+</main></div>
+
+<script>
+const DATA = {"surum":"0.1","son_kontrol":"2026-11-29","aciklama":"Türkiye'den vize başvurusunda kullanılan resmi kanalların alan adları. Her kayıt, alan adını adıyla anan resmi bir kaynağa bağlıdır. Bir alan adı kayıtlıysa o alan adının tüm alt alan adları (ör. visa.vfsglobal.com) da kapsanır. durum: 'dogrulandi' = resmi kaynak bu alan adını açıkça veriyor; 'yeniden_dogrulanmali' = kaynak eski ya da dolaylı.","kayitlar":[{"alan":"idata.com.tr","kurum":"iDATA","tur":"aracı kurum","ulkeler":["Almanya","İtalya"],"durum":"dogrulandi","kaynaklar":[{"ad":"Almanya Türkiye temsilcilikleri, Vize başvurusu (\"Als externer Dienstleister der Visastellen fungiert ausschließlich iDATA\")","url":"https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"},{"ad":"İtalya Ankara Büyükelçiliği, Dove chiedere un visto","url":"https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"}]},{"alan":"vfsglobal.com","kurum":"VFS Global","tur":"aracı kurum","ulkeler":["Hollanda","Polonya","Çekya","Belçika","Kanada"],"durum":"dogrulandi","not":"VFS Global kendi sitesinde randevu için tek resmi sitesinin vfsglobal.com olduğunu ve randevu satmadığını yazıyor. Türkiye sayfaları visa.vfsglobal.com/tur/... altında.","kaynaklar":[{"ad":"Netherlands Worldwide, Applying for a Schengen visa in Türkiye","url":"https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"},{"ad":"Polonya Türkiye temsilcilikleri, Schengen vizesi başvurusu","url":"https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"},{"ad":"Çekya Ankara Büyükelçiliği, Visas","url":"https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"},{"ad":"Belçika Türkiye Büyükelçiliği, Visa for Belgium","url":"https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"},{"ad":"Kanada IRCC, Find a visa application centre","url":"https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html"},{"ad":"VFS Global, Do not fall for fraud","url":"https://www.vfsglobal.com/en/donotfallforfraud"}]},{"alan":"vfsglobal.ca","kurum":"VFS Global (Kanada)","tur":"aracı kurum","ulkeler":["Kanada"],"durum":"yeniden_dogrulanmali","not":"Kanada'nın resmi sayfası başka ülkeler için bu alan adına bağlantı veriyor; Türkiye merkezleri visa.vfsglobal.com/tur/en/can altında.","kaynaklar":[{"ad":"Kanada IRCC, Find a visa application centre","url":"https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html"}]},{"alan":"vfshelpline.com","kurum":"VFS Global yardım hattı (e-posta)","tur":"e-posta alan adı","ulkeler":["Polonya"],"durum":"dogrulandi","not":"Web sitesi değil, resmi e-posta adresi alan adı (info.pltr@vfshelpline.com).","kaynaklar":[{"ad":"Polonya Türkiye temsilcilikleri, aracı uyarısı","url":"https://www.gov.pl/web/turkiye/cret-karlnda-vize-randevusu-almay-teklif-eden-araclarn-hileli-faaliyetleri2"}]},{"alan":"blsspainvisa.com","kurum":"BLS International (İspanya)","tur":"aracı kurum","ulkeler":["İspanya"],"durum":"dogrulandi","not":"Türkiye sayfası turkey.blsspainvisa.com. İspanya İstanbul Başkonsolosluğu: başvurular BLS International ofislerine, BLS'nin sitesinden alınan randevuyla yapılır (29.11.2026 okundu).","kaynaklar":[{"ad":"İspanya İstanbul Başkonsolosluğu, Lugar de presentación de solicitudes de visado (\"Las solicitudes se deberán presentar en las oficinas de BLS INTERNATIONAL\")","url":"https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"},{"ad":"İspanya Ankara Büyükelçiliği, Presentación de solicitudes de visado (28.06.2019)","url":"https://www.exteriores.gob.es/Embajadas/ankara/es/Comunicacion/Noticias/Paginas/Articulos/Presentaci%C3%B3n-de-solicitudes-de-visado-%E2%80%93Vize-ba%C5%9Fvurular%C4%B1.aspx"}]},{"alan":"kosmosvize.com.tr","kurum":"Kosmos Vize","tur":"aracı kurum","ulkeler":["Yunanistan"],"durum":"dogrulandi","kaynaklar":[{"ad":"Yunanistan Dışişleri, Türkiye vize sayfası (\"outsourced the collection of all Schengen visa applications ... to Kosmos Vize\")","url":"https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"}]},{"alan":"as-visa.com","kurum":"AS Visa Solutions","tur":"aracı kurum","ulkeler":["Macaristan"],"durum":"dogrulandi","kaynaklar":[{"ad":"Macaristan İstanbul Başkonsolosluğu, Tourist","url":"https://istanbul.mfa.gov.hu/en/turistik-amac"}]},{"alan":"diplo.de","kurum":"Almanya Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Almanya"],"durum":"dogrulandi","not":"tuerkei.diplo.de, videx.diplo.de (başvuru formu), digital.diplo.de (Auslandsportal), service2.diplo.de dahil.","kaynaklar":[{"ad":"Almanya Türkiye temsilcilikleri, Vize başvurusu","url":"https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"}]},{"alan":"esteri.it","kurum":"İtalya Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["İtalya"],"durum":"dogrulandi","not":"ambankara.esteri.it, consistanbul.esteri.it, consizmir.esteri.it, prenotami.esteri.it (randevu) dahil.","kaynaklar":[{"ad":"İtalya Ankara Büyükelçiliği, Dove chiedere un visto","url":"https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"}]},{"alan":"exteriores.gob.es","kurum":"İspanya Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["İspanya"],"durum":"dogrulandi","kaynaklar":[{"ad":"İspanya İstanbul Başkonsolosluğu, Yanıltıcı web siteleri","url":"https://www.exteriores.gob.es/Consulados/estambul/es/Comunicacion/Noticias/Paginas/Articulos/08022018.aspx"}]},{"alan":"netherlandsworldwide.nl","kurum":"Hollanda Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Hollanda"],"durum":"dogrulandi","kaynaklar":[{"ad":"Netherlands Worldwide, Applying for a Schengen visa in Türkiye","url":"https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"}]},{"alan":"mfaservices.nl","kurum":"Hollanda Dışişleri, çevrimiçi başvuru formu","tur":"resmi devlet sitesi","ulkeler":["Hollanda"],"durum":"dogrulandi","not":"consular.mfaservices.nl","kaynaklar":[{"ad":"Netherlands Worldwide, Applying for a Schengen visa in Türkiye","url":"https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"}]},{"alan":"netherlandsandyou.nl","kurum":"Hollanda temsilcilikleri","tur":"resmi devlet sitesi","ulkeler":["Hollanda"],"durum":"yeniden_dogrulanmali","not":"Arama sonuçlarında Hollanda'nın Türkiye büyükelçiliği sayfası olarak görünüyor; sayfa okunamadı.","kaynaklar":[{"ad":"Arama sonucu: The ambassador - Türkiye","url":"https://www.netherlandsandyou.nl/web/turkiye/about-us/ambassador"}]},{"alan":"mfa.gr","kurum":"Yunanistan Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Yunanistan"],"durum":"dogrulandi","kaynaklar":[{"ad":"Yunanistan Dışişleri, Türkiye vize sayfası","url":"https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"}]},{"alan":"gov.pl","kurum":"Polonya hükümeti","tur":"resmi devlet sitesi","ulkeler":["Polonya"],"durum":"dogrulandi","not":"e-konsulat.gov.pl (başvuru formu) dahil.","kaynaklar":[{"ad":"Polonya Türkiye temsilcilikleri, Schengen vizesi başvurusu","url":"https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"}]},{"alan":"mzv.gov.cz","kurum":"Çekya Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Çekya"],"durum":"dogrulandi","kaynaklar":[{"ad":"Çekya Ankara Büyükelçiliği, Visas","url":"https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"}]},{"alan":"frs.gov.cz","kurum":"Çekya, başvuru durumu sorgulama","tur":"resmi devlet sitesi","ulkeler":["Çekya"],"durum":"dogrulandi","kaynaklar":[{"ad":"Çekya Ankara Büyükelçiliği, Visas","url":"https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"}]},{"alan":"diplomatie.belgium.be","kurum":"Belçika Dışişleri","tur":"resmi devlet sitesi","ulkeler":["Belçika"],"durum":"dogrulandi","kaynaklar":[{"ad":"Belçika Türkiye Büyükelçiliği, Visa for Belgium (güncelleme 04.03.2026)","url":"https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"}]},{"alan":"diplomatie.be","kurum":"Belçika, Visa on Web başvuru formu","tur":"resmi devlet sitesi","ulkeler":["Belçika"],"durum":"dogrulandi","not":"visaonweb.diplomatie.be","kaynaklar":[{"ad":"Belçika Türkiye Büyükelçiliği, Visa for Belgium","url":"https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"}]},{"alan":"mfa.gov.hu","kurum":"Macaristan Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Macaristan"],"durum":"dogrulandi","kaynaklar":[{"ad":"Macaristan İstanbul Başkonsolosluğu, Tourist","url":"https://istanbul.mfa.gov.hu/en/turistik-amac"}]},{"alan":"france-visas.gouv.fr","kurum":"Fransa resmi vize portalı","tur":"resmi devlet sitesi","ulkeler":["Fransa"],"durum":"dogrulandi","kaynaklar":[{"ad":"Fransa Türkiye Büyükelçiliği, Demander un visa (güncelleme 06.03.2026)","url":"https://tr.diplomatie.gouv.fr/fr/demander-un-visa"}]},{"alan":"diplomatie.gouv.fr","kurum":"Fransa Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Fransa"],"durum":"dogrulandi","not":"Fransa'nın Türkiye büyükelçiliği artık tr.diplomatie.gouv.fr adresinde; eski tr.ambafrance.org ve istanbul.consulfrance.org adresleri buraya yönleniyor.","kaynaklar":[{"ad":"Fransa Türkiye Büyükelçiliği, Demander un visa","url":"https://tr.diplomatie.gouv.fr/fr/demander-un-visa"}]},{"alan":"ambafrance.org","kurum":"Fransa büyükelçilikleri (eski adres)","tur":"resmi devlet sitesi","ulkeler":["Fransa"],"durum":"yeniden_dogrulanmali","not":"tr.ambafrance.org artık tr.diplomatie.gouv.fr adresine yönleniyor.","kaynaklar":[{"ad":"Yönlendirme gözlemi, 29.11.2026","url":"https://tr.diplomatie.gouv.fr/fr"}]},{"alan":"consulfrance.org","kurum":"Fransa başkonsoloslukları (eski adres)","tur":"resmi devlet sitesi","ulkeler":["Fransa"],"durum":"yeniden_dogrulanmali","not":"istanbul.consulfrance.org artık tr.diplomatie.gouv.fr adresine yönleniyor.","kaynaklar":[{"ad":"Yönlendirme gözlemi, 29.11.2026","url":"https://tr.diplomatie.gouv.fr/fr"}]},{"alan":"eda.admin.ch","kurum":"İsviçre Dışişleri (EDA)","tur":"resmi devlet sitesi","ulkeler":["İsviçre"],"durum":"dogrulandi","not":"Türkiye sayfası schweiz-tuerkei.eda.admin.ch. Sayfa bir 'VFS Global Fact Sheet' PDF'ine bağlanıyor; İsviçre'nin aracı kurumu metinde açıkça yazmıyor.","kaynaklar":[{"ad":"İsviçre Türkiye temsilciliği, Where to apply for a Schengen visa? (25.10.2026)","url":"https://www.eda.admin.ch/countries/turkey/en/home/visa/entry-ch/up-90-days/where-to-apply-schengen.html"}]},{"alan":"bmeia.gv.at","kurum":"Avusturya Dışişleri Bakanlığı","tur":"resmi devlet sitesi","ulkeler":["Avusturya"],"durum":"yeniden_dogrulanmali","not":"Resmi alan adı; Avusturya'nın Türkiye'deki aracı kurumu bu turda doğrulanamadı (site otomatik okumayı engelliyor).","kaynaklar":[{"ad":"Avusturya İstanbul Başkonsolosluğu, Wie stelle ich einen Antrag?","url":"https://www.bmeia.gv.at/gk-istanbul/reisen-nach-oesterreich/einreise-und-aufenthalt/wie-stelle-ich-einen-antrag"}]},{"alan":"canada.ca","kurum":"Kanada hükümeti (IRCC)","tur":"resmi devlet sitesi","ulkeler":["Kanada"],"durum":"dogrulandi","kaynaklar":[{"ad":"Kanada IRCC, Find a visa application centre","url":"https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html"}]},{"alan":"gov.uk","kurum":"Birleşik Krallık hükümeti","tur":"resmi devlet sitesi","ulkeler":["Birleşik Krallık"],"durum":"dogrulandi","not":"UKVI'ya göre Türkiye'de ticari ortak 5 Kasım 2024'te TLScontact'tan VFS Global'e geçti (sayfa şubat 2025'te arşivlendi).","kaynaklar":[{"ad":"GOV.UK, List of locations that have changed commercial partner (arşiv)","url":"https://www.gov.uk/government/publications/changes-to-the-commercial-partner-visa-application-services/list-of-locations-that-have-changed-commercial-partner"}]},{"alan":"usembassy.gov","kurum":"ABD büyükelçilikleri","tur":"resmi devlet sitesi","ulkeler":["ABD"],"durum":"yeniden_dogrulanmali","not":"tr.usembassy.gov ABD'nin Türkiye temsilciliği. ABD randevu sisteminin alan adı bu turda resmi sayfadan okunamadı.","kaynaklar":[{"ad":"ABD Türkiye temsilciliği, Transition to New Visa Appointment Platform","url":"https://tr.usembassy.gov/transition-to-new-visa-appointment-platform/"}]}],"resmi_kaynakca_uyarilan":[{"alan":"ispanyakonsoloslugu.com","uyari":"İspanya İstanbul Başkonsolosluğu bu sitenin başkonsolosluğun resmi sitesi olmadığını ve yanlış bilgi verdiğini duyurdu.","tarih":"2018-02-08","kaynak":"https://www.exteriores.gob.es/Consulados/estambul/es/Comunicacion/Noticias/Paginas/Articulos/08022018.aspx"}]};
+
+const VFS_CC = {nld:"Hollanda",pol:"Polonya",cze:"Çekya",bel:"Belçika",can:"Kanada",fra:"Fransa",gbr:"Birleşik Krallık",aut:"Avusturya",che:"İsviçre",dnk:"Danimarka",swe:"İsveç",nor:"Norveç",fin:"Finlandiya",ltu:"Litvanya",lva:"Letonya",est:"Estonya",mlt:"Malta",svk:"Slovakya",prt:"Portekiz",isl:"İzlanda",lux:"Lüksemburg",svn:"Slovenya",irl:"İrlanda",ita:"İtalya",deu:"Almanya",hrv:"Hırvatistan",bgr:"Bulgaristan",aus:"Avustralya",nzl:"Yeni Zelanda",usa:"ABD"};
+const MULTI_SUFFIX = ["com.tr","gov.tr","org.tr","net.tr","gen.tr","biz.tr","info.tr","web.tr","co.uk","gov.uk","org.uk","gov.pl","com.pl","gob.es","com.es","gv.at","co.at","gov.cz","gov.hu","admin.ch","gouv.fr","com.au","co.in","com.cy","com.gr","belgium.be","diplomatie.be"];
+const SHORTENERS = ["bit.ly","tinyurl.com","t.co","goo.gl","cutt.ly","rb.gy","is.gd","ow.ly","shorturl.at","t.ly","s.id","rebrand.ly","linktr.ee","wa.me"];
+const KEYWORDS = ["vfs","idata","bls","tls","tlscontact","kosmos","asvisa","schengen","vize","visa","visas","konsolosluk","konsoloslugu","consulate","consulado","konsulat","embassy","buyukelcilik","elcilik","randevu","appointment","basvuru","evisa","almanya","italya","ispanya","fransa","hollanda","yunanistan","polonya","cekya","macaristan","belcika","avusturya","isvicre","ingiltere","amerika","kanada"];
+
+const official = DATA.kayitlar;
+const flagged = DATA.resmi_kaynakca_uyarilan;
+
+function registrable(host){
+  const parts = host.split(".");
+  for (const s of MULTI_SUFFIX){
+    if (host === s) return {reg: host, label: parts[0], suffix: s};
+    if (host.endsWith("."+s)){
+      const rest = host.slice(0, -(s.length+1)).split(".");
+      const label = rest[rest.length-1];
+      return {reg: label+"."+s, label, suffix: s};
+    }
+  }
+  if (parts.length < 2) return {reg: host, label: host, suffix: ""};
+  return {reg: parts.slice(-2).join("."), label: parts[parts.length-2], suffix: parts[parts.length-1]};
+}
+const squash = s => s.replace(/[-_.]/g,"");
+const deconfuse = s => s.replace(/rn/g,"m").replace(/vv/g,"w").replace(/0/g,"o").replace(/1/g,"l").replace(/3/g,"e").replace(/5/g,"s").replace(/i/g,"l");
+function lev(a,b){
+  if (a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}prev=cur;}
+  return prev[n];
+}
+
+function parseInput(raw){
+  let s = (raw||"").trim();
+  if (!s) return {error:"Bir adres yazın, örneğin idata.com.tr ya da tam bağlantı."};
+  const hadScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(s);
+  const em = !hadScheme && s.match(/^[^\s\/@]+@([^\s\/@]+)$/);
+  if (em) s = em[1];
+  if (!hadScheme) s = "https://" + s;
+  let u; try { u = new URL(s); } catch(e){ return {error:"Bu bir web adresine benzemiyor. Örnek: visa.vfsglobal.com/tur/tr/nld"}; }
+  if (!/^https?:$/.test(u.protocol)) return {error:"Yalnızca http ve https adresleri kontrol edilebilir."};
+  const host = u.hostname.toLowerCase().replace(/\.$/,"").replace(/^www\./,"");
+  if (!host.includes(".") && !/^\[/.test(host)) return {error:"Alan adı eksik görünüyor. Örnek: idata.com.tr"};
+  return {u, host, email: !!em, http: hadScheme && u.protocol==="http:", userinfo: !!(u.username||u.password), raw: raw.trim()};
+}
+
+function matchOfficial(host){
+  let best=null;
+  for (const r of official){ if (host===r.alan || host.endsWith("."+r.alan)){ if(!best || r.alan.length>best.alan.length) best=r; } }
+  return best;
+}
+
+function analyze(raw){
+  const p = parseInput(raw); if (p.error) return p;
+  const {host,u} = p; const sig=[];
+  const isIP = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[");
+  if (p.userinfo) sig.push(["risk","Adreste @ işareti var. Tarayıcı @ işaretinden önceki kısmı yok sayar; gerçek adres <b>"+host+"</b>. Bu yöntem gerçek adresi gizlemek için kullanılır."]);
+  if (p.email) sig.push(["info","Bu bir e-posta adresi; @ işaretinden sonraki alan adını kontrol ettik."]);
+  if (p.http) sig.push(["warn","Bağlantı şifresiz (http). Resmi başvuru siteleri https kullanır; kişisel bilgi ya da ödeme girmeyin."]);
+
+  const fl = flagged.find(f => host===f.alan || host.endsWith("."+f.alan));
+  if (fl) return {p, level:"risk", badge:"Resmi uyarı var", title:"Resmi bir kurum bu site hakkında uyarı yayımladı",
+    text: fl.uyari, flagged: fl, sig};
+
+  const m = isIP ? null : matchOfficial(host);
+  if (m){
+    const seg = u.pathname.split("/").filter(Boolean);
+    if (m.alan==="vfsglobal.com" && seg[0]==="tur" && seg[2] && VFS_CC[seg[2]]) sig.unshift(["ok","Adres VFS Global'in Türkiye bölümünde (<b>tur</b>), <b>"+seg[2]+"</b> = "+VFS_CC[seg[2]]+" başvuru sayfası. Bu ülkenin Türkiye'de gerçekten VFS ile çalıştığını aşağıdaki listeden kontrol edin."]);
+    if (m.tur==="e-posta alan adı") sig.push(["info","Bu alan adı resmi kaynakta e-posta adresi olarak geçiyor, web sitesi olarak değil."]);
+    if (m.durum==="yeniden_dogrulanmali") sig.push(["warn","Bu kaydın kaynağı eski ya da dolaylı. Listede tutuyoruz ama güncel resmi sayfadan yeniden doğrulanmayı bekliyor."]);
+    return {p, level: p.userinfo||p.http ? "warn":"ok", badge:"Resmi listede", title: m.kurum+" alan adı resmi listede",
+      text:"Bu adres, resmi kaynakların adını verdiği <b>"+m.alan+"</b> alan adının altında. Yine de ödeme yapmadan önce sitenin adres çubuğundaki adresin bu olduğundan emin olun.", match:m, sig};
+  }
+
+  // Resmi listede yok: benzerlik sinyalleri
+  let strong=0, weak=0;
+  if (isIP){ sig.push(["risk","Adres bir alan adı değil, doğrudan IP adresi. Resmi başvuru siteleri IP adresiyle açılmaz."]); strong++; }
+  if (SHORTENERS.includes(host)){ sig.push(["warn","Bu bir kısa bağlantı servisi. Bağlantının sonunda hangi siteye gittiği görünmüyor; açmadan önce tam adresi isteyin."]); weak++; }
+  if (/(^|\.)xn--/.test(host)){ sig.push(["risk","Alan adında Latin harfine benzeyen başka alfabe harfleri olabilir (adres <b>xn--</b> ile kodlanmış). Bu, resmi bir adı taklit etmenin bilinen yollarından biri."]); strong++; }
+  const r = registrable(host);
+  const lbl = r.label, lsq = squash(lbl), ldc = deconfuse(lsq);
+  const seenLabels = new Set();
+  for (const o of official){
+    if (o.tur==="e-posta alan adı") continue;
+    const or = registrable(o.alan), osq = squash(or.label);
+    if (seenLabels.has(osq)) continue; seenLabels.add(osq);
+    if (host.includes(o.alan+".") || host.includes(o.alan+"-")){ sig.push(["risk","Resmi <b>"+o.alan+"</b> adı adresin başında yazıyor ama asıl alan adı <b>"+r.reg+"</b>. Gerçek site bu değildir; resmi adresin sonunda <b>"+o.alan+"</b> yazmalı."]); strong++; continue; }
+    if (osq.length<5) continue;
+    if (lsq===osq && r.reg!==o.alan){ sig.push(["risk","Ad aynı, uzantı farklı: <b>"+r.reg+"</b>. Resmi adres <b>"+o.alan+"</b>."]); strong++; continue; }
+    const draw = lev(lsq,osq), dconf = lev(ldc,deconfuse(osq));
+    const lim = osq.length>=8 ? 2 : 1;
+    if (draw>0 && dconf===0){ sig.push(["risk","<b>"+lbl+"</b>, resmi <b>"+or.label+"</b> adına göz yanıltacak kadar benziyor (ör. l yerine i, o yerine 0). Resmi adres <b>"+o.alan+"</b>."]); strong++; continue; }
+    if (draw>0 && draw<=lim){ sig.push(["risk","<b>"+lbl+"</b>, resmi <b>"+or.label+"</b> adına çok benziyor ("+draw+" karakter farkı). Resmi adres <b>"+o.alan+"</b>."]); strong++; continue; }
+    if (lsq.length>osq.length && lsq.includes(osq)){ sig.push(["risk","Adres resmi <b>"+or.label+"</b> adını içeriyor ama resmi alan adı değil (<b>"+r.reg+"</b>). Resmi adres <b>"+o.alan+"</b>."]); strong++; continue; }
+  }
+  if (p.userinfo) strong++;
+  const tokens = host.split(/[.\-_]/);
+  const kws = KEYWORDS.filter(k => tokens.includes(k) || (k.length>=5 && lsq.includes(k)));
+  if (kws.length && !strong){ sig.push(["warn","Adreste vize ile ilgili kelimeler var (<b>"+kws.slice(0,4).join(", ")+"</b>). Bu tek başına sorun değildir; danışmanlık ve haber siteleri de bu kelimeleri kullanır. Ama resmi bir kurumun sitesi olmadığını bilin."]); weak++; }
+
+  const reg = r.reg;
+  const ageLink = reg.endsWith(".tr") ? null : "https://rdap.org/domain/"+encodeURIComponent(reg);
+  if (strong) return {p, level:"risk", badge:"Resmi listede yok", title:"Resmi bir adrese benzetilmiş olabilir",
+    text:"Bu adres resmi kaynaklarda geçmiyor ve resmi bir kanalın adına benziyor. Bu siteye pasaport bilgisi girmeden ya da ödeme yapmadan önce, başvuracağınız ülkenin konsolosluk sitesinden doğru adresi bulun.", sig, reg, ageLink};
+  if (weak) return {p, level:"warn", badge:"Resmi listede yok", title:"Resmi listede yok",
+    text:"Bu adres, konsoloslukların adını verdiği resmi kanallar arasında değil. Bu, sitenin sahte olduğu anlamına gelmez; aracı firma, danışmanlık ya da haber sitesi olabilir. Resmi kanallar dışında yapılan ödemeler vize sürecinin parçası değildir.", sig, reg, ageLink};
+  return {p, level:"neutral", badge:"Resmi listede yok", title:"Bu adres hakkında bilgimiz yok",
+    text:"Adres resmi listemizde yok ve bilinen bir taklit işareti taşımıyor. Listemiz şimdilik Türkiye'de en çok başvurulan ülkelerin vize kanallarını kapsıyor.", sig, reg, ageLink};
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtDate = iso => { const [y,m,d]=iso.split("-"); return d+"."+m+"."+y; };
+
+function render(res){
+  const out = document.getElementById("out");
+  if (res.error){ out.innerHTML = '<div class="result"><div class="verdict neutral"><span class="badge">Hata</span><div><p>'+esc(res.error)+'</p></div></div></div>'; return; }
+  const {p} = res;
+  let h = '<div class="result"><div class="verdict '+res.level+'"><span class="badge">'+res.badge+'</span><div>';
+  h += '<div class="host">Kontrol edilen alan adı: <b>'+esc(p.host)+'</b></div>';
+  h += '<h2>'+esc(res.title)+'</h2><p>'+res.text+'</p></div></div><div class="body">';
+  res.sig = res.sig.filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i);
+  if (res.sig.length){ h += '<ul class="signals">'+res.sig.map(([l,t])=>'<li><span class="dot '+l+'"></span><span>'+t+'</span></li>').join("")+'</ul>'; }
+  if (res.match){
+    const m=res.match;
+    h += '<dl class="kv"><dt>Kurum</dt><dd>'+esc(m.kurum)+' ('+esc(m.tur)+')</dd><dt>Ülke</dt><dd>'+esc(m.ulkeler.join(", "))+'</dd>';
+    if (m.not) h += '<dt>Not</dt><dd>'+esc(m.not)+'</dd>';
+    h += '<dt>Kaynak</dt><dd class="src">'+m.kaynaklar.map(k=>'<a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad)+'</a>').join("<br>")+'</dd><dt>Son kontrol</dt><dd>'+fmtDate(DATA.son_kontrol)+'</dd></dl>';
+  }
+  if (res.flagged){
+    h += '<dl class="kv"><dt>Uyarı tarihi</dt><dd>'+fmtDate(res.flagged.tarih)+'</dd><dt>Kaynak</dt><dd class="src"><a href="'+esc(res.flagged.kaynak)+'" target="_blank" rel="noopener">Resmi duyuru</a></dd></dl>';
+  }
+  if (res.level!=="ok"){
+    h += '<div class="tips"><b>Ödeme yapmadan önce</b><ul><li>VFS Global randevu satmadığını ve e-posta, SMS ya da telefonla ön ödeme istemediğini duyuruyor.</li><li>Polonya temsilciliği, başvurunun aracı ile değil yalnızca başvuru sahibince yapılabileceğini yazıyor.</li><li>Doğru adresi, başvuracağınız ülkenin büyükelçilik ya da konsolosluk sitesinden bulun.</li></ul></div>';
+    h += '<div class="note">Alan adı yaşı bu prototipte otomatik kontrol edilmiyor. '+(res.ageLink?'<span class="src"><a href="'+res.ageLink+'" target="_blank" rel="noopener">'+esc(res.reg)+' kayıt bilgisine bakın</a></span>.':'.tr uzantılı alan adları için kayıt tarihi sorgusu sonraki sürümde gelecek.')+'</div>';
+  }
+  h += '</div></div>';
+  out.innerHTML = h;
+}
+
+function renderTable(filter){
+  const f = (filter||"").toLocaleLowerCase("tr");
+  const rows = official.filter(r => !f || (r.alan+" "+r.kurum+" "+r.ulkeler.join(" ")+" "+r.tur).toLocaleLowerCase("tr").includes(f));
+  document.getElementById("rows").innerHTML = rows.map(r =>
+    '<tr><td class="d">'+esc(r.alan)+'</td><td>'+esc(r.kurum)+'<br><small style="color:var(--muted)">'+esc(r.tur)+'</small></td><td>'+esc(r.ulkeler.join(", "))+'</td><td><span class="st '+(r.durum==="dogrulandi"?'v">Doğrulandı':'r">Yeniden doğrulanmalı')+'</span></td><td class="src">'+r.kaynaklar.slice(0,2).map(k=>'<a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad.length>60?k.ad.slice(0,58)+"…":k.ad)+'</a>').join("<br>")+(r.kaynaklar.length>2?'<br><small style="color:var(--muted)">+'+(r.kaynaklar.length-2)+' kaynak daha</small>':'')+'</td></tr>'
+  ).join("") || '<tr><td colspan="5">Eşleşen kayıt yok.</td></tr>';
+}
+
+const EXAMPLES = ["idata.com.tr/tr","visa.vfsglobal.com/tur/tr/nld","vfsglobal-randevu.com","ldata.com.tr","vfsglobal.com.randevu-al.net","ispanyakonsoloslugu.com","kosmosvize.com"];
+const chips = document.getElementById("chips");
+EXAMPLES.forEach(e => { const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=e; b.onclick=()=>{q.value=e; render(analyze(e));}; chips.appendChild(b); });
+const q = document.getElementById("q");
+document.getElementById("form").addEventListener("submit", ev => { ev.preventDefault(); render(analyze(q.value)); });
+document.getElementById("f").addEventListener("input", ev => renderTable(ev.target.value));
+document.getElementById("checked").textContent = fmtDate(DATA.son_kontrol);
+renderTable(""); render(analyze(q.value));
+window.__analyze = analyze;
+</script>
+<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
+   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
+   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
+:root{
+  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
+  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:lang(ar) body,:lang(fa) body{line-height:1.75}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
+.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
+th,td,.tbl th,.tbl td{text-align:start}
+.tips ul{padding-left:0;padding-inline-start:18px}
+.chips span{margin-right:0;margin-inline-end:4px}
+.dot{margin-left:0;margin-inline-start:4px}
+/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
+[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
+/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
+.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
+.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
+
+/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
+   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
+   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
+.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+@media (min-width:720px){.vtm{--gut:32px}}
+@media (min-width:1100px){.vtm{--gut:40px}}
+.vtm[data-theme="dark"]{--lift:none}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
+.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
+.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
+.vtm main{padding-block:32px 64px!important;gap:32px!important}
+/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
+.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
+.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
+.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
+.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
+.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
+.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
+.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
+.vtm .intro{font-size:15.5px;max-width:68ch}
+.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
+.vtm .band nav::-webkit-scrollbar{display:none}
+.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.vtm .band nav a:hover{color:var(--ink)!important}
+.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
+.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
+/* Bantta form (doğrulayıcı) */
+.vtm .band form{margin-bottom:12px}
+.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
+.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
+.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
+.vtm .band .chips{padding-bottom:24px}
+.vtm .band .chips span{color:var(--muted)}
+/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
+.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
+.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
+.vtm .row summary{padding:14px 18px!important;min-height:52px}
+.vtm .row .body{padding:14px 18px 16px!important}
+.vtm .list{gap:8px!important}
+.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
+/* Arama kutuları ve süzgeçler */
+.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
+.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
+.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
+.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
+.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
+.vtm .chips,.vtm .tabs{gap:8px!important}
+.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
+/* Tablolar: yatay kaydırmalı, sade çizgili */
+.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.vtm table{font-size:15px}
+.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
+.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
+/* Kaynak satırları ve alt bilgi */
+.vtm .src,.vtm small{font-size:13px!important}
+.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
+.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
+</style>

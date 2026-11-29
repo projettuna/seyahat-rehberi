@@ -1,0 +1,273 @@
+<title>Para ve Yakıt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/font/fonts.css">
+<style>
+/* Layout: bant; iki sekme (Para, Yakıt); madde kartları (etiket, açıklama, kaynak, rehber bağlantısı); yakıt sekmesinde AB yakıt etiketlerinin şekil örnekleri. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .sub{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:8px 14px 12px;display:grid;gap:10px}
+.m{font-size:15px;display:grid;gap:3px;padding-top:8px;border-top:1px dashed var(--line)}
+.m:first-child{border-top:0;padding-top:2px}
+.m .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.m .t b{font-weight:600}
+.m .k{color:var(--muted);font-size:13px;font-family:var(--f-mono);margin-inline-end:4px}
+.m .h{color:var(--muted);font-size:14px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap;background:var(--info-soft);color:var(--info)}
+.pill.fk{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+.bars{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.bar{display:grid;grid-template-columns:minmax(7.5rem,11rem) minmax(0,1fr) 4.2rem;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:15px}
+.bar:hover{background:var(--surface)}
+.bar.tr{background:var(--accent-soft);font-weight:600}
+.bar .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:10px;background:var(--line);border-radius:0 4px 4px 0;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0}
+:root[data-theme="dark"] .bar .fill{background:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar .fill{background:var(--link)}}
+.bar .v{font-family:var(--f-mono);font-size:14px;text-align:end;white-space:nowrap}
+[dir="rtl"] .bar .track,[dir="rtl"] .bar .fill{border-radius:4px 0 0 4px}
+[dir="rtl"] .bar .fill{inset:0 0 0 auto}
+.modlang select{font:inherit;padding:6px 10px;border-radius:8px;border:0;max-width:100%}
+.bar .v small{color:var(--muted)}
+.hero{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:9rem;flex:1 1 9rem}
+.tile b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.1}
+.tile span{font-size:14px;color:var(--muted)}
+.method{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.method p{margin:0}
+@media (max-width:480px){.bar{grid-template-columns:minmax(6rem,8.5rem) minmax(0,1fr) 4rem;gap:8px}}
+
+
+
+.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card,var(--bg));display:grid;gap:4px}
+.it .t{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.it .t b{font-weight:600}
+.it p{margin:0;font-size:15px}
+.it .src{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px}
+.tag{font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.tag.kural{background:var(--ok-soft);color:var(--ok)} .tag.oneri{background:var(--line);color:var(--muted)}
+.lab{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}
+.lab span{display:inline-grid;place-items:center;width:46px;height:46px;border:2.5px solid currentColor;font:700 13px var(--f-mono,monospace);color:var(--ink,inherit)}
+.lab .c{border-radius:50%} .lab .s{border-radius:6px} .lab .d{transform:rotate(45deg);width:36px;height:36px;margin:5px} .lab .d i{transform:rotate(-45deg);font-style:normal;font-size:11px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <div class="tabs chips" id="tabs" role="tablist"></div>
+    <ul class="items" id="list"></ul>
+    <div class="method" id="method"></div>
+  </main>
+</div>
+<script>
+const D = {"son_kontrol":"2026-11-29","kaynaklar":{"dcc":["AB Tüzüğü 2019/518 (924/2009 md. 3a)","https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R0518"],"euro":["AB Tüzüğü 2021/1230 md. 3","https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R1230"],"ym":["Hazine ve Maliye Bakanlığı, Yetkili Müesseseler Rehberi 2026","https://ms.hmb.gov.tr/uploads/2026/04/Ek-1-2026-YETKILI-MUESSESELER-REHBERI-aedf4ee1bf55cbb5.pdf"],"afid":["AB Direktifi 2014/94/EU md. 7","https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014L0094"],"cen":["CEN-CENELEC, Avrupa yakıt etiketleri (EN 16942)","https://www.cencenelec.eu/areas-of-work/fuel/"]},"maddeler":[{"id":"dcc","sekme":"para","tur":"kural","kaynak":["dcc"],"rehber":null},{"id":"euro","sekme":"para","tur":"kural","kaynak":["euro"],"rehber":null},{"id":"buro","sekme":"para","tur":"kural","kaynak":["ym"],"rehber":null},{"id":"nakit","sekme":"para","tur":"kural","kaynak":[],"rehber":"#kontrol"},{"id":"iki-kart","sekme":"para","tur":"oneri","kaynak":[],"rehber":null},{"id":"sokak","sekme":"para","tur":"oneri","kaynak":[],"rehber":null},{"id":"etiket","sekme":"yakit","tur":"kural","kaynak":["afid","cen"],"rehber":null},{"id":"uyum","sekme":"yakit","tur":"oneri","kaynak":[],"rehber":null},{"id":"yanlis","sekme":"yakit","tur":"oneri","kaynak":[],"rehber":null},{"id":"fiyat","sekme":"yakit","tur":"kural","kaynak":[],"rehber":"#kara-yolu"}],"metin":{"ar":{"_ui":{"eb":"المال والوقود في الطريق · نصائح بمصادر رسمية","h1":"المال والوقود","lede":"بطاقة أم نقد، بنك أم مكتب صرافة، أي وقود عند المضخة؟ القواعد من نصوص رسمية، والنصائح مميزة على حدة.","para":"المال","yakit":"الوقود","kural":"قاعدة رسمية","oneri":"نصيحة","src":"المصدر","open":"افتح في الدليل","chk":"آخر تحقق","m1":"كل بند بعلامة «قاعدة رسمية» مأخوذ من النص الرسمي المرتبط تحته؛ والبنود بعلامة «نصيحة» توصيات منا.","lab":"الملصقات على المضخة وغطاء الخزان"},"dcc":["إذا سُئلت عن العملة عند جهاز الدفع أو الصراف","في الاتحاد الأوروبي، إذا عرض عليك صراف آلي أو صندوق الدفع بعملتك، فيجب أن يُظهر قبل الدفع إجمالي رسوم التحويل كنسبة مئوية فوق سعر البنك المركزي الأوروبي. قارنها بسعر بنكك قبل الاختيار."],"euro":["مدفوعات اليورو داخل الاتحاد الأوروبي بالسعر المحلي","للحسابات في الاتحاد الأوروبي، يجب أن تكلف المدفوعات العابرة للحدود باليورو نفس تكلفة الدفعة المحلية بالمبلغ نفسه في بنكك."],"buro":["الصرافة في تركيا: بنك أو مكتب صرافة مرخّص","اصرف المال في البنوك أو في مكاتب الصرافة المرخّصة من وزارة الخزانة والمالية (yetkili müessese). لا يحق للمكاتب المرخّصة قبول بطاقات الائتمان أو التقسيط، وعليها نشر عناوين فروعها على موقعها."],"nakit":["حدود التصريح بالنقود","عند مغادرة تركيا صرّح بما يزيد على 185٬000 ليرة أو 10٬000 يورو من العملات الأجنبية؛ وعند دخول الاتحاد الأوروبي أو مغادرته بـ10٬000 يورو أو أكثر. التفاصيل في قائمة التحقق."],"iki-kart":["وسيلتا دفع وقليل من النقد","احمل بطاقة خصم وبطاقة ائتمان في مكانين مختلفين، وتحقق من بنكك قبل السفر أنهما تعملان في الخارج، ولا تحمل نقدًا كثيرًا."],"sokak":["ارفض عروض الصرافة غير الرسمية","لا تصرف المال مع أشخاص في الشارع أو عبر وسائل التواصل؛ اطلب إيصالًا حيث تصرف."],"etiket":["ملصقات الوقود عند المضخة","في الاتحاد الأوروبي يدل شكل الملصق على نوع الوقود: دائرة للبنزين (E5، E10، E85)، ومربع للديزل (B7، B10، XTL)، ومعين للوقود الغازي (LPG، CNG، LNG، H2). توجد على المضخات والمسدسات؛ وفي المركبات المبيعة بعد 18 نوفمبر 2016 أيضًا قرب غطاء الخزان وفي الدليل."],"uyum":["طابق مع ملصق غطاء الخزان","تأكد من أن ملصق المضخة يطابق ملصق غطاء خزانك أو دليل السيارة؛ وإن لم تكن متأكدًا من ملاءمة E10 لسيارتك فاختر E5."],"yanlis":["وقود خاطئ؟ لا تشغّل المحرك","ادفع السيارة بعيدًا عن المضخة دون تشغيل الإشعال واتصل بالمساعدة على الطريق أو بورشة."],"fiyat":["أسعار الوقود حسب البلد","أسعار البنزين والديزل الحالية في أوروبا (النشرة الأسبوعية للنفط في الاتحاد الأوروبي) في دليل الطرق."]},"de":{"_ui":{"eb":"Geld und Kraftstoff unterwegs · Tipps mit amtlichen Quellen","h1":"Geld und Kraftstoff","lede":"Karte oder Bargeld, Bank oder Wechselstube, welcher Kraftstoff an der Säule? Regeln aus amtlichen Texten, Tipps gesondert markiert.","para":"Geld","yakit":"Kraftstoff","kural":"Amtliche Regel","oneri":"Tipp","src":"Quelle","open":"Im Reiseführer öffnen","chk":"Zuletzt geprüft","m1":"Jeder Punkt mit „Amtliche Regel“ stammt aus dem darunter verlinkten amtlichen Text; Punkte mit „Tipp“ sind unsere Empfehlung.","lab":"Kennzeichnung an Zapfsäule und Tankdeckel"},"dcc":["Währungsabfrage am Kartenterminal oder Geldautomaten","Bietet ein Geldautomat oder eine Kasse in der EU die Abrechnung in Ihrer eigenen Währung an, muss vor der Zahlung der gesamte Umrechnungsaufschlag in Prozent über dem Referenzkurs der Europäischen Zentralbank angezeigt werden. Vergleichen Sie ihn mit dem Kurs Ihrer Bank."],"euro":["Euro-Zahlungen in der EU zum Inlandspreis","Für Konten in der EU dürfen grenzüberschreitende Euro-Zahlungen nicht mehr kosten als eine gleich hohe Inlandszahlung Ihrer Bank."],"buro":["Geldwechsel in der Türkei: Bank oder zugelassene Wechselstube","Tauschen Sie Geld bei Banken oder bei vom Finanzministerium zugelassenen Wechselstuben (yetkili müessese). Zugelassene Stuben dürfen keine Kreditkarten annehmen und keine Raten anbieten und müssen ihre Filialadressen auf ihrer Website veröffentlichen."],"nakit":["Grenzen für Bargeldanmeldung","Bei Ausreise aus der Türkei Lira über 185.000 TL oder Devisen über 10.000 € anmelden; bei Ein- oder Ausreise in die/aus der EU ab 10.000 €. Details in der Checkliste."],"iki-kart":["Zwei Zahlungsmittel, wenig Bargeld","Debit- und Kreditkarte getrennt aufbewahren, vor der Reise bei der Bank prüfen, ob sie im Ausland funktionieren, und nicht viel Bargeld mitnehmen."],"sokak":["Inoffizielle Wechselangebote ablehnen","Kein Geldwechsel bei Personen auf der Straße oder in sozialen Medien; dort, wo Sie wechseln, einen Beleg verlangen."],"etiket":["Kraftstoffkennzeichnung an der Säule","In der EU zeigt die Form den Kraftstoff: Kreis für Benzin (E5, E10, E85), Quadrat für Diesel (B7, B10, XTL), Raute für gasförmige Kraftstoffe (LPG, CNG, LNG, H2). Die Kennzeichnung steht an Säule und Zapfpistole; bei Fahrzeugen, die nach dem 18. November 2016 verkauft wurden, auch am Tankdeckel und in der Betriebsanleitung."],"uyum":["Mit dem Tankdeckel abgleichen","Achten Sie darauf, dass das Säulenzeichen mit dem am Tankdeckel oder in der Anleitung übereinstimmt; wenn Sie nicht sicher sind, ob Ihr Auto E10 verträgt, wählen Sie E5."],"yanlis":["Falsch getankt? Motor nicht starten","Schieben Sie das Auto ohne Zündung von der Säule weg und rufen Sie Pannenhilfe oder eine Werkstatt."],"fiyat":["Kraftstoffpreise nach Land","Aktuelle Benzin- und Dieselpreise in Europa (EU Weekly Oil Bulletin) im Straßenführer."]},"en":{"_ui":{"eb":"Money and fuel on the road · tips with official sources","h1":"Money and fuel","lede":"Card or cash, bank or exchange office, which fuel at the pump? Rules come from official texts; tips are marked separately.","para":"Money","yakit":"Fuel","kural":"Official rule","oneri":"Tip","src":"Source","open":"Open in guide","chk":"Last checked","m1":"Every item marked “Official rule” comes from the official text linked below it; items marked “Tip” are our advice.","lab":"Labels on pumps and filler caps"},"dcc":["Asked which currency at the card terminal or ATM","In the EU, if an ATM or till offers to charge you in your own currency, it must show the total conversion charge as a percentage mark-up over the European Central Bank rate before you pay. Compare it with your bank's rate before you choose."],"euro":["Euro payments in the EU at domestic prices","For accounts in the EU, cross-border payments in euro must cost the same as your bank's domestic payment of the same amount."],"buro":["Currency in Türkiye: banks or licensed exchange offices","Buy and sell currency at banks or at exchange offices licensed by the Ministry of Treasury and Finance (yetkili müessese). Licensed offices may not take credit cards or offer instalments, and must publish their branch addresses on their website."],"nakit":["Cash declaration limits","Leaving Türkiye, declare Turkish lira above 185,000 TL or foreign currency above €10,000; entering or leaving the EU, declare €10,000 or more. Details in the checklist."],"iki-kart":["Two ways to pay, little cash","Carry a debit card and a credit card in separate places, check with your bank before you go that they work abroad, and don't carry a lot of cash."],"sokak":["Turn down unofficial currency offers","Don't change money with people offering it on the street or on social media; ask for a receipt where you do change."],"etiket":["Fuel labels at the pump","In the EU the label's shape shows the fuel type: circle for petrol (E5, E10, E85), square for diesel (B7, B10, XTL), diamond for gaseous fuels (LPG, CNG, LNG, H2). Labels are on pumps and nozzles; vehicles sold after 18 November 2016 also have them on or near the filler cap and in the manual."],"uyum":["Match the label on your filler cap","Make sure the pump label matches the one on your filler cap or in your manual; if you're not sure your car takes E10, choose E5."],"yanlis":["Wrong fuel? Don't start the engine","Push the car away from the pump without switching on the ignition and call roadside assistance or a garage."],"fiyat":["Fuel prices by country","Current petrol and diesel prices across Europe (EU Weekly Oil Bulletin) in the road guide."]},"es":{"_ui":{"eb":"Dinero y combustible en ruta · consejos con fuentes oficiales","h1":"Dinero y combustible","lede":"¿Tarjeta o efectivo, banco o casa de cambio, qué combustible en el surtidor? Las normas vienen de textos oficiales; los consejos van marcados aparte.","para":"Dinero","yakit":"Combustible","kural":"Norma oficial","oneri":"Consejo","src":"Fuente","open":"Abrir en la guía","chk":"Última comprobación","m1":"Cada punto marcado «Norma oficial» procede del texto oficial enlazado debajo; los marcados «Consejo» son recomendaciones nuestras.","lab":"Etiquetas en surtidor y tapa del depósito"},"dcc":["Si te preguntan la moneda en el datáfono o cajero","En la UE, si un cajero o una caja te ofrece cobrar en tu propia moneda, debe mostrar antes del pago el coste total de conversión como porcentaje sobre el tipo del Banco Central Europeo. Compáralo con el tipo de tu banco antes de elegir."],"euro":["Pagos en euros en la UE al precio nacional","Para cuentas en la UE, un pago transfronterizo en euros debe costar lo mismo que un pago nacional del mismo importe en tu banco."],"buro":["Cambio en Turquía: banco o casa de cambio autorizada","Cambia dinero en bancos o en casas de cambio autorizadas por el Ministerio del Tesoro y Finanzas (yetkili müessese). Las autorizadas no pueden aceptar tarjetas de crédito ni ofrecer pagos a plazos, y deben publicar las direcciones de sus sucursales en su web."],"nakit":["Límites de declaración de efectivo","Al salir de Turquía, declara más de 185 000 TL o más de 10 000 € en divisas; al entrar o salir de la UE, 10 000 € o más. Detalles en la lista de comprobación."],"iki-kart":["Dos medios de pago, poco efectivo","Lleva una tarjeta de débito y otra de crédito en sitios distintos, confirma con tu banco antes de salir que funcionan en el extranjero y no lleves mucho efectivo."],"sokak":["Rechaza ofertas de cambio no oficiales","No cambies dinero con personas en la calle o en redes sociales; pide recibo donde cambies."],"etiket":["Etiquetas de combustible en el surtidor","En la UE la forma indica el tipo: círculo para gasolina (E5, E10, E85), cuadrado para diésel (B7, B10, XTL), rombo para combustibles gaseosos (GLP, GNC, GNL, H2). Están en surtidores y boquereles; en vehículos vendidos después del 18 de noviembre de 2016, también junto a la tapa del depósito y en el manual."],"uyum":["Compara con la tapa del depósito","Asegúrate de que la etiqueta del surtidor coincide con la de la tapa o el manual; si no estás seguro de que tu coche admita E10, elige E5."],"yanlis":["¿Combustible equivocado? No arranques","Empuja el coche lejos del surtidor sin dar el contacto y llama a asistencia en carretera o a un taller."],"fiyat":["Precios del combustible por país","Precios actuales de gasolina y diésel en Europa (Boletín petrolero semanal de la UE) en la guía de carretera."]},"fr":{"_ui":{"eb":"Argent et carburant en route · conseils avec sources officielles","h1":"Argent et carburant","lede":"Carte ou espèces, banque ou bureau de change, quel carburant à la pompe ? Les règles viennent de textes officiels ; les conseils sont signalés à part.","para":"Argent","yakit":"Carburant","kural":"Règle officielle","oneri":"Conseil","src":"Source","open":"Ouvrir dans le guide","chk":"Dernière vérification","m1":"Chaque point « Règle officielle » provient du texte officiel lié en dessous ; les points « Conseil » sont nos recommandations.","lab":"Étiquettes à la pompe et sur la trappe"},"dcc":["Choix de la devise au terminal ou au distributeur","Dans l’UE, si un distributeur ou une caisse propose de débiter dans votre propre devise, il doit afficher avant le paiement le coût total de conversion en pourcentage au-dessus du taux de la Banque centrale européenne. Comparez-le au taux de votre banque."],"euro":["Paiements en euros dans l’UE au tarif national","Pour les comptes dans l’UE, un paiement transfrontalier en euros doit coûter autant qu’un paiement national du même montant dans votre banque."],"buro":["Change en Turquie : banque ou bureau agréé","Changez de l’argent dans les banques ou les bureaux de change agréés par le ministère du Trésor et des Finances (yetkili müessese). Les bureaux agréés ne peuvent ni accepter les cartes de crédit ni proposer de paiement échelonné, et doivent publier l’adresse de leurs agences sur leur site."],"nakit":["Seuils de déclaration d’espèces","En quittant la Turquie, déclarez plus de 185 000 TL ou plus de 10 000 € en devises ; à l’entrée ou à la sortie de l’UE, 10 000 € ou plus. Détails dans la liste de contrôle."],"iki-kart":["Deux moyens de paiement, peu d’espèces","Gardez une carte de débit et une carte de crédit à deux endroits différents, vérifiez auprès de votre banque qu’elles fonctionnent à l’étranger et ne portez pas beaucoup d’espèces."],"sokak":["Refusez les offres de change non officielles","Ne changez pas d’argent avec des personnes dans la rue ou sur les réseaux sociaux ; demandez un reçu là où vous changez."],"etiket":["Étiquettes de carburant à la pompe","Dans l’UE, la forme indique le type : cercle pour l’essence (E5, E10, E85), carré pour le gazole (B7, B10, XTL), losange pour les carburants gazeux (GPL, GNC, GNL, H2). Elles figurent sur les pompes et pistolets ; sur les véhicules vendus après le 18 novembre 2016, aussi près de la trappe à carburant et dans le manuel."],"uyum":["Comparez avec la trappe à carburant","Vérifiez que l’étiquette de la pompe correspond à celle de votre trappe ou de votre manuel ; si vous n’êtes pas sûr que votre voiture accepte l’E10, prenez de l’E5."],"yanlis":["Erreur de carburant ? Ne démarrez pas","Poussez la voiture loin de la pompe sans mettre le contact et appelez l’assistance ou un garage."],"fiyat":["Prix des carburants par pays","Prix actuels de l’essence et du gazole en Europe (Bulletin pétrolier hebdomadaire de l’UE) dans le guide routier."]},"it":{"_ui":{"eb":"Denaro e carburante in viaggio · consigli con fonti ufficiali","h1":"Denaro e carburante","lede":"Carta o contanti, banca o cambiavalute, quale carburante alla pompa? Le regole vengono da testi ufficiali; i consigli sono segnalati a parte.","para":"Denaro","yakit":"Carburante","kural":"Regola ufficiale","oneri":"Consiglio","src":"Fonte","open":"Apri nella guida","chk":"Ultimo controllo","m1":"Ogni voce «Regola ufficiale» proviene dal testo ufficiale collegato sotto; le voci «Consiglio» sono nostri suggerimenti.","lab":"Etichette su pompa e sportello del serbatoio"},"dcc":["Se al POS o al bancomat ti chiedono la valuta","Nell’UE, se uno sportello o una cassa ti propone di addebitare nella tua valuta, deve mostrare prima del pagamento il costo totale di conversione come maggiorazione percentuale sul tasso della Banca centrale europea. Confrontalo con il tasso della tua banca."],"euro":["Pagamenti in euro nell’UE a prezzo nazionale","Per i conti nell’UE, un pagamento transfrontaliero in euro deve costare quanto un pagamento nazionale dello stesso importo presso la tua banca."],"buro":["Cambio in Turchia: banca o cambiavalute autorizzato","Cambia denaro in banca o presso cambiavalute autorizzati dal Ministero del Tesoro e delle Finanze (yetkili müessese). Quelli autorizzati non possono accettare carte di credito né rateizzare e devono pubblicare gli indirizzi delle filiali sul proprio sito."],"nakit":["Soglie di dichiarazione dei contanti","Uscendo dalla Turchia dichiara oltre 185.000 TL o oltre 10.000 € in valuta; entrando o uscendo dall’UE, da 10.000 € in su. Dettagli nella lista di controllo."],"iki-kart":["Due mezzi di pagamento, pochi contanti","Tieni una carta di debito e una di credito in posti diversi, verifica con la banca prima di partire che funzionino all’estero e non portare molti contanti."],"sokak":["Rifiuta offerte di cambio non ufficiali","Non cambiare denaro con persone per strada o sui social; chiedi una ricevuta dove cambi."],"etiket":["Etichette del carburante alla pompa","Nell’UE la forma indica il tipo: cerchio per la benzina (E5, E10, E85), quadrato per il gasolio (B7, B10, XTL), rombo per i carburanti gassosi (GPL, GNC, GNL, H2). Si trovano su pompe e pistole; sui veicoli venduti dopo il 18 novembre 2016 anche vicino allo sportello del serbatoio e nel manuale."],"uyum":["Confronta con lo sportello del serbatoio","Assicurati che l’etichetta della pompa corrisponda a quella dello sportello o del manuale; se non sei sicuro che l’auto accetti E10, scegli E5."],"yanlis":["Carburante sbagliato? Non avviare il motore","Spingi l’auto lontano dalla pompa senza accendere il quadro e chiama il soccorso stradale o un’officina."],"fiyat":["Prezzi del carburante per paese","Prezzi attuali di benzina e gasolio in Europa (Bollettino petrolifero settimanale UE) nella guida stradale."]},"ja":{"_ui":{"eb":"旅先のお金と燃料 · 公式ソース付きのヒント","h1":"お金と燃料","lede":"カードか現金か、銀行か両替所か、給油はどの燃料？ルールは公式文書から、ヒントは別に表示しています。","para":"お金","yakit":"燃料","kural":"公式ルール","oneri":"ヒント","src":"出典","open":"ガイドで開く","chk":"最終確認","m1":"「公式ルール」の各項目は、その下にリンクした公式文書に基づいています。「ヒント」は当サイトのおすすめです。","lab":"給油機と給油口のラベル"},"dcc":["カード端末やATMで通貨を聞かれたら","EUでは、ATMやレジが自国通貨での決済を提案する場合、支払い前に欧州中央銀行の参照レートに対する上乗せ率（％）として両替手数料の総額を表示しなければなりません。銀行のレートと比べてから選びましょう。"],"euro":["EU内のユーロ送金は国内と同じ手数料","EU内の口座では、ユーロでの国境を越える支払いの手数料は、同じ金額の国内支払いと同じでなければなりません。"],"buro":["トルコでの両替：銀行か認可両替所","両替は銀行か、財務省の認可を受けた両替所（yetkili müessese）で。認可両替所はクレジットカード取引や分割払いができず、支店の住所をウェブサイトで公開する義務があります。"],"nakit":["現金申告の上限","トルコ出国時は185,000リラ超、または1万ユーロ超の外貨を申告。EUへの入域・出域時は1万ユーロ以上を申告します。詳しくはチェックリストで。"],"iki-kart":["支払い手段は2つ、現金は少なめ","デビットカードとクレジットカードを別々に持ち、出発前に海外で使えるか銀行に確認し、現金は多く持ち歩かないようにしましょう。"],"sokak":["非公式な両替の誘いは断る","路上やSNSで両替を持ちかける人とは取引せず、両替した場所では控えをもらいましょう。"],"etiket":["給油機の燃料ラベル","EUではラベルの形で燃料の種類が分かります：円はガソリン（E5、E10、E85）、四角はディーゼル（B7、B10、XTL）、ひし形はガス燃料（LPG、CNG、LNG、H2）。給油機とノズルにあり、2016年11月18日以降に販売された車では給油口付近と取扱説明書にもあります。"],"uyum":["給油口のラベルと照らし合わせる","給油機のラベルが給油口や取扱説明書のものと同じか確認しましょう。E10に対応しているか分からなければE5を選びます。"],"yanlis":["燃料を間違えたらエンジンをかけない","イグニッションを入れずに車を給油機から押して離し、ロードサービスか整備工場に連絡しましょう。"],"fiyat":["国別の燃料価格","ヨーロッパ各国の最新のガソリン・ディーゼル価格（EU週間石油報告）は道路ガイドで。"]},"nl":{"_ui":{"eb":"Geld en brandstof onderweg · tips met officiële bronnen","h1":"Geld en brandstof","lede":"Kaart of contant, bank of wisselkantoor, welke brandstof aan de pomp? Regels uit officiële teksten, tips apart gemarkeerd.","para":"Geld","yakit":"Brandstof","kural":"Officiële regel","oneri":"Tip","src":"Bron","open":"Openen in de gids","chk":"Laatst gecontroleerd","m1":"Elk punt met „Officiële regel” komt uit de officiële tekst die eronder gelinkt is; punten met „Tip” zijn ons advies.","lab":"Labels op pomp en tankdop"},"dcc":["Valutakeuze bij de betaalautomaat of geldautomaat","Biedt een geldautomaat of kassa in de EU aan om in je eigen valuta af te rekenen, dan moet vóór de betaling de totale omrekenkosten als opslag in procenten boven de koers van de Europese Centrale Bank worden getoond. Vergelijk die met de koers van je bank."],"euro":["Europayments in de EU tegen binnenlands tarief","Voor rekeningen in de EU mag een grensoverschrijdende betaling in euro niet meer kosten dan een binnenlandse betaling van hetzelfde bedrag bij je bank."],"buro":["Geld wisselen in Turkije: bank of erkend wisselkantoor","Wissel bij banken of bij wisselkantoren met een vergunning van het ministerie van Financiën (yetkili müessese). Erkende kantoren mogen geen creditcards aannemen of termijnbetaling aanbieden en moeten hun filiaaladressen op hun website zetten."],"nakit":["Grenzen voor aangifte van contant geld","Bij vertrek uit Turkije lira boven 185.000 TL of valuta boven € 10.000 aangeven; bij binnenkomst in of vertrek uit de EU vanaf € 10.000. Details in de checklist."],"iki-kart":["Twee betaalmiddelen, weinig contant","Bewaar een betaalpas en een creditcard op verschillende plekken, check voor vertrek bij je bank of ze in het buitenland werken en neem niet veel contant geld mee."],"sokak":["Weiger onofficiële wisselaanbiedingen","Wissel geen geld bij mensen op straat of via sociale media; vraag een bon waar je wel wisselt."],"etiket":["Brandstoflabels aan de pomp","In de EU toont de vorm het type: cirkel voor benzine (E5, E10, E85), vierkant voor diesel (B7, B10, XTL), ruit voor gasvormige brandstof (LPG, CNG, LNG, H2). De labels staan op pompen en vulpistolen; bij voertuigen verkocht na 18 november 2016 ook bij de tankdop en in de handleiding."],"uyum":["Vergelijk met je tankdop","Zorg dat het label aan de pomp overeenkomt met dat bij je tankdop of in je handleiding; weet je niet zeker of je auto E10 verdraagt, kies dan E5."],"yanlis":["Verkeerd getankt? Start de motor niet","Duw de auto zonder contact weg van de pomp en bel pechhulp of een garage."],"fiyat":["Brandstofprijzen per land","Actuele benzine- en dieselprijzen in Europa (EU Weekly Oil Bulletin) in de wegengids."]},"ru":{"_ui":{"eb":"Деньги и топливо в дороге · советы с официальными источниками","h1":"Деньги и топливо","lede":"Карта или наличные, банк или обменник, какое топливо на колонке? Правила — из официальных текстов, советы отмечены отдельно.","para":"Деньги","yakit":"Топливо","kural":"Официальное правило","oneri":"Совет","src":"Источник","open":"Открыть в путеводителе","chk":"Последняя проверка","m1":"Каждый пункт «Официальное правило» взят из официального текста по ссылке под ним; пункты «Совет» — наши рекомендации.","lab":"Маркировка на колонке и лючке бака"},"dcc":["Если терминал или банкомат спрашивает валюту","В ЕС, если банкомат или касса предлагает списать сумму в вашей валюте, до оплаты обязаны показать полную стоимость конвертации как надбавку в процентах к курсу Европейского центрального банка. Сравните её с курсом вашего банка."],"euro":["Платежи в евро в ЕС по внутренней цене","Для счетов в ЕС трансграничный платёж в евро должен стоить столько же, сколько внутренний платёж той же суммы в вашем банке."],"buro":["Обмен валюты в Турции: банк или лицензированный обменник","Меняйте деньги в банках или в обменных пунктах с лицензией Министерства казначейства и финансов (yetkili müessese). Лицензированные пункты не принимают кредитные карты, не дают рассрочку и обязаны публиковать адреса отделений на своём сайте."],"nakit":["Лимиты декларирования наличных","При выезде из Турции декларируйте свыше 185 000 TL или свыше 10 000 € в валюте; при въезде в ЕС или выезде из ЕС — от 10 000 €. Подробнее в чек-листе."],"iki-kart":["Два способа оплаты, мало наличных","Держите дебетовую и кредитную карты в разных местах, перед поездкой уточните в банке, работают ли они за границей, и не берите много наличных."],"sokak":["Отказывайтесь от неофициального обмена","Не меняйте деньги у людей на улице или в соцсетях; там, где меняете, просите чек."],"etiket":["Маркировка топлива на колонке","В ЕС форма знака показывает тип: круг — бензин (E5, E10, E85), квадрат — дизель (B7, B10, XTL), ромб — газовое топливо (LPG, CNG, LNG, H2). Знаки есть на колонках и пистолетах; у автомобилей, проданных после 18 ноября 2016 г., — также у лючка бака и в руководстве."],"uyum":["Сверьте со знаком на лючке бака","Убедитесь, что знак на колонке совпадает со знаком на лючке или в руководстве; если не уверены, что машине подходит E10, выбирайте E5."],"yanlis":["Залили не то топливо? Не заводите двигатель","Откатите машину от колонки, не включая зажигание, и вызовите помощь на дороге или сервис."],"fiyat":["Цены на топливо по странам","Актуальные цены на бензин и дизель в Европе (еженедельный нефтяной бюллетень ЕС) — в дорожном путеводителе."]},"tr":{"_ui":{"eb":"Yolda para ve yakıt · resmî kaynaklı ipuçları","h1":"Para ve yakıt","lede":"Kart mı nakit mi, banka mı döviz bürosu mu, pompada hangi yakıt? Kurallar resmî metinlerden, öneriler ayrıca işaretli.","para":"Para","yakit":"Yakıt","kural":"Resmî kural","oneri":"Öneri","src":"Kaynak","open":"Rehberde aç","chk":"Son kontrol","m1":"\"Resmî kural\" etiketli her madde altında bağlantısı verilen resmî metinden alınmıştır; \"Öneri\" etiketliler bizim tavsiyemizdir.","lab":"Pompa ve depo kapağındaki etiketler"},"dcc":["Kartla öderken ya da ATM'de para birimi sorulursa","AB'de ATM ya da kasa size kendi para biriminizle ödemeyi önerirse, toplam dönüşüm ücretini Avrupa Merkez Bankası kuruna göre yüzde kaç fazla olarak ödemeden önce göstermek zorunda. Bu oranı bankanızın uygulayacağı kurla karşılaştırıp öyle seçin."],"euro":["AB'de euro ödemeleri yurt içi ücretiyle","AB'deki bir hesaptan euro ile yapılan sınır ötesi ödemelerin ücreti, bankanızın aynı tutardaki yurt içi ödeme ücretiyle aynı olmak zorunda."],"buro":["Türkiye'de döviz: banka ya da yetkili döviz bürosu","Döviz alıp satmayı bankalarda ya da Hazine ve Maliye Bakanlığı'ndan izinli yetkili müesseselerde (döviz bürolarında) yapın. Yetkili müesseseler kredi kartıyla işlem yapamaz, taksit uygulayamaz ve şube adreslerini internet sitelerinde yayımlamak zorundadır."],"nakit":["Nakit beyan sınırları","Türkiye'den çıkarken 185.000 TL'yi aşan Türk parası ya da 10.000 €'yu aşan döviz, AB'ye giriş ve çıkışta 10.000 € ve üzeri nakit beyan edilir. Ayrıntılar kontrol listesinde."],"iki-kart":["İki ayrı ödeme aracı, az nakit","Bir banka kartı ile bir kredi kartını ayrı yerlerde taşıyın, kartlarınızın yurt dışında kullanıma açık olduğunu yola çıkmadan bankanızdan kontrol edin, yanınızda çok nakit taşımayın."],"sokak":["Resmî olmayan döviz tekliflerini geri çevirin","Sokakta ya da sosyal medyada döviz bozma teklif edenlerle işlem yapmayın; işlem yaptığınız yerden belge isteyin."],"etiket":["Pompadaki yakıt etiketleri","AB'de etiket şekli yakıt türünü gösterir: daire benzin (E5, E10, E85), kare dizel (B7, B10, XTL), eşkenar dörtgen gaz yakıt (LPG, CNG, LNG, H2). Etiket pompada ve tabancada bulunur; 18 Kasım 2016'dan sonra satılan araçlarda depo kapağının üstünde ya da yanında ve kullanım kılavuzunda da yer alır."],"uyum":["Depo kapağındaki etiketle eşleştirin","Pompadaki etiketin aracınızın depo kapağındaki ya da kılavuzundaki etiketle aynı olduğundan emin olun; aracınızın E10 ile uyumlu olduğundan emin değilseniz E5 seçin."],"yanlis":["Yanlış yakıt koyduysanız motoru çalıştırmayın","Kontağı açmadan aracı itip pompadan uzaklaştırın ve yol yardımı ya da servis çağırın."],"fiyat":["Ülke ülke yakıt fiyatları","Avrupa ülkelerinde güncel benzin ve dizel fiyatları (AB haftalık petrol bülteni) sıla yolu rehberinde."]},"zh":{"_ui":{"eb":"途中的钱与燃油 · 附官方来源的提示","h1":"钱与燃油","lede":"刷卡还是现金，银行还是兑换点，加油时选哪种油？规定出自官方文本，建议另行标注。","para":"钱","yakit":"燃油","kural":"官方规定","oneri":"建议","src":"来源","open":"在指南中打开","chk":"最近核实","m1":"标为“官方规定”的每一项均来自其下方链接的官方文本；标为“建议”的是我们的建议。","lab":"加油机和油箱盖上的标识"},"dcc":["刷卡或取款时被问到币种","在欧盟，如果取款机或收银台提出用您本国货币结算，必须在付款前显示总兑换费用相对欧洲央行汇率的加价百分比。请先与您银行的汇率比较再选择。"],"euro":["欧盟内欧元付款按境内价格收费","对于欧盟内的账户，跨境欧元付款的费用必须与您银行同等金额的境内付款相同。"],"buro":["在土耳其换汇：银行或持牌兑换点","请在银行或经财政部许可的兑换点（yetkili müessese）换汇。持牌兑换点不得受理信用卡、不得分期，并须在其网站公布各分店地址。"],"nakit":["现金申报限额","离开土耳其时，超过185,000里拉或超过10,000欧元的外币须申报；进出欧盟时，10,000欧元及以上须申报。详见清单。"],"iki-kart":["两种支付方式，少带现金","借记卡和信用卡分开放，出发前向银行确认能在国外使用，不要携带大量现金。"],"sokak":["拒绝非正规换汇","不要和街头或社交媒体上的人换钱；在换汇处索取凭证。"],"etiket":["加油机上的燃油标识","在欧盟，标识形状表示燃油类型：圆形为汽油（E5、E10、E85），方形为柴油（B7、B10、XTL），菱形为气体燃料（LPG、CNG、LNG、H2）。标识在加油机和油枪上；2016年11月18日后销售的车辆，油箱盖附近和使用手册中也有。"],"uyum":["与油箱盖上的标识对照","确认加油机标识与油箱盖或手册上的一致；不确定车辆是否适用E10时，请选E5。"],"yanlis":["加错油？不要启动发动机","不打开点火，把车推离加油机，并联系道路救援或修理厂。"],"fiyat":["各国燃油价格","欧洲各国当前汽油和柴油价格（欧盟每周石油公报）见公路指南。"]}}};
+const SITE = "https://verotrip.com/";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = D.metin;
+let L = "tr";
+try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(T[l] ? l : "en");
+const U = k => T[L]._ui[k];
+const tab = () => (location.hash||"").slice(1) === "yakit" ? "yakit" : "para";
+const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
+const LABELS = () => `<div class="lab" role="img" aria-label="${esc(U("lab"))}: E5, E10, E85, B7, B10, XTL, LPG, CNG"><span class="c">E5</span><span class="c">E10</span><span class="c">E85</span><span class="s">B7</span><span class="s">B10</span><span class="s">XTL</span><span class="d"><i>LPG</i></span><span class="d"><i>CNG</i></span></div>`;
+function render(){
+  const k = tab();
+  document.getElementById("tabs").innerHTML = ["para","yakit"].map(t => `<a class="chip" role="tab" href="#${t}" aria-selected="${t===k}" aria-pressed="${t===k}">${esc(U(t))}</a>`).join("");
+  document.getElementById("list").innerHTML = D.maddeler.filter(m => m.sekme === k).map(m => {
+    const [t, d] = T[L][m.id];
+    const src = m.kaynak.map(x => { const [ad,u] = D.kaynaklar[x]; return `<a href="${u}" target="_blank" rel="noopener">${esc(L==="tr"?ad:host(u))}</a>`; }).join(" · ");
+    const go = m.rehber ? `<a href="${SITE}${m.rehber}" data-rehber="${m.rehber}" target="_top">${esc(U("open"))} →</a>` : "";
+    const meta = (src ? `<span>${esc(U("src"))}: ${src}</span>` : "") + go;
+    return `<li class="it"><div class="t"><b>${esc(t)}</b><span class="tag ${m.tur}">${esc(U(m.tur))}</span></div><p>${esc(d)}</p>${m.id==="etiket"?LABELS():""}${meta?`<div class="src">${meta}</div>`:""}</li>`;
+  }).join("");
+}
+function setLang(l){
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U(k));
+  document.getElementById("tabs").setAttribute("aria-label", U("h1"));
+  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p>`;
+  render();
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+window.addEventListener("hashchange", render);
+setLang(L);
+</script>
+<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
+   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
+   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
+:root{
+  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
+  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:lang(ar) body,:lang(fa) body{line-height:1.75}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
+.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
+th,td,.tbl th,.tbl td{text-align:start}
+.tips ul{padding-left:0;padding-inline-start:18px}
+.chips span{margin-right:0;margin-inline-end:4px}
+.dot{margin-left:0;margin-inline-start:4px}
+/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
+[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
+/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
+.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
+.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
+
+/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
+   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
+   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
+.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+@media (min-width:720px){.vtm{--gut:32px}}
+@media (min-width:1100px){.vtm{--gut:40px}}
+.vtm[data-theme="dark"]{--lift:none}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
+.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
+.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
+.vtm main{padding-block:32px 64px!important;gap:32px!important}
+/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
+.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
+.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
+.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
+.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
+.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
+.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
+.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
+.vtm .intro{font-size:15.5px;max-width:68ch}
+.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
+.vtm .band nav::-webkit-scrollbar{display:none}
+.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.vtm .band nav a:hover{color:var(--ink)!important}
+.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
+.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
+/* Bantta form (doğrulayıcı) */
+.vtm .band form{margin-bottom:12px}
+.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
+.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
+.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
+.vtm .band .chips{padding-bottom:24px}
+.vtm .band .chips span{color:var(--muted)}
+/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
+.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
+.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
+.vtm .row summary{padding:14px 18px!important;min-height:52px}
+.vtm .row .body{padding:14px 18px 16px!important}
+.vtm .list{gap:8px!important}
+.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
+/* Arama kutuları ve süzgeçler */
+.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
+.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
+.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
+.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
+.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
+.vtm .chips,.vtm .tabs{gap:8px!important}
+.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
+/* Tablolar: yatay kaydırmalı, sade çizgili */
+.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.vtm table{font-size:15px}
+.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
+.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
+/* Kaynak satırları ve alt bilgi */
+.vtm .src,.vtm small{font-size:13px!important}
+.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
+.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
+</style>

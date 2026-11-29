@@ -1,0 +1,258 @@
+<title>Havalimanı rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/font/fonts.css">
+<style>
+/* Layout: bant; havalimanı seçici (chip); seçili havalimanı kartı: en geç varış hesaplayıcı, resmî bağlantılar, notlar, kaynak; altta havayolu uçuş durumu bağlantıları. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.card h2{margin:0}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.calc{display:grid;gap:10px;background:var(--bg);border-radius:10px;padding:12px}
+.calc .f{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-width:0}
+.res{font-size:17px}
+.res b{font-family:var(--f-display);font-size:1.6rem;font-weight:600}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.links a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--surface);font-weight:500}
+.links a small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.notes{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
+.src{font-size:13px;color:var(--muted)}
+.al{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.al li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.modlang select{font:inherit;padding:8px 10px;border-radius:10px;border:0}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <div class="warn" id="warn"></div>
+    <div class="chips" id="aps" role="group"></div>
+    <section class="card" id="card"></section>
+    <section><h2 id="alh"></h2><p class="sub" id="ali"></p></section>
+    <ul class="al" id="al"></ul>
+    <p class="src" id="method"></p>
+  </main>
+</div>
+<script>
+const D = {"_not":"Ücretsiz sürüm: canlı uçuş verisi yok, resmî sayfalara yönlendirme. parametreli=false ise ucus_durumu_url uçuş numarası almaz ({no} yer tutucusu yok). onerilen_varis_dk havalimanının resmî tavsiyesi (aralık verilmişse üst sınır; aralık onerilen_varis_aralik_dk).","son_kontrol":"2026-11-29","havalimanlari":{"IST":{"ad":{"tr":"İstanbul Havalimanı","en":"Istanbul Airport"},"ulke":"TR","sehir":"İstanbul","resmi_site":"https://www.istairport.com/","resmi_ucus_durumu_url":{"giden":"https://www.istairport.com/ucuslar/ucus-bilgileri/giden-ucuslar","gelen":"https://www.istairport.com/ucuslar/ucus-bilgileri/gelen-ucuslar"},"canli_bekleme_url":"https://www.istairport.com/#beklemenoktalari","otopark_url":"https://www.istairport.com/havalimani/havalimani-ulasim/havalimani-otopark","ulasim_url":"https://www.istairport.com/havalimani/havalimani-ulasim/sehir-ici","harita_url":"https://www.istairport.com/havalimani/haritalar/havalimani-haritasi","onerilen_varis_dk":{"ic":120,"dis":180},"cagri_merkezi":"444 1 442","notlar":{"tr":["Kalkış ve varışları resmî sitedeki Giden ve Gelen Uçuşlar sayfalarından ya da İstanbul Airport uygulamasından (\"uçuşu takip et\") izleyebilirsiniz.","Güvenlik ve pasaport noktalarındaki canlı bekleme süreleri resmî sitede yayımlanıyor.","Otoparkta 7 günden uzun kalışlar için 15 günlük, 15 günden uzun kalışlar için 30 günlük abonelik, otoparka girişten sonraki 3 saat içinde yapılabiliyor.","Katlı otoparkın çıkış bariyerlerinde HGS ile ödeme var; uygulamadan yapılan otopark ödemelerinde %10 indirim (15 ve 30 günlük abonelikler hariç)."],"en":["Follow departures and arrivals on the official Departures and Arrivals pages or in the Istanbul Airport app (\"track flight\").","Live waiting times at security and passport control are published on the official site.","For stays over 7 days a 15-day car park subscription, and for over 15 days a 30-day subscription, can be bought within 3 hours of entering the car park.","HGS payment is available at the multi-storey car park exit barriers; 10% off car park payments made in the app (not for 15- and 30-day subscriptions)."]},"kaynak":[["İGA, Sıkça Sorulan Sorular (Diğer)","https://www.istairport.com/sikca-sorulan-sorular"],["İGA, Otopark","https://www.istairport.com/havalimani/havalimani-ulasim/havalimani-otopark"]],"son_kontrol":"2026-11-29"},"SAW":{"ad":{"tr":"İstanbul Sabiha Gökçen Havalimanı","en":"Istanbul Sabiha Gökçen Airport"},"ulke":"TR","sehir":"İstanbul","resmi_site":"https://www.sabihagokcen.aero/","resmi_ucus_durumu_url":{"giden":"https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/yolcu-rehberi/ucus-bilgi-ekrani","gelen":"https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/yolcu-rehberi/ucus-bilgi-ekrani"},"otopark_url":"https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/ulasim-ve-otopark/otopark","ulasim_url":"https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/ulasim-ve-otopark/ulasim","onerilen_varis_dk":{"ic":120,"dis":180},"kontuar_kapanis_dk":{"ic":45,"dis":60},"notlar":{"tr":["Biniş kartı iç hatlarda kalkıştan en geç 45 dakika, dış hatlarda 60 dakika önce alınmış olmalı; havayolları check-in kontuarlarını bu sürelerde kapatır.","İç hat uçuşlarda kimlik kontrolü için nüfus cüzdanı, ehliyet ya da pasaport yanınızda olmalı."],"en":["Your boarding pass must be issued at least 45 minutes before departure on domestic and 60 minutes on international flights; airlines close check-in counters at these times.","On domestic flights carry your national ID card, driving licence or passport for the ID check."]},"kaynak":[["Sabiha Gökçen Havalimanı, Check-in","https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/ucustan-once/check-in"]],"son_kontrol":"2026-11-29"},"ESB":{"ad":{"tr":"Ankara Esenboğa Havalimanı","en":"Ankara Esenboğa Airport"},"ulke":"TR","sehir":"Ankara","resmi_site":"https://esenbogaairport.com/en","resmi_ucus_durumu_url":{"giden":"https://esenbogaairport.com/en/departure-flights","gelen":"https://esenbogaairport.com/en/arrival-flights"},"ulasim_url":"https://esenbogaairport.com/en/transports","harita_url":"https://esenbogaairport.com/en/terminal-map","onerilen_varis_dk":{"ic":120,"dis":180},"onerilen_varis_aralik_dk":{"ic":[90,120],"dis":[120,180]},"notlar":{"tr":["Resmî tavsiye: iç hatlarda kalkıştan en az 1,5–2 saat, dış hatlarda 2–3 saat önce havalimanında olun; kesin süreyi havayolunuza sorun."],"en":["Official advice: be at the airport at least 1.5–2 hours before domestic and 2–3 hours before international departures; check the exact time with your airline."]},"kaynak":[["Ankara Esenboğa Havalimanı, Departure Guide","https://esenbogaairport.com/en/departure-guide"]],"son_kontrol":"2026-11-29"},"ADB":{"ad":{"tr":"İzmir Adnan Menderes Havalimanı","en":"İzmir Adnan Menderes Airport"},"ulke":"TR","sehir":"İzmir","resmi_site":"https://izmirairport.com/en","resmi_ucus_durumu_url":{"giden":"https://izmirairport.com/en/departure-flights","gelen":"https://izmirairport.com/en/arrival-flights"},"ulasim_url":"https://izmirairport.com/en/transports","harita_url":"https://izmirairport.com/en/terminal-map","onerilen_varis_dk":{"ic":120,"dis":180},"onerilen_varis_aralik_dk":{"ic":[90,120],"dis":[120,180]},"notlar":{"tr":["Resmî tavsiye: iç hatlarda kalkıştan en az 1,5–2 saat, dış hatlarda 2–3 saat önce havalimanında olun; kesin süreyi havayolunuza sorun."],"en":["Official advice: be at the airport at least 1.5–2 hours before domestic and 2–3 hours before international departures; check the exact time with your airline."]},"kaynak":[["İzmir Adnan Menderes Havalimanı, Departure Guide","https://izmirairport.com/en/departure-guide"]],"son_kontrol":"2026-11-29"},"AYT":{"ad":{"tr":"Antalya Havalimanı","en":"Antalya Airport"},"ulke":"TR","sehir":"Antalya","resmi_site":"https://www.antalya-airport.aero/homepage","resmi_ucus_durumu_url":{"giden":"https://www.antalya-airport.aero/passengers-visitors/flight-info/international-departures","gelen":"https://www.antalya-airport.aero/passengers-visitors/flight-info/international-arrivals","ic_giden":"https://www.antalya-airport.aero/passengers-visitors/flight-info/domestic-departures","ic_gelen":"https://www.antalya-airport.aero/passengers-visitors/flight-info/domestic-arrivals"},"terminal_listesi_url":"https://www.antalya-airport.aero/passengers-visitors/flight-info/terminals","otopark_url":"https://www.antalya-airport.aero/passengers-visitors/parking","ulasim_url":"https://www.antalya-airport.aero/passengers-visitors/transportation","onerilen_varis_dk":{"ic":180,"dis":180},"onerilen_varis_aralik_dk":{"ic":[120,180],"dis":[120,180]},"notlar":{"tr":["Resmî tavsiye: kalkıştan en az 2–3 saat önce check-in yapın.","Havalimanında birden fazla terminal var (Terminal 1, Terminal 2, İç Hatlar); havayolunuzun terminalini resmî terminal listesinden kontrol edin.","Terminal önünde yolcu indirme için duraklama 2 dakikayla sınırlı."],"en":["Official advice: check in at least 2–3 hours before departure.","The airport has several terminals (Terminal 1, Terminal 2, Domestic); check your airline's terminal in the official terminal list.","Drop-off stops in front of the terminal are limited to 2 minutes."]},"kaynak":[["Antalya Havalimanı, Departing from AYT","https://www.antalya-airport.aero/passengers-visitors/passenger-guide/departing-from-ayt"],["Antalya Havalimanı, Terminals","https://www.antalya-airport.aero/passengers-visitors/flight-info/terminals"]],"son_kontrol":"2026-11-29"}},"havayollari":{"TK":{"ad":"Türk Hava Yolları","ucus_durumu_url":"https://www.turkishairlines.com/tr-int/ucak-bileti/ucus-durumu/","parametreli":false,"not":{"tr":"Sayfada \"Uçuş no\" seçip numarayı girin.","en":"Choose \"Flight no\" on the page and enter the number."},"son_kontrol":"2026-11-29"},"PC":{"ad":"Pegasus Hava Yolları","ucus_durumu_url":"https://www.flypgs.com/","parametreli":false,"not":{"tr":"Ana sayfadaki \"Uçuş Durumu Sorgulama\" bölümünü kullanın.","en":"Use the \"Flight status\" section on the home page."},"online_checkin":{"acilis_gun":7,"kapanis_dk":{"ic":45,"dis":60},"kaynak":"https://www.flypgs.com/faydali-bilgiler/diger-bilgiler/sikca-sorulan-sorular/check-in"},"son_kontrol":"2026-11-29"}}};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = {
+ tr:{eb:"Uçuş günü · resmî kaynaklı", h1:"Havalimanına ne zaman gitmeli?", lede:"Türkiye'nin büyük havalimanları için resmî varış önerisi, en geç varış saati hesabı ve uçuş, otopark, ulaşım, harita sayfalarına doğrudan bağlantılar.",
+  warn:"<b>Canlı uçuş verisi göstermiyoruz.</b> Gecikme ve kapı bilgisi için havalimanının ya da havayolunuzun resmî uçuş durumu sayfasını kullanın; bağlantılar aşağıda.",
+  ap:"Havalimanı seçin", dep:"Kalkış saati", typ:"Uçuş türü", ic:"İç hat", dis:"Dış hat", res:"En geç varış", range:"Resmî öneri: kalkıştan {a} önce", calcnote:"Hesap, resmî önerinin üst sınırına göre. Bagaj, kalabalık dönem ve havayolunuzun kuralları için daha erken çıkın.",
+  giden:"Giden uçuşlar", gelen:"Gelen uçuşlar", ic_giden:"İç hat giden uçuşlar", ic_gelen:"İç hat gelen uçuşlar", bekleme:"Canlı bekleme süreleri", otopark:"Otopark", ulasim:"Ulaşım", harita:"Terminal haritası", terminal:"Terminal listesi (havayoluna göre)", site:"Resmî site", call:"Çağrı merkezi",
+  notes:"Bilinmesi gerekenler", src:"Kaynak", chk:"son kontrol", alh:"Havayolları: uçuş durumu ve check-in", ali:"Uçuşunuzun gecikme durumunu havayolunun kendi sayfasından sorgulayın.", ckin:"Online check-in: kalkıştan {g} gün önce açılır; iç hatta {i} dk, dış hatta {d} dk önce kapanır.", open:"Sayfayı aç",
+  method:"Bilgiler havalimanlarının ve havayollarının resmî sitelerinden alındı; süreler havalimanının kendi tavsiyesi. Bağlayıcı olan havayolunuzun kurallarıdır.", h:"sa", m:"dk"},
+ en:{eb:"Flight day · official sources", h1:"When should I get to the airport?", lede:"Official arrival advice for Türkiye's main airports, a latest-arrival calculator and direct links to flight, parking, transport and map pages.",
+  warn:"<b>We do not show live flight data.</b> For delays and gates use the official flight status page of the airport or your airline; links below.",
+  ap:"Choose an airport", dep:"Departure time", typ:"Flight type", ic:"Domestic", dis:"International", res:"Arrive by", range:"Official advice: {a} before departure", calcnote:"Calculated from the upper end of the official advice. Leave earlier with checked bags, at busy times or if your airline asks.",
+  giden:"Departures", gelen:"Arrivals", ic_giden:"Domestic departures", ic_gelen:"Domestic arrivals", bekleme:"Live waiting times", otopark:"Parking", ulasim:"Getting there", harita:"Terminal map", terminal:"Terminal list (by airline)", site:"Official site", call:"Call centre",
+  notes:"Good to know", src:"Source", chk:"last checked", alh:"Airlines: flight status and check-in", ali:"Check delays on your airline's own flight status page.", ckin:"Online check-in opens {g} days before departure and closes {i} min (domestic) / {d} min (international) before.", open:"Open page",
+  method:"Information comes from the official websites of the airports and airlines; times are each airport's own advice. Your airline's rules prevail.", h:"h", m:"min"}
+};
+let L = "tr";
+try { const s = localStorage.getItem("site-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(T[l] ? l : "en");
+const U = k => T[L][k];
+const KODS = Object.keys(D.havalimanlari);
+let AP = KODS[0], TYP = "dis", DEP = "";
+const hm = dk => { const h = Math.floor(dk/60), m = dk%60; return (h?h+" "+U("h"):"") + (h&&m?" ":"") + (m?m+" "+U("m"):""); };
+const rng = (a, t) => { const r = (a.onerilen_varis_aralik_dk||{})[t]; return r ? (r[0]===r[1] ? hm(r[0]) : hm(r[0]) + "–" + hm(r[1])) : hm(a.onerilen_varis_dk[t]); };
+const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+function calc(){
+  const a = D.havalimanlari[AP], el = document.getElementById("out");
+  if (!DEP) { el.innerHTML = ""; return; }
+  const [h, m] = DEP.split(":").map(Number), t = (h*60 + m - a.onerilen_varis_dk[TYP] + 1440) % 1440;
+  el.innerHTML = `${esc(U("res"))}: <b>${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</b>`;
+}
+function card(){
+  const a = D.havalimanlari[AP], u = a.resmi_ucus_durumu_url || {};
+  const L2 = [["giden",u.giden],["gelen",u.gelen],["ic_giden",u.ic_giden],["ic_gelen",u.ic_gelen],["bekleme",a.canli_bekleme_url],["terminal",a.terminal_listesi_url],["otopark",a.otopark_url],["ulasim",a.ulasim_url],["harita",a.harita_url],["site",a.resmi_site]].filter(x => x[1]);
+  const host = x => { try { return new URL(x).hostname.replace(/^www\./,""); } catch(e) { return ""; } };
+  const notes = (a.notlar[L] || a.notlar.en || []);
+  document.getElementById("card").innerHTML = `<div><h2>${esc(a.ad[L]||a.ad.en)} <span class="sub" style="display:inline">(${esc(AP)})</span></h2><p class="sub">${esc(U("range").replace("{a}", rng(a, TYP)))}</p></div>
+   <div class="calc"><div class="f"><label>${esc(U("dep"))}<input id="dep" type="time" value="${esc(DEP)}"></label><label>${esc(U("typ"))}<select id="typ"><option value="dis"${TYP==="dis"?" selected":""}>${esc(U("dis"))} · ${esc(rng(a,"dis"))}</option><option value="ic"${TYP==="ic"?" selected":""}>${esc(U("ic"))} · ${esc(rng(a,"ic"))}</option></select></label></div><div class="res" id="out" aria-live="polite"></div><p class="sub">${esc(U("calcnote"))}</p></div>
+   <ul class="links">${L2.map(([k,x]) => `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(U(k))}<small>${esc(host(x))}</small></a></li>`).join("")}${a.cagri_merkezi?`<li><a href="tel:${esc(a.cagri_merkezi.replace(/\s/g,""))}">${esc(U("call"))}<small>${esc(a.cagri_merkezi)}</small></a></li>`:""}</ul>
+   ${notes.length?`<div><b>${esc(U("notes"))}</b><ul class="notes">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
+   <p class="src">${esc(U("src"))}: ${a.kaynak.map(([ad,x]) => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(ad)}</a>`).join(" · ")} · ${esc(U("chk"))} ${dt(a.son_kontrol)}</p>`;
+  document.getElementById("dep").addEventListener("input", e => { DEP = e.target.value; calc(); });
+  document.getElementById("typ").addEventListener("change", e => { TYP = e.target.value; card(); });
+  calc();
+}
+function render(){
+  document.getElementById("aps").setAttribute("aria-label", U("ap"));
+  document.getElementById("aps").innerHTML = KODS.map(k => `<button class="chip" data-k="${k}" aria-pressed="${k===AP}">${esc(D.havalimanlari[k].sehir)} <b>${k}</b></button>`).join("");
+  card();
+  document.getElementById("al").innerHTML = Object.entries(D.havayollari).map(([k,h]) => { const c = h.online_checkin; return `<li><b>${esc(h.ad)}</b> · <a href="${esc(h.ucus_durumu_url)}" target="_blank" rel="noopener">${esc(U("open"))}</a><br><span class="sub">${esc((h.not||{})[L]||(h.not||{}).en||"")}</span>${c?`<br><span class="sub">${esc(U("ckin").replace("{g}",c.acilis_gun).replace("{i}",c.kapanis_dk.ic).replace("{d}",c.kapanis_dk.dis))} <a href="${esc(c.kaynak)}" target="_blank" rel="noopener">${esc(U("src"))}</a></span>`:""}</li>`; }).join("");
+}
+document.getElementById("aps").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; AP = b.dataset.k; render(); });
+function setLang(l){
+  L = l; document.documentElement.lang = l; document.documentElement.dir = "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede","alh","ali","method"].forEach(k => document.getElementById(k).textContent = U(k));
+  document.getElementById("warn").innerHTML = U("warn");
+  render();
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+const h0 = (location.hash||"").slice(1).toUpperCase(); if (D.havalimanlari[h0]) AP = h0;
+setLang(L);
+</script>
+<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
+   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
+   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
+:root{
+  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
+  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:lang(ar) body,:lang(fa) body{line-height:1.75}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
+.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
+th,td,.tbl th,.tbl td{text-align:start}
+.tips ul{padding-left:0;padding-inline-start:18px}
+.chips span{margin-right:0;margin-inline-end:4px}
+.dot{margin-left:0;margin-inline-start:4px}
+/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
+[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
+/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
+.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
+.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
+
+/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
+   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
+   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
+.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+@media (min-width:720px){.vtm{--gut:32px}}
+@media (min-width:1100px){.vtm{--gut:40px}}
+.vtm[data-theme="dark"]{--lift:none}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
+.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
+.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
+.vtm main{padding-block:32px 64px!important;gap:32px!important}
+/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
+.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
+.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
+.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
+.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
+.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
+.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
+.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
+.vtm .intro{font-size:15.5px;max-width:68ch}
+.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
+.vtm .band nav::-webkit-scrollbar{display:none}
+.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.vtm .band nav a:hover{color:var(--ink)!important}
+.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
+.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
+/* Bantta form (doğrulayıcı) */
+.vtm .band form{margin-bottom:12px}
+.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
+.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
+.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
+.vtm .band .chips{padding-bottom:24px}
+.vtm .band .chips span{color:var(--muted)}
+/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
+.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
+.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
+.vtm .row summary{padding:14px 18px!important;min-height:52px}
+.vtm .row .body{padding:14px 18px 16px!important}
+.vtm .list{gap:8px!important}
+.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
+/* Arama kutuları ve süzgeçler */
+.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
+.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
+.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
+.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
+.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
+.vtm .chips,.vtm .tabs{gap:8px!important}
+.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
+/* Tablolar: yatay kaydırmalı, sade çizgili */
+.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.vtm table{font-size:15px}
+.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
+.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
+/* Kaynak satırları ve alt bilgi */
+.vtm .src,.vtm small{font-size:13px!important}
+.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
+.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
+</style>

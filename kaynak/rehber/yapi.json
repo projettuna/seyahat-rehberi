@@ -2,6 +2,50 @@
  "_not": "Bilgi mimarisi: ekrandaki bölümler, gruplar ve kitle yolları. SECTIONS (shell.html) özellik envanteridir; burada her özellik anahtarı (k) bir gruba yerleştirilir. Yerleştirilmeyen özellik eski bölümüne denk gelen yeni bölümün \"Diğer\" grubunda görünür. Tasarım thread'i yönetir; yeni özellik eklerken k anahtarını uygun grubun ozellik listesine yazın.",
  "bolumler": [
   {
+   "id": "ulkeler",
+   "eski": [],
+   "ad": {
+    "tr": "Ülkeler",
+    "en": "Countries",
+    "de": "Länder",
+    "fr": "Pays",
+    "nl": "Landen",
+    "es": "Países",
+    "it": "Paesi",
+    "ru": "Страны",
+    "ar": "الدول",
+    "zh": "国家",
+    "ja": "国"
+   },
+   "nav": {
+    "tr": "Ülkeler",
+    "en": "Countries",
+    "de": "Länder",
+    "fr": "Pays",
+    "nl": "Landen",
+    "es": "Países",
+    "it": "Paesi",
+    "ru": "Страны",
+    "ar": "الدول",
+    "zh": "国家",
+    "ja": "国"
+   },
+   "kisa": {
+    "tr": "203 ülke, her biri tek sayfada: vize, başvuru, temsilcilik, uyarılar, para ve acil numara.",
+    "en": "203 countries, each on one page: visas, where to apply, embassies, advice, money and emergency number.",
+    "de": "203 Länder, jedes auf einer Seite: Visum, Antrag, Vertretungen, Hinweise, Geld und Notruf.",
+    "fr": "203 pays, chacun sur une page : visa, demande, ambassades, conseils, argent et urgences.",
+    "nl": "203 landen, elk op één pagina: visum, aanvraag, ambassades, adviezen, geld en noodnummer.",
+    "es": "203 países, cada uno en una página: visado, solicitud, embajadas, avisos, dinero y emergencias.",
+    "it": "203 paesi, ognuno in una pagina: visto, domanda, ambasciate, avvisi, soldi ed emergenze.",
+    "ru": "203 страны, каждая на одной странице: визы, подача, посольства, предупреждения, деньги и экстренный номер.",
+    "ar": "203 دولة، لكل منها صفحة واحدة: التأشيرة والتقديم والسفارات والتحذيرات والعملة ورقم الطوارئ.",
+    "zh": "203 个国家，每国一页：签证、申请、使领馆、提醒、货币和紧急电话。",
+    "ja": "203か国を1ページずつ：ビザ、申請先、在外公館、注意情報、通貨、緊急番号。"
+   },
+   "gruplar": []
+  },
+  {
    "id": "pasaport",
    "eski": [
     "guven"
@@ -84,9 +128,285 @@
       "ja": "申請と書類"
      },
      "ozellik": [
-      "dogrulayici",
+      "sihirbaz",
       "basvuru",
-      "evrak"
+      "dogrulayici"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ucus",
+   "eski": [],
+   "ad": {
+    "tr": "Uçuş ve havalimanı",
+    "en": "Flights and airports",
+    "de": "Flug und Flughafen",
+    "fr": "Vols et aéroports",
+    "nl": "Vluchten en luchthavens",
+    "es": "Vuelos y aeropuertos",
+    "it": "Voli e aeroporti",
+    "ru": "Перелёты и аэропорты",
+    "ar": "الرحلات والمطارات",
+    "zh": "航班与机场",
+    "ja": "飛行機と空港"
+   },
+   "nav": {
+    "tr": "Uçuş",
+    "en": "Flights",
+    "de": "Flug",
+    "fr": "Vols",
+    "nl": "Vluchten",
+    "es": "Vuelos",
+    "it": "Voli",
+    "ru": "Перелёты",
+    "ar": "الرحلات",
+    "zh": "航班",
+    "ja": "飛行機"
+   },
+   "kisa": {
+    "tr": "Havalimanına ne zaman gitmeli, grevler ve uçuş aksamaları.",
+    "en": "When to leave for the airport, strikes and flight disruptions.",
+    "de": "Wann zum Flughafen, Streiks und Flugausfälle.",
+    "fr": "Quand partir pour l'aéroport, grèves et perturbations.",
+    "nl": "Wanneer naar de luchthaven, stakingen en verstoringen.",
+    "es": "Cuándo ir al aeropuerto, huelgas e incidencias.",
+    "it": "Quando andare in aeroporto, scioperi e disagi.",
+    "ru": "Когда ехать в аэропорт, забастовки и сбои рейсов.",
+    "ar": "متى تتوجه إلى المطار، والإضرابات واضطرابات الرحلات.",
+    "zh": "何时出发去机场、罢工与航班延误。",
+    "ja": "空港へ出る時間、ストライキと欠航・遅延。"
+   },
+   "gruplar": [
+    {
+     "id": "havalimani",
+     "ad": {
+      "tr": "Havalimanı",
+      "en": "Airport",
+      "de": "Flughafen",
+      "fr": "Aéroport",
+      "nl": "Luchthaven",
+      "es": "Aeropuerto",
+      "it": "Aeroporto",
+      "ru": "Аэропорт",
+      "ar": "المطار",
+      "zh": "机场",
+      "ja": "空港"
+     },
+     "ozellik": [
+      "havalimani"
+     ]
+    },
+    {
+     "id": "aksama",
+     "ad": {
+      "tr": "Grevler ve aksamalar",
+      "en": "Strikes and disruptions",
+      "de": "Streiks und Störungen",
+      "fr": "Grèves et perturbations",
+      "nl": "Stakingen en verstoringen",
+      "es": "Huelgas e incidencias",
+      "it": "Scioperi e disagi",
+      "ru": "Забастовки и сбои",
+      "ar": "الإضرابات والاضطرابات",
+      "zh": "罢工与延误",
+      "ja": "ストと運航障害"
+     },
+     "ozellik": [
+      "grev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yol",
+   "eski": [],
+   "ad": {
+    "tr": "Arabayla Avrupa ve sıla yolu",
+    "en": "Driving in Europe",
+    "de": "Mit dem Auto durch Europa",
+    "fr": "L'Europe en voiture",
+    "nl": "Met de auto door Europa",
+    "es": "Europa en coche",
+    "it": "Europa in auto",
+    "ru": "На машине по Европе",
+    "ar": "أوروبا بالسيارة",
+    "zh": "自驾欧洲",
+    "ja": "車でヨーロッパ"
+   },
+   "nav": {
+    "tr": "Kara yolu",
+    "en": "Road trip",
+    "de": "Autoreise",
+    "fr": "En voiture",
+    "nl": "Auto",
+    "es": "En coche",
+    "it": "In auto",
+    "ru": "Авто",
+    "ar": "بالسيارة",
+    "zh": "自驾",
+    "ja": "車"
+   },
+   "kisa": {
+    "tr": "Rotalar ve ücretler, sınır kapıları, yakıt fiyatları, yola çıkmadan kontrol listesi.",
+    "en": "Routes and tolls, border crossings, fuel prices, pre-departure checklist.",
+    "de": "Routen und Maut, Grenzübergänge, Spritpreise, Checkliste vor der Abfahrt.",
+    "fr": "Itinéraires et péages, frontières, prix du carburant, liste avant le départ.",
+    "nl": "Routes en tol, grensovergangen, brandstofprijzen, checklist voor vertrek.",
+    "es": "Rutas y peajes, fronteras, precios del combustible, lista antes de salir.",
+    "it": "Percorsi e pedaggi, valichi, prezzi del carburante, lista prima di partire.",
+    "ru": "Маршруты и платные дороги, границы, цены на топливо, список перед выездом.",
+    "ar": "الطرق والرسوم، المعابر الحدودية، أسعار الوقود، قائمة ما قبل الانطلاق.",
+    "zh": "路线与通行费、边境口岸、油价、出发前清单。",
+    "ja": "ルートと通行料、国境、燃料価格、出発前チェックリスト。"
+   },
+   "gruplar": [
+    {
+     "id": "kara",
+     "ad": {
+      "tr": "Rota ve sınır",
+      "en": "Routes and borders",
+      "de": "Routen und Grenzen",
+      "fr": "Itinéraires et frontières",
+      "nl": "Routes en grenzen",
+      "es": "Rutas y fronteras",
+      "it": "Percorsi e confini",
+      "ru": "Маршруты и границы",
+      "ar": "الطرق والحدود",
+      "zh": "路线与边境",
+      "ja": "ルートと国境"
+     },
+     "ozellik": [
+      "sila",
+      "kapilar",
+      "yakit",
+      "yol-liste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazirlik",
+   "eski": [
+    "planlama"
+   ],
+   "ad": {
+    "tr": "Yolculuğa hazırlık",
+    "en": "Getting ready",
+    "de": "Reisevorbereitung",
+    "fr": "Préparer le voyage",
+    "nl": "Voorbereiding",
+    "es": "Preparar el viaje",
+    "it": "Prepararsi al viaggio",
+    "ru": "Подготовка к поездке",
+    "ar": "الاستعداد للسفر",
+    "zh": "行前准备",
+    "ja": "旅の準備"
+   },
+   "nav": {
+    "tr": "Hazırlık",
+    "en": "Prepare",
+    "de": "Planen",
+    "fr": "Préparer",
+    "nl": "Plannen",
+    "es": "Preparar",
+    "it": "Preparare",
+    "ru": "Сборы",
+    "ar": "الاستعداد",
+    "zh": "准备",
+    "ja": "準備"
+   },
+   "kisa": {
+    "tr": "Kişisel kontrol listesi, para ve döviz, gümrük, internet, aşılar ve şehir şehir etkinlikler.",
+    "en": "Personal checklist, money and exchange, customs, mobile data, vaccines and city events.",
+    "de": "Persönliche Checkliste, Geld und Umtausch, Zoll, Internet, Impfungen und Veranstaltungen.",
+    "fr": "Liste personnelle, argent et change, douane, internet, vaccins et événements.",
+    "nl": "Persoonlijke checklist, geld en wisselen, douane, internet, vaccinaties en evenementen.",
+    "es": "Lista personal, dinero y cambio, aduana, internet, vacunas y eventos.",
+    "it": "Lista personale, soldi e cambio, dogana, internet, vaccini ed eventi.",
+    "ru": "Личный список, деньги и обмен, таможня, связь, прививки и события.",
+    "ar": "قائمة شخصية، المال والصرف، الجمارك، الإنترنت، اللقاحات والفعاليات.",
+    "zh": "个人清单、货币与兑换、海关、上网、疫苗和城市活动。",
+    "ja": "個人チェックリスト、お金と両替、税関、通信、予防接種、イベント。"
+   },
+   "gruplar": [
+    {
+     "id": "liste",
+     "ad": {
+      "tr": "Kontrol listesi",
+      "en": "Checklist",
+      "de": "Checkliste",
+      "fr": "Liste de contrôle",
+      "nl": "Checklist",
+      "es": "Lista de control",
+      "it": "Lista di controllo",
+      "ru": "Чек-лист",
+      "ar": "قائمة التحقق",
+      "zh": "清单",
+      "ja": "チェックリスト"
+     },
+     "ozellik": [
+      "kontrol"
+     ]
+    },
+    {
+     "id": "para",
+     "ad": {
+      "tr": "Para, gümrük ve internet",
+      "en": "Money, customs and data",
+      "de": "Geld, Zoll und Internet",
+      "fr": "Argent, douane et internet",
+      "nl": "Geld, douane en internet",
+      "es": "Dinero, aduana e internet",
+      "it": "Soldi, dogana e internet",
+      "ru": "Деньги, таможня и связь",
+      "ar": "المال والجمارك والإنترنت",
+      "zh": "货币、海关与上网",
+      "ja": "お金・税関・通信"
+     },
+     "ozellik": [
+      "para-ipucu",
+      "gumruk",
+      "esim"
+     ]
+    },
+    {
+     "id": "saglik",
+     "ad": {
+      "tr": "Sağlık",
+      "en": "Health",
+      "de": "Gesundheit",
+      "fr": "Santé",
+      "nl": "Gezondheid",
+      "es": "Salud",
+      "it": "Salute",
+      "ru": "Здоровье",
+      "ar": "الصحة",
+      "zh": "健康",
+      "ja": "健康"
+     },
+     "ozellik": [
+      "seyahat-asi"
+     ]
+    },
+    {
+     "id": "gezi",
+     "ad": {
+      "tr": "Gezi",
+      "en": "Things to do",
+      "de": "Erleben",
+      "fr": "À faire",
+      "nl": "Te doen",
+      "es": "Qué hacer",
+      "it": "Cosa fare",
+      "ru": "Чем заняться",
+      "ar": "ماذا تفعل",
+      "zh": "玩什么",
+      "ja": "楽しむ"
+     },
+     "ozellik": [
+      "etkinlik",
+      "ingilizce"
      ]
     }
    ]
@@ -95,43 +415,43 @@
    "id": "uyarilar",
    "eski": [],
    "ad": {
-    "tr": "Uyarılar ve yardım",
-    "en": "Warnings and help",
-    "de": "Warnungen und Hilfe",
-    "fr": "Alertes et aide",
-    "nl": "Waarschuwingen en hulp",
-    "es": "Avisos y ayuda",
-    "it": "Avvisi e aiuto",
-    "ru": "Предупреждения и помощь",
-    "ar": "التحذيرات والمساعدة",
-    "zh": "提醒与求助",
-    "ja": "注意情報と支援"
+    "tr": "Güvenlik ve uyarılar",
+    "en": "Safety and alerts",
+    "de": "Sicherheit und Warnungen",
+    "fr": "Sécurité et alertes",
+    "nl": "Veiligheid en waarschuwingen",
+    "es": "Seguridad y alertas",
+    "it": "Sicurezza e avvisi",
+    "ru": "Безопасность и предупреждения",
+    "ar": "السلامة والتنبيهات",
+    "zh": "安全与提醒",
+    "ja": "安全と警報"
    },
    "nav": {
-    "tr": "Uyarılar",
-    "en": "Warnings",
-    "de": "Hinweise",
-    "fr": "Alertes",
-    "nl": "Waarschuwingen",
-    "es": "Avisos",
-    "it": "Avvisi",
-    "ru": "Предупр.",
-    "ar": "التحذيرات",
-    "zh": "提醒",
-    "ja": "注意情報"
+    "tr": "Güvenlik",
+    "en": "Safety",
+    "de": "Sicherheit",
+    "fr": "Sécurité",
+    "nl": "Veiligheid",
+    "es": "Seguridad",
+    "it": "Sicurezza",
+    "ru": "Защита",
+    "ar": "السلامة",
+    "zh": "安全",
+    "ja": "安全"
    },
    "kisa": {
-    "tr": "Resmi seyahat uyarıları, hava ve grevler, yolda yardım alacağınız temsilcilikler.",
-    "en": "Official travel advice, weather and strikes, and the missions that can help you abroad.",
-    "de": "Amtliche Reisehinweise, Wetter und Streiks, Vertretungen, die Ihnen helfen.",
-    "fr": "Conseils officiels aux voyageurs, météo et grèves, représentations qui peuvent vous aider.",
-    "nl": "Officiële reisadviezen, weer en stakingen, vertegenwoordigingen die u helpen.",
-    "es": "Recomendaciones oficiales, clima y huelgas, y las misiones que pueden ayudarle.",
-    "it": "Avvisi ufficiali, meteo e scioperi, le rappresentanze che possono aiutarvi.",
-    "ru": "Официальные рекомендации, погода и забастовки, представительства, которые помогут.",
-    "ar": "نصائح السفر الرسمية، الطقس والإضرابات، والبعثات التي تساعدك.",
-    "zh": "官方旅行提醒、天气与罢工，以及可以帮助您的使领馆。",
-    "ja": "公式の渡航情報、天候とストライキ、頼れる在外公館。"
+    "tr": "Kişisel uyarılar, resmî seyahat tavsiyeleri, hava ve salgın uyarıları, konsolosluklar.",
+    "en": "Personal alerts, official travel advice, weather and outbreak alerts, consulates.",
+    "de": "Persönliche Hinweise, amtliche Reisehinweise, Wetter- und Gesundheitswarnungen, Konsulate.",
+    "fr": "Alertes personnelles, conseils officiels, météo et épidémies, consulats.",
+    "nl": "Persoonlijke meldingen, officiële reisadviezen, weer- en gezondheidswaarschuwingen, consulaten.",
+    "es": "Alertas personales, avisos oficiales, clima y brotes, consulados.",
+    "it": "Avvisi personali, consigli ufficiali, meteo ed epidemie, consolati.",
+    "ru": "Личные оповещения, официальные рекомендации, погода и эпидемии, консульства.",
+    "ar": "تنبيهات شخصية، نصائح السفر الرسمية، الطقس والأوبئة، القنصليات.",
+    "zh": "个人提醒、官方旅行建议、天气与疫情、领事馆。",
+    "ja": "個人向け通知、公式渡航情報、気象・感染症、領事館。"
    },
    "gruplar": [
     {
@@ -143,8 +463,8 @@
       "fr": "Conseils aux voyageurs",
       "nl": "Reisadviezen",
       "es": "Recomendaciones de viaje",
-      "it": "Avvisi di viaggio",
-      "ru": "Рекомендации путешественникам",
+      "it": "Consigli di viaggio",
+      "ru": "Рекомендации",
       "ar": "نصائح السفر",
       "zh": "旅行提醒",
       "ja": "渡航情報"
@@ -152,30 +472,27 @@
      "ozellik": [
       "seyahatim",
       "tavsiye",
-      "salgin",
-      "uyari-turk",
-      "uyari-yabanci",
       "pratik"
      ]
     },
     {
      "id": "hava",
      "ad": {
-      "tr": "Hava ve grevler",
-      "en": "Weather and strikes",
-      "de": "Wetter und Streiks",
-      "fr": "Météo et grèves",
-      "nl": "Weer en stakingen",
-      "es": "Clima y huelgas",
-      "it": "Meteo e scioperi",
-      "ru": "Погода и забастовки",
-      "ar": "الطقس والإضرابات",
-      "zh": "天气与罢工",
-      "ja": "天候とストライキ"
+      "tr": "Hava ve sağlık",
+      "en": "Weather and health",
+      "de": "Wetter und Gesundheit",
+      "fr": "Météo et santé",
+      "nl": "Weer en gezondheid",
+      "es": "Clima y salud",
+      "it": "Meteo e salute",
+      "ru": "Погода и здоровье",
+      "ar": "الطقس والصحة",
+      "zh": "天气与健康",
+      "ja": "気象と健康"
      },
      "ozellik": [
       "meteoroloji",
-      "grev"
+      "salgin"
      ]
     },
     {
@@ -195,315 +512,80 @@
      },
      "ozellik": [
       "tr-konsolosluk",
-      "yabanci-konsolosluk",
-      "giris-sorun"
+      "yabanci-konsolosluk"
      ]
     }
    ]
   },
   {
-   "id": "yol",
-   "eski": [],
-   "ad": {
-    "tr": "Yolculuk ve sınır",
-    "en": "Journey and borders",
-    "de": "Reise und Grenze",
-    "fr": "Trajet et frontières",
-    "nl": "Reis en grens",
-    "es": "Viaje y fronteras",
-    "it": "Viaggio e frontiere",
-    "ru": "Поездка и границы",
-    "ar": "الرحلة والحدود",
-    "zh": "行程与边境",
-    "ja": "移動と国境"
-   },
-   "nav": {
-    "tr": "Yolculuk",
-    "en": "Journey",
-    "de": "Reise",
-    "fr": "Trajet",
-    "nl": "Reis",
-    "es": "Viaje",
-    "it": "Viaggio",
-    "ru": "Поездка",
-    "ar": "الرحلة",
-    "zh": "行程",
-    "ja": "移動"
-   },
-   "kisa": {
-    "tr": "Yola çıkmadan kontrol listesi, gümrük, sınır kapıları ve arabayla Avrupa.",
-    "en": "Pre-trip checklist, customs, border crossings and driving across Europe.",
-    "de": "Checkliste vor der Reise, Zoll, Grenzübergänge und mit dem Auto durch Europa.",
-    "fr": "Liste avant le départ, douane, passages frontaliers et Europe en voiture.",
-    "nl": "Checklist vooraf, douane, grensovergangen en met de auto door Europa.",
-    "es": "Lista antes de salir, aduana, pasos fronterizos y Europa en coche.",
-    "it": "Lista prima di partire, dogana, valichi e l’Europa in auto.",
-    "ru": "Список перед поездкой, таможня, погранпереходы и Европа на машине.",
-    "ar": "قائمة ما قبل السفر، الجمارك، المعابر الحدودية والسفر بالسيارة في أوروبا.",
-    "zh": "出发前清单、海关、边境口岸与自驾欧洲。",
-    "ja": "出発前チェック、税関、国境検問所、車でのヨーロッパ。"
-   },
-   "gruplar": [
-    {
-     "id": "hazirlik",
-     "ad": {
-      "tr": "Yola çıkmadan",
-      "en": "Before you go",
-      "de": "Vor der Abreise",
-      "fr": "Avant de partir",
-      "nl": "Voor vertrek",
-      "es": "Antes de salir",
-      "it": "Prima di partire",
-      "ru": "Перед поездкой",
-      "ar": "قبل السفر",
-      "zh": "出发之前",
-      "ja": "出発前に"
-     },
-     "ozellik": [
-      "kontrol",
-      "seyahat-asi",
-      "gumruk",
-      "sigorta"
-     ]
-    },
-    {
-     "id": "kara",
-     "ad": {
-      "tr": "Arabayla Avrupa ve sıla yolu",
-      "en": "Driving in Europe",
-      "de": "Mit dem Auto durch Europa",
-      "fr": "L’Europe en voiture",
-      "nl": "Met de auto door Europa",
-      "es": "Europa en coche",
-      "it": "L’Europa in auto",
-      "ru": "Европа на машине",
-      "ar": "السفر بالسيارة في أوروبا",
-      "zh": "自驾欧洲",
-      "ja": "車でヨーロッパへ"
-     },
-     "ozellik": [
-      "sila",
-      "kapilar",
-      "yol-liste",
-      "yakit",
-      "kapi-yogunluk",
-      "yesil-kart"
-     ]
-    },
-    {
-     "id": "ulasim",
-     "ad": {
-      "tr": "Ulaşım firmaları",
-      "en": "Transport companies",
-      "de": "Verkehrsunternehmen",
-      "fr": "Transporteurs",
-      "nl": "Vervoerders",
-      "es": "Empresas de transporte",
-      "it": "Aziende di trasporto",
-      "ru": "Перевозчики",
-      "ar": "شركات النقل",
-      "zh": "交通公司",
-      "ja": "交通会社"
-     },
-     "ozellik": [
-      "firmalar-ulasim"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "planlama",
-   "eski": [],
-   "ad": {
-    "tr": "Planlama",
-    "en": "Planning",
-    "de": "Planung",
-    "fr": "Planifier",
-    "nl": "Planning",
-    "es": "Planificar",
-    "it": "Pianificare",
-    "ru": "Планирование",
-    "ar": "التخطيط",
-    "zh": "行程规划",
-    "ja": "旅の計画"
-   },
-   "nav": {
-    "tr": "Planlama",
-    "en": "Planning",
-    "de": "Planung",
-    "fr": "Planifier",
-    "nl": "Planning",
-    "es": "Planificar",
-    "it": "Pianificare",
-    "ru": "Планы",
-    "ar": "التخطيط",
-    "zh": "规划",
-    "ja": "計画"
-   },
-   "kisa": {
-    "tr": "Para ve internet, uçuş ve konaklama, etkinlikler ve gezilecek yerler.",
-    "en": "Money and mobile data, flights and stays, events and places to see.",
-    "de": "Geld und Internet, Flüge und Unterkunft, Veranstaltungen und Sehenswürdigkeiten.",
-    "fr": "Argent et internet, vols et hébergement, événements et lieux à voir.",
-    "nl": "Geld en internet, vluchten en verblijf, evenementen en bezienswaardigheden.",
-    "es": "Dinero e internet, vuelos y alojamiento, eventos y lugares que ver.",
-    "it": "Soldi e internet, voli e alloggi, eventi e luoghi da vedere.",
-    "ru": "Деньги и связь, перелёты и жильё, события и достопримечательности.",
-    "ar": "المال والإنترنت، الرحلات والإقامة، الفعاليات والأماكن.",
-    "zh": "钱与网络、机票与住宿、活动与景点。",
-    "ja": "お金と通信、航空券と宿、イベントと見どころ。"
-   },
-   "gruplar": [
-    {
-     "id": "para",
-     "ad": {
-      "tr": "Para ve internet",
-      "en": "Money and mobile data",
-      "de": "Geld und Internet",
-      "fr": "Argent et internet",
-      "nl": "Geld en internet",
-      "es": "Dinero e internet",
-      "it": "Soldi e internet",
-      "ru": "Деньги и связь",
-      "ar": "المال والإنترنت",
-      "zh": "钱与网络",
-      "ja": "お金と通信"
-     },
-     "ozellik": [
-      "para-ipucu",
-      "doviz",
-      "esim"
-     ]
-    },
-    {
-     "id": "ucus",
-     "ad": {
-      "tr": "Uçuş ve konaklama",
-      "en": "Flights and stays",
-      "de": "Flüge und Unterkunft",
-      "fr": "Vols et hébergement",
-      "nl": "Vluchten en verblijf",
-      "es": "Vuelos y alojamiento",
-      "it": "Voli e alloggi",
-      "ru": "Перелёты и жильё",
-      "ar": "الرحلات والإقامة",
-      "zh": "机票与住宿",
-      "ja": "航空券と宿"
-     },
-     "ozellik": [
-      "havalimani",
-      "ucus",
-      "otel"
-     ]
-    },
-    {
-     "id": "gezi",
-     "ad": {
-      "tr": "Gezi ve etkinlikler",
-      "en": "Things to do",
-      "de": "Erleben",
-      "fr": "À faire",
-      "nl": "Te doen",
-      "es": "Qué hacer",
-      "it": "Cosa fare",
-      "ru": "Чем заняться",
-      "ar": "ماذا تفعل",
-      "zh": "游玩与活动",
-      "ja": "楽しむ"
-     },
-     "ozellik": [
-      "etkinlik",
-      "turistik",
-      "yemek",
-      "guvenli-yerler",
-      "ingilizce"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "topluluk",
+   "id": "yakinda",
+   "gizli": 1,
    "eski": [
+    "topluluk",
     "firmalar"
    ],
    "ad": {
-    "tr": "Topluluk ve firmalar",
-    "en": "Community and companies",
-    "de": "Community und Firmen",
-    "fr": "Communauté et entreprises",
-    "nl": "Community en bedrijven",
-    "es": "Comunidad y empresas",
-    "it": "Comunità e aziende",
-    "ru": "Сообщество и компании",
-    "ar": "المجتمع والشركات",
-    "zh": "社区与企业",
-    "ja": "コミュニティと企業"
+    "tr": "Yakında",
+    "en": "Coming soon",
+    "de": "Demnächst",
+    "fr": "Bientôt",
+    "nl": "Binnenkort",
+    "es": "Próximamente",
+    "it": "Prossimamente",
+    "ru": "Скоро",
+    "ar": "قريباً",
+    "zh": "即将推出",
+    "ja": "近日公開"
    },
    "nav": {
-    "tr": "Topluluk",
-    "en": "Community",
-    "de": "Community",
-    "fr": "Communauté",
-    "nl": "Community",
-    "es": "Comunidad",
-    "it": "Comunità",
-    "ru": "Сообщество",
-    "ar": "المجتمع",
-    "zh": "社区",
-    "ja": "コミュニティ"
+    "tr": "Yakında",
+    "en": "Coming soon",
+    "de": "Demnächst",
+    "fr": "Bientôt",
+    "nl": "Binnenkort",
+    "es": "Próximamente",
+    "it": "Prossimamente",
+    "ru": "Скоро",
+    "ar": "قريباً",
+    "zh": "即将推出",
+    "ja": "近日公開"
    },
    "kisa": {
-    "tr": "Gezginlerin deneyimleri ve belgesi doğrulanmış firmalar.",
-    "en": "Travellers’ experiences and companies with verified licences.",
-    "de": "Erfahrungen von Reisenden und Firmen mit geprüfter Lizenz.",
-    "fr": "Expériences de voyageurs et entreprises à licence vérifiée.",
-    "nl": "Ervaringen van reizigers en bedrijven met gecontroleerde vergunning.",
-    "es": "Experiencias de viajeros y empresas con licencia verificada.",
-    "it": "Esperienze di viaggiatori e aziende con licenza verificata.",
-    "ru": "Опыт путешественников и компании с проверенной лицензией.",
-    "ar": "تجارب المسافرين وشركات تم التحقق من تراخيصها.",
-    "zh": "旅行者的经验与执照已核实的企业。",
-    "ja": "旅行者の体験と、許可を確認した企業。"
+    "tr": "Üzerinde çalıştığımız özellikler. Hazır olan her şey menüde.",
+    "en": "Features we are working on. Everything that is ready is in the menu.",
+    "de": "Funktionen, an denen wir arbeiten. Alles Fertige steht im Menü.",
+    "fr": "Fonctions en préparation. Tout ce qui est prêt est dans le menu.",
+    "nl": "Functies waaraan we werken. Alles wat klaar is staat in het menu.",
+    "es": "Funciones en preparación. Todo lo que está listo está en el menú.",
+    "it": "Funzioni in lavorazione. Tutto ciò che è pronto è nel menu.",
+    "ru": "Функции в работе. Всё готовое — в меню.",
+    "ar": "ميزات نعمل عليها. كل ما هو جاهز موجود في القائمة.",
+    "zh": "我们正在开发的功能。已上线的都在菜单中。",
+    "ja": "準備中の機能です。公開済みのものはメニューにあります。"
    },
    "gruplar": [
     {
-     "id": "topluluk",
-     "ad": {
-      "tr": "Gezgin topluluğu",
-      "en": "Traveller community",
-      "de": "Reise-Community",
-      "fr": "Communauté de voyageurs",
-      "nl": "Reizigerscommunity",
-      "es": "Comunidad de viajeros",
-      "it": "Comunità di viaggiatori",
-      "ru": "Сообщество путешественников",
-      "ar": "مجتمع المسافرين",
-      "zh": "旅行者社区",
-      "ja": "旅行者コミュニティ"
-     },
+     "id": "plan",
+     "ad": null,
      "ozellik": [
+      "evrak",
+      "sigorta",
+      "uyari-turk",
+      "uyari-yabanci",
+      "giris-sorun",
+      "kapi-yogunluk",
+      "yesil-kart",
+      "firmalar-ulasim",
+      "ucus",
+      "doviz",
+      "otel",
+      "yemek",
+      "turistik",
+      "guvenli-yerler",
       "sohbet",
       "yol-uyari",
       "paylasim",
-      "bulusma"
-     ]
-    },
-    {
-     "id": "firma",
-     "ad": {
-      "tr": "Firmalar",
-      "en": "Companies",
-      "de": "Firmen",
-      "fr": "Entreprises",
-      "nl": "Bedrijven",
-      "es": "Empresas",
-      "it": "Aziende",
-      "ru": "Компании",
-      "ar": "الشركات",
-      "zh": "企业",
-      "ja": "企業"
-     },
-     "ozellik": [
+      "bulusma",
       "acente",
       "ortaklik"
      ]

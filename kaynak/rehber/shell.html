@@ -4,9 +4,20 @@
 <meta property="og:title" content="VeroTrip – the right information before you go">
 <meta property="og:description" content="Official-source visa, border, road and travel information. Every fact linked to an official source, with its last-checked date.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314365f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 6l8 3.4v5.8c0 5.2-3.4 9.5-8 11.3-4.6-1.8-8-6.1-8-11.3V9.4z'/%3E%3Cpath d='M12.3 16.1l2.6 2.6 5-5.3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://verotrip.com/">
+<meta property="og:url" content="https://verotrip.com/">
+<meta property="og:image" content="https://verotrip.com/marka/verotrip-paylasim.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VeroTrip – Yola çıkmadan önce doğru bilgi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="marka/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>/* Tema: otomatik (sistem), açık ya da koyu. Sayfa çizilmeden uygulanır, yanıp sönme olmaz. */
+try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")document.documentElement.setAttribute("data-theme",vt);}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3.5 L54.5 11.5 V30 C54.5 44.5 45.5 55.5 32 61 C18.5 55.5 9.5 44.5 9.5 30 V11.5 Z' fill='%2314365f'/%3E%3Cpath d='M20.5 29.5 L29 40.5 L44 21' fill='none' stroke='%23fff' stroke-width='6.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47.2' cy='17' r='3.6' fill='%2312a072'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#14365f">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="__FONTS__">
@@ -154,12 +165,77 @@ body.mod .wrap.modwrap{max-width:none;padding:0}
 .principle svg{color:var(--ok);width:24px;height:24px}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ===== Premium katman (Tuna: Apple sadeliği + tatil/Avrupa hissi). Yukarıdaki temel kuralları ezer. ===== */
+.brand .mark{width:34px;height:36px;border-radius:0;background:none}
+.brand .mark svg{width:34px;height:36px;stroke:none}
+:root[data-theme="dark"] .brand .mark path:first-child{fill:#fff} :root[data-theme="dark"] .brand .mark path:nth-child(2){stroke:var(--brand)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .mark path:first-child{fill:#fff}:root:not([data-theme="light"]) .brand .mark path:nth-child(2){stroke:var(--brand)}}
+.brand{font-size:1.2rem;letter-spacing:-.02em}
+.menu{background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+.menu a[aria-current="page"]{color:var(--accent)}
+main{gap:2.6rem;padding-top:1rem}
+h1{font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(1.35rem,3.6vw,1.75rem);font-weight:800;letter-spacing:-.025em;margin-bottom:1rem}
+/* Giriş: gökyüzünden kuma geçen degrade + Akdeniz kıyısı illüstrasyonu */
+.hero{text-align:center;border:0;box-shadow:none;border-radius:28px;padding:clamp(2.2rem,7vw,4.2rem) clamp(1.1rem,5vw,3rem) 0;
+  background:linear-gradient(180deg,#e6f1fb 0%,#f3f6f9 45%,#fbf1e2 100%);color:#1d1d1f}
+[dir="rtl"] .hero{background:linear-gradient(180deg,#e6f1fb 0%,#f3f6f9 45%,#fbf1e2 100%)}
+:root[data-theme="dark"] .hero{background:linear-gradient(180deg,#0e1a2c 0%,#172238 50%,#2a2030 100%);color:#f5f5f7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(180deg,#0e1a2c 0%,#172238 50%,#2a2030 100%);color:#f5f5f7}}
+.hero h1{font-size:clamp(2.3rem,8.6vw,4.4rem);line-height:1.03;max-width:16ch;margin-inline:auto}
+.hero .lede{margin-inline:auto;color:inherit;opacity:.72;font-size:clamp(16.5px,2.4vw,20px);max-width:52ch}
+.hero .eyebrow{justify-content:center;color:inherit;opacity:.75}
+.hero .cta{justify-content:center;margin-top:1.6rem}
+.btn{border-radius:999px;min-height:48px;padding:12px 22px;font-size:16px}
+.btn.primary{background:var(--accent);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn.ghost{background:rgba(255,255,255,.7);border-color:transparent;color:#1d1d1f;backdrop-filter:blur(8px)}
+:root[data-theme="dark"] .btn.ghost{background:rgba(255,255,255,.1);color:#f5f5f7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.ghost{background:rgba(255,255,255,.1);color:#f5f5f7}}
+.hero .trust{justify-content:center;border-top:0;margin:1.4rem auto 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;max-width:46rem}
+.hero .trust li{font-size:14px;color:inherit;opacity:.85}
+.hero .scene{display:block;width:calc(100% + 2*clamp(1.1rem,5vw,3rem));margin:clamp(1.4rem,4vw,2.4rem) calc(-1*clamp(1.1rem,5vw,3rem)) 0;height:clamp(96px,24vw,210px)}
+:root[data-theme="dark"] .hero .scene{filter:brightness(.72) saturate(.95)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero .scene{filter:brightness(.72) saturate(.95)}}
+.hero .eyebrow{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:500}
+/* Kartlar: kenarlıksız, yumuşak gölge, büyük köşe */
+.tool,.sec,.feat{border:0;box-shadow:var(--shadow);border-radius:var(--radius)}
+:root[data-theme="dark"] .tool,:root[data-theme="dark"] .sec,:root[data-theme="dark"] .feat{border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tool,:root:not([data-theme="light"]) .sec,:root:not([data-theme="light"]) .feat{border:1px solid var(--line)}}
+.tool{padding:20px;transition:transform .2s,box-shadow .2s}
+.tool:hover,.sec:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 14px 34px rgba(29,29,31,.09)}
+.tool .ico{border-radius:14px;width:44px;height:44px}
+.tool.feature{background:linear-gradient(135deg,#0b5cad 0%,#14365f 100%);padding:24px}
+.tool.feature b{font-size:1.4rem;letter-spacing:-.02em}
+.sec{padding:20px;transition:transform .2s,box-shadow .2s}
+.sec .h svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.sec[href="#yol"] .h svg{background:color-mix(in srgb,var(--sun) 16%,transparent);color:var(--sun)}
+.sec[href="#planlama"] .h svg{background:color-mix(in srgb,var(--sea) 15%,transparent);color:var(--sea)}
+.sec[href="#topluluk"] .h svg{background:var(--ok-soft);color:var(--ok)}
+.sec[href="#firmalar"] .h svg{background:var(--plan-soft);color:var(--plan)}
+.feat{padding:18px 20px}
+.feat.plan{background:var(--surface-2);box-shadow:none;border:0}
+.feat .go{border-radius:999px}
+.pill{border-radius:999px}
+.principle{border:0;border-radius:var(--radius);background:var(--sand);color:var(--ink);box-shadow:none}
+.principle svg{color:var(--ok)}
+.back{border-radius:999px;border:0;box-shadow:var(--shadow)}
+footer{border-top:0;text-align:center;padding-block:2rem 2.4rem}
+@media (min-width:720px){.hero{text-align:center}}
+
+/* Tema düğmesi: otomatik → açık → koyu */
+.themebtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+.themebtn:hover{border-color:var(--link)}
+.themebtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top .wrap{gap:8px}
+@media (min-width:720px){.top .wrap{gap:12px}}
 </style>
 
 <a class="skip" href="#view" id="skip">İçeriğe geç</a>
 <div class="top"><div class="wrap">
-  <a class="brand" href="#ana" aria-label="VeroTrip"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span id="brand">Vero<i>Trip</i></span></a>
+  <a class="brand" href="#ana" aria-label="VeroTrip"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 3.5 L54.5 11.5 V30 C54.5 44.5 45.5 55.5 32 61 C18.5 55.5 9.5 44.5 9.5 30 V11.5 Z" fill="var(--brand)"/><path d="M20.5 29.5 L29 40.5 L44 21" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47.2" cy="17" r="3.6" fill="#12a072"/></svg></span><span id="brand">Vero<i>Trip</i></span></a>
   <nav class="menu" aria-label="Bölümler" id="menu"></nav>
+  <button class="themebtn" id="themebtn" type="button"></button>
   <label class="langpick"><span class="vh" id="langlbl">Dil</span><select id="sitelang"></select></label>
 </div></div>
 <div class="wrap" id="shell"><main id="view" tabindex="-1"></main></div>
@@ -271,6 +347,7 @@ function renderChrome(){
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
+  if (document.getElementById("themebtn").firstChild) renderThemeBtn();
 }
 function langNote(id, sub){
   const ls = modLangs(id, sub); if (ls.includes(L)) return "";
@@ -280,7 +357,7 @@ function setSiteLang(l){
   if (!LANGS.includes(l)) return; L = l;
   try { localStorage.setItem("site-lang", l); localStorage.setItem("vize-lang", l); } catch(e) {}
   renderChrome();
-  Object.values(frames).forEach(f=>{ try { f.contentWindow.postMessage({siteLang:l}, "*"); } catch(e) {} });
+  Object.values(frames).forEach(f=>{ try { f.contentDocument.documentElement.lang = l; f.contentWindow.postMessage({siteLang:l}, "*"); } catch(e) {} });
   show(true);
 }
 document.getElementById("sitelang").addEventListener("change", e=>setSiteLang(e.target.value));
@@ -293,7 +370,7 @@ function viewHome(){
   const c1 = fk("dogrulayici"), c2 = fk(L==="tr" ? "vize-turk" : "vize-giris");
   let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
   h += '<div class="cta">'+(c1?'<a class="btn primary" href="'+featLink(c1)+'">'+ico("guven")+esc(fAd(c1))+'</a>':'')+(c2?'<a class="btn ghost" href="'+featLink(c2)+'">'+esc(fAd(c2))+ico("arrow","arrow")+'</a>':'')+'</div>';
-  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></section>';
+  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul><svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="vt-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9ad6"/><stop offset="1" stop-color="#0b5cad"/></linearGradient></defs><path d="M0 170 L120 120 L190 150 L290 90 L380 140 L470 110 L560 160 L1200 160 L1200 300 L0 300Z" fill="#c9dbee" opacity=".55"/><circle cx="910" cy="150" r="62" fill="#f0955c" opacity=".92"/><rect x="0" y="178" width="1200" height="122" fill="url(#vt-sea)"/><path d="M640 205h120M820 232h160M560 258h90M1010 268h110" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><path d="M0 300 L0 196 C70 176 140 168 210 172 C300 176 360 150 430 148 C470 147 500 160 520 178 L560 300Z" fill="#f2e4cc"/><g fill="#fff"><rect x="120" y="150" width="46" height="34" rx="3"/><rect x="176" y="140" width="40" height="44" rx="3"/><rect x="232" y="152" width="52" height="30" rx="3"/><rect x="300" y="128" width="44" height="52" rx="3"/><rect x="356" y="138" width="40" height="40" rx="3"/></g><g fill="#0b5cad"><path d="M176 140a20 20 0 0 1 40 0z"/><path d="M300 128a22 22 0 0 1 44 0z"/></g><g fill="#c45a2c"><rect x="132" y="162" width="9" height="12" rx="4"/><rect x="244" y="162" width="9" height="12" rx="4"/><rect x="366" y="152" width="9" height="12" rx="4"/></g><path d="M760 214 L760 170 L790 212Z" fill="#fff"/><path d="M752 216 L800 216 L794 224 L758 224Z" fill="#fff"/></svg></section>';
   h += '<section><h2>'+esc(ui("now"))+'</h2><div class="tools">' + live.map((f,i)=>{ const ls = modLangs(f.mod, f.hash);
     return '<a class="tool'+(f.k==="dogrulayici"?' feature':'')+'" href="'+featLink(f)+'"><span class="ico">'+ico(f.sec)+'</span><b>'+esc(fAd(f))+'</b><span class="d">'+esc(fD(f))+'</span><em><span class="pill live">'+esc(ui("live"))+'</span>'+(ls.includes(L)?'':'<span class="tag">'+esc(ls.map(x=>CEVIRI[x].ad).join(", "))+'</span>')+'</em></a>'; }).join("") + '</div></section>';
   h += '<section><h2>'+esc(ui("sections"))+'</h2><div class="sections">' + SECTIONS.map(s=>{
@@ -325,7 +402,7 @@ function frameFor(id){
   const t = themeAttr();
   // Dil seçimi rehberin üst çubuğunda; modül kendi dil seçicisini gizler, SITE_LANG ve postMessage ile dili alır.
   const pre = '<script>window.SITE_LANG='+JSON.stringify(L)+';window.addEventListener("message",function(e){if(e.data&&e.data.siteLang){window.SITE_LANG=e.data.siteLang;if(window.onSiteLang)window.onSiteLang(e.data.siteLang);}});<\/script><style>#lang,#langlbl,.modlang{display:none!important}</style>';
-  f.srcdoc = '<!doctype html><html lang="tr"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+m.html+'</body></html>';
+  f.srcdoc = '<!doctype html><html lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+m.html+'</body></html>';
   f.addEventListener("load", ()=>{
     const d = f.contentDocument; if(!d) return;
     const fit = ()=>{ f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
@@ -374,6 +451,26 @@ function show(keepScroll){
   document.querySelectorAll("#menu a").forEach(a=>{ if (a.getAttribute("href")==="#"+cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 window.addEventListener("hashchange", ()=>show()); renderChrome(); show();
+// Tema seçimi: otomatik (sistem) → açık → koyu. Modül çerçevelerine de uygulanır.
+const TH_IC = {auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+  light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+  dark:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'};
+function curTheme(){ const t = themeAttr(); return t==="light"||t==="dark" ? t : "auto"; }
+function applyTheme(t){
+  const el = document.documentElement;
+  if (t==="auto") el.removeAttribute("data-theme"); else el.setAttribute("data-theme", t);
+  try { localStorage.setItem("vt-theme", t); } catch(e) {}
+  Object.values(frames).forEach(f=>{ try { const d=f.contentDocument.documentElement; if (t==="auto") d.removeAttribute("data-theme"); else d.setAttribute("data-theme", t); } catch(e) {} });
+  renderThemeBtn();
+}
+function renderThemeBtn(){
+  const t = curTheme(), b = document.getElementById("themebtn"), lab = (ui("theme")||{})[t] || t;
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'+TH_IC[t]+'</svg>';
+  b.setAttribute("aria-label", lab); b.title = lab;
+}
+document.getElementById("themebtn").addEventListener("click", ()=>{ const n = {auto:"light", light:"dark", dark:"auto"}[curTheme()]; applyTheme(n); });
+renderThemeBtn();
+
 // "İçeriğe geç" bağlantısı adresi değiştirmeden içeriğe odaklanır (hash yönlendirmesini tetiklemesin).
 document.getElementById("skip").addEventListener("click", e=>{ e.preventDefault(); (document.body.classList.contains("mod") ? host.querySelector("iframe:not([hidden])") : view).focus(); });
 </script>

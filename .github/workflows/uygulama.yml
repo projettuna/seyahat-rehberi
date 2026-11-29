@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { sparse-checkout: "uygulama\nmarka", sparse-checkout-cone-mode: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { sparse-checkout: "uygulama\nmarka", sparse-checkout-cone-mode: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json }
       - run: npm ci
       - run: npm run ios

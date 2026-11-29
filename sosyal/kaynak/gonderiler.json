@@ -40,5 +40,191 @@
     "alt": "11 dilde, ücretsiz"
    }
   ]
+ },
+ "g02-almanya-idata": {
+  "baslik": "Almanya vizesi resmi başvuru adresi",
+  "kaynak": "Almanya'nın Türkiye temsilcilikleri (tuerkei.diplo.de)",
+  "kontrol": "29.11.2026",
+  "kareler": [
+   {
+    "tip": "kapak",
+    "ust": "Bu site resmi mi?",
+    "baslik": "Almanya vizesi için başvuru yeri tek: iDATA",
+    "alt": "Başvurmadan önce adresi kontrol et"
+   },
+   {
+    "tip": "liste",
+    "ust": "Resmi kaynak ne diyor?",
+    "baslik": "Almanya'nın Türkiye temsilcilikleri",
+    "maddeler": [
+     "Vize başvurularında dış hizmet sağlayıcı olarak yalnızca iDATA çalışıyor",
+     "Resmi adres: idata.com.tr",
+     "Bilgi temsilciliklerin kendi sayfasında: tuerkei.diplo.de"
+    ]
+   },
+   {
+    "tip": "liste",
+    "ust": "Dikkat",
+    "baslik": "Bu işaretleri görürsen dur",
+    "maddeler": [
+     "Randevuyu ücret karşılığında satan site ya da hesap",
+     "Adresi idata.com.tr olmayan başvuru formu",
+     "Pasaport ya da kart bilgisini mesajla isteyen kişi"
+    ]
+   },
+   {
+    "tip": "liste",
+    "ust": "Kontrol et",
+    "baslik": "Bir sitenin resmi olup olmadığını öğren",
+    "maddeler": [
+     "verotrip.com'da \"Bu site resmi mi?\" aracına adresi yapıştır",
+     "30 resmi alan adı, her biri kaynağıyla",
+     "Ücretsiz, kayıt gerektirmez"
+    ]
+   },
+   {
+    "tip": "son",
+    "ust": "verotrip.com",
+    "baslik": "Kaydet, arkadaşına gönder.",
+    "alt": "VeroTrip hiçbir resmi kurumla bağlantılı değildir"
+   }
+  ]
+ },
+ "g03-gumruk": {
+  "baslik": "Gümrük muafiyeti",
+  "kaynak": "Ticaret Bakanlığı, yolcu beraberi eşya SSS",
+  "kontrol": "29.11.2026",
+  "kareler": [
+   {
+    "tip": "kapak",
+    "ust": "Türkiye'ye dönerken",
+    "baslik": "Gümrükte vergisiz ne kadar getirebilirsin?",
+    "alt": "Yolcu beraberinde muafiyet sınırları"
+   },
+   {
+    "tip": "liste",
+    "ust": "Sigara ve alkol (18 yaş ve üstü)",
+    "baslik": "Tütün ve alkol",
+    "maddeler": [
+     "600 adet sigara",
+     "Alkol oranı %22'nin üstündeyse 1 litre",
+     "%22 ve altındaysa 2 litre"
+    ]
+   },
+   {
+    "tip": "liste",
+    "ust": "Hediyelik eşya",
+    "baslik": "Kişisel ve hediyelik eşya",
+    "maddeler": [
+     "Toplam değeri 430 €'ya kadar",
+     "15 yaşından küçükler için 150 €'ya kadar"
+    ]
+   },
+   {
+    "tip": "son",
+    "ust": "verotrip.com",
+    "baslik": "Yola çıkmadan kontrol listene ekle.",
+    "alt": "Sınırlar değişirse sitede güncelleriz"
+   }
+  ]
+ },
+ "g04-cikis-harci": {
+  "baslik": "Yurt dışı çıkış harcı",
+  "kaynak": "Resmî Gazete 31.12.2025, sayı 33124",
+  "kontrol": "29.11.2026",
+  "kareler": [
+   {
+    "tip": "kapak",
+    "ust": "Yurt dışı çıkış harcı",
+    "baslik": "2026'da 1.250 TL",
+    "alt": "Kimler muaf? Yanda."
+   },
+   {
+    "tip": "liste",
+    "ust": "Muaf olanlar",
+    "baslik": "Harç ödemeyenler",
+    "maddeler": [
+     "Yurt dışında oturma izni olanlar",
+     "7 yaşından küçükler",
+     "KKTC'ye kimlik kartıyla gidenler",
+     "Pasavanla çıkanlar"
+    ]
+   },
+   {
+    "tip": "son",
+    "ust": "verotrip.com",
+    "baslik": "Tutar her yıl yeniden değerlemeyle değişir.",
+    "alt": "2027 tutarı açıklanınca güncelleyeceğiz"
+   }
+  ]
+ },
+ "g05-nakit": {
+  "baslik": "Nakit beyan sınırı",
+  "kaynak": "Resmî Gazete 28.03.2025; 32 Sayılı Karar Tebliği; AB 2018/1672",
+  "kontrol": "29.11.2026",
+  "kareler": [
+   {
+    "tip": "kapak",
+    "ust": "Nakit taşıyorsan",
+    "baslik": "Gümrükte beyan sınırlarını bil",
+    "alt": "Türkiye çıkışı ve AB girişi"
+   },
+   {
+    "tip": "liste",
+    "ust": "Türkiye'den çıkarken",
+    "baslik": "Beyan gerekir",
+    "maddeler": [
+     "185.000 TL'nin üstünde Türk parası",
+     "10.000 €'nun üstünde döviz"
+    ]
+   },
+   {
+    "tip": "liste",
+    "ust": "AB'ye girerken",
+    "baslik": "Beyan gerekir",
+    "maddeler": [
+     "10.000 € ve üzeri nakit"
+    ]
+   }
+  ]
+ },
+ "g06-yunan-adalari": {
+  "baslik": "Yunan adaları kapıda vize",
+  "kaynak": "Yunanistan Dışişleri Bakanlığı sözcü brifingi, 31.03.2026",
+  "kontrol": "29.11.2026",
+  "kareler": [
+   {
+    "tip": "kapak",
+    "ust": "Yunan adaları",
+    "baslik": "12 adaya kapıda vize devam ediyor",
+    "alt": "31 Mart 2026'dan itibaren 1 yıl"
+   },
+   {
+    "tip": "liste",
+    "ust": "Adalar",
+    "baslik": "Hangi adalar?",
+    "maddeler": [
+     "Rodos, İstanköy, Kalimnos, Leros, Patmos",
+     "Midilli, Sakız, Sisam, Limni",
+     "Meis, Sömbeki, Semadirek"
+    ]
+   },
+   {
+    "tip": "liste",
+    "ust": "Kurallar",
+    "baslik": "Bilmen gerekenler",
+    "maddeler": [
+     "En fazla 7 gün kalış",
+     "Yalnızca resmi giriş noktalarında",
+     "Ücret resmi metinde yer almıyor"
+    ]
+   },
+   {
+    "tip": "son",
+    "ust": "verotrip.com",
+    "baslik": "Mart 2027'de uzatmayı yeniden kontrol edeceğiz.",
+    "alt": "Kaydet, tatilden önce bak"
+   }
+  ]
  }
 }

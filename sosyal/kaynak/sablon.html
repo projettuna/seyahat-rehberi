@@ -19,7 +19,7 @@ li i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);
 li i:after{content:"";position:absolute;left:14px;top:9px;width:11px;height:20px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
 .ayak{margin-top:auto;padding-top:36px;border-top:2px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font:500 26px "IBM Plex Sans";color:#c9dbf3}
 .acik .ayak{border-color:#e2ddd3;color:#5f6068}
-.sayfa{font-weight:600}
+.sayfa{font-weight:600;align-self:flex-end}.ayak span:first-child{line-height:1.45}
 .liste .ust{margin-top:56px}
 </style></head><body><div id="k"></div>
 <script>
@@ -36,7 +36,7 @@ window.ciz=(g,i,boy)=>{
    <h1>${esc(k.baslik)}</h1>
    ${k.alt?`<div class="alt">${esc(k.alt)}</div>`:''}
    ${k.maddeler?`<ul>${k.maddeler.map(m=>`<li><i></i><span>${esc(m)}</span></li>`).join('')}</ul>`:''}
-   <div class="ayak"><span>Kaynak: ${esc(g.kaynak)} · Kontrol: ${esc(g.kontrol)}</span><span class="sayfa">${n>1?`${i+1}/${n}`:''}</span></div>
+   <div class="ayak"><span>Kaynak: ${esc(g.kaynak)}<br>Son kontrol: ${esc(g.kontrol)}</span><span class="sayfa">${n>1?`${i+1}/${n}`:''}</span></div>
   </div>`;
 };
 </script></body></html>

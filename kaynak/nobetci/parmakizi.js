@@ -48,7 +48,12 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
         else if(metin.length<200)neden=`çok kısa metin (${metin.length} karakter)`;
         else if(ENGEL.test(metin.slice(0,1500))&&metin.length<5000)neden='engel/bot sayfası';
       }
-    }catch(e){neden=String(e).split('\n')[0].slice(0,120);}
+    }catch(e){
+      neden=String(e).split('\n')[0].slice(0,120);
+      if(/Download is starting/.test(neden)){// PDF/XLSX gibi indirilen dosya: gövdeyi doğrudan al
+        try{const r=await ctx.request.get(k.url,{timeout:45000});if(r.ok()){const buf=await r.body();metin='ikili dosya sha256:'+crypto.createHash('sha256').update(buf).digest('hex')+' boyut:'+buf.length;neden='';}else neden=`HTTP ${r.status()}`;}catch(e2){neden=String(e2).split('\n')[0].slice(0,120);}
+      }
+    }
     await p.close();
     if(neden){rapor.okunamayan.push({id:k.id,url:k.url,neden});yeniDurum[k.id]={...(eski[k.id]||{}),durum:'okunamadi',son_deneme:rapor.tarih,neden};continue;}
     const h=crypto.createHash('sha256').update(metin).digest('hex');

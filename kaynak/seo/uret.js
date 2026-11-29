@@ -345,7 +345,7 @@ write(seoCss, CZCSS);
 // Modüller srcdoc iframe'de çalışır ve bu kuralı üst sayfadan devralır. Yeni bir dış alan adı (script, font, API) eklenirse buraya da ekleyin;
 // yoksa tarayıcı engeller. Test: kaynak/guvenlik/csp-test.js
 const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'", "font-src 'self'",
   "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "frame-src 'self'", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",

@@ -339,7 +339,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .rtlist .flag{width:28px;height:21px;border-radius:4px}
 .rtlist .rtn{display:grid;gap:2px;min-width:0}
 .rtlist .rtn b{font-weight:600}
-.rtlist .rtn small{font-size:13px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rtlist .rtn small{font-size:13px;line-height:1.4;color:var(--muted);display:block}
 .rtlist .st{justify-self:end;text-align:center}
 .rthead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .rthead .flag{width:52px;height:39px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
@@ -440,7 +440,7 @@ main.secpage{gap:var(--s7)}
 .card{display:flex;flex-direction:column;gap:var(--s2);background:var(--surface);color:var(--ink);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 16px 40px rgba(29,29,31,.10)}
 .card b{font-family:var(--f-display);font-size:var(--t-h3);font-weight:700;line-height:1.3;letter-spacing:-.012em}
-.card .d{color:var(--muted);font-size:var(--t-sm);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .d{color:var(--muted);font-size:var(--t-sm)}
 .card .more{margin-top:auto;padding-top:var(--s2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--link);font-weight:600;font-size:var(--t-sm)}
 .card .more svg{width:16px;height:16px}
 .card .tag{font:500 12px var(--f-body);color:var(--muted)}

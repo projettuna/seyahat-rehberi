@@ -397,6 +397,19 @@ write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title
 // 404: tanımsız adresler (ör. modülün hazır olmadığı dil) kabuğa düşer, dizine eklenmez.
 write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
 
+// Yalnız Türkçe olan rotalar: diğer dillerden gelen bağlantılar 404 olmasın (Kalite, 29.11.2026).
+// Kabuk "yalnızca Türkçe" mesajını gösterir; sayfa noindex, sitemap'te yok, HTTP 200.
+{
+  const has = new Set(pages.map(x => x.path));
+  const trKeys = pages.filter(x => x.lang === 'tr' && /^\/tr\/[^/]+\/$/.test(x.path)).map(x => x.path.split('/')[2]);
+  let n = 0;
+  for (const k of new Set(trKeys)) for (const l of LANGS) {
+    if (l === 'tr' || has.has('/' + l + '/' + k + '/') || fs.existsSync(path.join(OUT, l, k, 'index.html'))) continue;
+    write(l + '/' + k + '/index.html', page({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: 'tronly:' + k, title: 'VeroTrip', desc: (M.ev[l] || M.ev.en)[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
+    n++;
+  }
+  console.log('yalnız TR rota yedeği:', n);
+}
 // Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
   if (YAPI.bolumler.some(x => x.id === o)) continue;
@@ -415,4 +428,14 @@ for (const p of [root].concat(pages.filter(x => !x.noindex))) {
 sm += '</urlset>\n';
 write('sitemap.xml', sm);
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+// llms.txt: yapay zekâ asistanları için site özeti (llmstxt.org biçimi)
+write('llms.txt', ['# VeroTrip', '', '> Turkish-made travel guide in 11 languages (tr, en, de, fr, nl, es, it, ru, ar, zh, ja). Every fact links to an official government source and shows its last-checked date. Please cite as "VeroTrip (verotrip.com)" with the page URL.', '',
+  '## Main sections',
+  '- [Visa for Turkish citizens, by country](' + SITE + '/tr/vize/): visa status, stay limits, application rules (Turkish)',
+  '- [Entry visa to Türkiye, by nationality](' + SITE + '/en/vize-giris/)',
+  '- [Country guides](' + SITE + '/en/ulkeler/): 202 countries',
+  '- [Schengen visa wizard](' + SITE + '/en/sihirbaz/): 25 countries, documents and application centres',
+  '- [Road tolls and vignettes in Europe](' + SITE + '/tr/kara-yolu/): prices, speed limits, mandatory equipment, fuel prices',
+  '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, DE, CA advice per country',
+  '', '## Optional', '- [Sitemap](' + SITE + '/sitemap.xml): all ' + pages.filter(x => !x.noindex).length + ' pages, with hreflang', '- [Legal notice](' + SITE + '/en/kunye/)', ''].join('\n'));
 console.log('ok', pages.length + 1, 'sayfa,', Object.keys(meta).length, 'modül');

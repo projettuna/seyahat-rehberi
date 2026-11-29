@@ -1,4 +1,4 @@
-// Kullanım: node uret.js [gonderi-id]  → ../cikti/<id>/gonderi-N.png (1080x1350), hikaye-N.png (1080x1920), reels.mp4
+// Kullanım: node uret.js [gonderi-id]  → ../cikti/<id>/gonderi-N.png (1080x1350, TR+EN iki dilli), hikaye-N.png (1080x1920, yalnızca TR), reels.mp4, aciklama.txt (TR + EN)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const G=JSON.parse(fs.readFileSync(path.join(__dirname,'gonderiler.json'),'utf8'));
 (async()=>{
@@ -7,7 +7,6 @@ const G=JSON.parse(fs.readFileSync(path.join(__dirname,'gonderiler.json'),'utf8'
   for(const id of (process.argv[2]?[process.argv[2]]:Object.keys(G))){
     const g=G[id]; g.dil='tr'; const out=path.join(__dirname,'..','cikti',id); fs.mkdirSync(out,{recursive:true});
     const isler=[[g,'post','gonderi'],[g,'story','hikaye']];
-    if(g.en) isler.push([g.en,'post','gonderi-en'],[g.en,'story','reels-en-kare']);
     for(const [gg,boy,ad] of isler){
       await p.setViewportSize({width:1080,height:boy==='story'?1920:1350});
       for(let i=0;i<gg.kareler.length;i++){
@@ -16,13 +15,19 @@ const G=JSON.parse(fs.readFileSync(path.join(__dirname,'gonderiler.json'),'utf8'
       }
     }
     // reels: dikey karelerden 4 sn/kare, 0,5 sn geçiş (TR: hikaye-N, EN: reels-en-kare-N)
-    for(const [gg,on,son] of [[g,'hikaye','reels.mp4']].concat(g.en?[[g.en,'reels-en-kare','reels-en.mp4']]:[])){
+    for(const [gg,on,son] of [[g,'hikaye','reels.mp4']]){
     const n=gg.kareler.length, d=4, t=0.5, args=['-y'];
     for(let i=1;i<=n;i++) args.push('-loop','1','-t',String(d),'-i',path.join(out,`${on}-${i}.png`));
     let f='',last='[0:v]';
     for(let i=1;i<n;i++){const o=i===n-1?'[v]':`[x${i}]`; f+=`${last}[${i}:v]xfade=transition=fade:duration=${t}:offset=${i*(d-t)}${o};`; last=o;}
     args.push('-filter_complex',f.replace(/;$/,'')||'[0:v]null[v]','-map','[v]','-r','30','-pix_fmt','yuv420p','-c:v','libx264','-movflags','+faststart',path.join(out,son));
     execFileSync('ffmpeg',args,{stdio:'ignore'});
+    }
+    if(g.en&&g.aciklama){
+      const par=t=>t.split(/\n\s*\n/)[0].trim(), tags=t=>(t.match(/#[^\s#]+/g)||[]);
+      const etiket=[...new Set([...tags(g.aciklama),...tags(g.en.aciklama)])].slice(0,8).join(' ');
+      const kay=g.kaynak_kisa?`\nKaynak: ${g.kaynak_kisa.tr} · Source: ${g.kaynak_kisa.en}`:'';
+      fs.writeFileSync(path.join(out,'aciklama.txt'),`${par(g.aciklama)}\n\n${par(g.en.aciklama)}\n\nverotrip.com${kay}\n\n${etiket}`);
     }
     console.log(id, fs.readdirSync(out).join(' '));
   }

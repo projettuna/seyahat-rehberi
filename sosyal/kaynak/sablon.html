@@ -21,22 +21,30 @@ li i:after{content:"";position:absolute;left:14px;top:9px;width:11px;height:20px
 .acik .ayak{border-color:#e2ddd3;color:#5f6068}
 .sayfa{font-weight:600;align-self:flex-end}.ayak span:first-child{line-height:1.45}
 .liste .ust{margin-top:56px}
+.en{display:block;opacity:.62;font-weight:500}
+h1 .en{font:700 calc(var(--h1)*.52) Manrope;letter-spacing:-.01em;line-height:1.18;margin-top:16px}
+.alt .en{font-size:.82em;margin-top:8px}
+.ust .en{display:inline;font-weight:500}
+.iki li{font-size:40px;line-height:1.26}.iki ul{gap:30px;margin-top:38px}
+li .en{font-size:30px;line-height:1.3;margin-top:6px}
 </style></head><body><div id="k"></div>
 <script>
 const MARK=()=>`<svg viewBox="0 0 64 64"><defs><clipPath id="u0"><circle cx="32" cy="32" r="30"/></clipPath></defs><g clip-path="url(#u0)"><rect width="64" height="64" fill="#cfe4f7"/><circle cx="22" cy="23" r="7.5" fill="#e0773a"/><rect y="36" width="64" height="28" fill="#0b5cad"/><path d="M0 46 q8 -4 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5fa3e0" stroke-width="2"/></g><path d="M18 35 L28.5 45 L47 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 window.ciz=(g,i,boy)=>{
   const k=g.kareler[i], n=g.kareler.length, story=boy==='story';
+  const e=(!story&&g.en)?g.en.kareler[i]:null;
   const W=1080,H=story?1920:1350;
-  document.documentElement.style.cssText=`--w:${W}px;--h:${H}px;--pad:${story?'150px 84px 200px':'84px'};--h1:${k.tip==='liste'?(story?76:66):(story?104:92)}px`;
-  const acik=k.tip==='liste';
-  document.getElementById('k').outerHTML=`<div id="k" class="k ${acik?'acik':''} ${k.tip}">
+  let h1=k.tip==='liste'?(story?76:66):(story?104:92); if(e) h1=k.tip==='liste'?60:84;
+  document.documentElement.style.cssText=`--w:${W}px;--h:${H}px;--pad:${story?'150px 84px 200px':'84px'};--h1:${h1}px`;
+  const acik=k.tip==='liste', en=t=>t?`<span class="en">${esc(t)}</span>`:'';
+  document.getElementById('k').outerHTML=`<div id="k" class="k ${acik?'acik':''} ${k.tip} ${e?'iki':''}">
    <div class="bas">${MARK()}<span>Vero<b>Trip</b></span></div>
-   ${k.ust?`<div class="ust">${esc(k.ust)}</div>`:''}
-   <h1>${esc(k.baslik)}</h1>
-   ${k.alt?`<div class="alt">${esc(k.alt)}</div>`:''}
-   ${k.maddeler?`<ul>${k.maddeler.map(m=>`<li><i></i><span>${esc(m)}</span></li>`).join('')}</ul>`:''}
-   <div class="ayak"><span>${g.dil==="en"?"Source":"Kaynak"}: ${esc(g.kaynak)}<br>${g.dil==="en"?"Last checked":"Son kontrol"}: ${esc(g.kontrol)}</span><span class="sayfa">${n>1?`${i+1}/${n}`:''}</span></div>
+   ${k.ust?`<div class="ust">${esc(k.ust)}${e&&e.ust&&e.ust!==k.ust?` <span class="en">· ${esc(e.ust)}</span>`:''}</div>`:''}
+   <h1>${esc(k.baslik)}${e?en(e.baslik):''}</h1>
+   ${k.alt?`<div class="alt">${esc(k.alt)}${e?en(e.alt):''}</div>`:''}
+   ${k.maddeler?`<ul>${k.maddeler.map((m,j)=>`<li><i></i><span>${esc(m)}${e?en(e.maddeler[j]):''}</span></li>`).join('')}</ul>`:''}
+   <div class="ayak"><span>verotrip.com</span><span class="sayfa">${n>1?`${i+1}/${n}`:''}</span></div>
   </div>`;
 };
 </script></body></html>

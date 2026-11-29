@@ -58,7 +58,8 @@
   "kontrol": "Liste de contrôle du voyage",
   "pratik": "Argent et carburant",
   "esim": "Internet mobile à l'étranger",
-  "hava": "Météo et grèves"
+  "hava": "Météo et grèves",
+  "saglik": "Épidémies et santé"
  },
  "f": {
   "dogrulayici": [
@@ -224,6 +225,14 @@
   "para-ipucu": [
    "L’argent en voyage : carte ou espèces, banque ou bureau de change",
    "Règle européenne sur les frais de conversion par carte, paiements en euros, bureaux de change agréés en Turquie, seuils de déclaration ; sources officielles."
+  ],
+  "salgin": [
+   "Avis d'épidémie et de santé",
+   "Les avis d'épidémie actuels des CDC américains (23) avec leur niveau, à chercher par pays ou maladie ; l'ECDC pour l'Europe. Sources officielles, datées."
+  ],
+  "seyahat-asi": [
+   "Vaccins du voyageur et centres de santé",
+   "Centres de santé du voyageur du ministère turc de la Santé, consulter 4 à 6 semaines avant, certificat international de vaccination et ligne 444 77 34."
   ]
  }
 }

@@ -58,7 +58,8 @@
   "kontrol": "Travel checklist",
   "pratik": "Money and fuel",
   "esim": "Mobile data abroad",
-  "hava": "Weather and strikes"
+  "hava": "Weather and strikes",
+  "saglik": "Outbreaks and health"
  },
  "f": {
   "dogrulayici": [
@@ -224,6 +225,14 @@
   "para-ipucu": [
    "Money on the road: card or cash, bank or exchange office",
    "The EU rule on card currency-conversion charges, euro payments, licensed exchange offices in Türkiye, cash declaration limits; from official sources."
+  ],
+  "salgin": [
+   "Outbreak and health notices",
+   "The US CDC's current outbreak notices (23) with their levels, searchable by country or disease; ECDC for Europe. Official sources, dated."
+  ],
+  "seyahat-asi": [
+   "Travel vaccines and health centres",
+   "Türkiye's Ministry of Health travel health centres, applying 4–6 weeks before travel, the international certificate of vaccination and the 444 77 34 advice line."
   ]
  }
 }

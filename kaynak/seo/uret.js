@@ -17,6 +17,9 @@ const LANGS = ['tr','en','de','fr','nl','es','it','ru','ar','zh','ja'];
 const RTL = new Set(['ar']);
 const M = JSON.parse(fs.readFileSync(__dirname + '/metinler.json', 'utf8'));
 const CZ = JSON.parse(fs.readFileSync(__dirname + '/cerez.json', 'utf8'));
+// Hukuk departmanı metinleri (gizlilik/KVKK aydınlatma, kullanım koşulları, çerez aktarım paragrafı); kaynak hukuk/kaynak/yap.py
+const HK = JSON.parse(fs.readFileSync(P + 'hukuk/metinler.json', 'utf8'));
+const hk = l => HK[l] || HK.en;
 const TRV = JSON.parse(fs.readFileSync(P + 'vize/turk-vatandaslari.json', 'utf8'));
 const GIR = JSON.parse(fs.readFileSync(P + 'vize/turkiyeye-giris.json', 'utf8'));
 const BAS = JSON.parse(fs.readFileSync(P + 'basvuru/ulkeler.json', 'utf8'));
@@ -285,7 +288,21 @@ if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr',
 for (const l of LANGS) {
   const z = CZ[l] || CZ.en;
   add({path: '/' + l + '/cerez/', lang: l, key: 'ana', group: 'cerez', title: sfx(z.sayfa_baslik), h1: z.sayfa_baslik, desc: z.sayfa[0], lede: '',
-    extra: z.sayfa.map(p => '<p>' + esc(p) + '</p>').join('') + '<p><b>' + esc(z.sorumlu) + ':</b> Tuna Coşkun (VeroTrip, verotrip.com) · <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a></p><p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
+    extra: z.sayfa.map((p, i) => '<p>' + esc(i === 1 ? hk(l).cerez_aktarim : p) + '</p>').join('') + '<p><a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a></p><p><b>' + esc(z.sorumlu) + ':</b> Tuna Coşkun (VeroTrip, verotrip.com) · <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a></p><p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
+}
+
+// Gizlilik ve kullanım koşulları sayfaları (her dilde; Hukuk departmanı)
+for (const l of LANGS) {
+  const h = hk(l);
+  for (const k of ['gizlilik', 'kosullar']) {
+    const t = h[k];
+    const extra = '<p class="seo-kaynak">' + esc(h.guncel) + ': ' + trDate(HK.guncelleme) + (h.ceviri_notu ? ' · ' + esc(h.ceviri_notu) : '') + '</p>' +
+      t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + esc(x).replace(/iletisim@verotrip\.com/g, '<a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a>') + '</p>').join('')).join('') +
+      '<p><a href="/' + l + '/' + (k === 'gizlilik' ? 'kosullar' : 'gizlilik') + '/">' + esc(h.nav[k === 'gizlilik' ? 'kosullar' : 'gizlilik']) + '</a> · <a href="/' + l + '/cerez/">' + esc(h.nav.cerez) + '</a></p>' +
+      (k === 'gizlilik' ? '<p><button type="button" class="vt-cz-ac">' + esc((CZ[l] || CZ.en).ayarlar) + '</button></p>' : '');
+    add({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: k, title: sfx(t.baslik), h1: t.baslik, desc: t.desc, lede: '', extra,
+      crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true, dateModified: HK.guncelleme});
+  }
 }
 
 // ---------- 3. Sayfa yazımı ----------
@@ -314,7 +331,7 @@ const consent = l => {
   const z = CZ[l] || CZ.en;
   return '<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="' + esc(z.baslik) + '" hidden><div class="vt-cz-in"><p><b>' + esc(z.baslik) + '</b> ' + esc(z.metin) +
     ' <a href="/' + (CZ[l] ? l : 'en') + '/cerez/">' + esc(z.detay) + '</a></p><div class="vt-cz-b"><button type="button" data-cz="0">' + esc(z.reddet) + '</button><button type="button" data-cz="1">' + esc(z.kabul) + '</button></div></div></div>' +
-    '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></div>';
+    '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button> · <a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a></div>';
 };
 const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID);
 const czFile = 'app/cerez.' + hash(CZJS) + '.js';

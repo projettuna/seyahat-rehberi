@@ -397,6 +397,19 @@ write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title
 // 404: tanımsız adresler (ör. modülün hazır olmadığı dil) kabuğa düşer, dizine eklenmez.
 write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
 
+// Yalnız Türkçe olan rotalar: diğer dillerden gelen bağlantılar 404 olmasın (Kalite, 29.11.2026).
+// Kabuk "yalnızca Türkçe" mesajını gösterir; sayfa noindex, sitemap'te yok, HTTP 200.
+{
+  const has = new Set(pages.map(x => x.path));
+  const trKeys = pages.filter(x => x.lang === 'tr' && /^\/tr\/[^/]+\/$/.test(x.path)).map(x => x.path.split('/')[2]);
+  let n = 0;
+  for (const k of new Set(trKeys)) for (const l of LANGS) {
+    if (l === 'tr' || has.has('/' + l + '/' + k + '/') || fs.existsSync(path.join(OUT, l, k, 'index.html'))) continue;
+    write(l + '/' + k + '/index.html', page({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: 'tronly:' + k, title: 'VeroTrip', desc: (M.ev[l] || M.ev.en)[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
+    n++;
+  }
+  console.log('yalnız TR rota yedeği:', n);
+}
 // Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
   if (YAPI.bolumler.some(x => x.id === o)) continue;

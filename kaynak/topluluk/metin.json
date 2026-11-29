@@ -26,13 +26,16 @@
    "Mesajınız VeroTrip ekibine e-posta olarak gelir; sitede hemen yayınlanmaz.",
    "Bir editör uyarıyı inceler ve mümkünse resmî kaynaktan doğrular.",
    "Doğrulanan uyarı kaynağıyla birlikte sitede ve Seyahatim uygulamasında yayınlanır; kişisel bilgiler çıkarılır.",
+   "Uyarıyı kısaltarak ya da düzelterek yayınlayabiliriz; adınız ve e-posta adresiniz hiçbir zaman yayınlanmaz.",
    "Doğrulanamayan ya da kişisel bilgi içeren mesajlar yayınlanmaz."
   ],
   "e_yer": "Lütfen yeri yazın.",
   "e_aciklama": "Lütfen ne gördüğünüzü biraz daha ayrıntılı yazın.",
   "e_kaynak": "Bağlantı geçerli bir web adresi gibi görünmüyor.",
   "mailnote": "Bu mesaj verotrip.com uyarı formuyla hazırlandı.",
-  "fallback": "E-posta uygulamanız açılmadıysa uyarınızı doğrudan {e} adresine yazabilirsiniz."
+  "fallback": "E-posta uygulamanız açılmadıysa uyarınızı doğrudan {e} adresine yazabilirsiniz.",
+  "keep": "Yazışmalar en fazla 2 yıl saklanır. Ayrıntı: {g}",
+  "gizlilik": "Gizlilik"
  },
  "en": {
   "eb": "Community · moderated",
@@ -61,13 +64,16 @@
    "Your message reaches the VeroTrip team by email; nothing is published straight away.",
    "An editor reviews the alert and checks it against an official source where possible.",
    "A confirmed alert is published with its source on the site and in the Seyahatim app, without personal details.",
+   "We may shorten or correct an alert before publishing it; your name and email address are never published.",
    "Messages we cannot confirm, or that contain personal details, are not published."
   ],
   "e_yer": "Please say where.",
   "e_aciklama": "Please describe what you saw in a little more detail.",
   "e_kaynak": "The link does not look like a valid web address.",
   "mailnote": "This message was prepared with the verotrip.com alert form.",
-  "fallback": "If your email app did not open, you can write your alert directly to {e}."
+  "fallback": "If your email app did not open, you can write your alert directly to {e}.",
+  "keep": "Messages are kept for at most 2 years. Details: {g}",
+  "gizlilik": "Privacy"
  },
  "de": {
   "eb": "Community · moderiert",
@@ -96,13 +102,16 @@
    "Ihre Nachricht erreicht das VeroTrip-Team per E-Mail; nichts wird sofort veröffentlicht.",
    "Eine Redakteurin oder ein Redakteur prüft die Meldung und gleicht sie wenn möglich mit einer amtlichen Quelle ab.",
    "Bestätigte Warnungen erscheinen mit Quelle auf der Website und in der App Seyahatim, ohne persönliche Daten.",
+   "Wir können Meldungen gekürzt oder korrigiert veröffentlichen; Ihr Name und Ihre E-Mail-Adresse werden nie veröffentlicht.",
    "Nicht bestätigte Meldungen oder solche mit persönlichen Daten werden nicht veröffentlicht."
   ],
   "e_yer": "Bitte geben Sie den Ort an.",
   "e_aciklama": "Bitte beschreiben Sie etwas genauer, was Sie gesehen haben.",
   "e_kaynak": "Der Link sieht nicht wie eine gültige Webadresse aus.",
   "mailnote": "Diese Nachricht wurde mit dem Meldeformular von verotrip.com erstellt.",
-  "fallback": "Falls sich Ihr E-Mail-Programm nicht geöffnet hat, schreiben Sie Ihre Meldung direkt an {e}."
+  "fallback": "Falls sich Ihr E-Mail-Programm nicht geöffnet hat, schreiben Sie Ihre Meldung direkt an {e}.",
+  "keep": "Nachrichten werden höchstens 2 Jahre aufbewahrt. Mehr dazu: {g}",
+  "gizlilik": "Datenschutz"
  },
  "fr": {
   "eb": "Communauté · modérée",
@@ -131,13 +140,16 @@
    "Votre message arrive par e-mail à l'équipe VeroTrip ; rien n'est publié immédiatement.",
    "Un éditeur examine l'alerte et la vérifie si possible auprès d'une source officielle.",
    "Une alerte confirmée est publiée avec sa source sur le site et dans l'application Seyahatim, sans données personnelles.",
+   "Nous pouvons raccourcir ou corriger une alerte avant de la publier ; votre nom et votre adresse e-mail ne sont jamais publiés.",
    "Les messages non confirmés ou contenant des données personnelles ne sont pas publiés."
   ],
   "e_yer": "Veuillez indiquer le lieu.",
   "e_aciklama": "Veuillez décrire un peu plus ce que vous avez vu.",
   "e_kaynak": "Le lien ne ressemble pas à une adresse web valide.",
   "mailnote": "Ce message a été préparé avec le formulaire d'alerte de verotrip.com.",
-  "fallback": "Si votre messagerie ne s'est pas ouverte, écrivez directement à {e}."
+  "fallback": "Si votre messagerie ne s'est pas ouverte, écrivez directement à {e}.",
+  "keep": "Les échanges sont conservés 2 ans au maximum. Détails : {g}",
+  "gizlilik": "Confidentialité"
  },
  "nl": {
   "eb": "Community · gemodereerd",
@@ -166,13 +178,16 @@
    "Je bericht komt per e-mail bij het VeroTrip-team; er wordt niets direct gepubliceerd.",
    "Een redacteur beoordeelt de melding en controleert die waar mogelijk bij een officiële bron.",
    "Een bevestigde waarschuwing verschijnt met bron op de site en in de app Seyahatim, zonder persoonsgegevens.",
+   "We kunnen een melding ingekort of gecorrigeerd publiceren; je naam en e-mailadres worden nooit gepubliceerd.",
    "Berichten die we niet kunnen bevestigen of die persoonsgegevens bevatten, publiceren we niet."
   ],
   "e_yer": "Vul in waar het is.",
   "e_aciklama": "Beschrijf iets uitgebreider wat je zag.",
   "e_kaynak": "De link lijkt geen geldig webadres.",
   "mailnote": "Dit bericht is opgesteld met het meldformulier van verotrip.com.",
-  "fallback": "Is je e-mailapp niet geopend? Stuur je melding dan rechtstreeks naar {e}."
+  "fallback": "Is je e-mailapp niet geopend? Stuur je melding dan rechtstreeks naar {e}.",
+  "keep": "Berichten worden maximaal 2 jaar bewaard. Meer: {g}",
+  "gizlilik": "Privacy"
  },
  "es": {
   "eb": "Comunidad · moderada",
@@ -201,13 +216,16 @@
    "Tu mensaje llega por correo al equipo de VeroTrip; no se publica nada al instante.",
    "Un editor revisa el aviso y, si es posible, lo comprueba con una fuente oficial.",
    "El aviso confirmado se publica con su fuente en la web y en la app Seyahatim, sin datos personales.",
+   "Podemos publicar el aviso resumido o corregido; tu nombre y tu correo nunca se publican.",
    "No publicamos mensajes que no podamos confirmar o que contengan datos personales."
   ],
   "e_yer": "Indica el lugar, por favor.",
   "e_aciklama": "Describe un poco más lo que viste, por favor.",
   "e_kaynak": "El enlace no parece una dirección web válida.",
   "mailnote": "Este mensaje se preparó con el formulario de avisos de verotrip.com.",
-  "fallback": "Si no se abrió tu aplicación de correo, escribe tu aviso directamente a {e}."
+  "fallback": "Si no se abrió tu aplicación de correo, escribe tu aviso directamente a {e}.",
+  "keep": "Los mensajes se conservan como máximo 2 años. Detalles: {g}",
+  "gizlilik": "Privacidad"
  },
  "it": {
   "eb": "Comunità · moderata",
@@ -236,13 +254,16 @@
    "Il messaggio arriva via e-mail al team di VeroTrip; nulla viene pubblicato subito.",
    "Un redattore esamina la segnalazione e, se possibile, la verifica con una fonte ufficiale.",
    "L'avviso confermato è pubblicato con la sua fonte sul sito e nell'app Seyahatim, senza dati personali.",
+   "Possiamo pubblicare la segnalazione abbreviata o corretta; il tuo nome e il tuo indirizzo e-mail non vengono mai pubblicati.",
    "Non pubblichiamo messaggi che non possiamo confermare o che contengono dati personali."
   ],
   "e_yer": "Indica il luogo.",
   "e_aciklama": "Descrivi un po' meglio quello che hai visto.",
   "e_kaynak": "Il link non sembra un indirizzo web valido.",
   "mailnote": "Questo messaggio è stato preparato con il modulo di segnalazione di verotrip.com.",
-  "fallback": "Se l'app di posta non si è aperta, scrivi la segnalazione direttamente a {e}."
+  "fallback": "Se l'app di posta non si è aperta, scrivi la segnalazione direttamente a {e}.",
+  "keep": "I messaggi sono conservati al massimo 2 anni. Dettagli: {g}",
+  "gizlilik": "Privacy"
  },
  "ru": {
   "eb": "Сообщество · с модерацией",
@@ -271,13 +292,16 @@
    "Сообщение приходит команде VeroTrip по почте; сразу ничего не публикуется.",
    "Редактор проверяет сообщение и по возможности сверяет его с официальным источником.",
    "Подтверждённое предупреждение публикуется с источником на сайте и в приложении Seyahatim, без личных данных.",
+   "Мы можем сократить или поправить сообщение перед публикацией; ваше имя и адрес почты никогда не публикуются.",
    "Неподтверждённые сообщения и сообщения с личными данными не публикуются."
   ],
   "e_yer": "Укажите место.",
   "e_aciklama": "Опишите подробнее, что вы видели.",
   "e_kaynak": "Ссылка не похожа на правильный веб-адрес.",
   "mailnote": "Сообщение подготовлено с помощью формы на verotrip.com.",
-  "fallback": "Если почта не открылась, напишите напрямую на {e}."
+  "fallback": "Если почта не открылась, напишите напрямую на {e}.",
+  "keep": "Переписка хранится не более 2 лет. Подробнее: {g}",
+  "gizlilik": "Конфиденциальность"
  },
  "ar": {
   "eb": "المجتمع · بإشراف",
@@ -306,13 +330,16 @@
    "تصل رسالتك إلى فريق VeroTrip بالبريد الإلكتروني؛ لا يُنشر شيء فورًا.",
    "يراجع محرر البلاغ ويتحقق منه من مصدر رسمي متى أمكن.",
    "يُنشر التنبيه المؤكد مع مصدره على الموقع وفي تطبيق Seyahatim دون بيانات شخصية.",
+   "قد ننشر التنبيه مختصرًا أو مصحَّحًا؛ ولا يُنشر اسمك أو بريدك الإلكتروني أبدًا.",
    "لا ننشر الرسائل التي لا نستطيع تأكيدها أو التي تحتوي على بيانات شخصية."
   ],
   "e_yer": "يرجى كتابة المكان.",
   "e_aciklama": "يرجى وصف ما رأيته بتفصيل أكثر قليلًا.",
   "e_kaynak": "لا يبدو الرابط عنوان ويب صالحًا.",
   "mailnote": "أُعدّت هذه الرسالة باستخدام نموذج التنبيه في verotrip.com.",
-  "fallback": "إذا لم يُفتح تطبيق البريد، يمكنك كتابة تنبيهك مباشرة إلى {e}."
+  "fallback": "إذا لم يُفتح تطبيق البريد، يمكنك كتابة تنبيهك مباشرة إلى {e}.",
+  "keep": "تُحفظ المراسلات مدة أقصاها سنتان. التفاصيل: {g}",
+  "gizlilik": "الخصوصية"
  },
  "zh": {
   "eb": "社区 · 经审核",
@@ -341,13 +368,16 @@
    "您的信息以邮件形式发给 VeroTrip 团队，不会立即发布。",
    "编辑会审核提醒，并尽可能用官方来源核实。",
    "核实后的提醒会附上来源，发布在网站和 Seyahatim 应用中，并删除个人信息。",
+   "我们可能会删节或更正后再发布提醒；您的姓名和邮箱地址绝不会公开。",
    "无法核实或含有个人信息的消息不会发布。"
   ],
   "e_yer": "请填写地点。",
   "e_aciklama": "请再详细描述一下您看到的情况。",
   "e_kaynak": "该链接看起来不是有效的网址。",
   "mailnote": "本邮件由 verotrip.com 提醒表单生成。",
-  "fallback": "如果邮件应用没有打开，可以直接写信到 {e}。"
+  "fallback": "如果邮件应用没有打开，可以直接写信到 {e}。",
+  "keep": "往来邮件最多保存 2 年。详情：{g}",
+  "gizlilik": "隐私"
  },
  "ja": {
   "eb": "コミュニティ · 確認後に公開",
@@ -376,12 +406,15 @@
    "メッセージはメールで VeroTrip チームに届き、すぐには公開されません。",
    "編集者が内容を確認し、可能な場合は公式情報で裏付けを取ります。",
    "確認できた情報は出典とともにサイトと Seyahatim アプリで公開します。個人情報は除きます。",
+   "情報は短くしたり修正したりして公開することがあります。お名前とメールアドレスは公開しません。",
    "確認できないもの、個人情報を含むものは公開しません。"
   ],
   "e_yer": "場所を入力してください。",
   "e_aciklama": "見たことをもう少し詳しく書いてください。",
   "e_kaynak": "有効なウェブアドレスではないようです。",
   "mailnote": "このメッセージは verotrip.com の情報提供フォームで作成されました。",
-  "fallback": "メールアプリが開かない場合は、{e} に直接お送りください。"
+  "fallback": "メールアプリが開かない場合は、{e} に直接お送りください。",
+  "keep": "やり取りは最長2年間保存します。詳しくは：{g}",
+  "gizlilik": "プライバシー"
  }
 }

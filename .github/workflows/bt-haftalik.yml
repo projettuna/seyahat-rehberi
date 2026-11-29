@@ -1,0 +1,57 @@
+# BT haftalık denetimi: mobil hız puanı (Lighthouse) ve alan adı bitiş tarihleri (RDAP).
+# Sorun olursa "BT haftalık denetim uyarısı" issue'su açar (GitHub e-postayla bildirir); düzelince kapatır.
+name: BT haftalik
+on:
+  schedule:
+    - cron: "15 4 * * 1"   # her pazartesi 07:15 İstanbul (toplantı raporundan önce)
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+concurrency: bt-haftalik
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Lighthouse (mobil)
+        id: lh
+        run: |
+          set +e
+          fail=""
+          for u in https://verotrip.com/tr/ https://verotrip.com/tr/ulke-gr/; do
+            npx -y lighthouse@12 "$u" --quiet --only-categories=performance \
+              --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json >/dev/null 2>&1
+            s=$(jq -r '(.categories.performance.score // 0) * 100 | floor' lh.json 2>/dev/null)
+            lcp=$(jq -r '.audits["largest-contentful-paint"].numericValue // 0 | . / 1000 | . * 10 | floor / 10' lh.json 2>/dev/null)
+            echo "$u puan=$s LCP=${lcp}s" | tee -a ozet.txt
+            [ "${s:-0}" -lt 80 ] && fail="$fail\n- Mobil hız puanı düşük: $u → $s/100 (sınır 80), LCP ${lcp} sn"
+          done
+          { echo "fail<<EOF"; printf '%b\n' "$fail"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      - name: Alan adı bitiş tarihleri
+        id: rdap
+        run: |
+          set +e
+          fail=""
+          for d in verotrip.com verotrip.site verotrip.online; do
+            end=$(curl -sL --max-time 20 "https://rdap.org/domain/$d" | jq -r '.events[]? | select(.eventAction=="expiration") | .eventDate' | head -1)
+            if [ -z "$end" ]; then echo "::warning::$d bitiş tarihi okunamadı"; continue; fi
+            left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+            echo "$d bitiş=$end kalan=$left gün" | tee -a ozet.txt
+            [ "$left" -lt 30 ] && fail="$fail\n- $d alan adının bitmesine $left gün kaldı ($end), Turkticaret'ten yenilenmeli"
+          done
+          # .com.tr RDAP'ta yok (TRABIS); bitiş Kasım 2027, panelden aylık bakılır.
+          { echo "fail<<EOF"; printf '%b\n' "$fail"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      - name: Issue aç / kapat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAIL: ${{ steps.lh.outputs.fail }}${{ steps.rdap.outputs.fail }}
+        run: |
+          t="BT haftalık denetim uyarısı"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$(echo "$FAIL" | tr -d '[:space:]')" ]; then
+            msg=$(printf 'Denetim: %s UTC\n%s\n\nÇalıştırma: %s/%s/actions/runs/%s' "$(date -u '+%Y-%m-%d %H:%M')" "$FAIL" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$msg"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$msg"; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Düzeldi: $(date -u '+%Y-%m-%d %H:%M') UTC denetiminde sorun yok."
+          fi

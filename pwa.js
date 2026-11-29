@@ -31,6 +31,10 @@
           trips.forEach(function(t){
             if (!t.bas) return;
             var c = t.kim === "yab" ? "TR" : t.ulke, dest = (names && names.of(c)) || c;
+            if (t.varis){
+              var hv = new Date(t.bas + "T" + t.varis + ":00"); hv.setMinutes(hv.getMinutes() - 180);
+              if (hv.getTime() > now){ seen[t.id + ":hv"] = 1; list.push({id: hash(t.id + ":hv"), title: T.hv.split("{c}").join(dest), body: T.hb.split("{t}").join(t.varis), schedule: {at: hv, allowWhileIdle: true}, extra: {vt: "g", url: "/#seyahatim"}}); }
+            }
             [7, 1].forEach(function(n){
               var at = new Date(t.bas + "T09:00:00"); at.setDate(at.getDate() - n);
               if (at.getTime() <= now) return;

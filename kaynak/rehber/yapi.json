@@ -222,7 +222,7 @@
    "id": "yol",
    "eski": [],
    "ad": {
-    "tr": "Arabayla Avrupa ve sıla yolu",
+    "tr": "Arabayla Avrupa'da yolculuk",
     "en": "Driving in Europe",
     "de": "Mit dem Auto durch Europa",
     "fr": "L'Europe en voiture",
@@ -248,38 +248,56 @@
     "ja": "車"
    },
    "kisa": {
-    "tr": "Rotalar ve ücretler, sınır kapıları, yakıt fiyatları, yola çıkmadan kontrol listesi.",
-    "en": "Routes and tolls, border crossings, fuel prices, pre-departure checklist.",
-    "de": "Routen und Maut, Grenzübergänge, Spritpreise, Checkliste vor der Abfahrt.",
-    "fr": "Itinéraires et péages, frontières, prix du carburant, liste avant le départ.",
-    "nl": "Routes en tol, grensovergangen, brandstofprijzen, checklist voor vertrek.",
-    "es": "Rutas y peajes, fronteras, precios del combustible, lista antes de salir.",
-    "it": "Percorsi e pedaggi, valichi, prezzi del carburante, lista prima di partire.",
-    "ru": "Маршруты и платные дороги, границы, цены на топливо, список перед выездом.",
-    "ar": "الطرق والرسوم، المعابر الحدودية، أسعار الوقود، قائمة ما قبل الانطلاق.",
-    "zh": "路线与通行费、边境口岸、油价、出发前清单。",
-    "ja": "ルートと通行料、国境、燃料価格、出発前チェックリスト。"
+    "tr": "Ülke ülke vinyet ve otoyol ücretleri, hız limitleri, yakıt fiyatları ve pompa etiketleri; Türkiye ile Avrupa arasında yolculuk edenler için sınır kapıları ve kontrol listesi.",
+    "en": "Vignettes and tolls, speed limits, fuel prices and pump labels country by country; border crossings and a checklist for driving between Türkiye and Europe.",
+    "de": "Vignetten und Maut, Tempolimits, Spritpreise und Zapfsäulen-Kennzeichnung Land für Land; Grenzübergänge und Checkliste für Fahrten zwischen der Türkei und Europa.",
+    "fr": "Vignettes et péages, limitations de vitesse, prix et étiquettes du carburant pays par pays ; frontières et liste pour rouler entre la Türkiye et l'Europe.",
+    "nl": "Vignetten en tol, snelheidslimieten, brandstofprijzen en pomplabels per land; grensovergangen en checklist voor rijden tussen Turkije en Europa.",
+    "es": "Viñetas y peajes, límites de velocidad, precios y etiquetas del combustible por país; fronteras y lista para viajar en coche entre Turquía y Europa.",
+    "it": "Vignette e pedaggi, limiti di velocità, prezzi ed etichette del carburante paese per paese; valichi e lista per chi guida tra Turchia ed Europa.",
+    "ru": "Виньетки и платные дороги, ограничения скорости, цены и маркировка топлива по странам; границы и список для поездок между Турцией и Европой.",
+    "ar": "الملصقات ورسوم الطرق وحدود السرعة وأسعار الوقود وملصقات المضخات حسب البلد؛ المعابر وقائمة التحقق للسفر بالسيارة بين تركيا وأوروبا.",
+    "zh": "各国高速贴纸与通行费、限速、油价与加油枪标识；往返土耳其与欧洲的边境口岸和出发清单。",
+    "ja": "国別のビニエットと通行料、制限速度、燃料価格と給油ノズル表示。トルコとヨーロッパを車で行き来する人向けの国境とチェックリスト。"
    },
    "gruplar": [
     {
      "id": "kara",
      "ad": {
-      "tr": "Rota ve sınır",
-      "en": "Routes and borders",
-      "de": "Routen und Grenzen",
-      "fr": "Itinéraires et frontières",
-      "nl": "Routes en grenzen",
-      "es": "Rutas y fronteras",
-      "it": "Percorsi e confini",
-      "ru": "Маршруты и границы",
-      "ar": "الطرق والحدود",
-      "zh": "路线与边境",
-      "ja": "ルートと国境"
+      "tr": "Avrupa'da araç kullanmak",
+      "en": "Driving in Europe",
+      "de": "Autofahren in Europa",
+      "fr": "Conduire en Europe",
+      "nl": "Autorijden in Europa",
+      "es": "Conducir en Europa",
+      "it": "Guidare in Europa",
+      "ru": "Вождение в Европе",
+      "ar": "القيادة في أوروبا",
+      "zh": "在欧洲驾车",
+      "ja": "ヨーロッパでの運転"
      },
      "ozellik": [
       "sila",
+      "yakit"
+     ]
+    },
+    {
+     "id": "tr-avrupa",
+     "ad": {
+      "tr": "Türkiye ile Avrupa arası",
+      "en": "Between Türkiye and Europe",
+      "de": "Zwischen der Türkei und Europa",
+      "fr": "Entre la Türkiye et l'Europe",
+      "nl": "Tussen Turkije en Europa",
+      "es": "Entre Turquía y Europa",
+      "it": "Tra Turchia ed Europa",
+      "ru": "Между Турцией и Европой",
+      "ar": "بين تركيا وأوروبا",
+      "zh": "土耳其与欧洲之间",
+      "ja": "トルコとヨーロッパの間"
+     },
+     "ozellik": [
       "kapilar",
-      "yakit",
       "yol-liste"
      ]
     }

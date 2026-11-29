@@ -507,6 +507,50 @@
    "siklik": "haftalik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "tavsiye-ca",
+   "modul": "tavsiye",
+   "konu": "Kanada seyahat tavsiyeleri (238 ülke, açık veri)",
+   "url": "https://data.international.gc.ca/travel-voyage/index-updated.json",
+   "son_bilinen": "Gitmeyin (seviye 3) olan ülkeler tavsiyeler.json'da; değişen ülke seviyelerini karşılaştır",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "tavsiye-de",
+   "modul": "tavsiye",
+   "konu": "Almanya Reisewarnungen (Auswärtiges Amt açık veri)",
+   "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
+   "son_bilinen": "warning=1 olan 19 ülke (AF, BY, CF, HT, IQ, IR, LY, ML, MM, NE, PS, RU, SA, SD, SO, SS, SY, UA, YE)",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "tavsiye-us",
+   "modul": "tavsiye",
+   "konu": "ABD Travel Advisories (RSS)",
+   "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
+   "son_bilinen": "Seviye 4 olan ülkeler tavsiyeler.json'da",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "tavsiye-uk",
+   "modul": "tavsiye",
+   "konu": "Birleşik Krallık FCDO Foreign travel advice (content API)",
+   "url": "https://www.gov.uk/api/content/foreign-travel-advice",
+   "son_bilinen": "alert_status; büyük bölüm geçersiz kılmaları: Sudan, Somali, Libya, Orta Afrika C., Ukrayna (tamamına yakını gitmeyin), Eritre (zorunlu değilse)",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

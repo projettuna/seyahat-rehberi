@@ -1,0 +1,258 @@
+<title>Resmi Seyahat Tavsiyeleri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bordo bant; arama ve süzgeç çipleri; ülke başına açılır satır: dört hükümetin tavsiyesi renkli etiketlerle (kırmızı gitmeyin, turuncu zorunlu değilse, sarı dikkat/bölgesel, yeşil olağan). */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .sub{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:8px 14px 12px;display:grid;gap:10px}
+.m{font-size:15px;display:grid;gap:3px;padding-top:8px;border-top:1px dashed var(--line)}
+.m:first-child{border-top:0;padding-top:2px}
+.m .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.m .t b{font-weight:600}
+.m .k{color:var(--muted);font-size:13px;font-family:var(--f-mono);margin-inline-end:4px}
+.m .h{color:var(--muted);font-size:14px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap;background:var(--info-soft);color:var(--info)}
+.pill.fk{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+.bars{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.bar{display:grid;grid-template-columns:minmax(7.5rem,11rem) minmax(0,1fr) 4.2rem;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;font-size:15px}
+.bar:hover{background:var(--surface)}
+.bar.tr{background:var(--accent-soft);font-weight:600}
+.bar .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:10px;background:var(--line);border-radius:0 4px 4px 0;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0}
+:root[data-theme="dark"] .bar .fill{background:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar .fill{background:var(--link)}}
+.bar .v{font-family:var(--f-mono);font-size:14px;text-align:end;white-space:nowrap}
+[dir="rtl"] .bar .track,[dir="rtl"] .bar .fill{border-radius:4px 0 0 4px}
+[dir="rtl"] .bar .fill{inset:0 0 0 auto}
+.modlang select{font:inherit;padding:6px 10px;border-radius:8px;border:0;max-width:100%}
+.bar .v small{color:var(--muted)}
+.hero{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:9rem;flex:1 1 9rem}
+.tile b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.1}
+.tile span{font-size:14px;color:var(--muted)}
+.method{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.method p{margin:0}
+@media (max-width:480px){.bar{grid-template-columns:minmax(6rem,8.5rem) minmax(0,1fr) 4rem;gap:8px}}
+
+.gov{display:flex;flex-wrap:wrap;gap:6px;grid-column:1 / -1}
+.lv{font-size:13px;padding:3px 8px;border-radius:6px;white-space:nowrap;display:inline-flex;gap:5px;align-items:center}
+.lv b{font-weight:600}
+.lv.s3{background:var(--risk-soft);color:var(--risk)} .lv.s2{background:var(--amber-soft);color:var(--amber)} .lv.s1{background:var(--warn-soft);color:var(--warn)} .lv.s0{background:var(--ok-soft);color:var(--ok)} .lv.na{background:var(--line);color:var(--muted)}
+.sc{font:600 13px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.sc.s3{background:var(--risk);color:#fff} .sc.s2{background:var(--amber-soft);color:var(--amber)} .sc.s0{background:var(--ok-soft);color:var(--ok)} .sc.s1{background:var(--warn-soft);color:var(--warn)}
+.det{display:grid;gap:8px}
+.det .g{display:grid;gap:2px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}
+.det .g:first-child{border-top:0;padding-top:0}
+.det .g .h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.det .g small{color:var(--muted)}
+.det q{display:block;font-size:14px;color:var(--muted);quotes:none}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <div class="warn" id="trnote"></div>
+    <div class="tools">
+      <div class="search"><input id="q" type="search" autocomplete="off"></div>
+      <div class="chips" id="chips" role="group"></div>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="method" id="method"></div>
+  </main>
+</div>
+
+<script>
+const D = __DATA__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const GOV = ["us","uk","de","ca"], GISO = {us:"US", uk:"GB", de:"DE", ca:"CA"};
+// Seviye anahtarları: donot, most, noness, recon, caution, parts, normal, none (+ reg: bölgesel ek uyarı)
+const UI = {
+tr:{eb:"Seyahat tavsiyeleri · dört hükümetin resmi verisi", h1:"Hükümetler bu ülke için ne diyor?", lede:"ABD, Birleşik Krallık, Almanya ve Kanada'nın kendi vatandaşlarına verdiği seyahat tavsiyeleri, ülke ülke. Bir ülke \"gitmeyin\" diyorsa burada görürsünüz.", q:"Ülke ara…", all:"Tümü", red:"En az bir hükümet \"gitmeyin\" diyor", any:"Herhangi bir uyarı",
+ L:{donot:"Gitmeyin", most:"Ülkenin büyük bölümüne gitmeyin", noness:"Zorunlu değilse gitmeyin", recon:"Gitmeyi yeniden düşünün", caution:"Daha dikkatli olun", parts:"Bazı bölgelere gitmeyin", normal:"Olağan önlemler", none:"Uyarı yok"}, reg:"bazı bölgeler için daha sert uyarı", nd:"Bu ülke için ayrı tavsiye yayınlamıyor",
+ cnt:(k,n)=>`${n} hükümetten ${k} tanesi "gitmeyin" diyor`, upd:"güncelleme", open:"Resmi sayfa", empty:"Eşleşen ülke yok.",
+ trn:"<b>Türk vatandaşları için:</b> Bu tavsiyeler her hükümetin kendi vatandaşları için yazılır. T.C. Dışişleri Bakanlığı'nın uyarıları için <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a> adresine bakın; o site otomatik okumaya izin vermediği için burada listelenmiyor.",
+ m1:"Kaynaklar (resmi açık veri):", m2:"Seviyeler her hükümetin kendi ifadesidir; birbirinin tam karşılığı değildir. Birleşik Krallık'ın \"bazı bölgeler\" işareti taşıyan ama resmi metninde ülkenin neredeyse tamamı için \"gitmeyin\" diyen ülkeler (Sudan, Somali, Libya, Orta Afrika Cumhuriyeti, Ukrayna, Eritre) \"ülkenin büyük bölümü\" olarak gösterilir.", chk:"Son kontrol"},
+en:{eb:"Travel advice · official data from four governments", h1:"What do governments say about this country?", lede:"Travel advice the US, UK, German and Canadian governments give their own citizens, country by country. If a country says “do not travel”, you will see it here.", q:"Search country…", all:"All", red:"At least one says “do not travel”", any:"Any warning",
+ L:{donot:"Do not travel", most:"Avoid travel to most of the country", noness:"Avoid non-essential travel", recon:"Reconsider travel", caution:"Increased caution", parts:"Avoid some areas", normal:"Normal precautions", none:"No warning"}, reg:"stricter advice for some regions", nd:"No separate advice for this country",
+ cnt:(k,n)=>`${k} of ${n} governments say “do not travel”`, upd:"updated", open:"Official page", empty:"No matching country.",
+ trn:"<b>Turkish citizens:</b> each government writes this advice for its own citizens. For the Turkish Foreign Ministry's warnings see <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>; that site does not allow automated reading, so it is not listed here.",
+ m1:"Sources (official open data):", m2:"Levels are each government's own wording and are not exact equivalents. Countries the UK flags as “parts” but whose official text advises against travel to almost the whole country (Sudan, Somalia, Libya, Central African Republic, Ukraine, Eritrea) are shown as “most of the country”.", chk:"Last checked"},
+de:{eb:"Reisehinweise · amtliche Daten von vier Regierungen", h1:"Was sagen Regierungen zu diesem Land?", lede:"Reisehinweise der Regierungen der USA, des Vereinigten Königreichs, Deutschlands und Kanadas für ihre eigenen Bürger, Land für Land. Wenn ein Staat „nicht reisen“ sagt, sehen Sie es hier.", q:"Land suchen…", all:"Alle", red:"Mindestens eine Regierung rät ab", any:"Jede Warnung",
+ L:{donot:"Nicht reisen", most:"Nicht in den Großteil des Landes reisen", noness:"Nur notwendige Reisen", recon:"Reise überdenken", caution:"Erhöhte Vorsicht", parts:"Einige Gebiete meiden", normal:"Übliche Vorsicht", none:"Keine Warnung"}, reg:"strengere Hinweise für einige Regionen", nd:"Kein eigener Hinweis für dieses Land",
+ cnt:(k,n)=>`${k} von ${n} Regierungen sagen „nicht reisen“`, upd:"aktualisiert", open:"Offizielle Seite", empty:"Kein passendes Land.",
+ trn:"<b>Für türkische Staatsbürger:</b> Jede Regierung schreibt diese Hinweise für ihre eigenen Bürger. Die Warnungen des türkischen Außenministeriums finden Sie auf <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>; die Seite erlaubt kein automatisches Auslesen und ist daher hier nicht enthalten.",
+ m1:"Quellen (amtliche offene Daten):", m2:"Die Stufen sind die Formulierungen der jeweiligen Regierung und nicht genau gleichwertig. Länder, die das Vereinigte Königreich als „Teile“ markiert, deren amtlicher Text aber für fast das ganze Land abrät (Sudan, Somalia, Libyen, Zentralafrikanische Republik, Ukraine, Eritrea), erscheinen als „Großteil des Landes“.", chk:"Zuletzt geprüft"},
+fr:{eb:"Conseils aux voyageurs · données officielles de quatre gouvernements", h1:"Que disent les gouvernements de ce pays ?", lede:"Les conseils aux voyageurs que les États-Unis, le Royaume-Uni, l’Allemagne et le Canada donnent à leurs propres citoyens, pays par pays. Si un pays dit « n’y allez pas », vous le verrez ici.", q:"Rechercher un pays…", all:"Tous", red:"Au moins un dit « n’y allez pas »", any:"Toute alerte",
+ L:{donot:"N’y allez pas", most:"Évitez la majeure partie du pays", noness:"Évitez les voyages non essentiels", recon:"Reconsidérez le voyage", caution:"Prudence accrue", parts:"Évitez certaines zones", normal:"Précautions habituelles", none:"Pas d’alerte"}, reg:"conseils plus stricts pour certaines régions", nd:"Pas de conseil distinct pour ce pays",
+ cnt:(k,n)=>`${k} gouvernement(s) sur ${n} disent « n’y allez pas »`, upd:"mis à jour", open:"Page officielle", empty:"Aucun pays correspondant.",
+ trn:"<b>Citoyens turcs :</b> chaque gouvernement rédige ces conseils pour ses propres citoyens. Pour les alertes du ministère turc des Affaires étrangères, voir <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a> ; ce site n’autorise pas la lecture automatique et n’est donc pas repris ici.",
+ m1:"Sources (données ouvertes officielles) :", m2:"Les niveaux reprennent la formulation de chaque gouvernement et ne sont pas des équivalents exacts. Les pays que le Royaume-Uni marque « certaines zones » mais dont le texte officiel déconseille presque tout le territoire (Soudan, Somalie, Libye, République centrafricaine, Ukraine, Érythrée) apparaissent comme « majeure partie du pays ».", chk:"Dernière vérification"},
+nl:{eb:"Reisadviezen · officiële gegevens van vier regeringen", h1:"Wat zeggen regeringen over dit land?", lede:"Reisadviezen die de VS, het VK, Duitsland en Canada aan hun eigen burgers geven, per land. Als een land zegt „niet reizen”, zie je dat hier.", q:"Land zoeken…", all:"Alle", red:"Minstens één zegt „niet reizen”", any:"Elke waarschuwing",
+ L:{donot:"Niet reizen", most:"Grootste deel van het land vermijden", noness:"Alleen noodzakelijke reizen", recon:"Reis heroverwegen", caution:"Extra voorzichtig", parts:"Sommige gebieden vermijden", normal:"Normale voorzorg", none:"Geen waarschuwing"}, reg:"strenger advies voor sommige regio’s", nd:"Geen apart advies voor dit land",
+ cnt:(k,n)=>`${k} van ${n} regeringen zeggen „niet reizen”`, upd:"bijgewerkt", open:"Officiële pagina", empty:"Geen land gevonden.",
+ trn:"<b>Turkse burgers:</b> elke regering schrijft dit advies voor haar eigen burgers. Voor waarschuwingen van het Turkse ministerie van Buitenlandse Zaken zie <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>; die site staat automatisch uitlezen niet toe en staat hier dus niet bij.",
+ m1:"Bronnen (officiële open data):", m2:"De niveaus zijn de eigen bewoordingen van elke regering en niet exact gelijkwaardig. Landen die het VK als „delen” markeert, maar waarvan de officiële tekst bijna het hele land afraadt (Soedan, Somalië, Libië, Centraal-Afrikaanse Republiek, Oekraïne, Eritrea), staan als „grootste deel van het land”.", chk:"Laatst gecontroleerd"},
+es:{eb:"Recomendaciones de viaje · datos oficiales de cuatro gobiernos", h1:"¿Qué dicen los gobiernos de este país?", lede:"Las recomendaciones de viaje que EE. UU., Reino Unido, Alemania y Canadá dan a sus propios ciudadanos, país por país. Si un país dice «no viaje», lo verás aquí.", q:"Buscar país…", all:"Todos", red:"Al menos uno dice «no viaje»", any:"Cualquier aviso",
+ L:{donot:"No viaje", most:"Evite la mayor parte del país", noness:"Evite viajes no esenciales", recon:"Reconsidere el viaje", caution:"Más precaución", parts:"Evite algunas zonas", normal:"Precauciones normales", none:"Sin aviso"}, reg:"aviso más estricto para algunas regiones", nd:"Sin recomendación propia para este país",
+ cnt:(k,n)=>`${k} de ${n} gobiernos dicen «no viaje»`, upd:"actualizado", open:"Página oficial", empty:"Ningún país coincide.",
+ trn:"<b>Ciudadanos turcos:</b> cada gobierno escribe estas recomendaciones para sus propios ciudadanos. Para los avisos del Ministerio de Asuntos Exteriores turco, consulta <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>; ese sitio no permite lectura automática y por eso no aparece aquí.",
+ m1:"Fuentes (datos abiertos oficiales):", m2:"Los niveles son la redacción de cada gobierno y no equivalen exactamente entre sí. Los países que el Reino Unido marca como «partes» pero cuyo texto oficial desaconseja casi todo el territorio (Sudán, Somalia, Libia, República Centroafricana, Ucrania, Eritrea) se muestran como «la mayor parte del país».", chk:"Última comprobación"},
+it:{eb:"Avvisi di viaggio · dati ufficiali di quattro governi", h1:"Cosa dicono i governi di questo paese?", lede:"Gli avvisi di viaggio che Stati Uniti, Regno Unito, Germania e Canada danno ai propri cittadini, paese per paese. Se un paese dice «non andate», lo vedrai qui.", q:"Cerca un paese…", all:"Tutti", red:"Almeno uno dice «non andate»", any:"Qualsiasi avviso",
+ L:{donot:"Non andare", most:"Evitare gran parte del paese", noness:"Solo viaggi essenziali", recon:"Riconsiderare il viaggio", caution:"Maggiore prudenza", parts:"Evitare alcune zone", normal:"Precauzioni normali", none:"Nessun avviso"}, reg:"avviso più severo per alcune regioni", nd:"Nessun avviso specifico per questo paese",
+ cnt:(k,n)=>`${k} governi su ${n} dicono «non andate»`, upd:"aggiornato", open:"Pagina ufficiale", empty:"Nessun paese corrispondente.",
+ trn:"<b>Cittadini turchi:</b> ogni governo scrive questi avvisi per i propri cittadini. Per gli avvisi del Ministero degli Esteri turco vedi <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>; il sito non consente la lettura automatica, quindi non è riportato qui.",
+ m1:"Fonti (dati aperti ufficiali):", m2:"I livelli sono la formulazione di ciascun governo e non si equivalgono esattamente. I paesi che il Regno Unito segna come «alcune zone» ma il cui testo ufficiale sconsiglia quasi tutto il territorio (Sudan, Somalia, Libia, Repubblica Centrafricana, Ucraina, Eritrea) sono indicati come «gran parte del paese».", chk:"Ultimo controllo"},
+ru:{eb:"Рекомендации для путешественников · официальные данные четырёх правительств", h1:"Что говорят правительства об этой стране?", lede:"Рекомендации, которые США, Великобритания, Германия и Канада дают своим гражданам, по странам. Если страна говорит «не ездите», вы увидите это здесь.", q:"Найти страну…", all:"Все", red:"Хотя бы одно говорит «не ездите»", any:"Любое предупреждение",
+ L:{donot:"Не ездить", most:"Не ездить в большую часть страны", noness:"Только необходимые поездки", recon:"Пересмотреть поездку", caution:"Повышенная осторожность", parts:"Избегать некоторых районов", normal:"Обычные меры", none:"Нет предупреждения"}, reg:"более строгие рекомендации для некоторых регионов", nd:"Нет отдельной рекомендации для этой страны",
+ cnt:(k,n)=>`${k} из ${n} правительств говорят «не ездите»`, upd:"обновлено", open:"Официальная страница", empty:"Страна не найдена.",
+ trn:"<b>Гражданам Турции:</b> каждое правительство пишет эти рекомендации для своих граждан. Предупреждения МИД Турции смотрите на <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>; сайт не разрешает автоматическое чтение, поэтому здесь его нет.",
+ m1:"Источники (официальные открытые данные):", m2:"Уровни — это формулировки каждого правительства, они не полностью равнозначны. Страны, которые Великобритания отмечает как «отдельные районы», но в официальном тексте не рекомендует ездить почти во всю страну (Судан, Сомали, Ливия, ЦАР, Украина, Эритрея), показаны как «большая часть страны».", chk:"Последняя проверка"},
+ar:{eb:"نصائح السفر · بيانات رسمية من أربع حكومات", h1:"ماذا تقول الحكومات عن هذا البلد؟", lede:"نصائح السفر التي تقدمها حكومات الولايات المتحدة والمملكة المتحدة وألمانيا وكندا لمواطنيها، حسب البلد. إذا قالت دولة «لا تسافر» فستراه هنا.", q:"ابحث عن دولة…", all:"الكل", red:"حكومة واحدة على الأقل تقول «لا تسافر»", any:"أي تحذير",
+ L:{donot:"لا تسافر", most:"تجنّب معظم أنحاء البلد", noness:"تجنّب السفر غير الضروري", recon:"أعد النظر في السفر", caution:"حذر أكبر", parts:"تجنّب بعض المناطق", normal:"احتياطات عادية", none:"لا تحذير"}, reg:"تحذير أشد لبعض المناطق", nd:"لا توجد نصيحة خاصة بهذا البلد",
+ cnt:(k,n)=>`${k} من ${n} حكومات تقول «لا تسافر»`, upd:"تحديث", open:"الصفحة الرسمية", empty:"لا توجد دولة مطابقة.",
+ trn:"<b>للمواطنين الأتراك:</b> تكتب كل حكومة هذه النصائح لمواطنيها. لتحذيرات وزارة الخارجية التركية راجع <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>؛ هذا الموقع لا يسمح بالقراءة الآلية ولذلك لا يظهر هنا.",
+ m1:"المصادر (بيانات رسمية مفتوحة):", m2:"المستويات هي صياغة كل حكومة وليست متطابقة تمامًا. الدول التي تصنفها المملكة المتحدة «أجزاء» بينما ينصح نصها الرسمي بعدم السفر إلى معظم البلد تقريبًا (السودان، الصومال، ليبيا، جمهورية أفريقيا الوسطى، أوكرانيا، إريتريا) تظهر بوصف «معظم البلد».", chk:"آخر تحقق"},
+zh:{eb:"旅行建议 · 四国政府官方数据", h1:"各国政府如何评价这个国家？", lede:"美国、英国、德国和加拿大政府向本国公民发布的旅行建议，按国家列出。如果某国要求“不要前往”，您会在这里看到。", q:"搜索国家…", all:"全部", red:"至少一国政府要求“不要前往”", any:"任何警告",
+ L:{donot:"不要前往", most:"避免前往该国大部分地区", noness:"避免非必要旅行", recon:"重新考虑行程", caution:"提高警惕", parts:"避免部分地区", normal:"正常防范", none:"无警告"}, reg:"部分地区建议更严格", nd:"未单独发布该国建议",
+ cnt:(k,n)=>`${n}国政府中有${k}国要求“不要前往”`, upd:"更新", open:"官方页面", empty:"没有匹配的国家。",
+ trn:"<b>土耳其公民请注意：</b>这些建议是各国政府为本国公民发布的。土耳其外交部的警告请见 <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a>；该网站不允许自动读取，因此未在此列出。",
+ m1:"来源（官方开放数据）：", m2:"各级别是各国政府自己的措辞，彼此并不完全对应。英国标为“部分地区”但官方原文建议避免前往几乎全国的国家（苏丹、索马里、利比亚、中非共和国、乌克兰、厄立特里亚）显示为“该国大部分地区”。", chk:"最近核实"},
+ja:{eb:"渡航情報 · 4か国政府の公式データ", h1:"各国政府はこの国について何と言っている？", lede:"米国、英国、ドイツ、カナダの政府が自国民に出している渡航情報を国別に表示します。ある国が「渡航中止」を求めていれば、ここで分かります。", q:"国を検索…", all:"すべて", red:"少なくとも1か国が「渡航中止」", any:"何らかの警告",
+ L:{donot:"渡航中止", most:"国の大部分への渡航中止", noness:"不要不急の渡航中止", recon:"渡航の再検討", caution:"十分注意", parts:"一部地域は避ける", normal:"通常の注意", none:"警告なし"}, reg:"一部地域にはより厳しい勧告", nd:"この国について個別の情報なし",
+ cnt:(k,n)=>`${n}か国中${k}か国が「渡航中止」`, upd:"更新", open:"公式ページ", empty:"該当する国はありません。",
+ trn:"<b>トルコ国民の方へ：</b>これらの情報は各国政府が自国民向けに出しているものです。トルコ外務省の警告は <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a> をご覧ください。このサイトは自動読み取りを許可していないため、ここには掲載していません。",
+ m1:"出典（公式オープンデータ）：", m2:"レベルは各国政府の表現であり、完全に同じ意味ではありません。英国が「一部地域」と表示していても公式文書でほぼ全土への渡航中止を勧告している国（スーダン、ソマリア、リビア、中央アフリカ、ウクライナ、エリトリア）は「国の大部分」と表示しています。", chk:"最終確認"}
+};
+let L = "tr", DN = null, filt = "red";
+try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = UI[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(UI[l] ? l : "en");
+const U = k => UI[L][k];
+const cname = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
+const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+// Her hükümetin seviyesini ortak etikete ve renge çevirir: [anahtar, şiddet 0-3, bölgesel ek]
+function lev(g, v){
+  if (!v) return null;
+  if (g==="us") return [["normal","caution","recon","donot"][v[0]-1], v[0]-1, 0];
+  if (g==="ca") return [["normal","caution","noness","donot"][v[0]], v[0], v[1]];
+  if (g==="de") return v[0] ? ["donot",3,0] : v[1] ? ["parts",1,0] : ["none",0,0];
+  if (g==="uk") { const s=v[0]; return s==="A"?["donot",3,0] : s==="Am"?["most",3,0] : s==="E"?["noness",2,0] : s==="Em"?["noness",2,0] : s==="P"?["parts",1,0] : ["none",0,0]; }
+}
+function url(g, v, iso){
+  if (g==="us") return "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination."+v[2]+".html";
+  if (g==="ca") return "https://travel.gc.ca/destinations/"+v[3];
+  if (g==="uk") return "https://www.gov.uk/foreign-travel-advice/"+v[2];
+  return D.kaynaklar.de.url;
+}
+const upd = (g, v) => g==="ca" ? v[2] : g==="de" ? v[2] : v[1];
+const ROWS = Object.entries(D.ulkeler).map(([iso,o]) => {
+  const ls = GOV.map(g => [g, o[g], lev(g, o[g])]);
+  const have = ls.filter(x=>x[2]);
+  return {iso, o, ls, red: have.filter(x=>x[2][1]===3).length, max: Math.max(0,...have.map(x=>x[2][1])), sum: have.reduce((a,x)=>a+x[2][1]+(x[2][2]?.5:0),0), n: have.length};
+});
+function card(r){
+  const U_ = UI[L];
+  const tags = r.ls.map(([g,v,l]) => { const gn = esc(cname(GISO[g])); return l ? `<span class="lv s${l[1]}"><b>${gn}</b>${esc(U_.L[l[0]])}${l[2]?" +":""}</span>` : `<span class="lv na"><b>${gn}</b>–</span>`; }).join("");
+  const det = r.ls.map(([g,v,l]) => { const gn = esc(cname(GISO[g])); if (!l) return `<div class="g"><div class="h"><b>${gn}</b><small>${esc(U_.nd)}</small></div></div>`;
+    return `<div class="g"><div class="h"><b>${gn}</b><span class="lv s${l[1]}">${esc(U_.L[l[0]])}</span>${l[2]?`<small>+ ${esc(U_.reg)}</small>`:""}</div><small>${esc(U_.upd)} ${dt(upd(g,v))} · <a href="${url(g,v,r.iso)}" target="_blank" rel="noopener">${esc(U_.open)}</a></small></div>`; }).join("");
+  return `<li class="row"><details><summary><span class="name">${esc(cname(r.iso))}</span><span class="sc s${r.max}">${r.red}/${r.n}</span><span class="sub">${esc(U_.cnt(r.red, r.n))}</span><span class="gov">${tags}</span></summary><div class="body det">${det}</div></details></li>`;
+}
+function render(){
+  const q = document.getElementById("q").value.trim().toLocaleLowerCase(L);
+  let rows = ROWS.filter(r => r.n);
+  if (q) rows = rows.filter(r => cname(r.iso).toLocaleLowerCase(L).includes(q) || r.iso.toLowerCase()===q);
+  else if (filt==="red") rows = rows.filter(r => r.red);
+  else if (filt==="any") rows = rows.filter(r => r.max>0);
+  rows.sort((a,b) => b.red-a.red || b.sum-a.sum || cname(a.iso).localeCompare(cname(b.iso), L));
+  document.getElementById("list").innerHTML = rows.map(card).join("") || `<p class="empty">${esc(U("empty"))}</p>`;
+  const c = {all: ROWS.filter(r=>r.n).length, red: ROWS.filter(r=>r.red).length, any: ROWS.filter(r=>r.max>0).length};
+  document.getElementById("chips").innerHTML = ["red","any","all"].map(k => `<button class="chip" data-f="${k}" aria-pressed="${!q && filt===k}">${esc(U(k))} <b>${c[k]}</b></button>`).join("");
+}
+function setLang(l){
+  L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
+  try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
+  document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.getElementById("lang").value = l;
+  ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U(k));
+  const qi = document.getElementById("q"); qi.placeholder = U("q"); qi.setAttribute("aria-label", U("q"));
+  document.getElementById("chips").setAttribute("aria-label", U("all"));
+  document.getElementById("trnote").innerHTML = U("trn");
+  const K = D.kaynaklar;
+  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${GOV.map(g => `<a href="${K[g].url}" target="_blank" rel="noopener">${esc(K[g].ad)}</a> (<a href="${K[g].veri}" target="_blank" rel="noopener">data</a>)`).join(" · ")}.</p><p>${esc(U("m2"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p>`;
+  render();
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filt = b.dataset.f; document.getElementById("q").value = ""; render(); });
+setLang(L);
+</script>

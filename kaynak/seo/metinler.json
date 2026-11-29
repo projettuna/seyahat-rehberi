@@ -1,68 +1,326 @@
 {
-  "_not": "SEO metinleri. {c}=ülke adı, {y}=yıl, {d}=son kontrol tarihi. Başlıklar Google otomatik tamamlama sorgularına göre seçildi (29.11.2026): 'X vize istiyor mu', 'vize istemeyen ülkeler 2026', 'do i need a visa for turkey from X', 'виза в турцию для граждан X', 'تأشيرة تركيا للX', 'türkei visum für X'.",
-  "ev": {
-    "tr": ["VeroTrip: Resmi kaynaklı vize ve seyahat rehberi", "Vize istemeyen ülkeler, Türkiye'ye giriş vizesi, sıla yolu, gümrük limitleri, konsolosluklar ve sahte vize sitesi kontrolü. Her bilgi resmi kaynağa ve son kontrol tarihine bağlı."],
-    "en": ["VeroTrip: Official-source visa and travel guide", "Turkey visa requirements by nationality, embassies and consulates, travel advice, eSIM and travel checklists. Every fact linked to an official source with its last-checked date."],
-    "de": ["VeroTrip: Reiseführer mit amtlichen Quellen", "Türkei-Visum nach Staatsangehörigkeit, Botschaften und Konsulate, Reisehinweise, eSIM und Checklisten. Jede Angabe mit amtlicher Quelle und Prüfdatum."],
-    "fr": ["VeroTrip : guide de voyage aux sources officielles", "Visa pour la Turquie selon la nationalité, ambassades et consulats, conseils aux voyageurs, eSIM et listes de contrôle. Chaque information liée à une source officielle datée."],
-    "nl": ["VeroTrip: reisgids met officiële bronnen", "Visum Turkije per nationaliteit, ambassades en consulaten, reisadviezen, eSIM en checklists. Elk gegeven gekoppeld aan een officiële bron met controledatum."],
-    "es": ["VeroTrip: guía de viaje con fuentes oficiales", "Visado para Turquía por nacionalidad, embajadas y consulados, recomendaciones de viaje, eSIM y listas de control. Cada dato enlazado a una fuente oficial con fecha de revisión."],
-    "it": ["VeroTrip: guida di viaggio con fonti ufficiali", "Visto per la Turchia per nazionalità, ambasciate e consolati, avvisi di viaggio, eSIM e checklist. Ogni dato collegato a una fonte ufficiale con data di verifica."],
-    "ru": ["VeroTrip: путеводитель по официальным источникам", "Нужна ли виза в Турцию по гражданству, посольства и консульства, рекомендации для путешественников, eSIM и чек-листы. Каждый факт со ссылкой на официальный источник и датой проверки."],
-    "ar": ["VeroTrip: دليل سفر من المصادر الرسمية", "هل تحتاج تأشيرة لتركيا حسب الجنسية، السفارات والقنصليات، نصائح السفر، شرائح eSIM وقوائم التحقق. كل معلومة مرتبطة بمصدر رسمي وتاريخ آخر تحقق."],
-    "zh": ["VeroTrip：基于官方来源的签证与旅行指南", "按国籍查询土耳其签证要求、使馆与领事馆、旅行建议、eSIM和出行清单。每条信息都附官方来源和最后核对日期。"],
-    "ja": ["VeroTrip：公式情報に基づくビザ・旅行ガイド", "国籍別のトルコビザ要否、大使館・領事館、渡航情報、eSIM、旅行チェックリスト。すべての情報に公式の出典と最終確認日を記載。"]
+ "_not": "SEO metinleri. {c}=ülke adı, {y}=yıl, {d}=son kontrol tarihi. Başlıklar Google otomatik tamamlama sorgularına göre seçildi (29.11.2026): 'X vize istiyor mu', 'vize istemeyen ülkeler 2026', 'do i need a visa for turkey from X', 'виза в турцию для граждан X', 'تأشيرة تركيا للX', 'türkei visum für X'.",
+ "ev": {
+  "tr": [
+   "VeroTrip: Resmi kaynaklı vize ve seyahat rehberi",
+   "Vize istemeyen ülkeler, Türkiye'ye giriş vizesi, sıla yolu, gümrük limitleri, konsolosluklar ve sahte vize sitesi kontrolü. Her bilgi resmi kaynağa ve son kontrol tarihine bağlı."
+  ],
+  "en": [
+   "VeroTrip: Official-source visa and travel guide",
+   "Turkey visa requirements by nationality, embassies and consulates, travel advice, eSIM and travel checklists. Every fact linked to an official source with its last-checked date."
+  ],
+  "de": [
+   "VeroTrip: Reiseführer mit amtlichen Quellen",
+   "Türkei-Visum nach Staatsangehörigkeit, Botschaften und Konsulate, Reisehinweise, eSIM und Checklisten. Jede Angabe mit amtlicher Quelle und Prüfdatum."
+  ],
+  "fr": [
+   "VeroTrip : guide de voyage aux sources officielles",
+   "Visa pour la Turquie selon la nationalité, ambassades et consulats, conseils aux voyageurs, eSIM et listes de contrôle. Chaque information liée à une source officielle datée."
+  ],
+  "nl": [
+   "VeroTrip: reisgids met officiële bronnen",
+   "Visum Turkije per nationaliteit, ambassades en consulaten, reisadviezen, eSIM en checklists. Elk gegeven gekoppeld aan een officiële bron met controledatum."
+  ],
+  "es": [
+   "VeroTrip: guía de viaje con fuentes oficiales",
+   "Visado para Turquía por nacionalidad, embajadas y consulados, recomendaciones de viaje, eSIM y listas de control. Cada dato enlazado a una fuente oficial con fecha de revisión."
+  ],
+  "it": [
+   "VeroTrip: guida di viaggio con fonti ufficiali",
+   "Visto per la Turchia per nazionalità, ambasciate e consolati, avvisi di viaggio, eSIM e checklist. Ogni dato collegato a una fonte ufficiale con data di verifica."
+  ],
+  "ru": [
+   "VeroTrip: путеводитель по официальным источникам",
+   "Нужна ли виза в Турцию по гражданству, посольства и консульства, рекомендации для путешественников, eSIM и чек-листы. Каждый факт со ссылкой на официальный источник и датой проверки."
+  ],
+  "ar": [
+   "VeroTrip: دليل سفر من المصادر الرسمية",
+   "هل تحتاج تأشيرة لتركيا حسب الجنسية، السفارات والقنصليات، نصائح السفر، شرائح eSIM وقوائم التحقق. كل معلومة مرتبطة بمصدر رسمي وتاريخ آخر تحقق."
+  ],
+  "zh": [
+   "VeroTrip：基于官方来源的签证与旅行指南",
+   "按国籍查询土耳其签证要求、使馆与领事馆、旅行建议、eSIM和出行清单。每条信息都附官方来源和最后核对日期。"
+  ],
+  "ja": [
+   "VeroTrip：公式情報に基づくビザ・旅行ガイド",
+   "国籍別のトルコビザ要否、大使館・領事館、渡航情報、eSIM、旅行チェックリスト。すべての情報に公式の出典と最終確認日を記載。"
+  ]
+ },
+ "rota": {
+  "vize": {
+   "tr": [
+    "Vize İstemeyen Ülkeler {y}: Türk Pasaportuyla 198 Ülke",
+    "Türk vatandaşları hangi ülkeye vizesiz gidebilir? Vizesiz, kapıda vize, e-vize ve vize gereken ülkeler; Dışişleri Bakanlığı'nın metni kelimesi kelimesine, son kontrol {d}."
+   ]
   },
-  "rota": {
-    "vize": {"tr": ["Vize İstemeyen Ülkeler {y}: Türk Pasaportuyla 198 Ülke", "Türk vatandaşları hangi ülkeye vizesiz gidebilir? Vizesiz, kapıda vize, e-vize ve vize gereken ülkeler; Dışişleri Bakanlığı'nın metni kelimesi kelimesine, son kontrol {d}."]},
-    "vize-giris": {
-      "tr": ["Türkiye'ye Giriş Vizesi: Hangi Ülke Vatandaşı Vize İster? ({y})", "200 ülkenin vatandaşları Türkiye'ye vizesiz mi, e-Vize ile mi, konsolosluktan vizeyle mi girer? Dışişleri Bakanlığı'nın resmi metni, son kontrol {d}."],
-      "en": ["Turkey Visa Requirements by Nationality ({y})", "Do you need a visa for Turkey? Visa-free, e-Visa or embassy visa for 200 nationalities, from the official text of Türkiye's Ministry of Foreign Affairs, last checked {d}."],
-      "de": ["Türkei Visum: Visumpflicht nach Staatsangehörigkeit ({y})", "Brauche ich ein Visum für die Türkei? Visumfrei, e-Visum oder Botschaftsvisum für 200 Staatsangehörigkeiten, nach dem amtlichen Text des türkischen Außenministeriums, geprüft {d}."],
-      "fr": ["Visa Turquie : faut-il un visa selon la nationalité ? ({y})", "Visa pour la Turquie : exemption, e-Visa ou visa consulaire pour 200 nationalités, d'après le texte officiel du ministère turc des Affaires étrangères, vérifié le {d}."],
-      "nl": ["Visum Turkije: visumplicht per nationaliteit ({y})", "Heb je een visum nodig voor Turkije? Visumvrij, e-Visum of visum via de ambassade voor 200 nationaliteiten, volgens de officiële tekst van het Turkse ministerie van Buitenlandse Zaken, gecontroleerd {d}."],
-      "es": ["Visado Turquía: requisitos por nacionalidad ({y})", "¿Necesito visado para Turquía? Exención, e-Visa o visado consular para 200 nacionalidades, según el texto oficial del Ministerio de Asuntos Exteriores de Turquía, revisado el {d}."],
-      "it": ["Visto Turchia: serve il visto? Requisiti per nazionalità ({y})", "Serve il visto per la Turchia? Esenzione, e-Visa o visto consolare per 200 nazionalità, secondo il testo ufficiale del Ministero degli Esteri turco, verificato il {d}."],
-      "ru": ["Виза в Турцию {y}: нужна или нет — по гражданству", "Нужна ли виза в Турцию: безвизовый въезд, электронная виза или виза в консульстве для граждан 200 стран. Официальный текст МИД Турции, проверено {d}."],
-      "ar": ["تأشيرة تركيا {y}: هل تحتاج تأشيرة؟ حسب الجنسية", "هل تحتاج تأشيرة لدخول تركيا؟ إعفاء أو تأشيرة إلكترونية أو تأشيرة من القنصلية لمواطني 200 دولة، وفق النص الرسمي لوزارة الخارجية التركية، آخر تحقق {d}."],
-      "zh": ["土耳其签证要求{y}：按国籍查询是否需要签证", "去土耳其需要签证吗？200个国家公民的免签、电子签证或使领馆签证规定，依据土耳其外交部官方文本，核对日期 {d}。"],
-      "ja": ["トルコビザは必要？国籍別の入国条件（{y}年）", "トルコ入国にビザは必要か。200か国の国籍別にビザ免除・電子ビザ・大使館ビザを、トルコ外務省の公式文書に基づき掲載（確認日 {d}）。"]
-    },
-    "kara-yolu": {"tr": ["Sıla Yolu Rehberi {y}: Vinyet, Otoyol Ücretleri ve Rotalar", "Almanya'dan Türkiye'ye sıla yolu: batı, doğu ve feribot rotaları, ülke ülke vinyet ve otoyol ücretleri, hız limitleri, zorunlu ekipman ve yakıt fiyatları; resmi kaynaklardan."]},
-    "kara-yolu-giris": {"tr": ["Gümrük Muafiyet Limitleri {y}: Sigara, Alkol, Parfüm, Telefon", "Türkiye'ye girişte gümrük limitleri: 600 sigara, 1 litre alkol, 430 € hediyelik eşya ve telefon kuralları; Ticaret Bakanlığı kaynaklı."]},
-    "kara-yolu-kapilar": {"tr": ["Sınır Kapıları: Kapıkule, İpsala, Pazarkule ve Karşı Kapılar", "Bulgaristan ve Yunanistan sınır kapıları, karşı taraftaki adlarıyla; Ticaret Bakanlığı listesi."]},
-    "kara-yolu-liste": {"tr": ["Sıla Yolu Kontrol Listesi: Yola Çıkmadan Önce", "Pasaport, yeşil kart, vinyet, HGS ve zorunlu ekipman: araçla yurt dışına çıkmadan önce işaretleyerek kontrol edin."]},
-    "basvuru": {"tr": ["Schengen Vize Başvurusu Resmi Siteleri: iDATA, VFS, BLS, Kosmos", "10 Schengen ülkesinin Türkiye'deki resmi vize başvuru adresleri, aracı kurumları ve resmi alan adları; her bilgi resmi kaynağa bağlı."]},
-    "dogrulayici": {"tr": ["Bu Site Resmi mi? Sahte Vize ve e-Vize Sitesi Kontrolü", "Vize randevusu, e-vize ya da vinyet için açtığınız sitenin resmi olup olmadığını kontrol edin; resmi alan adları listesi ve kaynakları."]},
-    "konsolosluk": {"tr": ["Türk Konsoloslukları ve Büyükelçilikleri: 146 Ülke", "Yurt dışındaki 256 Türk temsilciliği, ülke ve şehre göre; her birinin resmi sitesi. Dışişleri Bakanlığı listesi."]},
-    "esim": {"tr": ["Yurt Dışı eSIM ve İnternet Paketleri Karşılaştırması {y}", "Türk operatörlerinin yurt dışı paketleri ve eSIM uygulamaları TL fiyatlarıyla; Türkiye'den erişimi engelli sağlayıcılar işaretli."]},
-    "kontrol": {"tr": ["Yurt Dışı Çıkış Harcı ve Seyahat Kontrol Listesi {y}", "Uçak, araç, otobüs ya da feribot: pasaport, vize, yurt dışı çıkış harcı, nakit beyanı, yeşil kart ve gümrük adımları resmi kaynaklarıyla."]}
+  "vize-giris": {
+   "tr": [
+    "Türkiye'ye Giriş Vizesi: Hangi Ülke Vatandaşı Vize İster? ({y})",
+    "200 ülkenin vatandaşları Türkiye'ye vizesiz mi, e-Vize ile mi, konsolosluktan vizeyle mi girer? Dışişleri Bakanlığı'nın resmi metni, son kontrol {d}."
+   ],
+   "en": [
+    "Turkey Visa Requirements by Nationality ({y})",
+    "Do you need a visa for Turkey? Visa-free, e-Visa or embassy visa for 200 nationalities, from the official text of Türkiye's Ministry of Foreign Affairs, last checked {d}."
+   ],
+   "de": [
+    "Türkei Visum: Visumpflicht nach Staatsangehörigkeit ({y})",
+    "Brauche ich ein Visum für die Türkei? Visumfrei, e-Visum oder Botschaftsvisum für 200 Staatsangehörigkeiten, nach dem amtlichen Text des türkischen Außenministeriums, geprüft {d}."
+   ],
+   "fr": [
+    "Visa Turquie : faut-il un visa selon la nationalité ? ({y})",
+    "Visa pour la Turquie : exemption, e-Visa ou visa consulaire pour 200 nationalités, d'après le texte officiel du ministère turc des Affaires étrangères, vérifié le {d}."
+   ],
+   "nl": [
+    "Visum Turkije: visumplicht per nationaliteit ({y})",
+    "Heb je een visum nodig voor Turkije? Visumvrij, e-Visum of visum via de ambassade voor 200 nationaliteiten, volgens de officiële tekst van het Turkse ministerie van Buitenlandse Zaken, gecontroleerd {d}."
+   ],
+   "es": [
+    "Visado Turquía: requisitos por nacionalidad ({y})",
+    "¿Necesito visado para Turquía? Exención, e-Visa o visado consular para 200 nacionalidades, según el texto oficial del Ministerio de Asuntos Exteriores de Turquía, revisado el {d}."
+   ],
+   "it": [
+    "Visto Turchia: serve il visto? Requisiti per nazionalità ({y})",
+    "Serve il visto per la Turchia? Esenzione, e-Visa o visto consolare per 200 nazionalità, secondo il testo ufficiale del Ministero degli Esteri turco, verificato il {d}."
+   ],
+   "ru": [
+    "Виза в Турцию {y}: нужна или нет — по гражданству",
+    "Нужна ли виза в Турцию: безвизовый въезд, электронная виза или виза в консульстве для граждан 200 стран. Официальный текст МИД Турции, проверено {d}."
+   ],
+   "ar": [
+    "تأشيرة تركيا {y}: هل تحتاج تأشيرة؟ حسب الجنسية",
+    "هل تحتاج تأشيرة لدخول تركيا؟ إعفاء أو تأشيرة إلكترونية أو تأشيرة من القنصلية لمواطني 200 دولة، وفق النص الرسمي لوزارة الخارجية التركية، آخر تحقق {d}."
+   ],
+   "zh": [
+    "土耳其签证要求{y}：按国籍查询是否需要签证",
+    "去土耳其需要签证吗？200个国家公民的免签、电子签证或使领馆签证规定，依据土耳其外交部官方文本，核对日期 {d}。"
+   ],
+   "ja": [
+    "トルコビザは必要？国籍別の入国条件（{y}年）",
+    "トルコ入国にビザは必要か。200か国の国籍別にビザ免除・電子ビザ・大使館ビザを、トルコ外務省の公式文書に基づき掲載（確認日 {d}）。"
+   ]
   },
-  "giris": {
-    "tr": {"t": "{c} vatandaşları Türkiye'ye vizesiz girebilir mi? ({y})", "liste": "Ülke ülke Türkiye vize kuralları", "tum": "Tüm ülkeler"},
-    "en": {"t": "Do {c} citizens need a visa for Turkey? ({y})", "liste": "Turkey visa rules by nationality", "tum": "All countries"},
-    "de": {"t": "Türkei-Visum für Staatsangehörige von {c} ({y})", "liste": "Türkei-Visumregeln nach Staatsangehörigkeit", "tum": "Alle Länder"},
-    "fr": {"t": "Visa pour la Turquie – {c} : faut-il un visa ? ({y})", "liste": "Règles de visa pour la Turquie par nationalité", "tum": "Tous les pays"},
-    "nl": {"t": "Visum Turkije – {c}: is een visum nodig? ({y})", "liste": "Visumregels Turkije per nationaliteit", "tum": "Alle landen"},
-    "es": {"t": "Visado para Turquía – {c}: ¿se necesita visado? ({y})", "liste": "Requisitos de visado de Turquía por nacionalidad", "tum": "Todos los países"},
-    "it": {"t": "Visto per la Turchia – {c}: serve il visto? ({y})", "liste": "Regole sul visto per la Turchia per nazionalità", "tum": "Tutti i paesi"},
-    "ru": {"t": "Виза в Турцию — {c}: нужна или нет ({y})", "liste": "Визовые правила Турции по гражданству", "tum": "Все страны"},
-    "ar": {"t": "تأشيرة تركيا لمواطني {c}: هل تحتاج تأشيرة؟ ({y})", "liste": "قواعد تأشيرة تركيا حسب الجنسية", "tum": "كل الدول"},
-    "zh": {"t": "{c}公民去土耳其需要签证吗？（{y}）", "liste": "按国籍查询土耳其签证规定", "tum": "所有国家"},
-    "ja": {"t": "{c}国籍の方はトルコにビザが必要？（{y}年）", "liste": "国籍別トルコビザ規定", "tum": "すべての国"}
+  "kara-yolu": {
+   "tr": [
+    "Sıla Yolu Rehberi {y}: Vinyet, Otoyol Ücretleri ve Rotalar",
+    "Almanya'dan Türkiye'ye sıla yolu: batı, doğu ve feribot rotaları, ülke ülke vinyet ve otoyol ücretleri, hız limitleri, zorunlu ekipman ve yakıt fiyatları; resmi kaynaklardan."
+   ]
   },
-  "turk": {"t": "{c} vize istiyor mu? Türk vatandaşları için vize ({y})", "liste": "Ülke ülke vize durumu", "tum": "Tüm ülkeler", "basvuru": "{c} vize başvurusu: resmi site ve başvuru yeri", "durum": "Durum", "sure": "Kalış süresi"},
-  "ui": {
-    "tr": {"ana": "Ana sayfa", "kaynak": "Kaynak", "kontrol": "son kontrol"},
-    "en": {"ana": "Home", "kaynak": "Source", "kontrol": "last checked"},
-    "de": {"ana": "Startseite", "kaynak": "Quelle", "kontrol": "zuletzt geprüft"},
-    "fr": {"ana": "Accueil", "kaynak": "Source", "kontrol": "vérifié le"},
-    "nl": {"ana": "Home", "kaynak": "Bron", "kontrol": "laatst gecontroleerd"},
-    "es": {"ana": "Inicio", "kaynak": "Fuente", "kontrol": "revisado"},
-    "it": {"ana": "Home", "kaynak": "Fonte", "kontrol": "verificato"},
-    "ru": {"ana": "Главная", "kaynak": "Источник", "kontrol": "проверено"},
-    "ar": {"ana": "الرئيسية", "kaynak": "المصدر", "kontrol": "آخر تحقق"},
-    "zh": {"ana": "首页", "kaynak": "来源", "kontrol": "核对日期"},
-    "ja": {"ana": "ホーム", "kaynak": "出典", "kontrol": "確認日"}
+  "kara-yolu-giris": {
+   "tr": [
+    "Gümrük Muafiyet Limitleri {y}: Sigara, Alkol, Parfüm, Telefon",
+    "Türkiye'ye girişte gümrük limitleri: 600 sigara, 1 litre alkol, 430 € hediyelik eşya ve telefon kuralları; Ticaret Bakanlığı kaynaklı."
+   ]
+  },
+  "kara-yolu-kapilar": {
+   "tr": [
+    "Sınır Kapıları: Kapıkule, İpsala, Pazarkule ve Karşı Kapılar",
+    "Bulgaristan ve Yunanistan sınır kapıları, karşı taraftaki adlarıyla; Ticaret Bakanlığı listesi."
+   ]
+  },
+  "kara-yolu-liste": {
+   "tr": [
+    "Sıla Yolu Kontrol Listesi: Yola Çıkmadan Önce",
+    "Pasaport, yeşil kart, vinyet, HGS ve zorunlu ekipman: araçla yurt dışına çıkmadan önce işaretleyerek kontrol edin."
+   ]
+  },
+  "basvuru": {
+   "tr": [
+    "Schengen Vize Başvurusu Resmi Siteleri: iDATA, VFS, BLS, Kosmos",
+    "10 Schengen ülkesinin Türkiye'deki resmi vize başvuru adresleri, aracı kurumları ve resmi alan adları; her bilgi resmi kaynağa bağlı."
+   ]
+  },
+  "dogrulayici": {
+   "tr": [
+    "Bu Site Resmi mi? Sahte Vize ve e-Vize Sitesi Kontrolü",
+    "Vize randevusu, e-vize ya da vinyet için açtığınız sitenin resmi olup olmadığını kontrol edin; resmi alan adları listesi ve kaynakları."
+   ]
+  },
+  "konsolosluk": {
+   "tr": [
+    "Türk Konsoloslukları ve Büyükelçilikleri: 146 Ülke",
+    "Yurt dışındaki 256 Türk temsilciliği, ülke ve şehre göre; her birinin resmi sitesi. Dışişleri Bakanlığı listesi."
+   ]
+  },
+  "esim": {
+   "tr": [
+    "Yurt Dışı eSIM ve İnternet Paketleri Karşılaştırması {y}",
+    "Türk operatörlerinin yurt dışı paketleri ve eSIM uygulamaları TL fiyatlarıyla; Türkiye'den erişimi engelli sağlayıcılar işaretli."
+   ]
+  },
+  "kontrol": {
+   "tr": [
+    "Yurt Dışı Çıkış Harcı ve Seyahat Kontrol Listesi {y}",
+    "Uçak, araç, otobüs ya da feribot: pasaport, vize, yurt dışı çıkış harcı, nakit beyanı, yeşil kart ve gümrük adımları resmi kaynaklarıyla."
+   ]
   }
+ },
+ "giris": {
+  "tr": {
+   "t": "{c} vatandaşları Türkiye'ye vizesiz girebilir mi? ({y})",
+   "liste": "Ülke ülke Türkiye vize kuralları",
+   "tum": "Tüm ülkeler"
+  },
+  "en": {
+   "t": "Do {c} citizens need a visa for Turkey? ({y})",
+   "liste": "Turkey visa rules by nationality",
+   "tum": "All countries"
+  },
+  "de": {
+   "t": "Türkei-Visum für Staatsangehörige von {c} ({y})",
+   "liste": "Türkei-Visumregeln nach Staatsangehörigkeit",
+   "tum": "Alle Länder"
+  },
+  "fr": {
+   "t": "Visa pour la Turquie – {c} : faut-il un visa ? ({y})",
+   "liste": "Règles de visa pour la Turquie par nationalité",
+   "tum": "Tous les pays"
+  },
+  "nl": {
+   "t": "Visum Turkije – {c}: is een visum nodig? ({y})",
+   "liste": "Visumregels Turkije per nationaliteit",
+   "tum": "Alle landen"
+  },
+  "es": {
+   "t": "Visado para Turquía – {c}: ¿se necesita visado? ({y})",
+   "liste": "Requisitos de visado de Turquía por nacionalidad",
+   "tum": "Todos los países"
+  },
+  "it": {
+   "t": "Visto per la Turchia – {c}: serve il visto? ({y})",
+   "liste": "Regole sul visto per la Turchia per nazionalità",
+   "tum": "Tutti i paesi"
+  },
+  "ru": {
+   "t": "Виза в Турцию — {c}: нужна или нет ({y})",
+   "liste": "Визовые правила Турции по гражданству",
+   "tum": "Все страны"
+  },
+  "ar": {
+   "t": "تأشيرة تركيا لمواطني {c}: هل تحتاج تأشيرة؟ ({y})",
+   "liste": "قواعد تأشيرة تركيا حسب الجنسية",
+   "tum": "كل الدول"
+  },
+  "zh": {
+   "t": "{c}公民去土耳其需要签证吗？（{y}）",
+   "liste": "按国籍查询土耳其签证规定",
+   "tum": "所有国家"
+  },
+  "ja": {
+   "t": "{c}国籍の方はトルコにビザが必要？（{y}年）",
+   "liste": "国籍別トルコビザ規定",
+   "tum": "すべての国"
+  }
+ },
+ "turk": {
+  "t": "{c} vize istiyor mu? Türk vatandaşları için vize ({y})",
+  "liste": "Ülke ülke vize durumu",
+  "tum": "Tüm ülkeler",
+  "basvuru": "{c} vize başvurusu: resmi site ve başvuru yeri",
+  "durum": "Durum",
+  "sure": "Kalış süresi",
+  "ulke": "{c} hakkında her şey: vize, konsolosluk, acil numara"
+ },
+ "ui": {
+  "tr": {
+   "ana": "Ana sayfa",
+   "kaynak": "Kaynak",
+   "kontrol": "son kontrol"
+  },
+  "en": {
+   "ana": "Home",
+   "kaynak": "Source",
+   "kontrol": "last checked"
+  },
+  "de": {
+   "ana": "Startseite",
+   "kaynak": "Quelle",
+   "kontrol": "zuletzt geprüft"
+  },
+  "fr": {
+   "ana": "Accueil",
+   "kaynak": "Source",
+   "kontrol": "vérifié le"
+  },
+  "nl": {
+   "ana": "Home",
+   "kaynak": "Bron",
+   "kontrol": "laatst gecontroleerd"
+  },
+  "es": {
+   "ana": "Inicio",
+   "kaynak": "Fuente",
+   "kontrol": "revisado"
+  },
+  "it": {
+   "ana": "Home",
+   "kaynak": "Fonte",
+   "kontrol": "verificato"
+  },
+  "ru": {
+   "ana": "Главная",
+   "kaynak": "Источник",
+   "kontrol": "проверено"
+  },
+  "ar": {
+   "ana": "الرئيسية",
+   "kaynak": "المصدر",
+   "kontrol": "آخر تحقق"
+  },
+  "zh": {
+   "ana": "首页",
+   "kaynak": "来源",
+   "kontrol": "核对日期"
+  },
+  "ja": {
+   "ana": "ホーム",
+   "kaynak": "出典",
+   "kontrol": "確認日"
+  }
+ },
+ "ulke": {
+  "tr": [
+   "{c} Seyahat Rehberi: Vize, Konsolosluk, Acil Numara ({y})",
+   "{c} için Türk pasaportuyla vize durumu, başvuru yeri, Türk temsilcilikleri, Türkiye'ye giriş kuralı, acil numara ve resmi seyahat tavsiyesi; her bilgi resmi kaynaklı."
+  ],
+  "en": [
+   "{c} Travel Guide: Visa, Embassies, Emergency Number ({y})",
+   "{c}: visa rules for Türkiye, Turkish embassies and consulates, emergency number and official travel advice, each linked to an official source."
+  ],
+  "de": [
+   "{c} Reiseinfos: Visum, Botschaften, Notruf ({y})",
+   "{c}: Visumregeln für die Türkei, türkische Vertretungen, Notrufnummer und amtliche Reisehinweise, jeweils mit amtlicher Quelle."
+  ],
+  "fr": [
+   "{c} : visa, ambassades, numéro d'urgence ({y})",
+   "{c} : règles de visa pour la Turquie, représentations turques, numéro d'urgence et conseils officiels aux voyageurs, avec sources officielles."
+  ],
+  "nl": [
+   "{c} reisinformatie: visum, ambassades, alarmnummer ({y})",
+   "{c}: visumregels voor Turkije, Turkse vertegenwoordigingen, alarmnummer en officieel reisadvies, met officiële bronnen."
+  ],
+  "es": [
+   "{c}: visado, embajadas y número de emergencia ({y})",
+   "{c}: requisitos de visado para Turquía, representaciones turcas, número de emergencia y recomendaciones oficiales de viaje, con fuentes oficiales."
+  ],
+  "it": [
+   "{c}: visto, ambasciate e numero di emergenza ({y})",
+   "{c}: regole sul visto per la Turchia, rappresentanze turche, numero di emergenza e avvisi ufficiali di viaggio, con fonti ufficiali."
+  ],
+  "ru": [
+   "{c}: визы, посольства, экстренный номер ({y})",
+   "{c}: визовые правила для Турции, турецкие представительства, экстренный номер и официальные рекомендации, со ссылками на источники."
+  ],
+  "ar": [
+   "{c}: التأشيرة والسفارات ورقم الطوارئ ({y})",
+   "{c}: قواعد تأشيرة تركيا، البعثات التركية، رقم الطوارئ ونصائح السفر الرسمية، مع المصادر الرسمية."
+  ],
+  "zh": [
+   "{c}旅行指南：签证、使领馆、紧急电话（{y}）",
+   "{c}：土耳其签证规定、土耳其驻外使领馆、紧急电话和官方旅行建议，均附官方来源。"
+  ],
+  "ja": [
+   "{c}渡航ガイド：ビザ・大使館・緊急番号（{y}年）",
+   "{c}：トルコのビザ規定、トルコ大使館・領事館、緊急番号、公式の渡航情報。すべて公式の出典付き。"
+  ]
+ }
 }

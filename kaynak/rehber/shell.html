@@ -253,7 +253,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .ctop{display:flex;align-items:center;gap:var(--s5);margin-bottom:var(--s6)}
 .ctop h1{font-size:var(--t-display);letter-spacing:-.035em;line-height:1.02}
 .ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
-.kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(45%,230px),1fr))}
 .kpi{display:grid;gap:var(--s2);align-content:start;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;color:var(--ink);transition:transform .2s}
 .kpi:hover{transform:translateY(-2px)}
 .kpi .kl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
@@ -342,6 +342,10 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .tool2 h3{color:#fff;font-size:1.35rem} .tool2 p{margin:0;opacity:.85;font-size:var(--t-sm);flex:1}
 .tool2 .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-top:var(--s3)} .tool2 .go svg{width:16px;height:16px;transition:transform .2s} .tool2:hover .go svg{transform:translateX(3px)}
 @media (max-width:640px){.dests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding:var(--s1) var(--gut) var(--s4);scrollbar-width:none}.dests::-webkit-scrollbar{display:none}.dest{flex:0 0 140px;scroll-snap-align:start}.tool2{min-height:0}}
+main>*,.cblock>*,.wzres>*{min-width:0}
+.ctop h1{overflow-wrap:anywhere}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin-top:var(--s4)}
+.facts span{display:inline-flex;align-items:baseline;gap:8px}.facts small{font-size:var(--t-xs);color:var(--muted);font-weight:600}.facts b{font-family:var(--f-display);font-size:1.1rem}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -629,7 +633,7 @@ const uu = k => ((ULKEUI[L]||{})[k] ?? ULKEUI.en[k]);
 const fmt = (s, o) => String(s).replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 let _dn = {};
 const cName = iso => { try { _dn[L] = _dn[L] || new Intl.DisplayNames([L], {type:"region"}); const n = _dn[L].of(iso); if (n && n !== iso) return n; } catch(e) {} const o = ULKE.ulkeler[iso]||{}; return (L==="tr" ? o.ad : o.en) || o.en || o.ad || iso; };
-const flag = (iso, cls) => '<img class="flag'+(cls?' '+cls:'')+'" src="bayrak/'+iso.toLowerCase()+'.svg" alt="" loading="lazy" width="40" height="30">';
+const flag = (iso, cls) => '<img class="flag'+(cls?' '+cls:'')+'" src="'+(location.protocol==="file:"?"":"/")+'bayrak/'+iso.toLowerCase()+'.svg" alt="" loading="lazy" width="40" height="30">';
 const ST_CLS = {vizesiz:"ok", on_izin:"info", evize:"info", kosullu_evize:"info", kapida:"info", vize:"warn", ozel:"plan"};
 const stPill = d => d ? '<span class="st '+(ST_CLS[d]||"plan")+'">'+esc((uu("st")||{})[d]||d)+'</span>' : "";
 const dmy = t => t ? t.split("-").reverse().join(".") : "";
@@ -644,7 +648,8 @@ function viewCountry(iso){
   if (o.vg) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
   if (o.tv) k.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
   if (o.tk) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(x=>x[0]).join(", "))+'</span></a>');
-  h += '<div class="kpis">'+k.join("")+'</div></section>';
+  const ek = o.ek || {}, facts = [ek.para?[uu("cur"), ek.para]:null, ek.acil?[uu("sos"), ek.acil]:null].filter(Boolean);
+  h += '<div class="kpis">'+k.join("")+'</div>'+(facts.length?'<div class="facts">'+facts.map(f=>'<span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></span>').join("")+(ek.kaynak?ek.kaynak.map(x=>'<a class="src" href="'+esc(x[1])+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(uu("checked"))+' '+esc(dmy(ek.son_kontrol))+'</a>').slice(0,1).join(""):'')+'</div>':'')+'</section>';
   // Vize ve başvuru
   let v = '';
   if (o.vt && L==="tr") v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';

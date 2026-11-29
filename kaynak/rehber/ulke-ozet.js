@@ -4,7 +4,7 @@ const fs = require('fs'); const P = '/mnt/project-files/';
 const J = f => { try { return JSON.parse(fs.readFileSync(P + f, 'utf8')); } catch (e) { return null; } };
 const vt = J('vize/turk-vatandaslari.json'), vg = J('vize/turkiyeye-giris.json'), bv = J('basvuru/ulkeler.json'),
       tk = J('konsolosluk/yurtdisindaki-turk-temsilcilikleri.json'), yk = J('konsolosluk/turkiyedeki-yabanci-temsilcilikler.json'),
-      tv = J('tavsiye/tavsiyeler.json'), sg = J('saglik/saglik.json'), ek = J('ulke/ulke-bilgi.json') || {};
+      tv = J('tavsiye/tavsiyeler.json'), sg = J('saglik/saglik.json'), ek = (J('ulke/ulke-bilgi.json') || {}).ulkeler || {};
 const SCH = 'AT BE CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT SK SI ES SE CH HR BG RO'.split(' ');
 const EU = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
 const SILA = 'DE AT SI HR RS BG HU RO IT GR'.split(' ');

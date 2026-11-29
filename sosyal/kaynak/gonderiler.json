@@ -466,5 +466,36 @@
    "kontrol": "29 Nov 2026",
    "dil": "en"
   }
+ },
+ "h-yol-hgs": {
+  "tur": "hikaye",
+  "not": "Yalnızca hikaye (öne çıkan: Yol). Gönderi olarak zamanlama.",
+  "baslik": "Yabancı plakalı araçla otoyolda HGS",
+  "kaynak": "Karayolları Genel Müdürlüğü, yabancı plakalı araçlar",
+  "kontrol": "29.11.2026",
+  "kareler": [
+   {
+    "tip": "kapak",
+    "ust": "Sıla yolu",
+    "baslik": "Yabancı plakalı araçla Türkiye'de otoyol: HGS",
+    "alt": "Gümrük kapısına gelmeden bilmen gerekenler"
+   },
+   {
+    "tip": "liste",
+    "ust": "Kurallar",
+    "baslik": "Bilmen gerekenler",
+    "maddeler": [
+     "Ücretli otoyol ve köprülerde yabancı plakalı araçlar dahil HGS ve yeterli bakiye gerekir",
+     "İhlalli geçiş 15 gün içinde ödenmelidir",
+     "Borcu olan yabancı plakalı araç gümrük kapısından çıkamaz"
+    ]
+   },
+   {
+    "tip": "son",
+    "ust": "verotrip.com",
+    "baslik": "Yola çıkmadan kontrol listene bak."
+   }
+  ],
+  "aciklama": ""
  }
 }

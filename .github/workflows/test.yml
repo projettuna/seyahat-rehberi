@@ -1,0 +1,58 @@
+# Test ve Nöbet: sitenin işlev testi. Her yayında (main'e push), her gün 05:20 İstanbul ve elle çalışır.
+# 11 dil, mobil + masaüstü, açık + koyu tema; arama, sihirbaz, doğrulayıcı, Seyahatim, formlar, çerez bandı, menü, bağlantılar.
+# Başarısız olursa "İşlev testi başarısız (otomatik)" issue'su açar/günceller (GitHub e-postayla bildirir), düzelince kapatır.
+# Erişim (site kapalı, SSL, yönlendirme) BT'nin uptime.yml işidir; burada tekrarlanmaz.
+name: Islev testi
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["kaynak/nobetci/**", "**.md"]
+  schedule:
+    - cron: "20 2 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/test.yml", "kaynak/test/**"]
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: islev-testi, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Test et
+        id: t
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          set +e
+          node kaynak/test/site-test.js
+          echo "kod=$?" >> "$GITHUB_OUTPUT"
+          cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: test-sonuc, path: "test-sonuc.*", retention-days: 14 }
+      - name: Issue aç / kapat
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOD: ${{ steps.t.outputs.kod }}
+        run: |
+          t="İşlev testi başarısız (otomatik)"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$KOD" != "0" ]; then
+            body=$(printf '%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 60000)" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
+            if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$body"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"; fi
+            exit 1
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Tüm testler geçti: $link"
+          fi

@@ -14,7 +14,12 @@
 "Satış yok, tarafsız karşılaştırma"
 ],
 "skip": "İçeriğe geç",
-"footer": "VeroTrip prototipi. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi \"doğrulanacak\" diye işaretlenir. VeroTrip hiçbir resmi kurumla bağlantılı değildir."
+"footer": "VeroTrip prototipi. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi \"doğrulanacak\" diye işaretlenir. VeroTrip hiçbir resmi kurumla bağlantılı değildir.",
+"theme": {
+"auto": "Tema: otomatik",
+"light": "Tema: açık",
+"dark": "Tema: koyu"
+}
 },
 "en": {
 "nav": {
@@ -30,7 +35,12 @@
 "No sales, neutral comparisons"
 ],
 "skip": "Skip to content",
-"footer": "VeroTrip prototype. Every piece of information is linked to an official source; anything without one is marked “to be verified”. VeroTrip is not affiliated with any official body."
+"footer": "VeroTrip prototype. Every piece of information is linked to an official source; anything without one is marked “to be verified”. VeroTrip is not affiliated with any official body.",
+"theme": {
+"auto": "Theme: automatic",
+"light": "Theme: light",
+"dark": "Theme: dark"
+}
 },
 "de": {
 "nav": {
@@ -46,7 +56,12 @@
 "Kein Verkauf, neutrale Vergleiche"
 ],
 "skip": "Zum Inhalt",
-"footer": "VeroTrip-Prototyp. Jede Angabe ist mit einer amtlichen Quelle verknüpft; Angaben ohne Quelle sind als „wird geprüft“ gekennzeichnet. VeroTrip steht mit keiner Behörde in Verbindung."
+"footer": "VeroTrip-Prototyp. Jede Angabe ist mit einer amtlichen Quelle verknüpft; Angaben ohne Quelle sind als „wird geprüft“ gekennzeichnet. VeroTrip steht mit keiner Behörde in Verbindung.",
+"theme": {
+"auto": "Design: automatisch",
+"light": "Design: hell",
+"dark": "Design: dunkel"
+}
 },
 "fr": {
 "nav": {
@@ -62,7 +77,12 @@
 "Aucune vente, comparaisons neutres"
 ],
 "skip": "Aller au contenu",
-"footer": "Prototype VeroTrip. Chaque information renvoie à une source officielle ; à défaut, elle est marquée « à vérifier ». VeroTrip n’est affilié à aucun organisme officiel."
+"footer": "Prototype VeroTrip. Chaque information renvoie à une source officielle ; à défaut, elle est marquée « à vérifier ». VeroTrip n’est affilié à aucun organisme officiel.",
+"theme": {
+"auto": "Thème : automatique",
+"light": "Thème : clair",
+"dark": "Thème : sombre"
+}
 },
 "nl": {
 "nav": {
@@ -78,7 +98,12 @@
 "Geen verkoop, neutrale vergelijkingen"
 ],
 "skip": "Naar de inhoud",
-"footer": "VeroTrip-prototype. Elk gegeven is gekoppeld aan een officiële bron; zonder bron staat het als „nog te controleren”. VeroTrip is niet verbonden aan een officiële instantie."
+"footer": "VeroTrip-prototype. Elk gegeven is gekoppeld aan een officiële bron; zonder bron staat het als „nog te controleren”. VeroTrip is niet verbonden aan een officiële instantie.",
+"theme": {
+"auto": "Thema: automatisch",
+"light": "Thema: licht",
+"dark": "Thema: donker"
+}
 },
 "es": {
 "nav": {
@@ -94,7 +119,12 @@
 "Sin ventas, comparaciones neutrales"
 ],
 "skip": "Ir al contenido",
-"footer": "Prototipo de VeroTrip. Cada dato está vinculado a una fuente oficial; lo que no la tiene se marca «por verificar». VeroTrip no está afiliado a ningún organismo oficial."
+"footer": "Prototipo de VeroTrip. Cada dato está vinculado a una fuente oficial; lo que no la tiene se marca «por verificar». VeroTrip no está afiliado a ningún organismo oficial.",
+"theme": {
+"auto": "Tema: automático",
+"light": "Tema: claro",
+"dark": "Tema: oscuro"
+}
 },
 "it": {
 "nav": {
@@ -110,7 +140,12 @@
 "Nessuna vendita, confronti neutrali"
 ],
 "skip": "Vai al contenuto",
-"footer": "Prototipo di VeroTrip. Ogni informazione è collegata a una fonte ufficiale; se manca, è indicata come «da verificare». VeroTrip non è affiliato ad alcun ente ufficiale."
+"footer": "Prototipo di VeroTrip. Ogni informazione è collegata a una fonte ufficiale; se manca, è indicata come «da verificare». VeroTrip non è affiliato ad alcun ente ufficiale.",
+"theme": {
+"auto": "Tema: automatico",
+"light": "Tema: chiaro",
+"dark": "Tema: scuro"
+}
 },
 "ru": {
 "nav": {
@@ -126,7 +161,12 @@
 "Ничего не продаём, сравниваем нейтрально"
 ],
 "skip": "К содержанию",
-"footer": "Прототип VeroTrip. Каждое сведение связано с официальным источником; без источника оно помечено «требует проверки». VeroTrip не связан ни с одним государственным органом."
+"footer": "Прототип VeroTrip. Каждое сведение связано с официальным источником; без источника оно помечено «требует проверки». VeroTrip не связан ни с одним государственным органом.",
+"theme": {
+"auto": "Тема: авто",
+"light": "Тема: светлая",
+"dark": "Тема: тёмная"
+}
 },
 "ar": {
 "nav": {
@@ -142,7 +182,12 @@
 "لا نبيع شيئًا، مقارنات محايدة"
 ],
 "skip": "انتقل إلى المحتوى",
-"footer": "نسخة تجريبية من VeroTrip. كل معلومة مرتبطة بمصدر رسمي، وما ليس له مصدر يحمل علامة «قيد التحقق». ‏VeroTrip غير تابع لأي جهة رسمية."
+"footer": "نسخة تجريبية من VeroTrip. كل معلومة مرتبطة بمصدر رسمي، وما ليس له مصدر يحمل علامة «قيد التحقق». ‏VeroTrip غير تابع لأي جهة رسمية.",
+"theme": {
+"auto": "المظهر: تلقائي",
+"light": "المظهر: فاتح",
+"dark": "المظهر: داكن"
+}
 },
 "zh": {
 "nav": {
@@ -158,7 +203,12 @@
 "不做销售，中立比较"
 ],
 "skip": "跳到正文",
-"footer": "VeroTrip 原型版本。每条信息都链接到官方来源；没有来源的标注为“待核实”。VeroTrip 与任何官方机构无关。"
+"footer": "VeroTrip 原型版本。每条信息都链接到官方来源；没有来源的标注为“待核实”。VeroTrip 与任何官方机构无关。",
+"theme": {
+"auto": "主题：自动",
+"light": "主题：浅色",
+"dark": "主题：深色"
+}
 },
 "ja": {
 "nav": {
@@ -174,7 +224,12 @@
 "販売なし、中立的な比較"
 ],
 "skip": "本文へ移動",
-"footer": "VeroTrip 試作版です。すべての情報は公式の出典にリンクしています。出典のないものは「確認中」と表示します。VeroTrip はいかなる公的機関とも関係ありません。"
+"footer": "VeroTrip 試作版です。すべての情報は公式の出典にリンクしています。出典のないものは「確認中」と表示します。VeroTrip はいかなる公的機関とも関係ありません。",
+"theme": {
+"auto": "テーマ：自動",
+"light": "テーマ：ライト",
+"dark": "テーマ：ダーク"
+}
 },
 "brand": "Vero<i>Trip</i>"
 }

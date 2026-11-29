@@ -1,68 +1,220 @@
 {
-"ad": "Nederlands", "dir": "ltr",
-"ui": {
- "brand": "Reis<i>gids</i>", "home": "Home", "nav": "Onderdelen", "lang": "Taal",
- "live": "Online", "prep": "In ontwikkeling", "plan": "Gepland",
- "eyebrow": "Voor reizigers uit Turkije, Turken in het buitenland en bezoekers van Turkije",
- "h1": "De juiste informatie voordat je vertrekt",
- "lede": "Visa, grenzen, wegen en reisplanning op één plek. Bij elk gegeven staan de officiële bron en de datum van onze laatste controle.",
- "now": "Nu beschikbaar", "sections": "Onderdelen van de gids",
- "principle": "<b>Ons principe:</b> we publiceren geen informatie die we niet op een officiële website kunnen controleren; wat nog niet gecontroleerd is, staat duidelijk als „nog te controleren”. We verkopen geen verzekeringen of groene kaarten; we vergelijken alleen.",
- "secEyebrow": "Onderdeel van de gids", "legLive": "beschikbaar", "legPrep": "wordt aan gewerkt", "legPlan": "ingepland", "open": "Openen",
- "footer": "Prototype. Elk gegeven is gekoppeld aan een officiële bron; zonder bron staat het als „nog te controleren”. Deze gids is niet verbonden aan een officiële instantie. Naam en domein volgen.",
- "onlyIn": "Dit onderdeel is nu beschikbaar in:", "back": "Terug"
-},
-"sec": {
- "guven": ["Betrouwbare officiële informatie", "Visa, visumvrije landen, officiële websites, douane, verzekering en reiswaarschuwingen."],
- "yol": ["De weg en de reis naar huis", "Met auto en vliegtuig: routes, tol, grensovergangen, weer- en stakingswaarschuwingen."],
- "planlama": ["Planning", "Vliegacties, valuta, verblijf, eten en drinken, evenementen en bezienswaardigheden."],
- "topluluk": ["Community", "Kanalen waar reizigers ervaringen delen en plekken aanraden."],
- "firmalar": ["Bedrijven", "Bureaus en bedrijven met gecontroleerde vergunning; het verdienmodel van de site."]
-},
-"mod": {
- "dogrulayici": "Is deze site officieel?", "kara-yolu": "Europese wegen en de reis naar huis", "vize": "Visuminformatie",
- "konsolosluk": "Consulaten", "basvuru": "Officiële adressen voor visumaanvragen", "dil": "Talenkennis", "etkinlik": "Actuele evenementen"
-},
-"f": {
- "dogrulayici": ["Is deze site officieel?", "Controleer of de site voor een visumafspraak, vignet of e-visum de officiële is."],
- "gumruk": ["Douanevrijstellingen", "Grenzen voor sigaretten, alcohol, parfum, telefoons en cadeaus bij aankomst in Turkije; volgens het Turkse ministerie van Handel."],
- "basvuru": ["Officiële adressen voor visumaanvragen per land", "10 Schengenlanden: officiële visumpagina, waar je aanvraagt, officiële domeinen en vertegenwoordigingen in Turkije; alles met officiële bron."],
- "evrak": ["Documentenlijsten voor visa", "Benodigde documenten per land en visumtype; elke regel met officiële bron en datum."],
- "sigorta": ["Prijzen van reisziekteverzekeringen", "Geen verkoop; prijzen van verzekeraars vergeleken met bron en datum."],
- "vize-turk": ["Visumregels voor Turkse paspoorten", "198 landen: visumvrij, visum bij aankomst, e-visum of consulair visum; de tekst van het Turkse ministerie van Buitenlandse Zaken letterlijk."],
- "yunan-adalari": ["Visum bij aankomst op Griekse eilanden", "Open: 12 eilanden, tot 7 dagen, één jaar vanaf 31 maart 2026; volgens het Griekse ministerie van Buitenlandse Zaken."],
- "vize-giris": ["Visum voor een bezoek aan Turkije", "Welke nationaliteiten Turkije visumvrij, met e-visum of met consulair visum binnenkomen."],
- "tr-konsolosluk": ["Turkse consulaten en ambassades", "256 Turkse vertegenwoordigingen in 146 landen, te zoeken op land of stad, elk met officiële website. Lijst van het Turkse ministerie van Buitenlandse Zaken."],
- "yabanci-konsolosluk": ["Buitenlandse consulaten in Turkije", "Ambassades en consulaten van 169 landen in Turkije: adres, telefoon, e-mail, openingstijden; filter op stad."],
- "uyari-turk": ["Reiswaarschuwingen voor Turkse burgers", "Landenwaarschuwingen van het Turkse ministerie van Buitenlandse Zaken: veiligheid, epidemieën, natuurrampen."],
- "tavsiye": ["Officiële reisadviezen van landen", "Als een land zijn burgers vraagt een plek te verlaten of er niet heen te gaan (bijv. Afghanistan), zie je het hier; van de pagina’s van ministeries van Buitenlandse Zaken, met datum."],
- "uyari-yabanci": ["Tips voor bezoekers van Turkije", "Actuele waarschuwingen en praktische tips voor toeristen in Turkije, in veel talen."],
- "pratik": ["Praktische tips per land", "Tips als „neem in Egypte contant geld mee en onderhandel” of „neem niet te veel contant geld mee”, elk met bron."],
- "kontrol": ["Checklist per soort reis", "Kies vliegtuig, auto, bus of veerboot; ticket, paspoort, visum, Turkse vertrekbelasting, groene kaart en meer verschijnen vanzelf. Aparte lijsten voor Turkse burgers en bezoekers."],
- "giris-sorun": ["Problemen bij binnenkomst", "Veelvoorkomende problemen aan grenzen en op luchthavens en de officiële oplossingen."],
- "esim": ["eSIM-vergelijking", "Neutrale prijsvergelijking van eSIM-bundels voor Turkije en het buitenland; in Turkije geblokkeerde aanbieders worden aangegeven."],
- "sila": ["Gids voor Europese wegen en de reis naar huis", "Drie routes; vignetten en tol, snelheidslimieten, uitrusting en brandstofprijzen per land."],
- "kapilar": ["Grensovergangen", "Overgangen naar Bulgarije en Griekenland, met hun naam aan de andere kant."],
- "yol-liste": ["Checklist voor vertrek", "Paspoort, groene kaart, vignet, HGS-tolkastje, uitrusting; afvinken terwijl je gaat."],
- "yakit": ["Tanken in het buitenland", "Namen van brandstoffen, betalen en tips bij het tankstation per land; uit officiële bronnen."],
- "kapi-yogunluk": ["Wachttijdmeldingen aan de grens", "Meldingen als „İpsala is druk, neem Pazarkule”. We zoeken een officiële realtime bron."],
- "yesil-kart": ["Prijzen groene kaart", "Geen verkoop; prijsvergelijking met bron en datum."],
- "meteoroloji": ["Weerwaarschuwingen", "Officiële weerwaarschuwingen van de landen op je route; voor wie rijdt of vliegt."],
- "grev": ["Stakingen en verstoringen", "Stakingen op luchthavens, bij luchtvaartmaatschappijen, veerboten, spoor en grenzen; volgens officiële berichten."],
- "firmalar-ulasim": ["Betrouwbare bus- en veerbootmaatschappijen", "Bedrijven met gecontroleerde vergunning."],
- "ucus": ["Vliegacties volgen", "We volgen acties van luchtvaartmaatschappijen en laten het je weten."],
- "doviz": ["Geld en valuta", "Belangrijke tips: bank of wisselkantoor, pin of contant; actuele koersen en geld onderweg."],
- "otel": ["Betrouwbare hotels", "Door reizigers aanbevolen verblijven in Europa."],
- "yemek": ["Eten en drinken", "Betrouwbare eetgelegenheden langs de route."],
- "turistik": ["Historische plekken en bezienswaardigheden", "Wat je kunt zien onderweg en in steden."],
- "etkinlik": ["Actuele evenementen per stad", "Komende concerten, festivals, tentoonstellingen en sportevenementen in Turkije, per stad (Turks ministerie van Cultuur en Toerisme, GoTürkiye). Andere landen volgen zodra officiële bronnen zijn gecontroleerd."],
- "ingilizce": ["Hoeveel mensen Engels spreken", "Aandeel mensen dat Engels spreekt in de 27 EU-landen (Europese Commissie, Eurobarometer 2024) en kennis van vreemde talen in 31 landen, waaronder Turkije (Eurostat 2022)."],
- "guvenli-yerler": ["Betrouwbare plekken en buurten in Turkije", "Betrouwbare plekken per stad en regio, te beginnen met Istanbul; ook voor buitenlandse bezoekers, in veel talen."],
- "sohbet": ["Chatkanalen", "Kanalen voor houders van een groen paspoort, Turken in het buitenland, landen en routes."],
- "yol-uyari": ["Meldingen onderweg", "Live meldingen van reizigers tijdens hun reis (uitbraken, ziekte, grenzen, stakingen); gemodereerd."],
- "bulusma": ["Meetups", "Meetups per stad voor groepen zoals Erasmus- en universiteitsstudenten."],
- "paylasim": ["Plekken en routes delen", "Reizigers delen hotels, routes en eetgelegenheden; gemodereerd."],
- "acente": ["Reisbureaus met gecontroleerde vergunning", "Bureaus waarvan het TÜRSAB-vergunningsnummer is gecontroleerd; betaald abonnement."],
- "ortaklik": ["Partnerlinks", "Officiële verkoopkanalen en duidelijk vermelde partnerschappen in neutrale vergelijkingen."]
-}
+ "ad": "Nederlands",
+ "dir": "ltr",
+ "ui": {
+  "brand": "Vero<i>Trip</i>",
+  "home": "Home",
+  "nav": "Onderdelen",
+  "lang": "Taal",
+  "live": "Online",
+  "prep": "In ontwikkeling",
+  "plan": "Gepland",
+  "eyebrow": "Voor reizigers uit Turkije, Turken in het buitenland en bezoekers van Turkije",
+  "h1": "De juiste informatie voordat je vertrekt",
+  "lede": "Visa, grenzen, wegen en reisplanning op één plek. Bij elk gegeven staan de officiële bron en de datum van onze laatste controle.",
+  "now": "Nu beschikbaar",
+  "sections": "Onderdelen van de gids",
+  "principle": "<b>Ons principe:</b> we publiceren geen informatie die we niet op een officiële website kunnen controleren; wat nog niet gecontroleerd is, staat duidelijk als „nog te controleren”. We verkopen geen verzekeringen of groene kaarten; we vergelijken alleen.",
+  "secEyebrow": "Onderdeel van de gids",
+  "legLive": "beschikbaar",
+  "legPrep": "wordt aan gewerkt",
+  "legPlan": "ingepland",
+  "open": "Openen",
+  "footer": "Prototype. Elk gegeven is gekoppeld aan een officiële bron; zonder bron staat het als „nog te controleren”. Deze gids is niet verbonden aan een officiële instantie.",
+  "onlyIn": "Dit onderdeel is nu beschikbaar in:",
+  "back": "Terug"
+ },
+ "sec": {
+  "guven": [
+   "Betrouwbare officiële informatie",
+   "Visa, visumvrije landen, officiële websites, douane, verzekering en reiswaarschuwingen."
+  ],
+  "yol": [
+   "De weg en de reis naar huis",
+   "Met auto en vliegtuig: routes, tol, grensovergangen, weer- en stakingswaarschuwingen."
+  ],
+  "planlama": [
+   "Planning",
+   "Vliegacties, valuta, verblijf, eten en drinken, evenementen en bezienswaardigheden."
+  ],
+  "topluluk": [
+   "Community",
+   "Kanalen waar reizigers ervaringen delen en plekken aanraden."
+  ],
+  "firmalar": [
+   "Bedrijven",
+   "Bureaus en bedrijven met gecontroleerde vergunning; het verdienmodel van de site."
+  ]
+ },
+ "mod": {
+  "dogrulayici": "Is deze site officieel?",
+  "kara-yolu": "Europese wegen en de reis naar huis",
+  "vize": "Visuminformatie",
+  "konsolosluk": "Consulaten",
+  "basvuru": "Officiële adressen voor visumaanvragen",
+  "dil": "Talenkennis",
+  "etkinlik": "Actuele evenementen"
+ },
+ "f": {
+  "dogrulayici": [
+   "Is deze site officieel?",
+   "Controleer of de site voor een visumafspraak, vignet of e-visum de officiële is."
+  ],
+  "gumruk": [
+   "Douanevrijstellingen",
+   "Grenzen voor sigaretten, alcohol, parfum, telefoons en cadeaus bij aankomst in Turkije; volgens het Turkse ministerie van Handel."
+  ],
+  "basvuru": [
+   "Officiële adressen voor visumaanvragen per land",
+   "10 Schengenlanden: officiële visumpagina, waar je aanvraagt, officiële domeinen en vertegenwoordigingen in Turkije; alles met officiële bron."
+  ],
+  "evrak": [
+   "Documentenlijsten voor visa",
+   "Benodigde documenten per land en visumtype; elke regel met officiële bron en datum."
+  ],
+  "sigorta": [
+   "Prijzen van reisziekteverzekeringen",
+   "Geen verkoop; prijzen van verzekeraars vergeleken met bron en datum."
+  ],
+  "vize-turk": [
+   "Visumregels voor Turkse paspoorten",
+   "198 landen: visumvrij, visum bij aankomst, e-visum of consulair visum; de tekst van het Turkse ministerie van Buitenlandse Zaken letterlijk."
+  ],
+  "yunan-adalari": [
+   "Visum bij aankomst op Griekse eilanden",
+   "Open: 12 eilanden, tot 7 dagen, één jaar vanaf 31 maart 2026; volgens het Griekse ministerie van Buitenlandse Zaken."
+  ],
+  "vize-giris": [
+   "Visum voor een bezoek aan Turkije",
+   "Welke nationaliteiten Turkije visumvrij, met e-visum of met consulair visum binnenkomen."
+  ],
+  "tr-konsolosluk": [
+   "Turkse consulaten en ambassades",
+   "256 Turkse vertegenwoordigingen in 146 landen, te zoeken op land of stad, elk met officiële website. Lijst van het Turkse ministerie van Buitenlandse Zaken."
+  ],
+  "yabanci-konsolosluk": [
+   "Buitenlandse consulaten in Turkije",
+   "Ambassades en consulaten van 169 landen in Turkije: adres, telefoon, e-mail, openingstijden; filter op stad."
+  ],
+  "uyari-turk": [
+   "Reiswaarschuwingen voor Turkse burgers",
+   "Landenwaarschuwingen van het Turkse ministerie van Buitenlandse Zaken: veiligheid, epidemieën, natuurrampen."
+  ],
+  "tavsiye": [
+   "Officiële reisadviezen van landen",
+   "Als een land zijn burgers vraagt een plek te verlaten of er niet heen te gaan (bijv. Afghanistan), zie je het hier; van de pagina’s van ministeries van Buitenlandse Zaken, met datum."
+  ],
+  "uyari-yabanci": [
+   "Tips voor bezoekers van Turkije",
+   "Actuele waarschuwingen en praktische tips voor toeristen in Turkije, in veel talen."
+  ],
+  "pratik": [
+   "Praktische tips per land",
+   "Tips als „neem in Egypte contant geld mee en onderhandel” of „neem niet te veel contant geld mee”, elk met bron."
+  ],
+  "kontrol": [
+   "Checklist per soort reis",
+   "Kies vliegtuig, auto, bus of veerboot; ticket, paspoort, visum, Turkse vertrekbelasting, groene kaart en meer verschijnen vanzelf. Aparte lijsten voor Turkse burgers en bezoekers."
+  ],
+  "giris-sorun": [
+   "Problemen bij binnenkomst",
+   "Veelvoorkomende problemen aan grenzen en op luchthavens en de officiële oplossingen."
+  ],
+  "esim": [
+   "eSIM-vergelijking",
+   "Neutrale prijsvergelijking van eSIM-bundels voor Turkije en het buitenland; in Turkije geblokkeerde aanbieders worden aangegeven."
+  ],
+  "sila": [
+   "Gids voor Europese wegen en de reis naar huis",
+   "Drie routes; vignetten en tol, snelheidslimieten, uitrusting en brandstofprijzen per land."
+  ],
+  "kapilar": [
+   "Grensovergangen",
+   "Overgangen naar Bulgarije en Griekenland, met hun naam aan de andere kant."
+  ],
+  "yol-liste": [
+   "Checklist voor vertrek",
+   "Paspoort, groene kaart, vignet, HGS-tolkastje, uitrusting; afvinken terwijl je gaat."
+  ],
+  "yakit": [
+   "Tanken in het buitenland",
+   "Namen van brandstoffen, betalen en tips bij het tankstation per land; uit officiële bronnen."
+  ],
+  "kapi-yogunluk": [
+   "Wachttijdmeldingen aan de grens",
+   "Meldingen als „İpsala is druk, neem Pazarkule”. We zoeken een officiële realtime bron."
+  ],
+  "yesil-kart": [
+   "Prijzen groene kaart",
+   "Geen verkoop; prijsvergelijking met bron en datum."
+  ],
+  "meteoroloji": [
+   "Weerwaarschuwingen",
+   "Officiële weerwaarschuwingen van de landen op je route; voor wie rijdt of vliegt."
+  ],
+  "grev": [
+   "Stakingen en verstoringen",
+   "Stakingen op luchthavens, bij luchtvaartmaatschappijen, veerboten, spoor en grenzen; volgens officiële berichten."
+  ],
+  "firmalar-ulasim": [
+   "Betrouwbare bus- en veerbootmaatschappijen",
+   "Bedrijven met gecontroleerde vergunning."
+  ],
+  "ucus": [
+   "Vliegacties volgen",
+   "We volgen acties van luchtvaartmaatschappijen en laten het je weten."
+  ],
+  "doviz": [
+   "Geld en valuta",
+   "Belangrijke tips: bank of wisselkantoor, pin of contant; actuele koersen en geld onderweg."
+  ],
+  "otel": [
+   "Betrouwbare hotels",
+   "Door reizigers aanbevolen verblijven in Europa."
+  ],
+  "yemek": [
+   "Eten en drinken",
+   "Betrouwbare eetgelegenheden langs de route."
+  ],
+  "turistik": [
+   "Historische plekken en bezienswaardigheden",
+   "Wat je kunt zien onderweg en in steden."
+  ],
+  "etkinlik": [
+   "Actuele evenementen per stad",
+   "Komende concerten, festivals, tentoonstellingen en sportevenementen in Turkije, per stad (Turks ministerie van Cultuur en Toerisme, GoTürkiye). Andere landen volgen zodra officiële bronnen zijn gecontroleerd."
+  ],
+  "ingilizce": [
+   "Hoeveel mensen Engels spreken",
+   "Aandeel mensen dat Engels spreekt in de 27 EU-landen (Europese Commissie, Eurobarometer 2024) en kennis van vreemde talen in 31 landen, waaronder Turkije (Eurostat 2022)."
+  ],
+  "guvenli-yerler": [
+   "Betrouwbare plekken en buurten in Turkije",
+   "Betrouwbare plekken per stad en regio, te beginnen met Istanbul; ook voor buitenlandse bezoekers, in veel talen."
+  ],
+  "sohbet": [
+   "Chatkanalen",
+   "Kanalen voor houders van een groen paspoort, Turken in het buitenland, landen en routes."
+  ],
+  "yol-uyari": [
+   "Meldingen onderweg",
+   "Live meldingen van reizigers tijdens hun reis (uitbraken, ziekte, grenzen, stakingen); gemodereerd."
+  ],
+  "bulusma": [
+   "Meetups",
+   "Meetups per stad voor groepen zoals Erasmus- en universiteitsstudenten."
+  ],
+  "paylasim": [
+   "Plekken en routes delen",
+   "Reizigers delen hotels, routes en eetgelegenheden; gemodereerd."
+  ],
+  "acente": [
+   "Reisbureaus met gecontroleerde vergunning",
+   "Bureaus waarvan het TÜRSAB-vergunningsnummer is gecontroleerd; betaald abonnement."
+  ],
+  "ortaklik": [
+   "Partnerlinks",
+   "Officiële verkoopkanalen en duidelijk vermelde partnerschappen in neutrale vergelijkingen."
+  ]
+ }
 }

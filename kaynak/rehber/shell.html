@@ -1,4 +1,10 @@
-<title>Seyahat Rehberi</title>
+<title>VeroTrip</title>
+<meta name="description" content="VeroTrip: resmi kaynaklı vize, sınır, yol ve seyahat bilgisi. Her bilginin yanında resmi kaynağı ve son kontrol tarihi. Official-source visa, border and travel information in 11 languages.">
+<meta property="og:site_name" content="VeroTrip">
+<meta property="og:title" content="VeroTrip – the right information before you go">
+<meta property="og:description" content="Official-source visa, border, road and travel information. Every fact linked to an official source, with its last-checked date.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314365f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 6l8 3.4v5.8c0 5.2-3.4 9.5-8 11.3-4.6-1.8-8-6.1-8-11.3V9.4z'/%3E%3Cpath d='M12.3 16.1l2.6 2.6 5-5.3'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#14365f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,13 +158,13 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 
 <a class="skip" href="#view" id="skip">İçeriğe geç</a>
 <div class="top"><div class="wrap">
-  <a class="brand" href="#ana" aria-label="Seyahat Rehberi"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span id="brand">Seyahat <i>Rehberi</i></span></a>
+  <a class="brand" href="#ana" aria-label="VeroTrip"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span id="brand">Vero<i>Trip</i></span></a>
   <nav class="menu" aria-label="Bölümler" id="menu"></nav>
   <label class="langpick"><span class="vh" id="langlbl">Dil</span><select id="sitelang"></select></label>
 </div></div>
 <div class="wrap" id="shell"><main id="view" tabindex="-1"></main></div>
 <div class="wrap modwrap" id="modhost" hidden></div>
-<div class="wrap"><footer id="foot">Prototip. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. Bu rehber hiçbir resmi kurumla bağlantılı değildir. Ad ve alan adı sonra belirlenecek.</footer></div>
+<div class="wrap"><footer id="foot">Prototip. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. VeroTrip hiçbir resmi kurumla bağlantılı değildir.</footer></div>
 
 <script>
 const MODULES = __MODULES__;
@@ -257,6 +263,7 @@ const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.h
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
+  document.title = "VeroTrip · " + ui("h1");
   document.getElementById("brand").parentNode.setAttribute("aria-label", document.getElementById("brand").textContent);
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));

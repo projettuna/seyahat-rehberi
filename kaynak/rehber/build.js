@@ -22,7 +22,7 @@ const C = {};
 for (const l of ['tr','en','de','fr','nl','es','it','ru','ar','zh','ja']) C[l] = JSON.parse(fs.readFileSync(__dirname + '/ceviri/' + l + '.json', 'utf8'));
 // Tasarım katmanının metinleri (kısa menü adları, güven şeridi) ayrı dosyada; her dilin ui nesnesine eklenir.
 const TAS = JSON.parse(fs.readFileSync(__dirname + '/ceviri/tasarim.json', 'utf8'));
-for (const l of Object.keys(C)) { const d = TAS[l] || TAS.en; C[l].ui.navs = d.nav; C[l].ui.trust = d.trust; C[l].ui.skip = d.skip; }
+for (const l of Object.keys(C)) { const d = TAS[l] || TAS.en; C[l].ui.navs = d.nav; C[l].ui.trust = d.trust; C[l].ui.skip = d.skip; C[l].ui.footer = d.footer; C[l].ui.brand = TAS.brand; }
 const t = fs.readFileSync(__dirname + '/shell.html', 'utf8').replace('/*__TEMA__*/', () => TEMA).replace('__FONTS__', FONTS).replace('__CEVIRI__', () => JSON.stringify(C).replace(/<\//g, '<\\/'));
 fs.writeFileSync(P + 'rehber/seyahat-rehberi.html', t.replace('__MODULES__', () => json));
 console.log('ok', (fs.statSync(P + 'rehber/seyahat-rehberi.html').size / 1024).toFixed(1) + ' KB');

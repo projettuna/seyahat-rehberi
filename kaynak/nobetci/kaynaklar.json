@@ -596,6 +596,53 @@
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi",
    "not": "Tarayıcıda (gov.uk kökeni) her sayfayı fetch edip id=\"çapa\" var mı bak; 7 ülkenin public_updated_at tarihi değiştiyse para bölümünü yeniden oku, notu güncelle (11 dil)."
+  },
+  {
+   "id": "esim-operator",
+   "modul": "esim",
+   "konu": "Turkcell, Vodafone, Türk Telekom yurt dışı paket fiyatları",
+   "url": "https://www.turkcell.com.tr/paket-ve-tarifeler/yurt-disinda-kullanim",
+   "son_bilinen": "Turkcell Avrupa Gezgin 1/3/10 GB 300/600/1200 TL, Global 1/3 GB 600/1200, TYG 500 TL/gün; Vodafone Yurt Dışı 1/3/5 GB 299/699/999 (süre yazmıyor), Red Pasaport 599/gün; TT Avrupa Avantaj 2/10 GB 400/1100, Konforlu 1/3 GB 550/1150. Diğer URL'ler: vodafone.com.tr/tarifeler/yurt-disi-paketleri, bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi",
+   "not": "Değişince esim/kaynak/veri.py P/G listesini güncelle, python3 veri.py && node build.js, rehber build."
+  },
+  {
+   "id": "esim-yabanci",
+   "modul": "esim",
+   "konu": "Airalo, Holafly, Nomad, Saily Avrupa eSIM fiyatları (sitelerine bağlantı verilmez)",
+   "url": "https://www.airalo.com/europe-esim",
+   "son_bilinen": "Airalo sınırsız 7/15/30 gün 25/40/60 USD; Holafly 27.50/51.50/76.50; Nomad 1GB/7g 5.50, 3GB/30g 12, 10GB/30g 29.90; Saily 1GB/7g 4.99, 3GB/30g 12.49, 10GB/30g 35.99. Diğerleri: esim.holafly.com/esim-europe/, nomadesim.com/europe-esim, saily.com/esim-europe/",
+   "yontem": "web",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi",
+   "not": "Türkiye'den erişim engelli; tarayıcıyla değil bulut web-fetch ile oku."
+  },
+  {
+   "id": "esim-kur",
+   "modul": "esim",
+   "konu": "TCMB USD döviz satış kuru (eSIM TL karşılıkları)",
+   "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
+   "son_bilinen": "27.11.2026: 1 USD = 50,6955 TL",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "esim-engel",
+   "modul": "esim",
+   "konu": "BTK eSIM erişim engeli; 250 TL yurt dışı veri durdurma sınırı (TT sayfası)",
+   "url": "https://bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim/yurt-disi-veri-hizmeti-durdurma-servisi",
+   "son_bilinen": "BTK 10.07.2025 kararı (TBMM soru önergesi 14.08.2025); veri durdurma 250 TL vergiler dahil",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi",
+   "not": "Engel kalkarsa ya da yeni sağlayıcı engellenirse veri.py ENGELLI kümesini güncelle."
   }
  ]
 }

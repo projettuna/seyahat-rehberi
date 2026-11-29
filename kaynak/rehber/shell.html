@@ -324,7 +324,7 @@ footer{border-top:0;text-align:center;padding-block:2rem 2.4rem}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para"};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
@@ -332,7 +332,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 const T = () => CEVIRI[L] || CEVIRI.tr;
@@ -364,10 +364,10 @@ const SECTIONS = [
     {k:"uyari-turk", ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
     {k:"tavsiye", ad:"Ülkelerin resmi seyahat tavsiyeleri", d:"ABD, Birleşik Krallık, Almanya ve Kanada'nın kendi vatandaşlarına verdiği tavsiyeler, ülke ülke ve tarihli (238 ülke). Bir hükümet \"gitmeyin\" diyorsa (ör. Afganistan) burada görünür. T.C. Dışişleri uyarıları için konsolosluk.gov.tr.", s:"live", mod:"tavsiye"},
     {k:"uyari-yabanci", ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
-    {k:"pratik", ad:"Ülke ülke pratik uyarılar", d:"\"Mısır'da nakit taşıyın, pazarlık yapın\", \"çok nakit taşımayın\" gibi uyarılar; her biri kaynağıyla.", s:"plan"},
+    {k:"pratik", ad:"Ülke ülke pratik uyarılar", d:"226 ülke için para, dolandırıcılık, taksi, alkol, kıyafet, fotoğraf ve suç gibi konularda resmî tavsiyeye doğrudan bağlantı; seçili ülkelerde para ve nakit notu.", s:"live", mod:"tavsiye"},
     {k:"kontrol", ad:"Yolculuk türüne göre kontrol listesi", d:"Uçak, araç, otobüs ya da feribot seçin; pasaport, vize, yurt dışı çıkış harcı (1.250 TL), nakit beyanı, yeşil kart, gümrük muafiyeti gibi adımlar resmî kaynaklarıyla listelenir. Türk vatandaşları ve Türkiye'ye gelen ziyaretçiler için ayrı.", s:"live", mod:"kontrol"},
     {k:"giris-sorun", ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
-    {k:"esim", ad:"eSIM karşılaştırması", d:"Türkiye'de ve yurt dışında kullanılabilen eSIM paketlerinin fiyatlarıyla tarafsız karşılaştırması; Türkiye'de engelli sağlayıcılar ayrıca belirtilir.", s:"plan"}
+    {k:"esim", ad:"eSIM ve yurt dışında internet", d:"Türk operatörlerinin yurt dışı paketleri ve eSIM uygulamaları fiyatlarıyla, TL karşılığına göre sıralı; Türkiye'den erişimi engelli sağlayıcılar işaretli.", s:"live", mod:"esim"}
   ]},
   {id:"yol", ad:"Yol ve sıla yolu", kisa:"Arabayla ve uçakla yolculuk: rotalar, ücretler, sınır kapıları, hava durumu ve grev uyarıları.", ozellik:[
     {k:"sila", ad:"Avrupa kara yolu ve sıla yolu rehberi", d:"Üç rota; ülke ülke vinyet ve otoyol ücretleri, hız limitleri, ekipman, yakıt fiyatları.", s:"live", mod:"kara-yolu", hash:"rota"},

@@ -9,6 +9,8 @@ I3.update({'deu':'DE','grl':'GL','xks':'XK','cuw':'CW','sxm':'SX','glp':'GP','bl
 I3.update({'xgz':'PS','xwb':'PS','xqx':'BQ'})
 ca=json.load(open(H+'ca.json',encoding='utf-8')); de=json.load(open(H+'de.json',encoding='utf-8'))
 us=json.load(open(H+'us.json',encoding='utf-8')); uk=json.load(open(H+'uk.json',encoding='utf-8'))
+# FCDO ülke sayfalarındaki pratik konu çapaları (para, dolandırıcılık, ulaşım...): ham/uk-pratik.json, 29.11.2026 gov.uk content API
+ukp=json.load(open(H+'uk-pratik.json',encoding='utf-8'))
 R={}
 def g(iso): return R.setdefault(iso,{})
 for iso,st,reg,d,slug in ca['c']:
@@ -36,13 +38,14 @@ for slug,ad,st,d in uk['c']:
     elif UKBUYUK.get(slug): lv=UKBUYUK[slug]+'m'
     elif s: lv='P'
     else: lv=''
-    g(iso)['uk']=[lv,d,slug]
+    g(iso)['uk']=[lv,d,slug]+([ukp[slug]] if ukp.get(slug) else [])
 out={'son_kontrol':'2026-11-29','kaynaklar':{
  'ca':{'ad':'Government of Canada, Travel Advice and Advisories','url':'https://travel.gc.ca/travelling/advisories','veri':'https://data.international.gc.ca/travel-voyage/index-updated.json','uretim':ca['g']},
  'de':{'ad':'Auswärtiges Amt, Reise- und Sicherheitshinweise','url':'https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/reise-und-sicherheitshinweise','veri':'https://www.auswaertiges-amt.de/opendata/travelwarning'},
  'us':{'ad':'U.S. Department of State, Travel Advisories','url':'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html','veri':'https://travel.state.gov/_res/rss/TAsTWs.xml'},
  'uk':{'ad':'GOV.UK, Foreign travel advice (FCDO)','url':'https://www.gov.uk/foreign-travel-advice','veri':'https://www.gov.uk/api/content/foreign-travel-advice'}},
- 'ulkeler':R}
+ 'ulkeler':R,
+ 'notlar':{k:v for k,v in json.load(open(P+'kaynak/para-notlari.json',encoding='utf-8')).items() if k[0]!='_'}}
 json.dump(out,open(P+'tavsiyeler.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(R),'ülke; eşleşmeyen:',miss)
 for k in ['AF','TR','SD','EG','SA','RU','DE','GR']: print(k,R.get(k))

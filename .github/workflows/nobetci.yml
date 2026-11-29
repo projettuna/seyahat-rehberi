@@ -1,0 +1,44 @@
+# Test ve Nöbet: resmi kaynakların günlük parmak izi. Her gün 05:50 İstanbul.
+# kaynaklar.json'daki sayfaları tarayıcıyla açar, metnin SHA-256'sını önceki günle karşılaştırır.
+# Sonuç "nobetci-durum" dalına yazılır (rapor.json, parmakizi.json, metin/). Site (main) değişmez.
+# Değişen sayfaları Test ve Nöbet'in günlük turu inceler ve Veri Güncelleme kuyruğuna yazar.
+# Okunamayan sayfalar (Dışişleri WAF'ı gibi) değişti sayılmaz; onlar yerleşik tarayıcıyla okunur.
+name: Nobetci
+on:
+  schedule:
+    - cron: "50 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: nobetci
+jobs:
+  parmakizi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Durum dalını al
+        run: |
+          if git ls-remote --exit-code --heads origin nobetci-durum >/dev/null; then
+            git fetch -q --depth 1 origin nobetci-durum && git worktree add durum FETCH_HEAD
+          else
+            mkdir durum
+          fi
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Kaynakları oku
+        run: |
+          L=kaynak/nobetci/kaynaklar.json
+          [ -f durum/kaynaklar.json ] && L=durum/kaynaklar.json   # Test ve Nöbet'in güncel listesi
+          node kaynak/nobetci/parmakizi.js "$L" durum | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Durumu kaydet
+        run: |
+          cd durum
+          if [ -e .git ]; then git checkout -q -B nobetci-durum; else git init -q -b nobetci-durum; fi
+          git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
+          git add -A && git commit -qm "Parmak izi $(date -u +%F)" || exit 0
+          git push -q "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:nobetci-durum

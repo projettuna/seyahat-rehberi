@@ -1,0 +1,69 @@
+// Nöbetçi parmak izi (Test ve Nöbet departmanı).
+// kaynaklar.json'daki her resmi sayfayı gerçek tarayıcıyla açar, görünen metni sadeleştirir, SHA-256 alır
+// ve bir önceki çalıştırmayla karşılaştırır. Değişen sayfalar için kısa bir metin farkı yazar.
+// Kullanım: node parmakizi.js <kaynaklar.json> <durum-klasörü>
+//   durum-klasörü/parmakizi.json : {id: {hash, tarih, durum, uzunluk}}
+//   durum-klasörü/metin/<id>.txt  : son okunan sade metin
+//   durum-klasörü/rapor.json      : {tarih, degisen:[{id,url,fark}], okunamayan:[{id,url,neden}], ayni:n}
+// "Okunamayan" (WAF, 403, boş sayfa) asla "değişti" sayılmaz; o kayıtlar yerleşik tarayıcıyla okunur.
+const {chromium}=require('playwright');
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const [,,LISTE,DURUM]=process.argv;
+const liste=JSON.parse(fs.readFileSync(LISTE,'utf8')).kayitlar;
+fs.mkdirSync(path.join(DURUM,'metin'),{recursive:true});
+const pf=path.join(DURUM,'parmakizi.json');
+const eski=fs.existsSync(pf)?JSON.parse(fs.readFileSync(pf,'utf8')):{};
+const ENGEL=/access denied|request rejected|attention required|just a moment|captcha|cloudflare|forbidden|bot detection|incapsula|the requested url was rejected|erişim engellendi/i;
+
+// Sayfa metnini sadeleştir: boşluklar, tarih/saat damgaları, sayaçlar gibi her gün değişen gürültüyü at
+function sade(t){
+  return t.split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>s.length>1)
+    .filter(s=>!/^(©|copyright)/i.test(s))
+    .map(s=>s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,'#saat#'))
+    .join('\n');
+}
+function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırlar, en fazla 40
+  const A=new Set(a.split('\n')),B=new Set(b.split('\n'));
+  const cik=a.split('\n').filter(s=>!B.has(s)),gel=b.split('\n').filter(s=>!A.has(s));
+  return [...cik.slice(0,20).map(s=>'- '+s.slice(0,300)),...gel.slice(0,20).map(s=>'+ '+s.slice(0,300))].join('\n')+(cik.length+gel.length>40?`\n… toplam ${cik.length} satır çıktı, ${gel.length} satır geldi`:'');
+}
+(async()=>{
+  const b=await chromium.launch();
+  const ctx=await b.newContext({locale:'tr-TR',userAgent:'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 VeroTrip-Nobetci'});
+  const rapor={tarih:new Date().toISOString(),degisen:[],okunamayan:[],yeni:[],ayni:0};
+  const yeniDurum={...eski};
+  for(const k of liste){
+    if(!k.url||!/^https?:/.test(k.url))continue;
+    const p=await ctx.newPage();let metin='',neden='';
+    try{
+      const r=await p.goto(k.url,{waitUntil:'domcontentloaded',timeout:45000});
+      await p.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{});
+      const st=r?r.status():0;
+      const ct=(r&&r.headers()['content-type'])||'';
+      if(/pdf|spreadsheet|octet-stream|zip/.test(ct)){const buf=await r.body();metin='ikili dosya sha256:'+crypto.createHash('sha256').update(buf).digest('hex')+' boyut:'+buf.length;}
+      else{
+        metin=sade(await p.evaluate((sec)=>{const root=(sec&&document.querySelector(sec))||document.querySelector('main,[role=main],#content,article')||document.body;
+          root.querySelectorAll('script,style,noscript,nav,footer,header,[aria-hidden=true],iframe').forEach(e=>e.remove());return root.innerText||''},k.secici||null));
+        if(st>=400)neden=`HTTP ${st}`;
+        else if(metin.length<200)neden=`çok kısa metin (${metin.length} karakter)`;
+        else if(ENGEL.test(metin.slice(0,1500))&&metin.length<5000)neden='engel/bot sayfası';
+      }
+    }catch(e){neden=String(e).split('\n')[0].slice(0,120);}
+    await p.close();
+    if(neden){rapor.okunamayan.push({id:k.id,url:k.url,neden});yeniDurum[k.id]={...(eski[k.id]||{}),durum:'okunamadi',son_deneme:rapor.tarih,neden};continue;}
+    const h=crypto.createHash('sha256').update(metin).digest('hex');
+    const mf=path.join(DURUM,'metin',k.id+'.txt');
+    const once=eski[k.id];
+    if(!once||!once.hash){rapor.yeni.push({id:k.id,url:k.url});}
+    else if(once.hash!==h){const onceki=fs.existsSync(mf)?fs.readFileSync(mf,'utf8'):'';rapor.degisen.push({id:k.id,url:k.url,modul:k.modul,konu:k.konu,son_bilinen:k.son_bilinen,fark:fark(onceki,metin)});}
+    else rapor.ayni++;
+    fs.writeFileSync(mf,metin);
+    yeniDurum[k.id]={hash:h,tarih:(once&&once.hash===h)?once.tarih:rapor.tarih,son_okuma:rapor.tarih,durum:'okundu',uzunluk:metin.length};
+  }
+  await b.close();
+  fs.writeFileSync(pf,JSON.stringify(yeniDurum,null,1));
+  fs.writeFileSync(path.join(DURUM,'rapor.json'),JSON.stringify(rapor,null,1));
+  console.log(`değişen ${rapor.degisen.length}, okunamayan ${rapor.okunamayan.length}, yeni ${rapor.yeni.length}, aynı ${rapor.ayni}`);
+  for(const d of rapor.degisen)console.log('DEĞİŞTİ',d.id,d.url);
+  for(const d of rapor.okunamayan)console.log('OKUNAMADI',d.id,d.neden);
+})();

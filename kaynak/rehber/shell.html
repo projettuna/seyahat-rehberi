@@ -80,7 +80,7 @@ body.mod .wrap.modwrap{max-width:none;padding:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce"};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const ST = {live:["live","Yayında"], prep:["prep","Hazırlanıyor"], plan:["plan","Planlandı"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
@@ -117,7 +117,7 @@ const SECTIONS = [
     {ad:"Güvenilir oteller", d:"Avrupa'da gezginlerin önerdiği konaklama yerleri.", s:"plan"},
     {ad:"Yeme içme", d:"Rotadaki güvenilir yemek yerleri.", s:"plan"},
     {ad:"Tarihi ve turistik yerler", d:"Rotadaki ve şehirlerdeki görülecek yerler.", s:"plan"},
-    {ad:"Güncel etkinlikler, şehir şehir", d:"Her ülkenin şehirlerinde ve Türkiye'de festival, konser, fuar ve resmi tatiller; belediye ve turizm kurumlarının takvimlerinden.", s:"plan"},
+    {ad:"Güncel etkinlikler, şehir şehir", d:"Türkiye'de yaklaşan konser, festival, sergi ve spor etkinlikleri, şehir şehir, Türkçe ve İngilizce (Kültür ve Turizm Bakanlığı, GoTürkiye). Diğer ülkeler resmi turizm kaynakları doğrulandıkça eklenecek.", s:"live", mod:"etkinlik"},
     {ad:"İngilizce bilme oranı", d:"AB'nin 27 ülkesinde İngilizce konuşabilenlerin yüzdesi (Avrupa Komisyonu, Eurobarometer 2024) ve Türkiye dahil 31 ülkede yabancı dil bilenler (Eurostat 2022).", s:"live", mod:"dil", hash:"ingilizce"},
     {ad:"Türkiye'de güvenilir yerler ve bölgeler", d:"İstanbul başta olmak üzere şehir ve bölgelere göre güvenilir yerler; yabancı turistler için de, birçok dilde.", s:"plan"}
   ]},

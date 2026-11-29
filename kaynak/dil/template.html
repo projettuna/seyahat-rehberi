@@ -123,12 +123,14 @@ function bars(rows, key, note){
     return `<li class="bar${u.iso==="TR"?" tr":""}" title="${esc(ad(u.iso))}: %${fmt(v)}"><span class="n">${esc(ad(u.iso))}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v/max*100}%"></span></span><span class="v">%${fmt(v)}${n}</span></li>`; }).join("")}</ul>`;
 }
 function viewEn(){
-  const rows = D.ulkeler.filter(u => u.eb_ingilizce != null).sort((a,b) => b.eb_ingilizce - a.eb_ingilizce || ad(a.iso).localeCompare(ad(b.iso),"tr"));
+  const K = "eb_ingilizce_ana_dil_dahil";
+  const rows = D.ulkeler.filter(u => u[K] != null).sort((a,b) => b[K] - a[K] || ad(a.iso).localeCompare(ad(b.iso),"tr"));
   const top = rows[0], low = rows[rows.length-1];
-  return `<section><h2>İngilizce'yi sohbet edecek kadar konuşanlar</h2><p class="intro">15 yaş üstü nüfusta, İngilizce'yi yabancı dil olarak sohbet edebilecek düzeyde konuştuğunu söyleyenlerin oranı. AB'nin 27 ülkesi.</p></section>
-  <div class="hero"><div class="tile"><b>%${EB.ab27.eb_ingilizce}</b><span>AB ortalaması</span></div><div class="tile"><b>%${top.eb_ingilizce}</b><span>En yüksek: ${esc(ad(top.iso))}</span></div><div class="tile"><b>%${low.eb_ingilizce}</b><span>En düşük: ${esc(ad(low.iso))}</span></div></div>
-  ${bars(rows, "eb_ingilizce")}
-  <div class="note"><p>İrlanda ve Malta'da İngilizce çoğunluğun ana dili olduğu için yabancı dil oranı düşük görünür. Ana dili İngilizce olanlar dahil edildiğinde İrlanda %${D.ulkeler.find(u=>u.iso==="IE").eb_ingilizce_ana_dil_dahil}, Malta %${D.ulkeler.find(u=>u.iso==="MT").eb_ingilizce_ana_dil_dahil}.</p></div>
+  const ie = D.ulkeler.find(u=>u.iso==="IE"), mt = D.ulkeler.find(u=>u.iso==="MT");
+  return `<section><h2>İngilizce'yi sohbet edecek kadar konuşanlar</h2><p class="intro">15 yaş üstü nüfusta İngilizce'yi sohbet edebilecek düzeyde konuştuğunu söyleyenlerin oranı; ana dili İngilizce olanlar dahil. AB'nin 27 ülkesi.</p></section>
+  <div class="hero"><div class="tile"><b>%${EB.ab27[K]}</b><span>AB ortalaması</span></div><div class="tile"><b>%${top[K]}</b><span>En yüksek: ${esc(ad(top.iso))}</span></div><div class="tile"><b>%${low[K]}</b><span>En düşük: ${esc(ad(low.iso))}</span></div></div>
+  ${bars(rows, K)}
+  <div class="note"><p>İrlanda ve Malta'da İngilizce resmi dildir ve çoğunluk için ana dildir. Bu yüzden oranları yüksektir. Ankette yalnızca İngilizce'yi yabancı dil olarak konuşanlar sayıldığında İrlanda %${ie.eb_ingilizce}, Malta %${mt.eb_ingilizce} çıkar; bu, İngilizce bilmedikleri anlamına gelmez.</p></div>
   <div class="method"><p>Kaynak: <a href="${EB.url}" target="_blank" rel="noopener">${esc(EB.ad)}</a>, <a href="${EB.veri}" target="_blank" rel="noopener">veri tabloları</a> (${esc(EB.tablo)}).</p><p>${esc(EB.kapsam)}. Türkiye bu ankete dahil değil; Türkiye için "Yabancı dil bilenler" sekmesine bakın. Son kontrol ${D.son_kontrol.split("-").reverse().join(".")}.</p></div>`;
 }
 function viewAes(){

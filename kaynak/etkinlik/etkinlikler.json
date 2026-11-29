@@ -1,0 +1,419 @@
+{
+ "baslik": "Güncel etkinlikler, şehir şehir",
+ "son_kontrol": "2026-11-29",
+ "kaynaklar": {
+  "TR": {
+   "ad": "GoTürkiye – Türkiye Resmi Seyahat Rehberi (T.C. Kültür ve Turizm Bakanlığı / TGA)",
+   "url": "https://goturkiye.com/tr/turkiye-events",
+   "yontem": "events-sitemap-tr.xml içindeki tüm etkinlik sayfalarının schema.org Event verisi (ad, başlangıç, bitiş, yer, şehir) okundu; İngilizce ad İngilizce sayfadan. 29.11.2026 itibarıyla bitmemiş etkinlikler alındı; aktarım SHA-256 ile doğrulandı (2f159b9da4b4cd91)."
+  }
+ },
+ "ulkeler": [
+  {
+   "iso": "TR",
+   "kaynak": "TR",
+   "etkinlikler": [
+    {
+     "u": "yoko-ono-icses-ve-icyapi",
+     "n": "Yoko Ono: İçses ve İçyapı ",
+     "ne": "Yoko Ono: Insound and  Instructure",
+     "s": "2026-06-25T07:00:00.000Z",
+     "e": "2026-12-27T07:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Sakıp Sabancı Museum"
+    },
+    {
+     "u": "alex-cerveny-karsilasmalar-atlasi",
+     "n": "Alex Červený “Karşılaşmalar Atlası”",
+     "ne": "Alex Červený “Atlas of Encounters”",
+     "s": "2026-09-24T07:00:00.000Z",
+     "e": "2027-01-31T15:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zeyrek Çinili Hamam - Bizans Sarnıcı"
+    },
+    {
+     "u": "into-a-genius-mind-dali-cybernetics",
+     "n": "Dalí Cybernetics: Dehanın Zihnine Yolculuk",
+     "ne": "Into a Genius Mind: Dalí Cybernetics",
+     "s": "2026-10-22T05:30:00.000Z",
+     "e": "2027-04-30T06:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Dijital Deneyim Merkezi"
+    },
+    {
+     "u": "30-istanbul-theatre-festival",
+     "n": "30. İstanbul Tiyatro Festivali",
+     "ne": "30. İstanbul Theatre Festival",
+     "s": "2026-10-22T14:30:00.000Z",
+     "e": "2026-12-03T20:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Şehir Geneli"
+    },
+    {
+     "u": "tanita-tikaram-konseri",
+     "n": "Tanita Tikaram Konseri",
+     "ne": "Tanita Tikaram Concert",
+     "s": "2026-12-01T18:00:00.000Z",
+     "e": "2026-12-01T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "lang-lang-and-young-musicians",
+     "n": "Lang Lang & Genç Müzisyenler",
+     "ne": "LANG LANG & YOUNG MUSICIANS",
+     "s": "2026-12-02T18:00:00.000Z",
+     "e": "2026-12-02T20:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Atatürk Kültür Merkezi"
+    },
+    {
+     "u": "jan-garbarek-group-feat-trilok-gurtu",
+     "n": "Jan Garbarek Group feat. Trilok Gurtu",
+     "ne": "Jan Garbarek Group feat. Trilok Gurtu",
+     "s": "2026-12-04T18:00:00.000Z",
+     "e": "2026-12-04T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "alphaville-ankara-konseri",
+     "n": "Alphaville Ankara Konseri",
+     "ne": "Alphaville Ankara Concert",
+     "s": "2026-12-04T18:00:00.000Z",
+     "e": "2026-12-04T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "Ankara",
+     "l": "Ankara - ATO Congresium Kongre ve Sergi Merkezi"
+    },
+    {
+     "u": "ash-the-symphonic-experience-w-eurasia-philharmonic-orchestra",
+     "n": "Ash - The Symphonic Experience w/ Eurasia Philharmonic Orchestra",
+     "ne": " Ash - The Symphonic Experience w/ Eurasia Philharmonic Orchestra",
+     "s": "2026-12-05T18:30:00.000Z",
+     "e": "2026-12-05T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "seb-i-arus-toreni",
+     "n": "Şeb-i Arus Töreni",
+     "ne": "Mevlana Whirling Dervishes Festival (Şeb-i Arus)",
+     "s": "2026-12-07T08:00:00.000Z",
+     "e": "2026-12-17T19:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "Konya",
+     "l": "Konya - Events throughout the city"
+    },
+    {
+     "u": "saint-levant-afandi-world-tour",
+     "n": "Saint Levant \"Afandi World Tour\"",
+     "ne": "Saint Levant \"Afandi World Tour\"",
+     "s": "2026-12-10T18:00:00.000Z",
+     "e": "2026-12-10T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Volkswagen Arena"
+    },
+    {
+     "u": "2026-pubg-mobile-global-championship-2026-pmgc-grand-finals",
+     "n": "2026 PUBG MOBILE Dünya Şampiyonası — Büyük Final",
+     "ne": "2026 PUBG MOBILE Global Championship (2026 PMGC) — Grand Finals",
+     "s": "2026-12-10T21:00:00.000Z",
+     "e": "2026-12-12T21:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Basketbol Gelişim Merkezi"
+    },
+    {
+     "u": "2nd-trabzon-golden-taka-film-festival",
+     "n": "2. Trabzon Altın Taka Film Festivali",
+     "ne": "2ⁿᵈ  Trabzon Golden Taka Film Festival",
+     "s": "2026-12-15T18:00:00.000Z",
+     "e": "2026-12-20T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "Trabzon",
+     "l": "Trabzon - Film Gösterimleri // Forum Trabzon AVM – Paribu Cineverse Sinemaları"
+    },
+    {
+     "u": "psm-loves2gather-triggerfinger-and-the-ringo-jets",
+     "n": "PSM Loves2Gather: Triggerfinger & The Ringo Jets",
+     "ne": "PSM Loves2Gather: Triggerfinger & The Ringo Jets",
+     "s": "2026-12-18T18:00:00.000Z",
+     "e": "2026-12-18T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "gurcistan-devlet-balesi-findikkiran-balesi",
+     "n": "Gürcistan Devlet Balesi \"Fındıkkıran Balesi\" ",
+     "ne": "The Nutcracker - State Ballet of Georgia ",
+     "s": "2026-12-26T11:30:00.000Z",
+     "e": "2026-12-26T17:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "nancy-ajram-live-in-istanbul",
+     "n": "Nancy Ajram Live İn İstanbul",
+     "ne": "Nancy Ajram Live İn İstanbul",
+     "s": "2026-12-30T02:00:00.000Z",
+     "e": "2026-12-30T19:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Ora Arena"
+    },
+    {
+     "u": "mario-frangoulis-new-years-concert",
+     "n": "Mario Frangoulis: Yeni Yıl Konseri",
+     "ne": "Mario Frangoulis: New Year’s Concert",
+     "s": "2027-01-07T18:00:00.000Z",
+     "e": "2027-01-07T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "dimitris-isaris",
+     "n": "Dimitris Isaris",
+     "ne": "Dimitris Isaris",
+     "s": "2027-01-09T17:30:00.000Z",
+     "e": "2027-01-09T20:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "swan-lake-state-ballet-of-georgia",
+     "n": "Kuğu Gölü Balesi – Gürcistan Devlet Balesi",
+     "ne": "Swan Lake – State Ballet of Georgia",
+     "s": "2027-01-15T17:30:00.000Z",
+     "e": "2027-01-15T20:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "swan-lake-state-ballet-of-georgia-ankara",
+     "n": "Kuğu Gölü Balesi – Gürcistan Devlet Balesi",
+     "ne": "Swan Lake – State Ballet of Georgia",
+     "s": "2027-01-17T17:00:00.000Z",
+     "e": "2027-01-17T20:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "Ankara",
+     "l": "Ankara - ATO - Congresium Kongre ve Sergi Merkezi"
+    },
+    {
+     "u": "giant-rooks",
+     "n": "Giant Rooks",
+     "ne": "Giant Rooks",
+     "s": "2027-01-22T18:30:00.000Z",
+     "e": "2027-01-22T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "claudio-constantini",
+     "n": "Claudio Constantini",
+     "ne": "Claudio Constantini",
+     "s": "2027-01-30T18:00:00.000Z",
+     "e": "2027-01-30T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "2027-spanish-super-cup-barcelona-atletico-madrid",
+     "n": "2027 Spanish Super Cup Barcelona - Atletico Madrid",
+     "ne": "2027 Spanish Super Cup Barcelona - Atletico Madrid",
+     "s": "2027-02-02T19:00:00.000Z",
+     "e": "2027-02-02T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu Spor Kompleksi"
+    },
+    {
+     "u": "ekaterina-shelehova",
+     "n": "Ekaterina Shelehova",
+     "ne": "Ekaterina Shelehova",
+     "s": "2027-02-03T17:30:00.000Z",
+     "e": "2027-02-03T20:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "2027-spanish-super-cup-real-sociedad-real-madrid",
+     "n": "2027 İspanya Süper Kupası Real Sociedad - Real Madrid",
+     "ne": "2027 Spanish Super Cup   Real Sociedad - Real Madrid",
+     "s": "2027-02-03T19:00:00.000Z",
+     "e": "2027-02-03T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Beşiktaş Tüpraş Stadyumu"
+    },
+    {
+     "u": "2027-spanish-super-cup-final-tba",
+     "n": "2027 İspanya Süper Kupası  / Final  TBA",
+     "ne": "2027 Spanish Super Cup / Final  TBA",
+     "s": "2027-02-06T19:00:00.000Z",
+     "e": "2027-02-06T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Ali Sami Yen Spor Kompleksi RAMS Park."
+    },
+    {
+     "u": "slavas-snow-show-1",
+     "n": "Slava’s Snow Show",
+     "ne": "Slava’s Snow Show",
+     "s": "2027-03-17T17:30:00.000Z",
+     "e": "2027-03-17T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "slavas-snow-show-ankara-1",
+     "n": "Slava’s Snow Show",
+     "ne": "Slava’s Snow Show",
+     "s": "2027-03-24T17:30:00.000Z",
+     "e": "2027-03-24T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "Ankara",
+     "l": "Ankara - TED Ankara Koleji"
+    },
+    {
+     "u": "syml",
+     "n": "SYML",
+     "ne": "SYML",
+     "s": "2027-04-03T18:30:00.000Z",
+     "e": "2027-04-03T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "black-label-society",
+     "n": "Black Label Society",
+     "ne": "Black Label Society",
+     "s": "2027-04-17T18:30:00.000Z",
+     "e": "2027-04-17T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Volkswagen Arena"
+    },
+    {
+     "u": "gipsy-kings-ft-nicolas-reyes",
+     "n": "Gipsy Kings ft Nicolas Reyes",
+     "ne": "Gipsy Kings ft Nicolas Reyes",
+     "s": "2027-04-17T18:30:00.000Z",
+     "e": "2027-04-17T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "charlotte-cardin-midnight-mon-amour",
+     "n": "Charlotte Cardin ‘’Midnight, Mon Amour’’",
+     "ne": "Charlotte Cardin ‘’Midnight, Mon Amour’’ ",
+     "s": "2027-05-29T18:30:00.000Z",
+     "e": "2027-05-29T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Zorlu PSM"
+    },
+    {
+     "u": "morgan-jay",
+     "n": "Morgan Jay",
+     "ne": "Morgan Jay",
+     "s": "2027-06-10T17:30:00.000Z",
+     "e": "2027-06-10T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Volkswagen Arena"
+    },
+    {
+     "u": "beirut-ankara",
+     "n": "Beirut – Ankara",
+     "ne": "Beirut – Ankara",
+     "s": "2027-06-16T19:00:00.000Z",
+     "e": "2027-06-16T20:59:00.000Z",
+     "st": "EventScheduled",
+     "c": "Ankara",
+     "l": "Ankara - CerModern"
+    },
+    {
+     "u": "basta",
+     "n": "Basta",
+     "ne": "Basta",
+     "s": "2027-06-18T18:00:00.000Z",
+     "e": "2027-06-18T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - KüçükÇiftlik Park"
+    },
+    {
+     "u": "beirut-istanbul",
+     "n": "Beirut – İstanbul",
+     "ne": "Beirut – İstanbul",
+     "s": "2027-06-18T19:00:00.000Z",
+     "e": "2027-06-18T20:59:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Bonus Parkorman"
+    },
+    {
+     "u": "beirut-izmir",
+     "n": "Beirut – İzmir",
+     "ne": "Beirut – İzmir",
+     "s": "2027-06-19T19:00:00.000Z",
+     "e": "2027-06-19T20:59:00.000Z",
+     "st": "EventScheduled",
+     "c": "İzmir",
+     "l": "İzmir - Tarihi Havagazı Fabrikası"
+    },
+    {
+     "u": "the-neighbourhood-wourld-tour-ii",
+     "n": "The Neighbourhood, Wourld Tour II",
+     "ne": "The Neighbourhood, Wourld Tour II",
+     "s": "2027-07-21T18:30:00.000Z",
+     "e": "2027-07-21T20:30:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Ataköy Marina Arena"
+    },
+    {
+     "u": "slash-featuring-myles-kennedy-and-the-conspirators",
+     "n": "SLASH Featuring Myles Kennedy And The Conspirators",
+     "ne": "SLASH Featuring Myles Kennedy And The Conspirators",
+     "s": "2027-07-22T18:00:00.000Z",
+     "e": "2027-07-22T20:59:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - Bonus Parkorman"
+    },
+    {
+     "u": "formula-1r-turkish-grand-prix-2027",
+     "n": "Formula 1® Turkish Grand Prix 2027",
+     "ne": "Formula 1® Turkish Grand Prix 2027",
+     "s": "2027-09-30T21:00:00.000Z",
+     "e": "2027-10-03T09:00:00.000Z",
+     "st": "EventScheduled",
+     "c": "İstanbul",
+     "l": "İstanbul - TOSFED İstanbul Park"
+    }
+   ]
+  }
+ ]
+}

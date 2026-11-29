@@ -3,7 +3,7 @@ name: Fotoğraflar
 on:
   push:
     branches: ["claude/**"]
-    paths: ["foto/kaynak.json", "foto/indir.py", ".github/workflows/foto.yml"]
+    paths: ["foto/kaynak.json", "foto/sec.py", "foto/red.json", "foto/liste.json", "foto/indir.py", ".github/workflows/foto.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
+      - run: python3 foto/sec.py
       - run: python3 foto/indir.py
       - run: |
           git config user.name "github-actions[bot]"

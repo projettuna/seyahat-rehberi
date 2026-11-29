@@ -14,6 +14,7 @@ const MODULES = {
   'tavsiye':     {ad: 'Resmi seyahat tavsiyeleri', bolum: 'guven', dosya: P + 'tavsiye/tavsiyeler.html'},
   'kontrol':     {ad: 'Yolculuk kontrol listesi', bolum: 'guven', dosya: P + 'kontrol/kontrol-listesi.html'},
   'pratik':      {ad: 'Para ve yakıt', bolum: 'planlama', dosya: P + 'pratik/para-yakit.html'},
+  'etias-eta':   {ad: 'ETIAS ve UK ETA', bolum: 'guven', dosya: P + 'etias-eta/etias-eta.html'},
   'esim':        {ad: 'eSIM ve yurt dışında internet', bolum: 'planlama', dosya: P + 'esim/esim.html'},
   'hava':        {ad: 'Hava ve grev uyarıları', bolum: 'uyarilar', dosya: P + 'hava/uyarilar.html'},
   'saglik':      {ad: 'Salgın ve sağlık', bolum: 'uyarilar', dosya: P + 'saglik/saglik.html'},

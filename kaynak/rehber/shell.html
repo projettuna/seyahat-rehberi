@@ -56,8 +56,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--surface)}
 .top .wrap{display:flex;align-items:center;gap:var(--s2);min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap;flex:1;min-width:0}
-.brand .mark{width:32px;height:32px;flex:none;display:block}
-.brand .mark svg{width:32px;height:32px;display:block}
+.brand .mark{width:36px;height:36px;flex:none;display:block}
+.brand .mark svg{width:36px;height:36px;display:block}
 .brand i{font-style:normal;color:var(--link)}
 .brand span{overflow:hidden;text-overflow:ellipsis}
 .themebtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:0;background:var(--surface-2);color:var(--ink);cursor:pointer;padding:0}
@@ -70,7 +70,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Bölüm menüsü: telefonda alt sekme çubuğu */
 .menu{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
 .menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;line-height:1.15;text-align:center;overflow:hidden}
-.menu a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu a span{max-width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto}
 .menu{grid-template-columns:repeat(5,1fr)!important}
 .menu .mx{display:none}
 .mmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border:0;background:none;border-radius:10px;color:var(--muted);font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer}
@@ -89,7 +89,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .goback svg{width:18px;height:18px}
 button.back{border:0;font:inherit;cursor:pointer}
 .modhead .crumbl{background:none;padding-inline:4px;color:var(--muted)}
-@media (min-width:720px) and (max-width:1279px){.top .menu .mx{display:none}.top .mmore{display:flex;flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;color:var(--ink);opacity:.78}.mmore:hover{opacity:1;background:var(--surface-2)}}
+@media (min-width:720px){.top .mmore{display:none;flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;color:var(--ink);opacity:.78}.top .mmore.need{display:flex}.mmore:hover{opacity:1;background:var(--surface-2)}}
 .goback:hover{background:var(--surface-2)}
 [dir="rtl"] .goback svg{transform:scaleX(-1)}
 .backbar+.sechead{margin-top:calc(-1 * var(--s8))}
@@ -102,9 +102,12 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   body{padding-bottom:0}
   .top{background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
   .top .wrap{gap:var(--s3);min-height:64px}
-  .brand{flex:none}
-  .menu .mx{display:flex}.mmore{display:none}
-  .menu{position:static;display:flex;gap:2px;flex:1;min-width:0;justify-content:center;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;overflow-x:auto;scrollbar-width:none}
+  .brand{flex:none;font-size:1.45rem;gap:12px;margin-inline-end:var(--s3)}
+  .brand .mark,.brand .mark svg{width:40px;height:40px}
+  .menu .mx{display:flex}.menu .hid{display:none!important}
+  .menu{position:static;display:flex;gap:2px;flex:1;min-width:0;justify-content:safe center;gap:4px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;overflow:hidden}
+  .menu a span{white-space:nowrap}
+  .menu a,.top .mmore{flex:none}
   .menu a{flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;white-space:nowrap;color:var(--ink);opacity:.78}
   .menu a:hover{opacity:1;background:var(--surface-2)}
   .menu a[aria-current="page"]{opacity:1;background:var(--accent-soft)}
@@ -162,6 +165,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .hero{isolation:isolate}
 .hero>.hbg{max-width:none;margin:0;position:absolute;inset:-24px;z-index:-1;background:center/cover no-repeat;filter:blur(5px) saturate(1.05);opacity:0;transition:opacity .7s ease}
 .hbg.on{opacity:1}
+.hero>.hbg.fl{filter:saturate(.8) brightness(.85);opacity:0}.hero>.hbg.fl.on{opacity:.9}
 .hero.ph::before{background-image:linear-gradient(180deg,rgba(8,14,26,.55),rgba(8,14,26,.72) 70%,var(--bg));-webkit-mask-image:none;mask-image:none;background-size:auto;z-index:0}
 .hero.ph{color:#fff}
 .hero.ph .lede,.hero.ph .eyebrow,.hero.ph .trust li{opacity:.9}
@@ -326,6 +330,9 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .fydisc{margin:0 0 var(--s2);padding:10px 14px;border-radius:12px;background:var(--surface);border:1px dashed var(--line);font-size:14px;line-height:1.5;color:var(--muted)}
 .fydisc b{color:var(--ink)}
 .fycard{gap:var(--s3);max-width:560px}
+.adsep{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.fycard .vt-ad-tag{align-self:flex-start}
+.fyad{font-size:13px;color:var(--muted);line-height:1.45}
 .fytag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .fygo{align-self:flex-start;margin-top:auto;padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
 .fygo:hover{filter:brightness(1.08)}
@@ -586,7 +593,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin","havalimani":"","yol-uyari":""};
+const DEF_SUB = {"seyahatim":"","kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":"","pratik":"para","esim":"","hava":"hava","saglik":"salgin","havalimani":"","yol-uyari":"","etias-eta":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
@@ -594,7 +601,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}, "yol-uyari":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}, "yol-uyari":{"*":ALL}, "etias-eta":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 // Yol tabanlı adresler (SEO): verotrip.com statik sayfaları window.VT_PAGE tanımlar, adres /<dil>/<rota>/ olur.
@@ -624,6 +631,7 @@ const ST = {live:["live","live"], prep:["prep","prep"], plan:["plan","plan"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
 const SECTIONS = [
   {id:"guven", ad:"Güven ve resmi bilgi", kisa:"Vize, vizesiz ülkeler, resmi siteler, gümrük, sigorta ve seyahat uyarıları.", ozellik:[
+    {k:"etias-eta", ad:"ETIAS henüz yok, UK ETA var: ödeme yapmadan önce okuyun", d:"Avrupa'nın ETIAS izni başlamadı, bugün ücret isteyen site resmî değil. Birleşik Krallık ETA'sı 20 sterlin ve yalnız resmî adresten; AB ve GOV.UK kaynaklı, 11 dilde.", s:"live", mod:"etias-eta"},
     {k:"dogrulayici", ad:"Bu site resmi mi?", d:"Vize randevusu, vinyet ya da e-vize için açtığınız sitenin resmi olup olmadığını kontrol edin.", s:"live", mod:"dogrulayici"},
     {k:"gumruk", ad:"Gümrük limitleri", d:"Türkiye'ye girişte sigara, alkol, parfüm, telefon ve hediyelik eşya sınırları; Ticaret Bakanlığı kaynaklı.", s:"live", mod:"kara-yolu", hash:"giris"},
     {k:"basvuru", kitle:"cikis", ad:"Türkiye'de oturanlar için: Schengen vizesi başvuru adresleri", d:"25 Schengen ülkesi: resmî vize sayfası, başvurunun yapıldığı yer, resmî alan adları ve Türkiye'deki temsilcilikler.", s:"live", mod:"basvuru", hash:"liste"},
@@ -712,6 +720,18 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.href ? f.href : f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
 
+// Masaüstü menü: hiçbir dilde metin kesilmez. Sığmayan bölümler sondan başlayarak gizlenir ve "Menü" düğmesi açılır (hepsi orada listelenir).
+function fitMenu(){
+  const m = document.getElementById("menu"), mm = document.getElementById("mmore"); if (!m || !mm) return;
+  const xs = [...m.querySelectorAll("a[data-s]")]; xs.forEach(a=>a.classList.remove("hid")); mm.classList.remove("need");
+  if (innerWidth < 720 || m.scrollWidth <= m.clientWidth + 1) return;
+  mm.classList.add("need");
+  const HIDE = ["uyarilar","hazirlik","fiyat","yol","ucus","pasaport","ulkeler"], rank = a => { const i = HIDE.indexOf(a.dataset.s); return i<0 ? -1 : i; };
+  for (const a of xs.slice().sort((x,y)=>rank(x)-rank(y))){ if (m.scrollWidth <= m.clientWidth + 1) break; if (a.getAttribute("aria-current")!=="page") a.classList.add("hid"); }
+  mm.classList.toggle("on", xs.some(a=>a.classList.contains("hid") && a.getAttribute("aria-current")==="page"));
+}
+let fitT; addEventListener("resize", ()=>{ cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitMenu); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMenu);
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
@@ -721,7 +741,7 @@ function renderChrome(){
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
   // Telefonda alt çubuk: Ana sayfa + 3 ana bölüm + Menü (tüm bölümler açılır sayfada). Masaüstünde hepsi üst menüde.
   m.innerHTML = '<a href="#ana" class="mhome" title="'+esc(ui("home"))+'">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>'+
-    DSEC.filter(s=>!s.gizli).map(s=>'<a href="#'+s.id+'" title="'+esc(sAd(s))+'"'+(NAV1.includes(s.id)?'':' class="mx"')+'>'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("")+
+    DSEC.filter(s=>!s.gizli).map(s=>'<a href="#'+s.id+'" data-s="'+s.id+'" title="'+esc(sAd(s))+'"'+(NAV1.includes(s.id)?'':' class="mx"')+'>'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("")+
     '<button type="button" class="mmore" id="mmore" aria-haspopup="dialog">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
@@ -832,7 +852,7 @@ function viewPrices(s){
   const KAT = [["arac","fyCar","yol"]];
   let h = '<section class="sechead"><p class="fydisc" role="note"><b>'+esc(uu("fyAd"))+'</b> · '+esc(uu("fyDisc"))+'</p><span class="secico">'+ico("fiyat")+'</span><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section>';
   KAT.forEach(([k, t, ic])=>{ const xs = ads.filter(a=>a.kategori===k); if (!xs.length) return;
-    h += '<section class="grp" id="g-'+k+'"><h2>'+esc(uu(t))+'</h2><div class="cards">'+xs.map(a=>'<div class="card fycard"><span class="fytag">'+esc(uu("fyTag"))+'</span><b>'+esc(a.ad)+'</b><span class="d">'+esc(uu(k==="arac"?"fyCarD":t))+'</span>'+
+    h += '<section class="grp" id="g-'+k+'"><h2>'+esc(uu(t))+'</h2><div class="cards">'+xs.map(a=>'<div class="card fycard"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><b>'+esc(a.ad)+'</b><span class="fyad">'+esc(fmt(uu("adD"),{a:a.ad}))+'</span><span class="d">'+esc(uu(k==="arac"?"fyCarD":t))+'</span>'+
       '<a class="fygo" href="'+esc(a.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc((a.cta||{})[L]||(a.cta||{}).en||a.ad)+' ↗</a></div>').join("")+'</div></section>'; });
   return h;
 }
@@ -1021,13 +1041,33 @@ async function rtDests(){
     if ((RS.from || (L==="tr" ? "TR" : "")) === f && el.isConnected) el.outerHTML = dPill(d, i); }));
 }
 // Ana sayfa arka planı: gidilecek ülkenin, yoksa pasaport/konum tahmini ülkesinin fotoğrafı. Seçimden sonra, 480 px WebP (~40 KB), bulanık + koyu örtü.
+// Arka plan: gidilecek ülkenin fotoğrafı; hedef seçilmediyse pasaport ülkesininki. Fotoğrafı olmayan ülkede o ülkenin bayrak renklerinden yumuşak bir zemin.
+const FLC = {};
+async function flagCols(iso){
+  if (FLC[iso]) return FLC[iso];
+  try { const t = await (await fetch((location.protocol==="file:"?"":"/")+"bayrak/"+iso.toLowerCase()+".svg")).text();
+    const hx = c => c.length===4 ? "#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3] : c.toLowerCase();
+    const lum = c => { const n = parseInt(c.slice(1),16); return (0.3*(n>>16)+0.59*((n>>8)&255)+0.11*(n&255))/255; };
+    let cs = [...new Set((t.match(/fill="(#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?)"/g)||[]).map(m=>hx(m.slice(6,-1))))];
+    const renk = cs.filter(c=>lum(c)<.86 && lum(c)>.04); if (renk.length) cs = renk;
+    return FLC[iso] = cs.slice(0,3);
+  } catch(e){ return FLC[iso] = []; }
+}
 function heroBg(){
   const el = document.getElementById("hbg"), cap = document.getElementById("hcap"), hero = el && el.parentNode; if (!el) return;
-  const iso = [RS.to, RS.from].find(i=>i && ULKE.ulkeler[i] && ULKE.ulkeler[i].ft);
-  if (!iso){ hero.classList.remove("ph"); el.classList.remove("on"); cap.innerHTML = ""; el.dataset.iso = ""; return; }
+  const iso = RS.to || RS.from, u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
+  const off = () => { hero.classList.remove("ph"); el.classList.remove("on","fl"); cap.innerHTML = ""; el.style.backgroundImage = ""; };
+  if (!u){ off(); el.dataset.iso = ""; return; }
   if (el.dataset.iso === iso) return; el.dataset.iso = iso;
-  const src = fotoP(iso)+"-480.webp", ft = ULKE.ulkeler[iso].ft, im = new Image();
-  im.onload = ()=>{ if (el.dataset.iso!==iso) return; el.style.backgroundImage = 'url("'+src+'")'; el.classList.add("on"); hero.classList.add("ph");
+  if (!u.ft){
+    flagCols(iso).then(cs => { if (el.dataset.iso!==iso) return; if (!cs.length){ off(); return; }
+      const [a, b2 = a, c = b2] = cs; cap.innerHTML = "";
+      el.style.backgroundImage = "radial-gradient(70% 90% at 88% 12%,"+a+" 0,transparent 70%),radial-gradient(70% 90% at 12% 88%,"+c+" 0,transparent 70%),linear-gradient(135deg,"+a+","+b2+" 55%,"+c+")";
+      el.classList.add("on","fl"); hero.classList.add("ph"); });
+    return;
+  }
+  const src = fotoP(iso)+"-480.webp", ft = u.ft, im = new Image();
+  im.onload = ()=>{ if (el.dataset.iso!==iso) return; el.classList.remove("fl"); el.style.backgroundImage = 'url("'+src+'")'; el.classList.add("on"); hero.classList.add("ph");
     cap.innerHTML = esc(ft[0])+' · '+esc(uu("photo"))+': '+(ft[4]?'<a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>':esc(ft[1]))+', '+(ft[3]?'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a>':esc(ft[2])); };
   im.src = src;
 }
@@ -1122,8 +1162,10 @@ function viewCountry(iso){
   t.push(["#tavsiye", uu("advices"), "uyarilar"]);
   if (o.sg) t.push(["#saglik", uu("health")+" · "+fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}), "uyarilar"]);
   h += '<section class="cblock"><h2>'+esc(uu("trip"))+' · '+esc(uu("safety"))+'</h2><div class="tiles">'+t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("")+'</div></section>';
-  h += (ULKE.ort||[]).filter(a=>((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso)).map(adBox).join("");
   h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
+  // Reklam en altta, resmi bilgiden ayrı (Ticaret kuralı)
+  const cads = (ULKE.ort||[]).filter(a=>((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso));
+  if (cads.length) h += '<section class="adsep">'+cads.map(adBox).join("")+'</section>';
   return h;
 }
 function viewPopular(){
@@ -1270,6 +1312,7 @@ function show(keepScroll){
     if(!keepScroll) window.scrollTo(0,0);
   }
   const mm = document.getElementById("mmore"); if (mm) mm.classList.toggle("on", !NAV1.includes(cur) && cur!=="ana");
+  setTimeout(fitMenu, 0);
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");

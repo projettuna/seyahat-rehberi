@@ -52,7 +52,9 @@
 "kapida": "Kapıda vize",
 "vize": "Vize gerekli",
 "ozel": "Özel durum"
-}
+},
+"cur": "Para birimi",
+"sos": "Acil numara"
 },
 "en": {
 "country": "Country",
@@ -107,7 +109,9 @@
 "kapida": "Visa on arrival",
 "vize": "Visa required",
 "ozel": "Special case"
-}
+},
+"cur": "Currency",
+"sos": "Emergency number"
 },
 "de": {
 "country": "Land",
@@ -162,7 +166,9 @@
 "kapida": "Visum bei Ankunft",
 "vize": "Visumpflicht",
 "ozel": "Sonderfall"
-}
+},
+"cur": "Währung",
+"sos": "Notruf"
 },
 "fr": {
 "country": "Pays",
@@ -217,7 +223,9 @@
 "kapida": "Visa à l'arrivée",
 "vize": "Visa requis",
 "ozel": "Cas particulier"
-}
+},
+"cur": "Monnaie",
+"sos": "Numéro d'urgence"
 },
 "nl": {
 "country": "Land",
@@ -272,7 +280,9 @@
 "kapida": "Visum bij aankomst",
 "vize": "Visum verplicht",
 "ozel": "Bijzonder geval"
-}
+},
+"cur": "Munteenheid",
+"sos": "Alarmnummer"
 },
 "es": {
 "country": "País",
@@ -327,7 +337,9 @@
 "kapida": "Visado a la llegada",
 "vize": "Visado obligatorio",
 "ozel": "Caso especial"
-}
+},
+"cur": "Moneda",
+"sos": "Número de emergencia"
 },
 "it": {
 "country": "Paese",
@@ -382,7 +394,9 @@
 "kapida": "Visto all'arrivo",
 "vize": "Visto richiesto",
 "ozel": "Caso particolare"
-}
+},
+"cur": "Valuta",
+"sos": "Numero di emergenza"
 },
 "ru": {
 "country": "Страна",
@@ -437,7 +451,9 @@
 "kapida": "Виза по прибытии",
 "vize": "Нужна виза",
 "ozel": "Особый случай"
-}
+},
+"cur": "Валюта",
+"sos": "Экстренный номер"
 },
 "ar": {
 "country": "الدولة",
@@ -492,7 +508,9 @@
 "kapida": "تأشيرة عند الوصول",
 "vize": "تأشيرة مطلوبة",
 "ozel": "حالة خاصة"
-}
+},
+"cur": "العملة",
+"sos": "رقم الطوارئ"
 },
 "zh": {
 "country": "国家",
@@ -547,7 +565,9 @@
 "kapida": "落地签",
 "vize": "需要签证",
 "ozel": "特殊情况"
-}
+},
+"cur": "货币",
+"sos": "紧急电话"
 },
 "ja": {
 "country": "国",
@@ -602,6 +622,8 @@
 "kapida": "到着ビザ",
 "vize": "ビザ必要",
 "ozel": "特別なケース"
-}
+},
+"cur": "通貨",
+"sos": "緊急番号"
 }
 }

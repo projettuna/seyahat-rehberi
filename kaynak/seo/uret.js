@@ -123,6 +123,7 @@ for (const [key, r] of Object.entries(routes)) {
 const trName = u => { try { return /^[A-Z]{2}$/.test(u.iso) ? new Intl.DisplayNames(['tr'], {type: 'region'}).of(u.iso) : u.ulke; } catch (e) { return u.ulke; } };
 const TL = {vizesiz: 'Vizesiz', on_izin: 'Vizesiz, önceden e-kayıt', kapida: 'Kapıda vize', evize: 'e-Vize', vize: 'Vize gerekli', ozel: 'Özel durum'};
 const basIso = new Set(BAS.ulkeler.map(u => u.iso));
+const ULKE_ISO = new Set(fs.existsSync(P + 'rehber/kaynak/ulkeler-ozet.json') ? Object.keys(JSON.parse(fs.readFileSync(P + 'rehber/kaynak/ulkeler-ozet.json', 'utf8')).ulkeler) : []);
 const turkList = [];
 for (const u of TRV.ulkeler) {
   const ad = u.iso === 'CY' ? 'Güney Kıbrıs (GKRY)' : u.iso === 'KKTC' ? 'KKTC' : trName(u);
@@ -141,6 +142,7 @@ for (const t of turkList) {
   extra += '<blockquote lang="tr">' + esc(u.resmi_metin) + '</blockquote>';
   extra += '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(TRV.kaynak) + '" rel="noopener">' + esc(TRV.kaynak_adi) + '</a> · ' + esc(ui('tr').kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
   if (basIso.has(u.iso)) extra += '<p><a href="/tr/basvuru-' + u.iso.toLowerCase() + '/">' + esc(fill(S.basvuru, {c})) + '</a></p>';
+  if (ULKE_ISO.has(u.iso)) extra += '<p><a href="/tr/ulke-' + u.iso.toLowerCase() + '/">' + esc(fill(S.ulke, {c})) + '</a></p>';
   extra += '<p class="seo-not">' + esc(TRV.genel_not) + '</p>';
   add({path: '/tr/vize/' + t.sl + '/', lang: 'tr', key: 'vize', group: 'tv:' + u.iso, title: sfx(title), h1: fill(S.t, {c, y: yil}).replace(/ \(\d{4}\)$/, ''), desc, extra,
     crumbs: [[ui('tr').ana, '/tr/'], [S.liste, '/tr/vize/']], dateModified: TRV.son_kontrol, basedOn: TRV.kaynak, country: true});
@@ -186,6 +188,18 @@ for (const l of girLangs) {
     items.sort((a, b) => a[0].localeCompare(b[0], l)).map(([c, sl, st]) => '<li><a href="/' + l + '/vize-giris/' + sl + '/">' + esc(c) + '</a> · ' + esc(st) + '</li>').join('') + '</ul></details>';
 }
 
+// Ülke sayfaları (/<dil>/ulke-<iso>/): içerik kabuktaki viewCountry() ile çizilir; burada yalnızca başlık, açıklama, hreflang.
+const ULKEF = P + 'rehber/kaynak/ulkeler-ozet.json';
+const ULK = fs.existsSync(ULKEF) ? JSON.parse(fs.readFileSync(ULKEF, 'utf8')) : null;
+if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.ulkeler)) {
+  if (!/^[A-Z]{2}$/.test(iso)) continue;
+  for (const l of LANGS) {
+    let c; try { c = l === 'tr' ? (o.ad || new Intl.DisplayNames(['tr'], {type: 'region'}).of(iso)) : new Intl.DisplayNames([l], {type: 'region'}).of(iso); } catch (e) { c = o.en || o.ad; }
+    const t = M.ulke[l] || M.ulke.en;
+    add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill(t[1], {c}),
+      crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol});
+  }
+}
 // Çerez sayfaları (her dilde)
 for (const l of LANGS) {
   const z = CZ[l] || CZ.en;
@@ -252,7 +266,7 @@ function page(p, opt = {}) {
 }
 // Ana sayfa (/) ve bölüm sayfaları için özet bloğu yok; kabuk zaten başlık ve kartları çizer.
 for (const p of pages) {
-  const noBlock = (p.key === 'ana' && !p.noRoute) || p.group.startsWith('b:');
+  const noBlock = p.noBlock || (p.key === 'ana' && !p.noRoute) || p.group.startsWith('b:');
   write(p.path.slice(1) + 'index.html', page(p, {noBlock, vt: p.noRoute ? {path: p.path, key: '__yok', title: p.title} : null}));
 }
 // Kök: dil seçimi tarayıcıdan (x-default)

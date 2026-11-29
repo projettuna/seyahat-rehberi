@@ -1,7 +1,7 @@
 /* VeroTrip service worker: çevrimdışı çalışma, seyahat uyarıları için cihazda bildirim, ileride push.
    Seyahatler ve izinler IndexedDB "verotrip"/"kv" deposunda (Seyahatim modülü yazar); hiçbiri sunucuya gitmez.
    Yayında bir dosya değişince SURUM'ü artırın. */
-const SURUM = "vt-2026-11-29f";
+const SURUM = "vt-2026-11-29g";
 const CORE = ["/", "/uyari-motoru.js", "/site.webmanifest", "/pwa.js", "/marka/icon-192.png", "/marka/icon-512.png", "/marka/bildirim-rozet-96.png", "/veri/seyahatim.json", "/uyarilar.json"];
 const FONT = "vt-font";
 
@@ -76,7 +76,9 @@ self.addEventListener("push", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "/#seyahatim";
+  // Siber Güvenlik: bildirimden yalnızca kendi sitemize gidilir (push gövdesinde dış adres gelse bile).
+  let url = "/#seyahatim";
+  try { const x = new URL((e.notification.data && e.notification.data.url) || url, location.origin); if (x.origin === location.origin) url = x.href; } catch(x) {}
   e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(cs => {
     for (const c of cs) if (new URL(c.url).origin === location.origin && "focus" in c){ c.navigate(url).catch(() => null); return c.focus(); }
     return self.clients.openWindow(url);

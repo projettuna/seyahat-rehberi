@@ -323,10 +323,21 @@ const CZCSS = fs.readFileSync(__dirname + '/seo.css', 'utf8');
 const seoCss = 'app/seo.' + hash(CZCSS) + '.css';
 write(seoCss, CZCSS);
 
+// Siber Güvenlik: GitHub Pages HTTP başlığı ekletmediği için CSP ve referrer politikası meta etiketiyle verilir.
+// Modüller srcdoc iframe'de çalışır ve bu kuralı üst sayfadan devralır. Yeni bir dış alan adı (script, font, API) eklenirse buraya da ekleyin;
+// yoksa tarayıcı engeller. Test: kaynak/guvenlik/csp-test.js
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  "frame-src 'self'", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+  "upgrade-insecure-requests"].join('; ');
+const SEC_META = '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n';
+
 function page(p, opt = {}) {
   const l = p.lang, dir = RTL.has(l) ? 'rtl' : 'ltr';
   const vt = {path: p.path, key: p.key, title: p.title};
-  let h = '<!doctype html>\n<html lang="' + l + '" dir="' + dir + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n';
+  let h = '<!doctype html>\n<html lang="' + l + '" dir="' + dir + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + SEC_META;
   h += '<title>' + esc(p.title) + '</title>\n<meta name="description" content="' + esc(p.desc) + '">\n';
   if (opt.noindex) h += '<meta name="robots" content="noindex">\n';
   else h += '<link rel="canonical" href="' + SITE + p.path + '">\n' + hreflang(p) + '\n';

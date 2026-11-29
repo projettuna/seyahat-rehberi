@@ -24,10 +24,36 @@ AKTARIM = {
  "ja": "Google Analytics のデータは Google Ireland Ltd. と Google LLC が取り扱い、国外（米国を含む）に移転されます。トルコ法上これらの国に十分性認定がない場合、データが同等に保護されない、現地当局がアクセスする可能性がある、権利を行使しにくいといったおそれがあります。「同意する」を選ぶと、これらのリスクを理解した上でこの取扱いと移転に明示的に同意したことになります（KVKK 第 5 条第 1 項・第 9 条第 6 項 a、GDPR 第 6 条第 1 項 a）。下のボタンでいつでも撤回できます。詳しくはプライバシー通知をご覧ください。",
 }
 
+# Künye / iletişim (5651 md. 3 ve İnternet Ortamında Yapılan Yayınların Düzenlenmesine Dair Usul ve Esaslar Hk. Yön. md. 5).
+# Tuna kararı 29.11.2026: yalnızca ad, iş adresi, telefon, e-posta ve yer sağlayıcı. Ticaret unvanı, vergi no, vergi dairesi YAYINLANMAZ.
+KUNYE_VERI = {
+ "ad": "Tuna Coşkun",
+ "adres": "Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye",
+ "tel": "+90 542 538 17 17",
+ "tel_href": "+905425381717",
+ "eposta": "iletisim@verotrip.com",
+ "yer": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA · github.com",
+}
+KUNYE = {
+ "tr": {"nav": "İletişim ve künye", "baslik": "İletişim ve künye", "desc": "VeroTrip'in sahibi, adresi, telefonu, e-postası ve barındırma sağlayıcısı.", "ad": "Site sahibi ve içerik sağlayıcı", "adres": "Adres", "tel": "Telefon", "eposta": "E-posta", "yer": "Yer sağlayıcı (barındırma)", "not": "Bu bilgiler 5651 sayılı Kanun md. 3 uyarınca yayınlanır. VeroTrip hiçbir resmi kurumla bağlantılı değildir; vize, randevu ve resmi başvurular için bize değil, ilgili kuruma başvurun."},
+ "en": {"nav": "Contact and imprint", "baslik": "Contact and imprint", "desc": "Owner, address, phone, email and hosting provider of VeroTrip.", "ad": "Site owner and content provider", "adres": "Address", "tel": "Phone", "eposta": "Email", "yer": "Hosting provider", "not": "Published under Article 3 of Turkish Law No. 5651. VeroTrip is not affiliated with any official body; for visas, appointments and official applications contact the competent authority, not us."},
+ "de": {"nav": "Kontakt und Impressum", "baslik": "Kontakt und Impressum", "desc": "Betreiber, Anschrift, Telefon, E-Mail und Hosting-Anbieter von VeroTrip.", "ad": "Betreiber und Inhaltsanbieter", "adres": "Anschrift", "tel": "Telefon", "eposta": "E-Mail", "yer": "Hosting-Anbieter", "not": "Angaben nach Art. 3 des türkischen Gesetzes Nr. 5651. VeroTrip ist mit keiner Behörde verbunden; für Visa, Termine und amtliche Anträge wenden Sie sich an die zuständige Stelle, nicht an uns."},
+ "fr": {"nav": "Contact et mentions légales", "baslik": "Contact et mentions légales", "desc": "Éditeur, adresse, téléphone, e-mail et hébergeur de VeroTrip.", "ad": "Éditeur du site", "adres": "Adresse", "tel": "Téléphone", "eposta": "E-mail", "yer": "Hébergeur", "not": "Informations publiées au titre de l’article 3 de la loi turque n° 5651. VeroTrip n’est affilié à aucun organisme officiel ; pour les visas, rendez-vous et démarches officielles, adressez-vous à l’autorité compétente, pas à nous."},
+ "nl": {"nav": "Contact en colofon", "baslik": "Contact en colofon", "desc": "Eigenaar, adres, telefoon, e-mail en hostingprovider van VeroTrip.", "ad": "Eigenaar en inhoudsaanbieder", "adres": "Adres", "tel": "Telefoon", "eposta": "E-mail", "yer": "Hostingprovider", "not": "Gepubliceerd op grond van art. 3 van de Turkse wet nr. 5651. VeroTrip is niet verbonden aan een officiële instantie; neem voor visa, afspraken en officiële aanvragen contact op met de bevoegde instantie, niet met ons."},
+ "es": {"nav": "Contacto y aviso legal", "baslik": "Contacto y aviso legal", "desc": "Titular, dirección, teléfono, correo y proveedor de alojamiento de VeroTrip.", "ad": "Titular del sitio", "adres": "Dirección", "tel": "Teléfono", "eposta": "Correo", "yer": "Proveedor de alojamiento", "not": "Datos publicados conforme al artículo 3 de la Ley turca n.º 5651. VeroTrip no está vinculado a ningún organismo oficial; para visados, citas y trámites oficiales diríjase a la autoridad competente, no a nosotros."},
+ "it": {"nav": "Contatti e note legali", "baslik": "Contatti e note legali", "desc": "Titolare, indirizzo, telefono, e-mail e fornitore di hosting di VeroTrip.", "ad": "Titolare del sito", "adres": "Indirizzo", "tel": "Telefono", "eposta": "E-mail", "yer": "Fornitore di hosting", "not": "Dati pubblicati ai sensi dell’art. 3 della legge turca n. 5651. VeroTrip non è affiliato ad alcun ente ufficiale; per visti, appuntamenti e pratiche ufficiali rivolgersi all’autorità competente, non a noi."},
+ "ru": {"nav": "Контакты и реквизиты", "baslik": "Контакты и реквизиты", "desc": "Владелец, адрес, телефон, e-mail и хостинг-провайдер VeroTrip.", "ad": "Владелец сайта", "adres": "Адрес", "tel": "Телефон", "eposta": "E-mail", "yer": "Хостинг-провайдер", "not": "Сведения опубликованы согласно ст. 3 Закона Турции № 5651. VeroTrip не связан с государственными органами; по визам, записи и официальным заявлениям обращайтесь в уполномоченный орган, а не к нам."},
+ "ar": {"nav": "التواصل وبيانات الموقع", "baslik": "التواصل وبيانات الموقع", "desc": "مالك VeroTrip وعنوانه وهاتفه وبريده الإلكتروني ومزوّد الاستضافة.", "ad": "مالك الموقع", "adres": "العنوان", "tel": "الهاتف", "eposta": "البريد الإلكتروني", "yer": "مزوّد الاستضافة", "not": "تُنشر هذه البيانات وفق المادة 3 من القانون التركي رقم 5651. ‏VeroTrip غير تابع لأي جهة رسمية؛ للتأشيرات والمواعيد والطلبات الرسمية تواصل مع الجهة المختصة لا معنا."},
+ "zh": {"nav": "联系方式与网站信息", "baslik": "联系方式与网站信息", "desc": "VeroTrip 的所有者、地址、电话、电子邮箱和托管服务商。", "ad": "网站所有者", "adres": "地址", "tel": "电话", "eposta": "电子邮箱", "yer": "托管服务商", "not": "依据土耳其第 5651 号法律第 3 条公布。VeroTrip 与任何官方机构无关；签证、预约和官方申请请联系主管机关，而非本站。"},
+ "ja": {"nav": "連絡先・運営者情報", "baslik": "連絡先・運営者情報", "desc": "VeroTrip の運営者、住所、電話、メール、ホスティング事業者。", "ad": "運営者", "adres": "住所", "tel": "電話", "eposta": "メール", "yer": "ホスティング事業者", "not": "トルコ法第 5651 号第 3 条に基づき掲載しています。VeroTrip は公的機関と関係ありません。ビザ、予約、公的申請は当方ではなく所管の機関にお問い合わせください。"},
+}
+
 out = {"_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
-       "guncelleme": "2026-11-29"}
+       "guncelleme": "2026-11-29", "kunye_veri": KUNYE_VERI}
 for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", ES), ("it", IT), ("ru", RU), ("ar", AR), ("zh", ZH), ("ja", JA)]:
-    d = dict(d); d["cerez_aktarim"] = AKTARIM[l]
+    d = dict(d); d["cerez_aktarim"] = AKTARIM[l]; d["kunye"] = KUNYE[l]; d["nav"] = dict(d["nav"], kunye=KUNYE[l]["nav"])
+    import copy; d["gizlilik"] = copy.deepcopy(d["gizlilik"])
+    v = d["gizlilik"]["bolumler"][0][1]; v[0] = v[0] + " " + KUNYE_VERI["adres"] + " · " + KUNYE_VERI["tel"]
     for k in ("gizlilik", "kosullar"):
         assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]), (l, k)
     out[l] = d

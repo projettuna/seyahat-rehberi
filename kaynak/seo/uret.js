@@ -299,11 +299,23 @@ for (const l of LANGS) {
     const t = h[k];
     const extra = '<p class="seo-kaynak">' + esc(h.guncel) + ': ' + trDate(HK.guncelleme) + (h.ceviri_notu ? ' · ' + esc(h.ceviri_notu) : '') + '</p>' +
       t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + esc(x).replace(/iletisim@verotrip\.com/g, '<a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a>') + '</p>').join('')).join('') +
-      '<p><a href="/' + l + '/' + (k === 'gizlilik' ? 'kosullar' : 'gizlilik') + '/">' + esc(h.nav[k === 'gizlilik' ? 'kosullar' : 'gizlilik']) + '</a> · <a href="/' + l + '/cerez/">' + esc(h.nav.cerez) + '</a></p>' +
+      '<p><a href="/' + l + '/' + (k === 'gizlilik' ? 'kosullar' : 'gizlilik') + '/">' + esc(h.nav[k === 'gizlilik' ? 'kosullar' : 'gizlilik']) + '</a> · <a href="/' + l + '/cerez/">' + esc(h.nav.cerez) + '</a> · <a href="/' + l + '/kunye/">' + esc(h.nav.kunye) + '</a></p>' +
       (k === 'gizlilik' ? '<p><button type="button" class="vt-cz-ac">' + esc((CZ[l] || CZ.en).ayarlar) + '</button></p>' : '');
     add({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: k, title: sfx(t.baslik), h1: t.baslik, desc: t.desc, lede: '', extra,
       crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true, dateModified: HK.guncelleme});
   }
+}
+
+// Künye / iletişim sayfası (5651 md. 3; Yönetmelik md. 5). Yalnızca ad, adres, telefon, e-posta, yer sağlayıcı.
+for (const l of LANGS) {
+  const h = hk(l), K = h.kunye, V = HK.kunye_veri;
+  const row = (a, b) => '<p><b>' + esc(a) + ':</b> ' + b + '</p>';
+  const extra = row(K.ad, esc(V.ad) + ' (VeroTrip, verotrip.com)') + row(K.adres, esc(V.adres)) +
+    row(K.tel, '<a href="tel:' + esc(V.tel_href) + '">' + esc(V.tel) + '</a>') + row(K.eposta, '<a href="mailto:' + esc(V.eposta) + '">' + esc(V.eposta) + '</a>') +
+    row(K.yer, esc(V.yer)) + '<p>' + esc(K.not) + '</p>' +
+    '<p><a href="/' + l + '/gizlilik/">' + esc(h.nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(h.nav.kosullar) + '</a></p>';
+  add({path: '/' + l + '/kunye/', lang: l, key: 'ana', group: 'kunye', title: sfx(K.baslik), h1: K.baslik, desc: K.desc, lede: '', extra,
+    crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true, dateModified: HK.guncelleme});
 }
 
 // ---------- 3. Sayfa yazımı ----------
@@ -332,7 +344,7 @@ const consent = l => {
   const z = CZ[l] || CZ.en;
   return '<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="' + esc(z.baslik) + '" hidden><div class="vt-cz-in"><p><b>' + esc(z.baslik) + '</b> ' + esc(z.metin) +
     ' <a href="/' + (CZ[l] ? l : 'en') + '/cerez/">' + esc(z.detay) + '</a></p><div class="vt-cz-b"><button type="button" data-cz="0">' + esc(z.reddet) + '</button><button type="button" data-cz="1">' + esc(z.kabul) + '</button></div></div></div>' +
-    '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button> · <a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a></div>';
+    '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button> · <a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a> · <a href="/' + l + '/kunye/">' + esc(hk(l).nav.kunye) + '</a></div>';
 };
 const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID);
 const czFile = 'app/cerez.' + hash(CZJS) + '.js';

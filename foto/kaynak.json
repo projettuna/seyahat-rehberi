@@ -1,106 +1,911 @@
 {
-  "_not": "Ülke fotoğrafları. Yalnızca Wikimedia Commons'taki seçkin/kaliteli ve özgür lisanslı görseller. 'Fotoğraflar' iş akışı bu listeyi okur, görseli ve lisans/sahip bilgisini Commons API'sinden çeker, foto/<iso>-1600.webp, foto/<iso>-800.webp, foto/<iso>-480.webp ve foto/fotolar.json üretir. Yeni ülke eklemek için buraya satır ekleyin. 'sahip' alanı verilirse Commons'taki uzun yazar metninin yerine kısa ad olarak kullanılır (aynı kişi olmalı).",
-  "ulkeler": {
-    "GR": {
-      "dosya": "Panoramic view of Oia, Santorini island (Thira), Greece.jpg",
-      "yer": "Oia, Santorini"
-    },
-    "IT": {
-      "dosya": "Rom (IT), Kolosseum -- 2024 -- 0610.jpg",
-      "yer": "Colosseum, Roma"
-    },
-    "DE": {
-      "dosya": "Brandenburger Tor morgens.jpg",
-      "yer": "Brandenburger Tor, Berlin",
-      "sahip": "Thomas Wolf (www.foto-tw.de)"
-    },
-    "FR": {
-      "dosya": "Paris - The Eiffel Tower in spring - 2307.jpg",
-      "yer": "Tour Eiffel, Paris"
-    },
-    "ES": {
-      "dosya": "Plaza de España (Sevilla) - 01.jpg",
-      "yer": "Plaza de España, Sevilla"
-    },
-    "NL": {
-      "dosya": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg",
-      "yer": "Damrak, Amsterdam"
-    },
-    "GB": {
-      "dosya": "Palace of Westminster from the dome on Methodist Central Hall.jpg",
-      "yer": "Palace of Westminster, London"
-    },
-    "US": {
-      "dosya": "Lower Manhattan from Jersey City July 2014 002.jpg",
-      "yer": "Lower Manhattan, New York"
-    },
-    "GE": {
-      "dosya": "2014 Tbilisi, Domy na Starym Mieście (04).jpg",
-      "yer": "Tbilisi"
-    },
-    "AE": {
-      "dosya": "Dubai Skyline mit Burj Khalifa (cropped).jpg",
-      "yer": "Burj Khalifa, Dubai"
-    },
-    "JP": {
-      "dosya": "Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
-      "yer": "Kiyomizu-dera, Kyoto"
-    },
-    "TH": {
-      "dosya": "Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 30.jpg",
-      "yer": "Wat Arun, Bangkok"
-    },
-    "TR": {
-      "dosya": "New Mosque, Istanbul, from Bosphorus.jpg",
-      "yer": "Yeni Cami, İstanbul"
-    },
-    "AT": {
-      "dosya": "Wien, Schloss Schönbrunn, Schlossgarten -- 2018 -- 3229.jpg",
-      "yer": "Schönbrunn, Wien"
-    },
-    "CH": {
-      "dosya": "Matterhorn as seen from Zermatt, Wallis, Switzerland, 2012 August.jpg",
-      "yer": "Matterhorn, Zermatt"
-    },
-    "PT": {
-      "dosya": "Lissabon - Santa Luzia - Alfama - 3.jpg",
-      "yer": "Alfama, Lisboa"
-    },
-    "HR": {
-      "dosya": "Casco viejo de Dubrovnik, Croacia, 2014-04-14, DD 04.JPG",
-      "yer": "Dubrovnik"
-    },
-    "BG": {
-      "dosya": "AlexanderNevskyCathedral-Sofia-6.jpg",
-      "yer": "Alexander Nevsky Cathedral, Sofia"
-    },
-    "HU": {
-      "dosya": "HU Budapest Parliament.jpg",
-      "yer": "Országház, Budapest"
-    },
-    "CZ": {
-      "dosya": "North view of Charles Bridge from Mánesův most, Prague 20160808 1.jpg",
-      "yer": "Karlův most, Praha"
-    },
-    "BE": {
-      "dosya": "Grand-Place, Brussels - panorama, June 2018.jpg",
-      "yer": "Grand-Place, Bruxelles"
-    },
-    "EG": {
-      "dosya": "All Gizah Pyramids.jpg",
-      "yer": "Pyramids of Giza"
-    },
-    "AZ": {
-      "dosya": "A view of the Baku bay, Azerbaijan.jpg",
-      "yer": "Baku Bay"
-    },
-    "CA": {
-      "dosya": "Lake Moraine-Banff National Park.jpg",
-      "yer": "Moraine Lake, Banff"
-    },
-    "AU": {
-      "dosya": "Sydney Opera House - Dec 2008.jpg",
-      "yer": "Sydney Opera House"
-    }
+ "_not": "Ülke fotoğrafları. Yalnızca Wikimedia Commons'taki seçkin/kaliteli ve özgür lisanslı görseller. 'Fotoğraflar' iş akışı bu listeyi okur, görseli ve lisans/sahip bilgisini Commons API'sinden çeker, foto/<iso>-1600.webp, foto/<iso>-800.webp, foto/<iso>-480.webp ve foto/fotolar.json üretir. Yeni ülke eklemek için buraya satır ekleyin. 'sahip' alanı verilirse Commons'taki uzun yazar metninin yerine kısa ad olarak kullanılır (aynı kişi olmalı).",
+ "ulkeler": {
+  "GR": {
+   "dosya": "Panoramic view of Oia, Santorini island (Thira), Greece.jpg",
+   "yer": "Oia, Santorini"
+  },
+  "IT": {
+   "dosya": "Rom (IT), Kolosseum -- 2024 -- 0610.jpg",
+   "yer": "Colosseum, Roma"
+  },
+  "DE": {
+   "dosya": "Brandenburger Tor morgens.jpg",
+   "yer": "Brandenburger Tor, Berlin",
+   "sahip": "Thomas Wolf (www.foto-tw.de)"
+  },
+  "FR": {
+   "dosya": "Paris - The Eiffel Tower in spring - 2307.jpg",
+   "yer": "Tour Eiffel, Paris"
+  },
+  "ES": {
+   "dosya": "Plaza de España (Sevilla) - 01.jpg",
+   "yer": "Plaza de España, Sevilla"
+  },
+  "NL": {
+   "dosya": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg",
+   "yer": "Damrak, Amsterdam"
+  },
+  "GB": {
+   "dosya": "Palace of Westminster from the dome on Methodist Central Hall.jpg",
+   "yer": "Palace of Westminster, London"
+  },
+  "US": {
+   "dosya": "Lower Manhattan from Jersey City July 2014 002.jpg",
+   "yer": "Lower Manhattan, New York"
+  },
+  "GE": {
+   "dosya": "2014 Tbilisi, Domy na Starym Mieście (04).jpg",
+   "yer": "Tbilisi"
+  },
+  "AE": {
+   "dosya": "Dubai Skyline mit Burj Khalifa (cropped).jpg",
+   "yer": "Burj Khalifa, Dubai"
+  },
+  "JP": {
+   "dosya": "Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
+   "yer": "Kiyomizu-dera, Kyoto"
+  },
+  "TH": {
+   "dosya": "Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 30.jpg",
+   "yer": "Wat Arun, Bangkok"
+  },
+  "TR": {
+   "dosya": "New Mosque, Istanbul, from Bosphorus.jpg",
+   "yer": "Yeni Cami, İstanbul"
+  },
+  "AT": {
+   "dosya": "Wien, Schloss Schönbrunn, Schlossgarten -- 2018 -- 3229.jpg",
+   "yer": "Schönbrunn, Wien"
+  },
+  "CH": {
+   "dosya": "Matterhorn as seen from Zermatt, Wallis, Switzerland, 2012 August.jpg",
+   "yer": "Matterhorn, Zermatt"
+  },
+  "PT": {
+   "dosya": "Lissabon - Santa Luzia - Alfama - 3.jpg",
+   "yer": "Alfama, Lisboa"
+  },
+  "HR": {
+   "dosya": "Casco viejo de Dubrovnik, Croacia, 2014-04-14, DD 04.JPG",
+   "yer": "Dubrovnik"
+  },
+  "BG": {
+   "dosya": "AlexanderNevskyCathedral-Sofia-6.jpg",
+   "yer": "Alexander Nevsky Cathedral, Sofia"
+  },
+  "HU": {
+   "dosya": "HU Budapest Parliament.jpg",
+   "yer": "Országház, Budapest"
+  },
+  "CZ": {
+   "dosya": "North view of Charles Bridge from Mánesův most, Prague 20160808 1.jpg",
+   "yer": "Karlův most, Praha"
+  },
+  "BE": {
+   "dosya": "Grand-Place, Brussels - panorama, June 2018.jpg",
+   "yer": "Grand-Place, Bruxelles"
+  },
+  "EG": {
+   "dosya": "All Gizah Pyramids.jpg",
+   "yer": "Pyramids of Giza"
+  },
+  "AZ": {
+   "dosya": "A view of the Baku bay, Azerbaijan.jpg",
+   "yer": "Baku Bay"
+  },
+  "CA": {
+   "dosya": "Lake Moraine-Banff National Park.jpg",
+   "yer": "Moraine Lake, Banff"
+  },
+  "AU": {
+   "dosya": "Sydney Opera House - Dec 2008.jpg",
+   "yer": "Sydney Opera House"
+  },
+  "AF": {
+   "dosya": "ISS-46 Northern India at night.jpg",
+   "yer": "ISS-46 Northern India at night",
+   "oto": true
+  },
+  "AD": {
+   "dosya": "Renfe Mercancías 333.338 Samper de Calanda - Central térmica de Andorra.jpg",
+   "yer": "Renfe Mercancías 333.338 Samper de Calanda - Central térmica de Andorr",
+   "oto": true
+  },
+  "AO": {
+   "dosya": "Aporrhais pesgallinae 01.JPG",
+   "yer": "Aporrhais pesgallinae 01",
+   "oto": true
+  },
+  "AR": {
+   "dosya": "Serranía de Hornocal up close near Humahuaca.jpg",
+   "yer": "Serranía de Hornocal up close near Humahuaca",
+   "oto": true
+  },
+  "AL": {
+   "dosya": "Marbled crab (Pachygrapsus marmoratus) Butrint.jpg",
+   "yer": "Marbled crab (Pachygrapsus marmoratus) Butrint",
+   "oto": true
+  },
+  "WS": {
+   "dosya": "Samoa Beach near Eureka, California.jpg",
+   "yer": "Samoa Beach near Eureka, California",
+   "oto": true
+  },
+  "BS": {
+   "dosya": "Turbo castanea 01.jpg",
+   "yer": "Turbo castanea 01",
+   "oto": true
+  },
+  "BH": {
+   "dosya": "Bahrain Fort March 2015.JPG",
+   "yer": "Bahrain Fort March 2015",
+   "oto": true
+  },
+  "BD": {
+   "dosya": "Trash collection via Rickshaw in Banani Model Town 01.jpg",
+   "yer": "Trash collection via Rickshaw in Banani Model Town 01",
+   "oto": true
+  },
+  "BB": {
+   "dosya": "2017-03-29 01 BARBADOS II - IMO 9229221 - Barbados.jpg",
+   "yer": "01 BARBADOS II - IMO - Barbados",
+   "oto": true
+  },
+  "BY": {
+   "dosya": "Комплекс Мирского замка.JPG",
+   "yer": "Комплекс Мирского замка",
+   "oto": true
+  },
+  "BZ": {
+   "dosya": "Caye Caulker Belize aerial (20688990128).jpg",
+   "yer": "Caye Caulker Belize aerial",
+   "oto": true
+  },
+  "BJ": {
+   "dosya": "Town hall of St-Benin-des-Bois (2).jpg",
+   "yer": "Town hall of St-Benin-des-Bois",
+   "oto": true
+  },
+  "BO": {
+   "dosya": "Laguna Honda, Bolivia, 2016-02-03, DD 34.JPG",
+   "yer": "Laguna Honda, Bolivia, , DD 34",
+   "oto": true
+  },
+  "BA": {
+   "dosya": "Puente Arslanagić, Trebinje, Bosnia y Herzegovina, 2014-04-14, DD 24.jpg",
+   "yer": "Puente Arslanagić, Trebinje, Bosnia y Herzegovina, , DD 24",
+   "oto": true
+  },
+  "BW": {
+   "dosya": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 82.jpg",
+   "yer": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuan",
+   "oto": true
+  },
+  "BR": {
+   "dosya": "Reflection of Parque Cultural Paulista building in Avenida Paulista, Brazil.jpg",
+   "yer": "Reflection of Parque Cultural Paulista building in Avenida Paulista, B",
+   "oto": true
+  },
+  "BN": {
+   "dosya": "Sultan Omar Ali Saifuddin Mosque 02.jpg",
+   "yer": "Sultan Omar Ali Saifuddin Mosque 02",
+   "oto": true
+  },
+  "BF": {
+   "dosya": "Burkina 20110119 175308.jpg",
+   "yer": "Burkina",
+   "oto": true
+  },
+  "BT": {
+   "dosya": "Paro Taktsang, Bhutan (edited).jpg",
+   "yer": "Paro Taktsang, Bhutan (edited)",
+   "oto": true
+  },
+  "CV": {
+   "dosya": "Cape Verde Santiago Nat Bot Garden mountains.jpg",
+   "yer": "Cape Verde Santiago Nat Bot Garden mountains",
+   "oto": true
+  },
+  "DZ": {
+   "dosya": "Dune de sable au parc Culturel De l'Ahaggar crop.jpg",
+   "yer": "Dune de sable au parc Culturel De l'Ahaggar crop",
+   "oto": true
+  },
+  "TD": {
+   "dosya": "Vue extérieur stade MIDI Tchad.jpg",
+   "yer": "Vue extérieur stade MIDI Tchad",
+   "oto": true
+  },
+  "CN": {
+   "dosya": "1 zhangjiajie huangshizhai wulingyuan panorama 2012.jpg",
+   "yer": "1 zhangjiajie huangshizhai wulingyuan panorama 2012",
+   "oto": true
+  },
+  "DK": {
+   "dosya": "Zahrtmanns Gård on Sct. Mogens Gade.jpg",
+   "yer": "Zahrtmanns Gård on Sct. Mogens Gade",
+   "oto": true
+  },
+  "DM": {
+   "dosya": "Number One Beach (10).jpg",
+   "yer": "Number One Beach",
+   "oto": true
+  },
+  "DO": {
+   "dosya": "Lucina aurantia 02.jpg",
+   "yer": "Lucina aurantia 02",
+   "oto": true
+  },
+  "EC": {
+   "dosya": "Quito calle García Moreno.jpg",
+   "yer": "Quito calle García Moreno",
+   "oto": true
+  },
+  "SV": {
+   "dosya": "Segovia - Aqueduct - 2.jpg",
+   "yer": "Segovia - Aqueduct - 2",
+   "oto": true
+  },
+  "AM": {
+   "dosya": "Sourp Astvatsatsin (also Saint Araqelots church), Sevanank complex.jpg",
+   "yer": "Sourp Astvatsatsin (also Saint Araqelots church), Sevanank complex",
+   "oto": true
+  },
+  "EE": {
+   "dosya": "Männikjärve raba tornist.jpg",
+   "yer": "Männikjärve raba tornist",
+   "oto": true
+  },
+  "ET": {
+   "dosya": "ET Amhara asv2018-02 img068 Lake Tana at Bahir Dar.jpg",
+   "yer": "ET Amhara asv2018-02 img068 Lake Tana at Bahir Dar",
+   "oto": true
+  },
+  "SZ": {
+   "dosya": "African striped skinks (Trachylepis striata) Malolotja.jpg",
+   "yer": "African striped skinks (Trachylepis striata) Malolotja",
+   "oto": true
+  },
+  "MA": {
+   "dosya": "MA.SS.Tlata Uoanass 2018-08-15 228 16x9+R 5120x2880.jpg",
+   "yer": "MA.SS.Tlata Uoanass 228 16x9+R 5120x2880",
+   "oto": true
+  },
+  "FJ": {
+   "dosya": "Caesio teres in Fiji by Nick Hobgood.jpg",
+   "yer": "Caesio teres in Fiji by Nick Hobgood",
+   "oto": true
+  },
+  "PH": {
+   "dosya": "Mayon Volcano eruption at Daraga Church.jpg",
+   "yer": "Mayon Volcano eruption at Daraga Church",
+   "oto": true
+  },
+  "PS": {
+   "dosya": "ISS035-E-007148 Nile - Sinai - Dead Sea - Wide Angle View.jpg",
+   "yer": "ISS035-E- Nile - Sinai - Dead Sea - Wide Angle View",
+   "oto": true
+  },
+  "FI": {
+   "dosya": "Äkäslompolo and Ylläs in Kolari, Lapland, Finland, 2018 September.jpg",
+   "yer": "Äkäslompolo and Ylläs in Kolari, Lapland, Finland, 2018 September",
+   "oto": true
+  },
+  "GA": {
+   "dosya": "Gabunviper Bitis gabonica-7848.jpg",
+   "yer": "Gabunviper Bitis gabonica-7848",
+   "oto": true
+  },
+  "GM": {
+   "dosya": "Mahindra Gambia tractor, Bijagos Archipelago, Guinea-Bissau.jpg",
+   "yer": "Mahindra Gambia tractor, Bijagos Archipelago, Guinea-Bissau",
+   "oto": true
+  },
+  "GH": {
+   "dosya": "Common ceres forester (Euphaedra phaethusa phaethusa) male.jpg",
+   "yer": "Common ceres forester (Euphaedra phaethusa phaethusa) male",
+   "oto": true
+  },
+  "GN": {
+   "dosya": "Papio papio and juvenile Port Lympne Wild Animal Park.jpg",
+   "yer": "Papio papio and juvenile Port Lympne Wild Animal Park",
+   "oto": true
+  },
+  "GW": {
+   "dosya": "Mahindra Gambia tractor, Bijagos Archipelago, Guinea-Bissau.jpg",
+   "yer": "Mahindra Gambia tractor, Bijagos Archipelago, Guinea-Bissau",
+   "oto": true
+  },
+  "GD": {
+   "dosya": "The City of St. George's, Grenada - February 2020.jpg",
+   "yer": "The City of St. George's, Grenada - February 2020",
+   "oto": true
+  },
+  "GT": {
+   "dosya": "Semuc Champey, Guatemala.jpg",
+   "yer": "Semuc Champey, Guatemala",
+   "oto": true
+  },
+  "GY": {
+   "dosya": "Manduca lefeburii MHNT CUT 2010 0 109 French Guyana female dorsal.jpg",
+   "yer": "Manduca lefeburii MHNT CUT 2010 0 109 French Guyana female dorsal",
+   "oto": true
+  },
+  "ZA": {
+   "dosya": "Waves of Luputhana 11.jpg",
+   "yer": "Waves of Luputhana 11",
+   "oto": true
+  },
+  "SS": {
+   "dosya": "Kimotong, Sudán del Sur, 2024-01-23, DD 37.jpg",
+   "yer": "Kimotong, Sudán del Sur, , DD 37",
+   "oto": true
+  },
+  "HT": {
+   "dosya": "Best Farm MNB MD3.jpg",
+   "yer": "Best Farm MNB MD3",
+   "oto": true
+  },
+  "IN": {
+   "dosya": "Dhavani West Nilgiris Tamil Nadu Nov24 A7CR 05228 NR.jpg",
+   "yer": "Dhavani West Nilgiris Tamil Nadu Nov24 A7CR 05228 NR",
+   "oto": true
+  },
+  "CW": {
+   "dosya": "Facades of Handelskade, Willemstad, Curaçao - February 2020.jpg",
+   "yer": "Facades of Handelskade, Willemstad, Curaçao - February 2020",
+   "oto": true
+  },
+  "HN": {
+   "dosya": "Lemon-tipped helicopter (Mecistogaster ornata) female Honduras.jpg",
+   "yer": "Lemon-tipped helicopter (Mecistogaster ornata) female Honduras",
+   "oto": true
+  },
+  "HK": {
+   "dosya": "Hong Kong Harbour Night 2019-06-11.jpg",
+   "yer": "Hong Kong Harbour Night",
+   "oto": true
+  },
+  "IQ": {
+   "dosya": "ISS-45 StoryOfWater, Colors Patiently Swirl - Haditha Dam Lake.jpg",
+   "yer": "ISS-45 StoryOfWater, Colors Patiently Swirl - Haditha Dam Lake",
+   "oto": true
+  },
+  "IR": {
+   "dosya": "20110103 Jame-e Kabir and Roknedin Mauseleum Yazd Iran.jpg",
+   "yer": "Jame-e Kabir and Roknedin Mauseleum Yazd Iran",
+   "oto": true
+  },
+  "IE": {
+   "dosya": "Giant's Causeway (14).JPG",
+   "yer": "Giant's Causeway",
+   "oto": true
+  },
+  "IL": {
+   "dosya": "Ocypode cursor 1.jpg",
+   "yer": "Ocypode cursor 1",
+   "oto": true
+  },
+  "SE": {
+   "dosya": "Storkyrkan and Kungliga slottet Stockholm 2016 01.jpg",
+   "yer": "Storkyrkan and Kungliga slottet Stockholm 2016 01",
+   "oto": true
+  },
+  "IS": {
+   "dosya": "Reynisfjara, Suðurland, Islandia, 2014-08-17, DD 164.JPG",
+   "yer": "Reynisfjara, Suðurland, Islandia, , DD 164",
+   "oto": true
+  },
+  "KH": {
+   "dosya": "Angkor Wat with its reflection (cropped).jpg",
+   "yer": "Angkor Wat with its reflection (cropped)",
+   "oto": true
+  },
+  "CM": {
+   "dosya": "Lutte traditionnelle de jeunes 03.jpg",
+   "yer": "Lutte traditionnelle de jeunes 03",
+   "oto": true
+  },
+  "ME": {
+   "dosya": "20090719 Crkva Gospa od Zdravlja Kotor Bay Montenegro.jpg",
+   "yer": "Crkva Gospa od Zdravlja Kotor Bay Montenegro",
+   "oto": true
+  },
+  "QA": {
+   "dosya": "Souq Waqif, Doha, Catar, 2013-08-05, DD 107.JPG",
+   "yer": "Souq Waqif, Doha, Catar, , DD 107",
+   "oto": true
+  },
+  "KZ": {
+   "dosya": "Kazakhstan Altay 2.jpg",
+   "yer": "Kazakhstan Altay 2",
+   "oto": true
+  },
+  "KE": {
+   "dosya": "Masai Mara National Reserve 20 - Mara river crossing.jpg",
+   "yer": "Masai Mara National Reserve 20 - Mara river crossing",
+   "oto": true
+  },
+  "CY": {
+   "dosya": "Coast with Dome Hotel, Kyrenia, Northern Cyprus 03.jpg",
+   "yer": "Coast with Dome Hotel, Kyrenia, Northern Cyprus 03",
+   "oto": true
+  },
+  "KG": {
+   "dosya": "Pik Pobedy and Vazha-Pshavela Peak at sunset from South Engilchek Base Camp, Central Tian Shan, Kyrgyzstan.jpg",
+   "yer": "Pik Pobedy and Vazha-Pshavela Peak at sunset from South Engilchek Base",
+   "oto": true
+  },
+  "CO": {
+   "dosya": "Santuario de Las Lajas, Ipiales, Colombia, 2015-07-21, DD 01.JPG",
+   "yer": "Santuario de Las Lajas, Ipiales, Colombia, , DD 01",
+   "oto": true
+  },
+  "CG": {
+   "dosya": "Bitobolo Village.jpg",
+   "yer": "Bitobolo Village",
+   "oto": true
+  },
+  "CD": {
+   "dosya": "Bitobolo Village.jpg",
+   "yer": "Bitobolo Village",
+   "oto": true
+  },
+  "KR": {
+   "dosya": "Leaning trees over the grassy hillock of Nodong-ri tombs clouds and blue sky in Gyeongju South Korea.jpg",
+   "yer": "Leaning trees over the grassy hillock of Nodong-ri tombs clouds and bl",
+   "oto": true
+  },
+  "XK": {
+   "dosya": "Puente de Piedra, Prizren, Kosovo, 2014-04-16, DD 11.JPG",
+   "yer": "Puente de Piedra, Prizren, Kosovo, , DD 11",
+   "oto": true
+  },
+  "CR": {
+   "dosya": "Flickr - ggallice - Hopper (1).jpg",
+   "yer": "Flickr - ggallice - Hopper",
+   "oto": true
+  },
+  "KW": {
+   "dosya": "Arabian Red Fox with Juvenile.jpg",
+   "yer": "Arabian Red Fox with Juvenile",
+   "oto": true
+  },
+  "MK": {
+   "dosya": "Iglesia San Juan Kaneo, Ohrid, Macedonia del Norte, 2014-04-17, DD 22.jpg",
+   "yer": "Iglesia San Juan Kaneo, Ohrid, Macedonia del Norte, , DD 22",
+   "oto": true
+  },
+  "CU": {
+   "dosya": "Cuba - Cayo Coco.jpg",
+   "yer": "Cuba - Cayo Coco",
+   "oto": true
+  },
+  "LA": {
+   "dosya": "Karst peaks and green paddy fields under a stormy sky, South view from Mount Nam Xay, Vang Vieng, Laos.jpg",
+   "yer": "Karst peaks and green paddy fields under a stormy sky, South view from",
+   "oto": true
+  },
+  "LS": {
+   "dosya": "Pseudocordylus melanotus subviridis 10.jpg",
+   "yer": "Pseudocordylus melanotus subviridis 10",
+   "oto": true
+  },
+  "LV": {
+   "dosya": "Latvian beehive trailer II.jpg",
+   "yer": "Latvian beehive trailer II",
+   "oto": true
+  },
+  "LY": {
+   "dosya": "Waterloopbos, 24-06-2024. (actm.) 37.jpg",
+   "yer": "Waterloopbos, 24-06-2024. (actm.) 37",
+   "oto": true
+  },
+  "LI": {
+   "dosya": "Liechtenstein asv2022-10 img02 Vaduz Aussicht beim Schloss.jpg",
+   "yer": "Liechtenstein asv2022-10 img02 Vaduz Aussicht beim Schloss",
+   "oto": true
+  },
+  "LT": {
+   "dosya": "Vilnius Modern Skyline At Dusk, Lithuania - Diliff.jpg",
+   "yer": "Vilnius Modern Skyline At Dusk, Lithuania - Diliff",
+   "oto": true
+  },
+  "LB": {
+   "dosya": "Sidon Sea Castle, Mediterranean Sea, Sidon, Lebanon.jpg",
+   "yer": "Sidon Sea Castle, Mediterranean Sea, Sidon, Lebanon",
+   "oto": true
+  },
+  "LU": {
+   "dosya": "Luxembourg Pfaffenthal Alzette Béinchen 01.jpg",
+   "yer": "Luxembourg Pfaffenthal Alzette Béinchen 01",
+   "oto": true
+  },
+  "MG": {
+   "dosya": "Amber Mountain chameleon (Calumma amber) male Montagne d'Ambre 2.jpg",
+   "yer": "Amber Mountain chameleon (Calumma amber) male Montagne d'Ambre 2",
+   "oto": true
+  },
+  "MO": {
+   "dosya": "Vista de los casinos desde el Centro de Ciencia, Macao, 2013-08-08, DD 01.jpg",
+   "yer": "Vista de los casinos desde el Centro de Ciencia, Macao, , DD 01",
+   "oto": true
+  },
+  "MW": {
+   "dosya": "Charaxes varanes vologeses (Mâle).jpg",
+   "yer": "Charaxes varanes vologeses (Mâle)",
+   "oto": true
+  },
+  "MV": {
+   "dosya": "Male-total.jpg",
+   "yer": "Male-total",
+   "oto": true
+  },
+  "MY": {
+   "dosya": "Mulu Pinnacles.jpg",
+   "yer": "Mulu Pinnacles",
+   "oto": true
+  },
+  "ML": {
+   "dosya": "Flame tree mali.jpg",
+   "yer": "Flame tree mali",
+   "oto": true
+  },
+  "MT": {
+   "dosya": "Dwejra coast and tower 3.jpg",
+   "yer": "Dwejra coast and tower 3",
+   "oto": true
+  },
+  "MU": {
+   "dosya": "Umbrellas at Caudan Waterfront Mall.JPG",
+   "yer": "Umbrellas at Caudan Waterfront Mall",
+   "oto": true
+  },
+  "MX": {
+   "dosya": "Pachycereus pringlei forest.jpg",
+   "yer": "Pachycereus pringlei forest",
+   "oto": true
+  },
+  "MN": {
+   "dosya": "Gobi, Klasztor Chamaryn (07).jpg",
+   "yer": "Gobi, Klasztor Chamaryn",
+   "oto": true
+  },
+  "MD": {
+   "dosya": "Moldova - landscape in Hîncești District 01.jpg",
+   "yer": "Moldova - landscape in Hîncești District 01",
+   "oto": true
+  },
+  "MC": {
+   "dosya": "Casino de Montecarlo, Mónaco, 2016-06-23, DD 06.jpg",
+   "yer": "Casino de Montecarlo, Mónaco, , DD 06",
+   "oto": true
+  },
+  "MR": {
+   "dosya": "A big male Addax showing as the power of his horns.jpg",
+   "yer": "A big male Addax showing as the power of his horns",
+   "oto": true
+  },
+  "MZ": {
+   "dosya": "Smoky orange tip (Colotis euippe omphale) female Maputo.jpg",
+   "yer": "Smoky orange tip (Colotis euippe omphale) female Maputo",
+   "oto": true
+  },
+  "MM": {
+   "dosya": "Bagan, Myanmar, Htilominlo Temple and other Buddhist stupas in Bagan plain.jpg",
+   "yer": "Bagan, Myanmar, Htilominlo Temple and other Buddhist stupas in Bagan p",
+   "oto": true
+  },
+  "NA": {
+   "dosya": "Duna en Sossusvlei, Namibia, 2018-08-06, DD 002.jpg",
+   "yer": "Duna en Sossusvlei, Namibia, , DD 002",
+   "oto": true
+  },
+  "NR": {
+   "dosya": "Living on a Blue Planet - Nauru.jpg",
+   "yer": "Living on a Blue Planet - Nauru",
+   "oto": true
+  },
+  "NP": {
+   "dosya": "Sagarmatha Everest Zone, Nepal, Himalayas.jpg",
+   "yer": "Sagarmatha Everest Zone, Nepal, Himalayas",
+   "oto": true
+  },
+  "NE": {
+   "dosya": "Santa Cruz giant tortoises 01.jpg",
+   "yer": "Santa Cruz giant tortoises 01",
+   "oto": true
+  },
+  "NG": {
+   "dosya": "An aerial view of Jabi Lake Abuja Nigeria.jpg",
+   "yer": "An aerial view of Jabi Lake Abuja Nigeria",
+   "oto": true
+  },
+  "NI": {
+   "dosya": "Cocytius duponchel MHNT CUT 2010 0 466 - Rancho Grande Nicaragua - Female dorsal.jpg",
+   "yer": "Cocytius duponchel MHNT CUT 2010 0 466 - Rancho Grande Nicaragua - Fem",
+   "oto": true
+  },
+  "NO": {
+   "dosya": "2016-11-13 01 Kjeungskjær Lighthouse, Sør-Trøndelag, Norway.jpg",
+   "yer": "01 Kjeungskjær Lighthouse, Sør-Trøndelag, Norway",
+   "oto": true
+  },
+  "OM": {
+   "dosya": "Wadi Bani Khalid East RB.jpg",
+   "yer": "Wadi Bani Khalid East RB",
+   "oto": true
+  },
+  "CF": {
+   "dosya": "Charaxes kheili MHNT.jpg",
+   "yer": "Charaxes kheili MHNT",
+   "oto": true
+  },
+  "UZ": {
+   "dosya": "Вид Нижний Урунгач.jpg",
+   "yer": "Вид Нижний Урунгач",
+   "oto": true
+  },
+  "PK": {
+   "dosya": "Blue Hour at Pakistan Monument.jpg",
+   "yer": "Blue Hour at Pakistan Monument",
+   "oto": true
+  },
+  "PW": {
+   "dosya": "El Palau de les Arts Reina Sofía, Valencia - Jan 2007.jpg",
+   "yer": "El Palau de les Arts Reina Sofía, Valencia - Jan 2007",
+   "oto": true
+  },
+  "PA": {
+   "dosya": "Atelopus limosus female 02.jpg",
+   "yer": "Atelopus limosus female 02",
+   "oto": true
+  },
+  "PG": {
+   "dosya": "Turanguna and Kombiu.jpg",
+   "yer": "Turanguna and Kombiu",
+   "oto": true
+  },
+  "PY": {
+   "dosya": "Confluence of the Iguazu and Parana rivers, Puerto Iguazu, Misiones, Argentina, 6th. Jan. 2011 - Flickr - PhillipC.jpg",
+   "yer": "Confluence of the Iguazu and Parana rivers, Puerto Iguazu, Misiones, A",
+   "oto": true
+  },
+  "PE": {
+   "dosya": "Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 55.JPG",
+   "yer": "Líneas de Nazca, Nazca, Perú, , DD 55",
+   "oto": true
+  },
+  "PL": {
+   "dosya": "2015 Wieża widokowa na Górze Świętej Anny 02.jpg",
+   "yer": "2015 Wieża widokowa na Górze Świętej Anny 02",
+   "oto": true
+  },
+  "RO": {
+   "dosya": "Biserica fortificată Cisnădioara, iarna. Ianuarie 2020.jpg",
+   "yer": "Biserica fortificată Cisnădioara, iarna. Ianuarie 2020",
+   "oto": true
+  },
+  "RW": {
+   "dosya": "Mountain gorilla (Gorilla beringei beringei) female 3.jpg",
+   "yer": "Mountain gorilla (Gorilla beringei beringei) female 3",
+   "oto": true
+  },
+  "RU": {
+   "dosya": "Baikal, Cape Burhan, Olkhon Island, Lake Baikal, Russia.jpg",
+   "yer": "Baikal, Cape Burhan, Olkhon Island, Lake Baikal, Russia",
+   "oto": true
+  },
+  "ST": {
+   "dosya": "Jodutta acraea (Acraea jodutta) male underside Sao Tome.jpg",
+   "yer": "Jodutta acraea (Acraea jodutta) male underside Sao Tome",
+   "oto": true
+  },
+  "KN": {
+   "dosya": "Saint Kitts - Brimstone Hill Fortress 04.JPG",
+   "yer": "Saint Kitts - Brimstone Hill Fortress 04",
+   "oto": true
+  },
+  "LC": {
+   "dosya": "Casa barrio El Empedrao.jpg",
+   "yer": "Casa barrio El Empedrao",
+   "oto": true
+  },
+  "VC": {
+   "dosya": "Gargoyle of the Saint-Malo Cathedral. France.jpg",
+   "yer": "Gargoyle of the Saint-Malo Cathedral. France",
+   "oto": true
+  },
+  "SN": {
+   "dosya": "Babosa de mar (Flabellina babai), Parque natural de la Arrábida, Portugal, 2023-07-26, DD 22.jpg",
+   "yer": "Babosa de mar (Flabellina babai), Parque natural de la Arrábida, Portu",
+   "oto": true
+  },
+  "SC": {
+   "dosya": "198 Granite rock in La Digue Island at sunset Photo by Giles Laurent.jpg",
+   "yer": "198 Granite rock in La Digue Island at sunset Photo by Giles Laurent",
+   "oto": true
+  },
+  "RS": {
+   "dosya": "Стаклењак, Ботаничка башта Јевремовац (greenhouse Jevremovac Botanical Garden, Belgrade, Serbia).jpg",
+   "yer": "Стаклењак, Ботаничка башта Јевремовац (greenhouse Jevremovac Botanical",
+   "oto": true
+  },
+  "SG": {
+   "dosya": "Standing white tiger.jpg",
+   "yer": "Standing white tiger",
+   "oto": true
+  },
+  "SK": {
+   "dosya": "Sninský kameň (v zime) 024.jpg",
+   "yer": "Sninský kameň (v zime) 024",
+   "oto": true
+  },
+  "SI": {
+   "dosya": "The pier at Velenje Lake (Velenje, Slovenia, 2026).jpg",
+   "yer": "The pier at Velenje Lake (Velenje, Slovenia, 2026)",
+   "oto": true
+  },
+  "SB": {
+   "dosya": "Vasticardium pectiniforme 02.jpg",
+   "yer": "Vasticardium pectiniforme 02",
+   "oto": true
+  },
+  "SO": {
+   "dosya": "Regenbogen Motterasciohütte.jpg",
+   "yer": "Regenbogen Motterasciohütte",
+   "oto": true
+  },
+  "LK": {
+   "dosya": "SL Horton Plains NP asv2020-01 img11.jpg",
+   "yer": "SL Horton Plains NP asv2020-01 img11",
+   "oto": true
+  },
+  "SD": {
+   "dosya": "Kimotong, Sudán del Sur, 2024-01-23, DD 37.jpg",
+   "yer": "Kimotong, Sudán del Sur, , DD 37",
+   "oto": true
+  },
+  "SR": {
+   "dosya": "Aellopos titan MHNT CUT 2010 0 273 Minas Suriname female dorsal.jpg",
+   "yer": "Aellopos titan MHNT CUT 2010 0 273 Minas Suriname female dorsal",
+   "oto": true
+  },
+  "SY": {
+   "dosya": "Schedel Damaskus 1497.jpg",
+   "yer": "Schedel Damaskus 1497",
+   "oto": true
+  },
+  "SA": {
+   "dosya": "ISS035-E-007148 Nile - Sinai - Dead Sea - Wide Angle View.jpg",
+   "yer": "ISS035-E- Nile - Sinai - Dead Sea - Wide Angle View",
+   "oto": true
+  },
+  "CL": {
+   "dosya": "Catedrales de Tara, Chile, 2016-02-07, DD 62.JPG",
+   "yer": "Catedrales de Tara, Chile, , DD 62",
+   "oto": true
+  },
+  "TJ": {
+   "dosya": "Tajikistan Fan-Mountains - landscape 12.jpg",
+   "yer": "Tajikistan Fan-Mountains - landscape 12",
+   "oto": true
+  },
+  "TZ": {
+   "dosya": "001 Juvenile leopard in the Serengeti National Park Photo by Giles Laurent.jpg",
+   "yer": "001 Juvenile leopard in the Serengeti National Park Photo by Giles Lau",
+   "oto": true
+  },
+  "TW": {
+   "dosya": "1 taipei sunrise panorama dxr edit pangen 141215 1.jpg",
+   "yer": "1 taipei sunrise panorama dxr edit pangen 1",
+   "oto": true
+  },
+  "TG": {
+   "dosya": "Togo onsen01nt3200.jpg",
+   "yer": "Togo onsen01nt3200",
+   "oto": true
+  },
+  "TO": {
+   "dosya": "ISS-66 Atmospheric plume from 2022 Hunga Tonga eruption - edited.jpg",
+   "yer": "ISS-66 Atmospheric plume from 2022 Hunga Tonga eruption - edited",
+   "oto": true
+  },
+  "TT": {
+   "dosya": "Spectacled caiman (Caiman crocodilus).jpg",
+   "yer": "Spectacled caiman (Caiman crocodilus)",
+   "oto": true
+  },
+  "TN": {
+   "dosya": "Reflet sur le lac de Tunis.jpg",
+   "yer": "Reflet sur le lac de Tunis",
+   "oto": true
+  },
+  "TV": {
+   "dosya": "Funafuti township.jpg",
+   "yer": "Funafuti township",
+   "oto": true
+  },
+  "TM": {
+   "dosya": "Darvasa gas crater panorama crop.jpg",
+   "yer": "Darvasa gas crater panorama crop",
+   "oto": true
+  },
+  "UG": {
+   "dosya": "060 Olive baboon walking at Queen Elizabeth National Park Photo by Giles Laurent.jpg",
+   "yer": "060 Olive baboon walking at Queen Elizabeth National Park Photo by Gil",
+   "oto": true
+  },
+  "UA": {
+   "dosya": "Найкращі миті життя.jpg",
+   "yer": "Найкращі миті життя",
+   "oto": true
+  },
+  "UY": {
+   "dosya": "Venado-Campo-UY-Ozotoceros bezoarticus.jpg",
+   "yer": "Venado-Campo-UY-Ozotoceros bezoarticus",
+   "oto": true
+  },
+  "JO": {
+   "dosya": "The Monastery, Petra, Jordan8.jpg",
+   "yer": "The Monastery, Petra, Jordan8",
+   "oto": true
+  },
+  "VU": {
+   "dosya": "Laganum laganum.jpg",
+   "yer": "Laganum laganum",
+   "oto": true
+  },
+  "VE": {
+   "dosya": "Iguana in the Maracaibo wild.jpg",
+   "yer": "Iguana in the Maracaibo wild",
+   "oto": true
+  },
+  "VN": {
+   "dosya": "Phong Nha-Ke Bang cave3.jpg",
+   "yer": "Phong Nha-Ke Bang cave3",
+   "oto": true
+  },
+  "YE": {
+   "dosya": "Old City of Ibb – The Grand Mosque (Al‑Omari Mosque) and Al‑Asadiya Mosque and School.jpg",
+   "yer": "Old City of Ibb – The Grand Mosque (Al‑Omari Mosque) and Al‑Asadiya Mo",
+   "oto": true
+  },
+  "NZ": {
+   "dosya": "Lake Clearwater, Canterbury, New Zealand 02.jpg",
+   "yer": "Lake Clearwater, Canterbury, New Zealand 02",
+   "oto": true
+  },
+  "ZM": {
+   "dosya": "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 05.jpg",
+   "yer": "Cataratas Victoria, Zambia-Zimbabue, , DD 05",
+   "oto": true
+  },
+  "ZW": {
+   "dosya": "Facocero común (Phacochoerus africanus), parque nacional de Zambeze, Zimbabue, 2018-07-28, DD 01.jpg",
+   "yer": "Facocero común (Phacochoerus africanus), parque nacional de Zambeze, Z",
+   "oto": true
+  },
+  "SM": {
+   "dosya": "Fortress of Guaita 2013-09-19.jpg",
+   "yer": "Fortress of Guaita",
+   "oto": true
+  },
+  "VA": {
+   "dosya": "Swiss Guard in Vatican.jpg",
+   "yer": "Swiss Guard in Vatican",
+   "oto": true
+  },
+  "KKTC": {
+   "dosya": "Coast with Dome Hotel, Kyrenia, Northern Cyprus 03.jpg",
+   "yer": "Coast with Dome Hotel, Kyrenia, Northern Cyprus 03",
+   "oto": true
+  },
+  "CK": {
+   "dosya": "Red glider (Tramea transmarina) male Rarotonga.jpg",
+   "yer": "Red glider (Tramea transmarina) male Rarotonga",
+   "oto": true
   }
+ }
 }

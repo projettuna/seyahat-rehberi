@@ -76,7 +76,9 @@ self.addEventListener("push", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "/#seyahatim";
+  // Siber Güvenlik: bildirimden yalnızca kendi sitemize gidilir (push gövdesinde dış adres gelse bile).
+  let url = "/#seyahatim";
+  try { const x = new URL((e.notification.data && e.notification.data.url) || url, location.origin); if (x.origin === location.origin) url = x.href; } catch(x) {}
   e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(cs => {
     for (const c of cs) if (new URL(c.url).origin === location.origin && "focus" in c){ c.navigate(url).catch(() => null); return c.focus(); }
     return self.clients.openWindow(url);

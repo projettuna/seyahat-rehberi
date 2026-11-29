@@ -1,0 +1,114 @@
+# Siber Güvenlik: her gün kendi varlıklarımızı (yalnızca okuyarak, saldırmadan) denetler.
+# Kritik bir sorun bulursa "Güvenlik uyarısı (otomatik denetim)" başlıklı issue açar, düzelince kapatır.
+# Tavsiye niteliğindeki maddeler (DNSSEC, CAA, DMARC politikası) yalnızca çalışma özetinde görünür.
+name: Guvenlik
+on:
+  schedule:
+    - cron: "41 3 * * *"   # her gün 06:41 İstanbul
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/guvenlik.yml", "kaynak/guvenlik/**"]
+permissions:
+  contents: read
+  issues: write
+concurrency: guvenlik
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - name: Araçları kur
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y dnsutils >/dev/null
+          pip install -q dnstwist dnspython
+          curl -sSL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
+          tar -xzf /tmp/gl.tgz -C /tmp gitleaks
+
+      - name: Denetle
+        id: d
+        run: |
+          set +e
+          D=verotrip.com
+          crit=""; adv=""; info=""
+          add_c(){ crit="$crit\n- $1"; }; add_a(){ adv="$adv\n- $1"; }; add_i(){ info="$info\n- $1"; }
+
+          # 1) Sızmış sır (tüm git geçmişi)
+          /tmp/gitleaks git --no-banner --redact --report-path /tmp/gl.json . >/dev/null 2>&1
+          n=$(jq length /tmp/gl.json 2>/dev/null || echo 0)
+          if [ "$n" -gt 0 ]; then add_c "Depoda $n olası sızmış sır (gitleaks): $(jq -r '[.[]|.File+":"+(.StartLine|tostring)+" "+.RuleID]|.[0:5]|join(", ")' /tmp/gl.json)"; else add_i "gitleaks: sır yok"; fi
+
+          # 2) Mobil uygulama bağımlılıkları
+          a=$(cd uygulama && npm audit --package-lock-only --json 2>/dev/null | jq '.metadata.vulnerabilities | (.high + .critical)')
+          if [ "${a:-0}" -gt 0 ]; then add_c "uygulama/ bağımlılıklarında $a yüksek/kritik açık (npm audit)"; else add_i "npm audit: yüksek/kritik açık yok"; fi
+
+          # 3) Yayındaki sayfada CSP ve referrer meta etiketi
+          page=$(curl -s --max-time 20 https://$D/tr/)
+          echo "$page" | grep -q 'http-equiv="Content-Security-Policy"' || add_c "https://$D/tr/ sayfasında CSP meta etiketi yok"
+          echo "$page" | grep -q 'name="referrer"' || add_a "Referrer politikası meta etiketi yok"
+          miss=$(git ls-files 'tr/*.html' 'en/*.html' index.html 404.html | xargs grep -L -e 'http-equiv="Content-Security-Policy"' -e 'http-equiv="refresh"' | head -5)
+          [ -n "$miss" ] && add_c "Depoda CSP'siz sayfa var (üretici güncel mi?): $(echo $miss)"
+          # Sayfalara beklenmedik dış script eklenmiş mi
+          ext=$(git ls-files 'tr/*.html' index.html 'app/*.js' 'app/m/*.html' | xargs grep -ohE '<script[^>]+src="https?://[^"/]+' | sed 's/.*src="//' | sort -u | grep -vE '^https://(www\.googletagmanager\.com)$')
+          [ -n "$ext" ] && add_c "Beklenmeyen dış script kaynağı: $ext"
+
+          # 4) HTTPS ve sertifika
+          hs=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 http://$D/)
+          case "$hs" in 30[178]\ https://*) ;; *) add_c "http://$D HTTPS'e yönlenmiyor ($hs)";; esac
+
+          # 5) DNS: e-posta sahteciliği koruması, CAA, DNSSEC
+          spf=$(dig +short TXT $D | tr -d '"' | grep '^v=spf1')
+          [ -z "$spf" ] && add_c "SPF kaydı yok (alan adımızla sahte e-posta gönderilebilir)" || add_i "SPF: $spf"
+          dm=$(dig +short TXT _dmarc.$D | tr -d '"' | grep '^v=DMARC1')
+          if [ -z "$dm" ]; then add_c "DMARC kaydı yok"; else add_i "DMARC: $dm"; echo "$dm" | grep -qE 'p=(quarantine|reject)' || add_a "DMARC politikası p=none: sahte e-postalar yalnızca izleniyor, engellenmiyor (rua raporu ekleyip quarantine'e geçilmeli)"; fi
+          caa=$(dig +short CAA $D)
+          [ -z "$caa" ] && add_a "CAA kaydı yok: her sertifika otoritesi $D için sertifika verebilir (öneri: 0 issue \"letsencrypt.org\")" || add_i "CAA: $(echo $caa)"
+          ds=$(dig +short DS $D)
+          [ -z "$ds" ] && add_a "DNSSEC kapalı (DS kaydı yok): DNS sahteciliğine karşı korumasız" || add_i "DNSSEC: açık"
+          for s in verotrip.site verotrip.online verotrip.com.tr; do
+            sp=$(dig +short TXT $s | tr -d '"' | grep '^v=spf1')
+            [ -z "$sp" ] && add_a "$s e-posta göndermiyor ama SPF 'v=spf1 -all' ve DMARC 'p=reject' yok: bu alan adıyla sahte e-posta atılabilir"
+          done
+
+          # 6) Taklit alan adları (dnstwist, yalnızca DNS sorgusu)
+          dnstwist --registered --format json $D > /tmp/tw.json 2>/dev/null
+          jq -r '.[] | select(.fuzzer!="*original") | .domain' /tmp/tw.json | sort -u > /tmp/tw.txt
+          grep -vxFf <(grep -v '^#' kaynak/guvenlik/bilinen-alan-adlari.txt | sed '/^$/d') /tmp/tw.txt > /tmp/yeni.txt
+          if [ -s /tmp/yeni.txt ]; then
+            add_c "VeroTrip'i taklit edebilecek yeni kayıtlı alan adı: $(head -20 /tmp/yeni.txt | tr '\n' ' ')(incelendiyse kaynak/guvenlik/bilinen-alan-adlari.txt'ye ekleyin)"
+          fi
+          add_i "dnstwist: $(wc -l < /tmp/tw.txt) kayıtlı benzer alan adı, $(wc -l < /tmp/yeni.txt) yeni"
+          jq -r '.[] | select(.fuzzer!="*original") | "\(.domain) A=\(.dns_a//[]|join(",")) MX=\(.dns_mx//[]|join(","))"' /tmp/tw.json > /tmp/tw-detay.txt
+
+          {
+            echo "## Güvenlik denetimi $(date -u '+%Y-%m-%d %H:%M') UTC"
+            echo "### Kritik"; printf '%b\n' "${crit:-\n- yok}"
+            echo "### Tavsiye"; printf '%b\n' "${adv:-\n- yok}"
+            echo "### Bilgi"; printf '%b\n' "$info"
+            echo "### Benzer alan adları"; echo '```'; cat /tmp/tw-detay.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+          { echo "crit<<EOF"; printf '%b\n' "$crit"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+
+      - name: Issue aç / kapat
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRIT: ${{ steps.d.outputs.crit }}
+        run: |
+          t="Güvenlik uyarısı (otomatik denetim)"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$(echo "$CRIT" | tr -d '[:space:]')" ]; then
+            msg=$(printf 'Denetim: %s UTC\n%s\n\nAyrıntı: %s' "$(date -u '+%Y-%m-%d %H:%M')" "$CRIT" "$run")
+            if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$msg"
+            else
+              old=$(gh issue view "$n" -R "$GITHUB_REPOSITORY" --json body,comments -q '[.body]+[.comments[].body]|last')
+              [ "$(echo "$old" | sed -n '2,/^Ayrıntı/p' | sed '$d')" != "$(printf '%b' "$CRIT")" ] && gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$msg"
+            fi
+            exit 1
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Düzeldi: $(date -u '+%Y-%m-%d %H:%M') UTC denetiminde kritik sorun yok."
+          fi

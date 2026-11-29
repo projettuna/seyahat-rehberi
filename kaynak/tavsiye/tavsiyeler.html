@@ -1,6 +1,7 @@
 <title>Resmi Seyahat Tavsiyeleri</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="/font/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: bordo bant; arama ve süzgeç çipleri; ülke başına açılır satır: dört hükümetin tavsiyesi renkli etiketlerle (kırmızı gitmeyin, turuncu zorunlu değilse, sarı dikkat/bölgesel, yeşil olağan). */
 :root{
@@ -111,6 +112,12 @@ a{color:var(--link);overflow-wrap:anywhere}
 .tp{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tp a{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
 .tp a:hover{border-color:var(--accent);color:var(--accent)}
+.hedef{display:grid;gap:12px}
+.hedef h2{margin:0}
+.secl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600}
+.secl select{font:inherit;font-weight:400;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%;min-width:0;flex:1 1 220px}
+.g.ben{border-inline-start:3px solid var(--accent);padding-inline-start:10px}
+.benb{font-weight:600}
 </style>
 
 <header class="band">
@@ -124,12 +131,14 @@ a{color:var(--link);overflow-wrap:anywhere}
 
 <div class="wrap">
   <main>
-    <div class="warn" id="trnote"></div>
-    <div class="tools">
+    <div class="warn" id="trnote" hidden></div>
+    <section class="hedef" id="hedef"></section>
+    <div class="tools" id="tools">
       <div class="search"><input id="q" type="search" autocomplete="off"></div>
       <div class="chips" id="chips" role="group"></div>
     </div>
     <ul class="list" id="list"></ul>
+    <p><button class="chip" id="tumu" type="button"></button></p>
     <div class="method" id="method"></div>
   </main>
 </div>
@@ -196,7 +205,26 @@ ja:{pn:"お金と現金のメモ", pns:"英国政府の公式渡航情報の要�
  trn:"<b>トルコ国民の方へ：</b>これらの情報は各国政府が自国民向けに出しているものです。トルコ外務省の警告は <a href=\"https://www.konsolosluk.gov.tr\" target=\"_blank\" rel=\"noopener\">konsolosluk.gov.tr</a> をご覧ください。このサイトは自動読み取りを許可していないため、ここには掲載していません。",
  m1:"出典（公式オープンデータ）：", m2:"レベルは各国政府の表現であり、完全に同じ意味ではありません。英国が「一部地域」と表示していても公式文書でほぼ全土への渡航中止を勧告している国（スーダン、ソマリア、リビア、中央アフリカ、ウクライナ、エリトリア）は「国の大部分」と表示しています。", chk:"最終確認"}
 };
-let L = "tr", DN = null, filt = "red";
+let L = "tr", DN = null, filt = "red", TUMU = false;
+// Nereden-nereye seçicisi (Tasarım, localStorage "vt-rota" = {from, to}): hedef seçiliyse yalnız o ülkenin uyarıları; pasaportun kendi hükümeti öne.
+let ROTA = {from:"", to:""};
+try { ROTA = Object.assign(ROTA, JSON.parse(localStorage.getItem("vt-rota") || "{}")); } catch(e) {}
+if (window.SITE_TO) ROTA.to = window.SITE_TO; if (window.SITE_FROM) ROTA.from = window.SITE_FROM;
+ROTA.to = String(ROTA.to||"").toUpperCase(); ROTA.from = String(ROTA.from||"").toUpperCase();
+window.onSiteRoute = (f, t) => { if (f !== undefined) ROTA.from = String(f||"").toUpperCase(); if (t !== undefined) ROTA.to = String(t||"").toUpperCase(); TUMU = false; setLang(L); };
+const U2 = {
+ tr:{sec:"Gideceğin ülkeyi seç", secp:"Ülke seçin…", hedef:"{u} için seyahat uyarıları", degis:"Ülkeyi değiştir", tumu:"Tüm ülkelerin listesini göster", gizle:"Yalnız seçtiğim ülkeyi göster", sizin:"Sizin hükümetiniz", yok:"Pasaportunuzun ülkesinin resmî uyarısı bu dört hükümetin listesinde yok; kendi ülkenizin dışişleri bakanlığının sayfasına da bakın.", eslesme:"Bu ülke için hükümet uyarısı bulunamadı."},
+ en:{sec:"Choose the country you are going to", secp:"Choose a country…", hedef:"Travel advice for {u}", degis:"Change country", tumu:"Show all countries", gizle:"Show only my destination", sizin:"Your government", yok:"Your passport country's official advice is not among these four governments; also check your own foreign ministry's page.", eslesme:"No government advice found for this country."},
+ de:{sec:"Wählen Sie Ihr Reiseziel", secp:"Land wählen…", hedef:"Reisehinweise für {u}", degis:"Land ändern", tumu:"Alle Länder anzeigen", gizle:"Nur mein Reiseziel anzeigen", sizin:"Ihre Regierung", yok:"Die offiziellen Hinweise Ihres Passlandes gehören nicht zu diesen vier Regierungen; sehen Sie auch auf der Seite Ihres Außenministeriums nach.", eslesme:"Für dieses Land wurden keine Regierungshinweise gefunden."},
+ fr:{sec:"Choisissez votre destination", secp:"Choisir un pays…", hedef:"Conseils aux voyageurs pour {u}", degis:"Changer de pays", tumu:"Afficher tous les pays", gizle:"Afficher seulement ma destination", sizin:"Votre gouvernement", yok:"Les conseils officiels du pays de votre passeport ne font pas partie de ces quatre gouvernements ; consultez aussi la page de votre ministère des Affaires étrangères.", eslesme:"Aucun conseil gouvernemental trouvé pour ce pays."},
+ nl:{sec:"Kies uw bestemming", secp:"Kies een land…", hedef:"Reisadvies voor {u}", degis:"Land wijzigen", tumu:"Alle landen tonen", gizle:"Alleen mijn bestemming tonen", sizin:"Uw regering", yok:"Het officiële advies van uw paspoortland hoort niet bij deze vier regeringen; kijk ook op de pagina van uw eigen ministerie van Buitenlandse Zaken.", eslesme:"Geen overheidsadvies gevonden voor dit land."},
+ es:{sec:"Elija su país de destino", secp:"Elija un país…", hedef:"Recomendaciones de viaje para {u}", degis:"Cambiar de país", tumu:"Mostrar todos los países", gizle:"Mostrar solo mi destino", sizin:"Su gobierno", yok:"Las recomendaciones oficiales del país de su pasaporte no están entre estos cuatro gobiernos; consulte también la página de su ministerio de Exteriores.", eslesme:"No hay recomendaciones gubernamentales para este país."},
+ it:{sec:"Scegli il paese di destinazione", secp:"Scegli un paese…", hedef:"Avvisi di viaggio per {u}", degis:"Cambia paese", tumu:"Mostra tutti i paesi", gizle:"Mostra solo la mia destinazione", sizin:"Il tuo governo", yok:"Gli avvisi ufficiali del paese del tuo passaporto non sono tra questi quattro governi; consulta anche la pagina del tuo ministero degli Esteri.", eslesme:"Nessun avviso governativo per questo paese."},
+ ru:{sec:"Выберите страну поездки", secp:"Выберите страну…", hedef:"Рекомендации для поездки: {u}", degis:"Сменить страну", tumu:"Показать все страны", gizle:"Показать только мою страну", sizin:"Ваше правительство", yok:"Официальных рекомендаций страны вашего паспорта нет среди этих четырёх правительств; посмотрите также страницу своего МИД.", eslesme:"Для этой страны рекомендаций правительств не найдено."},
+ ar:{sec:"اختر البلد الذي تسافر إليه", secp:"اختر بلدًا…", hedef:"إرشادات السفر إلى {u}", degis:"تغيير البلد", tumu:"عرض كل البلدان", gizle:"عرض وجهتي فقط", sizin:"حكومتك", yok:"إرشادات بلد جوازك الرسمية ليست ضمن هذه الحكومات الأربع؛ راجع أيضًا صفحة وزارة خارجية بلدك.", eslesme:"لا توجد إرشادات حكومية لهذا البلد."},
+ zh:{sec:"选择目的地国家", secp:"选择国家…", hedef:"{u} 旅行建议", degis:"更换国家", tumu:"显示所有国家", gizle:"只显示我的目的地", sizin:"您的政府", yok:"您护照所属国的官方建议不在这四国政府之列；请同时查看本国外交部网站。", eslesme:"未找到该国的政府建议。"},
+ ja:{sec:"行き先の国を選んでください", secp:"国を選択…", hedef:"{u}の渡航情報", degis:"国を変更", tumu:"すべての国を表示", gizle:"行き先だけを表示", sizin:"あなたの政府", yok:"お持ちの旅券の国の公式情報はこの4か国政府に含まれていません。自国の外務省のページも確認してください。", eslesme:"この国の政府情報は見つかりませんでした。"}};
+const V = k => (U2[L]||U2.en)[k];
 try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = UI[n] ? n : "en"; } } catch(e) {}
 if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(UI[l] ? l : "en");
@@ -235,16 +263,32 @@ function topics(v){
     const j = x.indexOf(":"); const part = TPART[x.slice(0,j)] || x.slice(0,j);
     return [k, "https://www.gov.uk/foreign-travel-advice/"+slug+"/"+part+"#"+x.slice(j+1)]; }).filter(Boolean);
 }
-function card(r){
+function card(r, acik){
   const U_ = UI[L];
+  const ben = Object.keys(GISO).find(g => GISO[g] === ROTA.from);
+  if (ben) r = Object.assign({}, r, {ls: r.ls.slice().sort((a,b) => (b[0]===ben) - (a[0]===ben))});
   const tags = r.ls.map(([g,v,l]) => { const gn = esc(cname(GISO[g])); return l ? `<span class="lv s${l[1]}"><b>${gn}</b>${esc(U_.L[l[0]])}${l[2]?" +":""}</span>` : `<span class="lv na"><b>${gn}</b>–</span>`; }).join("");
   const det = r.ls.map(([g,v,l]) => { const gn = esc(cname(GISO[g])); if (!l) return `<div class="g"><div class="h"><b>${gn}</b><small>${esc(U_.nd)}</small></div></div>`;
-    return `<div class="g"><div class="h"><b>${gn}</b><span class="lv s${l[1]}">${esc(U_.L[l[0]])}</span>${l[2]?`<small>+ ${esc(U_.reg)}</small>`:""}</div><small>${esc(U_.upd)} ${dt(upd(g,v))} · <a href="${url(g,v,r.iso)}" target="_blank" rel="noopener">${esc(U_.open)}</a></small></div>`; }).join("") + (()=>{ const n = D.notlar && D.notlar[r.iso]; if (!n) return "";
+    return `<div class="g${g===ben?" ben":""}"><div class="h"><b>${gn}</b>${g===ben?`<small class="benb">${esc(V("sizin"))}</small>`:""}<span class="lv s${l[1]}">${esc(U_.L[l[0]])}</span>${l[2]?`<small>+ ${esc(U_.reg)}</small>`:""}</div><small>${esc(U_.upd)} ${dt(upd(g,v))} · <a href="${url(g,v,r.iso)}" target="_blank" rel="noopener">${esc(U_.open)}</a></small></div>`; }).join("") + (()=>{ const n = D.notlar && D.notlar[r.iso]; if (!n) return "";
     return `<div class="g note"><div class="h"><b>${esc(U_.pn)}</b></div><p>${esc(n.t[L]||n.t.en)}</p><small>${esc(U_.pns)} · ${esc(U_.upd)} ${dt(n.d)} · <a href="https://www.gov.uk/foreign-travel-advice/${n.slug}" target="_blank" rel="noopener">${esc(U_.open)}</a></small></div>`; })() + (()=>{ const uk = r.o.uk, t = topics(uk); if (!t.length) return "";
     return `<div class="g"><div class="h"><b>${esc(U_.pt)}</b></div><small>${esc(U_.ptn)}</small><div class="tp">${t.map(([k,h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(U_.T[k])}</a>`).join("")}</div></div>`; })();
-  return `<li class="row"><details><summary><span class="name">${esc(cname(r.iso))}</span><span class="sc s${r.max}">${r.red}/${r.n}</span><span class="sub">${esc(U_.cnt(r.red, r.n))}</span><span class="gov">${tags}</span></summary><div class="body det">${det}</div></details></li>`;
+  return `<li class="row"><details${acik?" open":""}><summary><span class="name">${esc(cname(r.iso))}</span><span class="sc s${r.max}">${r.red}/${r.n}</span><span class="sub">${esc(U_.cnt(r.red, r.n))}</span><span class="gov">${tags}</span></summary><div class="body det">${det}</div></details></li>`;
+}
+function hedefView(){
+  const h = document.getElementById("hedef"), to = ROTA.to;
+  const opts = ROWS.filter(r => r.n).map(r => [r.iso, cname(r.iso)]).sort((a,b) => a[1].localeCompare(b[1], L));
+  const sel = `<label class="secl"><span>${esc(to ? V("degis") : V("sec"))}</span><select id="hsel"><option value="">${esc(V("secp"))}</option>${opts.map(([i,n]) => `<option value="${i}"${i===to?" selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
+  let body = "";
+  if (to) { const r = ROWS.find(x => x.iso === to && x.n); body = `<h2>${esc(V("hedef").replace("{u}", cname(to)))}</h2>` + (r ? `<ul class="list">${card(r, true)}</ul>` : `<p class="empty">${esc(V("eslesme"))}</p>`); }
+  const ben = Object.values(GISO).includes(ROTA.from);
+  const yok = ROTA.from && ROTA.from !== "TR" && !ben ? `<p class="method">${esc(V("yok"))}</p>` : "";
+  h.innerHTML = sel + body + yok;
+  document.getElementById("trnote").hidden = ROTA.from !== "TR";
+  document.getElementById("tools").hidden = !TUMU; document.getElementById("list").hidden = !TUMU;
+  const t = document.getElementById("tumu"); t.textContent = TUMU ? V("gizle") : V("tumu");
 }
 function render(){
+  hedefView();
   const q = document.getElementById("q").value.trim().toLocaleLowerCase(L);
   let rows = ROWS.filter(r => r.n);
   if (q) rows = rows.filter(r => cname(r.iso).toLocaleLowerCase(L).includes(q) || r.iso.toLowerCase()===q);
@@ -269,124 +313,11 @@ function setLang(l){
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("hedef").addEventListener("change", e => { if (e.target.id !== "hsel") return; ROTA.to = e.target.value; TUMU = false;
+  try { const o = JSON.parse(localStorage.getItem("vt-rota") || "{}"); o.to = ROTA.to; o.from = o.from || ROTA.from || ""; localStorage.setItem("vt-rota", JSON.stringify(o)); } catch(err) {}
+  render(); });
+document.getElementById("tumu").addEventListener("click", () => { TUMU = !TUMU; render(); });
 document.getElementById("q").addEventListener("input", render);
 document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filt = b.dataset.f; document.getElementById("q").value = ""; render(); });
 setLang(L);
 </script>
-<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
-   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
-   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
-:root{
-  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
-  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
-  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
-  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
-  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
-  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
-  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
-  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
-  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
-  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
-  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
-  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
-  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
-  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
-  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
-  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
-  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
-  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
-  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
-:lang(ar) body,:lang(fa) body{line-height:1.75}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
-/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
-.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
-:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
-th,td,.tbl th,.tbl td{text-align:start}
-.tips ul{padding-left:0;padding-inline-start:18px}
-.chips span{margin-right:0;margin-inline-end:4px}
-.dot{margin-left:0;margin-inline-start:4px}
-/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
-[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
-/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
-.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
-.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
-
-/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
-   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
-   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
-.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
-@media (min-width:720px){.vtm{--gut:32px}}
-@media (min-width:1100px){.vtm{--gut:40px}}
-.vtm[data-theme="dark"]{--lift:none}
-@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
-.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
-.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
-.vtm main{padding-block:32px 64px!important;gap:32px!important}
-/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
-.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
-.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
-.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
-.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
-.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
-.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
-.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
-.vtm .intro{font-size:15.5px;max-width:68ch}
-.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
-.vtm .band nav::-webkit-scrollbar{display:none}
-.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
-.vtm .band nav a:hover{color:var(--ink)!important}
-.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
-.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
-@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
-/* Bantta form (doğrulayıcı) */
-.vtm .band form{margin-bottom:12px}
-.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
-.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
-.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
-.vtm .band .chips{padding-bottom:24px}
-.vtm .band .chips span{color:var(--muted)}
-/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
-.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
-.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
-.vtm .row summary{padding:14px 18px!important;min-height:52px}
-.vtm .row .body{padding:14px 18px 16px!important}
-.vtm .list{gap:8px!important}
-.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
-/* Arama kutuları ve süzgeçler */
-.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
-.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
-.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
-.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
-.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
-.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
-.vtm .chips,.vtm .tabs{gap:8px!important}
-.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
-/* Tablolar: yatay kaydırmalı, sade çizgili */
-.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
-.vtm table{font-size:15px}
-.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
-.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
-/* Kaynak satırları ve alt bilgi */
-.vtm .src,.vtm small{font-size:13px!important}
-.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
-.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
-.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
-
-/* Ortaklık kutusu (Ticaret): reklam olduğu ilk bakışta belli, resmî bilgi kartlarından ayrı, göze batmayan. Görsel/logo yok.
-   HTML: <aside class="vt-ad" aria-label="Reklam"><span class="vt-ad-tag">Reklam · Advertisement</span><p class="vt-ad-d">VeroTrip, X ortağıdır…</p><a class="vt-ad-go" href="…" target="_blank" rel="sponsored nofollow noopener">…</a></aside> */
-.vt-ad{display:grid;gap:10px;justify-items:start;margin:20px 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:16px;background:transparent;max-width:100%;box-sizing:border-box}
-.vt-ad-tag{display:inline-flex;align-items:center;font:700 11.5px/1.2 var(--f-body,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:4px 8px}
-.vt-ad-d{margin:0;font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
-.vt-ad-go{display:inline-flex;align-items:center;gap:8px;max-width:100%;font:600 14.5px/1.3 var(--f-body,system-ui);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;overflow-wrap:anywhere}
-.vt-ad-go:hover{background:var(--surface-2)}
-.vt-ad-go::after{content:"↗";font-size:.9em;opacity:.7}
-@media print{.vt-ad{display:none}}
-</style>

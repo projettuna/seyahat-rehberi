@@ -79,7 +79,7 @@ body = body.replace(/(href|src)="(?!https?:|data:|\/|#|mailto:)([^"]+\.(png|svg|
 // Büyük satır içi betikler (ör. arama dizini) her sayfaya gömülmesin: önbelleklenen ayrı dosyaya taşınır (sıra korunur).
 const extScripts = t => t.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { if (c.length < 8000) return m; const f = 'app/x.' + hash(c) + '.js'; write(f, c); return '<script src="/' + f + '"></script>'; });
 head = extScripts(head); body = extScripts(body);
-if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) { const i = body.lastIndexOf('</body>'); const tag = '<script src="/pwa.js" defer></script>\n'; body = i < 0 ? body + tag : body.slice(0, i) + tag + body.slice(i); }
+if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) { const i = /<\/body>\s*$/.test(body) ? body.lastIndexOf('</body>') : -1; const tag = '<script src="/pwa.js" defer></script>\n'; body = i < 0 ? body + tag : body.slice(0, i) + tag + body.slice(i); }
 
 // ---------- 2. Rehber yapısı (kabuktaki mantığın aynısı) ----------
 const INV = {}; SECTIONS.forEach(s => s.ozellik.forEach(f => { INV[f.k] = Object.assign({orig: s.id}, f); }));
@@ -221,15 +221,23 @@ if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.u
 }
 // Kara yolu: ülke başına otoyol ücreti / vinyet sayfaları (Türkçe), veri sila-yolu modülündeki const C.
 const SYF = P + 'sila-yolu/sila-yolu.html';
+// Yeni biçim (29.11.2026 22:19): sila-yolu/kaynak/veri.json (C) + metin/tr.json (c). Yoksa eski const C.
+const YOLC_YENI = (() => { const vf = P + 'sila-yolu/kaynak/veri.json', tf = P + 'sila-yolu/kaynak/metin/tr.json'; if (!fs.existsSync(vf) || !fs.existsSync(tf) || !M.yol) return null;
+  try { const V = JSON.parse(fs.readFileSync(vf, 'utf8')).C, T = JSON.parse(fs.readFileSync(tf, 'utf8')).c, R = {};
+    for (const [id, v] of Object.entries(V)) { const t = T[id]; if (!t || !t.tip) continue;
+      R[id] = {ad: t.ad, ekipman: t.ekipman, hiz: v.hiz ? Object.assign({}, v.hiz, t.otoyolNot ? {otoyolNot: t.otoyolNot} : {}) : null, hizKaynak: v.hizUrl ? [v.hizUrl, t.kaynak || 'AB Your Europe'] : null,
+        ucret: {tip: t.tip, acik: t.acik, resmi: v.resmi, resmiAd: v.resmiAd, fiyat: (v.fiyat || []).map((x, i) => [(t.fiyat || [])[i] || '', x])}}; }
+    return Object.keys(R).length ? R : null; } catch (x) { console.error('kara yolu verisi okunamadı:', x.message); return null; } })();
 const YOLC = (() => { if (!fs.existsSync(SYF) || !M.yol) return null; const s = fs.readFileSync(SYF, 'utf8'); const e = s.indexOf('const EU'), a = s.indexOf('const C = {'); if (e < 0 || a < 0) return null;
   let d = 0, i = a + 10; for (; i < s.length; i++) { if (s[i] === '{') d++; else if (s[i] === '}' && !--d) break; }
   try { return vm.runInNewContext(s.slice(e, s.indexOf('\n', e)) + ';C=' + s.slice(a + 10, i + 1), {}); } catch (x) { return null; } })();
 const YAK = (() => { if (!fs.existsSync(SYF)) return null; const s = fs.readFileSync(SYF, 'utf8'); const g = re => (s.match(re) || [])[1];
   try { return {t: g(/const YAKIT_TARIH = "([^"]+)"/), y: vm.runInNewContext('(' + g(/const YAKIT = (\{[^\n]*\});/) + ')', {}), u: g(/const WOB = "([^"]+)"/) || 'https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en'}; } catch (x) { return null; } })();
 const YOLK = '2026-11-29';
-if (YOLC && modLangs('kara-yolu').includes('tr')) {
+const YOLV = YOLC_YENI || YOLC;
+if (YOLV && modLangs('kara-yolu').includes('tr')) {
   const Y = M.yol, items = [];
-  for (const [id, o] of Object.entries(YOLC)) {
+  for (const [id, o] of Object.entries(YOLV)) {
     if (!o.ucret || id === 'tr') continue;
     const c = o.ad, sl = slug(c), u = o.ucret, vin = /vinyet|matrica|rovinieta/i.test(u.tip);
     const t = fill(vin ? Y.t : Y.t2, {c, y: yil});

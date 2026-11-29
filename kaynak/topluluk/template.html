@@ -85,7 +85,7 @@ a{color:var(--link);overflow-wrap:anywhere}
       <p class="err" id="err" role="alert" hidden></p>
       <p class="okmsg" id="ok" role="status" hidden></p>
       <button class="btn" id="send" type="submit"></button>
-      <p class="src" id="after"></p>
+      <p class="src"><span id="after"></span> <span id="keep"></span></p>
     </form>
     <section><h2 id="howh"></h2><ol class="how" id="how"></ol></section>
   </main>
@@ -108,6 +108,7 @@ function setLang(l){
   const v = $("tur").value;
   $("tur").innerHTML = TURLER.map(k => `<option value="${k}">${esc(U("t_"+k))}</option>`).join("");
   if (v) $("tur").value = v;
+  { const [x,y] = U("keep").split("{g}"); $("keep").innerHTML = esc(x) + `<a href="/${l}/gizlilik/" target="_top">${esc(U("gizlilik"))}</a>` + esc(y||""); }
   $("how").innerHTML = U("how").map(x => `<li>${esc(x)}</li>`).join("");
   $("err").hidden = true; $("ok").hidden = true;
 }

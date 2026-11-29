@@ -1,0 +1,247 @@
+<title>Avrupa Kara Yolu Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bordo bant + sekmeler; altta seçilen sekmenin içeriği. Rota sekmesi, ülkeleri yol sırasıyla dikey bir hat üzerinde gösterir. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --ok:#1d6b45; --ok-soft:#e3f2ea; --warn:#8a5a00; --warn-soft:#fbf0d9;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+nav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.6rem}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:1.2rem;margin:0}
+.intro{color:var(--muted);margin:0 0 .4rem;max-width:65ch}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.route{all:unset;cursor:pointer;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.route[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .route[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .route[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.route b{font-size:16px} .route span{font-size:14px;color:var(--muted)}
+.line{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.stop{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.stop:first-child .rail::before{top:22px} .stop:last-child .rail::before{bottom:calc(100% - 22px)}
+.node{position:relative;margin-top:14px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+:root[data-theme="dark"] .node{border-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node{border-color:var(--link)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;min-width:0}
+.card header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.pill.v{background:var(--ok-soft);color:var(--ok)} .pill.r{background:var(--warn-soft);color:var(--warn)} .pill.n{background:var(--accent-soft);color:var(--ink)}
+.speeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.sp{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sp small{display:block;color:var(--muted);font-size:12px}
+.sp b{font-family:var(--f-mono);font-size:20px;font-variant-numeric:tabular-nums}
+.prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}
+.sp b.pr{font-size:17px}
+.sp b em{font-style:normal;font-size:12px;color:var(--muted);font-family:var(--f-body)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0 0;font-size:15px}
+dt{color:var(--muted)} dd{margin:0;min-width:0}
+a{color:var(--link)}
+.src{font-size:13px;color:var(--muted);margin-top:8px}
+.ferry{font-size:14px;color:var(--muted);padding:2px 0 14px}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.alert{background:var(--warn-soft);border-radius:12px;padding:14px 16px}
+.alert b{color:var(--warn)}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.check label{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.check small{display:block;color:var(--muted);font-size:13px}
+.check input:checked + span{color:var(--muted)}
+.progress{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--accent-soft);border-radius:12px;padding:14px 16px}
+.cta a{font-weight:600}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:2px} dd{margin-bottom:8px}}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="eyebrow">Sıla yolu ve Avrupa'da arabayla yolculuk · prototip v0.3</div>
+  <h1>Avrupa Kara Yolu Rehberi</h1>
+  <p class="lede">Avrupa'dan Türkiye'ye arabayla gelirken her ülkede neye dikkat etmeniz gerektiğini tek yerde topladık. Her bilgi resmi bir kaynağa bağlı. Kaynağı bulunamayan bilgiyi "doğrulanacak" diye işaretledik.</p>
+  <nav aria-label="Bölümler">
+    <a href="#rota">Rota</a><a href="#kapilar">Sınır kapıları</a><a href="#giris">Türkiye'ye giriş</a><a href="#liste">Yola çıkmadan</a>
+  </nav>
+</div></div>
+
+<div class="wrap"><main id="view"></main>
+<footer>Bilgiler ve fiyatlar 29.11.2026 tarihinde resmi sitelerden kontrol edildi. Fiyatlar değişebilir; ödemeden önce resmi sitede doğrulayın. Trafik işaretleri ve yerel kurallar her zaman önceliklidir. Bu rehber resmi bir kurumla bağlantılı değildir; kesin bilgi için bağlantı verilen resmi sitelere bakın.</footer></div>
+
+<script>
+const CHECKED = "29.11.2026";
+const EU = c => "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/"+c+"/index_en.htm";
+const C = {
+  de:{ad:"Almanya", hiz:{sehir:"50",disi:"100",otoyol:"130",otoyolNot:"tavsiye edilen"}, hizKaynak:[EU("germany"),"AB Your Europe, son güncelleme 01.07.2025"],
+      ucret:{tip:"Binek araçta ücret yok", durum:"v", acik:"Federal otoyol ücreti yalnızca azami ağırlığı 3,5 tonu aşan yük araçlarına uygulanıyor. Binek araç için vinyet gerekmiyor.", resmi:"https://www.balm.bund.de/EN/Service/FAQs/FaqsAboutHgvTolls/faqsabouthgvtolls_node.html", resmiAd:"BALM"},
+      ekipman:"İlk yardım çantası, reflektör üçgen, reflektörlü yelek"},
+  at:{ad:"Avusturya", hiz:{sehir:"50",disi:"100",otoyol:"130"}, hizKaynak:[EU("austria"),"AB Your Europe, son kontrol 29.10.2024"],
+      ucret:{tip:"Dijital vinyet zorunlu", durum:"v", fiyat:[["1 günlük","9,60 €"],["10 günlük","12,80 €"],["2 aylık","32,00 €"],["Yıllık","106,80 €"]],
+        acik:"Otoyol ve ekspres yollarda gerekir. 1 ve 10 günlük vinyet hemen geçerli olur. 2 aylık ve yıllık vinyet internetten bireysel alımda ancak 18. günden itibaren geçerli, yola çıkmadan çok önce alın.", resmi:"https://shop.asfinag.at/en/toll-products/digital-vignette/10-day-vignette-car/", resmiAd:"shop.asfinag.at"},
+      ekipman:"İlk yardım çantası, reflektör üçgen, reflektörlü yelek. Kış lastiği yol karlı ya da buzluysa zorunlu."},
+  si:{ad:"Slovenya", hiz:{sehir:"50",disi:"90",otoyol:"130",otoyolNot:"otoyol/ekspres yol: 130 ve 110"}, hizKaynak:[EU("slovenia"),"AB Your Europe, son kontrol 18.09.2024"],
+      ucret:{tip:"E-vinyet zorunlu", durum:"v", fiyat:[["Haftalık (2A)","16,00 €"],["Aylık (2A)","32,00 €"],["Yıllık (2A)","117,50 €"]],
+        acik:"2A sınıfı çoğu binek araç içindir. Ön dingil üstü yüksekliği 1,3 m'yi aşan araçlar (çoğu çok amaçlı araç, hafif kamyonet) 2B sınıfındadır ve iki kat öder: haftalık 32,00 €. E-vinyet plakaya bağlıdır; plakayı doğru girin. DARS izinsiz satıcılara karşı uyarıyor, yalnızca resmi siteden alın.", resmi:"https://evinjeta.dars.si/en", resmiAd:"evinjeta.dars.si"},
+      ekipman:"Yedek lastik ya da tamir kiti, reflektör üçgen, ilk yardım çantası, yedek ampul, reflektörlü yelek. Gündüz farları açık. Kış donanımı 15 Kasım – 15 Mart."},
+  hr:{ad:"Hırvatistan", hiz:{sehir:"50",disi:"90",otoyol:"130",otoyolNot:"römorkla 90"}, hizKaynak:[EU("croatia"),"AB Your Europe, son kontrol 18.09.2024"],
+      ucret:{tip:"Bölüm bazında otoyol ücreti", durum:"v", fiyat:[["Bregana girişi","1,00 €"],["Zagreb istok – Lipovac (A3)","18,60 €"]], acik:"Vinyet yok; ücret gidilen otoyol bölümüne göre gişede ya da ENC cihazıyla ödenir. Fiyatlar Kategori I içindir: iki dingilli, yüksekliği 1,90 m'ye kadar araç (KDV dahil). Römork çeken binek araç Kategori II'ye girer. Batı koridoru için Bregana girişini ve Zagreb istok – Lipovac kesimini gösteriyoruz; diğer kesimler için resmi tarifeye bakın.", resmi:"https://www.hac.hr/en/toll/toll-rates/a3", resmiAd:"hac.hr"},
+      ekipman:"İlk yardım çantası, reflektör üçgen, reflektörlü yelek, yedek ampul. Ana yollarda 15 Kasım – 15 Nisan kış donanımı zorunlu."},
+  rs:{ad:"Sırbistan", hiz:{sehir:"50",disi:"80",otoyol:"130",otoyolNot:"motoput (ekspres yol): 100"}, hizKaynak:["https://pravno-informacioni-sistem.rs/eli/rep/sgrs/skupstina/zakon/2009/41/1/reg","Sırbistan Karayolu Trafik Güvenliği Kanunu md. 43–44, son değişiklik 19/2025"],
+      ucret:{tip:"Bölüm bazında otoyol ücreti", durum:"v", acik:"Otoyola girişte verilen kartı saklayın; kart yoksa ya da 24 saatten eskiyse en uzun bölümün ücreti ve ek masraf alınır. Binek araçlar 1. kategoride; yüksekliği 1,9 m'yi aşan kamyonetler daha üst kategoride. Sırbistan Karayolları, ödenmemiş geçiş ya da hız cezası hakkındaki SMS'leri açmamanız için uyarıyor.", resmi:"https://www.putevi-srbije.rs/index.php/en/kategorizacija-vozila-cenovnik-putarine-2", resmiAd:"putevi-srbije.rs"},
+      ekipman:"Gündüz de kısa ya da gündüz farları açık (md. 77). Alkol sınırı 0,2 promil. Kış donanımı bakanlık yönetmeliğine göre zorunlu (md. 131). Arızada uyarı üçgeni şehir dışında en az 50 m arkaya konur. Araçta bulunması gereken ekipmanın tam listesi ayrı yönetmelikte, doğrulanacak. Sırbistan Schengen dışında; geçişte ayrı sınır kontrolü var."},
+  hu:{ad:"Macaristan", hiz:{sehir:"50",disi:"90",otoyol:"130",otoyolNot:"otoyol/ekspres yol: 130 ve 110"}, hizKaynak:[EU("hungary"),"AB Your Europe, son kontrol 18.09.2024"],
+      ucret:{tip:"E-matrica (e-vinyet) zorunlu", durum:"v", fiyat:[["Günlük (D1)","5.550 HUF"],["Haftalık, 10 gün (D1)","6.900 HUF"],["Aylık (D1)","11.170 HUF"],["Yıllık ülke geneli (D1)","61.760 HUF"]],
+        acik:"Fiyatlar 01.01.2026'dan beri geçerli, KDV dahil. Ücretli yola girmeden önce alın; yanlışlıkla girenlerin 60 dakikası var. Plakayı boşluksuz, aksanlı harfleri İngilizce karşılığıyla girin.", resmi:"https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates", resmiAd:"nemzetiutdij.hu"},
+      ekipman:"Reflektör üçgen. Gündüz farları açık. Alkol sınırı 0,0. Emniyet şeridini kullanmanın cezası 100.000 HUF."},
+  ro:{ad:"Romanya", hiz:{sehir:"50",disi:"90",otoyol:"130",otoyolNot:"şehir dışı: 100 ve 90"}, hizKaynak:[EU("romania"),"AB Your Europe, son kontrol 18.09.2024"],
+      ucret:{tip:"Rovinieta zorunlu", durum:"v", fiyat:[["1 gün","22 RON"],["10 gün","30 RON"],["30 gün","48 RON"],["60 gün","76 RON"],["12 ay","254 RON"]], acik:"Ulusal yolların tamamında gerekir. Fiyatlar binek araç (en fazla 8+1 koltuk) içindir ve resmi tarifede emisyon sınıfına göre değişmiyor. 1 Ekim 2026'dan beri resmi satış platformu etoll.ro ve TollRo uygulaması; rovinieta CNAIR satış noktalarından ve sınır kapılarından da alınabiliyor.", resmi:"https://portal.etoll.ro/web/guest/rovinieta", resmiAd:"CNAIR, etoll.ro"},
+      ekipman:"Gündüz farları açık. Alkol sınırı 0,0. Kış lastiği yol karlı ya da buzluysa zorunlu."},
+  bg:{ad:"Bulgaristan", hiz:{sehir:"50",disi:"90",otoyol:"140",otoyolNot:"otoyol/ekspres yol: 140 ve 120"}, hizKaynak:[EU("bulgaria"),"AB Your Europe, son kontrol 18.09.2024"],
+      ucret:{tip:"E-vinyet zorunlu", durum:"v", fiyat:[["Günlük","5,30 €"],["Hafta sonu","6,60 €"],["Haftalık","10,00 €"],["Aylık","19,90 €"],["3 aylık","35,90 €"],["Yıllık","64,50 €"]],
+        acik:"Fiyatlar 1 Ağustos 2026'dan beri geçerli, 3,5 tona kadar araçlar için. Resmi satış: bgtoll.bg, BGTOLL uygulaması ve resmi ortak ağı.", resmi:"https://bgtoll.bg/en/e-vignette", resmiAd:"bgtoll.bg"},
+      ekipman:"Reflektörlü yelek, reflektör üçgen, ilk yardım çantası, yangın söndürücü. Gündüz farları açık."},
+  it:{ad:"İtalya", hiz:{sehir:"50",disi:"90",otoyol:"130",otoyolNot:"römorkla 80"}, hizKaynak:[EU("italy"),"AB Your Europe, son kontrol 18.09.2024"],
+      ucret:{tip:"Km başına otoyol ücreti", durum:"v", fiyat:[["A sınıfı, düz yol","0,07869 €/km"],["A sınıfı, dağ yolu","0,09315 €/km"]], acik:"Ücret, gidilen km ile birim tarifenin çarpımıdır (KDV dahil, 1 Ocak 2026 tarifesi, Autostrade per l'Italia ağı). Ön dingilde yüksekliği 1,3 m'ye kadar olan iki dingilli araçlar A sınıfıdır, daha yüksekler B. Rota birden fazla şirketin kesiminden geçiyorsa her şirketin tarifesi ayrı hesaplanır. Ödeme: elektronik geçiş, kredi kartı, Viacard, Telepass ya da nakit.", resmi:"https://www.autostrade.it/en/servizi-al-cliente/pedaggio/come-si-calcola-il-pedaggio", resmiAd:"autostrade.it"},
+      ekipman:"Reflektörlü yelek, reflektör üçgen. Gündüz farları açık. Kış lastiği kuralı var."},
+  gr:{ad:"Yunanistan", hiz:{sehir:"50",disi:"90",otoyol:"130",otoyolNot:"otoyol: 130 ve 110"}, hizKaynak:[EU("greece"),"AB Your Europe, son kontrol 01.10.2026"],
+      ucret:{tip:"Gişede ödeme (Egnatia Odos)", durum:"v", fiyat:[["Tyria","3,35 €"],["Kavala","2,30 €"],["Ardanio","2,00 €"],["14 ana gişe toplamı","30,45 €"]], acik:"Feribot rotasındaki Egnatia Odos (A2), 31.12.2025'ten beri Nea Egnatia Odos şirketince işletiliyor. Fiyatlar binek araç (Kategori 2, hafif araç) içindir. Ana eksendeki (Igoumenitsa–Kipoi) 14 ana hat gişesinin resmi tablodaki fiyatlarının toplamı 30,45 €; bu toplamı biz hesapladık, rampa gişeleri dahil değildir. Ödeme gişede nakit ya da kartla veya EgnatiaPass cihazıyla.", resmi:"https://neodos.gr/en/stathmoi-diodion/", resmiAd:"neodos.gr"},
+      ekipman:"Reflektör üçgen, ilk yardım çantası, yangın söndürücü. Alkol sınırı 0,5."},
+  tr:{ad:"Türkiye", hiz:null,
+      ucret:{tip:"HGS zorunlu (yabancı plaka dahil)", durum:"v", acik:"Ücretli otoyol ve köprülerde HGS ve yeterli bakiye gerekir. İhlalli geçiş 15 gün içinde ödenmezse ceza eklenir. Borcu olan yabancı plakalı araç gümrük kapısından çıkamaz.", resmi:"https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf", resmiAd:"KGM bilgi notu"},
+      ekipman:"Ayrıntılar \"Türkiye'ye giriş\" sekmesinde."}
+};
+const WOB = "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en";
+const YAKIT_TARIH = "23.11.2026";
+const YAKIT = {de:["1,964","2,125"], at:["1,570","1,986"], si:["1,482","1,833"], hr:["1,615","1,945"], hu:["1,555","1,860"], ro:["1,694","1,964"], bg:["1,484","1,820"], it:["1,942","2,195"], gr:["1,923","1,995"]};
+const ROUTES = {
+  bati:{ad:"Batı koridoru", alt:"Avusturya, Slovenya, Hırvatistan, Sırbistan, Bulgaristan, Kapıkule", yol:["de","at","si","hr","rs","bg","tr"]},
+  dogu:{ad:"Doğu koridoru", alt:"Avusturya, Macaristan, Romanya, Bulgaristan, Kapıkule", yol:["de","at","hu","ro","bg","tr"]},
+  feribot:{ad:"Feribotla", alt:"İtalya'dan Yunanistan'a feribot, ardından İpsala ya da Pazarkule", yol:["de","at","it","gr","tr"], feribot:"it"}
+};
+const KHK = "https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/kara-hudut-kapilari";
+const GATES = [
+  {tr:"Kapıkule", il:"Edirne", karsi:"Kapitan Andreevo", ulke:"Bulgaristan", not:"En yoğun kapı. 20 Temmuz 2026'da 24 saatte 10.120 araçla rekor kırıldı.", kaynak:"https://www.bta.bg/en/news/balkans/1170144-record-summer-traffic-causes-delays-at-bulgarian-turkish-border"},
+  {tr:"Hamzabeyli", il:"Edirne", karsi:"Lesovo", ulke:"Bulgaristan", not:"Kapıkule'ye alternatif.", kaynak:null},
+  {tr:"Dereköy", il:"Kırklareli", karsi:"Malko Tarnovo", ulke:"Bulgaristan", not:"Karadeniz kıyısına yakın kapı.", kaynak:null},
+  {tr:"Pazarkule", il:"Edirne", karsi:"Kastanies", ulke:"Yunanistan", not:"Yunanistan üzerinden gelenler için.", kaynak:null},
+  {tr:"İpsala", il:"Edirne", karsi:"Kipoi", ulke:"Yunanistan", not:"Feribotla Yunanistan'a gelenler için en kısa bağlantı.", kaynak:null}
+];
+const CHECK = [
+  ["pasaport","Pasaport","Dönüş tarihinden sonra da geçerli olmalı. Türk vatandaşları için Schengen ülkelerinden transit geçişte vize ya da oturum izni gerekir."],
+  ["oturum","Oturum izni ya da Schengen vizesi","Gurbetçiler için oturum kartı; diğerleri için rota ülkelerini kapsayan vize."],
+  ["ehliyet","Ehliyet ve araç ruhsatı","Yanınızda asılları bulunsun."],
+  ["yesilkart","Yeşil kart (uluslararası araç sigortası)","Rota ülkelerinin kodlarının kartta geçerli olduğunu kontrol edin."],
+  ["saglik","Seyahat sağlık sigortası","Vize başvurusunda zorunlu; yolculuk boyunca yanınızda bulunsun."],
+  ["vinyet","Vinyetler","Rotanıza göre Avusturya, Slovenya, Macaristan, Romanya ve Bulgaristan. Avusturya\'nın 2 aylık ve yıllık vinyeti internetten alındığında 18 gün sonra geçerli olur. Yalnızca resmi sitelerden alın."],
+  ["hgs","HGS ve bakiye","Yabancı plakalı araçta HGS borcu varsa Türkiye'den çıkış yapılamaz."],
+  ["ekipman","Araç ekipmanı","Reflektörlü yelek, reflektör üçgen, ilk yardım çantası; Bulgaristan için yangın söndürücü."],
+  ["kis","Kış donanımı","Kasım–Nisan arasında Slovenya ve Hırvatistan'da kış donanımı zorunlu."],
+  ["gumruk","Gümrük limitleri","600 sigara, 1 L sert içki, kişi başı 430 € hediyelik eşya."]
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let route = "bati";
+try { route = localStorage.getItem("sy-route") || "bati"; if(!ROUTES[route]) route="bati"; } catch(e){}
+
+function countryCard(id){
+  const c = C[id];
+  let h = '<div class="card"><header><h3>'+esc(c.ad)+'</h3><span class="pill '+c.ucret.durum+'">'+esc(c.ucret.tip)+'</span></header>';
+  if (c.hiz){
+    h += '<div class="speeds"><div class="sp"><small>Şehir içi</small><b>'+c.hiz.sehir+'</b></div><div class="sp"><small>Şehir dışı</small><b>'+c.hiz.disi+'</b></div><div class="sp"><small>Otoyol</small><b>'+c.hiz.otoyol+(c.hiz.otoyolNot?' <em>'+esc(c.hiz.otoyolNot)+'</em>':'')+'</b></div></div>';
+  } else if (id!=="tr") {
+    h += '<p class="src">Hız limitleri doğrulanacak.</p>';
+  }
+  if (c.ucret.fiyat) h += '<div class="prices">'+c.ucret.fiyat.map(f=>'<div class="sp"><small>'+esc(f[0])+'</small><b class="pr">'+esc(f[1])+'</b></div>').join('')+'</div>';
+  h += '<dl><dt>Yol ücreti</dt><dd>'+esc(c.ucret.acik)+(c.ucret.resmi?' <a href="'+c.ucret.resmi+'" target="_blank" rel="noopener">Resmi site: '+esc(c.ucret.resmiAd)+'</a>':'')+'</dd>';
+  if (YAKIT[id]) h += '<dt>Yakıt (ülke ortalaması, €/L)</dt><dd>Benzin 95: '+YAKIT[id][0]+' · Dizel: '+YAKIT[id][1]+'. <a href="'+WOB+'" target="_blank" rel="noopener">AB Haftalık Petrol Bülteni</a>, '+YAKIT_TARIH+' fiyatları. İstasyona göre değişir.</dd>';
+  else if (id==="rs") h += '<dt>Yakıt</dt><dd>Sırbistan AB bülteninde yok; resmi kaynak eklenecek.</dd>';
+  h += '<dt>Ekipman ve kurallar</dt><dd>'+esc(c.ekipman)+'</dd></dl>';
+  if (c.hizKaynak) h += '<div class="src">Hız ve ekipman kaynağı: <a href="'+c.hizKaynak[0]+'" target="_blank" rel="noopener">'+esc(c.hizKaynak[1])+'</a>. Limitler binek araç içindir, km/sa; tabela her zaman önceliklidir.</div>';
+  return h+'</div>';
+}
+
+function viewRota(){
+  let h = '<section><h2>Rotanızı seçin</h2><p class="intro">Ülkeler yol sırasıyla gösteriliyor. Seçiminiz bu tarayıcıda hatırlanır.</p><div class="routes">';
+  for (const [k,r] of Object.entries(ROUTES)) h += '<button class="route" data-r="'+k+'" aria-pressed="'+(k===route)+'"><b>'+esc(r.ad)+'</b><span>'+esc(r.alt)+'</span></button>';
+  h += '</div></section><section><ol class="line">';
+  const r = ROUTES[route];
+  r.yol.forEach(id => {
+    h += '<li class="stop"><div class="rail"><span class="node"></span></div><div>'+countryCard(id)+(r.feribot===id?'<div class="ferry">Feribot: İtalya limanlarından Yunanistan\'a. Firma ve sefer bilgisi Faz 2\'de eklenecek.</div>':'')+'</div></li>';
+  });
+  h += '</ol></section><div class="cta"><span>Vinyet ya da randevu için açtığınız site resmi mi?</span><a href="https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d" target="_blank" rel="noopener">Bu site resmi mi? aracını açın</a></div>';
+  return h;
+}
+
+function viewKapilar(){
+  let h = '<section><h2>Sınır kapıları</h2><p class="intro">Türkiye\'nin Bulgaristan ve Yunanistan kara kapıları. Anlık bekleme süresi ve "şu kapıyı kullanın" uyarıları sonraki sürümde gelecek.</p>';
+  h += '<div class="alert"><b>EES uyarısı:</b> Bulgaristan kara kapılarında 6 Ocak 2026\'dan beri AB Giriş-Çıkış Sistemi uygulanıyor. Schengen\'e ilk girişinizde fotoğraf ve parmak iziniz alınır; sonraki girişlerde yalnızca yüz kontrolü yapılır. İlk geçişte bekleme uzayabilir. <a href="https://www.bta.bg/en/news/bulgaria/1037942-european-entry-exit-system-to-be-applied-at-bulgaria-s-land-border-checkpoints-s" target="_blank" rel="noopener">Kaynak: BTA, 05.01.2026</a></div></section>';
+  h += '<div class="tablewrap"><table><thead><tr><th>Türk kapısı</th><th>Karşı kapı</th><th>Not</th></tr></thead><tbody>';
+  GATES.forEach(g => { h += '<tr><td><b>'+esc(g.tr)+'</b><br><small style="color:var(--muted)">'+esc(g.il)+'</small></td><td>'+esc(g.karsi)+'<br><small style="color:var(--muted)">'+esc(g.ulke)+'</small></td><td>'+esc(g.not)+(g.kaynak?' <a href="'+g.kaynak+'" target="_blank" rel="noopener">Kaynak</a>':'')+'</td></tr>'; });
+  return h+'</tbody></table></div><p class="src">Beş kapı da bakanlık listesinde "faal" ve "daimi" kapı olarak geçiyor. Kapı adları ve karşı kapılar: <a href="'+KHK+'" target="_blank" rel="noopener">Ticaret Bakanlığı, Kara Hudut Kapılarımız (13.05.2026)</a>.</p>';
+}
+
+function viewGiris(){
+  const TC = "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri";
+  let h = '<section><h2>Türkiye\'ye giriş</h2><p class="intro">Gümrükte vergisiz getirebilecekleriniz ve araçla girişte dikkat etmeniz gerekenler.</p></section>';
+  h += '<div class="alert"><b>Yabancı plakalı araç:</b> Ücretli otoyol ve köprülerde HGS ve yeterli bakiye zorunlu. İhlalli geçişi 15 gün içinde İnteraktif Vergi Dairesi\'nden (ivd.gib.gov.tr, "Yabancı Plakalı Araç Ödemeleri") ödeyin. Borcu olan araç gümrük kapısından çıkamaz. <a href="https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf" target="_blank" rel="noopener">Kaynak: KGM</a></div>';
+  h += '<div class="tablewrap"><table><thead><tr><th>Ürün</th><th>Vergisiz limit (kişi başı)</th></tr></thead><tbody>';
+  [["Sigara","600 adet"],["Sigarillo","100 adet"],["Puro","50 adet"],["Kıyılmış tütün / pipo tütünü","250 g / 250 g"],["Alkol","%22 üstü 1 L ya da %22 ve altı 2 L"],["Parfüm ve kolonya","600 ml + 5 kozmetik ürün"],["Çay, kahve, hazır kahve","1'er kg"],["Çikolata ve şekerleme","1'er kg (birlikte 2 kg)"],["Hediyelik eşya değeri","430 € (15 yaş altı 150 €)"],["Cep telefonu harcı (2026)","54.258 TL, 3 takvim yılında 1 telefon"]].forEach(r => h += '<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>');
+  h += '</tbody></table></div>';
+  h += '<div class="card"><dl><dt>18 yaş altı</dt><dd>Tütün ve alkol muafiyeti yok.</dd><dt>Kara yolu</dt><dd>Muafiyet ayda en fazla 10 kez kullanılabilir.</dd><dt>430 € üstü</dt><dd>1.500 €\'ya kadar AB\'den gelen eşyaya %30, diğer ülkelerden gelene %60 tek vergi (ÖTV listesindeki ürünlerde +%20).</dd></dl><div class="src">Kaynak: <a href="'+TC+'" target="_blank" rel="noopener">Ticaret Bakanlığı, Yolcu Muafiyetleri</a> (sayfa tarihi 03.03.2026).</div></div>';
+  return h;
+}
+
+function viewListe(){
+  let done = {}; try { done = JSON.parse(localStorage.getItem("sy-check")||"{}"); } catch(e){}
+  const n = CHECK.filter(c => done[c[0]]).length;
+  let h = '<section><h2>Yola çıkmadan</h2><p class="intro">İşaretledikleriniz bu tarayıcıda saklanır.</p><p class="progress" id="prog">'+n+' / '+CHECK.length+' hazır</p><ul class="check">';
+  CHECK.forEach(c => h += '<li><label><input type="checkbox" id="c-'+c[0]+'" data-k="'+c[0]+'"'+(done[c[0]]?' checked':'')+'><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></label></li>');
+  return h+'</ul></section>';
+}
+
+const VIEWS = {rota:viewRota, kapilar:viewKapilar, giris:viewGiris, liste:viewListe};
+function show(){
+  const k = (location.hash||"#rota").slice(1); const key = VIEWS[k]?k:"rota";
+  document.getElementById("view").innerHTML = VIEWS[key]();
+  document.querySelectorAll("nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href")==="#"+key ? "page":"false"));
+}
+document.getElementById("view").addEventListener("click", e => {
+  const b = e.target.closest(".route"); if (!b) return;
+  route = b.dataset.r; try{localStorage.setItem("sy-route",route);}catch(e){} show();
+});
+document.getElementById("view").addEventListener("change", e => {
+  const i = e.target.closest("input[data-k]"); if (!i) return;
+  let done={}; try{done=JSON.parse(localStorage.getItem("sy-check")||"{}");}catch(_){}
+  done[i.dataset.k]=i.checked; try{localStorage.setItem("sy-check",JSON.stringify(done));}catch(_){}
+  document.getElementById("prog").textContent = CHECK.filter(c=>done[c[0]]).length+" / "+CHECK.length+" hazır";
+});
+window.addEventListener("hashchange", show); show();
+</script>

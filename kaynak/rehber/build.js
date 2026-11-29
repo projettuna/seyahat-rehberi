@@ -1,0 +1,14 @@
+// Rehber kabuğunu üretir: her modülün kendi HTML'i, kabuğa ayrı belge (iframe srcdoc) olarak gömülür.
+// Kullanım: önce modülleri üret (dogrulayici/kaynak/build.js), sonra: node build.js
+const fs = require('fs');
+const P = '/mnt/project-files/';
+const MODULES = {
+  'dogrulayici': {ad: 'Bu site resmi mi?', bolum: 'guven', dosya: P + 'dogrulayici/bu-site-resmi-mi.html'},
+  'kara-yolu':   {ad: 'Avrupa kara yolu ve sıla yolu rehberi', bolum: 'yol', dosya: P + 'sila-yolu/sila-yolu.html'}
+};
+const out = {};
+for (const [id, m] of Object.entries(MODULES)) out[id] = {ad: m.ad, bolum: m.bolum, html: fs.readFileSync(m.dosya, 'utf8')};
+const json = JSON.stringify(out).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
+const t = fs.readFileSync(__dirname + '/shell.html', 'utf8');
+fs.writeFileSync(P + 'rehber/seyahat-rehberi.html', t.replace('__MODULES__', () => json));
+console.log('ok', (fs.statSync(P + 'rehber/seyahat-rehberi.html').size / 1024).toFixed(1) + ' KB');

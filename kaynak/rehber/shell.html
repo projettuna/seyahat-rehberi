@@ -1,0 +1,218 @@
+<title>Seyahat Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ince üst çubuk (marka + bölüm menüsü), altında görünüm. Ana sayfa: kısa giriş, yayındaki araçlar, beş bölüm kartı.
+   Bölüm sayfası: o bölümün tüm özellikleri ve durumları. Modül görünümü: özellik, kendi sayfası olarak iframe içinde. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --ok:#1d6b45; --ok-soft:#e3f2ea; --warn:#8a5a00; --warn-soft:#fbf0d9; --plan:#475569; --plan-soft:#e8ebf0;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --plan:#a7b0bf; --plan-soft:#232832; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --plan:#a7b0bf; --plan-soft:#232832; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{font-style:normal;color:var(--link)}
+.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.menu a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.menu a[aria-current="page"]{color:var(--ink);background:var(--accent-soft)}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.8rem}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5.5vw,3rem);line-height:1.05;margin:0 0 .6rem;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.45rem;margin:0 0 .4rem;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:1.12rem;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:62ch;margin:0;color:var(--muted);font-size:17px}
+.hero{padding-top:.6rem}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tool{display:grid;gap:6px;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:18px;text-decoration:none}
+.tool span{opacity:.9;font-size:15px}
+.tool b{font-family:var(--f-display);font-size:1.25rem}
+.tool em{font:500 12px var(--f-mono);font-style:normal;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.sec{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.sec:hover{border-color:var(--link)}
+.sec p{margin:0;color:var(--muted);font-size:15px}
+.sec .num{font:500 12px var(--f-mono);color:var(--muted)}
+.counts{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.pill.live{background:var(--ok-soft);color:var(--ok)} .pill.prep{background:var(--warn-soft);color:var(--warn)} .pill.plan{background:var(--plan-soft);color:var(--plan)}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.feat header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.feat .go{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);align-items:center}
+.back{font-size:15px}
+.modhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.frame{width:100%;border:0;display:block;min-height:70vh;background:var(--bg)}
+.frame[hidden]{display:none}
+.principle{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:15px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-block:1.2rem 2rem}
+body.mod main{padding-top:1rem;gap:.8rem}
+body.mod .wrap.modwrap{max-width:none;padding:0}
+</style>
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="#ana">Seyahat <i>Rehberi</i></a>
+  <nav class="menu" aria-label="Bölümler" id="menu"></nav>
+</div></div>
+<div class="wrap" id="shell"><main id="view"></main></div>
+<div class="wrap modwrap" id="modhost" hidden></div>
+<div class="wrap"><footer>Prototip. Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. Bu rehber hiçbir resmi kurumla bağlantılı değildir. Ad ve alan adı sonra belirlenecek.</footer></div>
+
+<script>
+const MODULES = __MODULES__;
+const DEF_SUB = {"kara-yolu":"rota"};
+const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
+const ST = {live:["live","Yayında"], prep:["prep","Hazırlanıyor"], plan:["plan","Planlandı"]};
+// Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
+const SECTIONS = [
+  {id:"guven", ad:"Güven ve resmi bilgi", kisa:"Vize, vizesiz ülkeler, resmi siteler, gümrük, sigorta ve seyahat uyarıları.", ozellik:[
+    {ad:"Bu site resmi mi?", d:"Vize randevusu, vinyet ya da e-vize için açtığınız sitenin resmi olup olmadığını kontrol edin.", s:"live", mod:"dogrulayici"},
+    {ad:"Gümrük limitleri", d:"Türkiye'ye girişte sigara, alkol, parfüm, telefon ve hediyelik eşya sınırları; Ticaret Bakanlığı kaynaklı.", s:"live", mod:"kara-yolu", hash:"giris"},
+    {ad:"Ülke ülke resmi başvuru adresleri", d:"Her ülkenin konsolosluğu ve yetkili vize aracı kurumu, kaynak ve son kontrol tarihiyle.", s:"prep"},
+    {ad:"Vize evrak listeleri", d:"Ülkeye ve başvuru türüne göre evrak listesi; her satırda resmi kaynak ve tarih.", s:"plan"},
+    {ad:"Seyahat sağlık sigortası fiyatları", d:"Satış yok; şirketlerin fiyatlarını kaynak ve tarihle karşılaştırma.", s:"plan"},
+    {ad:"Türk pasaportuyla vizesiz ülkeler", d:"Dışişleri Bakanlığı listesine göre vizesiz, kapıda vize ve e-vize ile gidilen ülkeler.", s:"prep"},
+    {ad:"Yunan adalarında kapıda vize", d:"Programın açık olup olmadığı, kapsadığı adalar, kalış süresi ve ücret; resmi duyuruya göre.", s:"prep"},
+    {ad:"Yabancılar için Türkiye vizesi (çok dilli)", d:"Hangi ülke vatandaşının Türkiye'ye vize ya da e-vize gerektiği; Türkçe ve İngilizce başlayarak birçok dilde.", s:"prep"},
+    {ad:"Türk konsoloslukları ve büyükelçilikleri", d:"Yurt dışındaki Türk temsilcilikleri: adres, telefon, acil hat ve çalışma saatleri; Dışişleri kaynaklı.", s:"plan"},
+    {ad:"Türkiye'deki yabancı konsolosluklar", d:"Türkiye'ye gelen yabancılar için kendi ülkelerinin Türkiye'deki büyükelçilik ve konsoloslukları, birçok dilde.", s:"plan"},
+    {ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
+    {ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
+    {ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
+    {ad:"eSIM karşılaştırması", d:"Türkiye'de erişilebilen sağlayıcıların tarafsız karşılaştırması.", s:"plan"}
+  ]},
+  {id:"yol", ad:"Yol ve sıla yolu", kisa:"Arabayla ve uçakla yolculuk: rotalar, ücretler, sınır kapıları, hava durumu ve grev uyarıları.", ozellik:[
+    {ad:"Avrupa kara yolu ve sıla yolu rehberi", d:"Üç rota; ülke ülke vinyet ve otoyol ücretleri, hız limitleri, ekipman, yakıt fiyatları.", s:"live", mod:"kara-yolu", hash:"rota"},
+    {ad:"Sınır kapıları", d:"Bulgaristan ve Yunanistan kapıları, karşı taraftaki adlarıyla.", s:"live", mod:"kara-yolu", hash:"kapilar"},
+    {ad:"Yola çıkmadan kontrol listesi", d:"Pasaport, yeşil kart, vinyet, HGS, ekipman; işaretleyerek ilerleyin.", s:"live", mod:"kara-yolu", hash:"liste"},
+    {ad:"Kapı yoğunluğu uyarıları ve anlık bildirim", d:"\"İpsala yoğun, Pazarkule'yi kullanın\" gibi uyarılar. Resmi anlık veri kaynağı aranıyor.", s:"plan"},
+    {ad:"Yeşil kart fiyatları", d:"Satış yok; fiyat karşılaştırması, kaynak ve tarihle.", s:"plan"},
+    {ad:"Meteoroloji uyarıları", d:"Rotadaki ülkelerin resmi meteoroloji uyarıları; araçla ve uçakla gidenler için.", s:"plan"},
+    {ad:"Grevler ve ulaşım aksamaları", d:"Havalimanı, havayolu, feribot, demiryolu ve sınır grevleri; resmi duyurulara göre.", s:"plan"},
+    {ad:"Güvenilir otobüs ve feribot firmaları", d:"Belgesi doğrulanmış firmalar listesi.", s:"plan"}
+  ]},
+  {id:"planlama", ad:"Planlama", kisa:"Uçuş kampanyaları, döviz, konaklama, yeme içme, etkinlikler ve gezilecek yerler.", ozellik:[
+    {ad:"Uçuş kampanya takibi", d:"Havayollarının kampanyalarını izleyip haber verme.", s:"plan"},
+    {ad:"Döviz", d:"Güncel kurlar ve yolculukta para kullanımı.", s:"plan"},
+    {ad:"Güvenilir oteller", d:"Avrupa'da gezginlerin önerdiği konaklama yerleri.", s:"plan"},
+    {ad:"Yeme içme", d:"Rotadaki güvenilir yemek yerleri.", s:"plan"},
+    {ad:"Tarihi ve turistik yerler", d:"Rotadaki ve şehirlerdeki görülecek yerler.", s:"plan"},
+    {ad:"Güncel etkinlikler, şehir şehir", d:"Her ülkenin şehirlerinde ve Türkiye'de festival, konser, fuar ve resmi tatiller; belediye ve turizm kurumlarının takvimlerinden.", s:"plan"},
+    {ad:"İngilizce bilme oranı", d:"Ülke ve mümkünse bölge bazında İngilizce bilenlerin yüzdesi; kaynağı ve yılıyla (ör. Eurostat yetişkin eğitimi anketi).", s:"plan"},
+    {ad:"Türkiye'de güvenilir yerler ve bölgeler", d:"İstanbul başta olmak üzere şehir ve bölgelere göre güvenilir yerler; yabancı turistler için de, birçok dilde.", s:"plan"}
+  ]},
+  {id:"topluluk", ad:"Topluluk", kisa:"Gezginlerin deneyim paylaştığı kanallar ve yer önerileri.", ozellik:[
+    {ad:"Sohbet kanalları", d:"Yeşil pasaportlular, gurbetçiler, ülke ve rota kanalları.", s:"plan"},
+    {ad:"Yer ve rota paylaşımı", d:"Otel, rota ve yemek önerilerini gezginlerin kendisi paylaşır; moderasyonlu.", s:"plan"}
+  ]},
+  {id:"firmalar", ad:"Firmalar", kisa:"Belgesi doğrulanmış acenteler ve firmalar; sitenin gelir modeli.", ozellik:[
+    {ad:"Belgesi doğrulanmış acenteler", d:"TÜRSAB belge numarası kontrol edilmiş acenteler; ücretli abonelik.", s:"plan"},
+    {ad:"Ortaklık bağlantıları", d:"Resmi satış kanalları ve tarafsız karşılaştırmalarda açıkça belirtilen ortaklıklar.", s:"plan"}
+  ]}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pill = s => '<span class="pill '+ST[s][0]+'">'+ST[s][1]+'</span>';
+const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!=="rota"?'-'+f.hash:'') : null;
+
+document.getElementById("menu").innerHTML = '<a href="#ana">Ana sayfa</a>' + SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(s.ad)+'</a>').join("");
+
+function viewHome(){
+  const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&!f.hash||f.hash==="rota"));
+  let h = '<section class="hero"><div class="eyebrow">Türkiye\'den çıkanlar, gurbetçiler ve Türkiye\'ye gelenler için</div><h1>Yola çıkmadan önce doğru bilgi</h1><p class="lede">Vize, sınır, yol ve planlama bilgilerini tek yerde topluyoruz. Her bilginin yanında resmi kaynağı ve son kontrol tarihi var.</p></section>';
+  h += '<section><h2>Şimdi kullanabilecekleriniz</h2><div class="tools">' + live.map(f=>'<a class="tool" href="'+featLink(f)+'"><em>Yayında</em><b>'+esc(f.ad)+'</b><span>'+esc(f.d)+'</span></a>').join("") + '</div></section>';
+  h += '<section><h2>Rehberin bölümleri</h2><div class="sections">' + SECTIONS.map((s,i)=>{
+    const c = {live:0,prep:0,plan:0}; s.ozellik.forEach(f=>c[f.s]++);
+    return '<a class="sec" href="#'+s.id+'"><h3>'+esc(s.ad)+'</h3><p>'+esc(s.kisa)+'</p><div class="counts">'+["live","prep","plan"].filter(k=>c[k]).map(k=>'<span class="pill '+k+'">'+c[k]+' '+ST[k][1].toLowerCase()+'</span>').join("")+'</div></a>';
+  }).join("") + '</div></section>';
+  h += '<p class="principle"><b>İlkemiz:</b> Kaynağını resmi bir sitede doğrulayamadığımız bilgiyi yayınlamayız; doğrulanamayanı açıkça "doğrulanacak" diye işaretleriz. Sigorta ve yeşil kart satmıyoruz, yalnızca karşılaştırıyoruz.</p>';
+  return h;
+}
+function viewSection(id){
+  const s = SECTIONS.find(x=>x.id===id); if(!s) return viewHome();
+  let h = '<section><div class="eyebrow">Rehberin bölümü</div><h1>'+esc(s.ad)+'</h1><p class="lede">'+esc(s.kisa)+'</p></section>';
+  h += '<div class="legend">'+pill("live")+' kullanılabilir '+pill("prep")+' üzerinde çalışılıyor '+pill("plan")+' sıraya alındı</div>';
+  h += '<ul class="feats">' + s.ozellik.map(f=>{
+    const l = featLink(f);
+    return '<li class="feat"><header><h3>'+esc(f.ad)+'</h3>'+pill(f.s)+'</header><p>'+esc(f.d)+'</p>'+(l?'<a class="go" href="'+l+'">Aç</a>':'')+'</li>';
+  }).join("") + '</ul>';
+  return h;
+}
+
+const shell = document.getElementById("shell"), host = document.getElementById("modhost"), view = document.getElementById("view");
+let frames = {};
+function themeAttr(){ return document.documentElement.getAttribute("data-theme"); }
+function frameFor(id){
+  if (frames[id]) return frames[id];
+  const m = MODULES[id];
+  const f = document.createElement("iframe");
+  f.className = "frame"; f.title = m.ad;
+  const t = themeAttr();
+  f.srcdoc = '<!doctype html><html lang="tr"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">'+m.html+'</body></html>';
+  f.addEventListener("load", ()=>{
+    const d = f.contentDocument; if(!d) return;
+    const fit = ()=>{ f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
+    new ResizeObserver(fit).observe(d.body); fit();
+    // Modül içindeki doğrulayıcı bağlantısı rehberin içinde açılsın.
+    d.addEventListener("click", e=>{
+      const a = e.target.closest && e.target.closest("a"); if(!a) return;
+      const raw = a.getAttribute("href")||"";
+      // srcdoc belgesinde "#x" bağlantısı rehberin adresine gider; modülün içinde kalsın diye yakalıyoruz.
+      if (raw.charAt(0)==="#"){ e.preventDefault(); f.contentWindow.location.hash = raw; return; }
+      if (a.href.indexOf(VERIFIER_URL)===0){ e.preventDefault(); location.hash = "#dogrulayici"; }
+    }, true);
+    // Modülün kendi sekmesi değişince rehberin adresi de değişsin.
+    f.contentWindow.addEventListener("hashchange", ()=>{ const k=(f.contentWindow.location.hash||"").slice(1); const want="#"+id+(k&&k!=="rota"?"-"+k:""); if(location.hash!==want) history.replaceState(null,"",want); });
+    if (f.dataset.pending){ f.contentWindow.location.hash = f.dataset.pending; delete f.dataset.pending; }
+  });
+  host.appendChild(f); frames[id] = f; return f;
+}
+function parse(){
+  const k = (location.hash||"#ana").slice(1);
+  if (SECTIONS.some(s=>s.id===k)) return {sec:k};
+  for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
+  return {};
+}
+function show(){
+  const r = parse();
+  let cur = "ana";
+  Object.values(frames).forEach(f=>f.hidden=true);
+  if (r.mod){
+    cur = MODULES[r.mod].bolum;
+    host.hidden = false; document.body.classList.add("mod");
+    const sec = SECTIONS.find(s=>s.id===cur);
+    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">← '+esc(sec.ad)+'</a><span class="eyebrow">'+esc(MODULES[r.mod].ad)+'</span></div>';
+    const f = frameFor(r.mod); f.hidden = false; window.scrollTo(0,0);
+    const want = r.sub || DEF_SUB[r.mod] || "";
+    const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;
+    if (ready){ if (want && f.contentWindow.location.hash.slice(1) !== want) f.contentWindow.location.hash = want; }
+    else if (want) f.dataset.pending = want;
+  } else {
+    host.hidden = true; document.body.classList.remove("mod");
+    if (r.sec){ cur = r.sec; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("#menu a").forEach(a=>{ if (a.getAttribute("href")==="#"+cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+window.addEventListener("hashchange", show); show();
+</script>

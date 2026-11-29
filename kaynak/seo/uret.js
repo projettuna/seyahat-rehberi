@@ -69,6 +69,7 @@ head = head
   .replace(/<meta (name="description"|property="og:(title|description|url|image:alt)"|name="twitter:card")[^>]*>\n?/g, '')
   .replace(/<link rel="canonical"[^>]*>\n?/, '')
   .replace(/<meta name="claude:[^>]*>\n?/g, '')
+  .replace(/<meta (charset|name="viewport")[^>]*>\n?/g, '')
   .replace(/(href|src)="(?!https?:|data:|\/|#)([^"]+)"/g, '$1="/$2"')
   + '<link rel="stylesheet" href="/' + cssFile + '">\n';
 body = body.replace(/(href|src)="(?!https?:|data:|\/|#|mailto:)([^"]+\.(png|svg|webmanifest|js|json))"/g, '$1="/$2"');

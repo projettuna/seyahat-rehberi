@@ -297,6 +297,51 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .results a.hc .st{grid-row:1/3;grid-column:3;align-self:center}
 :root[data-theme="dark"] .kpi,:root[data-theme="dark"] .dest,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .ecol,:root[data-theme="dark"] .where,:root[data-theme="dark"] .news,:root[data-theme="dark"] .quote{border:1px solid var(--line)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi,:root:not([data-theme="light"]) .dest,:root:not([data-theme="light"]) .tile,:root:not([data-theme="light"]) .ecol,:root:not([data-theme="light"]) .where,:root:not([data-theme="light"]) .news,:root:not([data-theme="light"]) .quote{border:1px solid var(--line)}}
+
+/* Vize sihirbazı */
+.wzhead{display:grid;gap:var(--s3);padding-top:var(--s4)}
+.wzhead .cnav{margin-bottom:var(--s4)}
+.wzcard{background:var(--surface);border-radius:var(--r-l);box-shadow:var(--lift);padding:clamp(20px,4vw,40px);display:grid;gap:var(--s5)}
+.wzprog{display:grid;gap:var(--s2);font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.wzprog i{display:block;height:6px;border-radius:99px;background:var(--surface-2);position:relative;overflow:hidden}
+.wzprog i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--accent);border-radius:99px;transition:width .3s}
+[dir="rtl"] .wzprog i::after{inset:0 0 0 auto}
+.wzopts{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.wzopts.flags{grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr))}
+.wzopt{display:flex;align-items:center;gap:var(--s3);text-align:start;font:600 var(--t-sm) var(--f-body);color:var(--ink);background:var(--surface-2);border:2px solid transparent;border-radius:var(--r-m);padding:var(--s4);min-height:60px;cursor:pointer;transition:border-color .15s,transform .15s}
+.wzopt:hover{border-color:var(--accent);transform:translateY(-1px)} .wzopt.on{border-color:var(--accent);background:var(--accent-soft)}
+.wzopt .flag{width:36px;height:27px}
+.wzback{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:600 var(--t-sm) var(--f-body);color:var(--muted);background:none;border:0;cursor:pointer;padding:var(--s2) 0}
+.wzback svg{width:18px;height:18px} [dir="rtl"] .wzback svg{transform:scaleX(-1)}
+.wzres{display:grid;gap:var(--s5)}
+.wzsum{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5);background:var(--surface);border-radius:var(--r-l);box-shadow:var(--lift);padding:clamp(20px,4vw,32px)}
+.wzsum>div:nth-child(2){flex:1;min-width:200px} .wzsum h2{font-size:var(--t-h1)} .wzsum p{margin:var(--s1) 0 0}
+.wzact{display:flex;gap:var(--s2);flex-wrap:wrap} .wzact .lrow{border:0;cursor:pointer;font-family:var(--f-body)}
+.wzwarn{background:var(--warn-soft);border-radius:var(--r-m);padding:var(--s5)}
+.wzwarn h3{margin-bottom:var(--s3)} .wzwarn ul{margin:0;padding-inline-start:1.2em;display:grid;gap:var(--s2);font-size:var(--t-sm)}
+.wzdocs{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5)}
+.wzdocs .shead{margin-bottom:var(--s2)} .wzdocs .shead p{font-weight:600;color:var(--ok)}
+.wzdocs h4{font:700 var(--t-sm) var(--f-display);margin:var(--s5) 0 var(--s2);color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{border-top:1px solid var(--line)}
+.checks label{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) 0;cursor:pointer;font-size:var(--t-sm);line-height:1.5}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.src{font-size:12px;font-weight:600;color:var(--link);text-decoration:none;white-space:nowrap;margin-inline-start:4px}
+.wiz.live{text-decoration:none;color:var(--ink);border:0;background:linear-gradient(135deg,var(--accent-soft),var(--surface));box-shadow:var(--lift)}
+.wiz .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--link);white-space:nowrap}
+.wiz.live:hover{transform:translateY(-2px)}
+@media print{.top,.menu,.foot,.cnav,.wzact,.wzhead .lede{display:none!important}.wzdocs,.wzsum,.where{box-shadow:none;border:1px solid #ccc}}
+
+.tools2{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tool2{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:var(--s2);border-radius:var(--r-l);padding:clamp(24px,3vw,32px);color:#fff;text-decoration:none;min-height:240px;transition:transform .2s}
+.tool2:hover{transform:translateY(-3px)}
+.tool2.t-wiz{background:linear-gradient(140deg,#0b5cad,#14365f)} .tool2.t-ver{background:linear-gradient(140deg,#0b7550,#0d4a3a)} .tool2.t-my{background:linear-gradient(140deg,#e0773a,#a8462a)}
+.tool2::after{content:"";position:absolute;inset-inline-end:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.tool2 .ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.16);margin-bottom:var(--s3)}
+.tool2 h3{color:#fff;font-size:1.35rem} .tool2 p{margin:0;opacity:.85;font-size:var(--t-sm);flex:1}
+.tool2 .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-top:var(--s3)} .tool2 .go svg{width:16px;height:16px;transition:transform .2s} .tool2:hover .go svg{transform:translateX(3px)}
+@media (max-width:640px){.dests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding:var(--s1) var(--gut) var(--s4);scrollbar-width:none}.dests::-webkit-scrollbar{display:none}.dest{flex:0 0 140px;scroll-snap-align:start}.tool2{min-height:0}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -342,7 +387,7 @@ const yui = k => ((YAPI.ui[L]||{})[k] ?? YAPI.ui.en[k]);
 const sAd = s => yT(s.ad);
 const sKisa = s => yT(s.kisa);
 const mAd = id => L==="tr" ? MODULES[id].ad : ((T().mod||{})[id] || MODULES[id].ad);
-const modLangs = (id, sub) => { const m = MODLANG[id]||{"*":["tr"]}; return m[sub || DEF_SUB[id]] || m["*"] || ["tr"]; };
+const modLangs = (id, sub) => { const m = MODLANG[id]||{"*":["tr"]}; return m[sub || DEF_SUB[id]] || m[String(sub||"").split("-")[0]] || m["*"] || ["tr"]; };
 const ST = {live:["live","live"], prep:["prep","prep"], plan:["plan","plan"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
 const SECTIONS = [
@@ -413,6 +458,7 @@ const IC = {
   uyarilar:'<path d="M12 3.5L21 19.5H3z"/><path d="M12 10v4.2"/><path d="M12 17.1v.1"/>',
   ucak:'<path d="M10.5 13.5L3 11l1.5-1.5 7 1 4.6-4.6c.8-.8 2.2-.9 2.9-.2s.6 2.1-.2 2.9L14.2 13.2l1 7L13.7 21.7l-2.5-7.5-3.4 3.4.3 2.4-1.3 1.3-1.4-3.2-3.2-1.4 1.3-1.3 2.4.3z"/>',
   pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   firmalar:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/><path d="M2.5 21h19"/>',
   arrow:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
@@ -487,7 +533,12 @@ function viewHome(){
     const fs = k.ozellik.map(x=>INV[x]).filter(isLive).slice(0,4);
     return '<div class="path p-'+k.id+'"><span class="pi">'+ico(KI[k.id]||"ana")+'</span><h3>'+esc(yT(k.ad))+'</h3><p>'+esc(yT(k.d))+'</p><ul>'+fs.map(f=>'<li><a href="'+featLink(f)+'"><span>'+esc(fAd(f))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>';
   }).join("")+'</div></section>';
-  if (c1) h += '<a class="feature" href="'+featLink(c1)+'"><div><h2>'+esc(fAd(c1))+'</h2><p>'+esc(fD(c1))+'</p></div><span class="go">'+ico("guven")+esc(ui("open"))+ico("arrow","arrow")+'</span></a>';
+  // Araçlar: sihirbaz, doğrulayıcı, Seyahatim (üçü eşit, kendi renkleriyle)
+  const c3 = INV["seyahatim"], tools = [];
+  if (SHZ) tools.push('<a class="tool2 t-wiz" href="#sihirbaz"><span class="ti">'+ico("pasaport")+'</span><h3>'+esc(wz("t"))+'</h3><p>'+esc(wz("d"))+'</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
+  if (c1) tools.push('<a class="tool2 t-ver" href="'+featLink(c1)+'"><span class="ti">'+ico("guven")+'</span><h3>'+esc(fAd(c1))+'</h3><p>'+esc(fD(c1))+'</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
+  if (isLive(c3)) tools.push('<a class="tool2 t-my" href="'+featLink(c3)+'"><span class="ti">'+ico("bell")+'</span><h3>'+esc(fAd(c3).split(":")[0])+'</h3><p>'+esc(fD(c3).split(";")[0])+'.</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
+  if (tools.length) h += '<section class="tools2">'+tools.join("")+'</section>';
   h += '<section><div class="shead"><h2>'+esc(ui("sections"))+'</h2></div><ul class="seclist">' + DSEC.map(s=>
     '<li><a class="sec" href="#'+s.id+'"><span class="si">'+ico(s.id)+'</span><h3>'+esc(sAd(s))+'</h3><p>'+esc(sKisa(s))+'<span class="gl">'+s.gruplar.map(g=>esc(gAd(g))).join(" · ")+'</span></p>'+ico("arrow","arrow")+'</a></li>').join("") + '</ul></section>';
   h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
@@ -562,7 +613,7 @@ function frameFor(id){
   });
   host.appendChild(f); frames[id] = f; return f;
 }
-function isRoute(k){ return k==="ana" || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0); }
+function isRoute(k){ return k==="ana" || k==="sihirbaz" || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0) || (/^ulke-[a-z]{2}$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5).toUpperCase()]); }
 function routeKey(){
   const h = (location.hash||"").slice(1);
   if (!PATHS) return h || "ana";
@@ -600,7 +651,7 @@ function viewCountry(iso){
   else if (o.vg && L!=="tr") v += '<blockquote class="quote">'+esc(o.vg[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
   if (o.ada) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
   if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(o.bv.nereye)+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
-  if (o.sch) v += '<div class="wiz"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="pill plan">'+esc(uu("soon"))+'</span></div>';
+  if (SHZ && SHZ.sonuclar[iso]) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
   h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
   // Temsilcilikler
   let e = '';
@@ -636,8 +687,64 @@ function countryHits(q){
     const sc = ns.some(n=>n===w) ? 3 : ns.some(n=>n.startsWith(w)) ? 2 : ns.some(n=>n.includes(w)) ? 1 : 0; return {i, sc}; })
     .filter(x=>x.sc).sort((a,b)=>b.sc-a.sc || cName(a.i).localeCompare(cName(b.i), L)).slice(0,4);
 }
+// ===== Vize başvuru sihirbazı (#sihirbaz, #sihirbaz-gr): soruları ve evrakı içerik thread'inin sihirbaz/kurallar.json dosyasından alır. =====
+const SHZ = __SIHIRBAZ__;
+const WZ_UI = {
+  tr:{t:"Vize başvuru sihirbazı",d:"Birkaç soruya cevap verin; size özel evrak listesini, başvuru yerini ve uyarıları görün.",step:"Adım {n} / {m}",back:"Geri",restart:"Baştan başla",res:"Size özel sonuç",docs:"Evrak listesi",where:"Başvuru nereye yapılır?",warn:"Bilmeniz gerekenler",src:"Kaynak",print:"Yazdır",country:"Ülke sayfası",addr:"Resmi adresler ve alan adları",check:"Hazırladıklarınızı işaretleyin; işaretler yalnızca bu cihazda kalır.",done:"{a} / {b} hazır",lang:"Bu sihirbaz şimdilik Türkçe ve İngilizce."},
+  en:{t:"Visa application wizard",d:"Answer a few questions and get your own document list, where to apply and what to watch out for.",step:"Step {n} of {m}",back:"Back",restart:"Start over",res:"Your result",docs:"Document list",where:"Where to apply?",warn:"Good to know",src:"Source",print:"Print",country:"Country page",addr:"Official addresses and domains",check:"Tick what you have ready; ticks stay on this device only.",done:"{a} of {b} ready",lang:"This wizard is available in Turkish and English for now."}
+};
+const wz = k => ((WZ_UI[L]||WZ_UI.en)[k]);
+const wT = o => o ? (o[L] ?? o.en ?? o.tr) : "";
+let WZ = {a:{}, i:0};
+const wzQs = () => SHZ ? SHZ.sorular.filter(q=>!(q.id==="ulke" && WZ.pre)) : [];
+const wzOpts = q => q.id==="ulke" ? Object.keys(SHZ.sonuclar).map(i=>({id:i, ad:null})).sort((a,b)=>cName(a.id).localeCompare(cName(b.id), L)) : (q.secenekler||[]);
+const wzOk = k => !k || Object.entries(k).every(([q, v]) => v.includes(WZ.a[q]));
+function viewWizard(pre){
+  if (!SHZ) return viewHome();
+  if (pre && SHZ.sonuclar[pre] && WZ.pre !== pre){ WZ = {a:{ulke:pre}, i:0, pre}; }
+  const qs = wzQs(), n = qs.length;
+  let h = '<section class="wzhead"><div class="cnav"><a class="back" href="'+(WZ.pre?ulkeLink(WZ.pre):'#pasaport')+'">'+ico("back")+esc(WZ.pre?cName(WZ.pre):sAd(DSEC.find(s=>s.id==="pasaport")||{ad:{tr:""}}))+'</a></div><div class="eyebrow">'+esc(wT(SHZ.kapsam))+'</div><h1>'+esc(wz("t"))+'</h1><p class="lede">'+esc(wz("d"))+'</p>'+(["tr","en"].includes(L)?'':'<p class="langnote">'+esc(wz("lang"))+'</p>')+'</section>';
+  if (WZ.i < n){
+    const q = qs[WZ.i];
+    h += '<section class="wzcard"><div class="wzprog"><span>'+esc(fmt(wz("step"),{n:WZ.i+1,m:n}))+'</span><i style="--p:'+((WZ.i)/n*100)+'%"></i></div><h2>'+esc(wT(q.soru))+'</h2><div class="wzopts'+(q.id==="ulke"?' flags':'')+'">'+
+      wzOpts(q).map(o=>'<button type="button" class="wzopt'+(WZ.a[q.id]===o.id?' on':'')+'" data-wz="'+esc(q.id)+'" data-v="'+esc(o.id)+'">'+(q.id==="ulke"?flag(o.id)+'<span>'+esc(cName(o.id))+'</span>':'<span>'+esc(wT(o.ad))+'</span>')+'</button>').join("")+'</div>'+
+      (WZ.i?'<button type="button" class="wzback" data-wzback="1">'+ico("back")+esc(wz("back"))+'</button>':'')+'</section>';
+    return h;
+  }
+  // Sonuç
+  const iso = WZ.a.ulke, r = SHZ.sonuclar[iso] || {}, docs = SHZ.evrak.filter(e=>wzOk(e.kosul)), warns = SHZ.uyarilar.filter(u=>wzOk(u.kosul));
+  let done = {}; try { done = JSON.parse(localStorage.getItem("vt-wz-"+iso)||"{}"); } catch(e) {}
+  const src = k => { const s = (SHZ.kaynaklar||{})[k]; return s ? '<a class="src" href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(wz("src"))+'</a>' : ''; };
+  const grp = Object.keys(SHZ.gruplar||{}).filter(g=>docs.some(d=>d.grup===g));
+  h += '<section class="wzres"><div class="wzsum">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(wz("res"))+'</div><h2>'+esc(cName(iso))+'</h2><p class="muted">'+SHZ.sorular.filter(q=>q.id!=="ulke"&&q.secenekler&&!(q.id==="cocuk"&&WZ.a.cocuk==="hayir")).map(q=>{ const o = q.secenekler.find(x=>x.id===WZ.a[q.id]); return o?esc(wT(o.ad)):""; }).filter(Boolean).join(" · ")+'</p></div>'+
+    '<div class="wzact"><button type="button" class="lrow" data-wzrestart="1">'+esc(wz("restart"))+'</button><button type="button" class="lrow" onclick="window.print()">'+esc(wz("print"))+'</button></div></div>';
+  h += '<div class="where"><h3>'+esc(wz("where"))+'</h3><p>'+esc(r.nereye||"")+'</p>'+(r.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(r.araci.ad)+'</b> · '+esc(r.araci.alan||"")+'</p>':'')+
+    (r.resmi?'<a class="lrow" href="'+esc(r.resmi.url)+'" target="_blank" rel="noopener"><span>'+esc(r.resmi.ad)+'</span>'+ico("arrow","arrow")+'</a>':'')+
+    '<a class="lrow" href="'+esc(r.rehber||("#basvuru-"+iso.toLowerCase()))+'"><span>'+esc(wz("addr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (warns.length) h += '<div class="wzwarn"><h3>'+esc(wz("warn"))+'</h3><ul>'+warns.map(u=>'<li class="'+esc(u.tur)+'">'+esc(wT(u.metin))+' '+src(u.kaynak)+'</li>').join("")+'</ul></div>';
+  h += '<div class="wzdocs"><div class="shead"><h3>'+esc(wz("docs"))+'</h3><p id="wzdone">'+esc(fmt(wz("done"),{a:docs.filter(d=>done[d.id]).length,b:docs.length}))+'</p></div><p class="muted">'+esc(wz("check"))+'</p>'+
+    grp.map(g=>'<h4>'+esc(wT(SHZ.gruplar[g]))+'</h4><ul class="checks">'+docs.filter(d=>d.grup===g).map(d=>'<li><label><input type="checkbox" data-wzdoc="'+esc(d.id)+'" data-iso="'+iso+'"'+(done[d.id]?' checked':'')+'><span>'+esc(wT(d.ad))+' '+src(d.kaynak)+'</span></label></li>').join("")+'</ul>').join("")+'</div>';
+  h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(SHZ.son_kontrol))+' · <a href="'+ulkeLink(iso)+'">'+esc(wz("country"))+'</a></p></section>';
+  return h;
+}
+view.addEventListener("click", e=>{
+  const t = e.target.closest && e.target.closest("[data-wz],[data-wzback],[data-wzrestart]"); if (!t) return;
+  if (t.dataset.wz){ WZ.a[t.dataset.wz] = t.dataset.v; WZ.i++; }
+  else if (t.dataset.wzback){ WZ.i = Math.max(0, WZ.i-1); }
+  else { const p = WZ.pre; WZ = {a:p?{ulke:p}:{}, i:0, pre:p}; }
+  view.innerHTML = viewWizard(); const c = view.querySelector(".wzcard,.wzres"); if (c) c.scrollIntoView({block:"nearest"});
+});
+view.addEventListener("change", e=>{
+  const c = e.target.closest && e.target.closest("[data-wzdoc]"); if (!c) return;
+  const k = "vt-wz-"+c.dataset.iso; let d = {}; try { d = JSON.parse(localStorage.getItem(k)||"{}"); } catch(x) {}
+  if (c.checked) d[c.dataset.wzdoc] = 1; else delete d[c.dataset.wzdoc];
+  try { localStorage.setItem(k, JSON.stringify(d)); } catch(x) {}
+  const all = view.querySelectorAll("[data-wzdoc]"), on = view.querySelectorAll("[data-wzdoc]:checked"), w = document.getElementById("wzdone");
+  if (w) w.textContent = fmt(wz("done"), {a:on.length, b:all.length});
+});
 function parse(){
   const k = routeKey();
+  if (k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k)) return {wiz:(k.slice(9)||"").toUpperCase()||null};
   if (/^ulke-[a-z]{2}$/.test(k) && ULKE.ulkeler[k.slice(5).toUpperCase()]) return {ulke:k.slice(5).toUpperCase()};
   if (DSEC.some(s=>s.id===k)) return {sec:k};
   if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"",toUrl(OLDSEC[k])); return {sec:OLDSEC[k]}; }
@@ -667,7 +774,8 @@ function show(keepScroll){
     else if (want) f.dataset.pending = want;
   } else {
     host.hidden = true; document.body.classList.remove("mod");
-    if (r.ulke){ cur = "pasaport"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
+    if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
+    else if (r.ulke){ cur = "pasaport"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
     if(!keepScroll) window.scrollTo(0,0);
   }
@@ -714,4 +822,5 @@ renderThemeBtn();
 // "İçeriğe geç" bağlantısı adresi değiştirmeden içeriğe odaklanır (hash yönlendirmesini tetiklemesin).
 document.getElementById("skip").addEventListener("click", e=>{ e.preventDefault(); (document.body.classList.contains("mod") ? host.querySelector("iframe:not([hidden])") : view).focus(); });
 </script>
+<script>/*__ARAMA__*/</script>
 <script src="/pwa.js" defer></script>

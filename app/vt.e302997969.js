@@ -100,6 +100,7 @@ const IC = {
   uyarilar:'<path d="M12 3.5L21 19.5H3z"/><path d="M12 10v4.2"/><path d="M12 17.1v.1"/>',
   ucak:'<path d="M10.5 13.5L3 11l1.5-1.5 7 1 4.6-4.6c.8-.8 2.2-.9 2.9-.2s.6 2.1-.2 2.9L14.2 13.2l1 7L13.7 21.7l-2.5-7.5-3.4 3.4.3 2.4-1.3 1.3-1.4-3.2-3.2-1.4 1.3-1.3 2.4.3z"/>',
   pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   firmalar:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/><path d="M2.5 21h19"/>',
   arrow:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
@@ -174,7 +175,12 @@ function viewHome(){
     const fs = k.ozellik.map(x=>INV[x]).filter(isLive).slice(0,4);
     return '<div class="path p-'+k.id+'"><span class="pi">'+ico(KI[k.id]||"ana")+'</span><h3>'+esc(yT(k.ad))+'</h3><p>'+esc(yT(k.d))+'</p><ul>'+fs.map(f=>'<li><a href="'+featLink(f)+'"><span>'+esc(fAd(f))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>';
   }).join("")+'</div></section>';
-  if (c1) h += '<a class="feature" href="'+featLink(c1)+'"><div><h2>'+esc(fAd(c1))+'</h2><p>'+esc(fD(c1))+'</p></div><span class="go">'+ico("guven")+esc(ui("open"))+ico("arrow","arrow")+'</span></a>';
+  // Araçlar: sihirbaz, doğrulayıcı, Seyahatim (üçü eşit, kendi renkleriyle)
+  const c3 = INV["seyahatim"], tools = [];
+  if (SHZ) tools.push('<a class="tool2 t-wiz" href="#sihirbaz"><span class="ti">'+ico("pasaport")+'</span><h3>'+esc(wz("t"))+'</h3><p>'+esc(wz("d"))+'</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
+  if (c1) tools.push('<a class="tool2 t-ver" href="'+featLink(c1)+'"><span class="ti">'+ico("guven")+'</span><h3>'+esc(fAd(c1))+'</h3><p>'+esc(fD(c1))+'</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
+  if (isLive(c3)) tools.push('<a class="tool2 t-my" href="'+featLink(c3)+'"><span class="ti">'+ico("bell")+'</span><h3>'+esc(fAd(c3).split(":")[0])+'</h3><p>'+esc(fD(c3).split(";")[0])+'.</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
+  if (tools.length) h += '<section class="tools2">'+tools.join("")+'</section>';
   h += '<section><div class="shead"><h2>'+esc(ui("sections"))+'</h2></div><ul class="seclist">' + DSEC.map(s=>
     '<li><a class="sec" href="#'+s.id+'"><span class="si">'+ico(s.id)+'</span><h3>'+esc(sAd(s))+'</h3><p>'+esc(sKisa(s))+'<span class="gl">'+s.gruplar.map(g=>esc(gAd(g))).join(" · ")+'</span></p>'+ico("arrow","arrow")+'</a></li>').join("") + '</ul></section>';
   h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
@@ -265,7 +271,7 @@ const uu = k => ((ULKEUI[L]||{})[k] ?? ULKEUI.en[k]);
 const fmt = (s, o) => String(s).replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 let _dn = {};
 const cName = iso => { try { _dn[L] = _dn[L] || new Intl.DisplayNames([L], {type:"region"}); const n = _dn[L].of(iso); if (n && n !== iso) return n; } catch(e) {} const o = ULKE.ulkeler[iso]||{}; return (L==="tr" ? o.ad : o.en) || o.en || o.ad || iso; };
-const flag = (iso, cls) => '<img class="flag'+(cls?' '+cls:'')+'" src="bayrak/'+iso.toLowerCase()+'.svg" alt="" loading="lazy" width="40" height="30">';
+const flag = (iso, cls) => '<img class="flag'+(cls?' '+cls:'')+'" src="'+(PATHS?'/':'')+'bayrak/'+iso.toLowerCase()+'.svg" alt="" loading="lazy" width="40" height="30">';
 const ST_CLS = {vizesiz:"ok", on_izin:"info", evize:"info", kosullu_evize:"info", kapida:"info", vize:"warn", ozel:"plan"};
 const stPill = d => d ? '<span class="st '+(ST_CLS[d]||"plan")+'">'+esc((uu("st")||{})[d]||d)+'</span>' : "";
 const dmy = t => t ? t.split("-").reverse().join(".") : "";
@@ -287,7 +293,7 @@ function viewCountry(iso){
   else if (o.vg && L!=="tr") v += '<blockquote class="quote">'+esc(o.vg[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
   if (o.ada) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
   if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(o.bv.nereye)+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
-  if (o.sch) v += '<div class="wiz"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="pill plan">'+esc(uu("soon"))+'</span></div>';
+  if (SHZ && SHZ.sonuclar[iso]) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
   h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
   // Temsilcilikler
   let e = '';
@@ -323,8 +329,1145 @@ function countryHits(q){
     const sc = ns.some(n=>n===w) ? 3 : ns.some(n=>n.startsWith(w)) ? 2 : ns.some(n=>n.includes(w)) ? 1 : 0; return {i, sc}; })
     .filter(x=>x.sc).sort((a,b)=>b.sc-a.sc || cName(a.i).localeCompare(cName(b.i), L)).slice(0,4);
 }
+// ===== Vize başvuru sihirbazı (#sihirbaz, #sihirbaz-gr): soruları ve evrakı içerik thread'inin sihirbaz/kurallar.json dosyasından alır. =====
+const SHZ = {
+ "_not": "Sihirbaz verisi. evrak[].kosul: cevap eşleşmesi (anahtarlar AND, liste içi OR, null herkes). Tüm Schengen ülkeleri için ortak liste; ülkeye özel kısım sonuclar[ISO]. Metinler tr+en; diğer diller sonra.",
+ "son_kontrol": "2026-11-29",
+ "kapsam": {
+  "tr": "Schengen kısa süreli (C) vizesi, Türkiye'den başvuru",
+  "en": "Schengen short-stay (C) visa, applying from Türkiye"
+ },
+ "kaynaklar": {
+  "hl": [
+   "AB Komisyonu Uygulama Kararı C(2021) 5156, Türkiye için uyumlaştırılmış belge listesi (Çekya Dışişleri Bakanlığı yayını)",
+   "https://mzv.gov.cz/public/3a/8a/d/6110001_3490348__4835381_2943202_Turecko_EN.pdf"
+  ],
+  "form": [
+   "Çekya Dışişleri, Schengen vize başvuru formu (Vize Kodu md. 10, 11, 19)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_form/index.html"
+  ],
+  "pas": [
+   "Çekya Dışişleri, pasaport şartları (Vize Kodu md. 12)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/passport.html"
+  ],
+  "foto": [
+   "Çekya Dışişleri, fotoğraf şartları (Vize Kodu md. 13)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html"
+  ],
+  "sig": [
+   "Çekya Dışişleri, seyahat sağlık sigortası (Vize Kodu md. 15)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/travel_medical_insurance.html"
+  ],
+  "ucret": [
+   "Çekya Dışişleri, vize ücretleri (Vize Kodu md. 16)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_fee_schedule/index.html"
+  ],
+  "konak": [
+   "Çekya Dışişleri, konaklama belgesi (Vize Kodu md. 14)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/accommodation.html"
+  ],
+  "turizm": [
+   "Çekya Dışişleri, 90 güne kadar turistik vize: başvuru süresi ve inceleme süresi",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/visa_for_a_stay_up_to_90_days_for_the.html"
+  ],
+  "k90": [
+   "Çekya Dışişleri, 90/180 kuralı (Vize Kodu md. 25)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/x90_180_rule/index.html"
+  ]
+ },
+ "sorular": [
+  {
+   "id": "vatandaslik",
+   "soru": {
+    "tr": "Hangi ülkenin vatandaşısınız?",
+    "en": "What is your nationality?"
+   },
+   "secenekler": [
+    {
+     "id": "TR",
+     "ad": {
+      "tr": "Türkiye Cumhuriyeti",
+      "en": "Türkiye"
+     }
+    },
+    {
+     "id": "diger",
+     "ad": {
+      "tr": "Başka bir ülke (Türkiye'de oturuyorum)",
+      "en": "Another country (I live in Türkiye)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ulke",
+   "soru": {
+    "tr": "Hangi ülkeye gideceksiniz? (Ana varış ülkesi; birden fazla ülkeye eşit süre gidecekseniz ilk giriş ülkesi)",
+    "en": "Which country are you travelling to? (Main destination)"
+   },
+   "kaynak_dosya": "basvuru/ulkeler.json"
+  },
+  {
+   "id": "amac",
+   "soru": {
+    "tr": "Yolculuğunuzun amacı ne?",
+    "en": "What is the purpose of your trip?"
+   },
+   "secenekler": [
+    {
+     "id": "turizm",
+     "ad": {
+      "tr": "Turizm",
+      "en": "Tourism"
+     }
+    },
+    {
+     "id": "aile",
+     "ad": {
+      "tr": "Aile ya da arkadaş ziyareti",
+      "en": "Visiting family or friends"
+     }
+    },
+    {
+     "id": "is",
+     "ad": {
+      "tr": "İş",
+      "en": "Business"
+     }
+    },
+    {
+     "id": "kultur",
+     "ad": {
+      "tr": "Kültürel etkinlik ya da konferans",
+      "en": "Cultural event or conference"
+     }
+    },
+    {
+     "id": "spor",
+     "ad": {
+      "tr": "Spor etkinliği",
+      "en": "Sporting event"
+     }
+    },
+    {
+     "id": "egitim",
+     "ad": {
+      "tr": "AB eğitim, öğretim ya da araştırma programı",
+      "en": "EU education, training or research programme"
+     }
+    },
+    {
+     "id": "tedavi",
+     "ad": {
+      "tr": "Tedavi",
+      "en": "Medical treatment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "meslek",
+   "soru": {
+    "tr": "Şu anki durumunuz?",
+    "en": "What is your current situation?"
+   },
+   "secenekler": [
+    {
+     "id": "calisan",
+     "ad": {
+      "tr": "Çalışan (maaşlı)",
+      "en": "Employee"
+     }
+    },
+    {
+     "id": "sirket",
+     "ad": {
+      "tr": "Şirket sahibi",
+      "en": "Company owner"
+     }
+    },
+    {
+     "id": "ciftci",
+     "ad": {
+      "tr": "Çiftçi",
+      "en": "Farmer"
+     }
+    },
+    {
+     "id": "ogrenci",
+     "ad": {
+      "tr": "Öğrenci",
+      "en": "Student"
+     }
+    },
+    {
+     "id": "tir",
+     "ad": {
+      "tr": "TIR şoförü",
+      "en": "Truck driver"
+     }
+    },
+    {
+     "id": "emekli",
+     "ad": {
+      "tr": "Emekli",
+      "en": "Pensioner"
+     }
+    },
+    {
+     "id": "diger",
+     "ad": {
+      "tr": "Diğer",
+      "en": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cocuk",
+   "soru": {
+    "tr": "Başvuran 18 yaşından küçük ve yalnız ya da tek ebeveyniyle mi seyahat ediyor?",
+    "en": "Is the applicant under 18 and travelling alone or with only one parent?"
+   },
+   "secenekler": [
+    {
+     "id": "hayir",
+     "ad": {
+      "tr": "Hayır",
+      "en": "No"
+     }
+    },
+    {
+     "id": "evet",
+     "ad": {
+      "tr": "Evet",
+      "en": "Yes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "soru": {
+    "tr": "Ne kadar kalacaksınız?",
+    "en": "How long will you stay?"
+   },
+   "secenekler": [
+    {
+     "id": "kisa",
+     "ad": {
+      "tr": "180 gün içinde en fazla 90 gün",
+      "en": "Up to 90 days within 180 days"
+     }
+    },
+    {
+     "id": "uzun",
+     "ad": {
+      "tr": "Daha uzun",
+      "en": "Longer"
+     }
+    }
+   ]
+  }
+ ],
+ "gruplar": {
+  "temel": {
+   "tr": "Her başvuru için zorunlu",
+   "en": "Required for every application"
+  },
+  "genel": {
+   "tr": "Türkiye'deki tüm başvuranlar için",
+   "en": "For all applicants in Türkiye"
+  },
+  "meslek": {
+   "tr": "Durumunuza göre",
+   "en": "Depending on your situation"
+  },
+  "ozel": {
+   "tr": "Size özel",
+   "en": "Specific to you"
+  },
+  "amac": {
+   "tr": "Yolculuk amacınıza göre",
+   "en": "Depending on the purpose of your trip"
+  }
+ },
+ "evrak": [
+  {
+   "id": "form",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "form",
+   "ad": {
+    "tr": "Eksiksiz ve okunaklı doldurulmuş, imzalı Schengen vize başvuru formu. 15 yaşından küçükler için formu ebeveyn imzalar.",
+    "en": "Fully and legibly completed, signed Schengen visa application form. Parents sign for children under 15."
+   }
+  },
+  {
+   "id": "pasaport",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "pas",
+   "ad": {
+    "tr": "Son 10 yıl içinde verilmiş, Schengen bölgesinden planlanan çıkıştan sonra en az 3 ay geçerli ve en az 2 boş sayfası olan pasaport.",
+    "en": "Passport issued within the last 10 years, valid at least 3 months after your planned departure from the Schengen area, with at least 2 blank pages."
+   }
+  },
+  {
+   "id": "foto",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "foto",
+   "ad": {
+    "tr": "Güncel görünümünüzü yansıtan, tam karşıdan çekilmiş 35 x 45 mm fotoğraf; güneş gözlüğü olmadan, dinî ya da sağlık nedeni dışında başı açık.",
+    "en": "Recent 35 x 45 mm full-face photo; no sunglasses, no head cover except for religious or health reasons."
+   }
+  },
+  {
+   "id": "sigorta",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "sig",
+   "ad": {
+    "tr": "Tüm Schengen bölgesinde ve kalışın tamamında geçerli, en az 30.000 € teminatlı seyahat sağlık sigortası; acil tedaviyi, hastane bakımını ve tıbbi nedenle ülkeye dönüşü kapsamalı.",
+    "en": "Travel medical insurance valid in the whole Schengen area for the entire stay, with cover of at least EUR 30,000, including urgent care, emergency hospital care and repatriation for medical reasons."
+   }
+  },
+  {
+   "id": "ucret",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "ucret",
+   "ad": {
+    "tr": "Vize ücreti 90 €; 6–11 yaş arası çocuklar 45 €; 6 yaş altı ücretsiz. Başvuruda ödenir, ret hâlinde iade edilmez.",
+    "en": "Visa fee EUR 90; children aged 6–11 EUR 45; under 6 free. Paid when you apply and not refunded if the visa is refused."
+   }
+  },
+  {
+   "id": "ucret_muaf",
+   "grup": "temel",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "ucret",
+   "ad": {
+    "tr": "Eğitim ya da öğretim amacıyla seyahat eden öğrenciler ve eşlik eden öğretmenler ile bilimsel araştırma için giden araştırmacılar vize ücretinden muaftır.",
+    "en": "Pupils, students and accompanying teachers travelling for study or training, and researchers travelling for scientific research, are exempt from the visa fee."
+   }
+  },
+  {
+   "id": "ulasim",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Uçak rezervasyonu ya da başka ulaşım belgesi veya yolculuk planı.",
+    "en": "Flight reservation, other proof of transport, or travel itinerary."
+   }
+  },
+  {
+   "id": "nufus",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Tam tekmil vukuatlı nüfus kayıt örneği.",
+    "en": "Complete extract of the civil registry (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği)."
+   }
+  },
+  {
+   "id": "konaklama",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Otel rezervasyonu ya da başka bir konaklama belgesi.",
+    "en": "Hotel booking or other proof of accommodation."
+   }
+  },
+  {
+   "id": "banka",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Son 3 ayın hareketlerini gösteren ve düzenli gelirin kaynağını kanıtlayan banka hesap dökümü.",
+    "en": "Bank account statement showing the last 3 months of movements and proving the source of regular income."
+   }
+  },
+  {
+   "id": "gelir",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Düzenli gelir belgesi, örneğin son 3 ayın maaş bordroları.",
+    "en": "Proof of regular income, such as salary slips for the last 3 months."
+   }
+  },
+  {
+   "id": "emekli",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "emekli"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Emekli cüzdanı.",
+    "en": "Pensioner booklet."
+   }
+  },
+  {
+   "id": "calisan_yazi",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "calisan"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "İşveren yazısı ve/veya izin onayı. Yazıda şunlar bulunmalı: hitap edilen konsolosluk; adınız ve pasaport numaranız; işe başlama tarihiniz ve göreviniz; izin süresi ve ücretli mi ücretsiz mi olduğu (iş seyahati hariç); işverenin iletişim bilgileri; imzalayanın adı ve unvanı.",
+    "en": "Employer's letter and/or leave approval stating: the consulate it is addressed to; your name and passport number; start date and position; length of leave and whether it is paid or unpaid (not needed for business trips); employer contact details; name and position of the signer."
+   }
+  },
+  {
+   "id": "calisan_sgk",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "calisan",
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "SGK sigortalı işe giriş bildirgesi ile SGK tescil ve hizmet dökümü (karekodu okunabilir).",
+    "en": "SGK statement of employment (Sigortalı İşe Giriş Bildirgesi) and SGK registration and service record (SGK tescil ve hizmet dökümü), with readable QR code."
+   }
+  },
+  {
+   "id": "ciftci",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "ciftci"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Ziraat odasından alınmış çiftçi belgesi.",
+    "en": "Farmer certificate from a chamber of agriculture."
+   }
+  },
+  {
+   "id": "sirket",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "sirket"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirketin ticaret odası kaydı ve Ticaret Sicili Gazetesi kopyası; ödenen vergilere ilişkin belge; şirket faaliyet belgesi.",
+    "en": "Company registration with the chamber of commerce and a copy of the Trade Registry Gazette; statement of taxes paid; company activity certificate (Faaliyet Belgesi)."
+   }
+  },
+  {
+   "id": "ogrenci",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "ogrenci"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Yükseköğretim öğrencileri için YÖK'ten alınmış, karekodu okunabilir öğrenci belgesi; diğer öğrenciler için öğrenci belgesi.",
+    "en": "Higher-education students: student certificate from YÖK with readable QR code; other pupils and students: student certificate."
+   }
+  },
+  {
+   "id": "tir_garanti",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "İşverenden garanti mektubu.",
+    "en": "Guarantee letter from the employer."
+   }
+  },
+  {
+   "id": "tir_liste",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirketin şoför listesi; her şoförün geçerli Schengen vizesi bilgisiyle (veren ülke ve bitiş tarihi).",
+    "en": "Company driver list (Şoför Listesi) with each driver's valid Schengen visa details (issuing country and expiry date)."
+   }
+  },
+  {
+   "id": "tir_sicil",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirket kaydı: ticaret odası sicil kaydı.",
+    "en": "Company registration: extract from the chamber of commerce register."
+   }
+  },
+  {
+   "id": "tir_c2",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Geçerli C2 yetki belgesi ve ekleri (taşıt belgesi) ya da C2 belgesi olan bir şirketle yapılmış sözleşme.",
+    "en": "Valid C2 authorisation certificate (Yetki Belgesi) with attachments (Taşıt Belgesi), or an agreement with a company holding a C2 certificate."
+   }
+  },
+  {
+   "id": "tir_src",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şoförün geçerli sürücü belgesi ve Ulaştırma Bakanlığından alınmış, karekodu okunabilir SRC 3 mesleki yeterlilik belgesi.",
+    "en": "Driver's valid licence and SRC 3 professional competence certificate from the Ministry of Transport, with readable QR code."
+   }
+  },
+  {
+   "id": "tir_cmr",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen Schengen ülkesindeki bir şirketle iş yapıldığını gösteren, 6 aydan eski olmayan son 3 taşıma belgesi (CMR ve T1 ya da T2).",
+    "en": "Last 3 transport documents (CMR and T1 or T2), no older than 6 months, showing business with a company in the destination Schengen country."
+   }
+  },
+  {
+   "id": "tir_davet",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen ülkedeki şirketten şoförün işverenine davet mektubu ya da iş ortaklığı belgesi.",
+    "en": "Invitation letter to the driver's employer, or business partnership certificate, from a company in the destination country."
+   }
+  },
+  {
+   "id": "cocuk",
+   "grup": "ozel",
+   "kosul": {
+    "cocuk": [
+     "evet"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Seyahat etmeyen ebeveynin (veya vasinin) noter onaylı muvafakatnamesi ya da noter onaylı tek velayet belgesi.",
+    "en": "Written consent of the non-travelling parent(s) or guardian(s), certified by a notary, or proof of sole custody certified by a notary."
+   }
+  },
+  {
+   "id": "ikamet",
+   "grup": "ozel",
+   "kosul": {
+    "vatandaslik": [
+     "diger"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Türkiye'de, Schengen bölgesinden planlanan çıkış tarihinden sonra en az 3 ay daha geçerli ikamet belgesi.",
+    "en": "Proof of residence in Türkiye valid for at least 3 months after your planned departure from the Schengen area."
+   }
+  },
+  {
+   "id": "aile_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "aile"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gerekiyorsa davet mektubu: kalış süresi, davet edenle yakınlığınız, davet edenin kimlik numarası (ve varsa o ülkedeki kişisel kimlik kodu), tarih ve imza.",
+    "en": "Invitation, if relevant, stating: length of stay; relation between inviter and applicant; inviter's ID number (and personal identification code of the Member State, if any); date and signature."
+   }
+  },
+  {
+   "id": "aile_bag",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "aile"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gerekiyorsa akrabalık belgesi.",
+    "en": "Proof of family ties, if relevant."
+   }
+  },
+  {
+   "id": "aile_sponsor",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "aile"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Masrafları karşılayacak kişinin belgesi ve/veya konaklama belgesi; bazı ülkeler kendi ulusal formunu ister.",
+    "en": "Proof of sponsorship and/or accommodation; some Member States require their own national form."
+   }
+  },
+  {
+   "id": "is_banka",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "is"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirketin son 3 ayın hareketlerini gösteren banka hesap dökümü gibi geçim belgeleri.",
+    "en": "Proof of means of subsistence, such as the company's bank statement showing the last 3 months of movements."
+   }
+  },
+  {
+   "id": "is_fuar",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "is"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Fuara katılıyorsanız giriş kartı ya da katılım belgesi.",
+    "en": "For a trade fair: entry card or proof of participation."
+   }
+  },
+  {
+   "id": "is_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "is"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen ülkedeki şirketten ziyaretin amacını ve süresini belirten davet; gönderen şirketin yazısında da amaç ve süre yer almalı; kalış masraflarını kimin karşılayacağı bilgisi.",
+    "en": "Invitation from the company in the destination country stating purpose and length of the visit; the sending company's letter must also state purpose and length; information on who covers the costs of the stay."
+   }
+  },
+  {
+   "id": "kultur_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "kultur"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Organizatörden davet, kültürel hizmet sağlayıcıyla sözleşme ya da sanatsal çalışma daveti: amaç ve süre, iş birliği, masrafları kimin karşıladığı, imzalayanın iletişim bilgisi ve unvanı, tarih ve imza.",
+    "en": "Invitation from the organiser, contract with the cultural service provider or invitation to a creative work, stating purpose and length of stay, the cooperation, who pays, the signer's contact details and position, date and signature."
+   }
+  },
+  {
+   "id": "spor_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "spor"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Spor kulübü ya da federasyonundan davet veya katılımı gösteren akreditasyon: etkinliğin düzeyi, amaç ve süre, iş birliği, masrafları kimin karşıladığı, imzalayanın iletişim bilgisi, tarih ve imza.",
+    "en": "Invitation from the sports club or federation, or accreditation confirming participation, stating the level of the event, purpose and length of stay, cooperation, who pays, the signer's contact details, date and signature."
+   }
+  },
+  {
+   "id": "spor_tr",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "spor"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Türkiye'deki spor kulübünüzden ya da federasyonunuzdan destek yazısı.",
+    "en": "Supporting letter from your sports club or federation in Türkiye."
+   }
+  },
+  {
+   "id": "egitim_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen ülkedeki üniversite ya da araştırma merkezinden asıl davet mektubu.",
+    "en": "Original invitation letter from the university or research centre in the destination country."
+   }
+  },
+  {
+   "id": "egitim_ajans",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "AB programı kapsamında desteklendiğinizi gösteren Türkiye Ulusal Ajansı (AB Eğitim ve Gençlik Programları Merkezi) ya da TÜBİTAK yazısı.",
+    "en": "Letter from the Turkish National Agency (Centre for EU Education and Youth Programmes) or TÜBİTAK confirming support under an EU programme."
+   }
+  },
+  {
+   "id": "egitim_isveren",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Öğretmen ya da öğretim üyesiyseniz işveren yazısı ve/veya izin onayı.",
+    "en": "Employer's letter and/or leave approval if you are a teacher or professor."
+   }
+  },
+  {
+   "id": "tedavi_rapor",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Türkiye'deki doktorunuzdan ya da sağlık kuruluşundan belge.",
+    "en": "Certificate from a doctor or medical institution in your country of residence."
+   }
+  },
+  {
+   "id": "tedavi_kabul",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Tedaviyi yapacak kurumdan, tedaviyi yapabileceğini, sizi kabul edeceğini ve tedavinin maliyetini belirten resmî belge.",
+    "en": "Official document from the receiving medical institution confirming it can carry out the treatment, will accept you, and the cost of treatment."
+   }
+  },
+  {
+   "id": "tedavi_para",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Tedaviyi ve ilgili masrafları karşılayacak maddi gücünüzü gösteren belge; varsa ön ödeme belgesi.",
+    "en": "Proof of sufficient means to pay for the treatment and related costs; proof of prepayment, if relevant."
+   }
+  },
+  {
+   "id": "tedavi_yazisma",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Varsa gönderen doktorla tedavi edecek hastane arasındaki yazışmalar.",
+    "en": "Correspondence between the referring doctor and the receiving hospital, if available."
+   }
+  }
+ ],
+ "uyarilar": [
+  {
+   "id": "zaman",
+   "kosul": null,
+   "tur": "kural",
+   "kaynak": "turizm",
+   "metin": {
+    "tr": "Başvuru en erken yolculuktan 6 ay, en geç 15 gün önce yapılabilir. İnceleme süresi 15 gündür; ek inceleme gerekirse 45 güne kadar uzayabilir. Parmak izi için başvuruyu şahsen yaparsınız (12 yaş altı parmak izi vermez).",
+    "en": "You can apply at the earliest 6 months and at the latest 15 days before your trip. Processing takes 15 days and can be extended to up to 45 days if further checks are needed. You apply in person to give fingerprints (children under 12 do not)."
+   }
+  },
+  {
+   "id": "k90",
+   "kosul": null,
+   "tur": "kural",
+   "kaynak": "k90",
+   "metin": {
+    "tr": "Kısa süreli Schengen vizesiyle herhangi bir 180 günlük dönemde en fazla 90 gün kalabilirsiniz.",
+    "en": "With a short-stay Schengen visa you may stay at most 90 days in any 180-day period."
+   }
+  },
+  {
+   "id": "uzun",
+   "kosul": {
+    "sure": [
+     "uzun"
+    ]
+   },
+   "tur": "kural",
+   "kaynak": "k90",
+   "metin": {
+    "tr": "90 günden uzun kalış kısa süreli Schengen vizesiyle olmaz; gideceğiniz ülkenin ulusal (uzun süreli) vize ya da oturum izni kurallarına bakın. Bu sihirbazın listesi o başvurular için geçerli değildir.",
+    "en": "Stays longer than 90 days are not possible with a short-stay Schengen visa; check the destination country's national (long-stay) visa or residence permit rules. This checklist does not apply to those applications."
+   }
+  },
+  {
+   "id": "ortak",
+   "kosul": null,
+   "tur": "kural",
+   "kaynak": "hl",
+   "metin": {
+    "tr": "Bu liste AB'nin Türkiye'deki Schengen konsoloslukları için belirlediği ortak (uyumlaştırılmış) belge listesine dayanır.",
+    "en": "This list is based on the EU's harmonised list of supporting documents for Schengen consulates in Türkiye."
+   }
+  },
+  {
+   "id": "ulke_liste",
+   "kosul": null,
+   "tur": "oneri",
+   "kaynak": null,
+   "metin": {
+    "tr": "Başvurudan önce gideceğiniz ülkenin resmî vize sayfasındaki ve yetkili aracı kurumundaki güncel listeyi de kontrol edin; konsolosluk ayrıca belge isteyebilir.",
+    "en": "Before applying, also check the current list on the destination country's official visa page and with its authorised visa centre; the consulate may ask for more documents."
+   }
+  },
+  {
+   "id": "sahte",
+   "kosul": null,
+   "tur": "oneri",
+   "kaynak": null,
+   "metin": {
+    "tr": "Randevuyu ve ödemeyi yalnızca resmî site ya da yetkili aracı kurum üzerinden yapın. Emin olmadığınız siteyi \"Bu site resmi mi?\" aracıyla kontrol edin.",
+    "en": "Book appointments and pay only through the official website or the authorised visa centre. Check any site you are unsure about with the \"Is this site official?\" tool."
+   }
+  },
+  {
+   "id": "meslek_diger",
+   "kosul": {
+    "meslek": [
+     "diger"
+    ]
+   },
+   "tur": "oneri",
+   "kaynak": null,
+   "metin": {
+    "tr": "Ortak listede durumunuza özel bir belge yok. Geliriniz yoksa masraflarınızı kimin karşılayacağını gösteren belgeyi konsolosluğa ya da aracı kuruma sorun.",
+    "en": "The harmonised list has no specific document for your situation. If you have no income of your own, ask the consulate or visa centre how to prove who covers your costs."
+   }
+  }
+ ],
+ "sonuclar": {
+  "DE": {
+   "ad": "Almanya",
+   "basvuru_ref": "basvuru/ulkeler.json#DE",
+   "resmi": {
+    "ad": "Almanya'nın Türkiye temsilcilikleri, Vize başvurusu",
+    "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"
+   },
+   "nereye": "Schengen vizesi başvuruları, Almanya'nın vize bölümleri adına yalnızca iDATA tarafından alınır.",
+   "araci": {
+    "ad": "iDATA",
+    "alan": "idata.com.tr"
+   },
+   "alanlar": [
+    "diplo.de",
+    "idata.com.tr"
+   ],
+   "rehber": "#basvuru-de"
+  },
+  "IT": {
+   "ad": "İtalya",
+   "basvuru_ref": "basvuru/ulkeler.json#IT",
+   "resmi": {
+    "ad": "İtalya Ankara Büyükelçiliği, Dove chiedere un visto",
+    "url": "https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+   },
+   "nereye": "Vize başvuruları İtalya temsilciliklerinin yetkilendirdiği iDATA merkezlerinden yapılır.",
+   "araci": {
+    "ad": "iDATA",
+    "alan": "idata.com.tr"
+   },
+   "alanlar": [
+    "esteri.it",
+    "idata.com.tr"
+   ],
+   "rehber": "#basvuru-it"
+  },
+  "ES": {
+   "ad": "İspanya",
+   "basvuru_ref": "basvuru/ulkeler.json#ES",
+   "resmi": {
+    "ad": "İspanya İstanbul Başkonsolosluğu, vize başvuru yeri",
+    "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"
+   },
+   "nereye": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
+   "araci": {
+    "ad": "BLS International",
+    "alan": "blsspainvisa.com",
+    "url": "https://turkey.blsspainvisa.com/"
+   },
+   "alanlar": [
+    "exteriores.gob.es",
+    "blsspainvisa.com"
+   ],
+   "rehber": "#basvuru-es"
+  },
+  "FR": {
+   "ad": "Fransa",
+   "basvuru_ref": "basvuru/ulkeler.json#FR",
+   "resmi": {
+    "ad": "Fransa'nın Türkiye Büyükelçiliği, Vize Başvurusu",
+    "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa"
+   },
+   "nereye": "Başvuru formu France-Visas portalında doldurulur, dosya bağlı olduğunuz vize merkezine teslim edilir. Hangi merkeze gideceğiniz France-Visas'ta gösterilir.",
+   "araci": null,
+   "alanlar": [
+    "france-visas.gouv.fr",
+    "diplomatie.gouv.fr"
+   ],
+   "rehber": "#basvuru-fr"
+  },
+  "NL": {
+   "ad": "Hollanda",
+   "basvuru_ref": "basvuru/ulkeler.json#NL",
+   "resmi": {
+    "ad": "Netherlands Worldwide, Applying for a Schengen visa in Türkiye",
+    "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"
+   },
+   "nereye": "Başvuru formu Hollanda Dışişleri'nin çevrimiçi sisteminde doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "netherlandsworldwide.nl",
+    "mfaservices.nl",
+    "vfsglobal.com"
+   ],
+   "rehber": "#basvuru-nl"
+  },
+  "GR": {
+   "ad": "Yunanistan",
+   "basvuru_ref": "basvuru/ulkeler.json#GR",
+   "resmi": {
+    "ad": "Yunanistan Dışişleri, Türkiye vize sayfası",
+    "url": "https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"
+   },
+   "nereye": "Yunanistan, Türkiye'deki tüm Schengen vizesi başvurularının alınmasını Kosmos Vize'ye devretmiştir.",
+   "araci": {
+    "ad": "Kosmos Vize",
+    "alan": "kosmosvize.com.tr"
+   },
+   "alanlar": [
+    "mfa.gr",
+    "kosmosvize.com.tr"
+   ],
+   "rehber": "#basvuru-gr"
+  },
+  "PL": {
+   "ad": "Polonya",
+   "basvuru_ref": "basvuru/ulkeler.json#PL",
+   "resmi": {
+    "ad": "Polonya'nın Türkiye temsilcilikleri, Schengen vizesi başvurusu",
+    "url": "https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"
+   },
+   "nereye": "Başvuru formu e-konsulat.gov.pl'de doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "gov.pl",
+    "vfsglobal.com",
+    "vfshelpline.com"
+   ],
+   "rehber": "#basvuru-pl"
+  },
+  "CZ": {
+   "ad": "Çekya",
+   "basvuru_ref": "basvuru/ulkeler.json#CZ",
+   "resmi": {
+    "ad": "Çekya Ankara Büyükelçiliği, Visas",
+    "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"
+   },
+   "nereye": "Schengen vizesi başvuruları VFS Global merkezlerinden yapılır; başvurunun durumu frs.gov.cz'den sorgulanır.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "mzv.gov.cz",
+    "frs.gov.cz",
+    "vfsglobal.com"
+   ],
+   "rehber": "#basvuru-cz"
+  },
+  "BE": {
+   "ad": "Belçika",
+   "basvuru_ref": "basvuru/ulkeler.json#BE",
+   "resmi": {
+    "ad": "Belçika'nın Türkiye Büyükelçiliği, Visa for Belgium",
+    "url": "https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"
+   },
+   "nereye": "Başvuru formu Visa on Web'de (visaonweb.diplomatie.be) doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "diplomatie.belgium.be",
+    "diplomatie.be",
+    "vfsglobal.com"
+   ],
+   "rehber": "#basvuru-be"
+  },
+  "HU": {
+   "ad": "Macaristan",
+   "basvuru_ref": "basvuru/ulkeler.json#HU",
+   "resmi": {
+    "ad": "Macaristan İstanbul Başkonsolosluğu, Tourist",
+    "url": "https://istanbul.mfa.gov.hu/en/turistik-amac"
+   },
+   "nereye": "Turistik vize başvuruları AS Visa Solutions merkezlerinden yapılır.",
+   "araci": {
+    "ad": "AS Visa Solutions",
+    "alan": "as-visa.com"
+   },
+   "alanlar": [
+    "mfa.gov.hu",
+    "as-visa.com"
+   ],
+   "rehber": "#basvuru-hu"
+  }
+ }
+};
+const WZ_UI = {
+  tr:{t:"Vize başvuru sihirbazı",d:"Birkaç soruya cevap verin; size özel evrak listesini, başvuru yerini ve uyarıları görün.",step:"Adım {n} / {m}",back:"Geri",restart:"Baştan başla",res:"Size özel sonuç",docs:"Evrak listesi",where:"Başvuru nereye yapılır?",warn:"Bilmeniz gerekenler",src:"Kaynak",print:"Yazdır",country:"Ülke sayfası",addr:"Resmi adresler ve alan adları",check:"Hazırladıklarınızı işaretleyin; işaretler yalnızca bu cihazda kalır.",done:"{a} / {b} hazır",lang:"Bu sihirbaz şimdilik Türkçe ve İngilizce."},
+  en:{t:"Visa application wizard",d:"Answer a few questions and get your own document list, where to apply and what to watch out for.",step:"Step {n} of {m}",back:"Back",restart:"Start over",res:"Your result",docs:"Document list",where:"Where to apply?",warn:"Good to know",src:"Source",print:"Print",country:"Country page",addr:"Official addresses and domains",check:"Tick what you have ready; ticks stay on this device only.",done:"{a} of {b} ready",lang:"This wizard is available in Turkish and English for now."}
+};
+const wz = k => ((WZ_UI[L]||WZ_UI.en)[k]);
+const wT = o => o ? (o[L] ?? o.en ?? o.tr) : "";
+let WZ = {a:{}, i:0};
+const wzQs = () => SHZ ? SHZ.sorular.filter(q=>!(q.id==="ulke" && WZ.pre)) : [];
+const wzOpts = q => q.id==="ulke" ? Object.keys(SHZ.sonuclar).map(i=>({id:i, ad:null})).sort((a,b)=>cName(a.id).localeCompare(cName(b.id), L)) : (q.secenekler||[]);
+const wzOk = k => !k || Object.entries(k).every(([q, v]) => v.includes(WZ.a[q]));
+function viewWizard(pre){
+  if (!SHZ) return viewHome();
+  if (pre && SHZ.sonuclar[pre] && WZ.pre !== pre){ WZ = {a:{ulke:pre}, i:0, pre}; }
+  const qs = wzQs(), n = qs.length;
+  let h = '<section class="wzhead"><div class="cnav"><a class="back" href="'+(WZ.pre?ulkeLink(WZ.pre):'#pasaport')+'">'+ico("back")+esc(WZ.pre?cName(WZ.pre):sAd(DSEC.find(s=>s.id==="pasaport")||{ad:{tr:""}}))+'</a></div><div class="eyebrow">'+esc(wT(SHZ.kapsam))+'</div><h1>'+esc(wz("t"))+'</h1><p class="lede">'+esc(wz("d"))+'</p>'+(["tr","en"].includes(L)?'':'<p class="langnote">'+esc(wz("lang"))+'</p>')+'</section>';
+  if (WZ.i < n){
+    const q = qs[WZ.i];
+    h += '<section class="wzcard"><div class="wzprog"><span>'+esc(fmt(wz("step"),{n:WZ.i+1,m:n}))+'</span><i style="--p:'+((WZ.i)/n*100)+'%"></i></div><h2>'+esc(wT(q.soru))+'</h2><div class="wzopts'+(q.id==="ulke"?' flags':'')+'">'+
+      wzOpts(q).map(o=>'<button type="button" class="wzopt'+(WZ.a[q.id]===o.id?' on':'')+'" data-wz="'+esc(q.id)+'" data-v="'+esc(o.id)+'">'+(q.id==="ulke"?flag(o.id)+'<span>'+esc(cName(o.id))+'</span>':'<span>'+esc(wT(o.ad))+'</span>')+'</button>').join("")+'</div>'+
+      (WZ.i?'<button type="button" class="wzback" data-wzback="1">'+ico("back")+esc(wz("back"))+'</button>':'')+'</section>';
+    return h;
+  }
+  // Sonuç
+  const iso = WZ.a.ulke, r = SHZ.sonuclar[iso] || {}, docs = SHZ.evrak.filter(e=>wzOk(e.kosul)), warns = SHZ.uyarilar.filter(u=>wzOk(u.kosul));
+  let done = {}; try { done = JSON.parse(localStorage.getItem("vt-wz-"+iso)||"{}"); } catch(e) {}
+  const src = k => { const s = (SHZ.kaynaklar||{})[k]; return s ? '<a class="src" href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(wz("src"))+'</a>' : ''; };
+  const grp = Object.keys(SHZ.gruplar||{}).filter(g=>docs.some(d=>d.grup===g));
+  h += '<section class="wzres"><div class="wzsum">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(wz("res"))+'</div><h2>'+esc(cName(iso))+'</h2><p class="muted">'+SHZ.sorular.filter(q=>q.id!=="ulke"&&q.secenekler).map(q=>{ const o = q.secenekler.find(x=>x.id===WZ.a[q.id]); return o?esc(wT(o.ad)):""; }).filter(Boolean).join(" · ")+'</p></div>'+
+    '<div class="wzact"><button type="button" class="lrow" data-wzrestart="1">'+esc(wz("restart"))+'</button><button type="button" class="lrow" onclick="window.print()">'+esc(wz("print"))+'</button></div></div>';
+  h += '<div class="where"><h3>'+esc(wz("where"))+'</h3><p>'+esc(r.nereye||"")+'</p>'+(r.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(r.araci.ad)+'</b> · '+esc(r.araci.alan||"")+'</p>':'')+
+    (r.resmi?'<a class="lrow" href="'+esc(r.resmi.url)+'" target="_blank" rel="noopener"><span>'+esc(r.resmi.ad)+'</span>'+ico("arrow","arrow")+'</a>':'')+
+    '<a class="lrow" href="'+esc(r.rehber||("#basvuru-"+iso.toLowerCase()))+'"><span>'+esc(wz("addr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (warns.length) h += '<div class="wzwarn"><h3>'+esc(wz("warn"))+'</h3><ul>'+warns.map(u=>'<li class="'+esc(u.tur)+'">'+esc(wT(u.metin))+' '+src(u.kaynak)+'</li>').join("")+'</ul></div>';
+  h += '<div class="wzdocs"><div class="shead"><h3>'+esc(wz("docs"))+'</h3><p id="wzdone">'+esc(fmt(wz("done"),{a:docs.filter(d=>done[d.id]).length,b:docs.length}))+'</p></div><p class="muted">'+esc(wz("check"))+'</p>'+
+    grp.map(g=>'<h4>'+esc(wT(SHZ.gruplar[g]))+'</h4><ul class="checks">'+docs.filter(d=>d.grup===g).map(d=>'<li><label><input type="checkbox" data-wzdoc="'+esc(d.id)+'" data-iso="'+iso+'"'+(done[d.id]?' checked':'')+'><span>'+esc(wT(d.ad))+' '+src(d.kaynak)+'</span></label></li>').join("")+'</ul>').join("")+'</div>';
+  h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(SHZ.son_kontrol))+' · <a href="'+ulkeLink(iso)+'">'+esc(wz("country"))+'</a></p></section>';
+  return h;
+}
+view.addEventListener("click", e=>{
+  const t = e.target.closest && e.target.closest("[data-wz],[data-wzback],[data-wzrestart]"); if (!t) return;
+  if (t.dataset.wz){ WZ.a[t.dataset.wz] = t.dataset.v; WZ.i++; }
+  else if (t.dataset.wzback){ WZ.i = Math.max(0, WZ.i-1); }
+  else { const p = WZ.pre; WZ = {a:p?{ulke:p}:{}, i:0, pre:p}; }
+  view.innerHTML = viewWizard(); const c = view.querySelector(".wzcard,.wzres"); if (c) c.scrollIntoView({block:"nearest"});
+});
+view.addEventListener("change", e=>{
+  const c = e.target.closest && e.target.closest("[data-wzdoc]"); if (!c) return;
+  const k = "vt-wz-"+c.dataset.iso; let d = {}; try { d = JSON.parse(localStorage.getItem(k)||"{}"); } catch(x) {}
+  if (c.checked) d[c.dataset.wzdoc] = 1; else delete d[c.dataset.wzdoc];
+  try { localStorage.setItem(k, JSON.stringify(d)); } catch(x) {}
+  const all = view.querySelectorAll("[data-wzdoc]"), on = view.querySelectorAll("[data-wzdoc]:checked"), w = document.getElementById("wzdone");
+  if (w) w.textContent = fmt(wz("done"), {a:on.length, b:all.length});
+});
 function parse(){
   const k = routeKey();
+  if (k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k)) return {wiz:(k.slice(9)||"").toUpperCase()||null};
   if (/^ulke-[a-z]{2}$/.test(k) && ULKE.ulkeler[k.slice(5).toUpperCase()]) return {ulke:k.slice(5).toUpperCase()};
   if (DSEC.some(s=>s.id===k)) return {sec:k};
   if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"",toUrl(OLDSEC[k])); return {sec:OLDSEC[k]}; }
@@ -354,7 +1497,8 @@ function show(keepScroll){
     else if (want) f.dataset.pending = want;
   } else {
     host.hidden = true; document.body.classList.remove("mod");
-    if (r.ulke){ cur = "pasaport"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
+    if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
+    else if (r.ulke){ cur = "pasaport"; ttl = cName(r.ulke); view.innerHTML = viewCountry(r.ulke); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = viewSection(r.sec); } else view.innerHTML = viewHome();
     if(!keepScroll) window.scrollTo(0,0);
   }

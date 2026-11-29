@@ -1,0 +1,236 @@
+<title>Konsolosluklar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bordo bant + iki sekme (Yurt dışındaki Türk temsilcilikleri / Türkiye'deki yabancı temsilcilikler). Arama, şehir süzgeci, ülke satırı açılınca temsilcilik kartları. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .sub{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:8px 14px 12px;display:grid;gap:10px}
+.m{font-size:15px;display:grid;gap:3px;padding-top:8px;border-top:1px dashed var(--line)}
+.m:first-child{border-top:0;padding-top:2px}
+.m .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.m .t b{font-weight:600}
+.m .k{color:var(--muted);font-size:13px;font-family:var(--f-mono);margin-inline-end:4px}
+.m .h{color:var(--muted);font-size:14px}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap;background:var(--info-soft);color:var(--info)}
+.pill.fk{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow">Konsolosluklar · Dışişleri Bakanlığı kaynaklı</div>
+    <h1>Konsolosluk ve büyükelçilikler</h1>
+    <p class="lede">Yurt dışındaki Türk temsilcilikleri ve Türkiye'deki yabancı temsilcilikler. Liste Dışişleri Bakanlığı'nın kendi sayfalarından alındı.</p>
+    <nav aria-label="Sekmeler">
+      <a href="#yurtdisi" data-tab="yurtdisi">Yurt dışındaki Türk temsilcilikleri</a>
+      <a href="#turkiyede" data-tab="turkiyede" lang="en">Embassies in Türkiye</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="yurtdisi" hidden>
+    <section>
+      <h2>Yurt dışındaki büyükelçilik ve konsolosluklarımız</h2>
+      <p class="intro">Ülkeyi ya da şehri yazın. Satıra dokununca o ülkedeki temsilciliklerin resmi sitelerini görürsünüz; adres, telefon ve çalışma saatleri temsilciliğin kendi sitesinde yazar.</p>
+    </section>
+    <div class="note">
+      <b>Konsolosluk işlemleri ve randevu</b>
+      <p>Yurt dışındaki konsolosluk işlemleri ve randevular Dışişleri Bakanlığı'nın <a href="https://www.konsolosluk.gov.tr" target="_blank" rel="noopener">konsolosluk.gov.tr</a> portalından yürütülür.</p>
+    </div>
+    <div class="tools">
+      <div class="search"><input id="yq" type="search" placeholder="Ülke ya da şehir ara: Almanya, Köln, Lyon…" aria-label="Ülke ya da şehir ara"></div>
+      <div class="chips" id="ychips" role="group" aria-label="Türe göre süz"></div>
+    </div>
+    <ul class="list" id="ylist"></ul>
+    <p class="src" id="ysrc"></p>
+  </main>
+
+  <main id="turkiyede" hidden>
+    <section>
+      <div class="search" style="margin-bottom:10px">
+        <label for="lang" id="langlbl" class="src">Dil</label>
+        <select id="lang">
+          <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ar">العربية</option>
+        </select>
+      </div>
+      <div id="tbox">
+        <h2 id="th2"></h2>
+        <p class="intro" id="tintro"></p>
+      </div>
+    </section>
+    <div class="warn" id="twarn"></div>
+    <div class="tools" id="ttools">
+      <div class="search"><input id="tq" type="search"><select id="tcity"></select></div>
+    </div>
+    <ul class="list" id="tlist"></ul>
+    <p class="src" id="tsrc"></p>
+  </main>
+</div>
+
+<script>
+const YD = __YD__;
+const TY = __TY__;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+const tarih = d => d.split("-").reverse().join(".");
+
+/* ---------- Yurt dışındaki Türk temsilcilikleri ---------- */
+const YT = ["Büyükelçilik","Başkonsolosluk","Daimi Temsilcilik","Diğer"];
+const ytur = t => YT.includes(t) ? t : "Diğer";
+let yf = null;
+function renderYD(){
+  const q = norm(document.getElementById("yq").value.trim());
+  const cnt = {}; YD.ulkeler.forEach(u => u.temsilcilikler.forEach(m => { const k=ytur(m.tur); cnt[k]=(cnt[k]||0)+1; }));
+  document.getElementById("ychips").innerHTML = YT.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${yf===k}">${k} <b>${cnt[k]}</b></button>`).join("");
+  const rows = [];
+  YD.ulkeler.forEach(u => {
+    const cm = norm(u.ulke).includes(q);
+    const ms = u.temsilcilikler.filter(m => (!yf || ytur(m.tur)===yf) && (!q || cm || norm(m.ad).includes(q)));
+    if (ms.length) rows.push({u, ms, open: q && !cm});
+  });
+  document.getElementById("ylist").innerHTML = rows.length ? rows.map(({u,ms,open})=>`<li><details class="row"${open?" open":""}><summary><span class="name">${esc(u.ulke)}</span><span class="pill">${ms.length}</span><span class="sub">${esc(ms.map(m=>m.ad).join(" · "))}</span></summary><div class="body">${ms.map(m=>`<div class="m"><div class="t"><b>${esc(m.ad)}</b></div><a href="${esc(m.web)}" target="_blank" rel="noopener">${esc(m.web.replace(/^https:\/\//,"").replace(/\/$/,""))}</a></div>`).join("")}</div></details></li>`).join("") : `<li class="empty">Bu aramayla eşleşen temsilcilik yok.</li>`;
+}
+document.getElementById("yq").addEventListener("input", renderYD);
+document.getElementById("ychips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; yf = yf===b.dataset.k?null:b.dataset.k; renderYD(); });
+document.getElementById("ysrc").innerHTML = `Kaynak: <a href="${YD.kaynak}" target="_blank" rel="noopener">${esc(YD.kaynak_adi)}</a> · ${YD.ulke_sayisi} ülke, ${YD.temsilcilik_sayisi} temsilcilik · son kontrol ${tarih(YD.son_kontrol)}.`;
+
+/* ---------- Türkiye'deki yabancı temsilcilikler (çok dilli) ---------- */
+const UI = {
+ tr:{h2:"Türkiye'deki büyükelçilik ve konsolosluklar", intro:"Ülkenizi yazın ya da şehir seçin. Adres, telefon, e-posta ve çalışma saatleri Dışişleri Bakanlığı Diplomatik Portalı'ndaki gibidir.", q:"Ülke ara…", lang:"Dil", all:"Tüm şehirler",
+  warn:"<b>Gitmeden önce teyit edin.</b> Çalışma saatleri ve randevu kuralları değişebilir; temsilciliğin kendi sitesine bakın ya da arayın. Fahri konsolosluklar yalnızca o ülkenin Türkiye'de başka temsilciliği yoksa listelenir.",
+  T:{be:"Büyükelçilik", bk:"Başkonsolosluk", k:"Konsolosluk", fk:"Fahri konsolosluk"}, tel:"Tel", mail:"E-posta", web:"Web", hrs:"Saatler", empty:"Eşleşen ülke yok.", src:"Kaynak", checked:"son kontrol", note:"Bilgiler portaldaki dilindedir (çoğu İngilizce)."},
+ en:{h2:"Embassies and consulates in Türkiye", intro:"Type your country or pick a city. Addresses, phone numbers, e-mails and opening hours are as published on the Diplomatic Portal of the Ministry of Foreign Affairs of Türkiye.", q:"Search country…", lang:"Language", all:"All cities",
+  warn:"<b>Check before you go.</b> Opening hours and appointment rules can change; see the mission's own website or call. Honorary consulates are listed only when the country has no other mission in Türkiye.",
+  T:{be:"Embassy", bk:"Consulate General", k:"Consulate", fk:"Honorary consulate"}, tel:"Phone", mail:"E-mail", web:"Web", hrs:"Hours", empty:"No matching country.", src:"Source", checked:"last checked", note:"Details are shown as published on the portal (mostly in English)."},
+ de:{h2:"Botschaften und Konsulate in der Türkei", intro:"Geben Sie Ihr Land ein oder wählen Sie eine Stadt. Adressen, Telefonnummern, E-Mails und Öffnungszeiten stammen aus dem Diplomatischen Portal des türkischen Außenministeriums.", q:"Land suchen…", lang:"Sprache", all:"Alle Städte",
+  warn:"<b>Vor dem Besuch prüfen.</b> Öffnungszeiten und Terminregeln können sich ändern; sehen Sie auf der Website der Vertretung nach oder rufen Sie an. Honorarkonsulate werden nur aufgeführt, wenn das Land keine andere Vertretung in der Türkei hat.",
+  T:{be:"Botschaft", bk:"Generalkonsulat", k:"Konsulat", fk:"Honorarkonsulat"}, tel:"Telefon", mail:"E-Mail", web:"Web", hrs:"Zeiten", empty:"Kein passendes Land.", src:"Quelle", checked:"zuletzt geprüft", note:"Angaben wie im Portal veröffentlicht (meist Englisch)."},
+ ru:{h2:"Посольства и консульства в Турции", intro:"Введите свою страну или выберите город. Адреса, телефоны, e-mail и часы работы приведены по Дипломатическому порталу МИД Турции.", q:"Найти страну…", lang:"Язык", all:"Все города",
+  warn:"<b>Уточните перед визитом.</b> Часы работы и правила записи могут меняться; проверьте сайт представительства или позвоните. Почётные консульства показаны, только если у страны нет другого представительства в Турции.",
+  T:{be:"Посольство", bk:"Генеральное консульство", k:"Консульство", fk:"Почётное консульство"}, tel:"Тел.", mail:"E-mail", web:"Сайт", hrs:"Часы", empty:"Страна не найдена.", src:"Источник", checked:"проверено", note:"Сведения приведены так, как на портале (в основном на английском)."},
+ ar:{h2:"السفارات والقنصليات في تركيا", intro:"اكتب اسم دولتك أو اختر مدينة. العناوين وأرقام الهاتف والبريد الإلكتروني وساعات العمل كما نُشرت في البوابة الدبلوماسية لوزارة الخارجية التركية.", q:"ابحث عن دولة…", lang:"اللغة", all:"كل المدن",
+  warn:"<b>تحقق قبل الزيارة.</b> قد تتغير ساعات العمل وقواعد المواعيد؛ راجع موقع البعثة أو اتصل بها. تُدرج القنصليات الفخرية فقط إذا لم يكن للدولة بعثة أخرى في تركيا.",
+  T:{be:"سفارة", bk:"قنصلية عامة", k:"قنصلية", fk:"قنصلية فخرية"}, tel:"هاتف", mail:"بريد", web:"موقع", hrs:"الساعات", empty:"لا توجد دولة مطابقة.", src:"المصدر", checked:"آخر تحقق", note:"المعلومات كما نُشرت في البوابة (غالبًا بالإنجليزية)."}
+};
+const SPECIAL = {
+  KKTC:{tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية"},
+  EU:{tr:"Avrupa Birliği Türkiye Delegasyonu", en:"Delegation of the European Union to Türkiye", de:"Delegation der Europäischen Union in der Türkei", ru:"Представительство Европейского союза в Турции", ar:"بعثة الاتحاد الأوروبي في تركيا"}
+};
+let L = "tr", DN = null, city = "";
+try { const s = localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); if (UI[n] && n!=="tr") L = n; } } catch(e) {}
+function cname(u){
+  if (SPECIAL[u.iso]) return SPECIAL[u.iso][L];
+  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  return u.ulke_en;
+}
+const telHref = t => { const d = t.replace(/[^\d+]/g,""); if (/[a-zğüşıöç]{4,}/i.test(t) || d.replace(/\D/g,"").length < 7) return null; let n = d.startsWith("+") ? d : d.startsWith("0") ? "+90"+d.slice(1) : d.length===10 ? "+90"+d : null; return n ? "tel:"+n : null; };
+const mails = arr => arr.flatMap(s => s.split(/[\s,;/]+/)).filter(s => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s));
+const webHref = w => { const s = w.replace(/\s+/g,""); if (/[^\x00-\x7f]/.test(s)) return null; if (/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) return s; if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(s)) return "https://"+s; return null; };
+function mcard(m, U){
+  const parts = [];
+  if (m.a) parts.push(`<div dir="auto" lang="en">${esc(m.a)}</div>`);
+  if (m.t && m.t.length) parts.push(`<div><span class="k">${U.tel}</span>${m.t.map(t => { const h = telHref(t); return h ? `<a href="${h}" dir="ltr">${esc(t)}</a>` : `<span dir="ltr">${esc(t)}</span>`; }).join(" · ")}</div>`);
+  const em = mails(m.e||[]); if (em.length) parts.push(`<div><span class="k">${U.mail}</span>${em.map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(" · ")}</div>`);
+  if (m.w && m.w.length) parts.push(`<div><span class="k">${U.web}</span>${m.w.map(w => { const h = webHref(w); return h ? `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(w.replace(/^https?:\/\//,"").replace(/\/$/,""))}</a>` : esc(w); }).join(" · ")}</div>`);
+  if (m.h) parts.push(`<div class="h"><span class="k">${U.hrs}</span><bdi lang="en">${esc(m.h)}</bdi></div>`);
+  return `<div class="m"><div class="t"><span class="pill${m.tur==="fk"?" fk":""}">${U.T[m.tur]}</span><b>${esc(m.s)}</b></div><div>${parts.join("")}</div></div>`;
+}
+const CITIES = (() => { const c = {}; TY.ulkeler.forEach(u => u.temsilcilikler.forEach(m => c[m.s] = (c[m.s]||0)+1)); return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"tr")); })();
+function setLang(l){
+  L = l; try { localStorage.setItem("vize-lang", l); } catch(e) {}
+  try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
+  ["tbox","ttools","tlist","twarn"].forEach(id => { const el=document.getElementById(id); el.dir = l==="ar"?"rtl":"ltr"; el.lang = l; });
+  const U = UI[l];
+  document.getElementById("lang").value = l;
+  document.getElementById("langlbl").textContent = U.lang;
+  document.getElementById("th2").textContent = U.h2;
+  document.getElementById("tintro").textContent = U.intro;
+  document.getElementById("twarn").innerHTML = U.warn;
+  const q = document.getElementById("tq"); q.placeholder = U.q; q.setAttribute("aria-label", U.q);
+  const sel = document.getElementById("tcity"); sel.setAttribute("aria-label", U.all);
+  sel.innerHTML = `<option value="">${esc(U.all)}</option>` + CITIES.map(([c,n])=>`<option value="${esc(c)}"${c===city?" selected":""}>${esc(c)} (${n})</option>`).join("");
+  document.getElementById("tsrc").innerHTML = `${U.src}: <a href="${TY.kaynak}" target="_blank" rel="noopener">${esc(TY.kaynak_adi)}</a> · ${U.checked} ${tarih(TY.son_kontrol)}. ${esc(U.note)}`;
+  renderTY();
+}
+function renderTY(){
+  const U = UI[L], q = norm(document.getElementById("tq").value.trim());
+  const rows = TY.ulkeler.map(u => ({u, n: cname(u), ms: u.temsilcilikler.filter(m => !city || m.s===city)}))
+    .filter(r => r.ms.length && (!q || norm(r.n).includes(q) || norm(r.u.ulke_en).includes(q)))
+    .sort((a,b) => a.n.localeCompare(b.n, L));
+  document.getElementById("tlist").innerHTML = rows.length ? rows.map(({u,n,ms})=>`<li><details class="row"><summary><span class="name">${esc(n)}</span><span class="pill">${ms.length}</span><span class="sub">${esc([...new Set(ms.map(m=>U.T[m.tur]+" · "+m.s))].join(", "))}</span></summary><div class="body">${ms.map(m=>mcard(m,U)).join("")}</div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("tq").addEventListener("input", renderTY);
+document.getElementById("tcity").addEventListener("change", e => { city = e.target.value; renderTY(); });
+
+/* ---------- Sekmeler ---------- */
+function route(){
+  const k = (location.hash||"").slice(1) === "turkiyede" ? "turkiyede" : "yurtdisi";
+  document.getElementById("yurtdisi").hidden = k!=="yurtdisi";
+  document.getElementById("turkiyede").hidden = k!=="turkiyede";
+  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+window.addEventListener("hashchange", route);
+renderYD(); setLang(L); route();
+</script>

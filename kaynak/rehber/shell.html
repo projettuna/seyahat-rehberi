@@ -80,7 +80,7 @@ body.mod .wrap.modwrap{max-width:none;padding:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk"};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi"};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const ST = {live:["live","Yayında"], prep:["prep","Hazırlanıyor"], plan:["plan","Planlandı"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
@@ -94,8 +94,8 @@ const SECTIONS = [
     {ad:"Türk pasaportuyla vize durumu", d:"198 ülke: vizesiz, kapıda vize, e-vize ya da konsolosluktan vize; Dışişleri Bakanlığı'nın metni kelimesi kelimesine.", s:"live", mod:"vize", hash:"turk"},
     {ad:"Yunan adalarında kapıda vize", d:"Açık: 12 ada, en fazla 7 gün, 31 Mart 2026'dan itibaren bir yıl; Yunanistan Dışişleri'nin duyurusuna göre.", s:"live", mod:"vize", hash:"turk"},
     {ad:"Türkiye'ye giriş vizesi (Visiting Türkiye)", d:"Hangi ülke vatandaşı Türkiye'ye vizesiz, e-vize ile ya da konsolosluktan vizeyle gelir; Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"vize", hash:"giris"},
-    {ad:"Türk konsoloslukları ve büyükelçilikleri", d:"Yurt dışındaki Türk temsilcilikleri: adres, telefon, acil hat ve çalışma saatleri; Dışişleri kaynaklı.", s:"plan"},
-    {ad:"Türkiye'deki yabancı konsolosluklar", d:"Türkiye'ye gelen yabancılar için kendi ülkelerinin Türkiye'deki büyükelçilik ve konsoloslukları, birçok dilde.", s:"plan"},
+    {ad:"Türk konsoloslukları ve büyükelçilikleri", d:"146 ülkedeki 256 Türk temsilciliği, ülke ya da şehirle arayın; her birinin resmi sitesine bağlantı. Dışişleri Bakanlığı listesi.", s:"live", mod:"konsolosluk", hash:"yurtdisi"},
+    {ad:"Türkiye'deki yabancı konsolosluklar", d:"169 ülkenin Türkiye'deki büyükelçilik ve konsoloslukları: adres, telefon, e-posta, saatler; şehre göre süzülür. Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"konsolosluk", hash:"turkiyede"},
     {ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
     {ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
     {ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},

@@ -1,5 +1,5 @@
 {
- "_not": "Durum kodları vize modülüyle aynı (vizesiz, on_izin, evize, kapida, vize, ozel) + bilgi_yok. Umuma mahsus durumu ana listeden gelir. Diğer türler: Dışişleri metninde adı geçiyorsa oradan, Schengen ülkelerinde AB ulusal muafiyet listesinden. Etiketler bizim özetimizdir; bağlayıcı olan resmî metindir.",
+ "_not": "Durum kodları vize modülüyle aynı (vizesiz, on_izin, evize, kapida, vize, ozel) + bilgi_yok. Umuma mahsus durumu ana listeden gelir. Diğer türler: önce Dışişleri metninden (diger-turler-mfa.txt); metinde yoksa Schengen ülkelerinde AB ulusal muafiyet listesinden. İkisi çelişirse notta belirtilir. Etiketler bizim özetimizdir; bağlayıcı olan resmî metindir.",
  "son_kontrol": "2026-11-29",
  "turler": {
   "umuma": {
@@ -53,16 +53,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -76,15 +76,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -97,16 +97,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -141,16 +141,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -163,16 +163,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -185,16 +185,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -207,16 +207,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -229,16 +229,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -252,15 +252,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -317,16 +317,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -339,16 +339,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -361,16 +361,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -383,16 +383,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -428,15 +428,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -449,16 +449,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -471,16 +471,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -493,16 +493,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -515,16 +515,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -537,16 +537,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -581,16 +581,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -625,18 +625,18 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "vize",
-     "kaynak": "ab",
-     "not": "AB listesinde bu ülkenin Türk hususi pasaportlarına ulusal vize muafiyeti yok."
+     "durum": "vizesiz",
+     "kaynak": "mfa",
+     "not": "Dikkat: AB'nin 2023 tarihli ulusal muafiyet listesinde bu ülke için durum farklı (vize); seyahatten önce ülkenin temsilciliğinden teyit edin."
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "30 güne kadar kalış için."
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -649,16 +649,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -671,16 +671,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -693,16 +693,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -737,16 +737,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -759,16 +759,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -781,16 +781,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -804,15 +804,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -825,16 +825,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -848,15 +848,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -869,16 +869,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     }
    }
   },
@@ -891,16 +891,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -913,16 +913,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -957,16 +957,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -979,16 +979,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1045,16 +1045,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "evize",
+     "kaynak": "mfa",
+     "not": "1 Ocak 2026'dan itibaren 21 gün kalışlı elektronik vizeyle seyahat edilebilir."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "evize",
+     "kaynak": "mfa",
+     "not": "1 Ocak 2026'dan itibaren 21 gün kalışlı elektronik vizeyle seyahat edilebilir."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "evize",
+     "kaynak": "mfa",
+     "not": "1 Ocak 2026'dan itibaren 21 gün kalışlı elektronik vizeyle seyahat edilebilir."
     }
    }
   },
@@ -1068,15 +1071,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1089,16 +1092,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1112,15 +1115,18 @@
     },
     "hususi": {
      "durum": "kapida",
-     "kaynak": "mfa"
+     "kaynak": "mfa",
+     "not": "30 gün süreli vize sınır kapısında harçsız verilir."
     },
     "hizmet": {
      "durum": "kapida",
-     "kaynak": "mfa"
+     "kaynak": "mfa",
+     "not": "30 gün süreli vize sınır kapısında harçsız verilir."
     },
     "diplomatik": {
      "durum": "kapida",
-     "kaynak": "mfa"
+     "kaynak": "mfa",
+     "not": "30 gün süreli vize sınır kapısında harçsız verilir."
     }
    }
   },
@@ -1133,16 +1139,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1177,16 +1183,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1199,16 +1205,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1221,16 +1227,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "ozel",
+     "kaynak": "mfa",
+     "not": "Filistin vize uygulamıyor; giriş İsrail üzerinden olduğundan İsrail kuralları geçerli."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "ozel",
+     "kaynak": "mfa",
+     "not": "Filistin vize uygulamıyor; giriş İsrail üzerinden olduğundan İsrail kuralları geçerli."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "ozel",
+     "kaynak": "mfa",
+     "not": "Filistin vize uygulamıyor; giriş İsrail üzerinden olduğundan İsrail kuralları geçerli."
     }
    }
   },
@@ -1244,15 +1253,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1266,15 +1275,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1287,16 +1296,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1309,16 +1318,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1331,16 +1340,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1353,16 +1362,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1375,16 +1384,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1397,16 +1406,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1419,16 +1428,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1441,16 +1450,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1463,16 +1472,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1485,16 +1494,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1555,15 +1564,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1576,16 +1585,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1599,16 +1608,16 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "Dışişleri: hususi pasaportla Hollanda havalimanlarından Schengen dışına aktarmada havalimanı transit vizesi gerekir."
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1621,16 +1630,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1643,16 +1652,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1665,16 +1674,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1687,16 +1696,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1731,16 +1740,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1754,15 +1763,17 @@
     },
     "hususi": {
      "durum": "vize",
-     "kaynak": "mfa"
+     "kaynak": "mfa",
+     "not": "Bakan heyetine dahil resmî ziyarette vizeden muaf."
     },
     "hizmet": {
      "durum": "vize",
-     "kaynak": "mfa"
+     "kaynak": "mfa",
+     "not": "Bakan heyetine dahil resmî ziyarette vizeden muaf."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1776,15 +1787,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1797,16 +1808,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1820,15 +1831,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1842,17 +1853,17 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "Resmî görev ya da kazanç getirici bir iş yapmadan yapılan diğer seyahatler için."
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "Resmî görev ya da kazanç getirici bir iş yapmadan yapılan diğer seyahatler için."
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "Resmî görev ya da kazanç getirici bir iş yapmadan yapılan diğer seyahatler için."
     }
    }
@@ -1867,15 +1878,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1889,15 +1900,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -1954,16 +1965,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -1976,16 +1987,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Resmî heyet mensubu olanlar her 180 günde 90 gün vizeden muaf."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Resmî heyet mensubu olanlar her 180 günde 90 gün vizeden muaf."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Resmî heyet mensubu olanlar her 180 günde 90 gün vizeden muaf."
     }
    }
   },
@@ -1998,16 +2012,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2020,16 +2034,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2086,16 +2100,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2109,17 +2123,17 @@
     },
     "hususi": {
      "durum": "vize",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "AB listesinde bu ülkenin Türk hususi pasaportlarına ulusal vize muafiyeti yok."
     },
     "hizmet": {
      "durum": "vize",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "AB listesinde bu ülkenin Türk hizmet pasaportlarına ulusal vize muafiyeti yok."
     },
     "diplomatik": {
      "durum": "vize",
-     "kaynak": "ab",
+     "kaynak": "mfa",
      "not": "AB listesinde bu ülkenin Türk diplomatik pasaportlarına ulusal vize muafiyeti yok."
     }
    }
@@ -2133,16 +2147,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2155,16 +2169,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2177,16 +2191,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2199,16 +2213,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2221,16 +2235,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2243,16 +2257,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2273,8 +2287,8 @@
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2287,16 +2301,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2309,16 +2323,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2331,16 +2345,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2375,16 +2389,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2397,16 +2411,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2419,16 +2433,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2449,8 +2463,8 @@
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2463,16 +2477,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2486,15 +2500,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -2515,8 +2529,8 @@
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2529,16 +2543,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2551,16 +2565,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2574,15 +2588,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -2595,16 +2609,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2618,15 +2632,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -2640,15 +2654,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -2661,16 +2675,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2683,16 +2697,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2705,16 +2719,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Resmî amaçlı seyahatlerde vizeden muaf; turizm ve diğer amaçlarla vizeye tabi."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Resmî amaçlı seyahatlerde vizeden muaf; turizm ve diğer amaçlarla vizeye tabi."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Resmî amaçlı seyahatlerde vizeden muaf; turizm ve diğer amaçlarla vizeye tabi."
     }
    }
   },
@@ -2727,16 +2744,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa",
+     "not": "30 güne kadar, vize sınır kapısında harçsız verilir."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa",
+     "not": "30 güne kadar, vize sınır kapısında harçsız verilir."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "kapida",
+     "kaynak": "mfa",
+     "not": "30 güne kadar, vize sınır kapısında harçsız verilir."
     }
    }
   },
@@ -2749,16 +2769,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2771,16 +2791,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2794,15 +2814,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -2837,16 +2857,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2869,8 +2889,8 @@
      "not": "e-Vize yalnızca umuma mahsus pasaporta açık; hizmet pasaportu için Meksika temsilciliğine başvurulur."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2883,16 +2903,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2905,16 +2925,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2927,16 +2947,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2949,16 +2969,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2971,16 +2991,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -2993,16 +3013,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3015,16 +3035,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3037,16 +3057,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3063,12 +3083,12 @@
      "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3081,16 +3101,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3103,16 +3123,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3125,16 +3145,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3147,16 +3167,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3192,15 +3212,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -3213,16 +3233,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3235,16 +3255,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3257,16 +3277,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3279,16 +3299,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3301,16 +3321,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3345,16 +3365,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3389,16 +3409,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3412,15 +3432,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -3434,15 +3454,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -3456,15 +3476,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -3477,16 +3497,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3499,16 +3519,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3543,16 +3563,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3565,16 +3585,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3587,16 +3607,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3609,16 +3629,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3631,16 +3651,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "on_izin",
+     "kaynak": "mfa",
+     "not": "Pasaport türünden bağımsız vizeden muaf; seyahatten önce seyahat yetkilendirmesi (TA) başvurusu gerekir."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "on_izin",
+     "kaynak": "mfa",
+     "not": "Pasaport türünden bağımsız vizeden muaf; seyahatten önce seyahat yetkilendirmesi (TA) başvurusu gerekir."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "on_izin",
+     "kaynak": "mfa",
+     "not": "Pasaport türünden bağımsız vizeden muaf; seyahatten önce seyahat yetkilendirmesi (TA) başvurusu gerekir."
     }
    }
   },
@@ -3653,16 +3676,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3675,16 +3698,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3720,15 +3743,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -3742,15 +3765,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -3763,16 +3786,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3785,16 +3808,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3829,16 +3852,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "kapida",
+     "durum": "vize",
      "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "kapida",
+     "durum": "vize",
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3851,16 +3874,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3873,16 +3896,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa",
+     "not": "Sınır kapısından harçsız giriş."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa",
+     "not": "Sınır kapısından harçsız giriş."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa",
+     "not": "Sınır kapısından harçsız giriş."
     }
    }
   },
@@ -3895,16 +3921,18 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa",
+     "not": "Vize muafiyeti Hac ve Umre amaçlı ziyaretleri kapsamıyor."
     },
     "hizmet": {
      "durum": "evize",
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa",
+     "not": "Vize muafiyeti Hac ve Umre amaçlı ziyaretleri kapsamıyor."
     }
    }
   },
@@ -3917,16 +3945,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3939,16 +3967,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3961,16 +3989,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -3983,16 +4011,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4037,8 +4065,8 @@
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4073,16 +4101,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4095,16 +4123,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4139,16 +4167,19 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "ozel",
+     "kaynak": "mfa",
+     "not": "30 güne kadar vizeden muaf; resmî ziyarette Büyükelçiliğimizin bildirimi, özel ziyarette önceden onay gerekir. Onay belgesi olmayanlar sınırdan geri çevriliyor."
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "ozel",
+     "kaynak": "mfa",
+     "not": "30 güne kadar vizeden muaf; resmî ziyarette Büyükelçiliğimizin bildirimi, özel ziyarette önceden onay gerekir. Onay belgesi olmayanlar sınırdan geri çevriliyor."
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "ozel",
+     "kaynak": "mfa",
+     "not": "30 güne kadar vizeden muaf; resmî ziyarette Büyükelçiliğimizin bildirimi, özel ziyarette önceden onay gerekir. Onay belgesi olmayanlar sınırdan geri çevriliyor."
     }
    }
   },
@@ -4161,16 +4192,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vize",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4205,16 +4236,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4227,16 +4258,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4249,16 +4280,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4271,16 +4302,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4293,16 +4324,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4315,16 +4346,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4360,15 +4391,15 @@
     },
     "hususi": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "hizmet": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     },
     "diplomatik": {
      "durum": "vizesiz",
-     "kaynak": "ab"
+     "kaynak": "mfa"
     }
    }
   },
@@ -4389,8 +4420,8 @@
      "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   },
@@ -4403,16 +4434,16 @@
      "kaynak": "mfa"
     },
     "hususi": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "hizmet": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     },
     "diplomatik": {
-     "durum": "bilgi_yok",
-     "kaynak": null
+     "durum": "vizesiz",
+     "kaynak": "mfa"
     }
    }
   }

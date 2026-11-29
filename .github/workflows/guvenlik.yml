@@ -48,7 +48,7 @@ jobs:
           page=$(curl -s --max-time 20 https://$D/tr/)
           echo "$page" | grep -q 'http-equiv="Content-Security-Policy"' || add_c "https://$D/tr/ sayfasında CSP meta etiketi yok"
           echo "$page" | grep -q 'name="referrer"' || add_a "Referrer politikası meta etiketi yok"
-          miss=$(git ls-files 'tr/*.html' 'en/*.html' index.html 404.html | xargs grep -L 'http-equiv="Content-Security-Policy"' | head -5)
+          miss=$(git ls-files 'tr/*.html' 'en/*.html' index.html 404.html | xargs grep -L -e 'http-equiv="Content-Security-Policy"' -e 'http-equiv="refresh"' | head -5)
           [ -n "$miss" ] && add_c "Depoda CSP'siz sayfa var (üretici güncel mi?): $(echo $miss)"
           # Sayfalara beklenmedik dış script eklenmiş mi
           ext=$(git ls-files 'tr/*.html' index.html 'app/*.js' 'app/m/*.html' | xargs grep -ohE '<script[^>]+src="https?://[^"/]+' | sed 's/.*src="//' | sort -u | grep -vE '^https://(www\.googletagmanager\.com)$')

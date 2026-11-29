@@ -17,8 +17,9 @@ for iso, s in src.items():
     if not OK.match(lic): print("ATLANDI (lisans)", iso, lic); continue
     artist = html.unescape(re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", ""))).strip().split("\n")[0].strip()
     raw = os.path.join("/tmp", iso + ".jpg"); open(raw, "wb").write(get(i["thumburl"]))
-    for w, q in ((1600, "52"), (800, "60"), (480, "62")):
-        subprocess.run(["convert", raw, "-resize", f"{w}x>", "-strip", "-quality", q, "-define", "webp:method=6",
+    for w, q, kb in ((1600, "52", 230), (800, "60", 90), (480, "62", 40)):
+        # Hız: kalite + üst sınır (webp:target-size), büyük dosya sitenin açılışını yavaşlatmasın
+        subprocess.run(["convert", raw, "-resize", f"{w}x>", "-strip", "-quality", q, "-define", "webp:method=6", "-define", f"webp:target-size={kb * 1000}", "-define", "webp:pass=6",
                         os.path.join(D, f"{iso.lower()}-{w}.webp")], check=True)
     out[iso] = {"dosya": s["dosya"], "yer": s["yer"], "sahip": s.get("sahip") or artist[:120], "lisans": lic,
                 "lisans_url": m.get("LicenseUrl", {}).get("value", ""), "sayfa": i["descriptionurl"], "en": i["width"], "boy": i["height"]}

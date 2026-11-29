@@ -178,6 +178,7 @@ try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-
 if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(T[l] ? l : "en");
 const U = k => T[L]._ui[k];
+try { const r = JSON.parse(localStorage.getItem("vt-rota") || "{}"); if (hedef(r.to)) B = hedef(r.to); if (r.from) HAT = String(r.from).toUpperCase() === "TR"; } catch(e) {}  // Tasarım'ın seçicisi
 if (hedef(window.SITE_TO)) B = hedef(window.SITE_TO);
 if (window.SITE_FROM) HAT = String(window.SITE_FROM).toUpperCase() === "TR";
 const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };

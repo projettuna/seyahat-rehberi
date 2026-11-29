@@ -487,6 +487,9 @@ function parse(){
   for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
   return {};
 }
+// Modül açılınca sayfanın başına git; iframe hash değişimi kısa süre kaydırmayı tekrar başa alır.
+let topUntil = 0;
+const topNow = () => { topUntil = Date.now() + 1500; window.scrollTo(0,0); };
 function show(keepScroll){
   const r = parse();
   let cur = "ana";

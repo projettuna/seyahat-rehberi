@@ -174,13 +174,14 @@ function renderPtype(){
   const n = document.getElementById("pnote");
   if (ptype === "umuma") { n.hidden = true; return; }
   const T = PT.turler[ptype], c = {}; PT.ulkeler.forEach(u => { const d = u.turler[ptype].durum; c[d] = (c[d]||0)+1; });
-  const ab = PT.ulkeler.filter(u => u.turler[ptype].kaynak==="ab"), abm = ab.filter(u => u.turler[ptype].durum==="vizesiz");
-  const abv = ab.filter(u => u.turler[ptype].durum!=="vizesiz").map(u => u.ulke);
+  const muaf = c.vizesiz||0, gerekli = (c.vize||0)+(c.evize||0)+(c.kapida||0)+(c.on_izin||0);
+  const EU = ["AT","BE","BG","HR","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH"];
+  const sv = PT.ulkeler.filter(u => EU.includes(u.iso) && u.turler[ptype].durum!=="vizesiz").map(u => u.ulke);
   n.hidden = false;
   n.innerHTML = `<b>${esc(T.ad)} pasaport (${esc(T.renk)})</b><p>${esc(T.kim)}</p>
-    <p><b style="display:inline">Avrupa:</b> AB'nin resmî listesine göre bu pasaportla ${abm.length} Avrupa ülkesinde kısa süreli kalış için vize gerekmiyor${abv.length?`; ${esc(abv.join(", "))} için muafiyet yok`:""}. Muafiyet ülkelerin kendi ulusal kararıdır; her ülkenin satırında koşulları görebilirsiniz.</p>
-    <p><b style="display:inline">Diğer ülkeler:</b> Dışişleri listesi çoğu ülke için yalnızca umuma mahsus pasaportu yazıyor. "Resmî bilgi yok" görünen ${c.bilgi_yok||0} ülke için yola çıkmadan o ülkenin Türkiye'deki büyükelçiliğine ya da konsolosluğuna sorun.</p>
-    <p class="src">Kaynaklar: <a href="${PT.kaynaklar.ab.url}" target="_blank" rel="noopener">${esc(PT.kaynaklar.ab.ad)}</a> (${esc(PT.kaynaklar.ab.not)}) · <a href="${PT.kaynaklar.mfa.url}" target="_blank" rel="noopener">${esc(PT.kaynaklar.mfa.ad)}</a> · <a href="${PT.kanun.url}" target="_blank" rel="noopener">${esc(PT.kanun.ad)}</a> · son kontrol ${PT.son_kontrol.split("-").reverse().join(".")}. ${esc(PT.renk_notu)}</p>`;
+    <p><b style="display:inline">Özet:</b> Dışişleri listesine göre bu pasaportla ${muaf} ülkede vize gerekmiyor, ${gerekli} ülkede vize ya da ön izin gerekiyor. ${sv.length?"Schengen ülkelerinden "+esc(sv.join(", "))+" dışındakilerde":"Schengen ülkelerinin hepsinde"} vize gerekmiyor. Süre sınırı ve koşullar her ülkenin satırında yazıyor.</p>
+    <p><b style="display:inline">Bilgi yoksa:</b> "Resmî bilgi yok" görünen ${c.bilgi_yok||0} ülke için yola çıkmadan o ülkenin Türkiye'deki büyükelçiliğine ya da konsolosluğuna sorun.</p>
+    <p class="src">Kaynaklar: <a href="${PT.kaynaklar.mfa.url}" target="_blank" rel="noopener">${esc(PT.kaynaklar.mfa.ad)}</a> · karşılaştırma için <a href="${PT.kaynaklar.ab.url}" target="_blank" rel="noopener">${esc(PT.kaynaklar.ab.ad)}</a> (${esc(PT.kaynaklar.ab.not)}) · <a href="${PT.kanun.url}" target="_blank" rel="noopener">${esc(PT.kanun.ad)}</a> · son kontrol ${PT.son_kontrol.split("-").reverse().join(".")}. ${esc(PT.renk_notu)}</p>`;
 }
 function renderTurk(){
   const q = norm(document.getElementById("tq").value.trim());

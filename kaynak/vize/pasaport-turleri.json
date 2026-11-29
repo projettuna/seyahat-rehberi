@@ -1,0 +1,4420 @@
+{
+ "_not": "Durum kodları vize modülüyle aynı (vizesiz, on_izin, evize, kapida, vize, ozel) + bilgi_yok. Umuma mahsus durumu ana listeden gelir. Diğer türler: Dışişleri metninde adı geçiyorsa oradan, Schengen ülkelerinde AB ulusal muafiyet listesinden. Etiketler bizim özetimizdir; bağlayıcı olan resmî metindir.",
+ "son_kontrol": "2026-11-29",
+ "turler": {
+  "umuma": {
+   "ad": "Umuma mahsus",
+   "renk": "bordo",
+   "kim": "Türk vatandaşlarına verilen normal pasaport (5682 sayılı Pasaport Kanunu md. 15)."
+  },
+  "hususi": {
+   "ad": "Hususi damgalı",
+   "renk": "yeşil",
+   "kim": "Kanunun 14/A maddesinde sayılanlar: 1., 2. ve 3. derece kadrolardaki memurlar ve kamu görevlileri (emekli olanlar dahil), il ve ilçe belediye başkanları, en az 15 yıl kıdemli avukatlar (şartlı), belirli ihracat tutarını aşan firma yetkilileri (4 yıl için); eşleri ve kanundaki koşullarla çocukları."
+  },
+  "hizmet": {
+   "ad": "Hizmet damgalı",
+   "renk": "gri",
+   "kim": "Kanunun 14/B maddesi: diplomatik ya da hususi pasaport alamayan ve resmî görevle yurt dışında görevlendirilenler, Türkiye'nin üyesi olduğu uluslararası kuruluşlarda memur statüsünde çalışanlar, Türk Hava Kurumu ve Kızılay görevlileri; eşleri ve kanundaki koşullarla çocukları."
+  },
+  "diplomatik": {
+   "ad": "Diplomatik",
+   "renk": "siyah",
+   "kim": "Dışişleri Bakanlığı ve büyükelçiliklerce verilir (Kanunun 13. maddesi)."
+  }
+ },
+ "renk_notu": "Renkler halk arasındaki adlandırmadır; kanunda pasaport türleri renkle değil adla tanımlanır.",
+ "kanun": {
+  "ad": "5682 sayılı Pasaport Kanunu",
+  "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5682&MevzuatTur=1&MevzuatTertip=3",
+  "son_kontrol": "2026-11-29"
+ },
+ "kaynaklar": {
+  "mfa": {
+   "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa",
+   "ad": "T.C. Dışişleri Bakanlığı, Türk Vatandaşlarının Tabi Olduğu Vize Uygulamaları",
+   "son_kontrol": "2026-11-29"
+  },
+  "ab": {
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C:2023:340:FULL",
+   "ad": "AB Resmî Gazetesi C 340, 27.9.2023: üye devletlerin ulusal vize muafiyetleri (Tüzük 2018/1806 md. 6)",
+   "tarih": "2023-09-27",
+   "son_kontrol": "2026-11-29",
+   "not": "Üye devletlerin 11.7.2023 itibarıyla bildirdiği liste; daha yeni bir birleşik liste bulunamadı. Yeni bildirimler AB Resmî Gazetesinde ayrıca yayımlanır."
+  }
+ },
+ "ulkeler": [
+  {
+   "iso": "AF",
+   "ulke": "Afganistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "DE",
+   "ulke": "Almanya Federal Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "US",
+   "ulke": "Amerika Birleşik Devletleri",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AD",
+   "ulke": "Andorra",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AO",
+   "ulke": "Angola",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AG",
+   "ulke": "Antigua-Barbuda",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AR",
+   "ulke": "Arjantin",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AL",
+   "ulke": "Arnavutluk",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AU",
+   "ulke": "Avustralya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AT",
+   "ulke": "Avusturya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "AZ",
+   "ulke": "Azerbaycan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "WS",
+   "ulke": "Bağımsız Samoa",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "BS",
+   "ulke": "Bahamalar",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BH",
+   "ulke": "Bahreyn",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BD",
+   "ulke": "Bangladeş",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BB",
+   "ulke": "Barbados",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BY",
+   "ulke": "Belarus",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "BE",
+   "ulke": "Belçika",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "BZ",
+   "ulke": "Belize",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BJ",
+   "ulke": "Benin",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "AE",
+   "ulke": "Birleşik Arap Emirlikleri",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BO",
+   "ulke": "Bolivya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BA",
+   "ulke": "Bosna-Hersek",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BW",
+   "ulke": "Botsvana",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "BR",
+   "ulke": "Brezilya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BN",
+   "ulke": "Brunei",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "BG",
+   "ulke": "Bulgaristan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "ab",
+     "not": "AB listesinde bu ülkenin Türk hususi pasaportlarına ulusal vize muafiyeti yok."
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab",
+     "not": "30 güne kadar kalış için."
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "BF",
+   "ulke": "Burkina Faso",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BI",
+   "ulke": "Burundi",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "BT",
+   "ulke": "Butan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CV",
+   "ulke": "Cabo Verde",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "DZ",
+   "ulke": "Cezayir",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "DJ",
+   "ulke": "Cibuti",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TD",
+   "ulke": "Çad",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CZ",
+   "ulke": "Çek Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "CN",
+   "ulke": "Çin Halk Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "DK",
+   "ulke": "Danimarka",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "TL",
+   "ulke": "Doğu Timor",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "DM",
+   "ulke": "Dominika",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "DO",
+   "ulke": "Dominik Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "EC",
+   "ulke": "Ekvator",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "GQ",
+   "ulke": "Ekvator Ginesi",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SV",
+   "ulke": "El Salvador",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ID",
+   "ulke": "Endonezya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "ER",
+   "ulke": "Eritre",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "AM",
+   "ulke": "Ermenistan",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "EE",
+   "ulke": "Estonya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "ET",
+   "ulke": "Etiyopya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SZ",
+   "ulke": "Esvatini",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "MA",
+   "ulke": "Fas",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "FJ",
+   "ulke": "Fiji",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "CI",
+   "ulke": "Fildişi Sahili",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PH",
+   "ulke": "Filipinler",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PS",
+   "ulke": "Filistin",
+   "turler": {
+    "umuma": {
+     "durum": "ozel",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "FI",
+   "ulke": "Finlandiya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "FR",
+   "ulke": "Fransa",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "GA",
+   "ulke": "Gabon",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GM",
+   "ulke": "Gambiya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GH",
+   "ulke": "Gana",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GN",
+   "ulke": "Gine",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GW",
+   "ulke": "Gine Bissau",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GD",
+   "ulke": "Grenada",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GT",
+   "ulke": "Guatemala",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GY",
+   "ulke": "Guyana",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ZA",
+   "ulke": "Güney Afrika Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SS",
+   "ulke": "Güney Sudan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GE",
+   "ulke": "Gürcistan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "HT",
+   "ulke": "Haiti",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor."
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor."
+    },
+    "diplomatik": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor."
+    }
+   }
+  },
+  {
+   "iso": "HR",
+   "ulke": "Hırvatistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "IN",
+   "ulke": "Hindistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NL",
+   "ulke": "Hollanda",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab",
+     "not": "Dışişleri: hususi pasaportla Hollanda havalimanlarından Schengen dışına aktarmada havalimanı transit vizesi gerekir."
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "CW",
+   "ulke": "Hollanda Antilleri (Curacao,St. Maarten, Bonaire, St. Eustatius ve Saba)",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "HN",
+   "ulke": "Honduras",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "HK",
+   "ulke": "Hong Kong Özel İdare Bölgesi",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "IQ",
+   "ulke": "Irak",
+   "turler": {
+    "umuma": {
+     "durum": "ozel",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "GB",
+   "ulke": "İngiltere",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "IR",
+   "ulke": "İran",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "IE",
+   "ulke": "İrlanda",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ES",
+   "ulke": "İspanya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "IL",
+   "ulke": "İsrail",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SE",
+   "ulke": "İsveç",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "CH",
+   "ulke": "İsviçre",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab",
+     "not": "Resmî görev ya da kazanç getirici bir iş yapmadan yapılan diğer seyahatler için."
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab",
+     "not": "Resmî görev ya da kazanç getirici bir iş yapmadan yapılan diğer seyahatler için."
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab",
+     "not": "Resmî görev ya da kazanç getirici bir iş yapmadan yapılan diğer seyahatler için."
+    }
+   }
+  },
+  {
+   "iso": "IT",
+   "ulke": "İtalya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "IS",
+   "ulke": "İzlanda",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "JM",
+   "ulke": "Jamaika",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "JP",
+   "ulke": "Japonya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "KH",
+   "ulke": "Kamboçya",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CM",
+   "ulke": "Kamerun",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CA",
+   "ulke": "Kanada",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ME",
+   "ulke": "Karadağ",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "QA",
+   "ulke": "Katar",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "KZ",
+   "ulke": "Kazakistan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "KE",
+   "ulke": "Kenya",
+   "turler": {
+    "umuma": {
+     "durum": "on_izin",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CY",
+   "ulke": "Kıbrıs Rum Kesimi (GKRY)",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "ab",
+     "not": "AB listesinde bu ülkenin Türk hususi pasaportlarına ulusal vize muafiyeti yok."
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "ab",
+     "not": "AB listesinde bu ülkenin Türk hizmet pasaportlarına ulusal vize muafiyeti yok."
+    },
+    "diplomatik": {
+     "durum": "vize",
+     "kaynak": "ab",
+     "not": "AB listesinde bu ülkenin Türk diplomatik pasaportlarına ulusal vize muafiyeti yok."
+    }
+   }
+  },
+  {
+   "iso": "KG",
+   "ulke": "Kırgızistan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "KI",
+   "ulke": "Kiribati",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "KKTC",
+   "ulke": "KKTC",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CO",
+   "ulke": "Kolombiya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "KM",
+   "ulke": "Komorlar Birliği",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CG",
+   "ulke": "Kongo",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CD",
+   "ulke": "Kongo Demokratik Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "KR",
+   "ulke": "Kore Cumhuriyeti (Güney Kore)",
+   "turler": {
+    "umuma": {
+     "durum": "on_izin",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "KP",
+   "ulke": "Kore Demokratik Halk Cumhuriyeti (Kuzey)",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "XK",
+   "ulke": "Kosova",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CR",
+   "ulke": "Kosta Rika",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "KW",
+   "ulke": "Kuveyt",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MK",
+   "ulke": "Kuzey Makedonya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CU",
+   "ulke": "Küba",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LA",
+   "ulke": "Laos",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LS",
+   "ulke": "Lesotho",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LV",
+   "ulke": "Letonya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "LR",
+   "ulke": "Liberya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LY",
+   "ulke": "Libya",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LI",
+   "ulke": "Lihtenştayn",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LT",
+   "ulke": "Litvanya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "LB",
+   "ulke": "Lübnan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LU",
+   "ulke": "Lüksemburg",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "HU",
+   "ulke": "Macaristan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "MG",
+   "ulke": "Madagaskar",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MO",
+   "ulke": "Makao Özel İdare Bölgesi",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MW",
+   "ulke": "Malavi",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MV",
+   "ulke": "Maldivler",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MY",
+   "ulke": "Malezya",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ML",
+   "ulke": "Mali",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MT",
+   "ulke": "Malta",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "MH",
+   "ulke": "Marşal Adaları",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MU",
+   "ulke": "Mauritius",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MX",
+   "ulke": "Meksika",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "e-Vize yalnızca umuma mahsus pasaporta açık; hususi pasaport için Meksika temsilciliğine başvurulur."
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "e-Vize yalnızca umuma mahsus pasaporta açık; hizmet pasaportu için Meksika temsilciliğine başvurulur."
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "EG",
+   "ulke": "Mısır",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "FM",
+   "ulke": "Mikronezya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MN",
+   "ulke": "Moğolistan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MD",
+   "ulke": "Moldova",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MC",
+   "ulke": "Monako",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MR",
+   "ulke": "Moritanya",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MZ",
+   "ulke": "Mozambik",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "MM",
+   "ulke": "Myanmar (Burma veya Birmanya)",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NA",
+   "ulke": "Namibya",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NR",
+   "ulke": "Nauru",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NP",
+   "ulke": "Nepal",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NE",
+   "ulke": "Nijer",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NG",
+   "ulke": "Nijerya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NI",
+   "ulke": "Nikaragua",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "NO",
+   "ulke": "Norveç",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "OM",
+   "ulke": "Oman (Umman)",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CF",
+   "ulke": "Orta Afrika Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "UZ",
+   "ulke": "Özbekistan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PK",
+   "ulke": "Pakistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PW",
+   "ulke": "Palau Cumhuriyeti",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PA",
+   "ulke": "Panama",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "PG",
+   "ulke": "Papua Yeni Gine",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PY",
+   "ulke": "Paraguay",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "PE",
+   "ulke": "Peru",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "PL",
+   "ulke": "Polonya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "PT",
+   "ulke": "Portekiz",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "RO",
+   "ulke": "Romanya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "RW",
+   "ulke": "Ruanda",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "RU",
+   "ulke": "Rusya Federasyonu",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ST",
+   "ulke": "Sao Tome ve Principe",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "KN",
+   "ulke": "St. Christopher (St. Kitts) ve Nevis",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LC",
+   "ulke": "St. Lucia",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "VC",
+   "ulke": "St. Vincent-Grenadines",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SN",
+   "ulke": "Senegal",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SC",
+   "ulke": "Seyşeller",
+   "turler": {
+    "umuma": {
+     "durum": "on_izin",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "RS",
+   "ulke": "Sırbistan",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SL",
+   "ulke": "Sierra Leone",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SG",
+   "ulke": "Singapur",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "SK",
+   "ulke": "Slovakya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "SI",
+   "ulke": "Slovenya",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "SB",
+   "ulke": "Solomon Adaları",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SO",
+   "ulke": "Somali",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "LK",
+   "ulke": "Sri Lanka",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "SD",
+   "ulke": "Sudan",
+   "turler": {
+    "umuma": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "kapida",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SR",
+   "ulke": "Surinam",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SY",
+   "ulke": "Suriye",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "SA",
+   "ulke": "Suudi Arabistan",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "CL",
+   "ulke": "Şili",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TJ",
+   "ulke": "Tacikistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TZ",
+   "ulke": "Tanzanya",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TH",
+   "ulke": "Tayland",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TW",
+   "ulke": "Tayvan",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Ücretsiz e-Vize imkânı resmî metinde yalnızca umuma mahsus ve hususi pasaport için yazıyor."
+    },
+    "diplomatik": {
+     "durum": "vize",
+     "kaynak": "mfa",
+     "not": "Ücretsiz e-Vize imkânı resmî metinde yalnızca umuma mahsus ve hususi pasaport için yazıyor."
+    }
+   }
+  },
+  {
+   "iso": "TG",
+   "ulke": "Togo",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TO",
+   "ulke": "Tonga",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "TT",
+   "ulke": "Trinidad-Tobago",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TN",
+   "ulke": "Tunus",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "TV",
+   "ulke": "Tuvalu",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "TM",
+   "ulke": "Türkmenistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "UG",
+   "ulke": "Uganda",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "UA",
+   "ulke": "Ukrayna",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "UY",
+   "ulke": "Uruguay",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "JO",
+   "ulke": "Ürdün",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "VU",
+   "ulke": "Vanuatu",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "VE",
+   "ulke": "Venezuella",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "VN",
+   "ulke": "Vietnam",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "YE",
+   "ulke": "Yemen",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "NZ",
+   "ulke": "Yeni Zelanda",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    }
+   }
+  },
+  {
+   "iso": "GR",
+   "ulke": "Yunanistan",
+   "turler": {
+    "umuma": {
+     "durum": "vize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    },
+    "diplomatik": {
+     "durum": "vizesiz",
+     "kaynak": "ab"
+    }
+   }
+  },
+  {
+   "iso": "ZM",
+   "ulke": "Zambiya",
+   "turler": {
+    "umuma": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "hizmet": {
+     "durum": "vizesiz",
+     "kaynak": "mfa"
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  },
+  {
+   "iso": "ZW",
+   "ulke": "Zimbabve",
+   "turler": {
+    "umuma": {
+     "durum": "evize",
+     "kaynak": "mfa"
+    },
+    "hususi": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "hizmet": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    },
+    "diplomatik": {
+     "durum": "bilgi_yok",
+     "kaynak": null
+    }
+   }
+  }
+ ]
+}

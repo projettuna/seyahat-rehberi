@@ -209,10 +209,76 @@ h2{font-size:clamp(1.35rem,3.6vw,1.75rem);font-weight:800;letter-spacing:-.025em
 .tool.feature b{font-size:1.4rem;letter-spacing:-.02em}
 .sec{padding:20px;transition:transform .2s,box-shadow .2s}
 .sec .h svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.sec[href="#uyarilar"] .h svg{background:var(--risk-soft);color:var(--risk)}
 .sec[href="#yol"] .h svg{background:color-mix(in srgb,var(--sun) 16%,transparent);color:var(--sun)}
 .sec[href="#planlama"] .h svg{background:color-mix(in srgb,var(--sea) 15%,transparent);color:var(--sea)}
 .sec[href="#topluluk"] .h svg{background:var(--ok-soft);color:var(--ok)}
-.sec[href="#firmalar"] .h svg{background:var(--plan-soft);color:var(--plan)}
+.sec .glist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sec .glist li{font-size:13.5px;color:var(--ink);background:var(--surface-2);border-radius:999px;padding:4px 10px}
+
+/* ===== Bilgi mimarisi: arama, kitle yolları, gruplu bölüm sayfası ===== */
+.search{position:relative;max-width:34rem;margin:1.5rem auto 0}
+.search svg{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);color:#5f6068;pointer-events:none}
+.search input{width:100%;font:500 16.5px var(--f-body);color:#1d1d1f;background:rgba(255,255,255,.92);border:1px solid rgba(29,29,31,.08);border-radius:999px;padding:15px 20px;padding-inline-start:50px;box-shadow:0 8px 28px rgba(20,54,95,.10);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#7a7b82}
+.search input:focus{outline:3px solid var(--ring);outline-offset:2px}
+:root[data-theme="dark"] .search input{background:rgba(255,255,255,.1);color:#f5f5f7;border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .search svg,:root[data-theme="dark"] .search input::placeholder{color:#b9bac2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .search input{background:rgba(255,255,255,.1);color:#f5f5f7;border-color:rgba(255,255,255,.14)}:root:not([data-theme="light"]) .search svg,:root:not([data-theme="light"]) .search input::placeholder{color:#b9bac2}}
+.results{max-width:34rem;margin:.6rem auto 0;text-align:start;background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.results[hidden],.results:empty{display:none}
+.results ul{list-style:none;margin:0;padding:6px}
+.results a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border-radius:14px;text-decoration:none;color:var(--ink)}
+.results a:hover,.results a:focus-visible{background:var(--surface-2)}
+.results b{font-weight:600}
+.results .w{grid-column:1;font-size:13px;color:var(--muted)}
+.results .pill{grid-row:1/3;grid-column:2;align-self:center}
+.results .none{margin:0;padding:14px 18px;color:var(--muted)}
+.hero .cta{margin-top:1.2rem}
+.paths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.path{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 22px 12px;display:flex;flex-direction:column}
+:root[data-theme="dark"] .path{border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .path{border:1px solid var(--line)}}
+.path h3{font-size:1.22rem;letter-spacing:-.015em}
+.path p{margin:.35rem 0 .7rem;color:var(--muted);font-size:14.5px}
+.path::before{content:"";display:block;width:36px;height:4px;border-radius:9px;background:var(--accent);margin-bottom:14px}
+.path.p-sila::before{background:var(--sun)} .path.p-gelen::before{background:var(--ok)}
+.path ul{list-style:none;margin:auto 0 0;padding:0}
+.path li+li{border-top:1px solid var(--line)}
+.path a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:8px 0;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.path a svg{width:17px;height:17px;color:var(--muted);transition:transform .2s}
+.path a:hover{color:var(--link)} .path a:hover svg{transform:translateX(3px);color:var(--link)}
+[dir="rtl"] .path a:hover svg{transform:scaleX(-1) translateX(3px)}
+.sechead{padding-top:.6rem}
+.sechead h1{font-size:clamp(2rem,6vw,3rem)}
+.jump{display:flex;gap:8px;margin:.8rem -8px 0;overflow-x:auto;scrollbar-width:none;padding:6px 8px 14px}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;font:500 14.5px var(--f-body);color:var(--ink);background:var(--surface);border:0;box-shadow:var(--shadow);border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.jump button:hover{color:var(--link)}
+.grp{scroll-margin-top:80px}
+.grp h2{margin-bottom:.8rem}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+:root[data-theme="dark"] .card{border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card{border:1px solid var(--line)}}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 14px 34px rgba(29,29,31,.09)}
+.card b{font-family:var(--f-display);font-size:1.1rem;line-height:1.3;letter-spacing:-.01em}
+.card .d{color:var(--muted);font-size:14.5px}
+.card .more{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--link);font-weight:600;font-size:15px}
+.card .more svg{width:17px;height:17px}
+.card .tag{font:500 12px var(--f-body);color:var(--muted)}
+.soon{margin-top:12px;background:var(--surface-2);border-radius:var(--radius);padding:4px 18px}
+.soon summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted);list-style:none}
+.soon summary::-webkit-details-marker{display:none}
+.soon summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.soon[open] summary::after{transform:rotate(-135deg)}
+.soon .n{font-size:12.5px;background:var(--surface);border-radius:999px;padding:1px 8px}
+.soon ul{list-style:none;margin:0 0 10px;padding:0}
+.soon li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.soon li b{font-weight:600;font-size:15px}
+.soon li span{color:var(--muted);font-size:14px}
+.crumb{font-size:14px;color:var(--muted);margin-inline-end:auto}
+.modhead{justify-content:flex-start}
 .feat{padding:18px 20px}
 .feat.plan{background:var(--surface-2);box-shadow:none;border:0}
 .feat .go{border-radius:999px}
@@ -259,8 +325,12 @@ const T = () => CEVIRI[L] || CEVIRI.tr;
 const ui = k => (T().ui[k] ?? CEVIRI.en.ui[k] ?? CEVIRI.tr.ui[k]);
 const fAd = f => L==="tr" ? f.ad : ((T().f||{})[f.k]||(CEVIRI.en.f[f.k])||[f.ad])[0];
 const fD = f => L==="tr" ? f.d : ((T().f||{})[f.k]||(CEVIRI.en.f[f.k])||[0,f.d])[1];
-const sAd = s => L==="tr" ? s.ad : ((T().sec||{})[s.id]||[s.ad])[0];
-const sKisa = s => L==="tr" ? s.kisa : ((T().sec||{})[s.id]||[0,s.kisa])[1];
+// Ekrandaki bölüm ve grup düzeni yapi.json'dan gelir (tasarım katmanı). SECTIONS aşağıda özellik envanteridir.
+const YAPI = __YAPI__;
+const yT = o => o ? (o[L] ?? o.en ?? o.tr) : "";
+const yui = k => ((YAPI.ui[L]||{})[k] ?? YAPI.ui.en[k]);
+const sAd = s => yT(s.ad);
+const sKisa = s => yT(s.kisa);
 const mAd = id => L==="tr" ? MODULES[id].ad : ((T().mod||{})[id] || MODULES[id].ad);
 const modLangs = (id, sub) => { const m = MODLANG[id]||{"*":["tr"]}; return m[sub || DEF_SUB[id]] || m["*"] || ["tr"]; };
 const ST = {live:["live","live"], prep:["prep","prep"], plan:["plan","plan"]};
@@ -326,13 +396,16 @@ const IC = {
   yol:'<path d="M8 3L4 21"/><path d="M16 3l4 18"/><path d="M12 4v2.5M12 10.5v3M12 17.5V20"/>',
   planlama:'<path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
   topluluk:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M15.5 5.6a3 3 0 010 5.8M17.6 14.9c1.8.7 3 2.5 3.4 5.1"/>',
+  pasaport:'<rect x="5" y="3" width="14" height="18" rx="2.2"/><circle cx="12" cy="10.5" r="3.2"/><path d="M8.8 10.5h6.4M12 7.3c-1 1-1.4 2-1.4 3.2s.4 2.2 1.4 3.2c1-1 1.4-2 1.4-3.2S13 8.3 12 7.3M9 17h6"/>',
+  uyarilar:'<path d="M12 3.5L21 19.5H3z"/><path d="M12 10v4.2"/><path d="M12 17.1v.1"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   firmalar:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/><path d="M2.5 21h19"/>',
   arrow:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
   back:'<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
   check:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-4.9"/>'
 };
 const ico = (k, cls) => '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
-const navAd = id => ((ui("navs")||{})[id]) || id;
+const navAd = id => { const s = DSEC.find(x=>x.id===id); return s ? (yT(s.nav) || sAd(s)) : id; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
@@ -344,7 +417,7 @@ function renderChrome(){
   document.getElementById("brand").parentNode.setAttribute("aria-label", document.getElementById("brand").textContent);
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
-  m.innerHTML = '<a href="#ana">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>' + SECTIONS.map(s=>'<a href="#'+s.id+'" title="'+esc(sAd(s))+'">'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("");
+  m.innerHTML = '<a href="#ana">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>' + DSEC.map(s=>'<a href="#'+s.id+'" title="'+esc(sAd(s))+'">'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("");
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
@@ -363,36 +436,71 @@ function setSiteLang(l){
 }
 document.getElementById("sitelang").addEventListener("change", e=>setSiteLang(e.target.value));
 
+const shell = document.getElementById("shell"), host = document.getElementById("modhost"), view = document.getElementById("view");
+// --- Bilgi mimarisi: envanter (SECTIONS) + yerleşim (YAPI) -> ekrandaki bölümler (DSEC) ---
+const INV = {}; SECTIONS.forEach(s=>s.ozellik.forEach(f=>{ INV[f.k] = Object.assign({orig:s.id}, f); }));
+const OLDSEC = {}; YAPI.bolumler.forEach(b=>{ OLDSEC[b.id]=b.id; (b.eski||[]).forEach(o=>OLDSEC[o]=b.id); });
+const PLACED = new Set(YAPI.bolumler.flatMap(b=>b.gruplar.flatMap(g=>g.ozellik)));
+const DSEC = YAPI.bolumler.map(b=>{
+  const gr = b.gruplar.map(g=>({id:g.id, ad:g.ad, feats:g.ozellik.map(k=>INV[k]).filter(Boolean)}));
+  // Envantere eklenip yapi.json'a yerleştirilmemiş özellik kaybolmasın: eski bölümüne denk gelen bölümde "Diğer".
+  const rest = Object.values(INV).filter(f=>!PLACED.has(f.k) && OLDSEC[f.orig]===b.id);
+  if (rest.length) gr.push({id:"diger", ad:null, feats:rest});
+  return Object.assign({}, b, {gruplar:gr.filter(g=>g.feats.length)});
+});
+const gAd = g => g.ad ? yT(g.ad) : yui("other");
+const LOC = {}; DSEC.forEach(s=>s.gruplar.forEach(g=>g.feats.forEach(f=>{ if(!LOC[f.k]) LOC[f.k] = {s, g}; })));
+const isLive = f => f && f.s==="live" && f.mod;
+function featCard(f){
+  const ls = modLangs(f.mod, f.hash);
+  return '<a class="card" href="'+featLink(f)+'"><b>'+esc(fAd(f))+'</b><span class="d">'+esc(fD(f))+'</span><span class="more">'+esc(ui("open"))+ico("arrow","arrow")+(ls.includes(L)?'':'<span class="tag">'+esc(ls.map(x=>CEVIRI[x].ad).join(", "))+'</span>')+'</span></a>';
+}
+const SCENE = '<svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="vt-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9ad6"/><stop offset="1" stop-color="#0b5cad"/></linearGradient></defs><path d="M0 170 L120 120 L190 150 L290 90 L380 140 L470 110 L560 160 L1200 160 L1200 300 L0 300Z" fill="#c9dbee" opacity=".55"/><circle cx="910" cy="150" r="62" fill="#f0955c" opacity=".92"/><rect x="0" y="178" width="1200" height="122" fill="url(#vt-sea)"/><path d="M640 205h120M820 232h160M560 258h90M1010 268h110" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><path d="M0 300 L0 196 C70 176 140 168 210 172 C300 176 360 150 430 148 C470 147 500 160 520 178 L560 300Z" fill="#f2e4cc"/><g fill="#fff"><rect x="120" y="150" width="46" height="34" rx="3"/><rect x="176" y="140" width="40" height="44" rx="3"/><rect x="232" y="152" width="52" height="30" rx="3"/><rect x="300" y="128" width="44" height="52" rx="3"/><rect x="356" y="138" width="40" height="40" rx="3"/></g><g fill="#0b5cad"><path d="M176 140a20 20 0 0 1 40 0z"/><path d="M300 128a22 22 0 0 1 44 0z"/></g><g fill="#c45a2c"><rect x="132" y="162" width="9" height="12" rx="4"/><rect x="244" y="162" width="9" height="12" rx="4"/><rect x="366" y="152" width="9" height="12" rx="4"/></g><path d="M760 214 L760 170 L790 212Z" fill="#fff"/><path d="M752 216 L800 216 L794 224 L758 224Z" fill="#fff"/></svg>';
 function viewHome(){
-  const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&(!f.hash||f.hash===DEF_SUB[f.mod])).map(f=>Object.assign({sec:s.id}, f)));
-  // Öne çıkan araç: doğrulayıcı. İkinci düğme: Türkçede Türk vatandaşları için vize, diğer dillerde Türkiye'ye giriş vizesi.
-  const all = SECTIONS.flatMap(s=>s.ozellik);
-  const fk = k => all.find(f=>f.k===k);
-  const c1 = fk("dogrulayici"), c2 = fk(L==="tr" ? "vize-turk" : "vize-giris");
+  const c1 = INV["dogrulayici"], c2 = INV[L==="tr" ? "vize-turk" : "vize-giris"];
   let h = '<section class="hero"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
+  h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("searchPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
   h += '<div class="cta">'+(c1?'<a class="btn primary" href="'+featLink(c1)+'">'+ico("guven")+esc(fAd(c1))+'</a>':'')+(c2?'<a class="btn ghost" href="'+featLink(c2)+'">'+esc(fAd(c2))+ico("arrow","arrow")+'</a>':'')+'</div>';
-  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul><svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="vt-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9ad6"/><stop offset="1" stop-color="#0b5cad"/></linearGradient></defs><path d="M0 170 L120 120 L190 150 L290 90 L380 140 L470 110 L560 160 L1200 160 L1200 300 L0 300Z" fill="#c9dbee" opacity=".55"/><circle cx="910" cy="150" r="62" fill="#f0955c" opacity=".92"/><rect x="0" y="178" width="1200" height="122" fill="url(#vt-sea)"/><path d="M640 205h120M820 232h160M560 258h90M1010 268h110" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><path d="M0 300 L0 196 C70 176 140 168 210 172 C300 176 360 150 430 148 C470 147 500 160 520 178 L560 300Z" fill="#f2e4cc"/><g fill="#fff"><rect x="120" y="150" width="46" height="34" rx="3"/><rect x="176" y="140" width="40" height="44" rx="3"/><rect x="232" y="152" width="52" height="30" rx="3"/><rect x="300" y="128" width="44" height="52" rx="3"/><rect x="356" y="138" width="40" height="40" rx="3"/></g><g fill="#0b5cad"><path d="M176 140a20 20 0 0 1 40 0z"/><path d="M300 128a22 22 0 0 1 44 0z"/></g><g fill="#c45a2c"><rect x="132" y="162" width="9" height="12" rx="4"/><rect x="244" y="162" width="9" height="12" rx="4"/><rect x="366" y="152" width="9" height="12" rx="4"/></g><path d="M760 214 L760 170 L790 212Z" fill="#fff"/><path d="M752 216 L800 216 L794 224 L758 224Z" fill="#fff"/></svg></section>';
-  h += '<section><h2>'+esc(ui("now"))+'</h2><div class="tools">' + live.map((f,i)=>{ const ls = modLangs(f.mod, f.hash);
-    return '<a class="tool'+(f.k==="dogrulayici"?' feature':'')+'" href="'+featLink(f)+'"><span class="ico">'+ico(f.sec)+'</span><b>'+esc(fAd(f))+'</b><span class="d">'+esc(fD(f))+'</span><em><span class="pill live">'+esc(ui("live"))+'</span>'+(ls.includes(L)?'':'<span class="tag">'+esc(ls.map(x=>CEVIRI[x].ad).join(", "))+'</span>')+'</em></a>'; }).join("") + '</div></section>';
-  h += '<section><h2>'+esc(ui("sections"))+'</h2><div class="sections">' + SECTIONS.map(s=>{
-    const c = {live:0,prep:0,plan:0}; s.ozellik.forEach(f=>c[f.s]++); const n = s.ozellik.length || 1;
-    return '<a class="sec" href="#'+s.id+'"><div class="h">'+ico(s.id)+'<h3>'+esc(sAd(s))+'</h3></div><p>'+esc(sKisa(s))+'</p><div class="bar" aria-hidden="true"><i style="width:'+(100*c.live/n)+'%"></i><i class="p" style="width:'+(100*c.prep/n)+'%"></i></div><div class="counts">'+["live","prep","plan"].filter(k=>c[k]).map(k=>'<span class="pill '+k+'">'+c[k]+' · '+esc(ui(k))+'</span>').join("")+'</div></a>';
+  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul>'+SCENE+'</section>';
+  // Kitle yolları: kim olduğunuza göre en çok işe yarayan sayfalar. Türkçe dışındaki dillerde ziyaretçi yolu önce.
+  const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen"));
+  h += '<section><h2>'+esc(yui("start"))+'</h2><div class="paths">'+ks.map(k=>{
+    const fs = k.ozellik.map(x=>INV[x]).filter(isLive);
+    return '<div class="path p-'+k.id+'"><h3>'+esc(yT(k.ad))+'</h3><p>'+esc(yT(k.d))+'</p><ul>'+fs.map(f=>'<li><a href="'+featLink(f)+'"><span>'+esc(fAd(f))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>';
+  }).join("")+'</div></section>';
+  h += '<section><h2>'+esc(ui("sections"))+'</h2><div class="sections">' + DSEC.map(s=>{
+    const all = s.gruplar.flatMap(g=>g.feats), nl = all.filter(isLive).length, np = all.length-nl;
+    return '<a class="sec" href="#'+s.id+'"><div class="h">'+ico(s.id)+'<h3>'+esc(sAd(s))+'</h3></div><p>'+esc(sKisa(s))+'</p><ul class="glist">'+s.gruplar.map(g=>'<li>'+esc(gAd(g))+'</li>').join("")+'</ul><div class="counts"><span class="pill live">'+nl+' '+esc(yui("ready"))+'</span>'+(np?'<span class="pill plan">'+np+' '+esc(yui("planned"))+'</span>':'')+'</div></a>';
   }).join("") + '</div></section>';
   h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
   return h;
 }
+const norm = x => String(x||"").toLocaleLowerCase(L).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+function runSearch(q){
+  const r = document.getElementById("results"); if(!r) return;
+  const w = norm(q).split(/\s+/).filter(Boolean);
+  if (!w.length){ r.innerHTML = ""; r.hidden = true; return; }
+  const hits = Object.values(INV).map(f=>{ const loc = LOC[f.k]; const hay = norm([fAd(f), fD(f), f.ad, loc?sAd(loc.s):"", loc?gAd(loc.g):""].join(" "));
+    return {f, loc, ok: w.every(x=>hay.includes(x)), sc:(isLive(f)?0:1) + (norm(fAd(f)).includes(w[0])?0:.5)}; }).filter(x=>x.ok).sort((a,b)=>a.sc-b.sc).slice(0,8);
+  r.hidden = false;
+  r.innerHTML = hits.length ? '<ul>'+hits.map(({f,loc})=>{ const where = loc ? esc(sAd(loc.s))+' · '+esc(gAd(loc.g)) : '';
+    const inner = '<b>'+esc(fAd(f))+'</b><span class="w">'+where+'</span>'+(isLive(f)?'':'<span class="pill plan">'+esc(yui("soon"))+'</span>');
+    return '<li>'+(isLive(f)?'<a href="'+featLink(f)+'">'+inner+'</a>':'<a href="#'+(loc?loc.s.id:"ana")+'">'+inner+'</a>')+'</li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
+}
 function viewSection(id){
-  const s = SECTIONS.find(x=>x.id===id); if(!s) return viewHome();
-  let h = '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section>';
-  h += '<div class="legend">'+pill("live")+' '+esc(ui("legLive"))+' '+pill("prep")+' '+esc(ui("legPrep"))+' '+pill("plan")+' '+esc(ui("legPlan"))+'</div>';
-  h += '<ul class="feats">' + s.ozellik.map(f=>{
-    const l = featLink(f);
-    return '<li class="feat '+f.s+'"><header><h3>'+esc(fAd(f))+'</h3>'+pill(f.s)+'</header><p>'+esc(fD(f))+'</p>'+(l?'<a class="go" href="'+l+'">'+esc(ui("open"))+ico("arrow","arrow")+'</a>'+(f.mod?' '+langNote(f.mod,f.hash):''):'')+'</li>';
-  }).join("") + '</ul>';
+  const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
+  let h = '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
+  if (s.gruplar.length>1) h += '<nav class="jump" aria-label="'+esc(sAd(s))+'">'+s.gruplar.map(g=>'<button type="button" data-jump="g-'+g.id+'">'+esc(gAd(g))+'</button>').join("")+'</nav>';
+  h += '</section>';
+  h += s.gruplar.map(g=>{
+    const live = g.feats.filter(isLive), soon = g.feats.filter(f=>!isLive(f));
+    return '<section class="grp" id="g-'+g.id+'"><h2>'+esc(gAd(g))+'</h2>'+(live.length?'<div class="cards">'+live.map(featCard).join("")+'</div>':'')+
+      (soon.length?'<details class="soon"'+(live.length?'':' open')+'><summary>'+esc(yui("soon"))+' <span class="n">'+soon.length+'</span></summary><ul>'+soon.map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></details>':'')+'</section>';
+  }).join("");
   return h;
 }
-
-const shell = document.getElementById("shell"), host = document.getElementById("modhost"), view = document.getElementById("view");
+view.addEventListener("input", e=>{ if (e.target.id==="q") runSearch(e.target.value); });
+view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-jump]"); if(!b) return; const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
 let frames = {};
 function themeAttr(){ return document.documentElement.getAttribute("data-theme"); }
 function frameFor(id){
@@ -426,7 +534,8 @@ function frameFor(id){
 }
 function parse(){
   const k = (location.hash||"#ana").slice(1);
-  if (SECTIONS.some(s=>s.id===k)) return {sec:k};
+  if (DSEC.some(s=>s.id===k)) return {sec:k};
+  if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"","#"+OLDSEC[k]); return {sec:OLDSEC[k]}; }
   for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
   return {};
 }
@@ -435,10 +544,13 @@ function show(keepScroll){
   let cur = "ana";
   Object.values(frames).forEach(f=>f.hidden=true);
   if (r.mod){
-    cur = MODULES[r.mod].bolum;
+    const want0 = r.sub || DEF_SUB[r.mod] || "";
+    const fm = Object.values(INV).find(f=>f.mod===r.mod && (f.hash||DEF_SUB[r.mod]||"")===want0) || Object.values(INV).find(f=>f.mod===r.mod);
+    const loc = fm && LOC[fm.k];
+    cur = loc ? loc.s.id : (OLDSEC[MODULES[r.mod].bolum] || "ana");
     host.hidden = false; document.body.classList.add("mod");
-    const sec = SECTIONS.find(s=>s.id===cur);
-    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">'+ico("back")+esc(sAd(sec))+'</a><span class="eyebrow">'+esc(mAd(r.mod))+'</span>'+langNote(r.mod, r.sub)+'</div>';
+    const sec = DSEC.find(s=>s.id===cur);
+    view.innerHTML = '<div class="modhead"><a class="back" href="#'+cur+'">'+ico("back")+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+langNote(r.mod, r.sub)+'</div>';
     const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) window.scrollTo(0,0);
     const want = r.sub || DEF_SUB[r.mod] || "";
     const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;

@@ -190,7 +190,7 @@ for (const l of girLangs) {
 for (const l of LANGS) {
   const z = CZ[l] || CZ.en;
   add({path: '/' + l + '/cerez/', lang: l, key: 'ana', group: 'cerez', title: sfx(z.sayfa_baslik), h1: z.sayfa_baslik, desc: z.sayfa[0], lede: '',
-    extra: z.sayfa.map(p => '<p>' + esc(p) + '</p>').join('') + '<p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
+    extra: z.sayfa.map(p => '<p>' + esc(p) + '</p>').join('') + '<p><b>' + esc(z.sorumlu) + ':</b> Tuna Coşkun (VeroTrip, verotrip.com) · <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a></p><p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
 }
 
 // ---------- 3. Sayfa yazımı ----------

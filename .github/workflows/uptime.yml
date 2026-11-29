@@ -1,0 +1,60 @@
+# Site çalışırlık izlemesi (BT). 15 dakikada bir verotrip.com ve yönlendirme alan adlarını dener.
+# Sorun olursa "Site erişim sorunu" başlıklı bir issue açar (GitHub e-postayla bildirir); düzelince kapatır.
+name: Uptime
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+concurrency: uptime
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Siteyi dene
+        id: c
+        run: |
+          set +e
+          fail=""
+          code() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$1"; }
+          # 1) Ana site 200 dönmeli ve VeroTrip içermeli
+          body=$(curl -s --max-time 20 -w '\n%{http_code}' https://verotrip.com/)
+          st=$(echo "$body" | tail -1)
+          if [ "$st" != "200" ] || ! echo "$body" | grep -q "VeroTrip"; then fail="$fail\n- https://verotrip.com/ → HTTP $st"; fi
+          # 2) HTTP → HTTPS
+          r=$(code http://verotrip.com/); case "$r" in 30[178]\ https://verotrip.com/*) ;; *) fail="$fail\n- http://verotrip.com/ → $r (HTTPS'e yönlenmeli)";; esac
+          # 3) www → apex
+          r=$(code https://www.verotrip.com/); case "$r" in 30[178]\ https://verotrip.com/*) ;; *) fail="$fail\n- https://www.verotrip.com/ → $r";; esac
+          # 4) Yönlendirme alan adları (Turkticaret, 301 → verotrip.com)
+          for d in verotrip.site verotrip.online verotrip.com.tr; do
+            # .com.tr yeni kayıt: TRABIS bölgesine girene kadar (NXDOMAIN) yalnızca uyarı
+            if [ "$d" = verotrip.com.tr ] && ! getent hosts "$d" >/dev/null; then echo "::warning::$d henüz DNS'te yok"; continue; fi
+            r=$(code "http://$d/"); case "$r" in 30[178]\ https://verotrip.com*) ;; *) fail="$fail\n- http://$d/ → ${r:-yanıt yok} (https://verotrip.com'a yönlenmeli)";; esac
+          done
+          # 5) SSL sertifikası en az 14 gün geçerli olmalı
+          end=$(echo | openssl s_client -servername verotrip.com -connect verotrip.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          if [ -z "$end" ]; then fail="$fail\n- SSL sertifikası okunamadı";
+          else left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 )); [ "$left" -lt 14 ] && fail="$fail\n- SSL sertifikasının bitmesine $left gün kaldı ($end)"; fi
+          printf '%b\n' "${fail:-Her şey yolunda}"
+          { echo "fail<<EOF"; printf '%b\n' "$fail"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      - name: Issue aç / kapat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAIL: ${{ steps.c.outputs.fail }}
+        run: |
+          t="Site erişim sorunu (otomatik izleme)"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$(echo "$FAIL" | tr -d '[:space:]')" ]; then
+            msg=$(printf 'Kontrol zamanı: %s UTC\n%s\n\nÇalıştırma: %s/%s/actions/runs/%s' "$(date -u '+%Y-%m-%d %H:%M')" "$FAIL" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$msg"; else
+              # Aynı sorun sürerken her 15 dakikada yorum yağdırma: son yorum 3 saatten eskiyse ekle
+              last=$(gh issue view "$n" -R "$GITHUB_REPOSITORY" --json comments,createdAt -q '(.comments|last|.createdAt) // .createdAt')
+              [ $(( $(date +%s) - $(date -d "$last" +%s) )) -gt 10800 ] && gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$msg"
+            fi
+            exit 1
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Düzeldi: $(date -u '+%Y-%m-%d %H:%M') UTC kontrolünde tüm adresler çalışıyor."
+          fi

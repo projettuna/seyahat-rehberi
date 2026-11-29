@@ -4,7 +4,7 @@
 # Kaynak 2: AB Resmî Gazetesi 2023/C 340/09 (27.9.2023), Tüzük 2018/1806 md. 6 ulusal muafiyetleri, tablo 1.1.1 TURKEY satırları
 #   (EUR-Lex HTML tablosundan hücre hücre okundu, 29.11.2026). "yes" = vizeden muaf; boş = muafiyet yok, vize gerekir.
 import json, os
-P = '/mnt/project-files/vize/'
+P = os.path.dirname(os.path.abspath(__file__)) + '/'
 TR = json.load(open(P + 'turk-vatandaslari.json', encoding='utf-8'))
 K = '2026-11-29'
 TUR = ['umuma', 'hususi', 'hizmet', 'diplomatik']
@@ -12,31 +12,41 @@ MFA = (TR['kaynak'], 'T.C. Dışişleri Bakanlığı, Türk Vatandaşlarının T
 EU = ('https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C:2023:340:FULL',
       'AB Resmî Gazetesi C 340, 27.9.2023: üye devletlerin ulusal vize muafiyetleri (Tüzük 2018/1806 md. 6)')
 
-# Dışişleri metninde adı geçen türler ve durumları (metin okunarak elle çıkarıldı; d = umuma dışındaki türlerin durumu).
-# Biçim: iso: {tur: (durum, not)}
+# Dışişleri metninde umuma mahsus dışındaki türler: diger-turler-mfa.txt (her ülke metninden çıkarılan durum) + aşağıdaki elle kararlar.
+# Düzeltme (Kalite ve Doğrulama, 29.11.2026): önceki sürüm yalnızca elle seçilmiş 40 ülkeyi işliyordu; Dışişleri metninde açıkça
+# yazan 384 hücre "bilgi_yok" kalmıştı (ör. Rusya, BAE, Mısır, Sırbistan hususi pasaport).
+HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
+AD = {}
+for line in open(HERE + 'diger-turler-mfa.txt', encoding='utf-8'):
+    if line.startswith('#') or not line.strip(): continue
+    ad, *parca = line.rstrip('\n').split('|')
+    AD[ad] = {{'h':'hususi','z':'hizmet','d':'diplomatik'}[p[0]]: p[2:] for p in parca}
 M = {}
-def hepsi(iso, durum, turler=TUR, notlar=None):
-    M[iso] = {t: (durum, (notlar or {}).get(t)) for t in turler}
-for iso in ['AZ','WS','BY','BW','BN','EC','FJ','GE','JM','JP','QA','KZ','NI','PA','PY','ST','SG','TO','TV','UA','ID']:
-    hepsi(iso, 'vizesiz')
-hepsi('CR', 'vizesiz')
-hepsi('ZM', 'vizesiz', ['umuma','hususi','hizmet'])
-hepsi('ER', 'vize'); hepsi('NZ', 'vize'); hepsi('GB', 'vize')
-hepsi('IE', 'vize', ['umuma','hususi','hizmet'])
-hepsi('CD', 'vize', ['umuma','hususi','hizmet']); hepsi('LA', 'vize', ['umuma','hususi','hizmet'])
-hepsi('LR', 'vize', ['umuma','hususi','hizmet']); hepsi('TG', 'vize', ['umuma','hususi','hizmet'])
-hepsi('CV', 'kapida'); hepsi('SZ', 'kapida'); hepsi('LK', 'evize')
-hepsi('SD', 'kapida', ['umuma','hususi','hizmet'])
-hepsi('NA', 'kapida', ['umuma','hususi'])
-hepsi('SA', 'evize', ['umuma','hizmet'])
-M['HT'] = {'umuma': ('kapida', None), 'hususi': ('vize', 'Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor.'),
-           'hizmet': ('vize', 'Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor.'),
-           'diplomatik': ('vize', 'Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor.')}
-M['MX'] = {'umuma': ('evize', None), 'hususi': ('vize', 'e-Vize yalnızca umuma mahsus pasaporta açık; hususi pasaport için Meksika temsilciliğine başvurulur.'),
-           'hizmet': ('vize', 'e-Vize yalnızca umuma mahsus pasaporta açık; hizmet pasaportu için Meksika temsilciliğine başvurulur.')}
-M['TW'] = {'umuma': ('evize', None), 'hususi': ('evize', None),
+def hepsi(iso, durum, turler=TUR[1:], not_=None):
+    M.setdefault(iso, {}).update({t: (durum, not_) for t in turler})
+HAC = 'Vize muafiyeti Hac ve Umre amaçlı ziyaretleri kapsamıyor.'
+hepsi('SZ', 'kapida', not_='30 gün süreli vize sınır kapısında harçsız verilir.')
+hepsi('MV', 'kapida', not_='30 güne kadar, vize sınır kapısında harçsız verilir.')
+hepsi('CV', 'kapida'); hepsi('LK', 'evize'); hepsi('TL', 'kapida')
+hepsi('PS', 'ozel', not_='Filistin vize uygulamıyor; giriş İsrail üzerinden olduğundan İsrail kuralları geçerli.')
+hepsi('SC', 'on_izin', not_='Pasaport türünden bağımsız vizeden muaf; seyahatten önce seyahat yetkilendirmesi (TA) başvurusu gerekir.')
+hepsi('SY', 'vizesiz', not_='Sınır kapısından harçsız giriş.')
+hepsi('MW', 'vize', not_='Resmî amaçlı seyahatlerde vizeden muaf; turizm ve diğer amaçlarla vizeye tabi.')
+hepsi('CM', 'vize', not_='Resmî heyet mensubu olanlar her 180 günde 90 gün vizeden muaf.')
+hepsi('AM', 'evize', not_="1 Ocak 2026'dan itibaren 21 gün kalışlı elektronik vizeyle seyahat edilebilir.")
+hepsi('TM', 'ozel', not_="30 güne kadar vizeden muaf; resmî ziyarette Büyükelçiliğimizin bildirimi, özel ziyarette önceden onay gerekir. Onay belgesi olmayanlar sınırdan geri çevriliyor.")
+hepsi('IE', 'vize', ['hususi','hizmet'], 'Bakan heyetine dahil resmî ziyarette vizeden muaf.')
+M['SA'] = {'hususi': ('vizesiz', HAC), 'hizmet': ('evize', None), 'diplomatik': ('vizesiz', HAC)}
+M['NA'] = {'hususi': ('kapida', None)}
+M['HT'] = {t: ('vize', 'Varışta turist kartı imkânı resmî metinde yalnızca umuma mahsus pasaport için yazıyor.') for t in TUR[1:]}
+M['MX'] = {'hususi': ('vize', 'e-Vize yalnızca umuma mahsus pasaporta açık; hususi pasaport için Meksika temsilciliğine başvurulur.'),
+           'hizmet': ('vize', 'e-Vize yalnızca umuma mahsus pasaporta açık; hizmet pasaportu için Meksika temsilciliğine başvurulur.'),
+           'diplomatik': ('vizesiz', None)}
+M['TW'] = {'hususi': ('evize', None),
            'hizmet': ('vize', 'Ücretsiz e-Vize imkânı resmî metinde yalnızca umuma mahsus ve hususi pasaport için yazıyor.'),
            'diplomatik': ('vize', 'Ücretsiz e-Vize imkânı resmî metinde yalnızca umuma mahsus ve hususi pasaport için yazıyor.')}
+M['NL'] = {'hususi': ('vizesiz', None)}
+M['BG'] = {'hizmet': ('vizesiz', '30 güne kadar kalış için.'), 'diplomatik': ('vizesiz', '30 güne kadar kalış için.')}
 NOT_NL = 'Dışişleri: hususi pasaportla Hollanda havalimanlarından Schengen dışına aktarmada havalimanı transit vizesi gerekir.'
 
 # AB tablosu 1.1.1, sütun sırası ve TURKEY satırları (hücre metinleri aynen)
@@ -67,21 +77,27 @@ for u in TR['ulkeler']:
     iso = u['iso']; tur = {}
     tur['umuma'] = {'durum': u['durum'], 'kaynak': 'mfa'}
     for t in TUR[1:]:
-        if ('EU:' + iso) in M and t in M['EU:' + iso]:
-            d, n = M['EU:' + iso][t]; tur[t] = {'durum': d, 'kaynak': 'ab'}
-        elif iso in M and t in M[iso]:
-            d, n = M[iso][t]; tur[t] = {'durum': d, 'kaynak': 'mfa'}
+        ab = M.get('EU:' + iso, {}).get(t)
+        tag = AD.get(u['ulke'], {}).get(t, '-')
+        if iso in M and t in M[iso]:
+            (d, n), k = M[iso][t], 'mfa'
+        elif tag in ('vizesiz', 'vize', 'kapida', 'evize'):
+            d, n, k = tag, None, 'mfa'
+        elif ab:
+            (d, n), k = ab, 'ab'
         else:
-            d, n = 'bilgi_yok', None; tur[t] = {'durum': d, 'kaynak': None}
+            d, n, k = 'bilgi_yok', None, None
+        if k == 'mfa' and ab and ab[0] != d:
+            n = ((n + ' ') if n else '') + 'Dikkat: AB\'nin 2023 tarihli ulusal muafiyet listesinde bu ülke için durum farklı (' + ab[0] + '); seyahatten önce ülkenin temsilciliğinden teyit edin.'
+        elif k == 'mfa' and ab and ab[1] and not n:
+            n = ab[1]
+        tur[t] = {'durum': d, 'kaynak': k}
         if n: tur[t]['not'] = n
-    # Dışişleri metniyle umuma mahsus durumu tutarlı mı?
-    if iso in M and 'umuma' in M[iso]:
-        assert M[iso]['umuma'][0] == u['durum'] or (u['durum'] in ('kapida','evize','vize') and M[iso]['umuma'][0] in ('kapida','evize','vize')), (iso, u['durum'], M[iso]['umuma'])
     if iso == 'NL': tur['hususi']['not'] = NOT_NL
     out.append({'iso': iso, 'ulke': u['ulke'], 'turler': tur})
 
 D = {
- '_not': 'Durum kodları vize modülüyle aynı (vizesiz, on_izin, evize, kapida, vize, ozel) + bilgi_yok. Umuma mahsus durumu ana listeden gelir. Diğer türler: Dışişleri metninde adı geçiyorsa oradan, Schengen ülkelerinde AB ulusal muafiyet listesinden. Etiketler bizim özetimizdir; bağlayıcı olan resmî metindir.',
+ '_not': 'Durum kodları vize modülüyle aynı (vizesiz, on_izin, evize, kapida, vize, ozel) + bilgi_yok. Umuma mahsus durumu ana listeden gelir. Diğer türler: önce Dışişleri metninden (diger-turler-mfa.txt); metinde yoksa Schengen ülkelerinde AB ulusal muafiyet listesinden. İkisi çelişirse notta belirtilir. Etiketler bizim özetimizdir; bağlayıcı olan resmî metindir.',
  'son_kontrol': K,
  'turler': {
    'umuma': {'ad': 'Umuma mahsus', 'renk': 'bordo', 'kim': 'Türk vatandaşlarına verilen normal pasaport (5682 sayılı Pasaport Kanunu md. 15).'},

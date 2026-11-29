@@ -1,4 +1,4 @@
-# Site çalışırlık izlemesi (BT). 15 dakikada bir verotrip.com ve yönlendirme alan adlarını dener.
+# Site çalışırlık ve hız izlemesi (BT). 15 dakikada bir verotrip.com, yönlendirme alan adları, sayfa hızı ve boyutunu dener.
 # Sorun olursa "Site erişim sorunu" başlıklı bir issue açar (GitHub e-postayla bildirir); düzelince kapatır.
 name: Uptime
 on:
@@ -34,7 +34,15 @@ jobs:
             if [ "$d" = verotrip.com.tr ] && ! getent hosts "$d" >/dev/null; then echo "::warning::$d henüz DNS'te yok"; continue; fi
             r=$(code "http://$d/"); case "$r" in 30[178]\ https://verotrip.com*) ;; *) fail="$fail\n- http://$d/ → ${r:-yanıt yok} (https://verotrip.com'a yönlenmeli)";; esac
           done
-          # 5) SSL sertifikası en az 14 gün geçerli olmalı
+          # 5) Hız: ana sayfa ve bir ülke sayfası 3 sn içinde inmeli, sayfa (sıkıştırılmış) 300 KB'ı geçmemeli
+          for u in https://verotrip.com/tr/ https://verotrip.com/tr/ulke-gr/; do
+            m=$(curl -s -o /dev/null -H 'Accept-Encoding: gzip' -w '%{http_code} %{time_starttransfer} %{time_total} %{size_download}' --max-time 20 "$u")
+            set -- $m; echo "$u kod=$1 ilk_bayt=${2}s toplam=${3}s boyut=$4"
+            [ "$1" = 200 ] || continue
+            awk "BEGIN{exit !($3 > 3)}" && fail="$fail\n- Yavaş: $u ${3} sn sürdü (sınır 3 sn)"
+            [ "$4" -gt 307200 ] && fail="$fail\n- Sayfa çok büyüdü: $u $(( $4 / 1024 )) KB (sınır 300 KB)"
+          done
+          # 6) SSL sertifikası en az 14 gün geçerli olmalı
           end=$(echo | openssl s_client -servername verotrip.com -connect verotrip.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
           if [ -z "$end" ]; then fail="$fail\n- SSL sertifikası okunamadı";
           else left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 )); [ "$left" -lt 14 ] && fail="$fail\n- SSL sertifikasının bitmesine $left gün kaldı ($end)"; fi

@@ -1,5 +1,5 @@
 {
-  "_not": "Ülke fotoğrafları. Yalnızca Wikimedia Commons'taki seçkin/kaliteli ve özgür lisanslı görseller. 'Fotoğraflar' iş akışı bu listeyi okur, görseli ve lisans/sahip bilgisini Commons API'sinden çeker, foto/<iso>-1600.webp, foto/<iso>-800.webp ve foto/fotolar.json üretir. Yeni ülke eklemek için buraya satır ekleyin. 'sahip' alanı verilirse Commons'taki uzun yazar metninin yerine kısa ad olarak kullanılır (aynı kişi olmalı).",
+  "_not": "Ülke fotoğrafları. Yalnızca Wikimedia Commons'taki seçkin/kaliteli ve özgür lisanslı görseller. 'Fotoğraflar' iş akışı bu listeyi okur, görseli ve lisans/sahip bilgisini Commons API'sinden çeker, foto/<iso>-1600.webp, foto/<iso>-800.webp, foto/<iso>-480.webp ve foto/fotolar.json üretir. Yeni ülke eklemek için buraya satır ekleyin. 'sahip' alanı verilirse Commons'taki uzun yazar metninin yerine kısa ad olarak kullanılır (aynı kişi olmalı).",
   "ulkeler": {
     "GR": {
       "dosya": "Panoramic view of Oia, Santorini island (Thira), Greece.jpg",

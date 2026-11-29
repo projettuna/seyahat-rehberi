@@ -698,6 +698,39 @@
    "siklik": "aylik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "sihirbaz-hl",
+   "modul": "sihirbaz",
+   "konu": "AB'nin Türkiye için uyumlaştırılmış belge listesi (C(2021) 5156); Çekya İstanbul sayfası 'güncellendi 29.01.2026' diyor ama PDF 2021 tarihli. Yeni karar/ek çıkarsa sihirbaz/kaynak/kurallar.py E listesini güncelle",
+   "url": "https://mzv.gov.cz/istanbul/en/visa_and_consular_information/visas_1/specific_for_destination/harmonized_list_for_turkiye.html",
+   "son_bilinen": "Annex III C(2021) 5156, 29.07.2021; 7.176 karakter; bölümler I (genel+kategoriler a-g) ve II (6 amaç)",
+   "yontem": "web",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "sihirbaz-vizekodu",
+   "modul": "sihirbaz",
+   "konu": "Schengen genel şartları: ücret 90/45 €, sigorta 30.000 €, pasaport 10 yıl/3 ay/2 sayfa, foto 35x45, başvuru 6 ay–15 gün, inceleme 15/45 gün, 90/180",
+   "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_fee_schedule/index.html",
+   "son_bilinen": "Ücret 90 €, 6–11 yaş 45 €, 6 altı ücretsiz; diğer değerler mzv.gov.cz/jnp/en/information_for_aliens alt sayfalarında",
+   "yontem": "web",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "ulke-bilgi",
+   "modul": "ulke",
+   "konu": "AB 112 (Your Europe) ve avro alanı (ECB, 21 üye) — ulke/ulke-bilgi.json",
+   "url": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/",
+   "son_bilinen": "112 tüm AB'de ücretsiz; avro alanı 21 üye (Bulgaristan 01.01.2026)",
+   "yontem": "web",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

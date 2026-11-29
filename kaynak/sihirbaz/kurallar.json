@@ -1,0 +1,1824 @@
+{
+ "_not": "Sihirbaz verisi. evrak[].kosul: cevap eşleşmesi (anahtarlar AND, liste içi OR, null herkes). Tüm Schengen ülkeleri için ortak liste; ülkeye özel kısım sonuclar[ISO]. Metin dilleri: diller[]. sonuclar[].nereye yalnız Türkçe.",
+ "son_kontrol": "2026-11-29",
+ "kapsam": {
+  "tr": "Schengen kısa süreli (C) vizesi, Türkiye'den başvuru",
+  "en": "Schengen short-stay (C) visa, applying from Türkiye",
+  "ar": "تأشيرة شنغن قصيرة الإقامة (C)، التقديم من تركيا",
+  "de": "Schengen-Visum für kurzfristige Aufenthalte (C), Antrag aus der Türkei",
+  "es": "Visado Schengen de estancia corta (C), solicitud desde Türkiye",
+  "fr": "Visa Schengen de court séjour (C), demande depuis la Türkiye",
+  "it": "Visto Schengen per soggiorni di breve durata (C), domanda dalla Türkiye",
+  "ja": "シェンゲン短期滞在（C）ビザ、トルコからの申請",
+  "nl": "Schengenvisum voor kort verblijf (C), aanvraag vanuit Türkiye",
+  "ru": "Краткосрочная шенгенская виза (C), подача из Турции",
+  "zh": "申根短期（C类）签证，在土耳其申请"
+ },
+ "kaynaklar": {
+  "hl": [
+   "AB Komisyonu Uygulama Kararı C(2021) 5156, Türkiye için uyumlaştırılmış belge listesi (Çekya Dışişleri Bakanlığı yayını)",
+   "https://mzv.gov.cz/public/3a/8a/d/6110001_3490348__4835381_2943202_Turecko_EN.pdf"
+  ],
+  "form": [
+   "Çekya Dışişleri, Schengen vize başvuru formu (Vize Kodu md. 10, 11, 19)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_form/index.html"
+  ],
+  "pas": [
+   "Çekya Dışişleri, pasaport şartları (Vize Kodu md. 12)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/passport.html"
+  ],
+  "foto": [
+   "Çekya Dışişleri, fotoğraf şartları (Vize Kodu md. 13)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html"
+  ],
+  "sig": [
+   "Çekya Dışişleri, seyahat sağlık sigortası (Vize Kodu md. 15)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/travel_medical_insurance.html"
+  ],
+  "ucret": [
+   "Çekya Dışişleri, vize ücretleri (Vize Kodu md. 16)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_fee_schedule/index.html"
+  ],
+  "konak": [
+   "Çekya Dışişleri, konaklama belgesi (Vize Kodu md. 14)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/accommodation.html"
+  ],
+  "turizm": [
+   "Çekya Dışişleri, 90 güne kadar turistik vize: başvuru süresi ve inceleme süresi",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/visa_for_a_stay_up_to_90_days_for_the.html"
+  ],
+  "k90": [
+   "Çekya Dışişleri, 90/180 kuralı (Vize Kodu md. 25)",
+   "https://mzv.gov.cz/jnp/en/information_for_aliens/short_stay_visa/x90_180_rule/index.html"
+  ]
+ },
+ "sorular": [
+  {
+   "id": "vatandaslik",
+   "soru": {
+    "tr": "Hangi ülkenin vatandaşısınız?",
+    "en": "What is your nationality?",
+    "ar": "ما جنسيتك؟",
+    "de": "Welche Staatsangehörigkeit haben Sie?",
+    "es": "¿Cuál es su nacionalidad?",
+    "fr": "Quelle est votre nationalité ?",
+    "it": "Qual è la sua cittadinanza?",
+    "ja": "国籍はどちらですか？",
+    "nl": "Wat is uw nationaliteit?",
+    "ru": "Какое у вас гражданство?",
+    "zh": "您的国籍是？"
+   },
+   "secenekler": [
+    {
+     "id": "TR",
+     "ad": {
+      "tr": "Türkiye Cumhuriyeti",
+      "en": "Türkiye",
+      "ar": "تركيا",
+      "de": "Türkei",
+      "es": "Türkiye",
+      "fr": "Türkiye",
+      "it": "Türkiye",
+      "ja": "トルコ",
+      "nl": "Türkiye",
+      "ru": "Турция",
+      "zh": "土耳其"
+     }
+    },
+    {
+     "id": "diger",
+     "ad": {
+      "tr": "Başka bir ülke (Türkiye'de oturuyorum)",
+      "en": "Another country (I live in Türkiye)",
+      "ar": "بلد آخر (أقيم في تركيا)",
+      "de": "Anderes Land (ich lebe in der Türkei)",
+      "es": "Otro país (resido en Türkiye)",
+      "fr": "Autre pays (je réside en Türkiye)",
+      "it": "Altro paese (vivo in Türkiye)",
+      "ja": "その他の国（トルコ在住）",
+      "nl": "Ander land (ik woon in Türkiye)",
+      "ru": "Другая страна (живу в Турции)",
+      "zh": "其他国家（我居住在土耳其）"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ulke",
+   "soru": {
+    "tr": "Hangi ülkeye gideceksiniz? (Ana varış ülkesi; birden fazla ülkeye eşit süre gidecekseniz ilk giriş ülkesi)",
+    "en": "Which country are you travelling to? (Main destination)",
+    "ar": "إلى أي بلد ستسافر؟ (الوجهة الرئيسية)",
+    "de": "In welches Land reisen Sie? (Hauptreiseziel)",
+    "es": "¿A qué país viaja? (destino principal)",
+    "fr": "Dans quel pays vous rendez-vous ? (destination principale)",
+    "it": "In quale paese si reca? (destinazione principale)",
+    "ja": "どの国へ行きますか？（主な目的地）",
+    "nl": "Naar welk land reist u? (hoofdbestemming)",
+    "ru": "В какую страну вы едете? (основная цель поездки)",
+    "zh": "您要去哪个国家？（主要目的地）"
+   },
+   "kaynak_dosya": "basvuru/ulkeler.json"
+  },
+  {
+   "id": "amac",
+   "soru": {
+    "tr": "Yolculuğunuzun amacı ne?",
+    "en": "What is the purpose of your trip?",
+    "ar": "ما الغرض من رحلتك؟",
+    "de": "Was ist der Zweck Ihrer Reise?",
+    "es": "¿Cuál es el motivo del viaje?",
+    "fr": "Quel est le but de votre voyage ?",
+    "it": "Qual è lo scopo del viaggio?",
+    "ja": "旅行の目的は何ですか？",
+    "nl": "Wat is het doel van uw reis?",
+    "ru": "Какова цель поездки?",
+    "zh": "您的旅行目的是什么？"
+   },
+   "secenekler": [
+    {
+     "id": "turizm",
+     "ad": {
+      "tr": "Turizm",
+      "en": "Tourism",
+      "ar": "سياحة",
+      "de": "Tourismus",
+      "es": "Turismo",
+      "fr": "Tourisme",
+      "it": "Turismo",
+      "ja": "観光",
+      "nl": "Toerisme",
+      "ru": "Туризм",
+      "zh": "旅游"
+     }
+    },
+    {
+     "id": "aile",
+     "ad": {
+      "tr": "Aile ya da arkadaş ziyareti",
+      "en": "Visiting family or friends",
+      "ar": "زيارة عائلة أو أصدقاء",
+      "de": "Besuch von Familie oder Freunden",
+      "es": "Visita a familiares o amigos",
+      "fr": "Visite à la famille ou à des amis",
+      "it": "Visita a familiari o amici",
+      "ja": "家族・友人訪問",
+      "nl": "Bezoek aan familie of vrienden",
+      "ru": "Посещение родственников или друзей",
+      "zh": "探亲访友"
+     }
+    },
+    {
+     "id": "is",
+     "ad": {
+      "tr": "İş",
+      "en": "Business",
+      "ar": "عمل",
+      "de": "Geschäftsreise",
+      "es": "Negocios",
+      "fr": "Affaires",
+      "it": "Affari",
+      "ja": "商用",
+      "nl": "Zakelijk",
+      "ru": "Деловая поездка",
+      "zh": "商务"
+     }
+    },
+    {
+     "id": "kultur",
+     "ad": {
+      "tr": "Kültürel etkinlik ya da konferans",
+      "en": "Cultural event or conference",
+      "ar": "فعالية ثقافية أو مؤتمر",
+      "de": "Kulturveranstaltung oder Konferenz",
+      "es": "Evento cultural o conferencia",
+      "fr": "Événement culturel ou conférence",
+      "it": "Evento culturale o conferenza",
+      "ja": "文化イベント・会議",
+      "nl": "Cultureel evenement of conferentie",
+      "ru": "Культурное мероприятие или конференция",
+      "zh": "文化活动或会议"
+     }
+    },
+    {
+     "id": "spor",
+     "ad": {
+      "tr": "Spor etkinliği",
+      "en": "Sporting event",
+      "ar": "فعالية رياضية",
+      "de": "Sportveranstaltung",
+      "es": "Evento deportivo",
+      "fr": "Événement sportif",
+      "it": "Evento sportivo",
+      "ja": "スポーツイベント",
+      "nl": "Sportevenement",
+      "ru": "Спортивное мероприятие",
+      "zh": "体育赛事"
+     }
+    },
+    {
+     "id": "egitim",
+     "ad": {
+      "tr": "AB eğitim, öğretim ya da araştırma programı",
+      "en": "EU education, training or research programme",
+      "ar": "برنامج تعليم أو تدريب أو بحث تابع للاتحاد الأوروبي",
+      "de": "EU-Bildungs-, Ausbildungs- oder Forschungsprogramm",
+      "es": "Programa de educación, formación o investigación de la UE",
+      "fr": "Programme d'éducation, de formation ou de recherche de l'UE",
+      "it": "Programma UE di istruzione, formazione o ricerca",
+      "ja": "EUの教育・研修・研究プログラム",
+      "nl": "EU-programma voor onderwijs, opleiding of onderzoek",
+      "ru": "Образовательная, учебная или исследовательская программа ЕС",
+      "zh": "欧盟教育、培训或研究项目"
+     }
+    },
+    {
+     "id": "tedavi",
+     "ad": {
+      "tr": "Tedavi",
+      "en": "Medical treatment",
+      "ar": "علاج طبي",
+      "de": "Medizinische Behandlung",
+      "es": "Tratamiento médico",
+      "fr": "Traitement médical",
+      "it": "Cure mediche",
+      "ja": "治療",
+      "nl": "Medische behandeling",
+      "ru": "Лечение",
+      "zh": "就医"
+     }
+    }
+   ]
+  },
+  {
+   "id": "meslek",
+   "soru": {
+    "tr": "Şu anki durumunuz?",
+    "en": "What is your current situation?",
+    "ar": "ما وضعك الحالي؟",
+    "de": "Was ist Ihre derzeitige Situation?",
+    "es": "¿Cuál es su situación actual?",
+    "fr": "Quelle est votre situation actuelle ?",
+    "it": "Qual è la sua situazione attuale?",
+    "ja": "現在の状況は？",
+    "nl": "Wat is uw huidige situatie?",
+    "ru": "Какая у вас сейчас ситуация?",
+    "zh": "您目前的情况是？"
+   },
+   "secenekler": [
+    {
+     "id": "calisan",
+     "ad": {
+      "tr": "Çalışan (maaşlı)",
+      "en": "Employee",
+      "ar": "موظف",
+      "de": "Angestellt",
+      "es": "Empleado",
+      "fr": "Salarié",
+      "it": "Dipendente",
+      "ja": "会社員",
+      "nl": "Werknemer",
+      "ru": "Работаю по найму",
+      "zh": "在职员工"
+     }
+    },
+    {
+     "id": "sirket",
+     "ad": {
+      "tr": "Şirket sahibi",
+      "en": "Company owner",
+      "ar": "صاحب شركة",
+      "de": "Firmeninhaber",
+      "es": "Propietario de empresa",
+      "fr": "Chef d'entreprise",
+      "it": "Titolare d'impresa",
+      "ja": "会社経営者",
+      "nl": "Bedrijfseigenaar",
+      "ru": "Владелец компании",
+      "zh": "企业主"
+     }
+    },
+    {
+     "id": "ciftci",
+     "ad": {
+      "tr": "Çiftçi",
+      "en": "Farmer",
+      "ar": "مزارع",
+      "de": "Landwirt",
+      "es": "Agricultor",
+      "fr": "Agriculteur",
+      "it": "Agricoltore",
+      "ja": "農業従事者",
+      "nl": "Boer",
+      "ru": "Фермер",
+      "zh": "农民"
+     }
+    },
+    {
+     "id": "ogrenci",
+     "ad": {
+      "tr": "Öğrenci",
+      "en": "Student",
+      "ar": "طالب",
+      "de": "Schüler oder Student",
+      "es": "Estudiante",
+      "fr": "Élève ou étudiant",
+      "it": "Studente",
+      "ja": "学生",
+      "nl": "Scholier of student",
+      "ru": "Учащийся или студент",
+      "zh": "学生"
+     }
+    },
+    {
+     "id": "tir",
+     "ad": {
+      "tr": "TIR şoförü",
+      "en": "Truck driver",
+      "ar": "سائق شاحنة",
+      "de": "Lkw-Fahrer",
+      "es": "Conductor de camión",
+      "fr": "Chauffeur routier",
+      "it": "Autista di camion",
+      "ja": "トラック運転手",
+      "nl": "Vrachtwagenchauffeur",
+      "ru": "Водитель грузовика",
+      "zh": "卡车司机"
+     }
+    },
+    {
+     "id": "emekli",
+     "ad": {
+      "tr": "Emekli",
+      "en": "Pensioner",
+      "ar": "متقاعد",
+      "de": "Rentner",
+      "es": "Jubilado",
+      "fr": "Retraité",
+      "it": "Pensionato",
+      "ja": "年金受給者",
+      "nl": "Gepensioneerd",
+      "ru": "Пенсионер",
+      "zh": "退休人员"
+     }
+    },
+    {
+     "id": "diger",
+     "ad": {
+      "tr": "Diğer",
+      "en": "Other",
+      "ar": "غير ذلك",
+      "de": "Sonstiges",
+      "es": "Otro",
+      "fr": "Autre",
+      "it": "Altro",
+      "ja": "その他",
+      "nl": "Anders",
+      "ru": "Другое",
+      "zh": "其他"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cocuk",
+   "soru": {
+    "tr": "Başvuran 18 yaşından küçük ve yalnız ya da tek ebeveyniyle mi seyahat ediyor?",
+    "en": "Is the applicant under 18 and travelling alone or with only one parent?",
+    "ar": "هل مقدم الطلب دون 18 عامًا ويسافر وحده أو مع أحد الوالدين فقط؟",
+    "de": "Ist die antragstellende Person unter 18 und reist allein oder nur mit einem Elternteil?",
+    "es": "¿El solicitante es menor de 18 años y viaja solo o con un solo progenitor?",
+    "fr": "Le demandeur a-t-il moins de 18 ans et voyage-t-il seul ou avec un seul parent ?",
+    "it": "Il richiedente ha meno di 18 anni e viaggia da solo o con un solo genitore?",
+    "ja": "申請者は18歳未満で、一人または片方の親とだけ旅行しますか？",
+    "nl": "Is de aanvrager jonger dan 18 en reist hij of zij alleen of met maar één ouder?",
+    "ru": "Заявителю меньше 18 лет и он едет один или только с одним из родителей?",
+    "zh": "申请人是否未满 18 岁并独自或仅与一位父母同行？"
+   },
+   "secenekler": [
+    {
+     "id": "hayir",
+     "ad": {
+      "tr": "Hayır",
+      "en": "No",
+      "ar": "لا",
+      "de": "Nein",
+      "es": "No",
+      "fr": "Non",
+      "it": "No",
+      "ja": "いいえ",
+      "nl": "Nee",
+      "ru": "Нет",
+      "zh": "否"
+     }
+    },
+    {
+     "id": "evet",
+     "ad": {
+      "tr": "Evet",
+      "en": "Yes",
+      "ar": "نعم",
+      "de": "Ja",
+      "es": "Sí",
+      "fr": "Oui",
+      "it": "Sì",
+      "ja": "はい",
+      "nl": "Ja",
+      "ru": "Да",
+      "zh": "是"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "soru": {
+    "tr": "Ne kadar kalacaksınız?",
+    "en": "How long will you stay?",
+    "ar": "كم ستبقى؟",
+    "de": "Wie lange bleiben Sie?",
+    "es": "¿Cuánto tiempo se quedará?",
+    "fr": "Combien de temps resterez-vous ?",
+    "it": "Quanto tempo resterà?",
+    "ja": "滞在期間はどのくらいですか？",
+    "nl": "Hoe lang blijft u?",
+    "ru": "Как долго вы пробудете?",
+    "zh": "您将停留多久？"
+   },
+   "secenekler": [
+    {
+     "id": "kisa",
+     "ad": {
+      "tr": "180 gün içinde en fazla 90 gün",
+      "en": "Up to 90 days within 180 days",
+      "ar": "حتى 90 يومًا خلال 180 يومًا",
+      "de": "Bis zu 90 Tage innerhalb von 180 Tagen",
+      "es": "Hasta 90 días en 180 días",
+      "fr": "Jusqu'à 90 jours sur 180 jours",
+      "it": "Fino a 90 giorni su 180",
+      "ja": "180日間で最大90日",
+      "nl": "Tot 90 dagen binnen 180 dagen",
+      "ru": "До 90 дней в течение 180 дней",
+      "zh": "180 天内最多 90 天"
+     }
+    },
+    {
+     "id": "uzun",
+     "ad": {
+      "tr": "Daha uzun",
+      "en": "Longer",
+      "ar": "أطول",
+      "de": "Länger",
+      "es": "Más tiempo",
+      "fr": "Plus longtemps",
+      "it": "Più a lungo",
+      "ja": "それ以上",
+      "nl": "Langer",
+      "ru": "Дольше",
+      "zh": "更长"
+     }
+    }
+   ]
+  }
+ ],
+ "gruplar": {
+  "temel": {
+   "tr": "Her başvuru için zorunlu",
+   "en": "Required for every application",
+   "ar": "مطلوب لكل طلب",
+   "de": "Für jeden Antrag erforderlich",
+   "es": "Obligatorio en toda solicitud",
+   "fr": "Obligatoire pour toute demande",
+   "it": "Obbligatorio per ogni domanda",
+   "ja": "すべての申請で必須",
+   "nl": "Verplicht voor elke aanvraag",
+   "ru": "Обязательно для каждого заявления",
+   "zh": "所有申请必备"
+  },
+  "genel": {
+   "tr": "Türkiye'deki tüm başvuranlar için",
+   "en": "For all applicants in Türkiye",
+   "ar": "لجميع المتقدمين في تركيا",
+   "de": "Für alle Antragsteller in der Türkei",
+   "es": "Para todos los solicitantes en Türkiye",
+   "fr": "Pour tous les demandeurs en Türkiye",
+   "it": "Per tutti i richiedenti in Türkiye",
+   "ja": "トルコでのすべての申請者",
+   "nl": "Voor alle aanvragers in Türkiye",
+   "ru": "Для всех заявителей в Турции",
+   "zh": "在土耳其的所有申请人"
+  },
+  "meslek": {
+   "tr": "Durumunuza göre",
+   "en": "Depending on your situation",
+   "ar": "بحسب وضعك",
+   "de": "Je nach Ihrer Situation",
+   "es": "Según su situación",
+   "fr": "Selon votre situation",
+   "it": "In base alla sua situazione",
+   "ja": "あなたの状況に応じて",
+   "nl": "Afhankelijk van uw situatie",
+   "ru": "В зависимости от вашей ситуации",
+   "zh": "视您的情况而定"
+  },
+  "ozel": {
+   "tr": "Size özel",
+   "en": "Specific to you",
+   "ar": "خاص بك",
+   "de": "Speziell für Sie",
+   "es": "Específico para usted",
+   "fr": "Propre à votre cas",
+   "it": "Specifico per lei",
+   "ja": "あなた専用",
+   "nl": "Specifiek voor u",
+   "ru": "Именно для вас",
+   "zh": "仅适用于您"
+  },
+  "amac": {
+   "tr": "Yolculuk amacınıza göre",
+   "en": "Depending on the purpose of your trip",
+   "ar": "بحسب الغرض من الرحلة",
+   "de": "Je nach Reisezweck",
+   "es": "Según el motivo del viaje",
+   "fr": "Selon le but du voyage",
+   "it": "In base allo scopo del viaggio",
+   "ja": "旅行目的に応じて",
+   "nl": "Afhankelijk van het reisdoel",
+   "ru": "В зависимости от цели поездки",
+   "zh": "视旅行目的而定"
+  }
+ },
+ "evrak": [
+  {
+   "id": "form",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "form",
+   "ad": {
+    "tr": "Eksiksiz ve okunaklı doldurulmuş, imzalı Schengen vize başvuru formu. 15 yaşından küçükler için formu ebeveyn imzalar.",
+    "en": "Fully and legibly completed, signed Schengen visa application form. Parents sign for children under 15.",
+    "ar": "استمارة طلب تأشيرة شنغن مكتملة ومقروءة وموقعة. يوقع الوالدان عن الأطفال دون 15 عامًا.",
+    "de": "Vollständig und leserlich ausgefülltes, unterschriebenes Schengen-Visumantragsformular. Für Kinder unter 15 unterschreiben die Eltern.",
+    "es": "Formulario de solicitud de visado Schengen cumplimentado de forma completa y legible, y firmado. Los padres firman por los menores de 15 años.",
+    "fr": "Formulaire de demande de visa Schengen rempli de façon complète et lisible, et signé. Les parents signent pour les enfants de moins de 15 ans.",
+    "it": "Modulo di domanda di visto Schengen compilato in modo completo e leggibile, e firmato. Per i minori di 15 anni firmano i genitori.",
+    "ja": "漏れなく読みやすく記入し署名したシェンゲンビザ申請書。15歳未満の子どもは親が署名します。",
+    "nl": "Volledig en leesbaar ingevuld en ondertekend Schengenvisumaanvraagformulier. Ouders tekenen voor kinderen jonger dan 15.",
+    "ru": "Полностью и разборчиво заполненная и подписанная анкета на шенгенскую визу. За детей младше 15 лет подписывают родители.",
+    "zh": "完整、清晰填写并签名的申根签证申请表。未满 15 岁的儿童由父母签名。"
+   }
+  },
+  {
+   "id": "pasaport",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "pas",
+   "ad": {
+    "tr": "Son 10 yıl içinde verilmiş, Schengen bölgesinden planlanan çıkıştan sonra en az 3 ay geçerli ve en az 2 boş sayfası olan pasaport.",
+    "en": "Passport issued within the last 10 years, valid at least 3 months after your planned departure from the Schengen area, with at least 2 blank pages.",
+    "ar": "جواز سفر صادر خلال السنوات العشر الأخيرة، صالح 3 أشهر على الأقل بعد موعد المغادرة المخطط من منطقة شنغن، وفيه صفحتان فارغتان على الأقل.",
+    "de": "Reisepass, in den letzten 10 Jahren ausgestellt, mindestens 3 Monate über die geplante Ausreise aus dem Schengen-Raum hinaus gültig, mit mindestens 2 leeren Seiten.",
+    "es": "Pasaporte expedido en los últimos 10 años, válido al menos 3 meses después de la salida prevista del espacio Schengen, con al menos 2 páginas en blanco.",
+    "fr": "Passeport délivré il y a moins de 10 ans, valable au moins 3 mois après la date prévue de sortie de l'espace Schengen, avec au moins 2 pages vierges.",
+    "it": "Passaporto rilasciato negli ultimi 10 anni, valido almeno 3 mesi dopo l'uscita prevista dall'area Schengen, con almeno 2 pagine libere.",
+    "ja": "過去10年以内に発行され、シェンゲン圏からの出国予定日後も3か月以上有効で、空白ページが2ページ以上あるパスポート。",
+    "nl": "Paspoort, afgegeven in de laatste 10 jaar, nog minstens 3 maanden geldig na het geplande vertrek uit het Schengengebied, met minstens 2 lege pagina's.",
+    "ru": "Паспорт, выданный не более 10 лет назад, действительный не менее 3 месяцев после планируемого выезда из Шенгенской зоны, с не менее чем 2 чистыми страницами.",
+    "zh": "护照须在过去 10 年内签发，在计划离开申根区后至少仍有 3 个月有效期，并至少有 2 页空白页。"
+   }
+  },
+  {
+   "id": "foto",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "foto",
+   "ad": {
+    "tr": "Güncel görünümünüzü yansıtan, tam karşıdan çekilmiş 35 x 45 mm fotoğraf; güneş gözlüğü olmadan, dinî ya da sağlık nedeni dışında başı açık.",
+    "en": "Recent 35 x 45 mm full-face photo; no sunglasses, no head cover except for religious or health reasons.",
+    "ar": "صورة حديثة من الأمام بمقاس 35 × 45 ملم؛ بلا نظارات شمسية وبلا غطاء رأس إلا لأسباب دينية أو صحية.",
+    "de": "Aktuelles Foto 35 x 45 mm in Frontalansicht; ohne Sonnenbrille, ohne Kopfbedeckung außer aus religiösen oder gesundheitlichen Gründen.",
+    "es": "Fotografía reciente de frente de 35 x 45 mm; sin gafas de sol y sin cubrirse la cabeza salvo por motivos religiosos o de salud.",
+    "fr": "Photo récente de face, 35 x 45 mm ; sans lunettes de soleil, sans couvre-chef sauf pour raison religieuse ou médicale.",
+    "it": "Foto recente frontale 35 x 45 mm; senza occhiali da sole e senza copricapo, salvo motivi religiosi o di salute.",
+    "ja": "最近撮影した正面向きの35×45 mmの写真。サングラス不可、宗教上・健康上の理由を除き帽子等不可。",
+    "nl": "Recente pasfoto 35 x 45 mm en face; zonder zonnebril, zonder hoofddeksel behalve om religieuze of medische redenen.",
+    "ru": "Свежая фотография 35 x 45 мм анфас; без солнцезащитных очков, без головного убора, кроме случаев по религиозным или медицинским причинам.",
+    "zh": "近期正面照片，35 x 45 毫米；不戴墨镜，除宗教或健康原因外不戴头饰。"
+   }
+  },
+  {
+   "id": "sigorta",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "sig",
+   "ad": {
+    "tr": "Tüm Schengen bölgesinde ve kalışın tamamında geçerli, en az 30.000 € teminatlı seyahat sağlık sigortası; acil tedaviyi, hastane bakımını ve tıbbi nedenle ülkeye dönüşü kapsamalı.",
+    "en": "Travel medical insurance valid in the whole Schengen area for the entire stay, with cover of at least EUR 30,000, including urgent care, emergency hospital care and repatriation for medical reasons.",
+    "ar": "تأمين صحي للسفر صالح في كامل منطقة شنغن طوال مدة الإقامة، بتغطية لا تقل عن 30,000 يورو، يشمل العلاج العاجل والاستشفاء الطارئ والإعادة إلى الوطن لأسباب طبية.",
+    "de": "Reisekrankenversicherung für den gesamten Schengen-Raum und den ganzen Aufenthalt, Deckung mindestens 30.000 EUR, einschließlich dringender Behandlung, Notfall-Krankenhausbehandlung und medizinisch bedingtem Rücktransport.",
+    "es": "Seguro médico de viaje válido en todo el espacio Schengen durante toda la estancia, con cobertura mínima de 30.000 EUR, que incluya atención urgente, hospitalización de urgencia y repatriación por motivos médicos.",
+    "fr": "Assurance maladie de voyage valable dans tout l'espace Schengen pour toute la durée du séjour, couverture d'au moins 30 000 EUR, incluant soins urgents, hospitalisation d'urgence et rapatriement pour raisons médicales.",
+    "it": "Assicurazione sanitaria di viaggio valida in tutta l'area Schengen per l'intero soggiorno, copertura di almeno 30.000 EUR, comprese cure urgenti, ricovero d'urgenza e rimpatrio per motivi medici.",
+    "ja": "シェンゲン圏全域・滞在全期間で有効な旅行医療保険。補償額30,000ユーロ以上で、緊急治療、緊急入院、医療上の理由による本国送還を含むこと。",
+    "nl": "Reisziektekostenverzekering geldig in het hele Schengengebied voor het hele verblijf, dekking minstens 30.000 EUR, inclusief spoedeisende zorg, spoedopname en repatriëring om medische redenen.",
+    "ru": "Медицинская страховка для поездки, действующая во всей Шенгенской зоне на весь срок пребывания, с покрытием не менее 30 000 евро, включая неотложную помощь, экстренную госпитализацию и возвращение на родину по медицинским причинам.",
+    "zh": "在整个申根区、整个停留期间有效的旅行医疗保险，保额至少 30,000 欧元，涵盖紧急治疗、紧急住院和因医疗原因遣返。"
+   }
+  },
+  {
+   "id": "ucret",
+   "grup": "temel",
+   "kosul": null,
+   "kaynak": "ucret",
+   "ad": {
+    "tr": "Vize ücreti 90 €; 6–11 yaş arası çocuklar 45 €; 6 yaş altı ücretsiz. Başvuruda ödenir, ret hâlinde iade edilmez.",
+    "en": "Visa fee EUR 90; children aged 6–11 EUR 45; under 6 free. Paid when you apply and not refunded if the visa is refused.",
+    "ar": "رسوم التأشيرة 90 يورو؛ الأطفال من 6 إلى 11 عامًا 45 يورو؛ دون 6 أعوام مجانًا. تُدفع عند التقديم ولا تُسترد عند الرفض.",
+    "de": "Visumgebühr 90 EUR; Kinder von 6 bis 11 Jahren 45 EUR; unter 6 Jahren gebührenfrei. Zahlung bei Antragstellung, keine Erstattung bei Ablehnung.",
+    "es": "Tasa de visado 90 EUR; niños de 6 a 11 años 45 EUR; menores de 6 años gratis. Se paga al presentar la solicitud y no se devuelve si se deniega.",
+    "fr": "Droits de visa 90 EUR ; enfants de 6 à 11 ans 45 EUR ; moins de 6 ans gratuit. Payés au dépôt de la demande, non remboursés en cas de refus.",
+    "it": "Diritti di visto 90 EUR; bambini dai 6 agli 11 anni 45 EUR; sotto i 6 anni gratis. Si pagano alla domanda e non sono rimborsati in caso di rifiuto.",
+    "ja": "ビザ手数料90ユーロ。6〜11歳の子ども45ユーロ、6歳未満無料。申請時に支払い、不許可でも返金されません。",
+    "nl": "Visumleges 90 EUR; kinderen van 6 tot en met 11 jaar 45 EUR; onder 6 jaar gratis. Te betalen bij de aanvraag, geen terugbetaling bij weigering.",
+    "ru": "Визовый сбор 90 евро; дети 6–11 лет — 45 евро; до 6 лет бесплатно. Оплачивается при подаче и не возвращается при отказе.",
+    "zh": "签证费 90 欧元；6–11 岁儿童 45 欧元；6 岁以下免费。递交申请时支付，拒签不退。"
+   }
+  },
+  {
+   "id": "ucret_muaf",
+   "grup": "temel",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "ucret",
+   "ad": {
+    "tr": "Eğitim ya da öğretim amacıyla seyahat eden öğrenciler ve eşlik eden öğretmenler ile bilimsel araştırma için giden araştırmacılar vize ücretinden muaftır.",
+    "en": "Pupils, students and accompanying teachers travelling for study or training, and researchers travelling for scientific research, are exempt from the visa fee.",
+    "ar": "يُعفى من رسوم التأشيرة التلاميذ والطلاب والمعلمون المرافقون المسافرون للدراسة أو التدريب، والباحثون المسافرون لأغراض البحث العلمي.",
+    "de": "Schüler, Studierende und begleitende Lehrkräfte, die zu Studien- oder Ausbildungszwecken reisen, sowie Forschende für wissenschaftliche Forschung sind von der Visumgebühr befreit.",
+    "es": "Están exentos de la tasa los alumnos, estudiantes y profesores acompañantes que viajan con fines de estudio o formación, y los investigadores que viajan para investigación científica.",
+    "fr": "Les élèves, étudiants et enseignants accompagnateurs voyageant pour des études ou une formation, ainsi que les chercheurs effectuant des recherches scientifiques, sont exemptés des droits de visa.",
+    "it": "Sono esenti dai diritti di visto alunni, studenti e insegnanti accompagnatori che viaggiano per studio o formazione, e i ricercatori che viaggiano per ricerca scientifica.",
+    "ja": "学習・研修目的で渡航する生徒・学生と引率教員、科学研究目的の研究者はビザ手数料が免除されます。",
+    "nl": "Scholieren, studenten en begeleidende docenten die reizen voor studie of opleiding, en onderzoekers die reizen voor wetenschappelijk onderzoek, zijn vrijgesteld van visumleges.",
+    "ru": "Учащиеся, студенты и сопровождающие их преподаватели, едущие на учёбу или стажировку, а также исследователи, едущие для научной работы, освобождены от визового сбора.",
+    "zh": "为学习或培训出行的中小学生、大学生及随行教师，以及为科学研究出行的研究人员免收签证费。"
+   }
+  },
+  {
+   "id": "ulasim",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Uçak rezervasyonu ya da başka ulaşım belgesi veya yolculuk planı.",
+    "en": "Flight reservation, other proof of transport, or travel itinerary.",
+    "ar": "حجز طيران أو إثبات آخر لوسيلة النقل أو خط سير الرحلة.",
+    "de": "Flugreservierung, anderer Nachweis über das Verkehrsmittel oder Reiseverlauf.",
+    "es": "Reserva de vuelo, otra prueba del medio de transporte o itinerario del viaje.",
+    "fr": "Réservation de vol, autre preuve du moyen de transport ou itinéraire du voyage.",
+    "it": "Prenotazione del volo, altra prova del mezzo di trasporto o itinerario del viaggio.",
+    "ja": "航空券の予約、その他の交通手段の証明、または旅程表。",
+    "nl": "Vluchtreservering, ander bewijs van vervoer of reisschema.",
+    "ru": "Бронь авиабилета, другое подтверждение транспорта или маршрут поездки.",
+    "zh": "机票预订、其他交通方式证明或行程单。"
+   }
+  },
+  {
+   "id": "nufus",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Tam tekmil vukuatlı nüfus kayıt örneği.",
+    "en": "Complete extract of the civil registry (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "ar": "قيد سجل مدني كامل (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "de": "Vollständiger Personenstandsregisterauszug (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "es": "Extracto completo del registro civil (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "fr": "Extrait complet du registre d'état civil (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "it": "Estratto completo del registro di stato civile (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "ja": "完全な戸籍登録抄本（Tam Tekmil Vukuatlı Nüfus Kayıt Örneği）。",
+    "nl": "Volledig uittreksel uit het bevolkingsregister (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "ru": "Полная выписка из реестра актов гражданского состояния (Tam Tekmil Vukuatlı Nüfus Kayıt Örneği).",
+    "zh": "完整的户籍登记摘录（Tam Tekmil Vukuatlı Nüfus Kayıt Örneği）。"
+   }
+  },
+  {
+   "id": "konaklama",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Otel rezervasyonu ya da başka bir konaklama belgesi.",
+    "en": "Hotel booking or other proof of accommodation.",
+    "ar": "حجز فندقي أو إثبات آخر للإقامة.",
+    "de": "Hotelbuchung oder anderer Unterkunftsnachweis.",
+    "es": "Reserva de hotel u otra prueba de alojamiento.",
+    "fr": "Réservation d'hôtel ou autre justificatif d'hébergement.",
+    "it": "Prenotazione alberghiera o altra prova dell'alloggio.",
+    "ja": "ホテルの予約、またはその他の宿泊証明。",
+    "nl": "Hotelreservering of ander bewijs van verblijf.",
+    "ru": "Бронь гостиницы или другое подтверждение проживания.",
+    "zh": "酒店预订或其他住宿证明。"
+   }
+  },
+  {
+   "id": "banka",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Son 3 ayın hareketlerini gösteren ve düzenli gelirin kaynağını kanıtlayan banka hesap dökümü.",
+    "en": "Bank account statement showing the last 3 months of movements and proving the source of regular income.",
+    "ar": "كشف حساب مصرفي يبين حركة آخر 3 أشهر ويثبت مصدر دخل منتظم.",
+    "de": "Kontoauszug mit den Bewegungen der letzten 3 Monate, der die Quelle eines regelmäßigen Einkommens belegt.",
+    "es": "Extracto bancario con los movimientos de los últimos 3 meses que demuestre el origen de un ingreso regular.",
+    "fr": "Relevé de compte bancaire montrant les mouvements des 3 derniers mois et l'origine d'un revenu régulier.",
+    "it": "Estratto conto con i movimenti degli ultimi 3 mesi che dimostri la fonte di un reddito regolare.",
+    "ja": "直近3か月の入出金を示し、定期的な収入源を証明する銀行取引明細書。",
+    "nl": "Bankafschrift met de mutaties van de laatste 3 maanden dat de bron van een regelmatig inkomen aantoont.",
+    "ru": "Банковская выписка с движением средств за последние 3 месяца, подтверждающая источник регулярного дохода.",
+    "zh": "显示最近 3 个月流水、能证明固定收入来源的银行对账单。"
+   }
+  },
+  {
+   "id": "gelir",
+   "grup": "genel",
+   "kosul": null,
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Düzenli gelir belgesi, örneğin son 3 ayın maaş bordroları.",
+    "en": "Proof of regular income, such as salary slips for the last 3 months.",
+    "ar": "إثبات دخل منتظم، مثل قسائم الراتب لآخر 3 أشهر.",
+    "de": "Nachweis eines regelmäßigen Einkommens, z. B. Gehaltsabrechnungen der letzten 3 Monate.",
+    "es": "Prueba de ingresos regulares, por ejemplo las nóminas de los últimos 3 meses.",
+    "fr": "Justificatif de revenu régulier, par exemple les bulletins de salaire des 3 derniers mois.",
+    "it": "Prova di reddito regolare, ad esempio le buste paga degli ultimi 3 mesi.",
+    "ja": "定期的な収入の証明（例：直近3か月の給与明細）。",
+    "nl": "Bewijs van regelmatig inkomen, zoals loonstroken van de laatste 3 maanden.",
+    "ru": "Подтверждение регулярного дохода, например расчётные листки за последние 3 месяца.",
+    "zh": "固定收入证明，例如最近 3 个月的工资单。"
+   }
+  },
+  {
+   "id": "emekli",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "emekli"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Emekli cüzdanı.",
+    "en": "Pensioner booklet.",
+    "ar": "دفتر التقاعد.",
+    "de": "Rentenausweis.",
+    "es": "Cartilla de pensionista.",
+    "fr": "Carnet de retraité.",
+    "it": "Libretto di pensione.",
+    "ja": "年金手帳。",
+    "nl": "Pensioenboekje.",
+    "ru": "Пенсионное удостоверение.",
+    "zh": "退休证。"
+   }
+  },
+  {
+   "id": "calisan_yazi",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "calisan"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "İşveren yazısı ve/veya izin onayı. Yazıda şunlar bulunmalı: hitap edilen konsolosluk; adınız ve pasaport numaranız; işe başlama tarihiniz ve göreviniz; izin süresi ve ücretli mi ücretsiz mi olduğu (iş seyahati hariç); işverenin iletişim bilgileri; imzalayanın adı ve unvanı.",
+    "en": "Employer's letter and/or leave approval stating: the consulate it is addressed to; your name and passport number; start date and position; length of leave and whether it is paid or unpaid (not needed for business trips); employer contact details; name and position of the signer.",
+    "ar": "خطاب من صاحب العمل و/أو موافقة على الإجازة يذكر: القنصلية الموجه إليها؛ اسمك ورقم جوازك؛ تاريخ بدء العمل والوظيفة؛ مدة الإجازة وهل هي مدفوعة أم لا (عدا رحلات العمل)؛ بيانات الاتصال بصاحب العمل؛ اسم الموقّع ومنصبه.",
+    "de": "Schreiben des Arbeitgebers und/oder Urlaubsgenehmigung mit: Konsulat, an das es gerichtet ist; Ihrem Namen und Ihrer Passnummer; Beginn der Beschäftigung und Funktion; Dauer des Urlaubs und ob bezahlt oder unbezahlt (bei Geschäftsreisen nicht nötig); Kontaktdaten des Arbeitgebers; Name und Funktion der unterzeichnenden Person.",
+    "es": "Carta del empleador y/o permiso de vacaciones que indique: el consulado al que se dirige; su nombre y número de pasaporte; fecha de inicio y puesto; duración del permiso y si es retribuido o no (salvo viajes de trabajo); datos de contacto del empleador; nombre y cargo del firmante.",
+    "fr": "Lettre de l'employeur et/ou autorisation de congé indiquant : le consulat destinataire ; vos nom et numéro de passeport ; la date d'embauche et la fonction ; la durée du congé et s'il est payé ou non (sauf voyage professionnel) ; les coordonnées de l'employeur ; le nom et la fonction du signataire.",
+    "it": "Lettera del datore di lavoro e/o approvazione delle ferie con: il consolato destinatario; nome e numero di passaporto; data di assunzione e mansione; durata delle ferie e se retribuite o no (non serve per viaggi di lavoro); recapiti del datore di lavoro; nome e qualifica del firmatario.",
+    "ja": "雇用主の書簡および/または休暇承認書。記載事項：宛先の領事館、氏名とパスポート番号、入社日と職務、休暇期間と有給か無給か（商用渡航を除く）、雇用主の連絡先、署名者の氏名と役職。",
+    "nl": "Werkgeversverklaring en/of verlofgoedkeuring met: het consulaat waaraan ze is gericht; uw naam en paspoortnummer; begindatum en functie; duur van het verlof en of het betaald of onbetaald is (niet nodig bij zakenreizen); contactgegevens van de werkgever; naam en functie van de ondertekenaar.",
+    "ru": "Письмо работодателя и/или подтверждение отпуска, где указаны: консульство-адресат; ваши имя и номер паспорта; дата начала работы и должность; продолжительность отпуска и оплачиваемый он или нет (не нужно для деловых поездок); контакты работодателя; имя и должность подписавшего.",
+    "zh": "雇主信函和/或准假证明，须写明：致函的领事馆；您的姓名和护照号；入职日期和职位；假期长短及是否带薪（商务出行除外）；雇主联系方式；签字人姓名和职务。"
+   }
+  },
+  {
+   "id": "calisan_sgk",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "calisan",
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "SGK sigortalı işe giriş bildirgesi ile SGK tescil ve hizmet dökümü (karekodu okunabilir).",
+    "en": "SGK statement of employment (Sigortalı İşe Giriş Bildirgesi) and SGK registration and service record (SGK tescil ve hizmet dökümü), with readable QR code.",
+    "ar": "إشعار التوظيف من مؤسسة الضمان الاجتماعي SGK (Sigortalı İşe Giriş Bildirgesi) وكشف التسجيل والخدمة SGK (SGK tescil ve hizmet dökümü) برمز QR مقروء.",
+    "de": "SGK-Beschäftigungsmeldung (Sigortalı İşe Giriş Bildirgesi) und SGK-Versicherungsverlauf (SGK tescil ve hizmet dökümü) mit lesbarem QR-Code.",
+    "es": "Declaración de alta en la SGK (Sigortalı İşe Giriş Bildirgesi) e informe de afiliación y servicios de la SGK (SGK tescil ve hizmet dökümü), con código QR legible.",
+    "fr": "Déclaration d'emploi SGK (Sigortalı İşe Giriş Bildirgesi) et relevé d'affiliation et de service SGK (SGK tescil ve hizmet dökümü), avec code QR lisible.",
+    "it": "Dichiarazione di assunzione SGK (Sigortalı İşe Giriş Bildirgesi) ed estratto di iscrizione e servizio SGK (SGK tescil ve hizmet dökümü), con codice QR leggibile.",
+    "ja": "社会保障機関SGKの雇用届（Sigortalı İşe Giriş Bildirgesi）と加入・勤務記録（SGK tescil ve hizmet dökümü）。QRコードが読み取れること。",
+    "nl": "SGK-melding van indiensttreding (Sigortalı İşe Giriş Bildirgesi) en SGK-overzicht van registratie en dienstjaren (SGK tescil ve hizmet dökümü), met leesbare QR-code.",
+    "ru": "Уведомление SGK о приёме на работу (Sigortalı İşe Giriş Bildirgesi) и выписка о регистрации и стаже SGK (SGK tescil ve hizmet dökümü) с читаемым QR-кодом.",
+    "zh": "社会保障局 SGK 入职申报（Sigortalı İşe Giriş Bildirgesi）及 SGK 参保与工龄记录（SGK tescil ve hizmet dökümü），二维码须可读。"
+   }
+  },
+  {
+   "id": "ciftci",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "ciftci"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Ziraat odasından alınmış çiftçi belgesi.",
+    "en": "Farmer certificate from a chamber of agriculture.",
+    "ar": "شهادة مزارع صادرة عن غرفة الزراعة.",
+    "de": "Landwirtsbescheinigung einer Landwirtschaftskammer.",
+    "es": "Certificado de agricultor expedido por una cámara agraria.",
+    "fr": "Certificat d'agriculteur délivré par une chambre d'agriculture.",
+    "it": "Certificato di agricoltore rilasciato da una camera dell'agricoltura.",
+    "ja": "農業会議所が発行する農業従事者証明書。",
+    "nl": "Boerenverklaring van een landbouwkamer.",
+    "ru": "Справка фермера из сельскохозяйственной палаты.",
+    "zh": "农业商会出具的农民证明。"
+   }
+  },
+  {
+   "id": "sirket",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "sirket"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirketin ticaret odası kaydı ve Ticaret Sicili Gazetesi kopyası; ödenen vergilere ilişkin belge; şirket faaliyet belgesi.",
+    "en": "Company registration with the chamber of commerce and a copy of the Trade Registry Gazette; statement of taxes paid; company activity certificate (Faaliyet Belgesi).",
+    "ar": "تسجيل الشركة في غرفة التجارة ونسخة من جريدة السجل التجاري؛ إثبات الضرائب المدفوعة؛ شهادة نشاط الشركة (Faaliyet Belgesi).",
+    "de": "Eintragung der Firma bei der Handelskammer und Kopie des Handelsregisterblatts; Nachweis gezahlter Steuern; Tätigkeitsbescheinigung der Firma (Faaliyet Belgesi).",
+    "es": "Inscripción de la empresa en la cámara de comercio y copia de la Gaceta del Registro Mercantil; justificante de impuestos pagados; certificado de actividad de la empresa (Faaliyet Belgesi).",
+    "fr": "Immatriculation de l'entreprise à la chambre de commerce et copie de la Gazette du registre du commerce ; justificatif des impôts payés ; certificat d'activité de l'entreprise (Faaliyet Belgesi).",
+    "it": "Iscrizione dell'impresa alla camera di commercio e copia della Gazzetta del registro delle imprese; prova delle imposte pagate; certificato di attività dell'impresa (Faaliyet Belgesi).",
+    "ja": "商工会議所への会社登録と商業登記官報の写し、納税証明、会社の活動証明書（Faaliyet Belgesi）。",
+    "nl": "Inschrijving van het bedrijf bij de Kamer van Koophandel en kopie van de Handelsregistercourant; bewijs van betaalde belastingen; activiteitenverklaring van het bedrijf (Faaliyet Belgesi).",
+    "ru": "Регистрация компании в торговой палате и копия Вестника торгового реестра; документ об уплаченных налогах; справка о деятельности компании (Faaliyet Belgesi).",
+    "zh": "公司在商会的注册及商业登记公报复印件；已缴税款证明；公司经营证明（Faaliyet Belgesi）。"
+   }
+  },
+  {
+   "id": "ogrenci",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "ogrenci"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Yükseköğretim öğrencileri için YÖK'ten alınmış, karekodu okunabilir öğrenci belgesi; diğer öğrenciler için öğrenci belgesi.",
+    "en": "Higher-education students: student certificate from YÖK with readable QR code; other pupils and students: student certificate.",
+    "ar": "طلاب التعليم العالي: شهادة طالب من مجلس التعليم العالي YÖK برمز QR مقروء؛ الطلاب الآخرون: شهادة طالب.",
+    "de": "Studierende an Hochschulen: Studienbescheinigung von YÖK mit lesbarem QR-Code; andere Schüler und Studierende: Schul- oder Studienbescheinigung.",
+    "es": "Estudiantes de educación superior: certificado de estudiante del YÖK con código QR legible; otros alumnos y estudiantes: certificado de estudios.",
+    "fr": "Étudiants du supérieur : certificat de scolarité délivré par le YÖK avec code QR lisible ; autres élèves et étudiants : certificat de scolarité.",
+    "it": "Studenti universitari: certificato di iscrizione dello YÖK con codice QR leggibile; altri alunni e studenti: certificato di iscrizione.",
+    "ja": "大学生：高等教育評議会YÖKが発行するQRコード付き在学証明書。その他の生徒・学生：在学証明書。",
+    "nl": "Studenten hoger onderwijs: studentenverklaring van YÖK met leesbare QR-code; andere scholieren en studenten: schoolverklaring.",
+    "ru": "Студенты вузов: справка об обучении от YÖK с читаемым QR-кодом; другие учащиеся: справка с места учёбы.",
+    "zh": "高校学生：高等教育委员会 YÖK 出具、二维码可读的在读证明；其他学生：在读证明。"
+   }
+  },
+  {
+   "id": "tir_garanti",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "İşverenden garanti mektubu.",
+    "en": "Guarantee letter from the employer.",
+    "ar": "خطاب ضمان من صاحب العمل.",
+    "de": "Garantieschreiben des Arbeitgebers.",
+    "es": "Carta de garantía del empleador.",
+    "fr": "Lettre de garantie de l'employeur.",
+    "it": "Lettera di garanzia del datore di lavoro.",
+    "ja": "雇用主の保証書。",
+    "nl": "Garantiebrief van de werkgever.",
+    "ru": "Гарантийное письмо работодателя.",
+    "zh": "雇主担保函。"
+   }
+  },
+  {
+   "id": "tir_liste",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirketin şoför listesi; her şoförün geçerli Schengen vizesi bilgisiyle (veren ülke ve bitiş tarihi).",
+    "en": "Company driver list (Şoför Listesi) with each driver's valid Schengen visa details (issuing country and expiry date).",
+    "ar": "قائمة سائقي الشركة (Şoför Listesi) مع بيانات تأشيرة شنغن السارية لكل سائق (البلد المُصدر وتاريخ الانتهاء).",
+    "de": "Fahrerliste der Firma (Şoför Listesi) mit den gültigen Schengen-Visadaten jedes Fahrers (ausstellendes Land und Ablaufdatum).",
+    "es": "Lista de conductores de la empresa (Şoför Listesi) con los datos del visado Schengen vigente de cada uno (país emisor y fecha de caducidad).",
+    "fr": "Liste des chauffeurs de l'entreprise (Şoför Listesi) avec les données du visa Schengen valide de chacun (pays émetteur et date d'expiration).",
+    "it": "Elenco autisti dell'impresa (Şoför Listesi) con i dati del visto Schengen valido di ciascuno (paese di rilascio e scadenza).",
+    "ja": "会社の運転手名簿（Şoför Listesi）。各運転手の有効なシェンゲンビザ情報（発給国と有効期限）付き。",
+    "nl": "Chauffeurslijst van het bedrijf (Şoför Listesi) met de gegevens van ieders geldige Schengenvisum (land van afgifte en vervaldatum).",
+    "ru": "Список водителей компании (Şoför Listesi) с данными действующей шенгенской визы каждого (страна выдачи и срок действия).",
+    "zh": "公司司机名单（Şoför Listesi），含每位司机有效申根签证信息（签发国和到期日）。"
+   }
+  },
+  {
+   "id": "tir_sicil",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirket kaydı: ticaret odası sicil kaydı.",
+    "en": "Company registration: extract from the chamber of commerce register.",
+    "ar": "إثبات تسجيل الشركة: مستخرج من سجل غرفة التجارة.",
+    "de": "Nachweis der Firmeneintragung: Auszug aus dem Register der Handelskammer.",
+    "es": "Prueba de registro de la empresa: extracto del registro de la cámara de comercio.",
+    "fr": "Preuve d'immatriculation de l'entreprise : extrait du registre de la chambre de commerce.",
+    "it": "Prova di iscrizione dell'impresa: estratto del registro della camera di commercio.",
+    "ja": "会社登録の証明：商工会議所の登記簿抄本。",
+    "nl": "Bewijs van inschrijving van het bedrijf: uittreksel uit het register van de Kamer van Koophandel.",
+    "ru": "Подтверждение регистрации компании: выписка из реестра торговой палаты.",
+    "zh": "公司注册证明：商会登记摘录。"
+   }
+  },
+  {
+   "id": "tir_c2",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Geçerli C2 yetki belgesi ve ekleri (taşıt belgesi) ya da C2 belgesi olan bir şirketle yapılmış sözleşme.",
+    "en": "Valid C2 authorisation certificate (Yetki Belgesi) with attachments (Taşıt Belgesi), or an agreement with a company holding a C2 certificate.",
+    "ar": "شهادة تفويض C2 سارية (Yetki Belgesi) مع ملحقاتها (Taşıt Belgesi)، أو عقد مع شركة تحمل شهادة C2.",
+    "de": "Gültige C2-Berechtigung (Yetki Belgesi) mit Anlagen (Taşıt Belgesi) oder Vertrag mit einer Firma, die eine C2-Berechtigung besitzt.",
+    "es": "Certificado de autorización C2 vigente (Yetki Belgesi) con anexos (Taşıt Belgesi), o contrato con una empresa que lo posea.",
+    "fr": "Certificat d'autorisation C2 valide (Yetki Belgesi) avec annexes (Taşıt Belgesi), ou contrat avec une entreprise titulaire d'un certificat C2.",
+    "it": "Certificato di autorizzazione C2 valido (Yetki Belgesi) con allegati (Taşıt Belgesi), oppure contratto con un'impresa che ne è titolare.",
+    "ja": "有効なC2許可証（Yetki Belgesi）と付属書類（Taşıt Belgesi）、またはC2許可証を持つ会社との契約書。",
+    "nl": "Geldige C2-vergunning (Yetki Belgesi) met bijlagen (Taşıt Belgesi), of een overeenkomst met een bedrijf dat een C2-vergunning heeft.",
+    "ru": "Действующее разрешение C2 (Yetki Belgesi) с приложениями (Taşıt Belgesi) или договор с компанией, имеющей разрешение C2.",
+    "zh": "有效的 C2 授权证书（Yetki Belgesi）及附件（Taşıt Belgesi），或与持有 C2 证书公司的合同。"
+   }
+  },
+  {
+   "id": "tir_src",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şoförün geçerli sürücü belgesi ve Ulaştırma Bakanlığından alınmış, karekodu okunabilir SRC 3 mesleki yeterlilik belgesi.",
+    "en": "Driver's valid licence and SRC 3 professional competence certificate from the Ministry of Transport, with readable QR code.",
+    "ar": "رخصة قيادة سارية للسائق وشهادة الكفاءة المهنية SRC 3 من وزارة النقل برمز QR مقروء.",
+    "de": "Gültiger Führerschein des Fahrers und SRC-3-Befähigungsnachweis des Verkehrsministeriums mit lesbarem QR-Code.",
+    "es": "Permiso de conducir vigente y certificado de competencia profesional SRC 3 del Ministerio de Transporte, con código QR legible.",
+    "fr": "Permis de conduire valide du chauffeur et certificat de compétence professionnelle SRC 3 du ministère des Transports, avec code QR lisible.",
+    "it": "Patente valida dell'autista e certificato di idoneità professionale SRC 3 del Ministero dei Trasporti, con codice QR leggibile.",
+    "ja": "運転手の有効な運転免許証と、運輸省発行のQRコード付きSRC 3職業能力証明書。",
+    "nl": "Geldig rijbewijs van de chauffeur en SRC 3-vakbekwaamheidsbewijs van het ministerie van Transport, met leesbare QR-code.",
+    "ru": "Действующие водительские права и свидетельство профессиональной компетентности SRC 3 Министерства транспорта с читаемым QR-кодом.",
+    "zh": "司机的有效驾照及交通部签发、二维码可读的 SRC 3 职业资格证书。"
+   }
+  },
+  {
+   "id": "tir_cmr",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen Schengen ülkesindeki bir şirketle iş yapıldığını gösteren, 6 aydan eski olmayan son 3 taşıma belgesi (CMR ve T1 ya da T2).",
+    "en": "Last 3 transport documents (CMR and T1 or T2), no older than 6 months, showing business with a company in the destination Schengen country.",
+    "ar": "آخر 3 مستندات نقل (CMR و T1 أو T2) لا يزيد عمرها على 6 أشهر، تثبت التعامل مع شركة في بلد شنغن المقصود.",
+    "de": "Die letzten 3 Frachtdokumente (CMR und T1 oder T2), nicht älter als 6 Monate, die Geschäfte mit einer Firma im Schengen-Zielland belegen.",
+    "es": "Los 3 últimos documentos de transporte (CMR y T1 o T2), de menos de 6 meses, que prueben negocios con una empresa del país Schengen de destino.",
+    "fr": "Les 3 derniers documents de transport (CMR et T1 ou T2), de moins de 6 mois, prouvant des échanges avec une entreprise du pays Schengen de destination.",
+    "it": "Gli ultimi 3 documenti di trasporto (CMR e T1 o T2), non più vecchi di 6 mesi, che provino affari con un'impresa del paese Schengen di destinazione.",
+    "ja": "目的地のシェンゲン国の会社との取引を示す、6か月以内の直近3件の運送書類（CMRとT1またはT2）。",
+    "nl": "De laatste 3 vervoersdocumenten (CMR en T1 of T2), niet ouder dan 6 maanden, die zaken met een bedrijf in het Schengenland van bestemming aantonen.",
+    "ru": "Последние 3 транспортных документа (CMR и T1 или T2) не старше 6 месяцев, подтверждающие работу с компанией из шенгенской страны назначения.",
+    "zh": "最近 3 份不超过 6 个月的运输单据（CMR 及 T1 或 T2），证明与申根目的国公司有业务往来。"
+   }
+  },
+  {
+   "id": "tir_davet",
+   "grup": "meslek",
+   "kosul": {
+    "meslek": [
+     "tir"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen ülkedeki şirketten şoförün işverenine davet mektubu ya da iş ortaklığı belgesi.",
+    "en": "Invitation letter to the driver's employer, or business partnership certificate, from a company in the destination country.",
+    "ar": "خطاب دعوة لصاحب عمل السائق أو شهادة شراكة تجارية من شركة في بلد الوجهة.",
+    "de": "Einladung an den Arbeitgeber des Fahrers oder Nachweis einer Geschäftspartnerschaft von einer Firma im Zielland.",
+    "es": "Carta de invitación al empleador del conductor, o certificado de asociación comercial, de una empresa del país de destino.",
+    "fr": "Lettre d'invitation à l'employeur du chauffeur, ou certificat de partenariat commercial, émanant d'une entreprise du pays de destination.",
+    "it": "Lettera d'invito al datore di lavoro dell'autista, o certificato di partenariato commerciale, da un'impresa del paese di destinazione.",
+    "ja": "目的地国の会社から運転手の雇用主あての招へい状、または取引提携証明書。",
+    "nl": "Uitnodiging aan de werkgever van de chauffeur, of bewijs van zakelijk partnerschap, van een bedrijf in het land van bestemming.",
+    "ru": "Приглашение работодателю водителя или подтверждение делового партнёрства от компании в стране назначения.",
+    "zh": "目的国公司致司机雇主的邀请函或商业合作证明。"
+   }
+  },
+  {
+   "id": "cocuk",
+   "grup": "ozel",
+   "kosul": {
+    "cocuk": [
+     "evet"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Seyahat etmeyen ebeveynin (veya vasinin) noter onaylı muvafakatnamesi ya da noter onaylı tek velayet belgesi.",
+    "en": "Written consent of the non-travelling parent(s) or guardian(s), certified by a notary, or proof of sole custody certified by a notary.",
+    "ar": "موافقة خطية من الوالد أو الوصي غير المسافر مصدقة لدى كاتب العدل، أو إثبات حضانة منفردة مصدق لدى كاتب العدل.",
+    "de": "Schriftliche, notariell beglaubigte Zustimmung des nicht mitreisenden Elternteils oder Vormunds oder notariell beglaubigter Nachweis des alleinigen Sorgerechts.",
+    "es": "Consentimiento escrito del progenitor o tutor que no viaja, legalizado ante notario, o prueba de custodia exclusiva legalizada ante notario.",
+    "fr": "Consentement écrit du ou des parents ou tuteurs qui ne voyagent pas, certifié par un notaire, ou preuve de garde exclusive certifiée par un notaire.",
+    "it": "Consenso scritto del genitore o tutore che non viaggia, autenticato da un notaio, o prova dell'affidamento esclusivo autenticata da un notaio.",
+    "ja": "同行しない親または後見人の公証を受けた同意書、または公証を受けた単独親権の証明。",
+    "nl": "Notarieel gelegaliseerde schriftelijke toestemming van de niet-meereizende ouder(s) of voogd(en), of notarieel gelegaliseerd bewijs van eenhoofdig gezag.",
+    "ru": "Нотариально заверенное письменное согласие не едущего родителя (опекуна) или нотариально заверенное подтверждение единоличной опеки.",
+    "zh": "不同行的父母一方或监护人经公证的书面同意书，或经公证的单独监护权证明。"
+   }
+  },
+  {
+   "id": "ikamet",
+   "grup": "ozel",
+   "kosul": {
+    "vatandaslik": [
+     "diger"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Türkiye'de, Schengen bölgesinden planlanan çıkış tarihinden sonra en az 3 ay daha geçerli ikamet belgesi.",
+    "en": "Proof of residence in Türkiye valid for at least 3 months after your planned departure from the Schengen area.",
+    "ar": "إقامة في تركيا صالحة 3 أشهر على الأقل بعد موعد المغادرة المخطط من منطقة شنغن.",
+    "de": "Nachweis des Aufenthaltsrechts in der Türkei, gültig mindestens 3 Monate über die geplante Ausreise aus dem Schengen-Raum hinaus.",
+    "es": "Permiso de residencia en Türkiye válido al menos 3 meses después de la salida prevista del espacio Schengen.",
+    "fr": "Titre de séjour en Türkiye valable au moins 3 mois après la date prévue de sortie de l'espace Schengen.",
+    "it": "Permesso di soggiorno in Türkiye valido almeno 3 mesi dopo l'uscita prevista dall'area Schengen.",
+    "ja": "シェンゲン圏からの出国予定日後も3か月以上有効なトルコの在留許可。",
+    "nl": "Verblijfsvergunning in Türkiye, nog minstens 3 maanden geldig na het geplande vertrek uit het Schengengebied.",
+    "ru": "Вид на жительство в Турции, действительный не менее 3 месяцев после планируемого выезда из Шенгенской зоны.",
+    "zh": "土耳其居留证明，在计划离开申根区后至少仍有 3 个月有效期。"
+   }
+  },
+  {
+   "id": "aile_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "aile"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gerekiyorsa davet mektubu: kalış süresi, davet edenle yakınlığınız, davet edenin kimlik numarası (ve varsa o ülkedeki kişisel kimlik kodu), tarih ve imza.",
+    "en": "Invitation, if relevant, stating: length of stay; relation between inviter and applicant; inviter's ID number (and personal identification code of the Member State, if any); date and signature.",
+    "ar": "عند الحاجة، دعوة تذكر: مدة الإقامة؛ صلة الداعي بمقدم الطلب؛ رقم هوية الداعي (ورمز التعريف الشخصي في الدولة العضو إن وجد)؛ التاريخ والتوقيع.",
+    "de": "Gegebenenfalls Einladung mit: Aufenthaltsdauer; Beziehung zwischen Einladendem und Antragsteller; Ausweisnummer des Einladenden (und ggf. persönliche Identifikationsnummer des Mitgliedstaats); Datum und Unterschrift.",
+    "es": "Si procede, invitación con: duración de la estancia; relación entre quien invita y el solicitante; número de identidad de quien invita (y código de identificación personal del Estado miembro, si lo hay); fecha y firma.",
+    "fr": "Le cas échéant, invitation indiquant : durée du séjour ; lien entre l'invitant et le demandeur ; numéro d'identité de l'invitant (et code d'identification personnel de l'État membre, le cas échéant) ; date et signature.",
+    "it": "Se pertinente, invito con: durata del soggiorno; rapporto tra chi invita e il richiedente; numero d'identità di chi invita (e codice di identificazione personale dello Stato membro, se esiste); data e firma.",
+    "ja": "必要に応じて招へい状。記載事項：滞在期間、招へい者と申請者の関係、招へい者の身分証番号（加盟国の個人識別番号があればそれも）、日付と署名。",
+    "nl": "Zo nodig een uitnodiging met: duur van het verblijf; relatie tussen uitnodiger en aanvrager; identiteitsnummer van de uitnodiger (en persoonlijk identificatienummer van de lidstaat, indien van toepassing); datum en handtekening.",
+    "ru": "При необходимости приглашение с указанием: срока пребывания; родства или отношений с приглашающим; номера удостоверения личности приглашающего (и личного идентификационного кода государства-члена, если есть); даты и подписи.",
+    "zh": "如适用，邀请函须写明：停留时长；邀请人与申请人的关系；邀请人的身份证号（及成员国个人识别码，如有）；日期和签名。"
+   }
+  },
+  {
+   "id": "aile_bag",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "aile"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gerekiyorsa akrabalık belgesi.",
+    "en": "Proof of family ties, if relevant.",
+    "ar": "عند الحاجة، إثبات صلة القرابة.",
+    "de": "Gegebenenfalls Nachweis der Verwandtschaft.",
+    "es": "Si procede, prueba del parentesco.",
+    "fr": "Le cas échéant, preuve du lien de parenté.",
+    "it": "Se pertinente, prova del legame familiare.",
+    "ja": "必要に応じて親族関係の証明。",
+    "nl": "Zo nodig bewijs van familieband.",
+    "ru": "При необходимости подтверждение родства.",
+    "zh": "如适用，亲属关系证明。"
+   }
+  },
+  {
+   "id": "aile_sponsor",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "aile"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Masrafları karşılayacak kişinin belgesi ve/veya konaklama belgesi; bazı ülkeler kendi ulusal formunu ister.",
+    "en": "Proof of sponsorship and/or accommodation; some Member States require their own national form.",
+    "ar": "إثبات الكفالة و/أو الإقامة؛ بعض الدول تطلب استمارتها الوطنية الخاصة.",
+    "de": "Nachweis der Kostenübernahme und/oder der Unterkunft; manche Staaten verlangen ein eigenes nationales Formular.",
+    "es": "Prueba de patrocinio y/o alojamiento; algunos Estados exigen su propio formulario nacional.",
+    "fr": "Preuve de prise en charge et/ou d'hébergement ; certains États membres exigent leur propre formulaire national.",
+    "it": "Prova della presa in carico e/o dell'alloggio; alcuni Stati richiedono un proprio modulo nazionale.",
+    "ja": "費用負担および/または宿泊の証明。国によっては独自の様式を求めます。",
+    "nl": "Bewijs van garantstelling en/of verblijf; sommige lidstaten eisen hun eigen nationale formulier.",
+    "ru": "Подтверждение спонсорства и/или проживания; некоторые государства требуют собственную национальную форму.",
+    "zh": "担保证明和/或住宿证明；部分成员国要求填写本国表格。"
+   }
+  },
+  {
+   "id": "is_banka",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "is"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Şirketin son 3 ayın hareketlerini gösteren banka hesap dökümü gibi geçim belgeleri.",
+    "en": "Proof of means of subsistence, such as the company's bank statement showing the last 3 months of movements.",
+    "ar": "إثبات وسائل العيش، مثل كشف حساب الشركة لآخر 3 أشهر.",
+    "de": "Nachweis der Mittel für den Lebensunterhalt, z. B. Kontoauszug der Firma mit den Bewegungen der letzten 3 Monate.",
+    "es": "Prueba de medios de subsistencia, por ejemplo extracto bancario de la empresa con los movimientos de los últimos 3 meses.",
+    "fr": "Preuve des moyens de subsistance, par exemple relevé bancaire de l'entreprise montrant les mouvements des 3 derniers mois.",
+    "it": "Prova dei mezzi di sussistenza, ad esempio estratto conto dell'impresa con i movimenti degli ultimi 3 mesi.",
+    "ja": "滞在費の証明（例：会社の直近3か月の銀行取引明細書）。",
+    "nl": "Bewijs van middelen van bestaan, bijvoorbeeld een bankafschrift van het bedrijf met de mutaties van de laatste 3 maanden.",
+    "ru": "Подтверждение средств к существованию, например банковская выписка компании за последние 3 месяца.",
+    "zh": "生活费用证明，例如公司最近 3 个月流水的银行对账单。"
+   }
+  },
+  {
+   "id": "is_fuar",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "is"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Fuara katılıyorsanız giriş kartı ya da katılım belgesi.",
+    "en": "For a trade fair: entry card or proof of participation.",
+    "ar": "لحضور معرض: بطاقة الدخول أو إثبات المشاركة.",
+    "de": "Bei Messebesuch: Eintrittskarte oder Teilnahmenachweis.",
+    "es": "Para una feria: entrada o prueba de participación.",
+    "fr": "Pour un salon : carte d'entrée ou preuve de participation.",
+    "it": "Per una fiera: biglietto d'ingresso o prova di partecipazione.",
+    "ja": "見本市の場合：入場券または参加証明。",
+    "nl": "Voor een beurs: toegangskaart of bewijs van deelname.",
+    "ru": "Для выставки: входной билет или подтверждение участия.",
+    "zh": "参加展会：入场证或参展证明。"
+   }
+  },
+  {
+   "id": "is_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "is"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen ülkedeki şirketten ziyaretin amacını ve süresini belirten davet; gönderen şirketin yazısında da amaç ve süre yer almalı; kalış masraflarını kimin karşılayacağı bilgisi.",
+    "en": "Invitation from the company in the destination country stating purpose and length of the visit; the sending company's letter must also state purpose and length; information on who covers the costs of the stay.",
+    "ar": "دعوة من الشركة في بلد الوجهة تذكر غرض الزيارة ومدتها؛ ويجب أن يذكرهما خطاب الشركة المُرسِلة أيضًا؛ ومعلومات عن الجهة التي تتحمل تكاليف الإقامة.",
+    "de": "Einladung der Firma im Zielland mit Zweck und Dauer des Besuchs; auch das Schreiben der entsendenden Firma muss Zweck und Dauer nennen; Angaben dazu, wer die Aufenthaltskosten trägt.",
+    "es": "Invitación de la empresa del país de destino con el motivo y la duración de la visita; la carta de la empresa que envía también debe indicarlos; información sobre quién cubre los gastos de la estancia.",
+    "fr": "Invitation de l'entreprise du pays de destination précisant le but et la durée de la visite ; la lettre de l'entreprise d'envoi doit aussi les préciser ; information sur qui couvre les frais du séjour.",
+    "it": "Invito dell'impresa nel paese di destinazione con scopo e durata della visita; anche la lettera dell'impresa che invia deve indicarli; informazioni su chi copre le spese del soggiorno.",
+    "ja": "目的地国の会社からの招へい状（訪問目的と期間を記載）。派遣元会社の書簡にも目的と期間を記載し、滞在費の負担者を明記。",
+    "nl": "Uitnodiging van het bedrijf in het land van bestemming met doel en duur van het bezoek; ook de brief van het zendende bedrijf moet doel en duur vermelden; informatie over wie de verblijfskosten draagt.",
+    "ru": "Приглашение от компании в стране назначения с целью и сроком визита; письмо направляющей компании тоже должно указывать цель и срок; сведения о том, кто оплачивает пребывание.",
+    "zh": "目的国公司的邀请函，写明访问目的和时长；派出公司的信函也须写明；并说明由谁承担停留费用。"
+   }
+  },
+  {
+   "id": "kultur_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "kultur"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Organizatörden davet, kültürel hizmet sağlayıcıyla sözleşme ya da sanatsal çalışma daveti: amaç ve süre, iş birliği, masrafları kimin karşıladığı, imzalayanın iletişim bilgisi ve unvanı, tarih ve imza.",
+    "en": "Invitation from the organiser, contract with the cultural service provider or invitation to a creative work, stating purpose and length of stay, the cooperation, who pays, the signer's contact details and position, date and signature.",
+    "ar": "دعوة من المنظِّم أو عقد مع مقدم الخدمة الثقافية أو دعوة لعمل إبداعي، تذكر الغرض والمدة والتعاون ومن يدفع التكاليف وبيانات الموقّع ومنصبه والتاريخ والتوقيع.",
+    "de": "Einladung des Veranstalters, Vertrag mit dem Kulturdienstleister oder Einladung zu einem künstlerischen Werk mit Zweck und Dauer, Zusammenarbeit, Kostenträger, Kontaktdaten und Funktion der unterzeichnenden Person, Datum und Unterschrift.",
+    "es": "Invitación del organizador, contrato con el proveedor cultural o invitación a una obra creativa, con motivo y duración, cooperación, quién paga, datos de contacto y cargo del firmante, fecha y firma.",
+    "fr": "Invitation de l'organisateur, contrat avec le prestataire culturel ou invitation à une œuvre de création, précisant but et durée du séjour, coopération, prise en charge des frais, coordonnées et fonction du signataire, date et signature.",
+    "it": "Invito dell'organizzatore, contratto con il fornitore di servizi culturali o invito a un'opera creativa, con scopo e durata, collaborazione, chi paga, recapiti e qualifica del firmatario, data e firma.",
+    "ja": "主催者の招へい状、文化サービス提供者との契約、または創作活動への招へい。目的と期間、協力内容、費用負担者、署名者の連絡先と役職、日付と署名を記載。",
+    "nl": "Uitnodiging van de organisator, contract met de culturele dienstverlener of uitnodiging voor een creatief werk, met doel en duur, samenwerking, wie de kosten draagt, contactgegevens en functie van de ondertekenaar, datum en handtekening.",
+    "ru": "Приглашение организатора, договор с поставщиком культурных услуг или приглашение к творческой работе с указанием цели и срока, характера сотрудничества, плательщика расходов, контактов и должности подписавшего, даты и подписи.",
+    "zh": "主办方邀请函、与文化服务方的合同或创作邀请，写明目的和时长、合作关系、费用承担方、签字人联系方式和职务、日期和签名。"
+   }
+  },
+  {
+   "id": "spor_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "spor"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Spor kulübü ya da federasyonundan davet veya katılımı gösteren akreditasyon: etkinliğin düzeyi, amaç ve süre, iş birliği, masrafları kimin karşıladığı, imzalayanın iletişim bilgisi, tarih ve imza.",
+    "en": "Invitation from the sports club or federation, or accreditation confirming participation, stating the level of the event, purpose and length of stay, cooperation, who pays, the signer's contact details, date and signature.",
+    "ar": "دعوة من النادي أو الاتحاد الرياضي أو اعتماد يؤكد المشاركة، يذكر مستوى الفعالية والغرض والمدة والتعاون ومن يدفع وبيانات الموقّع والتاريخ والتوقيع.",
+    "de": "Einladung des Sportvereins oder -verbands oder Akkreditierung mit Niveau der Veranstaltung, Zweck und Dauer, Zusammenarbeit, Kostenträger, Kontaktdaten der unterzeichnenden Person, Datum und Unterschrift.",
+    "es": "Invitación del club o federación deportiva, o acreditación de participación, con nivel del evento, motivo y duración, cooperación, quién paga, datos de contacto del firmante, fecha y firma.",
+    "fr": "Invitation du club ou de la fédération sportive, ou accréditation confirmant la participation, précisant le niveau de l'événement, but et durée du séjour, coopération, prise en charge des frais, coordonnées du signataire, date et signature.",
+    "it": "Invito della società o federazione sportiva, o accredito che confermi la partecipazione, con livello dell'evento, scopo e durata, collaborazione, chi paga, recapiti del firmatario, data e firma.",
+    "ja": "スポーツクラブ・連盟の招へい状または参加を確認する認定証。大会のレベル、目的と期間、協力内容、費用負担者、署名者の連絡先、日付と署名を記載。",
+    "nl": "Uitnodiging van de sportclub of -bond, of accreditatie die deelname bevestigt, met niveau van het evenement, doel en duur, samenwerking, wie betaalt, contactgegevens van de ondertekenaar, datum en handtekening.",
+    "ru": "Приглашение спортивного клуба или федерации либо аккредитация с указанием уровня мероприятия, цели и срока, сотрудничества, плательщика расходов, контактов подписавшего, даты и подписи.",
+    "zh": "体育俱乐部或协会的邀请函或参赛资格证明，写明赛事级别、目的和时长、合作关系、费用承担方、签字人联系方式、日期和签名。"
+   }
+  },
+  {
+   "id": "spor_tr",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "spor"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Türkiye'deki spor kulübünüzden ya da federasyonunuzdan destek yazısı.",
+    "en": "Supporting letter from your sports club or federation in Türkiye.",
+    "ar": "خطاب دعم من ناديك أو اتحادك الرياضي في تركيا.",
+    "de": "Unterstützungsschreiben Ihres Sportvereins oder -verbands in der Türkei.",
+    "es": "Carta de apoyo de su club o federación deportiva en Türkiye.",
+    "fr": "Lettre de soutien de votre club ou fédération sportive en Türkiye.",
+    "it": "Lettera di sostegno della sua società o federazione sportiva in Türkiye.",
+    "ja": "トルコの所属スポーツクラブまたは連盟の支援レター。",
+    "nl": "Steunbrief van uw sportclub of sportbond in Türkiye.",
+    "ru": "Письмо поддержки от вашего спортивного клуба или федерации в Турции.",
+    "zh": "您在土耳其的体育俱乐部或协会出具的支持信。"
+   }
+  },
+  {
+   "id": "egitim_davet",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Gidilen ülkedeki üniversite ya da araştırma merkezinden asıl davet mektubu.",
+    "en": "Original invitation letter from the university or research centre in the destination country.",
+    "ar": "خطاب الدعوة الأصلي من الجامعة أو مركز البحث في بلد الوجهة.",
+    "de": "Original-Einladungsschreiben der Hochschule oder Forschungseinrichtung im Zielland.",
+    "es": "Carta de invitación original de la universidad o centro de investigación del país de destino.",
+    "fr": "Lettre d'invitation originale de l'université ou du centre de recherche du pays de destination.",
+    "it": "Lettera d'invito originale dell'università o del centro di ricerca nel paese di destinazione.",
+    "ja": "目的地国の大学または研究機関からの招へい状の原本。",
+    "nl": "Originele uitnodigingsbrief van de universiteit of het onderzoekscentrum in het land van bestemming.",
+    "ru": "Оригинал приглашения от университета или исследовательского центра в стране назначения.",
+    "zh": "目的国大学或研究中心的邀请函原件。"
+   }
+  },
+  {
+   "id": "egitim_ajans",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "AB programı kapsamında desteklendiğinizi gösteren Türkiye Ulusal Ajansı (AB Eğitim ve Gençlik Programları Merkezi) ya da TÜBİTAK yazısı.",
+    "en": "Letter from the Turkish National Agency (Centre for EU Education and Youth Programmes) or TÜBİTAK confirming support under an EU programme.",
+    "ar": "خطاب من الوكالة الوطنية التركية (مركز برامج الاتحاد الأوروبي للتعليم والشباب) أو من TÜBİTAK يؤكد الدعم ضمن برنامج أوروبي.",
+    "de": "Schreiben der Türkischen Nationalagentur (Zentrum für EU-Bildungs- und Jugendprogramme) oder von TÜBİTAK über die Förderung durch ein EU-Programm.",
+    "es": "Carta de la Agencia Nacional turca (Centro de Programas de la UE de Educación y Juventud) o de TÜBİTAK que confirme el apoyo de un programa de la UE.",
+    "fr": "Lettre de l'Agence nationale turque (Centre des programmes de l'UE pour l'éducation et la jeunesse) ou du TÜBİTAK confirmant le soutien au titre d'un programme de l'UE.",
+    "it": "Lettera dell'Agenzia nazionale turca (Centro per i programmi UE per l'istruzione e la gioventù) o di TÜBİTAK che confermi il sostegno di un programma UE.",
+    "ja": "EUプログラムの支援を受けていることを確認する、トルコ国家機関（EU教育・青少年プログラムセンター）またはTÜBİTAKの書簡。",
+    "nl": "Brief van het Turkse Nationaal Agentschap (Centrum voor EU-onderwijs- en jeugdprogramma's) of van TÜBİTAK die steun via een EU-programma bevestigt.",
+    "ru": "Письмо Национального агентства Турции (Центр программ ЕС в сфере образования и молодёжи) или TÜBİTAK о поддержке по программе ЕС.",
+    "zh": "土耳其国家署（欧盟教育与青年项目中心）或 TÜBİTAK 出具的、确认获欧盟项目资助的信函。"
+   }
+  },
+  {
+   "id": "egitim_isveren",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "egitim"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Öğretmen ya da öğretim üyesiyseniz işveren yazısı ve/veya izin onayı.",
+    "en": "Employer's letter and/or leave approval if you are a teacher or professor.",
+    "ar": "خطاب صاحب العمل و/أو موافقة الإجازة إذا كنت معلمًا أو أستاذًا جامعيًا.",
+    "de": "Schreiben des Arbeitgebers und/oder Urlaubsgenehmigung, wenn Sie Lehrkraft oder Hochschullehrer sind.",
+    "es": "Carta del empleador y/o permiso si es profesor o docente universitario.",
+    "fr": "Lettre de l'employeur et/ou autorisation de congé si vous êtes enseignant ou professeur.",
+    "it": "Lettera del datore di lavoro e/o approvazione delle ferie se lei è insegnante o docente.",
+    "ja": "教員・大学教員の場合は雇用主の書簡および/または休暇承認書。",
+    "nl": "Werkgeversverklaring en/of verlofgoedkeuring als u leraar of docent bent.",
+    "ru": "Письмо работодателя и/или подтверждение отпуска, если вы учитель или преподаватель вуза.",
+    "zh": "如您是教师或大学教员，需雇主信函和/或准假证明。"
+   }
+  },
+  {
+   "id": "tedavi_rapor",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Türkiye'deki doktorunuzdan ya da sağlık kuruluşundan belge.",
+    "en": "Certificate from a doctor or medical institution in your country of residence.",
+    "ar": "شهادة من طبيب أو مؤسسة طبية في بلد إقامتك.",
+    "de": "Bescheinigung eines Arztes oder einer medizinischen Einrichtung in Ihrem Wohnsitzland.",
+    "es": "Certificado de un médico o centro sanitario de su país de residencia.",
+    "fr": "Certificat d'un médecin ou d'un établissement médical de votre pays de résidence.",
+    "it": "Certificato di un medico o di una struttura sanitaria del suo paese di residenza.",
+    "ja": "居住国の医師または医療機関の証明書。",
+    "nl": "Verklaring van een arts of medische instelling in uw woonland.",
+    "ru": "Справка от врача или медицинского учреждения в стране проживания.",
+    "zh": "居住国医生或医疗机构出具的证明。"
+   }
+  },
+  {
+   "id": "tedavi_kabul",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Tedaviyi yapacak kurumdan, tedaviyi yapabileceğini, sizi kabul edeceğini ve tedavinin maliyetini belirten resmî belge.",
+    "en": "Official document from the receiving medical institution confirming it can carry out the treatment, will accept you, and the cost of treatment.",
+    "ar": "مستند رسمي من المؤسسة الطبية المستقبِلة يؤكد قدرتها على العلاج وقبولك، ويذكر تكلفة العلاج.",
+    "de": "Offizielles Dokument der behandelnden Einrichtung, dass sie die Behandlung durchführen kann, Sie aufnimmt, und mit den Behandlungskosten.",
+    "es": "Documento oficial del centro receptor que confirme que puede realizar el tratamiento y le admitirá, con el coste del tratamiento.",
+    "fr": "Document officiel de l'établissement d'accueil confirmant qu'il peut assurer le traitement, qu'il vous accueillera, et indiquant son coût.",
+    "it": "Documento ufficiale della struttura ricevente che confermi di poter eseguire la cura e di accoglierla, con il costo del trattamento.",
+    "ja": "受け入れ医療機関が治療可能で受け入れることを確認し、治療費を記載した公式文書。",
+    "nl": "Officieel document van de ontvangende instelling dat zij de behandeling kan uitvoeren en u zal opnemen, met de kosten van de behandeling.",
+    "ru": "Официальный документ принимающего медучреждения о том, что оно может провести лечение и примет вас, с указанием стоимости.",
+    "zh": "接收医疗机构的正式文件，确认可进行治疗并接收您，并写明治疗费用。"
+   }
+  },
+  {
+   "id": "tedavi_para",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Tedaviyi ve ilgili masrafları karşılayacak maddi gücünüzü gösteren belge; varsa ön ödeme belgesi.",
+    "en": "Proof of sufficient means to pay for the treatment and related costs; proof of prepayment, if relevant.",
+    "ar": "إثبات وسائل مالية كافية لدفع العلاج والنفقات المرتبطة؛ وإثبات الدفع المسبق إن وجد.",
+    "de": "Nachweis ausreichender Mittel für Behandlung und Nebenkosten; gegebenenfalls Nachweis einer Vorauszahlung.",
+    "es": "Prueba de medios suficientes para pagar el tratamiento y los gastos relacionados; prueba de pago anticipado, si procede.",
+    "fr": "Preuve de moyens suffisants pour payer le traitement et les frais liés ; preuve de paiement anticipé, le cas échéant.",
+    "it": "Prova di mezzi sufficienti per pagare la cura e le spese connesse; prova di pagamento anticipato, se pertinente.",
+    "ja": "治療費と関連費用を支払える十分な資金の証明。前払いがあればその証明。",
+    "nl": "Bewijs van voldoende middelen voor de behandeling en bijkomende kosten; zo nodig bewijs van vooruitbetaling.",
+    "ru": "Подтверждение достаточных средств на лечение и сопутствующие расходы; при наличии — подтверждение предоплаты.",
+    "zh": "足以支付治疗及相关费用的资金证明；如有，预付款证明。"
+   }
+  },
+  {
+   "id": "tedavi_yazisma",
+   "grup": "amac",
+   "kosul": {
+    "amac": [
+     "tedavi"
+    ]
+   },
+   "kaynak": "hl",
+   "ad": {
+    "tr": "Varsa gönderen doktorla tedavi edecek hastane arasındaki yazışmalar.",
+    "en": "Correspondence between the referring doctor and the receiving hospital, if available.",
+    "ar": "المراسلات بين الطبيب المحيل والمستشفى المستقبِل إن وجدت.",
+    "de": "Falls vorhanden, Schriftverkehr zwischen überweisendem Arzt und aufnehmendem Krankenhaus.",
+    "es": "Si existe, correspondencia entre el médico remitente y el hospital receptor.",
+    "fr": "Le cas échéant, correspondance entre le médecin traitant et l'hôpital d'accueil.",
+    "it": "Se disponibile, corrispondenza tra il medico inviante e l'ospedale ricevente.",
+    "ja": "あれば、紹介元の医師と受け入れ病院とのやりとり。",
+    "nl": "Indien beschikbaar, correspondentie tussen de verwijzende arts en het ontvangende ziekenhuis.",
+    "ru": "При наличии — переписка между направляющим врачом и принимающей больницей.",
+    "zh": "如有，转诊医生与接收医院之间的往来函件。"
+   }
+  }
+ ],
+ "uyarilar": [
+  {
+   "id": "zaman",
+   "kosul": null,
+   "tur": "kural",
+   "kaynak": "turizm",
+   "metin": {
+    "tr": "Başvuru en erken yolculuktan 6 ay, en geç 15 gün önce yapılabilir. İnceleme süresi 15 gündür; ek inceleme gerekirse 45 güne kadar uzayabilir. Parmak izi için başvuruyu şahsen yaparsınız (12 yaş altı parmak izi vermez).",
+    "en": "You can apply at the earliest 6 months and at the latest 15 days before your trip. Processing takes 15 days and can be extended to up to 45 days if further checks are needed. You apply in person to give fingerprints (children under 12 do not).",
+    "ar": "يمكنك التقديم قبل الرحلة بـ6 أشهر كحد أقصى و15 يومًا كحد أدنى. تستغرق المعالجة 15 يومًا وقد تمتد حتى 45 يومًا إذا لزم فحص إضافي. يتم التقديم شخصيًا لأخذ البصمات (الأطفال دون 12 عامًا لا يقدمون بصمات).",
+    "de": "Sie können frühestens 6 Monate und spätestens 15 Tage vor der Reise beantragen. Die Bearbeitung dauert 15 Tage und kann bei weiterer Prüfung auf bis zu 45 Tage verlängert werden. Für die Fingerabdrücke beantragen Sie persönlich (Kinder unter 12 geben keine ab).",
+    "es": "Puede presentar la solicitud como pronto 6 meses y como tarde 15 días antes del viaje. La tramitación tarda 15 días y puede ampliarse hasta 45 si hace falta un examen adicional. Se presenta en persona para tomar las huellas dactilares (los menores de 12 no las dan).",
+    "fr": "Vous pouvez déposer la demande au plus tôt 6 mois et au plus tard 15 jours avant le voyage. Le traitement prend 15 jours et peut aller jusqu'à 45 jours en cas d'examen approfondi. Vous déposez en personne pour les empreintes digitales (pas avant 12 ans).",
+    "it": "La domanda può essere presentata al più presto 6 mesi e al più tardi 15 giorni prima del viaggio. L'esame richiede 15 giorni e può arrivare a 45 se servono ulteriori verifiche. Si presenta di persona per le impronte digitali (i minori di 12 anni non le lasciano).",
+    "ja": "申請は出発の6か月前から15日前までに行えます。審査期間は15日で、追加審査が必要な場合は最長45日まで延びることがあります。指紋採取のため本人が申請します（12歳未満は不要）。",
+    "nl": "U kunt ten vroegste 6 maanden en uiterlijk 15 dagen voor de reis aanvragen. De behandeling duurt 15 dagen en kan bij nader onderzoek tot 45 dagen duren. U vraagt persoonlijk aan voor de vingerafdrukken (kinderen onder 12 geven die niet).",
+    "ru": "Подать заявление можно не раньше чем за 6 месяцев и не позже чем за 15 дней до поездки. Рассмотрение занимает 15 дней и при дополнительной проверке может продлиться до 45 дней. Подача — лично, для сдачи отпечатков пальцев (дети до 12 лет их не сдают).",
+    "zh": "最早可在出发前 6 个月、最晚在出发前 15 天递交申请。审理需 15 天，如需进一步审查最长可延至 45 天。须本人递交以采集指纹（12 岁以下儿童免采）。"
+   }
+  },
+  {
+   "id": "k90",
+   "kosul": null,
+   "tur": "kural",
+   "kaynak": "k90",
+   "metin": {
+    "tr": "Kısa süreli Schengen vizesiyle herhangi bir 180 günlük dönemde en fazla 90 gün kalabilirsiniz.",
+    "en": "With a short-stay Schengen visa you may stay at most 90 days in any 180-day period.",
+    "ar": "بتأشيرة شنغن قصيرة الإقامة يمكنك البقاء 90 يومًا كحد أقصى خلال أي فترة مدتها 180 يومًا.",
+    "de": "Mit einem Schengen-Visum für kurzfristige Aufenthalte dürfen Sie höchstens 90 Tage innerhalb eines Zeitraums von 180 Tagen bleiben.",
+    "es": "Con un visado Schengen de estancia corta puede permanecer como máximo 90 días en cualquier periodo de 180 días.",
+    "fr": "Avec un visa Schengen de court séjour, vous pouvez rester au maximum 90 jours sur toute période de 180 jours.",
+    "it": "Con un visto Schengen di breve durata può restare al massimo 90 giorni in qualsiasi periodo di 180 giorni.",
+    "ja": "シェンゲン短期滞在ビザでは、任意の180日間に最大90日まで滞在できます。",
+    "nl": "Met een Schengenvisum voor kort verblijf mag u hoogstens 90 dagen in elke periode van 180 dagen blijven.",
+    "ru": "По краткосрочной шенгенской визе можно находиться не более 90 дней в любой период 180 дней.",
+    "zh": "持申根短期签证，在任何 180 天内最多停留 90 天。"
+   }
+  },
+  {
+   "id": "uzun",
+   "kosul": {
+    "sure": [
+     "uzun"
+    ]
+   },
+   "tur": "kural",
+   "kaynak": "k90",
+   "metin": {
+    "tr": "90 günden uzun kalış kısa süreli Schengen vizesiyle olmaz; gideceğiniz ülkenin ulusal (uzun süreli) vize ya da oturum izni kurallarına bakın. Bu sihirbazın listesi o başvurular için geçerli değildir.",
+    "en": "Stays longer than 90 days are not possible with a short-stay Schengen visa; check the destination country's national (long-stay) visa or residence permit rules. This checklist does not apply to those applications.",
+    "ar": "الإقامة لأكثر من 90 يومًا غير ممكنة بتأشيرة شنغن قصيرة الإقامة؛ راجع قواعد بلد الوجهة للتأشيرة الوطنية (طويلة الإقامة) أو تصريح الإقامة. هذه القائمة لا تنطبق على تلك الطلبات.",
+    "de": "Aufenthalte über 90 Tage sind mit einem Schengen-Visum für kurzfristige Aufenthalte nicht möglich; prüfen Sie die Regeln des Ziellandes für nationale Visa (Langzeitvisa) oder Aufenthaltstitel. Diese Liste gilt dafür nicht.",
+    "es": "Una estancia de más de 90 días no es posible con un visado Schengen de estancia corta; consulte las normas del país de destino sobre visado nacional (larga duración) o permiso de residencia. Esta lista no se aplica a esas solicitudes.",
+    "fr": "Un séjour de plus de 90 jours n'est pas possible avec un visa Schengen de court séjour ; consultez les règles du pays de destination pour le visa national (long séjour) ou le titre de séjour. Cette liste ne s'applique pas à ces demandes.",
+    "it": "Un soggiorno oltre 90 giorni non è possibile con un visto Schengen di breve durata; consulti le regole del paese di destinazione per il visto nazionale (lunga durata) o il permesso di soggiorno. Questo elenco non vale per tali domande.",
+    "ja": "90日を超える滞在はシェンゲン短期滞在ビザではできません。目的地国の国内（長期）ビザまたは在留許可の規則を確認してください。このリストはそれらの申請には適用されません。",
+    "nl": "Een verblijf langer dan 90 dagen kan niet met een Schengenvisum voor kort verblijf; bekijk de regels van het land van bestemming voor een nationaal visum (lang verblijf) of verblijfsvergunning. Deze lijst geldt daar niet voor.",
+    "ru": "Пребывание дольше 90 дней по краткосрочной шенгенской визе невозможно; смотрите правила страны назначения о национальной (долгосрочной) визе или виде на жительство. Этот список к таким заявлениям не относится.",
+    "zh": "申根短期签证不能停留超过 90 天；请查看目的国的国家（长期）签证或居留许可规定。本清单不适用于此类申请。"
+   }
+  },
+  {
+   "id": "ortak",
+   "kosul": null,
+   "tur": "kural",
+   "kaynak": "hl",
+   "metin": {
+    "tr": "Bu liste AB'nin Türkiye'deki Schengen konsoloslukları için belirlediği ortak (uyumlaştırılmış) belge listesine dayanır.",
+    "en": "This list is based on the EU's harmonised list of supporting documents for Schengen consulates in Türkiye.",
+    "ar": "تستند هذه القائمة إلى قائمة الاتحاد الأوروبي الموحدة للمستندات الخاصة بقنصليات شنغن في تركيا.",
+    "de": "Diese Liste beruht auf der harmonisierten EU-Liste der Belege für die Schengen-Konsulate in der Türkei.",
+    "es": "Esta lista se basa en la lista armonizada de la UE de documentos justificativos para los consulados Schengen en Türkiye.",
+    "fr": "Cette liste repose sur la liste harmonisée de l'UE des justificatifs pour les consulats Schengen en Türkiye.",
+    "it": "L'elenco si basa sull'elenco armonizzato UE dei documenti giustificativi per i consolati Schengen in Türkiye.",
+    "ja": "このリストは、トルコにあるシェンゲン各国領事館向けのEU共通（調和）書類リストに基づいています。",
+    "nl": "Deze lijst is gebaseerd op de geharmoniseerde EU-lijst van bewijsstukken voor Schengenconsulaten in Türkiye.",
+    "ru": "Список основан на гармонизированном перечне документов ЕС для шенгенских консульств в Турции.",
+    "zh": "本清单依据欧盟为土耳其境内申根领事馆制定的统一证明文件清单。"
+   }
+  },
+  {
+   "id": "ulke_liste",
+   "kosul": null,
+   "tur": "oneri",
+   "kaynak": null,
+   "metin": {
+    "tr": "Başvurudan önce gideceğiniz ülkenin resmî vize sayfasındaki ve yetkili aracı kurumundaki güncel listeyi de kontrol edin; konsolosluk ayrıca belge isteyebilir.",
+    "en": "Before applying, also check the current list on the destination country's official visa page and with its authorised visa centre; the consulate may ask for more documents.",
+    "ar": "قبل التقديم، راجع أيضًا القائمة الحالية في صفحة التأشيرات الرسمية لبلد الوجهة ولدى مركز التأشيرات المعتمد؛ وقد تطلب القنصلية مستندات إضافية.",
+    "de": "Prüfen Sie vor dem Antrag auch die aktuelle Liste auf der offiziellen Visaseite des Ziellandes und beim zugelassenen Visazentrum; das Konsulat kann weitere Unterlagen verlangen.",
+    "es": "Antes de solicitar, compruebe también la lista vigente en la página oficial de visados del país de destino y en su centro de visados autorizado; el consulado puede pedir más documentos.",
+    "fr": "Avant de déposer, vérifiez aussi la liste actuelle sur la page visa officielle du pays de destination et auprès de son centre de visas agréé ; le consulat peut demander d'autres documents.",
+    "it": "Prima della domanda controlli anche l'elenco aggiornato sulla pagina ufficiale visti del paese di destinazione e presso il suo centro visti autorizzato; il consolato può chiedere altri documenti.",
+    "ja": "申請前に、目的地国の公式ビザページと認定ビザセンターの最新リストも確認してください。領事館が追加書類を求めることがあります。",
+    "nl": "Controleer voor de aanvraag ook de actuele lijst op de officiële visumpagina van het land van bestemming en bij het erkende visumcentrum; het consulaat kan meer documenten vragen.",
+    "ru": "Перед подачей проверьте и актуальный список на официальной визовой странице страны назначения и в её уполномоченном визовом центре; консульство может запросить дополнительные документы.",
+    "zh": "递交前，请同时查看目的国官方签证页面及其授权签证中心的最新清单；领事馆可能要求补充材料。"
+   }
+  },
+  {
+   "id": "sahte",
+   "kosul": null,
+   "tur": "oneri",
+   "kaynak": null,
+   "metin": {
+    "tr": "Randevuyu ve ödemeyi yalnızca resmî site ya da yetkili aracı kurum üzerinden yapın. Emin olmadığınız siteyi \"Bu site resmi mi?\" aracıyla kontrol edin.",
+    "en": "Book appointments and pay only through the official website or the authorised visa centre. Check any site you are unsure about with the \"Is this site official?\" tool.",
+    "ar": "احجز المواعيد وادفع فقط عبر الموقع الرسمي أو مركز التأشيرات المعتمد. تحقق من أي موقع تشك فيه بأداة «هل هذا الموقع رسمي؟».",
+    "de": "Buchen und bezahlen Sie Termine nur über die offizielle Website oder das zugelassene Visazentrum. Prüfen Sie unsichere Seiten mit dem Werkzeug „Ist diese Seite offiziell?“.",
+    "es": "Reserve citas y pague solo a través del sitio oficial o del centro de visados autorizado. Compruebe cualquier sitio dudoso con la herramienta «¿Es oficial este sitio?».",
+    "fr": "Ne réservez et ne payez qu'auprès du site officiel ou du centre de visas agréé. Vérifiez tout site douteux avec l'outil « Ce site est-il officiel ? ».",
+    "it": "Prenoti e paghi solo tramite il sito ufficiale o il centro visti autorizzato. Verifichi i siti dubbi con lo strumento «Questo sito è ufficiale?».",
+    "ja": "予約と支払いは公式サイトまたは認定ビザセンターでのみ行ってください。不安なサイトは「このサイトは公式？」ツールで確認しましょう。",
+    "nl": "Boek en betaal afspraken alleen via de officiële website of het erkende visumcentrum. Controleer twijfelachtige sites met de tool \"Is deze site officieel?\".",
+    "ru": "Записывайтесь и платите только через официальный сайт или уполномоченный визовый центр. Сомнительный сайт проверьте инструментом «Это официальный сайт?».",
+    "zh": "只通过官方网站或授权签证中心预约和付款。对可疑网站，请用“这个网站是官方的吗？”工具核实。"
+   }
+  },
+  {
+   "id": "meslek_diger",
+   "kosul": {
+    "meslek": [
+     "diger"
+    ]
+   },
+   "tur": "oneri",
+   "kaynak": null,
+   "metin": {
+    "tr": "Ortak listede durumunuza özel bir belge yok. Geliriniz yoksa masraflarınızı kimin karşılayacağını gösteren belgeyi konsolosluğa ya da aracı kuruma sorun.",
+    "en": "The harmonised list has no specific document for your situation. If you have no income of your own, ask the consulate or visa centre how to prove who covers your costs.",
+    "ar": "لا تتضمن القائمة الموحدة مستندًا خاصًا بوضعك. إن لم يكن لك دخل خاص، اسأل القنصلية أو مركز التأشيرات كيف تثبت من يتحمل نفقاتك.",
+    "de": "Die harmonisierte Liste nennt für Ihre Situation kein besonderes Dokument. Wenn Sie kein eigenes Einkommen haben, fragen Sie Konsulat oder Visazentrum, wie Sie nachweisen, wer Ihre Kosten trägt.",
+    "es": "La lista armonizada no prevé un documento específico para su situación. Si no tiene ingresos propios, pregunte al consulado o al centro de visados cómo demostrar quién cubre sus gastos.",
+    "fr": "La liste harmonisée ne prévoit pas de document propre à votre situation. Sans revenu personnel, demandez au consulat ou au centre de visas comment prouver qui prend en charge vos frais.",
+    "it": "L'elenco armonizzato non prevede un documento specifico per la sua situazione. Se non ha un reddito proprio, chieda al consolato o al centro visti come dimostrare chi copre le spese.",
+    "ja": "共通リストにはあなたの状況に特化した書類がありません。自身の収入がない場合は、費用負担者の証明方法を領事館またはビザセンターに確認してください。",
+    "nl": "De geharmoniseerde lijst noemt geen specifiek document voor uw situatie. Hebt u geen eigen inkomen, vraag dan het consulaat of visumcentrum hoe u aantoont wie uw kosten draagt.",
+    "ru": "В гармонизированном списке нет отдельного документа для вашей ситуации. Если у вас нет собственного дохода, уточните в консульстве или визовом центре, как подтвердить, кто оплачивает ваши расходы.",
+    "zh": "统一清单中没有针对您情况的专门文件。如您没有个人收入，请向领事馆或签证中心询问如何证明由谁承担费用。"
+   }
+  }
+ ],
+ "sonuclar": {
+  "DE": {
+   "ad": "Almanya",
+   "basvuru_ref": "basvuru/ulkeler.json#DE",
+   "resmi": {
+    "ad": "Almanya'nın Türkiye temsilcilikleri, Vize başvurusu",
+    "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"
+   },
+   "nereye": "Schengen vizesi başvuruları, Almanya'nın vize bölümleri adına yalnızca iDATA tarafından alınır.",
+   "araci": {
+    "ad": "iDATA",
+    "alan": "idata.com.tr"
+   },
+   "alanlar": [
+    "diplo.de",
+    "idata.com.tr"
+   ],
+   "rehber": "#basvuru-de"
+  },
+  "IT": {
+   "ad": "İtalya",
+   "basvuru_ref": "basvuru/ulkeler.json#IT",
+   "resmi": {
+    "ad": "İtalya Ankara Büyükelçiliği, Dove chiedere un visto",
+    "url": "https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+   },
+   "nereye": "Vize başvuruları İtalya temsilciliklerinin yetkilendirdiği iDATA merkezlerinden yapılır.",
+   "araci": {
+    "ad": "iDATA",
+    "alan": "idata.com.tr"
+   },
+   "alanlar": [
+    "esteri.it",
+    "idata.com.tr"
+   ],
+   "rehber": "#basvuru-it"
+  },
+  "ES": {
+   "ad": "İspanya",
+   "basvuru_ref": "basvuru/ulkeler.json#ES",
+   "resmi": {
+    "ad": "İspanya İstanbul Başkonsolosluğu, vize başvuru yeri",
+    "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"
+   },
+   "nereye": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
+   "araci": {
+    "ad": "BLS International",
+    "alan": "blsspainvisa.com",
+    "url": "https://turkey.blsspainvisa.com/"
+   },
+   "alanlar": [
+    "exteriores.gob.es",
+    "blsspainvisa.com"
+   ],
+   "rehber": "#basvuru-es"
+  },
+  "FR": {
+   "ad": "Fransa",
+   "basvuru_ref": "basvuru/ulkeler.json#FR",
+   "resmi": {
+    "ad": "Fransa'nın Türkiye Büyükelçiliği, Vize Başvurusu",
+    "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa"
+   },
+   "nereye": "Başvuru formu France-Visas portalında doldurulur, dosya bağlı olduğunuz vize merkezine teslim edilir. Hangi merkeze gideceğiniz France-Visas'ta gösterilir.",
+   "araci": null,
+   "alanlar": [
+    "france-visas.gouv.fr",
+    "diplomatie.gouv.fr"
+   ],
+   "rehber": "#basvuru-fr"
+  },
+  "NL": {
+   "ad": "Hollanda",
+   "basvuru_ref": "basvuru/ulkeler.json#NL",
+   "resmi": {
+    "ad": "Netherlands Worldwide, Applying for a Schengen visa in Türkiye",
+    "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"
+   },
+   "nereye": "Başvuru formu Hollanda Dışişleri'nin çevrimiçi sisteminde doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "netherlandsworldwide.nl",
+    "mfaservices.nl",
+    "vfsglobal.com"
+   ],
+   "rehber": "#basvuru-nl"
+  },
+  "GR": {
+   "ad": "Yunanistan",
+   "basvuru_ref": "basvuru/ulkeler.json#GR",
+   "resmi": {
+    "ad": "Yunanistan Dışişleri, Türkiye vize sayfası",
+    "url": "https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"
+   },
+   "nereye": "Yunanistan, Türkiye'deki tüm Schengen vizesi başvurularının alınmasını Kosmos Vize'ye devretmiştir.",
+   "araci": {
+    "ad": "Kosmos Vize",
+    "alan": "kosmosvize.com.tr"
+   },
+   "alanlar": [
+    "mfa.gr",
+    "kosmosvize.com.tr"
+   ],
+   "rehber": "#basvuru-gr"
+  },
+  "PL": {
+   "ad": "Polonya",
+   "basvuru_ref": "basvuru/ulkeler.json#PL",
+   "resmi": {
+    "ad": "Polonya'nın Türkiye temsilcilikleri, Schengen vizesi başvurusu",
+    "url": "https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"
+   },
+   "nereye": "Başvuru formu e-konsulat.gov.pl'de doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "gov.pl",
+    "vfsglobal.com",
+    "vfshelpline.com"
+   ],
+   "rehber": "#basvuru-pl"
+  },
+  "CZ": {
+   "ad": "Çekya",
+   "basvuru_ref": "basvuru/ulkeler.json#CZ",
+   "resmi": {
+    "ad": "Çekya Ankara Büyükelçiliği, Visas",
+    "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"
+   },
+   "nereye": "Schengen vizesi başvuruları VFS Global merkezlerinden yapılır; başvurunun durumu frs.gov.cz'den sorgulanır.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "mzv.gov.cz",
+    "frs.gov.cz",
+    "vfsglobal.com"
+   ],
+   "rehber": "#basvuru-cz"
+  },
+  "BE": {
+   "ad": "Belçika",
+   "basvuru_ref": "basvuru/ulkeler.json#BE",
+   "resmi": {
+    "ad": "Belçika'nın Türkiye Büyükelçiliği, Visa for Belgium",
+    "url": "https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"
+   },
+   "nereye": "Başvuru formu Visa on Web'de (visaonweb.diplomatie.be) doldurulur, dosya VFS Global merkezine teslim edilir.",
+   "araci": {
+    "ad": "VFS Global",
+    "alan": "vfsglobal.com",
+    "url": "https://visa.vfsglobal.com/tur/"
+   },
+   "alanlar": [
+    "diplomatie.belgium.be",
+    "diplomatie.be",
+    "vfsglobal.com"
+   ],
+   "rehber": "#basvuru-be"
+  },
+  "HU": {
+   "ad": "Macaristan",
+   "basvuru_ref": "basvuru/ulkeler.json#HU",
+   "resmi": {
+    "ad": "Macaristan İstanbul Başkonsolosluğu, Tourist",
+    "url": "https://istanbul.mfa.gov.hu/en/turistik-amac"
+   },
+   "nereye": "Turistik vize başvuruları AS Visa Solutions merkezlerinden yapılır.",
+   "araci": {
+    "ad": "AS Visa Solutions",
+    "alan": "as-visa.com"
+   },
+   "alanlar": [
+    "mfa.gov.hu",
+    "as-visa.com"
+   ],
+   "rehber": "#basvuru-hu"
+  }
+ },
+ "diller": [
+  "tr",
+  "en",
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "it",
+  "ja",
+  "nl",
+  "ru",
+  "zh"
+ ]
+}

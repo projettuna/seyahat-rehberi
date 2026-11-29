@@ -1,0 +1,1705 @@
+{
+ "baslik": "Yabancıların Türkiye'ye girişte tabi olduğu vize rejimi (umuma mahsus / ordinary pasaport)",
+ "kaynak": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+ "kaynak_adi": "Republic of Türkiye Ministry of Foreign Affairs",
+ "son_kontrol": "2026-11-29",
+ "yontem": "Sayfa tarayıcıda okundu; her ülkenin paragrafından yalnızca ordinary (umuma mahsus) pasaportu ilgilendiren cümleler kelimesi kelimesine alındı. 'durum' ve 'sure' bizim çıkarımımız; esas olan resmi_metin_en. Kaynak sayfada Rwanda paragrafına bitişik yazılmış St. Kitts & Nevis ayrıldı.",
+ "durum_anlami": {
+  "vizesiz": "Visa-free",
+  "evize": "Visa required, e-Visa available at www.evisa.gov.tr",
+  "kosullu_evize": "Visa required; e-Visa only if conditions are met (e.g. valid Schengen/USA/UK/Ireland visa or residence permit)",
+  "vize": "Visa required from a Turkish embassy/consulate",
+  "ozel": "Depends on age or other conditions, read the official text"
+ },
+ "genel_notlar_en": [
+  "Please note that e-visa is only valid when the purpose of travel is tourism or commerce. For other purposes, such as work and study, visas are given by Turkish Embassies or Consulates.",
+  "As of 1 January 2015, in accordance with the article 7.1b of “the Law on Foreigners and International Protection” no. 6458, foreigners wishing to enter Türkiye should carry a travel document (passport) with an expiration date at least 60 days beyond the “duration of stay” of their visa, e-Visa, visa exemption, or residence permit.",
+  "Visa regime for truck drivers of a country may differ from the overall visa regime effective for citizens of that particular country. For further information, please contact the nearest Turkish mission."
+ ],
+ "resmi_evize": "https://www.evisa.gov.tr",
+ "ulkeler": [
+  {
+   "iso": "AF",
+   "ulke_en": "Afghanistan",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Diplomatic, ordinary, special and service passport holders are required to have visa to enter Türkiye. Ordinary, special and service passport holders with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their single entry e-Visas valid for one month e-Visas via the website www.evisa.gov.tr, provided that they meet certain conditions."
+  },
+  {
+   "iso": "AL",
+   "ulke_en": "Albania",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels with touristic purposes and transit from Türkiye, up to 90 days within six months starting from the first entry date."
+  },
+  {
+   "iso": "DZ",
+   "ulke_en": "Algeria",
+   "durum": "ozel",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holder Algerian citizens, under the age of 15 and above the age of 50 are exempted from visa up to 90 days within any 180 day period for their touristic visits. Ordinary passport holders between the age of 15 and 50 are required to have visa. Ordinary passport holder Algerian citiziens between the ages of 15-18 and 35-50 with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their one month period single entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "AD",
+   "ulke_en": "Andorra",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "AO",
+   "ulke_en": "Angola",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "AG",
+   "ulke_en": "Antigua-Barbuda",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary passport holders can obtain three month-multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "AR",
+   "ulke_en": "Argentina",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "AM",
+   "ulke_en": "Armenia",
+   "durum": "evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holders can obtain e-Visa via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "AU",
+   "ulke_en": "Australia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Holders of ordinary passports are exempt from visa requirements for touristic visits and transit travel for a period of 90 days within any 180-day period."
+  },
+  {
+   "iso": "AT",
+   "ulke_en": "Austria",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "AZ",
+   "ulke_en": "Azerbaijan",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180 day period."
+  },
+  {
+   "iso": "BS",
+   "ulke_en": "Bahamas",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain three month multiple e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "BH",
+   "ulke_en": "Bahrain",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "BD",
+   "ulke_en": "Bangladesh",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa. These passport holders with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their single entry e-Visas valid for one month e-Visas via the website www.evisa.gov.tr, provided that they meet certain conditions."
+  },
+  {
+   "iso": "BB",
+   "ulke_en": "Barbados",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain three month multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "BY",
+   "ulke_en": "Belarus",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30,
+    "not": "yılda en çok 90 gün"
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 30 days. Total period of stay should be no longer than 90 days within 1 year."
+  },
+  {
+   "iso": "BE",
+   "ulke_en": "Belgium",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "BZ",
+   "ulke_en": "Belize",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "BJ",
+   "ulke_en": "Benin",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary, special and service passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "BT",
+   "ulke_en": "Bhutan",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary and official passport holders can get their visas from Turkish diplomatic or consular representations abroad. Ordinary passport holders who hold a valid Schengen members or USA, UK, Ireland visa or residence permit may get their visas via the website www.evisa.gov.tr provided that they meet certain conditions."
+  },
+  {
+   "iso": "BO",
+   "ulke_en": "Bolivia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "BA",
+   "ulke_en": "Bosnia-Herzegovina",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days within 180 days."
+  },
+  {
+   "iso": "BW",
+   "ulke_en": "Botswana",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "BR",
+   "ulke_en": "Brazil",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "BN",
+   "ulke_en": "Brunei",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Diplomatic, Official and Ordinary passport holders are exempted from visa to enter into and transit through and stay in Türkiye for a period not exceeding 30 days."
+  },
+  {
+   "iso": "BG",
+   "ulke_en": "Bulgaria",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Identity card and ordinary passport holders are exempt from visa for their travels up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "BF",
+   "ulke_en": "Burkina Faso",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Official/service and ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "BI",
+   "ulke_en": "Burundi",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Special, service and ordinary passport holders are required to have visa to enter into Türkiye."
+  },
+  {
+   "iso": "KH",
+   "ulke_en": "Cambodia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "CM",
+   "ulke_en": "Cameroon",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "CA",
+   "ulke_en": "Canada",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "CV",
+   "ulke_en": "Cape Verde",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary passport holder Cape Verde citizens with a valid Schengen members or USA, UK, Ireland visa or residence permit, provided that certain conditions are fulfilled, may obtain 30-day single-entry e-visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "CF",
+   "ulke_en": "Central African Republic",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "TD",
+   "ulke_en": "Chad",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "CL",
+   "ulke_en": "Chile",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "CO",
+   "ulke_en": "Colombia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Colombian nationals holding diplomatic, official and ordinary passport are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "KM",
+   "ulke_en": "Comoros",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "CR",
+   "ulke_en": "Costa Rika",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 30 days."
+  },
+  {
+   "iso": "CI",
+   "ulke_en": "Cote d’Ivoire",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "HR",
+   "ulke_en": "Croatia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "CU",
+   "ulke_en": "Cuba",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "CZ",
+   "ulke_en": "Czech Republic",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "CD",
+   "ulke_en": "Democratic Republic of Congo",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and service passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "DK",
+   "ulke_en": "Denmark",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "DJ",
+   "ulke_en": "Djibouti",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "DM",
+   "ulke_en": "Dominica",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "DO",
+   "ulke_en": "Dominican Republic",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holders can obtain three month-multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "TL",
+   "ulke_en": "East Timor",
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. East Timor citizens may get their 30 days single entry e-Visas via the web site www.evisa.gov.tr."
+  },
+  {
+   "iso": "EC",
+   "ulke_en": "Ecuador",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "EG",
+   "ulke_en": "Egypt",
+   "durum": "ozel",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Egyptian nationals who are under 15 years of age or above 45 years of age may obtain e-Visa without additional contidion. Ordinary passport holder Egyptian nationals who are between 15-45 years old may obtain their 30-day single-entry e-Visas via www.evisa.gov.tr provided that they have a valid Schengen or USA, UK, Ireland visa or residence permit and that they travel to Türkiye with Turkish Airlines, AJet, Pegasus, Egypt Air or Air Cairo."
+  },
+  {
+   "iso": "SV",
+   "ulke_en": "El Salvador",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "GQ",
+   "ulke_en": "Equatorial Guinea",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holder Equatorial Guinean citizens with a valid Schengen members or USA, UK, Ireland visa or residence permit, provided that certain conditions are fulfilled, may obtain 30-day single-entry e-visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "ER",
+   "ulke_en": "Eritrea",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "EE",
+   "ulke_en": "Estonia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels up to 90 days within 6 months starting from the first entry date."
+  },
+  {
+   "iso": "SZ",
+   "ulke_en": "Eswatini",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "ET",
+   "ulke_en": "Ethiopia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Official/service and ordinary passport holders are required to have visa."
+  },
+  {
+   "iso": "FJ",
+   "ulke_en": "Fiji",
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. These passport holders may obtain their one-month single-entry e-Visas via the website www.evisa.gov.tr. They can also get their 90-day multiple-entry visas from Turkish missions."
+  },
+  {
+   "iso": "FI",
+   "ulke_en": "Finland",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 180 days starting from the first entry date."
+  },
+  {
+   "iso": "FR",
+   "ulke_en": "France",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "GA",
+   "ulke_en": "Gabon",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holder citizens of Gabon are required to obtain visa to enter Türkiye."
+  },
+  {
+   "iso": "GM",
+   "ulke_en": "Gambia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary, special and service passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "GE",
+   "ulke_en": "Georgia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "DE",
+   "ulke_en": "Germany",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "GH",
+   "ulke_en": "Ghana",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "GR",
+   "ulke_en": "Greece",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "CY",
+   "ulke_en": "Greek Cypriot Administration",
+   "durum": "evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Both official and ordinary passport holders may obtain their visas via the website www.evisa.gov.tr or from missions of the Republic of Türkiye. Visa issuance at the Turkish border gates for all persons holding Greek Cypriot passports will be terminated as of 2 January 2026."
+  },
+  {
+   "iso": "GD",
+   "ulke_en": "Grenada",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain three month multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "GT",
+   "ulke_en": "Guatemala",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "GN",
+   "ulke_en": "Guinea",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Official/service and ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "GW",
+   "ulke_en": "Guinea-Bissau",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "GY",
+   "ulke_en": "Guyana",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye and they can get their 15 day period visas from Turkish diplomatic representations abroad."
+  },
+  {
+   "iso": "HT",
+   "ulke_en": "Haiti",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "HN",
+   "ulke_en": "Honduras",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "HK",
+   "ulke_en": "Hong Kong Special Administrative Region of PRC",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Hong Kong Special Administrative Region of the PRC: Ordinary and official “Hong Kong Special Administrative Region of the People's Republic of China ( SAR ) Passport” holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "HU",
+   "ulke_en": "Hungary",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 180 days reckoned from the date of first entry."
+  },
+  {
+   "iso": "IS",
+   "ulke_en": "Iceland",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and Official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "IN",
+   "ulke_en": "India",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary, Special and Service passport holders are required to have visa to enter Türkiye. Ordinary, Special and Service passport holders with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their single entry e-Visas valid for one month via the website www.evisa.gov.tr, provided that they meet certain conditions."
+  },
+  {
+   "iso": "ID",
+   "ulke_en": "Indonesia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30,
+    "donem": 180,
+    "not": "180 günde en çok 90 gün"
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempt from visa up to 30 days for each entry provided that they do not exceed 90 days in any 180 day period."
+  },
+  {
+   "iso": "IR",
+   "ulke_en": "Iran",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "IQ",
+   "ulke_en": "Iraq",
+   "durum": "ozel",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holder Iraqi nationals under the age of 15 and over the age of 50 are exempted from visa up to 90 days in any 180-day period. Ordinary passport holder Iraqi nationals between the ages of 15-50 are required to have visa to enter Türkiye. Ordinary passport holders between the ages of 15-50 who hold a valid Schengen members or USA, UK, Ireland visa or residence permit may get their single entry e-Visas valid for one month via the website www.evisa.gov.tr, provided that they meet certain conditions.."
+  },
+  {
+   "iso": "IE",
+   "ulke_en": "Ireland",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "IL",
+   "ulke_en": "Israel",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "IT",
+   "ulke_en": "Italy",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "JM",
+   "ulke_en": "Jamaica",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain three month multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "JP",
+   "ulke_en": "Japan",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "JO",
+   "ulke_en": "Jordan",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Diplomatic, official and ordinary passport holders are exempted from visa for their travels with touristic purposes and transit to/from Türkiye up to 90 days within six months starting from the first entry date. Truck and bus drivers and co-drivers, crew members of civil airplanes, trains and ships, engaged in international transport of goods and passengers, are exempted from visa for their travels and transit to/from Türkiye, up to 90 days within six months, starting from the first entry date."
+  },
+  {
+   "iso": "KZ",
+   "ulke_en": "Kazakhstan",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180 day period."
+  },
+  {
+   "iso": "KE",
+   "ulke_en": "Kenya",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "KI",
+   "ulke_en": "Kiribati",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "XK",
+   "ulke_en": "Kosovo",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Citizens of Kosova holding diplomatic, official and ordinary passport are exempted from visa for their travels with touristic purposes and transit to/from Türkiye up to 90 days within six months, starting from the first entry date."
+  },
+  {
+   "iso": "KW",
+   "ulke_en": "Kuwait",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels up to 90 days within last 180 days."
+  },
+  {
+   "iso": "KG",
+   "ulke_en": "Kyrgyzstan",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "LA",
+   "ulke_en": "Laos",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and other types of official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "LV",
+   "ulke_en": "Latvia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 180 days."
+  },
+  {
+   "iso": "LB",
+   "ulke_en": "Lebanon",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels with touristic purposes and transit to/from Türkiye up to 90 days within six months, starting from the first entry date. Truck and bus drivers and co-drivers, crew members of civil airplanes, trains and ships, engaged in international transport of goods and passengers, are exempted from visa for their travels and transit to/from Türkiye, up to 90 days within six months, starting from the first entry date."
+  },
+  {
+   "iso": "LS",
+   "ulke_en": "Lesotho",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "LR",
+   "ulke_en": "Liberia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "LY",
+   "ulke_en": "Libya",
+   "durum": "ozel",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holder Libyan citizens, under the age of 16 and above the age of 45 are exempted from visa up to 90 days within any 180 day period for their touristic visits. Ordinary passport holders between the age of 16 and 45 are required to have visa. Ordinary passport holders between those ages with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their one month period single entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "LI",
+   "ulke_en": "Liechtenstein",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "LT",
+   "ulke_en": "Lithuania",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 180 days starting from the first entry date."
+  },
+  {
+   "iso": "LU",
+   "ulke_en": "Luxemburg",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "MO",
+   "ulke_en": "Macao Special Administration",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary and official Macao Special Administrative Region of the People’s Republic of China passport holders are exempt from visa for their travels up to 30 days."
+  },
+  {
+   "iso": "MG",
+   "ulke_en": "Madagascar",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MW",
+   "ulke_en": "Malawi",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MY",
+   "ulke_en": "Malaysia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "MV",
+   "ulke_en": "Maldives",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain three month multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "ML",
+   "ulke_en": "Mali",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Official/service and ordinary passport holders are required to have visa."
+  },
+  {
+   "iso": "MT",
+   "ulke_en": "Malta",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "MH",
+   "ulke_en": "Marshall Islands",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MR",
+   "ulke_en": "Mauritania",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MU",
+   "ulke_en": "Mauritius",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MX",
+   "ulke_en": "Mexico",
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary and service/official passport holders are required to have visa to enter Türkiye. Holders of such passports may get their 90-day multiple-entry visas from Turkish missions abroad or obtain their 30-day single-entry e-visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "FM",
+   "ulke_en": "Micronesia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MD",
+   "ulke_en": "Moldova",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days within 180 days starting from the date of first entry."
+  },
+  {
+   "iso": "MC",
+   "ulke_en": "Monaco",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "MN",
+   "ulke_en": "Mongolia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa up to 30 days for their touristic visits to Türkiye."
+  },
+  {
+   "iso": "ME",
+   "ulke_en": "Montenegro",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempt from visa for their travels up to 90 days within 6 months starting from the first entry date."
+  },
+  {
+   "iso": "MA",
+   "ulke_en": "Morocco",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "MZ",
+   "ulke_en": "Mozambique",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter into Türkiye."
+  },
+  {
+   "iso": "MM",
+   "ulke_en": "Myanmar (Burma)",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "NA",
+   "ulke_en": "Namibia",
+   "durum": "evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holders can obtain e-Visa as of May 5, 2025 via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "NR",
+   "ulke_en": "Nauru",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary passport holders can get their 15 day period visas from Turkish diplomatic representations abroad."
+  },
+  {
+   "iso": "NP",
+   "ulke_en": "Nepal",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Official passport holders can get one month period visas and ordinary passport holders can get 15 day period visas from from the Turkish diplomatic or consular missions abroad. Nepalese passport holders with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their single entry e-Visas valid for one month via the website www.evisa.gov.tr, provided that they meet certain conditions."
+  },
+  {
+   "iso": "NL",
+   "ulke_en": "Netherlands",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "NZ",
+   "ulke_en": "New Zealand",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "NI",
+   "ulke_en": "Nicaragua",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempt from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "NE",
+   "ulke_en": "Niger",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "NG",
+   "ulke_en": "Nigeria",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary, official/service passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "KP",
+   "ulke_en": "North Korea (Democratic People’s Republic of Korea)",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "MK",
+   "ulke_en": "North Macedonia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "North Macedonian nationals holding diplomatic, service and ordinary passport are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "MP",
+   "ulke_en": "Northern Mariana Islands",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "NO",
+   "ulke_en": "Norway",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period. On the other hand, Norwegian citizens who will travel to Türkiye from Norway for touristic purposes are exempt from visa up to 90 days in any 180-day period, by using their national identity cards with chips instead of their passports until 31 December 2022."
+  },
+  {
+   "iso": "OM",
+   "ulke_en": "Oman",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "PK",
+   "ulke_en": "Pakistan",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holders with a valid Schengen, USA, UK, Ireland visa or residence permit may get their one month single entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "PW",
+   "ulke_en": "Palau Republic",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "PS",
+   "ulke_en": "Palestine",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holder Palestine citizens with a valid Schengen members or USA, UK, Ireland visa or residence permit, provided that certain conditions are fulfilled, may obtain 30-day single-entry e-visas via the website www.evisa.gov.tr ."
+  },
+  {
+   "iso": "PA",
+   "ulke_en": "Panama",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days within 180 days starting from the first entry date."
+  },
+  {
+   "iso": "PG",
+   "ulke_en": "Papua New Guinea",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "PY",
+   "ulke_en": "Paraguay",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 6 months starting from the first entry date."
+  },
+  {
+   "iso": "CN",
+   "ulke_en": "People's Republic of China",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holder People’s Republic of China nationals are exempt from visa up to 90 days in any 180 day period as of 2 January 2026."
+  },
+  {
+   "iso": "PE",
+   "ulke_en": "Peru",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 180 days."
+  },
+  {
+   "iso": "PH",
+   "ulke_en": "Philippines",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa. Holders of such passports may obtain their 30-day single-entry e-visas via the website www.evisa.gov.tr, provided that they have a valid Schengen members or USA, UK, Ireland visa or residence permit."
+  },
+  {
+   "iso": "PL",
+   "ulke_en": "Poland",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "PT",
+   "ulke_en": "Portugal",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "QA",
+   "ulke_en": "Qatar",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Diplomatic, service, special and ordinary passport holders are exempted from visa for their travels with touristic purposes and transit to/from Türkiye up to 90 days within six months, starting from the first entry date."
+  },
+  {
+   "iso": "CG",
+   "ulke_en": "Republic of Congo",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Official/service and ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "KR",
+   "ulke_en": "Republic of Korea (South Korea)",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "RO",
+   "ulke_en": "Romania",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and ordinary passport holders are exempted from visa for their travels with touristic purposes up to 90 days within any 180-day period. Identity card holder Romania citizens are exempted from visa for their travels with touristic purposes up to 90 days within any 180-day period."
+  },
+  {
+   "iso": "RU",
+   "ulke_en": "Russian Federation",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 60
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa for their touristic and business travels up to 60 days."
+  },
+  {
+   "iso": "RW",
+   "ulke_en": "Rwanda",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "SM",
+   "ulke_en": "San Marino",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "ST",
+   "ulke_en": "Sao Tome and Principe",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "SA",
+   "ulke_en": "Saudi Arabia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "SN",
+   "ulke_en": "Senegal",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Official/service and ordinary passport holders are required to have visa. Senegalese passport holders with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their one month period single entry e-visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "RS",
+   "ulke_en": "Serbia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Diplomatic, official and ordinary passport holders and holders of travel document are exempted from visa for their travels with touristic purposes and transit to/from Türkiye up to 90 days within six months, starting from the first entry date. Truck and bus drivers and co-drivers, crew members of civil airplanes, trains and ships, engaged in international transport of goods and passengers, are exempted from visa for their travels and transit to/from Türkiye, up to 90 days within six months, starting from the first entry date."
+  },
+  {
+   "iso": "SC",
+   "ulke_en": "Seychelles",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Seychelles nationals holding diplomatic, official or ordinary passports are exempted from visa up to 90 days in any 180 day period."
+  },
+  {
+   "iso": "SL",
+   "ulke_en": "Sierra Leone",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "SG",
+   "ulke_en": "Singapore",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "SK",
+   "ulke_en": "Slovakia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempt from visa for their travels to Türkiye with touristic purposes up to 90 days within 180 days, starting from the first entry date."
+  },
+  {
+   "iso": "SI",
+   "ulke_en": "Slovenia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa for their travels to Türkiye with touristic purposes up to 90 days within 180 days, starting from the first entry date."
+  },
+  {
+   "iso": "SB",
+   "ulke_en": "Solomon Islands",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary and official passport holders can get their visas from Turkish diplomatic or consular representations abroad. Ordinary passport holders who hold a valid Schengen members or USA, UK, Ireland visa or residence permit may get their visas via the website www.evisa.gov.tr provided that they meet certain conditions."
+  },
+  {
+   "iso": "SO",
+   "ulke_en": "Somalia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "ZA",
+   "ulke_en": "South Africa",
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain multiple entry sticker visas that allow a 90-day stay from Turkish representations abroad or multiple entry e-visas that allow a 30-day stay via the website https://dtvgroup.com.tr."
+  },
+  {
+   "iso": "SS",
+   "ulke_en": "South Sudan",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary, service and special passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "ES",
+   "ulke_en": "Spain",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "LK",
+   "ulke_en": "Sri Lanka",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Official and ordinary passport holders are required to have visa to enter Türkiye. Sri Lankan nationals with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "LC",
+   "ulke_en": "St Lucia",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain three month multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "VC",
+   "ulke_en": "St Vincent and the Grenadines",
+   "durum": "evize",
+   "sure": {
+    "gun": 90,
+    "cok_giris": true
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye and can obtain three month-multiple entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "KN",
+   "ulke_en": "St. Christopher (St. Kitts) & Nevis",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "SD",
+   "ulke_en": "Sudan",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary, service and special passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "SR",
+   "ulke_en": "Surinam",
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holder Surinamese citizens may obtain 30-day single-entry e-visas via the website www.evisa.gov.tr. Surinamese nationals may obtain their 30-day single-entry e-visas via the website  www.evisa.gov.tr."
+  },
+  {
+   "iso": "SE",
+   "ulke_en": "Sweden",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Official and Ordinary passport holders are exempted from visa for their travels up to 90 days within 180 days starting from the first entry date."
+  },
+  {
+   "iso": "CH",
+   "ulke_en": "Switzerland",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "SY",
+   "ulke_en": "Syria",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "TW",
+   "ulke_en": "Taiwan",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary passport holders may get their single entry e-Visas valid for one month via the website www.evisa.gov.tr, provided that they meet certain conditions."
+  },
+  {
+   "iso": "TJ",
+   "ulke_en": "Tajikistan",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "TZ",
+   "ulke_en": "Tanzania",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa."
+  },
+  {
+   "iso": "TH",
+   "ulke_en": "Thailand",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa for their travels up to 30 days."
+  },
+  {
+   "iso": "TG",
+   "ulke_en": "Togo",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and other types of official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "TO",
+   "ulke_en": "Tonga",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "TT",
+   "ulke_en": "Trinidad and Tobago",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "TN",
+   "ulke_en": "Tunisia",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "KKTC",
+   "ulke_en": "Turkish Republic of Northern Cyprus",
+   "durum": "vizesiz",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa."
+  },
+  {
+   "iso": "TM",
+   "ulke_en": "Turkmenistan",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "TV",
+   "ulke_en": "Tuvalu",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "UG",
+   "ulke_en": "Uganda",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "UA",
+   "ulke_en": "Ukraine",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa for their travels up to 90 days. Ukrainian nationals may use their valid biometric identity cards for their direct travels from Ukraine to Türkiye."
+  },
+  {
+   "iso": "AE",
+   "ulke_en": "United Arab Emirates",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "GB",
+   "ulke_en": "United Kingdom",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders who travel for touristic purposes are exempt from visas for up to 90 days in any 180 day period."
+  },
+  {
+   "iso": "US",
+   "ulke_en": "United States of America",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa up to 90 days in any 180-day period."
+  },
+  {
+   "iso": "UY",
+   "ulke_en": "Uruguay",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "UZ",
+   "ulke_en": "Uzbekistan",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Diplomatic and ordinary passport holders are exempted from visa up to 90 days within any 180 day period."
+  },
+  {
+   "iso": "VU",
+   "ulke_en": "Vanuatu",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye. Ordinary and official passport holders can get their visas from Turkish diplomatic or consular representations abroad. Ordinary passport holders who hold a valid Schengen members or USA, UK, Ireland visa or residence permit may get their visas via the website www.evisa.gov.tr provided that they meet certain conditions."
+  },
+  {
+   "iso": "VA",
+   "ulke_en": "Vatican (Holy See)",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90
+   },
+   "resmi_metin_en": "Ordinary and official passport holders are exempted from visa for their travels up to 90 days."
+  },
+  {
+   "iso": "VE",
+   "ulke_en": "Venezuela",
+   "durum": "vizesiz",
+   "sure": {
+    "gun": 90,
+    "donem": 180
+   },
+   "resmi_metin_en": "Ordinary passport holders are exempted from visa for their travels up to 90 days in each six-month period."
+  },
+  {
+   "iso": "VN",
+   "ulke_en": "Vietnam",
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Holders of ordinary passports can obtain single-entry electronic visas valid for stays of up to 30 days from the website www.evisa.gov.tr ."
+  },
+  {
+   "iso": "WS",
+   "ulke_en": "Western Samoa",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "YE",
+   "ulke_en": "Yemen",
+   "durum": "kosullu_evize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. These passport holders with a valid Schengen members or USA, UK, Ireland visa or residence permit may get their one month period single entry e-Visas via the website www.evisa.gov.tr."
+  },
+  {
+   "iso": "ZM",
+   "ulke_en": "Zambia",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Diplomatik passport holders are exempt from visa for their travel to Türkiye for up to 90 days within 180 days. Ordinary and official passport holders are required to have visa to enter Türkiye."
+  },
+  {
+   "iso": "ZW",
+   "ulke_en": "Zimbabwe",
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary and official passport holders are required to have visa to enter Türkiye."
+  }
+ ]
+}

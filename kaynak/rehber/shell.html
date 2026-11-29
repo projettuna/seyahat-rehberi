@@ -80,7 +80,7 @@ body.mod .wrap.modwrap{max-width:none;padding:0}
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota"};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk"};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const ST = {live:["live","Yayında"], prep:["prep","Hazırlanıyor"], plan:["plan","Planlandı"]};
 // Bölümler ve özellikler: Tuna'nın tüm fikirleri burada; hiçbiri elenmedi.
@@ -91,9 +91,9 @@ const SECTIONS = [
     {ad:"Ülke ülke resmi başvuru adresleri", d:"Her ülkenin konsolosluğu ve yetkili vize aracı kurumu, kaynak ve son kontrol tarihiyle.", s:"prep"},
     {ad:"Vize evrak listeleri", d:"Ülkeye ve başvuru türüne göre evrak listesi; her satırda resmi kaynak ve tarih.", s:"plan"},
     {ad:"Seyahat sağlık sigortası fiyatları", d:"Satış yok; şirketlerin fiyatlarını kaynak ve tarihle karşılaştırma.", s:"plan"},
-    {ad:"Türk pasaportuyla vizesiz ülkeler", d:"Dışişleri Bakanlığı listesine göre vizesiz, kapıda vize ve e-vize ile gidilen ülkeler.", s:"prep"},
+    {ad:"Türk pasaportuyla vize durumu", d:"198 ülke: vizesiz, kapıda vize, e-vize ya da konsolosluktan vize; Dışişleri Bakanlığı'nın metni kelimesi kelimesine.", s:"live", mod:"vize", hash:"turk"},
     {ad:"Yunan adalarında kapıda vize", d:"Programın açık olup olmadığı, kapsadığı adalar, kalış süresi ve ücret; resmi duyuruya göre.", s:"prep"},
-    {ad:"Yabancılar için Türkiye vizesi (çok dilli)", d:"Hangi ülke vatandaşının Türkiye'ye vize ya da e-vize gerektiği; Türkçe ve İngilizce başlayarak birçok dilde.", s:"prep"},
+    {ad:"Türkiye'ye giriş vizesi (Visiting Türkiye)", d:"Hangi ülke vatandaşı Türkiye'ye vizesiz, e-vize ile ya da konsolosluktan vizeyle gelir; Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"vize", hash:"giris"},
     {ad:"Türk konsoloslukları ve büyükelçilikleri", d:"Yurt dışındaki Türk temsilcilikleri: adres, telefon, acil hat ve çalışma saatleri; Dışişleri kaynaklı.", s:"plan"},
     {ad:"Türkiye'deki yabancı konsolosluklar", d:"Türkiye'ye gelen yabancılar için kendi ülkelerinin Türkiye'deki büyükelçilik ve konsoloslukları, birçok dilde.", s:"plan"},
     {ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
@@ -133,12 +133,12 @@ const SECTIONS = [
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pill = s => '<span class="pill '+ST[s][0]+'">'+ST[s][1]+'</span>';
-const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!=="rota"?'-'+f.hash:'') : null;
+const featLink = f => f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
 
 document.getElementById("menu").innerHTML = '<a href="#ana">Ana sayfa</a>' + SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(s.ad)+'</a>').join("");
 
 function viewHome(){
-  const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&!f.hash||f.hash==="rota"));
+  const live = SECTIONS.flatMap(s=>s.ozellik.filter(f=>f.s==="live"&&(!f.hash||f.hash===DEF_SUB[f.mod])));
   let h = '<section class="hero"><div class="eyebrow">Türkiye\'den çıkanlar, gurbetçiler ve Türkiye\'ye gelenler için</div><h1>Yola çıkmadan önce doğru bilgi</h1><p class="lede">Vize, sınır, yol ve planlama bilgilerini tek yerde topluyoruz. Her bilginin yanında resmi kaynağı ve son kontrol tarihi var.</p></section>';
   h += '<section><h2>Şimdi kullanabilecekleriniz</h2><div class="tools">' + live.map(f=>'<a class="tool" href="'+featLink(f)+'"><em>Yayında</em><b>'+esc(f.ad)+'</b><span>'+esc(f.d)+'</span></a>').join("") + '</div></section>';
   h += '<section><h2>Rehberin bölümleri</h2><div class="sections">' + SECTIONS.map((s,i)=>{
@@ -182,7 +182,7 @@ function frameFor(id){
       if (a.href.indexOf(VERIFIER_URL)===0){ e.preventDefault(); location.hash = "#dogrulayici"; }
     }, true);
     // Modülün kendi sekmesi değişince rehberin adresi de değişsin.
-    f.contentWindow.addEventListener("hashchange", ()=>{ const k=(f.contentWindow.location.hash||"").slice(1); const want="#"+id+(k&&k!=="rota"?"-"+k:""); if(location.hash!==want) history.replaceState(null,"",want); });
+    f.contentWindow.addEventListener("hashchange", ()=>{ const k=(f.contentWindow.location.hash||"").slice(1); const want="#"+id+(k&&k!==DEF_SUB[id]?"-"+k:""); if(location.hash!==want) history.replaceState(null,"",want); });
     if (f.dataset.pending){ f.contentWindow.location.hash = f.dataset.pending; delete f.dataset.pending; }
   });
   host.appendChild(f); frames[id] = f; return f;

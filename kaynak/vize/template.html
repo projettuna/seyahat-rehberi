@@ -1,0 +1,231 @@
+<title>Vize Bilgisi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bordo bant + iki sekme (Türk vatandaşları / Visiting Türkiye). Her sekmede arama, durum süzgeci ve ülke listesi; ülke satırı açılınca Dışişleri'nin metni görünür. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --ok:#1d6b45; --ok-soft:#e3f2ea; --warn:#8a5a00; --warn-soft:#fbf0d9; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --ok:#5fcf98; --ok-soft:#14281e; --warn:#e6b45a; --warn-soft:#2b2312; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link)}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px}
+.row summary::-webkit-details-marker{display:none}
+.row .name{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.row .dur{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.row[open] summary{border-bottom:1px solid var(--line)}
+.row .body{padding:10px 14px 12px;font-size:15px}
+.row .body p{margin:0 0 6px}
+.row .body small{color:var(--muted);font-size:13px;display:block}
+.pill{font:500 12px var(--f-mono);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.p-vizesiz{background:var(--ok-soft);color:var(--ok)}
+.p-on_izin,.p-evize,.p-kapida{background:var(--info-soft);color:var(--info)}
+.p-kosullu_evize,.p-ozel{background:var(--warn-soft);color:var(--warn)}
+.p-vize{background:var(--accent-soft);color:var(--ink)}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:15px}
+:root[data-theme="dark"] .note{border-left-color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-left-color:var(--link)}}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0 0 4px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.src{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:10px 0}
+.official{font-size:13px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+[dir="rtl"] .row summary{text-align:right}
+[dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eyebrow">Vize bilgisi · Dışişleri Bakanlığı kaynaklı</div>
+    <h1 id="h1">Vize gerekiyor mu?</h1>
+    <p class="lede" id="lede">Türk pasaportuyla gidilen ülkeler ve Türkiye'ye gelen yabancılar için vize durumu. Her satırda Dışişleri Bakanlığı'nın kendi metni var.</p>
+    <nav aria-label="Sekmeler">
+      <a href="#turk" data-tab="turk">Türk vatandaşları</a>
+      <a href="#giris" data-tab="giris" lang="en">Visiting Türkiye</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="turk" hidden>
+    <section>
+      <h2>Türk pasaportuyla vize durumu</h2>
+      <p class="intro">Umuma mahsus (bordo) pasaport için. Ülkeyi yazın ya da duruma göre süzün; satıra dokununca Dışişleri'nin metnini görürsünüz.</p>
+    </section>
+    <div class="note">
+      <b>Yunan adalarında kapıda vize</b>
+      <p>Yunanistan genel olarak vizeye tabi (Dışişleri). Bazı Ege adalarında uygulanan kapıda vize programının 2026–2027 dönemi için resmi duyurusunu doğruluyoruz. Resmi kaynakla doğrulanınca adalar, kalış süresi ve ücret burada yayımlanacak.</p>
+    </div>
+    <div class="tools">
+      <div class="search"><input id="tq" type="search" placeholder="Ülke ara: Japonya, Gürcistan…" aria-label="Ülke ara"></div>
+      <div class="chips" id="tchips" role="group" aria-label="Duruma göre süz"></div>
+    </div>
+    <ul class="list" id="tlist"></ul>
+    <p class="src" id="tsrc"></p>
+  </main>
+
+  <main id="giris" hidden>
+    <section>
+      <div class="search" style="margin-bottom:10px">
+        <label for="lang" id="langlbl" class="src">Dil</label>
+        <select id="lang">
+          <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ar">العربية</option>
+        </select>
+      </div>
+      <div id="gbox">
+        <h2 id="gh2"></h2>
+        <p class="intro" id="gintro"></p>
+      </div>
+    </section>
+    <div class="warn" id="gwarn"></div>
+    <div class="tools" id="gtools">
+      <div class="search"><input id="gq" type="search"></div>
+      <div class="chips" id="gchips" role="group"></div>
+    </div>
+    <ul class="list" id="glist"></ul>
+    <div class="note" id="gnotes" lang="en" dir="ltr"></div>
+    <p class="src" id="gsrc"></p>
+  </main>
+</div>
+
+<script>
+const TR = __TR__;
+const GI = __GIRIS__;
+
+/* ---------- Türk vatandaşları ---------- */
+const TL = {vizesiz:"Vizesiz", on_izin:"Vizesiz, önceden e-kayıt", kapida:"Kapıda vize", evize:"e-Vize", vize:"Vize gerekli", ozel:"Özel durum"};
+const TORDER = ["vizesiz","on_izin","kapida","evize","vize","ozel"];
+const trDur = s => !s ? "" : s.donem ? `${s.donem} gün içinde ${s.gun} gün` : s.gun===180&&!s.donem ? "6 aya kadar" : `${s.gun} güne kadar`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s"]+[^\s".,)]|www\.[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s"]*[^\s".,)])?)/gi, m => `<a href="${m.startsWith('http')?m:'https://'+m}" target="_blank" rel="noopener">${m}</a>`);
+const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+let tf = null;
+function renderTurk(){
+  const q = norm(document.getElementById("tq").value.trim());
+  const cnt = {}; TR.ulkeler.forEach(u => cnt[u.durum]=(cnt[u.durum]||0)+1);
+  document.getElementById("tchips").innerHTML = TORDER.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${tf===k}">${TL[k]} <b>${cnt[k]}</b></button>`).join("");
+  const rows = TR.ulkeler.filter(u => (!tf||u.durum===tf) && (!q||norm(u.ulke).includes(q)));
+  document.getElementById("tlist").innerHTML = rows.length ? rows.map(u=>`<li><details class="row"><summary><span class="name">${esc(u.ulke)}</span><span class="pill p-${u.durum}">${TL[u.durum]}</span>${u.sure?`<span class="dur">${trDur(u.sure)}</span>`:""}</summary><div class="body"><div class="official">Dışişleri Bakanlığı metni</div><p>${linkify(u.resmi_metin)}</p></div></details></li>`).join("") : `<li class="empty">Bu aramayla eşleşen ülke yok.</li>`;
+}
+document.getElementById("tq").addEventListener("input", renderTurk);
+document.getElementById("tchips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; tf = tf===b.dataset.k?null:b.dataset.k; renderTurk(); });
+document.getElementById("tsrc").innerHTML = `Kaynak: <a href="${TR.kaynak}" target="_blank" rel="noopener">${TR.kaynak_adi}, Türk Vatandaşlarının Tabi Olduğu Vize Uygulamaları</a> · son kontrol ${TR.son_kontrol.split("-").reverse().join(".")}. Durum ve süre etiketleri metinden bizim özetimiz; bağlayıcı olan Dışişleri'nin metnidir. ${esc(TR.genel_not.replace(/^Açıklamalar:\s*/,""))}`;
+
+/* ---------- Visiting Türkiye (çok dilli) ---------- */
+const UI = {
+ tr:{h2:"Türkiye'ye gelmek için vize gerekiyor mu?", intro:"Pasaportunuzun ülkesini seçin. Bilgi, umuma mahsus (normal) pasaport içindir ve Dışişleri Bakanlığı'nın listesine dayanır.", q:"Ülke ara…", lang:"Dil",
+  warn:"<b>e-Vize yalnızca www.evisa.gov.tr adresinden alınır.</b> Benzer adlı başka siteler resmi değildir ve fazla ücret alabilir. Pasaportunuz, kalış sürenizin bitişinden en az 60 gün sonrasına kadar geçerli olmalıdır.",
+  notes:"Dışişleri Bakanlığı'nın genel notları (İngilizce aslı)", official:"Resmi metin (İngilizce, T.C. Dışişleri Bakanlığı)", empty:"Eşleşen ülke yok.", src:"Kaynak", checked:"son kontrol",
+  S:{vizesiz:"Vize gerekmez", evize:"e-Vize ile", kosullu_evize:"Vize gerekli; şartlı e-Vize", vize:"Konsolosluktan vize", ozel:"Koşula bağlı"},
+  dur:s=>s.cok_giris?`3 ay, çok girişli e-Vize`:s.donem?`${s.donem} gün içinde ${s.gun} güne kadar`:`${s.gun} güne kadar`},
+ en:{h2:"Do I need a visa for Türkiye?", intro:"Choose the country that issued your passport. This applies to ordinary passports and is based on the list of the Ministry of Foreign Affairs of Türkiye.", q:"Search country…", lang:"Language",
+  warn:"<b>Get an e-Visa only at www.evisa.gov.tr.</b> Look-alike sites are not official and may overcharge. Your passport must be valid for at least 60 days beyond the end of your permitted stay.",
+  notes:"General notes from the Ministry of Foreign Affairs", official:"Official text (English, Ministry of Foreign Affairs of Türkiye)", empty:"No matching country.", src:"Source", checked:"last checked",
+  S:{vizesiz:"No visa needed", evize:"e-Visa", kosullu_evize:"Visa required; e-Visa only with conditions", vize:"Visa from embassy or consulate", ozel:"Depends on conditions"},
+  dur:s=>s.cok_giris?`3 months, multiple-entry e-Visa`:s.donem?`up to ${s.gun} days within ${s.donem} days`:`up to ${s.gun} days`},
+ de:{h2:"Brauche ich ein Visum für die Türkei?", intro:"Wählen Sie das Land, das Ihren Reisepass ausgestellt hat. Die Angaben gelten für gewöhnliche Reisepässe und beruhen auf der Liste des türkischen Außenministeriums.", q:"Land suchen…", lang:"Sprache",
+  warn:"<b>Ein e-Visum gibt es nur unter www.evisa.gov.tr.</b> Ähnlich aussehende Seiten sind nicht offiziell und verlangen oft mehr Geld. Ihr Reisepass muss mindestens 60 Tage über das Ende Ihres erlaubten Aufenthalts hinaus gültig sein.",
+  notes:"Allgemeine Hinweise des Außenministeriums (englisches Original)", official:"Offizieller Text (Englisch, Außenministerium der Türkei)", empty:"Kein passendes Land.", src:"Quelle", checked:"zuletzt geprüft",
+  S:{vizesiz:"Kein Visum nötig", evize:"e-Visum", kosullu_evize:"Visum nötig; e-Visum nur unter Bedingungen", vize:"Visum bei Botschaft oder Konsulat", ozel:"Abhängig von Bedingungen"},
+  dur:s=>s.cok_giris?`3 Monate, e-Visum für mehrfache Einreise`:s.donem?`bis zu ${s.gun} Tage innerhalb von ${s.donem} Tagen`:`bis zu ${s.gun} Tage`},
+ ru:{h2:"Нужна ли виза в Турцию?", intro:"Выберите страну, выдавшую ваш паспорт. Сведения относятся к обычным паспортам и основаны на списке МИД Турции.", q:"Найти страну…", lang:"Язык",
+  warn:"<b>Электронную визу оформляйте только на www.evisa.gov.tr.</b> Похожие сайты не являются официальными и могут брать лишние деньги. Паспорт должен действовать не менее 60 дней после окончания разрешённого срока пребывания.",
+  notes:"Общие примечания МИД Турции (оригинал на английском)", official:"Официальный текст (на английском, МИД Турции)", empty:"Страна не найдена.", src:"Источник", checked:"проверено",
+  S:{vizesiz:"Виза не нужна", evize:"Электронная виза", kosullu_evize:"Нужна виза; e-виза только при условиях", vize:"Виза в посольстве или консульстве", ozel:"Зависит от условий"},
+  dur:s=>s.cok_giris?`3 месяца, многократная e-виза`:s.donem?`до ${s.gun} дней в течение ${s.donem} дней`:`до ${s.gun} дней`},
+ ar:{h2:"هل أحتاج إلى تأشيرة لدخول تركيا؟", intro:"اختر الدولة التي أصدرت جواز سفرك. تنطبق هذه المعلومات على جوازات السفر العادية وتستند إلى قائمة وزارة الخارجية التركية.", q:"ابحث عن دولة…", lang:"اللغة",
+  warn:"<b>احصل على التأشيرة الإلكترونية من www.evisa.gov.tr فقط.</b> المواقع المشابهة ليست رسمية وقد تطلب رسومًا أعلى. يجب أن يكون جواز سفرك صالحًا لمدة 60 يومًا على الأقل بعد انتهاء مدة الإقامة المسموح بها.",
+  notes:"ملاحظات عامة من وزارة الخارجية (النص الأصلي بالإنجليزية)", official:"النص الرسمي (بالإنجليزية، وزارة الخارجية التركية)", empty:"لا توجد دولة مطابقة.", src:"المصدر", checked:"آخر تحقق",
+  S:{vizesiz:"لا حاجة إلى تأشيرة", evize:"تأشيرة إلكترونية", kosullu_evize:"تأشيرة مطلوبة؛ إلكترونية بشروط", vize:"تأشيرة من السفارة أو القنصلية", ozel:"حسب الشروط"},
+  dur:s=>s.cok_giris?`3 أشهر، تأشيرة إلكترونية متعددة الدخول`:s.donem?`حتى ${s.gun} يومًا خلال ${s.donem} يومًا`:`حتى ${s.gun} يومًا`}
+};
+const GORDER = ["vizesiz","evize","kosullu_evize","vize","ozel"];
+const KKTC = {tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية"};
+let L = "tr", gf = null, DN = null;
+try { const s = localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); if (UI[n] && n!=="tr") L = n; } } catch(e) {}
+function cname(u){
+  if (u.iso === "KKTC") return KKTC[L];
+  if (u.iso === "CY" && (L === "tr" || L === "en")) return L === "tr" ? "Güney Kıbrıs Rum Yönetimi (GKRY)" : u.ulke_en;
+  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  return u.ulke_en;
+}
+function setLang(l){
+  L = l; try { localStorage.setItem("vize-lang", l); } catch(e) {}
+  try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
+  const g = document.getElementById("giris");
+  ["gbox","gtools","glist","gwarn"].forEach(id => { const el=document.getElementById(id); el.dir = l==="ar"?"rtl":"ltr"; el.lang = l; });
+  const U = UI[l];
+  document.getElementById("lang").value = l;
+  document.getElementById("langlbl").textContent = U.lang;
+  document.getElementById("gh2").textContent = U.h2;
+  document.getElementById("gintro").textContent = U.intro;
+  document.getElementById("gwarn").innerHTML = U.warn.replace("www.evisa.gov.tr", '<a href="https://www.evisa.gov.tr" target="_blank" rel="noopener">www.evisa.gov.tr</a>');
+  document.getElementById("gq").placeholder = U.q; document.getElementById("gq").setAttribute("aria-label", U.q);
+  document.getElementById("gnotes").innerHTML = `<b dir="${l==="ar"?"rtl":"ltr"}" lang="${l}">${esc(U.notes)}</b>` + GI.genel_notlar_en.map(n=>`<p>${linkify(n)}</p>`).join("");
+  document.getElementById("gsrc").innerHTML = `${U.src}: <a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${GI.son_kontrol.split("-").reverse().join(".")}`;
+  renderGiris();
+}
+function renderGiris(){
+  const U = UI[L], q = norm(document.getElementById("gq").value.trim());
+  const cnt = {}; GI.ulkeler.forEach(u => cnt[u.durum]=(cnt[u.durum]||0)+1);
+  document.getElementById("gchips").innerHTML = GORDER.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${gf===k}">${U.S[k]} <b>${cnt[k]}</b></button>`).join("");
+  const rows = GI.ulkeler.map(u => ({u, n: cname(u)}))
+    .filter(r => (!gf||r.u.durum===gf) && (!q || norm(r.n).includes(q) || norm(r.u.ulke_en).includes(q)))
+    .sort((a,b) => a.n.localeCompare(b.n, L));
+  document.getElementById("glist").innerHTML = rows.length ? rows.map(({u,n})=>`<li><details class="row"><summary><span class="name">${esc(n)}</span><span class="pill p-${u.durum}">${U.S[u.durum]}</span>${u.sure?`<span class="dur">${U.dur(u.sure)}</span>`:""}</summary><div class="body" lang="en" dir="ltr"><div class="official">${esc(U.official)}</div><p>${linkify(u.resmi_metin_en)}</p></div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
+}
+document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("gq").addEventListener("input", renderGiris);
+document.getElementById("gchips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; gf = gf===b.dataset.k?null:b.dataset.k; renderGiris(); });
+
+/* ---------- Sekmeler ---------- */
+function route(){
+  const k = (location.hash||"").slice(1) === "giris" ? "giris" : "turk";
+  document.getElementById("turk").hidden = k!=="turk";
+  document.getElementById("giris").hidden = k!=="giris";
+  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+window.addEventListener("hashchange", route);
+renderTurk(); setLang(L); route();
+</script>

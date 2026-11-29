@@ -1,0 +1,46 @@
+# VeroTrip mobil uygulaması: her değişiklikte Android test APK'sı ve iOS simülatör derlemesi üretir.
+# İmzalı mağaza derlemeleri için mağaza hesapları gerekir (henüz yok).
+name: Mobil uygulama
+
+on:
+  push:
+    branches: [main]
+    paths: ["uygulama/**", ".github/workflows/uygulama.yml"]
+  pull_request:
+    paths: ["uygulama/**", ".github/workflows/uygulama.yml"]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: uygulama } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "uygulama\nmarka", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run android
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: uygulama/android
+      - uses: actions/upload-artifact@v4
+        with: { name: verotrip-android-debug, path: uygulama/android/app/build/outputs/apk/debug/app-debug.apk }
+
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: uygulama } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "uygulama\nmarka", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json }
+      - run: npm ci
+      - run: npm run ios
+      - run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+        working-directory: uygulama/ios/App
+      - run: cd build/Build/Products/Debug-iphonesimulator && zip -qr ../../../../VeroTrip-simulator.zip App.app
+        working-directory: uygulama/ios/App
+      - uses: actions/upload-artifact@v4
+        with: { name: verotrip-ios-simulator, path: uygulama/ios/App/VeroTrip-simulator.zip }

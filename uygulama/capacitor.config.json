@@ -1,0 +1,15 @@
+{
+  "appId": "com.verotrip.app",
+  "appName": "VeroTrip",
+  "webDir": "www",
+  "backgroundColor": "#faf8f4",
+  "server": {
+    "url": "https://verotrip.com/",
+    "errorPath": "hata.html",
+    "allowNavigation": ["verotrip.com"]
+  },
+  "ios": { "contentInset": "never", "limitsNavigationsToAppBoundDomains": true },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_verotrip", "iconColor": "#0b5cad" }
+  }
+}

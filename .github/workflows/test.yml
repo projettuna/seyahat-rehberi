@@ -10,7 +10,8 @@ on:
   schedule:
     - cron: "20 2 * * *"
   workflow_dispatch:
-  pull_request:   # her PR'da: hata varsa PR kırmızı düşer (yayın öncesi kapı)
+  pull_request:   # her PR'da: YENİ hata varsa PR kırmızı düşer (yayın öncesi kapı); eski borç kaynak/test/bilinen-sorunlar.json'da
+    types: [opened, synchronize, reopened, edited]
 permissions:
   contents: read
   issues: write
@@ -26,10 +27,9 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GOVDE: ${{ github.event.pull_request.body }}
-          TABAN: ${{ github.event.pull_request.base.sha }}
         run: |
-          # PR, tabanda olan üretilmiş sayfaları (index.html) silmemeli; silinen her sayfa listelenir
-          git diff --name-only --diff-filter=D "$TABAN" HEAD -- '*/index.html' > silinen.txt || true
+          # PR (birleştirme commit'i), main'in güncel halinde (HEAD^1) olan üretilmiş sayfaları (index.html) silmemeli; silinen her sayfa listelenir
+          git diff --name-only --diff-filter=D HEAD^1 HEAD -- '*/index.html' > silinen.txt || true
           n=$(wc -l < silinen.txt)
           echo "Silinen sayfa: $n"
           if [ "$n" -gt 0 ]; then

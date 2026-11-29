@@ -1,0 +1,22 @@
+{
+  "name": "verotrip-uygulama",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VeroTrip Android ve iOS uygulaması (Capacitor). Site dosyaları www/ içine kopyalanır; içerik verotrip.com ile aynı.",
+  "scripts": {
+    "hazirla": "node hazirla.js",
+    "android": "npm run hazirla && npx cap sync android",
+    "ios": "npm run hazirla && npx cap sync ios",
+    "ikonlar": "npx @capacitor/assets generate --iconBackgroundColor '#cfe4f7' --splashBackgroundColor '#faf8f4' --splashBackgroundColorDark '#0c0d10'"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/local-notifications": "8.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

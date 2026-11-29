@@ -6,6 +6,68 @@
   var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   var evt = null;
   function fire(){ try { window.dispatchEvent(new Event("vtpwa")); } catch(e) {} }
+
+  // ---- Mobil uygulama (Capacitor, Android/iOS): service worker yerine yerel bildirim eklentisi ----
+  var C = window.Capacitor;
+  if (C && C.isNativePlatform && C.isNativePlatform()){
+    var LN = C.Plugins.LocalNotifications, APP = C.Plugins.App, BASE = "https://verotrip.com", perm = "default";
+    var map = function(p){ return p === "granted" ? "granted" : p === "denied" ? "denied" : "default"; };
+    var idbOpen = function(){ return new Promise(function(res, rej){ var r = indexedDB.open("verotrip", 1); r.onupgradeneeded = function(){ r.result.createObjectStore("kv"); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); }; }); };
+    var kvGet = function(k){ return idbOpen().then(function(db){ return new Promise(function(res){ var q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = function(){ res(q.result); }; q.onerror = function(){ res(undefined); }; }); }); };
+    var kvSet = function(k, v){ return idbOpen().then(function(db){ return new Promise(function(res){ var t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = res; t.onerror = res; }); }); };
+    var hash = function(s){ var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h) % 2000000000; };
+    var motor = new Promise(function(res){ if (window.VTMotor) return res(window.VTMotor); var sc = document.createElement("script"); sc.src = "/uyari-motoru.js"; sc.onload = function(){ res(window.VTMotor); }; sc.onerror = function(){ res(null); }; document.head.appendChild(sc); });
+    // Yola çıkmadan 7 ve 1 gün önce saat 09:00 için ileri tarihli bildirim kurar (uygulama kapalıyken de gelir).
+    var planla = function(M){
+      return Promise.all([kvGet("trips"), kvGet("consent"), kvGet("lang"), kvGet("seen")]).then(function(v){
+        var trips = v[0] || [], consent = v[1] || {}, L = v[2] || "en", seen = v[3] || {}, T = M.NT[L] || M.NT.en;
+        var names; try { names = new Intl.DisplayNames([L], {type: "region"}); } catch(e) {}
+        return LN.getPending().then(function(p){
+          var eski = (p.notifications || []).filter(function(n){ return n.extra && n.extra.vt === "g"; }).map(function(n){ return {id: n.id}; });
+          return eski.length ? LN.cancel({notifications: eski}) : null;
+        }).then(function(){
+          if (!consent.bildirim || perm !== "granted") return;
+          var list = [], now = Date.now();
+          trips.forEach(function(t){
+            if (!t.bas) return;
+            var c = t.kim === "yab" ? "TR" : t.ulke, dest = (names && names.of(c)) || c;
+            [7, 1].forEach(function(n){
+              var at = new Date(t.bas + "T09:00:00"); at.setDate(at.getDate() - n);
+              if (at.getTime() <= now) return;
+              seen[t.id + ":g" + n] = 1;
+              list.push({id: hash(t.id + ":g" + n), title: n === 1 ? T.s1.split("{c}").join(dest) : T.s7.split("{c}").join(dest).split("{n}").join(n), body: T.sb, schedule: {at: at, allowWhileIdle: true}, extra: {vt: "g", url: "/#seyahatim"}});
+            });
+          });
+          return kvSet("seen", seen).then(function(){ return list.length ? LN.schedule({notifications: list}) : null; });
+        });
+      });
+    };
+    var calis = false;
+    var kontrol = function(){
+      if (calis) return; calis = true;
+      motor.then(function(M){
+        if (!M) return;
+        return M.check({kvGet: kvGet, kvSet: kvSet, granted: function(){ return perm === "granted"; },
+          feed: function(){ return fetch(BASE + "/uyarilar.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).catch(function(){ return fetch("/uyarilar.json").then(function(r){ return r.json(); }).catch(function(){ return null; }); }); }
+        }).then(function(out){
+          var n = (out || []).slice(0, 4).map(function(o){ return {id: hash(o.tag), title: o.title, body: o.body, extra: {url: "/#seyahatim"}}; });
+          return n.length && perm === "granted" ? LN.schedule({notifications: n}) : null;
+        }).then(function(){ return planla(M); });
+      }).catch(function(){}).then(function(){ calis = false; });
+    };
+    window.VTPWA = {
+      native: true, base: BASE,
+      state: function(){ return {notif: perm, standalone: true, installable: false, ios: false}; },
+      install: function(){ return Promise.resolve(false); },
+      askNotify: function(){ return LN.requestPermissions().then(function(p){ perm = map(p.display); fire(); return perm; }); },
+      periodic: function(){ return Promise.resolve(); },
+      check: function(){ setTimeout(kontrol, 300); }
+    };
+    LN.checkPermissions().then(function(p){ perm = map(p.display); fire(); kontrol(); }).catch(function(){});
+    LN.addListener("localNotificationActionPerformed", function(a){ var u = a && a.notification && a.notification.extra && a.notification.extra.url; if (u) location.hash = u.replace(/^\/?/, "").replace(/^#?/, "#"); });
+    if (APP) APP.addListener("appStateChange", function(s){ if (s.isActive) kontrol(); });
+    return;
+  }
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); evt = e; fire(); });
   window.addEventListener("appinstalled", function(){ evt = null; fire(); });
   var api = {
@@ -31,6 +93,14 @@
         });
       }).catch(function(){});
     },
+    onbellek: function(){
+      navigator.serviceWorker.ready.then(function(r){
+        var urls = [location.href.split("#")[0]];
+        try { performance.getEntriesByType("resource").forEach(function(e){ if (e.name.indexOf(location.origin) === 0) urls.push(e.name); }); } catch(e) {}
+        try { document.querySelectorAll("iframe[src]").forEach(function(f){ urls.push(f.src); }); } catch(e) {}
+        if (r.active) r.active.postMessage({vt: "onbellek", urls: urls});
+      }).catch(function(){});
+    },
     check: function(){
       if (!("serviceWorker" in navigator)) return;
       navigator.serviceWorker.ready.then(function(r){ if (r.active) r.active.postMessage({vt: "check"}); }).catch(function(){});
@@ -38,7 +108,7 @@
   };
   window.VTPWA = api;
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
-    var reg = function(){ navigator.serviceWorker.register("/sw.js", {scope: "/"}).then(function(){ fire(); api.periodic(); api.check(); }).catch(function(){}); };
+    var reg = function(){ navigator.serviceWorker.register("/sw.js", {scope: "/"}).then(function(){ fire(); api.periodic(); api.check(); api.onbellek(); }).catch(function(){}); };
     if (document.readyState === "complete") reg(); else window.addEventListener("load", reg);
   }
 })();

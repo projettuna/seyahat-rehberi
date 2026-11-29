@@ -336,6 +336,8 @@ lv:{donot:"渡航中止",most:"国の大部分への渡航中止",noness:"不要
 hv:"公式の気象警報",soon7:"出発まで1週間：天気とストライキの警報を確認してください。"}
 };
 // Aydınlatma metni: Türkçe, İngilizce ve Almanca tam metin; diğer dillerde İngilizce gösterilir.
+const UG = {tr:"Yolda bir sorun mu gördünüz? Uyarı gönderin",en:"Seen a problem on the road? Send an alert",de:"Unterwegs ein Problem gesehen? Hinweis senden",fr:"Un problème sur la route ? Envoyez une alerte",nl:"Onderweg een probleem gezien? Stuur een melding",es:"¿Ha visto un problema en el camino? Envíe un aviso",it:"Hai visto un problema in viaggio? Invia una segnalazione",ru:"Заметили проблему в пути? Отправьте предупреждение",ar:"هل رأيت مشكلة في الطريق؟ أرسل تنبيهًا",zh:"旅途中发现问题？发送提醒",ja:"道中で問題を見つけましたか？注意情報を送る"};
+function ugLink(){ const l = UG[L] ? L : "en"; return '<p><a class="btn sm" href="https://verotrip.com/'+l+'/yol-uyari/" target="_blank" rel="noopener">'+esc(UG[l])+'</a></p>'; }
 const GZ = {tr:"Gizlilik politikasının tamamı",en:"Full privacy policy",de:"Vollständige Datenschutzerklärung",fr:"Politique de confidentialité complète",nl:"Volledig privacybeleid",es:"Política de privacidad completa",it:"Informativa sulla privacy completa",ru:"Полная политика конфиденциальности",ar:"سياسة الخصوصية الكاملة",zh:"完整隐私政策",ja:"プライバシーポリシー全文"};
 function gzLink(){ const l = GZ[L] ? L : "en"; return '<p><a href="https://verotrip.com/'+l+'/gizlilik/" target="_blank" rel="noopener">'+esc(GZ[l])+'</a></p>'; }
 const PRIV = {
@@ -663,7 +665,7 @@ function render(){
   if (!D) { $("trips").innerHTML = '<p class="card">'+esc(U("err"))+'</p>'; return; }
   const up = trips.filter(t => daysTo(t.bit || t.bas) >= 0), past = trips.filter(t => daysTo(t.bit || t.bas) < 0);
   $("trips").innerHTML = trips.length ? up.concat(past).map((t,i) => tripCard(t, i===0)).join("") : '<p class="empty">'+esc(U("none"))+'</p>';
-  $("notes").innerHTML = '<p>'+esc(U("m1"))+'</p><details class="ot"><summary>'+esc(U("privT"))+'</summary><div class="priv">'+(PRIV[L]||PRIV.en).map(p=>'<p>'+esc(p)+'</p>').join("")+gzLink()+'</div></details><div class="row"><button class="btn sm" id="wipe" type="button">'+esc(U("wipe"))+'</button></div>';
+  $("notes").innerHTML = ugLink()+'<p>'+esc(U("m1"))+'</p><details class="ot"><summary>'+esc(U("privT"))+'</summary><div class="priv">'+(PRIV[L]||PRIV.en).map(p=>'<p>'+esc(p)+'</p>').join("")+gzLink()+'</div></details><div class="row"><button class="btn sm" id="wipe" type="button">'+esc(U("wipe"))+'</button></div>';
   if (form) renderForm();
 }
 function setLang(l){ L = UI[l] ? l : "en"; render(); }

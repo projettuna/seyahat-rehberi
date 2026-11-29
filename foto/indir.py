@@ -32,4 +32,7 @@ for iso, s in src.items():
         print("OK", iso, lic, artist[:40])
     except Exception as ex:
         print("HATA", iso, ex)
+for f in os.listdir(D):
+    m = re.match(r"^([a-z]+)-(480|800|1600)\.webp$", f)
+    if m and m.group(1).upper() not in out: os.remove(os.path.join(D, f))
 json.dump({"kaynak": "Wikimedia Commons", "ulkeler": out}, open(os.path.join(D, "fotolar.json"), "w"), ensure_ascii=False, indent=1)

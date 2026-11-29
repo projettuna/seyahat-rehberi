@@ -1,5 +1,6 @@
 # Fotoğraf adayı seçici: kaynak.json'da fotoğrafı olmayan ülkeler için Wikimedia Commons'ta
-# seçkin (Featured) ya da kaliteli (Quality) görsel arar, en uygun yatay manzarayı kaynak.json'a "oto": true ile ekler.
+# sırasıyla ülkenin "Featured pictures of …" kategorisindeki manzara/şehir görsellerini, başkentin ve ülkenin Wikidata görselini dener;
+# en uygun yatay görseli kaynak.json'a "oto": true ile ekler. Gözle kontrol edilenler "onay": true alır ve korunur.
 # Reddedilen dosyalar red.json'a yazılır; bir sonraki çalışmada sıradaki aday seçilir. Seçimler yayından önce gözle kontrol edilir.
 import json, os, re, time, urllib.parse, urllib.request
 D = os.path.dirname(os.path.abspath(__file__))
@@ -31,37 +32,60 @@ def temiz(t):
     t = re.sub(r"\b(IMG|DSC|DSCF|P)\s?\d+\b|\b\d{4}[-.]\d{2}[-.]\d{2}\b|\(\d+\)|\b\d{6,}\b", "", t)
     t = re.sub(r"\s*[-–,]\s*$", "", re.sub(r"\s{2,}", " ", t)).strip(" -–,")
     return t[:70]
+def wd():
+    q = """SELECT ?iso ?cat ?cimg ?capimg WHERE { ?c wdt:P297 ?iso . OPTIONAL{?c wdt:P373 ?cat} OPTIONAL{?c wdt:P18 ?cimg}
+      OPTIONAL{?c wdt:P36 ?cap . ?cap wdt:P18 ?capimg} }"""
+    r = json.loads(urllib.request.urlopen(urllib.request.Request("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"}), headers=UA), timeout=120).read())
+    out = {}
+    for b in r["results"]["bindings"]:
+        o = out.setdefault(b["iso"]["value"], {})
+        for k in ("cat", "cimg", "capimg"):
+            if k in b and k not in o: o[k] = urllib.parse.unquote(b[k]["value"].rsplit("/", 1)[-1]).replace("_", " ")
+    return out
+MONTAJ = re.compile(r"collage|montage|montaje|montagem|collatge|mosaic|composite|skyline-?mont", re.I)
+def uygun(i, gevsek=False):
+    m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+    w, h = i["width"], i["height"]; oran = w / max(h, 1)
+    return OK.match(lic) and (1.2 if gevsek else 1.35) <= oran <= 2.8 and w >= (1600 if gevsek else 2400)
 kaynak_p = os.path.join(D, "kaynak.json"); kaynak = json.load(open(kaynak_p))
+# Önceki otomatik seçimler yeniden değerlendirilir; elle girilenler (oto yok) korunur.
+kaynak["ulkeler"] = {k: v for k, v in kaynak["ulkeler"].items() if not v.get("oto") or v.get("onay")}
 red = json.load(open(os.path.join(D, "red.json")))["red"] if os.path.exists(os.path.join(D, "red.json")) else {}
 liste = json.load(open(os.path.join(D, "liste.json")))["ulkeler"]
+W = wd(); print("wikidata", len(W))
 yeni = 0
 for iso, ad in liste.items():
     if iso in kaynak["ulkeler"]: continue
     try:
-        adaylar = []
-        for kat, puan in (("Featured_pictures_on_Wikimedia_Commons", 3), ("Quality_images", 2), ("Valued_images_sorted_by_promotion_date", 1)):
-            t = [x for x in ara(ad, kat) if x not in adaylar]
-            adaylar += [(x, puan) for x in t]
-            if len(adaylar) >= 25: break
-        inf = bilgi([a for a, _ in adaylar])
-        best = None
-        for sira, (t, puan) in enumerate(adaylar):
-            i = inf.get(t)
-            if not i or t[5:] in red.get(iso, []): continue
-            m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
-            w, h = i["width"], i["height"]; oran = w / max(h, 1)
-            metin = t + " " + re.sub(r"<[^>]+>", " ", m.get("ImageDescription", {}).get("value", ""))[:400] + " " + m.get("Categories", {}).get("value", "")
-            if not OK.match(lic) or not (1.35 <= oran <= 2.6) or w < 2400 or KOT.search(t + " " + m.get("Categories", {}).get("value", "")): continue
-            if ad.split()[0].lower() not in metin.lower(): continue
-            s = puan * 2 + (3 if ART.search(metin) else 0) - sira * 0.08
-            if not best or s > best[0]: best = (s, t, i)
+        w = W.get(iso, {}); rd = red.get(iso, []); best = None
+        # 1) Ülkenin "Featured pictures of …" kategorisi: yalnız manzara/şehir/yapı (ART) olanlar
+        if w.get("cat"):
+            r = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "list": "search", "srnamespace": 6, "srlimit": 50,
+                "srsearch": 'incategory:"Featured_pictures_of_' + w["cat"].replace(" ", "_") + '" filetype:bitmap'}))
+            ts = [x["title"] for x in r.get("query", {}).get("search", [])]
+            inf = bilgi(ts) if ts else {}
+            for sira, t in enumerate(ts):
+                i = inf.get(t)
+                if not i or t[5:] in rd or not uygun(i): continue
+                m = i.get("extmetadata", {})
+                metin = t + " " + re.sub(r"<[^>]+>", " ", m.get("ImageDescription", {}).get("value", ""))[:400]
+                if KOT.search(t + " " + m.get("Categories", {}).get("value", "")) or MONTAJ.search(t) or not ART.search(metin): continue
+                s = 10 - sira * 0.1
+                if not best or s > best[0]: best = (s, t, i, "fp")
+        # 2) Başkentin Wikidata görseli, 3) ülkenin Wikidata görseli
+        if not best:
+            for k in ("capimg", "cimg"):
+                f = w.get(k)
+                if not f or f in rd or MONTAJ.search(f) or KOT.search(f): continue
+                i = bilgi(["File:" + f]).get("File:" + f)
+                if i and uygun(i, True): best = (1, "File:" + f, i, k); break
         if not best: print("ADAY YOK", iso, ad); continue
-        _, t, i = best
+        _, t, i, nereden = best
         ob = re.sub(r"<[^>]+>", "", i.get("extmetadata", {}).get("ObjectName", {}).get("value", "")) or t
-        kaynak["ulkeler"][iso] = {"dosya": t[5:], "yer": temiz(ob), "oto": True}
-        yeni += 1; print("SEÇİLDİ", iso, t[5:])
+        kaynak["ulkeler"][iso] = {"dosya": t[5:], "yer": temiz(ob), "oto": True, "nereden": nereden}
+        yeni += 1; print("SEÇİLDİ", iso, nereden, t[5:])
     except Exception as e:
         print("HATA", iso, e)
-    time.sleep(0.5)
+    time.sleep(0.3)
 json.dump(kaynak, open(kaynak_p, "w"), ensure_ascii=False, indent=1)
 print("yeni", yeni)

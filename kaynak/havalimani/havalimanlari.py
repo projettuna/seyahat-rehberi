@@ -38,6 +38,28 @@ H = {
          "kaynak": [["Sabiha Gökçen Havalimanı, Check-in", SAW + "/yolcu-ve-ziyaretciler/ucustan-once/check-in"]],
          "son_kontrol": K},
 }
+
+def tav(kod, ad_tr, ad_en, sehir, host):
+    u = "https://" + host + "/en"
+    return {"ad": {"tr": ad_tr, "en": ad_en}, "ulke": "TR", "sehir": sehir, "resmi_site": u,
+            "resmi_ucus_durumu_url": {"giden": u + "/departure-flights", "gelen": u + "/arrival-flights"},
+            "ulasim_url": u + "/transports", "harita_url": u + "/terminal-map",
+            "onerilen_varis_dk": {"ic": 120, "dis": 180}, "onerilen_varis_aralik_dk": {"ic": [90, 120], "dis": [120, 180]},
+            "notlar": {"tr": ["Resmî tavsiye: iç hatlarda kalkıştan en az 1,5–2 saat, dış hatlarda 2–3 saat önce havalimanında olun; kesin süreyi havayolunuza sorun."],
+                       "en": ["Official advice: be at the airport at least 1.5–2 hours before domestic and 2–3 hours before international departures; check the exact time with your airline."]},
+            "kaynak": [[ad_tr + ", Departure Guide", u + "/departure-guide"]], "son_kontrol": K}
+H["ESB"] = tav("ESB", "Ankara Esenboğa Havalimanı", "Ankara Esenboğa Airport", "Ankara", "esenbogaairport.com")
+H["ADB"] = tav("ADB", "İzmir Adnan Menderes Havalimanı", "İzmir Adnan Menderes Airport", "İzmir", "izmirairport.com")
+AYT = "https://www.antalya-airport.aero/passengers-visitors"
+H["AYT"] = {"ad": {"tr": "Antalya Havalimanı", "en": "Antalya Airport"}, "ulke": "TR", "sehir": "Antalya", "resmi_site": "https://www.antalya-airport.aero/homepage",
+    "resmi_ucus_durumu_url": {"giden": AYT + "/flight-info/international-departures", "gelen": AYT + "/flight-info/international-arrivals",
+                              "ic_giden": AYT + "/flight-info/domestic-departures", "ic_gelen": AYT + "/flight-info/domestic-arrivals"},
+    "terminal_listesi_url": AYT + "/flight-info/terminals",
+    "otopark_url": AYT + "/parking", "ulasim_url": AYT + "/transportation",
+    "onerilen_varis_dk": {"ic": 180, "dis": 180}, "onerilen_varis_aralik_dk": {"ic": [120, 180], "dis": [120, 180]},
+    "notlar": {"tr": ["Resmî tavsiye: kalkıştan en az 2–3 saat önce check-in yapın.", "Havalimanında birden fazla terminal var (Terminal 1, Terminal 2, İç Hatlar); havayolunuzun terminalini resmî terminal listesinden kontrol edin.", "Terminal önünde yolcu indirme için duraklama 2 dakikayla sınırlı."],
+               "en": ["Official advice: check in at least 2–3 hours before departure.", "The airport has several terminals (Terminal 1, Terminal 2, Domestic); check your airline's terminal in the official terminal list.", "Drop-off stops in front of the terminal are limited to 2 minutes."]},
+    "kaynak": [["Antalya Havalimanı, Departing from AYT", AYT + "/passenger-guide/departing-from-ayt"], ["Antalya Havalimanı, Terminals", AYT + "/flight-info/terminals"]], "son_kontrol": K}
 HY = {
  "TK": {"ad": "Türk Hava Yolları", "ucus_durumu_url": "https://www.turkishairlines.com/tr-int/ucak-bileti/ucus-durumu/", "parametreli": False,
         "not": {"tr": "Sayfada \"Uçuş no\" seçip numarayı girin.", "en": "Choose \"Flight no\" on the page and enter the number."}, "son_kontrol": K},
@@ -45,7 +67,7 @@ HY = {
         "not": {"tr": "Ana sayfadaki \"Uçuş Durumu Sorgulama\" bölümünü kullanın.", "en": "Use the \"Flight status\" section on the home page."},
         "online_checkin": {"acilis_gun": 7, "kapanis_dk": {"ic": 45, "dis": 60}, "kaynak": "https://www.flypgs.com/faydali-bilgiler/diger-bilgiler/sikca-sorulan-sorular/check-in"}, "son_kontrol": K},
 }
-json.dump({"_not": "Ücretsiz sürüm: canlı uçuş verisi yok, resmî sayfalara yönlendirme. parametreli=false ise ucus_durumu_url uçuş numarası almaz ({no} yer tutucusu yok). onerilen_varis_dk havalimanının resmî tavsiyesi.",
+json.dump({"_not": "Ücretsiz sürüm: canlı uçuş verisi yok, resmî sayfalara yönlendirme. parametreli=false ise ucus_durumu_url uçuş numarası almaz ({no} yer tutucusu yok). onerilen_varis_dk havalimanının resmî tavsiyesi (aralık verilmişse üst sınır; aralık onerilen_varis_aralik_dk).",
            "son_kontrol": K, "havalimanlari": H, "havayollari": HY},
           open(os.path.join(D, "..", "havalimanlari.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", len(H), "havalimanı,", len(HY), "havayolu")

@@ -1,5 +1,5 @@
 {
- "_not": "Ücretsiz sürüm: canlı uçuş verisi yok, resmî sayfalara yönlendirme. parametreli=false ise ucus_durumu_url uçuş numarası almaz ({no} yer tutucusu yok). onerilen_varis_dk havalimanının resmî tavsiyesi.",
+ "_not": "Ücretsiz sürüm: canlı uçuş verisi yok, resmî sayfalara yönlendirme. parametreli=false ise ucus_durumu_url uçuş numarası almaz ({no} yer tutucusu yok). onerilen_varis_dk havalimanının resmî tavsiyesi (aralık verilmişse üst sınır; aralık onerilen_varis_aralik_dk).",
  "son_kontrol": "2026-11-29",
  "havalimanlari": {
   "IST": {
@@ -85,6 +85,149 @@
     [
      "Sabiha Gökçen Havalimanı, Check-in",
      "https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/ucustan-once/check-in"
+    ]
+   ],
+   "son_kontrol": "2026-11-29"
+  },
+  "ESB": {
+   "ad": {
+    "tr": "Ankara Esenboğa Havalimanı",
+    "en": "Ankara Esenboğa Airport"
+   },
+   "ulke": "TR",
+   "sehir": "Ankara",
+   "resmi_site": "https://esenbogaairport.com/en",
+   "resmi_ucus_durumu_url": {
+    "giden": "https://esenbogaairport.com/en/departure-flights",
+    "gelen": "https://esenbogaairport.com/en/arrival-flights"
+   },
+   "ulasim_url": "https://esenbogaairport.com/en/transports",
+   "harita_url": "https://esenbogaairport.com/en/terminal-map",
+   "onerilen_varis_dk": {
+    "ic": 120,
+    "dis": 180
+   },
+   "onerilen_varis_aralik_dk": {
+    "ic": [
+     90,
+     120
+    ],
+    "dis": [
+     120,
+     180
+    ]
+   },
+   "notlar": {
+    "tr": [
+     "Resmî tavsiye: iç hatlarda kalkıştan en az 1,5–2 saat, dış hatlarda 2–3 saat önce havalimanında olun; kesin süreyi havayolunuza sorun."
+    ],
+    "en": [
+     "Official advice: be at the airport at least 1.5–2 hours before domestic and 2–3 hours before international departures; check the exact time with your airline."
+    ]
+   },
+   "kaynak": [
+    [
+     "Ankara Esenboğa Havalimanı, Departure Guide",
+     "https://esenbogaairport.com/en/departure-guide"
+    ]
+   ],
+   "son_kontrol": "2026-11-29"
+  },
+  "ADB": {
+   "ad": {
+    "tr": "İzmir Adnan Menderes Havalimanı",
+    "en": "İzmir Adnan Menderes Airport"
+   },
+   "ulke": "TR",
+   "sehir": "İzmir",
+   "resmi_site": "https://izmirairport.com/en",
+   "resmi_ucus_durumu_url": {
+    "giden": "https://izmirairport.com/en/departure-flights",
+    "gelen": "https://izmirairport.com/en/arrival-flights"
+   },
+   "ulasim_url": "https://izmirairport.com/en/transports",
+   "harita_url": "https://izmirairport.com/en/terminal-map",
+   "onerilen_varis_dk": {
+    "ic": 120,
+    "dis": 180
+   },
+   "onerilen_varis_aralik_dk": {
+    "ic": [
+     90,
+     120
+    ],
+    "dis": [
+     120,
+     180
+    ]
+   },
+   "notlar": {
+    "tr": [
+     "Resmî tavsiye: iç hatlarda kalkıştan en az 1,5–2 saat, dış hatlarda 2–3 saat önce havalimanında olun; kesin süreyi havayolunuza sorun."
+    ],
+    "en": [
+     "Official advice: be at the airport at least 1.5–2 hours before domestic and 2–3 hours before international departures; check the exact time with your airline."
+    ]
+   },
+   "kaynak": [
+    [
+     "İzmir Adnan Menderes Havalimanı, Departure Guide",
+     "https://izmirairport.com/en/departure-guide"
+    ]
+   ],
+   "son_kontrol": "2026-11-29"
+  },
+  "AYT": {
+   "ad": {
+    "tr": "Antalya Havalimanı",
+    "en": "Antalya Airport"
+   },
+   "ulke": "TR",
+   "sehir": "Antalya",
+   "resmi_site": "https://www.antalya-airport.aero/homepage",
+   "resmi_ucus_durumu_url": {
+    "giden": "https://www.antalya-airport.aero/passengers-visitors/flight-info/international-departures",
+    "gelen": "https://www.antalya-airport.aero/passengers-visitors/flight-info/international-arrivals",
+    "ic_giden": "https://www.antalya-airport.aero/passengers-visitors/flight-info/domestic-departures",
+    "ic_gelen": "https://www.antalya-airport.aero/passengers-visitors/flight-info/domestic-arrivals"
+   },
+   "terminal_listesi_url": "https://www.antalya-airport.aero/passengers-visitors/flight-info/terminals",
+   "otopark_url": "https://www.antalya-airport.aero/passengers-visitors/parking",
+   "ulasim_url": "https://www.antalya-airport.aero/passengers-visitors/transportation",
+   "onerilen_varis_dk": {
+    "ic": 180,
+    "dis": 180
+   },
+   "onerilen_varis_aralik_dk": {
+    "ic": [
+     120,
+     180
+    ],
+    "dis": [
+     120,
+     180
+    ]
+   },
+   "notlar": {
+    "tr": [
+     "Resmî tavsiye: kalkıştan en az 2–3 saat önce check-in yapın.",
+     "Havalimanında birden fazla terminal var (Terminal 1, Terminal 2, İç Hatlar); havayolunuzun terminalini resmî terminal listesinden kontrol edin.",
+     "Terminal önünde yolcu indirme için duraklama 2 dakikayla sınırlı."
+    ],
+    "en": [
+     "Official advice: check in at least 2–3 hours before departure.",
+     "The airport has several terminals (Terminal 1, Terminal 2, Domestic); check your airline's terminal in the official terminal list.",
+     "Drop-off stops in front of the terminal are limited to 2 minutes."
+    ]
+   },
+   "kaynak": [
+    [
+     "Antalya Havalimanı, Departing from AYT",
+     "https://www.antalya-airport.aero/passengers-visitors/passenger-guide/departing-from-ayt"
+    ],
+    [
+     "Antalya Havalimanı, Terminals",
+     "https://www.antalya-airport.aero/passengers-visitors/flight-info/terminals"
     ]
    ],
    "son_kontrol": "2026-11-29"

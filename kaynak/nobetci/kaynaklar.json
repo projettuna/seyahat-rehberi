@@ -753,6 +753,39 @@
    "siklik": "aylik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "havalimani-esb",
+   "modul": "havalimani",
+   "konu": "Esenboğa Departure Guide: iç hat 1,5–2 sa, dış hat 2–3 sa önce; online check-in ve biniş süreleri",
+   "url": "https://esenbogaairport.com/en/departure-guide",
+   "son_bilinen": "Domestic at least 1.5–2 h, international at least 2–3 h before departure",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "havalimani-adb",
+   "modul": "havalimani",
+   "konu": "İzmir Adnan Menderes Departure Guide: iç hat 1,5–2 sa, dış hat 2–3 sa önce",
+   "url": "https://izmirairport.com/en/departure-guide",
+   "son_bilinen": "Domestic at least 1.5–2 h, international at least 2–3 h before departure",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "havalimani-ayt",
+   "modul": "havalimani",
+   "konu": "Antalya Departing from AYT: en az 2–3 sa önce check-in; terminal listesi (T1, T2, İç Hatlar)",
+   "url": "https://www.antalya-airport.aero/passengers-visitors/passenger-guide/departing-from-ayt",
+   "son_bilinen": "Check in at least 2–3 hours before departure; terminals T1, T2, Domestic",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

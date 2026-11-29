@@ -1,0 +1,119 @@
+{
+"_ui": {
+"eb": "Yola çıkmadan · resmi kaynaklı kontrol listesi",
+"h1": "Yolculuk kontrol listesi",
+"lede": "Kim olduğunuzu ve nasıl gittiğinizi seçin; yapmanız gerekenler kaynaklarıyla birlikte listelensin. İşaretleriniz yalnızca bu cihazda saklanır.",
+"who": "Kimsiniz?",
+"whoTr": "Türk vatandaşıyım, yurt dışına çıkıyorum",
+"whoYab": "Türkiye'ye geliyorum (ziyaretçi)",
+"how": "Nasıl gidiyorsunuz?",
+"ucak": "Uçak",
+"arac": "Araç",
+"otobus": "Otobüs",
+"feribot": "Feribot",
+"sch": "Schengen ülkesine mi gidiyorsunuz?",
+"schY": "Evet",
+"schN": "Hayır",
+"belge": "Belgeler",
+"para": "Para ve harçlar",
+"g_arac": "Araçla gidenler",
+"guven": "Güvenlik ve bilgi",
+"donus": "Gümrük",
+"kural": "Resmî kural",
+"oneri": "Öneri",
+"src": "Kaynak",
+"chk": "Son kontrol",
+"open": "Rehberde aç",
+"reset": "İşaretleri temizle",
+"done": "{n}/{m} tamam",
+"m1": "\"Resmî kural\" etiketli her madde, altında bağlantısı verilen resmî metinden alınmıştır. \"Öneri\" etiketli maddeler bizim tavsiyemizdir. Kurallar değişebilir; yola çıkmadan önce kaynağı açıp kontrol edin."
+},
+"pas-sch": [
+"Pasaport süresi (Schengen)",
+"Pasaportunuz Schengen bölgesinden çıkış tarihinizden sonra en az 3 ay geçerli olmalı ve son 10 yıl içinde verilmiş olmalı."
+],
+"pas-tr": [
+"Pasaport süresi",
+"Gideceğiniz ülkenin istediği geçerlilik süresini vize bölümünden kontrol edin."
+],
+"vize-tr": [
+"Vize ya da vizesiz giriş",
+"Gideceğiniz ülkenin Türk pasaportu için ne istediğine bakın (T.C. Dışişleri metni). Başvuruyu yalnızca resmî sitelerden yapın."
+],
+"ada": [
+"Yunan adalarına kapıda vize",
+"12 adada, resmî giriş noktalarında, en fazla 7 günlük kalış için; 31 Mart 2026'dan itibaren bir yıl geçerli."
+],
+"sig-sch": [
+"Seyahat sağlık sigortası (Schengen: en az 30.000 €)",
+"Schengen vizesi için zorunlu: tüm Schengen ülkelerinde ve kalışın tamamında geçerli, teminatı en az 30.000 € olmalı."
+],
+"sig": [
+"Seyahat sağlık sigortası",
+"Her yolculukta öneririz; neyi kapsadığını ve gideceğiniz ülkede geçerli olduğunu kontrol edin."
+],
+"vize-yab": [
+"Türkiye vizesi",
+"Uyruğunuzun Türkiye'ye vizesiz mi, e-Vize ile mi, konsolosluk vizesiyle mi girdiğini kontrol edin. e-Vize'yi yalnızca www.evisa.gov.tr adresinden alın."
+],
+"pas-yab": [
+"Türkiye için pasaport süresi",
+"Pasaportunuz vize, vizesiz kalış ya da ikamet izni sürenizin bitiminden sonra en az 60 gün geçerli olmalı."
+],
+"bilet": [
+"Bilet ve rezervasyonlar",
+"Biletteki adın pasaportunuzla birebir aynı olduğunu kontrol edin; bilet ve otel rezervasyonlarının bir kopyasını internetsiz erişebileceğiniz bir yerde tutun."
+],
+"harc": [
+"Yurt dışı çıkış harcı: 1.250 TL",
+"1 Ocak 2026'dan beri 1.250 TL. Çıkmadan önce vergi dairesi, banka, PTT, Dijital Vergi Dairesi, GİB mobil uygulaması ya da internet/mobil bankacılıkla ödenir. Muaf olanlar: yurt dışında oturma izni olanlar, 7 yaşını doldurmamış çocuklar, KKTC'ye kimlikle çıkanlar, pasavanla çıkanlar, ticari araç mürettebatı. Yolculuk yapılmazsa iade istenebilir."
+],
+"nakit": [
+"Nakit para: sınırı aşarsanız beyan edin",
+"Türkiye'den çıkarken 185.000 TL'yi aşan Türk parasını ya da 10.000 Avro veya karşılığını aşan dövizi gümrükte beyan edin. AB'ye girerken veya AB'den çıkarken 10.000 € ve üzeri nakit beyan edilir. Beyan edilmeyen nakde el konulabilir."
+],
+"yesil-tr": [
+"Yeşil kart (uluslararası araç sigortası)",
+"Türkiye Yeşil Kart sisteminde ama Çok Taraflı Anlaşma'da değil; bu yüzden Türkiye plakalı araçla yurt dışında yeşil kart gerekir. Güzergâhınızdaki tüm ülkelerin kodlarının kartta geçerli olduğunu kontrol edin."
+],
+"yol-tr": [
+"Vinyet, otoyol ücretleri ve yol listesi",
+"Ülke ülke vinyet ve otoyol ücretleri, hız sınırları ve yola çıkış listesi rehberde."
+],
+"hgs": [
+"Türkiye'de otoyol: HGS",
+"Ücretli otoyol ve köprülerde yabancı plakalı araçlar dahil HGS ve yeterli bakiye gerekir. İhlalli geçiş 15 gün içinde ödenmelidir; borcu olan yabancı plakalı araç gümrük kapısından çıkamaz."
+],
+"yesil-yab": [
+"Yeşil kartınız Türkiye'yi kapsıyor mu?",
+"Araç sigortası belgenizde Türkiye (TR) kodunun geçerli olduğunu yola çıkmadan kontrol edin."
+],
+"tavsiye": [
+"Resmî seyahat tavsiyeleri",
+"Bir hükümetin gideceğiniz ülke için \"gitmeyin\" deyip demediğine bakın. Türk vatandaşları T.C. Dışişleri uyarıları için konsolosluk.gov.tr adresine de baksın."
+],
+"kons-tr": [
+"En yakın Türk temsilciliği",
+"Gideceğiniz yerdeki Türk büyükelçiliği ya da konsolosluğunun adresini ve telefonunu not edin."
+],
+"kons-yab": [
+"Ülkenizin Türkiye'deki temsilciliği",
+"Kendi ülkenizin Türkiye'deki büyükelçiliği ya da konsolosluğunun adresini ve telefonunu not edin."
+],
+"dogrula": [
+"Yalnızca resmî siteleri kullanın",
+"Vize randevusu, e-vize ya da vinyet için ödeme yapmadan önce sitenin resmî olup olmadığını kontrol edin."
+],
+"gumruk-tr": [
+"Dönüşte gümrük muafiyeti",
+"Türkiye'ye girişte vergisiz: 600 sigara, %22'nin üzerinde alkollü içkiden 1 litre (ya da daha hafif içkiden 2 litre; tütün ve alkol yalnızca 18 yaş üstü), 430 € değerinde hediyelik eşya (15 yaş altı 150 €)."
+],
+"gumruk-yab": [
+"Türkiye'ye girişte gümrük muafiyeti",
+"Vergisiz: 600 sigara, %22'nin üzerinde alkollü içkiden 1 litre (ya da daha hafif içkiden 2 litre; tütün ve alkol yalnızca 18 yaş üstü), 430 € değerinde hediyelik eşya (15 yaş altı 150 €)."
+],
+"etkinlik": [
+"Türkiye'deki etkinlikler",
+"Kaldığınız tarihlerde şehrinizde konser, festival ya da sergi var mı, bakın."
+]
+}

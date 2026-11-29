@@ -168,7 +168,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 
 <script>
 const MODULES = __MODULES__;
-const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":""};
+const DEF_SUB = {"kara-yolu":"rota","vize":"turk","konsolosluk":"yurtdisi","basvuru":"liste","dil":"ingilizce","etkinlik":"","tavsiye":"","kontrol":""};
 const VERIFIER_URL = "https://claude.ai/artifact/YBwzNF57b6jaxjG8JMbK4d";
 const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
@@ -176,7 +176,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 const T = () => CEVIRI[L] || CEVIRI.tr;
@@ -205,7 +205,7 @@ const SECTIONS = [
     {k:"tavsiye", ad:"Ülkelerin resmi seyahat tavsiyeleri", d:"ABD, Birleşik Krallık, Almanya ve Kanada'nın kendi vatandaşlarına verdiği tavsiyeler, ülke ülke ve tarihli (238 ülke). Bir hükümet \"gitmeyin\" diyorsa (ör. Afganistan) burada görünür. T.C. Dışişleri uyarıları için konsolosluk.gov.tr.", s:"live", mod:"tavsiye"},
     {k:"uyari-yabanci", ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
     {k:"pratik", ad:"Ülke ülke pratik uyarılar", d:"\"Mısır'da nakit taşıyın, pazarlık yapın\", \"çok nakit taşımayın\" gibi uyarılar; her biri kaynağıyla.", s:"plan"},
-    {k:"kontrol", ad:"Seyahat türüne göre kontrol listesi", d:"Uçak, araba, otobüs ya da feribot seçin; bilet, pasaport, vize, yurt dışı çıkış harcı, yeşil kart gibi adımlar kendiliğinden listelenir. Türkler ve yabancılar için ayrı.", s:"plan"},
+    {k:"kontrol", ad:"Yolculuk türüne göre kontrol listesi", d:"Uçak, araç, otobüs ya da feribot seçin; pasaport, vize, yurt dışı çıkış harcı (1.250 TL), nakit beyanı, yeşil kart, gümrük muafiyeti gibi adımlar resmî kaynaklarıyla listelenir. Türk vatandaşları ve Türkiye'ye gelen ziyaretçiler için ayrı.", s:"live", mod:"kontrol"},
     {k:"giris-sorun", ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
     {k:"esim", ad:"eSIM karşılaştırması", d:"Türkiye'de ve yurt dışında kullanılabilen eSIM paketlerinin fiyatlarıyla tarafsız karşılaştırması; Türkiye'de engelli sağlayıcılar ayrıca belirtilir.", s:"plan"}
   ]},

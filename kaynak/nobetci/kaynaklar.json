@@ -551,6 +551,39 @@
    "siklik": "haftalik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "kontrol-harc",
+   "modul": "kontrol",
+   "konu": "Yurt dışı çıkış harcı tutarı (her yıl yeniden değerleme ile değişir)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-17.pdf",
+   "son_bilinen": "1.250 TL (1 Ocak 2026'dan). Aralık 2026 sonunda 2027 tebliğini Resmî Gazete'de ara (Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik).",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "kontrol-nakit",
+   "modul": "kontrol",
+   "konu": "Yolcu beraberi nakit beyan sınırları (32 Sayılı Karar Tebliği md. 3-4)",
+   "url": "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf",
+   "son_bilinen": "Türk parası 185.000 TL (RG 28.03.2025), döviz 10.000 Avro. NOT: ticaret.gov.tr gümrük muhafaza SSS sayfası hâlâ eski 25.000 TL'yi yazıyor, kaynak olarak kullanma.",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
+  },
+  {
+   "id": "kontrol-gumruk",
+   "modul": "kontrol",
+   "konu": "Yolcu muafiyetleri (Ticaret Bakanlığı)",
+   "url": "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri",
+   "son_bilinen": "600 sigara, >%22 alkol 1 lt / ≤%22 2 lt, tütün/alkol 18 yaş üstü; hediyelik 430 € (15 yaş altı 150 €).",
+   "yontem": "tarayici",
+   "siklik": "aylik",
+   "son_kontrol": "2026-11-29",
+   "durum": "dogrulandi"
   }
  ]
 }

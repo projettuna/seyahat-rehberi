@@ -1,0 +1,1680 @@
+{
+ "son_kontrol": "2026-11-29",
+ "kaynaklar": {
+  "sbc": [
+   "AB Schengen Sınırlar Kodu (2016/399) md. 6",
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0399"
+  ],
+  "vk": [
+   "AB Vize Kodu (810/2009) md. 15",
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0810-20200202"
+  ],
+  "harc26": [
+   "Resmî Gazete 31.12.2025 (33124, 5. Mük.)",
+   "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-17.pdf"
+  ],
+  "harcteb": [
+   "Yurt Dışına Çıkış Harcı Uygulama Genel Tebliği (RG 28.12.2024)",
+   "https://www.resmigazete.gov.tr/eskiler/2024/12/20241228-24.htm"
+  ],
+  "nakittr": [
+   "32 Sayılı Karara İlişkin Tebliğ md. 3 ve 4 (Hazine ve Maliye Bakanlığı)",
+   "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf"
+  ],
+  "nakittr2": [
+   "Resmî Gazete 28.03.2025 (25.000 TL → 185.000 TL)",
+   "https://www.resmigazete.gov.tr/eskiler/2025/03/20250328-4.htm"
+  ],
+  "nakitab": [
+   "AB Tüzüğü 2018/1672 md. 3",
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32018R1672"
+  ],
+  "cob": [
+   "Council of Bureaux (Yeşil Kart sistemi)",
+   "https://www.cobx.org/article/4130/green-card-system-final"
+  ],
+  "mfagr": [
+   "Yunanistan Dışişleri Bakanlığı, 31.03.2026",
+   "https://www.mfa.gr/en/briefing-of-diplomatic-correspondents-by-the-spokesperson-of-the-ministry-of-foreign-affairs-lana-zochiou-athens-31-03-2026/"
+  ],
+  "gumruk": [
+   "Ticaret Bakanlığı, yolcu muafiyetleri",
+   "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri"
+  ],
+  "6458": [
+   "6458 sayılı Kanun md. 7",
+   "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6458.pdf"
+  ],
+  "mfavize": [
+   "T.C. Dışişleri Bakanlığı, yabancılar için vize bilgisi",
+   "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+  ],
+  "mfatr": [
+   "T.C. Dışişleri Bakanlığı, Türk vatandaşları için vize bilgisi",
+   "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"
+  ],
+  "kgm": [
+   "Karayolları Genel Müdürlüğü, yabancı plakalı araçlar",
+   "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf"
+  ]
+ },
+ "maddeler": [
+  {
+   "id": "pas-sch",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": true,
+   "tur": "kural",
+   "grup": "belge",
+   "kaynak": [
+    "sbc"
+   ],
+   "rehber": "#vize"
+  },
+  {
+   "id": "pas-tr",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": false,
+   "tur": "oneri",
+   "grup": "belge",
+   "kaynak": [],
+   "rehber": "#vize"
+  },
+  {
+   "id": "vize-tr",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "belge",
+   "kaynak": [
+    "mfatr"
+   ],
+   "rehber": "#vize"
+  },
+  {
+   "id": "ada",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": [
+    "feribot"
+   ],
+   "sch": null,
+   "tur": "kural",
+   "grup": "belge",
+   "kaynak": [
+    "mfagr"
+   ],
+   "rehber": "#vize"
+  },
+  {
+   "id": "sig-sch",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": true,
+   "tur": "kural",
+   "grup": "belge",
+   "kaynak": [
+    "vk"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "sig",
+   "kim": [
+    "tr",
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": false,
+   "tur": "oneri",
+   "grup": "belge",
+   "kaynak": [],
+   "rehber": null
+  },
+  {
+   "id": "vize-yab",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "belge",
+   "kaynak": [
+    "mfavize"
+   ],
+   "rehber": "#vize-giris"
+  },
+  {
+   "id": "pas-yab",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "belge",
+   "kaynak": [
+    "6458"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "bilet",
+   "kim": [
+    "tr",
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "oneri",
+   "grup": "belge",
+   "kaynak": [],
+   "rehber": null
+  },
+  {
+   "id": "harc",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "para",
+   "kaynak": [
+    "harc26",
+    "harcteb"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "nakit",
+   "kim": [
+    "tr",
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "para",
+   "kaynak": [
+    "nakittr",
+    "nakittr2",
+    "nakitab"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "yesil-tr",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": [
+    "arac"
+   ],
+   "sch": null,
+   "tur": "kural",
+   "grup": "arac",
+   "kaynak": [
+    "cob"
+   ],
+   "rehber": "#kara-yolu-liste"
+  },
+  {
+   "id": "yol-tr",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": [
+    "arac"
+   ],
+   "sch": null,
+   "tur": "oneri",
+   "grup": "arac",
+   "kaynak": [],
+   "rehber": "#kara-yolu"
+  },
+  {
+   "id": "hgs",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": [
+    "arac"
+   ],
+   "sch": null,
+   "tur": "kural",
+   "grup": "arac",
+   "kaynak": [
+    "kgm"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "yesil-yab",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": [
+    "arac"
+   ],
+   "sch": null,
+   "tur": "oneri",
+   "grup": "arac",
+   "kaynak": [],
+   "rehber": null
+  },
+  {
+   "id": "tavsiye",
+   "kim": [
+    "tr",
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "oneri",
+   "grup": "guven",
+   "kaynak": [],
+   "rehber": "#tavsiye"
+  },
+  {
+   "id": "kons-tr",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "oneri",
+   "grup": "guven",
+   "kaynak": [],
+   "rehber": "#konsolosluk"
+  },
+  {
+   "id": "kons-yab",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "oneri",
+   "grup": "guven",
+   "kaynak": [],
+   "rehber": "#konsolosluk-turkiyede"
+  },
+  {
+   "id": "dogrula",
+   "kim": [
+    "tr",
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "oneri",
+   "grup": "guven",
+   "kaynak": [],
+   "rehber": "#dogrulayici"
+  },
+  {
+   "id": "gumruk-tr",
+   "kim": [
+    "tr"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "donus",
+   "kaynak": [
+    "gumruk"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "gumruk-yab",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "kural",
+   "grup": "donus",
+   "kaynak": [
+    "gumruk"
+   ],
+   "rehber": null
+  },
+  {
+   "id": "etkinlik",
+   "kim": [
+    "yab"
+   ],
+   "ulasim": null,
+   "sch": null,
+   "tur": "oneri",
+   "grup": "guven",
+   "kaynak": [],
+   "rehber": "#etkinlik"
+  }
+ ],
+ "metin": {
+  "ar": {
+   "_ui": {
+    "eb": "قبل السفر · قائمة تحقق بمصادر رسمية",
+    "h1": "قائمة تحقق السفر",
+    "lede": "اختر من أنت وكيف تسافر؛ نعرض لك ما عليك فعله مع مصادره. تُحفظ علاماتك على هذا الجهاز فقط.",
+    "who": "من أنت؟",
+    "whoTr": "مواطن تركي مسافر إلى الخارج",
+    "whoYab": "زائر قادم إلى تركيا",
+    "how": "كيف تسافر؟",
+    "ucak": "طائرة",
+    "arac": "سيارة",
+    "otobus": "حافلة",
+    "feribot": "عبّارة",
+    "sch": "هل تسافر إلى دولة في منطقة شنغن؟",
+    "schY": "نعم",
+    "schN": "لا",
+    "belge": "الوثائق",
+    "para": "المال والرسوم",
+    "g_arac": "السفر بالسيارة",
+    "guven": "السلامة والمعلومات",
+    "donus": "الجمارك",
+    "kural": "قاعدة رسمية",
+    "oneri": "نصيحة",
+    "src": "المصدر",
+    "chk": "آخر تحقق",
+    "open": "افتح في الدليل",
+    "reset": "امسح العلامات",
+    "done": "{n}/{m} تم",
+    "m1": "كل بند بعلامة «قاعدة رسمية» مأخوذ من النص الرسمي المرتبط تحته. البنود بعلامة «نصيحة» توصيات منا. قد تتغير القواعد؛ افتح المصدر وتحقق قبل السفر."
+   },
+   "pas-sch": [
+    "صلاحية جواز السفر (شنغن)",
+    "يجب أن يكون الجواز صالحًا 3 أشهر على الأقل بعد مغادرة منطقة شنغن وأن يكون صادرًا خلال السنوات العشر الأخيرة."
+   ],
+   "pas-tr": [
+    "صلاحية جواز السفر",
+    "تحقق في قسم التأشيرات من مدة الصلاحية التي تطلبها وجهتك."
+   ],
+   "vize-tr": [
+    "تأشيرة أو دخول دون تأشيرة",
+    "اطّلع على ما تطلبه وجهتك من حاملي الجواز التركي (نص وزارة الخارجية التركية). قدّم الطلب عبر المواقع الرسمية فقط."
+   ],
+   "ada": [
+    "الجزر اليونانية: تأشيرة عند الوصول",
+    "في 12 جزيرة، عند نقاط الدخول الرسمية، لإقامة حتى 7 أيام؛ سارية لمدة عام من 31 مارس 2026."
+   ],
+   "sig-sch": [
+    "تأمين صحي للسفر (شنغن: 30٬000 يورو على الأقل)",
+    "إلزامي لتأشيرة شنغن: ساري في جميع دول شنغن طوال الإقامة، وتغطيته 30٬000 يورو على الأقل."
+   ],
+   "sig": [
+    "تأمين صحي للسفر",
+    "ننصح به في كل رحلة؛ تحقق مما يغطيه ومن سريانه في وجهتك."
+   ],
+   "vize-yab": [
+    "تأشيرة تركيا",
+    "تحقق مما إذا كانت جنسيتك تدخل تركيا دون تأشيرة أو بتأشيرة إلكترونية أو بتأشيرة قنصلية. احصل على التأشيرة الإلكترونية من www.evisa.gov.tr فقط."
+   ],
+   "pas-yab": [
+    "صلاحية الجواز لدخول تركيا",
+    "يجب أن يكون الجواز صالحًا 60 يومًا على الأقل بعد انتهاء التأشيرة أو الإقامة دون تأشيرة أو تصريح الإقامة."
+   ],
+   "bilet": [
+    "التذاكر والحجوزات",
+    "تأكد من أن الاسم في التذكرة مطابق تمامًا للجواز؛ واحتفظ بنسخ من التذاكر وحجوزات الفنادق يمكن الوصول إليها دون إنترنت."
+   ],
+   "harc": [
+    "رسم الخروج من تركيا: 1٬250 ليرة",
+    "‏1٬250 ليرة منذ 1 يناير 2026، يُدفع قبل المغادرة في مكتب الضرائب أو البنك أو PTT أو مكتب الضرائب الرقمي التابع لـ GİB أو تطبيق GİB أو عبر الخدمات المصرفية الإلكترونية. المعفون: حاملو تصريح إقامة في الخارج، والأطفال دون 7 سنوات، والمسافرون إلى جمهورية شمال قبرص التركية ببطاقة الهوية، والخارجون بوثيقة «باساوان»، وطواقم المركبات التجارية. يمكن طلب الاسترداد إذا لم تسافر."
+   ],
+   "nakit": [
+    "النقود: صرّح بها فوق الحدود",
+    "عند مغادرة تركيا صرّح للجمارك بالليرة التركية التي تتجاوز 185٬000 ليرة أو بالعملات الأجنبية التي تتجاوز 10٬000 يورو أو ما يعادلها. عند دخول الاتحاد الأوروبي أو مغادرته يجب التصريح بالنقود البالغة 10٬000 يورو أو أكثر. قد تُصادر النقود غير المصرّح بها."
+   ],
+   "yesil-tr": [
+    "البطاقة الخضراء (تأمين دولي للمركبة)",
+    "تركيا ضمن نظام البطاقة الخضراء لكنها ليست في الاتفاقية متعددة الأطراف، لذلك تحتاج المركبة المسجلة في تركيا إلى بطاقة خضراء في الخارج. تحقق من سريان البطاقة في جميع دول طريقك."
+   ],
+   "yol-tr": [
+    "الملصقات والرسوم وقائمة الطريق",
+    "الملصقات ورسوم الطرق وحدود السرعة وقائمة ما قبل الانطلاق، بلدًا بلدًا، في الدليل."
+   ],
+   "hgs": [
+    "الطرق السريعة في تركيا: HGS",
+    "تتطلب الطرق والجسور ذات الرسوم ملصق HGS برصيد كافٍ، بما في ذلك المركبات الأجنبية. يجب دفع العبور غير المدفوع خلال 15 يومًا؛ ولا يُسمح للمركبة الأجنبية المدينة بالخروج عند الحدود."
+   ],
+   "yesil-yab": [
+    "هل تغطي بطاقتك الخضراء تركيا؟",
+    "قبل الانطلاق تحقق من أن رمز TR ساري المفعول على بطاقة تأمين مركبتك."
+   ],
+   "tavsiye": [
+    "نصائح السفر الرسمية",
+    "تحقق مما إذا كانت أي حكومة تنصح بعدم السفر إلى وجهتك."
+   ],
+   "kons-tr": [
+    "أقرب ممثلية تركية",
+    "دوّن عنوان وهاتف السفارة أو القنصلية التركية في وجهتك."
+   ],
+   "kons-yab": [
+    "ممثلية بلدك في تركيا",
+    "دوّن عنوان وهاتف سفارة بلدك أو قنصليته في تركيا."
+   ],
+   "dogrula": [
+    "استخدم المواقع الرسمية فقط",
+    "قبل الدفع لموعد تأشيرة أو تأشيرة إلكترونية أو ملصق طرق، تحقق من أن الموقع رسمي."
+   ],
+   "gumruk-tr": [
+    "الإعفاءات الجمركية عند العودة",
+    "معفى عند دخول تركيا: 600 سيجارة، ولتر واحد من المشروبات التي تزيد نسبة الكحول فيها على 22% (أو لتران حتى 22%؛ التبغ والكحول لمن تجاوزوا 18 عامًا فقط)، وهدايا حتى 430 يورو (150 يورو لمن دون 15 عامًا)."
+   ],
+   "gumruk-yab": [
+    "الإعفاءات الجمركية عند دخول تركيا",
+    "معفى: 600 سيجارة، ولتر واحد من المشروبات التي تزيد نسبة الكحول فيها على 22% (أو لتران حتى 22%؛ التبغ والكحول لمن تجاوزوا 18 عامًا فقط)، وهدايا حتى 430 يورو (150 يورو لمن دون 15 عامًا)."
+   ],
+   "etkinlik": [
+    "فعاليات في تركيا",
+    "اطّلع على الحفلات والمهرجانات والمعارض في مدينتك خلال إقامتك."
+   ]
+  },
+  "de": {
+   "_ui": {
+    "eb": "Vor der Reise · Checkliste mit amtlichen Quellen",
+    "h1": "Reise-Checkliste",
+    "lede": "Wählen Sie, wer Sie sind und wie Sie reisen; wir listen auf, was zu tun ist, mit Quellen. Ihre Häkchen werden nur auf diesem Gerät gespeichert.",
+    "who": "Wer sind Sie?",
+    "whoTr": "Türkischer Staatsbürger, Reise ins Ausland",
+    "whoYab": "Besuch in der Türkei",
+    "how": "Wie reisen Sie?",
+    "ucak": "Flugzeug",
+    "arac": "Auto",
+    "otobus": "Bus",
+    "feribot": "Fähre",
+    "sch": "Reisen Sie in ein Schengen-Land?",
+    "schY": "Ja",
+    "schN": "Nein",
+    "belge": "Dokumente",
+    "para": "Geld und Gebühren",
+    "g_arac": "Mit dem Auto",
+    "guven": "Sicherheit und Informationen",
+    "donus": "Zoll",
+    "kural": "Amtliche Regel",
+    "oneri": "Tipp",
+    "src": "Quelle",
+    "chk": "Zuletzt geprüft",
+    "open": "Im Reiseführer öffnen",
+    "reset": "Häkchen löschen",
+    "done": "{n}/{m} erledigt",
+    "m1": "Jeder Punkt mit „Amtliche Regel“ stammt aus dem darunter verlinkten amtlichen Text. Punkte mit „Tipp“ sind unsere Empfehlung. Regeln können sich ändern; prüfen Sie die Quelle vor der Reise."
+   },
+   "pas-sch": [
+    "Gültigkeit des Reisepasses (Schengen)",
+    "Der Pass muss nach der Ausreise aus dem Schengen-Raum noch mindestens 3 Monate gültig und innerhalb der letzten 10 Jahre ausgestellt sein."
+   ],
+   "pas-tr": [
+    "Gültigkeit des Reisepasses",
+    "Prüfen Sie im Visa-Bereich, wie lange Ihr Pass für das Reiseziel gültig sein muss."
+   ],
+   "vize-tr": [
+    "Visum oder visumfreie Einreise",
+    "Sehen Sie nach, was Ihr Reiseziel für türkische Pässe verlangt (Text des türkischen Außenministeriums). Beantragen Sie nur über amtliche Websites."
+   ],
+   "ada": [
+    "Griechische Inseln: Visum bei Ankunft",
+    "Auf 12 Inseln, an offiziellen Grenzübergängen, für bis zu 7 Tage; gültig für ein Jahr ab 31. März 2026."
+   ],
+   "sig-sch": [
+    "Reisekrankenversicherung (Schengen: mind. 30.000 €)",
+    "Pflicht für ein Schengen-Visum: gültig in allen Schengen-Staaten für den gesamten Aufenthalt, Deckung mindestens 30.000 €."
+   ],
+   "sig": [
+    "Reisekrankenversicherung",
+    "Für jede Reise empfohlen; prüfen Sie, was sie abdeckt und ob sie im Reiseland gilt."
+   ],
+   "vize-yab": [
+    "Visum für die Türkei",
+    "Prüfen Sie, ob Ihre Staatsangehörigkeit visumfrei, mit e-Visum oder mit Konsulatsvisum einreist. e-Visa nur über www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Passgültigkeit für die Türkei",
+    "Ihr Pass muss mindestens 60 Tage über das Ende Ihres Visums, visumfreien Aufenthalts oder Aufenthaltstitels hinaus gültig sein."
+   ],
+   "bilet": [
+    "Tickets und Buchungen",
+    "Der Name auf dem Ticket muss genau mit dem Pass übereinstimmen; bewahren Sie Kopien von Tickets und Hotelbuchungen offline zugänglich auf."
+   ],
+   "harc": [
+    "Ausreisegebühr der Türkei: 1.250 TL",
+    "Seit 1. Januar 2026 1.250 TL, vor der Ausreise zu zahlen beim Finanzamt, bei Banken, der PTT, im Digitalen Finanzamt der GİB, in der GİB-App oder per Online-/Mobile-Banking. Befreit: Inhaber eines Aufenthaltstitels im Ausland, Kinder unter 7, Reisen in die TRNZ mit Personalausweis, Ausreise mit Pasavan, Besatzung gewerblicher Fahrzeuge. Bei nicht angetretener Reise ist eine Erstattung möglich."
+   ],
+   "nakit": [
+    "Bargeld: über den Grenzen anmelden",
+    "Bei der Ausreise aus der Türkei Türkische Lira über 185.000 TL oder Devisen über 10.000 € bzw. Gegenwert beim Zoll anmelden. Bei Ein- oder Ausreise in die/aus der EU ist Bargeld ab 10.000 € anzumelden. Nicht angemeldetes Bargeld kann sichergestellt werden."
+   ],
+   "yesil-tr": [
+    "Grüne Karte (internationale Kfz-Versicherung)",
+    "Die Türkei gehört zum Grüne-Karte-System, aber nicht zum Multilateralen Abkommen; ein in der Türkei zugelassenes Fahrzeug braucht im Ausland eine Grüne Karte. Prüfen Sie, ob alle Länder Ihrer Route auf der Karte gültig sind."
+   ],
+   "yol-tr": [
+    "Vignetten, Maut und Routen-Checkliste",
+    "Vignetten und Maut, Tempolimits und eine Liste vor der Abfahrt, Land für Land, im Reiseführer."
+   ],
+   "hgs": [
+    "Autobahnen in der Türkei: HGS",
+    "Mautpflichtige Autobahnen und Brücken erfordern eine HGS-Plakette mit ausreichendem Guthaben, auch für ausländische Fahrzeuge. Unbezahlte Durchfahrten sind binnen 15 Tagen zu zahlen; ein ausländisches Fahrzeug mit offener Maut darf an der Grenze nicht ausreisen."
+   ],
+   "yesil-yab": [
+    "Deckt Ihre Grüne Karte die Türkei ab?",
+    "Prüfen Sie vor der Abfahrt, dass das Länderkürzel TR auf Ihrer Versicherungskarte gültig ist."
+   ],
+   "tavsiye": [
+    "Amtliche Reisehinweise",
+    "Prüfen Sie, ob eine Regierung von Reisen in Ihr Ziel abrät."
+   ],
+   "kons-tr": [
+    "Nächste türkische Vertretung",
+    "Notieren Sie Adresse und Telefon der türkischen Botschaft oder des Konsulats am Reiseziel."
+   ],
+   "kons-yab": [
+    "Vertretung Ihres Landes in der Türkei",
+    "Notieren Sie Adresse und Telefon der Botschaft oder des Konsulats Ihres Landes in der Türkei."
+   ],
+   "dogrula": [
+    "Nur amtliche Websites nutzen",
+    "Prüfen Sie vor der Zahlung für Visumtermin, e-Visum oder Vignette, ob die Website amtlich ist."
+   ],
+   "gumruk-tr": [
+    "Zollfreimengen bei der Rückkehr",
+    "Zollfrei bei Einreise in die Türkei: 600 Zigaretten, 1 Liter Getränke über 22 % Alkohol (oder 2 Liter bis 22 %; Tabak und Alkohol nur ab 18), Geschenke bis 430 € (unter 15 Jahren 150 €)."
+   ],
+   "gumruk-yab": [
+    "Zollfreimengen bei Einreise in die Türkei",
+    "Zollfrei: 600 Zigaretten, 1 Liter Getränke über 22 % Alkohol (oder 2 Liter bis 22 %; Tabak und Alkohol nur ab 18), Geschenke bis 430 € (unter 15 Jahren 150 €)."
+   ],
+   "etkinlik": [
+    "Veranstaltungen in der Türkei",
+    "Sehen Sie nach, ob während Ihres Aufenthalts Konzerte, Festivals oder Ausstellungen in Ihrer Stadt stattfinden."
+   ]
+  },
+  "en": {
+   "_ui": {
+    "eb": "Before you go · checklist with official sources",
+    "h1": "Travel checklist",
+    "lede": "Choose who you are and how you travel; we list what you need to do, with sources. Your ticks are saved on this device only.",
+    "who": "Who are you?",
+    "whoTr": "Turkish citizen travelling abroad",
+    "whoYab": "Visiting Türkiye",
+    "how": "How are you travelling?",
+    "ucak": "Plane",
+    "arac": "Car",
+    "otobus": "Bus",
+    "feribot": "Ferry",
+    "sch": "Going to a Schengen country?",
+    "schY": "Yes",
+    "schN": "No",
+    "belge": "Documents",
+    "para": "Money and fees",
+    "g_arac": "Travelling by car",
+    "guven": "Safety and information",
+    "donus": "Customs",
+    "kural": "Official rule",
+    "oneri": "Tip",
+    "src": "Source",
+    "chk": "Last checked",
+    "open": "Open in guide",
+    "reset": "Clear ticks",
+    "done": "{n}/{m} done",
+    "m1": "Every item marked “Official rule” comes from the official text linked below it. Items marked “Tip” are our advice. Rules can change; open the source and check before you go."
+   },
+   "pas-sch": [
+    "Passport validity (Schengen)",
+    "Your passport must be valid for at least 3 months after you leave the Schengen area and must have been issued within the last 10 years."
+   ],
+   "pas-tr": [
+    "Passport validity",
+    "Check in the visa section how long your passport must be valid for your destination."
+   ],
+   "vize-tr": [
+    "Visa or visa-free entry",
+    "See what your destination requires for Turkish passport holders (Turkish Foreign Ministry text). Apply only through official websites."
+   ],
+   "ada": [
+    "Greek islands: visa on arrival",
+    "On 12 islands, at official entry points, for stays of up to 7 days; valid for one year from 31 March 2026."
+   ],
+   "sig-sch": [
+    "Travel medical insurance (Schengen: at least €30,000)",
+    "Required for a Schengen visa: valid in all Schengen countries for the whole stay, with cover of at least €30,000."
+   ],
+   "sig": [
+    "Travel medical insurance",
+    "We recommend it for every trip; check what it covers and that it is valid in your destination."
+   ],
+   "vize-yab": [
+    "Visa for Türkiye",
+    "Check whether your nationality enters Türkiye visa-free, with an e-Visa or with a consulate visa. Get e-Visas only at www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Passport validity for Türkiye",
+    "Your passport must be valid for at least 60 days beyond the end of your visa, visa-free stay or residence permit."
+   ],
+   "bilet": [
+    "Tickets and bookings",
+    "Make sure the name on your ticket matches your passport exactly; keep copies of tickets and hotel bookings where you can reach them offline."
+   ],
+   "harc": [
+    "Türkiye exit fee: 1,250 TL",
+    "1,250 TL since 1 January 2026, paid before departure at a tax office, bank, PTT, the GİB Digital Tax Office, the GİB mobile app or online/mobile banking. Exempt: holders of a residence permit abroad, children under 7, travel to the TRNC with an ID card, exit with a pasavan, crew of commercial vehicles. A refund can be requested if you do not travel."
+   ],
+   "nakit": [
+    "Cash: declare it above the limits",
+    "Leaving Türkiye, declare Turkish lira above 185,000 TL or foreign currency above €10,000 or equivalent to customs. Entering or leaving the EU, cash of €10,000 or more must be declared. Undeclared cash can be seized."
+   ],
+   "yesil-tr": [
+    "Green Card (international motor insurance)",
+    "Türkiye is in the Green Card system but not in the Multilateral Agreement, so a Turkish-registered vehicle needs a Green Card abroad. Check that every country on your route is valid on the card."
+   ],
+   "yol-tr": [
+    "Vignettes, tolls and route checklist",
+    "Vignettes and tolls, speed limits and a pre-departure list, country by country, in the guide."
+   ],
+   "hgs": [
+    "Motorways in Türkiye: HGS",
+    "Toll motorways and bridges require an HGS tag with enough balance, including for foreign-registered vehicles. Unpaid passages must be paid within 15 days; a foreign-registered vehicle with unpaid tolls cannot leave at the border."
+   ],
+   "yesil-yab": [
+    "Does your Green Card cover Türkiye?",
+    "Before you set off, check that the Türkiye (TR) code is valid on your vehicle insurance card."
+   ],
+   "tavsiye": [
+    "Official travel advice",
+    "Check whether any government says “do not travel” to your destination."
+   ],
+   "kons-tr": [
+    "Nearest Turkish mission",
+    "Note the address and phone number of the Turkish embassy or consulate at your destination."
+   ],
+   "kons-yab": [
+    "Your country's mission in Türkiye",
+    "Note the address and phone number of your country's embassy or consulate in Türkiye."
+   ],
+   "dogrula": [
+    "Use official websites only",
+    "Before paying for a visa appointment, e-visa or vignette, check that the website is official."
+   ],
+   "gumruk-tr": [
+    "Customs allowances on your return",
+    "Duty-free when entering Türkiye: 600 cigarettes, 1 litre of drinks over 22% alcohol (or 2 litres up to 22%; tobacco and alcohol only for over-18s), gifts worth €430 (€150 under 15)."
+   ],
+   "gumruk-yab": [
+    "Customs allowances entering Türkiye",
+    "Duty-free: 600 cigarettes, 1 litre of drinks over 22% alcohol (or 2 litres up to 22%; tobacco and alcohol only for over-18s), gifts worth €430 (€150 under 15)."
+   ],
+   "etkinlik": [
+    "Events in Türkiye",
+    "See whether there are concerts, festivals or exhibitions in your city during your stay."
+   ]
+  },
+  "es": {
+   "_ui": {
+    "eb": "Antes de salir · lista con fuentes oficiales",
+    "h1": "Lista de comprobación del viaje",
+    "lede": "Elige quién eres y cómo viajas; te mostramos lo que debes hacer, con fuentes. Tus marcas solo se guardan en este dispositivo.",
+    "who": "¿Quién eres?",
+    "whoTr": "Ciudadano turco que viaja al extranjero",
+    "whoYab": "Visito Turquía",
+    "how": "¿Cómo viajas?",
+    "ucak": "Avión",
+    "arac": "Coche",
+    "otobus": "Autobús",
+    "feribot": "Ferri",
+    "sch": "¿Vas a un país Schengen?",
+    "schY": "Sí",
+    "schN": "No",
+    "belge": "Documentos",
+    "para": "Dinero y tasas",
+    "g_arac": "En coche",
+    "guven": "Seguridad e información",
+    "donus": "Aduana",
+    "kural": "Norma oficial",
+    "oneri": "Consejo",
+    "src": "Fuente",
+    "chk": "Última comprobación",
+    "open": "Abrir en la guía",
+    "reset": "Borrar marcas",
+    "done": "{n}/{m} hecho",
+    "m1": "Cada punto marcado como «Norma oficial» procede del texto oficial enlazado debajo. Los puntos «Consejo» son recomendaciones nuestras. Las normas pueden cambiar; consulta la fuente antes de viajar."
+   },
+   "pas-sch": [
+    "Validez del pasaporte (Schengen)",
+    "El pasaporte debe ser válido al menos 3 meses después de salir del espacio Schengen y haber sido expedido en los últimos 10 años."
+   ],
+   "pas-tr": [
+    "Validez del pasaporte",
+    "Comprueba en la sección de visados cuánto tiempo debe ser válido tu pasaporte para el destino."
+   ],
+   "vize-tr": [
+    "Visado o entrada sin visado",
+    "Mira qué exige tu destino a los pasaportes turcos (texto del Ministerio de Asuntos Exteriores turco). Solicítalo solo en sitios oficiales."
+   ],
+   "ada": [
+    "Islas griegas: visado a la llegada",
+    "En 12 islas, en puntos de entrada oficiales, para estancias de hasta 7 días; válido un año desde el 31 de marzo de 2026."
+   ],
+   "sig-sch": [
+    "Seguro médico de viaje (Schengen: mínimo 30 000 €)",
+    "Obligatorio para el visado Schengen: válido en todos los países Schengen durante toda la estancia, con cobertura mínima de 30 000 €."
+   ],
+   "sig": [
+    "Seguro médico de viaje",
+    "Lo recomendamos en todo viaje; comprueba qué cubre y que sea válido en tu destino."
+   ],
+   "vize-yab": [
+    "Visado para Turquía",
+    "Comprueba si tu nacionalidad entra en Turquía sin visado, con e-Visa o con visado consular. Solicita el e-Visa solo en www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Validez del pasaporte para Turquía",
+    "El pasaporte debe ser válido al menos 60 días más allá del final del visado, de la estancia sin visado o del permiso de residencia."
+   ],
+   "bilet": [
+    "Billetes y reservas",
+    "El nombre del billete debe coincidir exactamente con el pasaporte; guarda copias de billetes y reservas de hotel accesibles sin conexión."
+   ],
+   "harc": [
+    "Tasa de salida de Turquía: 1250 TL",
+    "1250 TL desde el 1 de enero de 2026; se paga antes de salir en la oficina de Hacienda, el banco, PTT, la Oficina Fiscal Digital de la GİB, la app de la GİB o banca en línea/móvil. Exentos: titulares de permiso de residencia en el extranjero, menores de 7 años, viajes a la RTNC con documento de identidad, salida con pasavan, tripulación de vehículos comerciales. Si no viajas, puedes pedir el reembolso."
+   ],
+   "nakit": [
+    "Efectivo: declara por encima de los límites",
+    "Al salir de Turquía, declara en aduana más de 185 000 TL en liras turcas o más de 10 000 € (o equivalente) en divisas. Al entrar o salir de la UE se declara el efectivo de 10 000 € o más. El efectivo no declarado puede ser incautado."
+   ],
+   "yesil-tr": [
+    "Carta verde (seguro internacional del vehículo)",
+    "Turquía está en el sistema de carta verde pero no en el Acuerdo Multilateral; un vehículo matriculado en Turquía necesita carta verde en el extranjero. Comprueba que todos los países de tu ruta sean válidos en la carta."
+   ],
+   "yol-tr": [
+    "Viñetas, peajes y lista de ruta",
+    "Viñetas y peajes, límites de velocidad y lista antes de salir, país por país, en la guía."
+   ],
+   "hgs": [
+    "Autopistas en Turquía: HGS",
+    "Las autopistas y puentes de peaje exigen una etiqueta HGS con saldo suficiente, también para vehículos extranjeros. Los pasos impagados deben abonarse en 15 días; un vehículo extranjero con peajes pendientes no puede salir por la frontera."
+   ],
+   "yesil-yab": [
+    "¿Tu carta verde cubre Turquía?",
+    "Antes de salir, comprueba que el código TR sea válido en tu tarjeta de seguro."
+   ],
+   "tavsiye": [
+    "Recomendaciones oficiales de viaje",
+    "Comprueba si algún gobierno desaconseja viajar a tu destino."
+   ],
+   "kons-tr": [
+    "Representación turca más cercana",
+    "Anota la dirección y el teléfono de la embajada o consulado de Turquía en tu destino."
+   ],
+   "kons-yab": [
+    "Representación de tu país en Turquía",
+    "Anota la dirección y el teléfono de la embajada o consulado de tu país en Turquía."
+   ],
+   "dogrula": [
+    "Usa solo sitios oficiales",
+    "Antes de pagar una cita de visado, un e-visa o una viñeta, comprueba que el sitio sea oficial."
+   ],
+   "gumruk-tr": [
+    "Franquicias aduaneras al volver",
+    "Libre de impuestos al entrar en Turquía: 600 cigarrillos, 1 litro de bebidas de más del 22 % (o 2 litros hasta el 22 %; tabaco y alcohol solo para mayores de 18), regalos hasta 430 € (menores de 15: 150 €)."
+   ],
+   "gumruk-yab": [
+    "Franquicias aduaneras al entrar en Turquía",
+    "Libre de impuestos: 600 cigarrillos, 1 litro de bebidas de más del 22 % (o 2 litros hasta el 22 %; tabaco y alcohol solo para mayores de 18), regalos hasta 430 € (menores de 15: 150 €)."
+   ],
+   "etkinlik": [
+    "Eventos en Turquía",
+    "Mira si hay conciertos, festivales o exposiciones en tu ciudad durante tu estancia."
+   ]
+  },
+  "fr": {
+   "_ui": {
+    "eb": "Avant de partir · liste avec sources officielles",
+    "h1": "Liste de contrôle du voyage",
+    "lede": "Indiquez qui vous êtes et comment vous voyagez ; nous listons ce qu’il faut faire, avec les sources. Vos coches restent uniquement sur cet appareil.",
+    "who": "Qui êtes-vous ?",
+    "whoTr": "Citoyen turc partant à l’étranger",
+    "whoYab": "Je viens en Turquie",
+    "how": "Comment voyagez-vous ?",
+    "ucak": "Avion",
+    "arac": "Voiture",
+    "otobus": "Bus",
+    "feribot": "Ferry",
+    "sch": "Allez-vous dans un pays Schengen ?",
+    "schY": "Oui",
+    "schN": "Non",
+    "belge": "Documents",
+    "para": "Argent et taxes",
+    "g_arac": "En voiture",
+    "guven": "Sécurité et informations",
+    "donus": "Douane",
+    "kural": "Règle officielle",
+    "oneri": "Conseil",
+    "src": "Source",
+    "chk": "Dernière vérification",
+    "open": "Ouvrir dans le guide",
+    "reset": "Effacer les coches",
+    "done": "{n}/{m} fait",
+    "m1": "Chaque point « Règle officielle » provient du texte officiel lié en dessous. Les points « Conseil » sont nos recommandations. Les règles peuvent changer ; consultez la source avant de partir."
+   },
+   "pas-sch": [
+    "Validité du passeport (Schengen)",
+    "Le passeport doit être valable au moins 3 mois après la sortie de l’espace Schengen et avoir été délivré il y a moins de 10 ans."
+   ],
+   "pas-tr": [
+    "Validité du passeport",
+    "Vérifiez dans la rubrique visas la durée de validité exigée par votre destination."
+   ],
+   "vize-tr": [
+    "Visa ou entrée sans visa",
+    "Voyez ce que votre destination exige pour les passeports turcs (texte du ministère turc des Affaires étrangères). Faites la demande uniquement sur des sites officiels."
+   ],
+   "ada": [
+    "Îles grecques : visa à l’arrivée",
+    "Sur 12 îles, aux points d’entrée officiels, pour 7 jours maximum ; valable un an à partir du 31 mars 2026."
+   ],
+   "sig-sch": [
+    "Assurance médicale de voyage (Schengen : au moins 30 000 €)",
+    "Obligatoire pour un visa Schengen : valable dans tous les pays Schengen pour tout le séjour, couverture d’au moins 30 000 €."
+   ],
+   "sig": [
+    "Assurance médicale de voyage",
+    "Recommandée pour tout voyage ; vérifiez ce qu’elle couvre et sa validité dans le pays visité."
+   ],
+   "vize-yab": [
+    "Visa pour la Turquie",
+    "Vérifiez si votre nationalité entre en Turquie sans visa, avec un e-Visa ou avec un visa consulaire. e-Visa uniquement sur www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Validité du passeport pour la Turquie",
+    "Le passeport doit être valable au moins 60 jours après la fin du visa, du séjour sans visa ou du titre de séjour."
+   ],
+   "bilet": [
+    "Billets et réservations",
+    "Le nom sur le billet doit correspondre exactement au passeport ; gardez des copies des billets et réservations d’hôtel accessibles hors ligne."
+   ],
+   "harc": [
+    "Taxe de sortie de Turquie : 1 250 TL",
+    "1 250 TL depuis le 1er janvier 2026, à payer avant le départ au centre des impôts, en banque, à la PTT, au Bureau fiscal numérique de la GİB, sur l’appli GİB ou par banque en ligne/mobile. Exonérés : titulaires d’un titre de séjour à l’étranger, enfants de moins de 7 ans, voyage vers la RTCN avec carte d’identité, sortie avec un pasavan, équipage de véhicules commerciaux. Remboursement possible si vous ne partez pas."
+   ],
+   "nakit": [
+    "Espèces : déclarez au-delà des seuils",
+    "En quittant la Turquie, déclarez à la douane plus de 185 000 TL en livres turques ou plus de 10 000 € (ou équivalent) en devises. À l’entrée ou à la sortie de l’UE, l’argent liquide de 10 000 € ou plus doit être déclaré. L’argent non déclaré peut être saisi."
+   ],
+   "yesil-tr": [
+    "Carte verte (assurance auto internationale)",
+    "La Turquie fait partie du système de la carte verte mais pas de l’Accord multilatéral : un véhicule immatriculé en Turquie a besoin d’une carte verte à l’étranger. Vérifiez que tous les pays de votre trajet sont valables sur la carte."
+   ],
+   "yol-tr": [
+    "Vignettes, péages et liste de route",
+    "Vignettes et péages, limitations de vitesse et liste avant départ, pays par pays, dans le guide."
+   ],
+   "hgs": [
+    "Autoroutes en Turquie : HGS",
+    "Les autoroutes et ponts à péage exigent un badge HGS approvisionné, y compris pour les véhicules étrangers. Les passages impayés doivent être réglés sous 15 jours ; un véhicule étranger avec des péages impayés ne peut pas quitter le pays à la frontière."
+   ],
+   "yesil-yab": [
+    "Votre carte verte couvre-t-elle la Turquie ?",
+    "Avant de partir, vérifiez que le code TR est valable sur votre carte d’assurance."
+   ],
+   "tavsiye": [
+    "Conseils officiels aux voyageurs",
+    "Vérifiez si un gouvernement déconseille de se rendre dans votre destination."
+   ],
+   "kons-tr": [
+    "Représentation turque la plus proche",
+    "Notez l’adresse et le téléphone de l’ambassade ou du consulat de Turquie à destination."
+   ],
+   "kons-yab": [
+    "Représentation de votre pays en Turquie",
+    "Notez l’adresse et le téléphone de l’ambassade ou du consulat de votre pays en Turquie."
+   ],
+   "dogrula": [
+    "N’utilisez que des sites officiels",
+    "Avant de payer un rendez-vous visa, un e-visa ou une vignette, vérifiez que le site est officiel."
+   ],
+   "gumruk-tr": [
+    "Franchises douanières au retour",
+    "En franchise à l’entrée en Turquie : 600 cigarettes, 1 litre de boissons de plus de 22 % (ou 2 litres jusqu’à 22 % ; tabac et alcool réservés aux plus de 18 ans), cadeaux jusqu’à 430 € (150 € pour les moins de 15 ans)."
+   ],
+   "gumruk-yab": [
+    "Franchises douanières à l’entrée en Turquie",
+    "En franchise : 600 cigarettes, 1 litre de boissons de plus de 22 % (ou 2 litres jusqu’à 22 % ; tabac et alcool réservés aux plus de 18 ans), cadeaux jusqu’à 430 € (150 € pour les moins de 15 ans)."
+   ],
+   "etkinlik": [
+    "Événements en Turquie",
+    "Voyez s’il y a des concerts, festivals ou expositions dans votre ville pendant votre séjour."
+   ]
+  },
+  "it": {
+   "_ui": {
+    "eb": "Prima di partire · lista con fonti ufficiali",
+    "h1": "Lista di controllo del viaggio",
+    "lede": "Scegli chi sei e come viaggi; ti elenchiamo cosa fare, con le fonti. Le tue spunte restano solo su questo dispositivo.",
+    "who": "Chi sei?",
+    "whoTr": "Cittadino turco in viaggio all’estero",
+    "whoYab": "Visito la Turchia",
+    "how": "Come viaggi?",
+    "ucak": "Aereo",
+    "arac": "Auto",
+    "otobus": "Autobus",
+    "feribot": "Traghetto",
+    "sch": "Vai in un paese Schengen?",
+    "schY": "Sì",
+    "schN": "No",
+    "belge": "Documenti",
+    "para": "Denaro e tasse",
+    "g_arac": "In auto",
+    "guven": "Sicurezza e informazioni",
+    "donus": "Dogana",
+    "kural": "Regola ufficiale",
+    "oneri": "Consiglio",
+    "src": "Fonte",
+    "chk": "Ultimo controllo",
+    "open": "Apri nella guida",
+    "reset": "Cancella spunte",
+    "done": "{n}/{m} fatto",
+    "m1": "Ogni voce «Regola ufficiale» proviene dal testo ufficiale collegato sotto. Le voci «Consiglio» sono nostri suggerimenti. Le regole possono cambiare; controlla la fonte prima di partire."
+   },
+   "pas-sch": [
+    "Validità del passaporto (Schengen)",
+    "Il passaporto deve essere valido almeno 3 mesi dopo l’uscita dall’area Schengen ed essere stato rilasciato negli ultimi 10 anni."
+   ],
+   "pas-tr": [
+    "Validità del passaporto",
+    "Controlla nella sezione visti quanto deve essere valido il passaporto per la tua destinazione."
+   ],
+   "vize-tr": [
+    "Visto o ingresso senza visto",
+    "Guarda cosa richiede la destinazione ai passaporti turchi (testo del Ministero degli Esteri turco). Fai domanda solo su siti ufficiali."
+   ],
+   "ada": [
+    "Isole greche: visto all’arrivo",
+    "Su 12 isole, ai punti d’ingresso ufficiali, per soggiorni fino a 7 giorni; valido un anno dal 31 marzo 2026."
+   ],
+   "sig-sch": [
+    "Assicurazione sanitaria di viaggio (Schengen: almeno 30.000 €)",
+    "Obbligatoria per il visto Schengen: valida in tutti i paesi Schengen per tutto il soggiorno, copertura minima 30.000 €."
+   ],
+   "sig": [
+    "Assicurazione sanitaria di viaggio",
+    "La consigliamo per ogni viaggio; verifica cosa copre e che sia valida nella destinazione."
+   ],
+   "vize-yab": [
+    "Visto per la Turchia",
+    "Verifica se la tua nazionalità entra in Turchia senza visto, con e-Visa o con visto consolare. e-Visa solo su www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Validità del passaporto per la Turchia",
+    "Il passaporto deve essere valido almeno 60 giorni oltre la fine del visto, del soggiorno senza visto o del permesso di soggiorno."
+   ],
+   "bilet": [
+    "Biglietti e prenotazioni",
+    "Il nome sul biglietto deve coincidere esattamente con il passaporto; conserva copie di biglietti e prenotazioni accessibili offline."
+   ],
+   "harc": [
+    "Tassa di uscita dalla Turchia: 1.250 TL",
+    "1.250 TL dal 1° gennaio 2026, da pagare prima della partenza presso uffici delle imposte, banche, PTT, l’Ufficio fiscale digitale GİB, l’app GİB o home/mobile banking. Esenti: titolari di permesso di soggiorno all’estero, bambini sotto i 7 anni, viaggi verso la RTCN con carta d’identità, uscita con pasavan, equipaggi di veicoli commerciali. Rimborso possibile se non si parte."
+   ],
+   "nakit": [
+    "Contanti: dichiara oltre le soglie",
+    "Uscendo dalla Turchia dichiara in dogana oltre 185.000 TL in lire turche o oltre 10.000 € (o equivalente) in valuta. Entrando o uscendo dall’UE vanno dichiarati contanti da 10.000 € in su. I contanti non dichiarati possono essere sequestrati."
+   ],
+   "yesil-tr": [
+    "Carta verde (assicurazione auto internazionale)",
+    "La Turchia fa parte del sistema carta verde ma non dell’Accordo multilaterale: un veicolo immatricolato in Turchia ha bisogno della carta verde all’estero. Controlla che tutti i paesi del percorso siano validi sulla carta."
+   ],
+   "yol-tr": [
+    "Vignette, pedaggi e lista di viaggio",
+    "Vignette e pedaggi, limiti di velocità e lista prima della partenza, paese per paese, nella guida."
+   ],
+   "hgs": [
+    "Autostrade in Turchia: HGS",
+    "Autostrade e ponti a pedaggio richiedono un dispositivo HGS con credito sufficiente, anche per i veicoli stranieri. I passaggi non pagati vanno saldati entro 15 giorni; un veicolo straniero con pedaggi insoluti non può uscire alla frontiera."
+   ],
+   "yesil-yab": [
+    "La tua carta verde copre la Turchia?",
+    "Prima di partire, verifica che il codice TR sia valido sulla tua carta assicurativa."
+   ],
+   "tavsiye": [
+    "Avvisi di viaggio ufficiali",
+    "Controlla se qualche governo sconsiglia di recarsi nella tua destinazione."
+   ],
+   "kons-tr": [
+    "Rappresentanza turca più vicina",
+    "Annota indirizzo e telefono dell’ambasciata o del consolato turco a destinazione."
+   ],
+   "kons-yab": [
+    "Rappresentanza del tuo paese in Turchia",
+    "Annota indirizzo e telefono dell’ambasciata o del consolato del tuo paese in Turchia."
+   ],
+   "dogrula": [
+    "Usa solo siti ufficiali",
+    "Prima di pagare un appuntamento per il visto, un e-visa o una vignetta, verifica che il sito sia ufficiale."
+   ],
+   "gumruk-tr": [
+    "Franchigie doganali al rientro",
+    "Esenti all’ingresso in Turchia: 600 sigarette, 1 litro di bevande oltre il 22% (o 2 litri fino al 22%; tabacco e alcol solo per maggiorenni), regali fino a 430 € (sotto i 15 anni 150 €)."
+   ],
+   "gumruk-yab": [
+    "Franchigie doganali all’ingresso in Turchia",
+    "Esenti: 600 sigarette, 1 litro di bevande oltre il 22% (o 2 litri fino al 22%; tabacco e alcol solo per maggiorenni), regali fino a 430 € (sotto i 15 anni 150 €)."
+   ],
+   "etkinlik": [
+    "Eventi in Turchia",
+    "Guarda se durante il soggiorno ci sono concerti, festival o mostre nella tua città."
+   ]
+  },
+  "ja": {
+   "_ui": {
+    "eb": "出発前に · 公式ソース付きチェックリスト",
+    "h1": "旅行チェックリスト",
+    "lede": "立場と移動手段を選ぶと、やるべきことを出典付きで表示します。チェックはこの端末にのみ保存されます。",
+    "who": "あなたは？",
+    "whoTr": "海外へ行くトルコ国民",
+    "whoYab": "トルコを訪れる旅行者",
+    "how": "移動手段は？",
+    "ucak": "飛行機",
+    "arac": "車",
+    "otobus": "バス",
+    "feribot": "フェリー",
+    "sch": "シェンゲン協定国へ行きますか？",
+    "schY": "はい",
+    "schN": "いいえ",
+    "belge": "書類",
+    "para": "お金と手数料",
+    "g_arac": "車で行く場合",
+    "guven": "安全と情報",
+    "donus": "税関",
+    "kural": "公式ルール",
+    "oneri": "ヒント",
+    "src": "出典",
+    "chk": "最終確認",
+    "open": "ガイドで開く",
+    "reset": "チェックを消す",
+    "done": "{n}/{m} 完了",
+    "m1": "「公式ルール」の各項目は、その下にリンクした公式文書に基づいています。「ヒント」は当サイトのおすすめです。ルールは変わることがあるので、出発前に出典を確認してください。"
+   },
+   "pas-sch": [
+    "パスポートの有効期間（シェンゲン）",
+    "シェンゲン圏を出国する日から3か月以上有効で、発行から10年以内である必要があります。"
+   ],
+   "pas-tr": [
+    "パスポートの有効期間",
+    "渡航先が求める有効期間をビザのページで確認してください。"
+   ],
+   "vize-tr": [
+    "ビザまたはビザ免除",
+    "渡航先がトルコ旅券に何を求めているか確認しましょう（トルコ外務省の原文）。申請は公式サイトのみで。"
+   ],
+   "ada": [
+    "ギリシャの島々：到着ビザ",
+    "12の島の公式入国地点で、最長7日間の滞在向け。2026年3月31日から1年間有効。"
+   ],
+   "sig-sch": [
+    "海外旅行保険（シェンゲン：3万ユーロ以上）",
+    "シェンゲンビザに必須：全シェンゲン協定国で滞在全期間有効、補償額3万ユーロ以上。"
+   ],
+   "sig": [
+    "海外旅行保険",
+    "どの旅行にもおすすめです。補償内容と渡航先で有効かを確認しましょう。"
+   ],
+   "vize-yab": [
+    "トルコのビザ",
+    "あなたの国籍がビザなし、eビザ、領事館ビザのどれでトルコに入国できるか確認してください。eビザは www.evisa.gov.tr のみで取得を。"
+   ],
+   "pas-yab": [
+    "トルコ入国時のパスポート有効期間",
+    "ビザ、ビザなし滞在期間、または在留許可の終了日から60日以上有効である必要があります。"
+   ],
+   "bilet": [
+    "航空券と予約",
+    "航空券の氏名がパスポートと完全に一致しているか確認し、航空券とホテル予約の控えをオフラインでも見られる場所に保存しましょう。"
+   ],
+   "harc": [
+    "トルコ出国税：1,250リラ",
+    "2026年1月1日から1,250リラ。出国前に税務署、銀行、PTT、GİBデジタル税務署、GİBアプリ、ネット／モバイルバンキングで支払います。免除：海外の在留許可を持つ人、7歳未満の子ども、身分証で北キプロス・トルコ共和国へ行く人、パサヴァンで出国する人、商用輸送の乗務員。出国しなかった場合は返金を申請できます。"
+   ],
+   "nakit": [
+    "現金：上限を超えたら申告",
+    "トルコ出国時、185,000リラを超えるトルコリラ、または1万ユーロ相当を超える外貨は税関に申告します。EUへの入域・出域時は1万ユーロ以上の現金を申告します。申告しない現金は差し押さえられることがあります。"
+   ],
+   "yesil-tr": [
+    "グリーンカード（国際自動車保険）",
+    "トルコはグリーンカード制度に加盟していますが多国間協定には入っていないため、トルコ登録の車は国外でグリーンカードが必要です。経路上のすべての国がカードで有効か確認してください。"
+   ],
+   "yol-tr": [
+    "ビニエット、通行料、ルートのリスト",
+    "国ごとのビニエットと通行料、制限速度、出発前リストはガイドに。"
+   ],
+   "hgs": [
+    "トルコの高速道路：HGS",
+    "有料の高速道路と橋では、外国ナンバーの車も残高のあるHGSタグが必要です。未払いの通行は15日以内に支払う必要があり、未払いのある外国ナンバー車は国境で出国できません。"
+   ],
+   "yesil-yab": [
+    "グリーンカードはトルコをカバーしていますか？",
+    "出発前に、自動車保険カードでトルコ（TR）のコードが有効か確認してください。"
+   ],
+   "tavsiye": [
+    "公式の渡航情報",
+    "渡航先について「渡航中止」としている政府がないか確認しましょう。"
+   ],
+   "kons-tr": [
+    "最寄りのトルコ在外公館",
+    "渡航先のトルコ大使館・領事館の住所と電話番号を控えておきましょう。"
+   ],
+   "kons-yab": [
+    "自国の在トルコ公館",
+    "自国の在トルコ大使館・領事館の住所と電話番号を控えておきましょう。"
+   ],
+   "dogrula": [
+    "公式サイトだけを使う",
+    "ビザ予約、eビザ、ビニエットの支払い前に、そのサイトが公式か確認しましょう。"
+   ],
+   "gumruk-tr": [
+    "帰国時の免税範囲",
+    "トルコ入国時の免税：たばこ600本、アルコール度数22％超の飲料1リットル（22％以下なら2リットル。たばこと酒は18歳以上のみ）、430ユーロまでの贈答品（15歳未満は150ユーロ）。"
+   ],
+   "gumruk-yab": [
+    "トルコ入国時の免税範囲",
+    "免税：たばこ600本、アルコール度数22％超の飲料1リットル（22％以下なら2リットル。たばこと酒は18歳以上のみ）、430ユーロまでの贈答品（15歳未満は150ユーロ）。"
+   ],
+   "etkinlik": [
+    "トルコのイベント",
+    "滞在中に街でコンサート、フェスティバル、展覧会があるか見てみましょう。"
+   ]
+  },
+  "nl": {
+   "_ui": {
+    "eb": "Voor vertrek · checklist met officiële bronnen",
+    "h1": "Reischecklist",
+    "lede": "Kies wie je bent en hoe je reist; we zetten op een rij wat je moet doen, met bronnen. Je vinkjes worden alleen op dit apparaat bewaard.",
+    "who": "Wie ben je?",
+    "whoTr": "Turks staatsburger, reis naar het buitenland",
+    "whoYab": "Bezoek aan Turkije",
+    "how": "Hoe reis je?",
+    "ucak": "Vliegtuig",
+    "arac": "Auto",
+    "otobus": "Bus",
+    "feribot": "Veerboot",
+    "sch": "Ga je naar een Schengenland?",
+    "schY": "Ja",
+    "schN": "Nee",
+    "belge": "Documenten",
+    "para": "Geld en heffingen",
+    "g_arac": "Met de auto",
+    "guven": "Veiligheid en informatie",
+    "donus": "Douane",
+    "kural": "Officiële regel",
+    "oneri": "Tip",
+    "src": "Bron",
+    "chk": "Laatst gecontroleerd",
+    "open": "Openen in de gids",
+    "reset": "Vinkjes wissen",
+    "done": "{n}/{m} klaar",
+    "m1": "Elk punt met „Officiële regel” komt uit de officiële tekst die eronder gelinkt is. Punten met „Tip” zijn ons advies. Regels kunnen veranderen; controleer de bron voor vertrek."
+   },
+   "pas-sch": [
+    "Geldigheid paspoort (Schengen)",
+    "Je paspoort moet na vertrek uit het Schengengebied nog minstens 3 maanden geldig zijn en in de afgelopen 10 jaar zijn afgegeven."
+   ],
+   "pas-tr": [
+    "Geldigheid paspoort",
+    "Kijk in het visumgedeelte hoe lang je paspoort geldig moet zijn voor je bestemming."
+   ],
+   "vize-tr": [
+    "Visum of visumvrij",
+    "Bekijk wat je bestemming vraagt van Turkse paspoorthouders (tekst van het Turkse ministerie van Buitenlandse Zaken). Vraag alleen aan via officiële websites."
+   ],
+   "ada": [
+    "Griekse eilanden: visum bij aankomst",
+    "Op 12 eilanden, bij officiële grensposten, voor maximaal 7 dagen; een jaar geldig vanaf 31 maart 2026."
+   ],
+   "sig-sch": [
+    "Reisziektekostenverzekering (Schengen: minstens € 30.000)",
+    "Verplicht voor een Schengenvisum: geldig in alle Schengenlanden voor het hele verblijf, dekking minstens € 30.000."
+   ],
+   "sig": [
+    "Reisziektekostenverzekering",
+    "Aanbevolen voor elke reis; controleer wat ze dekt en of ze geldt in je bestemming."
+   ],
+   "vize-yab": [
+    "Visum voor Turkije",
+    "Controleer of jouw nationaliteit Turkije visumvrij, met een e-Visum of met een consulair visum binnenkomt. e-Visum alleen via www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Geldigheid paspoort voor Turkije",
+    "Je paspoort moet minstens 60 dagen langer geldig zijn dan je visum, visumvrije verblijf of verblijfsvergunning."
+   ],
+   "bilet": [
+    "Tickets en boekingen",
+    "De naam op je ticket moet exact overeenkomen met je paspoort; bewaar kopieën van tickets en hotelboekingen zodat je ze offline kunt openen."
+   ],
+   "harc": [
+    "Turkse vertrekheffing: 1.250 TL",
+    "Sinds 1 januari 2026 1.250 TL, te betalen voor vertrek bij een belastingkantoor, bank, PTT, het Digitale Belastingkantoor van de GİB, de GİB-app of via internet-/mobiel bankieren. Vrijgesteld: houders van een verblijfsvergunning in het buitenland, kinderen onder 7, reizen naar de TRNC met identiteitskaart, vertrek met een pasavan, bemanning van bedrijfsvoertuigen. Terugbetaling mogelijk als je niet reist."
+   ],
+   "nakit": [
+    "Contant geld: aangeven boven de grens",
+    "Bij vertrek uit Turkije Turkse lira boven 185.000 TL of vreemde valuta boven € 10.000 (of tegenwaarde) aangeven bij de douane. Bij binnenkomst in of vertrek uit de EU moet contant geld vanaf € 10.000 worden aangegeven. Niet aangegeven geld kan in beslag worden genomen."
+   ],
+   "yesil-tr": [
+    "Groene kaart (internationale autoverzekering)",
+    "Turkije zit in het groenekaartsysteem maar niet in de Multilaterale Overeenkomst; een in Turkije geregistreerde auto heeft in het buitenland een groene kaart nodig. Controleer of alle landen op je route geldig zijn op de kaart."
+   ],
+   "yol-tr": [
+    "Vignetten, tol en routelijst",
+    "Vignetten en tol, snelheidslimieten en een lijst voor vertrek, per land, in de gids."
+   ],
+   "hgs": [
+    "Snelwegen in Turkije: HGS",
+    "Tolwegen en -bruggen vereisen een HGS-badge met voldoende saldo, ook voor buitenlandse voertuigen. Onbetaalde passages moeten binnen 15 dagen worden betaald; een buitenlands voertuig met openstaande tol mag bij de grens het land niet uit."
+   ],
+   "yesil-yab": [
+    "Dekt je groene kaart Turkije?",
+    "Controleer voor vertrek dat de code TR geldig is op je verzekeringskaart."
+   ],
+   "tavsiye": [
+    "Officiële reisadviezen",
+    "Kijk of een regering afraadt om naar je bestemming te reizen."
+   ],
+   "kons-tr": [
+    "Dichtstbijzijnde Turkse vertegenwoordiging",
+    "Noteer adres en telefoon van de Turkse ambassade of het consulaat op je bestemming."
+   ],
+   "kons-yab": [
+    "Vertegenwoordiging van je land in Turkije",
+    "Noteer adres en telefoon van de ambassade of het consulaat van je land in Turkije."
+   ],
+   "dogrula": [
+    "Gebruik alleen officiële websites",
+    "Controleer voordat je betaalt voor een visumafspraak, e-visum of vignet of de website officieel is."
+   ],
+   "gumruk-tr": [
+    "Douanevrijstelling bij terugkeer",
+    "Belastingvrij bij binnenkomst in Turkije: 600 sigaretten, 1 liter drank boven 22% alcohol (of 2 liter tot 22%; tabak en alcohol alleen vanaf 18), cadeaus tot € 430 (onder 15: € 150)."
+   ],
+   "gumruk-yab": [
+    "Douanevrijstelling bij binnenkomst in Turkije",
+    "Belastingvrij: 600 sigaretten, 1 liter drank boven 22% alcohol (of 2 liter tot 22%; tabak en alcohol alleen vanaf 18), cadeaus tot € 430 (onder 15: € 150)."
+   ],
+   "etkinlik": [
+    "Evenementen in Turkije",
+    "Kijk of er tijdens je verblijf concerten, festivals of tentoonstellingen in je stad zijn."
+   ]
+  },
+  "ru": {
+   "_ui": {
+    "eb": "Перед поездкой · список с официальными источниками",
+    "h1": "Чек-лист поездки",
+    "lede": "Выберите, кто вы и как путешествуете; мы перечислим, что нужно сделать, с источниками. Отметки сохраняются только на этом устройстве.",
+    "who": "Кто вы?",
+    "whoTr": "Гражданин Турции, еду за границу",
+    "whoYab": "Еду в Турцию",
+    "how": "Как вы едете?",
+    "ucak": "Самолёт",
+    "arac": "Автомобиль",
+    "otobus": "Автобус",
+    "feribot": "Паром",
+    "sch": "Едете в страну Шенгена?",
+    "schY": "Да",
+    "schN": "Нет",
+    "belge": "Документы",
+    "para": "Деньги и сборы",
+    "g_arac": "На автомобиле",
+    "guven": "Безопасность и информация",
+    "donus": "Таможня",
+    "kural": "Официальное правило",
+    "oneri": "Совет",
+    "src": "Источник",
+    "chk": "Последняя проверка",
+    "open": "Открыть в путеводителе",
+    "reset": "Снять отметки",
+    "done": "{n}/{m} готово",
+    "m1": "Каждый пункт «Официальное правило» взят из официального текста по ссылке под ним. Пункты «Совет» — наши рекомендации. Правила могут меняться; перед поездкой откройте источник и проверьте."
+   },
+   "pas-sch": [
+    "Срок действия паспорта (Шенген)",
+    "Паспорт должен действовать не менее 3 месяцев после выезда из Шенгенской зоны и быть выдан не ранее чем 10 лет назад."
+   ],
+   "pas-tr": [
+    "Срок действия паспорта",
+    "Проверьте в разделе о визах, сколько должен действовать паспорт для вашей страны назначения."
+   ],
+   "vize-tr": [
+    "Виза или безвизовый въезд",
+    "Посмотрите, что требует страна назначения от владельцев турецкого паспорта (текст МИД Турции). Подавайте документы только через официальные сайты."
+   ],
+   "ada": [
+    "Греческие острова: виза по прибытии",
+    "На 12 островах, в официальных пунктах въезда, для пребывания до 7 дней; действует год с 31 марта 2026 г."
+   ],
+   "sig-sch": [
+    "Медицинская страховка (Шенген: не менее 30 000 €)",
+    "Обязательна для шенгенской визы: действует во всех странах Шенгена на весь срок поездки, покрытие не менее 30 000 €."
+   ],
+   "sig": [
+    "Медицинская страховка для поездки",
+    "Рекомендуем для любой поездки; проверьте, что она покрывает и действует ли в стране назначения."
+   ],
+   "vize-yab": [
+    "Виза в Турцию",
+    "Проверьте, въезжают ли граждане вашей страны в Турцию без визы, по электронной визе или по консульской визе. Электронную визу оформляйте только на www.evisa.gov.tr."
+   ],
+   "pas-yab": [
+    "Срок действия паспорта для Турции",
+    "Паспорт должен действовать не менее 60 дней после окончания визы, безвизового пребывания или вида на жительство."
+   ],
+   "bilet": [
+    "Билеты и бронирования",
+    "Имя в билете должно точно совпадать с паспортом; храните копии билетов и броней отелей так, чтобы они были доступны без интернета."
+   ],
+   "harc": [
+    "Сбор за выезд из Турции: 1 250 TL",
+    "С 1 января 2026 г. — 1 250 TL; оплачивается до выезда в налоговой, банке, PTT, в Цифровой налоговой GİB, приложении GİB или через интернет/мобильный банк. Освобождены: имеющие вид на жительство за рубежом, дети до 7 лет, выезжающие в ТРСК по удостоверению личности, выезжающие по пасавану, экипажи коммерческого транспорта. Если поездка не состоялась, можно запросить возврат."
+   ],
+   "nakit": [
+    "Наличные: декларируйте сверх лимита",
+    "При выезде из Турции декларируйте на таможне турецкие лиры свыше 185 000 TL или валюту свыше 10 000 € (или эквивалент). При въезде в ЕС или выезде из ЕС декларируются наличные от 10 000 €. Незадекларированные наличные могут изъять."
+   ],
+   "yesil-tr": [
+    "Зелёная карта (международная автостраховка)",
+    "Турция входит в систему «Зелёная карта», но не в Многостороннее соглашение, поэтому автомобилю с турецкой регистрацией за границей нужна Зелёная карта. Проверьте, что все страны маршрута действуют в карте."
+   ],
+   "yol-tr": [
+    "Виньетки, платные дороги и список",
+    "Виньетки и платные дороги, ограничения скорости и список перед выездом по странам — в путеводителе."
+   ],
+   "hgs": [
+    "Автомагистрали в Турции: HGS",
+    "Платные дороги и мосты требуют метку HGS с достаточным балансом, в том числе для иностранных автомобилей. Неоплаченные проезды нужно оплатить в течение 15 дней; иностранный автомобиль с долгом за проезд не выпустят на границе."
+   ],
+   "yesil-yab": [
+    "Действует ли ваша Зелёная карта в Турции?",
+    "Перед поездкой проверьте, что код TR действует на вашей страховой карте."
+   ],
+   "tavsiye": [
+    "Официальные рекомендации",
+    "Проверьте, не советует ли какое-либо правительство отказаться от поездки в вашу страну назначения."
+   ],
+   "kons-tr": [
+    "Ближайшее представительство Турции",
+    "Запишите адрес и телефон посольства или консульства Турции в месте поездки."
+   ],
+   "kons-yab": [
+    "Представительство вашей страны в Турции",
+    "Запишите адрес и телефон посольства или консульства вашей страны в Турции."
+   ],
+   "dogrula": [
+    "Пользуйтесь только официальными сайтами",
+    "Прежде чем платить за запись на визу, электронную визу или виньетку, проверьте, что сайт официальный."
+   ],
+   "gumruk-tr": [
+    "Беспошлинные нормы при возвращении",
+    "Без пошлины при въезде в Турцию: 600 сигарет, 1 литр напитков крепче 22% (или 2 литра до 22%; табак и алкоголь только с 18 лет), подарки до 430 € (до 15 лет — 150 €)."
+   ],
+   "gumruk-yab": [
+    "Беспошлинные нормы при въезде в Турцию",
+    "Без пошлины: 600 сигарет, 1 литр напитков крепче 22% (или 2 литра до 22%; табак и алкоголь только с 18 лет), подарки до 430 € (до 15 лет — 150 €)."
+   ],
+   "etkinlik": [
+    "События в Турции",
+    "Посмотрите, есть ли в вашем городе концерты, фестивали или выставки во время поездки."
+   ]
+  },
+  "tr": {
+   "_ui": {
+    "eb": "Yola çıkmadan · resmi kaynaklı kontrol listesi",
+    "h1": "Yolculuk kontrol listesi",
+    "lede": "Kim olduğunuzu ve nasıl gittiğinizi seçin; yapmanız gerekenler kaynaklarıyla birlikte listelensin. İşaretleriniz yalnızca bu cihazda saklanır.",
+    "who": "Kimsiniz?",
+    "whoTr": "Türk vatandaşıyım, yurt dışına çıkıyorum",
+    "whoYab": "Türkiye'ye geliyorum (ziyaretçi)",
+    "how": "Nasıl gidiyorsunuz?",
+    "ucak": "Uçak",
+    "arac": "Araç",
+    "otobus": "Otobüs",
+    "feribot": "Feribot",
+    "sch": "Schengen ülkesine mi gidiyorsunuz?",
+    "schY": "Evet",
+    "schN": "Hayır",
+    "belge": "Belgeler",
+    "para": "Para ve harçlar",
+    "g_arac": "Araçla gidenler",
+    "guven": "Güvenlik ve bilgi",
+    "donus": "Gümrük",
+    "kural": "Resmî kural",
+    "oneri": "Öneri",
+    "src": "Kaynak",
+    "chk": "Son kontrol",
+    "open": "Rehberde aç",
+    "reset": "İşaretleri temizle",
+    "done": "{n}/{m} tamam",
+    "m1": "\"Resmî kural\" etiketli her madde, altında bağlantısı verilen resmî metinden alınmıştır. \"Öneri\" etiketli maddeler bizim tavsiyemizdir. Kurallar değişebilir; yola çıkmadan önce kaynağı açıp kontrol edin."
+   },
+   "pas-sch": [
+    "Pasaport süresi (Schengen)",
+    "Pasaportunuz Schengen bölgesinden çıkış tarihinizden sonra en az 3 ay geçerli olmalı ve son 10 yıl içinde verilmiş olmalı."
+   ],
+   "pas-tr": [
+    "Pasaport süresi",
+    "Gideceğiniz ülkenin istediği geçerlilik süresini vize bölümünden kontrol edin."
+   ],
+   "vize-tr": [
+    "Vize ya da vizesiz giriş",
+    "Gideceğiniz ülkenin Türk pasaportu için ne istediğine bakın (T.C. Dışişleri metni). Başvuruyu yalnızca resmî sitelerden yapın."
+   ],
+   "ada": [
+    "Yunan adalarına kapıda vize",
+    "12 adada, resmî giriş noktalarında, en fazla 7 günlük kalış için; 31 Mart 2026'dan itibaren bir yıl geçerli."
+   ],
+   "sig-sch": [
+    "Seyahat sağlık sigortası (Schengen: en az 30.000 €)",
+    "Schengen vizesi için zorunlu: tüm Schengen ülkelerinde ve kalışın tamamında geçerli, teminatı en az 30.000 € olmalı."
+   ],
+   "sig": [
+    "Seyahat sağlık sigortası",
+    "Her yolculukta öneririz; neyi kapsadığını ve gideceğiniz ülkede geçerli olduğunu kontrol edin."
+   ],
+   "vize-yab": [
+    "Türkiye vizesi",
+    "Uyruğunuzun Türkiye'ye vizesiz mi, e-Vize ile mi, konsolosluk vizesiyle mi girdiğini kontrol edin. e-Vize'yi yalnızca www.evisa.gov.tr adresinden alın."
+   ],
+   "pas-yab": [
+    "Türkiye için pasaport süresi",
+    "Pasaportunuz vize, vizesiz kalış ya da ikamet izni sürenizin bitiminden sonra en az 60 gün geçerli olmalı."
+   ],
+   "bilet": [
+    "Bilet ve rezervasyonlar",
+    "Biletteki adın pasaportunuzla birebir aynı olduğunu kontrol edin; bilet ve otel rezervasyonlarının bir kopyasını internetsiz erişebileceğiniz bir yerde tutun."
+   ],
+   "harc": [
+    "Yurt dışı çıkış harcı: 1.250 TL",
+    "1 Ocak 2026'dan beri 1.250 TL. Çıkmadan önce vergi dairesi, banka, PTT, Dijital Vergi Dairesi, GİB mobil uygulaması ya da internet/mobil bankacılıkla ödenir. Muaf olanlar: yurt dışında oturma izni olanlar, 7 yaşını doldurmamış çocuklar, KKTC'ye kimlikle çıkanlar, pasavanla çıkanlar, ticari araç mürettebatı. Yolculuk yapılmazsa iade istenebilir."
+   ],
+   "nakit": [
+    "Nakit para: sınırı aşarsanız beyan edin",
+    "Türkiye'den çıkarken 185.000 TL'yi aşan Türk parasını ya da 10.000 Avro veya karşılığını aşan dövizi gümrükte beyan edin. AB'ye girerken veya AB'den çıkarken 10.000 € ve üzeri nakit beyan edilir. Beyan edilmeyen nakde el konulabilir."
+   ],
+   "yesil-tr": [
+    "Yeşil kart (uluslararası araç sigortası)",
+    "Türkiye Yeşil Kart sisteminde ama Çok Taraflı Anlaşma'da değil; bu yüzden Türkiye plakalı araçla yurt dışında yeşil kart gerekir. Güzergâhınızdaki tüm ülkelerin kodlarının kartta geçerli olduğunu kontrol edin."
+   ],
+   "yol-tr": [
+    "Vinyet, otoyol ücretleri ve yol listesi",
+    "Ülke ülke vinyet ve otoyol ücretleri, hız sınırları ve yola çıkış listesi rehberde."
+   ],
+   "hgs": [
+    "Türkiye'de otoyol: HGS",
+    "Ücretli otoyol ve köprülerde yabancı plakalı araçlar dahil HGS ve yeterli bakiye gerekir. İhlalli geçiş 15 gün içinde ödenmelidir; borcu olan yabancı plakalı araç gümrük kapısından çıkamaz."
+   ],
+   "yesil-yab": [
+    "Yeşil kartınız Türkiye'yi kapsıyor mu?",
+    "Araç sigortası belgenizde Türkiye (TR) kodunun geçerli olduğunu yola çıkmadan kontrol edin."
+   ],
+   "tavsiye": [
+    "Resmî seyahat tavsiyeleri",
+    "Bir hükümetin gideceğiniz ülke için \"gitmeyin\" deyip demediğine bakın. Türk vatandaşları T.C. Dışişleri uyarıları için konsolosluk.gov.tr adresine de baksın."
+   ],
+   "kons-tr": [
+    "En yakın Türk temsilciliği",
+    "Gideceğiniz yerdeki Türk büyükelçiliği ya da konsolosluğunun adresini ve telefonunu not edin."
+   ],
+   "kons-yab": [
+    "Ülkenizin Türkiye'deki temsilciliği",
+    "Kendi ülkenizin Türkiye'deki büyükelçiliği ya da konsolosluğunun adresini ve telefonunu not edin."
+   ],
+   "dogrula": [
+    "Yalnızca resmî siteleri kullanın",
+    "Vize randevusu, e-vize ya da vinyet için ödeme yapmadan önce sitenin resmî olup olmadığını kontrol edin."
+   ],
+   "gumruk-tr": [
+    "Dönüşte gümrük muafiyeti",
+    "Türkiye'ye girişte vergisiz: 600 sigara, %22'nin üzerinde alkollü içkiden 1 litre (ya da daha hafif içkiden 2 litre; tütün ve alkol yalnızca 18 yaş üstü), 430 € değerinde hediyelik eşya (15 yaş altı 150 €)."
+   ],
+   "gumruk-yab": [
+    "Türkiye'ye girişte gümrük muafiyeti",
+    "Vergisiz: 600 sigara, %22'nin üzerinde alkollü içkiden 1 litre (ya da daha hafif içkiden 2 litre; tütün ve alkol yalnızca 18 yaş üstü), 430 € değerinde hediyelik eşya (15 yaş altı 150 €)."
+   ],
+   "etkinlik": [
+    "Türkiye'deki etkinlikler",
+    "Kaldığınız tarihlerde şehrinizde konser, festival ya da sergi var mı, bakın."
+   ]
+  },
+  "zh": {
+   "_ui": {
+    "eb": "出发前 · 附官方来源的清单",
+    "h1": "旅行清单",
+    "lede": "选择您的身份和出行方式，我们会列出需要办理的事项及来源。勾选记录只保存在本设备上。",
+    "who": "您是？",
+    "whoTr": "出国的土耳其公民",
+    "whoYab": "前往土耳其的访客",
+    "how": "出行方式？",
+    "ucak": "飞机",
+    "arac": "自驾",
+    "otobus": "大巴",
+    "feribot": "渡轮",
+    "sch": "是否前往申根国家？",
+    "schY": "是",
+    "schN": "否",
+    "belge": "证件",
+    "para": "钱款与费用",
+    "g_arac": "自驾出行",
+    "guven": "安全与信息",
+    "donus": "海关",
+    "kural": "官方规定",
+    "oneri": "建议",
+    "src": "来源",
+    "chk": "最近核实",
+    "open": "在指南中打开",
+    "reset": "清除勾选",
+    "done": "已完成 {n}/{m}",
+    "m1": "标为“官方规定”的每一项均来自其下方链接的官方文本。标为“建议”的是我们的建议。规定可能变化，出发前请打开来源核实。"
+   },
+   "pas-sch": [
+    "护照有效期（申根）",
+    "护照须在离开申根区后至少还有3个月有效期，且签发时间不超过10年。"
+   ],
+   "pas-tr": [
+    "护照有效期",
+    "请在签证栏目查看目的地要求的护照有效期。"
+   ],
+   "vize-tr": [
+    "签证或免签入境",
+    "查看目的地对土耳其护照的要求（土耳其外交部原文）。只通过官方网站申请。"
+   ],
+   "ada": [
+    "希腊岛屿：落地签",
+    "适用于12个岛屿的官方入境点，停留最多7天；自2026年3月31日起有效一年。"
+   ],
+   "sig-sch": [
+    "旅行医疗保险（申根：至少3万欧元）",
+    "申根签证必需：在所有申根国家、整个停留期间有效，保额至少30,000欧元。"
+   ],
+   "sig": [
+    "旅行医疗保险",
+    "建议每次出行都购买；确认保障范围及在目的地是否有效。"
+   ],
+   "vize-yab": [
+    "土耳其签证",
+    "确认您的国籍入境土耳其是免签、电子签证还是领事签证。电子签证只在 www.evisa.gov.tr 办理。"
+   ],
+   "pas-yab": [
+    "入境土耳其的护照有效期",
+    "护照有效期须比签证、免签停留期或居留许可的截止日期至少多60天。"
+   ],
+   "bilet": [
+    "机票与预订",
+    "确认机票上的姓名与护照完全一致；把机票和酒店预订的副本保存在离线也能打开的地方。"
+   ],
+   "harc": [
+    "土耳其出境费：1,250里拉",
+    "自2026年1月1日起为1,250里拉，出境前在税务局、银行、PTT、GİB数字税务局、GİB手机应用或网上/手机银行缴纳。免缴：持有国外居留许可者、未满7岁儿童、持身份证前往北塞浦路斯土耳其共和国者、持边境通行证（pasavan）出境者、商用交通工具乘务人员。未出行可申请退款。"
+   ],
+   "nakit": [
+    "现金：超过限额须申报",
+    "离开土耳其时，超过185,000里拉的土耳其里拉或超过10,000欧元（或等值）的外币须向海关申报。进出欧盟时，10,000欧元及以上的现金须申报。未申报的现金可能被扣押。"
+   ],
+   "yesil-tr": [
+    "绿卡（国际机动车保险）",
+    "土耳其属于绿卡体系，但不在多边协议之内，因此土耳其牌照车辆出境须持绿卡。请确认行程中所有国家在卡上均有效。"
+   ],
+   "yol-tr": [
+    "通行贴纸、过路费与路线清单",
+    "各国的通行贴纸和过路费、限速及出发前清单，见指南。"
+   ],
+   "hgs": [
+    "土耳其高速公路：HGS",
+    "收费高速公路和桥梁须使用余额充足的HGS标签，外国牌照车辆也不例外。违规通行须在15天内缴费；有欠费的外国牌照车辆不能在边境出境。"
+   ],
+   "yesil-yab": [
+    "您的绿卡覆盖土耳其吗？",
+    "出发前确认您的车辆保险卡上土耳其（TR）代码有效。"
+   ],
+   "tavsiye": [
+    "官方旅行建议",
+    "查看是否有政府建议不要前往您的目的地。"
+   ],
+   "kons-tr": [
+    "最近的土耳其驻外机构",
+    "记下目的地土耳其大使馆或领事馆的地址和电话。"
+   ],
+   "kons-yab": [
+    "本国驻土耳其机构",
+    "记下本国驻土耳其大使馆或领事馆的地址和电话。"
+   ],
+   "dogrula": [
+    "只使用官方网站",
+    "为签证预约、电子签证或通行贴纸付款前，先确认网站是官方的。"
+   ],
+   "gumruk-tr": [
+    "回国时的免税额",
+    "入境土耳其免税：香烟600支，酒精度超过22%的饮品1升（或22%以下2升；烟酒仅限18岁以上），礼品价值430欧元（15岁以下150欧元）。"
+   ],
+   "gumruk-yab": [
+    "入境土耳其的免税额",
+    "免税：香烟600支，酒精度超过22%的饮品1升（或22%以下2升；烟酒仅限18岁以上），礼品价值430欧元（15岁以下150欧元）。"
+   ],
+   "etkinlik": [
+    "土耳其活动",
+    "看看停留期间您所在城市有没有音乐会、节庆或展览。"
+   ]
+  }
+ }
+}

@@ -46,6 +46,7 @@ M['TW'] = {'hususi': ('evize', None),
            'hizmet': ('vize', 'Ücretsiz e-Vize imkânı resmî metinde yalnızca umuma mahsus ve hususi pasaport için yazıyor.'),
            'diplomatik': ('vize', 'Ücretsiz e-Vize imkânı resmî metinde yalnızca umuma mahsus ve hususi pasaport için yazıyor.')}
 M['NL'] = {'hususi': ('vizesiz', None)}
+M['BG'] = {'hizmet': ('vizesiz', '30 güne kadar kalış için.'), 'diplomatik': ('vizesiz', '30 güne kadar kalış için.')}
 NOT_NL = 'Dışişleri: hususi pasaportla Hollanda havalimanlarından Schengen dışına aktarmada havalimanı transit vizesi gerekir.'
 
 # AB tablosu 1.1.1, sütun sırası ve TURKEY satırları (hücre metinleri aynen)

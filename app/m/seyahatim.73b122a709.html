@@ -453,7 +453,8 @@ function secTav(t){
   let red = 0, any = 0;
   const h = cs.map(c => {
     const o = D.tv.u[c]; if (!o) return "";
-    const rows = ["us","uk","de","ca"].map(g => { const v = o[g], l = lev(g, v); if (l && l[1]===3) red++; if (l && l[1]>=1) any++;
+    const GI = {us:"US",uk:"GB",de:"DE",ca:"CA"};
+    const rows = ["us","uk","de","ca"].filter(g => GI[g] !== c).map(g => { const v = o[g], l = lev(g, v); if (l && l[1]===3) red++; if (l && l[1]>=1) any++;
       return '<li><span>'+esc(U("gov")[g])+'</span><span>'+(l?'<span class="lvl p'+l[1]+'">'+esc(U("lv")[l[0]])+'</span> <a href="'+esc(govUrl(g,v))+'" target="_blank" rel="noopener">'+esc(host(govUrl(g,v)))+'</a>':'<span class="muted small">'+esc(U("nd"))+'</span>')+'</span></li>'; }).join("");
     const r = ["us","uk","de","ca"].filter(g => { const l = lev(g, o[g]); return l && l[1]===3; }).length;
     return '<div class="al '+(r?"risk":"")+'"><b>'+esc(cname(c))+'</b>'+(r?'<p>'+esc(U("warnN",{n:r}))+'</p>':'')+'<ul class="govs">'+rows+'</ul></div>';

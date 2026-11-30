@@ -16,6 +16,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   zincir:
+    # Durdurmak için: Actions > Uptime zinciri > "Disable workflow", sonra açık çalıştırmayı "Cancel run".
+    # (Ya da depo değişkeni UPTIME_ZINCIR=kapali: sonraki halka hiç başlamaz.)
+    if: vars.UPTIME_ZINCIR != 'kapali'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     env:

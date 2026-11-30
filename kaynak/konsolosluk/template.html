@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Konsolosluklar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,12 +92,12 @@ a{color:var(--link);overflow-wrap:anywhere}
 <div class="wrap">
   <main id="yurtdisi" hidden>
     <section>
-      <h2>Yurt dışındaki büyükelçilik ve konsolosluklarımız</h2>
-      <p class="intro">Ülkeyi ya da şehri yazın. Satıra dokununca o ülkedeki temsilciliklerin resmi sitelerini görürsünüz; adres, telefon ve çalışma saatleri temsilciliğin kendi sitesinde yazar.</p>
+      <h2 id="yh2">Yurt dışındaki büyükelçilik ve konsolosluklarımız</h2>
+      <p class="intro" id="yintro">Ülkeyi ya da şehri yazın. Satıra dokununca o ülkedeki temsilciliklerin resmi sitelerini görürsünüz; adres, telefon ve çalışma saatleri temsilciliğin kendi sitesinde yazar.</p>
     </section>
     <div class="note">
-      <b>Konsolosluk işlemleri ve randevu</b>
-      <p>Yurt dışındaki konsolosluk işlemleri ve randevular Dışişleri Bakanlığı'nın <a href="https://www.konsolosluk.gov.tr" target="_blank" rel="noopener">konsolosluk.gov.tr</a> portalından yürütülür.</p>
+      <b id="ynt">Konsolosluk işlemleri ve randevu</b>
+      <p id="ynp">Yurt dışındaki konsolosluk işlemleri ve randevular Dışişleri Bakanlığı'nın <a href="https://www.konsolosluk.gov.tr" target="_blank" rel="noopener">konsolosluk.gov.tr</a> portalından yürütülür.</p>
     </div>
     <div class="tools">
       <div class="search"><input id="yq" type="search" placeholder="Ülke ya da şehir ara: Almanya, Köln, Lyon…" aria-label="Ülke ya da şehir ara"></div>
@@ -135,25 +136,54 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const norm = s => String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
 const tarih = d => d.split("-").reverse().join(".");
 
-/* ---------- Yurt dışındaki Türk temsilcilikleri ---------- */
+/* ---------- Yurt dışındaki Türk temsilcilikleri (11 dil; İçerik 30.11.2026) ---------- */
 const YT = ["Büyükelçilik","Başkonsolosluk","Daimi Temsilcilik","Diğer"];
 const ytur = t => YT.includes(t) ? t : "Diğer";
+const KP = `<a href="https://www.konsolosluk.gov.tr" target="_blank" rel="noopener" dir="ltr">konsolosluk.gov.tr</a>`;
+const YU = {
+ tr:{h2:"Yurt dışındaki büyükelçilik ve konsolosluklarımız", intro:"Ülkeyi ya da şehri yazın. Satıra dokununca o ülkedeki temsilciliklerin resmi sitelerini görürsünüz; adres, telefon ve çalışma saatleri temsilciliğin kendi sitesinde yazar.", nt:"Konsolosluk işlemleri ve randevu", np:"Yurt dışındaki konsolosluk işlemleri ve randevular Dışişleri Bakanlığı'nın {a} portalından yürütülür.", q:"Ülke ya da şehir ara: Almanya, Köln, Lyon…", qa:"Ülke ya da şehir ara", fl:"Türe göre süz", T:["Büyükelçilik","Başkonsolosluk","Daimi Temsilcilik","Diğer"], empty:"Bu aramayla eşleşen temsilcilik yok.", cnt:"{u} ülke, {t} temsilcilik", srcn:null},
+ en:{h2:"Turkish embassies and consulates abroad", intro:"Type a country or city. Tap a row to see the official websites of the Turkish missions in that country; address, phone and opening hours are on each mission's own website.", nt:"Consular services and appointments", np:"Consular services and appointments abroad are handled through the {a} portal of the Ministry of Foreign Affairs of Türkiye.", q:"Search country or city: Germany, Frankfurt, Lyon…", qa:"Search country or city", fl:"Filter by type", T:["Embassy","Consulate General","Permanent Mission","Other"], empty:"No mission matches this search.", cnt:"{u} countries, {t} missions", srcn:"Ministry of Foreign Affairs of Türkiye – Missions abroad"},
+ de:{h2:"Türkische Botschaften und Konsulate im Ausland", intro:"Geben Sie ein Land oder eine Stadt ein. Tippen Sie auf eine Zeile, um die offiziellen Websites der türkischen Vertretungen in diesem Land zu sehen; Adresse, Telefon und Öffnungszeiten stehen auf der Website der jeweiligen Vertretung.", nt:"Konsularische Dienste und Termine", np:"Konsularische Dienste und Termine im Ausland laufen über das Portal {a} des türkischen Außenministeriums.", q:"Land oder Stadt suchen: Deutschland, Frankfurt, Lyon…", qa:"Land oder Stadt suchen", fl:"Nach Art filtern", T:["Botschaft","Generalkonsulat","Ständige Vertretung","Sonstige"], empty:"Keine Vertretung passt zu dieser Suche.", cnt:"{u} Länder, {t} Vertretungen", srcn:"Außenministerium der Türkei – Auslandsvertretungen"},
+ fr:{h2:"Ambassades et consulats turcs à l’étranger", intro:"Saisissez un pays ou une ville. Touchez une ligne pour voir les sites officiels des représentations turques dans ce pays ; adresse, téléphone et horaires figurent sur le site de chaque représentation.", nt:"Services consulaires et rendez-vous", np:"Les services consulaires et les rendez-vous à l’étranger passent par le portail {a} du ministère turc des Affaires étrangères.", q:"Rechercher un pays ou une ville : Allemagne, Frankfurt, Lyon…", qa:"Rechercher un pays ou une ville", fl:"Filtrer par type", T:["Ambassade","Consulat général","Représentation permanente","Autre"], empty:"Aucune représentation ne correspond à cette recherche.", cnt:"{u} pays, {t} représentations", srcn:"Ministère des Affaires étrangères de Türkiye – Représentations à l’étranger"},
+ nl:{h2:"Turkse ambassades en consulaten in het buitenland", intro:"Typ een land of stad. Tik op een rij voor de officiële websites van de Turkse vertegenwoordigingen in dat land; adres, telefoon en openingstijden staan op de eigen website van elke vertegenwoordiging.", nt:"Consulaire diensten en afspraken", np:"Consulaire diensten en afspraken in het buitenland lopen via het portaal {a} van het Turkse ministerie van Buitenlandse Zaken.", q:"Land of stad zoeken: Duitsland, Frankfurt, Lyon…", qa:"Land of stad zoeken", fl:"Filteren op type", T:["Ambassade","Consulaat-generaal","Permanente Vertegenwoordiging","Overig"], empty:"Geen vertegenwoordiging gevonden voor deze zoekopdracht.", cnt:"{u} landen, {t} vertegenwoordigingen", srcn:"Ministerie van Buitenlandse Zaken van Turkije – vertegenwoordigingen in het buitenland"},
+ es:{h2:"Embajadas y consulados de Turquía en el extranjero", intro:"Escribe un país o una ciudad. Toca una fila para ver las webs oficiales de las representaciones turcas en ese país; la dirección, el teléfono y el horario están en la web de cada representación.", nt:"Servicios consulares y citas", np:"Los servicios consulares y las citas en el extranjero se gestionan en el portal {a} del Ministerio de Asuntos Exteriores de Turquía.", q:"Buscar país o ciudad: Alemania, Frankfurt, Lyon…", qa:"Buscar país o ciudad", fl:"Filtrar por tipo", T:["Embajada","Consulado general","Misión permanente","Otros"], empty:"Ninguna representación coincide con esta búsqueda.", cnt:"{u} países, {t} representaciones", srcn:"Ministerio de Asuntos Exteriores de Turquía – Representaciones en el extranjero"},
+ it:{h2:"Ambasciate e consolati turchi all’estero", intro:"Scrivi un paese o una città. Tocca una riga per vedere i siti ufficiali delle rappresentanze turche in quel paese; indirizzo, telefono e orari sono sul sito di ciascuna rappresentanza.", nt:"Servizi consolari e appuntamenti", np:"I servizi consolari e gli appuntamenti all’estero passano dal portale {a} del Ministero degli Esteri turco.", q:"Cerca paese o città: Germania, Frankfurt, Lyon…", qa:"Cerca paese o città", fl:"Filtra per tipo", T:["Ambasciata","Consolato generale","Rappresentanza permanente","Altro"], empty:"Nessuna rappresentanza corrisponde alla ricerca.", cnt:"{u} paesi, {t} rappresentanze", srcn:"Ministero degli Affari Esteri della Türkiye – Rappresentanze all’estero"},
+ ru:{h2:"Посольства и консульства Турции за рубежом", intro:"Введите страну или город. Нажмите на строку, чтобы увидеть официальные сайты представительств Турции в этой стране; адрес, телефон и часы работы указаны на сайте каждого представительства.", nt:"Консульские услуги и запись", np:"Консульские услуги и запись на приём за рубежом оформляются через портал {a} МИД Турции.", q:"Найти страну или город: Германия, Frankfurt…", qa:"Найти страну или город", fl:"Фильтр по типу", T:["Посольство","Генеральное консульство","Постоянное представительство","Другое"], empty:"По этому запросу представительств нет.", cnt:"стран: {u}, представительств: {t}", srcn:"МИД Турции – Зарубежные представительства"},
+ ar:{h2:"السفارات والقنصليات التركية في الخارج", intro:"اكتب اسم دولة أو مدينة. اضغط على السطر لترى المواقع الرسمية للبعثات التركية في تلك الدولة؛ العنوان والهاتف وساعات العمل مذكورة في موقع كل بعثة.", nt:"الخدمات القنصلية والمواعيد", np:"تتم الخدمات القنصلية والمواعيد في الخارج عبر بوابة {a} التابعة لوزارة الخارجية التركية.", q:"ابحث عن دولة أو مدينة…", qa:"ابحث عن دولة أو مدينة", fl:"تصفية حسب النوع", T:["سفارة","قنصلية عامة","ممثلية دائمة","أخرى"], empty:"لا توجد بعثة مطابقة لهذا البحث.", cnt:"{u} دولة، {t} بعثة", srcn:"وزارة الخارجية التركية – البعثات في الخارج"},
+ zh:{h2:"土耳其驻外大使馆和领事馆", intro:"输入国家或城市。点击一行即可查看土耳其在该国使领馆的官方网站；地址、电话和办公时间请见各使领馆官网。", nt:"领事服务和预约", np:"在国外办理领事业务和预约，请使用土耳其外交部的 {a} 门户网站。", q:"搜索国家或城市…", qa:"搜索国家或城市", fl:"按类型筛选", T:["大使馆","总领事馆","常驻代表团","其他"], empty:"没有符合搜索条件的使领馆。", cnt:"{u} 个国家，{t} 个使领馆", srcn:"土耳其外交部 – 驻外机构"},
+ ja:{h2:"海外のトルコ大使館・総領事館", intro:"国名か都市名を入力してください。行をタップすると、その国にあるトルコ在外公館の公式サイトが表示されます。住所・電話・受付時間は各公館のサイトに掲載されています。", nt:"領事手続きと予約", np:"海外での領事手続きと予約は、トルコ外務省のポータル {a} で行います。", q:"国や都市を検索…", qa:"国や都市を検索", fl:"種類で絞り込む", T:["大使館","総領事館","政府代表部","その他"], empty:"この検索に一致する公館はありません。", cnt:"{u}か国、{t}公館", srcn:"トルコ外務省 – 在外公館"}
+};
 let yf = null;
+const yname = u => L==="tr" ? u.ulke : cname(u);
+const mname = m => L==="tr" ? m.ad : ((m.ad_i18n||{})[L] || (m.ad_i18n||{}).en || m.ad);
+function setYD(){
+  const Y = YU[L]||YU.en, el = document.getElementById("yurtdisi");
+  el.dir = L==="ar"?"rtl":"ltr"; el.lang = L;
+  document.getElementById("yh2").textContent = Y.h2;
+  document.getElementById("yintro").textContent = Y.intro;
+  document.getElementById("ynt").textContent = Y.nt;
+  document.getElementById("ynp").innerHTML = esc(Y.np).replace("{a}", KP);
+  const q = document.getElementById("yq"); q.placeholder = Y.q; q.setAttribute("aria-label", Y.qa);
+  document.getElementById("ychips").setAttribute("aria-label", Y.fl);
+  const U = UI[L]||UI.en, cnt = Y.cnt.replace("{u}", YD.ulke_sayisi).replace("{t}", YD.temsilcilik_sayisi);
+  document.getElementById("ysrc").innerHTML = `${U.src}: <a href="${YD.kaynak}" target="_blank" rel="noopener">${esc(Y.srcn||YD.kaynak_adi)}</a> · ${esc(cnt)} · ${U.checked} ${tarih(YD.son_kontrol)}.`;
+  renderYD();
+}
 function renderYD(){
-  const q = norm(document.getElementById("yq").value.trim());
+  const Y = YU[L]||YU.en, q = norm(document.getElementById("yq").value.trim());
   const cnt = {}; YD.ulkeler.forEach(u => u.temsilcilikler.forEach(m => { const k=ytur(m.tur); cnt[k]=(cnt[k]||0)+1; }));
-  document.getElementById("ychips").innerHTML = YT.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${yf===k}">${k} <b>${cnt[k]}</b></button>`).join("");
+  document.getElementById("ychips").innerHTML = YT.filter(k=>cnt[k]).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${yf===k}">${esc(Y.T[YT.indexOf(k)])} <b>${cnt[k]}</b></button>`).join("");
   const rows = [];
   YD.ulkeler.forEach(u => {
-    const cm = norm(u.ulke).includes(q);
-    const ms = u.temsilcilikler.filter(m => (!yf || ytur(m.tur)===yf) && (!q || cm || norm(m.ad).includes(q)));
-    if (ms.length) rows.push({u, ms, open: q && !cm});
+    const n = yname(u), cm = norm(n).includes(q) || norm(u.ulke).includes(q);
+    const ms = u.temsilcilikler.filter(m => (!yf || ytur(m.tur)===yf) && (!q || cm || norm(m.ad).includes(q) || norm(mname(m)).includes(q)));
+    if (ms.length) rows.push({u, n, ms, open: q && !cm});
   });
-  document.getElementById("ylist").innerHTML = rows.length ? rows.map(({u,ms,open})=>`<li><details class="row"${open?" open":""}><summary><span class="name">${esc(u.ulke)}</span><span class="pill">${ms.length}</span><span class="sub">${esc(ms.map(m=>m.ad).join(" · "))}</span></summary><div class="body">${ms.map(m=>`<div class="m"><div class="t"><b>${esc(m.ad)}</b></div><a href="${esc(m.web)}" target="_blank" rel="noopener">${esc(m.web.replace(/^https:\/\//,"").replace(/\/$/,""))}</a></div>`).join("")}</div></details></li>`).join("") : `<li class="empty">Bu aramayla eşleşen temsilcilik yok.</li>`;
+  if (L!=="tr") rows.sort((a,b) => a.n.localeCompare(b.n, L));
+  document.getElementById("ylist").innerHTML = rows.length ? rows.map(({n,ms,open})=>`<li><details class="row"${open?" open":""}><summary><span class="name">${esc(n)}</span><span class="pill">${ms.length}</span><span class="sub">${esc(ms.map(mname).join(" · "))}</span></summary><div class="body">${ms.map(m=>`<div class="m"><div class="t"><b>${esc(mname(m))}</b></div><a href="${esc(m.web)}" target="_blank" rel="noopener" dir="ltr">${esc(m.web.replace(/^https:\/\//,"").replace(/\/$/,""))}</a></div>`).join("")}</div></details></li>`).join("") : `<li class="empty">${esc(Y.empty)}</li>`;
 }
 document.getElementById("yq").addEventListener("input", renderYD);
 document.getElementById("ychips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; yf = yf===b.dataset.k?null:b.dataset.k; renderYD(); });
-document.getElementById("ysrc").innerHTML = `Kaynak: <a href="${YD.kaynak}" target="_blank" rel="noopener">${esc(YD.kaynak_adi)}</a> · ${YD.ulke_sayisi} ülke, ${YD.temsilcilik_sayisi} temsilcilik · son kontrol ${tarih(YD.son_kontrol)}.`;
 
 /* ---------- Türkiye'deki yabancı temsilcilikler (çok dilli) ---------- */
 const UI = {
@@ -193,6 +223,7 @@ const UI = {
   T:{be:"大使館", bk:"総領事館", k:"領事館", fk:"名誉領事館"}, tel:"電話", mail:"メール", web:"ウェブ", hrs:"受付時間", empty:"該当する国はありません。", src:"出典", checked:"最終確認", note:"情報はポータルの掲載どおりです（主に英語）。"}
 };
 const SPECIAL = {
+  PS:{tr:"Filistin", en:"Palestine", de:"Palästina", ru:"Палестина", ar:"فلسطين", fr:"Palestine", nl:"Palestina", es:"Palestina", it:"Palestina", zh:"巴勒斯坦", ja:"パレスチナ"},
   KKTC:{tr:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)", en:"Turkish Republic of Northern Cyprus", de:"Türkische Republik Nordzypern", ru:"Турецкая Республика Северного Кипра", ar:"جمهورية شمال قبرص التركية", fr:"République turque de Chypre du Nord", nl:"Turkse Republiek Noord-Cyprus", es:"República Turca del Norte de Chipre", it:"Repubblica Turca di Cipro del Nord", zh:"北塞浦路斯土耳其共和国", ja:"北キプロス・トルコ共和国"},
   EU:{tr:"Avrupa Birliği Türkiye Delegasyonu", en:"Delegation of the European Union to Türkiye", de:"Delegation der Europäischen Union in der Türkei", ru:"Представительство Европейского союза в Турции", ar:"بعثة الاتحاد الأوروبي في تركيا", fr:"Délégation de l’Union européenne en Turquie", nl:"Delegatie van de Europese Unie in Turkije", es:"Delegación de la Unión Europea en Turquía", it:"Delegazione dell’Unione europea in Turchia", zh:"欧盟驻土耳其代表团", ja:"駐トルコ欧州連合代表部"}
 };
@@ -237,7 +268,7 @@ function setBand(l){ const b = BAND[l]||BAND.en, h = document.querySelector(".ba
   const t = h.querySelectorAll("nav a"); t[0].textContent = b[3]; t[1].textContent = b[4]; t[1].lang = l; h.dir = l==="ar"?"rtl":"ltr"; }
 function setLang(l){
   L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
-  setBand(l);
+  setBand(l); document.documentElement.lang = l;
   try { DN = new Intl.DisplayNames([l], {type:"region"}); } catch(e) { DN = null; }
   ["tbox","ttools","tlist","twarn"].forEach(id => { const el=document.getElementById(id); el.dir = l==="ar"?"rtl":"ltr"; el.lang = l; });
   const U = UI[l];
@@ -250,7 +281,7 @@ function setLang(l){
   const sel = document.getElementById("tcity"); sel.setAttribute("aria-label", U.all);
   sel.innerHTML = `<option value="">${esc(U.all)}</option>` + CITIES.map(([c,n])=>`<option value="${esc(c)}"${c===city?" selected":""}>${esc(c)} (${n})</option>`).join("");
   document.getElementById("tsrc").innerHTML = `${U.src}: <a href="${TY.kaynak}" target="_blank" rel="noopener">${esc(TY.kaynak_adi)}</a> · ${U.checked} ${tarih(TY.son_kontrol)}. ${esc(U.note)}`;
-  renderTY();
+  renderTY(); setYD();
 }
 function renderTY(){
   const U = UI[L], q = norm(document.getElementById("tq").value.trim());
@@ -271,5 +302,5 @@ function route(){
   document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 window.addEventListener("hashchange", route);
-renderYD(); setLang(L); route();
+setLang(L); route();
 </script>

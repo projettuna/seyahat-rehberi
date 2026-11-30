@@ -1,6 +1,6 @@
 // VeroTrip canlı kontrol (Test ve Nöbet): yayından sonra verotrip.com'u gerçek tarayıcıyla açar,
 // istenen sayfa × dil × genişlik için ekran görüntüsü ve rapor.json üretir.
-// Ortam: BASE (varsayılan https://verotrip.com), SAYFALAR ("/,/kara-yolu/"), DILLER ("tr,en,de,ar"), GENISLIKLER ("390,1440"), CIKTI ("canli").
+// Ortam: BASE (varsayılan https://verotrip.com), SAYFALAR ("/,/kara-yolu/"), DILSIZ_YOLLAR ("/gom/"; dil öneki olmayan), DILLER ("tr,en,de,ar"), GENISLIKLER ("390,1440"), CIKTI ("canli").
 // Her görünümde: HTTP durumu, JS hatası, kırık görsel, yatay taşma (sayfa + modül), kesilen metin (…), logo boyu.
 // Sorun varsa çıkış kodu 1 (Actions kırmızı); görüntüler ve rapor her durumda artifact olarak yüklenir.
 const {chromium}=require('playwright');
@@ -8,6 +8,9 @@ const fs=require('fs'),path=require('path');
 const liste=(v,d)=>(v||d).split(',').map(s=>s.trim()).filter(Boolean);
 const BASE=(process.env.BASE||'https://verotrip.com').replace(/\/$/,'');
 const SAYFALAR=liste(process.env.SAYFALAR,'/,/kara-yolu/,/ulkeler/').map(s=>('/'+s.replace(/^\/+/,'')).replace(/([^/])$/,'$1/'));
+// Dil öneki olmayan yollar (ör. /gom/): dil başına değil bir kez açılır, lang denetimi yapılmaz
+// Sorgu dizgesi olabilir (ör. /gom/?p=TR&h=JP&l=tr); o zaman sona / eklenmez
+const DILSIZ=liste(process.env.DILSIZ_YOLLAR,' ').map(s=>'/'+s.replace(/^\/+/,'')).map(s=>s.includes('?')?s:s.replace(/([^/])$/,'$1/'));
 const DILLER=liste(process.env.DILLER,'tr,en,de,ar').filter(l=>/^[a-z]{2}$/.test(l));
 const GEN=liste(process.env.GENISLIKLER,'390,1440').map(Number).filter(n=>n>=280&&n<=2560);
 const OUT=process.env.CIKTI||'canli';
@@ -40,8 +43,9 @@ function olc(){
     const mob=w<768;const ctx=await b.newContext({viewport:{width:w,height:mob?844:900},isMobile:mob,hasTouch:mob,serviceWorkers:'block'});
     await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0')}catch(e){}});
     const p=await ctx.newPage();let hata=[];p.on('pageerror',e=>hata.push(e.message.split('\n')[0].slice(0,150)));
-    for(const L of DILLER)for(const s of SAYFALAR){
-      hata=[];const u=`/${L}${s}`;const ad=`${L}${s.replace(/\//g,'_')}${w}`.replace(/_+/g,'_');
+    const hedefler=[...DILLER.flatMap(L=>SAYFALAR.map(s=>({L,u:`/${L}${s}`}))),...DILSIZ.map(u=>({L:null,u}))];
+    for(const {L,u} of hedefler){
+      hata=[];const ad=`${(L||'kok')+u.replace(/[^A-Za-z0-9-]/g,'_')}${w}`.replace(/_+/g,'_');
       let durum=0;try{const r=await p.goto(BASE+u,{waitUntil:'load',timeout:45000});durum=r?r.status():0;}catch(e){hata.push('açılmadı: '+e.message.split('\n')[0].slice(0,100));}
       await p.waitForTimeout(800);
       // Tembel yüklenen görselleri tetikle: sayfayı (ve modül iframe'lerini) aşağı kaydır, sonra tüm img'lerin yüklenmesini bekle (en fazla 10 sn)
@@ -58,14 +62,14 @@ function olc(){
         let ok=false;try{ok=await p.evaluate(u=>new Promise(res=>{const i=new Image();const t=setTimeout(()=>res(false),15000);i.onload=()=>{clearTimeout(t);res(i.naturalWidth>0)};i.onerror=()=>{clearTimeout(t);res(false)};i.src=u+(u.includes('?')?'&':'?')+'yeniden='+Date.now();}),x);}catch(e){}
         if(ok)(m.geciciGorsel=m.geciciGorsel||[]).push(x);else sorunlar.push('kırık görsel: '+x.replace(BASE,'').slice(0,100));}
       if(m.logo!=null&&m.logo<(w>=1024?28:24))sorunlar.push(`logo küçük: ${m.logo}px`);
-      if(m.lang&&m.lang!==L)sorunlar.push(`lang="${m.lang}" (beklenen ${L})`);
+      if(L&&m.lang&&m.lang!==L)sorunlar.push(`lang="${m.lang}" (beklenen ${L})`);
       sorun+=sorunlar.length;sonuc.push({sayfa:u,genislik:w,durum,goruntu:ad+'.png',sorunlar,...m});
     }
     await ctx.close();
   }
   await b.close();
   if(swUyumsuz)sorun++;
-  const rapor={tarih:new Date().toISOString(),base:BASE,sw,beklenenSw:beklenen,swUyumsuz,sayfalar:SAYFALAR,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
+  const rapor={tarih:new Date().toISOString(),base:BASE,sw,beklenenSw:beklenen,swUyumsuz,sayfalar:SAYFALAR,dilsizYollar:DILSIZ,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
   fs.writeFileSync(path.join(OUT,'rapor.json'),JSON.stringify(rapor,null,1));
   let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw}${beklenen?` (beklenen ${beklenen})`:''} · ${sonuc.length} görünüm\n\n`+(swUyumsuz?`**Yayın canlıya ulaşmadı: canlı sw ${sw}, beklenen ${beklenen}.**\n\n`:'');
   const kotu=sonuc.filter(x=>x.sorunlar.length);

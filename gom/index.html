@@ -33,7 +33,7 @@ const ok=c=>/^[A-Z]{2}$/.test(c)&&GEC(c),C=document.getElementById("c");
 const CL={vizesiz:"ok",serbest_dolasim:"ok",on_izin:"ok",evize:"wa",kosullu_evize:"wa",kapida:"wa",vize:"no"};
 const site="https://verotrip.com/"+L+"/"+(SAY.has(H)?"ulke-"+H.toLowerCase()+"/":"");
 const foot='<div class="f"><b>Vero<i>Trip</i></b><a href="'+e(site)+'" target="_blank" rel="noopener">'+e(t.more)+' ↗</a></div>';
-function fl(c){return '<img src="/bayrak/'+c.toLowerCase()+'.svg" alt="" width="24" height="18">'}
+function fl(c){return `<img src="/bayrak/${c.toLowerCase()}.svg" alt="" width="24" height="18">`}
 function show(st,stay,src,date){
   C.innerHTML='<p class="h">'+e(t.h)+'</p><div class="r">'+fl(P)+'<span>'+e(nm(P))+'</span><span class="ar" aria-hidden="true">→</span>'+fl(H)+'<span>'+e(nm(H))+'</span></div>'+
   '<span class="p '+(CL[st]||"")+'">'+e(t.st[st]||t.st.yakinda)+'</span>'+(stay?' <span class="s">'+e(t.stay)+': '+e(stay)+'</span>':'')+

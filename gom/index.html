@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>VeroTrip</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--bg:#fff;--ink:#14181f;--mu:#5b6472;--ln:#e3e6eb;--ac:#1f5fd1;--ok:#0f7a4a;--okb:#e5f4ec;--wa:#8a5a00;--wab:#fff3d6;--no:#b3261e;--nob:#fde8e6;--nb:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#12161c;--ink:#eef1f5;--mu:#a2abb8;--ln:#2a313b;--ac:#7fb0ff;--ok:#6fd3a0;--okb:#123326;--wa:#f0c36b;--wab:#3a2e12;--no:#ff9b93;--nob:#3b1714;--nb:#1d232c}}
+:root[data-t=dark]{--bg:#12161c;--ink:#eef1f5;--mu:#a2abb8;--ln:#2a313b;--ac:#7fb0ff;--ok:#6fd3a0;--okb:#123326;--wa:#f0c36b;--wab:#3a2e12;--no:#ff9b93;--nob:#3b1714;--nb:#1d232c}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+.c{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;max-width:520px}
+.h{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;margin-bottom:10px}
+.r img{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px var(--ln);object-fit:cover}
+.ar{color:var(--mu)}[dir=rtl] .ar{transform:scaleX(-1)}
+.p{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--nb)}
+.p::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok);background:var(--okb)}.wa{color:var(--wa);background:var(--wab)}.no{color:var(--no);background:var(--nob)}
+.s{margin:8px 0 0;color:var(--mu);font-size:13px}
+.s a,.f a{color:var(--ac)}
+.f{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--ln);font-size:13px}
+.f b{font-weight:800;letter-spacing:-.01em}.f b i{font-style:normal;color:var(--ac)}
+.f a{text-decoration:none;font-weight:600}
+</style></head><body><div class="c" id="c" aria-live="polite"></div>
+<script>
+const T={"tr":{"st":{"vizesiz":"Vizesiz","on_izin":"Vizesiz, önceden e-kayıt","evize":"e-Vize","kosullu_evize":"Koşullu e-Vize","kapida":"Kapıda vize","vize":"Vize gerekli","ozel":"Özel durum","serbest_dolasim":"Serbest dolaşım","bilgi_yok":"Resmî bilgi yok","yakinda":"Bilgi yakında"},"stay":"Kalış","days":"{n} gün","chk":"Son kontrol","src":"Kaynak","h":"Giriş şartı","more":"Ayrıntılar VeroTrip'te","pp":"Pasaport","to":"Hedef"},"en":{"st":{"vizesiz":"Visa-free","on_izin":"Visa-free, pre-registration","evize":"e-Visa","kosullu_evize":"Conditional e-Visa","kapida":"Visa on arrival","vize":"Visa required","ozel":"Special case","serbest_dolasim":"Free movement","bilgi_yok":"No official info","yakinda":"Info coming soon"},"stay":"Stay","days":"{n} days","chk":"Last checked","src":"Source","h":"Entry requirement","more":"Details on VeroTrip","pp":"Passport","to":"Destination"},"de":{"st":{"vizesiz":"Visumfrei","on_izin":"Visumfrei, Voranmeldung","evize":"E-Visum","kosullu_evize":"Bedingtes E-Visum","kapida":"Visum bei Ankunft","vize":"Visumpflicht","ozel":"Sonderfall","serbest_dolasim":"Freizügigkeit","bilgi_yok":"Keine amtliche Angabe","yakinda":"Infos folgen"},"stay":"Aufenthalt","days":"{n} Tage","chk":"Zuletzt geprüft","src":"Quelle","h":"Einreisebestimmung","more":"Details auf VeroTrip","pp":"Pass","to":"Ziel"},"fr":{"st":{"vizesiz":"Sans visa","on_izin":"Sans visa, pré-enregistrement","evize":"e-Visa","kosullu_evize":"e-Visa conditionnel","kapida":"Visa à l'arrivée","vize":"Visa requis","ozel":"Cas particulier","serbest_dolasim":"Libre circulation","bilgi_yok":"Pas d'info officielle","yakinda":"Info bientôt"},"stay":"Séjour","days":"{n} jours","chk":"Dernière vérification","src":"Source","h":"Conditions d'entrée","more":"Détails sur VeroTrip","pp":"Passeport","to":"Destination"},"nl":{"st":{"vizesiz":"Visumvrij","on_izin":"Visumvrij, vooraf registreren","evize":"e-Visum","kosullu_evize":"Voorwaardelijk e-visum","kapida":"Visum bij aankomst","vize":"Visum verplicht","ozel":"Bijzonder geval","serbest_dolasim":"Vrij verkeer","bilgi_yok":"Geen officiële info","yakinda":"Info volgt"},"stay":"Verblijf","days":"{n} dagen","chk":"Laatst gecontroleerd","src":"Bron","h":"Inreisvereiste","more":"Details op VeroTrip","pp":"Paspoort","to":"Bestemming"},"es":{"st":{"vizesiz":"Sin visado","on_izin":"Sin visado, registro previo","evize":"e-Visado","kosullu_evize":"e-Visado condicional","kapida":"Visado a la llegada","vize":"Visado obligatorio","ozel":"Caso especial","serbest_dolasim":"Libre circulación","bilgi_yok":"Sin información oficial","yakinda":"Información pronto"},"stay":"Estancia","days":"{n} días","chk":"Última revisión","src":"Fuente","h":"Requisito de entrada","more":"Detalles en VeroTrip","pp":"Pasaporte","to":"Destino"},"it":{"st":{"vizesiz":"Senza visto","on_izin":"Senza visto, preregistrazione","evize":"e-Visto","kosullu_evize":"e-Visto condizionato","kapida":"Visto all'arrivo","vize":"Visto richiesto","ozel":"Caso particolare","serbest_dolasim":"Libera circolazione","bilgi_yok":"Nessuna info ufficiale","yakinda":"Info in arrivo"},"stay":"Soggiorno","days":"{n} giorni","chk":"Ultimo controllo","src":"Fonte","h":"Requisito d'ingresso","more":"Dettagli su VeroTrip","pp":"Passaporto","to":"Destinazione"},"ru":{"st":{"vizesiz":"Без визы","on_izin":"Без визы, предрегистрация","evize":"Электронная виза","kosullu_evize":"Э-виза с условиями","kapida":"Виза по прибытии","vize":"Нужна виза","ozel":"Особый случай","serbest_dolasim":"Свободное передвижение","bilgi_yok":"Нет официальных данных","yakinda":"Скоро"},"stay":"Пребывание","days":"{n} дн.","chk":"Проверено","src":"Источник","h":"Условия въезда","more":"Подробнее на VeroTrip","pp":"Паспорт","to":"Страна"},"ar":{"st":{"vizesiz":"بدون تأشيرة","on_izin":"بدون تأشيرة، تسجيل مسبق","evize":"تأشيرة إلكترونية","kosullu_evize":"تأشيرة إلكترونية مشروطة","kapida":"تأشيرة عند الوصول","vize":"تأشيرة مطلوبة","ozel":"حالة خاصة","serbest_dolasim":"حرية التنقل","bilgi_yok":"لا توجد معلومات رسمية","yakinda":"المعلومات قريبًا"},"stay":"مدة الإقامة","days":"{n} يوماً","chk":"آخر تحقق","src":"المصدر","h":"شرط الدخول","more":"التفاصيل على VeroTrip","pp":"جواز السفر","to":"الوجهة"},"zh":{"st":{"vizesiz":"免签","on_izin":"免签，需预先登记","evize":"电子签证","kosullu_evize":"有条件电子签证","kapida":"落地签","vize":"需要签证","ozel":"特殊情况","serbest_dolasim":"自由流动","bilgi_yok":"无官方信息","yakinda":"信息即将提供"},"stay":"停留","days":"{n} 天","chk":"最后核实","src":"来源","h":"入境要求","more":"在 VeroTrip 查看详情","pp":"护照","to":"目的地"},"ja":{"st":{"vizesiz":"ビザ不要","on_izin":"ビザ不要・事前登録","evize":"電子ビザ","kosullu_evize":"条件付き電子ビザ","kapida":"到着ビザ","vize":"ビザ必要","ozel":"特別なケース","serbest_dolasim":"移動の自由","bilgi_yok":"公式情報なし","yakinda":"情報準備中"},"stay":"滞在","days":"{n} 日","chk":"最終確認","src":"出典","h":"入国条件","more":"VeroTripで詳しく見る","pp":"パスポート","to":"渡航先"}},SAY=new Set("AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET EU FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MP MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW".split(" ")),GEC=c=>c==="TR"||SAY.has(c);
+const q=new URLSearchParams(location.search),P=(q.get("p")||"").toUpperCase(),H=(q.get("h")||"").toUpperCase();
+let L=(q.get("l")||"en").toLowerCase();if(!T[L])L="en";const t=T[L],th=q.get("t");
+document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";if(th==="dark"||th==="light")document.documentElement.dataset.t=th;
+const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DN=null;try{DN=new Intl.DisplayNames([L],{type:"region"})}catch(x){}
+const nm=c=>{try{return DN?DN.of(c):c}catch(x){return c}};
+const ok=c=>/^[A-Z]{2}$/.test(c)&&GEC(c),C=document.getElementById("c");
+const CL={vizesiz:"ok",serbest_dolasim:"ok",on_izin:"ok",evize:"wa",kosullu_evize:"wa",kapida:"wa",vize:"no"};
+const site="https://verotrip.com/"+L+"/"+(SAY.has(H)?"ulke-"+H.toLowerCase()+"/":"");
+const foot='<div class="f"><b>Vero<i>Trip</i></b><a href="'+e(site)+'" target="_blank" rel="noopener">'+e(t.more)+' ↗</a></div>';
+function fl(c){return `<img src="/bayrak/${c.toLowerCase()}.svg" alt="" width="24" height="18">`}
+function show(st,stay,src,date){
+  C.innerHTML='<p class="h">'+e(t.h)+'</p><div class="r">'+fl(P)+'<span>'+e(nm(P))+'</span><span class="ar" aria-hidden="true">→</span>'+fl(H)+'<span>'+e(nm(H))+'</span></div>'+
+  '<span class="p '+(CL[st]||"")+'">'+e(t.st[st]||t.st.yakinda)+'</span>'+(stay?' <span class="s">'+e(t.stay)+': '+e(stay)+'</span>':'')+
+  (src&&src[0]?'<p class="s">'+e(t.src)+': '+(src[1]?'<a href="'+e(src[1])+'" target="_blank" rel="noopener">'+e(src[0])+'</a>':e(src[0]))+(date?' · '+e(t.chk)+' '+e(date.split("-").reverse().join(".")):'')+'</p>':'')+foot;
+}
+// Yükseklik ana sayfaya bildirilir (isteğe bağlı otomatik boy: gom.js)
+new ResizeObserver(()=>{try{parent.postMessage({vtGom:Math.ceil(C.getBoundingClientRect().height)+2,id:(q.get("id")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,32)},"*")}catch(x){}}).observe(C);
+async function j(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+(async()=>{
+  if(!ok(P)||!ok(H)){C.innerHTML='<p class="h">'+e(t.h)+'</p><span class="p">'+e(t.st.yakinda)+'</span>'+foot;return}
+  try{const [d,ix]=await Promise.all([j("/veri/pasaport/"+P+".json"),j("/veri/pasaport/index.json")]);const x=d.hedefler&&d.hedefler[H];
+    if(!x)return show("yakinda");
+    const g=x.sure&&typeof x.sure==="object"?x.sure.gun:(/^\d+$/.test(x.sure||"")?x.sure:null);
+    let src=["",""];if(x.kaynak==="turk-vatandaslari"||(x.kaynak==="TR"&&L!=="tr"))src=[L==="tr"?"T.C. Dışişleri Bakanlığı":"Ministry of Foreign Affairs of Türkiye",x.kaynak==="TR"?"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa":"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
+    else{const a=((ix.kaynaklar||{})[x.kaynak]||[])[0];if(a)src=[a.ad,a.url]}
+    show(x.durum,g?t.days.replace("{n}",g):null,src,d.son_kontrol);
+  }catch(x){show("yakinda")}
+})();
+</script></body></html>

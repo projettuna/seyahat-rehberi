@@ -13,6 +13,12 @@ const LANGS=process.env.HIZLI?['tr','ar']:ALL;
 const VP={mobil:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1},masaustu:{viewport:{width:1280,height:800}}};
 const sonuc=[];// {alan, sahip, ad, ok, ayrinti}
 const kaydet=(alan,sahip,ad,ok,ayrinti='')=>{sonuc.push({alan,sahip,ad,ok,ayrinti:String(ayrinti).slice(0,2500)});if(!ok)console.log('HATA',alan,'|',ad,'|',ayrinti);};
+// Bilinen sorunlar: sahibine iletilmiş, düzeltilmesi beklenen bulgular. Uyarı olarak raporlanır, PR'ı düşürmez.
+// Yeni bir sorun (listede olmayan) testi kırmızı yapar. Düzelen sorun listeden silinmeli (rapor "artık görülmüyor" der).
+const BILINEN=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'bilinen-sorunlar.json'),'utf8')).sorunlar||[]}catch(e){return[]}})();
+const bilinenMi=t=>BILINEN.some(b=>String(t).includes(b.anahtar));
+const goruldu=new Set();const uyar=[];
+const ayikla=(arr,metin)=>arr.filter(x=>{const t=metin(x);const b=BILINEN.find(b=>t.includes(b.anahtar));if(b){goruldu.add(b.anahtar);uyar.push(t.slice(0,160));return false;}return true;});
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 
 // Bir dildeki ana rotalar: üretilmiş klasörlerden (ülke, vize, başvuru, sihirbaz alt sayfaları hariç)
@@ -68,12 +74,14 @@ async function tarama(b){
         if(r!=='/404.html'){if(d.lang.slice(0,2)!==L)hatalar.push([p._cur,'dil etiketi',`html lang=${d.lang}`]);if((L==='ar')!==(d.dir==='rtl'))hatalar.push([p._cur,'yön',`dir=${d.dir}`]);}
       }
     }
+    hatalar.splice(0,hatalar.length,...ayikla(hatalar,h=>h.join(' · ')));
     kaydet('Tarama','Tasarım',`${sayi} sayfa açıldı (${cihaz}, ${tema==='light'?'açık':'koyu'} tema)`,hatalar.length===0,hatalar.slice(0,25).map(h=>h.join(' · ')).join('\n'));
     if(hatalar.length>25)kaydet('Tarama','Tasarım',`… ve ${hatalar.length-25} hata daha`,false);
     await ctx.close();
   }
+  const bosY=ayikla([...bos],x=>x);bos.clear();bosY.forEach(x=>bos.add(x));
   kaydet('Yarım iş','Kalite',`Boş ya da şablon artığı alan (undefined, NaN, {{…}})`,bos.size===0,[...bos].slice(0,25).join('\n'));
-  const cv=[...ceviri].sort((a,b)=>b[1].size-a[1].size);
+  const cv=ayikla([...ceviri].sort((a,b)=>b[1].size-a[1].size),([t])=>t);
   fs.writeFileSync('ceviri-sonuc.json',JSON.stringify(cv.map(([t,y])=>({metin:t,sayfalar:[...y]})),null,1));// tam liste
   kaydet('Çeviri','İçerik',`Türkçe dışındaki dillerde çevrilmemiş Türkçe metin`,cv.length===0,cv.slice(0,25).map(([t,y])=>`"${t}" → ${y.size} sayfa (ör. ${[...y].slice(0,3).join(', ')})`).join('\n'));
 }
@@ -255,6 +263,9 @@ async function ozellikler(b){
   const sure=Math.round((Date.now()-t0)/1000);
   let md=`# VeroTrip işlev testi\n\n${new Date().toISOString().slice(0,16).replace('T',' ')} UTC · ${BASE} · ${LANGS.length} dil · ${sure} sn\n\n**${sonuc.length-hata.length}/${sonuc.length} test geçti.**\n\n`;
   if(hata.length){md+='## Başarısız\n\n';for(const h of hata)md+=`- **${h.alan}** (sorumlu: ${h.sahip}): ${h.ad}\n${h.ayrinti?'  ```\n  '+h.ayrinti.replace(/\n/g,'\n  ')+'\n  ```\n':''}`;}
+  if(uyar.length)md+=`\n## Bilinen sorunlar (uyarı, PR'ı düşürmez): ${uyar.length}\n\n`+[...new Set(uyar)].slice(0,30).map(x=>'- '+x).join('\n')+'\n';
+  const bitti=BILINEN.filter(b=>!goruldu.has(b.anahtar)&&!b.yalniz_duzen);
+  if(bitti.length)md+=`\n## Artık görülmeyen bilinen sorunlar (bilinen-sorunlar.json'dan silin)\n\n`+bitti.map(b=>'- '+b.anahtar).join('\n')+'\n';
   md+='\n## Tüm testler\n\n'+sonuc.map(s=>`- ${s.ok?'✅':'❌'} ${s.alan}: ${s.ad}`).join('\n')+'\n';
   fs.writeFileSync('test-sonuc.md',md);fs.writeFileSync('test-sonuc.json',JSON.stringify({tarih:new Date().toISOString(),base:BASE,sonuc},null,1));
   console.log(md.split('## Tüm')[0]);process.exit(hata.length?1:0);

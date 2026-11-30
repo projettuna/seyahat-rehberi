@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - run: sleep 150
       - run: node canli-ekran/ekran.js
       - run: |
           git config user.name "github-actions[bot]"

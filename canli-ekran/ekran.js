@@ -1,10 +1,10 @@
-const {chromium}=require('playwright');const fs=require('fs');
-const CASES={tr:{from:'TR'},en:{from:'GB',to:'NP'},de:{from:'DE',to:'AL'},ar:{from:'SA',to:'MA'},ja:{from:'JP',to:'IT'}};
+const {chromium}=require('playwright');const fs=require('fs');for(const f of fs.readdirSync('canli-ekran'))if(f.endsWith('.png'))fs.unlinkSync('canli-ekran/'+f);
+const CASES={tr:{from:'TR',to:'PE'},en:{},de:{from:'DE',to:'EE'},ar:{from:'SA',to:'JO'},ja:{from:'JP',to:'VN'}};
 (async()=>{const b=await chromium.launch();const rap=[];
 for(const [l,rota] of Object.entries(CASES))for(const w of [360,768,1440]){
- const c=await b.newContext({viewport:{width:w,height:w<700?780:900},locale:l,timezoneId:'Europe/Istanbul'});const p=await c.newPage();const err=[];
+ const c=await b.newContext({viewport:{width:w,height:w<700?780:900},locale:l==='en'?'en':l,timezoneId:l==='en'?'UTC':'Europe/Istanbul'});const p=await c.newPage();const err=[];
  p.on('pageerror',e=>err.push(e.message));
- await p.addInitScript(r=>{try{localStorage.setItem('vt-cerez','0');localStorage.setItem('vt-rota',JSON.stringify(r))}catch(e){}},rota);
+ await p.addInitScript(r=>{try{localStorage.setItem('vt-cerez','0');if(r.from)localStorage.setItem('vt-rota',JSON.stringify(r))}catch(e){}},rota);
  await p.goto(`https://verotrip.com/${l}/?t=${Date.now()}`,{waitUntil:'networkidle'});await p.waitForTimeout(2000);
  await p.screenshot({path:`canli-ekran/${l}-${w}.png`});
  const mm=await p.$('#mmore');let drop=null;

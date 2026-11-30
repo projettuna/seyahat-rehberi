@@ -987,7 +987,7 @@ async function ppGet(f){ if (!f) return null; const [ix, j] = await Promise.all(
 const MFA_TR = "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa";
 const mfaH = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(16); };
 const mfaAd = () => L==="tr" ? "T.C. Dışişleri Bakanlığı" : "Ministry of Foreign Affairs of Türkiye";
-const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
+const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+\s*yıl$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)*365}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
 function pvSrc(ix, k){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
   const a = ((ix.kaynaklar||{})[k]||[])[0]; return a ? [a.ad, a.url] : ["",""]; }
 const PP = {st:"", q:""};
@@ -1126,7 +1126,7 @@ function viewCountry(iso){
   const k = [];
   // Seçili pasaporta göre (vt-rota.from); Türk pasaportu varsayılmaz.
   const pf = RS.from || "";
-  if (pf==="TR" && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+(o.vt[1]?'<span class="ks">'+esc(o.vt[1])+'</span>':'')+'</a>');
+  if (pf==="TR" && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+((L==="tr"?o.vt[1]:ppStay(o.vt[1]))?'<span class="ks">'+esc(L==="tr"?o.vt[1]:ppStay(o.vt[1]))+'</span>':'')+'</a>');
   else if (pf && pf!==iso){ k.push('<a class="kpi" id="kpipp" href="#pasaport"><span class="kl">'+esc(fmt(uu("withPass"),{c:cName(pf)}))+'</span><span class="st plan dwait">…</span></a>');
     setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("kpipp"); if (!el) return;
       el.innerHTML = '<span class="kl">'+esc(fmt(uu("withPass"),{c:cName(pf)}))+'</span>'+stPill(r ? r.d : "yakinda")+(r&&r.stay?'<span class="ks">'+esc(r.stay)+'</span>':''); }, 0); }
@@ -1139,16 +1139,17 @@ function viewCountry(iso){
   // Vize ve başvuru
   let v = '';
   if (o.vt && L==="tr" && pf==="TR") v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
+  // İçerik 30.11.2026: vg metni bu ülkenin vatandaşlarının Türkiye'ye girişidir; yalnız o ülkenin pasaportu seçiliyse ve başlığıyla gösterilir (Türk pasaportuyla bakana "vizeden muaf" gibi okunuyordu).
+  else if (o.vg && pf===iso) v += '<blockquote class="quote" lang="en">'+esc(o.vg[2])+'<cite>'+esc(fmt(uu("forIn"),{c:nm}))+' · '+esc(uu("official"))+'</cite></blockquote>';
   // İçerik 30.11.2026: diğer dillerde Dışişleri metninin çevirisi (veri/mfa-ceviri/<dil>.json). Çeviri, çevrildiği Türkçe metnin özetini taşır;
   // Dışişleri metni değişmişse özet tutmaz ve çeviri gösterilmez (eski kural yeni kuralın yerine geçmesin).
   else if (o.vt && pf==="TR"){ v += '<div id="mfatr" data-i="'+iso+'"></div>';
     setTimeout(async ()=>{ const j = await rtGet("mfa-ceviri/"+L+".json"), el = document.getElementById("mfatr"); if (!el || el.dataset.i!==iso || !j || !j.n) return;
       const x = j.n[iso]; if (!x || x[0]!==mfaH(o.vt[2])) return;
       el.outerHTML = '<blockquote class="quote" lang="'+L+'" style="overflow-wrap:anywhere">'+esc(x[1])+'<cite>'+esc(j.ui[0])+' · <a href="'+MFA_TR+'" target="_blank" rel="noopener" hreflang="tr">'+esc(j.ui[1])+'</a></cite></blockquote>'; }, 0); }
-  else if (o.vg && L!=="tr") v += '<blockquote class="quote">'+esc(o.vg[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
   v += viewPassports(o);
   if (o.ada) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
-  if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : (o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : ((o.bv.i18n||{})[L] || o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (SHZ && SHZ.sonuclar[iso]) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
   h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
   // Temsilcilikler

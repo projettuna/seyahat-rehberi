@@ -267,10 +267,66 @@ async function ozellikler(b){
   await ctx.close();
 }
 
+// 3) Vize tutarlılığı: her dilde, örneklenen ülke sayfalarında vize etiketi (Türk pasaportu, umuma), resmî alıntı metnindeki durum
+//    ve TR sayfasındaki sonuç aynı olmalı. Ters yönden (o ülke vatandaşının Türkiye'ye girişi) gelen metin burada yakalanır.
+//    Etiketlerde Türkçe sızıntısı (ğ/ı/ş ya da TR sözlüğündeki etiketin aynısı) da hata.
+const SERBEST=/exempt|visa[- ]free|without (a )?visa|no visa (is )?required|do not (need|require) (a )?visa|vizesiz|vizeden muaf|muaftır|visumfrei|ohne visum|befreit|exempt[ée]s? de visa|sans visa|dispens|exentos? de visado|sin visado|esent[ie] dal visto|senza visto|vrijgesteld|zonder visum|visumvrij|безвиз|без виз|освобожд|免签|免簽|ビザ免除|ビザ不要|معف[ىي]+ من التأشيرة|بدون تأشيرة/i;
+const GEREKLI=/visa (is )?required|required to (obtain|have) a visa|must (obtain|apply for|have) a visa|need a visa|subject to (a )?visa|vizeye tabi|vize alma(ları|sı) gerek|vize gerekli|visumpflicht|benötigen ein visum|visa (est )?obligatoire|soumis à (un )?visa|necesitan (un )?visado|sujetos? a visado|visto obbligatorio|soggett[io] (al|a) visto|visumplicht|нужна виза|требуется виза|需要签证|需要簽證|ビザが必要|تأشيرة مطلوبة|يحتاجون (إلى )?تأشيرة|e-?visa|e-?vize|electronic visa|visa on arrival|kapıda vize/i;
+const kategori=k=>!k?null:['vizesiz','on_izin','serbest_dolasim'].includes(k)?'serbest':['vize','evize','kosullu_evize','kapida'].includes(k)?'gerekli':null;
+const metinKategori=t=>{const a=SERBEST.test(t),g=GEREKLI.test(t);return a&&!g?'serbest':g&&!a?'gerekli':null;};
+function vizeUlkeleri(){
+  const d=path.join(ROOT,'tr');if(!fs.existsSync(d))return[];
+  const hepsi=fs.readdirSync(d).filter(x=>/^ulke-[a-z]{2}$/.test(x)).map(x=>x.slice(5)).sort();
+  const gun=process.env.TOHUM?+process.env.TOHUM:Math.floor(Date.now()/864e5);
+  const n=+process.env.VIZE_ULKE||8,o=new Set(hepsi.includes('de')?['de']:[]);
+  for(let i=0;o.size<Math.min(n,hepsi.length)&&i<n*4;i++)o.add(hepsi[(gun*13+i*37)%hepsi.length]);
+  return [...o];
+}
+async function vizeTutarlilik(b){
+  const ctx=await b.newContext({...VP.masaustu,serviceWorkers:'block'});
+  await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0');localStorage.setItem('vt-rota',JSON.stringify({from:'TR',sel:1}))}catch(e){}});
+  const hatalar=[];const p=await yeniSayfa(ctx,hatalar);
+  const oku=()=>p.evaluate(()=>{
+    let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
+    const kod=el=>{if(!el)return null;const t=el.textContent.trim();return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
+    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st');
+    const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
+    // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
+    const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}
+    for(const [k,v] of Object.entries(TR.st||{}))if(v!==(U.st||{})[k])trDeg.add(v.trim());
+    const etiket=[...document.querySelectorAll('.chero .kl,.chero .st,.chero .eyebrow,.ppt h3,.ppt .muted,.ppt .pn,.ppt .st,section.cblock>h2,.where h3,.wiz b')].map(e=>e.textContent.trim()).filter(Boolean);
+    const sizinti=L==='tr'?[]:etiket.filter(t=>/[ğıİş]/.test(t.replace(/Türkiye/g,''))||trDeg.has(t));
+    return {umuma:kod(umuma),kpi:kod(kpi),metin,sizinti:[...new Set(sizinti)]};});
+  const kotu=[];let sayi=0;
+  for(const iso of vizeUlkeleri()){
+    const s={};
+    for(const L of ['tr',...LANGS.filter(x=>x!=='tr')]){
+      const r=`/${L}/ulke-${iso}/`;p._cur=r;sayi++;
+      try{const res=await p.goto(BASE+r,{waitUntil:'load',timeout:30000});if(!res||res.status()>=400){kotu.push(`${r}: açılmadı`);continue;}await p.waitForSelector('.chero',{timeout:8000}).catch(()=>{});await bekle(250);}
+      catch(e){kotu.push(`${r}: açılmadı`);continue;}
+      let d;try{d=await oku();}catch(e){kotu.push(`${r}: okunamadı ${String(e).split('\n')[0].slice(0,80)}`);continue;}
+      s[L]=d;const tr=s.tr||{};
+      if(d.umuma&&d.umuma[0]==='?')kotu.push(`${r}: vize etiketi tanınmadı "${d.umuma.slice(1)}"`);
+      if(d.umuma&&!d.kpi)kotu.push(`${r}: Türk pasaportu seçili ama üst kartta vize etiketi yok`);
+      if(d.kpi&&d.umuma&&d.kpi!==d.umuma)kotu.push(`${r}: üst kart (${d.kpi}) ile pasaport listesi (${d.umuma}) farklı`);
+      if(L!=='tr'&&tr.umuma!==undefined&&d.umuma!==tr.umuma)kotu.push(`${r}: vize etiketi ${d.umuma}, TR sayfasında ${tr.umuma}`);
+      const mk=metinKategori(d.metin),ek=kategori(d.umuma);
+      if(mk&&ek&&mk!==ek)kotu.push(`${r}: etiket ${d.umuma} (${ek}) ama metin ${mk}: "${d.metin.slice(0,90)}"`);
+      const trk=kategori(tr.umuma);if(L!=='tr'&&mk&&trk&&mk!==trk&&!(ek&&mk!==ek))kotu.push(`${r}: metin ${mk}, TR sayfası ${tr.umuma}: "${d.metin.slice(0,90)}"`);
+      for(const t of d.sizinti)kotu.push(`${r}: etikette Türkçe "${t.slice(0,60)}"`);
+    }
+  }
+  const yeni=ayikla(kotu,x=>'Vize tutarlılığı '+x);
+  kaydet('Vize tutarlılığı','SEO',`Vize etiketi, resmî metin ve TR sayfası aynı sonucu veriyor; etiketlerde Türkçe yok (${sayi} sayfa)`,yeni.length===0,yeni.slice(0,30).join('\n'));
+  if(hatalar.length)console.log('vize tutarlılığı uyarı:',hatalar.slice(0,5).map(h=>h.join(' · ')).join(' | '));
+  await ctx.close();
+}
+
 (async()=>{
   const t0=Date.now();const b=await chromium.launch();
   icBaglantilar();alanAdlari();
   await ozellikler(b);
+  await vizeTutarlilik(b);
   await tarama(b);
   await b.close();
   const hata=sonuc.filter(s=>!s.ok);

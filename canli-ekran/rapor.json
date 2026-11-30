@@ -3,10 +3,11 @@
   "l": "tr",
   "w": 360,
   "rota": {
-   "from": "TR"
+   "from": "TR",
+   "to": "PE"
   },
-  "bg": "url(\"/foto/tr-800.webp\")",
-  "cap": "Yeni Cami, İstanbul · Fotoğraf: Till Niermann, CC BY 3.0",
+  "bg": "url(\"/foto/pe-800.webp\")",
+  "cap": "Sacsayhuamán, Cusco · Fotoğraf: Diego Delso, CC BY-SA 4.0",
   "sw": 360,
   "iw": 360,
   "menu": [
@@ -28,10 +29,11 @@
   "l": "tr",
   "w": 768,
   "rota": {
-   "from": "TR"
+   "from": "TR",
+   "to": "PE"
   },
-  "bg": "url(\"/foto/tr-800.webp\")",
-  "cap": "Yeni Cami, İstanbul · Fotoğraf: Till Niermann, CC BY 3.0",
+  "bg": "url(\"/foto/pe-800.webp\")",
+  "cap": "Sacsayhuamán, Cusco · Fotoğraf: Diego Delso, CC BY-SA 4.0",
   "sw": 768,
   "iw": 768,
   "menu": [
@@ -52,10 +54,11 @@
   "l": "tr",
   "w": 1440,
   "rota": {
-   "from": "TR"
+   "from": "TR",
+   "to": "PE"
   },
-  "bg": "url(\"/foto/tr-1600.webp\")",
-  "cap": "Yeni Cami, İstanbul · Fotoğraf: Till Niermann, CC BY 3.0",
+  "bg": "url(\"/foto/pe-1600.webp\")",
+  "cap": "Sacsayhuamán, Cusco · Fotoğraf: Diego Delso, CC BY-SA 4.0",
   "sw": 1440,
   "iw": 1440,
   "menu": [
@@ -78,12 +81,9 @@
  {
   "l": "en",
   "w": 360,
-  "rota": {
-   "from": "GB",
-   "to": "NP"
-  },
-  "bg": "url(\"/foto/np-800.webp\")",
-  "cap": "Gokyo Lake · Photo: Vyacheslav Argenberg, CC BY 4.0",
+  "rota": {},
+  "bg": "url(\"/foto/gr-800.webp\")",
+  "cap": "Oia, Santorini · Photo: Mstyslav Chernov, CC BY-SA 3.0",
   "sw": 360,
   "iw": 360,
   "menu": [
@@ -104,12 +104,9 @@
  {
   "l": "en",
   "w": 768,
-  "rota": {
-   "from": "GB",
-   "to": "NP"
-  },
-  "bg": "url(\"/foto/np-800.webp\")",
-  "cap": "Gokyo Lake · Photo: Vyacheslav Argenberg, CC BY 4.0",
+  "rota": {},
+  "bg": "url(\"/foto/gr-800.webp\")",
+  "cap": "Oia, Santorini · Photo: Mstyslav Chernov, CC BY-SA 3.0",
   "sw": 768,
   "iw": 768,
   "menu": [
@@ -129,12 +126,9 @@
  {
   "l": "en",
   "w": 1440,
-  "rota": {
-   "from": "GB",
-   "to": "NP"
-  },
-  "bg": "url(\"/foto/np-1600.webp\")",
-  "cap": "Gokyo Lake · Photo: Vyacheslav Argenberg, CC BY 4.0",
+  "rota": {},
+  "bg": "url(\"/foto/gr-1600.webp\")",
+  "cap": "Oia, Santorini · Photo: Mstyslav Chernov, CC BY-SA 3.0",
   "sw": 1440,
   "iw": 1440,
   "menu": [
@@ -159,10 +153,10 @@
   "w": 360,
   "rota": {
    "from": "DE",
-   "to": "AL"
+   "to": "EE"
   },
-  "bg": "url(\"/foto/al-800.webp\")",
-  "cap": "Lake Shkopet · Foto: Pudelek, CC BY-SA 4.0",
+  "bg": "url(\"/foto/ee-800.webp\")",
+  "cap": "Tallinn · Foto: Hiiumaamudeliklubi, CC BY-SA 4.0",
   "sw": 360,
   "iw": 360,
   "menu": [
@@ -185,10 +179,10 @@
   "w": 768,
   "rota": {
    "from": "DE",
-   "to": "AL"
+   "to": "EE"
   },
-  "bg": "url(\"/foto/al-800.webp\")",
-  "cap": "Lake Shkopet · Foto: Pudelek, CC BY-SA 4.0",
+  "bg": "url(\"/foto/ee-800.webp\")",
+  "cap": "Tallinn · Foto: Hiiumaamudeliklubi, CC BY-SA 4.0",
   "sw": 768,
   "iw": 768,
   "menu": [
@@ -210,10 +204,10 @@
   "w": 1440,
   "rota": {
    "from": "DE",
-   "to": "AL"
+   "to": "EE"
   },
-  "bg": "url(\"/foto/al-1600.webp\")",
-  "cap": "Lake Shkopet · Foto: Pudelek, CC BY-SA 4.0",
+  "bg": "url(\"/foto/ee-1600.webp\")",
+  "cap": "Tallinn · Foto: Hiiumaamudeliklubi, CC BY-SA 4.0",
   "sw": 1440,
   "iw": 1440,
   "menu": [
@@ -238,10 +232,10 @@
   "w": 360,
   "rota": {
    "from": "SA",
-   "to": "MA"
+   "to": "JO"
   },
-  "bg": "url(\"/foto/ma-800.webp\")",
-  "cap": "Chefchaouen · صورة: Fbrandao.1963, CC BY-SA 4.0",
+  "bg": "url(\"/foto/jo-800.webp\")",
+  "cap": "Qasr Kharana · صورة: High Contrast, CC BY 3.0 de",
   "sw": 360,
   "iw": 360,
   "menu": [
@@ -264,10 +258,10 @@
   "w": 768,
   "rota": {
    "from": "SA",
-   "to": "MA"
+   "to": "JO"
   },
-  "bg": "url(\"/foto/ma-800.webp\")",
-  "cap": "Chefchaouen · صورة: Fbrandao.1963, CC BY-SA 4.0",
+  "bg": "url(\"/foto/jo-800.webp\")",
+  "cap": "Qasr Kharana · صورة: High Contrast, CC BY 3.0 de",
   "sw": 768,
   "iw": 768,
   "menu": [
@@ -289,10 +283,10 @@
   "w": 1440,
   "rota": {
    "from": "SA",
-   "to": "MA"
+   "to": "JO"
   },
-  "bg": "url(\"/foto/ma-1600.webp\")",
-  "cap": "Chefchaouen · صورة: Fbrandao.1963, CC BY-SA 4.0",
+  "bg": "url(\"/foto/jo-1600.webp\")",
+  "cap": "Qasr Kharana · صورة: High Contrast, CC BY 3.0 de",
   "sw": 1440,
   "iw": 1440,
   "menu": [
@@ -317,10 +311,10 @@
   "w": 360,
   "rota": {
    "from": "JP",
-   "to": "IT"
+   "to": "VN"
   },
-  "bg": "url(\"/foto/it-800.webp\")",
-  "cap": "Colosseum, Roma · 写真: Anil Öztas, CC BY 4.0",
+  "bg": "url(\"/foto/vn-800.webp\")",
+  "cap": "Mường Thanh Valley · 写真: Tycho, CC BY-SA 3.0",
   "sw": 360,
   "iw": 360,
   "menu": [
@@ -343,10 +337,10 @@
   "w": 768,
   "rota": {
    "from": "JP",
-   "to": "IT"
+   "to": "VN"
   },
-  "bg": "url(\"/foto/it-800.webp\")",
-  "cap": "Colosseum, Roma · 写真: Anil Öztas, CC BY 4.0",
+  "bg": "url(\"/foto/vn-800.webp\")",
+  "cap": "Mường Thanh Valley · 写真: Tycho, CC BY-SA 3.0",
   "sw": 768,
   "iw": 768,
   "menu": [
@@ -369,10 +363,10 @@
   "w": 1440,
   "rota": {
    "from": "JP",
-   "to": "IT"
+   "to": "VN"
   },
-  "bg": "url(\"/foto/it-1600.webp\")",
-  "cap": "Colosseum, Roma · 写真: Anil Öztas, CC BY 4.0",
+  "bg": "url(\"/foto/vn-1600.webp\")",
+  "cap": "Mường Thanh Valley · 写真: Tycho, CC BY-SA 3.0",
   "sw": 1440,
   "iw": 1440,
   "menu": [

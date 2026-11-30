@@ -1,0 +1,36 @@
+# Uptime yedek tetiği (BT). GitHub'ın zamanlayıcısı bu depoda çalışmadığı için (30.11.2026: 23:19 UTC'den
+# sonra hiçbir "schedule" çalıştırması yok) izlemeyi kendi kendini sürdüren bir zincirle güvenceye alır.
+# Bir çalıştırma ~5 saat 45 dk boyunca her 15 dakikada uptime.yml'yi başlatır, bitince kendini yeniden başlatır.
+# workflow_dispatch, GITHUB_TOKEN ile tetiklenebilen tek olaylardan biridir; ek hesap, şifre ya da ücret gerekmez
+# (depo herkese açık, Actions dakikaları ücretsiz). Zincir koparsa: Actions > Uptime zinciri > Run workflow.
+name: Uptime zinciri
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "3 */6 * * *"   # zamanlayıcı düzelirse zinciri ayrıca canlandırır
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: uptime-zincir
+  cancel-in-progress: false
+jobs:
+  zincir:
+    # Durdurmak için: Actions > Uptime zinciri > açık çalıştırmada "Cancel run" (iptal edilen halka yenisini başlatmaz).
+    # Kalıcı kapatma: ayrıca "Disable workflow" ya da depo değişkeni UPTIME_ZINCIR=kapali.
+    if: vars.UPTIME_ZINCIR != 'kapali'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - name: 15 dakikada bir Uptime başlat
+        run: |
+          for i in $(seq 1 23); do
+            gh workflow run uptime.yml -R "$R" --ref main || echo "::warning::Uptime başlatılamadı ($i)"
+            sleep 900
+          done
+      - name: Zinciri sürdür
+        if: ${{ !cancelled() }}   # hata olsa da sürer; elle iptal zinciri durdurur
+        run: gh workflow run uptime-zincir.yml -R "$R" --ref main

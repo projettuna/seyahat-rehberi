@@ -45,6 +45,9 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
       - name: Test et
         id: t
+        env:
+          # PR'da sabit örneklem (aynı commit = aynı sonuç); günlük koşuda her gün farklı sayfalar
+          TOHUM: ${{ github.event_name == 'pull_request' && '1' || '' }}
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1

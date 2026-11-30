@@ -26,10 +26,11 @@ function rotalar(L){
   const d=path.join(ROOT,L);if(!fs.existsSync(d))return[];
   return fs.readdirSync(d,{withFileTypes:true}).filter(e=>e.isDirectory()&&!/^(ulke-|basvuru-|sihirbaz-)/.test(e.name)&&!['vize','vize-giris'].includes(e.name)).map(e=>`/${L}/${e.name}/`);
 }
-// Örneklem: her dilde birkaç ülke/vize/başvuru/sihirbaz sayfası (her gün farklı)
+// Örneklem: her dilde birkaç ülke/vize/başvuru/sihirbaz sayfası. Günlük koşuda her gün farklı;
+// PR'da TOHUM sabit (test.yml), böylece aynı commit her zaman aynı sayfaları dener.
 function orneklem(L){
   const d=path.join(ROOT,L);if(!fs.existsSync(d))return[];
-  const gun=Math.floor(Date.now()/864e5);
+  const gun=process.env.TOHUM?+process.env.TOHUM:Math.floor(Date.now()/864e5);
   const sec=(arr,n)=>{if(!arr.length)return[];const o=[];for(let i=0;i<n;i++)o.push(arr[(gun*7+i*31+L.length)%arr.length]);return[...new Set(o)];};
   const ad=fs.readdirSync(d);
   const alt=k=>fs.existsSync(path.join(d,k))?fs.readdirSync(path.join(d,k)).filter(x=>fs.statSync(path.join(d,k,x)).isDirectory()).map(x=>`/${L}/${k}/${x}/`):[];

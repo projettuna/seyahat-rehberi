@@ -1,186 +1,783 @@
 {
- "baslik": "Ülke ülke resmi vize başvuru adresleri (Türkiye'den)",
- "son_kontrol": "2026-11-29",
- "aciklama": "Her ülke için resmi bilgi sayfası, başvurunun nereye yapıldığı ve resmi alan adları. 'nereye' metni bizim Türkçe özetimizdir; bağlayıcı olan bağlantı verilen resmi sayfadır. Alan adı kaynakları dogrulayici/resmi-alan-adlari.json'dan, temsilcilikler konsolosluk/, vize durumu vize/ verisinden derlenir.",
- "ulkeler": [
-  {
-   "iso": "DE",
-   "ad": "Almanya",
-   "resmi": {
-    "ad": "Almanya'nın Türkiye temsilcilikleri, Vize başvurusu",
-    "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"
-   },
-   "nereye": "Schengen vizesi başvuruları, Almanya'nın vize bölümleri adına yalnızca iDATA tarafından alınır.",
-   "araci": {
-    "ad": "iDATA",
-    "alan": "idata.com.tr"
-   },
-   "alanlar": [
-    "diplo.de",
-    "idata.com.tr"
-   ]
-  },
-  {
-   "iso": "IT",
-   "ad": "İtalya",
-   "resmi": {
-    "ad": "İtalya Ankara Büyükelçiliği, Dove chiedere un visto",
-    "url": "https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
-   },
-   "nereye": "Vize başvuruları İtalya temsilciliklerinin yetkilendirdiği iDATA merkezlerinden yapılır.",
-   "araci": {
-    "ad": "iDATA",
-    "alan": "idata.com.tr"
-   },
-   "alanlar": [
-    "esteri.it",
-    "idata.com.tr"
-   ]
-  },
-  {
-   "iso": "ES",
-   "ad": "İspanya",
-   "resmi": {
-    "ad": "İspanya İstanbul Başkonsolosluğu, vize başvuru yeri",
-    "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"
-   },
-   "nereye": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
-   "araci": {
-    "ad": "BLS International",
-    "alan": "blsspainvisa.com",
-    "url": "https://turkey.blsspainvisa.com/"
-   },
-   "alanlar": [
-    "exteriores.gob.es",
-    "blsspainvisa.com"
-   ],
-   "ek_uyari": "İspanya İstanbul Başkonsolosluğu, ispanyakonsoloslugu.com adresinin resmi site olmadığını duyurmuştur."
-  },
-  {
-   "iso": "FR",
-   "ad": "Fransa",
-   "resmi": {
-    "ad": "Fransa'nın Türkiye Büyükelçiliği, Vize Başvurusu",
-    "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa"
-   },
-   "nereye": "Başvuru formu France-Visas portalında doldurulur, dosya bağlı olduğunuz vize merkezine teslim edilir. Hangi merkeze gideceğiniz France-Visas'ta gösterilir.",
-   "araci": null,
-   "alanlar": [
-    "france-visas.gouv.fr",
-    "diplomatie.gouv.fr"
-   ]
-  },
-  {
-   "iso": "NL",
-   "ad": "Hollanda",
-   "resmi": {
-    "ad": "Netherlands Worldwide, Applying for a Schengen visa in Türkiye",
-    "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"
-   },
-   "nereye": "Başvuru formu Hollanda Dışişleri'nin çevrimiçi sisteminde doldurulur, dosya VFS Global merkezine teslim edilir.",
-   "araci": {
-    "ad": "VFS Global",
-    "alan": "vfsglobal.com",
-    "url": "https://visa.vfsglobal.com/tur/"
-   },
-   "alanlar": [
-    "netherlandsworldwide.nl",
-    "mfaservices.nl",
-    "vfsglobal.com"
-   ]
-  },
-  {
-   "iso": "GR",
-   "ad": "Yunanistan",
-   "resmi": {
-    "ad": "Yunanistan Dışişleri, Türkiye vize sayfası",
-    "url": "https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"
-   },
-   "nereye": "Yunanistan, Türkiye'deki tüm Schengen vizesi başvurularının alınmasını Kosmos Vize'ye devretmiştir.",
-   "araci": {
-    "ad": "Kosmos Vize",
-    "alan": "kosmosvize.com.tr"
-   },
-   "alanlar": [
-    "mfa.gr",
-    "kosmosvize.com.tr"
-   ],
-   "ek_uyari": "12 Doğu Ege adasında kısa süreli kapıda vize ayrı bir uygulamadır; ayrıntısı Vize bilgisi sayfasında."
-  },
-  {
-   "iso": "PL",
-   "ad": "Polonya",
-   "resmi": {
-    "ad": "Polonya'nın Türkiye temsilcilikleri, Schengen vizesi başvurusu",
-    "url": "https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"
-   },
-   "nereye": "Başvuru formu e-konsulat.gov.pl'de doldurulur, dosya VFS Global merkezine teslim edilir.",
-   "araci": {
-    "ad": "VFS Global",
-    "alan": "vfsglobal.com",
-    "url": "https://visa.vfsglobal.com/tur/"
-   },
-   "alanlar": [
-    "gov.pl",
-    "vfsglobal.com",
-    "vfshelpline.com"
-   ],
-   "ek_uyari": "Polonya temsilcilikleri, ücret karşılığında vize randevusu sunan aracıların hileli faaliyetleri hakkında uyarı yayımlamıştır."
-  },
-  {
-   "iso": "CZ",
-   "ad": "Çekya",
-   "resmi": {
-    "ad": "Çekya Ankara Büyükelçiliği, Visas",
-    "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"
-   },
-   "nereye": "Schengen vizesi başvuruları VFS Global merkezlerinden yapılır; başvurunun durumu frs.gov.cz'den sorgulanır.",
-   "araci": {
-    "ad": "VFS Global",
-    "alan": "vfsglobal.com",
-    "url": "https://visa.vfsglobal.com/tur/"
-   },
-   "alanlar": [
-    "mzv.gov.cz",
-    "frs.gov.cz",
-    "vfsglobal.com"
-   ]
-  },
-  {
-   "iso": "BE",
-   "ad": "Belçika",
-   "resmi": {
-    "ad": "Belçika'nın Türkiye Büyükelçiliği, Visa for Belgium",
-    "url": "https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"
-   },
-   "nereye": "Başvuru formu Visa on Web'de (visaonweb.diplomatie.be) doldurulur, dosya VFS Global merkezine teslim edilir.",
-   "araci": {
-    "ad": "VFS Global",
-    "alan": "vfsglobal.com",
-    "url": "https://visa.vfsglobal.com/tur/"
-   },
-   "alanlar": [
-    "diplomatie.belgium.be",
-    "diplomatie.be",
-    "vfsglobal.com"
-   ]
-  },
-  {
-   "iso": "HU",
-   "ad": "Macaristan",
-   "resmi": {
-    "ad": "Macaristan İstanbul Başkonsolosluğu, Tourist",
-    "url": "https://istanbul.mfa.gov.hu/en/turistik-amac"
-   },
-   "nereye": "Turistik vize başvuruları AS Visa Solutions merkezlerinden yapılır.",
-   "araci": {
-    "ad": "AS Visa Solutions",
-    "alan": "as-visa.com"
-   },
-   "alanlar": [
-    "mfa.gov.hu",
-    "as-visa.com"
-   ]
-  }
- ]
+  "baslik": "Ülke ülke resmi vize başvuru adresleri (Türkiye'den)",
+  "son_kontrol": "2026-11-29",
+  "aciklama": "Her ülke için resmi bilgi sayfası, başvurunun nereye yapıldığı ve resmi alan adları. 'nereye' metni bizim Türkçe özetimizdir; bağlayıcı olan bağlantı verilen resmi sayfadır. Alan adı kaynakları dogrulayici/resmi-alan-adlari.json'dan, temsilcilikler konsolosluk/, vize durumu vize/ verisinden derlenir.",
+  "ulkeler": [
+    {
+      "iso": "DE",
+      "ad": "Almanya",
+      "resmi": {
+        "ad": "Almanya'nın Türkiye temsilcilikleri, Vize başvurusu",
+        "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"
+      },
+      "nereye": "Schengen vizesi başvuruları, Almanya'nın vize bölümleri adına yalnızca iDATA tarafından alınır.",
+      "araci": {
+        "ad": "iDATA",
+        "alan": "idata.com.tr"
+      },
+      "alanlar": [
+        "diplo.de",
+        "idata.com.tr"
+      ],
+      "nereye_i18n": {
+        "en": "Schengen visa applications are accepted only by iDATA on behalf of Germany's visa sections.",
+        "de": "Schengen-Visumanträge nimmt im Auftrag der deutschen Visastellen ausschließlich iDATA entgegen.",
+        "fr": "Les demandes de visa Schengen sont reçues uniquement par iDATA, pour le compte des services des visas de l'Allemagne.",
+        "nl": "Schengenvisumaanvragen worden namens de visumafdelingen van Duitsland uitsluitend door iDATA in ontvangst genomen.",
+        "es": "Las solicitudes de visado Schengen solo las recibe iDATA en nombre de las secciones de visados de Alemania.",
+        "it": "Le domande di visto Schengen sono ricevute solo da iDATA per conto delle sezioni visti della Germania.",
+        "ru": "Заявления на шенгенскую визу от имени визовых отделов Германии принимает только iDATA.",
+        "ar": "لا تتسلّم طلبات تأشيرة شنغن نيابةً عن أقسام التأشيرات الألمانية إلا شركة iDATA.",
+        "zh": "申根签证申请仅由iDATA代表德国签证处受理。",
+        "ja": "シェンゲンビザの申請は、ドイツの査証部門に代わってiDATAのみが受け付けます。"
+      }
+    },
+    {
+      "iso": "IT",
+      "ad": "İtalya",
+      "resmi": {
+        "ad": "İtalya Ankara Büyükelçiliği, Dove chiedere un visto",
+        "url": "https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+      },
+      "nereye": "Vize başvuruları İtalya temsilciliklerinin yetkilendirdiği iDATA merkezlerinden yapılır.",
+      "araci": {
+        "ad": "iDATA",
+        "alan": "idata.com.tr"
+      },
+      "alanlar": [
+        "esteri.it",
+        "idata.com.tr"
+      ],
+      "nereye_i18n": {
+        "en": "Visa applications are made at iDATA centres authorised by Italy's missions.",
+        "de": "Visumanträge werden in den von Italiens Vertretungen beauftragten iDATA-Zentren gestellt.",
+        "fr": "Les demandes de visa se font dans les centres iDATA agréés par les représentations de l'Italie.",
+        "nl": "Visumaanvragen worden ingediend bij iDATA-centra die door de Italiaanse vertegenwoordigingen zijn gemachtigd.",
+        "es": "Las solicitudes de visado se presentan en los centros de iDATA autorizados por las representaciones de Italia.",
+        "it": "Le domande di visto si presentano nei centri iDATA autorizzati dalle rappresentanze diplomatiche italiane.",
+        "ru": "Заявления на визу подаются в центрах iDATA, уполномоченных представительствами Италии.",
+        "ar": "تُقدَّم طلبات التأشيرة في مراكز iDATA المعتمدة من البعثات الإيطالية.",
+        "zh": "签证申请在意大利使领馆授权的iDATA中心递交。",
+        "ja": "ビザ申請は、イタリアの在外公館が認可したiDATAセンターで行います。"
+      }
+    },
+    {
+      "iso": "ES",
+      "ad": "İspanya",
+      "resmi": {
+        "ad": "İspanya İstanbul Başkonsolosluğu, vize başvuru yeri",
+        "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"
+      },
+      "nereye": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
+      "araci": {
+        "ad": "BLS International",
+        "alan": "blsspainvisa.com",
+        "url": "https://turkey.blsspainvisa.com/"
+      },
+      "alanlar": [
+        "exteriores.gob.es",
+        "blsspainvisa.com"
+      ],
+      "ek_uyari": "İspanya İstanbul Başkonsolosluğu, ispanyakonsoloslugu.com adresinin resmi site olmadığını duyurmuştur.",
+      "nereye_i18n": {
+        "en": "Applications are made at BLS International offices with an appointment booked on BLS's own website; the BLS service fee is paid separately.",
+        "de": "Anträge werden in den Büros von BLS International gestellt; den Termin bucht man auf der eigenen Website von BLS. Die Servicegebühr von BLS wird gesondert bezahlt.",
+        "fr": "Les demandes se font dans les bureaux de BLS International, sur rendez-vous pris sur le site de BLS ; les frais de service de BLS sont payés à part.",
+        "nl": "Aanvragen worden ingediend bij de kantoren van BLS International, met een afspraak via de eigen website van BLS; de servicekosten van BLS worden apart betaald.",
+        "es": "Las solicitudes se presentan en las oficinas de BLS International con cita reservada en la propia web de BLS; la tasa de servicio de BLS se paga aparte.",
+        "it": "Le domande si presentano negli uffici di BLS International con appuntamento prenotato sul sito di BLS; la tariffa di servizio di BLS si paga a parte.",
+        "ru": "Заявления подаются в офисах BLS International по записи на собственном сайте BLS; сервисный сбор BLS оплачивается отдельно.",
+        "ar": "تُقدَّم الطلبات في مكاتب BLS International بموعد يُحجز عبر موقع BLS نفسه، وتُدفع رسوم خدمة BLS بشكل منفصل.",
+        "zh": "申请在BLS International办公室递交，需在BLS官网预约；BLS服务费另行支付。",
+        "ja": "申請はBLS Internationalの窓口で行い、予約はBLS自身のウェブサイトで取ります。BLSのサービス料は別途支払います。"
+      },
+      "ek_uyari_i18n": {
+        "en": "Spain's Consulate General in Istanbul has announced that ispanyakonsoloslugu.com is not an official website.",
+        "de": "Das spanische Generalkonsulat in Istanbul hat mitgeteilt, dass ispanyakonsoloslugu.com keine offizielle Website ist.",
+        "fr": "Le consulat général d'Espagne à Istanbul a annoncé que ispanyakonsoloslugu.com n'est pas un site officiel.",
+        "nl": "Het Spaanse consulaat-generaal in Istanbul heeft laten weten dat ispanyakonsoloslugu.com geen officiële website is.",
+        "es": "El Consulado General de España en Estambul ha comunicado que ispanyakonsoloslugu.com no es una web oficial.",
+        "it": "Il Consolato generale di Spagna a Istanbul ha comunicato che ispanyakonsoloslugu.com non è un sito ufficiale.",
+        "ru": "Генеральное консульство Испании в Стамбуле сообщило, что ispanyakonsoloslugu.com не является официальным сайтом.",
+        "ar": "أعلنت القنصلية العامة الإسبانية في إسطنبول أن ispanyakonsoloslugu.com ليس موقعًا رسميًا.",
+        "zh": "西班牙驻伊斯坦布尔总领事馆已声明，ispanyakonsoloslugu.com不是官方网站。",
+        "ja": "スペインのイスタンブール総領事館は、ispanyakonsoloslugu.comが公式サイトではないと告知しています。"
+      }
+    },
+    {
+      "iso": "FR",
+      "ad": "Fransa",
+      "resmi": {
+        "ad": "Fransa'nın Türkiye Büyükelçiliği, Vize Başvurusu",
+        "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa"
+      },
+      "nereye": "Başvuru formu France-Visas portalında doldurulur, dosya bağlı olduğunuz vize merkezine teslim edilir. Hangi merkeze gideceğiniz France-Visas'ta gösterilir.",
+      "araci": null,
+      "alanlar": [
+        "france-visas.gouv.fr",
+        "diplomatie.gouv.fr"
+      ],
+      "nereye_i18n": {
+        "en": "The application form is completed on the France-Visas portal and the file is submitted to your visa centre; France-Visas shows which centre to use.",
+        "de": "Das Antragsformular wird im Portal France-Visas ausgefüllt und die Unterlagen werden beim zuständigen Visazentrum eingereicht; France-Visas zeigt an, welches Zentrum zuständig ist.",
+        "fr": "Le formulaire se remplit sur le portail France-Visas et le dossier se dépose au centre de visas indiqué ; France-Visas précise quel centre utiliser.",
+        "nl": "Het aanvraagformulier wordt ingevuld op het portaal France-Visas en het dossier wordt ingediend bij uw visumcentrum; France-Visas geeft aan welk centrum.",
+        "es": "El formulario se rellena en el portal France-Visas y el expediente se entrega en el centro de visados que corresponda; France-Visas indica cuál.",
+        "it": "Il modulo si compila sul portale France-Visas e la pratica si consegna al centro visti indicato; France-Visas mostra quale centro usare.",
+        "ru": "Анкета заполняется на портале France-Visas, а документы подаются в визовый центр; какой именно, показывает France-Visas.",
+        "ar": "تُملأ استمارة الطلب على بوابة France-Visas ويُسلَّم الملف إلى مركز التأشيرات المختص، وتبيّن France-Visas المركز الذي يجب التوجّه إليه.",
+        "zh": "申请表在France-Visas门户网站填写，材料递交至相应签证中心；具体中心由France-Visas显示。",
+        "ja": "申請書はFrance-Visasポータルで記入し、書類はビザセンターに提出します。どのセンターかはFrance-Visasに表示されます。"
+      }
+    },
+    {
+      "iso": "NL",
+      "ad": "Hollanda",
+      "resmi": {
+        "ad": "Netherlands Worldwide, Applying for a Schengen visa in Türkiye",
+        "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"
+      },
+      "nereye": "Başvuru formu Hollanda Dışişleri'nin çevrimiçi sisteminde doldurulur, dosya VFS Global merkezine teslim edilir.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com",
+        "url": "https://visa.vfsglobal.com/tur/"
+      },
+      "alanlar": [
+        "netherlandsworldwide.nl",
+        "mfaservices.nl",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "The application form is completed in the Dutch Foreign Ministry's online system and the file is submitted to a VFS Global centre.",
+        "de": "Das Antragsformular wird im Online-System des niederländischen Außenministeriums ausgefüllt und die Unterlagen werden in einem VFS-Global-Zentrum eingereicht.",
+        "fr": "Le formulaire se remplit dans le système en ligne du ministère néerlandais des Affaires étrangères et le dossier se dépose dans un centre VFS Global.",
+        "nl": "Het aanvraagformulier wordt ingevuld in het online systeem van het Nederlandse ministerie van Buitenlandse Zaken en het dossier wordt ingediend bij een VFS Global-centrum.",
+        "es": "El formulario se rellena en el sistema en línea del Ministerio de Asuntos Exteriores neerlandés y el expediente se entrega en un centro de VFS Global.",
+        "it": "Il modulo si compila nel sistema online del Ministero degli Esteri olandese e la pratica si consegna a un centro VFS Global.",
+        "ru": "Анкета заполняется в онлайн-системе МИД Нидерландов, а документы подаются в центр VFS Global.",
+        "ar": "تُملأ الاستمارة عبر النظام الإلكتروني لوزارة الخارجية الهولندية ويُسلَّم الملف إلى أحد مراكز VFS Global.",
+        "zh": "申请表在荷兰外交部在线系统中填写，材料递交至VFS Global中心。",
+        "ja": "申請書はオランダ外務省のオンラインシステムで記入し、書類はVFS Globalのセンターに提出します。"
+      }
+    },
+    {
+      "iso": "GR",
+      "ad": "Yunanistan",
+      "resmi": {
+        "ad": "Yunanistan Dışişleri, Türkiye vize sayfası",
+        "url": "https://www.mfa.gr/turkey/visas.html?lang=extra1&amp=&mission=ank"
+      },
+      "nereye": "Yunanistan, Türkiye'deki tüm Schengen vizesi başvurularının alınmasını Kosmos Vize'ye devretmiştir.",
+      "araci": {
+        "ad": "Kosmos Vize",
+        "alan": "kosmosvize.com.tr"
+      },
+      "alanlar": [
+        "mfa.gr",
+        "kosmosvize.com.tr"
+      ],
+      "ek_uyari": "12 Doğu Ege adasında kısa süreli kapıda vize ayrı bir uygulamadır; ayrıntısı Vize bilgisi sayfasında.",
+      "nereye_i18n": {
+        "en": "Greece has outsourced the collection of all Schengen visa applications in Türkiye to Kosmos Vize.",
+        "de": "Griechenland hat die Annahme aller Schengen-Visumanträge in der Türkei an Kosmos Vize ausgelagert.",
+        "fr": "La Grèce a confié à Kosmos Vize la réception de toutes les demandes de visa Schengen en Turquie.",
+        "nl": "Griekenland heeft de inname van alle Schengenvisumaanvragen in Turkije uitbesteed aan Kosmos Vize.",
+        "es": "Grecia ha externalizado en Kosmos Vize la recepción de todas las solicitudes de visado Schengen en Turquía.",
+        "it": "La Grecia ha affidato a Kosmos Vize la raccolta di tutte le domande di visto Schengen in Turchia.",
+        "ru": "Греция передала приём всех заявлений на шенгенскую визу в Турции компании Kosmos Vize.",
+        "ar": "أسندت اليونان تسلّم جميع طلبات تأشيرة شنغن في تركيا إلى شركة Kosmos Vize.",
+        "zh": "希腊已将在土耳其的所有申根签证申请受理工作外包给Kosmos Vize。",
+        "ja": "ギリシャはトルコでのシェンゲンビザ申請の受付をすべてKosmos Vizeに委託しています。"
+      },
+      "ek_uyari_i18n": {
+        "en": "Short-stay visa on arrival on 12 East Aegean islands is a separate scheme; details are on the visa information page.",
+        "de": "Das Kurzzeitvisum bei Ankunft auf 12 ostägäischen Inseln ist ein eigenes Verfahren; Einzelheiten stehen auf der Visa-Informationsseite.",
+        "fr": "Le visa de court séjour délivré à l'arrivée sur 12 îles de l'Égée orientale est un dispositif distinct ; les détails figurent sur la page d'information visa.",
+        "nl": "Het kortverblijfvisum bij aankomst op 12 Oost-Egeïsche eilanden is een aparte regeling; details staan op de visuminformatiepagina.",
+        "es": "El visado de corta estancia a la llegada en 12 islas del Egeo oriental es un régimen aparte; los detalles están en la página de información sobre visados.",
+        "it": "Il visto per soggiorni brevi rilasciato all'arrivo in 12 isole dell'Egeo orientale è un regime a parte; i dettagli sono nella pagina informazioni visti.",
+        "ru": "Краткосрочная виза по прибытии на 12 островов восточной части Эгейского моря — отдельная программа; подробности на странице о визах.",
+        "ar": "تأشيرة الإقامة القصيرة عند الوصول إلى 12 جزيرة في شرق بحر إيجه نظام منفصل، والتفاصيل في صفحة معلومات التأشيرة.",
+        "zh": "爱琴海东部12个岛屿的短期落地签证是另一项单独安排；详情见签证信息页面。",
+        "ja": "東エーゲ海の12島での短期到着ビザは別の制度です。詳しくはビザ情報ページをご覧ください。"
+      }
+    },
+    {
+      "iso": "PL",
+      "ad": "Polonya",
+      "resmi": {
+        "ad": "Polonya'nın Türkiye temsilcilikleri, Schengen vizesi başvurusu",
+        "url": "https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"
+      },
+      "nereye": "Başvuru formu e-konsulat.gov.pl'de doldurulur, dosya VFS Global merkezine teslim edilir.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com",
+        "url": "https://visa.vfsglobal.com/tur/"
+      },
+      "alanlar": [
+        "gov.pl",
+        "vfsglobal.com",
+        "vfshelpline.com"
+      ],
+      "ek_uyari": "Polonya temsilcilikleri, ücret karşılığında vize randevusu sunan aracıların hileli faaliyetleri hakkında uyarı yayımlamıştır.",
+      "nereye_i18n": {
+        "en": "The application form is completed at e-konsulat.gov.pl and the file is submitted to a VFS Global centre.",
+        "de": "Das Antragsformular wird auf e-konsulat.gov.pl ausgefüllt und die Unterlagen werden in einem VFS-Global-Zentrum eingereicht.",
+        "fr": "Le formulaire se remplit sur e-konsulat.gov.pl et le dossier se dépose dans un centre VFS Global.",
+        "nl": "Het aanvraagformulier wordt ingevuld op e-konsulat.gov.pl en het dossier wordt ingediend bij een VFS Global-centrum.",
+        "es": "El formulario se rellena en e-konsulat.gov.pl y el expediente se entrega en un centro de VFS Global.",
+        "it": "Il modulo si compila su e-konsulat.gov.pl e la pratica si consegna a un centro VFS Global.",
+        "ru": "Анкета заполняется на e-konsulat.gov.pl, а документы подаются в центр VFS Global.",
+        "ar": "تُملأ الاستمارة على e-konsulat.gov.pl ويُسلَّم الملف إلى أحد مراكز VFS Global.",
+        "zh": "申请表在e-konsulat.gov.pl填写，材料递交至VFS Global中心。",
+        "ja": "申請書はe-konsulat.gov.plで記入し、書類はVFS Globalのセンターに提出します。"
+      },
+      "ek_uyari_i18n": {
+        "en": "Poland's missions have warned about fraudulent intermediaries selling visa appointments for a fee.",
+        "de": "Polens Vertretungen warnen vor betrügerischen Vermittlern, die Visatermine gegen Gebühr verkaufen.",
+        "fr": "Les représentations de la Pologne mettent en garde contre des intermédiaires frauduleux qui vendent des rendez-vous de visa.",
+        "nl": "De Poolse vertegenwoordigingen waarschuwen voor frauduleuze tussenpersonen die tegen betaling visumafspraken verkopen.",
+        "es": "Las representaciones de Polonia han advertido sobre intermediarios fraudulentos que venden citas de visado.",
+        "it": "Le rappresentanze della Polonia hanno messo in guardia da intermediari fraudolenti che vendono appuntamenti per il visto.",
+        "ru": "Представительства Польши предупреждают о мошеннических посредниках, продающих записи на визу за плату.",
+        "ar": "حذّرت البعثات البولندية من وسطاء محتالين يبيعون مواعيد التأشيرة مقابل رسوم.",
+        "zh": "波兰使领馆已警告有欺诈中介收费出售签证预约。",
+        "ja": "ポーランドの在外公館は、ビザの予約を有料で販売する詐欺的な仲介業者に注意するよう呼びかけています。"
+      }
+    },
+    {
+      "iso": "CZ",
+      "ad": "Çekya",
+      "resmi": {
+        "ad": "Çekya Ankara Büyükelçiliği, Visas",
+        "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"
+      },
+      "nereye": "Schengen vizesi başvuruları VFS Global merkezlerinden yapılır; başvurunun durumu frs.gov.cz'den sorgulanır.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com",
+        "url": "https://visa.vfsglobal.com/tur/"
+      },
+      "alanlar": [
+        "mzv.gov.cz",
+        "frs.gov.cz",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Schengen visa applications are made at VFS Global centres; the application status can be checked at frs.gov.cz.",
+        "de": "Schengen-Visumanträge werden in VFS-Global-Zentren gestellt; den Bearbeitungsstand kann man auf frs.gov.cz prüfen.",
+        "fr": "Les demandes de visa Schengen se font dans les centres VFS Global ; l'état du dossier peut être suivi sur frs.gov.cz.",
+        "nl": "Schengenvisumaanvragen worden ingediend bij VFS Global-centra; de status kunt u controleren op frs.gov.cz.",
+        "es": "Las solicitudes de visado Schengen se presentan en los centros de VFS Global; el estado se puede consultar en frs.gov.cz.",
+        "it": "Le domande di visto Schengen si presentano nei centri VFS Global; lo stato della domanda si verifica su frs.gov.cz.",
+        "ru": "Заявления на шенгенскую визу подаются в центрах VFS Global; статус можно проверить на frs.gov.cz.",
+        "ar": "تُقدَّم طلبات تأشيرة شنغن في مراكز VFS Global، ويمكن متابعة حالة الطلب على frs.gov.cz.",
+        "zh": "申根签证申请在VFS Global中心递交；申请状态可在frs.gov.cz查询。",
+        "ja": "シェンゲンビザの申請はVFS Globalのセンターで行い、審査状況はfrs.gov.czで確認できます。"
+      }
+    },
+    {
+      "iso": "BE",
+      "ad": "Belçika",
+      "resmi": {
+        "ad": "Belçika'nın Türkiye Büyükelçiliği, Visa for Belgium",
+        "url": "https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"
+      },
+      "nereye": "Başvuru formu Visa on Web'de (visaonweb.diplomatie.be) doldurulur, dosya VFS Global merkezine teslim edilir.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com",
+        "url": "https://visa.vfsglobal.com/tur/"
+      },
+      "alanlar": [
+        "diplomatie.belgium.be",
+        "diplomatie.be",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "The application form is completed on Visa on Web (visaonweb.diplomatie.be) and the file is submitted to a VFS Global centre.",
+        "de": "Das Antragsformular wird auf Visa on Web (visaonweb.diplomatie.be) ausgefüllt und die Unterlagen werden in einem VFS-Global-Zentrum eingereicht.",
+        "fr": "Le formulaire se remplit sur Visa on Web (visaonweb.diplomatie.be) et le dossier se dépose dans un centre VFS Global.",
+        "nl": "Het aanvraagformulier wordt ingevuld op Visa on Web (visaonweb.diplomatie.be) en het dossier wordt ingediend bij een VFS Global-centrum.",
+        "es": "El formulario se rellena en Visa on Web (visaonweb.diplomatie.be) y el expediente se entrega en un centro de VFS Global.",
+        "it": "Il modulo si compila su Visa on Web (visaonweb.diplomatie.be) e la pratica si consegna a un centro VFS Global.",
+        "ru": "Анкета заполняется в Visa on Web (visaonweb.diplomatie.be), а документы подаются в центр VFS Global.",
+        "ar": "تُملأ الاستمارة على Visa on Web (visaonweb.diplomatie.be) ويُسلَّم الملف إلى أحد مراكز VFS Global.",
+        "zh": "申请表在Visa on Web（visaonweb.diplomatie.be）填写，材料递交至VFS Global中心。",
+        "ja": "申請書はVisa on Web（visaonweb.diplomatie.be）で記入し、書類はVFS Globalのセンターに提出します。"
+      }
+    },
+    {
+      "iso": "HU",
+      "ad": "Macaristan",
+      "resmi": {
+        "ad": "Macaristan İstanbul Başkonsolosluğu, Tourist",
+        "url": "https://istanbul.mfa.gov.hu/en/turistik-amac"
+      },
+      "nereye": "Turistik vize başvuruları AS Visa Solutions merkezlerinden yapılır.",
+      "araci": {
+        "ad": "AS Visa Solutions",
+        "alan": "as-visa.com"
+      },
+      "alanlar": [
+        "mfa.gov.hu",
+        "as-visa.com"
+      ],
+      "nereye_i18n": {
+        "en": "Tourist visa applications are made at AS Visa Solutions centres.",
+        "de": "Anträge auf Touristenvisa werden in den Zentren von AS Visa Solutions gestellt.",
+        "fr": "Les demandes de visa touristique se font dans les centres AS Visa Solutions.",
+        "nl": "Aanvragen voor een toeristenvisum worden ingediend bij de centra van AS Visa Solutions.",
+        "es": "Las solicitudes de visado de turismo se presentan en los centros de AS Visa Solutions.",
+        "it": "Le domande di visto turistico si presentano nei centri AS Visa Solutions.",
+        "ru": "Заявления на туристическую визу подаются в центрах AS Visa Solutions.",
+        "ar": "تُقدَّم طلبات التأشيرة السياحية في مراكز AS Visa Solutions.",
+        "zh": "旅游签证申请在AS Visa Solutions中心递交。",
+        "ja": "観光ビザの申請はAS Visa Solutionsのセンターで行います。"
+      }
+    },
+    {
+      "iso": "AT",
+      "ad": "Avusturya",
+      "resmi": {
+        "ad": "Avusturya İstanbul Başkonsolosluğu, Wie stelle ich einen Antrag?",
+        "url": "https://www.bmeia.gv.at/gk-istanbul/reisen-nach-oesterreich/einreise-und-aufenthalt/wie-stelle-ich-einen-antrag"
+      },
+      "nereye": "Avusturya'nın Türkiye'deki tüm vize işlerini İstanbul Başkonsolosluğu yürütür; bütün vize başvuruları VFS Global üzerinden yapılır (İstanbul, Bursa, Edirne, Ankara, Antalya, İzmir, Muğla-Bodrum, Gaziantep, Trabzon).",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "bmeia.gv.at",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "All of Austria's visa matters in Türkiye are handled by its Consulate General in Istanbul; all visa applications go through VFS Global (Istanbul, Bursa, Edirne, Ankara, Antalya, Izmir, Muğla-Bodrum, Gaziantep, Trabzon).",
+        "de": "Alle Visaangelegenheiten Österreichs in der Türkei bearbeitet das Generalkonsulat in Istanbul; alle Visumanträge laufen über VFS Global (Istanbul, Bursa, Edirne, Ankara, Antalya, Izmir, Muğla-Bodrum, Gaziantep, Trabzon).",
+        "fr": "Toutes les questions de visa de l'Autriche en Turquie sont traitées par son consulat général à Istanbul ; toutes les demandes passent par VFS Global (Istanbul, Bursa, Edirne, Ankara, Antalya, Izmir, Muğla-Bodrum, Gaziantep, Trabzon).",
+        "nl": "Alle visumzaken van Oostenrijk in Turkije worden behandeld door het consulaat-generaal in Istanbul; alle visumaanvragen lopen via VFS Global (Istanbul, Bursa, Edirne, Ankara, Antalya, Izmir, Muğla-Bodrum, Gaziantep, Trabzon).",
+        "es": "Todos los asuntos de visados de Austria en Turquía los gestiona su Consulado General en Estambul; todas las solicitudes se tramitan a través de VFS Global (Estambul, Bursa, Edirne, Ankara, Antalya, Esmirna, Muğla-Bodrum, Gaziantep, Trabzon).",
+        "it": "Tutte le pratiche di visto dell'Austria in Turchia sono gestite dal Consolato generale a Istanbul; tutte le domande passano per VFS Global (Istanbul, Bursa, Edirne, Ankara, Antalya, Smirne, Muğla-Bodrum, Gaziantep, Trebisonda).",
+        "ru": "Все визовые вопросы Австрии в Турции решает её Генеральное консульство в Стамбуле; все заявления подаются через VFS Global (Стамбул, Бурса, Эдирне, Анкара, Анталья, Измир, Мугла-Бодрум, Газиантеп, Трабзон).",
+        "ar": "تتولى القنصلية العامة النمساوية في إسطنبول جميع شؤون التأشيرات في تركيا، وتُقدَّم جميع الطلبات عبر VFS Global (إسطنبول، بورصة، أدرنة، أنقرة، أنطاليا، إزمير، موغلا-بودروم، غازي عنتاب، طرابزون).",
+        "zh": "奥地利在土耳其的全部签证事务由其驻伊斯坦布尔总领事馆负责；所有签证申请均通过VFS Global递交（伊斯坦布尔、布尔萨、埃迪尔内、安卡拉、安塔利亚、伊兹密尔、穆拉-博德鲁姆、加济安泰普、特拉布宗）。",
+        "ja": "トルコにおけるオーストリアのビザ業務はすべてイスタンブール総領事館が担当し、申請はすべてVFS Global経由です（イスタンブール、ブルサ、エディルネ、アンカラ、アンタルヤ、イズミル、ムーラ＝ボドルム、ガジアンテプ、トラブゾン）。"
+      }
+    },
+    {
+      "iso": "CH",
+      "ad": "İsviçre",
+      "resmi": {
+        "ad": "İsviçre'nin Türkiye temsilcilikleri, Visa – Entry to and residence in Switzerland",
+        "url": "https://www.schweiz-tuerkei.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland"
+      },
+      "nereye": "90 güne kadar Schengen vizesi için randevu alınır ve başvuru, İsviçre'nin dış hizmet sağlayıcısı VFS Global üzerinden yapılır.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "eda.admin.ch",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "For Schengen visas of up to 90 days, book an appointment and apply through Switzerland's external service provider VFS Global.",
+        "de": "Für Schengen-Visa bis 90 Tage bucht man einen Termin und stellt den Antrag über den externen Dienstleister der Schweiz, VFS Global.",
+        "fr": "Pour un visa Schengen de 90 jours maximum, prenez rendez-vous et déposez la demande auprès du prestataire externe de la Suisse, VFS Global.",
+        "nl": "Voor Schengenvisa tot 90 dagen maakt u een afspraak en vraagt u aan via de externe dienstverlener van Zwitserland, VFS Global.",
+        "es": "Para visados Schengen de hasta 90 días, se pide cita y se solicita a través del proveedor externo de Suiza, VFS Global.",
+        "it": "Per i visti Schengen fino a 90 giorni si prenota un appuntamento e si presenta la domanda tramite il fornitore esterno della Svizzera, VFS Global.",
+        "ru": "Для шенгенской визы сроком до 90 дней нужно записаться и подать заявление через внешнего поставщика услуг Швейцарии — VFS Global.",
+        "ar": "لتأشيرة شنغن حتى 90 يومًا، احجز موعدًا وقدّم الطلب عبر مزوّد الخدمة الخارجي لسويسرا VFS Global.",
+        "zh": "90天以内的申根签证，需通过瑞士的外部服务商VFS Global预约并递交申请。",
+        "ja": "90日以内のシェンゲンビザは、スイスの外部委託先VFS Globalで予約して申請します。"
+      }
+    },
+    {
+      "iso": "PT",
+      "ad": "Portekiz",
+      "resmi": {
+        "ad": "Portekiz Ankara Büyükelçiliği, Konsolosluk Bölümü genel bilgi",
+        "url": "https://ancara.embaixadaportugal.mne.gov.pt/pt/seccao-consular/informacao-geral"
+      },
+      "nereye": "Schengen vizesi randevusu Portekiz Dışişleri'nin E-Visa portalından (pedidodevistos.mne.gov.pt) alınır; başvuru Ankara Büyükelçiliği Konsolosluk Bölümü'ne yapılır. Resmî sayfada aracı kurum adı geçmez.",
+      "alanlar": [
+        "mne.gov.pt"
+      ],
+      "nereye_i18n": {
+        "en": "Schengen visa appointments are booked on the Portuguese Foreign Ministry's E-Visa portal (pedidodevistos.mne.gov.pt); applications are made at the Consular Section of the Embassy in Ankara. The official page names no intermediary.",
+        "de": "Termine für Schengen-Visa werden im E-Visa-Portal des portugiesischen Außenministeriums (pedidodevistos.mne.gov.pt) gebucht; Anträge werden in der Konsularabteilung der Botschaft in Ankara gestellt. Die offizielle Seite nennt keinen Dienstleister.",
+        "fr": "Les rendez-vous pour un visa Schengen se prennent sur le portail E-Visa du ministère portugais des Affaires étrangères (pedidodevistos.mne.gov.pt) ; la demande se fait à la section consulaire de l'ambassade à Ankara. La page officielle ne mentionne aucun intermédiaire.",
+        "nl": "Afspraken voor een Schengenvisum worden gemaakt via het E-Visa-portaal van het Portugese ministerie van Buitenlandse Zaken (pedidodevistos.mne.gov.pt); de aanvraag gebeurt bij de consulaire afdeling van de ambassade in Ankara. De officiële pagina noemt geen tussenpersoon.",
+        "es": "Las citas para el visado Schengen se reservan en el portal E-Visa del Ministerio de Asuntos Exteriores portugués (pedidodevistos.mne.gov.pt); la solicitud se presenta en la Sección Consular de la Embajada en Ankara. La página oficial no menciona ningún intermediario.",
+        "it": "Gli appuntamenti per il visto Schengen si prenotano sul portale E-Visa del Ministero degli Esteri portoghese (pedidodevistos.mne.gov.pt); la domanda si presenta alla Sezione consolare dell'Ambasciata ad Ankara. La pagina ufficiale non indica intermediari.",
+        "ru": "Запись на шенгенскую визу — на портале E-Visa МИД Португалии (pedidodevistos.mne.gov.pt); заявления подаются в консульский отдел посольства в Анкаре. Официальная страница не называет посредников.",
+        "ar": "تُحجز مواعيد تأشيرة شنغن عبر بوابة E-Visa التابعة لوزارة الخارجية البرتغالية (pedidodevistos.mne.gov.pt)، وتُقدَّم الطلبات في القسم القنصلي بالسفارة في أنقرة. لا تذكر الصفحة الرسمية أي وسيط.",
+        "zh": "申根签证预约在葡萄牙外交部E-Visa门户（pedidodevistos.mne.gov.pt）进行；申请在驻安卡拉大使馆领事处递交。官方页面未指定任何中介。",
+        "ja": "シェンゲンビザの予約はポルトガル外務省のE-Visaポータル（pedidodevistos.mne.gov.pt）で行い、申請はアンカラの大使館領事部で行います。公式ページに仲介業者の記載はありません。"
+      }
+    },
+    {
+      "iso": "DK",
+      "ad": "Danimarka",
+      "resmi": {
+        "ad": "Danimarka'nın Türkiye temsilciliği",
+        "url": "https://um.dk/tyrkiet"
+      },
+      "nereye": "Başvuru için VFS Global'den randevu alınır; başvurular VFS Global'in Türkiye'deki merkezlerinde yapılır.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "um.dk",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Book an appointment with VFS Global; applications are made at VFS Global's centres in Türkiye.",
+        "de": "Termin bei VFS Global buchen; Anträge werden in den VFS-Global-Zentren in der Türkei gestellt.",
+        "fr": "Prenez rendez-vous auprès de VFS Global ; les demandes se font dans les centres VFS Global en Turquie.",
+        "nl": "Maak een afspraak bij VFS Global; aanvragen worden ingediend bij de VFS Global-centra in Turkije.",
+        "es": "Se pide cita con VFS Global; las solicitudes se presentan en sus centros en Turquía.",
+        "it": "Si prenota un appuntamento con VFS Global; le domande si presentano nei centri VFS Global in Turchia.",
+        "ru": "Запишитесь в VFS Global; заявления подаются в центрах VFS Global в Турции.",
+        "ar": "احجز موعدًا لدى VFS Global، وتُقدَّم الطلبات في مراكزها في تركيا.",
+        "zh": "在VFS Global预约；申请在VFS Global位于土耳其的中心递交。",
+        "ja": "VFS Globalで予約し、トルコ国内のVFS Globalのセンターで申請します。"
+      }
+    },
+    {
+      "iso": "SE",
+      "ad": "İsveç",
+      "resmi": {
+        "ad": "İsveç İstanbul Başkonsolosluğu, How to apply?",
+        "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/turkey/going-to-sweden/visiting-sweden/applying-for-a-visa-in-istanbul/"
+      },
+      "nereye": "İsveç İstanbul Başkonsolosluğu dış hizmet sağlayıcı VFS Global ile çalışır. Vize başvurusu yalnızca VFS Global'in İstanbul, Ankara, İzmir ve Antalya ofislerine yapılır; başkonsolosluğa doğrudan başvurulamaz.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "swedenabroad.se",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Sweden's Consulate General in Istanbul works with the external service provider VFS Global. Visa applications are accepted only at VFS Global's offices in Istanbul, Ankara, Izmir and Antalya; you cannot apply directly at the consulate.",
+        "de": "Das schwedische Generalkonsulat in Istanbul arbeitet mit dem externen Dienstleister VFS Global. Visumanträge werden nur in den VFS-Global-Büros in Istanbul, Ankara, Izmir und Antalya angenommen; direkt beim Konsulat ist kein Antrag möglich.",
+        "fr": "Le consulat général de Suède à Istanbul travaille avec le prestataire externe VFS Global. Les demandes de visa ne sont acceptées que dans les bureaux VFS Global d'Istanbul, Ankara, Izmir et Antalya ; impossible de déposer directement au consulat.",
+        "nl": "Het Zweedse consulaat-generaal in Istanbul werkt met de externe dienstverlener VFS Global. Visumaanvragen worden alleen aangenomen in de VFS Global-kantoren in Istanbul, Ankara, Izmir en Antalya; rechtstreeks bij het consulaat aanvragen kan niet.",
+        "es": "El Consulado General de Suecia en Estambul trabaja con el proveedor externo VFS Global. Las solicitudes solo se aceptan en las oficinas de VFS Global en Estambul, Ankara, Esmirna y Antalya; no se puede solicitar directamente en el consulado.",
+        "it": "Il Consolato generale di Svezia a Istanbul collabora con il fornitore esterno VFS Global. Le domande di visto sono accettate solo negli uffici VFS Global di Istanbul, Ankara, Smirne e Antalya; non si può presentare domanda direttamente al consolato.",
+        "ru": "Генеральное консульство Швеции в Стамбуле работает с внешним поставщиком услуг VFS Global. Заявления принимаются только в офисах VFS Global в Стамбуле, Анкаре, Измире и Анталье; напрямую в консульство подать нельзя.",
+        "ar": "تتعامل القنصلية العامة السويدية في إسطنبول مع مزوّد الخدمة الخارجي VFS Global. لا تُقبل طلبات التأشيرة إلا في مكاتب VFS Global في إسطنبول وأنقرة وإزمير وأنطاليا، ولا يمكن التقديم مباشرة في القنصلية.",
+        "zh": "瑞典驻伊斯坦布尔总领事馆与外部服务商VFS Global合作。签证申请仅在VFS Global位于伊斯坦布尔、安卡拉、伊兹密尔和安塔利亚的办公室受理，不能直接向领事馆申请。",
+        "ja": "スウェーデンのイスタンブール総領事館は外部委託先VFS Globalと提携しています。ビザ申請はイスタンブール、アンカラ、イズミル、アンタルヤのVFS Global窓口でのみ受け付け、領事館に直接申請することはできません。"
+      }
+    },
+    {
+      "iso": "NO",
+      "ad": "Norveç",
+      "resmi": {
+        "ad": "Norveç Ankara Büyükelçiliği, Visitor's visa",
+        "url": "https://www.norway.no/en/turkiye/services-info/visitors-visa-res-permit/visitors-visa/"
+      },
+      "nereye": "Önce çevrimiçi kayıt ve ödeme yapılır; tüm vize ve oturum başvuruları VFS Global başvuru merkezlerinden birine teslim edilir.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "norway.no",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Register and pay online first; all visa and residence applications are submitted to a VFS Global application centre.",
+        "de": "Zuerst online registrieren und bezahlen; alle Visa- und Aufenthaltsanträge werden in einem VFS-Global-Antragszentrum eingereicht.",
+        "fr": "Inscrivez-vous et payez d'abord en ligne ; toutes les demandes de visa et de séjour se déposent dans un centre de demande VFS Global.",
+        "nl": "Eerst online registreren en betalen; alle visum- en verblijfsaanvragen worden ingediend bij een VFS Global-aanvraagcentrum.",
+        "es": "Primero se registra y se paga en línea; todas las solicitudes de visado y residencia se entregan en un centro de VFS Global.",
+        "it": "Prima ci si registra e si paga online; tutte le domande di visto e di soggiorno si consegnano a un centro VFS Global.",
+        "ru": "Сначала зарегистрируйтесь и оплатите онлайн; все заявления на визу и вид на жительство подаются в визовый центр VFS Global.",
+        "ar": "سجّل وادفع عبر الإنترنت أولًا، ثم تُسلَّم جميع طلبات التأشيرة والإقامة إلى أحد مراكز VFS Global.",
+        "zh": "先在线注册并付费；所有签证和居留申请均递交至VFS Global申请中心。",
+        "ja": "まずオンラインで登録・支払いを行い、ビザと滞在許可の申請はすべてVFS Globalの申請センターに提出します。"
+      }
+    },
+    {
+      "iso": "FI",
+      "ad": "Finlandiya",
+      "resmi": {
+        "ad": "Finlandiya Ankara Büyükelçiliği, Viisumi ja oleskelulupa Suomeen",
+        "url": "https://finlandabroad.fi/web/tur/viisumi-ja-oleskelulupa-suomeen"
+      },
+      "nereye": "Vize işlerinde VFS Global'in yürüttüğü vize merkezleri Ankara, İstanbul, İzmir ve Antalya'da hizmet verir; vize sorularını da VFS Global yanıtlar.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "finlandabroad.fi",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Visa centres run by VFS Global serve Ankara, Istanbul, Izmir and Antalya; VFS Global also answers visa questions.",
+        "de": "Von VFS Global betriebene Visazentren gibt es für Ankara, Istanbul, Izmir und Antalya; VFS Global beantwortet auch Fragen zum Visum.",
+        "fr": "Des centres de visas gérés par VFS Global desservent Ankara, Istanbul, Izmir et Antalya ; VFS Global répond aussi aux questions sur les visas.",
+        "nl": "Visumcentra van VFS Global bedienen Ankara, Istanbul, Izmir en Antalya; VFS Global beantwoordt ook vragen over visa.",
+        "es": "Los centros de visados gestionados por VFS Global atienden Ankara, Estambul, Esmirna y Antalya; VFS Global también responde a dudas sobre visados.",
+        "it": "I centri visti gestiti da VFS Global servono Ankara, Istanbul, Smirne e Antalya; VFS Global risponde anche alle domande sui visti.",
+        "ru": "Визовые центры VFS Global работают в Анкаре, Стамбуле, Измире и Анталье; VFS Global также отвечает на вопросы о визах.",
+        "ar": "تخدم مراكز التأشيرات التي تديرها VFS Global أنقرة وإسطنبول وإزمير وأنطاليا، وتجيب VFS Global أيضًا عن أسئلة التأشيرة.",
+        "zh": "由VFS Global运营的签证中心服务安卡拉、伊斯坦布尔、伊兹密尔和安塔利亚；VFS Global也解答签证问题。",
+        "ja": "VFS Globalが運営するビザセンターがアンカラ、イスタンブール、イズミル、アンタルヤにあり、ビザに関する質問にもVFS Globalが答えます。"
+      }
+    },
+    {
+      "iso": "SI",
+      "ad": "Slovenya",
+      "resmi": {
+        "ad": "Slovenya Ankara Büyükelçiliği, Visa information",
+        "url": "https://www.gov.si/en/representations/embassy-ankara/visa-information/"
+      },
+      "nereye": "Vize başvurusu Slovenya Ankara Büyükelçiliği'ne, Türkiye'deki VFS Global merkezlerine ya da İstanbul'daki AS Visa merkezine yapılabilir.",
+      "araci": {
+        "ad": "VFS Global, AS Visa",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "gov.si",
+        "vfsglobal.com",
+        "as-visa.com"
+      ],
+      "nereye_i18n": {
+        "en": "Visa applications can be made at Slovenia's Embassy in Ankara, at VFS Global centres in Türkiye, or at the AS Visa centre in Istanbul.",
+        "de": "Visumanträge kann man bei der slowenischen Botschaft in Ankara, in VFS-Global-Zentren in der Türkei oder im AS-Visa-Zentrum in Istanbul stellen.",
+        "fr": "Les demandes de visa peuvent se faire à l'ambassade de Slovénie à Ankara, dans les centres VFS Global en Turquie ou au centre AS Visa d'Istanbul.",
+        "nl": "Visumaanvragen kunnen worden ingediend bij de Sloveense ambassade in Ankara, bij VFS Global-centra in Turkije of bij het AS Visa-centrum in Istanbul.",
+        "es": "Las solicitudes pueden presentarse en la Embajada de Eslovenia en Ankara, en los centros de VFS Global en Turquía o en el centro de AS Visa en Estambul.",
+        "it": "Le domande di visto si possono presentare all'Ambasciata di Slovenia ad Ankara, nei centri VFS Global in Turchia o nel centro AS Visa di Istanbul.",
+        "ru": "Заявления на визу можно подать в посольстве Словении в Анкаре, в центрах VFS Global в Турции или в центре AS Visa в Стамбуле.",
+        "ar": "يمكن تقديم طلبات التأشيرة في سفارة سلوفينيا في أنقرة، أو في مراكز VFS Global في تركيا، أو في مركز AS Visa في إسطنبول.",
+        "zh": "签证申请可在斯洛文尼亚驻安卡拉大使馆、VFS Global在土耳其的中心或位于伊斯坦布尔的AS Visa中心递交。",
+        "ja": "ビザ申請は、アンカラのスロベニア大使館、トルコ国内のVFS Globalのセンター、またはイスタンブールのAS Visaセンターで行えます。"
+      }
+    },
+    {
+      "iso": "SK",
+      "ad": "Slovakya",
+      "resmi": {
+        "ad": "Slovakya Ankara Büyükelçiliği, How to Apply for a Schengen Visa in Türkiye",
+        "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye"
+      },
+      "nereye": "Başvuru yeri ikamet edilen ile göre değişir. Ankara ve Antalya bölgesindeki iller: BLS ve VFS Global vize merkezleri. İstanbul ve İzmir bölgesindeki iller (ör. İstanbul, İzmir, Bursa, Edirne, Kocaeli, Muğla): Slovakya İstanbul Başkonsolosluğu. Hangi ilin nereye bağlı olduğu resmî sayfada listelenir.",
+      "araci": {
+        "ad": "BLS, VFS Global",
+        "alan": "blsslovakiavisa.com"
+      },
+      "alanlar": [
+        "mzv.sk",
+        "blsslovakiavisa.com",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Where you apply depends on your province of residence. Provinces in the Ankara and Antalya region: BLS and VFS Global visa centres. Provinces in the Istanbul and Izmir region (e.g. Istanbul, Izmir, Bursa, Edirne, Kocaeli, Muğla): Slovakia's Consulate General in Istanbul. The official page lists which province goes where.",
+        "de": "Wo man den Antrag stellt, hängt von der Wohnsitzprovinz ab. Provinzen der Region Ankara und Antalya: Visazentren von BLS und VFS Global. Provinzen der Region Istanbul und Izmir (z. B. Istanbul, Izmir, Bursa, Edirne, Kocaeli, Muğla): Generalkonsulat der Slowakei in Istanbul. Die offizielle Seite listet die Zuordnung der Provinzen.",
+        "fr": "Le lieu de dépôt dépend de votre province de résidence. Provinces de la région d'Ankara et d'Antalya : centres de visas BLS et VFS Global. Provinces de la région d'Istanbul et d'Izmir (p. ex. Istanbul, Izmir, Bursa, Edirne, Kocaeli, Muğla) : consulat général de Slovaquie à Istanbul. La page officielle indique la répartition des provinces.",
+        "nl": "Waar u aanvraagt, hangt af van uw woonprovincie. Provincies in de regio Ankara en Antalya: visumcentra van BLS en VFS Global. Provincies in de regio Istanbul en Izmir (bijv. Istanbul, Izmir, Bursa, Edirne, Kocaeli, Muğla): consulaat-generaal van Slowakije in Istanbul. De officiële pagina vermeldt welke provincie waarheen gaat.",
+        "es": "Dónde se solicita depende de la provincia de residencia. Provincias de la región de Ankara y Antalya: centros de visados de BLS y VFS Global. Provincias de la región de Estambul y Esmirna (p. ej., Estambul, Esmirna, Bursa, Edirne, Kocaeli, Muğla): Consulado General de Eslovaquia en Estambul. La página oficial indica qué provincia corresponde a cada uno.",
+        "it": "Il luogo di presentazione dipende dalla provincia di residenza. Province della regione di Ankara e Antalya: centri visti BLS e VFS Global. Province della regione di Istanbul e Smirne (es. Istanbul, Smirne, Bursa, Edirne, Kocaeli, Muğla): Consolato generale di Slovacchia a Istanbul. La pagina ufficiale indica la ripartizione delle province.",
+        "ru": "Место подачи зависит от провинции проживания. Провинции региона Анкары и Антальи: визовые центры BLS и VFS Global. Провинции региона Стамбула и Измира (например, Стамбул, Измир, Бурса, Эдирне, Коджаэли, Мугла): Генеральное консульство Словакии в Стамбуле. Распределение провинций указано на официальной странице.",
+        "ar": "يعتمد مكان التقديم على ولاية الإقامة. ولايات منطقة أنقرة وأنطاليا: مراكز تأشيرات BLS وVFS Global. ولايات منطقة إسطنبول وإزمير (مثل إسطنبول وإزمير وبورصة وأدرنة وكوجالي وموغلا): القنصلية العامة لسلوفاكيا في إسطنبول. توضّح الصفحة الرسمية توزيع الولايات.",
+        "zh": "申请地点取决于居住省份。安卡拉和安塔利亚地区各省：BLS和VFS Global签证中心。伊斯坦布尔和伊兹密尔地区各省（如伊斯坦布尔、伊兹密尔、布尔萨、埃迪尔内、科贾埃利、穆拉）：斯洛伐克驻伊斯坦布尔总领事馆。各省归属以官方页面为准。",
+        "ja": "申請先は居住する県によって異なります。アンカラ・アンタルヤ地域の県：BLSとVFS Globalのビザセンター。イスタンブール・イズミル地域の県（例：イスタンブール、イズミル、ブルサ、エディルネ、コジャエリ、ムーラ）：イスタンブールのスロバキア総領事館。県の振り分けは公式ページに記載されています。"
+      }
+    },
+    {
+      "iso": "HR",
+      "ad": "Hırvatistan",
+      "resmi": {
+        "ad": "Hırvatistan Dışişleri, Applying for a Schengen visa for Croatia",
+        "url": "https://mvep.gov.hr/consular-information-259678/visas-264601/issuance-procedure-264602/applying-for-a-schengen-visa-for-croatia-264603/264603"
+      },
+      "nereye": "Başvuru yetkili Hırvatistan büyükelçiliği/konsolosluğuna ya da VFS Global vize başvuru merkezine yapılır; Türkiye'de VFS Global merkezleri vardır.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "mvep.gov.hr",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Apply at the competent Croatian embassy or consulate, or at a VFS Global visa application centre; VFS Global has centres in Türkiye.",
+        "de": "Der Antrag wird bei der zuständigen kroatischen Botschaft oder dem Konsulat oder in einem VFS-Global-Visazentrum gestellt; VFS Global hat Zentren in der Türkei.",
+        "fr": "La demande se fait auprès de l'ambassade ou du consulat croate compétent, ou dans un centre VFS Global ; VFS Global a des centres en Turquie.",
+        "nl": "Aanvragen bij de bevoegde Kroatische ambassade of het consulaat, of bij een VFS Global-visumcentrum; VFS Global heeft centra in Turkije.",
+        "es": "Se solicita en la embajada o consulado croata competente o en un centro de VFS Global; VFS Global tiene centros en Turquía.",
+        "it": "Si presenta domanda all'ambasciata o al consolato croato competente oppure a un centro VFS Global; VFS Global ha centri in Turchia.",
+        "ru": "Заявление подаётся в компетентное посольство или консульство Хорватии либо в визовый центр VFS Global; у VFS Global есть центры в Турции.",
+        "ar": "قدّم الطلب في السفارة أو القنصلية الكرواتية المختصة أو في أحد مراكز VFS Global، ولدى VFS Global مراكز في تركيا.",
+        "zh": "可向有管辖权的克罗地亚使领馆或VFS Global签证申请中心递交；VFS Global在土耳其设有中心。",
+        "ja": "管轄のクロアチア大使館・領事館、またはVFS Globalのビザ申請センターで申請します。VFS Globalはトルコにセンターがあります。"
+      }
+    },
+    {
+      "iso": "MT",
+      "ad": "Malta",
+      "resmi": {
+        "ad": "Malta'nın Türkiye temsilcilikleri, Services",
+        "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/"
+      },
+      "nereye": "Malta İstanbul Başkonsolosluğu, Türkiye'deki VFS Global ofisleri üzerinden yapılan vize başvurularını kabul eder; başvuru için randevu gerekir.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "foreign.gov.mt",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Malta's Consulate General in Istanbul accepts visa applications made through VFS Global offices in Türkiye; an appointment is required.",
+        "de": "Das maltesische Generalkonsulat in Istanbul nimmt Visumanträge an, die über VFS-Global-Büros in der Türkei gestellt werden; ein Termin ist erforderlich.",
+        "fr": "Le consulat général de Malte à Istanbul reçoit les demandes de visa déposées via les bureaux VFS Global en Turquie ; un rendez-vous est obligatoire.",
+        "nl": "Het Maltese consulaat-generaal in Istanbul neemt visumaanvragen aan die via VFS Global-kantoren in Turkije worden ingediend; een afspraak is verplicht.",
+        "es": "El Consulado General de Malta en Estambul acepta las solicitudes presentadas a través de las oficinas de VFS Global en Turquía; se necesita cita.",
+        "it": "Il Consolato generale di Malta a Istanbul accetta le domande presentate tramite gli uffici VFS Global in Turchia; serve un appuntamento.",
+        "ru": "Генеральное консульство Мальты в Стамбуле принимает заявления, поданные через офисы VFS Global в Турции; нужна запись.",
+        "ar": "تقبل القنصلية العامة لمالطا في إسطنبول طلبات التأشيرة المقدَّمة عبر مكاتب VFS Global في تركيا، ويلزم حجز موعد.",
+        "zh": "马耳他驻伊斯坦布尔总领事馆受理通过VFS Global在土耳其办公室递交的签证申请；须预约。",
+        "ja": "マルタのイスタンブール総領事館は、トルコ国内のVFS Global窓口を通じた申請を受け付けます。予約が必要です。"
+      }
+    },
+    {
+      "iso": "LU",
+      "ad": "Lüksemburg",
+      "resmi": {
+        "ad": "Lüksemburg Ankara Büyükelçiliği, Visa to Luxembourg",
+        "url": "https://ankara.mae.lu/en/service_citoyens/visa-to-luxembourg.html"
+      },
+      "nereye": "Tüm vize türleri için başvuru VFS Global'in İstanbul, Ankara, İzmir, Gaziantep ve Antalya ofislerine yapılır. Başvuru yolculuktan en az 15 gün önce, en erken 6 ay önce yapılmalıdır.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "mae.lu",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Applications for all visa types are made at VFS Global's offices in Istanbul, Ankara, Izmir, Gaziantep and Antalya, at least 15 days and at most 6 months before travel.",
+        "de": "Anträge für alle Visaarten werden in den VFS-Global-Büros in Istanbul, Ankara, Izmir, Gaziantep und Antalya gestellt, frühestens 6 Monate und spätestens 15 Tage vor der Reise.",
+        "fr": "Les demandes pour tous les types de visa se font dans les bureaux VFS Global d'Istanbul, Ankara, Izmir, Gaziantep et Antalya, au plus tôt 6 mois et au plus tard 15 jours avant le voyage.",
+        "nl": "Aanvragen voor alle visumtypen worden ingediend bij de VFS Global-kantoren in Istanbul, Ankara, Izmir, Gaziantep en Antalya, minstens 15 dagen en hoogstens 6 maanden voor de reis.",
+        "es": "Las solicitudes de todo tipo de visado se presentan en las oficinas de VFS Global en Estambul, Ankara, Esmirna, Gaziantep y Antalya, entre 6 meses y 15 días antes del viaje.",
+        "it": "Le domande per tutti i tipi di visto si presentano negli uffici VFS Global di Istanbul, Ankara, Smirne, Gaziantep e Antalya, almeno 15 giorni e al massimo 6 mesi prima del viaggio.",
+        "ru": "Заявления на визы всех типов подаются в офисах VFS Global в Стамбуле, Анкаре, Измире, Газиантепе и Анталье — не ранее чем за 6 месяцев и не позднее чем за 15 дней до поездки.",
+        "ar": "تُقدَّم طلبات جميع أنواع التأشيرات في مكاتب VFS Global في إسطنبول وأنقرة وإزمير وغازي عنتاب وأنطاليا، قبل السفر بـ15 يومًا على الأقل و6 أشهر على الأكثر.",
+        "zh": "各类签证申请均在VFS Global位于伊斯坦布尔、安卡拉、伊兹密尔、加济安泰普和安塔利亚的办公室递交，须在出行前至少15天、最多6个月提出。",
+        "ja": "すべての種類のビザ申請は、イスタンブール、アンカラ、イズミル、ガジアンテプ、アンタルヤのVFS Global窓口で、渡航の6か月前から15日前までに行います。"
+      }
+    },
+    {
+      "iso": "BG",
+      "ad": "Bulgaristan",
+      "resmi": {
+        "ad": "Bulgaristan Ankara Büyükelçiliği, Consular services",
+        "url": "https://www.mfa.bg/en/embassies/turkey/messages/39674"
+      },
+      "nereye": "Bulgaristan C tipi (Schengen) vize başvuruları yalnızca VFS Global vize merkezlerine yapılır (Ankara, Bursa, Edirne, Gaziantep, İstanbul). Büyükelçiliğin 23 Ekim 2025 duyurusu da C vizelerinin VFS Global ofislerinde alındığını teyit eder.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "mfa.bg",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "Bulgarian type C (Schengen) visa applications are accepted only at VFS Global visa centres (Ankara, Bursa, Edirne, Gaziantep, Istanbul). The embassy's notice of 23 October 2025 confirms that C visas are received at VFS Global offices.",
+        "de": "Anträge auf bulgarische Visa der Kategorie C (Schengen) werden nur in VFS-Global-Visazentren angenommen (Ankara, Bursa, Edirne, Gaziantep, Istanbul). Die Mitteilung der Botschaft vom 23. Oktober 2025 bestätigt, dass C-Visa in VFS-Global-Büros angenommen werden.",
+        "fr": "Les demandes de visa bulgare de type C (Schengen) ne sont acceptées que dans les centres VFS Global (Ankara, Bursa, Edirne, Gaziantep, Istanbul). L'avis de l'ambassade du 23 octobre 2025 confirme que les visas C sont reçus dans les bureaux VFS Global.",
+        "nl": "Aanvragen voor Bulgaarse visa type C (Schengen) worden alleen aangenomen in VFS Global-visumcentra (Ankara, Bursa, Edirne, Gaziantep, Istanbul). De mededeling van de ambassade van 23 oktober 2025 bevestigt dat C-visa bij VFS Global-kantoren worden aangenomen.",
+        "es": "Las solicitudes de visado búlgaro tipo C (Schengen) solo se aceptan en los centros de VFS Global (Ankara, Bursa, Edirne, Gaziantep, Estambul). El aviso de la embajada del 23 de octubre de 2025 confirma que los visados C se reciben en las oficinas de VFS Global.",
+        "it": "Le domande di visto bulgaro di tipo C (Schengen) sono accettate solo nei centri VFS Global (Ankara, Bursa, Edirne, Gaziantep, Istanbul). L'avviso dell'ambasciata del 23 ottobre 2025 conferma che i visti C si ricevono negli uffici VFS Global.",
+        "ru": "Заявления на болгарскую визу категории C (шенгенскую) принимаются только в визовых центрах VFS Global (Анкара, Бурса, Эдирне, Газиантеп, Стамбул). Объявление посольства от 23 октября 2025 года подтверждает, что визы C принимаются в офисах VFS Global.",
+        "ar": "لا تُقبل طلبات التأشيرة البلغارية من الفئة C (شنغن) إلا في مراكز VFS Global (أنقرة، بورصة، أدرنة، غازي عنتاب، إسطنبول). ويؤكد إعلان السفارة المؤرخ 23 أكتوبر 2025 أن تأشيرات C تُستلم في مكاتب VFS Global.",
+        "zh": "保加利亚C类（申根）签证申请仅在VFS Global签证中心受理（安卡拉、布尔萨、埃迪尔内、加济安泰普、伊斯坦布尔）。大使馆2025年10月23日的通知确认C类签证在VFS Global办公室受理。",
+        "ja": "ブルガリアのC種（シェンゲン）ビザ申請は、VFS Globalのビザセンター（アンカラ、ブルサ、エディルネ、ガジアンテプ、イスタンブール）でのみ受け付けます。2025年10月23日付の大使館のお知らせで、C種ビザがVFS Globalの窓口で受け付けられることが確認されています。"
+      }
+    },
+    {
+      "iso": "RO",
+      "ad": "Romanya",
+      "resmi": {
+        "ad": "Romanya Ankara Büyükelçiliği, Informaţii privind viza română",
+        "url": "https://ankara.mae.ro/node/847"
+      },
+      "nereye": "Vize başvurusu Romanya Dışişleri'nin E-VIZA portalından (evisa.mae.ro) yapılır; dosya onaylanınca büyükelçilik gişesi için randevu verilir. Büyükelçilik vize başvurusu için hiçbir aracı firmayı yetkilendirmemiştir.",
+      "alanlar": [
+        "mae.ro"
+      ],
+      "ek_uyari": "Romanya için aracı firma yoktur; başvuru almayı teklif eden firmalara dikkat edin.",
+      "nereye_i18n": {
+        "en": "Visa applications are made on the Romanian Foreign Ministry's E-VIZA portal (evisa.mae.ro); once the file is approved, you get an appointment at the embassy counter. The embassy has not authorised any intermediary for visa applications.",
+        "de": "Visumanträge werden im E-VIZA-Portal des rumänischen Außenministeriums (evisa.mae.ro) gestellt; nach Freigabe der Unterlagen erhält man einen Termin am Schalter der Botschaft. Die Botschaft hat keinen Vermittler für Visumanträge beauftragt.",
+        "fr": "Les demandes de visa se font sur le portail E-VIZA du ministère roumain des Affaires étrangères (evisa.mae.ro) ; une fois le dossier validé, vous obtenez un rendez-vous au guichet de l'ambassade. L'ambassade n'a agréé aucun intermédiaire.",
+        "nl": "Visumaanvragen worden ingediend op het E-VIZA-portaal van het Roemeense ministerie van Buitenlandse Zaken (evisa.mae.ro); na goedkeuring van het dossier krijgt u een afspraak aan het loket van de ambassade. De ambassade heeft geen tussenpersoon gemachtigd.",
+        "es": "Las solicitudes se presentan en el portal E-VIZA del Ministerio de Asuntos Exteriores rumano (evisa.mae.ro); una vez aprobado el expediente, se obtiene cita en la ventanilla de la embajada. La embajada no ha autorizado a ningún intermediario.",
+        "it": "Le domande si presentano sul portale E-VIZA del Ministero degli Esteri romeno (evisa.mae.ro); una volta approvata la pratica, si ottiene un appuntamento allo sportello dell'ambasciata. L'ambasciata non ha autorizzato alcun intermediario.",
+        "ru": "Заявления на визу подаются на портале E-VIZA МИД Румынии (evisa.mae.ro); после одобрения документов назначается приём в окне посольства. Посольство не уполномочивало никаких посредников.",
+        "ar": "تُقدَّم طلبات التأشيرة عبر بوابة E-VIZA التابعة لوزارة الخارجية الرومانية (evisa.mae.ro)، وبعد قبول الملف تحصل على موعد عند شبّاك السفارة. لم تفوّض السفارة أي وسيط لطلبات التأشيرة.",
+        "zh": "签证申请在罗马尼亚外交部E-VIZA门户（evisa.mae.ro）提交；材料审核通过后，可预约到大使馆窗口办理。大使馆未授权任何中介代办签证申请。",
+        "ja": "ビザ申請はルーマニア外務省のE-VIZAポータル（evisa.mae.ro）で行い、書類が承認されると大使館窓口の予約が取れます。大使館はビザ申請の仲介業者を認可していません。"
+      },
+      "ek_uyari_i18n": {
+        "en": "Romania has no intermediary companies; be careful with firms offering to take your application.",
+        "de": "Rumänien arbeitet mit keinen Vermittlungsfirmen; Vorsicht bei Firmen, die anbieten, Ihren Antrag entgegenzunehmen.",
+        "fr": "La Roumanie n'a aucune société intermédiaire ; méfiez-vous des entreprises qui proposent de prendre votre demande.",
+        "nl": "Roemenië werkt niet met bemiddelingsbureaus; wees voorzichtig met bedrijven die aanbieden uw aanvraag in te dienen.",
+        "es": "Rumanía no tiene empresas intermediarias; tenga cuidado con las empresas que ofrecen tramitar su solicitud.",
+        "it": "La Romania non ha società intermediarie; attenzione alle aziende che si offrono di ricevere la vostra domanda.",
+        "ru": "У Румынии нет компаний-посредников; остерегайтесь фирм, предлагающих принять ваше заявление.",
+        "ar": "لا توجد لرومانيا شركات وسيطة، فاحذر من الشركات التي تعرض استلام طلبك.",
+        "zh": "罗马尼亚没有中介公司；请警惕声称可代收申请的公司。",
+        "ja": "ルーマニアには仲介会社はありません。申請の受付を持ちかける業者に注意してください。"
+      }
+    },
+    {
+      "iso": "IS",
+      "ad": "İzlanda",
+      "resmi": {
+        "ad": "İzlanda devlet portalı, Where to apply (Schengen)",
+        "url": "https://island.is/en/get-a-visa/where-to-apply-schengen"
+      },
+      "nereye": "Türkiye'de İzlanda'yı Danimarka Ankara Büyükelçiliği temsil eder; başvuru VFS Global ofisine yapılır.",
+      "araci": {
+        "ad": "VFS Global",
+        "alan": "vfsglobal.com"
+      },
+      "alanlar": [
+        "island.is",
+        "um.dk",
+        "vfsglobal.com"
+      ],
+      "nereye_i18n": {
+        "en": "In Türkiye, Iceland is represented by the Danish Embassy in Ankara; applications are made at the VFS Global office.",
+        "de": "In der Türkei wird Island von der dänischen Botschaft in Ankara vertreten; Anträge werden im VFS-Global-Büro gestellt.",
+        "fr": "En Turquie, l'Islande est représentée par l'ambassade du Danemark à Ankara ; les demandes se font au bureau VFS Global.",
+        "nl": "In Turkije wordt IJsland vertegenwoordigd door de Deense ambassade in Ankara; aanvragen worden ingediend bij het VFS Global-kantoor.",
+        "es": "En Turquía, Islandia está representada por la Embajada de Dinamarca en Ankara; las solicitudes se presentan en la oficina de VFS Global.",
+        "it": "In Turchia l'Islanda è rappresentata dall'Ambasciata di Danimarca ad Ankara; le domande si presentano all'ufficio VFS Global.",
+        "ru": "В Турции Исландию представляет посольство Дании в Анкаре; заявления подаются в офисе VFS Global.",
+        "ar": "تمثّل السفارة الدنماركية في أنقرة آيسلندا في تركيا، وتُقدَّم الطلبات في مكتب VFS Global.",
+        "zh": "在土耳其，冰岛由丹麦驻安卡拉大使馆代表；申请在VFS Global办公室递交。",
+        "ja": "トルコではアンカラのデンマーク大使館がアイスランドを代表しており、申請はVFS Globalの窓口で行います。"
+      }
+    }
+  ]
 }

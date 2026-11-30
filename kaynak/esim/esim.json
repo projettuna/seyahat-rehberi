@@ -100,7 +100,8 @@
    "para": "TRY",
    "dk": 200,
    "sms": 100,
-   "ulke": null
+   "ulke": null,
+   "gizli": true
   },
   {
    "id": "tt-aa10",
@@ -113,7 +114,8 @@
    "para": "TRY",
    "dk": 500,
    "sms": 200,
-   "ulke": null
+   "ulke": null,
+   "gizli": true
   },
   {
    "id": "airalo-7",
@@ -347,7 +349,8 @@
    "para": "TRY",
    "dk": 100,
    "sms": 100,
-   "ulke": 172
+   "ulke": 172,
+   "gizli": true
   },
   {
    "id": "tt-k3",
@@ -360,7 +363,8 @@
    "para": "TRY",
    "dk": 300,
    "sms": 200,
-   "ulke": null
+   "ulke": null,
+   "gizli": true
   }
  ],
  "gunluk": [

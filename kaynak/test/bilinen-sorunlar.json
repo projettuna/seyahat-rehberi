@@ -503,16 +503,6 @@
    ]
   },
   {
-   "anahtar": "Çekya vizesi: resmi başvuru adresleri",
-   "tur": "ceviri",
-   "sahip": "İçerik",
-   "ornek": [
-    "en:/en/basvuru-cz/",
-    "de:/de/basvuru-cz/",
-    "fr:/fr/basvuru-cz/"
-   ]
-  },
-  {
    "anahtar": "Türk vatandaşları için kısa süreli (Schengen) vize başvurusu",
    "tur": "ceviri",
    "sahip": "İçerik",
@@ -553,11 +543,27 @@
    ]
   },
   {
+   "anahtar": "www.mfa.nı",
+   "tur": "alan-adi",
+   "sahip": "Veri Güncelleme",
+   "ornek": [
+    "konsolosluk/basvuru: Hollanda İstanbul BK web adresi www.mfa.nı/ist (doğrusu www.mfa.nl). Diplomatik Portal verisinden; konsolosluk yeniden üretilince düzelir, sonra bu kaydı silin."
+   ]
+  },
+  {
+   "anahtar": "vizesi: resmi başvuru adresleri",
+   "tur": "ceviri",
+   "sahip": "İçerik",
+   "ornek": [
+    "/ar/basvuru-hr/ başlığı Türkçe (eski yalnız Türkçe başvuru modülü). 11 dilli başvuru modülü PR'ı birleşince silinecek."
+   ]
+  },
+  {
    "anahtar": "/kara-yolu/ (mobil, light) · görünüm · modül yatay taşma",
    "tur": "tarama",
    "sahip": "Tasarım",
    "ornek": [
-    "/en/kara-yolu/ 390px"
+    "/en/kara-yolu/ 390px. main'de hâlâ var; #67 düzeltiyor, #67 birleşince silinecek."
    ]
   }
  ]

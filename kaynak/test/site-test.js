@@ -26,10 +26,11 @@ function rotalar(L){
   const d=path.join(ROOT,L);if(!fs.existsSync(d))return[];
   return fs.readdirSync(d,{withFileTypes:true}).filter(e=>e.isDirectory()&&!/^(ulke-|basvuru-|sihirbaz-)/.test(e.name)&&!['vize','vize-giris'].includes(e.name)).map(e=>`/${L}/${e.name}/`);
 }
-// Örneklem: her dilde birkaç ülke/vize/başvuru/sihirbaz sayfası (her gün farklı)
+// Örneklem: her dilde birkaç ülke/vize/başvuru/sihirbaz sayfası. Günlük koşuda her gün farklı;
+// PR'da TOHUM sabit (test.yml), böylece aynı commit her zaman aynı sayfaları dener.
 function orneklem(L){
   const d=path.join(ROOT,L);if(!fs.existsSync(d))return[];
-  const gun=Math.floor(Date.now()/864e5);
+  const gun=process.env.TOHUM?+process.env.TOHUM:Math.floor(Date.now()/864e5);
   const sec=(arr,n)=>{if(!arr.length)return[];const o=[];for(let i=0;i<n;i++)o.push(arr[(gun*7+i*31+L.length)%arr.length]);return[...new Set(o)];};
   const ad=fs.readdirSync(d);
   const alt=k=>fs.existsSync(path.join(d,k))?fs.readdirSync(path.join(d,k)).filter(x=>fs.statSync(path.join(d,k,x)).isDirectory()).map(x=>`/${L}/${k}/${x}/`):[];
@@ -87,6 +88,19 @@ async function tarama(b){
 }
 
 // 2) İç bağlantılar: tüm üretilmiş HTML'lerdeki /… bağlantıları dosya olarak var mı (ağsız, hızlı)
+// 2b) Alan adı denetimi: bağlantı ve veri içindeki alan adlarında ASCII dışı harf (ı, İ, ş…) yazım hatasıdır
+// (ör. veriden gelen "www.mfa.nı"). Gerçek IDN alan adları IDN_IZINLI listesine yazılır.
+const IDN_IZINLI=[];
+function alanAdlari(){
+  const HOST=/(?:https?:)?\/\/([^\s"'<>\/\\`)\],?#]+)|(?:^|["'\s(>])(www\.[^\s"'<>\/\\`)\],?#]+)|"((?:[\p{L}\d-]+\.)+[\p{L}]{2,})(?:\/[^"]*)?"/gu;
+  const bul=new Map();
+  const gez=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,e.name);if(e.isDirectory()){if(!['kaynak','node_modules','.git','uygulama','sosyal','foto'].includes(e.name))gez(f);}else if(/\.(html|js|json)$/.test(e.name)){const s=fs.readFileSync(f,'utf8');
+    for(const x of s.matchAll(HOST)){const h=(x[1]||x[2]||x[3]).split(':')[0].toLowerCase();if(!/[^\x00-\x7F]/.test(h)||IDN_IZINLI.includes(h))continue;if(!bul.has(h))bul.set(h,new Set());bul.get(h).add(f.replace(ROOT,''));}}}};
+  gez(ROOT);
+  const liste=ayikla([...bul].map(([h,f])=>`${h} (${[...f].slice(0,3).join(', ')})`),x=>x);
+  kaydet('Bağlantılar','Veri Güncelleme',`Alan adlarında ASCII dışı harf (yazım hatası; gerçek IDN ise IDN_IZINLI'ye ekleyin)`,liste.length===0,liste.slice(0,30).join('\n'));
+}
+
 function icBaglantilar(){
   const yok=new Map();let dosya=0,bag=0;
   const gez=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,e.name);if(e.isDirectory()){if(!['kaynak','node_modules','.git','uygulama','sosyal','foto'].includes(e.name))gez(f);}else if(e.name.endsWith('.html')){dosya++;const s=fs.readFileSync(f,'utf8');
@@ -255,7 +269,7 @@ async function ozellikler(b){
 
 (async()=>{
   const t0=Date.now();const b=await chromium.launch();
-  icBaglantilar();
+  icBaglantilar();alanAdlari();
   await ozellikler(b);
   await tarama(b);
   await b.close();

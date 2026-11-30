@@ -19,6 +19,7 @@ const ENGEL=/access denied|request rejected|attention required|just a moment|cap
 function sade(t){
   return t.split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>s.length>1)
     .filter(s=>!/^(©|copyright)/i.test(s))
+    .filter(s=>!/^<(pubDate|lastBuildDate|dc:date|updated|published)>/i.test(s))// RSS/Atom tarih damgaları (içerik değişince başlık/açıklama satırı da değişir)
     .map(s=>s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,'#saat#'))
     .join('\n');
 }

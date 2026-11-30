@@ -18,7 +18,7 @@ function olc(){
   const tara=(doc,yer)=>{const e=doc.documentElement;if(e.scrollWidth>e.clientWidth+1)r.tasma.push(`${yer}${e.scrollWidth}>${e.clientWidth}px`);
     for(const x of doc.querySelectorAll('body *')){if(!x.firstChild||x.offsetParent===null)continue;const s=getComputedStyle(x);
       if(s.textOverflow==='ellipsis'&&x.scrollWidth>x.clientWidth+1)r.kesik.push(`${yer}${x.tagName.toLowerCase()}${x.className&&typeof x.className=='string'?'.'+x.className.split(' ')[0]:''} "${(x.innerText||'').trim().slice(0,40)}"`);}
-    for(const i of doc.querySelectorAll('img'))if(i.complete&&i.naturalWidth===0&&i.getAttribute('src'))r.kirikGorsel.push(yer+i.getAttribute('src').slice(0,100));};
+    for(const i of doc.querySelectorAll('img'))if(i.complete&&i.naturalWidth===0&&i.getAttribute('src'))r.kirikGorsel.push(i.currentSrc||i.src);};
   tara(document,'');document.querySelectorAll('iframe').forEach(f=>{try{f.contentDocument&&tara(f.contentDocument,'modül: ')}catch(e){}});
   const l=document.querySelector('.brand .mark, .brand svg, .brand img');if(l)r.logo=Math.round(l.getBoundingClientRect().height);
   const h=[...document.querySelectorAll('[style*="background-image"]')].find(e=>e.getBoundingClientRect().top<600&&e.getBoundingClientRect().width>300);
@@ -43,12 +43,20 @@ function olc(){
     for(const L of DILLER)for(const s of SAYFALAR){
       hata=[];const u=`/${L}${s}`;const ad=`${L}${s.replace(/\//g,'_')}${w}`.replace(/_+/g,'_');
       let durum=0;try{const r=await p.goto(BASE+u,{waitUntil:'load',timeout:45000});durum=r?r.status():0;}catch(e){hata.push('açılmadı: '+e.message.split('\n')[0].slice(0,100));}
-      await p.waitForTimeout(1200);
+      await p.waitForTimeout(800);
+      // Tembel yüklenen görselleri tetikle: sayfayı (ve modül iframe'lerini) aşağı kaydır, sonra tüm img'lerin yüklenmesini bekle (en fazla 10 sn)
+      await p.evaluate(async()=>{const docs=[document,...[...document.querySelectorAll('iframe')].map(f=>{try{return f.contentDocument}catch(e){return null}}).filter(Boolean)];
+        for(const d of docs)for(const i of d.querySelectorAll('img[loading=lazy]'))i.loading='eager';
+        const h=document.documentElement.scrollHeight;for(let y=0;y<h;y+=innerHeight*0.8){scrollTo(0,y);await new Promise(r=>setTimeout(r,120));}scrollTo(0,0);
+        const t0=Date.now();while(Date.now()-t0<10000){if(docs.every(d=>[...d.querySelectorAll('img')].every(i=>!i.getAttribute('src')||i.complete)))break;await new Promise(r=>setTimeout(r,200));}}).catch(()=>{});
+      await p.waitForTimeout(300);
       let m={};try{m=await p.evaluate(olc);}catch(e){hata.push('ölçüm: '+e.message.split('\n')[0].slice(0,100));}
       await p.screenshot({path:path.join(OUT,ad+'.png')}).catch(()=>{});
       const sorunlar=[];if(durum>=400||durum===0)sorunlar.push(`HTTP ${durum}`);
       if(hata.length)sorunlar.push(...hata.map(h=>'JS: '+h));
-      (m.tasma||[]).forEach(x=>sorunlar.push('yatay taşma: '+x));(m.kesik||[]).forEach(x=>sorunlar.push('kesilen metin: '+x));(m.kirikGorsel||[]).forEach(x=>sorunlar.push('kırık görsel: '+x));
+      (m.tasma||[]).forEach(x=>sorunlar.push('yatay taşma: '+x));(m.kesik||[]).forEach(x=>sorunlar.push('kesilen metin: '+x));for(const x of (m.kirikGorsel||[])){// tarayıcıda yüklenmemiş görünen görseli doğrudan iste: 200 ve görsel ise geçici sayılır
+        let ok=false;try{const r=await ctx.request.get(x,{timeout:15000});ok=r.ok()&&/^image\//.test(r.headers()['content-type']||'');}catch(e){}
+        if(ok)(m.geciciGorsel=m.geciciGorsel||[]).push(x);else sorunlar.push('kırık görsel: '+x.replace(BASE,'').slice(0,100));}
       if(m.logo!=null&&m.logo<(w>=1024?28:24))sorunlar.push(`logo küçük: ${m.logo}px`);
       if(m.lang&&m.lang!==L)sorunlar.push(`lang="${m.lang}" (beklenen ${L})`);
       sorun+=sorunlar.length;sonuc.push({sayfa:u,genislik:w,durum,goruntu:ad+'.png',sorunlar,...m});

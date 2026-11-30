@@ -1,6 +1,23 @@
 {
- "tarih": "2026-11-29T21:27:04.628Z",
- "degisen": [],
+ "tarih": "2026-11-30T04:09:26.220Z",
+ "degisen": [
+  {
+   "id": "k09",
+   "url": "https://pravno-informacioni-sistem.rs/eli/rep/sgrs/skupstina/zakon/2009/41/1/reg",
+   "modul": "kara-yolu",
+   "konu": "Sırbistan hız limitleri",
+   "son_bilinen": "md.43-44: 50/80/100/130; son değişiklik 19/2025",
+   "fark": "+ Референце"
+  },
+  {
+   "id": "tavsiye-us",
+   "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
+   "modul": "tavsiye",
+   "konu": "ABD Travel Advisories (RSS)",
+   "son_bilinen": "Seviye 4 olan ülkeler tavsiyeler.json'da",
+   "fark": "- <pubDate>Sun, 29 Nov 2026 #saat# GMT</pubDate>\n- <dc:date>2026-11-29T21:32:02Z</dc:date>\n+ <pubDate>Mon, 30 Nov 2026 #saat# GMT</pubDate>\n+ <dc:date>2026-11-30T04:14:01Z</dc:date>"
+  }
+ ],
  "okunamayan": [
   {
    "id": "k02",
@@ -13,9 +30,9 @@
    "neden": "çok kısa metin (169 karakter)"
   },
   {
-   "id": "k16",
-   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf",
-   "neden": "Error: page.goto: Download is starting"
+   "id": "k26",
+   "url": "https://www.exteriores.gob.es/Embajadas/ankara/es/Comunicacion/Noticias/Paginas/Articulos/Presentaci%C3%B3n-de-solicitudes-de-visado-%E2%80%93Vize-ba%C5%9Fvurular%C4%B1.aspx",
+   "neden": "HTTP 503"
   },
   {
    "id": "k27",
@@ -41,16 +58,6 @@
    "id": "etkinlik-goturkiye",
    "url": "https://goturkiye.com/tr/turkiye-events",
    "neden": "HTTP 403"
-  },
-  {
-   "id": "kontrol-harc",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-17.pdf",
-   "neden": "Error: page.goto: Download is starting"
-  },
-  {
-   "id": "kontrol-nakit",
-   "url": "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf",
-   "neden": "Error: page.goto: Download is starting"
   },
   {
    "id": "havalimani-ist",
@@ -100,309 +107,17 @@
  ],
  "yeni": [
   {
-   "id": "k01",
-   "url": "https://shop.asfinag.at/en/toll-products/digital-vignette/10-day-vignette-car/"
+   "id": "k16",
+   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf"
   },
   {
-   "id": "k03",
-   "url": "https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates"
+   "id": "kontrol-harc",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-17.pdf"
   },
   {
-   "id": "k04",
-   "url": "https://bgtoll.bg/en/e-vignette"
-  },
-  {
-   "id": "k05",
-   "url": "https://portal.etoll.ro/web/guest/rovinieta"
-  },
-  {
-   "id": "k06",
-   "url": "https://www.hac.hr/en/toll/toll-rates/bregana"
-  },
-  {
-   "id": "k07",
-   "url": "https://www.hac.hr/en/toll/toll-rates/a3"
-  },
-  {
-   "id": "k08",
-   "url": "https://www.putevi-srbije.rs/index.php/en/kategorizacija-vozila-cenovnik-putarine-2"
-  },
-  {
-   "id": "k09",
-   "url": "https://pravno-informacioni-sistem.rs/eli/rep/sgrs/skupstina/zakon/2009/41/1/reg"
-  },
-  {
-   "id": "k10",
-   "url": "https://www.balm.bund.de/EN/Service/FAQs/FaqsAboutHgvTolls/faqsabouthgvtolls_node.html"
-  },
-  {
-   "id": "k11",
-   "url": "https://www.autostrade.it/en/servizi-al-cliente/pedaggio/come-si-calcola-il-pedaggio"
-  },
-  {
-   "id": "k12",
-   "url": "https://neodos.gr/en/stathmoi-diodion/"
-  },
-  {
-   "id": "k13",
-   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
-  },
-  {
-   "id": "k15",
-   "url": "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri"
-  },
-  {
-   "id": "k17",
-   "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790"
-  },
-  {
-   "id": "k18",
-   "url": "https://ambankara.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
-  },
-  {
-   "id": "k19",
-   "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye"
-  },
-  {
-   "id": "k20",
-   "url": "https://www.gov.pl/web/turkiye/schengen-vizesi-c-tipi-vize-basvurusunda-bulunmak-istiyorum-1"
-  },
-  {
-   "id": "k21",
-   "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/index.html"
-  },
-  {
-   "id": "k22",
-   "url": "https://turkiye.diplomatie.belgium.be/en/travel-belgium/visa-belgium"
-  },
-  {
-   "id": "k23",
-   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html"
-  },
-  {
-   "id": "k24",
-   "url": "https://www.vfsglobal.com/en/donotfallforfraud"
-  },
-  {
-   "id": "k25",
-   "url": "https://www.gov.pl/web/turkiye/cret-karlnda-vize-randevusu-almay-teklif-eden-araclarn-hileli-faaliyetleri2"
-  },
-  {
-   "id": "k26",
-   "url": "https://www.exteriores.gob.es/Embajadas/ankara/es/Comunicacion/Noticias/Paginas/Articulos/Presentaci%C3%B3n-de-solicitudes-de-visado-%E2%80%93Vize-ba%C5%9Fvurular%C4%B1.aspx"
-  },
-  {
-   "id": "k28",
-   "url": "https://istanbul.mfa.gov.hu/en/turistik-amac"
-  },
-  {
-   "id": "k29",
-   "url": "https://www.exteriores.gob.es/Consulados/estambul/es/Comunicacion/Noticias/Paginas/Articulos/08022018.aspx"
-  },
-  {
-   "id": "k30",
-   "url": "https://www.netherlandsandyou.nl/web/turkiye/about-us/ambassador"
-  },
-  {
-   "id": "k31",
-   "url": "https://tr.diplomatie.gouv.fr/fr/demander-un-visa"
-  },
-  {
-   "id": "k32",
-   "url": "https://tr.diplomatie.gouv.fr/fr"
-  },
-  {
-   "id": "k33",
-   "url": "https://www.eda.admin.ch/countries/turkey/en/home/visa/entry-ch/up-90-days/where-to-apply-schengen.html"
-  },
-  {
-   "id": "k35",
-   "url": "https://www.gov.uk/government/publications/changes-to-the-commercial-partner-visa-application-services/list-of-locations-that-have-changed-commercial-partner"
-  },
-  {
-   "id": "k36",
-   "url": "https://tr.usembassy.gov/transition-to-new-visa-appointment-platform/"
-  },
-  {
-   "id": "vize-tc-vatandas",
-   "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"
-  },
-  {
-   "id": "vize-yabanci-giris",
-   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
-  },
-  {
-   "id": "konsolosluk-tr-yurtdisi",
-   "url": "https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa"
-  },
-  {
-   "id": "basvuru-es",
-   "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado"
-  },
-  {
-   "id": "basvuru-fr",
-   "url": "https://tr.diplomatie.gouv.fr/tr/demander-un-visa"
-  },
-  {
-   "id": "dil-eurobarometer",
-   "url": "https://europa.eu/eurobarometer/surveys/detail/2979"
-  },
-  {
-   "id": "dil-eurostat-aes",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_aes_l21?format=JSON&lang=EN&time=2022&age=Y25-64&sex=T&n_lang=0"
-  },
-  {
-   "id": "tavsiye-ca",
-   "url": "https://data.international.gc.ca/travel-voyage/index-updated.json"
-  },
-  {
-   "id": "tavsiye-de",
-   "url": "https://www.auswaertiges-amt.de/opendata/travelwarning"
-  },
-  {
-   "id": "tavsiye-us",
-   "url": "https://travel.state.gov/_res/rss/TAsTWs.xml"
-  },
-  {
-   "id": "tavsiye-uk",
-   "url": "https://www.gov.uk/api/content/foreign-travel-advice"
-  },
-  {
-   "id": "kontrol-gumruk",
-   "url": "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri"
-  },
-  {
-   "id": "tavsiye-uk-pratik",
-   "url": "https://www.gov.uk/api/content/foreign-travel-advice/egypt"
-  },
-  {
-   "id": "esim-operator",
-   "url": "https://www.turkcell.com.tr/paket-ve-tarifeler/yurt-disinda-kullanim"
-  },
-  {
-   "id": "esim-yabanci",
-   "url": "https://www.airalo.com/europe-esim"
-  },
-  {
-   "id": "esim-kur",
-   "url": "https://www.tcmb.gov.tr/kurlar/today.xml"
-  },
-  {
-   "id": "esim-engel",
-   "url": "https://bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim/yurt-disi-veri-hizmeti-durdurma-servisi"
-  },
-  {
-   "id": "hava-kaynaklar",
-   "url": "https://www.mgm.gov.tr/Meteouyari/meteouyari-nedir.aspx"
-  },
-  {
-   "id": "hava-grev-italya",
-   "url": "https://www.mit.gov.it/calendario-scioperi"
-  },
-  {
-   "id": "saglik-cdc",
-   "url": "https://wwwnc.cdc.gov/travel/notices"
-  },
-  {
-   "id": "saglik-ecdc",
-   "url": "https://www.ecdc.europa.eu/en/current-threats"
-  },
-  {
-   "id": "saglik-thssgm",
-   "url": "https://www.seyahatsagligi.gov.tr/Site/YetkiliMerkezler"
-  },
-  {
-   "id": "sihirbaz-hl",
-   "url": "https://mzv.gov.cz/istanbul/en/visa_and_consular_information/visas_1/specific_for_destination/harmonized_list_for_turkiye.html"
-  },
-  {
-   "id": "sihirbaz-vizekodu",
-   "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_fee_schedule/index.html"
-  },
-  {
-   "id": "ulke-bilgi",
-   "url": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/"
-  },
-  {
-   "id": "havalimani-saw",
-   "url": "https://www.sabihagokcen.aero/yolcu-ve-ziyaretciler/ucustan-once/check-in"
-  },
-  {
-   "id": "havalimani-esb",
-   "url": "https://esenbogaairport.com/en/departure-guide"
-  },
-  {
-   "id": "havalimani-adb",
-   "url": "https://izmirairport.com/en/departure-guide"
-  },
-  {
-   "id": "havalimani-ayt",
-   "url": "https://www.antalya-airport.aero/passengers-visitors/passenger-guide/departing-from-ayt"
-  },
-  {
-   "id": "vize-pasaport-ab",
-   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C:2023:340:FULL"
-  },
-  {
-   "id": "basvuru-ch",
-   "url": "https://www.schweiz-tuerkei.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland"
-  },
-  {
-   "id": "basvuru-dk",
-   "url": "https://um.dk/tyrkiet"
-  },
-  {
-   "id": "basvuru-no",
-   "url": "https://www.norway.no/en/turkiye/services-info/visitors-visa-res-permit/visitors-visa/"
-  },
-  {
-   "id": "basvuru-fi",
-   "url": "https://finlandabroad.fi/web/tur/viisumi-ja-oleskelulupa-suomeen"
-  },
-  {
-   "id": "basvuru-si",
-   "url": "https://www.gov.si/en/representations/embassy-ankara/visa-information/"
-  },
-  {
-   "id": "basvuru-hr",
-   "url": "https://mvep.gov.hr/consular-information-259678/visas-264601/issuance-procedure-264602/applying-for-a-schengen-visa-for-croatia-264603/264603"
-  },
-  {
-   "id": "basvuru-lu",
-   "url": "https://ankara.mae.lu/en/service_citoyens/visa-to-luxembourg.html"
-  },
-  {
-   "id": "basvuru-bg",
-   "url": "https://www.mfa.bg/en/embassies/turkey/messages/39674"
-  },
-  {
-   "id": "basvuru-is",
-   "url": "https://island.is/en/get-a-visa/where-to-apply-schengen"
-  },
-  {
-   "id": "vize-ab-liste-2018-1806",
-   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806"
-  },
-  {
-   "id": "vize-ab-muafiyet-anlasmalari",
-   "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
-  },
-  {
-   "id": "esim-turist-tt",
-   "url": "https://www.turktelekom.com.tr/en/prepaid-tourist-sim-turkey"
-  },
-  {
-   "id": "esim-turist-turkcell",
-   "url": "https://www.turkcell.com.tr/kampanyalar/mobil-hat-data-hatti-kampanyalari/yeni-turkcell-musterisi/tourist-mini-pack"
-  },
-  {
-   "id": "vize-rota-gb-visa-national",
-   "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list"
-  },
-  {
-   "id": "vize-rota-gb-eta",
-   "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta"
+   "id": "kontrol-nakit",
+   "url": "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf"
   }
  ],
- "ayni": 0
+ "ayni": 73
 }

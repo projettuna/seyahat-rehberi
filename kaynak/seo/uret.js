@@ -216,18 +216,21 @@ if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.u
     let c; try { c = l === 'tr' ? (o.ad || new Intl.DisplayNames(['tr'], {type: 'region'}).of(iso)) : new Intl.DisplayNames([l], {type: 'region'}).of(iso); } catch (e) { c = o.en || o.ad; }
     const t = M.ulke[l] || M.ulke.en;
     add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill(t[1], {c}),
-      crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol});
+      crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol,
+      hero: fs.existsSync(path.join(OUT, 'foto', iso.toLowerCase() + '-800.webp')) ? '/foto/' + iso.toLowerCase() : null});
   }
 }
 // Kara yolu: ülke başına otoyol ücreti / vinyet sayfaları (Türkçe), veri sila-yolu modülündeki const C.
 const SYF = P + 'sila-yolu/sila-yolu.html';
 // Yeni biçim (29.11.2026 22:19): sila-yolu/kaynak/veri.json (C) + metin/tr.json (c). Yoksa eski const C.
-const YOLC_YENI = (() => { const vf = P + 'sila-yolu/kaynak/veri.json', tf = P + 'sila-yolu/kaynak/metin/tr.json'; if (!fs.existsSync(vf) || !fs.existsSync(tf) || !M.yol) return null;
+// Dil başına kara yolu verisi: veri.json (C) + metin/<dil>.json (c). TR yoksa null.
+const yolDil = l => { const vf = P + 'sila-yolu/kaynak/veri.json', tf = P + 'sila-yolu/kaynak/metin/' + l + '.json'; if (!fs.existsSync(vf) || !fs.existsSync(tf) || !M.yol) return null;
   try { const V = JSON.parse(fs.readFileSync(vf, 'utf8')).C, T = JSON.parse(fs.readFileSync(tf, 'utf8')).c, R = {};
     for (const [id, v] of Object.entries(V)) { const t = T[id]; if (!t || !t.tip) continue;
       R[id] = {ad: t.ad, ekipman: t.ekipman, hiz: v.hiz ? Object.assign({}, v.hiz, t.otoyolNot ? {otoyolNot: t.otoyolNot} : {}) : null, hizKaynak: v.hizUrl ? [v.hizUrl, t.kaynak || 'AB Your Europe'] : null,
         ucret: {tip: t.tip, acik: t.acik, resmi: v.resmi, resmiAd: v.resmiAd, fiyat: (v.fiyat || []).map((x, i) => [(t.fiyat || [])[i] || '', x])}}; }
-    return Object.keys(R).length ? R : null; } catch (x) { console.error('kara yolu verisi okunamadı:', x.message); return null; } })();
+    return Object.keys(R).length ? R : null; } catch (x) { console.error('kara yolu verisi okunamadı (' + l + '):', x.message); return null; } };
+const YOLC_YENI = yolDil('tr');
 const YOLC = (() => { if (!fs.existsSync(SYF) || !M.yol) return null; const s = fs.readFileSync(SYF, 'utf8'); const e = s.indexOf('const EU'), a = s.indexOf('const C = {'); if (e < 0 || a < 0) return null;
   let d = 0, i = a + 10; for (; i < s.length; i++) { if (s[i] === '{') d++; else if (s[i] === '}' && !--d) break; }
   try { return vm.runInNewContext(s.slice(e, s.indexOf('\n', e)) + ';C=' + s.slice(a + 10, i + 1), {}); } catch (x) { return null; } })();
@@ -235,28 +238,37 @@ const YAK = (() => { if (!fs.existsSync(SYF)) return null; const s = fs.readFile
   try { return {t: g(/const YAKIT_TARIH = "([^"]+)"/), y: vm.runInNewContext('(' + g(/const YAKIT = (\{[^\n]*\});/) + ')', {}), u: g(/const WOB = "([^"]+)"/) || 'https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en'}; } catch (x) { return null; } })();
 const YOLK = '2026-11-29';
 const YOLV = YOLC_YENI || YOLC;
-if (YOLV && modLangs('kara-yolu').includes('tr')) {
-  const Y = M.yol, items = [];
-  for (const [id, o] of Object.entries(YOLV)) {
+// TR sayfaları değişmeden kalır; diğer diller metin/<dil>.json + metinler.json yol_i18n ile, adres İngilizce ülke adından (/en/kara-yolu/austria/).
+const YOLEN = YOLC_YENI ? yolDil('en') : null;
+// Kaynak verideki ondalık virgül (9,60 € / 1,570) sayfa diline göre biçimlenir; TR olduğu gibi kalır.
+const yolSayi = (l, v) => l === 'tr' ? String(v) : String(v).replace(/\d+(?:\.\d{3})*,\d+/g, m => { const d = m.split(',')[1].length; return new Intl.NumberFormat(l, {minimumFractionDigits: d, maximumFractionDigits: d}).format(parseFloat(m.replace(/\./g, '').replace(',', '.'))); });
+for (const l of (YOLV ? LANGS : [])) {
+  if (!modLangs('kara-yolu').includes(l)) continue;
+  const tr = l === 'tr', V = tr ? YOLV : (YOLC_YENI && YOLEN && M.yol_i18n && M.yol_i18n[l] ? yolDil(l) : null); if (!V) continue;
+  const Y = tr ? M.yol : M.yol_i18n[l], U = ui(l), dt = trDate(YOLK), items = [];
+  for (const [id, o] of Object.entries(V)) {
     if (!o.ucret || id === 'tr') continue;
-    const c = o.ad, sl = slug(c), u = o.ucret, vin = /vinyet|matrica|rovinieta/i.test(u.tip);
+    const base = YOLV[id]; if (!base || !base.ucret) continue;
+    const c = o.ad, sl = tr ? slug(c) : slug(YOLEN[id] ? YOLEN[id].ad : base.ad), u = o.ucret, vin = /vinyet|matrica|rovinieta/i.test(base.ucret.tip);
     const t = fill(vin ? Y.t : Y.t2, {c, y: yil});
     let extra = '<p class="seo-durum"><b>' + esc(u.tip) + '</b></p>';
-    if (u.fiyat && u.fiyat.length) extra += '<div class="tablewrap"><table><caption>' + esc(Y.fiyat) + '</caption><tbody>' + u.fiyat.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
+    if (u.fiyat && u.fiyat.length) extra += '<div class="tablewrap"><table><caption>' + esc(Y.fiyat) + '</caption><tbody>' + u.fiyat.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(yolSayi(l, r[1])) + '</td></tr>').join('') + '</tbody></table></div>';
     if (u.acik) extra += '<p>' + esc(u.acik) + '</p>';
-    if (u.resmi) extra += '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(u.resmi) + '" rel="noopener">' + esc(u.resmiAd || u.resmi) + '</a> · ' + esc(ui('tr').kontrol) + ' ' + trDate(YOLK) + '</p>';
+    if (u.resmi) extra += '<p class="seo-kaynak">' + esc(U.kaynak) + ': <a href="' + esc(u.resmi) + '" rel="noopener">' + esc(u.resmiAd || u.resmi) + '</a> · ' + esc(U.kontrol) + ' ' + dt + '</p>';
     if (o.hiz) extra += '<p><b>' + esc(Y.hiz) + ':</b> ' + esc(Y.sehir) + ' ' + esc(o.hiz.sehir) + ' · ' + esc(Y.disi) + ' ' + esc(o.hiz.disi) + ' · ' + esc(Y.otoyol) + ' ' + esc(o.hiz.otoyol) + (o.hiz.otoyolNot ? ' (' + esc(o.hiz.otoyolNot) + ')' : '') + '</p>' +
-      (o.hizKaynak ? '<p class="seo-kaynak">' + esc(ui('tr').kaynak) + ': <a href="' + esc(o.hizKaynak[0]) + '" rel="noopener">' + esc(o.hizKaynak[1]) + '</a></p>' : '');
-    if (YAK && YAK.y && YAK.y[id]) extra += '<p><b>Yakıt (ülke ortalaması, €/L):</b> Benzin 95: ' + esc(YAK.y[id][0]) + ' · Dizel: ' + esc(YAK.y[id][1]) + '. <a href="' + esc(YAK.u) + '" rel="noopener">AB Haftalık Petrol Bülteni</a>, ' + esc(YAK.t) + ' fiyatları. İstasyona göre değişir.</p>';
+      (o.hizKaynak ? '<p class="seo-kaynak">' + esc(U.kaynak) + ': <a href="' + esc(o.hizKaynak[0]) + '" rel="noopener">' + esc(o.hizKaynak[1]) + '</a></p>' : '');
+    if (YAK && YAK.y && YAK.y[id]) extra += tr
+      ? '<p><b>Yakıt (ülke ortalaması, €/L):</b> Benzin 95: ' + esc(YAK.y[id][0]) + ' · Dizel: ' + esc(YAK.y[id][1]) + '. <a href="' + esc(YAK.u) + '" rel="noopener">AB Haftalık Petrol Bülteni</a>, ' + esc(YAK.t) + ' fiyatları. İstasyona göre değişir.</p>'
+      : '<p><b>' + esc(Y.yakit) + ':</b> ' + esc(Y.benzin) + ': ' + esc(yolSayi(l, YAK.y[id][0])) + ' · ' + esc(Y.dizel) + ': ' + esc(yolSayi(l, YAK.y[id][1])) + '. <a href="' + esc(YAK.u) + '" rel="noopener">' + esc(Y.bulten) + '</a>, ' + esc(YAK.t) + ' ' + esc(Y.yakitnot) + '</p>';
     if (o.ekipman) extra += '<p><b>' + esc(Y.ekipman) + ':</b> ' + esc(o.ekipman) + '</p>';
-    if (ULKE_ISO.has(id.toUpperCase())) extra += '<p><a href="/tr/ulke-' + id + '/">' + esc(fill(Y.ulke, {c})) + '</a></p>';
-    add({path: '/tr/kara-yolu/' + sl + '/', lang: 'tr', key: 'kara-yolu', group: 'ky:' + id, title: sfx(t), h1: t.replace(/ \(\d{4}\)/, ''), desc: fill(Y.d, {c, u: u.tip, k: trDate(YOLK)}).slice(0, 160), extra,
-      crumbs: [[ui('tr').ana, '/tr/'], [Y.liste, '/tr/kara-yolu/']], dateModified: YOLK, basedOn: u.resmi, country: true});
+    if (ULKE_ISO.has(id.toUpperCase())) extra += '<p><a href="/' + l + '/ulke-' + id + '/">' + esc(fill(Y.ulke, {c})) + '</a></p>';
+    add({path: '/' + l + '/kara-yolu/' + sl + '/', lang: l, key: 'kara-yolu', group: 'ky:' + id, title: sfx(t), h1: t.replace(/\s*[(（]\d{4}[)）]/, ''), desc: fill(Y.d, {c, u: u.tip, k: dt}).slice(0, 160), extra,
+      crumbs: [[U.ana, '/' + l + '/'], [Y.liste, '/' + l + '/kara-yolu/']], dateModified: YOLK, basedOn: u.resmi, country: true});
     items.push([c, sl, u.tip]);
   }
-  const kp = pages.find(p => p.path === '/tr/kara-yolu/');
+  const kp = pages.find(p => p.path === '/' + l + '/kara-yolu/');
   if (kp) kp.extra = (kp.extra || '') + '<details class="seo-ulkeler" open><summary>' + esc(Y.liste) + ' (' + items.length + ')</summary><ul>' +
-    items.sort((a, b) => a[0].localeCompare(b[0], 'tr')).map(([c, sl, t]) => '<li><a href="/tr/kara-yolu/' + sl + '/">' + esc(c) + '</a> · ' + esc(t) + '</li>').join('') + '</ul></details>';
+    items.sort((a, b) => a[0].localeCompare(b[0], l)).map(([c, sl, t]) => '<li><a href="/' + l + '/kara-yolu/' + sl + '/">' + esc(c) + '</a> · ' + esc(t) + '</li>').join('') + '</ul></details>';
 }
 // Yunan adalarına kapıda vize (TR/EN/DE): veri Seyahatim uyarılarından (resmi mfa.gr kaynağı).
 const ADAF = P + 'seyahatim/kok/uyarilar.json';
@@ -380,6 +392,9 @@ function page(p, opt = {}) {
   if (opt.noindex) h += '<meta name="robots" content="noindex">\n';
   else h += '<link rel="canonical" href="' + SITE + p.path + '">\n' + hreflang(p) + '\n';
   h += '<meta property="og:title" content="' + esc(p.title) + '">\n<meta property="og:description" content="' + esc(p.desc) + '">\n<meta property="og:url" content="' + SITE + p.path + '">\n<meta property="og:locale" content="' + OGL[l] + '">\n<meta property="og:image:alt" content="VeroTrip">\n<meta name="twitter:card" content="summary_large_image">\n';
+  // BT (mobil hız, LCP): ülke fotoğrafı JS ile çizildiği için tarayıcı onu JS'i bekledikten sonra ister. Preload,
+  // vt.js'teki <img> ile aynı srcset/sizes'ı verir; böylece fotoğraf HTML okunurken iner ve aynı dosya yeniden kullanılır.
+  if (p.hero) h += '<link rel="preload" as="image" href="' + p.hero + '-1600.webp" imagesrcset="' + p.hero + '-800.webp 800w, ' + p.hero + '-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">\n';
   h += head + '<link rel="stylesheet" href="/' + seoCss + '">\n' + (opt.noindex ? '' : ld(p) + '\n');
   h += '<script>window.VT_PAGE=' + JSON.stringify(opt.vt || vt).replace(/</g, '\\u003c') + ';</script>\n</head>\n<body>\n';
   let blk = '';

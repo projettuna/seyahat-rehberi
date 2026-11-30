@@ -1,0 +1,427 @@
+[
+ {
+  "l": "tr",
+  "w": 360,
+  "rota": {
+   "from": "TR"
+  },
+  "bg": "url(\"/foto/tr-800.webp\")",
+  "cap": "Yeni Cami, İstanbul · Fotoğraf: Till Niermann, CC BY 3.0",
+  "sw": 360,
+  "iw": 360,
+  "menu": [
+   "Ana sayfa",
+   "Ülkeler",
+   "Vize",
+   "Uçuş"
+  ],
+  "drop": {
+   "n": 4,
+   "w": 200,
+   "h": 196,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "tr",
+  "w": 768,
+  "rota": {
+   "from": "TR"
+  },
+  "bg": "url(\"/foto/tr-800.webp\")",
+  "cap": "Yeni Cami, İstanbul · Fotoğraf: Till Niermann, CC BY 3.0",
+  "sw": 768,
+  "iw": 768,
+  "menu": [
+   "Ana sayfa",
+   "Ülkeler",
+   "Vize"
+  ],
+  "drop": {
+   "n": 5,
+   "w": 200,
+   "h": 242,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "tr",
+  "w": 1440,
+  "rota": {
+   "from": "TR"
+  },
+  "bg": "url(\"/foto/tr-1600.webp\")",
+  "cap": "Yeni Cami, İstanbul · Fotoğraf: Till Niermann, CC BY 3.0",
+  "sw": 1440,
+  "iw": 1440,
+  "menu": [
+   "Ana sayfa",
+   "Ülkeler",
+   "Vize",
+   "Uçuş",
+   "Kara yolu",
+   "Fiyat"
+  ],
+  "drop": {
+   "n": 2,
+   "w": 200,
+   "h": 104,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "en",
+  "w": 360,
+  "rota": {
+   "from": "GB",
+   "to": "NP"
+  },
+  "bg": "url(\"/foto/np-800.webp\")",
+  "cap": "Gokyo Lake · Photo: Vyacheslav Argenberg, CC BY 4.0",
+  "sw": 360,
+  "iw": 360,
+  "menu": [
+   "Home",
+   "Countries",
+   "Visas",
+   "Flights"
+  ],
+  "drop": {
+   "n": 4,
+   "w": 200,
+   "h": 196,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "en",
+  "w": 768,
+  "rota": {
+   "from": "GB",
+   "to": "NP"
+  },
+  "bg": "url(\"/foto/np-800.webp\")",
+  "cap": "Gokyo Lake · Photo: Vyacheslav Argenberg, CC BY 4.0",
+  "sw": 768,
+  "iw": 768,
+  "menu": [
+   "Home",
+   "Countries",
+   "Visas"
+  ],
+  "drop": {
+   "n": 5,
+   "w": 200,
+   "h": 242,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "en",
+  "w": 1440,
+  "rota": {
+   "from": "GB",
+   "to": "NP"
+  },
+  "bg": "url(\"/foto/np-1600.webp\")",
+  "cap": "Gokyo Lake · Photo: Vyacheslav Argenberg, CC BY 4.0",
+  "sw": 1440,
+  "iw": 1440,
+  "menu": [
+   "Home",
+   "Countries",
+   "Visas",
+   "Flights",
+   "Road trip",
+   "Prices"
+  ],
+  "drop": {
+   "n": 2,
+   "w": 200,
+   "h": 104,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "de",
+  "w": 360,
+  "rota": {
+   "from": "DE",
+   "to": "AL"
+  },
+  "bg": "url(\"/foto/al-800.webp\")",
+  "cap": "Lake Shkopet · Foto: Pudelek, CC BY-SA 4.0",
+  "sw": 360,
+  "iw": 360,
+  "menu": [
+   "Startseite",
+   "Länder",
+   "Visum",
+   "Flug"
+  ],
+  "drop": {
+   "n": 4,
+   "w": 200,
+   "h": 196,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "de",
+  "w": 768,
+  "rota": {
+   "from": "DE",
+   "to": "AL"
+  },
+  "bg": "url(\"/foto/al-800.webp\")",
+  "cap": "Lake Shkopet · Foto: Pudelek, CC BY-SA 4.0",
+  "sw": 768,
+  "iw": 768,
+  "menu": [
+   "Startseite",
+   "Länder",
+   "Visum"
+  ],
+  "drop": {
+   "n": 5,
+   "w": 200,
+   "h": 242,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "de",
+  "w": 1440,
+  "rota": {
+   "from": "DE",
+   "to": "AL"
+  },
+  "bg": "url(\"/foto/al-1600.webp\")",
+  "cap": "Lake Shkopet · Foto: Pudelek, CC BY-SA 4.0",
+  "sw": 1440,
+  "iw": 1440,
+  "menu": [
+   "Startseite",
+   "Länder",
+   "Visum",
+   "Flug",
+   "Autoreise",
+   "Preise"
+  ],
+  "drop": {
+   "n": 2,
+   "w": 200,
+   "h": 104,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "ar",
+  "w": 360,
+  "rota": {
+   "from": "SA",
+   "to": "MA"
+  },
+  "bg": "url(\"/foto/ma-800.webp\")",
+  "cap": "Chefchaouen · صورة: Fbrandao.1963, CC BY-SA 4.0",
+  "sw": 360,
+  "iw": 360,
+  "menu": [
+   "الرئيسية",
+   "الدول",
+   "التأشيرات",
+   "الرحلات"
+  ],
+  "drop": {
+   "n": 4,
+   "w": 200,
+   "h": 205,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "ar",
+  "w": 768,
+  "rota": {
+   "from": "SA",
+   "to": "MA"
+  },
+  "bg": "url(\"/foto/ma-800.webp\")",
+  "cap": "Chefchaouen · صورة: Fbrandao.1963, CC BY-SA 4.0",
+  "sw": 768,
+  "iw": 768,
+  "menu": [
+   "الرئيسية",
+   "الدول",
+   "التأشيرات"
+  ],
+  "drop": {
+   "n": 5,
+   "w": 200,
+   "h": 253,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "ar",
+  "w": 1440,
+  "rota": {
+   "from": "SA",
+   "to": "MA"
+  },
+  "bg": "url(\"/foto/ma-1600.webp\")",
+  "cap": "Chefchaouen · صورة: Fbrandao.1963, CC BY-SA 4.0",
+  "sw": 1440,
+  "iw": 1440,
+  "menu": [
+   "الرئيسية",
+   "الدول",
+   "التأشيرات",
+   "الرحلات",
+   "بالسيارة",
+   "الأسعار"
+  ],
+  "drop": {
+   "n": 2,
+   "w": 200,
+   "h": 109,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "ja",
+  "w": 360,
+  "rota": {
+   "from": "JP",
+   "to": "IT"
+  },
+  "bg": "url(\"/foto/it-800.webp\")",
+  "cap": "Colosseum, Roma · 写真: Anil Öztas, CC BY 4.0",
+  "sw": 360,
+  "iw": 360,
+  "menu": [
+   "ホーム",
+   "国",
+   "ビザ",
+   "飛行機"
+  ],
+  "drop": {
+   "n": 4,
+   "w": 200,
+   "h": 196,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "ja",
+  "w": 768,
+  "rota": {
+   "from": "JP",
+   "to": "IT"
+  },
+  "bg": "url(\"/foto/it-800.webp\")",
+  "cap": "Colosseum, Roma · 写真: Anil Öztas, CC BY 4.0",
+  "sw": 768,
+  "iw": 768,
+  "menu": [
+   "ホーム",
+   "国",
+   "ビザ",
+   "飛行機"
+  ],
+  "drop": {
+   "n": 4,
+   "w": 200,
+   "h": 196,
+   "small": false,
+   "dialog": false
+  },
+  "err": []
+ },
+ {
+  "l": "ja",
+  "w": 1440,
+  "rota": {
+   "from": "JP",
+   "to": "IT"
+  },
+  "bg": "url(\"/foto/it-1600.webp\")",
+  "cap": "Colosseum, Roma · 写真: Anil Öztas, CC BY 4.0",
+  "sw": 1440,
+  "iw": 1440,
+  "menu": [
+   "ホーム",
+   "国",
+   "ビザ",
+   "飛行機",
+   "車",
+   "準備",
+   "料金",
+   "安全"
+  ],
+  "drop": null,
+  "err": []
+ },
+ {
+  "sayfa": "tr/ulke-tr",
+  "w": 360,
+  "img": [
+   "https://verotrip.com/foto/gr-480.webp",
+   "https://verotrip.com/foto/it-480.webp",
+   "https://verotrip.com/foto/de-480.webp",
+   "https://verotrip.com/foto/fr-480.webp",
+   "https://verotrip.com/foto/es-480.webp",
+   "https://verotrip.com/foto/nl-480.webp",
+   "https://verotrip.com/foto/gb-480.webp",
+   "https://verotrip.com/foto/us-480.webp",
+   "https://verotrip.com/foto/ge-480.webp",
+   "https://verotrip.com/foto/ae-480.webp",
+   "https://verotrip.com/foto/jp-480.webp",
+   "https://verotrip.com/foto/th-480.webp"
+  ]
+ },
+ {
+  "sayfa": "tr/ulke-tr",
+  "w": 1440,
+  "img": [
+   "https://verotrip.com/foto/gr-480.webp",
+   "https://verotrip.com/foto/it-480.webp",
+   "https://verotrip.com/foto/de-480.webp",
+   "https://verotrip.com/foto/fr-480.webp",
+   "https://verotrip.com/foto/es-480.webp",
+   "https://verotrip.com/foto/nl-480.webp",
+   "https://verotrip.com/foto/gb-480.webp",
+   "https://verotrip.com/foto/us-480.webp",
+   "https://verotrip.com/foto/ge-480.webp",
+   "https://verotrip.com/foto/ae-480.webp",
+   "https://verotrip.com/foto/jp-480.webp",
+   "https://verotrip.com/foto/th-480.webp"
+  ]
+ }
+]

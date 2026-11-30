@@ -1,24 +1,5 @@
 {
  "_not": "Main'de 30.11.2026 00:45 itibarıyla var olan, sahibine iletilmiş sorunlar (eski borç). PR'da uyarı olarak raporlanır, kırmızı yapmaz; listede olmayan YENİ bulgu kırmızı yapar. Düzelen sorunu silin (rapor 'artık görülmeyen' diye listeler). Yeni kayıt eklemek yalnız Test ve Nöbet + Kalite onayıyla.",
  "tarih": "2026-11-30",
- "sorunlar": [
-  {
-   "anahtar": "ulke-de/: etiket",
-   "tur": "Vize tutarlılığı: ters yön metni (vg yerine vt olmalı)",
-   "sahip": "SEO",
-   "ornek": "/en/ulke-de/: etiket vize (gerekli) ama metin serbest (Almanya vatandaşının Türkiye girişi metni)"
-  },
-  {
-   "anahtar": "ulke-jm/: etiket",
-   "tur": "Vize tutarlılığı: ters yön metni (vg yerine vt olmalı)",
-   "sahip": "SEO",
-   "ornek": "/en/ulke-jm/: etiket vizesiz ama metin gerekli (Jamaika vatandaşının Türkiye girişi metni)"
-  },
-  {
-   "anahtar": "ulke-mt/: etiket",
-   "tur": "Vize tutarlılığı: ters yön metni (vg yerine vt olmalı)",
-   "sahip": "SEO",
-   "ornek": "/en/ulke-mt/: etiket vize (gerekli) ama metin serbest (Malta vatandaşının Türkiye girişi metni)"
-  }
- ]
+ "sorunlar": []
 }

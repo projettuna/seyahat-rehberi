@@ -1,0 +1,61 @@
+// VeroTrip canlı kontrol (Test ve Nöbet): yayından sonra verotrip.com'u gerçek tarayıcıyla açar,
+// istenen sayfa × dil × genişlik için ekran görüntüsü ve rapor.json üretir.
+// Ortam: BASE (varsayılan https://verotrip.com), SAYFALAR ("/,/kara-yolu/"), DILLER ("tr,en,de,ar"), GENISLIKLER ("390,1440"), CIKTI ("canli").
+// Her görünümde: HTTP durumu, JS hatası, kırık görsel, yatay taşma (sayfa + modül), kesilen metin (…), logo boyu.
+// Sorun varsa çıkış kodu 1 (Actions kırmızı); görüntüler ve rapor her durumda artifact olarak yüklenir.
+const {chromium}=require('playwright');
+const fs=require('fs'),path=require('path');
+const liste=(v,d)=>(v||d).split(',').map(s=>s.trim()).filter(Boolean);
+const BASE=(process.env.BASE||'https://verotrip.com').replace(/\/$/,'');
+const SAYFALAR=liste(process.env.SAYFALAR,'/,/kara-yolu/,/ulkeler/').map(s=>('/'+s.replace(/^\/+/,'')).replace(/([^/])$/,'$1/'));
+const DILLER=liste(process.env.DILLER,'tr,en,de,ar').filter(l=>/^[a-z]{2}$/.test(l));
+const GEN=liste(process.env.GENISLIKLER,'390,1440').map(Number).filter(n=>n>=280&&n<=2560);
+const OUT=process.env.CIKTI||'canli';
+fs.mkdirSync(OUT,{recursive:true});
+
+function olc(){
+  const r={tasma:[],kesik:[],kirikGorsel:[],logo:null};
+  const tara=(doc,yer)=>{const e=doc.documentElement;if(e.scrollWidth>e.clientWidth+1)r.tasma.push(`${yer}${e.scrollWidth}>${e.clientWidth}px`);
+    for(const x of doc.querySelectorAll('body *')){if(!x.firstChild||x.offsetParent===null)continue;const s=getComputedStyle(x);
+      if(s.textOverflow==='ellipsis'&&x.scrollWidth>x.clientWidth+1)r.kesik.push(`${yer}${x.tagName.toLowerCase()}${x.className&&typeof x.className=='string'?'.'+x.className.split(' ')[0]:''} "${(x.innerText||'').trim().slice(0,40)}"`);}
+    for(const i of doc.querySelectorAll('img'))if(i.complete&&i.naturalWidth===0&&i.getAttribute('src'))r.kirikGorsel.push(yer+i.getAttribute('src').slice(0,100));};
+  tara(document,'');document.querySelectorAll('iframe').forEach(f=>{try{f.contentDocument&&tara(f.contentDocument,'modül: ')}catch(e){}});
+  const l=document.querySelector('.brand .mark, .brand svg, .brand img');if(l)r.logo=Math.round(l.getBoundingClientRect().height);
+  const h=[...document.querySelectorAll('[style*="background-image"]')].find(e=>e.getBoundingClientRect().top<600&&e.getBoundingClientRect().width>300);
+  r.girisFoto=h?(h.style.backgroundImage.match(/url\("?([^")]+)/)||[])[1]||'':'';
+  if(!r.girisFoto){const i=[...document.querySelectorAll('img')].find(e=>e.naturalWidth>300&&e.getBoundingClientRect().top<700);if(i)r.girisFoto=i.currentSrc||i.src;}
+  r.baslik=document.title;r.lang=document.documentElement.lang;r.dir=document.documentElement.dir||'ltr';
+  return r;
+}
+
+(async()=>{
+  const b=await chromium.launch();const sonuc=[];let sorun=0;
+  let sw='';try{const c=await b.newContext();const p=await c.newPage();const r=await p.goto(BASE+'/sw.js');sw=((await r.text()).match(/vt-[0-9a-z-]+/)||[''])[0];await c.close();}catch(e){sw='okunamadı: '+e.message.split('\n')[0].slice(0,80);}
+  for(const w of GEN){
+    const mob=w<768;const ctx=await b.newContext({viewport:{width:w,height:mob?844:900},isMobile:mob,hasTouch:mob,serviceWorkers:'block'});
+    await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0')}catch(e){}});
+    const p=await ctx.newPage();let hata=[];p.on('pageerror',e=>hata.push(e.message.split('\n')[0].slice(0,150)));
+    for(const L of DILLER)for(const s of SAYFALAR){
+      hata=[];const u=`/${L}${s}`;const ad=`${L}${s.replace(/\//g,'_')}${w}`.replace(/_+/g,'_');
+      let durum=0;try{const r=await p.goto(BASE+u,{waitUntil:'load',timeout:45000});durum=r?r.status():0;}catch(e){hata.push('açılmadı: '+e.message.split('\n')[0].slice(0,100));}
+      await p.waitForTimeout(1200);
+      let m={};try{m=await p.evaluate(olc);}catch(e){hata.push('ölçüm: '+e.message.split('\n')[0].slice(0,100));}
+      await p.screenshot({path:path.join(OUT,ad+'.png')}).catch(()=>{});
+      const sorunlar=[];if(durum>=400||durum===0)sorunlar.push(`HTTP ${durum}`);
+      if(hata.length)sorunlar.push(...hata.map(h=>'JS: '+h));
+      (m.tasma||[]).forEach(x=>sorunlar.push('yatay taşma: '+x));(m.kesik||[]).forEach(x=>sorunlar.push('kesilen metin: '+x));(m.kirikGorsel||[]).forEach(x=>sorunlar.push('kırık görsel: '+x));
+      if(m.logo!=null&&m.logo<(w>=1024?28:24))sorunlar.push(`logo küçük: ${m.logo}px`);
+      if(m.lang&&m.lang!==L)sorunlar.push(`lang="${m.lang}" (beklenen ${L})`);
+      sorun+=sorunlar.length;sonuc.push({sayfa:u,genislik:w,durum,goruntu:ad+'.png',sorunlar,...m});
+    }
+    await ctx.close();
+  }
+  await b.close();
+  const rapor={tarih:new Date().toISOString(),base:BASE,sw,sayfalar:SAYFALAR,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
+  fs.writeFileSync(path.join(OUT,'rapor.json'),JSON.stringify(rapor,null,1));
+  let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw} · ${sonuc.length} görünüm\n\n`;
+  const kotu=sonuc.filter(x=>x.sorunlar.length);
+  md+=kotu.length?`**${sorun} sorun, ${kotu.length} görünümde.**\n\n`+kotu.map(x=>`- ${x.sayfa} @${x.genislik}px: ${x.sorunlar.slice(0,5).join(' · ')}`).join('\n')+'\n':'**Sorun yok.**\n';
+  md+=`\n| Sayfa | px | HTTP | logo | giriş fotoğrafı |\n|---|---|---|---|---|\n`+sonuc.map(x=>`| ${x.sayfa} | ${x.genislik} | ${x.durum} | ${x.logo??''} | ${(x.girisFoto||'').split('/').pop()} |`).join('\n')+'\n';
+  fs.writeFileSync(path.join(OUT,'rapor.md'),md);console.log(md);process.exit(sorun?1:0);
+})();

@@ -12,8 +12,8 @@ HAYVAN = re.compile(r"gorilla|lemur|microcebus|syncerus|buffalo|búfalo|hippopot
 W = wd(); os.makedirs(os.path.join(D, "aday"), exist_ok=True); out = {}
 for iso, ekler in ist.items():
     w = W.get(iso, {}); cat = (w.get("cat") or "").replace(" ", "_"); ts = []
-    qs = ['incategory:"Featured_pictures_of_%s" filetype:bitmap' % cat, 'incategory:"Quality_images_of_%s" filetype:bitmap' % cat,
-          'incategory:"Valued_images_of_%s" filetype:bitmap' % cat] + ['"%s" %s filetype:bitmap filew:>2400' % (e, w.get("cat", "")) for e in ekler]
+    qs = ['%s filetype:bitmap filew:>2400' % e for e in ekler] + ['incategory:"Featured_pictures_of_%s" filetype:bitmap' % cat,
+          'incategory:"Quality_images_of_%s" filetype:bitmap' % cat, 'incategory:"Valued_images_of_%s" filetype:bitmap' % cat]
     for q in qs:
         try:
             r = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "list": "search", "srnamespace": 6, "srlimit": 50, "srsearch": q}))
@@ -26,7 +26,7 @@ for iso, ekler in ist.items():
         m = i.get("extmetadata", {}); kat = m.get("Categories", {}).get("value", "")
         if KOT.search(t + " " + kat) or HAYVAN.search(t + " " + kat) or MONTAJ.search(t): continue
         sec.append(t)
-        if len(sec) >= 10: break
+        if len(sec) >= 15: break
     out[iso] = []
     for n, t in enumerate(sec):
         r = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "titles": t, "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 480}))

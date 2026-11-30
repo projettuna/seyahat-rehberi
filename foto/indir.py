@@ -23,16 +23,19 @@ for iso, s in src.items():
         if not OK.match(lic): print("ATLANDI (lisans)", iso, lic); continue
         artist = html.unescape(re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", ""))).strip().split("\n")[0].strip()
         raw = os.path.join("/tmp", iso + ".jpg"); open(raw, "wb").write(get(i["thumburl"]))
-        for w, q, kb in ((1600, "52", 230), (800, "60", 90), (480, "62", 40)):
-            # Hız: kalite + üst sınır (webp:target-size), büyük dosya sitenin açılışını yavaşlatmasın
-            subprocess.run(["convert", raw, "-resize", f"{w}x>", "-strip", "-quality", q, "-define", "webp:method=6", "-define", f"webp:target-size={kb * 1000}", "-define", "webp:pass=6",
-                            os.path.join(D, f"{iso.lower()}-{w}.webp")], check=True)
+        for w, kb in ((1600, 170), (1200, 110), (800, 58), (480, 40)):
+            # Hız (mobil LCP): en yüksek kaliteden başlayıp dosya üst sınırın altına inene kadar kaliteyi düşür.
+            # webp:target-size kullanılmaz: sade fotoğrafları sınıra kadar şişiriyordu.
+            hedef = os.path.join(D, f"{iso.lower()}-{w}.webp")
+            for q in range(80, 29, -5):
+                subprocess.run(["convert", raw, "-resize", f"{w}x>", "-strip", "-quality", str(q), "-define", "webp:method=6", hedef], check=True)
+                if os.path.getsize(hedef) <= kb * 1024: break
         out[iso] = {"dosya": s["dosya"], "yer": s["yer"], "sahip": s.get("sahip") or artist[:120], "lisans": lic,
                     "lisans_url": m.get("LicenseUrl", {}).get("value", ""), "sayfa": i["descriptionurl"], "en": i["width"], "boy": i["height"]}
         print("OK", iso, lic, artist[:40])
     except Exception as ex:
         print("HATA", iso, ex)
 for f in os.listdir(D):
-    m = re.match(r"^([a-z]+)-(480|800|1600)\.webp$", f)
+    m = re.match(r"^([a-z]+)-(480|800|1200|1600)\.webp$", f)
     if m and m.group(1).upper() not in out: os.remove(os.path.join(D, f))
 json.dump({"kaynak": "Wikimedia Commons", "ulkeler": out}, open(os.path.join(D, "fotolar.json"), "w"), ensure_ascii=False, indent=1)

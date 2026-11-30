@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   zincir:
-    # Durdurmak için: Actions > Uptime zinciri > "Disable workflow", sonra açık çalıştırmayı "Cancel run".
-    # (Ya da depo değişkeni UPTIME_ZINCIR=kapali: sonraki halka hiç başlamaz.)
+    # Durdurmak için: Actions > Uptime zinciri > açık çalıştırmada "Cancel run" (iptal edilen halka yenisini başlatmaz).
+    # Kalıcı kapatma: ayrıca "Disable workflow" ya da depo değişkeni UPTIME_ZINCIR=kapali.
     if: vars.UPTIME_ZINCIR != 'kapali'
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -32,5 +32,5 @@ jobs:
             sleep 900
           done
       - name: Zinciri sürdür
-        if: always()
+        if: ${{ !cancelled() }}   # hata olsa da sürer; elle iptal zinciri durdurur
         run: gh workflow run uptime-zincir.yml -R "$R" --ref main

@@ -603,7 +603,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 // Modüllerin hangi dillerde hazır olduğu; "*" tüm alt sekmeler. Hazır olmayan dilde modül Türkçe açılır ve not gösterilir.
 const ALL = LANGS;
 const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":ALL}, "kara-yolu":{"*":ALL}, "basvuru":{"*":ALL},
-  "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
+  "vize":{"*":ALL}, "konsolosluk":{"*":ALL},
   "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}, "yol-uyari":{"*":ALL}, "etias-eta":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}

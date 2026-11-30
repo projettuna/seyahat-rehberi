@@ -75,6 +75,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu .mx{display:none}
 .mmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border:0;background:none;border-radius:10px;color:var(--muted);font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer}
 .mmore.on{color:var(--accent);font-weight:600}
+.mdrop{position:fixed;z-index:40;min-width:200px;max-width:min(280px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:grid;gap:2px;animation:mdIn .14s ease-out}
+.mdrop a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.mdrop a:hover,.mdrop a:focus-visible,.mdrop a[aria-current="page"]{background:var(--surface-2);outline:none}
+.mdrop a[aria-current="page"]{color:var(--accent);font-weight:600}
+.mdrop svg{width:18px;height:18px;flex:none;color:var(--accent)}
+@keyframes mdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mdrop{animation:none}}
 .msheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:85vh;border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 .msheet::backdrop{background:rgba(10,14,20,.45)}
 .mshead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
@@ -136,7 +143,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .hero>*{max-width:var(--w);margin-inline:auto}
 .hero .eyebrow{display:block;text-wrap:balance;font-size:14px;font-weight:500;color:inherit;opacity:.72;margin-bottom:var(--s4)}
 .hero .eyebrow::before{content:"";display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-inline-end:8px;margin-top:-2px}
-.hero h1{font-size:var(--t-display);line-height:1.04;letter-spacing:-.035em;max-width:14ch;color:inherit}
+.hero h1{font-size:var(--t-display);line-height:1.04;letter-spacing:-.035em;max-width:14ch;color:inherit;margin-inline:auto}
 .hero .lede{margin:var(--s4) auto 0;color:inherit;opacity:.7;max-width:46ch}
 .search{position:relative;max-width:36rem;margin:var(--s6) auto 0}
 .search svg{position:absolute;inset-inline-start:20px;top:50%;transform:translateY(-50%);color:#6b6c73;pointer-events:none}
@@ -163,16 +170,16 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .hero>*{position:relative;z-index:1}
 .rtwrap{position:relative}
 .hero{isolation:isolate}
-.hero>.hbg{max-width:none;margin:0;position:absolute;inset:-24px;z-index:-1;background:center/cover no-repeat;filter:blur(5px) saturate(1.05);opacity:0;transition:opacity .7s ease}
+.hero>.hbg{max-width:none;margin:0;position:absolute;inset:-24px;z-index:-1;background:center/cover no-repeat;filter:saturate(1.05);opacity:0;transition:opacity .7s ease}
 .hbg.on{opacity:1}
 .hero>.hbg.fl{filter:saturate(.8) brightness(.85);opacity:0}.hero>.hbg.fl.on{opacity:.9}
-.hero.ph::before{background-image:linear-gradient(180deg,rgba(8,14,26,.55),rgba(8,14,26,.72) 70%,var(--bg));-webkit-mask-image:none;mask-image:none;background-size:auto;z-index:0}
+.hero.ph::before{background-image:linear-gradient(180deg,rgba(8,14,26,.42),rgba(8,14,26,.6) 70%,var(--bg));-webkit-mask-image:none;mask-image:none;background-size:auto;z-index:0}
 .hero.ph{color:#fff}
 .hero.ph .lede,.hero.ph .eyebrow,.hero.ph .trust li{opacity:.9}
 .hero>.hcap{max-width:60%;margin:0;position:absolute;z-index:2;top:10px;inset-inline-end:max(var(--gut),calc(50% - var(--w)/2));font-size:11px;color:rgba(255,255,255,.75);max-width:60%;text-align:end}
 .hcap a{color:inherit}
 .hero:not(.ph) .hcap{display:none}
-@media (max-width:640px){.hero>.hcap{top:6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%}}
+@media (max-width:640px){.hero>.hcap{top:6px;font-size:10px;line-height:1.3;max-width:92%}}
 @media (prefers-reduced-motion:reduce){.hbg{transition:none}}
 /* Hero v3: iki sütun (metin + seçici), yanlarda boşluk yok; arka planda hafif nokta dokusu (harita hissi), görsel dosya yok. */
 .hero{background:linear-gradient(180deg,var(--hero-a,#eaf2fb),var(--bg) 92%)}
@@ -201,7 +208,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 @media (prefers-reduced-motion:reduce){.harc-line{animation:none;stroke-dasharray:none;stroke-opacity:.5}}
 .rt{max-width:44rem;margin:var(--s6) auto 0;text-align:start;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--r-l);box-shadow:0 1px 2px rgba(20,54,95,.06),0 22px 60px rgba(20,54,95,.14);padding:var(--s4);color:var(--ink)}
 .rtbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:var(--s3)}
-.rtc{display:grid;gap:6px;min-width:0}
+.rtc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}.rtsel{min-width:0}
 .rtl{font-size:var(--t-xs);font-weight:600;color:var(--muted);padding-inline-start:4px}
 .rtsel{position:relative;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px}
 .rtsel:focus-within{outline:3px solid var(--ring);outline-offset:1px}
@@ -213,10 +220,6 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .rtarrow{display:grid;place-items:center;width:36px;height:52px;color:var(--muted)}
 .rtarrow svg{width:20px;height:20px}
 [dir="rtl"] .rtarrow svg,[dir="rtl"] .rtroute i{transform:scaleX(-1)}
-.rtmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;min-height:20px}
-.rtguess{font-size:var(--t-xs);color:var(--muted)}
-.rtloc{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font:600 var(--t-xs) var(--f-body);color:var(--link);background:none;border:0;padding:4px 2px;cursor:pointer}
-.rtloc svg{width:16px;height:16px}
 .rtres:empty{display:none}
 .rtcard{display:grid;gap:var(--s3);margin-top:var(--s3);padding:var(--s4);background:var(--bg);border-radius:var(--r-m);animation:rtin .25s ease-out}
 @keyframes rtin{from{opacity:0;transform:translateY(4px)}}
@@ -247,7 +250,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .rtlist .flag{width:28px;height:21px;border-radius:4px}
 .rtlist .rtn{display:grid;gap:2px;min-width:0}
 .rtlist .rtn b{font-weight:600}
-.rtlist .rtn small{font-size:13px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rtlist .rtn small{font-size:13px;line-height:1.4;color:var(--muted);display:block}
 .rtlist .st{justify-self:end;text-align:center}
 .rthead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .rthead .flag{width:52px;height:39px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
@@ -348,7 +351,7 @@ main.secpage{gap:var(--s7)}
 .card{display:flex;flex-direction:column;gap:var(--s2);background:var(--surface);color:var(--ink);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 16px 40px rgba(29,29,31,.10)}
 .card b{font-family:var(--f-display);font-size:var(--t-h3);font-weight:700;line-height:1.3;letter-spacing:-.012em}
-.card .d{color:var(--muted);font-size:var(--t-sm);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .d{color:var(--muted);font-size:var(--t-sm)}
 .card .more{margin-top:auto;padding-top:var(--s2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--link);font-weight:600;font-size:var(--t-sm)}
 .card .more svg{width:16px;height:16px}
 .card .tag{font:500 12px var(--f-body);color:var(--muted)}
@@ -599,7 +602,7 @@ const CEVIRI = __CEVIRI__;
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 // Modüllerin hangi dillerde hazır olduğu; "*" tüm alt sekmeler. Hazır olmayan dilde modül Türkçe açılır ve not gösterilir.
 const ALL = LANGS;
-const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":["tr"]}, "kara-yolu":{"*":["tr"]}, "basvuru":{"*":["tr"]},
+const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":ALL}, "kara-yolu":{"*":ALL}, "basvuru":{"*":["tr"]},
   "vize":{"turk":["tr"], "giris":ALL}, "konsolosluk":{"yurtdisi":["tr"], "turkiyede":ALL},
   "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}, "yol-uyari":{"*":ALL}, "etias-eta":{"*":ALL}};
 let L = "tr";
@@ -742,7 +745,7 @@ function renderChrome(){
   // Telefonda alt çubuk: Ana sayfa + 3 ana bölüm + Menü (tüm bölümler açılır sayfada). Masaüstünde hepsi üst menüde.
   m.innerHTML = '<a href="#ana" class="mhome" title="'+esc(ui("home"))+'">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>'+
     DSEC.filter(s=>!s.gizli).map(s=>'<a href="#'+s.id+'" data-s="'+s.id+'" title="'+esc(sAd(s))+'"'+(NAV1.includes(s.id)?'':' class="mx"')+'>'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("")+
-    '<button type="button" class="mmore" id="mmore" aria-haspopup="dialog">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
+    '<button type="button" class="mmore" id="mmore" aria-haspopup="true" aria-expanded="false">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
@@ -959,7 +962,9 @@ const VPATH = location.protocol==="file:" ? "veri/" : "/veri/";
 const RT = {files:{}};
 const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).catch(()=>null));
 let RS = {}; try { RS = JSON.parse(localStorage.getItem("vt-rota")||"{}") || {}; } catch(e) {}
-const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||""})); } catch(e) {} };
+// Pasaport yalnız ziyaretçi seçtiyse tutulur ("sel":1). Eski sürümlerin dil/saat dilimi/konumdan tahmin edip kaydettiği pasaport silinir.
+const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||"", sel:RS.from?1:0})); } catch(e) {} };
+if (RS.from && !RS.sel){ RS.from = ""; rtSave(); }
 const HERO_ARC = '<svg class="harc" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="harc-g" x1="0" x2="1"><stop offset="0" stop-color="#5fa3e0" stop-opacity="0"/><stop offset=".25" stop-color="#5fa3e0"/><stop offset=".8" stop-color="#e0773a"/><stop offset="1" stop-color="#e0773a" stop-opacity="0"/></linearGradient></defs><path class="harc-dots" d="M-20 240 C 300 20, 900 20, 1220 240"/><path class="harc-line" pathLength="1" d="M-20 240 C 300 20, 900 20, 1220 240"/></svg>';
 function rtOpts(sel, any){ const ks = ["TR"].concat(Object.keys(ULKE.ulkeler).filter(i=>i!=="TR")).sort((a,b)=>cName(a).localeCompare(cName(b), L));
   return (any?'<option value="">'+esc(uu("rtAny"))+'</option>':'')+ks.map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(cName(i))+'</option>').join(""); }
@@ -967,24 +972,21 @@ function viewRoute(){
   if (RS.from===undefined || RS.from===null) RS.from = rtGuess();
   const f = RS.from || "", t = RS.to || "";
   return '<div class="rt" id="rt"><div class="rtbar">'+
-    '<label class="rtc"><span class="rtl">'+esc(uu("rtFrom"))+'</span><span class="rtsel">'+(f?flag(f):'<span class="flag"></span>')+'<select id="rtfrom">'+(f?'':'<option value=""></option>')+rtOpts(f)+'</select></span></label>'+
+    '<label class="rtc"><span class="rtl">'+esc(uu("rtFrom"))+'</span><span class="rtsel">'+(f?flag(f):'<span class="flag any">'+ico("pasaport")+'</span>')+'<select id="rtfrom">'+(f?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(f)+'</select></span></label>'+
     '<span class="rtarrow" aria-hidden="true">'+ico("arrow")+'</span>'+
     '<label class="rtc"><span class="rtl">'+esc(uu("rtTo"))+'</span><span class="rtsel">'+(t?flag(t):'<span class="flag any">'+ico("ulkeler")+'</span>')+'<select id="rtto">'+rtOpts(t, true)+'</select></span></label></div>'+
-    '<div class="rtmeta">'+(RS.guess&&!RS.touched?'<span class="rtguess">'+esc(uu("rtGuess"))+'</span>':'')+(navigator.geolocation?'<button type="button" id="rtloc" class="rtloc">'+ico("pin")+'<span>'+esc(uu("rtLoc"))+'</span></button>':'')+'</div>'+
     '<div id="rtres" class="rtres" aria-live="polite"></div><p class="rtpriv">'+esc(uu("rtPriv"))+'</p></div>';
 }
-// İlk ziyaret: cihazın dil bölgesi, sonra saat dilimi (izin istemeden). Konum yalnızca düğmeyle ve yalnızca cihazda ülkeye çevrilir.
-function rtGuess(){
-  for (const l of (navigator.languages||[navigator.language||""])){ const m = /-([A-Z]{2})$/i.exec(l||""); if (m && ULKE.ulkeler[m[1].toUpperCase()]){ RS.guess = 1; return m[1].toUpperCase(); } }
-  rtGet("tz.json").then(z=>{ let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch(e) {}
-    const c = z && z.tz[tz]; if (c && ULKE.ulkeler[c] && !RS.touched && !RS.from){ RS.from = c; RS.guess = 1; rtRefresh(); } });
-  return L==="tr" ? "TR" : "";
-}
+// Pasaport tahmin edilmez: dil, bölge ya da saat dilimi pasaportu göstermez (yanlış vize bilgisi riski). Ziyaretçi kendisi seçer.
+function rtGuess(){ return ""; }
 function rtRefresh(){ const el = document.getElementById("rt"); if (!el) return; el.outerHTML = viewRoute(); pathLinks(); rtShow(); }
 // Pasaport merkezli veri (İçerik): /veri/pasaport/<ISO>.json, yalnız seçilen pasaport yüklenir.
+// Not yalnız sayfanın dilinde varsa gösterilir; başka dile düşülmez (İçerik çevirileri not_i18n ile gelecek).
+const nL = x => (x && ((x.not_i18n||{})[L] || (x.not||{})[L])) || null;
 async function ppGet(f){ if (!f) return null; const [ix, j] = await Promise.all([rtGet("pasaport/index.json"), rtGet("pasaport/"+f+".json")]); return j && j.hedefler ? {ix:ix||{}, j} : null; }
-const ppStay = v => !v ? null : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
-function pvSrc(ix, k){ if (k==="turk-vatandaslari") return ["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
+const mfaAd = () => L==="tr" ? "T.C. Dışişleri Bakanlığı" : "Ministry of Foreign Affairs of Türkiye";
+const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
+function pvSrc(ix, k){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
   const a = ((ix.kaynaklar||{})[k]||[])[0]; return a ? [a.ad, a.url] : ["",""]; }
 const PP = {st:"", q:""};
 function viewPass(){
@@ -1021,16 +1023,16 @@ view.addEventListener("input", e=>{ if (e.target.id!=="ppq") return; PP.q = e.ta
 async function rtStatus(f, t){
   if (f===t) return {same:1};
   const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
-  if (f==="TR" && o.vt) return {d:o.vt[0], stay:o.vt[1], txt:L==="tr"?o.vt[2]:null, src:["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3};
-  if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2], src:["T.C. Dışişleri Bakanlığı","https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14};
+  if (f==="TR" && o.vt) return {d:o.vt[0], stay:ppStay(o.vt[1]), txt:L==="tr"?o.vt[2]:null, src:[mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3};
+  if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:L==="en"?of.vg[2]:null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14};
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
-  if (ph) return {d:ph.durum, stay:ppStay(ph.sure), txt:ph.not?(ph.not[L]||ph.not.en||ph.not.tr):null, src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
+  if (ph) return {d:ph.durum, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
   if (!p) return null;
   const k = (j.kaynaklar||[])[0] || {};
-  return {d:p.durum, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:p.not?(p.not[L]||p.not.en||p.not.tr):null, note:j.not_genel?(j.not_genel[L]||j.not_genel.en):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
+  return {d:p.durum, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
 }
 // Öne çıkan ülke rozetleri seçilen pasaporta göre; verisi olmayan rotada nötr "Bilgi yakında".
 const dPill = (d, i) => '<span class="st '+(d?(ST_CLS[d]||"plan"):"plan dwait")+'" data-dp="'+i+'">'+esc(d?((uu("st")||{})[d]||d):"…")+'</span>';
@@ -1055,7 +1057,7 @@ async function flagCols(iso){
 }
 function heroBg(){
   const el = document.getElementById("hbg"), cap = document.getElementById("hcap"), hero = el && el.parentNode; if (!el) return;
-  const iso = RS.to || RS.from, u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
+  const iso = RS.to || RS.from || "GR", u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
   const off = () => { hero.classList.remove("ph"); el.classList.remove("on","fl"); cap.innerHTML = ""; el.style.backgroundImage = ""; };
   if (!u){ off(); el.dataset.iso = ""; return; }
   if (el.dataset.iso === iso) return; el.dataset.iso = iso;
@@ -1066,7 +1068,7 @@ function heroBg(){
       el.classList.add("on","fl"); hero.classList.add("ph"); });
     return;
   }
-  const src = fotoP(iso)+"-480.webp", ft = u.ft, im = new Image();
+  const src = fotoP(iso)+(innerWidth*(devicePixelRatio||1) > 1100 ? "-1600.webp" : "-800.webp"), ft = u.ft, im = new Image();
   im.onload = ()=>{ if (el.dataset.iso!==iso) return; el.classList.remove("fl"); el.style.backgroundImage = 'url("'+src+'")'; el.classList.add("on"); hero.classList.add("ph");
     cap.innerHTML = esc(ft[0])+' · '+esc(uu("photo"))+': '+(ft[4]?'<a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>':esc(ft[1]))+', '+(ft[3]?'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a>':esc(ft[2])); };
   im.src = src;
@@ -1113,12 +1115,6 @@ view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" &
   RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();
   const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico("ulkeler")+'</span>';
   const g = document.querySelector(".rtguess"); if (g) g.remove(); rtShow(); });
-view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("#rtloc"); if (!b) return;
-  b.disabled = true; navigator.geolocation.getCurrentPosition(async pos=>{ const z = await rtGet("tz.json"); b.disabled = false; if (!z) return;
-    const la = pos.coords.latitude, lo = pos.coords.longitude; let best = null, bd = 1e9;
-    z.pts.forEach(p=>{ const dx = (p[1]-lo)*Math.cos(la*Math.PI/180), dy = p[0]-la, dd = dx*dx+dy*dy; if (dd<bd){ bd = dd; best = p[2]; } });
-    if (best && ULKE.ulkeler[best]){ RS.from = best; RS.guess = 1; RS.touched = 0; rtSave(); rtRefresh(); } },
-  ()=>{ b.disabled = false; const s = b.querySelector("span"); if (s) s.textContent = uu("rtLocErr"); }, {maximumAge:600000, timeout:10000, enableHighAccuracy:false}); });
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
@@ -1321,14 +1317,23 @@ function show(keepScroll){
   pathLinks();
 }
 window.addEventListener("hashchange", ()=>show());
+function mClose(){ const d = document.getElementById("mdrop"); if (d) d.remove(); const b = document.getElementById("mmore"); if (b) b.setAttribute("aria-expanded","false"); }
+addEventListener("keydown", e=>{ if (e.key==="Escape" && document.getElementById("mdrop")){ mClose(); const b = document.getElementById("mmore"); if (b) b.focus(); } });
+addEventListener("resize", mClose); addEventListener("hashchange", mClose);
 document.addEventListener("click", e=>{
   const mb = e.target.closest && e.target.closest("#mmore");
-  if (mb){ let d = document.getElementById("msheet"); if (!d){ d = document.createElement("dialog"); d.id = "msheet"; d.className = "msheet"; document.body.appendChild(d);
-      d.addEventListener("click", ev=>{ if (ev.target===d || (ev.target.closest && (ev.target.closest("a") || ev.target.closest(".mclose")))) d.close(); }); }
-    d.innerHTML = '<div class="mshead"><b>'+esc(uu("more"))+'</b><button type="button" class="mclose" aria-label="'+esc(uu("close"))+'">×</button></div><nav>'+
-      '<a href="#ana">'+ico("ana")+'<span><b>'+esc(ui("home"))+'</b></span></a>'+
-      DSEC.filter(s=>!s.gizli).map(s=>'<a href="#'+s.id+'">'+ico(s.id)+'<span><b>'+esc(sAd(s))+'</b><small>'+esc(sKisa(s))+'</small></span></a>').join("")+'</nav>';
-    pathLinks(); d.showModal(); return; }
+  const dd = document.getElementById("mdrop");
+  if (mb){ if (dd){ mClose(); return; }
+    const m = document.getElementById("menu"), wide = innerWidth >= 720, cur = (m.querySelector('a[aria-current="page"]')||{}).dataset;
+    const ids = DSEC.filter(s=>!s.gizli).map(s=>s.id).filter(id=>{ const a = m.querySelector('a[data-s="'+id+'"]'); return !a || !a.offsetParent; });
+    const d = document.createElement("nav"); d.id = "mdrop"; d.className = "mdrop"; d.setAttribute("aria-label", uu("more"));
+    d.innerHTML = ids.map(id=>'<a href="#'+id+'"'+(cur&&cur.s===id?' aria-current="page"':'')+'>'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("");
+    document.body.appendChild(d); pathLinks();
+    const r = mb.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl";
+    if (wide){ d.style.top = (r.bottom + 8)+"px"; if (rtl) d.style.left = Math.max(12, r.left)+"px"; else d.style.right = Math.max(12, innerWidth - r.right)+"px"; }
+    else { d.style.bottom = (innerHeight - r.top + 8)+"px"; d.style[rtl ? "left" : "right"] = "12px"; }
+    mb.setAttribute("aria-expanded", "true"); const f = d.querySelector("a"); if (f) f.focus({preventScroll:true}); return; }
+  if (dd && !(e.target.closest && e.target.closest("#mdrop") && !e.target.closest("a"))) mClose();
   const gb = e.target.closest && e.target.closest("#goback");
   if (gb){ if (NAVD.n > 0) history.back(); else location.hash = gb.dataset.up || "ana"; }
 });

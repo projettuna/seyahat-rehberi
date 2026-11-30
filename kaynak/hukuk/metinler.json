@@ -52,7 +52,8 @@
     [
      "3. Yalnızca cihazınızda kalan bilgiler",
      [
-      "Dil, tema ve çerez tercihiniz tarayıcınızın yerel deposunda tutulur. \"Seyahatim\" özelliğine girdiğiniz seyahatler, kontrol listesi işaretleri ve izin kayıtları yalnızca cihazınızda (IndexedDB) saklanır; sunucumuza gönderilmez. Konum izni verirseniz konumunuz cihazınızda yalnızca bulunduğunuz ülkeyi bulmak için kullanılır ve kaydedilmez. Bu bilgileri tarayıcı verilerini silerek ya da \"Seyahatim\"deki silme düğmesiyle istediğiniz an silebilirsiniz."
+      "Dil, tema ve çerez tercihiniz tarayıcınızın yerel deposunda tutulur. \"Seyahatim\" özelliğine girdiğiniz seyahatler, kontrol listesi işaretleri ve izin kayıtları yalnızca cihazınızda (IndexedDB) saklanır; sunucumuza gönderilmez. Konum izni verirseniz konumunuz cihazınızda yalnızca bulunduğunuz ülkeyi bulmak için kullanılır ve kaydedilmez. Bu bilgileri tarayıcı verilerini silerek ya da \"Seyahatim\"deki silme düğmesiyle istediğiniz an silebilirsiniz.",
+      "Ana sayfadaki pasaport ve nereden-nereye seçiminiz yalnızca tarayıcınızda (localStorage) saklanır ve bize gönderilmez. Ana sayfa konumunuzu kullanmaz; konum yalnızca Seyahatim'de, izin verirseniz, bulunduğunuz ülkeyi bulmak için cihazınızda kullanılır ve kaydedilmez. Bu bilgiyi tarayıcı verilerini silerek kaldırabilirsiniz."
      ]
     ],
     [
@@ -202,7 +203,8 @@
     [
      "3. Information that stays on your device",
      [
-      "Your language, theme and cookie choice are kept in your browser's local storage. Trips, checklist ticks and consent records you enter in \"My trips\" are stored only on your device (IndexedDB) and are not sent to our server. If you allow location, it is used on your device only to find the country you are in and is not stored. You can delete this information at any time by clearing your browser data or with the delete button in \"My trips\"."
+      "Your language, theme and cookie choice are kept in your browser's local storage. Trips, checklist ticks and consent records you enter in \"My trips\" are stored only on your device (IndexedDB) and are not sent to our server. If you allow location, it is used on your device only to find the country you are in and is not stored. You can delete this information at any time by clearing your browser data or with the delete button in \"My trips\".",
+      "Your passport and from-to selection on the home page is stored only in your browser (localStorage) and is not sent to us. The home page does not use your location; location is used only in My trips, if you allow it, on your device to find the country you are in, and is not stored. You can remove it by clearing your browser data."
      ]
     ],
     [
@@ -352,7 +354,8 @@
     [
      "3. Daten, die auf Ihrem Gerät bleiben",
      [
-      "Sprache, Design und Cookie-Wahl werden im lokalen Speicher Ihres Browsers abgelegt. Reisen, Checklisten-Häkchen und Einwilligungen, die Sie unter \"Meine Reisen\" eingeben, werden nur auf Ihrem Gerät (IndexedDB) gespeichert und nicht an unseren Server gesendet. Erlauben Sie den Standort, wird er auf Ihrem Gerät nur zur Bestimmung Ihres Landes verwendet und nicht gespeichert. Sie können diese Daten jederzeit durch Löschen der Browserdaten oder mit der Löschtaste unter \"Meine Reisen\" entfernen."
+      "Sprache, Design und Cookie-Wahl werden im lokalen Speicher Ihres Browsers abgelegt. Reisen, Checklisten-Häkchen und Einwilligungen, die Sie unter \"Meine Reisen\" eingeben, werden nur auf Ihrem Gerät (IndexedDB) gespeichert und nicht an unseren Server gesendet. Erlauben Sie den Standort, wird er auf Ihrem Gerät nur zur Bestimmung Ihres Landes verwendet und nicht gespeichert. Sie können diese Daten jederzeit durch Löschen der Browserdaten oder mit der Löschtaste unter \"Meine Reisen\" entfernen.",
+      "Ihre Pass- und Von-nach-Auswahl auf der Startseite wird nur in Ihrem Browser (localStorage) gespeichert und nicht an uns gesendet. Die Startseite verwendet Ihren Standort nicht; der Standort wird nur unter Meine Reisen mit Ihrer Erlaubnis auf Ihrem Gerät genutzt, um das Land zu bestimmen, in dem Sie sich befinden, und nicht gespeichert. Sie können sie durch Löschen der Browserdaten entfernen."
      ]
     ],
     [
@@ -502,7 +505,8 @@
     [
      "3. Informations qui restent sur votre appareil",
      [
-      "Votre langue, votre thème et votre choix de cookies sont conservés dans le stockage local du navigateur. Les voyages, cases cochées et consentements saisis dans « Mes voyages » sont stockés uniquement sur votre appareil (IndexedDB) et ne sont pas envoyés à notre serveur. Si vous autorisez la localisation, elle sert uniquement, sur votre appareil, à déterminer le pays où vous êtes et n’est pas enregistrée. Vous pouvez effacer ces informations à tout moment en supprimant les données du navigateur ou avec le bouton de suppression de « Mes voyages »."
+      "Votre langue, votre thème et votre choix de cookies sont conservés dans le stockage local du navigateur. Les voyages, cases cochées et consentements saisis dans « Mes voyages » sont stockés uniquement sur votre appareil (IndexedDB) et ne sont pas envoyés à notre serveur. Si vous autorisez la localisation, elle sert uniquement, sur votre appareil, à déterminer le pays où vous êtes et n’est pas enregistrée. Vous pouvez effacer ces informations à tout moment en supprimant les données du navigateur ou avec le bouton de suppression de « Mes voyages ».",
+      "Votre choix de passeport et de départ-arrivée sur la page d’accueil est enregistré uniquement dans votre navigateur (localStorage) et ne nous est pas envoyé. La page d’accueil n’utilise pas votre position ; la position n’est utilisée que dans Mes voyages, si vous l’autorisez, sur votre appareil pour trouver le pays où vous êtes, et n’est pas enregistrée. Vous pouvez le supprimer en effaçant les données du navigateur."
      ]
     ],
     [
@@ -652,7 +656,8 @@
     [
      "3. Gegevens die op uw apparaat blijven",
      [
-      "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\"."
+      "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\".",
+      "Uw paspoort- en van-naar-keuze op de startpagina wordt alleen in uw browser (localStorage) opgeslagen en niet naar ons verzonden. De startpagina gebruikt uw locatie niet; de locatie wordt alleen in Mijn reizen gebruikt, als u dat toestaat, op uw apparaat om het land te bepalen waar u bent, en wordt niet opgeslagen. U kunt dit verwijderen door uw browsergegevens te wissen."
      ]
     ],
     [
@@ -802,7 +807,8 @@
     [
      "3. Información que se queda en su dispositivo",
      [
-      "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes»."
+      "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes».",
+      "Su selección de pasaporte y de origen y destino en la página de inicio se guarda solo en su navegador (localStorage) y no se nos envía. La página de inicio no utiliza su ubicación; la ubicación solo se usa en Mis viajes, si lo permite, en su dispositivo para saber en qué país se encuentra, y no se guarda. Puede eliminarla borrando los datos del navegador."
      ]
     ],
     [
@@ -952,7 +958,8 @@
     [
      "3. Informazioni che restano sul suo dispositivo",
      [
-      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi»."
+      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
+      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la tua posizione; la posizione è usata solo in I miei viaggi, se lo consenti, sul dispositivo per trovare il paese in cui ti trovi, e non viene salvata. Puoi rimuoverla cancellando i dati del browser."
      ]
     ],
     [
@@ -1102,7 +1109,8 @@
     [
      "3. Данные, которые остаются на вашем устройстве",
      [
-      "Язык, тема и выбор по cookie хранятся в локальном хранилище браузера. Поездки, отметки и согласия в разделе «Мои поездки» хранятся только на вашем устройстве (IndexedDB) и не отправляются на наш сервер. Если вы разрешите геолокацию, она используется на устройстве только для определения страны и не сохраняется. Эти данные можно удалить в любой момент, очистив данные браузера или кнопкой удаления в «Мои поездки»."
+      "Язык, тема и выбор по cookie хранятся в локальном хранилище браузера. Поездки, отметки и согласия в разделе «Мои поездки» хранятся только на вашем устройстве (IndexedDB) и не отправляются на наш сервер. Если вы разрешите геолокацию, она используется на устройстве только для определения страны и не сохраняется. Эти данные можно удалить в любой момент, очистив данные браузера или кнопкой удаления в «Мои поездки».",
+      "Ваш выбор паспорта и маршрута «откуда–куда» на главной странице хранится только в браузере (localStorage) и не передаётся нам. Главная страница не использует ваше местоположение; оно используется только в разделе «Мои поездки», если вы разрешите, на вашем устройстве, чтобы определить страну, где вы находитесь, и не сохраняется. Удалить эти данные можно, очистив данные браузера."
      ]
     ],
     [
@@ -1252,7 +1260,8 @@
     [
      "3. معلومات تبقى على جهازك",
      [
-      "تُحفظ لغتك والمظهر واختيارك لملفات الارتباط في التخزين المحلي للمتصفح. الرحلات والعلامات والموافقات التي تدخلها في «رحلاتي» تُحفظ على جهازك فقط (IndexedDB) ولا تُرسل إلى خادمنا. إذا سمحت بالموقع الجغرافي فيُستخدم على جهازك فقط لمعرفة البلد الذي أنت فيه ولا يُحفظ. يمكنك حذف هذه المعلومات في أي وقت بمسح بيانات المتصفح أو بزر الحذف في «رحلاتي»."
+      "تُحفظ لغتك والمظهر واختيارك لملفات الارتباط في التخزين المحلي للمتصفح. الرحلات والعلامات والموافقات التي تدخلها في «رحلاتي» تُحفظ على جهازك فقط (IndexedDB) ولا تُرسل إلى خادمنا. إذا سمحت بالموقع الجغرافي فيُستخدم على جهازك فقط لمعرفة البلد الذي أنت فيه ولا يُحفظ. يمكنك حذف هذه المعلومات في أي وقت بمسح بيانات المتصفح أو بزر الحذف في «رحلاتي».",
+      "يُحفظ اختيارك لجواز السفر و«من–إلى» في الصفحة الرئيسية في متصفحك فقط (localStorage) ولا يُرسل إلينا. لا تستخدم الصفحة الرئيسية موقعك الجغرافي؛ يُستخدم الموقع فقط في «رحلاتي» إذا سمحت بذلك، على جهازك، لمعرفة الدولة التي توجد فيها، ولا يُحفظ. يمكنك حذفه بمسح بيانات المتصفح."
      ]
     ],
     [
@@ -1402,7 +1411,8 @@
     [
      "3. 仅保存在您设备上的信息",
      [
-      "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。"
+      "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。",
+      "您在首页选择的护照以及出发地和目的地仅保存在您的浏览器中（localStorage），不会发送给我们。首页不使用您的位置；仅在“我的行程”中经您允许后，在您的设备上用于确定您所在的国家，且不会保存。清除浏览器数据即可删除。"
      ]
     ],
     [
@@ -1552,7 +1562,8 @@
     [
      "3. 端末内にのみ残る情報",
      [
-      "言語、テーマ、Cookie の選択はブラウザのローカルストレージに保存されます。「マイトリップ」に入力した旅行、チェック、同意の記録は端末内（IndexedDB）にのみ保存され、当方のサーバーには送信されません。位置情報を許可した場合も、端末上で現在いる国を判定するためだけに使い、保存しません。これらはブラウザのデータ削除または「マイトリップ」の削除ボタンでいつでも消去できます。"
+      "言語、テーマ、Cookie の選択はブラウザのローカルストレージに保存されます。「マイトリップ」に入力した旅行、チェック、同意の記録は端末内（IndexedDB）にのみ保存され、当方のサーバーには送信されません。位置情報を許可した場合も、端末上で現在いる国を判定するためだけに使い、保存しません。これらはブラウザのデータ削除または「マイトリップ」の削除ボタンでいつでも消去できます。",
+      "トップページで選んだパスポートと出発地・目的地は、お使いのブラウザ（localStorage）にのみ保存され、当方には送信されません。トップページは位置情報を使用しません。位置情報は「マイ旅行」でのみ、許可した場合に端末上で現在いる国を調べるために使われ、保存されません。ブラウザのデータを消去すると削除できます。"
      ]
     ],
     [

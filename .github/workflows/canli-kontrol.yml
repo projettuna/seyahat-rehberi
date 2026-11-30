@@ -1,0 +1,48 @@
+# Test ve Nöbet: canlı kontrol. Yayından sonra (Yayın sorumlusu elle başlatır) verotrip.com'u gerçek tarayıcıyla açar;
+# istenen sayfa × dil × genişlik için ekran görüntüsü + rapor.json üretir ve "canli-kontrol" artifact'ı olarak yükler.
+# Sorun (HTTP hatası, JS hatası, taşma, kesilen metin, kırık görsel, küçük logo) varsa çalıştırma kırmızı olur.
+name: Canli kontrol
+on:
+  workflow_dispatch:
+    inputs:
+      sayfalar:
+        description: "Sayfalar, virgülle (ör. /,/kara-yolu/,/ulke-it/)"
+        default: "/,/kara-yolu/,/ulkeler/"
+      diller:
+        description: "Diller, virgülle"
+        default: "tr,en,de,ar"
+      genislikler:
+        description: "Genişlikler (px), virgülle"
+        default: "390,1440"
+permissions:
+  contents: read
+concurrency: { group: canli-kontrol, cancel-in-progress: false }
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Canlı siteyi kontrol et
+        env:
+          SAYFALAR: ${{ inputs.sayfalar }}
+          DILLER: ${{ inputs.diller }}
+          GENISLIKLER: ${{ inputs.genislikler }}
+          CIKTI: canli
+        run: |
+          set +e
+          node kaynak/test/canli-kontrol.js; k=$?
+          cat canli/rapor.md >> "$GITHUB_STEP_SUMMARY"
+          exit $k
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: canli-kontrol
+          path: canli/
+          retention-days: 14

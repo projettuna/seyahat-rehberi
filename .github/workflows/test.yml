@@ -10,17 +10,33 @@ on:
   schedule:
     - cron: "20 2 * * *"
   workflow_dispatch:
-  pull_request:   # her PR'da: hata varsa PR kırmızı düşer (yayın öncesi kapı)
+  pull_request:   # her PR'da: YENİ hata varsa PR kırmızı düşer (yayın öncesi kapı); eski borç kaynak/test/bilinen-sorunlar.json'da
+    types: [opened, synchronize, reopened, edited]
 permissions:
   contents: read
   issues: write
-concurrency: { group: islev-testi, cancel-in-progress: true }
+concurrency: { group: "islev-testi-${{ github.event.pull_request.number || github.ref }}", cancel-in-progress: true }
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - name: Sayfa kaybı kapısı (yalnızca PR)
+        if: github.event_name == 'pull_request'
+        env:
+          GOVDE: ${{ github.event.pull_request.body }}
+        run: |
+          # PR (birleştirme commit'i), main'in güncel halinde (HEAD^1) olan üretilmiş sayfaları (index.html) silmemeli; silinen her sayfa listelenir
+          git diff --name-only --diff-filter=D HEAD^1 HEAD -- '*/index.html' > silinen.txt || true
+          n=$(wc -l < silinen.txt)
+          echo "Silinen sayfa: $n"
+          if [ "$n" -gt 0 ]; then
+            { echo "## Sayfa kaybı: bu PR $n sayfayı siliyor"; echo; head -50 silinen.txt | sed 's/^/- /'; echo; echo "Bilerek kaldırılıyorsa yönlendirme ekleyin ve PR açıklamasına SAYFA-SILME-ONAYLI yazın."; } >> "$GITHUB_STEP_SUMMARY"
+            head -50 silinen.txt
+            printf '%s' "$GOVDE" | grep -qi 'SAYFA-SILME-ONAYLI' || exit 1
+          fi
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Playwright kur

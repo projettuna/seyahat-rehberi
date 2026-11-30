@@ -9,6 +9,7 @@ const BASE=(process.env.BASE||'http://localhost:8765').replace(/\/$/,'');
 const ALL=['tr','en','de','fr','nl','es','it','ru','ar','zh','ja'];
 const LANGS=process.env.HIZLI?['tr','es','ar','de']:ALL;
 const WIDTHS=[360,768,1024,1280,1440];
+const BILINEN=(()=>{try{return JSON.parse(fs.readFileSync(require('path').join(__dirname,'bilinen-sorunlar.json'),'utf8')).sorunlar||[]}catch(e){return[]}})();
 const PAGES=(process.env.SAYFALAR||'/,/ulkeler/,/fiyat/,/ulke-de/,/sihirbaz/,/seyahatim/').split(',');
 
 // Sayfada (ve modül iframe'lerinde) düzen sorunlarını bulur
@@ -76,10 +77,13 @@ function denetle(){
     await ctx.close();
   }
   await b.close();
-  const liste=[...bulgu].sort((a,b)=>b[1].length-a[1].length);
+  const hepsi=[...bulgu].sort((a,b)=>b[1].length-a[1].length);
+  const bil=hepsi.filter(([x])=>BILINEN.some(b=>x.includes(b.anahtar)));
+  const liste=hepsi.filter(([x])=>!BILINEN.some(b=>x.includes(b.anahtar)));
   const sure=Math.round((Date.now()-t0)/1000);
   let md=`# VeroTrip görsel düzen testi\n\n${new Date().toISOString().slice(0,16).replace('T',' ')} UTC · ${LANGS.length} dil × ${WIDTHS.join('/')} px · ${sayi} görünüm · ${sure} sn · sorumlu: Tasarım\n\n`;
   md+=liste.length?`**${liste.length} düzen sorunu bulundu.**\n\n`+liste.slice(0,80).map(([s,y])=>`- ${s}\n  ${y.length} görünümde, ör. ${y.slice(0,4).join(', ')}`).join('\n')+(liste.length>80?`\n- … ve ${liste.length-80} sorun daha`:'')+'\n':'**Düzen sorunu yok.**\n';
+  if(bil.length)md+=`\n## Bilinen sorunlar (uyarı, PR'ı düşürmez): ${bil.length}\n\n`+bil.slice(0,30).map(([x,y])=>`- ${x} (${y.length} görünüm)`).join('\n')+'\n';
   fs.writeFileSync('duzen-sonuc.md',md);fs.writeFileSync('duzen-sonuc.json',JSON.stringify(liste.map(([s,y])=>({sorun:s,yerler:y})),null,1));
   console.log(md);process.exit(liste.length?1:0);
 })();

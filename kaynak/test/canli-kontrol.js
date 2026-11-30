@@ -54,8 +54,8 @@ function olc(){
       await p.screenshot({path:path.join(OUT,ad+'.png')}).catch(()=>{});
       const sorunlar=[];if(durum>=400||durum===0)sorunlar.push(`HTTP ${durum}`);
       if(hata.length)sorunlar.push(...hata.map(h=>'JS: '+h));
-      (m.tasma||[]).forEach(x=>sorunlar.push('yatay taşma: '+x));(m.kesik||[]).forEach(x=>sorunlar.push('kesilen metin: '+x));for(const x of (m.kirikGorsel||[])){// tarayıcıda yüklenmemiş görünen görseli doğrudan iste: 200 ve görsel ise geçici sayılır
-        let ok=false;try{const r=await ctx.request.get(x,{timeout:15000});ok=r.ok()&&/^image\//.test(r.headers()['content-type']||'');}catch(e){}
+      (m.tasma||[]).forEach(x=>sorunlar.push('yatay taşma: '+x));(m.kesik||[]).forEach(x=>sorunlar.push('kesilen metin: '+x));for(const x of (m.kirikGorsel||[])){// yüklenmemiş görünen görseli tarayıcıda bir kez yeniden yükle: açılıp çözülürse geçici (uyarı), yoksa kırık
+        let ok=false;try{ok=await p.evaluate(u=>new Promise(res=>{const i=new Image();const t=setTimeout(()=>res(false),15000);i.onload=()=>{clearTimeout(t);res(i.naturalWidth>0)};i.onerror=()=>{clearTimeout(t);res(false)};i.src=u+(u.includes('?')?'&':'?')+'yeniden='+Date.now();}),x);}catch(e){}
         if(ok)(m.geciciGorsel=m.geciciGorsel||[]).push(x);else sorunlar.push('kırık görsel: '+x.replace(BASE,'').slice(0,100));}
       if(m.logo!=null&&m.logo<(w>=1024?28:24))sorunlar.push(`logo küçük: ${m.logo}px`);
       if(m.lang&&m.lang!==L)sorunlar.push(`lang="${m.lang}" (beklenen ${L})`);
@@ -70,6 +70,8 @@ function olc(){
   let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw}${beklenen?` (beklenen ${beklenen})`:''} · ${sonuc.length} görünüm\n\n`+(swUyumsuz?`**Yayın canlıya ulaşmadı: canlı sw ${sw}, beklenen ${beklenen}.**\n\n`:'');
   const kotu=sonuc.filter(x=>x.sorunlar.length);
   md+=kotu.length?`**${sorun} sorun, ${kotu.length} görünümde.**\n\n`+kotu.map(x=>`- ${x.sayfa} @${x.genislik}px: ${x.sorunlar.slice(0,5).join(' · ')}`).join('\n')+'\n':'**Sorun yok.**\n';
+  const gecici=sonuc.flatMap(x=>(x.geciciGorsel||[]).map(g=>`${x.sayfa} @${x.genislik}px: ${g.replace(BASE,'')}`));
+  if(gecici.length)md+=`\n## Geçici görseller (uyarı): ${gecici.length}\n\nTarayıcıda ilk denemede yüklenmedi, ikinci denemede açıldı. Tekrarlıyorsa Tasarım/BT'ye bildirin.\n\n`+gecici.slice(0,40).map(g=>`- ${g}`).join('\n')+'\n';
   md+=`\n| Sayfa | px | HTTP | logo | giriş fotoğrafı |\n|---|---|---|---|---|\n`+sonuc.map(x=>`| ${x.sayfa} | ${x.genislik} | ${x.durum} | ${x.logo??''} | ${(x.girisFoto||'').split('/').pop()} |`).join('\n')+'\n';
   fs.writeFileSync(path.join(OUT,'rapor.md'),md);console.log(md);process.exit(sorun?1:0);
 })();

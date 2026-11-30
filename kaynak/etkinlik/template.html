@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Güncel Etkinlikler</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,6 +124,8 @@ const UI = {
  zh:{eb:"活动 · 来自土耳其官方旅游指南", h1:"土耳其近期活动", lede:"按城市列出的音乐会、节庆、展览和体育赛事。来源：土耳其文化和旅游部官方旅游指南 GoTürkiye。", lang:"语言", all:"全部城市", until:"至", ongoing:"正在进行", src:"来源", checked:"最近核实", note:"时间为土耳其时间。门票和时间可能变动，出发前请查看活动官方页面。活动名称为英文。", empty:"该城市暂无即将举行的活动。", abroad:"其他国家的活动将在核实官方旅游来源后加入。"},
  ja:{eb:"イベント · トルコ公式旅行ガイドより", h1:"トルコのイベント情報", lede:"都市別のコンサート、フェスティバル、展覧会、スポーツイベント。出典：トルコ文化観光省の公式旅行ガイド GoTürkiye。", lang:"言語", all:"すべての都市", until:"まで", ongoing:"開催中", src:"出典", checked:"最終確認", note:"時刻はトルコ時間です。チケットや時間は変わることがあります。お出かけ前にイベントの公式ページをご確認ください。イベント名は英語表記です。", empty:"この都市で予定されているイベントはありません。", abroad:"他の国のイベントは、公式観光情報を確認したうえで追加します。"}
 };
+// Kaynak adı sayfa dilinde (TR'de veri dosyasındaki resmî ad). İçerik, 30.11.2026.
+const SRCN = {en:"GoTürkiye – the official travel guide of Türkiye (Ministry of Culture and Tourism / TGA)", de:"GoTürkiye – offizieller Reiseführer der Türkei (Ministerium für Kultur und Tourismus / TGA)", fr:"GoTürkiye – guide de voyage officiel de la Turquie (ministère de la Culture et du Tourisme / TGA)", nl:"GoTürkiye – officiële reisgids van Turkije (ministerie van Cultuur en Toerisme / TGA)", es:"GoTürkiye – guía de viaje oficial de Turquía (Ministerio de Cultura y Turismo / TGA)", it:"GoTürkiye – guida di viaggio ufficiale della Turchia (Ministero della Cultura e del Turismo / TGA)", ru:"GoTürkiye – официальный туристический путеводитель Турции (Министерство культуры и туризма / TGA)", ar:"GoTürkiye – الدليل السياحي الرسمي لتركيا (وزارة الثقافة والسياحة / TGA)", zh:"GoTürkiye – 土耳其官方旅游指南（文化和旅游部 / TGA）", ja:"GoTürkiye – トルコ公式旅行ガイド（文化観光省 / TGA）"};
 let L = "tr", city = "";
 try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (UI[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = UI[n] ? n : "en"; } } catch(e) {}
 if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
@@ -161,7 +164,7 @@ function setLang(l){
   ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U[k]);
   document.getElementById("langlbl").textContent = U.lang;
   document.getElementById("chips").setAttribute("aria-label", U.all);
-  document.getElementById("src").innerHTML = `${U.note} ${U.abroad}<br>${U.src}: <a href="${src.url}" target="_blank" rel="noopener">${esc(src.ad)}</a> · ${U.checked} ${D.son_kontrol.split("-").reverse().join(".")}.`;
+  document.getElementById("src").innerHTML = `${U.note} ${U.abroad}<br>${U.src}: <a href="${src.url}" target="_blank" rel="noopener">${esc(SRCN[l]||src.ad)}</a> · ${U.checked} ${D.son_kontrol.split("-").reverse().join(".")}.`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));

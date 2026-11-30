@@ -14,13 +14,16 @@ on:
       genislikler:
         description: "Genişlikler (px), virgülle"
         default: "390,1440"
+      beklenen_sw:
+        description: "Beklenen sw sürümü (boşsa main'deki sw.js); canlıda görünene kadar en fazla 10 dk beklenir"
+        default: ""
 permissions:
   contents: read
 concurrency: { group: canli-kontrol, cancel-in-progress: false }
 jobs:
   kontrol:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
@@ -34,6 +37,8 @@ jobs:
           SAYFALAR: ${{ inputs.sayfalar }}
           DILLER: ${{ inputs.diller }}
           GENISLIKLER: ${{ inputs.genislikler }}
+          BEKLENEN_SW: ${{ inputs.beklenen_sw }}
+          BEKLE_SN: "600"
           CIKTI: canli
         run: |
           set +e

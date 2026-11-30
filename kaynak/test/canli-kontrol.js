@@ -30,7 +30,12 @@ function olc(){
 
 (async()=>{
   const b=await chromium.launch();const sonuc=[];let sorun=0;
-  let sw='';try{const c=await b.newContext();const p=await c.newPage();const r=await p.goto(BASE+'/sw.js');sw=((await r.text()).match(/vt-[0-9a-z-]+/)||[''])[0];await c.close();}catch(e){sw='okunamadı: '+e.message.split('\n')[0].slice(0,80);}
+  // Yayın bitmeden koşmamak için: BEKLENEN_SW (boşsa depodaki sw.js) canlıda görünene kadar 30 sn'de bir, en fazla BEKLE_SN (600) bekle
+  const swOku=async()=>{try{const r=await fetch(BASE+'/sw.js?t='+Date.now(),{cache:'no-store'});return((await r.text()).match(/vt-[0-9a-z-]+/)||[''])[0];}catch(e){return'okunamadı: '+String(e.message||e).split('\n')[0].slice(0,80);}};
+  let beklenen=process.env.BEKLENEN_SW||'';if(!beklenen){try{beklenen=(fs.readFileSync(path.join(__dirname,'..','..','sw.js'),'utf8').match(/vt-[0-9a-z-]+/)||[''])[0];}catch(e){}}
+  let sw=await swOku();const t0=Date.now(),sinir=(+process.env.BEKLE_SN||600)*1000;
+  while(beklenen&&sw!==beklenen&&Date.now()-t0<sinir){console.log(`canlı sw ${sw}, beklenen ${beklenen}; 30 sn sonra yeniden`);await new Promise(r=>setTimeout(r,30000));sw=await swOku();}
+  const swUyumsuz=beklenen&&sw!==beklenen;if(swUyumsuz)console.log(`UYARI: ${Math.round((Date.now()-t0)/1000)} sn sonra canlı sw hâlâ ${sw}, beklenen ${beklenen}`);
   for(const w of GEN){
     const mob=w<768;const ctx=await b.newContext({viewport:{width:w,height:mob?844:900},isMobile:mob,hasTouch:mob,serviceWorkers:'block'});
     await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0')}catch(e){}});
@@ -51,9 +56,10 @@ function olc(){
     await ctx.close();
   }
   await b.close();
-  const rapor={tarih:new Date().toISOString(),base:BASE,sw,sayfalar:SAYFALAR,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
+  if(swUyumsuz)sorun++;
+  const rapor={tarih:new Date().toISOString(),base:BASE,sw,beklenenSw:beklenen,swUyumsuz,sayfalar:SAYFALAR,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
   fs.writeFileSync(path.join(OUT,'rapor.json'),JSON.stringify(rapor,null,1));
-  let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw} · ${sonuc.length} görünüm\n\n`;
+  let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw}${beklenen?` (beklenen ${beklenen})`:''} · ${sonuc.length} görünüm\n\n`+(swUyumsuz?`**Yayın canlıya ulaşmadı: canlı sw ${sw}, beklenen ${beklenen}.**\n\n`:'');
   const kotu=sonuc.filter(x=>x.sorunlar.length);
   md+=kotu.length?`**${sorun} sorun, ${kotu.length} görünümde.**\n\n`+kotu.map(x=>`- ${x.sayfa} @${x.genislik}px: ${x.sorunlar.slice(0,5).join(' · ')}`).join('\n')+'\n':'**Sorun yok.**\n';
   md+=`\n| Sayfa | px | HTTP | logo | giriş fotoğrafı |\n|---|---|---|---|---|\n`+sonuc.map(x=>`| ${x.sayfa} | ${x.genislik} | ${x.durum} | ${x.logo??''} | ${(x.girisFoto||'').split('/').pop()} |`).join('\n')+'\n';

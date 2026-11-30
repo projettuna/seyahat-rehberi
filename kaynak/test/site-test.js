@@ -289,7 +289,7 @@ async function vizeTutarlilik(b){
   const oku=()=>p.evaluate(()=>{
     let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
     const kod=el=>{if(!el)return null;const t=el.textContent.trim();return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
-    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st');
+    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st');
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
     const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}
@@ -307,6 +307,7 @@ async function vizeTutarlilik(b){
       let d;try{d=await oku();}catch(e){kotu.push(`${r}: okunamadı ${String(e).split('\n')[0].slice(0,80)}`);continue;}
       s[L]=d;const tr=s.tr||{};
       if(d.umuma&&d.umuma[0]==='?')kotu.push(`${r}: vize etiketi tanınmadı "${d.umuma.slice(1)}"`);
+      if(d.umuma&&!d.kpi)kotu.push(`${r}: Türk pasaportu seçili ama üst kartta vize etiketi yok`);
       if(d.kpi&&d.umuma&&d.kpi!==d.umuma)kotu.push(`${r}: üst kart (${d.kpi}) ile pasaport listesi (${d.umuma}) farklı`);
       if(L!=='tr'&&tr.umuma!==undefined&&d.umuma!==tr.umuma)kotu.push(`${r}: vize etiketi ${d.umuma}, TR sayfasında ${tr.umuma}`);
       const mk=metinKategori(d.metin),ek=kategori(d.umuma);

@@ -109,6 +109,10 @@
   "more": "Menü",
   "close": "Kapat",
   "withPass": "{c} pasaportuyla",
+  "ppPickD": "Bu sayfadaki ayrıntılı vize bilgisi seçtiğiniz pasaporta göre gösterilir. Önce pasaportunuzu seçin.",
+  "ppOwn": "Bu sizin kendi ülkeniz.",
+  "ppNoData": "{p} pasaportu için bu ülkeye ait, resmî kaynaktan doğrulanmış ayrıntılı vize bilgimiz henüz yok. Yola çıkmadan önce {c} makamlarının resmî kaynaklarından teyit edin.",
+  "ppGov": "{p} hükümetinin resmî seyahat bilgisi",
   "pickPass": "Pasaportunuzu seçin"
  },
  "en": {
@@ -221,6 +225,10 @@
   "more": "Menu",
   "close": "Close",
   "withPass": "With a passport of {c}",
+  "ppPickD": "Detailed visa information on this page depends on your passport. Choose your passport first.",
+  "ppOwn": "This is your own country.",
+  "ppNoData": "Passport: {p}. We do not yet have detailed visa information for this country verified from an official source. Check with the official sources of {c} before you travel.",
+  "ppGov": "Official travel information ({p} government)",
   "pickPass": "Choose your passport"
  },
  "de": {
@@ -333,6 +341,10 @@
   "more": "Menü",
   "close": "Schließen",
   "withPass": "Mit Pass von {c}",
+  "ppPickD": "Die genauen Visainformationen auf dieser Seite hängen von Ihrem Pass ab. Wählen Sie zuerst Ihren Pass.",
+  "ppOwn": "Das ist Ihr eigenes Land.",
+  "ppNoData": "Pass: {p}. Für dieses Land haben wir noch keine aus amtlicher Quelle geprüften Visainformationen. Prüfen Sie vor der Reise die amtlichen Quellen ({c}).",
+  "ppGov": "Amtliche Reiseinformationen der Regierung ({p})",
   "pickPass": "Pass auswählen"
  },
  "fr": {
@@ -445,6 +457,10 @@
   "more": "Menu",
   "close": "Fermer",
   "withPass": "Avec un passeport de {c}",
+  "ppPickD": "Les informations détaillées sur le visa dépendent de votre passeport. Choisissez d'abord votre passeport.",
+  "ppOwn": "C'est votre propre pays.",
+  "ppNoData": "Passeport : {p}. Nous n'avons pas encore d'informations détaillées sur le visa vérifiées auprès d'une source officielle pour ce pays. Vérifiez auprès des sources officielles du pays ({c}) avant de partir.",
+  "ppGov": "Informations officielles aux voyageurs du gouvernement ({p})",
   "pickPass": "Choisissez votre passeport"
  },
  "nl": {
@@ -557,6 +573,10 @@
   "more": "Menu",
   "close": "Sluiten",
   "withPass": "Met een paspoort van {c}",
+  "ppPickD": "De gedetailleerde visuminformatie op deze pagina hangt af van uw paspoort. Kies eerst uw paspoort.",
+  "ppOwn": "Dit is uw eigen land.",
+  "ppNoData": "Paspoort: {p}. Voor dit land hebben we nog geen gedetailleerde visuminformatie die met een officiële bron is gecontroleerd. Controleer vóór vertrek de officiële bronnen ({c}).",
+  "ppGov": "Officiële reisinformatie van de overheid ({p})",
   "pickPass": "Kies uw paspoort"
  },
  "es": {
@@ -669,6 +689,10 @@
   "more": "Menú",
   "close": "Cerrar",
   "withPass": "Con pasaporte de {c}",
+  "ppPickD": "La información detallada sobre visados de esta página depende de su pasaporte. Elija primero su pasaporte.",
+  "ppOwn": "Este es su propio país.",
+  "ppNoData": "Pasaporte: {p}. Aún no tenemos información detallada sobre visados para este país verificada en una fuente oficial. Antes de viajar, consulte las fuentes oficiales del país ({c}).",
+  "ppGov": "Información oficial para viajeros del gobierno ({p})",
   "pickPass": "Elija su pasaporte"
  },
  "it": {
@@ -781,6 +805,10 @@
   "more": "Menu",
   "close": "Chiudi",
   "withPass": "Con passaporto di {c}",
+  "ppPickD": "Le informazioni dettagliate sul visto in questa pagina dipendono dal tuo passaporto. Scegli prima il passaporto.",
+  "ppOwn": "Questo è il tuo Paese.",
+  "ppNoData": "Passaporto: {p}. Non abbiamo ancora informazioni dettagliate sul visto per questo Paese verificate da una fonte ufficiale. Prima di partire verifica presso le fonti ufficiali del Paese ({c}).",
+  "ppGov": "Informazioni ufficiali per i viaggiatori del governo ({p})",
   "pickPass": "Scegli il passaporto"
  },
  "ru": {
@@ -893,6 +921,10 @@
   "more": "Меню",
   "close": "Закрыть",
   "withPass": "С паспортом: {c}",
+  "ppPickD": "Подробная визовая информация на этой странице зависит от вашего паспорта. Сначала выберите паспорт.",
+  "ppOwn": "Это ваша собственная страна.",
+  "ppNoData": "Паспорт: {p}. Подробной визовой информации по этой стране, проверенной по официальному источнику, у нас пока нет. Перед поездкой уточните её в официальных источниках страны ({c}).",
+  "ppGov": "Официальная информация для путешественников, правительство ({p})",
   "pickPass": "Выберите паспорт"
  },
  "ar": {
@@ -1005,6 +1037,10 @@
   "more": "القائمة",
   "close": "إغلاق",
   "withPass": "بجواز سفر {c}",
+  "ppPickD": "تعتمد معلومات التأشيرة التفصيلية في هذه الصفحة على جواز سفرك. اختر جواز سفرك أولًا.",
+  "ppOwn": "هذا بلدك.",
+  "ppNoData": "جواز السفر: {p}. لا تتوفر لدينا بعد معلومات تأشيرة تفصيلية لهذا البلد موثّقة من مصدر رسمي. تحقّق قبل السفر من المصادر الرسمية للبلد ({c}).",
+  "ppGov": "معلومات السفر الرسمية لحكومة ({p})",
   "pickPass": "اختر جواز سفرك"
  },
  "zh": {
@@ -1117,6 +1153,10 @@
   "more": "菜单",
   "close": "关闭",
   "withPass": "持 {c} 护照",
+  "ppPickD": "本页详细签证信息取决于您的护照。请先选择护照。",
+  "ppOwn": "这是您本国。",
+  "ppNoData": "护照：{p}。我们暂无经官方来源核实的该国详细签证信息。出行前请向{c}官方渠道核实。",
+  "ppGov": "{p}政府官方旅行信息",
   "pickPass": "选择您的护照"
  },
  "ja": {
@@ -1229,6 +1269,10 @@
   "more": "メニュー",
   "close": "閉じる",
   "withPass": "{c} のパスポートで",
+  "ppPickD": "このページの詳しいビザ情報はパスポートによって異なります。まずパスポートを選んでください。",
+  "ppOwn": "あなた自身の国です。",
+  "ppNoData": "パスポート：{p}。この国について公式情報源で確認済みの詳しいビザ情報はまだありません。渡航前に{c}の公式情報源で確認してください。",
+  "ppGov": "{p}政府の公式渡航情報",
   "pickPass": "パスポートを選択"
  }
 }

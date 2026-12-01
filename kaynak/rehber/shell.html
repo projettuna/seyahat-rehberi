@@ -378,6 +378,7 @@ main.secpage{gap:var(--s7)}
 [dir="rtl"] .back{unicode-bidi:plaintext}
 .crumb{font-size:var(--t-sm);color:var(--muted);margin-inline-end:auto}
 .crumb::before{content:"/";margin-inline-end:var(--s3);opacity:.5}
+.modhead .scope{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-size:var(--t-xs);font-weight:600}
 .langnote{font-size:14px;color:var(--muted);background:var(--plan-soft);border-radius:999px;padding:6px 12px}
 .frame{width:100%;border:0;display:block;min-height:70vh;background:var(--bg)}
 .frame[hidden]{display:none}
@@ -758,6 +759,10 @@ function renderChrome(){
   document.getElementById("footnav").innerHTML = DSEC.map(s=>'<a href="#'+s.id+'">'+esc(sAd(s))+'</a>').join("");
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
 }
+// Kapsam etiketi (global uyum denetimi, bulgu 11): Türkiye'ye özel modüller başlıkta kimin için olduklarını söyler.
+const SCOPE = {"vize-turk":"scOut", "vize-yesil":"scOut", "basvuru":"scOut", "konsolosluk-yurtdisi":"scOut",
+  "vize-giris":"scIn", "konsolosluk-turkiyede":"scIn", "etkinlik":"scTr", "havalimani":"scTr", "saglik-asi":"scTr", "kara-yolu":"scRoad"};
+function scopeNote(id, sub){ const k = SCOPE[id+"-"+(sub||DEF_SUB[id]||"")] || SCOPE[id]; return k ? '<span class="scope">'+esc(uu(k))+'</span>' : ""; }
 function langNote(id, sub){
   const ls = modLangs(id, sub); if (ls.includes(L)) return "";
   return '<span class="langnote">'+esc(ui("onlyIn"))+' '+ls.map(l=>esc(CEVIRI[l].ad)).join(", ")+'</span>';
@@ -1332,7 +1337,7 @@ function show(keepScroll){
     cur = loc ? loc.s.id : (OLDSEC[MODULES[r.mod].bolum] || "ana");
     host.hidden = false; document.body.classList.add("mod");
     const sec = DSEC.find(s=>s.id===cur); ttl = fm ? fAd(fm) : mAd(r.mod);
-    view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+langNote(r.mod, r.sub)+'</div>'+howTo(r.mod);
+    view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+howTo(r.mod);
     const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) topNow();
     const want = r.sub || DEF_SUB[r.mod] || "";
     const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;

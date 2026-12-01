@@ -1,7 +1,7 @@
 /* VeroTrip service worker: çevrimdışı çalışma, seyahat uyarıları için cihazda bildirim, ileride push.
    Seyahatler ve izinler IndexedDB "verotrip"/"kv" deposunda (Seyahatim modülü yazar); hiçbiri sunucuya gitmez.
    Yayında bir dosya değişince SURUM'ü artırın. */
-const SURUM = "vt-2026-11-30l";
+const SURUM = "vt-2026-11-30p";
 const CORE = ["/", "/uyari-motoru.js", "/site.webmanifest", "/pwa.js", "/marka/icon-192.png", "/marka/icon-512.png", "/marka/bildirim-rozet-96.png", "/veri/seyahatim.json", "/uyarilar.json"];
 const FONT = "vt-font";
 
@@ -66,7 +66,7 @@ self.addEventListener("message", e => {
   if (!e.data) return;
   if (e.data.vt === "check") e.waitUntil(check());
   // İlk ziyarette sayfa service worker kurulmadan yüklenir; sayfa ve kullandığı dosyalar burada önbelleğe alınır ki çevrimdışı açılsın.
-  if (e.data.vt === "onbellek" && Array.isArray(e.data.urls)) e.waitUntil(caches.open(SURUM).then(c => Promise.all(e.data.urls.slice(0, 60).filter(u => { try { return new URL(u).origin === location.origin; } catch(x) { return false; } }).map(u => c.match(u).then(h => h || c.add(u).catch(() => null))))));
+  if (e.data.vt === "onbellek" && Array.isArray(e.data.urls)) e.waitUntil(caches.open(SURUM).then(c => Promise.all(e.data.urls.slice(0, 150).filter(u => { try { return new URL(u).origin === location.origin; } catch(x) { return false; } }).map(u => c.match(u).then(h => h || c.add(u).catch(() => null))))));
 });
 self.addEventListener("periodicsync", e => { if (e.tag === "vt-kontrol") e.waitUntil(check()); });
 // Push: ileride sunucudan gelecek bildirimler için. Gövde {title, body, url} ya da boş (boşsa cihazda kontrol yapılır).

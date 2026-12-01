@@ -2,7 +2,7 @@
  "_ui": {
   "eb": "Yurt dışında internet · fiyatlar sağlayıcıların kendi sayfalarından",
   "h1": "Yurt dışında internet ne kadar tutar?",
-  "lede": "Türk operatörlerinin yurt dışı paketleri ile eSIM uygulamalarını aynı tabloda karşılaştırın. Fiyatlar her sağlayıcının kendi sayfasından alındı; dövizli fiyatlar TL'ye çevrildi.",
+  "lede": "Gideceğiniz yere göre mobil internet seçeneklerini karşılaştırın: eSIM uygulamaları, Türk operatörlerinin yurt dışı paketleri ve Türkiye'ye gelenler için turist paketleri. Fiyatlar her sağlayıcının kendi sayfasından alındı.",
   "avrupa": "Avrupa paketleri",
   "dunya": "Çok ülkeli paketler",
   "gunluk": "Kendi tarifenizi yurt dışında kullanma (günlük ücret)",
@@ -15,7 +15,7 @@
   "tlgb": "TL/GB",
   "gunbasi": "TL/gün",
   "yaklasik": "yaklaşık",
-  "engelli": "Türkiye'den erişim engelli",
+  "engelli": "Türkiye'den erişim BTK kararıyla engelli (10.07.2025).",
   "op": "Türk operatörü, kendi hattınızla",
   "esim": "eSIM uygulaması",
   "kural": "Resmî bilgi",
@@ -23,14 +23,19 @@
   "src": "Kaynak",
   "open": "Sağlayıcının sayfası",
   "chk": "Son kontrol",
-  "nolink": "Sitesine bağlantı vermiyoruz.",
   "sira": "En ucuzdan pahalıya (TL karşılığına göre)",
   "m1": "Fiyatlar sağlayıcıların kendi sayfalarından alındı ve sık değişir; satın almadan önce sağlayıcıda kontrol edin. VeroTrip hiçbir paketi satmıyor ve bu karşılaştırmadan komisyon almıyor.",
-  "m2": "Dolar fiyatlar TCMB döviz satış kuruyla TL'ye çevrildi:"
+  "m2": "TL ile dolar arasında TCMB döviz satış kuru kullanıldı:",
+  "tr": "Türkiye'ye gelenler",
+  "hat": "Türk operatör hattım var",
+  "fiyatyok": "fiyat sayfada yazmıyor",
+  "turist": "Türk operatörü, turist paketi",
+  "reklam": "Reklam",
+  "reklam_d": "VeroTrip, {ad} ortağıdır; bu bağlantıdan komisyon alabiliriz, fiyat sizin için değişmez."
  },
  "engel": [
-  "Bazı eSIM sağlayıcılarına Türkiye'den erişim engelli",
-  "BTK'nın 10 Temmuz 2025 tarihli kararıyla Airalo, Holafly, Nomad ve Saily gibi yurt dışı eSIM sağlayıcılarının sitelerine ve uygulamalarına Türkiye'den erişim engellendi. Türk operatörlerinin kendi eSIM'leri bundan etkilenmiyor. Bu sağlayıcılar tabloda fiyatlarıyla yer alıyor ama sitelerine bağlantı vermiyoruz."
+  "Türkiye'de bazı yabancı eSIM sağlayıcılarına erişim engelli",
+  "BTK'nın 10 Temmuz 2025 tarihli kararıyla Airalo, Holafly, Nomad ve Saily gibi yabancı eSIM sağlayıcılarının sitelerine ve uygulamalarına Türkiye'den erişim engellendi. Türkiye'deyken bu sağlayıcıların sitesini ya da uygulamasını açamayabilirsiniz. Türk operatörlerinin hatları ve eSIM'leri bundan etkilenmiyor."
  ],
  "durdur": [
   "Paketsiz internette 250 TL sınırı",
@@ -42,10 +47,14 @@
  ],
  "uyum": [
   "Telefonunuz eSIM'i destekliyor mu?",
-  "eSIM paketleri ancak eSIM destekli ve operatör kilidi olmayan telefonlarda çalışır. Satın almadan önce telefonunuzun ayarlarından kontrol edin; eSIM'i genelde yola çıkmadan kurup varınca açmak gerekir."
+  "eSIM paketleri ancak eSIM destekli ve operatör kilidi olmayan telefonlarda çalışır. Satın almadan önce telefonunuzun ayarlarından kontrol edin."
  ],
  "kur": [
   "Kartla öderken kur farkına dikkat",
   "Dolarla satılan paketlerde bankanız kur farkı ya da yurt dışı işlem ücreti ekleyebilir. Karşılaştırırken kendi kartınızın ücretini de hesaba katın."
+ ],
+ "trhat": [
+  "Turist paketi nereden alınır?",
+  "Türk Telekom turist paketleri havalimanı bayilerinden ve Türk Telekom mağazalarından, Vodafone'un paketi havalimanındaki ve şehirdeki Vodafone mağazalarından alınıyor. Vodafone mağazada pasaport istiyor."
  ]
 }

@@ -1041,6 +1041,72 @@
     "ar": "لم يبدأ نظام ETIAS بعد، وأي موقع يطلب اليوم دفع رسوم مقابل ETIAS ليس رسميًا. أما تصريح ETA البريطاني فهو سارٍ.",
     "zh": "ETIAS尚未启动，目前任何要求为ETIAS付费的网站都不是官方网站。英国ETA已实施。",
     "ja": "ETIASはまだ始まっていません。現在ETIASの支払いを求めるサイトは公式ではありません。英国のETAは導入済みです。"
+   },
+   "kapsam": "global",
+   "kaynak": "https://travel-europe.europa.eu/etias"
+  },
+  {
+   "t": "2026-04-10",
+   "href": "https://travel-europe.europa.eu/ees",
+   "kaynak": "https://travel-europe.europa.eu/ees",
+   "kapsam": "global",
+   "kim": {
+    "tr": "AB dışından Avrupa'ya kısa süreli gidenler için",
+    "en": "For non-EU travellers on short trips to Europe",
+    "de": "Für Reisende aus Nicht-EU-Ländern bei Kurzaufenthalten in Europa",
+    "fr": "Pour les voyageurs non européens en court séjour en Europe",
+    "nl": "Voor reizigers van buiten de EU op korte reis naar Europa",
+    "es": "Para viajeros de fuera de la UE en estancias cortas en Europa",
+    "it": "Per viaggiatori extra UE in soggiorni brevi in Europa",
+    "ru": "Для путешественников из стран вне ЕС, едущих в Европу ненадолго",
+    "ar": "للمسافرين من خارج الاتحاد الأوروبي في زيارات قصيرة إلى أوروبا",
+    "zh": "适用于短期前往欧洲的非欧盟旅客",
+    "ja": "EU域外から短期でヨーロッパへ行く方向け"
+   },
+   "ad": {
+    "tr": "Avrupa'nın Giriş-Çıkış Sistemi (EES) 10 Nisan 2026'dan beri tam olarak çalışıyor; AB dışından gelen yolcuların ilk girişte parmak izi ve yüz fotoğrafı alınıyor.",
+    "en": "The EU Entry/Exit System (EES) has been fully operational since 10 April 2026; non-EU travellers give fingerprints and a facial image at their first entry.",
+    "de": "Das EU-Einreise-/Ausreisesystem (EES) ist seit dem 10. April 2026 voll in Betrieb; Reisende aus Nicht-EU-Ländern geben bei der ersten Einreise Fingerabdrücke und ein Gesichtsbild ab.",
+    "fr": "Le système d’entrée/sortie de l’UE (EES) fonctionne pleinement depuis le 10 avril 2026 ; les voyageurs non européens donnent leurs empreintes digitales et une image faciale lors de leur première entrée.",
+    "nl": "Het EU-inreis-uitreissysteem (EES) werkt sinds 10 april 2026 volledig; reizigers van buiten de EU geven bij hun eerste inreis vingerafdrukken en een gezichtsopname af.",
+    "es": "El Sistema de Entradas y Salidas de la UE (EES) funciona plenamente desde el 10 de abril de 2026; los viajeros de fuera de la UE dan sus huellas dactilares y una imagen facial en su primera entrada.",
+    "it": "Il sistema di ingressi/uscite dell’UE (EES) è pienamente operativo dal 10 aprile 2026; i viaggiatori extra UE forniscono impronte digitali e immagine del volto al primo ingresso.",
+    "ru": "Система въезда/выезда ЕС (EES) полностью работает с 10 апреля 2026 года; путешественники из стран вне ЕС при первом въезде сдают отпечатки пальцев и фото лица.",
+    "ar": "يعمل نظام الدخول والخروج الأوروبي (EES) بالكامل منذ 10 أبريل 2026؛ ويقدّم المسافرون من خارج الاتحاد الأوروبي بصمات الأصابع وصورة للوجه عند أول دخول.",
+    "zh": "欧盟出入境系统（EES）自2026年4月10日起全面运行；非欧盟旅客首次入境时需采集指纹和面部图像。",
+    "ja": "EUの出入国システム（EES）は2026年4月10日から全面運用されています。EU域外の旅行者は初回入国時に指紋と顔画像を登録します。"
+   }
+  },
+  {
+   "t": "2026-04-08",
+   "href": "https://www.gov.uk/eta",
+   "kaynak": "https://www.gov.uk/eta",
+   "kapsam": "global",
+   "kim": {
+    "tr": "Birleşik Krallık'a vizesiz gidenler için",
+    "en": "For visa-free travellers to the UK",
+    "de": "Für visumfreie Reisende ins Vereinigte Königreich",
+    "fr": "Pour les voyageurs sans visa vers le Royaume-Uni",
+    "nl": "Voor visumvrije reizigers naar het Verenigd Koninkrijk",
+    "es": "Para viajeros sin visado al Reino Unido",
+    "it": "Per chi va nel Regno Unito senza visto",
+    "ru": "Для безвизовых путешественников в Великобританию",
+    "ar": "للمسافرين إلى المملكة المتحدة دون تأشيرة",
+    "zh": "适用于免签前往英国的旅客",
+    "ja": "ビザなしで英国へ行く方向け"
+   },
+   "ad": {
+    "tr": "Birleşik Krallık ETA ücreti 8 Nisan 2026'dan beri 20 sterlin. Başvuru yalnızca gov.uk ya da resmî UK ETA uygulamasından yapılır.",
+    "en": "The UK ETA has cost £20 since 8 April 2026. Apply only on gov.uk or in the official UK ETA app.",
+    "de": "Die britische ETA kostet seit dem 8. April 2026 20 £. Beantragen Sie sie nur auf gov.uk oder in der offiziellen UK-ETA-App.",
+    "fr": "L’ETA britannique coûte 20 £ depuis le 8 avril 2026. Faites la demande uniquement sur gov.uk ou dans l’application officielle UK ETA.",
+    "nl": "De Britse ETA kost sinds 8 april 2026 £20. Vraag hem alleen aan op gov.uk of in de officiële UK ETA-app.",
+    "es": "La ETA británica cuesta 20 £ desde el 8 de abril de 2026. Solicítala solo en gov.uk o en la app oficial UK ETA.",
+    "it": "L’ETA britannica costa 20 £ dall’8 aprile 2026. Richiedila solo su gov.uk o nell’app ufficiale UK ETA.",
+    "ru": "С 8 апреля 2026 года британская ETA стоит 20 £. Подавайте заявку только на gov.uk или в официальном приложении UK ETA.",
+    "ar": "تبلغ رسوم تصريح ETA البريطاني 20 جنيهًا إسترلينيًا منذ 8 أبريل 2026. قدّم الطلب فقط عبر gov.uk أو تطبيق UK ETA الرسمي.",
+    "zh": "自2026年4月8日起，英国ETA费用为20英镑。请仅通过gov.uk或官方UK ETA应用申请。",
+    "ja": "英国ETAの料金は2026年4月8日から20ポンドです。申請はgov.ukまたは公式UK ETAアプリだけで行ってください。"
    }
   },
   {
@@ -1071,7 +1137,8 @@
     "ar": "تمديد تأشيرة الوصول في 12 جزيرة يونانية لعام آخر، لمدة تصل إلى 7 أيام (لمواطني تركيا).",
     "zh": "希腊12个岛屿的落地签证再延长一年，最长停留7天（适用于土耳其公民）。",
     "ja": "ギリシャの12の島での到着ビザが1年延長、最長7日間（トルコ国民対象）。"
-   }
+   },
+   "kapsam": "TR"
   },
   {
    "t": "2026-07",
@@ -1101,7 +1168,8 @@
     "ar": "لا يمكن للسيارات ذات اللوحات الأجنبية التي عليها رسوم طرق HGS غير مدفوعة مغادرة تركيا.",
     "zh": "有未缴HGS通行费欠款的外国牌照车辆无法离开土耳其。",
     "ja": "未払いのHGS通行料がある外国ナンバーの車はトルコから出国できません。"
-   }
+   },
+   "kapsam": "TR"
   },
   {
    "t": "2026-01-06",
@@ -1131,7 +1199,8 @@
     "ar": "بدأ تطبيق نظام الدخول والخروج الأوروبي (EES) على المعابر البرية البلغارية؛ توقّع فترات انتظار أطول.",
     "zh": "欧盟出入境系统（EES）已在保加利亚陆路口岸启用，等候时间可能更长。",
     "ja": "EUの出入国システム（EES）がブルガリアの陸路国境で開始。待ち時間が長くなる可能性があります。"
-   }
+   },
+   "kapsam": "TR"
   },
   {
    "t": "2025-07-10",
@@ -1161,7 +1230,8 @@
     "ar": "حُجب الوصول من تركيا إلى مزوّدي eSIM مثل Airalo وHolafly وNomad وSaily.",
     "zh": "Airalo、Holafly、Nomad 和 Saily 等 eSIM 服务商在土耳其已被屏蔽。",
     "ja": "Airalo、Holafly、Nomad、SailyなどのeSIMプロバイダーはトルコでブロックされています。"
-   }
+   },
+   "kapsam": "TR"
   }
  ],
  "populer": [

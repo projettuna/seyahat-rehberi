@@ -1246,8 +1246,9 @@ function viewPopular(){
     return '<a class="dest'+(o.ft?' ph':'')+'" href="'+ulkeLink(i)+'">'+(o.ft?'<span class="dimg"><img src="'+fotoP(i)+'-480.webp" srcset="'+fotoP(i)+'-480.webp 480w, '+fotoP(i)+'-800.webp 800w" sizes="(max-width:640px) 140px, 180px" alt="" loading="lazy" decoding="async" width="480" height="320">'+flag(i)+'</span>':flag(i))+'<b>'+esc(cName(i))+'</b>'+dPill(d, i)+'</a>'; }).join("")+'</div></section>';
 }
 function viewNews(){
-  const g = YAPI.guncel||[]; if (!g.length) return "";
-  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+n.href+'"><time>'+esc(dmy(n.t))+'</time><span>'+(n.kim?'<small class="nkim">'+esc(typeof n.kim==="string"?uu(n.kim):yT(n.kim))+'</small>':'')+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
+  // Ana sayfa yalnız global haberleri gösterir; kapsamı "TR" olanlar Türkiye sayfasına aittir (ülke odaklı yapı, 1.12).
+  const g = (YAPI.guncel||[]).filter(n=>n.kapsam!=="TR"); if (!g.length) return "";
+  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+esc(n.href)+'"'+(/^https?:/.test(n.href)?' rel="noopener" target="_blank"':'')+'><time>'+esc(dmy(n.t))+'</time><span>'+(n.kim?'<small class="nkim">'+esc(typeof n.kim==="string"?uu(n.kim):yT(n.kim))+'</small>':'')+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
 }
 // Arama: ülke adları (11 dil + Türkçe resmi ad + İngilizce ad) en üstte.
 function countryHits(q){

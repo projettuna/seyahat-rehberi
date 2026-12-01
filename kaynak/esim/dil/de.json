@@ -2,7 +2,7 @@
  "_ui": {
   "eb": "Mobiles Internet im Ausland · Preise von den Seiten der Anbieter",
   "h1": "Was kostet mobiles Internet im Ausland?",
-  "lede": "Vergleichen Sie die Auslandspakete türkischer Netzbetreiber und eSIM-Apps in einer Tabelle. Die Preise stammen von den Seiten der Anbieter; Fremdwährungspreise sind in Lira umgerechnet.",
+  "lede": "Vergleichen Sie mobiles Internet für Ihr Reiseziel: eSIM-Apps, Auslandspakete türkischer Netzbetreiber und Touristenpakete für Reisende in die Türkei. Die Preise stammen von den Seiten der Anbieter.",
   "avrupa": "Europa-Pakete",
   "dunya": "Pakete für mehrere Länder",
   "gunluk": "Eigenen türkischen Tarif im Ausland nutzen (Tagespreis)",
@@ -15,7 +15,7 @@
   "tlgb": "TRY/GB",
   "gunbasi": "TRY/Tag",
   "yaklasik": "ca.",
-  "engelli": "In der Türkei gesperrt",
+  "engelli": "Aus der Türkei per BTK-Entscheidung gesperrt (10.07.2025).",
   "op": "Türkischer Netzbetreiber, eigene Nummer",
   "esim": "eSIM-App",
   "kural": "Offiziell",
@@ -23,14 +23,19 @@
   "src": "Quelle",
   "open": "Seite des Anbieters",
   "chk": "Zuletzt geprüft",
-  "nolink": "Wir verlinken die Website nicht.",
-  "sira": "Günstigste zuerst (nach Lira-Wert)",
+  "sira": "Günstigste zuerst",
   "m1": "Die Preise stammen von den Seiten der Anbieter und ändern sich oft; prüfen Sie vor dem Kauf beim Anbieter. VeroTrip verkauft keine Pakete und erhält für diesen Vergleich keine Provision.",
-  "m2": "Dollarpreise wurden zum Devisen-Verkaufskurs der türkischen Zentralbank umgerechnet:"
+  "m2": "Lira und Dollar sind zum Verkaufskurs der türkischen Zentralbank umgerechnet:",
+  "tr": "Reise in die Türkei",
+  "hat": "Ich habe eine türkische Mobilfunknummer",
+  "fiyatyok": "Preis nicht auf der Seite angegeben",
+  "turist": "Türkischer Netzbetreiber, Touristenpaket",
+  "reklam": "Werbung",
+  "reklam_d": "VeroTrip ist Partner von {ad}; über diesen Link erhalten wir eventuell eine Provision, der Preis ändert sich für Sie nicht."
  },
  "engel": [
-  "Einige eSIM-Anbieter sind in der Türkei gesperrt",
-  "Nach einer Entscheidung der türkischen Telekom-Behörde BTK vom 10. Juli 2025 sind Websites und Apps ausländischer eSIM-Anbieter wie Airalo, Holafly, Nomad und Saily aus der Türkei nicht erreichbar. Die eSIMs türkischer Netzbetreiber sind nicht betroffen. Diese Anbieter stehen mit Preisen in der Tabelle, ihre Websites verlinken wir aber nicht."
+  "Einige ausländische eSIM-Anbieter sind in der Türkei gesperrt",
+  "Nach einer Entscheidung der türkischen Telekom-Behörde BTK vom 10. Juli 2025 sind Websites und Apps ausländischer eSIM-Anbieter wie Airalo, Holafly, Nomad und Saily aus der Türkei nicht erreichbar. In der Türkei lassen sich Website oder App dieser Anbieter womöglich nicht öffnen. Leitungen und eSIMs türkischer Netzbetreiber sind nicht betroffen."
  ],
  "durdur": [
   "250-TRY-Grenze für Auslandsdaten ohne Paket",
@@ -42,10 +47,14 @@
  ],
  "uyum": [
   "Unterstützt Ihr Handy eSIM?",
-  "eSIM-Pakete funktionieren nur auf Handys mit eSIM-Unterstützung und ohne Netzsperre. Prüfen Sie das vor dem Kauf in den Einstellungen; die eSIM wird meist vor der Reise installiert und bei Ankunft aktiviert."
+  "eSIM-Pakete funktionieren nur auf Handys mit eSIM-Unterstützung und ohne Netzsperre. Prüfen Sie das vor dem Kauf in den Einstellungen."
  ],
  "kur": [
   "Wechselkurs bei Kartenzahlung beachten",
   "Bei Paketen in Dollar kann Ihre Bank eine Umrechnungs- oder Auslandsgebühr berechnen. Rechnen Sie die Gebühren Ihrer Karte beim Vergleich mit ein."
+ ],
+ "trhat": [
+  "Wo gibt es Touristenpakete?",
+  "Türk Telekom verkauft seine Touristenpakete bei Händlern am Flughafen und in Türk-Telekom-Läden, Vodafone sein Paket in Vodafone-Läden am Flughafen und in der Stadt. Vodafone verlangt im Laden den Reisepass."
  ]
 }

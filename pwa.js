@@ -70,6 +70,26 @@
     LN.checkPermissions().then(function(p){ perm = map(p.display); fire(); kontrol(); }).catch(function(){});
     LN.addListener("localNotificationActionPerformed", function(a){ var u = a && a.notification && a.notification.extra && a.notification.extra.url; if (u) location.hash = u.replace(/^\/?/, "").replace(/^#?/, "#"); });
     if (APP) APP.addListener("appStateChange", function(s){ if (s.isActive) kontrol(); });
+    // Ana ekran kısayolları (Android shortcuts.xml, iOS Quick Actions) https://verotrip.com/#<anahtar> açar; kullanıcının dilindeki sayfaya gidilir.
+    var KIS = {seyahatim: 1, dogrulayici: 1, ulkeler: 1};
+    var git = function(u){
+      var m = /^https:\/\/verotrip\.com\/?#([a-z]+)$/.exec(u || ""); if (!m || !KIS[m[1]]) return;
+      var l = "tr"; try { l = localStorage.getItem("site-lang") || (document.documentElement.lang || "tr").slice(0, 2); } catch(e) {}
+      if (!/^[a-z]{2}$/.test(l)) l = "tr";
+      var hedef = "/" + l + "/" + m[1] + "/"; if (location.pathname !== hedef) location.href = hedef;
+    };
+    if (APP){ APP.addListener("appUrlOpen", function(d){ git(d && d.url); }); if (APP.getLaunchUrl) APP.getLaunchUrl().then(function(d){ var k = "vt-kisayol"; try { if (d && d.url && sessionStorage.getItem(k) !== d.url){ sessionStorage.setItem(k, d.url); git(d.url); } } catch(e) {} }).catch(function(){}); }
+    // Paylaşım: Android WebView'da navigator.share yok; rota kartı (resim) ve bağlantılar sistem paylaşım sayfasıyla paylaşılır.
+    var SH = C.Plugins.Share, FS = C.Plugins.Filesystem;
+    if (SH){
+      navigator.canShare = function(d){ return !!d && (!d.files || !!FS); };
+      navigator.share = function(d){
+        d = d || {}; var f = (d.files || [])[0];
+        var dosya = f && FS ? new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(f); })
+          .then(function(b64){ return FS.writeFile({path: String(f.name || "verotrip.png").replace(/[^a-z0-9._-]/gi, "-"), data: b64, directory: "CACHE"}); }).then(function(w){ return [w.uri]; }) : Promise.resolve(null);
+        return dosya.then(function(files){ var o = {title: d.title, text: d.text, url: d.url, dialogTitle: d.title}; if (files) o.files = files; return SH.share(o); });
+      };
+    }
     // İnternetsiz kullanım (uygulama): service worker yalnız önbellek için kaydedilir (bildirimler yukarıdaki yerel eklentiyle).
     // Günde bir kez bu dilin ana sayfası, Seyahatim ve kontrol listesi, kullandıkları dosyalar ve modül sayfaları önbelleğe alınır;
     // bağlantı yokken bu sayfalar ve cihazdaki seyahatler açılır.

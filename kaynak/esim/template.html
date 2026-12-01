@@ -133,8 +133,20 @@ a{color:var(--link);overflow-wrap:anywhere}
 .tag.kural{background:var(--ok-soft);color:var(--ok)} .tag.oneri{background:var(--line);color:var(--muted)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .sira{font-size:14px;color:var(--muted);margin:0}
+.sira summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px}
+.sira summary::-webkit-details-marker{display:none}
+.sira .nasil{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sira .nasil::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.sira[open] .nasil::after{transform:translateY(0) rotate(-135deg)}
+.sira p{margin:4px 0 8px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 [dir="rtl"] .pk .price{text-align:start}
-@media (max-width:420px){.pk{grid-template-columns:minmax(0,1fr)}.pk .price{grid-column:1;grid-row:auto;text-align:start}.pk .price b{display:inline;margin-inline-end:8px}.pk .price small{display:inline}}
+.pk .blkline{color:var(--risk)}
+.vt-ad{display:grid;gap:10px;justify-items:start;margin:4px 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:16px;max-width:100%}
+.vt-ad-tag{font:700 11.5px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--line);border-radius:6px;padding:4px 8px}
+.vt-ad-d{margin:0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.vt-ad-go{font:600 14.5px/1.3 var(--f-body);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;overflow-wrap:anywhere}
+.vt-ad-go::after{content:" ↗";opacity:.7}
+@media (max-width:420px){.pk{grid-template-columns:minmax(0,1fr)}.pk .price{grid-column:1;grid-row:auto;text-align:start}.pk .price b{display:inline;margin-inline-end:8px}.pk .price small{display:inline;margin-inline-end:10px}}
 </style>
 
 <header class="band">
@@ -147,13 +159,15 @@ a{color:var(--link);overflow-wrap:anywhere}
 </header>
 <div class="wrap">
   <main>
-    <div class="warn" id="engel"></div>
-    <section>
+    <div class="warn" id="engel" hidden></div>
+    <section class="tools">
       <div class="tabs" id="tabs" role="group"></div>
-      <p class="sira" id="sira"></p>
+      <div class="tabs"><button class="chip" id="hat" aria-pressed="false"></button></div>
+      <details class="sira" id="siralama"><summary><span id="sira"></span><span class="nasil" id="nasil"></span></summary><p id="nasil_d"></p></details>
     </section>
     <ul class="items" id="list"></ul>
-    <section><h2 id="gh"></h2><ul class="items" id="gunluk"></ul></section>
+    <div id="reklam"></div>
+    <section id="gsec"><h2 id="gh"></h2><ul class="items" id="gunluk"></ul></section>
     <ul class="items" id="notlar"></ul>
     <div class="method" id="method"></div>
   </main>
@@ -163,47 +177,70 @@ const D = __DATA__;
 D.paketler = D.paketler.filter(p => !p.gizli); // gizli: kaynağı doğrulanmamış satır, Kalite onayına kadar gösterilmez
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T = D.metin;
-let L = "tr", B = "avrupa";
+let L = "tr", B = "avrupa", HAT = null;
+// Nereden-nereye seçicisi: window.SITE_TO (ISO) ya da window.onSiteRoute(from, to). TR -> Türkiye'ye gelenler, Avrupa ülkesi -> Avrupa, diğerleri -> çok ülkeli.
+const AVR = "AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA XK".split(" ");
+const hedef = to => { to = String(to||"").toUpperCase(); return to === "TR" ? "tr" : AVR.includes(to) ? "avrupa" : to ? "dunya" : null; };
+window.onSiteRoute = (from, to) => { const b = hedef(to); if (from) HAT = String(from).toUpperCase() === "TR"; if (b) B = b; if (T[L]) setLang(L); };
 try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
 if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(T[l] ? l : "en");
 const U = k => T[L]._ui[k];
+try { const r = JSON.parse(localStorage.getItem("vt-rota") || "{}"); if (hedef(r.to)) B = hedef(r.to); if (r.from) HAT = String(r.from).toUpperCase() === "TR"; } catch(e) {}  // Tasarım'ın seçicisi
+if (hedef(window.SITE_TO)) B = hedef(window.SITE_TO);
+if (window.SITE_FROM) HAT = String(window.SITE_FROM).toUpperCase() === "TR";
 const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
 const nf = (v, d) => new Intl.NumberFormat(L, {maximumFractionDigits:d, minimumFractionDigits:d}).format(v);
-const tl = p => p.para === "TRY" ? p.fiyat : p.fiyat * D.kur.USD;
+const tl = p => p.fiyat == null ? Infinity : p.para === "TRY" ? p.fiyat : p.fiyat * D.kur.USD;
 const money = p => p.para === "TRY" ? nf(p.fiyat, 0) + " TL" : "$" + nf(p.fiyat, 2);
+const fmt = v => L === "tr" ? nf(v, 0) + " TL" : "$" + nf(v / D.kur.USD, v / D.kur.USD < 100 ? 2 : 0);  // gösterim para birimi: Türkçe TL, diğer diller USD
 function pk(p){
   const S = D.saglayici[p.s], t = tl(p);
   const data = p.gb ? p.gb + " GB" : U("sinirsiz");
   const facts = [`<span class="big">${esc(data)}</span>`, `<span>${p.gun ? p.gun + " " + esc(U("gun")) : esc(U("gunyok"))}</span>`];
   if (p.dk) facts.push(`<span>${p.dk} ${esc(U("dk"))} · ${p.sms} ${esc(U("sms"))}</span>`);
   if (p.ulke) facts.push(`<span>${p.ulke} ${esc(U("ulke"))}</span>`);
-  const price = `<b>${p.para==="TRY" ? esc(money(p)) : "≈ " + nf(t,0) + " TL"}</b>` + (p.para==="TRY" ? "" : `<small>${esc(money(p))}</small>`) + (p.gb ? `<small>${nf(t/p.gb,0)} ${esc(U("tlgb"))}</small>` : "");
-  const link = S.engelli ? `<span>${esc(U("nolink"))}</span>` : `<a href="${S.url}" target="_blank" rel="noopener">${esc(U("open"))}</a>`;
-  return `<li class="pk"><div class="who"><b>${esc(S.ad)}</b><span>${esc(p.ad)}</span></div><div class="price">${price}</div><div class="facts">${facts.join("")}</div><div class="meta"><span class="badge ${S.tur}">${esc(U(S.tur))}</span>${S.engelli?`<span class="badge blk">${esc(U("engelli"))}</span>`:""}${link}</div></li>`;
+  const yerel = (L === "tr") === (p.para === "TRY");  // kaynak para birimi gösterim para birimiyle aynı mı
+  const price = p.fiyat == null ? `<b>–</b><small>${esc(U("fiyatyok"))}</small>`
+    : `<b>${yerel ? esc(money(p)) : "≈ " + esc(fmt(t))}</b>` + (yerel ? "" : `<small>${esc(money(p))}</small>`) + (p.gb ? `<small>≈ ${esc(fmt(t/p.gb))}/GB</small>` : "");
+  const url = p.url || S.url;
+  const link = S.engelli ? (D.link_engelli ? `<a href="${url}" target="_blank" rel="nofollow noopener">${esc(U("open"))}</a>` : "") : `<a href="${url}" target="_blank" rel="noopener">${esc(U("open"))}</a>`;
+  const tur = p.b === "tr" ? "turist" : S.tur;
+  return `<li class="pk"><div class="who"><b>${esc(S.ad)}</b><span>${esc(p.ad)}</span></div><div class="price">${price}</div><div class="facts">${facts.join("")}</div><div class="meta"><span class="badge ${S.tur}">${esc(U(tur))}</span>${link}</div>${S.engelli && (B==="tr" || HAT)?`<div class="meta blkline">${esc(U("engelli"))}</div>`:""}</li>`;
 }
+const goster = p => p.b === B && (B === "tr" || HAT || D.saglayici[p.s].tur !== "op");
 function render(){
-  document.getElementById("tabs").innerHTML = ["avrupa","dunya"].map(b => `<button class="chip" data-b="${b}" aria-pressed="${b===B}">${esc(U(b))} <b>${D.paketler.filter(p=>p.b===b).length}</b></button>`).join("");
-  document.getElementById("list").innerHTML = D.paketler.filter(p => p.b === B).sort((a,b) => tl(a)-tl(b) || (b.gb||1e9)-(a.gb||1e9)).map(pk).join("");
+  const hat = HAT === null ? false : HAT;  // Türk hattı dilden tahmin edilmez: seçili pasaport TR ya da düğme
+  const H = HAT; HAT = hat;
+  document.getElementById("tabs").innerHTML = ["avrupa","dunya","tr"].map(b => `<button class="chip" data-b="${b}" aria-pressed="${b===B}">${esc(U(b))} <b>${D.paketler.filter(p=>p.b===b && (b==="tr" || hat || D.saglayici[p.s].tur!=="op")).length}</b></button>`).join("");
+  const hb = document.getElementById("hat"); hb.textContent = U("hat"); hb.setAttribute("aria-pressed", hat); hb.parentNode.hidden = B === "tr";
+  document.getElementById("list").innerHTML = D.paketler.filter(goster).sort((a,b) => tl(a)-tl(b) || (b.gb||1e9)-(a.gb||1e9)).map(pk).join("");
+  HAT = H;
+  document.getElementById("engel").hidden = B !== "tr";
+  document.getElementById("gsec").hidden = B === "tr" || !hat;
+  const gor = { tr: ["trhat","uyum"], dis: hat ? ["durdur","ac","uyum","kur"] : ["uyum","kur"] }[B === "tr" ? "tr" : "dis"];
+  document.getElementById("notlar").innerHTML = gor.map(id => D.notlar.find(n => n.id === id)).map(n => { const [t,d] = T[L][n.id];
+    const src = n.kaynak ? `<div class="src">${esc(U("src"))}: <a href="${n.kaynak[1]}" target="_blank" rel="noopener">${esc(L==="tr" ? n.kaynak[0] : host(n.kaynak[1]))}</a></div>` : "";
+    return `<li class="it"><div class="t"><b>${esc(t)}</b><span class="tag ${n.tur}">${esc(U(n.tur))}</span></div><p>${esc(d)}</p>${src}</li>`; }).join("");
+  // Reklam: yalnız ortaklar.json'da modul "esim" olan aktif ortaklar; engelli sağlayıcı asla; Türkiye hedefinde yok.
+  document.getElementById("reklam").innerHTML = B === "tr" ? "" : D.reklam.map(o => `<aside class="vt-ad" aria-label="${esc(U("reklam"))}"><span class="vt-ad-tag">${esc(U("reklam"))}</span><p class="vt-ad-d">${esc(U("reklam_d").replace("{ad}", o.ad))}</p><a class="vt-ad-go" href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener">${esc(o.cta[L] || o.cta.en)}</a></aside>`).join("");
 }
 function setLang(l){
   L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
   document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
   document.getElementById("lang").value = l;
-  ["eb","h1","lede","sira"].forEach(k => document.getElementById(k).textContent = U(k));
+  ["eb","h1","lede","sira","nasil","nasil_d"].forEach(k => document.getElementById(k).textContent = U(k));
   document.getElementById("tabs").setAttribute("aria-label", U("h1"));
   const e = T[L].engel; document.getElementById("engel").innerHTML = `<b>${esc(e[0])}</b> ${esc(e[1])}`;
   document.getElementById("gh").textContent = U("gunluk");
   document.getElementById("gunluk").innerHTML = D.gunluk.map(g => { const S = D.saglayici[g.s]; return `<li class="pk"><div class="who"><b>${esc(S.ad)}</b><span>${esc(g.ad)}</span></div><div class="price"><b>${nf(g.fiyat,0)} TL</b><small>${esc(U("gunbasi"))}</small></div><div class="facts">${g.ulke ? `<span>${g.ulke} ${esc(U("ulke"))}</span>` : ""}</div><div class="meta"><span class="badge op">${esc(U("op"))}</span><a href="${S.url}" target="_blank" rel="noopener">${esc(U("open"))}</a></div></li>`; }).join("");
-  document.getElementById("notlar").innerHTML = D.notlar.filter(n => n.id !== "engel").map(n => { const [t,d] = T[L][n.id];
-    const src = n.kaynak ? `<div class="src">${esc(U("src"))}: <a href="${n.kaynak[1]}" target="_blank" rel="noopener">${esc(L==="tr" ? n.kaynak[0] : host(n.kaynak[1]))}</a></div>` : "";
-    return `<li class="it"><div class="t"><b>${esc(t)}</b><span class="tag ${n.tur}">${esc(U(n.tur))}</span></div><p>${esc(d)}</p>${src}</li>`; }).join("");
   const en = D.notlar.find(n => n.id === "engel");
   document.getElementById("method").innerHTML = `<p>${esc(U("m1"))}</p><p>${esc(U("m2"))} 1 USD = ${nf(D.kur.USD,4)} TL (<a href="${D.kur.kaynak}" target="_blank" rel="noopener">TCMB</a>, ${dt(D.kur.tarih)}).</p><p>${esc(U("src"))}: <a href="${en.kaynak[1]}" target="_blank" rel="noopener">${esc(L==="tr" ? en.kaynak[0] : "tbmm.gov.tr")}</a>. ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p>`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
 document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; B = b.dataset.b; render(); });
+document.getElementById("hat").addEventListener("click", () => { HAT = !(HAT === null ? false : HAT); render(); });
 setLang(L);
 </script>

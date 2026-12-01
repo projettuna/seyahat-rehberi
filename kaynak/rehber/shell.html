@@ -282,6 +282,24 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 :root[data-theme="dark"] .hero .scene{filter:brightness(.8)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero .scene{filter:brightness(.8)}}
 
+/* Seçili pasaport satırı (ülke listesi) ve 4. yol formu */
+.ppfor{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);max-width:640px;min-width:0}
+.ppfor .ppfl{font-weight:600;font-size:var(--t-sm);color:var(--ink)}
+.ppfor.none .ppfl{color:var(--muted);font-weight:500}
+.ppfor .rtsel{flex:1 1 240px}
+.path.p-global .pi{background:var(--accent-soft);color:var(--accent)}
+.path.p-global{grid-column:1/-1}
+@media (min-width:900px){.path.p-global{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:var(--s6,40px);align-items:start}
+.path.p-global>.pi,.path.p-global>h3,.path.p-global>p{grid-column:1}.path.p-global>.anyf{grid-column:2;grid-row:1/span 4;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+.path.p-global>.anyf .anygo,.path.p-global>.anyf .anyscope{grid-column:1/-1}.path.p-global>ul{grid-column:1;margin-top:var(--s3)}}
+.anyf{display:grid;gap:var(--s2);margin:0 0 var(--s3)}
+.anyf .rtc{display:grid;gap:4px;min-width:0}
+.anyf .rtl{font-size:var(--t-xs,13px);color:var(--muted);font-weight:600}
+.anygo{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:var(--s1);border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:0 20px}
+.anygo svg{width:16px;height:16px}
+.anygo:disabled{opacity:.45;cursor:not-allowed}
+[dir="rtl"] .anygo svg{transform:scaleX(-1)}
+.anyscope{margin:0;color:var(--muted);font-size:var(--t-xs,13px);line-height:1.45}
 /* Kitle yolları */
 .paths{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .path{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5) var(--s5) var(--s3);display:flex;flex-direction:column}
@@ -378,6 +396,7 @@ main.secpage{gap:var(--s7)}
 [dir="rtl"] .back{unicode-bidi:plaintext}
 .crumb{font-size:var(--t-sm);color:var(--muted);margin-inline-end:auto}
 .crumb::before{content:"/";margin-inline-end:var(--s3);opacity:.5}
+.modhead .scope{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-size:var(--t-xs);font-weight:600}
 .langnote{font-size:14px;color:var(--muted);background:var(--plan-soft);border-radius:999px;padding:6px 12px}
 .frame{width:100%;border:0;display:block;min-height:70vh;background:var(--bg)}
 .frame[hidden]{display:none}
@@ -454,7 +473,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .repdlg .primary{font:600 var(--t-s) var(--f-body);color:#fff;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
 .repdlg .lrow{border:0;cursor:pointer;font:600 var(--t-s) var(--f-body)}
 @media print{.repbar{display:none}}
-.dests{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.dests{position:relative;display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
 .dest{display:grid;gap:var(--s2);background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s4);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .dest:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 16px 40px rgba(29,29,31,.12)}
 .dest .flag{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
@@ -515,6 +534,8 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .clist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .clist a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--s3);row-gap:6px;padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--surface);box-shadow:var(--lift);color:var(--ink);text-decoration:none;min-height:64px;height:100%;box-sizing:border-box}
 .clist a:hover{transform:translateY(-1px)}
+.ppdir{display:flex;align-items:center;gap:var(--s2);margin:calc(-1 * var(--s3)) 0 var(--s4);color:var(--muted);font-size:var(--t-sm);font-weight:600}
+.ppdir .flag{width:22px;height:auto}
 .clist .flag{grid-row:1/span 2;width:32px;height:24px;border-radius:5px}
 /* Ülke adı asla kelime ortasından bölünmez; yalnızca boşlukta satır atlar. Etiket adın altında kendi satırında. */
 .clist span{grid-column:2;min-width:0;font-weight:600;line-height:1.3;overflow-wrap:normal;word-break:normal;hyphens:manual}
@@ -757,6 +778,10 @@ function renderChrome(){
   document.getElementById("footnav").innerHTML = DSEC.map(s=>'<a href="#'+s.id+'">'+esc(sAd(s))+'</a>').join("");
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
 }
+// Kapsam etiketi (global uyum denetimi, bulgu 11): Türkiye'ye özel modüller başlıkta kimin için olduklarını söyler.
+const SCOPE = {"vize-turk":"scOut", "vize-yesil":"scOut", "basvuru":"scOut", "konsolosluk-yurtdisi":"scOut",
+  "vize-giris":"scIn", "konsolosluk-turkiyede":"scIn", "etkinlik":"scTr", "havalimani":"scTr", "saglik-asi":"scTr", "kara-yolu":"scRoad"};
+function scopeNote(id, sub){ const k = SCOPE[id+"-"+(sub||DEF_SUB[id]||"")] || SCOPE[id]; return k ? '<span class="scope">'+esc(uu(k))+'</span>' : ""; }
 function langNote(id, sub){
   const ls = modLangs(id, sub); if (ls.includes(L)) return "";
   return '<span class="langnote">'+esc(ui("onlyIn"))+' '+ls.map(l=>esc(CEVIRI[l].ad)).join(", ")+'</span>';
@@ -802,11 +827,11 @@ function viewHome(){
   h += '<div class="rtwrap">'+viewRoute()+'</div></div></section>';
   h += viewPopular() + viewNews();
   // Kitle yolları: üç kitle eşit ağırlıkta; Türkçe dışındaki dillerde ziyaretçi yolu önce.
-  const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen"));
-  const KI = {cikis:"ucak", sila:"yol", gelen:"pin"};
+  const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen")); ks.sort((a,b)=>(b.id==="global")-(a.id==="global"));
+  const KI = {cikis:"ucak", sila:"yol", gelen:"pin", global:"ulkeler"};
   h += '<section><div class="shead"><h2>'+esc(yui("start"))+'</h2></div><div class="paths">'+ks.map(k=>{
     const fs = k.ozellik.map(x=>INV[x]).filter(isLive).slice(0,4);
-    return '<div class="path p-'+k.id+'"><span class="pi">'+ico(KI[k.id]||"ana")+'</span><h3>'+esc(yT(k.ad))+'</h3><p>'+esc(yT(k.d))+'</p><ul>'+fs.map(f=>'<li><a href="'+featLink(f)+'"><span>'+esc(fAd(f))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>';
+    return '<div class="path p-'+k.id+'"><span class="pi">'+ico(KI[k.id]||"ana")+'</span><h3>'+esc(yT(k.ad))+'</h3><p>'+esc(yT(k.d))+'</p>'+(k.id==="global"?anyForm():'')+'<ul>'+fs.map(f=>'<li><a href="'+featLink(f)+'"><span>'+esc(fAd(f))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>';
   }).join("")+'</div></section>';
   // Araçlar: sihirbaz, doğrulayıcı, Seyahatim (üçü eşit, kendi renkleriyle)
   const c3 = INV["seyahatim"], tools = [];
@@ -830,11 +855,12 @@ function runSearch(q){
   if (window.VTSearch && window.VTSearch.search){
     let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}
     r.innerHTML = res.length ? '<ul>'+res.slice(0,8).map(x=>{ const m = /#ulke-([a-z]{2})$/.exec(x.href||"");
-      return '<li><a href="'+esc(x.href)+'"'+(m?' class="hc"':'')+'>'+(m?flag(m[1].toUpperCase()):'')+'<b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
+      return '<li><a href="'+esc(x.href)+'"'+(m?' class="hc"':'')+'>'+(m?flag(m[1].toUpperCase()):'')+'<b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span>'+(m&&x.tur==="ulke"?dPill(RS.from?"":null, m[1].toUpperCase()):'')+'</a></li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
+    if (RS.from) setTimeout(rtDests, 0);
     return;
   }
-  const cs = countryHits(q).map(({i})=>{ const o = ULKE.ulkeler[i], d = L==="tr" ? (o.vt||[])[0] : (o.vg||[])[0];
-    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+stPill(d)+'</a></li>'; });
+  const cs = countryHits(q).map(({i})=>'<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>');
+  if (cs.length) setTimeout(rtDests, 0);
   const hits = Object.values(INV).map(f=>{ const loc = LOC[f.k]; const hay = norm([fAd(f), fD(f), f.ad, loc?sAd(loc.s):"", loc?gAd(loc.g):""].join(" "));
     return {f, loc, ok: w.every(x=>hay.includes(x)), sc:(isLive(f)?0:1) + (norm(fAd(f)).includes(w[0])?0:.5)}; }).filter(x=>x.ok).sort((a,b)=>a.sc-b.sc).slice(0, cs.length ? 4 : 8);
   const fs = hits.map(({f,loc})=>{ const where = loc ? esc(sAd(loc.s))+' · '+esc(gAd(loc.g)) : '';
@@ -842,13 +868,28 @@ function runSearch(q){
     return '<li>'+(isLive(f)?'<a href="'+featLink(f)+'">'+inner+'</a>':'<a href="#'+(loc?loc.s.id:"ana")+'">'+inner+'</a>')+'</li>'; });
   r.innerHTML = (cs.length||fs.length) ? '<ul>'+cs.join("")+fs.join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
 }
+// Seçili pasaport satırı (bulgu 13): rozetlerin hangi pasaporta göre olduğunu söyler, yerinde değiştirilir. Pasaport tahmin edilmez.
+function ppFor(id){ const f = RS.from || "";
+  return '<div class="ppfor'+(f?'':' none')+'"><label class="ppfl" for="'+id+'">'+esc(yui(f?"ppFor":"ppForNone"))+'</label><span class="rtsel">'+(f?flag(f):'<span class="flag any">'+ico("pasaport")+'</span>')+
+    '<select id="'+id+'">'+(f?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(f)+'</select></span></div>'; }
+view.addEventListener("change", e=>{ if (e.target.id!=="clfrom") return; RS.from = e.target.value; RS.touched = 1; rtSave(); show(true); });
+// 4. yol "Herhangi bir ülkeye" (bulgu 10): pasaport + varış seçilir, ülke sayfası o pasaporta göre açılır. Kapsam notu dürüst (bulgu 4).
+function anyForm(){ const f = RS.from || "", t = RS.to || "";
+  return '<form class="anyf" id="anyf" onsubmit="return false"><label class="rtc"><span class="rtl">'+esc(uu("rtFrom"))+'</span><span class="rtsel">'+(f?flag(f):'<span class="flag any">'+ico("pasaport")+'</span>')+'<select id="anyfrom">'+(f?'':'<option value="" selected>'+esc(yui("anyPick"))+'</option>')+rtOpts(f)+'</select></span></label>'+
+    '<label class="rtc"><span class="rtl">'+esc(uu("rtTo"))+'</span><span class="rtsel">'+(t?flag(t):'<span class="flag any">'+ico("ulkeler")+'</span>')+'<select id="anyto"><option value=""'+(t?'':' selected')+'>'+esc(yui("anyPick"))+'</option>'+rtOpts(t).replace(/<option value="TR"[^>]*>[^<]*<\/option>/,"")+'</select></span></label>'+
+    '<button type="submit" class="anygo" id="anygo"'+(f&&t?'':' disabled')+'>'+esc(yui("anyGo"))+ico("arrow","arrow")+'</button><p class="anyscope">'+esc(yui("anyScope"))+'</p></form>'; }
+view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="anyfrom" && id!=="anyto") return;
+  const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico(id==="anyfrom"?"pasaport":"ulkeler")+'</span>';
+  const g = document.getElementById("anygo"), a = document.getElementById("anyfrom"), b = document.getElementById("anyto"); if (g) g.disabled = !(a.value && b.value); });
+view.addEventListener("submit", e=>{ if (e.target.id!=="anyf") return; const a = document.getElementById("anyfrom").value, b = document.getElementById("anyto").value; if (!a || !b) return;
+  RS.from = a; RS.to = b; RS.touched = 1; rtSave(); location.href = ulkeLink(b); });
 // Ülkeler: arama + A–Z liste (ülke sayfalarının girişi)
 function viewCountries(s){
   const all = Object.keys(ULKE.ulkeler).sort((a,b)=>cName(a).localeCompare(cName(b), L));
   return '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
-    '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form></section>'+
-    viewPopular()+'<section><div class="shead"><h2>A–Z</h2><p>'+all.length+'</p></div><ul class="clist" id="clist">'+all.map(i=>{ const o = ULKE.ulkeler[i], d = L==="tr" ? (o.vt||[])[0] : (o.vg||[])[0];
-      return '<li data-n="'+esc(norm([cName(i), o.ad, o.en].join(" ")))+'"><a href="'+ulkeLink(i)+'">'+flag(i)+'<span>'+esc(cName(i))+'</span>'+stPill(d)+'</a></li>'; }).join("")+'</ul></section>';
+    '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form>'+ppFor("clfrom")+'</section>'+
+    viewPopular()+'<section><div class="shead"><h2>A–Z</h2><p>'+all.length+'</p></div>'+ppDir()+'<ul class="clist" id="clist">'+all.map(i=>{ const o = ULKE.ulkeler[i];
+      return '<li data-n="'+esc(norm([cName(i), o.ad, o.en].join(" ")))+'"><a href="'+ulkeLink(i)+'">'+flag(i)+'<span>'+esc(cName(i))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>'; }).join("")+'</ul></section>'+rtLater();
 }
 view.addEventListener("input", e=>{ if (e.target.id!=="cq") return; const w = norm(e.target.value).trim();
   document.querySelectorAll("#clist li").forEach(li=>{ li.hidden = !!w && !li.dataset.n.includes(w); }); });
@@ -1042,12 +1083,17 @@ async function rtStatus(f, t){
 }
 // Öne çıkan ülke rozetleri YALNIZ seçilen pasaporta göre (pasaport hiçbir şeyden tahmin edilmez, Türkçe dahil).
 // Pasaport yoksa rozet yerine gizli yer tutucu; verisi olmayan rotada nötr "Bilgi yakında".
-const dPill = (d, i) => d===null ? '<span data-dp="'+i+'" hidden></span>' : '<span class="st '+(d?(ST_CLS[d]||"plan"):"plan dwait")+'" data-dp="'+i+'">'+esc(d?((uu("st")||{})[d]||d):"…")+'</span>';
+// Yön etiketi (P0-1, Selin): rozet her dilde "seçili pasaport → bu ülke" yönündedir ve bunu title + ekran okuyucu metniyle söyler.
+const dAr = () => L==="ar" ? "←" : "→";
+const dDir = i => RS.from ? fmt(uu("withPass"),{c:cName(RS.from)})+" "+dAr()+" "+cName(i) : "";
+const dPill = (d, i) => d===null ? '<span data-dp="'+i+'" hidden></span>' : '<span class="st '+(d?(ST_CLS[d]||"plan"):"plan dwait")+'" data-dp="'+i+'" title="'+esc(dDir(i))+'"><span class="vh">'+esc(dDir(i))+': </span>'+esc(d?((uu("st")||{})[d]||d):"…")+'</span>';
+const ppDir = () => RS.from ? '<p class="ppdir">'+flag(RS.from)+' '+esc(fmt(uu("withPass"),{c:cName(RS.from)}))+' '+dAr()+'</p>' : "";
+const rtLater = () => { if (RS.from) setTimeout(rtDests, 0); return ""; };
 async function rtDests(){
   const els = [...document.querySelectorAll("[data-dp]")], f = RS.from || ""; if (!els.length) return;
   const hint = document.getElementById("pphint"); if (hint) hint.hidden = !!f;
   await Promise.all(els.map(async el=>{ const i = el.dataset.dp; let d = f ? "yakinda" : null;
-    if (f){ const r = await rtStatus(f, i); if (r) d = r.same ? "vizesiz" : r.d; }
+    if (f){ const r = await rtStatus(f, i); if (r) d = r.same ? null : r.d; }
     if ((RS.from || "") === f && el.isConnected) el.outerHTML = dPill(d, i); }));
 }
 // "Pasaportunuzu seçin" ipucu: seçiciye kaydırır (data-jump) ve seçiciyi odaklar.
@@ -1125,6 +1171,18 @@ view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" &
   RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();
   const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico("ulkeler")+'</span>';
   const g = document.querySelector(".rtguess"); if (g) g.remove(); rtShow(); });
+// İçerik 01.12.2026 (P0): Türk dışı pasaportta ya da pasaport seçilmemişken vize bölümü. Türk verisi gösterilmez.
+// Resmî bağlantı: pasaportu tavsiye modülündeki dört hükümetten biriyse o hükümetin resmî seyahat sayfası (tavsiye/tavsiyeler.json kaynaklar).
+const PGOV = {GB:"https://www.gov.uk/foreign-travel-advice", US:"https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html", CA:"https://travel.gc.ca/travelling/advisories", DE:"https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/reise-und-sicherheitshinweise"};
+function ppNoTr(pf, iso, nm){
+  if (!pf) return '<p class="muted">'+esc(uu("ppPickD"))+'</p><a class="lrow" href="#pasaport"><span>'+esc(uu("pickPass"))+'</span>'+ico("arrow","arrow")+'</a>';
+  if (pf===iso) return '<p class="muted">'+esc(uu("ppOwn"))+'</p>';
+  const p = cName(pf), g = PGOV[pf];
+  // Bu pasaport için doğrulanmış rota verisi varsa (rtStatus: pasaport/rotalar verisi) onu göster; yoksa "veri yok" ve resmî bağlantı kalır.
+  setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("ppvz"); if (!el || el.dataset.i!==iso+pf || !r || r.same || !r.d) return;
+    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?'<p>'+esc(r.txt)+'</p>':'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':''); }, 0);
+  return '<div id="ppvz" data-i="'+iso+pf+'"><p class="muted">'+esc(fmt(uu("ppNoData"),{p:p, c:nm}))+'</p>'+(g?'<p class="src2"><a href="'+g+'" target="_blank" rel="noopener">'+esc(fmt(uu("ppGov"),{p:p}))+'</a></p>':'')+'</div>';
+}
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
@@ -1141,7 +1199,7 @@ function viewCountry(iso){
   else if (!pf) k.push('<a class="kpi" href="#pasaport"><span class="kl">'+esc(uu("rtFrom"))+'</span><span class="st plan">'+esc(uu("pickPass"))+'</span></a>');
   if (o.vg) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
   if (o.tv) k.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
-  if (o.tk) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
+  if (o.tk && pf==="TR") k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
   const ek = o.ek || {}, facts = [ek.para?[uu("cur"), ek.para]:null, ek.acil?[uu("sos"), ek.acil]:null].filter(Boolean);
   h += '<div class="kpis">'+k.join("")+'</div>'+(facts.length?'<div class="facts">'+facts.map(f=>'<span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></span>').join("")+(ek.kaynak?ek.kaynak.map(x=>'<a class="src" href="'+esc(x[1])+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(uu("checked"))+' '+esc(dmy(ek.son_kontrol))+'</a>').slice(0,1).join(""):'')+'</div>':'')+'</section>';
   // Vize ve başvuru
@@ -1155,14 +1213,17 @@ function viewCountry(iso){
     setTimeout(async ()=>{ const j = await rtGet("mfa-ceviri/"+L+".json"), el = document.getElementById("mfatr"); if (!el || el.dataset.i!==iso || !j || !j.n) return;
       const x = j.n[iso]; if (!x || x[0]!==mfaH(o.vt[2])) return;
       el.outerHTML = '<blockquote class="quote" lang="'+L+'" style="overflow-wrap:anywhere">'+esc(x[1])+'<cite>'+esc(j.ui[0])+' · <a href="'+MFA_TR+'" target="_blank" rel="noopener" hreflang="tr">'+esc(j.ui[1])+'</a></cite></blockquote>'; }, 0); }
-  v += viewPassports(o);
-  if (o.ada) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
-  if (o.bv) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : ((o.bv.i18n||{})[L] || o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
-  if (SHZ && SHZ.sonuclar[iso]) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
+  // İçerik 01.12.2026 (P0): aşağıdaki bloklar Türk pasaportu içindir (pasaport türleri, Türkiye'den başvuru, sihirbaz); başka pasaport ya da seçim yoksa gösterilmez.
+  const trp = pf==="TR";
+  if (!trp) v += ppNoTr(pf, iso, nm);
+  if (trp) v += viewPassports(o);
+  if (o.ada && trp) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
+  if (o.bv && trp) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : ((o.bv.i18n||{})[L] || o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (SHZ && SHZ.sonuclar[iso] && trp) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
   h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
   // Temsilcilikler
   let e = '';
-  if (o.tk) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
+  if (o.tk && trp) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
   if (o.yk) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (e) h += '<section class="cblock"><h2>'+esc(uu("embassies"))+'</h2><div class="ecols">'+e+'</div></section>';
   // Yolculuk, güvenlik
@@ -1310,7 +1371,7 @@ function show(keepScroll){
     cur = loc ? loc.s.id : (OLDSEC[MODULES[r.mod].bolum] || "ana");
     host.hidden = false; document.body.classList.add("mod");
     const sec = DSEC.find(s=>s.id===cur); ttl = fm ? fAd(fm) : mAd(r.mod);
-    view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+langNote(r.mod, r.sub)+'</div>'+howTo(r.mod);
+    view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+howTo(r.mod);
     const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) topNow();
     const want = r.sub || DEF_SUB[r.mod] || "";
     const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;

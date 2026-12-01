@@ -160,6 +160,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 </div>
 <script>
 const D = __DATA__;
+D.paketler = D.paketler.filter(p => !p.gizli); // gizli: kaynağı doğrulanmamış satır, Kalite onayına kadar gösterilmez
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T = D.metin;
 let L = "tr", B = "avrupa";

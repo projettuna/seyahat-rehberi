@@ -1,5 +1,6 @@
 # VeroTrip mobil uygulaması: her değişiklikte Android test APK'sı ve iOS simülatör derlemesi üretir.
-# İmzalı mağaza derlemeleri için mağaza hesapları gerekir (henüz yok).
+# Elle çalıştırmada (workflow_dispatch) ayrıca mağaza derlemesi: Android AAB (gizler varsa imzalı) ve iOS arşivi (imzasız denetim).
+# Gizler: VT_KEYSTORE_B64, VT_KEYSTORE_PASS, VT_KEY_ALIAS, VT_KEY_PASS. Mağaza hesapları Tuna kararıyla beklemede.
 name: Mobil uygulama
 
 on:
@@ -9,6 +10,9 @@ on:
   pull_request:
     paths: ["uygulama/**", ".github/workflows/uygulama.yml"]
   workflow_dispatch:
+    inputs:
+      surum_kodu: { description: "Android versionCode (her yüklemede bir artır)", required: true, default: "1" }
+      surum_adi: { description: "Görünen sürüm (ör. 1.0)", required: true, default: "1.0" }
 
 jobs:
   android:
@@ -44,3 +48,49 @@ jobs:
         working-directory: uygulama/ios/App
       - uses: actions/upload-artifact@v7
         with: { name: verotrip-ios-simulator, path: uygulama/ios/App/VeroTrip-simulator.zip }
+
+  android-magaza:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: uygulama } }
+    env:
+      VT_VERSION_CODE: ${{ inputs.surum_kodu }}
+      VT_VERSION_NAME: ${{ inputs.surum_adi }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: "uygulama\nmarka", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run android
+      - name: Yükleme anahtarı (varsa)
+        env: { KS: "${{ secrets.VT_KEYSTORE_B64 }}" }
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/vt.jks"; echo "VT_KEYSTORE=$RUNNER_TEMP/vt.jks" >> "$GITHUB_ENV"; echo "imzalı"; else echo "::warning::Anahtar gizi yok, AAB imzasız"; fi
+      - run: ./gradlew bundleRelease --no-daemon
+        working-directory: uygulama/android
+        env:
+          VT_KEYSTORE_PASS: ${{ secrets.VT_KEYSTORE_PASS }}
+          VT_KEY_ALIAS: ${{ secrets.VT_KEY_ALIAS }}
+          VT_KEY_PASS: ${{ secrets.VT_KEY_PASS }}
+      - run: rm -f "$RUNNER_TEMP/vt.jks"
+        if: always()
+      - uses: actions/upload-artifact@v7
+        with: { name: "verotrip-android-${{ inputs.surum_adi }}-${{ inputs.surum_kodu }}", path: uygulama/android/app/build/outputs/bundle/release/app-release.aab }
+
+  ios-magaza:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    defaults: { run: { working-directory: uygulama } }
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: "uygulama\nmarka", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm, cache-dependency-path: uygulama/package-lock.json }
+      - run: npm ci
+      - run: npm run ios
+      # İmzasız arşiv: Release derlemesinin cihaz için kurulabildiğini denetler. İmza ve App Store yüklemesi Apple hesabı açılınca eklenecek.
+      - run: xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/VeroTrip.xcarchive MARKETING_VERSION=${{ inputs.surum_adi }} CURRENT_PROJECT_VERSION=${{ inputs.surum_kodu }} CODE_SIGNING_ALLOWED=NO archive
+        working-directory: uygulama/ios/App

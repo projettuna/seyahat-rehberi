@@ -206,7 +206,7 @@ async function ozellikler(b){
   // Seyahatim
   await dene('Seyahatim','Mobil','Seyahat ekleniyor, yenilemede kalıyor, vize ve uyarılar görünüyor, silinebiliyor',async()=>{
     await p.goto(BASE+'/tr/seyahatim/');let f=await modul(p);if(!f)return 'Modül yüklenmedi';
-    await f.click('#addb');await f.selectOption('#fdest',{label:'Almanya'}).catch(()=>f.selectOption('#fdest',{index:3}));
+    await f.click('#addb');await f.selectOption('#fvat',{value:'TR'}).catch(()=>{});/* P0 (#115): vatandaşlık dilden tahmin edilmez, test seçer */await f.selectOption('#fdest',{label:'Almanya'}).catch(()=>f.selectOption('#fdest',{index:3}));
     const y=new Date().getFullYear()+1;await f.fill('#fbas',`${y}-01-10`);await f.fill('#fbit',`${y}-01-20`);await f.click('form button[type=submit]');await bekle(500);
     let t=await f.evaluate(()=>document.body.innerText);if(!/gün kaldı/.test(t))return 'Seyahat kartı çıkmadı';
     if(!/Vize/.test(t)||!/seyahat uyarıları/i.test(t))return 'Kartta vize ya da uyarı bölümü yok';

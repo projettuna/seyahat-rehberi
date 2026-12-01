@@ -1,6 +1,6 @@
 {
  "son_kontrol": "2026-11-29",
- "hedef_sayisi": 35,
+ "hedef_sayisi": 43,
  "kapsam": {
   "AD": 35,
   "AE": 35,
@@ -40,14 +40,14 @@
   "CI": 35,
   "CL": 35,
   "CM": 35,
-  "CN": 35,
+  "CN": 38,
   "CO": 35,
   "CR": 35,
   "CU": 35,
   "CV": 35,
   "CY": 34,
   "CZ": 34,
-  "DE": 34,
+  "DE": 40,
   "DJ": 35,
   "DK": 34,
   "DM": 35,
@@ -57,15 +57,15 @@
   "EE": 34,
   "EG": 35,
   "ER": 35,
-  "ES": 34,
+  "ES": 40,
   "ET": 35,
   "FI": 34,
   "FJ": 35,
   "FK": 1,
   "FM": 35,
-  "FR": 34,
+  "FR": 40,
   "GA": 35,
-  "GB": 34,
+  "GB": 41,
   "GD": 35,
   "GE": 35,
   "GH": 35,
@@ -85,14 +85,14 @@
   "ID": 35,
   "IE": 35,
   "IL": 35,
-  "IN": 35,
+  "IN": 39,
   "IQ": 35,
   "IR": 35,
   "IS": 34,
-  "IT": 34,
+  "IT": 40,
   "JM": 35,
   "JO": 35,
-  "JP": 34,
+  "JP": 39,
   "KE": 35,
   "KG": 35,
   "KH": 35,
@@ -141,7 +141,7 @@
   "NE": 35,
   "NG": 35,
   "NI": 35,
-  "NL": 34,
+  "NL": 40,
   "NO": 34,
   "NP": 35,
   "NR": 35,
@@ -161,9 +161,9 @@
   "QA": 35,
   "RO": 34,
   "RS": 35,
-  "RU": 35,
+  "RU": 40,
   "RW": 35,
-  "SA": 35,
+  "SA": 39,
   "SB": 35,
   "SC": 35,
   "SD": 35,
@@ -198,7 +198,7 @@
   "TZ": 35,
   "UA": 35,
   "UG": 35,
-  "US": 34,
+  "US": 38,
   "UY": 35,
   "UZ": 35,
   "VA": 35,
@@ -275,6 +275,58 @@
    {
     "ad": "T.C. Dışişleri Bakanlığı",
     "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"
+   }
+  ],
+  "ID": [
+   {
+    "ad": "Directorate General of Immigration, Indonesia: Visa FAQ (e-VOA list)",
+    "url": "https://www.imigrasi.go.id/faq/visa?lang=en-US"
+   }
+  ],
+  "MV": [
+   {
+    "ad": "High Commission of the Maldives, London: Visa and passport information (2 July 2026)",
+    "url": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"
+   }
+  ],
+  "VN": [
+   {
+    "ad": "Ministry of Foreign Affairs of Viet Nam: Viet Nam's visa exemption list (30 June 2025)",
+    "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html"
+   }
+  ],
+  "CN": [
+   {
+    "ad": "The State Council of the People's Republic of China (4 November 2025)",
+    "url": "https://english.www.gov.cn/news/202511/04/content_WS690964b0c6d00ca5f9a0749d.html"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of China, spokesperson (15 February 2026): United Kingdom and Canada",
+    "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/fyrbt/202602/t20260215_11860467.html"
+   }
+  ],
+  "MY": [
+   {
+    "ad": "Immigration Department of Malaysia: Visa requirement by country",
+    "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"
+   }
+  ],
+  "QA": [
+   {
+    "ad": "Visit Qatar (Qatar Tourism): Visa details",
+    "url": "https://visitqatar.com/intl-en/plan-your-trip/visas/visa-details"
+   }
+  ],
+  "IN": [
+   {
+    "ad": "Government of India, Indian Visa Online: e-Visa eligible countries",
+    "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+   }
+  ],
+  "EG": [
+   {
+    "ad": "Egypt e-Visa Portal (Government of Egypt): FAQ",
+    "url": "https://visa2egypt.gov.eg/eVisa/FAQ"
    }
   ]
  }

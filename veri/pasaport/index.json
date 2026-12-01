@@ -1,6 +1,6 @@
 {
  "son_kontrol": "2026-11-29",
- "hedef_sayisi": 55,
+ "hedef_sayisi": 63,
  "kapsam": {
   "AD": 35,
   "AE": 35,
@@ -40,14 +40,14 @@
   "CI": 35,
   "CL": 35,
   "CM": 35,
-  "CN": 45,
+  "CN": 49,
   "CO": 35,
   "CR": 35,
   "CU": 35,
   "CV": 35,
   "CY": 34,
   "CZ": 34,
-  "DE": 50,
+  "DE": 56,
   "DJ": 35,
   "DK": 34,
   "DM": 35,
@@ -57,15 +57,15 @@
   "EE": 34,
   "EG": 35,
   "ER": 35,
-  "ES": 50,
+  "ES": 56,
   "ET": 35,
   "FI": 34,
   "FJ": 35,
   "FK": 1,
   "FM": 35,
-  "FR": 50,
+  "FR": 56,
   "GA": 35,
-  "GB": 50,
+  "GB": 56,
   "GD": 35,
   "GE": 35,
   "GH": 35,
@@ -85,14 +85,14 @@
   "ID": 35,
   "IE": 35,
   "IL": 35,
-  "IN": 44,
+  "IN": 48,
   "IQ": 35,
   "IR": 35,
   "IS": 34,
-  "IT": 50,
+  "IT": 56,
   "JM": 35,
   "JO": 35,
-  "JP": 51,
+  "JP": 57,
   "KE": 35,
   "KG": 35,
   "KH": 35,
@@ -141,7 +141,7 @@
   "NE": 35,
   "NG": 35,
   "NI": 35,
-  "NL": 49,
+  "NL": 55,
   "NO": 34,
   "NP": 35,
   "NR": 35,
@@ -161,9 +161,9 @@
   "QA": 35,
   "RO": 34,
   "RS": 35,
-  "RU": 48,
+  "RU": 55,
   "RW": 35,
-  "SA": 49,
+  "SA": 55,
   "SB": 35,
   "SC": 35,
   "SD": 35,
@@ -198,7 +198,7 @@
   "TZ": 35,
   "UA": 35,
   "UG": 35,
-  "US": 47,
+  "US": 53,
   "UY": 35,
   "UZ": 35,
   "VA": 35,
@@ -218,10 +218,12 @@
   "TR": [
    {
     "ad": "T.C. Dışişleri Bakanlığı, Visa information for foreigners",
+    "ad_en": "Ministry of Foreign Affairs of Türkiye: Visa information for foreigners",
     "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
    },
    {
     "ad": "T.C. e-Vize resmî sitesi",
+    "ad_en": "Republic of Türkiye official e-Visa website",
     "url": "https://www.evisa.gov.tr"
    }
   ],
@@ -238,10 +240,12 @@
   "schengen": [
    {
     "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
+    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
    },
    {
     "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
+    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
     "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
    }
   ],
@@ -274,6 +278,7 @@
   "turk-vatandaslari": [
    {
     "ad": "T.C. Dışişleri Bakanlığı",
+    "ad_en": "Ministry of Foreign Affairs of Türkiye",
     "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"
    }
   ],
@@ -407,6 +412,70 @@
    {
     "ad": "Ministry of Foreign Affairs of Serbia: Visa requirements",
     "url": "https://mfa.gov.rs/en/citizens/travel-serbia/visa-requirements"
+   }
+  ],
+  "TN": [
+   {
+    "ad": "Ministry of Foreign Affairs of Tunisia: Visa",
+    "url": "https://www.diplomatie.gov.tn/visa"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Tunisia: Visa regime with third countries (document dated 2023)",
+    "url": "https://back.diplomatie.gov.tn/storage/files/P5nMb6XXgrCwfKkpTn1HGTz6gglY8yKxRzvDd2Fp.pdf"
+   }
+  ],
+  "MA": [
+   {
+    "ad": "Ministry of Foreign Affairs of Morocco, consular portal: Countries whose nationals are exempt from entry visas",
+    "url": "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc"
+   }
+  ],
+  "TH": [
+   {
+    "ad": "Ministry of Foreign Affairs of Thailand: Thai e-Visa official website (visa checker)",
+    "url": "https://www.thaievisa.go.th/"
+   }
+  ],
+  "KR": [
+   {
+    "ad": "Republic of Korea, K-ETA official website: Eligible countries",
+    "url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do"
+   },
+   {
+    "ad": "Republic of Korea, K-ETA official website: Notice (23 November 2026), exemption until 31 December 2027",
+    "url": "https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884"
+   }
+  ],
+  "SA": [
+   {
+    "ad": "Saudi Arabia official eVisa portal (Visit Saudi)",
+    "url": "https://visa.visitsaudi.com/"
+   }
+  ],
+  "SG": [
+   {
+    "ad": "Immigration & Checkpoints Authority of Singapore: Visa requirements (updated 25 November 2026)",
+    "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+   }
+  ],
+  "AE": [
+   {
+    "ad": "UAE Government portal (u.ae): Visa and Emirates ID (updated 13 July 2026)",
+    "url": "https://u.ae/en/information-and-services/visa-and-emirates-id"
+   },
+   {
+    "ad": "Dubai Department of Economy and Tourism: Visa information",
+    "url": "https://www.visitdubai.com/en/plan-your-trip/visa-information"
+   }
+  ],
+  "AL": [
+   {
+    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime for foreigners",
+    "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
+   },
+   {
+    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime by country",
+    "url": "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"
    }
   ]
  }

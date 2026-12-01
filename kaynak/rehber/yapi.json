@@ -981,35 +981,153 @@
  },
  "guncel": [
   {
+   "t": "2026-11-29",
+   "href": "#etias-eta",
+   "kim": {
+    "tr": "Avrupa ve Birleşik Krallık'a gidenler için",
+    "en": "For travellers to Europe and the UK",
+    "de": "Für Reisende nach Europa und ins Vereinigte Königreich",
+    "fr": "Pour les voyageurs vers l’Europe et le Royaume-Uni",
+    "nl": "Voor reizigers naar Europa en het VK",
+    "es": "Para viajeros a Europa y el Reino Unido",
+    "it": "Per chi viaggia in Europa e nel Regno Unito",
+    "ru": "Для едущих в Европу и Великобританию",
+    "ar": "للمسافرين إلى أوروبا والمملكة المتحدة",
+    "zh": "适用于前往欧洲和英国的旅客",
+    "ja": "ヨーロッパ・英国へ渡航する方向け"
+   },
+   "ad": {
+    "tr": "ETIAS henüz başlamadı; bugün ETIAS için ödeme isteyen site resmî değil. Birleşik Krallık'ın ETA'sı yürürlükte.",
+    "en": "ETIAS has not started yet, so any site asking you to pay for ETIAS today is not official. The UK ETA is in force.",
+    "de": "ETIAS ist noch nicht gestartet; jede Website, die heute Geld für ETIAS verlangt, ist nicht offiziell. Die britische ETA gilt bereits.",
+    "fr": "L’ETIAS n’a pas encore démarré : tout site qui demande aujourd’hui un paiement pour l’ETIAS n’est pas officiel. L’ETA britannique est en vigueur.",
+    "nl": "ETIAS is nog niet gestart; elke site die nu geld vraagt voor ETIAS is niet officieel. De Britse ETA is wel van kracht.",
+    "es": "ETIAS aún no ha comenzado: cualquier sitio que hoy pida un pago por ETIAS no es oficial. La ETA del Reino Unido ya está en vigor.",
+    "it": "L’ETIAS non è ancora partito: qualsiasi sito che oggi chiede un pagamento per l’ETIAS non è ufficiale. L’ETA del Regno Unito è in vigore.",
+    "ru": "ETIAS ещё не запущен: любой сайт, который сегодня берёт плату за ETIAS, неофициальный. Британский ETA уже действует.",
+    "ar": "لم يبدأ نظام ETIAS بعد، وأي موقع يطلب اليوم دفع رسوم مقابل ETIAS ليس رسميًا. أما تصريح ETA البريطاني فهو سارٍ.",
+    "zh": "ETIAS尚未启动，目前任何要求为ETIAS付费的网站都不是官方网站。英国ETA已实施。",
+    "ja": "ETIASはまだ始まっていません。現在ETIASの支払いを求めるサイトは公式ではありません。英国のETAは導入済みです。"
+   }
+  },
+  {
    "t": "2026-03-31",
    "href": "#vize",
+   "kim": {
+    "tr": "Türk vatandaşları için",
+    "en": "For Turkish citizens",
+    "de": "Für türkische Staatsangehörige",
+    "fr": "Pour les citoyens turcs",
+    "nl": "Voor Turkse staatsburgers",
+    "es": "Para ciudadanos turcos",
+    "it": "Per i cittadini turchi",
+    "ru": "Для граждан Турции",
+    "ar": "لمواطني تركيا",
+    "zh": "适用于土耳其公民",
+    "ja": "トルコ国民向け"
+   },
    "ad": {
     "tr": "Yunan adalarında kapıda vize bir yıl daha uzatıldı: 12 ada, en fazla 7 gün.",
-    "en": "Visa on arrival on 12 Greek islands extended for another year, up to 7 days (for Turkish citizens)."
+    "en": "Visa on arrival on 12 Greek islands extended for another year, up to 7 days (for Turkish citizens).",
+    "de": "Visum bei Ankunft auf 12 griechischen Inseln um ein weiteres Jahr verlängert, bis zu 7 Tage (für türkische Staatsangehörige).",
+    "fr": "Visa à l’arrivée sur 12 îles grecques prolongé d’un an, jusqu’à 7 jours (pour les citoyens turcs).",
+    "nl": "Visum bij aankomst op 12 Griekse eilanden met een jaar verlengd, tot 7 dagen (voor Turkse staatsburgers).",
+    "es": "El visado a la llegada en 12 islas griegas se prorroga un año más, hasta 7 días (para ciudadanos turcos).",
+    "it": "Visto all’arrivo su 12 isole greche prorogato di un altro anno, fino a 7 giorni (per i cittadini turchi).",
+    "ru": "Виза по прибытии на 12 греческих островах продлена ещё на год, до 7 дней (для граждан Турции).",
+    "ar": "تمديد تأشيرة الوصول في 12 جزيرة يونانية لعام آخر، لمدة تصل إلى 7 أيام (لمواطني تركيا).",
+    "zh": "希腊12个岛屿的落地签证再延长一年，最长停留7天（适用于土耳其公民）。",
+    "ja": "ギリシャの12の島での到着ビザが1年延長、最長7日間（トルコ国民対象）。"
    }
   },
   {
    "t": "2026-07",
    "href": "#kara-yolu-giris",
+   "kim": {
+    "tr": "Yabancı plakalı araçla gelenler için",
+    "en": "For drivers of foreign-plated cars",
+    "de": "Für Fahrzeuge mit ausländischem Kennzeichen",
+    "fr": "Pour les véhicules immatriculés à l’étranger",
+    "nl": "Voor auto’s met een buitenlands kenteken",
+    "es": "Para vehículos con matrícula extranjera",
+    "it": "Per veicoli con targa straniera",
+    "ru": "Для автомобилей с иностранными номерами",
+    "ar": "لأصحاب السيارات ذات اللوحات الأجنبية",
+    "zh": "适用于外国牌照车辆",
+    "ja": "外国ナンバーの車向け"
+   },
    "ad": {
     "tr": "Yabancı plakalı araçta ödenmemiş HGS borcu varsa Türkiye'den çıkış yapılamıyor.",
-    "en": "Foreign-plated cars with unpaid HGS toll debt cannot leave Türkiye."
+    "en": "Foreign-plated cars with unpaid HGS toll debt cannot leave Türkiye.",
+    "de": "Fahrzeuge mit ausländischem Kennzeichen und unbezahlten HGS-Mautschulden dürfen die Türkei nicht verlassen.",
+    "fr": "Les véhicules immatriculés à l’étranger ayant une dette de péage HGS impayée ne peuvent pas quitter la Türkiye.",
+    "nl": "Auto’s met een buitenlands kenteken en onbetaalde HGS-tolschuld mogen Türkiye niet verlaten.",
+    "es": "Los vehículos con matrícula extranjera y deudas de peaje HGS impagadas no pueden salir de Türkiye.",
+    "it": "I veicoli con targa straniera e pedaggi HGS non pagati non possono lasciare la Türkiye.",
+    "ru": "Автомобили с иностранными номерами и неоплаченным долгом за проезд HGS не могут выехать из Турции.",
+    "ar": "لا يمكن للسيارات ذات اللوحات الأجنبية التي عليها رسوم طرق HGS غير مدفوعة مغادرة تركيا.",
+    "zh": "有未缴HGS通行费欠款的外国牌照车辆无法离开土耳其。",
+    "ja": "未払いのHGS通行料がある外国ナンバーの車はトルコから出国できません。"
    }
   },
   {
    "t": "2026-01-06",
    "href": "#kara-yolu-kapilar",
+   "kim": {
+    "tr": "Avrupa ile Türkiye arası",
+    "en": "Between Europe and Türkiye",
+    "de": "Zwischen Europa und der Türkei",
+    "fr": "Entre l'Europe et la Türkiye",
+    "nl": "Tussen Europa en Türkiye",
+    "es": "Entre Europa y Türkiye",
+    "it": "Tra Europa e Türkiye",
+    "ru": "Между Европой и Турцией",
+    "ar": "بين أوروبا وتركيا",
+    "zh": "欧洲与土耳其之间",
+    "ja": "ヨーロッパとトルコの間"
+   },
    "ad": {
     "tr": "AB Giriş-Çıkış Sistemi (EES) Bulgaristan kara kapılarında başladı; beklemeler uzayabilir.",
-    "en": "EU Entry/Exit System (EES) started at Bulgarian land borders; expect longer waits."
+    "en": "EU Entry/Exit System (EES) started at Bulgarian land borders; expect longer waits.",
+    "de": "Das EU-Einreise-/Ausreisesystem (EES) gilt jetzt an den bulgarischen Landgrenzen; mit längeren Wartezeiten ist zu rechnen.",
+    "fr": "Le système d’entrée/sortie de l’UE (EES) a démarré aux frontières terrestres bulgares ; attendez-vous à des attentes plus longues.",
+    "nl": "Het EU-inreis-uitreissysteem (EES) is gestart aan de Bulgaarse landgrenzen; reken op langere wachttijden.",
+    "es": "El Sistema de Entradas y Salidas de la UE (EES) ha comenzado en las fronteras terrestres de Bulgaria; prevea esperas más largas.",
+    "it": "Il sistema di ingressi/uscite dell’UE (EES) è partito ai confini terrestri bulgari; possibili attese più lunghe.",
+    "ru": "Система въезда/выезда ЕС (EES) начала работать на сухопутных границах Болгарии; возможны более долгие очереди.",
+    "ar": "بدأ تطبيق نظام الدخول والخروج الأوروبي (EES) على المعابر البرية البلغارية؛ توقّع فترات انتظار أطول.",
+    "zh": "欧盟出入境系统（EES）已在保加利亚陆路口岸启用，等候时间可能更长。",
+    "ja": "EUの出入国システム（EES）がブルガリアの陸路国境で開始。待ち時間が長くなる可能性があります。"
    }
   },
   {
    "t": "2025-07-10",
    "href": "#esim",
+   "kim": {
+    "tr": "Türkiye'de bulunanlar için",
+    "en": "For anyone in Türkiye",
+    "de": "Für alle in der Türkei",
+    "fr": "Pour toute personne en Türkiye",
+    "nl": "Voor iedereen in Türkiye",
+    "es": "Para quien esté en Türkiye",
+    "it": "Per chi si trova in Türkiye",
+    "ru": "Для всех, кто находится в Турции",
+    "ar": "لكل من يوجد في تركيا",
+    "zh": "适用于在土耳其的所有人",
+    "ja": "トルコ滞在中の方向け"
+   },
    "ad": {
     "tr": "Airalo, Holafly, Nomad ve Saily gibi eSIM sağlayıcılarına Türkiye'den erişim engellendi.",
-    "en": "eSIM providers such as Airalo, Holafly, Nomad and Saily are blocked in Türkiye."
+    "en": "eSIM providers such as Airalo, Holafly, Nomad and Saily are blocked in Türkiye.",
+    "de": "eSIM-Anbieter wie Airalo, Holafly, Nomad und Saily sind in der Türkei gesperrt.",
+    "fr": "Les fournisseurs d’eSIM comme Airalo, Holafly, Nomad et Saily sont bloqués en Türkiye.",
+    "nl": "eSIM-aanbieders zoals Airalo, Holafly, Nomad en Saily zijn geblokkeerd in Türkiye.",
+    "es": "Proveedores de eSIM como Airalo, Holafly, Nomad y Saily están bloqueados en Türkiye.",
+    "it": "Fornitori di eSIM come Airalo, Holafly, Nomad e Saily sono bloccati in Türkiye.",
+    "ru": "Доступ к eSIM-провайдерам, таким как Airalo, Holafly, Nomad и Saily, в Турции заблокирован.",
+    "ar": "حُجب الوصول من تركيا إلى مزوّدي eSIM مثل Airalo وHolafly وNomad وSaily.",
+    "zh": "Airalo、Holafly、Nomad 和 Saily 等 eSIM 服务商在土耳其已被屏蔽。",
+    "ja": "Airalo、Holafly、Nomad、SailyなどのeSIMプロバイダーはトルコでブロックされています。"
    }
   }
  ],

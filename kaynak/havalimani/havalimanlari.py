@@ -67,6 +67,13 @@ HY = {
         "not": {"tr": "Ana sayfadaki \"Uçuş Durumu Sorgulama\" bölümünü kullanın.", "en": "Use the \"Flight status\" section on the home page."},
         "online_checkin": {"acilis_gun": 7, "kapanis_dk": {"ic": 45, "dis": 60}, "kaynak": "https://www.flypgs.com/faydali-bilgiler/diger-bilgiler/sikca-sorulan-sorular/check-in"}, "son_kontrol": K},
 }
+# 9 dil (İçerik): ceviri.json; tr/en yukarıda. Havayolu adı: tr dışında resmî İngilizce ad (ad_en).
+C = json.load(open(os.path.join(D, "ceviri.json"), encoding="utf-8"))
+for k, a in H.items():
+    a["ad"].update(C["ad"][k]); a["notlar"].update(C["notlar"][k])
+    if a["sehir"] in C["sehir"]: a["sehir_l"] = C["sehir"][a["sehir"]]
+for k, h in HY.items():
+    h["ad_en"] = C["havayolu_ad_en"][k]; h["not"].update(C["havayolu_not"][k])
 json.dump({"_not": "Ücretsiz sürüm: canlı uçuş verisi yok, resmî sayfalara yönlendirme. parametreli=false ise ucus_durumu_url uçuş numarası almaz ({no} yer tutucusu yok). onerilen_varis_dk havalimanının resmî tavsiyesi (aralık verilmişse üst sınır; aralık onerilen_varis_aralik_dk).",
            "son_kontrol": K, "havalimanlari": H, "havayollari": HY},
           open(os.path.join(D, "..", "havalimanlari.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

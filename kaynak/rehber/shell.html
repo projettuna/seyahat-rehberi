@@ -485,6 +485,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .news a:hover{background:var(--surface-2)}
 .news time{font:600 13px var(--f-body);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .news svg{width:16px;height:16px;color:var(--muted)}
+.news .nkim{display:block;font:600 12px var(--f-body);color:var(--muted);margin-bottom:2px}
 @media (max-width:560px){.news a{grid-template-columns:1fr auto}.news time{grid-column:1/-1;justify-self:start}.ctop{gap:var(--s4)}.flag.big{width:64px;height:48px}}
 .results a.hc{grid-template-columns:auto 1fr auto;align-items:center}
 .results a.hc .flag{grid-row:1/3;width:36px;height:27px}
@@ -628,7 +629,7 @@ const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 const ALL = LANGS;
 const MODLANG = {"seyahatim":{"*":ALL}, "dogrulayici":{"*":ALL}, "kara-yolu":{"*":ALL}, "basvuru":{"*":ALL},
   "vize":{"*":ALL}, "konsolosluk":{"*":ALL},
-  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":["tr","en"]}, "yol-uyari":{"*":ALL}, "etias-eta":{"*":ALL}};
+  "dil":{"*":ALL}, "etkinlik":{"*":ALL}, "tavsiye":{"*":ALL}, "kontrol":{"*":ALL}, "pratik":{"*":ALL}, "esim":{"*":ALL}, "hava":{"*":ALL}, "saglik":{"*":ALL}, "havalimani":{"*":ALL}, "yol-uyari":{"*":ALL}, "etias-eta":{"*":ALL}};
 let L = "tr";
 try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-lang"); if (LANGS.includes(v)) L = v; else { const n = (navigator.language||"").slice(0,2).toLowerCase(); if (LANGS.includes(n)) L = n; else L = "en"; } } catch(e) {}
 // Yol tabanlı adresler (SEO): verotrip.com statik sayfaları window.VT_PAGE tanımlar, adres /<dil>/<rota>/ olur.
@@ -1248,7 +1249,7 @@ function viewPopular(){
 }
 function viewNews(){
   const g = YAPI.guncel||[]; if (!g.length) return "";
-  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+n.href+'"><time>'+esc(dmy(n.t))+'</time><span>'+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
+  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+n.href+'"><time>'+esc(dmy(n.t))+'</time><span>'+(n.kim?'<small class="nkim">'+esc(typeof n.kim==="string"?uu(n.kim):yT(n.kim))+'</small>':'')+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
 }
 // Arama: ülke adları (11 dil + Türkçe resmi ad + İngilizce ad) en üstte.
 function countryHits(q){

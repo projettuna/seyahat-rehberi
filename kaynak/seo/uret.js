@@ -415,7 +415,7 @@ for (const p of pages) {
   write(p.path.slice(1) + 'index.html', page(p, {noBlock, noindex: !!p.noindex, vt: p.noRoute ? {path: p.path, key: '__yok', title: p.title} : null}));
 }
 // Kök: dil seçimi tarayıcıdan (x-default)
-const root = {path: '/', lang: 'en', key: 'ana', group: 'ana', title: 'VeroTrip: official-source visa and travel guide in 11 languages', desc: M.ev.en[1] + ' ' + M.ev.tr[1], crumbs: []};
+const root = {path: '/', lang: 'en', key: 'ana', group: 'ana', title: 'VeroTrip: official-source visa and travel guide in 11 languages', desc: M.ev.en[1], crumbs: []};
 write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title: null}}).replace('<html lang="en" dir="ltr">', '<html lang="tr" dir="ltr">')
   // Omio / impact.com site doğrulaması (Ticaret, 1.12.2026): yalnız kök sayfada; betik değil, CSP'yi etkilemez.
   .replace('</title>\n', '</title>\n<meta name="impact-site-verification" value="cc7e2a77-2240-4948-b578-0167a17e46ab">\n'));

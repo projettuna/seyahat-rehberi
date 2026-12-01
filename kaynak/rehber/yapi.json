@@ -336,17 +336,17 @@
     "ja": "準備"
    },
    "kisa": {
-    "tr": "Kişisel kontrol listesi, para ve döviz, gümrük, internet, aşılar ve şehir şehir etkinlikler.",
-    "en": "Personal checklist, money and exchange, customs, mobile data, vaccines and city events.",
-    "de": "Persönliche Checkliste, Geld und Umtausch, Zoll, Internet, Impfungen und Veranstaltungen.",
-    "fr": "Liste personnelle, argent et change, douane, internet, vaccins et événements.",
-    "nl": "Persoonlijke checklist, geld en wisselen, douane, internet, vaccinaties en evenementen.",
-    "es": "Lista personal, dinero y cambio, aduana, internet, vacunas y eventos.",
-    "it": "Lista personale, soldi e cambio, dogana, internet, vaccini ed eventi.",
-    "ru": "Личный список, деньги и обмен, таможня, связь, прививки и события.",
-    "ar": "قائمة شخصية، المال والصرف، الجمارك، الإنترنت، اللقاحات والفعاليات.",
-    "zh": "个人清单、货币与兑换、海关、上网、疫苗和城市活动。",
-    "ja": "個人チェックリスト、お金と両替、税関、通信、予防接種、イベント。"
+    "tr": "Kişisel kontrol listesi, para ve döviz, gümrük, internet, aşılar ve gezi ipuçları.",
+    "en": "Personal checklist, money and exchange, customs, mobile data, vaccines and things to do.",
+    "de": "Persönliche Checkliste, Geld und Umtausch, Zoll, Internet, Impfungen und Unternehmungen.",
+    "fr": "Liste personnelle, argent et change, douane, internet, vaccins et activités.",
+    "nl": "Persoonlijke checklist, geld en wisselen, douane, internet, vaccinaties en wat te doen.",
+    "es": "Lista personal, dinero y cambio, aduana, internet, vacunas y qué hacer.",
+    "it": "Lista personale, soldi e cambio, dogana, internet, vaccini e cosa fare.",
+    "ru": "Личный список, деньги и обмен, таможня, связь, прививки и что посмотреть.",
+    "ar": "قائمة شخصية، المال والصرف، الجمارك، الإنترنت، اللقاحات وأنشطة السفر.",
+    "zh": "个人清单、货币与兑换、海关、上网、疫苗和游玩建议。",
+    "ja": "個人チェックリスト、お金と両替、税関、通信、予防接種、旅先の楽しみ方。"
    },
    "gruplar": [
     {
@@ -816,7 +816,10 @@
    "ppForNone": "Vize durumunu görmek için pasaportunuzu seçin:",
    "anyPick": "Seçin…",
    "anyGo": "Giriş şartlarını gör",
-   "anyScope": "Türk pasaportu için 198 ülke doğrulandı; diğer pasaportlar için şimdilik Schengen, İngiltere, ABD, Kanada, Japonya ve Türkiye."
+   "anyScope": "Türk pasaportu için 198 ülke doğrulandı; diğer pasaportlar için şimdilik Schengen, İngiltere, ABD, Kanada, Japonya ve Türkiye.",
+   "q": "Nereye gidiyorsun?",
+   "qD": "Ülkeyi seç; giriş kurallarını ve yolculuk bilgilerini resmî kaynağı ve son kontrol tarihiyle gör.",
+   "qPh": "Ülke adı yaz"
   },
   "en": {
    "search": "What are you looking for?",
@@ -832,7 +835,10 @@
    "ppForNone": "Choose your passport to see visa status:",
    "anyPick": "Select…",
    "anyGo": "See entry rules",
-   "anyScope": "198 countries verified for Turkish passports; for other passports, currently Schengen, the UK, the US, Canada, Japan and Türkiye."
+   "anyScope": "198 countries verified for Turkish passports; for other passports, currently Schengen, the UK, the US, Canada, Japan and Türkiye.",
+   "q": "Where are you going?",
+   "qD": "Pick a country to see its entry rules and travel information, with the official source and last-checked date.",
+   "qPh": "Type a country"
   },
   "de": {
    "search": "Was suchen Sie?",
@@ -848,7 +854,10 @@
    "ppForNone": "Wählen Sie Ihren Pass, um den Visastatus zu sehen:",
    "anyPick": "Auswählen…",
    "anyGo": "Einreiseregeln ansehen",
-   "anyScope": "198 Länder für türkische Pässe geprüft; für andere Pässe derzeit Schengen, Vereinigtes Königreich, USA, Kanada, Japan und die Türkei."
+   "anyScope": "198 Länder für türkische Pässe geprüft; für andere Pässe derzeit Schengen, Vereinigtes Königreich, USA, Kanada, Japan und die Türkei.",
+   "q": "Wohin geht die Reise?",
+   "qD": "Wählen Sie ein Land und sehen Sie Einreiseregeln und Reiseinfos – mit amtlicher Quelle und Prüfdatum.",
+   "qPh": "Land eingeben"
   },
   "fr": {
    "search": "Que cherchez-vous ?",
@@ -864,7 +873,10 @@
    "ppForNone": "Choisissez votre passeport pour voir le statut de visa :",
    "anyPick": "Choisir…",
    "anyGo": "Voir les conditions d’entrée",
-   "anyScope": "198 pays vérifiés pour les passeports turcs ; pour les autres passeports, pour l’instant l’espace Schengen, le Royaume-Uni, les États-Unis, le Canada, le Japon et la Türkiye."
+   "anyScope": "198 pays vérifiés pour les passeports turcs ; pour les autres passeports, pour l’instant l’espace Schengen, le Royaume-Uni, les États-Unis, le Canada, le Japon et la Türkiye.",
+   "q": "Où partez-vous ?",
+   "qD": "Choisissez un pays pour voir ses règles d’entrée et les infos de voyage, avec la source officielle et la date de vérification.",
+   "qPh": "Saisir un pays"
   },
   "nl": {
    "search": "Waar zoekt u naar?",
@@ -880,7 +892,10 @@
    "ppForNone": "Kies uw paspoort om de visumstatus te zien:",
    "anyPick": "Kies…",
    "anyGo": "Inreisregels bekijken",
-   "anyScope": "198 landen gecontroleerd voor Turkse paspoorten; voor andere paspoorten voorlopig Schengen, het VK, de VS, Canada, Japan en Türkiye."
+   "anyScope": "198 landen gecontroleerd voor Turkse paspoorten; voor andere paspoorten voorlopig Schengen, het VK, de VS, Canada, Japan en Türkiye.",
+   "q": "Waar ga je naartoe?",
+   "qD": "Kies een land en zie de inreisregels en reisinformatie, met officiële bron en controledatum.",
+   "qPh": "Typ een land"
   },
   "es": {
    "search": "¿Qué busca?",
@@ -896,7 +911,10 @@
    "ppForNone": "Elija su pasaporte para ver la situación de visado:",
    "anyPick": "Elegir…",
    "anyGo": "Ver requisitos de entrada",
-   "anyScope": "198 países verificados para pasaportes turcos; para otros pasaportes, por ahora Schengen, Reino Unido, EE. UU., Canadá, Japón y Türkiye."
+   "anyScope": "198 países verificados para pasaportes turcos; para otros pasaportes, por ahora Schengen, Reino Unido, EE. UU., Canadá, Japón y Türkiye.",
+   "q": "¿Adónde viajas?",
+   "qD": "Elige un país y consulta sus requisitos de entrada e información de viaje, con la fuente oficial y la fecha de revisión.",
+   "qPh": "Escribe un país"
   },
   "it": {
    "search": "Che cosa cercate?",
@@ -912,7 +930,10 @@
    "ppForNone": "Scegli il passaporto per vedere la situazione del visto:",
    "anyPick": "Scegli…",
    "anyGo": "Vedi i requisiti d’ingresso",
-   "anyScope": "198 Paesi verificati per i passaporti turchi; per gli altri passaporti, per ora Schengen, Regno Unito, Stati Uniti, Canada, Giappone e Türkiye."
+   "anyScope": "198 Paesi verificati per i passaporti turchi; per gli altri passaporti, per ora Schengen, Regno Unito, Stati Uniti, Canada, Giappone e Türkiye.",
+   "q": "Dove vai?",
+   "qD": "Scegli un paese e consulta le regole d’ingresso e le informazioni di viaggio, con fonte ufficiale e data di verifica.",
+   "qPh": "Scrivi un paese"
   },
   "ru": {
    "search": "Что вы ищете?",
@@ -928,7 +949,10 @@
    "ppForNone": "Выберите паспорт, чтобы увидеть визовый режим:",
    "anyPick": "Выбрать…",
    "anyGo": "Правила въезда",
-   "anyScope": "Для турецкого паспорта проверено 198 стран; для других паспортов пока Шенген, Великобритания, США, Канада, Япония и Турция."
+   "anyScope": "Для турецкого паспорта проверено 198 стран; для других паспортов пока Шенген, Великобритания, США, Канада, Япония и Турция.",
+   "q": "Куда вы едете?",
+   "qD": "Выберите страну: правила въезда и информация для поездки с официальным источником и датой проверки.",
+   "qPh": "Введите страну"
   },
   "ar": {
    "search": "عمّ تبحث؟",
@@ -944,7 +968,10 @@
    "ppForNone": "اختر جواز سفرك لمعرفة حالة التأشيرة:",
    "anyPick": "اختر…",
    "anyGo": "شروط الدخول",
-   "anyScope": "تم التحقق من 198 دولة لجواز السفر التركي؛ ولبقية الجوازات حاليًا: دول شنغن والمملكة المتحدة والولايات المتحدة وكندا واليابان وتركيا."
+   "anyScope": "تم التحقق من 198 دولة لجواز السفر التركي؛ ولبقية الجوازات حاليًا: دول شنغن والمملكة المتحدة والولايات المتحدة وكندا واليابان وتركيا.",
+   "q": "إلى أين تسافر؟",
+   "qD": "اختر دولة لترى شروط الدخول ومعلومات السفر، مع المصدر الرسمي وتاريخ آخر تحقق.",
+   "qPh": "اكتب اسم دولة"
   },
   "zh": {
    "search": "您在找什么？",
@@ -960,7 +987,10 @@
    "ppForNone": "选择护照以查看签证状态：",
    "anyPick": "请选择…",
    "anyGo": "查看入境要求",
-   "anyScope": "土耳其护照已核实198个国家；其他护照目前涵盖申根区、英国、美国、加拿大、日本和土耳其。"
+   "anyScope": "土耳其护照已核实198个国家；其他护照目前涵盖申根区、英国、美国、加拿大、日本和土耳其。",
+   "q": "你要去哪里？",
+   "qD": "选择一个国家，查看入境规定和出行信息，并附官方来源和最近核查日期。",
+   "qPh": "输入国家名称"
   },
   "ja": {
    "search": "何をお探しですか？",
@@ -976,7 +1006,10 @@
    "ppForNone": "ビザ状況を見るにはパスポートを選んでください：",
    "anyPick": "選択…",
    "anyGo": "入国条件を見る",
-   "anyScope": "トルコ旅券は198か国を確認済み。その他の旅券は現在、シェンゲン圏、英国、米国、カナダ、日本、トルコ。"
+   "anyScope": "トルコ旅券は198か国を確認済み。その他の旅券は現在、シェンゲン圏、英国、米国、カナダ、日本、トルコ。",
+   "q": "どこへ行きますか？",
+   "qD": "国を選ぶと、入国条件と旅行情報を公式の出典と最終確認日つきで確認できます。",
+   "qPh": "国名を入力"
   }
  },
  "guncel": [
@@ -1008,6 +1041,72 @@
     "ar": "لم يبدأ نظام ETIAS بعد، وأي موقع يطلب اليوم دفع رسوم مقابل ETIAS ليس رسميًا. أما تصريح ETA البريطاني فهو سارٍ.",
     "zh": "ETIAS尚未启动，目前任何要求为ETIAS付费的网站都不是官方网站。英国ETA已实施。",
     "ja": "ETIASはまだ始まっていません。現在ETIASの支払いを求めるサイトは公式ではありません。英国のETAは導入済みです。"
+   },
+   "kapsam": "global",
+   "kaynak": "https://travel-europe.europa.eu/etias"
+  },
+  {
+   "t": "2026-04-10",
+   "href": "https://travel-europe.europa.eu/ees",
+   "kaynak": "https://travel-europe.europa.eu/ees",
+   "kapsam": "global",
+   "kim": {
+    "tr": "AB dışından Avrupa'ya kısa süreli gidenler için",
+    "en": "For non-EU travellers on short trips to Europe",
+    "de": "Für Reisende aus Nicht-EU-Ländern bei Kurzaufenthalten in Europa",
+    "fr": "Pour les voyageurs non européens en court séjour en Europe",
+    "nl": "Voor reizigers van buiten de EU op korte reis naar Europa",
+    "es": "Para viajeros de fuera de la UE en estancias cortas en Europa",
+    "it": "Per viaggiatori extra UE in soggiorni brevi in Europa",
+    "ru": "Для путешественников из стран вне ЕС, едущих в Европу ненадолго",
+    "ar": "للمسافرين من خارج الاتحاد الأوروبي في زيارات قصيرة إلى أوروبا",
+    "zh": "适用于短期前往欧洲的非欧盟旅客",
+    "ja": "EU域外から短期でヨーロッパへ行く方向け"
+   },
+   "ad": {
+    "tr": "Avrupa'nın Giriş-Çıkış Sistemi (EES) 10 Nisan 2026'dan beri tam olarak çalışıyor; AB dışından gelen yolcuların ilk girişte parmak izi ve yüz fotoğrafı alınıyor.",
+    "en": "The EU Entry/Exit System (EES) has been fully operational since 10 April 2026; non-EU travellers give fingerprints and a facial image at their first entry.",
+    "de": "Das EU-Einreise-/Ausreisesystem (EES) ist seit dem 10. April 2026 voll in Betrieb; Reisende aus Nicht-EU-Ländern geben bei der ersten Einreise Fingerabdrücke und ein Gesichtsbild ab.",
+    "fr": "Le système d’entrée/sortie de l’UE (EES) fonctionne pleinement depuis le 10 avril 2026 ; les voyageurs non européens donnent leurs empreintes digitales et une image faciale lors de leur première entrée.",
+    "nl": "Het EU-inreis-uitreissysteem (EES) werkt sinds 10 april 2026 volledig; reizigers van buiten de EU geven bij hun eerste inreis vingerafdrukken en een gezichtsopname af.",
+    "es": "El Sistema de Entradas y Salidas de la UE (EES) funciona plenamente desde el 10 de abril de 2026; los viajeros de fuera de la UE dan sus huellas dactilares y una imagen facial en su primera entrada.",
+    "it": "Il sistema di ingressi/uscite dell’UE (EES) è pienamente operativo dal 10 aprile 2026; i viaggiatori extra UE forniscono impronte digitali e immagine del volto al primo ingresso.",
+    "ru": "Система въезда/выезда ЕС (EES) полностью работает с 10 апреля 2026 года; путешественники из стран вне ЕС при первом въезде сдают отпечатки пальцев и фото лица.",
+    "ar": "يعمل نظام الدخول والخروج الأوروبي (EES) بالكامل منذ 10 أبريل 2026؛ ويقدّم المسافرون من خارج الاتحاد الأوروبي بصمات الأصابع وصورة للوجه عند أول دخول.",
+    "zh": "欧盟出入境系统（EES）自2026年4月10日起全面运行；非欧盟旅客首次入境时需采集指纹和面部图像。",
+    "ja": "EUの出入国システム（EES）は2026年4月10日から全面運用されています。EU域外の旅行者は初回入国時に指紋と顔画像を登録します。"
+   }
+  },
+  {
+   "t": "2026-04-08",
+   "href": "https://www.gov.uk/eta",
+   "kaynak": "https://www.gov.uk/eta",
+   "kapsam": "global",
+   "kim": {
+    "tr": "Birleşik Krallık'a vizesiz gidenler için",
+    "en": "For visa-free travellers to the UK",
+    "de": "Für visumfreie Reisende ins Vereinigte Königreich",
+    "fr": "Pour les voyageurs sans visa vers le Royaume-Uni",
+    "nl": "Voor visumvrije reizigers naar het Verenigd Koninkrijk",
+    "es": "Para viajeros sin visado al Reino Unido",
+    "it": "Per chi va nel Regno Unito senza visto",
+    "ru": "Для безвизовых путешественников в Великобританию",
+    "ar": "للمسافرين إلى المملكة المتحدة دون تأشيرة",
+    "zh": "适用于免签前往英国的旅客",
+    "ja": "ビザなしで英国へ行く方向け"
+   },
+   "ad": {
+    "tr": "Birleşik Krallık ETA ücreti 8 Nisan 2026'dan beri 20 sterlin. Başvuru yalnızca gov.uk ya da resmî UK ETA uygulamasından yapılır.",
+    "en": "The UK ETA has cost £20 since 8 April 2026. Apply only on gov.uk or in the official UK ETA app.",
+    "de": "Die britische ETA kostet seit dem 8. April 2026 20 £. Beantragen Sie sie nur auf gov.uk oder in der offiziellen UK-ETA-App.",
+    "fr": "L’ETA britannique coûte 20 £ depuis le 8 avril 2026. Faites la demande uniquement sur gov.uk ou dans l’application officielle UK ETA.",
+    "nl": "De Britse ETA kost sinds 8 april 2026 £20. Vraag hem alleen aan op gov.uk of in de officiële UK ETA-app.",
+    "es": "La ETA británica cuesta 20 £ desde el 8 de abril de 2026. Solicítala solo en gov.uk o en la app oficial UK ETA.",
+    "it": "L’ETA britannica costa 20 £ dall’8 aprile 2026. Richiedila solo su gov.uk o nell’app ufficiale UK ETA.",
+    "ru": "С 8 апреля 2026 года британская ETA стоит 20 £. Подавайте заявку только на gov.uk или в официальном приложении UK ETA.",
+    "ar": "تبلغ رسوم تصريح ETA البريطاني 20 جنيهًا إسترلينيًا منذ 8 أبريل 2026. قدّم الطلب فقط عبر gov.uk أو تطبيق UK ETA الرسمي.",
+    "zh": "自2026年4月8日起，英国ETA费用为20英镑。请仅通过gov.uk或官方UK ETA应用申请。",
+    "ja": "英国ETAの料金は2026年4月8日から20ポンドです。申請はgov.ukまたは公式UK ETAアプリだけで行ってください。"
    }
   },
   {
@@ -1038,7 +1137,8 @@
     "ar": "تمديد تأشيرة الوصول في 12 جزيرة يونانية لعام آخر، لمدة تصل إلى 7 أيام (لمواطني تركيا).",
     "zh": "希腊12个岛屿的落地签证再延长一年，最长停留7天（适用于土耳其公民）。",
     "ja": "ギリシャの12の島での到着ビザが1年延長、最長7日間（トルコ国民対象）。"
-   }
+   },
+   "kapsam": "TR"
   },
   {
    "t": "2026-07",
@@ -1068,7 +1168,8 @@
     "ar": "لا يمكن للسيارات ذات اللوحات الأجنبية التي عليها رسوم طرق HGS غير مدفوعة مغادرة تركيا.",
     "zh": "有未缴HGS通行费欠款的外国牌照车辆无法离开土耳其。",
     "ja": "未払いのHGS通行料がある外国ナンバーの車はトルコから出国できません。"
-   }
+   },
+   "kapsam": "TR"
   },
   {
    "t": "2026-01-06",
@@ -1098,7 +1199,8 @@
     "ar": "بدأ تطبيق نظام الدخول والخروج الأوروبي (EES) على المعابر البرية البلغارية؛ توقّع فترات انتظار أطول.",
     "zh": "欧盟出入境系统（EES）已在保加利亚陆路口岸启用，等候时间可能更长。",
     "ja": "EUの出入国システム（EES）がブルガリアの陸路国境で開始。待ち時間が長くなる可能性があります。"
-   }
+   },
+   "kapsam": "TR"
   },
   {
    "t": "2025-07-10",
@@ -1128,7 +1230,8 @@
     "ar": "حُجب الوصول من تركيا إلى مزوّدي eSIM مثل Airalo وHolafly وNomad وSaily.",
     "zh": "Airalo、Holafly、Nomad 和 Saily 等 eSIM 服务商在土耳其已被屏蔽。",
     "ja": "Airalo、Holafly、Nomad、SailyなどのeSIMプロバイダーはトルコでブロックされています。"
-   }
+   },
+   "kapsam": "TR"
   }
  ],
  "populer": [

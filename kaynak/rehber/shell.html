@@ -24,6 +24,17 @@ try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")documen
 <link rel="stylesheet" href="__FONTS__">
 <style>
 /*__TEMA__*/
+/* Ülke odaklı ana sayfa (yama 1) */
+.hero.hq{text-align:center}
+.hero.hq .hgrid{display:block;max-width:46rem}
+.hero.hq .hcopy{padding-top:0}
+.hero.hq .hcopy>*{margin-inline:auto}
+.hero.hq h1{max-width:none}
+.hero.hq .lede{max-width:40ch}
+.hero.hq .search{max-width:38rem}
+.hero.hq .search input{min-height:60px;font-size:1.08rem}
+.hero.hq .results{max-width:38rem}
+.hero.hq .trust{justify-content:center;max-width:none}
 </style>
 <style>
 /* VeroTrip tasarım sistemi v2 (29 Kasım 2026).
@@ -355,6 +366,53 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .fydisc b{color:var(--ink)}
 .fycard{gap:var(--s3);max-width:560px}
 .adsep{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+/* Ülke sayfası (01.12.2026): pasaport ayarı, bölüm çipleri, pratik kart, liste, iklim tablosu, yazdırma görünümü */
+.ppbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:var(--s5)}
+.ppl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.ppsel{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;background:var(--surface);box-shadow:var(--lift);cursor:pointer;max-width:100%}
+.ppsel .flag{width:32px;height:24px;border-radius:5px}
+.ppsel .flag.any{display:grid;place-items:center;color:var(--muted)}
+.ppsel b{font-size:var(--t-sm);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.ppchg{font-size:var(--t-sm);color:var(--link);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ppchg::before{content:"·";color:var(--muted);text-decoration:none;display:inline-block;margin-inline-end:8px}
+.ppsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.ppsel:focus-within{outline:3px solid var(--ring);outline-offset:2px}
+.pphelp{font-size:var(--t-sm);color:var(--muted);flex-basis:100%}
+.cjump{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding-block:8px}
+.cblock{scroll-margin-top:72px}
+.pcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;margin:0;background:var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--lift)}
+.pcard>div{background:var(--surface);padding:var(--s4) var(--s5);display:grid;gap:4px;min-width:0}
+.pcard dt{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.pcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.psrc{font-size:var(--t-xs);font-weight:500;margin-inline-start:6px}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.alist li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;background:var(--surface);border-radius:var(--r-s);box-shadow:var(--lift);padding:var(--s3) var(--s4);min-width:0}
+.alist a{display:grid;gap:2px;min-height:44px;align-content:center;text-decoration:none;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.alist a b{color:var(--link)} .alist small,.glist .ks,.alist .ks{color:var(--muted);font-size:var(--t-xs)}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.glist li{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);display:grid;gap:var(--s2);align-content:start;min-width:0}
+.glist h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere} .glist p{margin:0;overflow-wrap:anywhere}
+.src2{font-size:var(--t-xs);color:var(--muted);margin:0;overflow-wrap:anywhere}
+.adgrid{display:grid;gap:var(--s3)}
+.clim{display:grid;gap:1px;background:var(--line);border-radius:var(--r-s);overflow-x:auto;font-size:var(--t-xs)}
+.clim>div{display:grid;grid-template-columns:minmax(72px,1.4fr) repeat(12,minmax(34px,1fr));background:var(--surface)}
+.clim span{padding:8px 4px;text-align:center;white-space:nowrap} .clim [role=rowheader]{text-align:start;padding-inline:10px;font-weight:600;color:var(--muted)}
+.clim [role=columnheader]{font-weight:600;color:var(--muted)}
+.hol{columns:2 240px}
+.cpdf{display:grid;gap:var(--s2)}
+.ponly{display:none}
+@media print{
+  body{background:#fff!important;color:#000}
+  .top,.menu,.foot,.cnav,.back,.cjump,.vt-cz,.noprint,.ppsel select,.ppchg,.pphelp,.cpdf,.adsep,.repbar,.tiles,#c-ortak{display:none!important}
+  .ponly{display:block;font-size:9pt;color:#444;margin-top:12pt}
+  .chero{background:none!important;padding:0!important;margin:0!important}
+  .cph img{max-height:6cm;width:100%;object-fit:cover}
+  .ppsel,.kpi,.ecol,.where,.quote,.glist li,.alist li,.pcard{box-shadow:none!important;border:1px solid #ccc}
+  .glist{grid-template-columns:1fr 1fr}
+  .cblock{margin-top:14pt} .cblock h2{break-after:avoid} .glist li,.alist li,.kpi,.pcard>div{break-inside:avoid}
+  .cblock a[target="_blank"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555;font-weight:400;overflow-wrap:anywhere}
+}
+
 .fycard .vt-ad-tag{align-self:flex-start}
 .fyad{font-size:13px;color:var(--muted);line-height:1.45}
 .fytag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
@@ -819,29 +877,12 @@ function featCard(f){
   return '<a class="card" href="'+featLink(f)+'"><b>'+esc(fAd(f))+'</b><span class="d">'+esc(fD(f))+'</span><span class="more">'+esc(ui("open"))+ico("arrow","arrow")+(ls.includes(L)?'':'<span class="tag">'+esc(ls.map(x=>CEVIRI[x].ad).join(", "))+'</span>')+'</span></a>';
 }
 const SCENE = '<svg class="scene" viewBox="0 80 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="vt-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9ad6"/><stop offset="1" stop-color="#0b5cad"/></linearGradient></defs><path d="M0 170 L120 120 L190 150 L290 90 L380 140 L470 110 L560 160 L1200 160 L1200 300 L0 300Z" fill="#c9dbee" opacity=".55"/><circle cx="910" cy="150" r="62" fill="#f0955c" opacity=".92"/><rect x="0" y="178" width="1200" height="122" fill="url(#vt-sea)"/><path d="M640 205h120M820 232h160M560 258h90M1010 268h110" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><path d="M0 300 L0 196 C70 176 140 168 210 172 C300 176 360 150 430 148 C470 147 500 160 520 178 L560 300Z" fill="#f2e4cc"/><g fill="#fff"><rect x="120" y="150" width="46" height="34" rx="3"/><rect x="176" y="140" width="40" height="44" rx="3"/><rect x="232" y="152" width="52" height="30" rx="3"/><rect x="300" y="128" width="44" height="52" rx="3"/><rect x="356" y="138" width="40" height="40" rx="3"/></g><g fill="#0b5cad"><path d="M176 140a20 20 0 0 1 40 0z"/><path d="M300 128a22 22 0 0 1 44 0z"/></g><g fill="#c45a2c"><rect x="132" y="162" width="9" height="12" rx="4"/><rect x="244" y="162" width="9" height="12" rx="4"/><rect x="366" y="152" width="9" height="12" rx="4"/></g><path d="M760 214 L760 170 L790 212Z" fill="#fff"/><path d="M752 216 L800 216 L794 224 L758 224Z" fill="#fff"/></svg>';
+// Ülke odaklı ana sayfa (yama 1): tek soru "Nereye gidiyorsun?" + ülke arama; altında popüler ülkeler. Kitle yolları ve Türkiye kartları kalktı.
 function viewHome(){
-  const c1 = INV["dogrulayici"];
-  let h = '<section class="hero"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(ui("h1"))+'</h1><p class="lede">'+esc(ui("lede"))+'</p>';
-  h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("searchPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
-  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></div>';
-  h += '<div class="rtwrap">'+viewRoute()+'</div></div></section>';
+  let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(yui("qD"))+'</p>';
+  h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("qPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
+  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></div></div></section>';
   h += viewPopular() + viewNews();
-  // Kitle yolları: üç kitle eşit ağırlıkta; Türkçe dışındaki dillerde ziyaretçi yolu önce.
-  const ks = YAPI.kitle.slice(); if (L!=="tr") ks.sort((a,b)=>(b.id==="gelen")-(a.id==="gelen")); ks.sort((a,b)=>(b.id==="global")-(a.id==="global"));
-  const KI = {cikis:"ucak", sila:"yol", gelen:"pin", global:"ulkeler"};
-  h += '<section><div class="shead"><h2>'+esc(yui("start"))+'</h2></div><div class="paths">'+ks.map(k=>{
-    const fs = k.ozellik.map(x=>INV[x]).filter(isLive).slice(0,4);
-    return '<div class="path p-'+k.id+'"><span class="pi">'+ico(KI[k.id]||"ana")+'</span><h3>'+esc(yT(k.ad))+'</h3><p>'+esc(yT(k.d))+'</p>'+(k.id==="global"?anyForm():'')+'<ul>'+fs.map(f=>'<li><a href="'+featLink(f)+'"><span>'+esc(fAd(f))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>';
-  }).join("")+'</div></section>';
-  // Araçlar: sihirbaz, doğrulayıcı, Seyahatim (üçü eşit, kendi renkleriyle)
-  const c3 = INV["seyahatim"], tools = [];
-  if (SHZ) tools.push('<a class="tool2 t-wiz" href="#sihirbaz"><span class="ti">'+ico("pasaport")+'</span><h3>'+esc(wz("t"))+'</h3><p>'+esc(wz("d"))+'</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
-  if (c1) tools.push('<a class="tool2 t-ver" href="'+featLink(c1)+'"><span class="ti">'+ico("guven")+'</span><h3>'+esc(fAd(c1))+'</h3><p>'+esc(fD(c1))+'</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
-  if (isLive(c3)) tools.push('<a class="tool2 t-my" href="'+featLink(c3)+'"><span class="ti">'+ico("bell")+'</span><h3>'+esc(fAd(c3).split(":")[0])+'</h3><p>'+esc(fD(c3).split(";")[0])+'.</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
-  const c4 = INV["havalimani"]; if (isLive(c4)) tools.push('<a class="tool2 t-air" href="'+featLink(c4)+'"><span class="ti">'+ico("ucus")+'</span><h3>'+esc(fAd(c4))+'</h3><p>'+esc((HOWTO.havalimani[L]||HOWTO.havalimani.en)[1][2].split(";")[0])+'.</p><span class="go">'+esc(ui("open"))+ico("arrow","arrow")+'</span></a>');
-  if (tools.length) h += '<section class="tools2">'+tools.join("")+'</section>';
-  h += '<section><div class="shead"><h2>'+esc(ui("sections"))+'</h2></div><ul class="seclist">' + DSEC.filter(s=>!s.gizli&&s.gruplar.length).map(s=>
-    '<li><a class="sec" href="#'+s.id+'"><span class="si">'+ico(s.id)+'</span><h3>'+esc(sAd(s))+'</h3><p>'+esc(sKisa(s))+'<span class="gl">'+s.gruplar.map(g=>esc(gAd(g))).join(" · ")+'</span></p>'+ico("arrow","arrow")+'</a></li>').join("") + '</ul></section>';
   h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
   return h;
 }
@@ -851,6 +892,14 @@ function runSearch(q){
   const w = norm(q).split(/\s+/).filter(Boolean);
   if (!w.length){ r.innerHTML = ""; r.hidden = true; return; }
   r.hidden = false;
+  // Ülke odaklı ana sayfa (yama 1): ülke eşleşmesi varsa yalnız ülkeler listelenir. Durum rozeti yalnız seçilen pasaportun verisi varsa (Türk pasaportu); pasaport tahmin edilmez.
+  const cs0 = countryHits(q);
+  if (cs0.length){ r.innerHTML = '<ul>'+cs0.slice(0,8).map(({i})=>{ const d = RS.from==="TR" ? (ULKE.ulkeler[i].vt||[])[0] : null;
+    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+(d?stPill(d):'')+'</a></li>'; }).join("")+
+    // Nazlı (1.12): ülkenin başvuru, tavsiye, giriş ve kontrol sonuçları da listelenir; yalnız Türk vizesi ve temsilcilikler (Türkiye'ye özel) çıkar.
+    (()=>{ let res = []; try { res = (window.VTSearch && window.VTSearch.search) ? (window.VTSearch.search(q, L) || []) : []; } catch(e) {}
+      return res.filter(x=>x.tur!=="ulke" && !/^#(vize-turk|konsolosluk)/.test(x.href||"")).slice(0, Math.max(0, 8-Math.min(cs0.length,8)))
+        .map(x=>'<li><a href="'+esc(x.href)+'"><b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>').join(""); })()+'</ul>'; return; }
   // Arama motoru (arama/arama.js) yüklüyse onu kullan. Sözleşme: sıralı dizi, her öğe {tur, baslik, alt, href, skor}.
   if (window.VTSearch && window.VTSearch.search){
     let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}
@@ -1167,6 +1216,9 @@ async function rtShow(){
     '<p class="rtsum">'+esc(fmt(uu("rtSum2"),{n:ok.length, m:easy}))+'</p><div class="rtcounts">'+Object.keys(c).map(d=>'<span>'+stPill(d)+'<b>'+c[d]+'</b></span>').join("")+'</div>'+
     '<ul class="rtlist">'+ok.slice(0,4).map(x=>x.h).join("")+'</ul><div class="rtact"><a class="lrow" href="#pasaport"><span>'+esc(uu("rtAll"))+'</span>'+ico("arrow","arrow")+'</a></div></div>'; pathLinks();
 }
+// Ülke sayfasındaki pasaport ayarı: seçim kaydedilir ve sayfa yeniden çizilir (tahmin yok, yalnız ziyaretçinin seçimi).
+view.addEventListener("change", e=>{ if (e.target.id!=="cpass") return; RS.from = e.target.value; RS.touched = 1; RS.guess = 0; rtSave(); show(true); const s = document.getElementById("cpass"); if (s) s.focus({preventScroll:true}); });
+document.addEventListener("click", e=>{ if (e.target.closest && e.target.closest("#cpdf")){ document.querySelectorAll(".cblock details").forEach(d=>d.open = true); window.print(); } });
 view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" && id!=="rtto") return;
   RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();
   const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico("ulkeler")+'</span>';
@@ -1183,73 +1235,133 @@ function ppNoTr(pf, iso, nm){
     el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?'<p>'+esc(r.txt)+'</p>':'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':''); }, 0);
   return '<div id="ppvz" data-i="'+iso+pf+'"><p class="muted">'+esc(fmt(uu("ppNoData"),{p:p, c:nm}))+'</p>'+(g?'<p class="src2"><a href="'+g+'" target="_blank" rel="noopener">'+esc(fmt(uu("ppGov"),{p:p}))+'</a></p>':'')+'</div>';
 }
+// Ülke sayfası (Ürün kararı 01.12.2026, "ülke seç" ana akış): sitenin merkezi. Bölüm sırası:
+// 1 Giriş ve vize · 2 Resmî uyarılar · 3 Pratik bilgiler · 4 Uçuş ve havalimanları · 5 Ülke içi ulaşım · 6 Konaklama, araç ve bilet (Reklam)
+// 7 Gezilecek yerler · 8 Ne zaman gidilir · 9 Hazırlık listesi ve PDF. Verisi olmayan bölüm hiç görünmez.
+// Veri: ulke-ozet (vize, uyarı) ve açık veri /veri/ulke-rehber/<ISO>.json (gezilecek, havalimanlari, pratik; kaynak/rehber/ulke-rehber.js üretir,
+// Kalite doğrulamasından sonra). Rehber verisi yalnız index.json'da olan ülkede iner; gelince sayfa yeniden çizilir.
+const URH = {};
+function urh(iso){ if (URH[iso]) return URH[iso];
+  if (URH[iso]===undefined){ URH[iso] = null;
+    rtGet("ulke-rehber/index.json").then(ix => ix && (ix.ulkeler||[]).includes(iso) ? rtGet("ulke-rehber/"+iso+".json") : null)
+      .then(d => { URH[iso] = d || {}; if (d && parse().ulke===iso) show(true); }); }
+  return {}; }
+// Pasaport ikincil bir ayardır: yalnız ziyaretçi seçer, hiçbir kaynaktan tahmin edilmez.
+const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || "") : String(v);
+// Kalite 01.12 (ONAY şartı): rehber verisinde (havalimanı, ulaşım, gezilecek, pratik kart, tatiller) yalnız sayfanın dilindeki metin gösterilir.
+// İçerik tr ve en yazar; diğer 9 dilde çeviri gelene kadar madde hiç görünmez, İngilizcesi yerine konmaz. Düz metin yalnız tr ve en sayfasında.
+const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : (L==="tr" || L==="en" ? String(v) : "");
+// Ad (özel isim, Nazlı 01.12): Türkçe sayfada ad; diğer dillerde ad_<dil>, yoksa ad_en. Açıklama gibi metinler ise yalnız o dilde (lt).
+const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad); return a==null ? "" : typeof a==="object" ? (a[L] || a.en || "") : String(a); };
+const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir || "");
+// Pratik kartta dile bağlı olmayan değer (UTC+4, 112) her dilde gösterilir; dil nesnesi yalnız o dilde.
+const ltk = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : String(v);
+const srcA = (k, d) => k && k.url ? '<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad || k.url)+'</a>'+(d?' · '+esc(uu("checked"))+' '+esc(dmy(d)):'')+'</p>' : '';
+const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:'')+'" id="c-'+id+'"><h2>'+esc(t)+'</h2>'+body+'</section>' : '';
+const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
   const ft = o.ft, back = '<button type="button" class="back" id="goback" data-up="ulkeler">'+ico("back")+esc(uu("back"))+'</button>';
   let h = '<section class="chero'+(ft?' has-ph':'')+'">'+(ft?'<figure class="cph">'+back+'<img src="'+fotoP(iso)+'-1600.webp" srcset="'+fotoP(iso)+'-800.webp 800w, '+fotoP(iso)+'-1600.webp 1600w" sizes="100vw" alt="'+esc(ft[0])+'" fetchpriority="high" decoding="async"><figcaption>'+esc(ft[0])+' · '+esc(uu("photo"))+': <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>, <a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a></figcaption></figure>':'<div class="cnav">'+back+'</div>')+'<div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1'+(()=>{ const w = Math.max(...nm.split(/\s+/).map(x=>x.length)); return w>15?' class="xl"':w>10||nm.length>22?' class="lg"':''; })()+'>'+esc(nm)+'</h1></div></div>';
-  // Özet kartları: iki yönlü vize, resmi tavsiye, temsilcilik
+  const pf = RS.from || "", trp = pf==="TR", RH = urh(iso), pr = RH.pratik || {};
+  // Pasaport ayarı: "Pasaportum: [bayrak] Almanya · değiştir". Bütün satır yerel seçiciyi açar (dokunma alanı 44 px).
+  h += '<div class="ppbar"><span class="ppl">'+esc(uu("rtFrom"))+'</span><label class="ppsel">'+(pf?flag(pf):'<span class="flag any">'+ico("pasaport")+'</span>')+'<b>'+esc(pf?cName(pf):uu("pickPass"))+'</b>'+(pf?'<span class="ppchg">'+esc(uu("ppChange"))+'</span>':'')+'<select id="cpass" aria-label="'+esc(uu("rtFrom"))+'">'+(pf?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(pf)+'</select></label>'+(pf?'':'<span class="pphelp">'+esc(uu("ppPickMe"))+'</span>')+'</div></section>';
+  // Bölüm atlama çipleri sonda eklenir (yalnız görünen bölümler).
+  const S = [];
+  // 1) Giriş ve vize
   const k = [];
-  // Seçili pasaporta göre (vt-rota.from); Türk pasaportu varsayılmaz.
-  const pf = RS.from || "";
-  if (pf==="TR" && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+((L==="tr"?o.vt[1]:ppStay(o.vt[1]))?'<span class="ks">'+esc(L==="tr"?o.vt[1]:ppStay(o.vt[1]))+'</span>':'')+'</a>');
-  else if (pf && pf!==iso){ k.push('<a class="kpi" id="kpipp" href="#pasaport"><span class="kl">'+esc(fmt(uu("withPass"),{c:cName(pf)}))+'</span><span class="st plan dwait">…</span></a>');
-    setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("kpipp"); if (!el) return;
-      el.innerHTML = '<span class="kl">'+esc(fmt(uu("withPass"),{c:cName(pf)}))+'</span>'+stPill(r ? r.d : "yakinda")+(r&&r.stay?'<span class="ks">'+esc(r.stay)+'</span>':''); }, 0); }
-  else if (!pf) k.push('<a class="kpi" href="#pasaport"><span class="kl">'+esc(uu("rtFrom"))+'</span><span class="st plan">'+esc(uu("pickPass"))+'</span></a>');
-  if (o.vg) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
-  if (o.tv) k.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
-  if (o.tk && pf==="TR") k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
-  const ek = o.ek || {}, facts = [ek.para?[uu("cur"), ek.para]:null, ek.acil?[uu("sos"), ek.acil]:null].filter(Boolean);
-  h += '<div class="kpis">'+k.join("")+'</div>'+(facts.length?'<div class="facts">'+facts.map(f=>'<span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></span>').join("")+(ek.kaynak?ek.kaynak.map(x=>'<a class="src" href="'+esc(x[1])+'" target="_blank" rel="noopener" title="'+esc(x[0])+'">'+esc(uu("checked"))+' '+esc(dmy(ek.son_kontrol))+'</a>').slice(0,1).join(""):'')+'</div>':'')+'</section>';
-  // Vize ve başvuru
-  let v = '';
-  if (o.vt && L==="tr" && pf==="TR") v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
-  // İçerik 30.11.2026: vg metni bu ülkenin vatandaşlarının Türkiye'ye girişidir; yalnız o ülkenin pasaportu seçiliyse ve başlığıyla gösterilir (Türk pasaportuyla bakana "vizeden muaf" gibi okunuyordu).
+  if (trp && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+((L==="tr"?o.vt[1]:ppStay(o.vt[1]))?'<span class="ks">'+esc(L==="tr"?o.vt[1]:ppStay(o.vt[1]))+'</span>':'')+'</a>');
+  if (o.vg && pf===iso) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
+  if (o.tk && trp) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
+  let v = k.length ? '<div class="kpis">'+k.join("")+'</div>' : '';
+  if (o.vt && L==="tr" && trp) v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
+  // İçerik 30.11.2026: vg metni bu ülkenin vatandaşlarının Türkiye'ye girişidir; yalnız o ülkenin pasaportu seçiliyse ve başlığıyla gösterilir.
   else if (o.vg && pf===iso) v += '<blockquote class="quote" lang="en">'+esc(o.vg[2])+'<cite>'+esc(fmt(uu("forIn"),{c:nm}))+' · '+esc(uu("official"))+'</cite></blockquote>';
-  // İçerik 30.11.2026: diğer dillerde Dışişleri metninin çevirisi (veri/mfa-ceviri/<dil>.json). Çeviri, çevrildiği Türkçe metnin özetini taşır;
-  // Dışişleri metni değişmişse özet tutmaz ve çeviri gösterilmez (eski kural yeni kuralın yerine geçmesin).
-  else if (o.vt && pf==="TR"){ v += '<div id="mfatr" data-i="'+iso+'"></div>';
+  // İçerik 30.11.2026: diğer dillerde Dışişleri metninin çevirisi; Türkçe metin değişmişse çeviri gösterilmez.
+  else if (o.vt && trp){ v += '<div id="mfatr" data-i="'+iso+'"></div>';
     setTimeout(async ()=>{ const j = await rtGet("mfa-ceviri/"+L+".json"), el = document.getElementById("mfatr"); if (!el || el.dataset.i!==iso || !j || !j.n) return;
       const x = j.n[iso]; if (!x || x[0]!==mfaH(o.vt[2])) return;
       el.outerHTML = '<blockquote class="quote" lang="'+L+'" style="overflow-wrap:anywhere">'+esc(x[1])+'<cite>'+esc(j.ui[0])+' · <a href="'+MFA_TR+'" target="_blank" rel="noopener" hreflang="tr">'+esc(j.ui[1])+'</a></cite></blockquote>'; }, 0); }
-  // İçerik 01.12.2026 (P0): aşağıdaki bloklar Türk pasaportu içindir (pasaport türleri, Türkiye'den başvuru, sihirbaz); başka pasaport ya da seçim yoksa gösterilmez.
-  const trp = pf==="TR";
-  if (!trp) v += ppNoTr(pf, iso, nm);
+  // Pasaport seçilmemişse genel kural notu; Türk dışı pasaportta doğrulanmış rota verisi ya da o hükümetin resmî sayfası.
+  if (!pf) v += '<p class="muted">'+esc(uu("ppPickD"))+'</p>';
+  else if (!trp) v += ppNoTr(pf, iso, nm);
   if (trp) v += viewPassports(o);
   if (o.ada && trp) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
   if (o.bv && trp) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : ((o.bv.i18n||{})[L] || o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (SHZ && SHZ.sonuclar[iso] && trp) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
-  h += '<section class="cblock"><h2>'+esc(uu("visa"))+'</h2>'+v+'</section>';
-  // Temsilcilikler
+  // Temsilcilikler Türkiye'den başvuru içindir: yalnız Türk pasaportunda.
   let e = '';
   if (o.tk && trp) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
-  if (o.yk) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
-  if (e) h += '<section class="cblock"><h2>'+esc(uu("embassies"))+'</h2><div class="ecols">'+e+'</div></section>';
-  // Yolculuk, güvenlik
-  const t = [];
-  if (o.sila) t.push(["#kara-yolu", uu("sila"), "yol"]);
-  if (o.kapi) t.push(["#kara-yolu-kapilar", uu("gates"), "yol"]);
-  if (o.eu) t.push(["#pratik", uu("money"), "planlama"]);
-  t.push(["#esim", uu("esim"), "planlama"]);
-  t.push(["#hava", uu("weather"), "uyarilar"]);
-  t.push(["#tavsiye", uu("advices"), "uyarilar"]);
-  if (o.sg) t.push(["#saglik", uu("health")+" · "+fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}), "uyarilar"]);
-  h += '<section class="cblock"><h2>'+esc(uu("trip"))+' · '+esc(uu("safety"))+'</h2><div class="tiles">'+t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("")+'</div></section>';
-  h += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
-  // Reklam en altta, resmi bilgiden ayrı (Ticaret kuralı)
-  const cads = (ULKE.ort||[]).filter(a=>((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso));
-  if (cads.length) h += '<section class="adsep">'+cads.map(adBox).join("")+'</section>';
+  if (o.yk && trp) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (e) v += '<div class="ecols">'+e+'</div>';
+  v += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
+  S.push(["vize", uu("secVisa"), v]);
+  // 2) Resmî uyarılar: seyahat tavsiyesi ve sağlık düzeyi, ayrıntı modüllerde.
+  const w = [];
+  if (o.tv) w.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
+  if (o.sg) w.push('<a class="kpi" href="#saglik"><span class="kl">'+esc(uu("health"))+'</span><span class="st '+(["","ok","info","warn","risk"][Math.max(...o.sg.map(x=>x[0]))]||"plan")+'">'+esc(fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}))+'</span></a>');
+  const wt = tilesH([["#tavsiye", uu("advices"), "uyarilar"], ["#hava", uu("weather"), "uyarilar"]]);
+  S.push(["uyari", uu("secWarn"), (w.length?'<div class="kpis">'+w.join("")+'</div>':'')+(wt?'<div class="tiles">'+wt+'</div>':'')]);
+  // 3) Pratik bilgiler: para, priz, saat dilimi, acil numaralar, dil, trafik yönü. Her satırın kaynağı görünür.
+  const ek = o.ek || {}, pk = (pr.kart||[]).filter(x=>x && ltk(x.v));
+  if (ek.para && !pk.some(x=>x.k==="para")) pk.unshift({k:"para", v:ek.para, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
+  if (ek.acil && !pk.some(x=>x.k==="acil")) pk.push({k:"acil", v:ek.acil, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
+  const PK = ["para","priz","saat","acil","dil","trafik"], pkl = x => uu("pr_"+x.k) || x.k;
+  const pt = tilesH([o.eu?["#pratik", uu("money"), "planlama"]:null, ["#esim", uu("esim"), "planlama"]].filter(Boolean));
+  if (pk.length) S.push(["pratik", uu("secPrac"), '<dl class="pcard">'+pk.sort((a,b)=>PK.indexOf(a.k)-PK.indexOf(b.k)).map(x=>'<div><dt>'+esc(pkl(x))+'</dt><dd>'+esc(ltk(x.v) || tx(x.v))+(x.kaynak&&x.kaynak.url?' <a class="psrc" href="'+esc(x.kaynak.url)+'" target="_blank" rel="noopener" title="'+esc(x.kaynak.ad||"")+'">'+esc(uu("ptSrc"))+'</a>':'')+'</dd></div>').join("")+'</dl>'+(pt?'<div class="tiles">'+pt+'</div>':'')]);
+  else if (pt) S.push(["pratik", uu("secPrac"), '<div class="tiles">'+pt+'</div>']);
+  // 4) Uçuş ve havalimanları: ana havalimanları, yalnız resmî bağlantıyla. IATA ya da şehir resmî kaynakta görülmediyse yazılmaz.
+  const hv = (RH.havalimanlari||[]).filter(a=>a && a.url && ltAd(a));
+  let fh = hv.length ? '<ul class="alist">'+hv.map(a=>'<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(a))+'</b>'+(a.iata||ltYer(a)?'<small>'+esc([a.iata, ltYer(a)].filter(Boolean).join(" · "))+'</small>':'')+'</a>'+(a.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(a.kontrol))+'</span>':'')+'</li>').join("")+'</ul>' : '';
+  const ft2 = tilesH([iso==="TR"?["#havalimani", uu("airports"), "ucak"]:null, o.sila&&trp?["#kara-yolu", uu("sila"), "yol"]:null, o.kapi&&trp?["#kara-yolu-kapilar", uu("gates"), "yol"]:null].filter(Boolean));
+  if (ft2) fh += '<div class="tiles">'+ft2+'</div>';
+  S.push(["ucus", uu("secFly"), fh]);
+  // 5) Ülke içi ulaşım: metro, tren, otobüs, iç hat, feribot; resmî işletmeci bağlantısıyla.
+  // Ticaret 01.12: metro, şehir otobüsü, banliyö reklamsız resmî bilgidir. Ticari kutular (yer.modul "ulasim": şehirlerarası tren/otobüs, feribot,
+  // havalimanı transferi, şehir kartı) yalnız bölümün sonunda, kategori başına tek kutu. Resmî ulaşım verisi yoksa bu kutular 6. bölüme geçer.
+  // Bağlantısı olmayan resmî ulaşım maddesi ülkenin resmî kaynak sayfasına bağlanır (Kalite 01.12); kaynak da yoksa madde gösterilmez.
+  const ksrc = (RH.kaynaklar||[]).filter(k=>k && /^https:/.test(k.url||"")), kmv = ksrc.find(k=>/transport|ulaşım|ulasim|transporte|movilidad|mobilit|verkehr/i.test(k.ad||"")) || ksrc[0];
+  const mv = (RH.ulasim||[]).concat(pr.ulasim||[]).filter(x=>x && ltAd(x)).map(x=>Object.assign({}, x, {url: x.url || (kmv && kmv.url) || ""})).filter(x=>x.url), MV = ["metro","tramvay","tren","otobus","ic_hat","feribot"];
+  const KSIRA = ["arac","konaklama","tur","bilet","transfer","ulasim"], ks = a => { const i = KSIRA.indexOf(a.kategori); return i<0 ? 99 : i; };
+  const tek = xs => xs.sort((a,b)=>ks(a)-ks(b)).filter((a,i,ys)=>!a.kategori || ys.findIndex(b=>b.kategori===a.kategori)===i);
+  const isMv = a => ((a.yer||{}).modul||[]).includes("ulasim"), uyar = a => { const u = (a.yer||{}).ulke; return !u || !u.length || u.some(x=>x==="*"||x===iso); };
+  const mads = mv.length ? tek((ULKE.ort||[]).filter(a=>isMv(a) && uyar(a))) : [];
+  S.push(["ulasim", uu("secMove"), mv.length ? '<ul class="alist">'+mv.sort((a,b)=>MV.indexOf(a.tur)-MV.indexOf(b.tur)).map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(x))+'</b><small>'+esc([uu("mv_"+x.tur)||"", ltYer(x)].filter(Boolean).join(" · "))+'</small></a>'+(x.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(x.kontrol))+'</span>':'')+'</li>').join("")+'</ul>'+(mads.length?'<div class="adgrid adsep">'+mads.map(a=>adBox(a, "kutu-ulasim-"+iso, mads.length, cName(iso))).join("")+'</div>':'') : '']);
+  // 6) Konaklama, araç ve bilet: "Reklam" etiketli ortak kutuları; vize ve resmî bilgiden ayrı bölüm (Ticaret ve Hukuk kuralı).
+  const cads = tek((ULKE.ort||[]).filter(a=>(isMv(a) ? !mv.length && uyar(a) : ((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso))));
+  S.push(["ortak", uu("secStay"), cads.length ? '<div class="adgrid">'+cads.map(a=>adBox(a, "kutu-ulke-"+iso, cads.length, cName(iso))).join("")+'</div>' : '', "adsep"]);
+  // 7) Gezilecek yerler: kaynaklı kısa rehber; her maddenin kaynağı görünür. Ad ve açıklama yalnız sayfanın dilinde (Kalite şartı).
+  const gz = (RH.gezilecek||[]).filter(x=>x && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
+  S.push(["gezi", uu("secSee"), gz.length ? '<ol class="glist">'+gz.map(x=>'<li><h3>'+esc(ltAd(x))+'</h3>'+(ltYer(x)?'<p class="ks">'+esc(ltYer(x))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ol>' : '']);
+  // 8) Ne zaman gidilir: aylık iklim (resmî meteoroloji) ve resmî tatiller.
+  const ik = pr.iklim && (pr.iklim.aylar||[]).length===12 ? pr.iklim : null, tt = (pr.tatiller||[]).filter(x=>x && x.tarih && lt(x.ad));
+  let wh = '';
+  if (ik){ const mf = new Intl.DateTimeFormat(L, {month:"short"});
+    wh += '<div class="clim" role="table" aria-label="'+esc(uu("climT"))+'"><div role="row"><span role="columnheader"></span>'+ik.aylar.map((m,i)=>'<span role="columnheader">'+esc(mf.format(new Date(2026, i, 15)))+'</span>').join("")+'</div>'+
+      [["max","climMax","°"],["min","climMin","°"],["yagis","climRain"," mm"]].filter(r=>ik.aylar.some(m=>m[r[0]]!=null)).map(r=>'<div role="row"><span role="rowheader">'+esc(uu(r[1]))+'</span>'+ik.aylar.map(m=>'<span role="cell">'+(m[r[0]]==null?"–":esc(String(Math.round(m[r[0]])))+r[2])+'</span>').join("")+'</div>').join("")+'</div>'+srcA(ik.kaynak, ik.kontrol); }
+  if (tt.length) wh += '<h3>'+esc(uu("holidays"))+'</h3><ul class="mlist hol">'+tt.map(x=>'<li><b>'+esc(dmy(x.tarih))+'</b> '+esc(lt(x.ad))+'</li>').join("")+'</ul>'+srcA(pr.tatil_kaynak || (tt[0]||{}).kaynak, pr.tatil_kontrol || (tt[0]||{}).kontrol);
+  S.push(["zaman", uu("secWhen"), wh]);
+  // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.
+  const pp = tilesH([["#kontrol", uu("prep"), "planlama"]]);
+  S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+'<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button><p class="muted">'+esc(uu("pdfD"))+'</p></div>']);
+  const on = S.filter(x=>x[2]);
+  h += '<nav class="jump cjump" aria-label="'+esc(nm)+'">'+on.map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
+  // Yazdırmada yalnız bağlantı kutusu (modül kısayolu) taşıyan bölüm boş başlık bırakmasın.
+  const yalnizKisayol = b => !b.replace(/<div class="tiles">[\s\S]*?<\/a><\/div>/g, "").replace(/<div class="cpdf">[\s\S]*$/, "").trim();
+  h += on.map(x=>csec(x[0], x[1], x[2], [x[3], yalnizKisayol(x[2]) ? "noprint" : ""].filter(Boolean).join(" "))).join("");
+  h += '<p class="ponly pnote">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+'</p>';
   return h;
 }
 function viewPopular(){
   const ls = (YAPI.populer||[]).filter(i=>ULKE.ulkeler[i]);
-  return '<section><div class="shead"><h2>'+esc(uu("popular"))+'</h2><p>'+esc(uu("popularD"))+'</p><button type="button" class="pphint" id="pphint" data-jump="rt"'+(RS.from?' hidden':'')+'>'+ico("pasaport")+'<span>'+esc(uu("pickPass"))+'</span></button></div><div class="dests">'+ls.map(i=>{ const o = ULKE.ulkeler[i], f0 = RS.from || "", d = !f0 ? null : f0==="TR" ? (o.vt||[])[0] : "";
+  return '<section><div class="shead"><h2>'+esc(uu("popular"))+'</h2><p>'+esc(uu("popularD"))+'</p><a class="pphint" id="pphint" href="#pasaport"'+(RS.from?' hidden':'')+'>'+ico("pasaport")+'<span>'+esc(uu("pickPass"))+'</span></a></div><div class="dests">'+ls.map(i=>{ const o = ULKE.ulkeler[i], f0 = RS.from || "", d = !f0 ? null : f0==="TR" ? (o.vt||[])[0] : "";
     return '<a class="dest'+(o.ft?' ph':'')+'" href="'+ulkeLink(i)+'">'+(o.ft?'<span class="dimg"><img src="'+fotoP(i)+'-480.webp" srcset="'+fotoP(i)+'-480.webp 480w, '+fotoP(i)+'-800.webp 800w" sizes="(max-width:640px) 140px, 180px" alt="" loading="lazy" decoding="async" width="480" height="320">'+flag(i)+'</span>':flag(i))+'<b>'+esc(cName(i))+'</b>'+dPill(d, i)+'</a>'; }).join("")+'</div></section>';
 }
 function viewNews(){
-  const g = YAPI.guncel||[]; if (!g.length) return "";
-  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+n.href+'"><time>'+esc(dmy(n.t))+'</time><span>'+(n.kim?'<small class="nkim">'+esc(typeof n.kim==="string"?uu(n.kim):yT(n.kim))+'</small>':'')+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
+  // Ana sayfa yalnız global haberleri gösterir; kapsamı "TR" olanlar Türkiye sayfasına aittir (ülke odaklı yapı, 1.12).
+  const g = (YAPI.guncel||[]).filter(n=>n.kapsam!=="TR"); if (!g.length) return "";
+  return '<section><div class="shead"><h2>'+esc(uu("news"))+'</h2></div><ul class="news">'+g.map(n=>'<li><a href="'+esc(n.href)+'"'+(/^https?:/.test(n.href)?' rel="noopener" target="_blank"':'')+'><time>'+esc(dmy(n.t))+'</time><span>'+(n.kim?'<small class="nkim">'+esc(typeof n.kim==="string"?uu(n.kim):yT(n.kim))+'</small>':'')+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></section>';
 }
 // Arama: ülke adları (11 dil + Türkçe resmi ad + İngilizce ad) en üstte.
 function countryHits(q){

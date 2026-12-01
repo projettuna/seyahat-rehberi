@@ -46,7 +46,12 @@ function olc(){
     const hedefler=[...DILLER.flatMap(L=>SAYFALAR.map(s=>({L,u:`/${L}${s}`}))),...DILSIZ.map(u=>({L:null,u}))];
     for(const {L,u} of hedefler){
       hata=[];const ad=`${(L||'kok')+u.replace(/[^A-Za-z0-9-]/g,'_')}${w}`.replace(/_+/g,'_');
-      let durum=0;try{const r=await p.goto(BASE+u,{waitUntil:'load',timeout:45000});durum=r?r.status():0;}catch(e){hata.push('açılmadı: '+e.message.split('\n')[0].slice(0,100));}
+      // Geçici 5xx ya da açılamama (CDN/yayın anı): 10 sn sonra bir kez yeniden dene; ikincisi de kötüyse sorun sayılır, ilk deneme uyarı olarak rapora yazılır
+      let durum=0,ilk=null;
+      for(let deneme=0;deneme<2;deneme++){let hataMetni='';durum=0;
+        try{const r=await p.goto(BASE+u,{waitUntil:'load',timeout:45000});durum=r?r.status():0;}catch(e){hataMetni='açılmadı: '+e.message.split('\n')[0].slice(0,100);}
+        if(durum>0&&durum<500&&!hataMetni)break;
+        if(deneme===0){ilk=hataMetni||`HTTP ${durum}`;hata=[];await p.waitForTimeout(10000);}else if(hataMetni)hata.push(hataMetni);}
       await p.waitForTimeout(800);
       // Tembel yüklenen görselleri tetikle: sayfayı (ve modül iframe'lerini) aşağı kaydır, sonra tüm img'lerin yüklenmesini bekle (en fazla 10 sn)
       await p.evaluate(async()=>{const docs=[document,...[...document.querySelectorAll('iframe')].map(f=>{try{return f.contentDocument}catch(e){return null}}).filter(Boolean)];
@@ -63,7 +68,7 @@ function olc(){
         if(ok)(m.geciciGorsel=m.geciciGorsel||[]).push(x);else sorunlar.push('kırık görsel: '+x.replace(BASE,'').slice(0,100));}
       if(m.logo!=null&&m.logo<(w>=1024?28:24))sorunlar.push(`logo küçük: ${m.logo}px`);
       if(L&&m.lang&&m.lang!==L)sorunlar.push(`lang="${m.lang}" (beklenen ${L})`);
-      sorun+=sorunlar.length;sonuc.push({sayfa:u,genislik:w,durum,goruntu:ad+'.png',sorunlar,...m});
+      if(ilk)m.yenidenDenendi=ilk;sorun+=sorunlar.length;sonuc.push({sayfa:u,genislik:w,durum,goruntu:ad+'.png',sorunlar,...m});
     }
     await ctx.close();
   }
@@ -75,6 +80,8 @@ function olc(){
   const kotu=sonuc.filter(x=>x.sorunlar.length);
   md+=kotu.length?`**${sorun} sorun, ${kotu.length} görünümde.**\n\n`+kotu.map(x=>`- ${x.sayfa} @${x.genislik}px: ${x.sorunlar.slice(0,5).join(' · ')}`).join('\n')+'\n':'**Sorun yok.**\n';
   const gecici=sonuc.flatMap(x=>(x.geciciGorsel||[]).map(g=>`${x.sayfa} @${x.genislik}px: ${g.replace(BASE,'')}`));
+  const yeniden=sonuc.filter(x=>x.yenidenDenendi&&!x.sorunlar.length).map(x=>`${x.sayfa} @${x.genislik}px: ilk denemede ${x.yenidenDenendi}`);
+  if(yeniden.length)md+=`\n## Yeniden denenip açılanlar (uyarı): ${yeniden.length}\n\n`+yeniden.map(g=>`- ${g}`).join('\n')+'\n';
   if(gecici.length)md+=`\n## Geçici görseller (uyarı): ${gecici.length}\n\nTarayıcıda ilk denemede yüklenmedi, ikinci denemede açıldı. Tekrarlıyorsa Tasarım/BT'ye bildirin.\n\n`+gecici.slice(0,40).map(g=>`- ${g}`).join('\n')+'\n';
   md+=`\n| Sayfa | px | HTTP | logo | giriş fotoğrafı |\n|---|---|---|---|---|\n`+sonuc.map(x=>`| ${x.sayfa} | ${x.genislik} | ${x.durum} | ${x.logo??''} | ${(x.girisFoto||'').split('/').pop()} |`).join('\n')+'\n';
   fs.writeFileSync(path.join(OUT,'rapor.md'),md);console.log(md);process.exit(sorun?1:0);

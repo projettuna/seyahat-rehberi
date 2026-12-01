@@ -11,6 +11,9 @@ on:
       diller:
         description: "Diller, virgülle"
         default: "tr,en,de,ar"
+      dilsiz_yollar:
+        description: "Dil öneki olmayan yollar, virgülle (ör. /gom/?p=TR&h=JP&l=tr); her genişlikte bir kez açılır"
+        default: ""
       genislikler:
         description: "Genişlikler (px), virgülle"
         default: "390,1440"
@@ -36,6 +39,7 @@ jobs:
         env:
           SAYFALAR: ${{ inputs.sayfalar }}
           DILLER: ${{ inputs.diller }}
+          DILSIZ_YOLLAR: ${{ inputs.dilsiz_yollar }}
           GENISLIKLER: ${{ inputs.genislikler }}
           BEKLENEN_SW: ${{ inputs.beklenen_sw }}
           BEKLE_SN: "600"

@@ -111,6 +111,12 @@ function icBaglantilar(){
 }
 
 // 3) Özellik testleri
+// 2c) SURUM yer tutucusu: sürümü yayin.yml yazar; sw.js'e elle sürüm yazılırsa PR'lar çakışır (Kalite'nin eski "SURUM artmadı" kontrolünün yerine)
+function surumKapisi(){
+  let t='';try{t=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');}catch(e){}
+  kaydet('Yayın','Yayın',`sw.js'de SURUM yer tutucusu "__SURUM__" duruyor (sürümü yayin.yml yazar, elle yazılmaz)`,/const SURUM = "__SURUM__";/.test(t),(t.match(/const SURUM = [^;]*;/)||['sw.js okunamadı'])[0]);
+}
+
 async function ozellikler(b){
   const ctx=await b.newContext({...VP.mobil,serviceWorkers:'block',geolocation:{latitude:41.67,longitude:26.56},permissions:['geolocation']});
   const hatalar=[];const p=await yeniSayfa(ctx,hatalar);
@@ -324,7 +330,7 @@ async function vizeTutarlilik(b){
 
 (async()=>{
   const t0=Date.now();const b=await chromium.launch();
-  icBaglantilar();alanAdlari();
+  icBaglantilar();alanAdlari();surumKapisi();
   await ozellikler(b);
   await vizeTutarlilik(b);
   await tarama(b);

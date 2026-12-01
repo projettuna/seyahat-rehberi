@@ -765,6 +765,40 @@
     "etkinlik",
     "para-ipucu"
    ]
+  },
+  {
+   "id": "global",
+   "ad": {
+    "tr": "Herhangi bir ülkeye",
+    "en": "Travelling anywhere",
+    "de": "Reisen in jedes Land",
+    "fr": "Voyager partout",
+    "nl": "Reizen naar elk land",
+    "es": "Viajar a cualquier país",
+    "it": "Viaggiare ovunque",
+    "ru": "Поездка в любую страну",
+    "ar": "السفر إلى أي بلد",
+    "zh": "前往任何国家",
+    "ja": "どの国へでも"
+   },
+   "d": {
+    "tr": "Pasaportunuza ve gideceğiniz ülkeye göre resmî kaynaklı vize durumu, ETIAS/ETA ve hükümetlerin seyahat uyarıları.",
+    "en": "Visa status for your passport and destination from official sources, ETIAS/ETA and government travel advice.",
+    "de": "Visastatus für Ihren Pass und Ihr Reiseziel aus amtlichen Quellen, ETIAS/ETA und Reisehinweise der Regierungen.",
+    "fr": "Statut de visa selon votre passeport et votre destination, de sources officielles ; ETIAS/ETA et conseils aux voyageurs des gouvernements.",
+    "nl": "Visumstatus voor uw paspoort en bestemming uit officiële bronnen, ETIAS/ETA en reisadviezen van overheden.",
+    "es": "Situación de visado según su pasaporte y destino, de fuentes oficiales; ETIAS/ETA y avisos de viaje de los gobiernos.",
+    "it": "Situazione del visto per il tuo passaporto e la destinazione da fonti ufficiali, ETIAS/ETA e avvisi di viaggio dei governi.",
+    "ru": "Визовый режим для вашего паспорта и страны назначения по официальным источникам, ETIAS/ETA и рекомендации правительств путешественникам.",
+    "ar": "حالة التأشيرة حسب جواز سفرك ووجهتك من مصادر رسمية، ونصائح الحكومات للمسافرين، وكذلك ETIAS وETA.",
+    "zh": "按护照和目的地查询官方来源的签证要求、ETIAS/ETA 及各国政府旅行建议。",
+    "ja": "パスポートと渡航先に応じた公式情報源のビザ要件、ETIAS/ETA、各国政府の渡航情報。"
+   },
+   "ozellik": [
+    "etias-eta",
+    "tavsiye",
+    "meteoroloji"
+   ]
   }
  ],
  "ui": {
@@ -777,7 +811,12 @@
    "other": "Diğer",
    "more": "tümü",
    "ready": "hazır",
-   "planned": "planlı"
+   "planned": "planlı",
+   "ppFor": "Vize durumları bu pasaporta göre:",
+   "ppForNone": "Vize durumunu görmek için pasaportunuzu seçin:",
+   "anyPick": "Seçin…",
+   "anyGo": "Giriş şartlarını gör",
+   "anyScope": "Türk pasaportu için 198 ülke doğrulandı; diğer pasaportlar için şimdilik Schengen, İngiltere, ABD, Kanada, Japonya ve Türkiye."
   },
   "en": {
    "search": "What are you looking for?",
@@ -788,7 +827,12 @@
    "other": "Other",
    "more": "all",
    "ready": "ready",
-   "planned": "planned"
+   "planned": "planned",
+   "ppFor": "Visa status shown for this passport:",
+   "ppForNone": "Choose your passport to see visa status:",
+   "anyPick": "Select…",
+   "anyGo": "See entry rules",
+   "anyScope": "198 countries verified for Turkish passports; for other passports, currently Schengen, the UK, the US, Canada, Japan and Türkiye."
   },
   "de": {
    "search": "Was suchen Sie?",
@@ -799,7 +843,12 @@
    "other": "Sonstiges",
    "more": "alle",
    "ready": "bereit",
-   "planned": "geplant"
+   "planned": "geplant",
+   "ppFor": "Visastatus für diesen Pass:",
+   "ppForNone": "Wählen Sie Ihren Pass, um den Visastatus zu sehen:",
+   "anyPick": "Auswählen…",
+   "anyGo": "Einreiseregeln ansehen",
+   "anyScope": "198 Länder für türkische Pässe geprüft; für andere Pässe derzeit Schengen, Vereinigtes Königreich, USA, Kanada, Japan und die Türkei."
   },
   "fr": {
    "search": "Que cherchez-vous ?",
@@ -810,7 +859,12 @@
    "other": "Autres",
    "more": "tout",
    "ready": "prêts",
-   "planned": "prévus"
+   "planned": "prévus",
+   "ppFor": "Statut de visa pour ce passeport :",
+   "ppForNone": "Choisissez votre passeport pour voir le statut de visa :",
+   "anyPick": "Choisir…",
+   "anyGo": "Voir les conditions d’entrée",
+   "anyScope": "198 pays vérifiés pour les passeports turcs ; pour les autres passeports, pour l’instant l’espace Schengen, le Royaume-Uni, les États-Unis, le Canada, le Japon et la Türkiye."
   },
   "nl": {
    "search": "Waar zoekt u naar?",
@@ -821,7 +875,12 @@
    "other": "Overig",
    "more": "alles",
    "ready": "klaar",
-   "planned": "gepland"
+   "planned": "gepland",
+   "ppFor": "Visumstatus voor dit paspoort:",
+   "ppForNone": "Kies uw paspoort om de visumstatus te zien:",
+   "anyPick": "Kies…",
+   "anyGo": "Inreisregels bekijken",
+   "anyScope": "198 landen gecontroleerd voor Turkse paspoorten; voor andere paspoorten voorlopig Schengen, het VK, de VS, Canada, Japan en Türkiye."
   },
   "es": {
    "search": "¿Qué busca?",
@@ -832,7 +891,12 @@
    "other": "Otros",
    "more": "todo",
    "ready": "listos",
-   "planned": "previstos"
+   "planned": "previstos",
+   "ppFor": "Situación de visado para este pasaporte:",
+   "ppForNone": "Elija su pasaporte para ver la situación de visado:",
+   "anyPick": "Elegir…",
+   "anyGo": "Ver requisitos de entrada",
+   "anyScope": "198 países verificados para pasaportes turcos; para otros pasaportes, por ahora Schengen, Reino Unido, EE. UU., Canadá, Japón y Türkiye."
   },
   "it": {
    "search": "Che cosa cercate?",
@@ -843,7 +907,12 @@
    "other": "Altro",
    "more": "tutto",
    "ready": "pronti",
-   "planned": "previsti"
+   "planned": "previsti",
+   "ppFor": "Situazione del visto per questo passaporto:",
+   "ppForNone": "Scegli il passaporto per vedere la situazione del visto:",
+   "anyPick": "Scegli…",
+   "anyGo": "Vedi i requisiti d’ingresso",
+   "anyScope": "198 Paesi verificati per i passaporti turchi; per gli altri passaporti, per ora Schengen, Regno Unito, Stati Uniti, Canada, Giappone e Türkiye."
   },
   "ru": {
    "search": "Что вы ищете?",
@@ -854,7 +923,12 @@
    "other": "Другое",
    "more": "все",
    "ready": "готово",
-   "planned": "в планах"
+   "planned": "в планах",
+   "ppFor": "Визовый режим для этого паспорта:",
+   "ppForNone": "Выберите паспорт, чтобы увидеть визовый режим:",
+   "anyPick": "Выбрать…",
+   "anyGo": "Правила въезда",
+   "anyScope": "Для турецкого паспорта проверено 198 стран; для других паспортов пока Шенген, Великобритания, США, Канада, Япония и Турция."
   },
   "ar": {
    "search": "عمّ تبحث؟",
@@ -865,7 +939,12 @@
    "other": "أخرى",
    "more": "الكل",
    "ready": "جاهز",
-   "planned": "مخطط"
+   "planned": "مخطط",
+   "ppFor": "حالة التأشيرة لهذا الجواز:",
+   "ppForNone": "اختر جواز سفرك لمعرفة حالة التأشيرة:",
+   "anyPick": "اختر…",
+   "anyGo": "شروط الدخول",
+   "anyScope": "تم التحقق من 198 دولة لجواز السفر التركي؛ ولبقية الجوازات حاليًا: دول شنغن والمملكة المتحدة والولايات المتحدة وكندا واليابان وتركيا."
   },
   "zh": {
    "search": "您在找什么？",
@@ -876,7 +955,12 @@
    "other": "其他",
    "more": "全部",
    "ready": "可用",
-   "planned": "计划中"
+   "planned": "计划中",
+   "ppFor": "以下签证状态适用于此护照：",
+   "ppForNone": "选择护照以查看签证状态：",
+   "anyPick": "请选择…",
+   "anyGo": "查看入境要求",
+   "anyScope": "土耳其护照已核实198个国家；其他护照目前涵盖申根区、英国、美国、加拿大、日本和土耳其。"
   },
   "ja": {
    "search": "何をお探しですか？",
@@ -887,7 +971,12 @@
    "other": "その他",
    "more": "すべて",
    "ready": "公開中",
-   "planned": "予定"
+   "planned": "予定",
+   "ppFor": "このパスポートでのビザ状況：",
+   "ppForNone": "ビザ状況を見るにはパスポートを選んでください：",
+   "anyPick": "選択…",
+   "anyGo": "入国条件を見る",
+   "anyScope": "トルコ旅券は198か国を確認済み。その他の旅券は現在、シェンゲン圏、英国、米国、カナダ、日本、トルコ。"
   }
  },
  "guncel": [

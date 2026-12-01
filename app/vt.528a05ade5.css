@@ -555,6 +555,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .news a:hover{background:var(--surface-2)}
 .news time{font:600 13px var(--f-body);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .news svg{width:16px;height:16px;color:var(--muted)}
+.news .nkim{display:block;font:600 12px var(--f-body);color:var(--muted);margin-bottom:2px}
 @media (max-width:560px){.news a{grid-template-columns:1fr auto}.news time{grid-column:1/-1;justify-self:start}.ctop{gap:var(--s4)}.flag.big{width:64px;height:48px}}
 .results a.hc{grid-template-columns:auto 1fr auto;align-items:center}
 .results a.hc .flag{grid-row:1/3;width:36px;height:27px}

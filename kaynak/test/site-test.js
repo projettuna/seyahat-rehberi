@@ -137,8 +137,7 @@ async function ozellikler(b){
       const q=new Intl.DisplayNames([L],{type:'region'}).of('GR');
       await p.goto(BASE+`/${L}/`);await p.fill('#q',q);await bekle(500);
       const n=await p.evaluate(()=>{const f=document.querySelector('form.search');return [...f.parentElement.querySelectorAll('a[href]')].filter(a=>a.offsetParent).length});
-      // Ana sayfa (1.12, ülke odaklı yapı): ülke eşleşmesinde yalnız ülkeler listelenir; en az 1 sonuç ve Enter ile ülke sayfası beklenir.
-      if(n<1)return `"${q}" için ${n} sonuç`;
+      if(n<3)return `"${q}" için ${n} sonuç`;
       const before=p.url();await p.press('#q','Enter');await bekle(800);
       const t=await p.evaluate(()=>document.body.innerText);if(!t.includes(q))return `Enter sonrası sayfada "${q}" yok (${p.url()})`;
     });

@@ -9,7 +9,11 @@ const fs=require('fs'),path=require('path');
 const BASE=(process.env.BASE||'http://localhost:8765').replace(/\/$/,'');
 const ROOT=process.env.ROOT||process.cwd();
 const ALL=['tr','en','de','fr','nl','es','it','ru','ar','zh','ja'];
-const LANGS=process.env.HIZLI?['tr','ar']:ALL;
+// PARCA (PR testinde paralel parçalar, test.yml): "ozellik" → yalnız statik denetimler + özellik testleri (11 dil);
+//   "i/n" → yalnız vize tutarlılığı + tarama, dillerin i. parçası (tr vize karşılaştırması için her parçada okunur). Boş → hepsi.
+const PARCA=process.env.PARCA||'';
+const [PI,PN]=/^\d+\/\d+$/.test(PARCA)?PARCA.split('/').map(Number):[0,0];
+const LANGS=process.env.HIZLI?['tr','ar']:PN?ALL.filter((_,k)=>k%PN===PI-1):ALL;
 const VP={mobil:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1},masaustu:{viewport:{width:1280,height:800}}};
 const sonuc=[];// {alan, sahip, ad, ok, ayrinti}
 const kaydet=(alan,sahip,ad,ok,ayrinti='')=>{sonuc.push({alan,sahip,ad,ok,ayrinti:String(ayrinti).slice(0,2500)});if(!ok)console.log('HATA',alan,'|',ad,'|',ayrinti);};
@@ -330,17 +334,15 @@ async function vizeTutarlilik(b){
 
 (async()=>{
   const t0=Date.now();const b=await chromium.launch();
-  icBaglantilar();alanAdlari();surumKapisi();
-  await ozellikler(b);
-  await vizeTutarlilik(b);
-  await tarama(b);
+  if(!PN){icBaglantilar();alanAdlari();surumKapisi();await ozellikler(b);}
+  if(PARCA!=='ozellik'){await vizeTutarlilik(b);await tarama(b);}
   await b.close();
   const hata=sonuc.filter(s=>!s.ok);
   const sure=Math.round((Date.now()-t0)/1000);
-  let md=`# VeroTrip işlev testi\n\n${new Date().toISOString().slice(0,16).replace('T',' ')} UTC · ${BASE} · ${LANGS.length} dil · ${sure} sn\n\n**${sonuc.length-hata.length}/${sonuc.length} test geçti.**\n\n`;
+  let md=`# VeroTrip işlev testi\n\n${new Date().toISOString().slice(0,16).replace('T',' ')} UTC · ${BASE} · ${PARCA?'parça '+PARCA+' · ':''}${PARCA==='ozellik'?11:LANGS.length} dil · ${sure} sn\n\n**${sonuc.length-hata.length}/${sonuc.length} test geçti.**\n\n`;
   if(hata.length){md+='## Başarısız\n\n';for(const h of hata)md+=`- **${h.alan}** (sorumlu: ${h.sahip}): ${h.ad}\n${h.ayrinti?'  ```\n  '+h.ayrinti.replace(/\n/g,'\n  ')+'\n  ```\n':''}`;}
   if(uyar.length)md+=`\n## Bilinen sorunlar (uyarı, PR'ı düşürmez): ${uyar.length}\n\n`+[...new Set(uyar)].slice(0,30).map(x=>'- '+x).join('\n')+'\n';
-  const bitti=BILINEN.filter(b=>!goruldu.has(b.anahtar)&&!b.yalniz_duzen);
+  const bitti=PARCA?[]:BILINEN.filter(b=>!goruldu.has(b.anahtar)&&!b.yalniz_duzen);
   if(bitti.length)md+=`\n## Artık görülmeyen bilinen sorunlar (bilinen-sorunlar.json'dan silin)\n\n`+bitti.map(b=>'- '+b.anahtar).join('\n')+'\n';
   md+='\n## Tüm testler\n\n'+sonuc.map(s=>`- ${s.ok?'✅':'❌'} ${s.alan}: ${s.ad}`).join('\n')+'\n';
   fs.writeFileSync('test-sonuc.md',md);fs.writeFileSync('test-sonuc.json',JSON.stringify({tarih:new Date().toISOString(),base:BASE,sonuc},null,1));

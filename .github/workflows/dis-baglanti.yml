@@ -1,0 +1,36 @@
+# Kalite: dış bağlantı taraması. Kırık bağlantılar sahibine 48 saat hedefle iletilir.
+# Zamanlanmış çalıştırmalar bu depoda güvenilir değil: Kalite her Cuma elle de başlatır (workflow_dispatch).
+# İş başarısız sayılmaz; sonuç Actions özetinde ve "dis-baglanti" yapıtında.
+name: Dis baglanti
+on:
+  schedule:
+    - cron: "37 5 * * 3,5"   # çarşamba ve cuma 08:37 İstanbul
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: dis-baglanti
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Tara
+        run: node kaynak/kalite/dis-baglanti.js .
+      - name: Özet
+        if: always()
+        run: |
+          if [ -f dis-baglanti.md ]; then
+            head -c 900000 dis-baglanti.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dis-baglanti
+          path: |
+            dis-baglanti.json
+            dis-baglanti.md
+          retention-days: 30

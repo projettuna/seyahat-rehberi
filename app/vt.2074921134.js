@@ -216,7 +216,11 @@ function runSearch(q){
   // Ülke odaklı ana sayfa (yama 1): ülke eşleşmesi varsa yalnız ülkeler listelenir. Durum rozeti yalnız seçilen pasaportun verisi varsa (Türk pasaportu); pasaport tahmin edilmez.
   const cs0 = countryHits(q);
   if (cs0.length){ r.innerHTML = '<ul>'+cs0.slice(0,8).map(({i})=>{ const d = RS.from==="TR" ? (ULKE.ulkeler[i].vt||[])[0] : null;
-    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+(d?stPill(d):'')+'</a></li>'; }).join("")+'</ul>'; return; }
+    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+(d?stPill(d):'')+'</a></li>'; }).join("")+
+    // Nazlı (1.12): ülkenin başvuru, tavsiye, giriş ve kontrol sonuçları da listelenir; yalnız Türk vizesi ve temsilcilikler (Türkiye'ye özel) çıkar.
+    (()=>{ let res = []; try { res = (window.VTSearch && window.VTSearch.search) ? (window.VTSearch.search(q, L) || []) : []; } catch(e) {}
+      return res.filter(x=>x.tur!=="ulke" && !/^#(vize-turk|konsolosluk)/.test(x.href||"")).slice(0, Math.max(0, 8-Math.min(cs0.length,8)))
+        .map(x=>'<li><a href="'+esc(x.href)+'"><b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>').join(""); })()+'</ul>'; return; }
   // Arama motoru (arama/arama.js) yüklüyse onu kullan. Sözleşme: sıralı dizi, her öğe {tur, baslik, alt, href, skor}.
   if (window.VTSearch && window.VTSearch.search){
     let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}

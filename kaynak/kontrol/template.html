@@ -42,6 +42,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 .search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
 .search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ask{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--line);font-weight:600}
 .chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
 .chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
 .chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -128,7 +129,7 @@ a{color:var(--link);overflow-wrap:anywhere}
   <main>
     <div class="pick">
       <fieldset><legend id="l-who"></legend><div class="chips" id="who"></div></fieldset>
-      <fieldset><legend id="l-how"></legend><div class="chips" id="how"></div></fieldset>
+      <fieldset id="f-how"><legend id="l-how"></legend><div class="chips" id="how"></div></fieldset>
       <fieldset id="f-sch"><legend id="l-sch"></legend><div class="chips" id="sch"></div></fieldset>
     </div>
     <div class="prog"><b id="done"></b><button type="button" id="reset"></button></div>
@@ -146,10 +147,16 @@ try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-
 if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(T[l] ? l : "en");
 const U = k => T[L]._ui[k];
-let st = {who:"tr", how:"ucak", sch:"y", done:{}};
-let fresh = true;
-try { const raw = localStorage.getItem("kontrol-v1"); if (raw) { fresh = false; Object.assign(st, JSON.parse(raw)); } } catch(e) {}
-if (fresh && L !== "tr") st.who = "yab";
+// Kim olduğunuz dilden tahmin edilmez (P0, Selin). Kullanıcı seçtiyse (whoSet) o kalır; seçmediyse
+// sitede seçilen pasaporttan (localStorage "vt-rota") çıkarılır; o da yoksa ya da iki seçenek de uymuyorsa sorulur.
+let st = {who:null, how:"ucak", sch:"y", done:{}};
+try { const raw = localStorage.getItem("kontrol-v1"); if (raw) Object.assign(st, JSON.parse(raw)); } catch(e) {}
+function whoFromRota(){
+  try { const r = JSON.parse(localStorage.getItem("vt-rota") || "null"); const f = r && r.sel ? r.from : "";
+    if (f === "TR") return "tr"; if (f && (!r.to || r.to === "TR")) return "yab"; } catch(e) {}
+  return null;
+}
+if (!st.whoSet) st.who = whoFromRota();
 const save = () => { try { localStorage.setItem("kontrol-v1", JSON.stringify(st)); } catch(e) {} };
 const GRUP = ["belge","para","arac","guven","donus"];
 const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
@@ -163,6 +170,8 @@ function chips(id, opts, cur, key){
 }
 function render(){
   chips("who", [["tr",U("whoTr")],["yab",U("whoYab")]], st.who, "who");
+  const ask = !st.who; document.querySelector(".prog").hidden = ask; document.getElementById("f-how").hidden = ask;
+  if (ask){ document.getElementById("f-sch").hidden = true; document.getElementById("list").innerHTML = `<p class="ask">${esc(U("pickWho"))}</p>`; return; }
   chips("how", ["ucak","arac","otobus","feribot"].map(k=>[k,U(k)]), st.how, "how");
   chips("sch", [["y",U("schY")],["n",U("schN")]], st.sch, "sch");
   document.getElementById("f-sch").hidden = st.who !== "tr";
@@ -191,7 +200,7 @@ function setLang(l){
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
-document.querySelector(".pick").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; st[b.dataset.k] = b.dataset.v; save(); render(); });
+document.querySelector(".pick").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; st[b.dataset.k] = b.dataset.v; if (b.dataset.k === "who") st.whoSet = 1; save(); render(); });
 document.getElementById("list").addEventListener("change", e => { const c = e.target; if (!c.dataset.id) return; (st.done[st.who] = st.done[st.who] || {})[c.dataset.id] = c.checked; if (!c.checked) delete st.done[st.who][c.dataset.id]; save(); render(); });
 document.getElementById("reset").addEventListener("click", () => { st.done[st.who] = {}; save(); render(); });
 setLang(L);

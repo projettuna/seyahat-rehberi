@@ -416,7 +416,9 @@ for (const p of pages) {
 }
 // Kök: dil seçimi tarayıcıdan (x-default)
 const root = {path: '/', lang: 'en', key: 'ana', group: 'ana', title: 'VeroTrip: official-source visa and travel guide in 11 languages', desc: M.ev.en[1] + ' ' + M.ev.tr[1], crumbs: []};
-write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title: null}}).replace('<html lang="en" dir="ltr">', '<html lang="tr" dir="ltr">'));
+write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title: null}}).replace('<html lang="en" dir="ltr">', '<html lang="tr" dir="ltr">')
+  // Omio / impact.com site doğrulaması (Ticaret, 1.12.2026): yalnız kök sayfada; betik değil, CSP'yi etkilemez.
+  .replace('</title>\n', '</title>\n<meta name="impact-site-verification" value="cc7e2a77-2240-4948-b578-0167a17e46ab">\n'));
 // 404: tanımsız adresler (ör. modülün hazır olmadığı dil) kabuğa düşer, dizine eklenmez.
 write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
 

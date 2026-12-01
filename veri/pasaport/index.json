@@ -1,6 +1,6 @@
 {
  "son_kontrol": "2026-11-29",
- "hedef_sayisi": 43,
+ "hedef_sayisi": 55,
  "kapsam": {
   "AD": 35,
   "AE": 35,
@@ -40,14 +40,14 @@
   "CI": 35,
   "CL": 35,
   "CM": 35,
-  "CN": 38,
+  "CN": 45,
   "CO": 35,
   "CR": 35,
   "CU": 35,
   "CV": 35,
   "CY": 34,
   "CZ": 34,
-  "DE": 40,
+  "DE": 50,
   "DJ": 35,
   "DK": 34,
   "DM": 35,
@@ -57,15 +57,15 @@
   "EE": 34,
   "EG": 35,
   "ER": 35,
-  "ES": 40,
+  "ES": 50,
   "ET": 35,
   "FI": 34,
   "FJ": 35,
   "FK": 1,
   "FM": 35,
-  "FR": 40,
+  "FR": 50,
   "GA": 35,
-  "GB": 41,
+  "GB": 50,
   "GD": 35,
   "GE": 35,
   "GH": 35,
@@ -85,14 +85,14 @@
   "ID": 35,
   "IE": 35,
   "IL": 35,
-  "IN": 39,
+  "IN": 44,
   "IQ": 35,
   "IR": 35,
   "IS": 34,
-  "IT": 40,
+  "IT": 50,
   "JM": 35,
   "JO": 35,
-  "JP": 39,
+  "JP": 51,
   "KE": 35,
   "KG": 35,
   "KH": 35,
@@ -141,7 +141,7 @@
   "NE": 35,
   "NG": 35,
   "NI": 35,
-  "NL": 40,
+  "NL": 49,
   "NO": 34,
   "NP": 35,
   "NR": 35,
@@ -161,9 +161,9 @@
   "QA": 35,
   "RO": 34,
   "RS": 35,
-  "RU": 40,
+  "RU": 48,
   "RW": 35,
-  "SA": 39,
+  "SA": 49,
   "SB": 35,
   "SC": 35,
   "SD": 35,
@@ -198,7 +198,7 @@
   "TZ": 35,
   "UA": 35,
   "UG": 35,
-  "US": 38,
+  "US": 47,
   "UY": 35,
   "UZ": 35,
   "VA": 35,
@@ -297,12 +297,20 @@
   ],
   "CN": [
    {
+    "ad": "National Immigration Administration of China: unilateral visa-free list (17 February 2026)",
+    "url": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html"
+   },
+   {
     "ad": "The State Council of the People's Republic of China (4 November 2025)",
     "url": "https://english.www.gov.cn/news/202511/04/content_WS690964b0c6d00ca5f9a0749d.html"
    },
    {
     "ad": "Ministry of Foreign Affairs of China, spokesperson (15 February 2026): United Kingdom and Canada",
     "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/fyrbt/202602/t20260215_11860467.html"
+   },
+   {
+    "ad": "Shanghai Municipal Government (20 May 2026): visa-free entry for Russia extended",
+    "url": "https://english.shanghai.gov.cn/en-VisaLatest/20260520/0b86f04686c84c4a8bdca4f77dbee1eb.html"
    }
   ],
   "MY": [
@@ -327,6 +335,78 @@
    {
     "ad": "Egypt e-Visa Portal (Government of Egypt): FAQ",
     "url": "https://visa2egypt.gov.eg/eVisa/FAQ"
+   }
+  ],
+  "GE": [
+   {
+    "ad": "Georgian National Tourism Administration: Visa information",
+    "url": "https://www.georgia.travel/en_US/article/good-news-about-visa-to-georgia"
+   }
+  ],
+  "AZ": [
+   {
+    "ad": "Ministry of Foreign Affairs of Azerbaijan: ASAN Visa",
+    "url": "https://mfa.gov.az/en/category/visa/asan-visa"
+   }
+  ],
+  "BR": [
+   {
+    "ad": "Ministry of Foreign Affairs of Brazil: Entry visas to Brazil (8 April 2025)",
+    "url": "https://cop30.br/en/cop30-services/visa/2025-04_entry-visas-to-brazil_en.pdf/@@download/file"
+   }
+  ],
+  "RU": [
+   {
+    "ad": "Embassy of Russia in the USA: Unified e-visa",
+    "url": "https://washington.mid.ru/en/consular-services/citizens-usa/visa-to-russia/e_visas/"
+   }
+  ],
+  "AU": [
+   {
+    "ad": "Federal Register of Legislation (Australia): IMMI 18/084 ETA-eligible passports (compilation 20 February 2022)",
+    "url": "https://www.legislation.gov.au/F2018L01110/2022-02-20/2022-02-20/text/original/epub/OEBPS/document_1/document_1.html"
+   }
+  ],
+  "MX": [
+   {
+    "ad": "Instituto Nacional de Migración (Mexico): Countries and regions that do not require a visa",
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/895139/PAI_SES_QUE_NO_REQUIEREN_VISA.pdf"
+   }
+  ],
+  "AR": [
+   {
+    "ad": "Ministry of Foreign Affairs of Argentina: Visa requirements for regular passports (undated)",
+    "url": "https://esuec.cancilleria.gob.ar/userfiles/v7/Visa%20requirements%20for%20regular%20passports_0.pdf"
+   }
+  ],
+  "DO": [
+   {
+    "ad": "Ministry of Tourism of the Dominican Republic: Entry requirements",
+    "url": "https://www.godominicanrepublic.com/travel/entry-requirements"
+   }
+  ],
+  "ZA": [
+   {
+    "ad": "Department of International Relations and Cooperation (South Africa): Visa exemptions",
+    "url": "https://dirco.gov.za/canberra/visa-countries/"
+   }
+  ],
+  "ME": [
+   {
+    "ad": "Government of Montenegro (27 July 2026): visa policy aligned with the EU",
+    "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa"
+   }
+  ],
+  "NZ": [
+   {
+    "ad": "Immigration New Zealand: Visa waiver countries and territories",
+    "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/"
+   }
+  ],
+  "RS": [
+   {
+    "ad": "Ministry of Foreign Affairs of Serbia: Visa requirements",
+    "url": "https://mfa.gov.rs/en/citizens/travel-serbia/visa-requirements"
    }
   ]
  }

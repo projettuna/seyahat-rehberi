@@ -2,7 +2,7 @@
  "_ui": {
   "eb": "Internet mobile all'estero · prezzi dal sito di ogni fornitore",
   "h1": "Quanto costa internet mobile all'estero?",
-  "lede": "Confronta in un'unica tabella i pacchetti estero degli operatori turchi e le app eSIM. I prezzi vengono dal sito di ogni fornitore; quelli in valuta estera sono convertiti in lire turche.",
+  "lede": "Confronta le opzioni di internet mobile in base alla destinazione: app eSIM, pacchetti per l'estero degli operatori turchi e pacchetti per turisti in visita in Turchia. I prezzi provengono dalla pagina di ciascun fornitore.",
   "avrupa": "Pacchetti Europa",
   "dunya": "Pacchetti multi-paese",
   "gunluk": "Usare la propria tariffa turca all'estero (costo giornaliero)",
@@ -15,7 +15,7 @@
   "tlgb": "TRY/GB",
   "gunbasi": "TRY/giorno",
   "yaklasik": "circa",
-  "engelli": "Bloccato in Turchia",
+  "engelli": "Bloccato dalla Turchia per decisione della BTK (10/07/2025).",
   "op": "Operatore turco, sulla tua linea",
   "esim": "App eSIM",
   "kural": "Ufficiale",
@@ -23,14 +23,19 @@
   "src": "Fonte",
   "open": "Pagina del fornitore",
   "chk": "Ultimo controllo",
-  "nolink": "Non inseriamo link al suo sito.",
-  "sira": "Dal più economico (in lire)",
+  "sira": "Dal più economico",
   "m1": "I prezzi vengono dai siti dei fornitori e cambiano spesso; verifica con il fornitore prima di acquistare. VeroTrip non vende pacchetti e non riceve commissioni da questo confronto.",
-  "m2": "I prezzi in dollari sono convertiti al cambio di vendita della Banca centrale turca:"
+  "m2": "Lire e dollari sono convertiti al cambio di vendita della Banca centrale turca:",
+  "tr": "Viaggio in Turchia",
+  "hat": "Ho una linea mobile turca",
+  "fiyatyok": "prezzo non indicato nella pagina",
+  "turist": "Operatore turco, pacchetto turisti",
+  "reklam": "Pubblicità",
+  "reklam_d": "VeroTrip è partner di {ad}; potremmo ricevere una commissione da questo link, il prezzo per te non cambia."
  },
  "engel": [
-  "Alcuni fornitori eSIM sono bloccati in Turchia",
-  "Con una decisione dell'autorità turca delle telecomunicazioni BTK del 10 luglio 2025, siti e app di fornitori eSIM esteri come Airalo, Holafly, Nomad e Saily non sono raggiungibili dalla Turchia. Le eSIM degli operatori turchi non sono interessate. Questi fornitori compaiono con i prezzi, ma senza link ai loro siti."
+  "Alcuni fornitori eSIM stranieri sono bloccati in Turchia",
+  "Con una decisione dell'autorità turca delle telecomunicazioni BTK del 10 luglio 2025, siti e app di fornitori eSIM stranieri come Airalo, Holafly, Nomad e Saily non sono raggiungibili dalla Turchia. In Turchia potresti non riuscire ad aprire il loro sito o la loro app. Linee ed eSIM degli operatori turchi non sono interessate."
  ],
  "durdur": [
   "Tetto di 250 TRY per i dati all'estero senza pacchetto",
@@ -42,10 +47,14 @@
  ],
  "uyum": [
   "Il tuo telefono supporta l'eSIM?",
-  "I pacchetti eSIM funzionano solo su telefoni compatibili eSIM e non bloccati. Controlla nelle impostazioni prima di acquistare; di solito si installa l'eSIM prima di partire e la si attiva all'arrivo."
+  "I pacchetti eSIM funzionano solo su telefoni compatibili eSIM e non bloccati da un operatore. Controlla nelle impostazioni prima di acquistare."
  ],
  "kur": [
   "Attenzione al cambio pagando con carta",
   "Per i pacchetti in dollari la banca può aggiungere commissioni di cambio o per pagamenti esteri. Considerale nel confronto."
+ ],
+ "trhat": [
+  "Dove si compra un pacchetto turisti?",
+  "Türk Telekom vende i pacchetti turisti presso i rivenditori in aeroporto e nei negozi Türk Telekom; Vodafone vende il suo nei negozi Vodafone in aeroporto e in città. Vodafone chiede il passaporto in negozio."
  ]
 }

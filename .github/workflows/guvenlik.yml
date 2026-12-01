@@ -82,6 +82,21 @@ jobs:
           add_i "dnstwist: $(wc -l < /tmp/tw.txt) kayıtlı benzer alan adı, $(wc -l < /tmp/yeni.txt) yeni"
           jq -r '.[] | select(.fuzzer!="*original") | "\(.domain) A=\(.dns_a//[]|join(",")) MX=\(.dns_mx//[]|join(","))"' /tmp/tw.json > /tmp/tw-detay.txt
 
+          # 7) Aynı ad başka uzantılarda (marka taklidi): yeni kayıt görülürse bildir
+          for t in net org co io app travel info eu de nl fr uk es it ru ae com.tr net.tr org.tr site online; do
+            x=verotrip.$t
+            grep -qxF "$x" kaynak/guvenlik/bilinen-alan-adlari.txt && continue
+            if [ -n "$(dig +short NS $x)$(dig +short A $x)" ]; then add_c "verotrip adı başka uzantıda kayıtlı: $x (incelendiyse bilinen-alan-adlari.txt'ye ekleyin)"; fi
+          done
+
+          # 8) Sertifika şeffaflık kayıtları (crt.sh): 'verotrip' geçen ama bize ait olmayan alan adına sertifika
+          ct=$(curl -s --max-time 60 'https://crt.sh/?q=%25verotrip%25&output=json&exclude=expired' | jq -r '.[].name_value' 2>/dev/null | tr 'A-Z' 'a-z' | sed 's/^\*\.//' | sort -u)
+          if [ -z "$ct" ]; then add_i "crt.sh yanıt vermedi (sonraki gün tekrar denenir)"; else
+            yab=$(echo "$ct" | grep -vE '(^|\.)verotrip\.(com|site|online|com\.tr)$' | grep -vxFf <(grep -v '^#' kaynak/guvenlik/bilinen-alan-adlari.txt | sed '/^$/d'))
+            [ -n "$yab" ] && add_c "Adımızı içeren yabancı alan adına sertifika verilmiş (olası sahte site): $(echo $yab | head -c 400)"
+            add_i "crt.sh: $(echo "$ct" | wc -l) ad tarandı"
+          fi
+
           {
             echo "## Güvenlik denetimi $(date -u '+%Y-%m-%d %H:%M') UTC"
             echo "### Kritik"; printf '%b\n' "${crit:-\n- yok}"

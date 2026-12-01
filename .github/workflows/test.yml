@@ -72,6 +72,8 @@ jobs:
       matrix:
         parca: [ozellik, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
     name: parça ${{ matrix.parca }}
+    # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
+    container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 2 }
@@ -81,7 +83,8 @@ jobs:
           GOVDE: ${{ github.event.pull_request.body }}
         run: |
           # PR (birleştirme commit'i), main'in güncel halinde (HEAD^1) olan üretilmiş sayfaları (index.html) silmemeli; silinen her sayfa listelenir
-          git diff --name-only --diff-filter=D HEAD^1 HEAD -- '*/index.html' > silinen.txt || true
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"   # kapsayıcıda depo sahibi farklı
+          git diff --name-only --diff-filter=D HEAD^1 HEAD -- '*/index.html' > silinen.txt
           n=$(wc -l < silinen.txt)
           echo "Silinen sayfa: $n"
           if [ "$n" -gt 0 ]; then
@@ -89,12 +92,10 @@ jobs:
             head -50 silinen.txt
             printf '%s' "$GOVDE" | grep -qi 'SAYFA-SILME-ONAYLI' || exit 1
           fi
-      - uses: actions/setup-node@v7
-        with: { node-version: 22 }
-      - name: Playwright kur
+      - name: Playwright paketi
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
-          npx playwright install --with-deps chromium >/dev/null
+          command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }
       - name: Test et
         env:
           TOHUM: "1"   # PR'da sabit örneklem (aynı commit = aynı sonuç)

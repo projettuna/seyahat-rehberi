@@ -65,6 +65,8 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
       - run: npm run android
+      - name: Sürüm girdisi denetimi
+        run: '[[ "$VT_VERSION_NAME" =~ ^[0-9]+(\.[0-9]+){1,2}$ && "$VT_VERSION_CODE" =~ ^[0-9]+$ ]] || { echo "::error::Geçersiz sürüm girdisi"; exit 1; }'
       - name: Yükleme anahtarı (varsa)
         env: { KS: "${{ secrets.VT_KEYSTORE_B64 }}" }
         run: |
@@ -92,5 +94,11 @@ jobs:
       - run: npm ci
       - run: npm run ios
       # İmzasız arşiv: Release derlemesinin cihaz için kurulabildiğini denetler. İmza ve App Store yüklemesi Apple hesabı açılınca eklenecek.
-      - run: xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/VeroTrip.xcarchive MARKETING_VERSION=${{ inputs.surum_adi }} CURRENT_PROJECT_VERSION=${{ inputs.surum_kodu }} CODE_SIGNING_ALLOWED=NO archive
+      # Siber Güvenlik: girdiler komut satırına doğrudan yazılmaz; ortam değişkeni + biçim denetimi.
+      - run: |
+          [[ "$VT_VERSION_NAME" =~ ^[0-9]+(\.[0-9]+){1,2}$ && "$VT_VERSION_CODE" =~ ^[0-9]+$ ]] || { echo "::error::Geçersiz sürüm girdisi"; exit 1; }
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/VeroTrip.xcarchive MARKETING_VERSION="$VT_VERSION_NAME" CURRENT_PROJECT_VERSION="$VT_VERSION_CODE" CODE_SIGNING_ALLOWED=NO archive
         working-directory: uygulama/ios/App
+        env:
+          VT_VERSION_NAME: ${{ inputs.surum_adi }}
+          VT_VERSION_CODE: ${{ inputs.surum_kodu }}

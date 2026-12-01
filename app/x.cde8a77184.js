@@ -193,7 +193,8 @@ function search(q, lang){
   var any = Object.keys(niyet).length>0;
   found.forEach(function(f, ix){
     var c = f.e.c, n = cname(c, lang), base = f.s*100 - ix*30;
-    var alt = Lb.u; if (c.t && lang==="tr") alt += " · " + Lb.T[c.t]; else if (c.g && lang!=="tr") alt += " · " + Lb.G[c.g];
+    // P0-1 (Selin): ülke satırına dile göre yönü belirsiz vize durumu yazılmaz; rozeti kabuk seçili pasaporta göre ekler (dPill).
+    var alt = Lb.u;
     var hasU = c.f.indexOf("u")>-1 && /^[A-Z]{2}$/.test(c.i); if (!hasU) alt = alt.replace(Lb.u+" · ","").replace(Lb.u,"");
     var uh = hasU ? "#ulke-"+c.i.toLowerCase() : c.i==="TR" ? "#vize-giris" : c.t && lang==="tr" ? "#vize-turk-"+c.i.toLowerCase() : c.g ? "#vize-giris-"+c.i.toLowerCase() : c.t ? "#vize-turk-"+c.i.toLowerCase() : "#vize";
     R.push({tur:"ulke", iso:c.i.toLowerCase(), baslik:n, alt:alt, href:uh, skor:1000+base});

@@ -133,6 +133,12 @@ a{color:var(--link);overflow-wrap:anywhere}
 .tag.kural{background:var(--ok-soft);color:var(--ok)} .tag.oneri{background:var(--line);color:var(--muted)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .sira{font-size:14px;color:var(--muted);margin:0}
+.sira summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px}
+.sira summary::-webkit-details-marker{display:none}
+.sira .nasil{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sira .nasil::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.sira[open] .nasil::after{transform:translateY(0) rotate(-135deg)}
+.sira p{margin:4px 0 8px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 [dir="rtl"] .pk .price{text-align:start}
 .pk .blkline{color:var(--risk)}
 .vt-ad{display:grid;gap:10px;justify-items:start;margin:4px 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:16px;max-width:100%}
@@ -157,7 +163,7 @@ a{color:var(--link);overflow-wrap:anywhere}
     <section class="tools">
       <div class="tabs" id="tabs" role="group"></div>
       <div class="tabs"><button class="chip" id="hat" aria-pressed="false"></button></div>
-      <p class="sira" id="sira"></p>
+      <details class="sira" id="siralama"><summary><span id="sira"></span><span class="nasil" id="nasil"></span></summary><p id="nasil_d"></p></details>
     </section>
     <ul class="items" id="list"></ul>
     <div id="reklam"></div>
@@ -201,11 +207,11 @@ function pk(p){
   const url = p.url || S.url;
   const link = S.engelli ? (D.link_engelli ? `<a href="${url}" target="_blank" rel="nofollow noopener">${esc(U("open"))}</a>` : "") : `<a href="${url}" target="_blank" rel="noopener">${esc(U("open"))}</a>`;
   const tur = p.b === "tr" ? "turist" : S.tur;
-  return `<li class="pk"><div class="who"><b>${esc(S.ad)}</b><span>${esc(p.ad)}</span></div><div class="price">${price}</div><div class="facts">${facts.join("")}</div><div class="meta"><span class="badge ${S.tur}">${esc(U(tur))}</span>${link}</div>${S.engelli?`<div class="meta blkline">${esc(U("engelli"))}</div>`:""}</li>`;
+  return `<li class="pk"><div class="who"><b>${esc(S.ad)}</b><span>${esc(p.ad)}</span></div><div class="price">${price}</div><div class="facts">${facts.join("")}</div><div class="meta"><span class="badge ${S.tur}">${esc(U(tur))}</span>${link}</div>${S.engelli && (B==="tr" || HAT)?`<div class="meta blkline">${esc(U("engelli"))}</div>`:""}</li>`;
 }
 const goster = p => p.b === B && (B === "tr" || HAT || D.saglayici[p.s].tur !== "op");
 function render(){
-  const hat = HAT === null ? L === "tr" : HAT;
+  const hat = HAT === null ? false : HAT;  // Türk hattı dilden tahmin edilmez: seçili pasaport TR ya da düğme
   const H = HAT; HAT = hat;
   document.getElementById("tabs").innerHTML = ["avrupa","dunya","tr"].map(b => `<button class="chip" data-b="${b}" aria-pressed="${b===B}">${esc(U(b))} <b>${D.paketler.filter(p=>p.b===b && (b==="tr" || hat || D.saglayici[p.s].tur!=="op")).length}</b></button>`).join("");
   const hb = document.getElementById("hat"); hb.textContent = U("hat"); hb.setAttribute("aria-pressed", hat); hb.parentNode.hidden = B === "tr";
@@ -224,7 +230,7 @@ function setLang(l){
   L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
   document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
   document.getElementById("lang").value = l;
-  ["eb","h1","lede","sira"].forEach(k => document.getElementById(k).textContent = U(k));
+  ["eb","h1","lede","sira","nasil","nasil_d"].forEach(k => document.getElementById(k).textContent = U(k));
   document.getElementById("tabs").setAttribute("aria-label", U("h1"));
   const e = T[L].engel; document.getElementById("engel").innerHTML = `<b>${esc(e[0])}</b> ${esc(e[1])}`;
   document.getElementById("gh").textContent = U("gunluk");
@@ -235,6 +241,6 @@ function setLang(l){
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
 document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; B = b.dataset.b; render(); });
-document.getElementById("hat").addEventListener("click", () => { HAT = !(HAT === null ? L === "tr" : HAT); render(); });
+document.getElementById("hat").addEventListener("click", () => { HAT = !(HAT === null ? false : HAT); render(); });
 setLang(L);
 </script>

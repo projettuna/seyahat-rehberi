@@ -1,0 +1,21 @@
+# GEÇİCİ: Test ve Nöbet tek seferlik dış bağlantı denetimi (uyarilar.json). Sonuç alınınca silinir.
+name: gecici-baglanti
+on:
+  push:
+    branches: [claude/project-thread-5h0ip5]
+    paths: [kaynak/test/gecici/baglantilar.txt]
+permissions:
+  contents: read
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          while read -r u; do
+            [ -z "$u" ] && continue
+            r=$(curl -sS -o /dev/null -L --max-redirs 5 -m 25 -A "Mozilla/5.0 (VeroTrip link check)" -w '%{http_code} %{url_effective}' "$u" 2>/dev/null || echo "000 -")
+            echo "$r <- $u"; sleep 0.5
+          done < kaynak/test/gecici/baglantilar.txt | tee sonuc.txt
+          echo "--- 200 olmayanlar ---"; grep -v '^200 ' sonuc.txt || echo "hepsi 200"

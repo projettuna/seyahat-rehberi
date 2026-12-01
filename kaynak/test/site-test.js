@@ -295,12 +295,12 @@ async function vizeTutarlilik(b){
   const oku=()=>p.evaluate(()=>{
     let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
     const kod=el=>{if(!el)return null;const t=el.textContent.trim();return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
-    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st');
+    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
     const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}
     for(const [k,v] of Object.entries(TR.st||{}))if(v!==(U.st||{})[k])trDeg.add(v.trim());
-    const etiket=[...document.querySelectorAll('.chero .kl,.chero .st,.chero .eyebrow,.ppt h3,.ppt .muted,.ppt .pn,.ppt .st,section.cblock>h2,.where h3,.wiz b')].map(e=>e.textContent.trim()).filter(Boolean);
+    const etiket=[...document.querySelectorAll('.chero .kl,.chero .st,.kpis .kl,.kpis .st,.chero .eyebrow,.ppt h3,.ppt .muted,.ppt .pn,.ppt .st,section.cblock>h2,.where h3,.wiz b')].map(e=>e.textContent.trim()).filter(Boolean);
     const sizinti=L==='tr'?[]:etiket.filter(t=>/[ğıİş]/.test(t.replace(/Türkiye/g,''))||trDeg.has(t));
     return {umuma:kod(umuma),kpi:kod(kpi),metin,sizinti:[...new Set(sizinti)]};});
   const kotu=[];let sayi=0;

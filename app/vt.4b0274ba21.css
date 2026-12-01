@@ -565,7 +565,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .repdlg .primary{font:600 var(--t-s) var(--f-body);color:#fff;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
 .repdlg .lrow{border:0;cursor:pointer;font:600 var(--t-s) var(--f-body)}
 @media print{.repbar{display:none}}
-.dests{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.dests{position:relative;display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
 .dest{display:grid;gap:var(--s2);background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s4);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .dest:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,29,31,.05),0 16px 40px rgba(29,29,31,.12)}
 .dest .flag{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}

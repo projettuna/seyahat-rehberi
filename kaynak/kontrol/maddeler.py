@@ -2,7 +2,7 @@
 # kim: tr = Türk vatandaşı (Türkiye'den çıkış), yab = Türkiye'ye gelen ziyaretçi
 # ulasim: None = hepsi; yoksa liste (ucak, arac, otobus, feribot)
 # sch: None = her zaman; True = yalnız Schengen'e gidiyorsa; False = yalnız Schengen dışı
-# tur: kural (resmi kaynaklı) / oneri (kaynak gerekmez, öneri olarak işaretlenir)
+# tur: kural (resmî kaynaklı) / oneri (kaynak gerekmez, öneri olarak işaretlenir)
 K = "2026-11-29"
 S = {
  "sbc": ["AB Schengen Sınırlar Kodu (2016/399) md. 6", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0399"],

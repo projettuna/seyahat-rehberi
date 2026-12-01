@@ -13,7 +13,7 @@ rw(R + '/build.js', bjs)
 # shell.html: SECTIONS, DEF_SUB, MODLANG, pwa.js
 def sh(s):
     if 'k:"seyahatim"' not in s:
-        s = s.replace('    {k:"tavsiye",', '    {k:"seyahatim", ad:"Seyahatim: seyahatinize özel uyarılar", d:"Ülkeyi, tarihleri ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır kapıları, hava, grev ve nöbetçinin bulduğu resmi değişiklikler tek ekranda. İsterseniz bildirim ve konum; bilgileriniz yalnızca cihazınızda.", s:"live", mod:"seyahatim"},\n    {k:"tavsiye",', 1)
+        s = s.replace('    {k:"tavsiye",', '    {k:"seyahatim", ad:"Seyahatim: seyahatinize özel uyarılar", d:"Ülkeyi, tarihleri ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır kapıları, hava, grev ve nöbetçinin bulduğu resmî değişiklikler tek ekranda. İsterseniz bildirim ve konum; bilgileriniz yalnızca cihazınızda.", s:"live", mod:"seyahatim"},\n    {k:"tavsiye",', 1)
     if '"seyahatim":""' not in s:
         s = s.replace('const DEF_SUB = {', 'const DEF_SUB = {"seyahatim":"",', 1)
     if '"seyahatim":{"*":ALL}' not in s:

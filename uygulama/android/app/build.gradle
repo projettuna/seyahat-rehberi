@@ -7,8 +7,9 @@ android {
         applicationId "com.verotrip.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Mağaza sürümü: CI "Mobil uygulama" iş akışı (elle çalıştırma) VT_VERSION_CODE / VT_VERSION_NAME verir.
+        versionCode((System.getenv("VT_VERSION_CODE") ?: "1") as Integer)
+        versionName(System.getenv("VT_VERSION_NAME") ?: "1.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +17,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Yükleme anahtarı yalnız CI gizlerinden gelir (depoda anahtar yok). Gizler yoksa AAB imzasız üretilir.
+    def vtKs = System.getenv("VT_KEYSTORE")
+    signingConfigs {
+        if (vtKs) {
+            release {
+                storeFile file(vtKs)
+                storePassword System.getenv("VT_KEYSTORE_PASS")
+                keyAlias System.getenv("VT_KEY_ALIAS")
+                keyPassword System.getenv("VT_KEY_PASS")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (vtKs) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

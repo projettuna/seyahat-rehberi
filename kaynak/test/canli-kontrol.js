@@ -34,11 +34,17 @@ function olc(){
 (async()=>{
   const b=await chromium.launch();const sonuc=[];let sorun=0;
   // Yayın bitmeden koşmamak için: BEKLENEN_SW (boşsa depodaki sw.js) canlıda görünene kadar 30 sn'de bir, en fazla BEKLE_SN (600) bekle
-  const swOku=async()=>{try{const r=await fetch(BASE+'/sw.js?t='+Date.now(),{cache:'no-store'});return((await r.text()).match(/vt-[0-9a-z-]+/)||[''])[0];}catch(e){return'okunamadı: '+String(e.message||e).split('\n')[0].slice(0,80);}};
-  let beklenen=process.env.BEKLENEN_SW||'';if(!beklenen){try{beklenen=(fs.readFileSync(path.join(__dirname,'..','..','sw.js'),'utf8').match(/vt-[0-9a-z-]+/)||[''])[0];}catch(e){}}
+  const swOku=async()=>{try{const r=await fetch(BASE+'/sw.js?t='+Date.now(),{cache:'no-store'});const t=await r.text();return((t.match(/SURUM\s*=\s*"([^"]+)"/)||[])[1])||(t.match(/vt-[0-9a-z-]+/)||[''])[0];}catch(e){return'okunamadı: '+String(e.message||e).split('\n')[0].slice(0,80);}};
+  // Beklenen sürüm: BEKLENEN_SW; boşsa depodaki sw.js. sw.js'de __SURUM__ varsa (yayin.yml yazar) canlıda vt-<tarih>-<GITHUB_SHA ilk 7> beklenir.
+  let beklenen=process.env.BEKLENEN_SW||'';const sha7=(process.env.GITHUB_SHA||'').slice(0,7);
+  if(!beklenen){try{const t=fs.readFileSync(path.join(__dirname,'..','..','sw.js'),'utf8');beklenen=/"__SURUM__"/.test(t)?(sha7?'*-'+sha7:''):((t.match(/SURUM\s*=\s*"([^"]+)"/)||[])[1]||'');}catch(e){}}
+  const uyar=sw=>beklenen.startsWith('*-')?sw.endsWith(beklenen.slice(1)):sw===beklenen;
   let sw=await swOku();const t0=Date.now(),sinir=(+process.env.BEKLE_SN||600)*1000;
-  while(beklenen&&sw!==beklenen&&Date.now()-t0<sinir){console.log(`canlı sw ${sw}, beklenen ${beklenen}; 30 sn sonra yeniden`);await new Promise(r=>setTimeout(r,30000));sw=await swOku();}
-  const swUyumsuz=beklenen&&sw!==beklenen;if(swUyumsuz)console.log(`UYARI: ${Math.round((Date.now()-t0)/1000)} sn sonra canlı sw hâlâ ${sw}, beklenen ${beklenen}`);
+  while(beklenen&&!uyar(sw)&&Date.now()-t0<sinir){console.log(`canlı sw ${sw}, beklenen ${beklenen}; 30 sn sonra yeniden`);await new Promise(r=>setTimeout(r,30000));sw=await swOku();}
+  const swUyumsuz=!!beklenen&&!uyar(sw);if(swUyumsuz)console.log(`UYARI: ${Math.round((Date.now()-t0)/1000)} sn sonra canlı sw hâlâ ${sw}, beklenen ${beklenen}`);
+  // security.txt (.well-known gizli klasör; Actions yayınında kaybolmamalı)
+  let guvenlikTxt=0;try{guvenlikTxt=(await fetch(BASE+'/.well-known/security.txt',{cache:'no-store'})).status;}catch(e){}
+  if(guvenlikTxt!==200){sorun++;console.log('SORUN: /.well-known/security.txt HTTP '+guvenlikTxt);}
   for(const w of GEN){
     const mob=w<768;const ctx=await b.newContext({viewport:{width:w,height:mob?844:900},isMobile:mob,hasTouch:mob,serviceWorkers:'block'});
     await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0')}catch(e){}});
@@ -74,9 +80,9 @@ function olc(){
   }
   await b.close();
   if(swUyumsuz)sorun++;
-  const rapor={tarih:new Date().toISOString(),base:BASE,sw,beklenenSw:beklenen,swUyumsuz,sayfalar:SAYFALAR,dilsizYollar:DILSIZ,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
+  const rapor={tarih:new Date().toISOString(),base:BASE,sw,guvenlikTxt,beklenenSw:beklenen,swUyumsuz,sayfalar:SAYFALAR,dilsizYollar:DILSIZ,diller:DILLER,genislikler:GEN,gorunum:sonuc.length,sorun,sonuc};
   fs.writeFileSync(path.join(OUT,'rapor.json'),JSON.stringify(rapor,null,1));
-  let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw}${beklenen?` (beklenen ${beklenen})`:''} · ${sonuc.length} görünüm\n\n`+(swUyumsuz?`**Yayın canlıya ulaşmadı: canlı sw ${sw}, beklenen ${beklenen}.**\n\n`:'');
+  let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw}${beklenen?` (beklenen ${beklenen})`:''} · ${sonuc.length} görünüm\n\n`+(guvenlikTxt!==200?`**/.well-known/security.txt HTTP ${guvenlikTxt}**\n\n`:'')+(swUyumsuz?`**Yayın canlıya ulaşmadı: canlı sw ${sw}, beklenen ${beklenen}.**\n\n`:'');
   const kotu=sonuc.filter(x=>x.sorunlar.length);
   md+=kotu.length?`**${sorun} sorun, ${kotu.length} görünümde.**\n\n`+kotu.map(x=>`- ${x.sayfa} @${x.genislik}px: ${x.sorunlar.slice(0,5).join(' · ')}`).join('\n')+'\n':'**Sorun yok.**\n';
   const gecici=sonuc.flatMap(x=>(x.geciciGorsel||[]).map(g=>`${x.sayfa} @${x.genislik}px: ${g.replace(BASE,'')}`));

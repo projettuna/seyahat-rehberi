@@ -1,0 +1,33 @@
+# Yayın: main'e her push'ta siteyi GitHub Pages'e yayınlar (Pages kaynağı "GitHub Actions" olmalı).
+# sw.js'deki __SURUM__ yer tutucusu yayın anında vt-<YYYY-MM-DD>-<sha7> olur; PR'larda sw.js'e elle sürüm yazılmaz.
+# Bu ilk aşama derlemesizdir: depodaki üretilmiş dosyalar olduğu gibi yayınlanır. Kaynaktan derleme ikinci aşamada (BT) eklenir.
+# Geri dönüş: Settings > Pages > Source "Deploy from a branch" (main, /) ve sw.js'e elle bir sürüm yazan PR.
+name: Yayin
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: { name: github-pages, url: "${{ steps.yayin.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sürümü yaz
+        run: |
+          s="vt-$(TZ=Europe/Istanbul date +%F)-${GITHUB_SHA::7}"
+          grep -q '"__SURUM__"' sw.js || { echo "::error::sw.js'de __SURUM__ yer tutucusu yok"; exit 1; }
+          sed -i "s/\"__SURUM__\"/\"$s\"/" sw.js
+          grep -q "\"$s\"" sw.js
+          echo "SURUM=$s" >> "$GITHUB_STEP_SUMMARY"
+      # v3: gizli dosyaları (.well-known/security.txt, .nojekyll) dahil eder; .git ve .github hariç
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+      - id: yayin
+        uses: actions/deploy-pages@v4

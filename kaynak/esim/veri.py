@@ -59,9 +59,11 @@ for l, t in metin.items():
     eks = [i for i in ids + ["_ui"] if i not in t]; fazla = [i for i in t if i not in ids and i != "_ui"]
     assert not eks and not fazla and set(t["_ui"]) == ui0, (l, eks, fazla, ui0 ^ set(t["_ui"]))
 assert len(metin) == 11, list(metin)
+# Kaynaksız satırlar Kalite kararıyla gizli (30.11.2026): resmi paket sayfası doğrulanınca buradan çıkar.
+GIZLI = {"tt-aa2", "tt-aa10", "tt-k1", "tt-k3"}
 for p in P: assert p[1] in SAG
 out = {"son_kontrol": K, "kur": KUR, "saglayici": {k: dict(ad=v[0], tur=v[1], url=v[2], engelli=k in ENGELLI) for k, v in SAG.items()},
- "paketler": [dict(id=a, s=b, ad=c, b=d, gb=e, gun=f, fiyat=g, para=h, dk=i, sms=j, ulke=k) for a,b,c,d,e,f,g,h,i,j,k in P],
+ "paketler": [dict(id=a, s=b, ad=c, b=d, gb=e, gun=f, fiyat=g, para=h, dk=i, sms=j, ulke=k, **({'gizli': True} if a in GIZLI else {})) for a,b,c,d,e,f,g,h,i,j,k in P],
  "gunluk": [dict(id=a, s=b, ad=c, fiyat=d, ulke=e) for a,b,c,d,e in G],
  "notlar": [dict(id=a, tur=b, kaynak=c) for a,b,c in NOT], "metin": metin}
 json.dump(out, open(os.path.join(D, "..", "esim.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

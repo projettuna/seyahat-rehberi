@@ -60,7 +60,7 @@ for l, t in metin.items():
     assert not eks and not fazla and set(t["_ui"]) == ui0, (l, eks, fazla, ui0 ^ set(t["_ui"]))
 assert len(metin) == 11, list(metin)
 # Kaynaksız satırlar Kalite kararıyla gizli (30.11.2026): resmi paket sayfası doğrulanınca buradan çıkar.
-GIZLI = {"tt-aa2", "tt-aa10", "tt-k1", "tt-k3"}
+GIZLI = {"tt-aa2", "tt-k1", "tt-k3"}  # tt-aa10 resmî sayfası doğrulandı (Kalite/Ayla 30.11.2026), açıldı; paket url: https://bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim/avrupa-avantaj-10gb1
 for p in P: assert p[1] in SAG
 out = {"son_kontrol": K, "kur": KUR, "saglayici": {k: dict(ad=v[0], tur=v[1], url=v[2], engelli=k in ENGELLI) for k, v in SAG.items()},
  "paketler": [dict(id=a, s=b, ad=c, b=d, gb=e, gun=f, fiyat=g, para=h, dk=i, sms=j, ulke=k, **({'gizli': True} if a in GIZLI else {})) for a,b,c,d,e,f,g,h,i,j,k in P],

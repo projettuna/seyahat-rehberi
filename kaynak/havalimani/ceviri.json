@@ -1,0 +1,327 @@
+{
+ "_not": "İçerik, 01.12.2026: havalimanlari.py çıktısına eklenen 9 dil (tr/en .py içinde). Resmî adlar ve sayfa etiketleri çevrildi, bağlantılar değişmedi.",
+ "ad": {
+  "IST": {
+   "de": "Flughafen Istanbul",
+   "fr": "Aéroport d’Istanbul",
+   "nl": "Luchthaven Istanbul",
+   "es": "Aeropuerto de Estambul",
+   "it": "Aeroporto di Istanbul",
+   "ru": "Аэропорт Стамбул",
+   "ar": "مطار إسطنبول",
+   "zh": "伊斯坦布尔机场",
+   "ja": "イスタンブール空港"
+  },
+  "SAW": {
+   "de": "Flughafen Istanbul Sabiha Gökçen",
+   "fr": "Aéroport d’Istanbul Sabiha Gökçen",
+   "nl": "Luchthaven Istanbul Sabiha Gökçen",
+   "es": "Aeropuerto de Estambul Sabiha Gökçen",
+   "it": "Aeroporto di Istanbul Sabiha Gökçen",
+   "ru": "Аэропорт Стамбул Сабиха Гёкчен",
+   "ar": "مطار إسطنبول صبيحة كوكجن",
+   "zh": "伊斯坦布尔萨比哈·格克琴机场",
+   "ja": "イスタンブール・サビハ・ギョクチェン空港"
+  },
+  "ESB": {
+   "de": "Flughafen Ankara Esenboğa",
+   "fr": "Aéroport d’Ankara Esenboğa",
+   "nl": "Luchthaven Ankara Esenboğa",
+   "es": "Aeropuerto de Ankara Esenboğa",
+   "it": "Aeroporto di Ankara Esenboğa",
+   "ru": "Аэропорт Анкара Эсенбога",
+   "ar": "مطار أنقرة إسنبوغا",
+   "zh": "安卡拉埃森博阿机场",
+   "ja": "アンカラ・エセンボア空港"
+  },
+  "ADB": {
+   "de": "Flughafen İzmir Adnan Menderes",
+   "fr": "Aéroport d’İzmir Adnan Menderes",
+   "nl": "Luchthaven İzmir Adnan Menderes",
+   "es": "Aeropuerto de Esmirna Adnan Menderes",
+   "it": "Aeroporto di Smirne Adnan Menderes",
+   "ru": "Аэропорт Измир Аднан Мендерес",
+   "ar": "مطار إزمير عدنان مندريس",
+   "zh": "伊兹密尔阿德南·曼德列斯机场",
+   "ja": "イズミル・アドナン・メンデレス空港"
+  },
+  "AYT": {
+   "de": "Flughafen Antalya",
+   "fr": "Aéroport d’Antalya",
+   "nl": "Luchthaven Antalya",
+   "es": "Aeropuerto de Antalya",
+   "it": "Aeroporto di Antalya",
+   "ru": "Аэропорт Анталья",
+   "ar": "مطار أنطاليا",
+   "zh": "安塔利亚机场",
+   "ja": "アンタルヤ空港"
+  }
+ },
+ "notlar": {
+  "IST": {
+   "de": [
+    "Abflüge und Ankünfte können Sie auf den offiziellen Seiten „Abflüge“ und „Ankünfte“ oder in der Istanbul Airport App („Flug verfolgen“) verfolgen.",
+    "Aktuelle Wartezeiten an der Sicherheits- und Passkontrolle werden auf der offiziellen Website veröffentlicht.",
+    "Für Aufenthalte über 7 Tage kann ein 15-Tage-, für Aufenthalte über 15 Tage ein 30-Tage-Parkabo innerhalb von 3 Stunden nach der Einfahrt ins Parkhaus gebucht werden.",
+    "An den Ausfahrtsschranken des Parkhauses ist Zahlung mit HGS möglich; 10 % Rabatt auf Parkgebühren, die in der App bezahlt werden (nicht für 15- und 30-Tage-Abos)."
+   ],
+   "fr": [
+    "Suivez les départs et arrivées sur les pages officielles Départs et Arrivées ou dans l’application Istanbul Airport (« suivre le vol »).",
+    "Les temps d’attente en direct aux contrôles de sûreté et des passeports sont publiés sur le site officiel.",
+    "Pour un séjour de plus de 7 jours, un abonnement parking de 15 jours, et de plus de 15 jours, un abonnement de 30 jours, peuvent être pris dans les 3 heures suivant l’entrée au parking.",
+    "Le paiement HGS est possible aux barrières de sortie du parking à étages ; 10 % de réduction sur le parking payé dans l’application (hors abonnements de 15 et 30 jours)."
+   ],
+   "nl": [
+    "Volg vertrek en aankomst op de officiële pagina’s Vertrek en Aankomst of in de Istanbul Airport-app (‘vlucht volgen’).",
+    "Actuele wachttijden bij de beveiliging en paspoortcontrole staan op de officiële site.",
+    "Voor een verblijf van meer dan 7 dagen kan een parkeerabonnement van 15 dagen, en voor meer dan 15 dagen een van 30 dagen, worden afgesloten binnen 3 uur na het inrijden van de parkeergarage.",
+    "Bij de uitrijslagbomen van de parkeergarage kun je met HGS betalen; 10% korting op parkeerbetalingen via de app (niet voor abonnementen van 15 en 30 dagen)."
+   ],
+   "es": [
+    "Siga las salidas y llegadas en las páginas oficiales de Salidas y Llegadas o en la app Istanbul Airport («seguir vuelo»).",
+    "Los tiempos de espera en directo en los controles de seguridad y pasaportes se publican en el sitio oficial.",
+    "Para estancias de más de 7 días se puede contratar un abono de aparcamiento de 15 días, y para más de 15 días uno de 30 días, en las 3 horas siguientes a la entrada en el aparcamiento.",
+    "En las barreras de salida del aparcamiento de varias plantas se puede pagar con HGS; 10 % de descuento en los pagos de aparcamiento hechos en la app (no aplica a los abonos de 15 y 30 días)."
+   ],
+   "it": [
+    "Segui partenze e arrivi sulle pagine ufficiali Partenze e Arrivi o nell’app Istanbul Airport («segui il volo»).",
+    "I tempi di attesa in tempo reale ai controlli di sicurezza e passaporti sono pubblicati sul sito ufficiale.",
+    "Per soste oltre 7 giorni si può sottoscrivere un abbonamento al parcheggio di 15 giorni, e oltre 15 giorni uno di 30 giorni, entro 3 ore dall’ingresso nel parcheggio.",
+    "Alle sbarre di uscita del parcheggio multipiano si può pagare con HGS; sconto del 10% sui pagamenti del parcheggio fatti nell’app (esclusi gli abbonamenti di 15 e 30 giorni)."
+   ],
+   "ru": [
+    "Следите за вылетами и прилётами на официальных страницах «Вылеты» и «Прилёты» или в приложении Istanbul Airport («отслеживать рейс»).",
+    "Время ожидания на досмотре и паспортном контроле в реальном времени публикуется на официальном сайте.",
+    "При стоянке дольше 7 дней можно оформить абонемент на парковку на 15 дней, дольше 15 дней — на 30 дней, в течение 3 часов после въезда на парковку.",
+    "На шлагбаумах выезда многоуровневой парковки можно оплатить через HGS; скидка 10% при оплате парковки в приложении (кроме абонементов на 15 и 30 дней)."
+   ],
+   "ar": [
+    "تابع المغادرة والوصول على صفحتي المغادرة والوصول الرسميتين أو في تطبيق Istanbul Airport (\"تتبّع الرحلة\").",
+    "تُنشر أوقات الانتظار المباشرة عند نقاط التفتيش الأمني والجوازات على الموقع الرسمي.",
+    "للإقامة أكثر من 7 أيام يمكن شراء اشتراك موقف لمدة 15 يومًا، ولأكثر من 15 يومًا اشتراك لمدة 30 يومًا، خلال 3 ساعات من دخول الموقف.",
+    "يمكن الدفع عبر HGS عند حواجز الخروج في الموقف متعدد الطوابق؛ وخصم 10% على مدفوعات الموقف عبر التطبيق (لا يشمل اشتراكي 15 و30 يومًا)."
+   ],
+   "zh": [
+    "可在官方网站的“出发航班”和“到达航班”页面或 Istanbul Airport 应用（“追踪航班”）中查看起降信息。",
+    "安检和护照检查处的实时等候时间在官方网站公布。",
+    "停车超过7天可购买15天停车套票，超过15天可购买30天套票，须在进入停车场后3小时内办理。",
+    "多层停车场出口道闸可使用HGS付费；通过应用支付停车费可享9折优惠（15天和30天套票除外）。"
+   ],
+   "ja": [
+    "出発・到着は公式サイトの「出発便」「到着便」ページ、またはIstanbul Airportアプリ（「フライトを追跡」）で確認できます。",
+    "保安検査場と出国審査の現在の待ち時間は公式サイトで公開されています。",
+    "7日を超える駐車は15日間、15日を超える駐車は30日間の定期券を、駐車場入場後3時間以内に購入できます。",
+    "立体駐車場の出口ゲートではHGSで支払えます。アプリでの駐車料金支払いは10%割引（15日・30日定期券を除く）。"
+   ]
+  },
+  "SAW": {
+   "de": [
+    "Ihre Bordkarte muss bei Inlandsflügen spätestens 45 Minuten und bei internationalen Flügen 60 Minuten vor Abflug ausgestellt sein; die Airlines schließen die Check-in-Schalter zu diesen Zeiten.",
+    "Bei Inlandsflügen für die Ausweiskontrolle Personalausweis, Führerschein oder Reisepass mitführen."
+   ],
+   "fr": [
+    "Votre carte d’embarquement doit être émise au plus tard 45 minutes avant le départ pour les vols intérieurs et 60 minutes pour les vols internationaux ; les compagnies ferment leurs comptoirs d’enregistrement à ces heures.",
+    "Sur les vols intérieurs, munissez-vous de votre carte d’identité, permis de conduire ou passeport pour le contrôle d’identité."
+   ],
+   "nl": [
+    "Je instapkaart moet bij binnenlandse vluchten uiterlijk 45 minuten en bij internationale vluchten 60 minuten voor vertrek zijn uitgegeven; de maatschappijen sluiten de incheckbalies op die tijden.",
+    "Neem op binnenlandse vluchten je identiteitskaart, rijbewijs of paspoort mee voor de identiteitscontrole."
+   ],
+   "es": [
+    "La tarjeta de embarque debe emitirse como muy tarde 45 minutos antes de la salida en vuelos nacionales y 60 minutos en internacionales; las aerolíneas cierran los mostradores de facturación a esas horas.",
+    "En vuelos nacionales lleve su documento de identidad, permiso de conducir o pasaporte para el control de identidad."
+   ],
+   "it": [
+    "La carta d’imbarco deve essere emessa almeno 45 minuti prima della partenza sui voli nazionali e 60 minuti su quelli internazionali; le compagnie chiudono i banchi del check-in a questi orari.",
+    "Sui voli nazionali porta con te carta d’identità, patente o passaporto per il controllo dell’identità."
+   ],
+   "ru": [
+    "Посадочный талон должен быть оформлен не позднее чем за 45 минут до вылета на внутренних рейсах и за 60 минут на международных; авиакомпании закрывают стойки регистрации в это время.",
+    "На внутренних рейсах имейте при себе удостоверение личности, водительские права или паспорт для проверки документов."
+   ],
+   "ar": [
+    "يجب إصدار بطاقة الصعود قبل الإقلاع بـ 45 دقيقة على الأقل في الرحلات الداخلية و60 دقيقة في الرحلات الدولية؛ وتغلق شركات الطيران مكاتب تسجيل الوصول في هذه المواعيد.",
+    "في الرحلات الداخلية احمل بطاقة الهوية أو رخصة القيادة أو جواز السفر للتحقق من الهوية."
+   ],
+   "zh": [
+    "国内航班须在起飞前至少45分钟、国际航班须在起飞前至少60分钟办好登机牌；航空公司在上述时间关闭值机柜台。",
+    "乘坐国内航班时，请携带身份证、驾驶证或护照以备身份查验。"
+   ],
+   "ja": [
+    "搭乗券は国内線で出発の45分前、国際線で60分前までに発行されている必要があり、航空会社はこの時刻にチェックインカウンターを締め切ります。",
+    "国内線では本人確認のため、身分証明書、運転免許証またはパスポートを携帯してください。"
+   ]
+  },
+  "ESB": {
+   "de": [
+    "Amtliche Empfehlung: bei Inlandsflügen mindestens 1,5–2 Stunden, bei internationalen Flügen 2–3 Stunden vor Abflug am Flughafen sein; die genaue Zeit erfragen Sie bei Ihrer Airline."
+   ],
+   "fr": [
+    "Recommandation officielle : soyez à l’aéroport au moins 1 h 30–2 h avant un vol intérieur et 2–3 h avant un vol international ; vérifiez l’heure exacte auprès de votre compagnie."
+   ],
+   "nl": [
+    "Officieel advies: wees minstens 1,5–2 uur voor binnenlandse en 2–3 uur voor internationale vluchten op de luchthaven; vraag de precieze tijd na bij je maatschappij."
+   ],
+   "es": [
+    "Recomendación oficial: esté en el aeropuerto al menos 1,5–2 horas antes de un vuelo nacional y 2–3 horas antes de uno internacional; confirme la hora exacta con su aerolínea."
+   ],
+   "it": [
+    "Indicazione ufficiale: essere in aeroporto almeno 1,5–2 ore prima dei voli nazionali e 2–3 ore prima di quelli internazionali; verifica l’orario esatto con la tua compagnia."
+   ],
+   "ru": [
+    "Официальная рекомендация: приезжайте в аэропорт не менее чем за 1,5–2 часа до внутреннего и за 2–3 часа до международного рейса; точное время уточняйте у авиакомпании."
+   ],
+   "ar": [
+    "التوصية الرسمية: كن في المطار قبل الإقلاع بساعة ونصف إلى ساعتين على الأقل في الرحلات الداخلية، وبساعتين إلى 3 ساعات في الرحلات الدولية؛ واسأل شركة الطيران عن الموعد الدقيق."
+   ],
+   "zh": [
+    "官方建议：国内航班至少提前1.5–2小时、国际航班提前2–3小时到达机场；具体时间请向航空公司确认。"
+   ],
+   "ja": [
+    "公式の目安：国内線は出発の少なくとも1.5～2時間前、国際線は2～3時間前に空港へ。正確な時間は航空会社にご確認ください。"
+   ]
+  },
+  "ADB": {
+   "de": [
+    "Amtliche Empfehlung: bei Inlandsflügen mindestens 1,5–2 Stunden, bei internationalen Flügen 2–3 Stunden vor Abflug am Flughafen sein; die genaue Zeit erfragen Sie bei Ihrer Airline."
+   ],
+   "fr": [
+    "Recommandation officielle : soyez à l’aéroport au moins 1 h 30–2 h avant un vol intérieur et 2–3 h avant un vol international ; vérifiez l’heure exacte auprès de votre compagnie."
+   ],
+   "nl": [
+    "Officieel advies: wees minstens 1,5–2 uur voor binnenlandse en 2–3 uur voor internationale vluchten op de luchthaven; vraag de precieze tijd na bij je maatschappij."
+   ],
+   "es": [
+    "Recomendación oficial: esté en el aeropuerto al menos 1,5–2 horas antes de un vuelo nacional y 2–3 horas antes de uno internacional; confirme la hora exacta con su aerolínea."
+   ],
+   "it": [
+    "Indicazione ufficiale: essere in aeroporto almeno 1,5–2 ore prima dei voli nazionali e 2–3 ore prima di quelli internazionali; verifica l’orario esatto con la tua compagnia."
+   ],
+   "ru": [
+    "Официальная рекомендация: приезжайте в аэропорт не менее чем за 1,5–2 часа до внутреннего и за 2–3 часа до международного рейса; точное время уточняйте у авиакомпании."
+   ],
+   "ar": [
+    "التوصية الرسمية: كن في المطار قبل الإقلاع بساعة ونصف إلى ساعتين على الأقل في الرحلات الداخلية، وبساعتين إلى 3 ساعات في الرحلات الدولية؛ واسأل شركة الطيران عن الموعد الدقيق."
+   ],
+   "zh": [
+    "官方建议：国内航班至少提前1.5–2小时、国际航班提前2–3小时到达机场；具体时间请向航空公司确认。"
+   ],
+   "ja": [
+    "公式の目安：国内線は出発の少なくとも1.5～2時間前、国際線は2～3時間前に空港へ。正確な時間は航空会社にご確認ください。"
+   ]
+  },
+  "AYT": {
+   "de": [
+    "Amtliche Empfehlung: mindestens 2–3 Stunden vor Abflug einchecken.",
+    "Der Flughafen hat mehrere Terminals (Terminal 1, Terminal 2, Inland); prüfen Sie das Terminal Ihrer Airline in der offiziellen Terminalliste.",
+    "Halten zum Aussteigenlassen vor dem Terminal ist auf 2 Minuten begrenzt."
+   ],
+   "fr": [
+    "Recommandation officielle : enregistrez-vous au moins 2–3 heures avant le départ.",
+    "L’aéroport compte plusieurs terminaux (Terminal 1, Terminal 2, Intérieur) ; vérifiez le terminal de votre compagnie dans la liste officielle des terminaux.",
+    "L’arrêt pour déposer des passagers devant le terminal est limité à 2 minutes."
+   ],
+   "nl": [
+    "Officieel advies: check minstens 2–3 uur voor vertrek in.",
+    "De luchthaven heeft meerdere terminals (Terminal 1, Terminal 2, Binnenlands); controleer de terminal van je maatschappij in de officiële terminallijst.",
+    "Stoppen om passagiers af te zetten voor de terminal is beperkt tot 2 minuten."
+   ],
+   "es": [
+    "Recomendación oficial: facture al menos 2–3 horas antes de la salida.",
+    "El aeropuerto tiene varias terminales (Terminal 1, Terminal 2, Nacional); compruebe la terminal de su aerolínea en la lista oficial de terminales.",
+    "La parada para dejar pasajeros delante de la terminal está limitada a 2 minutos."
+   ],
+   "it": [
+    "Indicazione ufficiale: fai il check-in almeno 2–3 ore prima della partenza.",
+    "L’aeroporto ha più terminal (Terminal 1, Terminal 2, Nazionale); verifica il terminal della tua compagnia nell’elenco ufficiale dei terminal.",
+    "La sosta per far scendere i passeggeri davanti al terminal è limitata a 2 minuti."
+   ],
+   "ru": [
+    "Официальная рекомендация: проходите регистрацию не менее чем за 2–3 часа до вылета.",
+    "В аэропорту несколько терминалов (Терминал 1, Терминал 2, Внутренние линии); проверьте терминал своей авиакомпании в официальном списке терминалов.",
+    "Остановка для высадки пассажиров перед терминалом ограничена 2 минутами."
+   ],
+   "ar": [
+    "التوصية الرسمية: سجّل وصولك قبل الإقلاع بساعتين إلى 3 ساعات على الأقل.",
+    "في المطار عدة مبانٍ (المبنى 1 والمبنى 2 والمبنى الداخلي)؛ تحقق من مبنى شركة الطيران الخاصة بك في القائمة الرسمية للمباني.",
+    "التوقف لإنزال الركاب أمام المبنى محدود بدقيقتين."
+   ],
+   "zh": [
+    "官方建议：至少在起飞前2–3小时办理值机。",
+    "机场有多个航站楼（1号航站楼、2号航站楼、国内航站楼）；请在官方航站楼列表中查看您所乘航空公司的航站楼。",
+    "航站楼前下客停车限时2分钟。"
+   ],
+   "ja": [
+    "公式の目安：出発の少なくとも2～3時間前にチェックインしてください。",
+    "空港には複数のターミナル（第1ターミナル、第2ターミナル、国内線）があります。ご利用の航空会社のターミナルは公式のターミナル一覧でご確認ください。",
+    "ターミナル前での降車のための停車は2分までです。"
+   ]
+  }
+ },
+ "sehir": {
+  "İstanbul": {
+   "en": "Istanbul",
+   "de": "Istanbul",
+   "fr": "Istanbul",
+   "nl": "Istanbul",
+   "es": "Estambul",
+   "it": "Istanbul",
+   "ru": "Стамбул",
+   "ar": "إسطنبول",
+   "zh": "伊斯坦布尔",
+   "ja": "イスタンブール"
+  },
+  "Ankara": {
+   "ru": "Анкара",
+   "ar": "أنقرة",
+   "zh": "安卡拉",
+   "ja": "アンカラ"
+  },
+  "İzmir": {
+   "en": "Izmir",
+   "de": "Izmir",
+   "fr": "Izmir",
+   "nl": "Izmir",
+   "es": "Esmirna",
+   "it": "Smirne",
+   "ru": "Измир",
+   "ar": "إزمير",
+   "zh": "伊兹密尔",
+   "ja": "イズミル"
+  },
+  "Antalya": {
+   "ru": "Анталья",
+   "ar": "أنطاليا",
+   "zh": "安塔利亚",
+   "ja": "アンタルヤ"
+  }
+ },
+ "havayolu_not": {
+  "TK": {
+   "de": "Wählen Sie auf der Seite „Flugnummer“ und geben Sie die Nummer ein.",
+   "fr": "Choisissez « Numéro de vol » sur la page et saisissez le numéro.",
+   "nl": "Kies op de pagina ‘Vluchtnummer’ en voer het nummer in.",
+   "es": "Elija «Número de vuelo» en la página e introduzca el número.",
+   "it": "Scegli «Numero di volo» nella pagina e inserisci il numero.",
+   "ru": "Выберите на странице «Номер рейса» и введите номер.",
+   "ar": "اختر \"رقم الرحلة\" في الصفحة وأدخل الرقم.",
+   "zh": "在页面上选择“航班号”并输入号码。",
+   "ja": "ページで「便名」を選び、番号を入力してください。"
+  },
+  "PC": {
+   "de": "Nutzen Sie den Bereich „Flugstatus“ auf der Startseite.",
+   "fr": "Utilisez la rubrique « État du vol » sur la page d’accueil.",
+   "nl": "Gebruik het onderdeel ‘Vluchtstatus’ op de startpagina.",
+   "es": "Use la sección «Estado del vuelo» de la página de inicio.",
+   "it": "Usa la sezione «Stato del volo» nella home page.",
+   "ru": "Воспользуйтесь разделом «Статус рейса» на главной странице.",
+   "ar": "استخدم قسم \"حالة الرحلة\" في الصفحة الرئيسية.",
+   "zh": "使用首页上的“航班动态”栏目。",
+   "ja": "トップページの「運航状況」欄をご利用ください。"
+  }
+ },
+ "havayolu_ad_en": {
+  "TK": "Turkish Airlines",
+  "PC": "Pegasus Airlines"
+ }
+}

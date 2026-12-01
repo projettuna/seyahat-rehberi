@@ -7,7 +7,8 @@ const {chromium}=require('playwright');
 const fs=require('fs');
 const BASE=(process.env.BASE||'http://localhost:8765').replace(/\/$/,'');
 const ALL=['tr','en','de','fr','nl','es','it','ru','ar','zh','ja'];
-const LANGS=process.env.HIZLI?['tr','es','ar','de']:ALL;
+const PARCA=/^\d+\/\d+$/.test(process.env.PARCA||'')?process.env.PARCA.split('/').map(Number):null; // PR'da paralel parça (test.yml)
+const LANGS=process.env.HIZLI?['tr','es','ar','de']:PARCA?ALL.filter((_,k)=>k%PARCA[1]===PARCA[0]-1):ALL;
 const WIDTHS=[360,768,1024,1280,1440];
 const BILINEN=(()=>{try{return JSON.parse(fs.readFileSync(require('path').join(__dirname,'bilinen-sorunlar.json'),'utf8')).sorunlar||[]}catch(e){return[]}})();
 const PAGES=(process.env.SAYFALAR||'/,/ulkeler/,/fiyat/,/ulke-de/,/sihirbaz/,/seyahatim/').split(',');

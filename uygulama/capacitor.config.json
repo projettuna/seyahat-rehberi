@@ -3,6 +3,7 @@
   "appName": "VeroTrip",
   "webDir": "www",
   "backgroundColor": "#faf8f4",
+  "appendUserAgent": "VeroTripApp/1",
   "server": {
     "url": "https://verotrip.com/",
     "errorPath": "hata.html",

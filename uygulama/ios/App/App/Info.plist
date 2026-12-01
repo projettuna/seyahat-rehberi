@@ -4,6 +4,33 @@
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>VeroTrip bulunduğunuz ülkeyi cihazınızda bulup o ülkenin resmi uyarılarını göstermek için konumunuzu bir kez kullanır. Konumunuz gönderilmez ve saklanmaz. / VeroTrip uses your location once, on your device, to show official alerts for the country you are in. It is never sent or stored.</string>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>seyahatim</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>My trips</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeDate</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>dogrulayici</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Is this site official?</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeConfirmation</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>ulkeler</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Countries</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeLocation</string>
+		</dict>
+	</array>
 	<key>WKAppBoundDomains</key>
 	<array>
 		<string>verotrip.com</string>

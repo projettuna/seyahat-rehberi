@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekran kısayolları: pwa.js "#anahtar"ı kullanıcının dilindeki sayfaya çevirir. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="seyahatim" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kis_sey_k" android:shortcutLongLabel="@string/kis_sey">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.verotrip.app"
+            android:targetClass="com.verotrip.app.MainActivity" android:data="https://verotrip.com/#seyahatim" />
+    </shortcut>
+    <shortcut android:shortcutId="dogrulayici" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kis_dog_k" android:shortcutLongLabel="@string/kis_dog">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.verotrip.app"
+            android:targetClass="com.verotrip.app.MainActivity" android:data="https://verotrip.com/#dogrulayici" />
+    </shortcut>
+    <shortcut android:shortcutId="ulkeler" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/kis_ulk_k" android:shortcutLongLabel="@string/kis_ulk">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.verotrip.app"
+            android:targetClass="com.verotrip.app.MainActivity" android:data="https://verotrip.com/#ulkeler" />
+    </shortcut>
+</shortcuts>

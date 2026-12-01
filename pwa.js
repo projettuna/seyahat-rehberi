@@ -70,6 +70,26 @@
     LN.checkPermissions().then(function(p){ perm = map(p.display); fire(); kontrol(); }).catch(function(){});
     LN.addListener("localNotificationActionPerformed", function(a){ var u = a && a.notification && a.notification.extra && a.notification.extra.url; if (u) location.hash = u.replace(/^\/?/, "").replace(/^#?/, "#"); });
     if (APP) APP.addListener("appStateChange", function(s){ if (s.isActive) kontrol(); });
+    // İnternetsiz kullanım (uygulama): service worker yalnız önbellek için kaydedilir (bildirimler yukarıdaki yerel eklentiyle).
+    // Günde bir kez bu dilin ana sayfası, Seyahatim ve kontrol listesi, kullandıkları dosyalar ve modül sayfaları önbelleğe alınır;
+    // bağlantı yokken bu sayfalar ve cihazdaki seyahatler açılır.
+    if ("serviceWorker" in navigator){
+      var onbellek = function(){
+        var l = (document.documentElement.lang || "tr").slice(0, 2), gun = new Date().toISOString().slice(0, 10), k = "vt-cevrimdisi";
+        try { if (localStorage.getItem(k) === l + ":" + gun) return; } catch(e) {}
+        var sayfalar = ["/" + l + "/", "/" + l + "/seyahatim/", "/" + l + "/kontrol/"], urls = sayfalar.slice(), ara = /(?:src|href)="(\/[^"#?]+\.(?:js|css|html|json|woff2|svg|png|webp))"/g, mod = /\/app\/m\/(?:seyahatim|kontrol)\.[0-9a-f]+\.html/g;
+        var al = function(u){ return fetch(u).then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; }); };
+        Promise.all(sayfalar.map(al)).then(function(hs){
+          var js = [];
+          hs.forEach(function(h){ var m; ara.lastIndex = 0; while ((m = ara.exec(h))){ if (urls.indexOf(m[1]) < 0) urls.push(m[1]); if (/^\/app\/vt\.[0-9a-f]+\.js$/.test(m[1]) && js.indexOf(m[1]) < 0) js.push(m[1]); } });
+          return Promise.all(js.map(al)).then(function(ts){ ts.forEach(function(t){ (t.match(mod) || []).forEach(function(u){ if (urls.indexOf(u) < 0) urls.push(u); }); }); });
+        }).then(function(){
+          return navigator.serviceWorker.ready.then(function(r){ if (r.active){ r.active.postMessage({vt: "onbellek", urls: urls.map(function(u){ return location.origin + u; })}); try { localStorage.setItem(k, l + ":" + gun); } catch(e) {} } });
+        }).catch(function(){});
+      };
+      var kaydet = function(){ navigator.serviceWorker.register("/sw.js", {scope: "/"}).then(function(){ setTimeout(onbellek, 4000); }).catch(function(){}); };
+      if (document.readyState === "complete") kaydet(); else window.addEventListener("load", kaydet);
+    }
     return;
   }
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); evt = e; fire(); });

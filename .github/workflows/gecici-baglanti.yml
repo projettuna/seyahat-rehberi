@@ -1,8 +1,8 @@
 # GEÇİCİ: Test ve Nöbet tek seferlik dış bağlantı denetimi (uyarilar.json). Sonuç alınınca silinir.
 name: gecici-baglanti
 on:
-  push:
-    branches: [claude/project-thread-5h0ip5]
+  pull_request:
+    branches: [main]
     paths: [kaynak/test/gecici/baglantilar.txt]
 permissions:
   contents: read

@@ -2,7 +2,7 @@
  "_ui": {
   "eb": "Mobiel internet in het buitenland · prijzen van de eigen site van elke aanbieder",
   "h1": "Wat kost mobiel internet in het buitenland?",
-  "lede": "Vergelijk de buitenlandbundels van Turkse providers en eSIM-apps in één tabel. De prijzen komen van de eigen site van elke aanbieder; prijzen in vreemde valuta zijn omgerekend naar lira.",
+  "lede": "Vergelijk mobiel internet voor uw bestemming: eSIM-apps, buitenlandbundels van Turkse providers en toeristenbundels voor bezoekers van Turkije. De prijzen komen van de eigen pagina van elke aanbieder.",
   "avrupa": "Europa-bundels",
   "dunya": "Bundels voor meerdere landen",
   "gunluk": "Eigen Turks abonnement in het buitenland gebruiken (dagprijs)",
@@ -15,7 +15,7 @@
   "tlgb": "TRY/GB",
   "gunbasi": "TRY/dag",
   "yaklasik": "ca.",
-  "engelli": "Geblokkeerd in Turkije",
+  "engelli": "Vanuit Turkije geblokkeerd door een BTK-besluit (10-07-2025).",
   "op": "Turkse provider, eigen nummer",
   "esim": "eSIM-app",
   "kural": "Officieel",
@@ -23,14 +23,19 @@
   "src": "Bron",
   "open": "Pagina van de aanbieder",
   "chk": "Laatst gecontroleerd",
-  "nolink": "We linken niet naar de website.",
-  "sira": "Goedkoopste eerst (in lira)",
+  "sira": "Goedkoopste eerst",
   "m1": "De prijzen komen van de sites van de aanbieders en veranderen vaak; controleer ze vóór aankoop bij de aanbieder. VeroTrip verkoopt geen bundels en krijgt geen commissie voor deze vergelijking.",
-  "m2": "Dollarprijzen zijn omgerekend tegen de verkoopkoers van de Turkse centrale bank:"
+  "m2": "Lira en dollars zijn omgerekend tegen de verkoopkoers van de Turkse centrale bank:",
+  "tr": "Reizen naar Turkije",
+  "hat": "Ik heb een Turks mobiel nummer",
+  "fiyatyok": "prijs niet vermeld op de pagina",
+  "turist": "Turkse provider, toeristenbundel",
+  "reklam": "Advertentie",
+  "reklam_d": "VeroTrip is partner van {ad}; via deze link kunnen we commissie ontvangen, de prijs blijft voor u gelijk."
  },
  "engel": [
-  "Sommige eSIM-aanbieders zijn geblokkeerd in Turkije",
-  "Door een besluit van de Turkse telecomtoezichthouder BTK van 10 juli 2025 zijn sites en apps van buitenlandse eSIM-aanbieders zoals Airalo, Holafly, Nomad en Saily vanuit Turkije niet bereikbaar. De eSIM's van Turkse providers vallen hier niet onder. Deze aanbieders staan met hun prijzen in de tabel, maar we linken niet naar hun site."
+  "Sommige buitenlandse eSIM-aanbieders zijn geblokkeerd in Turkije",
+  "Door een besluit van de Turkse telecomtoezichthouder BTK van 10 juli 2025 zijn websites en apps van buitenlandse eSIM-aanbieders zoals Airalo, Holafly, Nomad en Saily vanuit Turkije niet bereikbaar. In Turkije kunt u hun website of app mogelijk niet openen. Lijnen en eSIM's van Turkse providers vallen hier niet onder."
  ],
  "durdur": [
   "Grens van 250 TRY voor data in het buitenland zonder bundel",
@@ -42,10 +47,14 @@
  ],
  "uyum": [
   "Ondersteunt uw telefoon eSIM?",
-  "eSIM-bundels werken alleen op telefoons met eSIM-ondersteuning zonder simlock. Controleer dit vóór aankoop in de instellingen; meestal installeert u de eSIM vóór vertrek en zet u hem bij aankomst aan."
+  "eSIM-bundels werken alleen op telefoons met eSIM-ondersteuning zonder simlock. Controleer dat vóór aankoop in de instellingen."
  ],
  "kur": [
   "Let op de wisselkoers bij betalen met kaart",
   "Bij bundels in dollars kan uw bank wisselkoerskosten of buitenlandkosten rekenen. Neem de kosten van uw eigen kaart mee in de vergelijking."
+ ],
+ "trhat": [
+  "Waar koop je een toeristenbundel?",
+  "Türk Telekom verkoopt toeristenbundels bij verkooppunten op het vliegveld en in Türk Telekom-winkels; Vodafone verkoopt zijn bundel in Vodafone-winkels op het vliegveld en in de stad. Vodafone vraagt in de winkel om uw paspoort."
  ]
 }

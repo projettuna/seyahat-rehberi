@@ -1,29 +1,13 @@
 {
- "tarih": "2026-12-01T20:02:02.215Z",
+ "tarih": "2026-12-02T04:08:43.330Z",
  "degisen": [
-  {
-   "id": "k29",
-   "url": "https://www.exteriores.gob.es/Consulados/estambul/es/Comunicacion/Noticias/Paginas/Articulos/08022018.aspx",
-   "modul": "dogrulayici",
-   "konu": "İspanya Dışişleri Bakanlığı — exteriores.gob.es resmi kaynakta geçiyor mu",
-   "son_bilinen": "sayfa exteriores.gob.es alan adını veriyor",
-   "fark": "- Elecciones a las Cortes Generales de 29 de noviembre de 2026\n+ Festividades durante las Navidades 2024-2025"
-  },
-  {
-   "id": "basvuru-es",
-   "url": "https://www.exteriores.gob.es/Consulados/estambul/es/ServiciosConsulares/Paginas/index.aspx?scco=Turqu%c3%ada&scd=141&scca=Visados&scs=Lugar+de+presentaci%c3%b3n+de+solicitudes+de+visado",
-   "modul": "basvuru",
-   "konu": "İspanya: vize başvuru yeri / yetkili aracı (BLS International)",
-   "son_bilinen": "Başvurular BLS International ofislerine, BLS'nin kendi sitesinden alınan randevuyla yapılır; BLS hizmet bedeli ayrıca ödenir.",
-   "fark": "- Elecciones a las Cortes Generales de 29 de noviembre de 2026\n+ Festividades durante las Navidades 2024-2025"
-  },
   {
    "id": "tavsiye-ca",
    "url": "https://data.international.gc.ca/travel-voyage/index-updated.json",
    "modul": "tavsiye",
    "konu": "Kanada seyahat tavsiyeleri (238 ülke, açık veri)",
    "son_bilinen": "Gitmeyin (seviye 3) olan ülkeler tavsiyeler.json'da; değişen ülke seviyelerini karşılaştır",
-   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796072423,\"date\":\"2026-11-30 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1795634364,\"date\":\"2026-11-25 #saat#\",\"asp\":\"2026-11-25T14:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796155279,\"date\":\"2026-12-01 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796140407,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T10:#saat#."
+   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796155279,\"date\":\"2026-12-01 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796140407,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T10:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796160016,\"date\":\"2026-12-01 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#."
   },
   {
    "id": "tavsiye-de",
@@ -31,7 +15,7 @@
    "modul": "tavsiye",
    "konu": "Almanya Reisewarnungen (Auswärtiges Amt açık veri)",
    "son_bilinen": "warning=1 olan 19 ülke (AF, BY, CF, HT, IQ, IR, LY, ML, MM, NE, PS, RU, SA, SD, SO, SS, SY, UA, YE)",
-   "fark": "- \"lastModified\": 1791884097,\n- \"effective\": 1789046100,\n- \"lastModified\": 1793098944,\n- \"effective\": 1793097000,\n- \"lastModified\": 1793867903,\n- \"effective\": 1793867400,\n- \"lastModified\": 1794691492,\n- \"effective\": 1794690600,\n- \"lastModified\": 1795508836,\n- \"effective\": 1795508100,\n- \"213624\",\n- \"204874\"\n+ \"lastModified\": 1796124702,\n+ \"effective\": 1796124600,\n+ \"lastModified\": 1796132585,\n+ \"effective\": 1796131800,\n+ \"lastModified\": 1796132748,\n+ \"effective\": 1796132700,\n+ \"lastModified\": 1796135954,\n+ \"effective\": 1796135400,\n+ \"lastModified\": 1796138535,\n+ \"effective\": 1796139000,\n+ \"204874\",\n+ \"213624\""
+   "fark": "- \"202332\",\n- \"213624\"\n+ \"213624\",\n+ \"202332\""
   },
   {
    "id": "tavsiye-us",
@@ -39,15 +23,7 @@
    "modul": "tavsiye",
    "konu": "ABD Travel Advisories (RSS)",
    "son_bilinen": "Seviye 4 olan ülkeler tavsiyeler.json'da",
-   "fark": "- <![CDATA[ Do not travel<p>&nbsp;to <b>Haiti </b>due to the risk of <b>crime</b>, <b>kidnapping</b>, <b>terrorism</b>, <b>unrest</b>, and <b>limited health care</b>. Read the entire Travel Advisory.</p>\n- <p>U.S. government employees working in Haiti are not allowed to travel away from the U.S. embassy for non-essential reasons due to safety risks. The U.S. government has an extremely limited ability to provide emergency services to U.S. citizens in Haiti because of security-related travel restrictio\n- <p>U.S. commercial flights are not currently operating to or from Port-au-Prince. The Federal Aviation Administration (FAA) issued a Notice to Airmen (NOTAM) that prohibits U.S. air carrier flights to Port-au-Prince due to ongoing instability. For more information, U.S. citizens should consult the <\n- <p>Violent crime is rampant in Haiti, especially in Port-au-Prince. There has been an increase in gangs, organized crime, and terrorist activities.</p>\n- <li>Crimes involving firearms are common.</li>\n- <li>The escalation of fighting between armed groups has led to a rise in random gunfire incidents. There is risk of being struck by stray bullets, even for people not directly involved in the violence.</li>\n- <li>Kidnappers target and attack vehicles, including commercial busses. They can also attack convoys.</li>\n- <p>Terrorist violence, including attacks on citizens and other violent gang activity, happens frequently in Haiti. Some Haitian gangs are designated by the U.S. Department of State as terrorist organizations. Visit the U.S. Department of State’s <a href='https://www.state.gov/country-reports-on-terr\n- <li>Armed, anti-gang vigilante groups attack and, in many cases, kill U.S. citizens. This is when they suspect someone of being a gang member based only on rumors or incorrect information.</li>\n- <li>Hospitals and clinics in Haiti have limited trained staff and lack basic resources.&nbsp;</li>\n- <p>Bermuda is generally a safe destination for travelers. Review our <a title='Travel Guidance' href='/en/international-travel/travel-advisories/bermuda.html#requirements'>travel guidance</a> for Bermuda to learn how to prepare for a safe trip.</p> ]]>\n- <p>Some areas of Guatemala have higher levels of gang-related violence. Crimes include robbery, carjacking, drug trafficking, assaults, and murders. Local law enforcement often struggles to address serious crimes. This leads to low arrest and conviction rates.</p>\n- <p>Tourists can become victims of opportunistic crimes such as scams and extortion.</p>\n- <p>There is risk of terrorist attacks and other terrorist activities from cartels, gangs, and criminal organizations in San Marcos Department, Huehuetenango Department, Zone 18 in Guatemala City, and the city of Villa Nueva. Visit the U.S. Department of State’s <a href='https://www.state.gov/country\n- <h5><b>Tourist Assistance Program</b></h5>\n- <p>Guatemala offers the <a href='https://asistur.gt/en/' target='_blank' title='Tourist Assistance Program (ASISTUR)'>Tourist Assistance Program (ASISTUR)</a> to protect tourists.</p>\n- <li><u><a href='tel:1500' target='_blank' title='Dial for police'><b>Dial 1500</b></a></u> or <u><a href='tel:502-2290-2810' title='Dial for police'><b>+502-2290-2810</b></a></u> anytime from a Guatemalan phone number. You can also message them on WhatsApp at <a href='tel:502-5188-1819' title='Dail \n- <li>U.S. government employees and their families are not permitted to travel to the San Marcos Department, Huehuetenango Department, Zone 18 in Guatemala City, and Villa Nueva due to safety risks.</li>\n- <li>U.S. government employees may not use white taxis or public transportation, like “chicken buses.” This is due to the high chance of crime and injury.</li>\n- <li>Visit the <a href='https://gt.usembassy.gov/services/' target='_blank' title='U.S. embassy in Guatemala City'>U.S. embassy in Guatemala City</a>’s website. You will find local resources, like legal help and medical services. You will also find information on residence and work permits, and drive\n+ <![CDATA[ Exercise increased caution<p>in <b>Zimbabwe </b>due to <b>crime</b>, <b>unrest</b>, <b>health</b>, and <b>landmines</b>.</p>\n+ <p>Petty crime is common, especially in popular tourist locations. Stay aware of your surroundings.</p>\n+ <li>Violent crime also occurs but is rare. It includes assault, carjacking, and home invasion.</li>\n+ <li>Criminals often target foreigners and residents suspected of having large sums of cash.</li>\n+ <p>U.S. government employees working in Zimbabwe cannot go to downtown Harare or nearby crowded neighborhoods after dark. This rule is in place because of the risk of crime in those areas.</p>\n+ <p>Demonstrations can take place in response to political events, such as elections.</p>\n+ <li>The government often restricts large gatherings, which can quickly escalate to violence.</li>\n+ <li>Foreigners, journalists, and non-governmental organizations may face extra scrutiny in Zimbabwe.</li>\n+ <p>Medical services for routine and emergency procedures are limited. Review the <a title='Zimbabwe Health Section' href='https://travel.state.gov/en/international-travel/travel-advisories/zimbabwe.html#health'>Health section</a> of the <a title='Travel guidance for Zimbabwe' href='https://travel.st\n+ <h5><b>Unexploded ordnances</b></h5>\n+ <p>Landmines and unexploded ordnance (UXO) remain in parts of Zimbabwe, mainly along the eastern and northeastern borders with Mozambique. Areas of greatest risk include Mashonaland Central Province, especially near Mount Darwin, Mukumbura, and Rushinga, and rural areas near Mutare in Manicaland Pro\n+ <p>Some areas of Guatemala have higher levels of gang-related violence. Crimes include robbery, carjacking, drug trafficking, assault, and murder. Local law enforcement often struggles to address serious crimes. This leads to low arrest and conviction rates.</p>\n+ <p>There is sufficient medical infrastructure within Guatemala City and the tourist destinations of Antigua and Xela. Medical services for routine and emergency procedures near Lake Atitlan are limited.</p>\n+ <p>Tourists can become victims of opportunistic crimes such as scams and extortion.&nbsp;<span style='font-size: 18.24px; white-space: initial;'>Guatemala offers the Tourist Assistance Program (</span><a href='https://asistur.gt/en/'>ASISTUR</a>) to help tourists.</p>\n+ <li><u><a href='tel:1500'>Dial 1500</a></u> or <u><a href='tel:+502-2290-2810'>+502-2290-2810</a></u> anytime from a Guatemalan phone number.&nbsp; You can also message them on WhatsApp at <u style='font-size: 18.24px;'><a href='tel:+502-5188-1819'>+502-5188-1819</a></u>. Their emergency call center\n+ <p>There is risk of terrorist attacks and other terrorist activities from cartels, gangs, and criminal organizations in San Marcos Department, Huehuetenango Department, Zone 18 in Guatemala City, and the city of Villa Nueva.</p>\n+ <p>Visit the U.S. Department of State’s <a href='https://www.state.gov/country-reports-on-terrorism/' target='_blank'>Country Reports on Terrorism</a> to learn more.</p>\n+ <p>U.S. government employees and their families are not permitted to travel to the San Marcos Department, Huehuetenango Department, Zone 18 in Guatemala City, and Villa Nueva due to safety risks.</p>\n+ <li>U.S. government employees may not use white taxis or public transportation, (“chicken buses”). This is due to the high chance of crime and injury.</li>\n+ <p>Visit the <a href='https://gt.usembassy.gov/services/' target='_blank'>U.S. embassy in Guatemala City</a>’s website.&nbsp;You will find local resources, like legal help and medical services. You will also find information on residence and work permits, and driver’s licenses. It also covers rules \n… toplam 41 satır çıktı, 62 satır geldi"
-  },
-  {
-   "id": "tavsiye-uk",
-   "url": "https://www.gov.uk/api/content/foreign-travel-advice",
-   "modul": "tavsiye",
-   "konu": "Birleşik Krallık FCDO Foreign travel advice (content API)",
-   "son_bilinen": "alert_status; büyük bölüm geçersiz kılmaları: Sudan, Somali, Libya, Orta Afrika C., Ukrayna (tamamına yakını gitmeyin), Eritre (zorunlu değilse)",
-   "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f"
+   "fark": ""
   },
   {
    "id": "esim-operator",
@@ -56,14 +32,6 @@
    "konu": "Turkcell, Vodafone, Türk Telekom yurt dışı paket fiyatları",
    "son_bilinen": "Turkcell Avrupa Gezgin 1/3/10 GB 300/600/1200 TL, Global 1/3 GB 600/1200, TYG 500 TL/gün; Vodafone Yurt Dışı 1/3/5 GB 299/699/999 (süre yazmıyor), Red Pasaport 599/gün; TT Avrupa Avantaj 2/10 GB 400/1100, Konforlu 1/3 GB 550/1150. Diğer URL'ler: vodafone.com.tr/tarifeler/yurt-disi-paketleri, bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim",
    "fark": ""
-  },
-  {
-   "id": "esim-kur",
-   "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
-   "modul": "esim",
-   "konu": "TCMB USD döviz satış kuru (eSIM TL karşılıkları)",
-   "son_bilinen": "27.11.2026: 1 USD = 50,6955 TL",
-   "fark": "- 30.11.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n- Indicative Exchange Rates Announced at #saat# on 11/30/2026 by the Central Bank of Turkey\n- Bülten No: 2026/225\n- USD/TRY 1 ABD DOLARI 50.7195 50.8109 50.6840 50.8871\n- AUD/TRY 1 AVUSTRALYA DOLARI 33.5007 33.7192 33.3466 33.9215\n- DKK/TRY 1 DANİMARKA KRONU 7.3923 7.4286 7.3871 7.4457\n- EUR/TRY 1 EURO 55.3346 55.4343 55.2959 55.5174\n- GBP/TRY 1 İNGİLİZ STERLİNİ 66.1793 66.5243 66.1330 66.6241\n- CHF/TRY 1 İSVİÇRE FRANGI 60.3078 60.6950 60.2173 60.7861\n- SEK/TRY 1 İSVEÇ KRONU 4.9052 4.9560 4.9018 4.9674\n- CAD/TRY 1 KANADA DOLARI 35.4883 35.6484 35.3570 35.7838\n- KWD/TRY 1 KUVEYT DİNARI 163.2209 165.3566 160.7725 167.8370\n- NOK/TRY 1 NORVEÇ KRONU 5.1454 5.1800 5.1418 5.1919\n- SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5180 13.5424 13.4166 13.6439\n- JPY/TRY 100 JAPON YENİ 31.6863 31.8961 31.5690 32.0173\n- RON/TRY 1 RUMEN LEYİ 10.2996 10.4344\n- RUB/TRY 1 RUS RUBLESİ 0.61260 0.62061\n- CNY/TRY 1 ÇİN YUANI 7.5812 7.6804\n- PKR/TRY 1 PAKİSTAN RUPİSİ 0.18252 0.18491\n- QAR/TRY 1 KATAR RİYALİ 13.8359 14.0169\n+ 01.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n+ Indicative Exchange Rates Announced at #saat# on 12/01/2026 by the Central Bank of Turkey\n+ Bülten No: 2026/226\n+ USD/TRY 1 ABD DOLARI 50.7466 50.8380 50.7111 50.9143\n+ AUD/TRY 1 AVUSTRALYA DOLARI 33.6578 33.8773 33.5030 34.0806\n+ DKK/TRY 1 DANİMARKA KRONU 7.3986 7.4349 7.3934 7.4520\n+ EUR/TRY 1 EURO 55.3806 55.4804 55.3419 55.5636\n+ GBP/TRY 1 İNGİLİZ STERLİNİ 66.2235 66.5688 66.1772 66.6686\n+ CHF/TRY 1 İSVİÇRE FRANGI 60.2963 60.6834 60.2059 60.7745\n+ SEK/TRY 1 İSVEÇ KRONU 4.9298 4.9808 4.9263 4.9923\n+ CAD/TRY 1 KANADA DOLARI 35.5425 35.7029 35.4110 35.8385\n+ KWD/TRY 1 KUVEYT DİNARI 163.2288 165.3646 160.7804 167.8451\n+ NOK/TRY 1 NORVEÇ KRONU 5.1699 5.2047 5.1663 5.2167\n+ SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5223 13.5466 13.4209 13.6482\n+ JPY/TRY 100 JAPON YENİ 31.6796 31.8893 31.5623 32.0105\n+ RON/TRY 1 RUMEN LEYİ 10.3072 10.4421\n+ RUB/TRY 1 RUS RUBLESİ 0.60973 0.61770\n+ CNY/TRY 1 ÇİN YUANI 7.5789 7.6780\n+ PKR/TRY 1 PAKİSTAN RUPİSİ 0.18262 0.18501\n+ QAR/TRY 1 KATAR RİYALİ 13.8433 14.0244\n… toplam 43 satır çıktı, 43 satır geldi"
   }
  ],
  "okunamayan": [
@@ -123,8 +91,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "basvuru-sk",
-   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
+   "id": "basvuru-se",
+   "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/turkey/going-to-sweden/visiting-sweden/applying-for-a-visa-in-istanbul/",
    "neden": "HTTP 403"
   },
   {
@@ -135,6 +103,11 @@
   {
    "id": "basvuru-ro",
    "url": "https://ankara.mae.ro/node/847",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "esim-turist-tt",
+   "url": "https://www.turktelekom.com.tr/en/prepaid-tourist-sim-turkey",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
@@ -160,14 +133,14 @@
   {
    "id": "k40",
    "url": "https://ticaret.gov.tr/tuketici/reklam-kurulu",
-   "neden": "çok kısa metin (30 karakter)"
+   "neden": "Error: page.goto: net::ERR_CONNECTION_RESET at https://ticaret.gov.tr/tuketici/reklam-kurulu"
   }
  ],
  "yeni": [
   {
-   "id": "basvuru-se",
-   "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/turkey/going-to-sweden/visiting-sweden/applying-for-a-visa-in-istanbul/"
+   "id": "basvuru-sk",
+   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye"
   }
  ],
- "ayni": 78
+ "ayni": 81
 }

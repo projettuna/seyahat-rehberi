@@ -1,13 +1,29 @@
 {
- "tarih": "2026-12-02T04:08:43.330Z",
+ "tarih": "2026-12-03T01:08:10.512Z",
  "degisen": [
+  {
+   "id": "k13",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "modul": "kara-yolu",
+   "konu": "Yakıt fiyatları (AB bülteni)",
+   "son_bilinen": "23.11.2026 bülteni; 'prices with taxes' XLSX, A2 hücresi tarih",
+   "fark": "- 26 November 2026\n- 26 November 2026\n- 26 November 2026\n- 26 November 2026\n- 26 November 2026\n- 26 November 2026\n+ 3 December 2026\n+ 3 December 2026\n+ 3 December 2026\n+ 3 December 2026\n+ 3 December 2026\n+ 3 December 2026"
+  },
+  {
+   "id": "vize-yabanci-giris",
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+   "modul": "vize",
+   "konu": "Visa Information For Foreigners (200 ülke, ordinary passport)",
+   "son_bilinen": "200 ülke; vizesiz 97, evize 18, kosullu_evize 16, vize 65, ozel 4; metinler vize/turkiyeye-giris.json resmi_metin_en",
+   "fark": "- Montenegro: Official and Ordinary passport holders are exempt from visa for their travels up to 90 days within 6 months starting from the first entry date.\n+ Montenegro: Holders of official passports are exempt from visa for their travels up to 90 days within any 180 days period. Ordinary passport holders are required to obtain visa to enter into Türkiye as of 7 December 2026."
+  },
   {
    "id": "tavsiye-ca",
    "url": "https://data.international.gc.ca/travel-voyage/index-updated.json",
    "modul": "tavsiye",
    "konu": "Kanada seyahat tavsiyeleri (238 ülke, açık veri)",
    "son_bilinen": "Gitmeyin (seviye 3) olan ülkeler tavsiyeler.json'da; değişen ülke seviyelerini karşılaştır",
-   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796155279,\"date\":\"2026-12-01 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796140407,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T10:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796160016,\"date\":\"2026-12-01 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#."
+   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796160016,\"date\":\"2026-12-01 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796244016,\"date\":\"2026-12-02 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#."
   },
   {
    "id": "tavsiye-de",
@@ -15,7 +31,7 @@
    "modul": "tavsiye",
    "konu": "Almanya Reisewarnungen (Auswärtiges Amt açık veri)",
    "son_bilinen": "warning=1 olan 19 ülke (AF, BY, CF, HT, IQ, IR, LY, ML, MM, NE, PS, RU, SA, SD, SO, SS, SY, UA, YE)",
-   "fark": "- \"202332\",\n- \"213624\"\n+ \"213624\",\n+ \"202332\""
+   "fark": "- \"lastModified\": 1791885441,\n- \"effective\": 1788858000,\n- \"lastModified\": 1791885683,\n- \"lastModified\": 1794926976,\n- \"effective\": 1794926700,\n- \"lastModified\": 1795015871,\n- \"effective\": 1795015800,\n- \"lastModified\": 1796124702,\n- \"effective\": 1796124600,\n- \"223316\",\n- \"202332\"\n+ \"lastModified\": 1796210149,\n+ \"effective\": 1796209200,\n+ \"lastModified\": 1796219446,\n+ \"effective\": 1796219100,\n+ \"lastModified\": 1796218010,\n+ \"effective\": 1796216400,\n+ \"lastModified\": 1796218693,\n+ \"effective\": 1796218200,\n+ \"lastModified\": 1796219068,\n+ \"effective\": 1796218200,\n+ \"202332\",\n+ \"223316\""
   },
   {
    "id": "tavsiye-us",
@@ -23,7 +39,15 @@
    "modul": "tavsiye",
    "konu": "ABD Travel Advisories (RSS)",
    "son_bilinen": "Seviye 4 olan ülkeler tavsiyeler.json'da",
-   "fark": ""
+   "fark": "- <li>Visit the U.S. Department of State’s <a href='https://www.state.gov/country-reports-on-terrorism/' target='_blank'>country reports on terrorism</a> to learn more.&nbsp;</li>\n- <p>Haiti regularly experiences hurricanes and earthquakes.&nbsp; Review our information on <a href='https://travel.state.gov/en/international-travel/travel-advisories/haiti.html#weather'>Weather and Natural Disasters</a> in Haiti.</p> ]]>\n- <li>We urge American citizens in Afghanistan to leave immediately. The U.S. Embassy in Kabul suspended operations in 2021. The U.S. government cannot provide routine or emergency consular services to U.S. citizens in Afghanistan.</li>\n- <p>Antigua and Barbuda is generally a safe destination for travelers.</p>\n- <li>Antigua and Barbuda regularly experiences hurricanes. Review our information on <a href='/en/international-travel/travel-advisories/antigua-and-barbuda.html#weather'>Weather and Natural Disaster</a>s in Antigua and Barbuda.</li>\n+ <p>Antigua and Barbuda is generally a safe destination for American travelers.</p>\n+ <li>Antigua and Barbuda regularly experiences hurricanes. Review our information on <a href='/en/international-travel/travel-advisories/antigua-and-barbuda.html#weather'>Weather and Natural Disasters</a> in Antigua and Barbuda.</li>\n+ <li>Visit the U.S. Department of State’s <a href='https://www.state.gov/country-reports-on-terrorism/' target='_blank' title='country reports on terrorism'>country reports on terrorism</a> to learn more.&nbsp;</li>\n+ <h5><b>Natural Disasters</b></h5>\n+ <p>Haiti regularly experiences hurricanes and earthquakes.&nbsp; Review our information on <a href='https://travel.state.gov/en/international-travel/travel-advisories/haiti.html#weather' title='Weather and Natural Disasters'>Weather and Natural Disasters</a> in Haiti.</p> ]]>\n+ <li>We urge U.S. citizens in Afghanistan to leave immediately. The U.S. Embassy in Kabul suspended operations in 2021. The U.S. government cannot provide routine or emergency consular services to U.S. citizens in Afghanistan.</li>"
+  },
+  {
+   "id": "tavsiye-uk",
+   "url": "https://www.gov.uk/api/content/foreign-travel-advice",
+   "modul": "tavsiye",
+   "konu": "Birleşik Krallık FCDO Foreign travel advice (content API)",
+   "son_bilinen": "alert_status; büyük bölüm geçersiz kılmaları: Sudan, Somali, Libya, Orta Afrika C., Ukrayna (tamamına yakını gitmeyin), Eritre (zorunlu değilse)",
+   "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f"
   },
   {
    "id": "esim-operator",
@@ -31,6 +55,38 @@
    "modul": "esim",
    "konu": "Turkcell, Vodafone, Türk Telekom yurt dışı paket fiyatları",
    "son_bilinen": "Turkcell Avrupa Gezgin 1/3/10 GB 300/600/1200 TL, Global 1/3 GB 600/1200, TYG 500 TL/gün; Vodafone Yurt Dışı 1/3/5 GB 299/699/999 (süre yazmıyor), Red Pasaport 599/gün; TT Avrupa Avantaj 2/10 GB 400/1100, Konforlu 1/3 GB 550/1150. Diğer URL'ler: vodafone.com.tr/tarifeler/yurt-disi-paketleri, bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim",
+   "fark": ""
+  },
+  {
+   "id": "esim-kur",
+   "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
+   "modul": "esim",
+   "konu": "TCMB USD döviz satış kuru (eSIM TL karşılıkları)",
+   "son_bilinen": "27.11.2026: 1 USD = 50,6955 TL",
+   "fark": "- 01.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n- Indicative Exchange Rates Announced at #saat# on 12/01/2026 by the Central Bank of Turkey\n- Bülten No: 2026/226\n- USD/TRY 1 ABD DOLARI 50.7466 50.8380 50.7111 50.9143\n- AUD/TRY 1 AVUSTRALYA DOLARI 33.6578 33.8773 33.5030 34.0806\n- DKK/TRY 1 DANİMARKA KRONU 7.3986 7.4349 7.3934 7.4520\n- EUR/TRY 1 EURO 55.3806 55.4804 55.3419 55.5636\n- GBP/TRY 1 İNGİLİZ STERLİNİ 66.2235 66.5688 66.1772 66.6686\n- CHF/TRY 1 İSVİÇRE FRANGI 60.2963 60.6834 60.2059 60.7745\n- SEK/TRY 1 İSVEÇ KRONU 4.9298 4.9808 4.9263 4.9923\n- CAD/TRY 1 KANADA DOLARI 35.5425 35.7029 35.4110 35.8385\n- KWD/TRY 1 KUVEYT DİNARI 163.2288 165.3646 160.7804 167.8451\n- NOK/TRY 1 NORVEÇ KRONU 5.1699 5.2047 5.1663 5.2167\n- SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5223 13.5466 13.4209 13.6482\n- JPY/TRY 100 JAPON YENİ 31.6796 31.8893 31.5623 32.0105\n- RON/TRY 1 RUMEN LEYİ 10.3072 10.4421\n- RUB/TRY 1 RUS RUBLESİ 0.60973 0.61770\n- CNY/TRY 1 ÇİN YUANI 7.5789 7.6780\n- PKR/TRY 1 PAKİSTAN RUPİSİ 0.18262 0.18501\n- QAR/TRY 1 KATAR RİYALİ 13.8433 14.0244\n+ 02.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n+ Indicative Exchange Rates Announced at #saat# on 12/02/2026 by the Central Bank of Turkey\n+ Bülten No: 2026/227\n+ USD/TRY 1 ABD DOLARI 50.7677 50.8592 50.7322 50.9355\n+ AUD/TRY 1 AVUSTRALYA DOLARI 33.5916 33.8107 33.4371 34.0136\n+ DKK/TRY 1 DANİMARKA KRONU 7.3670 7.4032 7.3619 7.4202\n+ EUR/TRY 1 EURO 55.1439 55.2432 55.1053 55.3261\n+ GBP/TRY 1 İNGİLİZ STERLİNİ 65.9837 66.3277 65.9375 66.4272\n+ CHF/TRY 1 İSVİÇRE FRANGI 59.7221 60.1056 59.6326 60.1957\n+ SEK/TRY 1 İSVEÇ KRONU 4.9055 4.9563 4.9021 4.9677\n+ CAD/TRY 1 KANADA DOLARI 35.5613 35.7217 35.4297 35.8574\n+ KWD/TRY 1 KUVEYT DİNARI 163.1911 165.3264 160.7432 167.8063\n+ NOK/TRY 1 NORVEÇ KRONU 5.1629 5.1976 5.1593 5.2096\n+ SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5266 13.5510 13.4252 13.6526\n+ JPY/TRY 100 JAPON YENİ 31.4298 31.6380 31.3135 31.7582\n+ RON/TRY 1 RUMEN LEYİ 10.2713 10.4057\n+ RUB/TRY 1 RUS RUBLESİ 0.60913 0.61710\n+ CNY/TRY 1 ÇİN YUANI 7.5800 7.6792\n+ PKR/TRY 1 PAKİSTAN RUPİSİ 0.18273 0.18512\n+ QAR/TRY 1 KATAR RİYALİ 13.8490 14.0302\n… toplam 43 satır çıktı, 43 satır geldi"
+  },
+  {
+   "id": "esim-engel",
+   "url": "https://bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim/yurt-disi-veri-hizmeti-durdurma-servisi",
+   "modul": "esim",
+   "konu": "BTK eSIM erişim engeli; 250 TL yurt dışı veri durdurma sınırı (TT sayfası)",
+   "son_bilinen": "BTK 10.07.2025 kararı (TBMM soru önergesi 14.08.2025); veri durdurma 250 TL vergiler dahil",
+   "fark": "- +SINIRSIZ\n+ SINIRSIZ"
+  },
+  {
+   "id": "saglik-cdc",
+   "url": "https://wwwnc.cdc.gov/travel/notices",
+   "modul": "saglik",
+   "konu": "ABD CDC Travel Health Notices listesi (düzey, hastalık, ülke, tarih); saglik/kaynak/maddeler.py CDC dizisini güncelle",
+   "son_bilinen": "23 uyarı: düzey 4 Ebola Bundibugyo CD (04.08.2026), düzey 3 Ebola CD, 11 düzey 2, 10 düzey 1; en yenisi MDR tifo SN 18.11.2026",
+   "fark": "- Page last reviewed: November 25, 2026\n+ New Yellow Fever in Venezuela\n+ December 02, 2026\n+ The Venezuelan Ministry of Health has reported cases of yellow fever in La Guaira, where vaccine was previously not recommended. Travelers to La Guaira are now recommended to get vaccinated against yellow fever.\n+ Page last reviewed: December 02, 2026"
+  },
+  {
+   "id": "ulke-bilgi",
+   "url": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/",
+   "modul": "ulke",
+   "konu": "AB 112 (Your Europe) ve avro alanı (ECB, 21 üye) — ulke/ulke-bilgi.json",
+   "son_bilinen": "112 tüm AB'de ücretsiz; avro alanı 21 üye (Bulgaristan 01.01.2026)",
    "fark": ""
   }
  ],
@@ -71,11 +127,6 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "esim-engel",
-   "url": "https://bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim/yurt-disi-veri-hizmeti-durdurma-servisi",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
    "id": "havalimani-ist",
    "url": "https://www.istairport.com/sikca-sorulan-sorular",
    "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://www.istairport.com/sikca-sorulan-sorular"
@@ -96,6 +147,11 @@
    "neden": "HTTP 403"
   },
   {
+   "id": "basvuru-sk",
+   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
+   "neden": "HTTP 403"
+  },
+  {
    "id": "basvuru-mt",
    "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/",
    "neden": "HTTP 403"
@@ -103,11 +159,6 @@
   {
    "id": "basvuru-ro",
    "url": "https://ankara.mae.ro/node/847",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "esim-turist-tt",
-   "url": "https://www.turktelekom.com.tr/en/prepaid-tourist-sim-turkey",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
@@ -133,14 +184,9 @@
   {
    "id": "k40",
    "url": "https://ticaret.gov.tr/tuketici/reklam-kurulu",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_RESET at https://ticaret.gov.tr/tuketici/reklam-kurulu"
+   "neden": "çok kısa metin (30 karakter)"
   }
  ],
- "yeni": [
-  {
-   "id": "basvuru-sk",
-   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye"
-  }
- ],
- "ayni": 81
+ "yeni": [],
+ "ayni": 76
 }

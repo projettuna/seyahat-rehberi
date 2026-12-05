@@ -36,6 +36,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const u = new URL(req.url);
   if (u.origin === location.origin){
+    if (u.pathname.startsWith("/pdf/")) return; // önceden üretilmiş PDF: her zaman ağdan, önbelleğe alınmaz
     if (req.mode === "navigate") return e.respondWith(networkFirst(req, "/"));
     if (u.pathname === "/uyarilar.json" || u.pathname.startsWith("/veri/") || u.pathname === "/sw.js") return e.respondWith(networkFirst(req));
     return e.respondWith(staleWhileRevalidate(req, SURUM));

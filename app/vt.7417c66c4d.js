@@ -181,7 +181,9 @@ document.getElementById("sitelang").addEventListener("change", e=>setSiteLang(e.
 
 const shell = document.getElementById("shell"), host = document.getElementById("modhost"), view = document.getElementById("view");
 // --- Bilgi mimarisi: envanter (SECTIONS) + yerleşim (YAPI) -> ekrandaki bölümler (DSEC) ---
-const INV = {}; SECTIONS.forEach(s=>s.ozellik.forEach(f=>{ INV[f.k] = Object.assign({orig:s.id}, f); }));
+// Emekli modüllerin özellikleri (sıla yolu, sınır kapıları, HGS listesi, yakıt, yolda uyarı) aramada ve kartlarda çıkmaz.
+const EMEKLI_MOD = f => f.mod==="kara-yolu" || f.mod==="yol-uyari" || f.k==="yakit";
+const INV = {}; SECTIONS.forEach(s=>s.ozellik.forEach(f=>{ if (!EMEKLI_MOD(f)) INV[f.k] = Object.assign({orig:s.id}, f); }));
 const OLDSEC = {}; YAPI.bolumler.forEach(b=>{ OLDSEC[b.id]=b.id; (b.eski||[]).forEach(o=>OLDSEC[o]=b.id); });
 const PLACED = new Set(YAPI.bolumler.flatMap(b=>b.gruplar.flatMap(g=>g.ozellik)));
 const DSEC = YAPI.bolumler.map(b=>{
@@ -206,30 +208,37 @@ const SCENE = '<svg class="scene" viewBox="0 80 1200 220" preserveAspectRatio="x
 // /kurumsal sayfaları yayına girene kadar Kurumsal bağlantıları gizli (Nazlı); yayına girince true yapılır.
 var KURUMSAL = false;
 function viewHome(){
-  let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(yui("qD"))+'</p>';
-  h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("qPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
-  h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></div></div></section>';
+  let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy"><h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(zu("evD"))+'</p>';
+  h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
+  // Tuna 5.12 ("çok anlamsız bir düzen"): ana sayfada tek arama (ülke + şehir); üst çubuk araması burada gizli (CSS :has(.hero.hq)).
+  h += '</div></div></section>';
   h += viewPopular() + homeCities();
   h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
   return h;
 }
 const norm = x => String(x||"").toLocaleLowerCase(L).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+// DE pasaportu kuralı (Tuna 5.12): "X vatandaşları için Türkiye vizesi" yalnız o pasaportla, Türk vatandaşının başvuru adresleri yalnız TR pasaportuyla aramada çıkar.
+const trOzel = x => { const h = x.href||"", m = /^#vize-giris-([a-z]{2})$/.exec(h); if (m) return m[1].toUpperCase()!==RS.from; return /^#basvuru-/.test(h) && RS.from!=="TR"; };
 function runSearch(q){
   const r = document.getElementById("results"); if(!r) return;
   const w = norm(q).split(/\s+/).filter(Boolean);
   if (!w.length){ r.innerHTML = ""; r.hidden = true; return; }
   r.hidden = false;
+  const qs = norm(q).trim(), sh = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && [lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id].some(a=>a && norm(a).includes(qs))).slice(0,4)
+    .map(x=>'<li><a class="hc" href="'+cityLink(x.iso, x.id)+'">'+flag(x.iso)+'<b>'+esc(lt(x.ad))+'</b><span class="w">'+esc(cName(x.iso))+'</span></a></li>').join("");
+  if (sh && !countryHits(q).length){ r.innerHTML = '<ul>'+sh+'</ul>'; return; }
   // Ülke odaklı ana sayfa (yama 1): ülke eşleşmesi varsa yalnız ülkeler listelenir. Durum rozeti yalnız seçilen pasaportun verisi varsa (Türk pasaportu); pasaport tahmin edilmez.
   const cs0 = countryHits(q);
-  if (cs0.length){ r.innerHTML = '<ul>'+cs0.slice(0,8).map(({i})=>{ const d = RS.from==="TR" ? (ULKE.ulkeler[i].vt||[])[0] : null;
+  if (cs0.length){ r.innerHTML = '<ul>'+sh+cs0.slice(0,8).map(({i})=>{ const d = RS.from==="TR" ? (ULKE.ulkeler[i].vt||[])[0] : null;
     return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+(d?stPill(d):'')+'</a></li>'; }).join("")+
     // Nazlı (1.12): ülkenin başvuru, tavsiye, giriş ve kontrol sonuçları da listelenir; yalnız Türk vizesi ve temsilcilikler (Türkiye'ye özel) çıkar.
     (()=>{ let res = []; try { res = (window.VTSearch && window.VTSearch.search) ? (window.VTSearch.search(q, L) || []) : []; } catch(e) {}
-      return res.filter(x=>x.tur!=="ulke" && !/^#(vize-turk|konsolosluk)/.test(x.href||"")).slice(0, Math.max(0, 8-Math.min(cs0.length,8)))
+      return res.filter(x=>x.tur!=="ulke" && !/^#(vize-turk|konsolosluk)/.test(x.href||"") && !trOzel(x)).slice(0, Math.max(0, 8-Math.min(cs0.length,8)))
         .map(x=>'<li><a href="'+esc(x.href)+'"><b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>').join(""); })()+'</ul>'; heroBg(cs0[0].i); return; }
   // Arama motoru (arama/arama.js) yüklüyse onu kullan. Sözleşme: sıralı dizi, her öğe {tur, baslik, alt, href, skor}.
   if (window.VTSearch && window.VTSearch.search){
     let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}
+    res = res.filter(x=>!trOzel(x));
     r.innerHTML = res.length ? '<ul>'+res.slice(0,8).map(x=>{ const m = /#ulke-([a-z]{2})$/.exec(x.href||"");
       return '<li><a href="'+esc(x.href)+'"'+(m?' class="hc"':'')+'>'+(m?flag(m[1].toUpperCase()):'')+'<b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span>'+(m&&x.tur==="ulke"?dPill(RS.from?"":null, m[1].toUpperCase()):'')+'</a></li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
     if (RS.from) setTimeout(rtDests, 0);
@@ -604,8 +613,13 @@ document.addEventListener("click", e=>{ const ps = e.target.closest && e.target.
 // Haritalı rehberde ilk dokunuş haritaları hazırlar, düğme "PDF hazır" olur, ikinci dokunuş yazdırır. Fareli cihazda eskisi gibi kendiliğinden açılır.
 // PDF her zaman açık temada basılır (koyu temada yazılar kâğıtta görünmüyordu); yazdırma bitince tema geri gelir.
 const PDF_FARE = () => matchMedia("(pointer:fine)").matches;
-const pdfBas = () => { const r = document.documentElement, t = r.getAttribute("data-theme"); r.setAttribute("data-theme", "light");
-  const geri = () => { removeEventListener("afterprint", geri); if (t===null) r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t); document.body.classList.remove("pgprep"); };
+// Tuna 5.12 ("basınca koyu temadan açığa geçiyor"): tema artık değiştirilmez; yazdırma CSS'i (@media print) renkleri açık temaya çeker.
+// Şehir ve rehberli ülke PDF'leri yayında önceden üretilir (kaynak/rehber/pdf-uret.js); düğme düz indirme bağlantısıdır, tek dokunuş.
+const PDFDIL = () => L==="tr" ? "tr" : "en";
+const pdfUrl = (iso, id) => "/pdf/"+PDFDIL()+"/"+iso.toLowerCase()+(id?"-"+id:"")+(RS.from==="TR"?"-tr":"")+".pdf";
+const pdfA = (iso, id, ad, ek) => '<a class="lrow" href="'+pdfUrl(iso, id)+'" download="VeroTrip-'+esc(String(ad||iso).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^A-Za-z0-9]+/g, "-"))+'.pdf" data-pdfdl="'+esc(iso+(id?"|"+id:""))+'"'+(ek||"")+'>';
+const pdfBas = () => {
+  const geri = () => { removeEventListener("afterprint", geri); document.body.classList.remove("pgprep"); };
   addEventListener("afterprint", geri); window.print(); };
 const pdfNext = id => { if (!id || window._pdfNext !== id) return; window._pdfNext = ""; const im = [...view.querySelectorAll(".pg img")];
   Promise.race([Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r); x.addEventListener("error", r); }))), new Promise(r => setTimeout(r, 8000))]).then(() => setTimeout(() => { const b = document.getElementById("cpdf"); if (!b) return;
@@ -669,6 +683,7 @@ const ZUI = {
   rehberler:{tr:"Cep rehberleri",en:"Pocket guides",de:"Taschenführer",fr:"Guides de poche",nl:"Zakgidsen",es:"Guías de bolsillo",it:"Guide tascabili",ru:"Карманные путеводители",ar:"أدلة الجيب",zh:"口袋指南",ja:"ポケットガイド"},
   rehberlerD:{tr:"Her şehir için yazdırılabilir PDF rehber: gezilecek yerler, rotalar, semtler, ulaşım ve acil durum bilgisi tek dosyada.",en:"A printable PDF guide for every city: sights, routes, areas, transport and emergency info in one file.",de:"Ein druckbarer PDF-Führer für jede Stadt: Sehenswürdigkeiten, Routen, Viertel, Verkehr und Notfallinfos in einer Datei.",fr:"Un guide PDF imprimable pour chaque ville : à voir, itinéraires, quartiers, transports et urgences dans un seul fichier.",nl:"Een printbare PDF-gids voor elke stad: bezienswaardigheden, routes, buurten, vervoer en noodinfo in één bestand.",es:"Una guía PDF imprimible para cada ciudad: qué ver, rutas, barrios, transporte y emergencias en un solo archivo.",it:"Una guida PDF stampabile per ogni città: cosa vedere, percorsi, zone, trasporti ed emergenze in un unico file.",ru:"Печатный PDF-путеводитель по каждому городу: достопримечательности, маршруты, районы, транспорт и экстренная информация в одном файле.",ar:"دليل PDF قابل للطباعة لكل مدينة: المعالم والمسارات والأحياء والمواصلات ومعلومات الطوارئ في ملف واحد.",zh:"每座城市一份可打印的PDF指南：景点、路线、街区、交通和紧急信息尽在一个文件。",ja:"各都市の印刷できるPDFガイド：見どころ、ルート、エリア、交通、緊急情報を1ファイルに。"},
   pdfAl:{tr:"PDF indir",en:"Get PDF",de:"PDF laden",fr:"PDF",nl:"PDF",es:"PDF",it:"PDF",ru:"PDF",ar:"PDF",zh:"PDF",ja:"PDF"},
+  evD:{tr:"Gezilecek yerler, ulaşım, nerede kalınır, ne yenir ve giriş kuralları tek yerde. Cebine PDF rehber olarak indir.",en:"Places to see, getting around, where to stay, what to eat and entry rules in one place. Take it along as a pocket PDF guide.",de:"Sehenswertes, Unterwegs, Unterkunft, Essen und Einreiseregeln an einem Ort. Als PDF-Taschenführer mitnehmen.",fr:"Lieux à voir, déplacements, où dormir, où manger et règles d’entrée au même endroit. À emporter en guide PDF de poche.",nl:"Bezienswaardigheden, vervoer, waar te slapen, wat te eten en inreisregels op één plek. Neem het mee als PDF-zakgids.",es:"Qué ver, cómo moverse, dónde dormir, qué comer y requisitos de entrada en un solo lugar. Llévalo como guía PDF de bolsillo.",it:"Cosa vedere, come muoversi, dove dormire, cosa mangiare e regole d’ingresso in un unico posto. Portala con te come guida PDF tascabile.",ru:"Достопримечательности, транспорт, где жить, что есть и правила въезда в одном месте. Возьмите с собой карманный PDF-путеводитель.",ar:"أماكن الزيارة والتنقل والإقامة والطعام وقواعد الدخول في مكان واحد. خذه معك دليلَ جيب بصيغة PDF.",zh:"景点、交通、住宿、美食和入境规定，一站汇总。可作为口袋PDF指南随身携带。",ja:"見どころ、交通、宿泊、グルメ、入国ルールをひとまとめに。ポケットPDFガイドとして持ち歩けます。"},
   hq:{tr:"Ülke ya da şehir ara",en:"Search a country or city",de:"Land oder Stadt suchen",fr:"Chercher un pays ou une ville",nl:"Zoek een land of stad",es:"Busca un país o ciudad",it:"Cerca un paese o una città",ru:"Поиск страны или города",ar:"ابحث عن دولة أو مدينة",zh:"搜索国家或城市",ja:"国や都市を検索"},
   hqYok:{tr:"Sonuç yok",en:"No results",de:"Keine Treffer",fr:"Aucun résultat",nl:"Geen resultaten",es:"Sin resultados",it:"Nessun risultato",ru:"Ничего не найдено",ar:"لا نتائج",zh:"无结果",ja:"該当なし"},
 gnotT:{tr:"Bu pasaport için yeni giriş kuralları",en:"New entry rules for this passport",de:"Neue Einreiseregeln für diesen Pass",fr:"Nouvelles règles d’entrée pour ce passeport",nl:"Nieuwe inreisregels voor dit paspoort",es:"Nuevas normas de entrada para este pasaporte",it:"Nuove regole d’ingresso per questo passaporto",ru:"Новые правила въезда для этого паспорта",ar:"قواعد دخول جديدة لهذا الجواز",zh:"此护照的新入境规定",ja:"このパスポートの新しい入国ルール"},
@@ -848,7 +863,7 @@ function viewCity(iso, id){
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).split(/(?<=\.)\s/)[0])+'</li>');
   (RH.havalimanlari||[]).filter(a=>a && a.bolge===id && ltAd(a)).slice(0,2).forEach(a=>fc.push('<li><b>'+esc(zu("hvT"))+'</b>'+esc(ltAd(a))+(a.iata?' ('+esc(a.iata)+')':'')+'</li>'));
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button></div></div>';
+  h += '<div class="stintro">'+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a></div></div>';
   const S = [];
   { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -896,7 +911,7 @@ function viewGuides(){
   if (!SEHIRLER) return head;
   const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
   return head+Object.keys(by).sort((a,b)=>cName(a).localeCompare(cName(b), L)).map(iso=>'<section class="grp"><h2><a href="#ulke-'+iso.toLowerCase()+'">'+flag(iso)+esc(cName(iso))+'</a></h2><ul class="zcity">'+by[iso].map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li><a href="'+cityLink(iso, x.id)+'" data-pdfsehir="'+iso+'|'+x.id+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(zu("cep"))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
+    return '<li>'+pdfA(iso, x.id, lt(x.ad))+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(zu("cep"))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
 }
 // Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
 function hqRun(q){
@@ -906,6 +921,7 @@ function hqRun(q){
   const ss = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && [lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id].some(a=>a && norm(a).includes(w))).slice(0,6).map(x=>'<li><a href="'+cityLink(x.iso, x.id)+'">'+flag(x.iso)+'<b>'+esc(lt(x.ad))+'</b><span class="w">'+esc(cName(x.iso))+'</span></a></li>');
   r.hidden = false; r.innerHTML = (ss.length||cs.length) ? '<ul>'+ss.concat(cs).slice(0,8).join("")+'</ul>' : '<p class="none">'+esc(zu("hqYok"))+'</p>';
 }
+document.addEventListener("focusin", e=>{ if (e.target.id==="q" && SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; runSearch(e.target.value); }); } });
 { const q = document.getElementById("hq"), r = document.getElementById("hres"), b = document.getElementById("hsbtn");
   q.addEventListener("focus", ()=>{ if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; hqRun(q.value); }); } });
   q.addEventListener("input", ()=>hqRun(q.value));
@@ -980,7 +996,7 @@ function viewCountry(iso){
   // 4) Uçuş ve havalimanları: ana havalimanları, yalnız resmî bağlantıyla. IATA ya da şehir resmî kaynakta görülmediyse yazılmaz.
   const hv = (RH.havalimanlari||[]).filter(a=>a && a.url && ltAd(a));
   let fh = hv.length ? '<ul class="alist">'+hv.map(a=>'<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(a))+'</b>'+(a.iata||ltYer(a)?'<small>'+esc([a.iata, ltYer(a)].filter(Boolean).join(" · "))+'</small>':'')+'</a>'+(a.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(a.kontrol))+'</span>':'')+'</li>').join("")+'</ul>' : '';
-  const ft2 = tilesH([iso==="TR"?["#havalimani", uu("airports"), "ucak"]:null, o.sila&&trp?["#kara-yolu", uu("sila"), "yol"]:null, o.kapi&&trp?["#kara-yolu-kapilar", uu("gates"), "yol"]:null].filter(Boolean));
+  const ft2 = tilesH([iso==="TR"?["#havalimani", uu("airports"), "ucak"]:null].filter(Boolean));
   if (ft2) fh += '<div class="tiles">'+ft2+'</div>';
   S.push(["ucus", zu("oraya"), fh]);
   // 5) Ülke içi ulaşım: metro, tren, otobüs, iç hat, feribot; resmî işletmeci bağlantısıyla.
@@ -1025,7 +1041,7 @@ function viewCountry(iso){
   // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.
   const pp = trp ? tilesH([["#kontrol", uu("prep"), "planlama"]]) : "";
   const spdf = (Z.bolgeler||[]).filter(b=>b && b.sayfa && ltAd(b));
-  S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>'<button type="button" class="lrow" data-pdfsehir="'+esc(iso+"|"+b.id)+'"><span>'+esc(cityAd(b))+': '+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>').join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p></div>' : '<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button><p class="muted">'+esc(uu("pdfD"))+'</p></div>')]);
+  S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, cityAd(b))+'<span>'+esc(cityAd(b))+': '+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>').join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p></div>' : '<div class="cpdf">'+(RH.zengin ? pdfA(iso, "", nm)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>' : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu("pdfD"))+'</p></div>')]);
   if ((Z.bolgeler||[]).some(b=>b.sayfa && ltAd(b))){ for (let i = S.length-1; i>=0; i--) if (["bolgeler","gezi","rotalar","planla","kalinacak","yeme"].includes(S[i][0])) S.splice(i, 1);
     S.push(["sehirler", zu("sehirler"), cityCards(iso, Z)]);
     const ya = (Z.yeme_adet||[]).filter(x=>zok(x)), al = xs => '<ul class="zadet">'+xs.map(x=>'<li>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
@@ -1164,6 +1180,8 @@ function parse(){
   if (/^ulke-[a-z]{2}$/.test(k) && ULKE.ulkeler[k.slice(5).toUpperCase()]) return {ulke:k.slice(5).toUpperCase()};
   if (/^ulke-[a-z]{2}-[a-z0-9]+$/.test(k) && ULKE.ulkeler[k.slice(5,7).toUpperCase()]) return {ulke:k.slice(5,7).toUpperCase(), sehir:k.slice(8)};
   if (k==="sehirler" || k==="araclar" || k==="rehberler") return {hub:k};
+  // Emekli modüller (5.12): Türkiye merkezli araba yolculuğu (sıla yolu, sınır kapıları, HGS listesi, yolda uyarı, yakıt) kalktı; Ülkeler'e gider.
+  if (/^(yol|yol-uyari|pratik-yakit|kara-yolu(-[a-z0-9-]+)?)$/.test(k)){ history.replaceState(null,"",toUrl("ulkeler")); return {sec:"ulkeler"}; }
   if (DSEC.some(s=>s.id===k)) return {sec:k};
   if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"",toUrl(OLDSEC[k])); return {sec:OLDSEC[k]}; }
   for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
@@ -1293,19 +1311,42 @@ const rp = i => (REP[L]||REP.en)[i];
 function repDate(){ const r = parse(); if (r.ulke) return dmy(ULKE.son_kontrol); if (r.wiz !== undefined && SHZ) return dmy(SHZ.son_kontrol);
   const docs = [document.getElementById("view")]; try { Object.values(frames).forEach(f=>{ if (!f.hidden && f.contentDocument) docs.push(f.contentDocument.body); }); } catch(e) {}
   for (const d of docs){ const t = d && d.innerText || ""; const k = /(son kontrol|last checked|checked|letzte prüfung|stand)[:\s]*([^\n·|]{0,16}?\d{4})/i.exec(t); if (k) return k[2].trim(); const m = /(\d{2}\.\d{2}\.\d{4})/.exec(t); if (m) return m[1]; } return "-"; }
+const REP2 = {
+ tr:["Gönder","Teşekkürler, bildiriminiz bize ulaştı. Bilgiyi resmî kaynaktan kontrol edip düzelteceğiz.","E-postanız (isteğe bağlı, yalnız size dönüş için)","Gönderiliyor…","Gönderilemedi. E-posta uygulamanızla göndermek için dokunun."],
+ en:["Send","Thank you, your report has reached us. We will check it against the official source and fix it.","Your email (optional, only to reply to you)","Sending…","Could not send. Tap to send it with your email app."],
+ de:["Senden","Danke, Ihre Meldung ist bei uns angekommen. Wir prüfen sie anhand der amtlichen Quelle und korrigieren sie.","Ihre E-Mail (optional, nur für eine Antwort)","Wird gesendet…","Senden fehlgeschlagen. Tippen, um sie mit Ihrer E-Mail-App zu senden."],
+ fr:["Envoyer","Merci, votre signalement nous est parvenu. Nous le vérifierons auprès de la source officielle.","Votre e-mail (facultatif, uniquement pour vous répondre)","Envoi…","Échec de l’envoi. Touchez pour l’envoyer avec votre application e-mail."],
+ nl:["Versturen","Bedankt, uw melding is bij ons binnen. We controleren het bij de officiële bron.","Uw e-mail (optioneel, alleen om te antwoorden)","Bezig met versturen…","Versturen mislukt. Tik om het met uw e-mailapp te versturen."],
+ es:["Enviar","Gracias, hemos recibido su aviso. Lo comprobaremos con la fuente oficial.","Su correo (opcional, solo para responderle)","Enviando…","No se pudo enviar. Toque para enviarlo con su aplicación de correo."],
+ it:["Invia","Grazie, la segnalazione ci è arrivata. La verificheremo con la fonte ufficiale.","La tua e-mail (facoltativa, solo per risponderti)","Invio…","Invio non riuscito. Tocca per inviarla con la tua app di posta."],
+ ru:["Отправить","Спасибо, сообщение получено. Мы проверим его по официальному источнику.","Ваш e-mail (необязательно, только для ответа)","Отправка…","Не удалось отправить. Нажмите, чтобы отправить через почтовое приложение."],
+ ar:["إرسال","شكرًا، وصلنا بلاغك. سنتحقق منه من المصدر الرسمي.","بريدك الإلكتروني (اختياري، للرد عليك فقط)","جارٍ الإرسال…","تعذّر الإرسال. اضغط لإرساله عبر تطبيق البريد."],
+ zh:["发送","谢谢，我们已收到您的报告，将根据官方来源核实。","您的邮箱（可选，仅用于回复）","正在发送…","发送失败。点按以用邮件应用发送。"],
+ ja:["送信","ありがとうございます。報告を受け付けました。公式情報で確認します。","メールアドレス（任意・返信用のみ）","送信中…","送信できませんでした。メールアプリで送るにはタップしてください。"]};
+const rp2 = i => (REP2[L]||REP2.en)[i];
 function openReport(){
   let d = document.getElementById("repdlg");
   if (!d){ d = document.createElement("dialog"); d.id = "repdlg"; d.className = "repdlg"; document.body.appendChild(d); }
   d.setAttribute("dir", document.documentElement.dir || "ltr");
-  d.innerHTML = '<form method="dialog" id="repform"><h2>'+esc(rp(1))+'</h2><label>'+esc(rp(2))+'<textarea id="repwhat" required rows="4" maxlength="1500"></textarea></label><label>'+esc(rp(3))+'<input id="repsrc" type="url" inputmode="url" dir="ltr" placeholder="https://"></label>'+
-    '<p class="repnote">'+esc(rp(7))+' <a href="/'+L+'/gizlilik/" target="_blank" rel="noopener">'+esc(rp(8))+'</a></p><div class="repact"><button type="button" class="lrow" value="cancel" id="repcancel">'+esc(rp(5))+'</button><button type="submit" class="primary">'+esc(rp(4))+'</button></div></form>';
+  d.innerHTML = '<form method="dialog" id="repform"><h2>'+esc(rp(1))+'</h2><label>'+esc(rp(2))+'<textarea id="repwhat" required rows="4" maxlength="1500"></textarea></label><label>'+esc(rp(3))+'<input id="repsrc" type="url" inputmode="url" dir="ltr" placeholder="https://"></label><label>'+esc(rp2(2))+'<input id="repmail" type="email" inputmode="email" dir="ltr" autocomplete="email" maxlength="200"></label><input type="checkbox" name="botcheck" id="repbot" tabindex="-1" autocomplete="off" style="display:none">'+
+    '<p class="repnote">'+esc(rp(7))+' <a href="/'+L+'/gizlilik/" target="_blank" rel="noopener">'+esc(rp(8))+'</a></p><div class="repact"><button type="button" class="lrow" value="cancel" id="repcancel">'+esc(rp(5))+'</button><button type="submit" class="primary" id="repsend">'+esc(rp2(0))+'</button></div></form>';
   d.querySelector("#repcancel").onclick = () => d.close();
   d.querySelector("#repform").addEventListener("submit", e=>{
     const w = d.querySelector("#repwhat").value.trim(); if (!w){ e.preventDefault(); return; }
     const path = location.pathname + (location.hash||""), src = d.querySelector("#repsrc").value.trim();
     const body = "Sayfa / Page: " + location.href + "\nBölüm / Section: " + (document.title||"") + "\nSon kontrol / Last checked: " + repDate() + "\nDil / Language: " + L + "\n\nNe yanlış / What is wrong:\n" + w + (src ? "\n\nKaynak / Source: " + src : "") + "\n";
-    location.href = "mailto:iletisim@verotrip.com?subject=" + encodeURIComponent("[VeroTrip hata] " + path) + "&body=" + encodeURIComponent(body);
-    e.preventDefault(); d.innerHTML = '<div class="repthanks"><p>'+esc(rp(6))+'</p><div class="repact"><button type="button" class="primary" id="repclose">'+esc(rp(9))+'</button></div></div>'; d.querySelector("#repclose").onclick = () => d.close();
+    // Tuna 5.12: bildirim site içinden gider (Web3Forms, statik site için form servisi), e-posta iletisim@verotrip.com'a gelir.
+    // Erişim anahtarı yalnız bu adrese bildirim göndermeye yarar (gizli değil). Gönderilemezse eski yol: e-posta uygulaması.
+    e.preventDefault(); if (d.querySelector("#repbot").checked) return;
+    const mail = d.querySelector("#repmail").value.trim(), sb = d.querySelector("#repsend"), konu = "[VeroTrip hata] " + path;
+    const mailto = "mailto:iletisim@verotrip.com?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(body);
+    const bitti = t => { d.innerHTML = '<div class="repthanks"><p>'+esc(t)+'</p><div class="repact"><button type="button" class="primary" id="repclose">'+esc(rp(9))+'</button></div></div>'; d.querySelector("#repclose").onclick = () => d.close(); };
+    sb.disabled = true; sb.textContent = rp2(3);
+    const fd = new FormData(); Object.entries({access_key:"b37f8dbb-e681-44c8-8eae-9ad99187eeac", subject:konu, from_name:"VeroTrip hata bildirimi", replyto: mail || undefined, email: mail || undefined,
+        sayfa: location.href, bolum: document.title||"", pasaport: RS.from || "-", dil: L, son_kontrol: repDate(), ne_yanlis: w, kaynak: src || "-"}).forEach(([k,v])=>{ if (v!==undefined) fd.append(k, v); });
+    fetch("https://api.web3forms.com/submit", {method:"POST", body: fd}) // FormData: tarayıcı ön uçuş (CORS preflight) yapmaz
+      .then(r=>r.json()).then(j=>{ if (j && j.success) bitti(rp2(1)); else throw 0; })
+      .catch(()=>{ sb.disabled = false; sb.textContent = rp2(4); sb.onclick = ev=>{ ev.preventDefault(); location.href = mailto; bitti(rp(6)); }; });
   });
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   const t = d.querySelector("#repwhat"); if (t) t.focus();

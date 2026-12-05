@@ -69,9 +69,28 @@ for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'), ('rehberler', 'rehber
         path = '/%s/%s/' % (l, key)
         write(path[1:] + 'index.html', head_patch(src, path, tt[l] + ' · VeroTrip', dd[l], alts, key))
         yeni.append((path, alts))
+# 2b) Emekli eski modüller (Tuna 5.12: "sıla yolu gibi şeyler var hala", sınır kapıları boş): Türkiye merkezli araba yolculuğu
+# modülleri (sıla yolu, sınır kapıları, HGS listesi, yolda uyarı, yakıt) kalktı. Doğru ve sürekli güncellenen resmî yoğunluk verisi
+# bağlanamadığı için sayfa kapatıldı; eski adresler ülke sayfasına (ülke alt sayfası varsa o ülkeye) yönlenir, sitemap'ten çıkar.
+EMEKLI = ['yol', 'kara-yolu', 'kara-yolu-giris', 'kara-yolu-kapilar', 'kara-yolu-liste', 'yol-uyari', 'pratik-yakit']
+ULKE_AD = {'almanya': 'de', 'germany': 'de', 'avusturya': 'at', 'austria': 'at', 'bulgaristan': 'bg', 'bulgaria': 'bg', 'hirvatistan': 'hr', 'croatia': 'hr',
+           'italya': 'it', 'italy': 'it', 'macaristan': 'hu', 'hungary': 'hu', 'romanya': 'ro', 'romania': 'ro', 'sirbistan': 'rs', 'serbia': 'rs',
+           'slovenya': 'si', 'slovenia': 'si', 'yunanistan': 'gr', 'greece': 'gr'}
+def yonlen(rel, u, l):
+    write(rel, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search)</script></head><body><a href="%s">%s</a></body></html>' % (l, SITE, u, u, u, u, u))
+emekli_n = 0
+for l in LANGS:
+    for k in EMEKLI:
+        for f in glob.glob('%s/%s/**/index.html' % (l, k), recursive=True):
+            alt = f[len('%s/%s/' % (l, k)):-len('index.html')].strip('/')
+            iso = ULKE_AD.get(alt.split('/')[0]) if alt else None
+            u = '/%s/ulke-%s/' % (l, iso) if iso and os.path.exists('%s/ulke-%s/index.html' % (l, iso)) else '/%s/ulkeler/' % l
+            yonlen(f, u, l); emekli_n += 1
+print('emekli sayfa', emekli_n)
 # 3) sitemap
 sm = open('sitemap.xml', encoding='utf-8').read()
 sm = re.sub(r'<url><loc>[^<]*/[a-z]{2}/araclar/</loc>.*?</url>\n?', '', sm, flags=re.S)
+sm = re.sub(r'<url><loc>[^<]*/[a-z]{2}/(?:%s)/(?:[^<]*/)?</loc>.*?</url>\n?' % '|'.join(map(re.escape, EMEKLI)), '', sm, flags=re.S)
 ek = ''
 for path, alts in yeni:
     if '<loc>' + SITE + path + '</loc>' in sm: continue

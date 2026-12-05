@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       sayfalar:
-        description: "Sayfalar, virgülle (ör. /,/kara-yolu/,/ulke-it/)"
-        default: "/,/kara-yolu/,/ulkeler/"
+        description: "Sayfalar, virgülle (ör. /,/ulkeler/,/ulke-it/)"
+        default: "/,/ulkeler/,/rehberler/"
       diller:
         description: "Diller, virgülle"
         default: "tr,en,de,ar"

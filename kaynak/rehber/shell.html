@@ -1190,12 +1190,12 @@ function viewPrices(s){
   return h;
 }
 // Türkiye'ye özel modül (yama 2): kapsam etiketi Türkiye'ye özel olanlar, Türk vatandaşlarına yönelik olanlar ve sihirbaz.
-const TRK = ["uyari-turk","gumruk","tr-konsolosluk","yabanci-konsolosluk","uyari-yabanci","kapilar","yol-liste","etkinlik","guvenli-yerler","vize-giris","kontrol","esim","sila","para-ipucu"];
+const TRK = ["sohbet","uyari-turk","gumruk","tr-konsolosluk","yabanci-konsolosluk","uyari-yabanci","kapilar","yol-liste","etkinlik","guvenli-yerler","vize-giris","kontrol","esim","sila","para-ipucu"];
 const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || TRK.includes(f.k) || ["scOut","scIn","scTr"].includes(SCOPE[f.mod+"-"+(f.hash||DEF_SUB[f.mod]||"")] || SCOPE[f.mod]);
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
   if (id==="ulkeler") return viewCountries(s);
-  if (s.gizli) return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
+  if (s.gizli) return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).filter(f=>!(RS.from && RS.from!=="TR" && RS.to!=="TR" && trOnly(f))).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
   if (id==="fiyat") return viewPrices(s);
   let h = '<section class="sechead"><span class="secico">'+ico(id)+'</span><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
   let gruplar = s.gruplar;
@@ -1253,7 +1253,17 @@ function frameFor(id){
   const pre = '<script>window.SITE_LANG='+JSON.stringify(L)+';window.addEventListener("message",function(e){if(e.data&&e.data.siteLang){window.SITE_LANG=e.data.siteLang;if(window.onSiteLang)window.onSiteLang(e.data.siteLang);}});<\/script><style>#lang,#langlbl,.modlang{display:none!important}</style>';
   const doc = h => '<!doctype html><html class="vtm" lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+h+'</body></html>';
   // Sitede modül HTML'i ayrı dosyadan, ilk açılışta yüklenir (m.src); artifact'te gömülüdür (m.html).
-  if (m.html != null) f.srcdoc = doc(m.html); else fetch(m.src).then(r=>r.text()).then(h=>{ m.html = h; f.srcdoc = doc(h); });
+  if (m.html != null) f.srcdoc = doc(m.html); else fetch(m.src).then(r=>{ if (!r.ok) throw new Error("mod " + r.status); return r.text(); }).then(h=>{ m.html = h; f.srcdoc = doc(h); try { sessionStorage.removeItem("vt-mf"); } catch(e) {} }).catch(()=>{
+    // Modül dosyası bulunamadı (çoğunlukla yeni yayından sonra eski sayfa açık kalmıştır): bir kez yenile, yine olmazsa boş alan yerine açık mesaj göster.
+    let once = true; try { once = sessionStorage.getItem("vt-mf") === "1"; sessionStorage.setItem("vt-mf", "1"); } catch(e) {}
+    if (!once) { location.reload(); return; }
+    const T = {tr:["Bu bölüm şu an yüklenemedi.","Sayfayı yenile"],en:["This section could not be loaded.","Reload the page"],de:["Dieser Bereich konnte nicht geladen werden.","Seite neu laden"],fr:["Cette section n'a pas pu être chargée.","Recharger la page"],nl:["Dit onderdeel kon niet worden geladen.","Pagina vernieuwen"],es:["No se pudo cargar esta sección.","Recargar la página"],it:["Impossibile caricare questa sezione.","Ricarica la pagina"],ru:["Не удалось загрузить этот раздел.","Обновить страницу"],ar:["تعذّر تحميل هذا القسم.","أعد تحميل الصفحة"],zh:["此部分无法加载。","刷新页面"],ja:["このセクションを読み込めませんでした。","ページを再読み込み"]};
+    const t = T[L] || T.en, d = document.createElement("div");
+    d.className = "modfail"; d.setAttribute("role", "alert"); d.style.cssText = "padding:48px 16px;text-align:center;color:var(--ink)";
+    d.innerHTML = '<p style="margin:0 0 16px;font-size:17px">' + t[0] + '</p><button type="button" style="font:600 15px var(--f-body);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer">' + t[1] + '</button>';
+    d.querySelector("button").onclick = () => { try { sessionStorage.removeItem("vt-mf"); } catch(e) {} location.reload(); };
+    f.replaceWith(d);
+  });
   f.addEventListener("load", ()=>{
     const d = f.contentDocument; if(!d || String(f.contentWindow.location.href).indexOf("srcdoc")<0) return;
     const fit = ()=>{ f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };

@@ -103,7 +103,10 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;overflow-x:clip}
 .kalpc{list-style:none;margin:6px 0;padding:0;font-size:14px}.kalpc li{padding-inline-start:20px;position:relative;margin:3px 0}
 .kalpc li.a::before{content:"✓";position:absolute;inset-inline-start:0;color:#2e9b57;font-weight:800}.kalpc li.e::before{content:"–";position:absolute;inset-inline-start:2px;color:#c0392b;font-weight:800}
 .kalip,.kalsvt{font-size:13px;margin:6px 0}
-.kalcta{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.kalcta a{flex:1;text-align:center;background:#e07a1f;color:#fff;font-weight:800;border-radius:10px;padding:11px 10px;text-decoration:none}
+.kal>li{display:flex;flex-direction:column}
+  .kalbd{flex:1;display:flex;flex-direction:column}
+  .kalcta{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:auto 0 6px;padding-top:10px}
+  .kalcta .vt-ad-tag{align-self:flex-start}.kalcta a{display:block;text-align:center;background:#e07a1f;color:#fff;font-weight:800;border-radius:10px;padding:10px 12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cards.tools .card{display:flex;flex-direction:column;gap:4px}.cards.tools .tico svg{width:28px;height:28px}
 @media print{.zcity,.kalcta,.sthero>img{display:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -1653,7 +1656,7 @@ const kalCards = xs => { if (!xs.length) return "";
       (ar.length||ek.length ? '<ul class="kalpc">'+ar.map(t=>'<li class="a">'+esc(t)+'</li>').join("")+ek.map(t=>'<li class="e">'+esc(t)+'</li>').join("")+'</ul>' : '<p>'+esc(lt(x.aciklama))+'</p>')+
       (lt(x.ipucu)?'<p class="kalip"><b>'+esc(zu("ipucu"))+':</b> '+esc(lt(x.ipucu))+'</p>':'')+
       (x.seviye?'<p class="kalsvt">'+esc(zu("seviye"))+': <b>'+esc(x.seviye)+'</b></p>':'')+
-      (x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="kalcta"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(fmt(zu("otelFiyat"),{s:ltAd(x).replace(/\s*\(.*\)$/,"")}))+' ↗</a></p>':'')+
+      (x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="kalcta"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗</a></p>':'')+
       zmap(x)+srcA(x.kaynak, x.kontrol)+'</div></li>'; }).join("")+'</ul>'; };
 function viewCity(iso, id){
   const nm = cName(iso), RH = urh(iso), Z = RH.zengin || {}, up = "#ulke-"+iso.toLowerCase();

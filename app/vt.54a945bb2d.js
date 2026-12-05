@@ -765,7 +765,7 @@ const kalCards = xs => { if (!xs.length) return "";
       (ar.length||ek.length ? '<ul class="kalpc">'+ar.map(t=>'<li class="a">'+esc(t)+'</li>').join("")+ek.map(t=>'<li class="e">'+esc(t)+'</li>').join("")+'</ul>' : '<p>'+esc(lt(x.aciklama))+'</p>')+
       (lt(x.ipucu)?'<p class="kalip"><b>'+esc(zu("ipucu"))+':</b> '+esc(lt(x.ipucu))+'</p>':'')+
       (x.seviye?'<p class="kalsvt">'+esc(zu("seviye"))+': <b>'+esc(x.seviye)+'</b></p>':'')+
-      (x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="kalcta"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(fmt(zu("otelFiyat"),{s:ltAd(x).replace(/\s*\(.*\)$/,"")}))+' ↗</a></p>':'')+
+      (x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="kalcta"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗</a></p>':'')+
       zmap(x)+srcA(x.kaynak, x.kontrol)+'</div></li>'; }).join("")+'</ul>'; };
 function viewCity(iso, id){
   const nm = cName(iso), RH = urh(iso), Z = RH.zengin || {}, up = "#ulke-"+iso.toLowerCase();

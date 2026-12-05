@@ -210,7 +210,7 @@ function plan(P,L,k){
   const y=[['/'+L+'/','ana'],['/'+L+'/ulkeler/','liste']];
   for(const i of ulke)y.push(['/'+L+'/ulke-'+i.toLowerCase()+'/','ulke']);
   for(const x of rast(sehir,tam?3:1,k+2))y.push(['/'+L+'/ulke-'+x.iso.toLowerCase()+'/'+x.id+'/','sehir']);
-  for(const m of ['sehirler','araclar','pasaport'])if(var_(L+'/'+m+'/index.html'))y.push(['/'+L+'/'+m+'/','hub']);
+  for(const m of ['sehirler','rehberler','araclar','pasaport'])if(var_(L+'/'+m+'/index.html'))y.push(['/'+L+'/'+m+'/','hub']);
   return y;
 }
 const PGOV=((fs.readFileSync(path.join(ROOT,'kaynak/rehber/shell.html'),'utf8').match(/const PGOV = \{([^}]*)\}/)||[])[1]||'').match(/[A-Z]{2}(?=:)/g)||[];

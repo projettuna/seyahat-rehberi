@@ -1686,7 +1686,7 @@ function viewCity(iso, id){
   const pk = ((RH.pratik||{}).kart||[]).find(x=>x && x.k==="acil" && ltk(x.v));
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).split(/(?<=\.)\s/)[0])+'</li>');
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'</div>';
+  h += '<div class="stintro">'+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button></div></div>';
   const S = [];
   { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -1705,7 +1705,8 @@ function viewCity(iso, id){
   S.push(["ulkeye", fmt(zu("ulkeGenel"),{c:nm}), '<a class="lrow" href="'+up+'"><span>'+esc(fmt(zu("ulkeGenelD"),{c:nm}))+'</span>'+ico("arrow","arrow")+'</a>'+(ot.length?'<p class="stoth">'+esc(zu("digerSehir"))+': '+ot.map(x=>'<a href="'+cityLink(iso, x.id)+'">'+esc(cityAd(x))+'</a>').join(" · ")+'</p>':'')]);
   S.forEach(x=>{ x[2] = srcFold(x[2]); });
   h += '<nav class="jump cjump" aria-label="'+esc(cn)+'">'+S.filter(x=>x[0]!=="ulkeye").map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
-  return h + S.map(x=>csec(x[0], x[1], x[2])).join("");
+  const oc = (ULKE.ulkeler||{})[iso] || {};
+  return h + S.map(x=>csec(x[0], x[1], x[2])).join("") + pguide(iso, cn, oc.ft, RH, Object.assign({}, Z, {bolgeler:[b]}), RS.from || "", oc);
 }
 // Şehirler sayfası: veri/ulke-rehber/sehirler.json (kaynak/rehber/sehir-sayfa.py üretir). Şehir verisi şimdilik tr ve en.
 let SEHIRLER = null;

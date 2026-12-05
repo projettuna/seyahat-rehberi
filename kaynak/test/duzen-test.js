@@ -52,6 +52,8 @@ function denetle(){
       out.push(`${yer}üst üste binen metin: ${[ad(A.e),ad(B.e)].sort().join(' ↔ ')}`);}}
     // 3) Yatay taşma
     if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)out.push(`${yer}sayfa yatayda taşıyor: ${doc.documentElement.scrollWidth}>${doc.documentElement.clientWidth}px`);
+    // 4) Telefonda yatay kayan menü olmaz (Tuna 5.12: bölüm menüsü tek bakışta görünmeli)
+    if(innerWidth<=480)for(const e of doc.querySelectorAll('nav,.jump,.cjump,[role=tablist]')){if(e.offsetParent!==null&&e.scrollWidth>e.clientWidth+1)out.push(`${yer}telefonda yatay kayan menü: ${ad(e)} ${e.scrollWidth}>${e.clientWidth}px`);}
   };
   tara(document,'');
   document.querySelectorAll('iframe').forEach(f=>{try{f.contentDocument&&tara(f.contentDocument,'modül: ')}catch(e){}});

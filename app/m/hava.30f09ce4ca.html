@@ -144,7 +144,7 @@ const LABELS = () => `<div class="lab" role="img" aria-label="${esc(U("lab"))}">
 function render(){
   const k = tab();
   document.getElementById("tabs").innerHTML = ["hava","grev"].map(t => `<a class="chip" role="tab" href="#${t}" aria-selected="${t===k}" aria-pressed="${t===k}">${esc(U(t))}</a>`).join("");
-  document.getElementById("list").innerHTML = D.maddeler.filter(m => m.sekme === k && !(m.id === "mgm" && (() => { try { const r = JSON.parse(localStorage.getItem("vt-rota") || "{}"); return !!(r.sel && r.from && r.from !== "TR" && r.to !== "TR"); } catch(e) { return false; } })())).map(m => {
+  document.getElementById("list").innerHTML = D.maddeler.filter(m => m.sekme === k).map(m => {
     const [t, d] = T[L][m.id];
     const src = m.kaynak.map(x => { const [ad,u] = D.kaynaklar[x]; return `<a href="${u}" target="_blank" rel="noopener">${esc(L==="tr"?ad:host(u))}</a>`; }).join(" · ");
     const go = m.rehber ? `<a href="${SITE}${m.rehber}" data-rehber="${m.rehber}" target="_top">${esc(U("open"))} →</a>` : "";

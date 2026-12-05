@@ -10,14 +10,13 @@ red = json.load(open(os.path.join(D, "red.json")))["red"]
 liste = json.load(open(os.path.join(D, "liste.json")))["ulkeler"]
 liste = {**liste, "EU": "European Union"}
 # Ülke başına aranacak yer adları (başlıkta geçen): genel arama ülke adını dikkate almadığı için elle yazıldı.
-ARA = {"AO": ["Luanda", "Kalandula"], "BD": ["Dhaka", "Sundarbans", "Cox's Bazar"], "BJ": ["Cotonou", "Ganvie", "Ouidah"], "CD": ["Kinshasa", "Nyiragongo", "Virunga"],
- "CI": ["Abidjan", "Yamoussoukro"], "CM": ["Yaoundé", "Douala", "Mount Cameroon"], "DJ": ["Djibouti", "Lake Assal"], "DM": ["Roseau", "Dominica"], "EU": ["Berlaymont", "Brussels skyline"],
- "GA": ["Libreville", "Gabon"], "GQ": ["Malabo", "Bioko"], "GY": ["Kaieteur", "Georgetown Guyana"], "HT": ["Citadelle Laferrière", "Port-au-Prince", "Labadee"],
- "JM": ["Kingston Jamaica", "Negril", "Blue Mountains Jamaica"], "KKTC": ["Kyrenia", "Girne", "Bellapais"], "KW": ["Kuwait Towers", "Kuwait City"], "KZ": ["Almaty", "Astana", "Charyn"],
- "MH": ["Majuro", "Marshall Islands"], "MP": ["Saipan"], "MR": ["Nouakchott", "Chinguetti"], "MW": ["Lake Malawi", "Lilongwe", "Mulanje"], "NI": ["Granada Nicaragua", "Ometepe", "León Nicaragua"],
- "NO": ["Geirangerfjord", "Lofoten", "Bergen Bryggen"], "NR": ["Nauru"], "PW": ["Palau", "Rock Islands"], "PY": ["Asunción", "Encarnación"], "SB": ["Honiara", "Solomon Islands"],
- "SE": ["Stockholm", "Gamla stan"], "SO": ["Mogadishu", "Hargeisa", "Laas Geel"], "SV": ["San Salvador", "Suchitoto", "Santa Ana volcano"], "TL": ["Dili", "Cristo Rei Dili"],
- "UY": ["Montevideo", "Punta del Este", "Colonia del Sacramento"], "UZ": ["Registan", "Samarkand", "Bukhara", "Khiva"], "VU": ["Port Vila", "Vanuatu"], "YE": ["Sana'a", "Shibam", "Socotra"]}
+ARA = {"BD": ["Dhaka skyline", "Sajek", "Ratargul", "Lalbagh Fort", "Sixty Dome Mosque"], "DM": ["Scotts Head", "Trafalgar Falls", "Roseau Dominica", "Portsmouth Dominica"],
+ "GQ": ["Malabo cathedral", "Pico Basilé", "Malabo", "Bata Equatorial Guinea"], "GA": ["Lopé", "Pointe Denis", "Libreville", "Port-Gentil", "Loango"],
+ "JM": ["Dunn's River", "Montego Bay", "Port Antonio", "Ocho Rios", "Negril beach"], "MH": ["Majuro lagoon", "Arno Atoll", "Laura Majuro", "Majuro"],
+ "MR": ["Chinguetti", "Ouadane", "Banc d'Arguin", "Atar Mauritania", "Richat"], "NR": ["Anibare", "Nauru island", "Buada", "Nauru"],
+ "PY": ["Asunción skyline", "Palacio de los López", "Trinidad Paraguay", "Asunción", "Saltos del Monday"], "SB": ["Gizo", "Marovo", "Honiara", "Guadalcanal beach", "Solomon Islands"],
+ "UY": ["Montevideo skyline", "Rambla Montevideo", "Colonia del Sacramento", "Punta del Este", "Palacio Salvo"], "VU": ["Mount Yasur", "Champagne Beach", "Efate", "Port Vila", "Espiritu Santo"],
+ "MP": ["Saipan beach", "Managaha", "Bird Island Saipan", "Banzai Cliff", "Tinian"]}
 def bul(s, n=30):
     try:
         r = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "list": "search", "srnamespace": 6, "srlimit": n, "srsearch": s}))
@@ -28,6 +27,7 @@ W = wd(); out = {}
 for iso, ad in liste.items():
     if iso in kaynak and kaynak[iso].get("onay"): continue
     if iso in kaynak and not kaynak[iso].get("oto"): continue
+    if iso not in ARA: continue
     w = W.get(iso, {}); rd = set(red.get(iso, []))
     ham = []
     for y in ARA.get(iso, [ad]):

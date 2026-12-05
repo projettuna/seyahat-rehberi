@@ -73,6 +73,19 @@ ORTAK = {
  "ar": "عند النقر على رابط تسويق بالعمولة، يمر التحويل عبر خوادم شبكة تسويق بالعمولة (مثل Travelpayouts وAwin) وخوادم الشريك. وهؤلاء يتتبعون النقرة وأي حجز لاحق على مواقعهم باستخدام ملفات تعريف الارتباط والبكسلات وتقنيات مشابهة، ويستخدمون ذلك لحساب العمولة ويعالجونه وفق سياسات الخصوصية الخاصة بهم. يبدأ هذا التتبع على موقعهم عند فتح الرابط وليس على موقعنا، ويمكنك تقييده من إعدادات ملفات تعريف الارتباط في متصفحك.",
  "zh": "当您点击联盟推广链接时，跳转会经过联盟网络（如 Travelpayouts、Awin）和合作伙伴的服务器。他们会在自己的网站上使用 Cookie、像素及类似技术追踪该点击及之后的预订，用于计算佣金，并按其各自的隐私政策处理。这种追踪在您打开链接后于对方网站上开始，而不是在我们的网站上；您可以在浏览器的 Cookie 设置中加以限制。",
  "ja": "アフィリエイトリンクをクリックすると、転送はアフィリエイトネットワーク（例：Travelpayouts、Awin）と提携先のサーバーを経由します。これらは自社サイト上でクッキー、ピクセルなどの技術によりクリックとその後の予約を追跡し、手数料の計算に使い、各自のプライバシーポリシーに従って取り扱います。この追跡はリンクを開いた時点で相手のサイト上で始まり、当サイト上では行われません。ブラウザのクッキー設定で制限できます。"}
+# GetYourGuide ortaklık cümlesi (Ticaret brifi 5.12.2026, hukuk/../ticaret/getyourguide-baglantilar-2026-12-05.md)
+GYG = {
+"tr":"Tur ve etkinlik bağlantılarımızdan bazıları GetYourGuide ortaklık bağlantısıdır; tıkladığınızda GetYourGuide, satışı bize atfetmek için bağlantıdaki ortak kimliğini (partner_id) kullanır. Bize kişisel verinizi iletmez.",
+"en":"Some of our tour and activity links are GetYourGuide affiliate links; when you click, GetYourGuide uses the partner ID in the link to attribute the booking to us. It does not send us your personal data.",
+"de":"Einige unserer Links zu Touren und Aktivitäten sind GetYourGuide-Partnerlinks; wenn Sie klicken, nutzt GetYourGuide die Partner-ID im Link, um uns die Buchung zuzuordnen. Ihre personenbezogenen Daten werden uns nicht übermittelt.",
+"fr":"Certains de nos liens vers des visites et activités sont des liens d’affiliation GetYourGuide ; lorsque vous cliquez, GetYourGuide utilise l’identifiant partenaire du lien pour nous attribuer la réservation. Il ne nous transmet pas vos données personnelles.",
+"nl":"Sommige van onze links naar tours en activiteiten zijn affiliatelinks van GetYourGuide; als u klikt, gebruikt GetYourGuide de partner-ID in de link om de boeking aan ons toe te rekenen. Uw persoonsgegevens worden niet aan ons doorgegeven.",
+"es":"Algunos de nuestros enlaces a tours y actividades son enlaces de afiliado de GetYourGuide; al hacer clic, GetYourGuide usa el identificador de socio del enlace para atribuirnos la reserva. No nos envía sus datos personales.",
+"it":"Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fai clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i tuoi dati personali.",
+"ru":"Некоторые наши ссылки на экскурсии и развлечения — партнёрские ссылки GetYourGuide; при переходе GetYourGuide использует партнёрский идентификатор в ссылке, чтобы засчитать бронирование нам. Ваши персональные данные нам не передаются.",
+"ar":"بعض روابط الجولات والأنشطة لدينا هي روابط تسويق بالعمولة من GetYourGuide؛ عند النقر تستخدم GetYourGuide معرّف الشريك في الرابط لنسب الحجز إلينا، ولا ترسل إلينا بياناتك الشخصية.",
+"zh":"我们的部分游览和活动链接是 GetYourGuide 联盟链接；点击后，GetYourGuide 会使用链接中的合作伙伴 ID 将预订归属于我们，不会向我们发送您的个人数据。",
+"ja":"ツアーやアクティビティへのリンクの一部は GetYourGuide のアフィリエイトリンクです。クリックすると、GetYourGuide はリンク内のパートナーIDを使って予約を当サイトに帰属させます。お客様の個人データが当サイトに送られることはありません。"}
 OLCUM = {
  "tr": "İzin verdiyseniz, bir ortaklık (reklam) bağlantısına tıkladığınızda hangi firmaya, sayfanın hangi bölümünden ve hangi dilde tıklandığı da Google Analytics'e olay olarak kaydedilir. Bunu, ortaklık gelirinin hangi sayfalardan geldiğini görmek için kullanırız. Ayrıca ortaklık bağlantısına yalnızca tıklamanın hangi sayfa ve dilden geldiğini gösteren bir etiket ekleriz; bu etiket sizinle ilgili hiçbir bilgi içermez ve izin vermeseniz de eklenir.",
  "en": "If you have consented, when you click an affiliate (advertising) link, the company, the part of the page and the language are also recorded as an event in Google Analytics. We use this to see which pages generate affiliate income. We also add a tag to affiliate links that shows only the page and language the click came from; this tag contains no information about you and is added even if you do not consent.",
@@ -94,6 +107,7 @@ for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", 
     d["gizlilik"]["bolumler"][4][1].append(ROTA[l])
     d["gizlilik"]["bolumler"][4][1].append(HARITA[l])
     d["gizlilik"]["bolumler"][6][1].append(ORTAK[l])
+    d["gizlilik"]["bolumler"][6][1].append(GYG[l])
     # OLCUM yalnız ortak_tik ölçümü sitede olunca eklenir (Hukuk 5.12)
     for k in ("gizlilik", "kosullar"):
         assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]), (l, k)

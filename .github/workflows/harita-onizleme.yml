@@ -1,7 +1,10 @@
 # Ürün ve Site: rota haritası önizlemesi. Bulut oturumları OSM döşemelerine erişemediği için dal üzerinde
 # gerçek döşemelerle ekran görüntüsü ve PDF sayfaları üretip .onizleme/ altına işler (birleştirmeden önce silinir).
 name: Harita onizleme
-on: workflow_dispatch
+on:
+  push:
+    branches: [claude/project-thread-mnwqpr]
+    paths: ['.github/onizleme/**']
 permissions:
   contents: write
 jobs:

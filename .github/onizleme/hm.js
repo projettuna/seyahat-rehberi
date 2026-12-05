@@ -13,3 +13,4 @@ await p.evaluate(()=>{window.print=()=>{window.__pr=1};document.getElementById('
 await p.waitForFunction(()=>window.__pr,null,{timeout:15000});info.pgmaps=await p.evaluate(()=>document.querySelectorAll('.pg .plmap.lf').length);info.pgtiles=await p.evaluate(()=>document.querySelectorAll('.pg .leaflet-tile-loaded').length);
 await p.emulateMedia({media:'print'});await p.waitForTimeout(800);await p.pdf({path:O+'/rehber.pdf',preferCSSPageSize:true,printBackground:true});
 info.errs=errs;console.log(JSON.stringify(info));await b.close();})();
+// tetik 1

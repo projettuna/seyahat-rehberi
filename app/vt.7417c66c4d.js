@@ -1342,9 +1342,9 @@ function openReport(){
     const mailto = "mailto:iletisim@verotrip.com?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(body);
     const bitti = t => { d.innerHTML = '<div class="repthanks"><p>'+esc(t)+'</p><div class="repact"><button type="button" class="primary" id="repclose">'+esc(rp(9))+'</button></div></div>'; d.querySelector("#repclose").onclick = () => d.close(); };
     sb.disabled = true; sb.textContent = rp2(3);
-    fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"},
-      body: JSON.stringify({access_key:"b37f8dbb-e681-44c8-8eae-9ad99187eeac", subject:konu, from_name:"VeroTrip hata bildirimi", replyto: mail || undefined, email: mail || undefined,
-        sayfa: location.href, bolum: document.title||"", pasaport: RS.from || "-", dil: L, son_kontrol: repDate(), ne_yanlis: w, kaynak: src || "-", botcheck: false})})
+    const fd = new FormData(); Object.entries({access_key:"b37f8dbb-e681-44c8-8eae-9ad99187eeac", subject:konu, from_name:"VeroTrip hata bildirimi", replyto: mail || undefined, email: mail || undefined,
+        sayfa: location.href, bolum: document.title||"", pasaport: RS.from || "-", dil: L, son_kontrol: repDate(), ne_yanlis: w, kaynak: src || "-"}).forEach(([k,v])=>{ if (v!==undefined) fd.append(k, v); });
+    fetch("https://api.web3forms.com/submit", {method:"POST", body: fd}) // FormData: tarayıcı ön uçuş (CORS preflight) yapmaz
       .then(r=>r.json()).then(j=>{ if (j && j.success) bitti(rp2(1)); else throw 0; })
       .catch(()=>{ sb.disabled = false; sb.textContent = rp2(4); sb.onclick = ev=>{ ev.preventDefault(); location.href = mailto; bitti(rp(6)); }; });
   });

@@ -181,17 +181,18 @@ async function ozellikler(b){
     const r=await p.goto(BASE+'/yok-boyle-bir-sayfa/');if(BASE.startsWith('https')&&r.status()!==404)return `Olmayan sayfa HTTP ${r.status()} döndü`;
   });
   // Hata bildir formu
-  await dene('Hata bildir','İçerik','"Hata mı gördünüz?" formu açılıyor ve e-posta taslağı hazırlıyor',async()=>{
-    await p.goto(BASE+'/tr/esim/');await p.click('#repbtn');await bekle(300);
-    if(!await p.evaluate(()=>document.querySelector('#repdlg')?.open))return 'Form penceresi açılmadı';
-    const alan=await p.$$('#repform textarea, #repform input:not([type=hidden])');if(!alan.length)return 'Formda alan yok';
-    await p.fill('#repform textarea','Test: otomatik işlev testi');
-    const mail=await p.evaluate(()=>new Promise(res=>{let u='';const o=window.open;window.open=x=>{u=String(x);return null};const desc=Object.getOwnPropertyDescriptor(Location.prototype,'href');
-      document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(a){u=a.href;e.preventDefault();}},true);
-      const f=document.querySelector('#repform');f.addEventListener('submit',e=>{setTimeout(()=>res(u||document.querySelector('#repform a[href^="mailto:"],#repdlg a[href^="mailto:"]')?.href||'gonderildi'),300)},{once:true});
-      const s=f.querySelector('[type=submit],button:not([type=button])');s?s.click():f.requestSubmit();setTimeout(()=>res(u||'yanıt yok'),1500);}));
-    if(mail==='yanıt yok')return 'Gönder düğmesi bir şey yapmadı';
-    if(mail.startsWith('mailto:')&&!/verotrip\.com/.test(mail))return `E-posta adresi beklenmedik: ${mail.slice(0,80)}`;
+  // Hata bildir (Tuna 5.12): site içinden Web3Forms'a gider. Testte servis taklit edilir, gerçek e-posta gönderilmez.
+  await dene('Hata bildir','İçerik','"Hata mı gördünüz?" formu açılıyor, site içinden gönderiyor (sayfa, pasaport, dil ekli), teşekkür gösteriyor',async()=>{
+    let giden=null;await p.route('https://api.web3forms.com/**',r=>{giden=r.request().postData()||'';r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"success":true}'});});
+    try{
+      await p.goto(BASE+'/tr/esim/');await p.click('#repbtn');await bekle(300);
+      if(!await p.evaluate(()=>document.querySelector('#repdlg')?.open))return 'Form penceresi açılmadı';
+      if(!await p.$('#repmail'))return 'İsteğe bağlı e-posta alanı yok';
+      await p.fill('#repform textarea','Test: otomatik işlev testi');await p.click('#repsend');await bekle(800);
+      if(!giden)return 'Gönder düğmesi bildirimi göndermedi';
+      for(const k of ['access_key','sayfa','pasaport','dil','ne_yanlis'])if(!giden.includes(k))return `Gönderilen bildirimde ${k} yok`;
+      const t=await p.evaluate(()=>document.querySelector('#repdlg')?.innerText||'');if(!/Teşekkürler/.test(t))return 'Teşekkür mesajı çıkmadı: '+t.slice(0,80);
+    }finally{await p.unroute('https://api.web3forms.com/**');}
   });
   // Doğrulayıcı
   await dene('Bu site resmi mi?','İçerik','Resmi adres "resmi listede", taklit adres uyarı, bilinmeyen adres "bilgi yok" diyor',async()=>{

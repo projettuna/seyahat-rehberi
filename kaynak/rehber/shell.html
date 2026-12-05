@@ -1081,7 +1081,7 @@ const ULKEUI = __ULKEUI__;
 const uu = k => ((ULKEUI[L]||{})[k] ?? ULKEUI.en[k]);
 const fmt = (s, o) => String(s).replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 let _dn = {};
-const cName = iso => { try { _dn[L] = _dn[L] || new Intl.DisplayNames([L], {type:"region"}); const n = _dn[L].of(iso); if (n && n !== iso) return n; } catch(e) {} const o = ULKE.ulkeler[iso]||{}; return (L==="tr" ? o.ad : o.en) || o.en || o.ad || iso; };
+const cName = iso => { try { _dn[L] = _dn[L] || new Intl.DisplayNames([L], {type:"region"}); const n = _dn[L].of(iso); if (n && n !== iso) return n; } catch(e) {} const o = ULKE.ulkeler[iso]||{}; return (L==="tr" ? o.ad : (o.adl && o.adl[L]) || o.en) || o.en || o.ad || iso; };
 const fotoP = iso => (location.protocol==="file:"?"":"/")+"foto/"+iso.toLowerCase();
 const PPC = {umuma:"bordo", hususi:"yesil", hizmet:"gri", diplomatik:"siyah"};
 const ppSrc = k => { const s = ((ULKE.pt||{}).kaynaklar||{})[k]; return s ? '<a class="src" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(uu("ptSrc"))+'</a>' : ''; };

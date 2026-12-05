@@ -797,7 +797,8 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
   .pg-cover{margin:0!important}
   .pg{display:block;font-size:9.5pt;line-height:1.45;color:#1a1a1a}
   .pg-page{break-before:page}
-  .pg-cover{page:pgcover;break-before:auto;position:relative;height:210mm;width:148mm;margin:0;overflow:hidden;color:#fff}
+  .pg,.pg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg-cover{page:pgcover;break-before:auto;position:relative;height:210mm;width:148mm;margin:0;overflow:hidden;color:#fff}
   .pg-cbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .pg-kol{position:absolute;inset:0 0 56mm 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr 1fr;gap:1.2mm;background:#fff}
   .pg-kol.k2{grid-template-rows:1.6fr 1fr}
@@ -1037,7 +1038,7 @@ function renderChrome(){
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
   document.getElementById("footbrand").innerHTML = document.querySelector(".brand .mark").innerHTML + '<span>'+ui("brand")+'</span>';
-  document.getElementById("footnav").innerHTML = DSEC.map(s=>'<a href="#'+s.id+'">'+esc(sAd(s))+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
+  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")], ["araclar", zu("araclar")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
   const bz = document.getElementById("bizl"); if (bz && KURUMSAL){ bz.hidden = false; bz.href = "/"+L+"/kurumsal/"; bz.textContent = yui("biz"); }
   try { renderChip(); } catch(e) {}

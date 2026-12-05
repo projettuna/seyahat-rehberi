@@ -85,14 +85,14 @@ OLCUM = {
  "zh": "如果您已同意，当您点击联盟推广（广告）链接时，公司、页面位置和语言也会作为事件记录在 Google Analytics 中。我们借此了解哪些页面带来联盟收入。我们还会在联盟链接中添加一个仅表明点击来自哪个页面和语言的标签；该标签不含任何关于您的信息，即使您未同意也会添加。",
  "ja": "同意いただいた場合、アフィリエイト（広告）リンクをクリックすると、提携先、ページ内の位置、言語もイベントとして Google Analytics に記録されます。どのページがアフィリエイト収入につながるかを把握するために使います。また、アフィリエイトリンクには、クリック元のページと言語だけを示すタグを付けます。このタグにお客様に関する情報は含まれず、同意がなくても付与されます。"}
 out = {"_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
-       "guncelleme": "2026-11-29", "kunye_veri": KUNYE_VERI}
+       "guncelleme": "2026-12-05", "kunye_veri": KUNYE_VERI}
 for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", ES), ("it", IT), ("ru", RU), ("ar", AR), ("zh", ZH), ("ja", JA)]:
     d = dict(d); d["cerez_aktarim"] = AKTARIM[l]; d["kunye"] = KUNYE[l]; d["nav"] = dict(d["nav"], kunye=KUNYE[l]["nav"])
     import copy; d["gizlilik"] = copy.deepcopy(d["gizlilik"])
     v = d["gizlilik"]["bolumler"][0][1]; v[0] = v[0] + " " + KUNYE_VERI["adres"] + " · " + KUNYE_VERI["tel"]
     d["gizlilik"]["bolumler"][4][1].append(ROTA[l])
     d["gizlilik"]["bolumler"][6][1].append(ORTAK[l])
-    d["gizlilik"]["bolumler"][3][1].insert(1, OLCUM[l])
+    # OLCUM yalnız ortak_tik ölçümü sitede olunca eklenir (Hukuk 5.12)
     for k in ("gizlilik", "kosullar"):
         assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]), (l, k)
     out[l] = d

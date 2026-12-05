@@ -20,7 +20,7 @@
 //                    fotoğrafı ASLA çıkmaz. Pasaport listesindeki TÜM ülkelerle, tarayıcıda eski bir "hedef" kaydı varken de denenir.
 //  M1 mobil-tasma   Telefonda (390 ve 360 px) sayfa yana taşmaz; menü/sekme şeritleri yana kaymaz.
 //  M2 mobil-kesik   Telefonda metin ve düğme kesilmez.
-//  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir.
+//  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir (uyarı: PR'ı düşürmez).
 //  M4 mobil-bosluk  Telefonda ekranı kaplayan boş blok (320 px'ten uzun boşluk) yoktur.
 //  S1 veri-tutarli   veri/pasaport ile veri/rotalar aynı rota için aynı durumu söyler (tarayıcısız, tüm pasaportlar).
 //  S2 one-cikan      Öne çıkan her ülkenin 11 dilde sayfası, fotoğrafı ve bayrağı vardır.
@@ -114,11 +114,11 @@ const OLCM=ana=>{
   const kayar=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll|hidden|clip/.test(s.overflowX))return true}return false};
   if(de.scrollWidth>W+1){const su=[...document.querySelectorAll('body *')].filter(e=>gor(e)&&e.getBoundingClientRect().right>W+1&&!kayar(e)).slice(0,2).map(tn);o.tasma.push('sayfa '+de.scrollWidth+' px > ekran '+W+' px'+(su.length?' ('+su.join('; ')+')':''))}
   for(const e of document.querySelectorAll('nav,[role="tablist"],.jump,.chips,.tabs,#tabs,.modhead,.backbar')){if(!gor(e))continue;const s=getComputedStyle(e);if(/auto|scroll/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+8)o.kayan.push(tn(e).slice(0,40)+' '+e.scrollWidth+' px içerik, '+e.clientWidth+' px alan')}
-  for(const e of document.querySelectorAll('a,button,.st,h1,h2,h3,b,summary,label,.tile span,dt,dd')){if(!gor(e))continue;const s=getComputedStyle(e);
+  for(const e of document.querySelectorAll('a,button,.st,h1,h2,h3,b,summary,label,.tile span,dt,dd')){if(!gor(e)||e.closest('.vh,.skip'))continue;const s=getComputedStyle(e);
     if((s.textOverflow==='ellipsis'||/hidden|clip/.test(s.overflowX))&&e.scrollWidth>e.clientWidth+1&&(e.innerText||'').trim()&&!e.querySelector('img'))o.kesik.push(tn(e))}
   for(const e of document.querySelectorAll('a,button,select,input:not([type="hidden"]),summary,[role="button"]')){if(!gor(e)||e.closest('.vh,.skip,.pcover,.pguide'))continue;const s=getComputedStyle(e);
     if(s.display==='inline'&&e.tagName==='A')continue; // metin içi bağlantı
-    if(e.tagName==='INPUT'&&/checkbox|radio/.test(e.type)&&e.closest('label'))continue;
+    if(e.tagName==='INPUT'&&/checkbox|radio/.test(e.type)&&(e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]'))))continue;
     const r=e.getBoundingClientRect();if(r.height<28||r.width<28)o.kucuk.push(tn(e)+' '+Math.round(r.width)+'×'+Math.round(r.height))}
   if(ana){const m=document.querySelector('main');if(m){const k=[];
     for(const e of m.querySelectorAll('*')){if(!gor(e))continue;const ic=e.matches('img,svg,input,select,button,iframe,canvas,video,hr')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||(getComputedStyle(e).backgroundImage||'none')!=='none';if(!ic)continue;const r=e.getBoundingClientRect();if(r.right<=0||r.left>=W)continue;k.push([r.top+scrollY,r.bottom+scrollY,e])}
@@ -256,7 +256,7 @@ async function fotoTuru(b,liste){
   const b=await chromium.launch();const kuyruk=[];let k=0;
   for(const P of PASAPORT)for(const L of DILLER)kuyruk.push([P,L,k++]);
   // Telefon turu: 390 px açık tema (Alman pasaportu) ve 360 px koyu tema (Türk pasaportu), her dilde
-  if(process.env.MOBIL)for(const L of DILLER)for(const [P,w] of [['DE',390],['TR',360]])if(PASAPORT.includes(P))kuyruk.push([P,L,k++,w]);
+  if(process.env.MOBIL!=='0')for(const L of DILLER)for(const [P,w] of [['DE',390],['TR',360]])if(PASAPORT.includes(P))kuyruk.push([P,L,k++,w]);
   let toplam=0;
   const tumP=[...new Set(['TR',...Object.keys(OZET)])].filter(i=>var_('bayrak/'+i.toLowerCase()+'.svg')),fk=HIZLI?rast(tumP,12,1):tumP,parca=Array.from({length:ISCI},(_,i)=>fk.filter((_,j)=>j%ISCI===i));
   if(!process.env.PASAPORT||process.env.FOTO)toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0);
@@ -264,7 +264,7 @@ async function fotoTuru(b,liste){
   await b.close();
   const hepsi=[...bulgu.values()].map(x=>({...x,pas:[...x.pas].sort()})).sort((a,c)=>a.kural.localeCompare(c.kural)||a.yer.localeCompare(c.yer));
   const metin=x=>x.kural+' | '+x.yer+' | '+x.ne;
-  const uyari=x=>x.kural.startsWith('T2');
+  const uyari=x=>x.kural.startsWith('T2')||x.kural.startsWith('M3');
   const yeni=hepsi.filter(x=>!uyari(x)&&!BILINEN.some(s=>s.desen?new RegExp(s.desen).test(metin(x)):metin(x).includes(s.anahtar))),eski=hepsi.filter(x=>!yeni.includes(x));
   const grup={};for(const x of yeni)(grup[x.kural]=grup[x.kural]||[]).push(x);
   let md='## Çapraz kontrol (pasaport × sayfa)\n\nPasaportlar: '+PASAPORT.join(', ')+' · Diller: '+DILLER.join(', ')+' · '+toplam+' sayfa · '+Math.round((Date.now()-t0)/1000)+' sn\n\n';

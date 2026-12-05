@@ -10,13 +10,8 @@ red = json.load(open(os.path.join(D, "red.json")))["red"]
 liste = json.load(open(os.path.join(D, "liste.json")))["ulkeler"]
 liste = {**liste, "EU": "European Union"}
 # Ülke başına aranacak yer adları (başlıkta geçen): genel arama ülke adını dikkate almadığı için elle yazıldı.
-ARA = {"BD": ["Dhaka skyline", "Sajek", "Ratargul", "Lalbagh Fort", "Sixty Dome Mosque"], "DM": ["Scotts Head", "Trafalgar Falls", "Roseau Dominica", "Portsmouth Dominica"],
- "GQ": ["Malabo cathedral", "Pico Basilé", "Malabo", "Bata Equatorial Guinea"], "GA": ["Lopé", "Pointe Denis", "Libreville", "Port-Gentil", "Loango"],
- "JM": ["Dunn's River", "Montego Bay", "Port Antonio", "Ocho Rios", "Negril beach"], "MH": ["Majuro lagoon", "Arno Atoll", "Laura Majuro", "Majuro"],
- "MR": ["Chinguetti", "Ouadane", "Banc d'Arguin", "Atar Mauritania", "Richat"], "NR": ["Anibare", "Nauru island", "Buada", "Nauru"],
- "PY": ["Asunción skyline", "Palacio de los López", "Trinidad Paraguay", "Asunción", "Saltos del Monday"], "SB": ["Gizo", "Marovo", "Honiara", "Guadalcanal beach", "Solomon Islands"],
- "UY": ["Montevideo skyline", "Rambla Montevideo", "Colonia del Sacramento", "Punta del Este", "Palacio Salvo"], "VU": ["Mount Yasur", "Champagne Beach", "Efate", "Port Vila", "Espiritu Santo"],
- "MP": ["Saipan beach", "Managaha", "Bird Island Saipan", "Banzai Cliff", "Tinian"]}
+ARA = {"GQ": ["Catedral de Santa Isabel", "Equatorial Guinea", "Bioko", "Annobón", "Guinea Ecuatorial"], "SB": ["Ghizo", "Munda", "Tulagi", "Rennell", "Malaita", "Guadalcanal"],
+ "UY": ["Montevideo", "Plaza Independencia", "Punta del Este", "Cabo Polonio", "Piriápolis"], "NR": ["Anibare Bay", "Nauru coast", "Nauru aerial", "Yaren"]}
 def bul(s, n=30):
     try:
         r = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "list": "search", "srnamespace": 6, "srlimit": n, "srsearch": s}))

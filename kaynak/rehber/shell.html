@@ -723,15 +723,15 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 }
 /* Ülke sayfası zengin bölümler (5.12): tanıtım, bölgeler, yeme içme, kurallar, para, SSS */
-.zhik p{line-height:1.7;margin:0 0 var(--s3);max-width:72ch}
-.zefs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.zhik .zhtx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}.zhik .zhtx p{line-height:1.7;margin:0}.zhik .zhtx p:first-child::first-letter{float:left;font-size:2.9em;line-height:.9;font-weight:700;margin:4px 8px 0 0;color:#b8860b}.zhik .zsub{margin-top:var(--s5)}
+.zefs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .zefs li{background:var(--surface);border:1px solid var(--line);border-left:4px solid #b8860b;border-radius:12px;padding:14px 16px}
 .zefs h4{margin:6px 0 4px;font-size:1rem}
 .zefs p{margin:0;line-height:1.6}
 .zriv{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a6508;background:rgba(184,134,11,.14);border-radius:6px;padding:2px 7px}
 .zoyku{font-size:.94rem;line-height:1.55;color:var(--muted)}
 .zlead{font-size:1.08rem;line-height:1.65;margin:0 0 var(--s2)}
-.zcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.zcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .zcards li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .zcards h3{margin:0;font-size:1.02rem}
 .zcards p{margin:0;line-height:1.5}
@@ -1647,7 +1647,7 @@ const plRoute = x => { const ds = nnOrd(plDur(x.duraklar||[])); if (ds.length<2)
     return (leg?'<li>'+leg.replace('<span class="pleg">','<span class="pleg" style="grid-column:2">')+'</li>':'')+'<li><span class="pn">'+(i+1)+'</span><div><b>'+esc(ltAd(d))+'</b>'+(lt(d.not)?' <span class="pnt">· '+esc(lt(d.not))+'</span>':'')+zmap(d)+'</div></li>'; }).join("")+'</ol><p class="zmap"><a href="'+esc(g)+'" target="_blank" rel="noopener">'+esc(zu("plTum"))+' ↗</a></p>'+[...new Set(ds.map(d=>d.kaynak && d.kaynak.url))].filter(Boolean).map(u=>srcA(ds.find(d=>d.kaynak && d.kaynak.url===u).kaynak, x.kontrol)).join("")+'</div>'; };
 // Hikâye (Tuna 5.12): kısa tarih paragrafları + efsaneler ("Rivayet" etiketli). Her parça kaynaklı; resmî olmayan kaynak işaretli.
 const hikH = x => { if (!x || !x.kaynak || !x.kaynak.url) return ""; const ps = (x.paragraflar||[]).map(lt).filter(Boolean), ef = (x.efsaneler||[]).filter(e=>e && e.kaynak && e.kaynak.url && lt(e.ad) && lt(e.metin)); if (!ps.length) return "";
-  return '<div class="zhik">'+ps.map(p=>'<p>'+esc(p)+'</p>').join("")+srcA(x.kaynak, x.kontrol)+(ef.length?'<h3 class="zsub">'+esc(zu("efsane"))+'</h3><ul class="zefs">'+ef.map(e=>'<li><span class="zriv">'+esc(zu("rivayet"))+'</span><h4>'+esc(lt(e.ad))+'</h4><p>'+esc(lt(e.metin))+'</p>'+srcA(e.kaynak, e.kontrol||x.kontrol)+'</li>').join("")+'</ul>':'')+'</div>'; };
+  return '<div class="zhik"><div class="zhtx">'+ps.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+srcA(x.kaynak, x.kontrol)+(ef.length?'<h3 class="zsub">'+esc(zu("efsane"))+'</h3><ul class="zefs">'+ef.map(e=>'<li><span class="zriv">'+esc(zu("rivayet"))+'</span><h4>'+esc(lt(e.ad))+'</h4><p>'+esc(lt(e.metin))+'</p>'+srcA(e.kaynak, e.kontrol||x.kontrol)+'</li>').join("")+'</ul>':'')+'</div>'; };
 const oykuH = x => lt(x.oyku) && x.oyku_kaynak && x.oyku_kaynak.url ? '<p class="zoyku"><b>'+esc(zu("oyku"))+':</b> '+esc(lt(x.oyku))+'</p>'+srcA(x.oyku_kaynak, x.kontrol) : "";
 const zcards = (xs, ex) => '<ul class="zcards">'+xs.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+oykuH(x)+zmap(x)+(ex?ex(x):'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
 // Ortak tur bağlantısı (Viator): bağlantı olduğu gibi, "Reklam" etiketli; vize bloğundan uzak bölümlerde.

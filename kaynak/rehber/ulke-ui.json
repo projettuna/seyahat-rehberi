@@ -54,7 +54,9 @@
    "ozel": "Özel durum",
    "serbest_dolasim": "Serbest dolaşım",
    "bilgi_yok": "Resmî bilgi yok",
-   "yakinda": "Bilgi yakında"
+   "yakinda": "Bilgi yakında",
+   "dogrulanmadi": "Henüz doğrulanmadı",
+   "kendi": "Kendi ülkeniz"
   },
   "cur": "Para birimi",
   "sos": "Acil numara",
@@ -207,7 +209,9 @@
    "ozel": "Special case",
    "serbest_dolasim": "Free movement",
    "bilgi_yok": "No official info",
-   "yakinda": "Info coming soon"
+   "yakinda": "Info coming soon",
+   "dogrulanmadi": "Not yet verified",
+   "kendi": "Your own country"
   },
   "cur": "Currency",
   "sos": "Emergency number",
@@ -360,7 +364,9 @@
    "ozel": "Sonderfall",
    "serbest_dolasim": "Freizügigkeit",
    "bilgi_yok": "Keine amtliche Angabe",
-   "yakinda": "Infos folgen"
+   "yakinda": "Infos folgen",
+   "dogrulanmadi": "Noch nicht geprüft",
+   "kendi": "Ihr eigenes Land"
   },
   "cur": "Währung",
   "sos": "Notruf",
@@ -513,7 +519,9 @@
    "ozel": "Cas particulier",
    "serbest_dolasim": "Libre circulation",
    "bilgi_yok": "Pas d'info officielle",
-   "yakinda": "Info bientôt"
+   "yakinda": "Info bientôt",
+   "dogrulanmadi": "Pas encore vérifié",
+   "kendi": "Votre propre pays"
   },
   "cur": "Monnaie",
   "sos": "Numéro d'urgence",
@@ -666,7 +674,9 @@
    "ozel": "Bijzonder geval",
    "serbest_dolasim": "Vrij verkeer",
    "bilgi_yok": "Geen officiële info",
-   "yakinda": "Info volgt"
+   "yakinda": "Info volgt",
+   "dogrulanmadi": "Nog niet geverifieerd",
+   "kendi": "Uw eigen land"
   },
   "cur": "Munteenheid",
   "sos": "Alarmnummer",
@@ -819,7 +829,9 @@
    "ozel": "Caso especial",
    "serbest_dolasim": "Libre circulación",
    "bilgi_yok": "Sin información oficial",
-   "yakinda": "Información pronto"
+   "yakinda": "Información pronto",
+   "dogrulanmadi": "Aún sin verificar",
+   "kendi": "Su propio país"
   },
   "cur": "Moneda",
   "sos": "Número de emergencia",
@@ -972,7 +984,9 @@
    "ozel": "Caso particolare",
    "serbest_dolasim": "Libera circolazione",
    "bilgi_yok": "Nessuna info ufficiale",
-   "yakinda": "Info in arrivo"
+   "yakinda": "Info in arrivo",
+   "dogrulanmadi": "Non ancora verificato",
+   "kendi": "Il suo Paese"
   },
   "cur": "Valuta",
   "sos": "Numero di emergenza",
@@ -1125,7 +1139,9 @@
    "ozel": "Особый случай",
    "serbest_dolasim": "Свободное передвижение",
    "bilgi_yok": "Нет официальных данных",
-   "yakinda": "Скоро"
+   "yakinda": "Скоро",
+   "dogrulanmadi": "Пока не проверено",
+   "kendi": "Ваша страна"
   },
   "cur": "Валюта",
   "sos": "Экстренный номер",
@@ -1278,7 +1294,9 @@
    "ozel": "حالة خاصة",
    "serbest_dolasim": "حرية التنقل",
    "bilgi_yok": "لا توجد معلومات رسمية",
-   "yakinda": "المعلومات قريبًا"
+   "yakinda": "المعلومات قريبًا",
+   "dogrulanmadi": "لم يتم التحقق بعد",
+   "kendi": "بلدك"
   },
   "cur": "العملة",
   "sos": "رقم الطوارئ",
@@ -1431,7 +1449,9 @@
    "ozel": "特殊情况",
    "serbest_dolasim": "自由流动",
    "bilgi_yok": "无官方信息",
-   "yakinda": "信息即将提供"
+   "yakinda": "信息即将提供",
+   "dogrulanmadi": "尚未核实",
+   "kendi": "您的本国"
   },
   "cur": "货币",
   "sos": "紧急电话",
@@ -1584,7 +1604,9 @@
    "ozel": "特別なケース",
    "serbest_dolasim": "移動の自由",
    "bilgi_yok": "公式情報なし",
-   "yakinda": "情報準備中"
+   "yakinda": "情報準備中",
+   "dogrulanmadi": "未確認",
+   "kendi": "自国"
   },
   "cur": "通貨",
   "sos": "緊急番号",

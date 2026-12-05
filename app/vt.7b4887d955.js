@@ -109,6 +109,7 @@ const IC = {
   pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
   bell:'<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  rehber:'<path d="M5 5a2 2 0 0 1 2-2h11v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h11v-3"/><path d="M9 7h5"/>',
   firmalar:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/><path d="M2.5 21h19"/>',
   arrow:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
   back:'<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
@@ -131,14 +132,16 @@ const HN = {close:{tr:"Kapat",en:"Close",de:"Schließen",fr:"Fermer",nl:"Sluiten
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
+  document.getElementById("bsl").textContent = ui("h1");
+  { const q = document.getElementById("hq"); q.placeholder = zu("hq"); document.getElementById("hqlbl").textContent = zu("hq"); document.getElementById("hsbtn").setAttribute("aria-label", zu("hq")); }
   document.title = "VeroTrip · " + ui("h1");
-  document.getElementById("brand").parentNode.setAttribute("aria-label", document.getElementById("brand").textContent);
+  document.querySelector(".top .brand").setAttribute("aria-label", document.getElementById("brand").textContent);
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
   const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
   if (inP && hb0) hb0.before(th0, lp0);
-  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"]].map(([id, t, ic])=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(t)+'">'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
+  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["rehberler", zu("rehberler"), "rehber"]].map(([id, t, ic])=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(t)+'">'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   if (inP) document.getElementById("mfoot").append(th0, lp0);
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
@@ -146,7 +149,7 @@ function renderChrome(){
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("h1")+". "+ui("footer");
   document.getElementById("footbrand").innerHTML = document.querySelector(".brand .mark").innerHTML + '<span>'+ui("brand")+'</span>';
-  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
+  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")], ["rehberler", zu("rehberler")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
   const bz = document.getElementById("bizl"); if (bz && KURUMSAL){ bz.hidden = false; bz.href = "/"+L+"/kurumsal/"; bz.textContent = yui("biz"); }
   try { renderChip(); } catch(e) {}
@@ -154,7 +157,7 @@ function renderChrome(){
 // Pasaport çipi (yama 2): "Pasaportum 🇩🇪 · değiştir". Tek kaynak RS.from; pasaport hiçbir şeyden tahmin edilmez.
 function renderChip(){ const c = document.getElementById("ppchip"); if (!c || typeof RS==="undefined") return; const f = RS.from || "";
   c.className = "ppchip"+(f?"":" none");
-  c.innerHTML = (f?flag(f):'<span class="flag any">'+ico("pasaport")+'</span>')+'<span class="pcm">'+esc(yui(f?"ppMine":"ppNone"))+'</span>'+(f?'<span class="pcd" aria-hidden="true">·</span><span class="pcc">'+esc(yui("ppChange"))+'</span>':'<span class="pcc pcs">'+esc(yui("ppNoneS"))+'</span>')+
+  c.innerHTML = (f?flag(f):'<span class="flag any">'+ico("pasaport")+'</span>')+'<span class="pcm">'+esc(yui(f?"ppMine":"ppNone"))+(f?':':'')+'</span>'+(f?'<span class="pcn">'+esc(cName(f))+'</span><span class="pcd" aria-hidden="true">·</span><span class="pcc">'+esc(yui("ppChange"))+'</span>':'<span class="pcc pcs">'+esc(yui("ppNoneS"))+'</span>')+
     '<select id="ppsel" aria-label="'+esc(yui("ppMine"))+'">'+(f?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(f)+'</select>'; }
 document.addEventListener("change", e=>{ if (e.target.id==="ppsel"){ RS.from = e.target.value; RS.touched = 1; RS.guess = 0; rtSave(); renderChip(); show(true); return; }
   if (["rtfrom","clfrom","ppfrom","anyfrom"].includes(e.target.id)) setTimeout(renderChip, 0); });
@@ -355,7 +358,7 @@ function frameFor(id){
   });
   host.appendChild(f); frames[id] = f; return f;
 }
-function isRoute(k){ return k==="ana" || k==="sehirler" || k==="araclar" || (/^ulke-[a-z]{2}-[a-z0-9]+$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5,7).toUpperCase()]) || k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k) || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0) || (/^ulke-[a-z]{2}$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5).toUpperCase()]); }
+function isRoute(k){ return k==="ana" || k==="sehirler" || k==="rehberler" || k==="araclar" || (/^ulke-[a-z]{2}-[a-z0-9]+$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5,7).toUpperCase()]) || k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k) || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0) || (/^ulke-[a-z]{2}$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5).toUpperCase()]); }
 function routeKey(){
   const h = (location.hash||"").slice(1);
   if (!PATHS) return h || "ana";
@@ -630,6 +633,11 @@ const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:
 const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
 // Zengin ülke içeriği (İçerik 5.12): veri/ulke-rehber/XX.json içindeki "zengin"; her madde resmî kaynak + kontrol tarihi taşır. Metin yalnız sayfanın dilinde varsa görünür.
 const ZUI = {
+  rehberler:{tr:"Cep rehberleri",en:"Pocket guides",de:"Taschenführer",fr:"Guides de poche",nl:"Zakgidsen",es:"Guías de bolsillo",it:"Guide tascabili",ru:"Карманные путеводители",ar:"أدلة الجيب",zh:"口袋指南",ja:"ポケットガイド"},
+  rehberlerD:{tr:"Her şehir için yazdırılabilir PDF rehber: gezilecek yerler, rotalar, semtler, ulaşım ve acil durum bilgisi tek dosyada.",en:"A printable PDF guide for every city: sights, routes, areas, transport and emergency info in one file.",de:"Ein druckbarer PDF-Führer für jede Stadt: Sehenswürdigkeiten, Routen, Viertel, Verkehr und Notfallinfos in einer Datei.",fr:"Un guide PDF imprimable pour chaque ville : à voir, itinéraires, quartiers, transports et urgences dans un seul fichier.",nl:"Een printbare PDF-gids voor elke stad: bezienswaardigheden, routes, buurten, vervoer en noodinfo in één bestand.",es:"Una guía PDF imprimible para cada ciudad: qué ver, rutas, barrios, transporte y emergencias en un solo archivo.",it:"Una guida PDF stampabile per ogni città: cosa vedere, percorsi, zone, trasporti ed emergenze in un unico file.",ru:"Печатный PDF-путеводитель по каждому городу: достопримечательности, маршруты, районы, транспорт и экстренная информация в одном файле.",ar:"دليل PDF قابل للطباعة لكل مدينة: المعالم والمسارات والأحياء والمواصلات ومعلومات الطوارئ في ملف واحد.",zh:"每座城市一份可打印的PDF指南：景点、路线、街区、交通和紧急信息尽在一个文件。",ja:"各都市の印刷できるPDFガイド：見どころ、ルート、エリア、交通、緊急情報を1ファイルに。"},
+  pdfAl:{tr:"PDF indir",en:"Get PDF",de:"PDF laden",fr:"PDF",nl:"PDF",es:"PDF",it:"PDF",ru:"PDF",ar:"PDF",zh:"PDF",ja:"PDF"},
+  hq:{tr:"Ülke ya da şehir ara",en:"Search a country or city",de:"Land oder Stadt suchen",fr:"Chercher un pays ou une ville",nl:"Zoek een land of stad",es:"Busca un país o ciudad",it:"Cerca un paese o una città",ru:"Поиск страны или города",ar:"ابحث عن دولة أو مدينة",zh:"搜索国家或城市",ja:"国や都市を検索"},
+  hqYok:{tr:"Sonuç yok",en:"No results",de:"Keine Treffer",fr:"Aucun résultat",nl:"Geen resultaten",es:"Sin resultados",it:"Nessun risultato",ru:"Ничего не найдено",ar:"لا نتائج",zh:"无结果",ja:"該当なし"},
 gnotT:{tr:"Bu pasaport için yeni giriş kuralları",en:"New entry rules for this passport",de:"Neue Einreiseregeln für diesen Pass",fr:"Nouvelles règles d’entrée pour ce passeport",nl:"Nieuwe inreisregels voor dit paspoort",es:"Nuevas normas de entrada para este pasaporte",it:"Nuove regole d’ingresso per questo passaporto",ru:"Новые правила въезда для этого паспорта",ar:"قواعد دخول جديدة لهذا الجواز",zh:"此护照的新入境规定",ja:"このパスポートの新しい入国ルール"},
 hvT:{tr:"Havalimanı",en:"Airport",de:"Flughafen",fr:"Aéroport",nl:"Luchthaven",es:"Aeropuerto",it:"Aeroporto",ru:"Аэропорт",ar:"المطار",zh:"机场",ja:"空港"},
 hvSehre:{tr:"Şehre ulaşım",en:"To the city",de:"In die Stadt",fr:"Vers la ville",nl:"Naar de stad",es:"Al centro",it:"Verso la città",ru:"До города",ar:"إلى المدينة",zh:"前往市区",ja:"市内へ"},
@@ -840,13 +848,39 @@ function viewCity(iso, id){
 let SEHIRLER = null;
 function viewCities(){
   const head = '<section class="sechead"><span class="secico">'+ico("pin")+'</span><h1>'+esc(zu("sehirler"))+'</h1><p class="lede">'+esc(zu("sehirlerD"))+'</p></section>';
-  if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; if (parse().hub==="sehirler") show(true); }); }
+  if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; if (["sehirler","rehberler"].includes(parse().hub)) show(true); }); }
   if (!SEHIRLER) return head;
   const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad));
   if (!xs.length) return head+'<section class="grp"><p class="muted">'+esc(zu("sehirYok"))+'</p><a class="lrow" href="#ulkeler"><span>'+esc(navAd("ulkeler"))+'</span>'+ico("arrow","arrow")+'</a></section>';
   const by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
   return head+Object.keys(by).sort((a,b)=>cName(a).localeCompare(cName(b), L)).map(iso=>'<section class="grp"><h2><a href="#ulke-'+iso.toLowerCase()+'">'+flag(iso)+esc(cName(iso))+'</a></h2><ul class="zcity">'+by[iso].map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
     return '<li><a href="'+cityLink(iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(fmt(zu("rotaSemt"),{r:x.rota||0, s:x.semt||0}))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
+}
+// Cep rehberleri (Tuna 5.12): her şehrin PDF rehberi tek listede. Kart şehir sayfasını açıp PDF'i hazırlar (data-pdfsehir, pdfNext).
+function viewGuides(){
+  const head = '<section class="sechead"><span class="secico">'+ico("rehber")+'</span><h1>'+esc(zu("rehberler"))+'</h1><p class="lede">'+esc(zu("rehberlerD"))+'</p></section>';
+  if (SEHIRLER===null) viewCities();
+  if (!SEHIRLER) return head;
+  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
+  return head+Object.keys(by).sort((a,b)=>cName(a).localeCompare(cName(b), L)).map(iso=>'<section class="grp"><h2><a href="#ulke-'+iso.toLowerCase()+'">'+flag(iso)+esc(cName(iso))+'</a></h2><ul class="zcity">'+by[iso].map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
+    return '<li><a href="'+cityLink(iso, x.id)+'" data-pdfsehir="'+iso+'|'+x.id+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(zu("cep"))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
+}
+// Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
+function hqRun(q){
+  const r = document.getElementById("hres"); if (!r) return; const w = norm(q).trim();
+  if (!w){ r.hidden = true; r.innerHTML = ""; return; }
+  const cs = countryHits(q).slice(0,6).map(({i})=>'<li><a href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span></a></li>');
+  const ss = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && [lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id].some(a=>a && norm(a).includes(w))).slice(0,6).map(x=>'<li><a href="'+cityLink(x.iso, x.id)+'">'+flag(x.iso)+'<b>'+esc(lt(x.ad))+'</b><span class="w">'+esc(cName(x.iso))+'</span></a></li>');
+  r.hidden = false; r.innerHTML = (ss.length||cs.length) ? '<ul>'+ss.concat(cs).slice(0,8).join("")+'</ul>' : '<p class="none">'+esc(zu("hqYok"))+'</p>';
+}
+{ const q = document.getElementById("hq"), r = document.getElementById("hres"), b = document.getElementById("hsbtn");
+  q.addEventListener("focus", ()=>{ if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; hqRun(q.value); }); } });
+  q.addEventListener("input", ()=>hqRun(q.value));
+  q.addEventListener("keydown", e=>{ if (e.key==="Enter"){ const a = r.querySelector("a"); if (a){ location.hash = a.getAttribute("href"); hqClose(); } } else if (e.key==="Escape") hqClose(); });
+  r.addEventListener("click", e=>{ if (e.target.closest("a")) setTimeout(hqClose, 0); });
+  document.addEventListener("click", e=>{ if (!e.target.closest("#hsearch, #hsbtn")){ r.hidden = true; if (document.body.classList.contains("hsopen")) hqClose(); } });
+  b.addEventListener("click", ()=>{ const o = document.body.classList.toggle("hsopen"); b.setAttribute("aria-expanded", o ? "true" : "false"); if (o) q.focus(); });
+  window.hqClose = ()=>{ q.value = ""; r.hidden = true; r.innerHTML = ""; q.blur(); document.body.classList.remove("hsopen"); b.setAttribute("aria-expanded", "false"); };
 }
 // Seyahatini planla: eski üst menü bölümleri (vize, uçuş, kara yolu, fiyat, uyarılar, hazırlık) tek sayfada araç kartları olarak.
 function viewTools(){
@@ -1096,7 +1130,7 @@ function parse(){
   if (k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k)) return {wiz:(k.slice(9)||"").toUpperCase()||null};
   if (/^ulke-[a-z]{2}$/.test(k) && ULKE.ulkeler[k.slice(5).toUpperCase()]) return {ulke:k.slice(5).toUpperCase()};
   if (/^ulke-[a-z]{2}-[a-z0-9]+$/.test(k) && ULKE.ulkeler[k.slice(5,7).toUpperCase()]) return {ulke:k.slice(5,7).toUpperCase(), sehir:k.slice(8)};
-  if (k==="sehirler" || k==="araclar") return {hub:k};
+  if (k==="sehirler" || k==="araclar" || k==="rehberler") return {hub:k};
   if (DSEC.some(s=>s.id===k)) return {sec:k};
   if (OLDSEC[k] && OLDSEC[k]!==k){ history.replaceState(null,"",toUrl(OLDSEC[k])); return {sec:OLDSEC[k]}; }
   for (const id of Object.keys(MODULES)) if (k===id || k.indexOf(id+"-")===0) return {mod:id, sub:k.slice(id.length+1)};
@@ -1156,7 +1190,7 @@ function show(keepScroll){
     const bb = up => '<div class="backbar">'+backBtn(up)+'</div>';
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
     else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
-    else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = bb("ana")+(r.hub==="sehirler" ? viewCities() : viewTools()); }
+    else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);
   }

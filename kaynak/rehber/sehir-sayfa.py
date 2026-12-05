@@ -61,7 +61,7 @@ json.dump({"_not": "kaynak/rehber/sehir-sayfa.py üretir", "sehirler": SEH}, ope
 for l in LANGS:
     u = '/%s/ulkeler/' % l
     write('%s/araclar/index.html' % l, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="https://verotrip.com%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search+location.hash)</script></head><body><a href="%s">%s</a></body></html>' % (l, u, u, u, u, u))
-for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'),):
+for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'), ('rehberler', 'rehberler', 'rehberlerD')):
     tt, dd = zui(tk), zui(dk)
     alts = [(l, '/%s/%s/' % (l, key)) for l in LANGS] + [('x-default', '/en/%s/' % key)]
     for l in LANGS:

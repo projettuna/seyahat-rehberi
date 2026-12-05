@@ -626,6 +626,8 @@ const ZUI = {tanitim:{tr:"Ülkeyi tanıyın",en:"About the country",de:"Das Land
   kalem:{tr:"Kalem",en:"Item",de:"Posten",fr:"Poste",nl:"Post",es:"Concepto",it:"Voce",ru:"Статья",ar:"البند",zh:"项目",ja:"項目"},
   fiyat:{tr:"Fiyat",en:"Price",de:"Preis",fr:"Prix",nl:"Prijs",es:"Precio",it:"Prezzo",ru:"Цена",ar:"السعر",zh:"价格",ja:"価格"},
   kime:{tr:"Kime uygun",en:"Best for",de:"Ideal für",fr:"Idéal pour",nl:"Ideaal voor",es:"Ideal para",it:"Ideale per",ru:"Кому подойдёт",ar:"مناسب لـ",zh:"适合",ja:"おすすめの人"},
+  cep:{tr:"Cep rehberi",en:"Pocket guide",de:"Reiseführer für unterwegs",fr:"Guide de poche",nl:"Zakgids",es:"Guía de bolsillo",it:"Guida tascabile",ru:"Карманный путеводитель",ar:"دليل الجيب",zh:"口袋指南",ja:"ポケットガイド"},
+  icind:{tr:"İçindekiler",en:"Contents",de:"Inhalt",fr:"Sommaire",nl:"Inhoud",es:"Contenido",it:"Indice",ru:"Содержание",ar:"المحتويات",zh:"目录",ja:"目次"},
   sss:{tr:"Sık sorulan sorular",en:"Frequently asked questions",de:"Häufige Fragen",fr:"Questions fréquentes",nl:"Veelgestelde vragen",es:"Preguntas frecuentes",it:"Domande frequenti",ru:"Частые вопросы",ar:"أسئلة شائعة",zh:"常见问题",ja:"よくある質問"}};
 const zu = k => (ZUI[k]||{})[L] || (ZUI[k]||{}).en || k;
 const zok = x => x && x.kaynak && x.kaynak.url && lt(x.metin || x.aciklama);
@@ -737,6 +739,7 @@ function viewCountry(iso){
   { const t = bolum("tanitim"), hz = pk.filter(x=>["para","dil","saat"].includes(x.k)); if (t) t[2] = t[2].replace("<!--HIZLI-->", hz.length ? '<ul class="zfacts">'+hz.map(x=>'<li><b>'+esc(pkl(x))+'</b>'+esc(ltk(x.v) || tx(x.v))+'</li>').join("")+'</ul>' : ""); }
   S.forEach(x=>{ if (x[2] && x[0]!=="vize") x[2] = srcFold(x[2]); });
   const on = S.filter(x=>x[2]);
+  h += '<div class="pcover" aria-hidden="true"><div class="pcb">VeroTrip</div>'+(ft?'<img src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pct">'+flag(iso,"big")+'<div><h1>'+esc(nm)+'</h1><p class="pcs">'+esc(zu("cep"))+'</p></div></div><h2>'+esc(zu("icind"))+'</h2><ol>'+on.filter(x=>x[0]!=="hazirlik").map(x=>'<li>'+esc(x[1])+'</li>').join("")+'</ol><p class="pcd">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?' · '+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2]):'')+'</p></div>';
   h += '<nav class="jump cjump" aria-label="'+esc(nm)+'">'+on.map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
   // Yazdırmada yalnız bağlantı kutusu (modül kısayolu) taşıyan bölüm boş başlık bırakmasın.
   const yalnizKisayol = b => !b.replace(/<div class="tiles">[\s\S]*?<\/a><\/div>/g, "").replace(/<div class="cpdf">[\s\S]*$/, "").trim();

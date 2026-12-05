@@ -21,13 +21,13 @@ IT = {
    ["3. Informazioni che restano sul suo dispositivo", [
     "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi»."]],
    ["4. Quando ci scrive", [
-    "Se scrive a iletisim@verotrip.com trattiamo il suo indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio Forward Email alla nostra casella Gmail (Google).",
+    "Se scrive a iletisim@verotrip.com trattiamo il suo indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio ImprovMX alla nostra casella Gmail (Google).",
     "Finalità: rispondere e gestire la sua richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione."]],
    ["5. Instagram e altri servizi esterni", [
     "Se interagisce con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i suoi dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il suo profilo pubblico e ciò che ci invia.",
     "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se clicca su un link di affiliazione, il partner può riconoscere sul proprio sito che arriva da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il suo consenso."]],
    ["6. Destinatari e trasferimenti all’estero", [
-    "I server dei fornitori sopra indicati (GitHub, Google, Forward Email, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
+    "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
     "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i suoi diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che lei presta dopo essere stato informato di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."]],
    ["7. I suoi diritti", [
     "Ai sensi dell’art. 11 KVKK può sapere se i suoi dati sono trattati e chiedere informazioni, conoscere la finalità e se è rispettata, conoscere i destinatari in Turchia o all’estero, chiedere la rettifica di dati incompleti o inesatti, la cancellazione o distruzione ai sensi dell’art. 7 e la comunicazione di tali operazioni ai destinatari, opporsi a un esito sfavorevole derivante solo da analisi automatizzate e chiedere il risarcimento del danno causato da un trattamento illecito.",
@@ -87,13 +87,13 @@ RU = {
    ["3. Данные, которые остаются на вашем устройстве", [
     "Язык, тема и выбор по cookie хранятся в локальном хранилище браузера. Поездки, отметки и согласия в разделе «Мои поездки» хранятся только на вашем устройстве (IndexedDB) и не отправляются на наш сервер. Если вы разрешите геолокацию, она используется на устройстве только для определения страны и не сохраняется. Эти данные можно удалить в любой момент, очистив данные браузера или кнопкой удаления в «Мои поездки»."]],
    ["4. Когда вы пишете нам", [
-    "Когда вы пишете на iletisim@verotrip.com, мы обрабатываем ваш адрес e-mail, имя (если указано) и содержание сообщения. Входящие письма пересылаются через сервис Forward Email в наш ящик Gmail (Google).",
+    "Когда вы пишете на iletisim@verotrip.com, мы обрабатываем ваш адрес e-mail, имя (если указано) и содержание сообщения. Входящие письма пересылаются через сервис ImprovMX в наш ящик Gmail (Google).",
     "Цель: ответить и выполнить ваш запрос. Правовое основание: необходимость для выполнения запроса и законный интерес (KVKK ст. 5 ч. 2 п. c и f, GDPR ст. 6 ч. 1 п. b и f). Переписка хранится не более 2 лет после закрытия запроса и затем удаляется; при правовом споре — в течение срока исковой давности."]],
    ["5. Instagram и другие внешние сервисы", [
     "Если вы взаимодействуете с нашим аккаунтом Instagram @verotrip.official (подписка, комментарии, сообщения), ваши данные обрабатывает Meta Platforms Ireland Ltd. по своей политике; мы видим только ваш публичный профиль и то, что вы нам отправляете.",
     "На сайте есть ссылки на официальные органы и компании. После перехода действуют правила конфиденциальности того сайта. При переходе по партнёрской ссылке партнёр может распознать на своём сайте, что вы пришли от нас; код отслеживания партнёров мы не размещаем на своём сайте без вашего согласия."]],
    ["6. Получатели и передача за рубеж", [
-    "Серверы указанных поставщиков (GitHub, Google, Forward Email, Meta) находятся за рубежом, в основном в США. Больше мы ни с кем не делимся вашими данными, кроме случаев законного требования уполномоченных органов.",
+    "Серверы указанных поставщиков (GitHub, Google, ImprovMX, Meta) находятся за рубежом, в основном в США. Больше мы ни с кем не делимся вашими данными, кроме случаев законного требования уполномоченных органов.",
     "Если по праву Турции для этих стран нет решения об адекватности, ваши данные там могут быть защищены хуже, местные органы могут получить к ним доступ, а реализовать свои права там может быть сложнее. Передача для статистики основана на вашем явном согласии, данном после информирования об этих рисках (KVKK ст. 9 ч. 6 п. a). Для передачи из ЕС/ЕЭЗ действуют гарантии поставщиков (стандартные договорные условия ЕС, Рамочная программа ЕС–США по защите данных и т. п.)."]],
    ["7. Ваши права", [
     "Согласно ст. 11 KVKK вы можете узнать, обрабатываются ли ваши данные, и запросить сведения, узнать цель обработки и соблюдается ли она, узнать получателей в Турции и за рубежом, потребовать исправить неполные или неверные данные, удалить или уничтожить их по ст. 7 и уведомить об этом получателей, возразить против неблагоприятного результата исключительно автоматизированного анализа и потребовать возмещения вреда от незаконной обработки.",
@@ -153,13 +153,13 @@ AR = {
    ["3. معلومات تبقى على جهازك", [
     "تُحفظ لغتك والمظهر واختيارك لملفات الارتباط في التخزين المحلي للمتصفح. الرحلات والعلامات والموافقات التي تدخلها في «رحلاتي» تُحفظ على جهازك فقط (IndexedDB) ولا تُرسل إلى خادمنا. إذا سمحت بالموقع الجغرافي فيُستخدم على جهازك فقط لمعرفة البلد الذي أنت فيه ولا يُحفظ. يمكنك حذف هذه المعلومات في أي وقت بمسح بيانات المتصفح أو بزر الحذف في «رحلاتي»."]],
    ["4. عندما تراسلنا", [
-    "عندما تكتب إلى iletisim@verotrip.com نعالج بريدك الإلكتروني واسمك (إن ذكرته) ومحتوى رسالتك. تُعاد توجيه الرسائل الواردة عبر خدمة Forward Email إلى صندوقنا في Gmail ‏(Google).",
+    "عندما تكتب إلى iletisim@verotrip.com نعالج بريدك الإلكتروني واسمك (إن ذكرته) ومحتوى رسالتك. تُعاد توجيه الرسائل الواردة عبر خدمة ImprovMX إلى صندوقنا في Gmail ‏(Google).",
     "الغرض: الرد على سؤالك وتنفيذ طلبك. الأساس القانوني: ضرورة ذلك لتنفيذ طلبك والمصلحة المشروعة (KVKK المادة 5/2-ج و-و، GDPR المادة 6/1-ب و-و). تُحفظ المراسلات سنتين كحد أقصى بعد إغلاق الطلب ثم تُحذف، وقد تُحفظ طوال مدة التقادم إذا وُجد نزاع قانوني."]],
    ["5. إنستغرام والخدمات الخارجية الأخرى", [
     "إذا تفاعلت مع حسابنا على إنستغرام ‎@verotrip.official (متابعة، تعليق، رسالة) تعالج Meta Platforms Ireland Ltd. بياناتك وفق سياستها الخاصة، ولا نرى إلا ملفك العام وما ترسله إلينا.",
     "يحتوي الموقع على روابط لجهات رسمية وشركات. عند فتح رابط تنطبق قواعد الخصوصية لذلك الموقع. إذا نقرت على رابط شراكة (Affiliate) فقد يتعرّف الشريك في موقعه على أنك جئت من عندنا، ولا نضع شيفرات التتبع الخاصة بالشركاء في موقعنا دون موافقتك."]],
    ["6. الجهات المتلقية والنقل إلى الخارج", [
-    "تقع خوادم مقدمي الخدمات المذكورين (GitHub وGoogle وForward Email وMeta) خارج تركيا، وغالبًا في الولايات المتحدة. لا نشارك بياناتك مع أي جهة أخرى إلا إذا طلبتها السلطات المختصة طلبًا قانونيًا.",
+    "تقع خوادم مقدمي الخدمات المذكورين (GitHub وGoogle وImprovMX وMeta) خارج تركيا، وغالبًا في الولايات المتحدة. لا نشارك بياناتك مع أي جهة أخرى إلا إذا طلبتها السلطات المختصة طلبًا قانونيًا.",
     "في غياب قرار كفاية لهذه الدول بموجب القانون التركي، قد تكون بياناتك أقل حماية هناك، وقد تصل إليها السلطات المحلية، وقد يصعب عليك ممارسة حقوقك هناك. يستند النقل لأغراض الإحصاء إلى موافقتك الصريحة بعد إعلامك بهذه المخاطر (KVKK المادة 9/6-أ). وفي النقل من الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية تُطبَّق ضمانات مقدمي الخدمات (مثل البنود التعاقدية القياسية للاتحاد الأوروبي أو إطار خصوصية البيانات بين الاتحاد الأوروبي والولايات المتحدة)."]],
    ["7. حقوقك", [
     "بموجب المادة 11 من KVKK يحق لك معرفة ما إذا كانت بياناتك تُعالج وطلب معلومات عنها، ومعرفة غرض المعالجة ومدى الالتزام به، ومعرفة المتلقين داخل تركيا أو خارجها، وطلب تصحيح البيانات الناقصة أو الخاطئة، وحذفها أو إتلافها وفق المادة 7، وإبلاغ المتلقين بذلك، والاعتراض على نتيجة ضارة بك ناتجة حصرًا عن تحليل آلي، والمطالبة بالتعويض عن الضرر الناتج عن معالجة غير قانونية.",
@@ -219,13 +219,13 @@ ZH = {
    ["3. 仅保存在您设备上的信息", [
     "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。"]],
    ["4. 当您给我们写信时", [
-    "当您发送邮件至 iletisim@verotrip.com 时，我们会处理您的邮箱地址、姓名（如提供）和邮件内容。来信通过 Forward Email 服务转发到我们在 Google Gmail 的邮箱。",
+    "当您发送邮件至 iletisim@verotrip.com 时，我们会处理您的邮箱地址、姓名（如提供）和邮件内容。来信通过 ImprovMX 服务转发到我们在 Google Gmail 的邮箱。",
     "目的：回复问题、处理请求。法律依据：处理您的请求所必需及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。通信在请求结束后最多保存 2 年，随后删除；如存在法律纠纷，可在相应诉讼时效期内保存。"]],
    ["5. Instagram 及其他外部服务", [
     "如果您与我们的 Instagram 账号 @verotrip.official 互动（关注、评论、私信），您的数据由 Meta Platforms Ireland Ltd. 按其自身政策处理；我们只能看到您的公开资料和您发给我们的内容。",
     "网站包含指向官方机构和企业的链接。点击后适用该网站自身的隐私规则。如果您点击联盟（affiliate）链接，合作方可在其网站上识别您来自本站；未经您同意，我们不会在本站放置合作方的跟踪代码。"]],
    ["6. 数据接收方与跨境传输", [
-    "上述服务商（GitHub、Google、Forward Email、Meta）的服务器位于境外，主要在美国。除主管机关依法要求外，我们不与任何其他方共享您的数据。",
+    "上述服务商（GitHub、Google、ImprovMX、Meta）的服务器位于境外，主要在美国。除主管机关依法要求外，我们不与任何其他方共享您的数据。",
     "如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到与土耳其同等的保护，当地机关可能访问这些数据，您在当地行使权利也可能更困难。用于访问统计的传输，基于您在知悉上述风险后作出的明确同意（KVKK 第 9 条第 6 款 a 项）。自欧盟/欧洲经济区的传输适用服务商自身的保障措施（如欧盟标准合同条款、欧美数据隐私框架等）。"]],
    ["7. 您的权利", [
     "依据 KVKK 第 11 条，您有权了解您的数据是否被处理并要求获取相关信息，了解处理目的及是否按目的使用，知悉境内外接收方，要求更正不完整或不准确的数据，依据第 7 条要求删除或销毁并通知接收方，对仅通过自动化分析得出的不利结果提出异议，以及就违法处理造成的损害要求赔偿。",
@@ -285,13 +285,13 @@ JA = {
    ["3. 端末内にのみ残る情報", [
     "言語、テーマ、Cookie の選択はブラウザのローカルストレージに保存されます。「マイトリップ」に入力した旅行、チェック、同意の記録は端末内（IndexedDB）にのみ保存され、当方のサーバーには送信されません。位置情報を許可した場合も、端末上で現在いる国を判定するためだけに使い、保存しません。これらはブラウザのデータ削除または「マイトリップ」の削除ボタンでいつでも消去できます。"]],
    ["4. メールでご連絡いただいた場合", [
-    "iletisim@verotrip.com にご連絡いただくと、メールアドレス、氏名（記載がある場合）、本文を取り扱います。受信メールは Forward Email サービスを通じて Google の Gmail の受信箱に転送されます。",
+    "iletisim@verotrip.com にご連絡いただくと、メールアドレス、氏名（記載がある場合）、本文を取り扱います。受信メールは ImprovMX サービスを通じて Google の Gmail の受信箱に転送されます。",
     "目的：ご質問への回答とご依頼への対応。法的根拠：ご依頼への対応に必要であることおよび正当な利益（KVKK 第 5 条第 2 項 c・f、GDPR 第 6 条第 1 項 b・f）。やり取りは対応完了後最長 2 年保存して削除します。法的紛争がある場合は該当する時効期間中保存することがあります。"]],
    ["5. Instagram とその他の外部サービス", [
     "当方の Instagram アカウント @verotrip.official をフォロー、コメント、メッセージなどで利用すると、データは Meta Platforms Ireland Ltd. が自社のポリシーに基づき取り扱います。当方が見られるのは公開プロフィールと送信いただいた内容のみです。",
     "サイトには公的機関や企業へのリンクがあります。リンク先ではそのサイトのプライバシー規則が適用されます。アフィリエイトリンクをクリックすると、提携先は自社サイト上で当方経由の訪問と認識することがあります。同意なしに提携先のトラッキングコードを当サイトに設置することはありません。"]],
    ["6. 提供先と国外移転", [
-    "上記の事業者（GitHub、Google、Forward Email、Meta）のサーバーは国外、主に米国にあります。権限のある公的機関から適法な要求があった場合を除き、他の誰とも共有しません。",
+    "上記の事業者（GitHub、Google、ImprovMX、Meta）のサーバーは国外、主に米国にあります。権限のある公的機関から適法な要求があった場合を除き、他の誰とも共有しません。",
     "トルコ法上これらの国について十分性認定がない場合、データがトルコと同等に保護されない、現地当局がアクセスする可能性がある、現地で権利を行使しにくいといったおそれがあります。アクセス統計のための移転は、これらのリスクの説明を受けた上でのあなたの明示的な同意に基づきます（KVKK 第 9 条第 6 項 a）。EU/EEA からの移転には各事業者の保護措置（EU 標準契約条項、EU・米国データプライバシーフレームワークなど）が適用されます。"]],
    ["7. あなたの権利", [
     "KVKK 第 11 条に基づき、個人データが取り扱われているかを知り情報を求めること、目的とその遵守を知ること、国内外の提供先を知ること、不完全・不正確なデータの訂正、第 7 条に基づく削除・廃棄とその提供先への通知を求めること、自動化された分析のみによる不利な結果に異議を述べること、違法な取扱いによる損害の賠償を求めることができます。",

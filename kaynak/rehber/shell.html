@@ -803,6 +803,11 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
   .pg-big{font-size:14pt;font-weight:800}
   .pg-note{font-size:7.5pt;color:#666}
 }
+/* Yeme içme (5.12): nerede yenir, adetler, içecekler */
+.zye h3.zsub{margin:var(--s4) 0 var(--s2);font-size:17px}
+.zadet{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zadet li{padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14.5px}
+.zadet .src2{margin:4px 0 0}
 </style>
 
 <a class="skip" href="#view" id="skip">İçeriğe geç</a>
@@ -1461,6 +1466,10 @@ const ZUI = {tanitim:{tr:"Ülkeyi tanıyın",en:"About the country",de:"Das Land
   bakista:{tr:"Bir bakışta",en:"At a glance",de:"Auf einen Blick",fr:"En bref",nl:"In één oogopslag",es:"De un vistazo",it:"In breve",ru:"Коротко",ar:"لمحة سريعة",zh:"一览",ja:"ひと目でわかる"},
   acilT:{tr:"Acil durumlar",en:"Emergencies",de:"Notfälle",fr:"Urgences",nl:"Noodgevallen",es:"Emergencias",it:"Emergenze",ru:"Экстренные случаи",ar:"حالات الطوارئ",zh:"紧急情况",ja:"緊急時"},
   pgNot:{tr:"Bilgiler resmî ve belirtilen kaynaklardan derlendi; yola çıkmadan önce verotrip.com'da güncel hâline bakın.",en:"Compiled from official and cited sources; check the latest version on verotrip.com before you travel.",de:"Aus amtlichen und genannten Quellen zusammengestellt; prüfen Sie vor der Reise die aktuelle Fassung auf verotrip.com.",fr:"Compilé à partir de sources officielles et citées ; vérifiez la version à jour sur verotrip.com avant de partir.",nl:"Samengesteld uit officiële en vermelde bronnen; bekijk vóór vertrek de actuele versie op verotrip.com.",es:"Elaborado con fuentes oficiales y citadas; consulte la versión actual en verotrip.com antes de viajar.",it:"Compilato da fonti ufficiali e citate; controllate la versione aggiornata su verotrip.com prima di partire.",ru:"Составлено по официальным и указанным источникам; перед поездкой проверьте актуальную версию на verotrip.com.",ar:"جُمعت من مصادر رسمية ومذكورة؛ راجع النسخة المحدثة على verotrip.com قبل السفر.",zh:"根据官方及所列来源整理；出发前请在 verotrip.com 查看最新版本。",ja:"公式および記載の情報源をもとに作成。出発前に verotrip.com で最新版をご確認ください。"},
+  yerYe:{tr:"Nerede yenir",en:"Where to eat",de:"Wo essen",fr:"Où manger",nl:"Waar eten",es:"Dónde comer",it:"Dove mangiare",ru:"Где поесть",ar:"أين تأكل",zh:"去哪儿吃",ja:"どこで食べるか"},
+  adet:{tr:"Sofra adetleri",en:"Dining customs",de:"Tischsitten",fr:"Usages à table",nl:"Tafelgewoonten",es:"Costumbres en la mesa",it:"Usanze a tavola",ru:"Застольные обычаи",ar:"آداب المائدة",zh:"用餐习俗",ja:"食事の習慣"},
+  icecek:{tr:"İçecekler ve akşam",en:"Drinks and evenings",de:"Getränke und Abende",fr:"Boissons et soirées",nl:"Drankjes en avonden",es:"Bebidas y noches",it:"Bevande e serate",ru:"Напитки и вечер",ar:"المشروبات والسهرات",zh:"饮品与夜生活",ja:"飲み物と夜"},
+  neYenir:{tr:"Ne yenir",en:"What to eat",de:"Was essen",fr:"Que manger",nl:"Wat eten",es:"Qué comer",it:"Cosa mangiare",ru:"Что попробовать",ar:"ماذا تأكل",zh:"吃什么",ja:"何を食べるか"},
   sss:{tr:"Sık sorulan sorular",en:"Frequently asked questions",de:"Häufige Fragen",fr:"Questions fréquentes",nl:"Veelgestelde vragen",es:"Preguntas frecuentes",it:"Domande frequenti",ru:"Частые вопросы",ar:"أسئلة شائعة",zh:"常见问题",ja:"よくある質問"}};
 const zu = k => (ZUI[k]||{})[L] || (ZUI[k]||{}).en || k;
 const zok = x => x && x.kaynak && x.kaynak.url && lt(x.metin || x.aciklama);
@@ -1487,10 +1496,13 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
     (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
     (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</table></div>':'')+
     (kr.length?'<div class="pg-box pg-red"><h3>'+esc(zu("kurallar"))+'</h3><ul>'+kr.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>';
-  bg.forEach(b=>{ const pl = gz.filter(x=>x.bolge===b.id), ro = (Z.rotalar||[]).filter(r=>r.bolge===b.id && lt(r.ad)), kl = (Z.kalinacak||[]).filter(k=>k.bolge===b.id && ltAd(k));
+  { const ya = (Z.yeme_adet||[]).filter(x=>x && lt(x.metin)); if (ya.length) h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("yeme"))+'</h2><div class="pg-box pg-sand"><h3>'+esc(zu("adet"))+'</h3><ul>'+ya.filter(x=>x.tur!=="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>'+(ya.some(x=>x.tur==="icecek")?'<div class="pg-box pg-blue"><h3>'+esc(zu("icecek"))+'</h3><ul>'+ya.filter(x=>x.tur==="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>'; }
+  bg.forEach(b=>{ const pl = gz.filter(x=>x.bolge===b.id), ro = (Z.rotalar||[]).filter(r=>r.bolge===b.id && lt(r.ad)), kl = (Z.kalinacak||[]).filter(k=>k.bolge===b.id && ltAd(k)), ye = (Z.yeme_icme||[]).filter(x=>x.bolge===b.id && ltAd(x) && lt(x.aciklama)), yr = (Z.yeme_yer||[]).filter(x=>x.bolge===b.id && ltAd(x));
     h += '<section class="pg-page pg-city"><div class="pg-hero">'+img(b.foto && b.foto.d, 800, "pg-himg")+'<div class="pg-htxt"><span class="pg-kick">'+esc(nm)+'</span><h2>'+esc(ltAd(b).replace(/\s*\(.*\)$/,""))+'</h2></div></div>'+cr(b.foto)+'<p class="pg-lead">'+esc(lt(b.aciklama))+'</p>'+
       ro.map(r=>'<div class="pg-box pg-sand"><h3>'+esc(lt(r.ad))+'</h3><ol>'+(r.adimlar||[]).filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+((r.harita||[]).length>1?'<a class="pg-map" href="'+esc(rurl(r.harita)[0])+'">'+esc(zu("rotaH"))+' ↗</a>':'')+'</div>').join("")+
       (pl.length?'<h3 class="pg-sub">'+esc(uu("secSee"))+'</h3><div class="pg-cards">'+pl.map(x=>'<article class="pg-card">'+img(x.foto && x.foto.d, 480, "")+'<div><h4>'+esc(ltAd(x))+'</h4><p>'+esc(lt(x.aciklama))+'</p>'+mp(x)+cr(x.foto)+'</div></article>').join("")+'</div>':'')+
+      (ye.length?'<h3 class="pg-sub">'+esc(zu("neYenir"))+'</h3><div class="pg-cards">'+ye.map(x=>'<article class="pg-card">'+img(x.foto && x.foto.d, 480, "")+'<div><h4>'+esc(ltAd(x))+'</h4><p>'+esc(lt(x.aciklama))+'</p>'+cr(x.foto)+'</div></article>').join("")+'</div>':'')+
+      (yr.length?'<div class="pg-box pg-green"><h3>'+esc(zu("yerYe"))+'</h3><ul>'+yr.map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+' '+mp(x)+'</li>').join("")+'</ul></div>':'')+
       (kl.length?'<h3 class="pg-sub">'+esc(zu("kalinacak"))+'</h3><ul class="pg-stay">'+kl.map(x=>'<li><b>'+esc(ltAd(x))+'</b> <span class="pg-tag">'+esc(lt(x.kime))+'</span><br>'+esc(lt(x.aciklama))+' '+mp(x)+'</li>').join("")+'</ul>':'')+'</section>'; });
   const ac = (((RH.pratik||{}).kart)||[]).filter(x=>x && x.k==="acil" && ltk(x.v));
   h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("acilT"))+'</h2>'+(ac.length?'<div class="pg-box pg-red pg-big">'+ac.map(x=>esc(ltk(x.v))).join("<br>")+'</div>':'')+
@@ -1583,7 +1595,12 @@ function viewCountry(iso){
   // 7) Gezilecek yerler: kaynaklı kısa rehber; her maddenin kaynağı görünür. Ad ve açıklama yalnız sayfanın dilinde (Kalite şartı).
   const gz = (RH.gezilecek||[]).filter(x=>x && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
   S.push(["gezi", Z.bolgeler && Z.bolgeler.length ? uu("secSee") : zu("gezi2"), gz.length ? '<ol class="glist">'+gz.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3>'+(ltYer(x)?'<p class="ks">'+esc(ltYer(x))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ol>' : '']);
-  { const ym = (Z.yeme_icme||[]).filter(x=>zok(x) && ltAd(x)); if (ym.length) S.push(["yeme", zu("yeme"), zcards(ym)]); }
+  { const ym = (Z.yeme_icme||[]).filter(x=>zok(x) && ltAd(x)), yy = (Z.yeme_yer||[]).filter(x=>zok(x) && ltAd(x)), ya = (Z.yeme_adet||[]).filter(x=>zok(x)), al = xs => '<ul class="zadet">'+xs.map(x=>'<li>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
+    const bn = id => { const b = (Z.bolgeler||[]).find(y=>y.id===id); return b ? ltAd(b).replace(/\s*\(.*\)$/,"") : ""; }, grp = [...new Set(ym.map(x=>x.bolge||""))];
+    if (ym.length) S.push(["yeme", zu("yeme"), '<div class="zye">'+(grp.length>1 ? grp.map(g=>(bn(g)?'<h3 class="zsub">'+esc(bn(g))+'</h3>':'')+zcards(ym.filter(x=>(x.bolge||"")===g))).join("") : zcards(ym))+
+      (yy.length?'<h3 class="zsub">'+esc(zu("yerYe"))+'</h3>'+zcards(yy):'')+
+      (ya.filter(x=>x.tur!=="icecek").length?'<h3 class="zsub">'+esc(zu("adet"))+'</h3>'+al(ya.filter(x=>x.tur!=="icecek")):'')+
+      (ya.filter(x=>x.tur==="icecek").length?'<h3 class="zsub">'+esc(zu("icecek"))+'</h3>'+al(ya.filter(x=>x.tur==="icecek")):'')+'</div>']); }
   { const ro = (Z.rotalar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.ad) && (x.adimlar||[]).some(y=>lt(y))); if (ro.length) S.push(["rotalar", zu("rotalar"), ro.map(x=>'<div class="zroute"><h3>'+esc(lt(x.ad))+'</h3><ol>'+x.adimlar.filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+rmap(x)+srcA(x.kaynak, x.kontrol)+'</div>').join("")]); }
   { const kl = (Z.kalinacak||[]).filter(x=>zok(x) && ltAd(x)); if (kl.length) S.push(["kalinacak", zu("kalinacak"), '<ul class="zcards">'+kl.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3>'+(lt(x.sehir)?'<p class="ks">'+esc(lt(x.sehir))+'</p>':'')+(lt(x.kime)?'<p><b>'+esc(zu("kime"))+':</b> '+esc(lt(x.kime))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+(x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗</a></p>':'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>']); }
   { const fy = (Z.fiyatlar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.kalem) && x.deger); if (fy.length) S.push(["butce", zu("butce"), '<table class="ztable"><thead><tr><th>'+esc(zu("kalem"))+'</th><th>'+esc(zu("fiyat"))+'</th></tr></thead><tbody>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+(lt(x.not)?'<br><small class="muted">'+esc(lt(x.not))+'</small>':'')+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</tbody></table>'+fy.map(x=>srcA(x.kaynak, x.kontrol)).join("")]); }

@@ -895,3 +895,8 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
   .pg-big{font-size:14pt;font-weight:800}
   .pg-note{font-size:7.5pt;color:#666}
 }
+/* Yeme içme (5.12): nerede yenir, adetler, içecekler */
+.zye h3.zsub{margin:var(--s4) 0 var(--s2);font-size:17px}
+.zadet{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zadet li{padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14.5px}
+.zadet .src2{margin:4px 0 0}

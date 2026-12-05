@@ -562,7 +562,23 @@ async function rtShow(){
 }
 // Ülke sayfasındaki pasaport ayarı: seçim kaydedilir ve sayfa yeniden çizilir (tahmin yok, yalnız ziyaretçinin seçimi).
 view.addEventListener("change", e=>{ if (e.target.id!=="cpass") return; RS.from = e.target.value; RS.touched = 1; RS.guess = 0; rtSave(); show(true); const s = document.getElementById("cpass"); if (s) s.focus({preventScroll:true}); });
-document.addEventListener("click", e=>{ if (e.target.closest && e.target.closest("#cpdf")){ document.querySelectorAll(".cblock details").forEach(d=>d.open = true); window.print(); } });
+// Rota haritası: Leaflet kendi sunucumuzda (/app/leaflet/), altlık OpenStreetMap döşemeleri; yalnız harita ekrana gelince yüklenir.
+let LFP = null;
+const lfLoad = () => LFP || (LFP = new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/app/leaflet/leaflet.css"; document.head.appendChild(c); const s = document.createElement("script"); s.src = "/app/leaflet/leaflet.js"; s.onload = () => ok(window.L); s.onerror = () => { LFP = null; no(); }; document.head.appendChild(s); }));
+const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); el.dataset.on = "1"; let P; try { P = JSON.parse(el.dataset.p); } catch(x){ return Promise.resolve(); }
+  return el._lfw = lfLoad().then(L => { const box = document.createElement("div"); box.className = "plleaf"; el.appendChild(box);
+    const m = L.map(box, {scrollWheelZoom:false, zoomSnap:0.25}), ll = P.map(p=>[p[0],p[1]]); m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+    L.polyline(ll, {color:"#0b5cad", weight:4, opacity:.8, dashArray:"8 6"}).addTo(m);
+    P.forEach((p,i)=>L.marker([p[0],p[1]], {title:(i+1)+". "+p[2], icon:L.divIcon({className:"plpin", html:"<span>"+(i+1)+"</span>", iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]})}).addTo(m).bindPopup('<b>'+(i+1)+'. '+esc(p[2])+'</b><br><a href="'+esc(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a> · <a href="'+esc(p[4])+'" target="_blank" rel="noopener">'+esc(el.dataset.a)+' ↗</a>'));
+    m.fitBounds(ll, {padding:[24,24]}); el.classList.add("lf");
+    return new Promise(r => { t.once("load", r); setTimeout(r, 6000); }); }).catch(() => { el.dataset.on = ""; }); };
+const plIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plIO.unobserve(e.target); plMake(e.target); } }), {rootMargin:"300px"}) : null;
+const plScan = () => document.querySelectorAll(".plmap:not([data-w])").forEach(el => { el.dataset.w = "1"; if (el.closest(".pg")) return; plIO ? plIO.observe(el) : plMake(el); });
+new MutationObserver(plScan).observe(document.body, {childList:true, subtree:true}); plScan();
+document.addEventListener("click", e=>{ if (e.target.closest && e.target.closest("#cpdf")){ document.querySelectorAll(".cblock details").forEach(d=>d.open = true);
+  const ms = [...document.querySelectorAll(".pg .plmap")]; if (!ms.length) return window.print();
+  document.body.classList.add("pgprep"); Promise.all(ms.map(plMake)).then(() => setTimeout(() => { window.print(); document.body.classList.remove("pgprep"); }, 400)); } });
 view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" && id!=="rtto") return;
   RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();
   const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico("ulkeler")+'</span>';
@@ -697,7 +713,7 @@ const plSvg = (ds, lab) => { const la = ds.map(d=>d.lat), lo = ds.map(d=>d.lon),
   return '<svg class="plsvg" viewBox="0 0 '+Math.round(W*sc+48)+' '+Math.round(H*sc+48)+'" role="img" aria-label="'+esc(lab)+'"><polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" points="'+ds.map(d=>P(d).map(v=>v.toFixed(1)).join(",")).join(" ")+'"/>'+ds.map((d,i)=>{ const q = P(d); return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="11"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+(i+1)+'</text>'; }).join("")+'</svg>'; };
 const plDur = ds => ds.filter(d=>d && ltAd(d) && isFinite(d.lat) && isFinite(d.lon));
 const plRoute = x => { const ds = nnOrd(plDur(x.duraklar||[])); if (ds.length<2) return ""; const g = rurl(ds.map(d=>d.harita || ltAd(d)))[0];
-  return '<div class="plr"><h3>'+esc(lt(x.ad))+'</h3>'+plSvg(ds, lt(x.ad))+'<ol class="plist">'+ds.map((d,i)=>{ let leg = ""; if (i){ const km = hav(ds[i-1], d)*1.3, m = Math.max(5, Math.round(km/4.5*60/5)*5); leg = '<span class="pleg">↓ '+esc(fmt(zu("plYuru"),{m:m, k:km.toFixed(1)}))+(m>20?' · '+esc(zu("plUzun")):'')+'</span>'; }
+  return '<div class="plr"><h3>'+esc(lt(x.ad))+'</h3><div class="plmap" data-p="'+esc(JSON.stringify(ds.map(d=>[+d.lat,+d.lon,ltAd(d),gmap(d.harita||ltAd(d)),amap(d.harita||ltAd(d))])))+'" data-a="'+esc(zu("appleH"))+'">'+plSvg(ds, lt(x.ad))+'</div>'+'<ol class="plist">'+ds.map((d,i)=>{ let leg = ""; if (i){ const km = hav(ds[i-1], d)*1.3, m = Math.max(5, Math.round(km/4.5*60/5)*5); leg = '<span class="pleg">↓ '+esc(fmt(zu("plYuru"),{m:m, k:km.toFixed(1)}))+(m>20?' · '+esc(zu("plUzun")):'')+'</span>'; }
     return (leg?'<li>'+leg.replace('<span class="pleg">','<span class="pleg" style="grid-column:2">')+'</li>':'')+'<li><span class="pn">'+(i+1)+'</span><div><b>'+esc(ltAd(d))+'</b>'+(lt(d.not)?' <span class="pnt">· '+esc(lt(d.not))+'</span>':'')+zmap(d)+'</div></li>'; }).join("")+'</ol><p class="zmap"><a href="'+esc(g)+'" target="_blank" rel="noopener">'+esc(zu("plTum"))+' ↗</a></p>'+[...new Set(ds.map(d=>d.kaynak && d.kaynak.url))].filter(Boolean).map(u=>srcA(ds.find(d=>d.kaynak && d.kaynak.url===u).kaynak, x.kontrol)).join("")+'</div>'; };
 const zcards = xs => '<ul class="zcards">'+xs.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
 // Bölüm içindeki kaynak satırları (src2) bölüm sonunda tek açılıra toplanır; aynı bağlantı bir kez yazılır.

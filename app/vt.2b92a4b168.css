@@ -903,6 +903,13 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
 /* Rota planlayıcı (5.12): numaralı duraklar, şematik SVG, duraklar arası ulaşım */
 .plr{margin:0 0 var(--s5)}
 .plr h3{margin:0 0 var(--s2)}
+.plmap{position:relative;max-width:640px}
+.plmap.lf .plsvg{display:none}
+.plleaf{height:340px;margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:0}
+.plpin{background:#0b5cad;color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;font:700 13px system-ui,sans-serif}
+.plpin span{display:block;width:100%;line-height:24px;text-align:center}
+.plleaf .leaflet-popup-content{font:14px/1.5 system-ui,sans-serif;margin:10px 14px}
+@media screen{body.pgprep .pg{display:block!important;position:absolute;left:-9999px;top:0;width:128mm}}
 .plsvg{display:block;width:100%;max-width:640px;height:auto;margin:6px 0 10px;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .plsvg circle{fill:var(--accent);stroke:#fff;stroke-width:2}
 .plsvg text{fill:#fff;font:700 11px system-ui,sans-serif}
@@ -914,4 +921,4 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
 .plist .zmap{margin:2px 0 0}
 .plbox{padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:14px;margin-top:var(--s3)}
 .plbox p{margin:0 0 6px}
-@media print{.pg .plr{break-before:page;break-inside:avoid}.pg .plr h3{break-after:avoid;font-size:12pt;color:#0b5cad}.pg .plsvg{max-height:72mm;width:auto;max-width:100%;margin:2mm auto}.pg .plist{font-size:8.5pt;gap:0}.pg .plist li{break-inside:avoid;grid-template-columns:6mm 1fr;gap:2mm}.pg .plist .pn{width:5mm;height:5mm;font-size:7.5pt}.pg .plist .pleg{font-size:7.5pt;padding:0 0 1mm}.plsvg{max-width:100%;border:0.2mm solid #ccc}.plsvg circle{fill:#0b5cad}.plist .pn{background:#0b5cad}}
+@media print{.pg .plleaf{height:70mm;margin:2mm 0;border:0.2mm solid #ccc;border-radius:2mm}.pg .leaflet-control-zoom{display:none}.pg .leaflet-control-attribution{font-size:6pt}.pg .plr{break-before:page;break-inside:avoid}.pg .plr h3{break-after:avoid;font-size:12pt;color:#0b5cad}.pg .plsvg{max-height:72mm;width:auto;max-width:100%;margin:2mm auto}.pg .plist{font-size:8.5pt;gap:0}.pg .plist li{break-inside:avoid;grid-template-columns:6mm 1fr;gap:2mm}.pg .plist .pn{width:5mm;height:5mm;font-size:7.5pt}.pg .plist .pleg{font-size:7.5pt;padding:0 0 1mm}.plsvg{max-width:100%;border:0.2mm solid #ccc}.plsvg circle{fill:#0b5cad}.plist .pn{background:#0b5cad}}

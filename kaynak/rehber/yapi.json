@@ -217,7 +217,8 @@
       "grev"
      ]
     }
-   ]
+   ],
+   "menu": 0
   },
   {
    "id": "yol",
@@ -249,16 +250,16 @@
     "ja": "車"
    },
    "kisa": {
-    "tr": "Ülke ülke vinyet ve otoyol ücretleri, hız limitleri, yakıt fiyatları ve pompa etiketleri; Türkiye ile Avrupa arasında yolculuk edenler için sınır kapıları ve kontrol listesi.",
-    "en": "Vignettes and tolls, speed limits, fuel prices and pump labels country by country; border crossings and a checklist for driving between Türkiye and Europe.",
-    "de": "Vignetten und Maut, Tempolimits, Spritpreise und Zapfsäulen-Kennzeichnung Land für Land; Grenzübergänge und Checkliste für Fahrten zwischen der Türkei und Europa.",
-    "fr": "Vignettes et péages, limitations de vitesse, prix et étiquettes du carburant pays par pays ; frontières et liste pour rouler entre la Türkiye et l'Europe.",
-    "nl": "Vignetten en tol, snelheidslimieten, brandstofprijzen en pomplabels per land; grensovergangen en checklist voor rijden tussen Turkije en Europa.",
-    "es": "Viñetas y peajes, límites de velocidad, precios y etiquetas del combustible por país; fronteras y lista para viajar en coche entre Turquía y Europa.",
-    "it": "Vignette e pedaggi, limiti di velocità, prezzi ed etichette del carburante paese per paese; valichi e lista per chi guida tra Turchia ed Europa.",
-    "ru": "Виньетки и платные дороги, ограничения скорости, цены и маркировка топлива по странам; границы и список для поездок между Турцией и Европой.",
-    "ar": "الملصقات ورسوم الطرق وحدود السرعة وأسعار الوقود وملصقات المضخات حسب البلد؛ المعابر وقائمة التحقق للسفر بالسيارة بين تركيا وأوروبا.",
-    "zh": "各国高速贴纸与通行费、限速、油价与加油枪标识；往返土耳其与欧洲的边境口岸和出发清单。",
+    "tr": "Ülke ülke vinyet ve otoyol ücretleri, hız limitleri, yakıt fiyatları ve pompa etiketleri.",
+    "en": "Vignettes and tolls, speed limits, fuel prices and pump labels country by country.",
+    "de": "Vignetten und Maut, Tempolimits, Spritpreise und Zapfsäulen-Kennzeichnung Land für Land.",
+    "fr": "Vignettes et péages, limitations de vitesse, prix et étiquettes du carburant pays par pays.",
+    "nl": "Vignetten en tol, snelheidslimieten, brandstofprijzen en pomplabels per land.",
+    "es": "Viñetas y peajes, límites de velocidad, precios y etiquetas del combustible por país.",
+    "it": "Vignette e pedaggi, limiti di velocità, prezzi ed etichette del carburante paese per paese.",
+    "ru": "Виньетки и платные дороги, ограничения скорости, цены и маркировка топлива по странам.",
+    "ar": "الملصقات ورسوم الطرق وحدود السرعة وأسعار الوقود وملصقات المضخات حسب البلد.",
+    "zh": "各国高速贴纸与通行费、限速、油价与加油枪标识。",
     "ja": "国別のビニエットと通行料、制限速度、燃料価格と給油ノズル表示。トルコとヨーロッパを車で行き来する人向けの国境とチェックリスト。"
    },
    "gruplar": [
@@ -302,7 +303,8 @@
       "yol-liste"
      ]
     }
-   ]
+   ],
+   "menu": 0
   },
   {
    "id": "hazirlik",
@@ -310,30 +312,30 @@
     "planlama"
    ],
    "ad": {
-    "tr": "Yolculuğa hazırlık",
-    "en": "Getting ready",
-    "de": "Reisevorbereitung",
-    "fr": "Préparer le voyage",
-    "nl": "Voorbereiding",
-    "es": "Preparar el viaje",
-    "it": "Prepararsi al viaggio",
-    "ru": "Подготовка к поездке",
-    "ar": "الاستعداد للسفر",
-    "zh": "行前准备",
-    "ja": "旅の準備"
+    "tr": "Yolculuk araçları",
+    "en": "Travel tools",
+    "de": "Reisetools",
+    "fr": "Outils de voyage",
+    "nl": "Reistools",
+    "es": "Herramientas de viaje",
+    "it": "Strumenti di viaggio",
+    "ru": "Инструменты для поездки",
+    "ar": "أدوات السفر",
+    "zh": "出行工具",
+    "ja": "旅行ツール"
    },
    "nav": {
-    "tr": "Hazırlık",
-    "en": "Prepare",
-    "de": "Planen",
-    "fr": "Préparer",
-    "nl": "Plannen",
-    "es": "Preparar",
-    "it": "Preparare",
-    "ru": "Сборы",
-    "ar": "الاستعداد",
-    "zh": "准备",
-    "ja": "準備"
+    "tr": "Yolculuk araçları",
+    "en": "Travel tools",
+    "de": "Reisetools",
+    "fr": "Outils de voyage",
+    "nl": "Reistools",
+    "es": "Herramientas de viaje",
+    "it": "Strumenti di viaggio",
+    "ru": "Инструменты",
+    "ar": "أدوات السفر",
+    "zh": "出行工具",
+    "ja": "旅行ツール"
    },
    "kisa": {
     "tr": "Kişisel kontrol listesi, para ve döviz, gümrük, internet, aşılar ve gezi ipuçları.",
@@ -471,7 +473,8 @@
     "zh": "比较租车价格。预订和合同在该公司自己的网站上完成。",
     "ja": "レンタカー料金を比較。予約と契約は各社のサイトで行われます。"
    },
-   "gruplar": []
+   "gruplar": [],
+   "menu": 2
   },
   {
    "id": "uyarilar",
@@ -578,7 +581,8 @@
       "yabanci-konsolosluk"
      ]
     }
-   ]
+   ],
+   "menu": 2
   },
   {
    "id": "yakinda",
@@ -819,7 +823,15 @@
    "anyScope": "Türk pasaportu için 198 ülke doğrulandı; diğer pasaportlar için şimdilik Schengen, İngiltere, ABD, Kanada, Japonya ve Türkiye.",
    "q": "Nereye gidiyorsun?",
    "qD": "Ülkeyi seç; giriş kurallarını ve yolculuk bilgilerini resmî kaynağı ve son kontrol tarihiyle gör.",
-   "qPh": "Ülke adı yaz"
+   "qPh": "Ülke adı yaz",
+   "ppMine": "Pasaportum",
+   "ppNone": "Pasaportunu seç",
+   "ppNoneS": "Pasaport",
+   "ppChange": "değiştir",
+   "biz": "Kurumsal",
+   "trOnly": "Türkiye'ye özel",
+   "ppCov": "Bu pasaport için {n} ülkenin bilgisi doğrulandı.",
+   "toolsMore": "Diğer araçlar"
   },
   "en": {
    "search": "What are you looking for?",
@@ -838,7 +850,15 @@
    "anyScope": "198 countries verified for Turkish passports; for other passports, currently Schengen, the UK, the US, Canada, Japan and Türkiye.",
    "q": "Where are you going?",
    "qD": "Pick a country to see its entry rules and travel information, with the official source and last-checked date.",
-   "qPh": "Type a country"
+   "qPh": "Type a country",
+   "ppMine": "My passport",
+   "ppNone": "Choose your passport",
+   "ppNoneS": "Passport",
+   "ppChange": "change",
+   "biz": "For business",
+   "trOnly": "Specific to Türkiye",
+   "ppCov": "Verified information for {n} countries with this passport.",
+   "toolsMore": "More tools"
   },
   "de": {
    "search": "Was suchen Sie?",
@@ -857,7 +877,15 @@
    "anyScope": "198 Länder für türkische Pässe geprüft; für andere Pässe derzeit Schengen, Vereinigtes Königreich, USA, Kanada, Japan und die Türkei.",
    "q": "Wohin geht die Reise?",
    "qD": "Wählen Sie ein Land und sehen Sie Einreiseregeln und Reiseinfos – mit amtlicher Quelle und Prüfdatum.",
-   "qPh": "Land eingeben"
+   "qPh": "Land eingeben",
+   "ppMine": "Mein Pass",
+   "ppNone": "Pass wählen",
+   "ppNoneS": "Pass",
+   "ppChange": "ändern",
+   "biz": "Für Unternehmen",
+   "trOnly": "Speziell für die Türkei",
+   "ppCov": "Für diesen Pass sind Angaben zu {n} Ländern geprüft.",
+   "toolsMore": "Weitere Tools"
   },
   "fr": {
    "search": "Que cherchez-vous ?",
@@ -876,7 +904,15 @@
    "anyScope": "198 pays vérifiés pour les passeports turcs ; pour les autres passeports, pour l’instant l’espace Schengen, le Royaume-Uni, les États-Unis, le Canada, le Japon et la Türkiye.",
    "q": "Où partez-vous ?",
    "qD": "Choisissez un pays pour voir ses règles d’entrée et les infos de voyage, avec la source officielle et la date de vérification.",
-   "qPh": "Saisir un pays"
+   "qPh": "Saisir un pays",
+   "ppMine": "Mon passeport",
+   "ppNone": "Choisir mon passeport",
+   "ppNoneS": "Passeport",
+   "ppChange": "modifier",
+   "biz": "Entreprises",
+   "trOnly": "Spécifique à la Türkiye",
+   "ppCov": "Informations vérifiées pour {n} pays avec ce passeport.",
+   "toolsMore": "Autres outils"
   },
   "nl": {
    "search": "Waar zoekt u naar?",
@@ -895,7 +931,15 @@
    "anyScope": "198 landen gecontroleerd voor Turkse paspoorten; voor andere paspoorten voorlopig Schengen, het VK, de VS, Canada, Japan en Türkiye.",
    "q": "Waar ga je naartoe?",
    "qD": "Kies een land en zie de inreisregels en reisinformatie, met officiële bron en controledatum.",
-   "qPh": "Typ een land"
+   "qPh": "Typ een land",
+   "ppMine": "Mijn paspoort",
+   "ppNone": "Kies je paspoort",
+   "ppNoneS": "Paspoort",
+   "ppChange": "wijzigen",
+   "biz": "Zakelijk",
+   "trOnly": "Specifiek voor Türkiye",
+   "ppCov": "Voor dit paspoort is informatie over {n} landen gecontroleerd.",
+   "toolsMore": "Meer hulpmiddelen"
   },
   "es": {
    "search": "¿Qué busca?",
@@ -914,7 +958,15 @@
    "anyScope": "198 países verificados para pasaportes turcos; para otros pasaportes, por ahora Schengen, Reino Unido, EE. UU., Canadá, Japón y Türkiye.",
    "q": "¿Adónde viajas?",
    "qD": "Elige un país y consulta sus requisitos de entrada e información de viaje, con la fuente oficial y la fecha de revisión.",
-   "qPh": "Escribe un país"
+   "qPh": "Escribe un país",
+   "ppMine": "Mi pasaporte",
+   "ppNone": "Elige tu pasaporte",
+   "ppNoneS": "Pasaporte",
+   "ppChange": "cambiar",
+   "biz": "Empresas",
+   "trOnly": "Específico de Türkiye",
+   "ppCov": "Información verificada de {n} países para este pasaporte.",
+   "toolsMore": "Más herramientas"
   },
   "it": {
    "search": "Che cosa cercate?",
@@ -933,7 +985,15 @@
    "anyScope": "198 Paesi verificati per i passaporti turchi; per gli altri passaporti, per ora Schengen, Regno Unito, Stati Uniti, Canada, Giappone e Türkiye.",
    "q": "Dove vai?",
    "qD": "Scegli un paese e consulta le regole d’ingresso e le informazioni di viaggio, con fonte ufficiale e data di verifica.",
-   "qPh": "Scrivi un paese"
+   "qPh": "Scrivi un paese",
+   "ppMine": "Il mio passaporto",
+   "ppNone": "Scegli il passaporto",
+   "ppNoneS": "Passaporto",
+   "ppChange": "cambia",
+   "biz": "Aziende",
+   "trOnly": "Specifico per la Türkiye",
+   "ppCov": "Informazioni verificate per {n} paesi con questo passaporto.",
+   "toolsMore": "Altri strumenti"
   },
   "ru": {
    "search": "Что вы ищете?",
@@ -952,7 +1012,15 @@
    "anyScope": "Для турецкого паспорта проверено 198 стран; для других паспортов пока Шенген, Великобритания, США, Канада, Япония и Турция.",
    "q": "Куда вы едете?",
    "qD": "Выберите страну: правила въезда и информация для поездки с официальным источником и датой проверки.",
-   "qPh": "Введите страну"
+   "qPh": "Введите страну",
+   "ppMine": "Мой паспорт",
+   "ppNone": "Выбрать паспорт",
+   "ppNoneS": "Паспорт",
+   "ppChange": "изменить",
+   "biz": "Для бизнеса",
+   "trOnly": "Только о Турции",
+   "ppCov": "Для этого паспорта проверены данные по {n} странам.",
+   "toolsMore": "Другие инструменты"
   },
   "ar": {
    "search": "عمّ تبحث؟",
@@ -971,7 +1039,15 @@
    "anyScope": "تم التحقق من 198 دولة لجواز السفر التركي؛ ولبقية الجوازات حاليًا: دول شنغن والمملكة المتحدة والولايات المتحدة وكندا واليابان وتركيا.",
    "q": "إلى أين تسافر؟",
    "qD": "اختر دولة لترى شروط الدخول ومعلومات السفر، مع المصدر الرسمي وتاريخ آخر تحقق.",
-   "qPh": "اكتب اسم دولة"
+   "qPh": "اكتب اسم دولة",
+   "ppMine": "جوازي",
+   "ppNone": "اختر جوازك",
+   "ppNoneS": "الجواز",
+   "ppChange": "تغيير",
+   "biz": "للشركات",
+   "trOnly": "خاص بتركيا",
+   "ppCov": "تم التحقق من معلومات {n} دولة لهذا الجواز.",
+   "toolsMore": "أدوات أخرى"
   },
   "zh": {
    "search": "您在找什么？",
@@ -990,7 +1066,15 @@
    "anyScope": "土耳其护照已核实198个国家；其他护照目前涵盖申根区、英国、美国、加拿大、日本和土耳其。",
    "q": "你要去哪里？",
    "qD": "选择一个国家，查看入境规定和出行信息，并附官方来源和最近核查日期。",
-   "qPh": "输入国家名称"
+   "qPh": "输入国家名称",
+   "ppMine": "我的护照",
+   "ppNone": "选择护照",
+   "ppNoneS": "护照",
+   "ppChange": "更改",
+   "biz": "企业服务",
+   "trOnly": "土耳其专属",
+   "ppCov": "已核实此护照前往 {n} 个国家的信息。",
+   "toolsMore": "更多工具"
   },
   "ja": {
    "search": "何をお探しですか？",
@@ -1009,7 +1093,15 @@
    "anyScope": "トルコ旅券は198か国を確認済み。その他の旅券は現在、シェンゲン圏、英国、米国、カナダ、日本、トルコ。",
    "q": "どこへ行きますか？",
    "qD": "国を選ぶと、入国条件と旅行情報を公式の出典と最終確認日つきで確認できます。",
-   "qPh": "国名を入力"
+   "qPh": "国名を入力",
+   "ppMine": "私のパスポート",
+   "ppNone": "パスポートを選ぶ",
+   "ppNoneS": "パスポート",
+   "ppChange": "変更",
+   "biz": "法人向け",
+   "trOnly": "トルコ向け",
+   "ppCov": "このパスポートで {n} か国の情報を確認済みです。",
+   "toolsMore": "その他のツール"
   }
  },
  "guncel": [

@@ -42,6 +42,61 @@
     "zh": "比较租车价格"
    },
    "kategori": "arac"
+  },
+  {
+   "id": "omio",
+   "aktif": true,
+   "kategori": "ulasim",
+   "_not": "impact.com, onay 1.12.2026. Hukuk ŞARTLI UYGUN. Merkez Almanya (Berlin). Sosyal medyada kullanım Omio'nun yazılı onayına bağlı. Komisyon geri alınabilir; kilitlenmeden gelir sayılmaz.",
+   "ad": "Omio",
+   "url": "https://omio.sjv.io/WOMrnZ",
+   "yer": {
+    "ulke": [
+     "DE",
+     "AT",
+     "CH",
+     "FR",
+     "IT",
+     "ES",
+     "PT",
+     "NL",
+     "BE",
+     "LU",
+     "GB",
+     "IE",
+     "DK",
+     "SE",
+     "NO",
+     "FI",
+     "PL",
+     "CZ",
+     "SK",
+     "HU",
+     "SI",
+     "HR",
+     "GR",
+     "RO",
+     "BG",
+     "US",
+     "CA"
+    ],
+    "modul": [
+     "ulasim"
+    ]
+   },
+   "cta": {
+    "tr": "Tren ve otobüs seferlerini karşılaştırın",
+    "en": "Compare train and bus journeys",
+    "de": "Zug- und Busverbindungen vergleichen",
+    "fr": "Comparer les trajets en train et en bus",
+    "es": "Compara trayectos en tren y autobús",
+    "it": "Confronta viaggi in treno e autobus",
+    "nl": "Vergelijk trein- en busreizen",
+    "ru": "Сравните поездки на поезде и автобусе",
+    "ar": "قارن رحلات القطار والحافلة",
+    "ja": "電車とバスの便を比較",
+    "zh": "比较火车和巴士行程"
+   }
   }
  ]
 }

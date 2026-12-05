@@ -146,22 +146,23 @@ async function ozellikler(b){
       const t=await p.evaluate(()=>document.body.innerText);if(!t.includes(q))return `Enter sonrası sayfada "${q}" yok (${p.url()})`;
     });
   }
-  // Tema
+  // Tema (telefonda tema ve dil düğmeleri menü panelinde)
+  const ac=async()=>{if(await p.isVisible('#hburger')&&!(await p.evaluate(()=>document.body.classList.contains('navopen')))){await p.click('#hburger');await bekle(200);}};
   await dene('Tema','Tasarım','Tema düğmesi koyu/açık arasında geçiyor ve tercih yenilemede korunuyor',async()=>{
     await p.goto(BASE+'/tr/');const t0=await p.evaluate(()=>document.documentElement.dataset.theme||'');
-    await p.click('#themebtn');await bekle(200);const t1=await p.evaluate(()=>document.documentElement.dataset.theme||'');
+    await ac();await p.click('#themebtn');await bekle(200);const t1=await p.evaluate(()=>document.documentElement.dataset.theme||'');
     if(t0===t1)return `Tema değişmedi (${t0})`;
     const bg1=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
     await p.reload();await bekle(300);const t2=await p.evaluate(()=>document.documentElement.dataset.theme||'');
     if(t2!==t1)return `Yenileyince tema geri döndü (${t1} → ${t2})`;
-    await p.click('#themebtn');await bekle(200);const bg2=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+    await ac();await p.click('#themebtn');await bekle(200);const bg2=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
     if(bg1===bg2)return `Arka plan rengi değişmedi (${bg1})`;
   });
   // Dil seçici
   await dene('Dil seçici','Tasarım','Dil seçici aynı sayfanın diğer diline gidiyor (tr → en, ar sağdan sola)',async()=>{
-    await p.goto(BASE+'/tr/esim/');await p.selectOption('#sitelang','en');await p.waitForURL(/\/en\//,{timeout:5000});
+    await p.goto(BASE+'/tr/esim/');await ac();await p.selectOption('#sitelang','en');await p.waitForURL(/\/en\//,{timeout:5000});
     if(!/\/en\/esim\/?/.test(p.url()))return `tr/esim → ${p.url()} (aynı sayfa değil)`;
-    await p.selectOption('#sitelang','ar');await p.waitForURL(/\/ar\//,{timeout:5000});
+    await ac();await p.selectOption('#sitelang','ar');await p.waitForURL(/\/ar\//,{timeout:5000});
     if(await p.evaluate(()=>document.documentElement.dir)!=='rtl')return 'Arapça sayfada dir=rtl yok';
   });
   // Menü

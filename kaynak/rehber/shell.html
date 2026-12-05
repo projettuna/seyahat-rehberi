@@ -54,8 +54,7 @@ try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")documen
 .bizl[hidden]{display:none!important}
 .ppcov{margin:calc(-1*var(--s2)) 0 var(--s3);color:var(--muted);font-size:var(--t-sm)}
 .ppcov[hidden]{display:none}
-@media (min-width:720px){.menu .mhome{display:none}}
-@media (max-width:1279px){.ppchip .pcm,.ppchip .pcd{display:none}.ppchip.none .pcs{display:inline}}
+@media (min-width:720px){.ppchip .pcm,.ppchip .pcd{display:none}.ppchip.none .pcs{display:inline}}
 @media (max-width:1279px) and (min-width:720px){.ppchip{padding:0 12px 0 8px}}
 @media (max-width:1099px) and (min-width:720px){.bizl{display:none!important}.ppchip .pcc{display:none!important}.ppchip{padding:0 10px}}
 @media (max-width:719px){.top .wrap{flex-wrap:wrap;row-gap:0}.ppchip{order:9;flex:1 1 100%;justify-content:center;gap:6px;min-height:36px;margin:0 0 8px;font-size:13.5px}.ppchip .pcm,.ppchip .pcd{display:inline}.ppchip.none .pcs{display:none}}
@@ -102,21 +101,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .langpick select{font:500 14px var(--f-body);color:var(--ink);background:var(--surface-2);border:0;border-radius:999px;padding:0 14px;min-height:40px;max-width:8.5rem;cursor:pointer}
 .langpick select:hover{background:var(--line)}
 
-/* Bölüm menüsü: telefonda alt sekme çubuğu */
-.menu{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
-.menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;line-height:1.15;text-align:center;overflow:hidden}
-.menu a span{max-width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto}
-.menu{grid-template-columns:repeat(5,1fr)!important}
-.menu .mx{display:none}
-.mmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border:0;background:none;border-radius:10px;color:var(--muted);font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer}
-.mmore.on{color:var(--accent);font-weight:600}
-.mdrop{position:fixed;z-index:40;min-width:200px;max-width:min(280px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:grid;gap:2px;animation:mdIn .14s ease-out}
-.mdrop a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
-.mdrop a:hover,.mdrop a:focus-visible,.mdrop a[aria-current="page"]{background:var(--surface-2);outline:none}
-.mdrop a[aria-current="page"]{color:var(--accent);font-weight:600}
-.mdrop svg{width:18px;height:18px;flex:none;color:var(--accent)}
-@keyframes mdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mdrop{animation:none}}
 .msheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:85vh;border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 .msheet::backdrop{background:rgba(10,14,20,.45)}
 .mshead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
@@ -131,32 +115,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .goback svg{width:18px;height:18px}
 button.back{border:0;font:inherit;cursor:pointer}
 .modhead .crumbl{background:none;padding-inline:4px;color:var(--muted)}
-@media (min-width:720px){.top .mmore{display:none;flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;color:var(--ink);opacity:.78}.top .mmore.need{display:flex}.mmore:hover{opacity:1;background:var(--surface-2)}}
 .goback:hover{background:var(--surface-2)}
 [dir="rtl"] .goback svg{transform:scaleX(-1)}
 .backbar+.sechead{margin-top:calc(-1 * var(--s8))}
-.menu a[aria-current="page"]{color:var(--accent);font-weight:600}
-.menu a[aria-current="page"] svg{background:var(--accent-soft);border-radius:999px;padding:2px 12px;width:46px;height:26px}
-:root[data-theme="dark"] .menu a[aria-current="page"]{color:var(--link)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .menu a[aria-current="page"]{color:var(--link)}}
-body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 @media (min-width:720px){
-  body{padding-bottom:0}
   .top{background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
   .top .wrap{gap:var(--s3);min-height:64px}
   .brand{flex:none;font-size:1.45rem;gap:12px;margin-inline-end:var(--s3)}
   .brand .mark,.brand .mark svg{width:40px;height:40px}
-  .menu .mx{display:flex}.menu .hid{display:none!important}
-  .menu{position:static;display:flex;gap:2px;flex:1;min-width:0;justify-content:safe center;gap:4px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;overflow:hidden}
-  .menu a span{white-space:nowrap}
-  .menu a,.top .mmore{flex:none}
-  .menu a{flex-direction:row;gap:7px;min-height:40px;padding:8px 13px;border-radius:999px;font-size:14.5px;white-space:nowrap;color:var(--ink);opacity:.78}
-  .menu a:hover{opacity:1;background:var(--surface-2)}
-  .menu a[aria-current="page"]{opacity:1;background:var(--accent-soft)}
-  .menu a[aria-current="page"] svg{background:none;padding:0;width:18px;height:18px}
-  .menu a svg{width:18px;height:18px}
 }
-@media (min-width:720px) and (max-width:1020px){.menu a svg{display:none}.menu a{padding:8px 10px}}
 
 /* Tipografi */
 main{display:grid;gap:var(--s8);padding-block:0 var(--s8)}
@@ -687,15 +654,51 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 .facts span{display:inline-flex;align-items:baseline;gap:8px}.facts small{font-size:var(--t-xs);color:var(--muted);font-weight:600}.facts b{font-family:var(--f-display);font-size:1.1rem}
 .wzwarn li.top{font-weight:700;color:var(--risk);list-style:none;margin-inline-start:-1.2em;background:var(--risk-soft);border-radius:var(--r-s);padding:var(--s3)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* Başlık menüsü (5.12): Ülkeler · Vize · Yolculuk araçları; telefonda ve dar ekranda tam ekran panel */
+.hnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;justify-content:center}
+.hnav>a,.hnav .tbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 11px;border-radius:999px;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:none;border:0;cursor:pointer;white-space:nowrap}
+.hnav>a:hover,.hnav .tbtn:hover{background:var(--surface-2)}
+.hnav>a[aria-current="page"],.hnav .tbtn.on{background:var(--accent-soft);color:var(--link);font-weight:600}
+.hnav>a svg{display:none}
+@media (min-width:1024px) and (max-width:1279px){.hnav>a{padding:8px 8px;font-size:14px}.hnav{gap:0}.top .wrap{gap:6px}}
+.tbtn .car{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
+.tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
+.tools{position:relative}
+.tpanel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:270px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:grid;gap:2px;z-index:40}
+.tpanel[hidden]{display:none}
+.tpanel a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.tpanel a:hover,.tpanel a:focus-visible,.tpanel a[aria-current="page"]{background:var(--surface-2);outline:none}
+.tpanel a[aria-current="page"]{color:var(--link);font-weight:600}
+.tpanel svg{width:18px;height:18px;color:var(--accent);flex:none}
+.hburger{display:none}
+.mfoot{display:none}
+@media (max-width:1023px){
+  .top .wrap>.brand{margin-inline-end:auto}
+  .top .wrap>.themebtn,.top .wrap>.langpick{display:none}
+  .hburger{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--surface-2);color:var(--ink);cursor:pointer;position:relative;z-index:60}
+  .hburger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .hnav{display:none}
+  body.navopen{overflow:hidden}
+  body.navopen .vt-cz{display:none!important}
+  body.navopen .top{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.navopen .hnav{display:flex;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;background:var(--surface);padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
+  .hnav>a,.hnav .tbtn{justify-content:flex-start;font-size:18px;min-height:52px;padding:12px 14px;border-radius:12px}
+  .hnav>a svg{display:block;width:22px;height:22px}
+  .hnav .tbtn{pointer-events:none;width:100%}.hnav .tbtn .car{display:none}
+  body.navopen .tpanel,body.navopen .tpanel[hidden]{position:static;display:grid;box-shadow:none;border:0;padding:0;padding-inline-start:28px;min-width:0;background:none}
+  .tpanel a{font-size:16px;white-space:normal}
+  body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+}
 </style>
 
 <a class="skip" href="#view" id="skip">İçeriğe geç</a>
 <div class="top"><div class="wrap">
   <a class="brand" href="#ana" aria-label="VeroTrip"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><clipPath id="hm"><circle cx="32" cy="32" r="30"/></clipPath></defs><g clip-path="url(#hm)"><rect width="64" height="64" fill="#cfe4f7"/><circle cx="22" cy="23" r="7.5" fill="#e0773a"/><rect y="36" width="64" height="28" fill="#0b5cad"/><path d="M0 46 q8 -4 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5fa3e0" stroke-width="2"/></g><path d="M18 35 L28.5 45 L47 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="brand">Vero<i>Trip</i></span></a>
-  <nav class="menu" aria-label="Bölümler" id="menu"></nav>
+  <nav class="hnav" aria-label="Bölümler" id="menu"></nav>
   <span class="ppchip" id="ppchip"></span><a class="bizl" id="bizl" hidden></a>
   <button class="themebtn" id="themebtn" type="button"></button>
   <label class="langpick"><span class="vh" id="langlbl">Dil</span><select id="sitelang"></select></label>
+  <button class="hburger" id="hburger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></div>
 <div class="wrap" id="shell"><main id="view" tabindex="-1"></main></div>
 <div class="wrap modwrap" id="modhost" hidden></div>
@@ -824,25 +827,14 @@ const IC = {
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   fiyat:'<path d="M3.5 12.2V4.5a1 1 0 011-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/>'
 };
-const NAV1 = ["ulkeler","pasaport","hazirlik"];
 const ico = (k, cls) => '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const navAd = id => { const s = DSEC.find(x=>x.id===id); return s ? (yT(s.nav) || sAd(s)) : id; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.href ? f.href : f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
 
-// Masaüstü menü: hiçbir dilde metin kesilmez. Sığmayan bölümler sondan başlayarak gizlenir ve "Menü" düğmesi açılır (hepsi orada listelenir).
-function fitMenu(){
-  const m = document.getElementById("menu"), mm = document.getElementById("mmore"); if (!m || !mm) return;
-  const xs = [...m.querySelectorAll("a[data-s]")]; xs.forEach(a=>a.classList.remove("hid")); mm.classList.remove("need");
-  if (innerWidth < 720 || m.scrollWidth <= m.clientWidth + 1) return;
-  mm.classList.add("need");
-  const HIDE = ["uyarilar","hazirlik","fiyat","yol","ucus","pasaport","ulkeler"], rank = a => { const i = HIDE.indexOf(a.dataset.s); return i<0 ? -1 : i; };
-  for (const a of xs.slice().sort((x,y)=>rank(x)-rank(y))){ if (m.scrollWidth <= m.clientWidth + 1) break; if (a.getAttribute("aria-current")!=="page") a.classList.add("hid"); }
-  mm.classList.toggle("on", xs.some(a=>a.classList.contains("hid") && a.getAttribute("aria-current")==="page"));
-}
-let fitT; addEventListener("resize", ()=>{ cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitMenu); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMenu);
+const TOOLS = ["ucus","yol","fiyat","uyarilar","hazirlik"];
+const HN = {close:{tr:"Kapat",en:"Close",de:"Schließen",fr:"Fermer",nl:"Sluiten",es:"Cerrar",it:"Chiudi",ru:"Закрыть",ar:"إغلاق",zh:"关闭",ja:"閉じる"}};
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
@@ -850,10 +842,13 @@ function renderChrome(){
   document.getElementById("brand").parentNode.setAttribute("aria-label", document.getElementById("brand").textContent);
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
-  // Telefonda alt çubuk: Ana sayfa + 3 ana bölüm + Menü (tüm bölümler açılır sayfada). Masaüstünde hepsi üst menüde.
-  m.innerHTML = '<a href="#ana" class="mhome" title="'+esc(ui("home"))+'">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>'+
-    DSEC.filter(s=>!s.gizli&&s.menu===undefined).map(s=>'<a href="#'+s.id+'" data-s="'+s.id+'" title="'+esc(sAd(s))+'"'+(NAV1.includes(s.id)?'':' class="mx"')+'>'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("")+
-    '<button type="button" class="mmore" id="mmore" aria-haspopup="true" aria-expanded="false">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
+  const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
+  const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
+  if (inP && hb0) hb0.before(th0, lp0);
+  m.innerHTML = ['ulkeler','pasaport','ucus','yol','fiyat','uyarilar','hazirlik'].map(id=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(dA(id))+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
+    '<div class="mfoot" id="mfoot"></div>';
+  if (inP) document.getElementById("mfoot").append(th0, lp0);
+  const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
@@ -971,8 +966,8 @@ view.addEventListener("submit", e=>{ if (e.target.id!=="anyf") return; const a =
 // Ülkeler: arama + A–Z liste (ülke sayfalarının girişi)
 function viewCountries(s){
   const all = Object.keys(ULKE.ulkeler).sort((a,b)=>cName(a).localeCompare(cName(b), L));
-  return '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
-    '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form>'+ppFor("clfrom")+'</section>'+
+  return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
+    '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form></section>'+
     viewPopular()+'<section><div class="shead"><h2>A–Z</h2><p>'+all.length+'</p></div>'+ppDir()+'<p class="ppcov" id="ppcov" hidden></p><ul class="clist" id="clist">'+all.map(i=>{ const o = ULKE.ulkeler[i];
       return '<li data-n="'+esc(norm([cName(i), o.ad, o.en].join(" ")))+'"><a href="'+ulkeLink(i)+'">'+flag(i)+'<span>'+esc(cName(i))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>'; }).join("")+'</ul></section>'+rtLater()+(setTimeout(ppCover, 0), '');
 }
@@ -998,9 +993,9 @@ const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || TRK.includes(f.k) |
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
   if (id==="ulkeler") return viewCountries(s);
-  if (s.gizli) return '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
+  if (s.gizli) return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
   if (id==="fiyat") return viewPrices(s);
-  let h = '<section class="sechead"><span class="secico">'+ico(id)+'</span><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
+  let h = '<section class="sechead"><span class="secico">'+ico(id)+'</span><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
   let gruplar = s.gruplar;
   { const f = RS.from || "";
     if (!(id==="pasaport" && f==="TR")){ const tr = []; gruplar = s.gruplar.map(g=>({...g, feats:g.feats.filter(x=>trOnly(x) ? (tr.push(x), false) : true)})).filter(g=>g.feats.length);
@@ -1550,9 +1545,8 @@ function show(keepScroll){
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);
   }
-  const mm = document.getElementById("mmore"); if (mm) mm.classList.toggle("on", !NAV1.includes(cur) && cur!=="ana");
-  setTimeout(fitMenu, 0);
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  { const tb = document.getElementById("tbtn"); if (tb) tb.classList.toggle("on", TOOLS.includes(cur)); }
   // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
   if (sb) sb.hidden = !own;
@@ -1560,23 +1554,30 @@ function show(keepScroll){
   pathLinks(); renderChip();
 }
 window.addEventListener("hashchange", ()=>show());
-function mClose(){ const d = document.getElementById("mdrop"); if (d) d.remove(); const b = document.getElementById("mmore"); if (b) b.setAttribute("aria-expanded","false"); }
-addEventListener("keydown", e=>{ if (e.key==="Escape" && document.getElementById("mdrop")){ mClose(); const b = document.getElementById("mmore"); if (b) b.focus(); } });
-addEventListener("resize", mClose); addEventListener("hashchange", mClose);
+function tClose(){ const p = document.getElementById("tpanel"), b = document.getElementById("tbtn"); if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded","false"); }
+const isNav = () => document.body.classList.contains("navopen");
+function navOpen(o){ const b = document.getElementById("hburger"), mf = document.getElementById("mfoot"), th = document.getElementById("themebtn"), lp = document.querySelector(".langpick");
+  if (!b || o===isNav()) return;
+  document.body.classList.toggle("navopen", o); b.setAttribute("aria-expanded", o?"true":"false"); b.setAttribute("aria-label", o ? (HN.close[L]||HN.close.en) : uu("more"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')+'"/></svg>';
+  if (o){ if (mf && th && lp) mf.append(th, lp); const f = document.querySelector("#menu a"); if (f) f.focus({preventScroll:true}); }
+  else if (th && lp) b.before(th, lp);
+}
+addEventListener("keydown", e=>{
+  if (e.key==="Escape"){ if (isNav()){ navOpen(false); document.getElementById("hburger").focus(); } else { const p = document.getElementById("tpanel"); if (p && !p.hidden){ tClose(); document.getElementById("tbtn").focus(); } } return; }
+  if (e.key==="ArrowDown" && e.target.id==="tbtn"){ e.preventDefault(); const p = document.getElementById("tpanel"); p.hidden = false; e.target.setAttribute("aria-expanded","true"); const f = p.querySelector("a"); if (f) f.focus(); return; }
+  if ((e.key==="ArrowDown"||e.key==="ArrowUp") && e.target.closest && e.target.closest("#tpanel")){ e.preventDefault(); const xs = [...document.querySelectorAll("#tpanel a")], i = xs.indexOf(e.target); const n = xs[(i + (e.key==="ArrowDown"?1:-1) + xs.length) % xs.length]; if (n) n.focus(); return; }
+  if (e.key==="Tab" && isNav()){ const xs = [...document.querySelectorAll("#menu a, #menu select, #menu button:not(.tbtn), #hburger")].filter(x=>x.offsetParent); if (!xs.length) return;
+    const i = xs.indexOf(document.activeElement); if (e.shiftKey && i<=0){ e.preventDefault(); xs[xs.length-1].focus(); } else if (!e.shiftKey && i===xs.length-1){ e.preventDefault(); xs[0].focus(); } }
+});
+addEventListener("resize", ()=>{ if (innerWidth >= 1024 && isNav()) navOpen(false); });
+addEventListener("hashchange", ()=>{ tClose(); navOpen(false); });
 document.addEventListener("click", e=>{
-  const mb = e.target.closest && e.target.closest("#mmore");
-  const dd = document.getElementById("mdrop");
-  if (mb){ if (dd){ mClose(); return; }
-    const m = document.getElementById("menu"), wide = innerWidth >= 720, cur = (m.querySelector('a[aria-current="page"]')||{}).dataset;
-    const ids = DSEC.filter(s=>!s.gizli&&s.menu!==0).map(s=>s.id).filter(id=>{ const a = m.querySelector('a[data-s="'+id+'"]'); return !a || !a.offsetParent; });
-    const d = document.createElement("nav"); d.id = "mdrop"; d.className = "mdrop"; d.setAttribute("aria-label", uu("more"));
-    d.innerHTML = ids.map(id=>'<a href="#'+id+'"'+(cur&&cur.s===id?' aria-current="page"':'')+'>'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+(!KURUMSAL || document.getElementById("bizl").offsetParent?'':'<a href="/'+L+'/kurumsal/">'+ico("guven")+'<span>'+esc(yui("biz"))+'</span></a>');
-    document.body.appendChild(d); pathLinks();
-    const r = mb.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl";
-    if (wide){ d.style.top = (r.bottom + 8)+"px"; if (rtl) d.style.left = Math.max(12, r.left)+"px"; else d.style.right = Math.max(12, innerWidth - r.right)+"px"; }
-    else { d.style.bottom = (innerHeight - r.top + 8)+"px"; d.style[rtl ? "left" : "right"] = "12px"; }
-    mb.setAttribute("aria-expanded", "true"); const f = d.querySelector("a"); if (f) f.focus({preventScroll:true}); return; }
-  if (dd && !(e.target.closest && e.target.closest("#mdrop") && !e.target.closest("a"))) mClose();
+  const t = e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest("#hburger")){ navOpen(!isNav()); return; }
+  if (t.closest("#tbtn")){ if (isNav()) return; const p = document.getElementById("tpanel"), o = p.hidden; p.hidden = !o; t.closest("#tbtn").setAttribute("aria-expanded", o?"true":"false"); return; }
+  if (t.closest("#menu a")){ tClose(); navOpen(false); }
+  else if (!t.closest(".tools")) tClose();
   const gb = e.target.closest && e.target.closest("#goback");
   if (gb){ if (NAVD.n > 0) history.back(); else location.hash = gb.dataset.up || "ana"; }
 });

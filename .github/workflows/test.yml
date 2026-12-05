@@ -1,5 +1,5 @@
 # Test ve Nöbet: sitenin işlev testi. Her yayında (main'e push), her gün 05:20 İstanbul ve elle çalışır.
-# PR: 7 paralel parça (PARCA ortam değişkeni; site-test.js/duzen-test.js), hedef < 3 dk. Tam tur tek işte.
+# PR: 8 paralel parça (biri çapraz kontrol: pasaport × sayfa değişmezleri, capraz-test.js) (PARCA ortam değişkeni; site-test.js/duzen-test.js), hedef < 3 dk. Tam tur tek işte.
 # 11 dil, mobil + masaüstü, açık + koyu tema, görsel düzen (360-1440 px: kesilen/üst üste binen metin); arama, sihirbaz, doğrulayıcı, Seyahatim, formlar, çerez bandı, menü, bağlantılar.
 # Başarısız olursa "İşlev testi başarısız (otomatik)" issue'su açar/günceller (GitHub e-postayla bildirir), düzelince kapatır.
 # Erişim (site kapalı, SSL, yönlendirme) BT'nin uptime.yml işidir; burada tekrarlanmaz.
@@ -39,9 +39,11 @@ jobs:
           set +e
           node kaynak/test/site-test.js; k1=$?
           node kaynak/test/duzen-test.js; k2=$?
-          echo "kod=$(( k1 || k2 ))" >> "$GITHUB_OUTPUT"
-          cat test-sonuc.md duzen-sonuc.md >> "$GITHUB_STEP_SUMMARY"
-          exit $(( k1 || k2 ))
+          # Çapraz kontrol: pasaport × sayfa değişmezleri, tam turda 11 dilin hepsi
+          DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
+          echo "kod=$(( k1 || k2 || k3 ))" >> "$GITHUB_OUTPUT"
+          cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          exit $(( k1 || k2 || k3 ))
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: test-sonuc, path: "*-sonuc.*", retention-days: 14 }
@@ -55,7 +57,7 @@ jobs:
           n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [ "$KOD" != "0" ]; then
-            body=$(printf '%s\n\n%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 40000)" "$(head -c 20000 duzen-sonuc.md)" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
+            body=$(printf '%s\n\n%s\n\n%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 30000)" "$(head -c 12000 duzen-sonuc.md)" "$(sed -n '1,/^### Uyar/p' capraz-sonuc.md | head -c 15000)" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
             if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$body"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"; fi
             exit 1
           elif [ -n "$n" ]; then
@@ -70,7 +72,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parca: [ozellik, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        parca: [ozellik, capraz, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
     name: parça ${{ matrix.parca }}
     # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
     container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
@@ -104,7 +106,11 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           set +e
-          if [ "$PARCA" = ozellik ]; then
+          if [ "$PARCA" = capraz ]; then
+            # Çapraz kontrol (kaynak/test/capraz-test.js): 11 pasaport × tr/en/de × ana sayfa, ülkeler, ülke/şehir sayfaları, araçlar
+            node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log
+            cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$PARCA" = ozellik ]; then
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           else

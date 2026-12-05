@@ -1,0 +1,249 @@
+<title>Yolda uyarı gönder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/font/fonts.css">
+<style>
+/* Layout: bant; uyarı formu kartı (yer, konu, tarih, açıklama, kaynak bağlantısı); gönder düğmesi e-posta uygulamasını hazır doldurulmuş açar; altta nasıl işlediği. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#1b2230; --muted:#5b6474; --line:#d9dde4;
+  --accent:#7a1f33; --accent-ink:#ffffff; --accent-soft:#f3e6e9; --link:#7a1f33;
+  --warn:#8a5a00; --warn-soft:#fbf0d9; --risk:#a3192e; --risk-soft:#fbe4e7; --ok:#1d6b45; --ok-soft:#e3f2ea; --amber:#9a4a00; --amber-soft:#fde8d4; --info:#22508a; --info-soft:#e4ecf7;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1e26; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#6b1a2c; --accent-ink:#fbeef1; --accent-soft:#2a1a20; --link:#f0a9b9;
+  --warn:#e6b45a; --warn-soft:#2b2312; --risk:#ff8a9a; --risk-soft:#33161b; --ok:#5fcf98; --ok-soft:#14281e; --amber:#f5a35b; --amber-soft:#2e1d10; --info:#8fb6ec; --info-soft:#17212f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--accent);color:var(--accent-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:.35rem 0 .5rem;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 1.2rem;opacity:.92}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;opacity:.85}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+main{padding-block:1.6rem 3rem;display:grid;gap:1.4rem}
+main > *{min-width:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 .3rem;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:65ch}
+a{color:var(--link);overflow-wrap:anywhere}
+.tools{display:grid;gap:10px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.search select{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;gap:6px;align-items:center}
+.chip b{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.f{display:grid;gap:5px}
+.f label{font-weight:600;font-size:15px}
+.f small{color:var(--muted);font-size:13px}
+.f input,.f select,.f textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.btn{all:unset;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:12px 18px;border-radius:10px;text-align:center}
+.btn:focus-visible{outline:3px solid #f0c9d2;outline-offset:2px}
+.err{color:var(--risk);font-size:14px}
+.how{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:15px}
+.src{font-size:13px;color:var(--muted)}
+.okmsg{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--ok-soft);color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.modlang select{font:inherit;padding:8px 10px;border-radius:10px;border:0}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="modlang" style="margin-bottom:14px"><select id="lang" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <div class="warn" id="warn"></div>
+    <form class="card" id="form" novalidate>
+      <div class="row2">
+        <div class="f"><label for="yer" id="l_yer"></label><input id="yer" type="text" maxlength="120" autocomplete="off"><small id="h_yer"></small></div>
+        <div class="f"><label for="tur" id="l_tur"></label><select id="tur"></select></div>
+      </div>
+      <div class="f" style="max-width:240px"><label for="tarih" id="l_tarih"></label><input id="tarih" type="date"></div>
+      <div class="f"><label for="aciklama" id="l_aciklama"></label><textarea id="aciklama" maxlength="1500"></textarea><small id="h_aciklama"></small></div>
+      <div class="f"><label for="kaynak" id="l_kaynak"></label><input id="kaynak" type="url" inputmode="url" maxlength="300" placeholder="https://"><small id="h_kaynak"></small></div>
+      <div class="hp" aria-hidden="true"><label for="web">web</label><input id="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <p class="okmsg" id="ok" role="status" hidden></p>
+      <button class="btn" id="send" type="submit"></button>
+      <p class="src"><span id="after"></span> <span id="keep"></span></p>
+    </form>
+    <section><h2 id="howh"></h2><ol class="how" id="how"></ol></section>
+  </main>
+</div>
+<script>
+const TO = "iletisim@verotrip.com";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = {"tr":{"eb":"Topluluk · moderasyonlu","h1":"Yolda bir sorun mu var? Haber verin","lede":"Sınır kapısında uzun bekleme, salgın, sahte site, grev ya da kapanan yol gördüyseniz bize yazın. İnceleyip doğruladıklarımızı sitede ve uygulamada diğer gezginlerle paylaşıyoruz.","warn_b":"Kişisel bilgi yazmayın.","warn":"Ad, telefon, plaka, pasaport numarası ya da sağlık bilgisi paylaşmayın; gelirse sileriz.","l_yer":"Nerede?","h_yer":"Ülke, şehir ya da sınır kapısı. Örnek: Brenner Geçidi, İtalya girişi","l_tur":"Konu","l_tarih":"Ne zaman?","l_aciklama":"Ne gördünüz?","h_aciklama":"Kısa ve somut yazın: ne oldu, ne kadar sürdü, kimleri etkiliyor.","l_kaynak":"Resmî kaynak bağlantısı (varsa)","h_kaynak":"Bakanlık, büyükelçilik, havalimanı ya da sınır idaresinin duyurusu. Salgın ve sınır uyarılarını yalnızca resmî kaynakla yayınlıyoruz.","t_kapi":"Sınır kapısı ve bekleme","t_salgin":"Salgın ve sağlık","t_dolandiricilik":"Dolandırıcılık ya da sahte site","t_grev":"Grev ve ulaşım aksaması","t_hava":"Hava ve doğal afet","t_diger":"Diğer","send":"E-postayı hazırla","after":"Düğme e-posta uygulamanızı hazır doldurulmuş bir mesajla açar; göndermeyi siz yaparsınız. E-posta adresiniz yalnızca bu uyarıyı incelemek için kullanılır.","howh":"Nasıl işliyor?","how":["Mesajınız VeroTrip ekibine e-posta olarak gelir; sitede hemen yayınlanmaz.","Bir editör uyarıyı inceler ve mümkünse resmî kaynaktan doğrular.","Doğrulanan uyarı kaynağıyla birlikte sitede ve Seyahatim uygulamasında yayınlanır; kişisel bilgiler çıkarılır.","Uyarıyı kısaltarak ya da düzelterek yayınlayabiliriz; adınız ve e-posta adresiniz hiçbir zaman yayınlanmaz.","Doğrulanamayan ya da kişisel bilgi içeren mesajlar yayınlanmaz."],"e_yer":"Lütfen yeri yazın.","e_aciklama":"Lütfen ne gördüğünüzü biraz daha ayrıntılı yazın.","e_kaynak":"Bağlantı geçerli bir web adresi gibi görünmüyor.","mailnote":"Bu mesaj verotrip.com uyarı formuyla hazırlandı.","fallback":"E-posta uygulamanız açılmadıysa uyarınızı doğrudan {e} adresine yazabilirsiniz.","keep":"Yazışmalar en fazla 2 yıl saklanır. Ayrıntı: {g}","gizlilik":"Gizlilik"},"en":{"eb":"Community · moderated","h1":"Trouble on the road? Tell us","lede":"Seen a long wait at a border crossing, an outbreak, a fake website, a strike or a closed road? Write to us. We check what you send and share what we can confirm with other travellers on the site and in the app.","warn_b":"No personal details, please.","warn":"Do not share names, phone numbers, number plates, passport numbers or health information; we delete them if they arrive.","l_yer":"Where?","h_yer":"Country, city or border crossing. Example: Brenner Pass, entering Italy","l_tur":"Topic","l_tarih":"When?","l_aciklama":"What did you see?","h_aciklama":"Keep it short and concrete: what happened, how long it lasted, who is affected.","l_kaynak":"Official source link (if any)","h_kaynak":"A notice from a ministry, embassy, airport or border authority. We publish outbreak and border alerts only with an official source.","t_kapi":"Border crossing and waiting time","t_salgin":"Outbreak and health","t_dolandiricilik":"Scam or fake website","t_grev":"Strike or transport disruption","t_hava":"Weather or natural disaster","t_diger":"Other","send":"Prepare the email","after":"The button opens your email app with a pre-filled message; you send it yourself. Your email address is used only to review this alert.","howh":"How it works","how":["Your message reaches the VeroTrip team by email; nothing is published straight away.","An editor reviews the alert and checks it against an official source where possible.","A confirmed alert is published with its source on the site and in the Seyahatim app, without personal details.","We may shorten or correct an alert before publishing it; your name and email address are never published.","Messages we cannot confirm, or that contain personal details, are not published."],"e_yer":"Please say where.","e_aciklama":"Please describe what you saw in a little more detail.","e_kaynak":"The link does not look like a valid web address.","mailnote":"This message was prepared with the verotrip.com alert form.","fallback":"If your email app did not open, you can write your alert directly to {e}.","keep":"Messages are kept for at most 2 years. Details: {g}","gizlilik":"Privacy"},"de":{"eb":"Community · moderiert","h1":"Probleme unterwegs? Sagen Sie es uns","lede":"Lange Wartezeit am Grenzübergang, ein Krankheitsausbruch, eine gefälschte Website, ein Streik oder eine gesperrte Straße? Schreiben Sie uns. Wir prüfen Ihre Meldung und teilen Bestätigtes auf der Website und in der App mit anderen Reisenden.","warn_b":"Bitte keine persönlichen Daten.","warn":"Teilen Sie keine Namen, Telefonnummern, Kennzeichen, Passnummern oder Gesundheitsangaben; wir löschen sie.","l_yer":"Wo?","h_yer":"Land, Stadt oder Grenzübergang. Beispiel: Brenner, Einreise nach Italien","l_tur":"Thema","l_tarih":"Wann?","l_aciklama":"Was haben Sie gesehen?","h_aciklama":"Kurz und konkret: was ist passiert, wie lange, wer ist betroffen.","l_kaynak":"Link zur offiziellen Quelle (falls vorhanden)","h_kaynak":"Eine Mitteilung eines Ministeriums, einer Botschaft, eines Flughafens oder einer Grenzbehörde. Warnungen zu Krankheiten und Grenzen veröffentlichen wir nur mit amtlicher Quelle.","t_kapi":"Grenzübergang und Wartezeit","t_salgin":"Krankheitsausbruch und Gesundheit","t_dolandiricilik":"Betrug oder gefälschte Website","t_grev":"Streik oder Verkehrsstörung","t_hava":"Wetter oder Naturkatastrophe","t_diger":"Sonstiges","send":"E-Mail vorbereiten","after":"Die Schaltfläche öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht; Sie senden sie selbst. Ihre E-Mail-Adresse wird nur zur Prüfung dieser Meldung verwendet.","howh":"So funktioniert es","how":["Ihre Nachricht erreicht das VeroTrip-Team per E-Mail; nichts wird sofort veröffentlicht.","Eine Redakteurin oder ein Redakteur prüft die Meldung und gleicht sie wenn möglich mit einer amtlichen Quelle ab.","Bestätigte Warnungen erscheinen mit Quelle auf der Website und in der App Seyahatim, ohne persönliche Daten.","Wir können Meldungen gekürzt oder korrigiert veröffentlichen; Ihr Name und Ihre E-Mail-Adresse werden nie veröffentlicht.","Nicht bestätigte Meldungen oder solche mit persönlichen Daten werden nicht veröffentlicht."],"e_yer":"Bitte geben Sie den Ort an.","e_aciklama":"Bitte beschreiben Sie etwas genauer, was Sie gesehen haben.","e_kaynak":"Der Link sieht nicht wie eine gültige Webadresse aus.","mailnote":"Diese Nachricht wurde mit dem Meldeformular von verotrip.com erstellt.","fallback":"Falls sich Ihr E-Mail-Programm nicht geöffnet hat, schreiben Sie Ihre Meldung direkt an {e}.","keep":"Nachrichten werden höchstens 2 Jahre aufbewahrt. Mehr dazu: {g}","gizlilik":"Datenschutz"},"fr":{"eb":"Communauté · modérée","h1":"Un problème en route ? Prévenez-nous","lede":"Longue attente à un poste-frontière, épidémie, faux site, grève ou route fermée ? Écrivez-nous. Nous vérifions votre signalement et partageons ce qui est confirmé avec les autres voyageurs sur le site et dans l'application.","warn_b":"Pas de données personnelles.","warn":"Ne partagez ni nom, ni téléphone, ni plaque d'immatriculation, ni numéro de passeport, ni information de santé ; nous les supprimons.","l_yer":"Où ?","h_yer":"Pays, ville ou poste-frontière. Exemple : col du Brenner, entrée en Italie","l_tur":"Sujet","l_tarih":"Quand ?","l_aciklama":"Qu'avez-vous vu ?","h_aciklama":"Soyez bref et concret : ce qui s'est passé, combien de temps, qui est concerné.","l_kaynak":"Lien vers une source officielle (s'il y en a)","h_kaynak":"Un avis d'un ministère, d'une ambassade, d'un aéroport ou d'une autorité frontalière. Nous ne publions les alertes santé et frontière qu'avec une source officielle.","t_kapi":"Poste-frontière et attente","t_salgin":"Épidémie et santé","t_dolandiricilik":"Arnaque ou faux site","t_grev":"Grève ou perturbation des transports","t_hava":"Météo ou catastrophe naturelle","t_diger":"Autre","send":"Préparer l'e-mail","after":"Le bouton ouvre votre messagerie avec un message prérempli ; c'est vous qui l'envoyez. Votre adresse e-mail sert uniquement à examiner ce signalement.","howh":"Comment ça marche","how":["Votre message arrive par e-mail à l'équipe VeroTrip ; rien n'est publié immédiatement.","Un éditeur examine l'alerte et la vérifie si possible auprès d'une source officielle.","Une alerte confirmée est publiée avec sa source sur le site et dans l'application Seyahatim, sans données personnelles.","Nous pouvons raccourcir ou corriger une alerte avant de la publier ; votre nom et votre adresse e-mail ne sont jamais publiés.","Les messages non confirmés ou contenant des données personnelles ne sont pas publiés."],"e_yer":"Veuillez indiquer le lieu.","e_aciklama":"Veuillez décrire un peu plus ce que vous avez vu.","e_kaynak":"Le lien ne ressemble pas à une adresse web valide.","mailnote":"Ce message a été préparé avec le formulaire d'alerte de verotrip.com.","fallback":"Si votre messagerie ne s'est pas ouverte, écrivez directement à {e}.","keep":"Les échanges sont conservés 2 ans au maximum. Détails : {g}","gizlilik":"Confidentialité"},"nl":{"eb":"Community · gemodereerd","h1":"Problemen onderweg? Laat het ons weten","lede":"Lange wachttijd bij een grensovergang, een uitbraak, een nepwebsite, een staking of een afgesloten weg gezien? Schrijf ons. We controleren je melding en delen wat we kunnen bevestigen met andere reizigers op de site en in de app.","warn_b":"Geen persoonsgegevens.","warn":"Deel geen namen, telefoonnummers, kentekens, paspoortnummers of gezondheidsinformatie; we verwijderen ze.","l_yer":"Waar?","h_yer":"Land, stad of grensovergang. Voorbeeld: Brennerpas, Italië in","l_tur":"Onderwerp","l_tarih":"Wanneer?","l_aciklama":"Wat zag je?","h_aciklama":"Kort en concreet: wat er gebeurde, hoe lang, wie erdoor geraakt wordt.","l_kaynak":"Link naar officiële bron (indien aanwezig)","h_kaynak":"Een bericht van een ministerie, ambassade, luchthaven of grensautoriteit. Waarschuwingen over uitbraken en grenzen publiceren we alleen met een officiële bron.","t_kapi":"Grensovergang en wachttijd","t_salgin":"Uitbraak en gezondheid","t_dolandiricilik":"Oplichting of nepwebsite","t_grev":"Staking of vervoersstoring","t_hava":"Weer of natuurramp","t_diger":"Overig","send":"E-mail voorbereiden","after":"De knop opent je e-mailapp met een ingevuld bericht; je verstuurt het zelf. Je e-mailadres wordt alleen gebruikt om deze melding te beoordelen.","howh":"Zo werkt het","how":["Je bericht komt per e-mail bij het VeroTrip-team; er wordt niets direct gepubliceerd.","Een redacteur beoordeelt de melding en controleert die waar mogelijk bij een officiële bron.","Een bevestigde waarschuwing verschijnt met bron op de site en in de app Seyahatim, zonder persoonsgegevens.","We kunnen een melding ingekort of gecorrigeerd publiceren; je naam en e-mailadres worden nooit gepubliceerd.","Berichten die we niet kunnen bevestigen of die persoonsgegevens bevatten, publiceren we niet."],"e_yer":"Vul in waar het is.","e_aciklama":"Beschrijf iets uitgebreider wat je zag.","e_kaynak":"De link lijkt geen geldig webadres.","mailnote":"Dit bericht is opgesteld met het meldformulier van verotrip.com.","fallback":"Is je e-mailapp niet geopend? Stuur je melding dan rechtstreeks naar {e}.","keep":"Berichten worden maximaal 2 jaar bewaard. Meer: {g}","gizlilik":"Privacy"},"es":{"eb":"Comunidad · moderada","h1":"¿Algún problema en el camino? Avísanos","lede":"¿Has visto una espera larga en un paso fronterizo, un brote, una web falsa, una huelga o una carretera cortada? Escríbenos. Revisamos tu aviso y compartimos lo que podemos confirmar con otros viajeros en la web y en la app.","warn_b":"Sin datos personales.","warn":"No compartas nombres, teléfonos, matrículas, números de pasaporte ni datos de salud; si llegan, los borramos.","l_yer":"¿Dónde?","h_yer":"País, ciudad o paso fronterizo. Ejemplo: paso del Brennero, entrada a Italia","l_tur":"Tema","l_tarih":"¿Cuándo?","l_aciklama":"¿Qué has visto?","h_aciklama":"Breve y concreto: qué pasó, cuánto duró, a quién afecta.","l_kaynak":"Enlace a fuente oficial (si la hay)","h_kaynak":"Un aviso de un ministerio, embajada, aeropuerto o autoridad fronteriza. Publicamos alertas de salud y de fronteras solo con fuente oficial.","t_kapi":"Paso fronterizo y espera","t_salgin":"Brote y salud","t_dolandiricilik":"Estafa o web falsa","t_grev":"Huelga o problemas de transporte","t_hava":"Tiempo o desastre natural","t_diger":"Otro","send":"Preparar el correo","after":"El botón abre tu aplicación de correo con un mensaje ya rellenado; lo envías tú. Tu dirección de correo solo se usa para revisar este aviso.","howh":"Cómo funciona","how":["Tu mensaje llega por correo al equipo de VeroTrip; no se publica nada al instante.","Un editor revisa el aviso y, si es posible, lo comprueba con una fuente oficial.","El aviso confirmado se publica con su fuente en la web y en la app Seyahatim, sin datos personales.","Podemos publicar el aviso resumido o corregido; tu nombre y tu correo nunca se publican.","No publicamos mensajes que no podamos confirmar o que contengan datos personales."],"e_yer":"Indica el lugar, por favor.","e_aciklama":"Describe un poco más lo que viste, por favor.","e_kaynak":"El enlace no parece una dirección web válida.","mailnote":"Este mensaje se preparó con el formulario de avisos de verotrip.com.","fallback":"Si no se abrió tu aplicación de correo, escribe tu aviso directamente a {e}.","keep":"Los mensajes se conservan como máximo 2 años. Detalles: {g}","gizlilik":"Privacidad"},"it":{"eb":"Comunità · moderata","h1":"Un problema per strada? Segnalacelo","lede":"Hai visto una lunga attesa a un valico, un focolaio, un sito falso, uno sciopero o una strada chiusa? Scrivici. Verifichiamo la segnalazione e condividiamo ciò che possiamo confermare con gli altri viaggiatori sul sito e nell'app.","warn_b":"Niente dati personali.","warn":"Non condividere nomi, telefoni, targhe, numeri di passaporto o dati sanitari; se arrivano, li cancelliamo.","l_yer":"Dove?","h_yer":"Paese, città o valico di frontiera. Esempio: Brennero, ingresso in Italia","l_tur":"Argomento","l_tarih":"Quando?","l_aciklama":"Che cosa hai visto?","h_aciklama":"Breve e concreto: cosa è successo, quanto è durato, chi è coinvolto.","l_kaynak":"Link a una fonte ufficiale (se c'è)","h_kaynak":"Un avviso di un ministero, un'ambasciata, un aeroporto o un'autorità di frontiera. Pubblichiamo avvisi sanitari e di frontiera solo con fonte ufficiale.","t_kapi":"Valico di frontiera e attesa","t_salgin":"Focolaio e salute","t_dolandiricilik":"Truffa o sito falso","t_grev":"Sciopero o disagi nei trasporti","t_hava":"Meteo o calamità naturale","t_diger":"Altro","send":"Prepara l'e-mail","after":"Il pulsante apre la tua app di posta con un messaggio già compilato; l'invio lo fai tu. Il tuo indirizzo e-mail serve solo a esaminare questa segnalazione.","howh":"Come funziona","how":["Il messaggio arriva via e-mail al team di VeroTrip; nulla viene pubblicato subito.","Un redattore esamina la segnalazione e, se possibile, la verifica con una fonte ufficiale.","L'avviso confermato è pubblicato con la sua fonte sul sito e nell'app Seyahatim, senza dati personali.","Possiamo pubblicare la segnalazione abbreviata o corretta; il tuo nome e il tuo indirizzo e-mail non vengono mai pubblicati.","Non pubblichiamo messaggi che non possiamo confermare o che contengono dati personali."],"e_yer":"Indica il luogo.","e_aciklama":"Descrivi un po' meglio quello che hai visto.","e_kaynak":"Il link non sembra un indirizzo web valido.","mailnote":"Questo messaggio è stato preparato con il modulo di segnalazione di verotrip.com.","fallback":"Se l'app di posta non si è aperta, scrivi la segnalazione direttamente a {e}.","keep":"I messaggi sono conservati al massimo 2 anni. Dettagli: {g}","gizlilik":"Privacy"},"ru":{"eb":"Сообщество · с модерацией","h1":"Проблема в пути? Сообщите нам","lede":"Видели долгую очередь на границе, вспышку болезни, поддельный сайт, забастовку или закрытую дорогу? Напишите нам. Мы проверяем сообщения и делимся подтверждённым с другими путешественниками на сайте и в приложении.","warn_b":"Без личных данных.","warn":"Не указывайте имена, телефоны, номера машин, номера паспортов и сведения о здоровье; мы их удаляем.","l_yer":"Где?","h_yer":"Страна, город или пункт пропуска. Например: Бреннер, въезд в Италию","l_tur":"Тема","l_tarih":"Когда?","l_aciklama":"Что вы видели?","h_aciklama":"Коротко и по делу: что случилось, как долго, кого касается.","l_kaynak":"Ссылка на официальный источник (если есть)","h_kaynak":"Сообщение министерства, посольства, аэропорта или пограничной службы. Предупреждения о болезнях и границах публикуем только с официальным источником.","t_kapi":"Пункт пропуска и очередь","t_salgin":"Вспышка болезни и здоровье","t_dolandiricilik":"Мошенничество или поддельный сайт","t_grev":"Забастовка или сбой транспорта","t_hava":"Погода или стихийное бедствие","t_diger":"Другое","send":"Подготовить письмо","after":"Кнопка откроет вашу почту с заполненным письмом; отправляете его вы сами. Ваш адрес используется только для проверки этого сообщения.","howh":"Как это работает","how":["Сообщение приходит команде VeroTrip по почте; сразу ничего не публикуется.","Редактор проверяет сообщение и по возможности сверяет его с официальным источником.","Подтверждённое предупреждение публикуется с источником на сайте и в приложении Seyahatim, без личных данных.","Мы можем сократить или поправить сообщение перед публикацией; ваше имя и адрес почты никогда не публикуются.","Неподтверждённые сообщения и сообщения с личными данными не публикуются."],"e_yer":"Укажите место.","e_aciklama":"Опишите подробнее, что вы видели.","e_kaynak":"Ссылка не похожа на правильный веб-адрес.","mailnote":"Сообщение подготовлено с помощью формы на verotrip.com.","fallback":"Если почта не открылась, напишите напрямую на {e}.","keep":"Переписка хранится не более 2 лет. Подробнее: {g}","gizlilik":"Конфиденциальность"},"ar":{"eb":"المجتمع · بإشراف","h1":"مشكلة في الطريق؟ أخبرنا","lede":"هل رأيت انتظارًا طويلًا عند معبر حدودي، أو تفشّي مرض، أو موقعًا مزيفًا، أو إضرابًا، أو طريقًا مغلقًا؟ اكتب لنا. نراجع البلاغ ونشارك ما نتأكد منه مع المسافرين الآخرين على الموقع وفي التطبيق.","warn_b":"لا تكتب بيانات شخصية.","warn":"لا تشارك الأسماء أو أرقام الهواتف أو لوحات السيارات أو أرقام الجوازات أو المعلومات الصحية؛ نحذفها إن وصلت.","l_yer":"أين؟","h_yer":"الدولة أو المدينة أو المعبر الحدودي. مثال: معبر برينر، الدخول إلى إيطاليا","l_tur":"الموضوع","l_tarih":"متى؟","l_aciklama":"ماذا رأيت؟","h_aciklama":"باختصار ووضوح: ماذا حدث، وكم استمر، ومن يتأثر.","l_kaynak":"رابط مصدر رسمي (إن وجد)","h_kaynak":"إعلان من وزارة أو سفارة أو مطار أو سلطة حدود. لا ننشر تنبيهات الأمراض والحدود إلا بمصدر رسمي.","t_kapi":"المعبر الحدودي ووقت الانتظار","t_salgin":"تفشّي مرض والصحة","t_dolandiricilik":"احتيال أو موقع مزيف","t_grev":"إضراب أو تعطّل النقل","t_hava":"الطقس أو كارثة طبيعية","t_diger":"أخرى","send":"تجهيز البريد الإلكتروني","after":"يفتح الزر تطبيق البريد برسالة معبأة مسبقًا؛ وأنت من يرسلها. يُستخدم بريدك الإلكتروني فقط لمراجعة هذا البلاغ.","howh":"كيف يعمل؟","how":["تصل رسالتك إلى فريق VeroTrip بالبريد الإلكتروني؛ لا يُنشر شيء فورًا.","يراجع محرر البلاغ ويتحقق منه من مصدر رسمي متى أمكن.","يُنشر التنبيه المؤكد مع مصدره على الموقع وفي تطبيق Seyahatim دون بيانات شخصية.","قد ننشر التنبيه مختصرًا أو مصحَّحًا؛ ولا يُنشر اسمك أو بريدك الإلكتروني أبدًا.","لا ننشر الرسائل التي لا نستطيع تأكيدها أو التي تحتوي على بيانات شخصية."],"e_yer":"يرجى كتابة المكان.","e_aciklama":"يرجى وصف ما رأيته بتفصيل أكثر قليلًا.","e_kaynak":"لا يبدو الرابط عنوان ويب صالحًا.","mailnote":"أُعدّت هذه الرسالة باستخدام نموذج التنبيه في verotrip.com.","fallback":"إذا لم يُفتح تطبيق البريد، يمكنك كتابة تنبيهك مباشرة إلى {e}.","keep":"تُحفظ المراسلات مدة أقصاها سنتان. التفاصيل: {g}","gizlilik":"الخصوصية"},"zh":{"eb":"社区 · 经审核","h1":"路上遇到问题？告诉我们","lede":"在边境口岸排了很久的队、遇到疫情、假冒网站、罢工或道路封闭？请写信告诉我们。我们会核查您的信息，并把能确认的内容在网站和应用中分享给其他旅行者。","warn_b":"请勿填写个人信息。","warn":"不要提供姓名、电话、车牌、护照号码或健康信息；收到后我们会删除。","l_yer":"在哪里？","h_yer":"国家、城市或边境口岸。例如：布伦纳山口，进入意大利","l_tur":"类别","l_tarih":"什么时候？","l_aciklama":"您看到了什么？","h_aciklama":"简短具体：发生了什么、持续多久、影响哪些人。","l_kaynak":"官方来源链接（如有）","h_kaynak":"部委、使馆、机场或边境机构的通告。疫情和边境提醒只在有官方来源时发布。","t_kapi":"边境口岸与排队","t_salgin":"疫情与健康","t_dolandiricilik":"诈骗或假冒网站","t_grev":"罢工或交通中断","t_hava":"天气或自然灾害","t_diger":"其他","send":"生成邮件","after":"按钮会打开您的邮件应用并预先填好内容，由您自己发送。您的邮箱地址只用于核查这条提醒。","howh":"流程说明","how":["您的信息以邮件形式发给 VeroTrip 团队，不会立即发布。","编辑会审核提醒，并尽可能用官方来源核实。","核实后的提醒会附上来源，发布在网站和 Seyahatim 应用中，并删除个人信息。","我们可能会删节或更正后再发布提醒；您的姓名和邮箱地址绝不会公开。","无法核实或含有个人信息的消息不会发布。"],"e_yer":"请填写地点。","e_aciklama":"请再详细描述一下您看到的情况。","e_kaynak":"该链接看起来不是有效的网址。","mailnote":"本邮件由 verotrip.com 提醒表单生成。","fallback":"如果邮件应用没有打开，可以直接写信到 {e}。","keep":"往来邮件最多保存 2 年。详情：{g}","gizlilik":"隐私"},"ja":{"eb":"コミュニティ · 確認後に公開","h1":"道中でトラブル？お知らせください","lede":"国境での長い待ち時間、感染症の流行、偽サイト、ストライキ、通行止めなどを見かけたらお知らせください。内容を確認し、裏付けが取れたものをサイトとアプリで他の旅行者と共有します。","warn_b":"個人情報は書かないでください。","warn":"氏名、電話番号、ナンバープレート、旅券番号、健康情報は書かないでください。届いた場合は削除します。","l_yer":"場所","h_yer":"国、都市、国境検問所など。例：ブレンナー峠、イタリア入国","l_tur":"種類","l_tarih":"日付","l_aciklama":"何がありましたか？","h_aciklama":"短く具体的に：何が起きたか、どのくらい続いたか、誰に影響があるか。","l_kaynak":"公式情報のリンク（あれば）","h_kaynak":"省庁、大使館、空港、国境当局のお知らせなど。感染症と国境の情報は公式の出典がある場合のみ公開します。","t_kapi":"国境検問所と待ち時間","t_salgin":"感染症と健康","t_dolandiricilik":"詐欺・偽サイト","t_grev":"ストライキ・交通の乱れ","t_hava":"天候・自然災害","t_diger":"その他","send":"メールを作成","after":"ボタンを押すと、内容が入力されたメールアプリが開きます。送信はご自身で行ってください。メールアドレスはこの情報の確認にのみ使います。","howh":"しくみ","how":["メッセージはメールで VeroTrip チームに届き、すぐには公開されません。","編集者が内容を確認し、可能な場合は公式情報で裏付けを取ります。","確認できた情報は出典とともにサイトと Seyahatim アプリで公開します。個人情報は除きます。","情報は短くしたり修正したりして公開することがあります。お名前とメールアドレスは公開しません。","確認できないもの、個人情報を含むものは公開しません。"],"e_yer":"場所を入力してください。","e_aciklama":"見たことをもう少し詳しく書いてください。","e_kaynak":"有効なウェブアドレスではないようです。","mailnote":"このメッセージは verotrip.com の情報提供フォームで作成されました。","fallback":"メールアプリが開かない場合は、{e} に直接お送りください。","keep":"やり取りは最長2年間保存します。詳しくは：{g}","gizlilik":"プライバシー"}};
+let L = "tr";
+try { const s = localStorage.getItem("site-lang"); if (T[s]) L = s; else { const n=(navigator.language||"").slice(0,2); L = T[n] ? n : "en"; } } catch(e) {}
+if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
+window.onSiteLang = l => setLang(T[l] ? l : "en");
+const U = k => T[L][k];
+const TURLER = ["kapi","salgin","dolandiricilik","grev","hava","diger"];
+const $ = id => document.getElementById(id);
+function setLang(l){
+  L = l; document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr"; $("lang").value = l;
+  ["eb","h1","lede","l_yer","h_yer","l_tur","l_tarih","l_aciklama","h_aciklama","l_kaynak","h_kaynak","send","after","howh"].forEach(k => $(k).textContent = U(k));
+  $("warn").innerHTML = "<b>" + esc(U("warn_b")) + "</b> " + esc(U("warn"));
+  const v = $("tur").value;
+  $("tur").innerHTML = TURLER.map(k => `<option value="${k}">${esc(U("t_"+k))}</option>`).join("");
+  if (v) $("tur").value = v;
+  { const [x,y] = U("keep").split("{g}"); $("keep").innerHTML = esc(x) + `<a href="/${l}/gizlilik/" target="_top">${esc(U("gizlilik"))}</a>` + esc(y||""); }
+  $("how").innerHTML = U("how").map(x => `<li>${esc(x)}</li>`).join("");
+  $("err").hidden = true; $("ok").hidden = true;
+}
+$("lang").addEventListener("change", e => setLang(e.target.value));
+{ const d=new Date(); $("tarih").value = new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("web").value) return;
+  const yer = $("yer").value.trim(), ac = $("aciklama").value.trim(), kay = $("kaynak").value.trim();
+  const er = !yer ? U("e_yer") : ac.length < 15 ? U("e_aciklama") : (kay && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(kay)) ? U("e_kaynak") : "";
+  if (er) { $("err").textContent = er; $("err").hidden = false; return; }
+  $("err").hidden = true;
+  const tur = $("tur").value, tl = T.tr["t_"+tur];
+  const subj = `[Uyarı] ${tl} - ${yer}`.slice(0,140);
+  const body = [`Yer: ${yer}`, `Konu: ${tl} (${tur})`, `Tarih: ${$("tarih").value}`, `Dil: ${L}`, `Resmî kaynak: ${kay || "-"}`, "", ac, "", "---", U("mailnote")].join("\n");
+  const u = `mailto:${TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  window.__lastMail = u;
+  const a = document.createElement("a"); a.href = u; a.target = "_top"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+  $("ok").textContent = U("fallback").replace("{e}", TO); $("ok").hidden = false;
+});
+setLang(L);
+</script>
+<style id="rehber-tema">/* Ortak tema: rehber kabuğu ve tüm modüller aynı renkleri, yazı tiplerini ve RTL kurallarını kullanır.
+   build.js bu dosyayı kabuğa ve her modülün sonuna ekler; modülün kendi tokenlarını ezer.
+   Renkler: Ege mavisi ana renk, sıcak kırık beyaz zemin, kiremit (--sun) ve kum (--sand) vurgular, marka laciverti (--brand) logoda. Kontrast WCAG AA. */
+:root{
+  /* Sade, premium, Akdeniz/Avrupa hissi: sıcak kırık beyaz zemin, Ege mavisi ana renk, kiremit ve kum sıcak vurgular. */
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f3efe8; --ink:#1d1d1f; --muted:#5f6068; --line:#e7e2d9;
+  --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --link:#0a5aa8;
+  --brand:#14365f; --sun:#e0773a; --sand:#f4eadb; --sea:#1f7fbf;
+  --ok:#0b7550; --ok-soft:#e2f4ec; --warn:#8a5200; --warn-soft:#fbeed6;
+  --risk:#b3261e; --risk-soft:#fbe8e6; --info:#1d5a8a; --info-soft:#e6f0f9;
+  --plan:#55575f; --plan-soft:#efece6; --ring:#7fb0ea;
+  --f-display:"Manrope","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:20px; --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 28px rgba(29,29,31,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --surface:#16171b; --surface-2:#1d1f24; --ink:#f5f5f7; --muted:#a1a1a8; --line:#2a2c33;
+  --accent:#2f80d8; --accent-ink:#ffffff; --accent-soft:#14243a; --link:#7db7f5;
+  --brand:#14365f; --sun:#f0955c; --sand:#2a241c; --sea:#4aa3e0;
+  --ok:#55d2a3; --ok-soft:#0f2a21; --warn:#f0b860; --warn-soft:#2a2013;
+  --risk:#f28d92; --risk-soft:#2d1518; --info:#86bbea; --info-soft:#13263a;
+  --plan:#b0b2ba; --plan-soft:#202228; --ring:#7db7f5; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:lang(ar) body,:lang(fa) body{line-height:1.75}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+/* Modüllerdeki sağ/sol kuralları RTL'de doğru yöne dönsün diye mantıksal özelliklere çevrilir. */
+.note{border-left:1px solid var(--line)!important;border-inline-start:4px solid var(--accent)!important}
+:root[data-theme="dark"] .note{border-inline-start-color:var(--link)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note{border-inline-start-color:var(--link)!important}}
+th,td,.tbl th,.tbl td{text-align:start}
+.tips ul{padding-left:0;padding-inline-start:18px}
+.chips span{margin-right:0;margin-inline-end:4px}
+.dot{margin-left:0;margin-inline-start:4px}
+/* Arapça, Çince, Japonca, Rusça: büyük harf + harf aralığı bu yazılarda bozuk durur. */
+[dir="rtl"] .eyebrow,:lang(ar) .eyebrow,:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:0!important;text-transform:none!important;font-family:var(--f-body)!important}
+/* Premium sadelik: üst başlıklar ve etiketler düz gövde yazısıyla, büyük harf/aralık yok. */
+.eyebrow{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13.5px!important}
+.pill,.tag,.badge,[class^="pill"],[class*=" pill"],[class*="badge"]{font-family:var(--f-body)!important;letter-spacing:0!important}
+
+/* ===== Modül katmanı v2 (29 Kasım 2026): tüm modüller kabukla aynı ölçü sistemini kullanır.
+   Kabuk iframe belgesine html.vtm sınıfını verir; bu kurallar yalnızca modüllerde çalışır.
+   Ölçüler: içerik 1120px, boşluk 4/8/12/16/24/32/48/64, yazı 44/28/19/17/15/13, köşe 12/18. ===== */
+.vtm{--gut:20px;--w:1120px;--r-s:12px;--r-m:16px;--lift:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+@media (min-width:720px){.vtm{--gut:32px}}
+@media (min-width:1100px){.vtm{--gut:40px}}
+.vtm[data-theme="dark"]{--lift:none}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]){--lift:none}}
+.vtm body{font-size:clamp(16px,1.2vw,17px)!important;line-height:1.6!important;-webkit-font-smoothing:antialiased}
+.vtm .wrap{max-width:calc(var(--w) + 2*var(--gut))!important;padding-left:max(var(--gut),env(safe-area-inset-left,0px))!important;padding-right:max(var(--gut),env(safe-area-inset-right,0px))!important}
+.vtm main{padding-block:32px 64px!important;gap:32px!important}
+/* Başlık alanı: renkli şerit yerine sade, açık başlık; sekmeler altta çizgili */
+.vtm .band{background:transparent!important;color:var(--ink)!important;margin-top:0!important;padding:clamp(20px,4vw,40px) 0 0!important;border-bottom:1px solid var(--line)}
+.vtm .band .eyebrow{color:var(--muted)!important;opacity:1!important;font-size:14px!important;font-weight:500!important;margin-bottom:10px}
+.vtm h1{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(2rem,4.6vw,2.75rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;margin:0 0 12px!important;max-width:22ch;color:var(--ink)}
+.vtm h2{font-family:var(--f-display)!important;font-weight:800!important;font-size:clamp(1.375rem,2.6vw,1.75rem)!important;line-height:1.2!important;letter-spacing:-.022em!important;margin:0 0 8px!important}
+.vtm h3{font-family:var(--f-display)!important;font-weight:700!important;font-size:clamp(1.0625rem,1.5vw,1.1875rem)!important;line-height:1.3!important;letter-spacing:-.012em!important}
+.vtm :lang(ar) h1,.vtm:lang(ar) h1,.vtm:lang(ar) h2,.vtm:lang(ar) h3{letter-spacing:0!important;line-height:1.3!important}
+.vtm .band .lede{color:var(--muted)!important;opacity:1!important;font-size:clamp(17px,1.6vw,19px)!important;line-height:1.55!important;max-width:62ch!important;margin:0 0 24px!important}
+.vtm .intro{font-size:15.5px;max-width:68ch}
+.vtm .band nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 var(--gut);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%)}
+.vtm .band nav::-webkit-scrollbar{display:none}
+.vtm .band nav a{color:var(--muted)!important;opacity:1!important;background:none!important;border-radius:0!important;padding:12px 4px 14px!important;margin-inline-end:20px;font-weight:600!important;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
+.vtm .band nav a:hover{color:var(--ink)!important}
+.vtm .band nav a[aria-current="page"],.vtm .band nav a[aria-selected="true"],.vtm .band nav a.on{color:var(--ink)!important;border-bottom-color:var(--accent)}
+.vtm[data-theme="dark"] .band nav a[aria-current="page"]{border-bottom-color:var(--link)}
+@media (prefers-color-scheme: dark){.vtm:not([data-theme="light"]) .band nav a[aria-current="page"]{border-bottom-color:var(--link)}}
+/* Bantta form (doğrulayıcı) */
+.vtm .band form{margin-bottom:12px}
+.vtm .band #q{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 22px!important;background:var(--surface)!important;box-shadow:var(--lift)}
+.vtm .band #q:focus{border-color:var(--accent)!important;outline:3px solid var(--ring)!important;outline-offset:1px}
+.vtm .band #go{border-radius:999px!important;background:var(--accent)!important;color:#fff!important;padding:15px 26px!important}
+.vtm .band .chips{padding-bottom:24px}
+.vtm .band .chips span{color:var(--muted)}
+/* Kartlar, satırlar, notlar: tek köşe ve tek kenar dili */
+.vtm .card,.vtm .row,.vtm .ev,.vtm .tile,.vtm .grp,.vtm .it,.vtm .items>li,.vtm .result{border-radius:var(--r-m)!important;border-color:var(--line)!important}
+.vtm .card{padding:20px 22px!important;box-shadow:var(--lift)}
+.vtm .row summary{padding:14px 18px!important;min-height:52px}
+.vtm .row .body{padding:14px 18px 16px!important}
+.vtm .list{gap:8px!important}
+.vtm .note,.vtm .warn,.vtm .alert{border-radius:var(--r-m)!important;padding:18px 20px!important}
+/* Arama kutuları ve süzgeçler */
+.vtm main input[type="search"],.vtm main input[type="text"],.vtm .search input,.vtm .tools input{font-size:16px!important;padding:13px 18px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;min-height:48px}
+.vtm main input[type="search"]:focus,.vtm .search input:focus,.vtm .tools input:focus{border-color:var(--accent)!important;outline:3px solid var(--ring);outline-offset:1px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{border:0!important;background:var(--surface-2)!important;color:var(--ink)!important;border-radius:999px!important;padding:8px 14px!important;font-size:14.5px!important;font-weight:500!important;min-height:38px;box-shadow:none!important}
+.vtm .chip:hover,.vtm .tabs button:hover{background:var(--line)!important}
+.vtm .chip[aria-pressed="true"],.vtm .tabs [aria-pressed="true"],.vtm .tabs [aria-selected="true"],.vtm .tabs .on{background:var(--ink)!important;color:var(--bg)!important}
+.vtm .chip[aria-pressed="true"] b{color:inherit!important;opacity:.7}
+.vtm .chips,.vtm .tabs{gap:8px!important}
+.vtm .pill,.vtm .badge,.vtm .tag{font-family:var(--f-body)!important;font-weight:600!important;font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important}
+/* Tablolar: yatay kaydırmalı, sade çizgili */
+.vtm .tablewrap{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.vtm table{font-size:15px}
+.vtm th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--surface-2)}
+.vtm th,.vtm td{padding:12px 14px!important;border-color:var(--line)!important}
+/* Kaynak satırları ve alt bilgi */
+.vtm .src,.vtm small{font-size:13px!important}
+.vtm footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px;margin-top:24px}
+.vtm .chip,.vtm .tabs button,.vtm .tabs a{line-height:1.25!important;display:inline-flex!important;align-items:center;gap:6px}
+.vtm .lv,.vtm .pill,.vtm .badge,.vtm .tag{max-width:100%;white-space:normal}
+
+/* Ortaklık kutusu (Ticaret): reklam olduğu ilk bakışta belli, resmî bilgi kartlarından ayrı, göze batmayan. Görsel/logo yok.
+   HTML: <aside class="vt-ad" aria-label="Reklam"><span class="vt-ad-tag">Reklam · Advertisement</span><p class="vt-ad-d">VeroTrip, X ortağıdır…</p><a class="vt-ad-go" href="…" target="_blank" rel="sponsored nofollow noopener">…</a></aside> */
+.vt-ad{display:grid;gap:10px;justify-items:start;margin:20px 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:16px;background:transparent;max-width:100%;box-sizing:border-box}
+.vt-ad-tag{display:inline-flex;align-items:center;font:700 11.5px/1.2 var(--f-body,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:4px 8px}
+.vt-ad-d{margin:0;font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.vt-ad-go{display:inline-flex;align-items:center;gap:8px;max-width:100%;font:600 14.5px/1.3 var(--f-body,system-ui);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;overflow-wrap:anywhere}
+.vt-ad-go:hover{background:var(--surface-2)}
+.vt-ad-go::after{content:"↗";font-size:.9em;opacity:.7}
+@media print{.vt-ad{display:none}}
+</style>

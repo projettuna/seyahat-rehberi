@@ -10,11 +10,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency: nobetci
 jobs:
   parmakizi:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - name: Durum dalını al
@@ -34,7 +35,9 @@ jobs:
         run: |
           L=kaynak/nobetci/kaynaklar.json
           [ -f durum/kaynaklar.json ] && L=durum/kaynaklar.json   # Test ve Nöbet'in güncel listesi
-          node kaynak/nobetci/parmakizi.js "$L" durum | tee -a "$GITHUB_STEP_SUMMARY"
+          # Ürün ve Site: ülke rehberlerinin kaynakları, sıklığına göre bugün sırası gelenler eklenir
+          node kaynak/nobetci/rehber-kaynaklar.js "$L" /tmp/liste.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node kaynak/nobetci/parmakizi.js /tmp/liste.json durum | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Durumu kaydet
         run: |
           cd durum
@@ -42,3 +45,17 @@ jobs:
           git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
           git add -A && git commit -qm "Parmak izi $(date -u +%F)" || exit 0
           git push -q "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:nobetci-durum
+      - name: Rehber kaynağı değiştiyse iş kaydı aç
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e '
+            const r=require("./durum/rapor.json");
+            const d=(r.degisen||[]).filter(x=>x.modul==="rehber");
+            if(!d.length)process.exit(0);
+            const b=["Ülke rehberlerinde kullandığımız "+d.length+" kaynak sayfası değişti. Her biri için veriyi (veri/ulke-rehber/<ülke>.json) kaynakla karşılaştır; bilgi değiştiyse metni ve kontrol tarihini güncelle, değişmediyse yalnız kontrol tarihini yenile.",""];
+            for(const x of d)b.push("### "+x.konu+"\n"+x.url+"\n```diff\n"+String(x.fark||"").slice(0,1500)+"\n```");
+            require("fs").writeFileSync("/tmp/govde.md",b.join("\n").slice(0,60000));
+          '
+          [ -f /tmp/govde.md ] || exit 0
+          gh issue create -R "$GITHUB_REPOSITORY" -t "Rehber kaynakları değişti $(date -u +%F)" -F /tmp/govde.md

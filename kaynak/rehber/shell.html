@@ -693,7 +693,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 <div class="top"><div class="wrap">
   <a class="brand" href="#ana" aria-label="VeroTrip"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><clipPath id="hm"><circle cx="32" cy="32" r="30"/></clipPath></defs><g clip-path="url(#hm)"><rect width="64" height="64" fill="#cfe4f7"/><circle cx="22" cy="23" r="7.5" fill="#e0773a"/><rect y="36" width="64" height="28" fill="#0b5cad"/><path d="M0 46 q8 -4 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5fa3e0" stroke-width="2"/></g><path d="M18 35 L28.5 45 L47 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="brand">Vero<i>Trip</i></span></a>
   <nav class="menu" aria-label="Bölümler" id="menu"></nav>
-  <span class="ppchip" id="ppchip"></span><a class="bizl" id="bizl" href="/kurumsal/" hidden></a>
+  <span class="ppchip" id="ppchip"></span><a class="bizl" id="bizl" hidden></a>
   <button class="themebtn" id="themebtn" type="button"></button>
   <label class="langpick"><span class="vh" id="langlbl">Dil</span><select id="sitelang"></select></label>
 </div></div>
@@ -993,7 +993,8 @@ function viewPrices(s){
   return h;
 }
 // Türkiye'ye özel modül (yama 2): kapsam etiketi Türkiye'ye özel olanlar, Türk vatandaşlarına yönelik olanlar ve sihirbaz.
-const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || ["scOut","scIn","scTr"].includes(SCOPE[f.mod+"-"+(f.hash||DEF_SUB[f.mod]||"")] || SCOPE[f.mod]);
+const TRK = ["gumruk","tr-konsolosluk","yabanci-konsolosluk","uyari-yabanci","kapilar","yol-liste","etkinlik","guvenli-yerler","vize-giris","kontrol","esim","sila","para-ipucu"];
+const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || TRK.includes(f.k) || ["scOut","scIn","scTr"].includes(SCOPE[f.mod+"-"+(f.hash||DEF_SUB[f.mod]||"")] || SCOPE[f.mod]);
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
   if (id==="ulkeler") return viewCountries(s);
@@ -1003,7 +1004,7 @@ function viewSection(id){
   let gruplar = s.gruplar;
   { const f = RS.from || "";
     if (!(id==="pasaport" && f==="TR")){ const tr = []; gruplar = s.gruplar.map(g=>({...g, feats:g.feats.filter(x=>trOnly(x) ? (tr.push(x), false) : true)})).filter(g=>g.feats.length);
-      if (tr.length) gruplar = gruplar.concat([{id:"tr", ad:Object.fromEntries(LANGS.map(l=>[l, (YAPI.ui[l]||{}).trOnly])), feats:tr}]); }
+      if (tr.length && (!f || f==="TR" || RS.to==="TR")) gruplar = gruplar.concat([{id:"tr", ad:Object.fromEntries(LANGS.map(l=>[l, (YAPI.ui[l]||{}).trOnly])), feats:tr}]); }
     else if (id==="pasaport") gruplar = s.gruplar.map(g=>({...g, feats:g.feats.slice().sort((a,b)=>(b.kitle==="cikis")-(a.kitle==="cikis"))})); }
   if (gruplar.length>1) h += '<nav class="jump" aria-label="'+esc(sAd(s))+'">'+gruplar.map(g=>'<button type="button" data-jump="g-'+g.id+'">'+esc(gAd(g))+'</button>').join("")+'</nav>';
   h += '</section>';

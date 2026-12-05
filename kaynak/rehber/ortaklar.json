@@ -97,6 +97,64 @@
     "ja": "電車とバスの便を比較",
     "zh": "比较火车和巴士行程"
    }
+  },
+  {
+   "id": "kiwitaxi",
+   "aktif": true,
+   "_not": "Hukuk ŞARTLI UYGUN (1.12.2026): yalnız düz bağlantı; PPC, marka teklifi, onaysız indirim kodu yok. Transfer. Merkez: Birleşik Krallık (IT Travel LP).",
+   "ad": "Kiwitaxi",
+   "url": "https://kiwitaxi.com/en?pap=lkjfrxzx92bxc",
+   "yer": {
+    "ulke": [
+     "*"
+    ],
+    "modul": [
+     "havalimani"
+    ]
+   },
+   "cta": {
+    "tr": "Havalimanı transferinizi önceden ayırtın",
+    "en": "Book your airport transfer in advance",
+    "de": "Flughafentransfer im Voraus buchen",
+    "fr": "Réservez votre transfert aéroport à l'avance",
+    "es": "Reserva tu traslado al aeropuerto con antelación",
+    "it": "Prenota in anticipo il transfer dall'aeroporto",
+    "nl": "Boek je luchthaventransfer vooraf",
+    "ru": "Забронируйте трансфер из аэропорта заранее",
+    "ar": "احجز نقلك من المطار مسبقًا",
+    "ja": "空港送迎を事前に予約",
+    "zh": "提前预订机场接送"
+   },
+   "kategori": "transfer"
+  },
+  {
+   "id": "viator",
+   "aktif": true,
+   "kategori": "tur",
+   "_not": "Hukuk UYGUN (29.11.2026): ürün bilgisi değiştirilmez, logo yalnız yazılı onayla, 'Viator' kelimesine ücretli arama yok. Merkez ABD.",
+   "ad": "Viator",
+   "url": "https://www.viator.com/?pid=P00334896&mcid=42383&medium=link&campaign=verotrip",
+   "yer": {
+    "ulke": [
+     "*"
+    ],
+    "modul": [
+     "etkinlik"
+    ]
+   },
+   "cta": {
+    "tr": "Tur ve etkinlikleri inceleyin",
+    "en": "Browse tours and activities",
+    "de": "Touren und Aktivitäten ansehen",
+    "fr": "Découvrir les visites et activités",
+    "es": "Ver tours y actividades",
+    "it": "Scopri tour e attività",
+    "nl": "Bekijk tours en activiteiten",
+    "ru": "Посмотреть экскурсии и развлечения",
+    "ar": "تصفح الجولات والأنشطة",
+    "ja": "ツアーやアクティビティを見る",
+    "zh": "浏览旅游和活动"
+   }
   }
  ]
 }

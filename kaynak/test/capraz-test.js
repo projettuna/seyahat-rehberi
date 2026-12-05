@@ -1,6 +1,7 @@
 // VeroTrip çapraz kontrol: PASAPORT × SAYFA değişmezleri (Tuna 5.12.2026: "hataları ben tesadüfen bulmayayım, otomatik bulunsun").
 // Siteyi farklı pasaportlarla bir ziyaretçi gibi gezer ve her sayfada aynı kuralları sınar. Yeni ülke/şehir eklendikçe kendiliğinden kapsar.
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/capraz-test.js`
+//   BASE=https://verotrip.com (canlı site)  GORUNTU=klasör (ana sayfa ekran görüntüleri)
 //   PASAPORT=GR,DE  DILLER=tr,en  HIZLI=1 (az sayfa)  TOHUM=1 (sabit örneklem)  ISCI=4 (paralel sekme)
 // Çıktı: capraz-sonuc.md / capraz-sonuc.json; capraz-bilinen.json'da olmayan ihlal varsa çıkış kodu 1.
 //
@@ -15,7 +16,12 @@
 //  T1 turkiye-ozel   Yabancı pasaportta Türkiye'ye özel içerik (Türk vatandaşı, HGS, sıla yolu, Kapıkule…) görünmez.
 //  G1 bos-metin      "undefined", "null", "NaN", "[object Object]", doldurulmamış {x}, tek başına "…" ve boş başlık/bağlantı/düğme yok.
 //  G2 kirik          Kırık iç bağlantı, eksik görsel, HTTP 4xx/5xx, JS hatası yok.
-//  G3 foto           Ana sayfa arka plan fotoğrafı seçili pasaportun/hedefin ülkesine aittir.
+//  G3 foto           Ana sayfa arka planı seçili pasaportun ülkesine aittir (fotoğrafı yoksa o ülkenin bayrak renkleri); başka ülkenin
+//                    fotoğrafı ASLA çıkmaz. Pasaport listesindeki TÜM ülkelerle, tarayıcıda eski bir "hedef" kaydı varken de denenir.
+//  M1 mobil-tasma   Telefonda (390 ve 360 px) sayfa yana taşmaz; menü/sekme şeritleri yana kaymaz.
+//  M2 mobil-kesik   Telefonda metin ve düğme kesilmez.
+//  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir.
+//  M4 mobil-bosluk  Telefonda ekranı kaplayan boş blok (320 px'ten uzun boşluk) yoktur.
 //  S1 veri-tutarli   veri/pasaport ile veri/rotalar aynı rota için aynı durumu söyler (tarayıcısız, tüm pasaportlar).
 //  S2 one-cikan      Öne çıkan her ülkenin 11 dilde sayfası, fotoğrafı ve bayrağı vardır.
 const {chromium}=require('playwright');
@@ -100,13 +106,33 @@ const OLC=()=>{
     bekleyen:document.querySelectorAll('.dwait').length,cerceve:document.querySelectorAll('iframe').length};
 };
 
+// ---- Telefon ölçümü (her çerçevede; boşluk yalnız ana belgede) ----
+const OLCM=ana=>{
+  const gor=e=>{if(!e.isConnected||(e.checkVisibility&&!e.checkVisibility()))return false;const s=getComputedStyle(e);if(s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+  const tn=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+' "'+((e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,28))+'"';
+  const de=document.documentElement,W=de.clientWidth,o={tasma:[],kayan:[],kesik:[],kucuk:[],bosluk:[]};
+  const kayar=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll|hidden|clip/.test(s.overflowX))return true}return false};
+  if(de.scrollWidth>W+1){const su=[...document.querySelectorAll('body *')].filter(e=>gor(e)&&e.getBoundingClientRect().right>W+1&&!kayar(e)).slice(0,2).map(tn);o.tasma.push('sayfa '+de.scrollWidth+' px > ekran '+W+' px'+(su.length?' ('+su.join('; ')+')':''))}
+  for(const e of document.querySelectorAll('nav,[role="tablist"],.jump,.chips,.tabs,#tabs,.modhead,.backbar')){if(!gor(e))continue;const s=getComputedStyle(e);if(/auto|scroll/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+8)o.kayan.push(tn(e).slice(0,40)+' '+e.scrollWidth+' px içerik, '+e.clientWidth+' px alan')}
+  for(const e of document.querySelectorAll('a,button,.st,h1,h2,h3,b,summary,label,.tile span,dt,dd')){if(!gor(e))continue;const s=getComputedStyle(e);
+    if((s.textOverflow==='ellipsis'||/hidden|clip/.test(s.overflowX))&&e.scrollWidth>e.clientWidth+1&&(e.innerText||'').trim()&&!e.querySelector('img'))o.kesik.push(tn(e))}
+  for(const e of document.querySelectorAll('a,button,select,input:not([type="hidden"]),summary,[role="button"]')){if(!gor(e)||e.closest('.vh,.skip,.pcover,.pguide'))continue;const s=getComputedStyle(e);
+    if(s.display==='inline'&&e.tagName==='A')continue; // metin içi bağlantı
+    if(e.tagName==='INPUT'&&/checkbox|radio/.test(e.type)&&e.closest('label'))continue;
+    const r=e.getBoundingClientRect();if(r.height<28||r.width<28)o.kucuk.push(tn(e)+' '+Math.round(r.width)+'×'+Math.round(r.height))}
+  if(ana){const m=document.querySelector('main');if(m){const k=[];
+    for(const e of m.querySelectorAll('*')){if(!gor(e))continue;const ic=e.matches('img,svg,input,select,button,iframe,canvas,video,hr')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||(getComputedStyle(e).backgroundImage||'none')!=='none';if(!ic)continue;const r=e.getBoundingClientRect();if(r.right<=0||r.left>=W)continue;k.push([r.top+scrollY,r.bottom+scrollY,e])}
+    k.sort((a,b)=>a[0]-b[0]);let alt=k.length?k[0][1]:0,son=k.length?k[0][2]:null;
+    for(const [u,a,e] of k){if(u-alt>320)o.bosluk.push(Math.round(u-alt)+' px boşluk: '+tn(son).slice(0,50)+' ile '+tn(e).slice(0,50)+' arasında');if(a>alt){alt=a;son=e}}}}
+  return o;
+};
 // Türkiye'ye özel içerik işaretleri (ülke adı olarak "Türkiye/Turkey" serbest; KKTC, Türkmenistan, Turks ve Caicos ülke adıdır)
 const TR_OZEL=/([Tt]ürk(?!iye|ei(?![\p{L}])|m[eé]n)[\p{L}]*(?:\s+[\p{L}]+){0,2}|Turk(?!ey|iye|ije|m[eé]n|s (?:and|&) Caicos)[\p{L}]*(?:\s+[\p{L}]+){0,2}|[Tt]urc(?!hia)[\p{L}]*|[Тт]ур(?:ец|ок|к[аио])[\p{L}]*|土耳其(?:公民|护照|人)|トルコ(?:国民|国籍|人)|(?<![\p{L}])HGS(?![\p{L}])|Kapıkule|[Ss]ıla yolu|gurbetçi)/u;
 const TR_MUAF=/Kuzey Kıbrıs Türk|Turkish Republic of Northern|Türkische Republik Nordzypern|Turks (?:and|ve|und) Caicos|Turkmenistan|Türkmenistan/;
 const TR_SAYFA=/\/(vize-giris|konsolosluk-turkiyede|ulke-tr|kunye|gizlilik|kosullar|cerez)(\/|$)/; // konusu Türkiye olan ya da hukuki sayfalar
 const BOZUK=/(?<![\p{L}\d_.])(undefined|NaN|\[object Object\])(?![\p{L}\d_])|(?<![\p{L}\d_."'])null(?![\p{L}\d_"'])|\{[a-z]\}/u;
 
-async function sayfa(p,P,L,yol,tur,durum,nereden){
+async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   const hata=[];const h1=e=>hata.push('JS hatası: '+String(e).slice(0,160));const h2=r=>{if(r.status()>=400&&r.url().startsWith(BASE))hata.push('HTTP '+r.status()+' '+r.url().replace(BASE,''))};
   p.on('pageerror',h1);p.on('response',h2);
   let r=null;try{r=await p.goto(BASE+yol,{waitUntil:'load',timeout:30000})}catch(e){hata.push('açılmadı: '+String(e).slice(0,100))}
@@ -116,6 +142,14 @@ async function sayfa(p,P,L,yol,tur,durum,nereden){
   const olc=[];for(const f of p.frames()){try{olc.push(await f.evaluate(OLC))}catch(e){}}
   p.off('pageerror',h1);p.off('response',h2);
   const o=olc[0];if(!o){ekle('G2 kirik',L,yol,'sayfa ölçülemedi',P);return null}
+  // GORUNTU=<klasör>: ana sayfanın ekran görüntüsü (canlı doğrulama, capraz-canli.yml)
+  if(process.env.GORUNTU&&tur==='ana'){fs.mkdirSync(process.env.GORUNTU,{recursive:true});await p.waitForTimeout(1200);await p.screenshot({path:path.join(process.env.GORUNTU,P+'-'+L+(mob?'-'+mob:'')+'.png')}).catch(()=>{})}
+  if(mob){let ilk=true;for(const f of p.frames()){let m=null;try{m=await f.evaluate(OLCM,ilk)}catch(e){}const yer=ilk?'':'modül içinde: ';ilk=false;if(!m)continue;
+    for(const x of m.tasma)ekle('M1 mobil-tasma',L,yol,mob+' px: '+yer+x,P);
+    for(const x of [...new Set(m.kayan)].slice(0,3))ekle('M1 mobil-tasma',L,yol,mob+' px: '+yer+'yana kayan şerit: '+x,P);
+    for(const x of [...new Set(m.kesik)].slice(0,4))ekle('M2 mobil-kesik',L,yol,mob+' px: '+yer+'kesilen metin: '+x,P);
+    for(const x of [...new Set(m.kucuk)].slice(0,4))ekle('M3 mobil-dokunma',L,yol,mob+' px: '+yer+'küçük dokunma hedefi: '+x,P);
+    for(const x of m.bosluk.slice(0,3))ekle('M4 mobil-bosluk',L,yol,mob+' px: '+x,P);}}
   for(const x of new Set(hata))ekle('G2 kirik',L,yol,x,P);
   const pn=ad(P,L),yabanci=P!=='TR';
   for(const c of olc){
@@ -144,7 +178,8 @@ async function sayfa(p,P,L,yol,tur,durum,nereden){
     for(const k of one)if(k.rozet)durum[k.iso]=k.rozet;
     const hedef=var_('foto/'+P.toLowerCase()+'-480.webp')?P:null;
     if(hedef&&!new RegExp('/foto/'+P.toLowerCase()+'-').test(o.hbg))ekle('G3 foto',L,yol,'arka plan fotoğrafı pasaport ülkesine ('+pn+') ait değil: '+(o.hbg.match(/\/foto\/[^")]+/)||['fotoğraf yok'])[0],P);
-    if(!hedef&&!/\/foto\//.test(o.hbg)&&!/gradient/.test(o.hbg))ekle('G3 foto',L,yol,'arka plan boş (fotoğraf da bayrak zemini de yok)',P);
+    if(!hedef&&/\/foto\//.test(o.hbg))ekle('G3 foto',L,yol,pn+' için fotoğraf yokken başka ülkenin fotoğrafı çıkıyor: '+o.hbg.match(/\/foto\/[^")]+/)[0],P);
+    if(!hedef&&!/gradient/.test(o.hbg))ekle('G3 foto',L,yol,'arka plan boş (fotoğraf da bayrak zemini de yok)',P);
   }
   if(tur==='ulke'||tur==='sehir'){
     const iso=yol.match(/\/ulke-([a-z]{2})\//)[1],un=ad(iso.toUpperCase(),L);
@@ -180,22 +215,39 @@ function plan(P,L,k){
 }
 const PGOV=((fs.readFileSync(path.join(ROOT,'kaynak/rehber/shell.html'),'utf8').match(/const PGOV = \{([^}]*)\}/)||[])[1]||'').match(/[A-Z]{2}(?=:)/g)||[];
 const MODUL_HARIC=/^(ulke-|basvuru-|sihirbaz-|vize$|vize-giris$|index\.html$)/;
-async function is(b,P,L,k){
-  const ctx=await b.newContext({viewport:{width:1280,height:900},locale:L,serviceWorkers:'block'});
+async function is(b,P,L,k,mob){
+  const ctx=await b.newContext(mob?{viewport:{width:mob,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:1,colorScheme:mob===360?'dark':'light',locale:L,serviceWorkers:'block'}:{viewport:{width:1280,height:900},locale:L,serviceWorkers:'block'});
   await ctx.addInitScript(P=>{try{localStorage.setItem('vt-rota',JSON.stringify({from:P,to:'',sel:1}));localStorage.setItem('vt-cerez','0')}catch(e){}},P);
   const p=await ctx.newPage(),durum={},gezildi=new Set(),bag=new Map();let n=0;
   // Ülke adları sitenin kullandığı kaynaktan (tarayıcının Intl verisi) alınır; Node'un ICU'su farklı ad verebilir
   if(!ADB[L])ADB[L]=await p.evaluate(([is,L])=>{const o={};try{const d=new Intl.DisplayNames([L],{type:'region'});for(const i of is){const n=d.of(i);if(n&&n!==i)o[i]=n}}catch(e){}return o},[[...new Set([...Object.keys(OZET),...PAS,'TR'])],L]);
-  for(const [yol,tur] of plan(P,L,k)){if(gezildi.has(yol))continue;gezildi.add(yol);const o=await sayfa(p,P,L,yol,tur,durum);n++;
+  for(const [yol,tur] of plan(P,L,k)){if(gezildi.has(yol))continue;gezildi.add(yol);const o=await sayfa(p,P,L,yol,tur,durum,null,mob);n++;
     if(o)o.link.forEach(l=>bag.has(l)||bag.set(l,yol));}
   // Ziyaretçinin bu pasaportla tıklayarak ulaşabildiği modül sayfaları (2 adım derinlik): katı kurallar (T1).
   const uygun=l=>l.startsWith('/'+L+'/')&&!gezildi.has(l)&&!MODUL_HARIC.test(l.slice(L.length+2).replace(/\/$/,''))&&l.split('/').length===4&&var_(l+'index.html');
-  const genis=!HIZLI&&L!=='de'&&['DE','GR','TR'].includes(P);
+  const genis=!HIZLI&&L!=='de'&&['DE','GR','TR'].includes(P)&&!mob;
   for(let adim=0;adim<2;adim++){const sira=[...bag.keys()].filter(uygun);const sec=genis?sira:rast(sira,HIZLI?2:4,k+adim);
-    for(const yol of sec){if(gezildi.has(yol))continue;gezildi.add(yol);const o=await sayfa(p,P,L,yol,'modul',durum,bag.get(yol));n++;if(o)o.link.forEach(l=>bag.has(l)||bag.set(l,yol))}}
+    for(const yol of sec){if(gezildi.has(yol))continue;gezildi.add(yol);const o=await sayfa(p,P,L,yol,'modul',durum,bag.get(yol),mob);n++;if(o)o.link.forEach(l=>bag.has(l)||bag.set(l,yol))}}
   // Menüde görünmeyen ama adresi bilinince (arama motorundan) açılan sayfalar: Alman pasaportuyla gezilir, Türkiye'ye özel içerik UYARI (T2) olarak listelenir.
   if(genis&&P==='DE'){const kalan=fs.readdirSync(path.join(ROOT,L)).filter(d=>!MODUL_HARIC.test(d)&&var_(L+'/'+d+'/index.html')).map(d=>'/'+L+'/'+d+'/').filter(l=>!gezildi.has(l));
-    for(const yol of kalan){gezildi.add(yol);await sayfa(p,P,L,yol,'dogrudan',durum);n++}}
+    for(const yol of kalan){gezildi.add(yol);await sayfa(p,P,L,yol,'dogrudan',durum,null,mob);n++}}
+  await ctx.close();return n;
+}
+
+// G3, tüm pasaportlar: ana sayfa arka planı. Tarayıcıda önceden başka bir ülke "hedef" olarak kayıtlıyken (ülke sayfası gezilmiş gibi) açılır.
+async function fotoTuru(b,liste){
+  const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await ctx.newPage();let n=0;
+  await p.goto(BASE+'/tr/',{waitUntil:'load'});
+  for(const P of liste){const eski=P==='GR'?'IT':'GR';
+    await p.evaluate(([P,eski])=>{localStorage.setItem('vt-rota',JSON.stringify({from:P,to:eski,sel:1}));localStorage.setItem('vt-cerez','0')},[P,eski]);
+    await p.goto(BASE+'/tr/',{waitUntil:'load'});n++;
+    try{await p.waitForFunction(()=>{const h=document.getElementById('hbg');return h&&h.classList.contains('on')},null,{timeout:4000})}catch(e){}
+    const o=await p.evaluate(()=>{const h=document.getElementById('hbg');return h?{bg:(h.getAttribute('style')||'')+' '+getComputedStyle(h).backgroundImage,cap:(document.getElementById('hcap')||{}).innerText||''}:null});
+    const s=P.toLowerCase(),var1=var_('foto/'+s+'-480.webp'),f=o&&(o.bg.match(/\/foto\/([a-z-]+?)-\d+\.webp/)||[])[1];
+    if(!o){ekle('G3 foto','tr','/tr/','ana sayfada arka plan öğesi yok',P);continue}
+    if(f&&f!==s)ekle('G3 foto','tr','/tr/','pasaport '+ad(P,'tr')+' seçiliyken başka ülkenin fotoğrafı: /foto/'+f+' ('+o.cap.split('·')[0].trim()+')',P);
+    else if(var1&&!f)ekle('G3 foto','tr','/tr/',ad(P,'tr')+' fotoğrafı var ama arka planda gösterilmiyor',P);
+    else if(!var1&&!/gradient/.test(o.bg))ekle('G3 foto','tr','/tr/',ad(P,'tr')+': fotoğraf yok, bayrak zemini de çıkmadı (arka plan boş)',P);}
   await ctx.close();return n;
 }
 
@@ -203,8 +255,12 @@ async function is(b,P,L,k){
   const t0=Date.now();statik();
   const b=await chromium.launch();const kuyruk=[];let k=0;
   for(const P of PASAPORT)for(const L of DILLER)kuyruk.push([P,L,k++]);
+  // Telefon turu: 390 px açık tema (Alman pasaportu) ve 360 px koyu tema (Türk pasaportu), her dilde
+  if(process.env.MOBIL)for(const L of DILLER)for(const [P,w] of [['DE',390],['TR',360]])if(PASAPORT.includes(P))kuyruk.push([P,L,k++,w]);
   let toplam=0;
-  await Promise.all(Array.from({length:ISCI},async()=>{while(kuyruk.length){const [P,L,k]=kuyruk.shift();try{toplam+=await is(b,P,L,k)}catch(e){ekle('G2 kirik',L,'(tur)','tur yarıda kaldı: '+String(e).slice(0,160),P)}}}));
+  const tumP=[...new Set(['TR',...Object.keys(OZET)])].filter(i=>var_('bayrak/'+i.toLowerCase()+'.svg')),fk=HIZLI?rast(tumP,12,1):tumP,parca=Array.from({length:ISCI},(_,i)=>fk.filter((_,j)=>j%ISCI===i));
+  if(!process.env.PASAPORT||process.env.FOTO)toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0);
+  await Promise.all(Array.from({length:ISCI},async()=>{while(kuyruk.length){const [P,L,k,mob]=kuyruk.shift();try{toplam+=await is(b,P,L,k,mob)}catch(e){ekle('G2 kirik',L,'(tur)','tur yarıda kaldı: '+String(e).slice(0,160),P)}}}));
   await b.close();
   const hepsi=[...bulgu.values()].map(x=>({...x,pas:[...x.pas].sort()})).sort((a,c)=>a.kural.localeCompare(c.kural)||a.yer.localeCompare(c.yer));
   const metin=x=>x.kural+' | '+x.yer+' | '+x.ne;

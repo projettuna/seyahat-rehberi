@@ -120,25 +120,14 @@ const IC = {
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   fiyat:'<path d="M3.5 12.2V4.5a1 1 0 011-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/>'
 };
-const NAV1 = ["ulkeler","pasaport","hazirlik"];
 const ico = (k, cls) => '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const navAd = id => { const s = DSEC.find(x=>x.id===id); return s ? (yT(s.nav) || sAd(s)) : id; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.href ? f.href : f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
 
-// Masaüstü menü: hiçbir dilde metin kesilmez. Sığmayan bölümler sondan başlayarak gizlenir ve "Menü" düğmesi açılır (hepsi orada listelenir).
-function fitMenu(){
-  const m = document.getElementById("menu"), mm = document.getElementById("mmore"); if (!m || !mm) return;
-  const xs = [...m.querySelectorAll("a[data-s]")]; xs.forEach(a=>a.classList.remove("hid")); mm.classList.remove("need");
-  if (innerWidth < 720 || m.scrollWidth <= m.clientWidth + 1) return;
-  mm.classList.add("need");
-  const HIDE = ["uyarilar","hazirlik","fiyat","yol","ucus","pasaport","ulkeler"], rank = a => { const i = HIDE.indexOf(a.dataset.s); return i<0 ? -1 : i; };
-  for (const a of xs.slice().sort((x,y)=>rank(x)-rank(y))){ if (m.scrollWidth <= m.clientWidth + 1) break; if (a.getAttribute("aria-current")!=="page") a.classList.add("hid"); }
-  mm.classList.toggle("on", xs.some(a=>a.classList.contains("hid") && a.getAttribute("aria-current")==="page"));
-}
-let fitT; addEventListener("resize", ()=>{ cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitMenu); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMenu);
+const TOOLS = ["ucus","yol","fiyat","uyarilar","hazirlik"];
+const HN = {close:{tr:"Kapat",en:"Close",de:"Schließen",fr:"Fermer",nl:"Sluiten",es:"Cerrar",it:"Chiudi",ru:"Закрыть",ar:"إغلاق",zh:"关闭",ja:"閉じる"}};
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
@@ -146,10 +135,12 @@ function renderChrome(){
   document.getElementById("brand").parentNode.setAttribute("aria-label", document.getElementById("brand").textContent);
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
-  // Telefonda alt çubuk: Ana sayfa + 3 ana bölüm + Menü (tüm bölümler açılır sayfada). Masaüstünde hepsi üst menüde.
-  m.innerHTML = '<a href="#ana" class="mhome" title="'+esc(ui("home"))+'">'+ico("ana")+'<span>'+esc(ui("home"))+'</span></a>'+
-    DSEC.filter(s=>!s.gizli&&s.menu===undefined).map(s=>'<a href="#'+s.id+'" data-s="'+s.id+'" title="'+esc(sAd(s))+'"'+(NAV1.includes(s.id)?'':' class="mx"')+'>'+ico(s.id)+'<span>'+esc(navAd(s.id))+'</span></a>').join("")+
-    '<button type="button" class="mmore" id="mmore" aria-haspopup="true" aria-expanded="false">'+ico("menu")+'<span>'+esc(uu("more"))+'</span></button>';
+  const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
+  m.innerHTML = ['ulkeler','pasaport'].map(id=>'<a href="#'+id+'" data-s="'+id+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
+    '<div class="tools"><button type="button" class="tbtn" id="tbtn" aria-expanded="false" aria-controls="tpanel">'+ico("hazirlik")+'<span>'+esc(navAd("hazirlik"))+'</span><svg class="car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+    '<div class="tpanel" id="tpanel" hidden>'+TOOLS.map(id=>'<a href="#'+id+'" data-s="'+id+'">'+ico(id)+'<span>'+esc(id==="hazirlik"?yui("toolsMore"):dA(id))+'</span></a>').join("")+'</div></div>'+
+    '<div class="mfoot" id="mfoot"></div>';
+  const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
@@ -267,8 +258,8 @@ view.addEventListener("submit", e=>{ if (e.target.id!=="anyf") return; const a =
 // Ülkeler: arama + A–Z liste (ülke sayfalarının girişi)
 function viewCountries(s){
   const all = Object.keys(ULKE.ulkeler).sort((a,b)=>cName(a).localeCompare(cName(b), L));
-  return '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
-    '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form>'+ppFor("clfrom")+'</section>'+
+  return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
+    '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form></section>'+
     viewPopular()+'<section><div class="shead"><h2>A–Z</h2><p>'+all.length+'</p></div>'+ppDir()+'<p class="ppcov" id="ppcov" hidden></p><ul class="clist" id="clist">'+all.map(i=>{ const o = ULKE.ulkeler[i];
       return '<li data-n="'+esc(norm([cName(i), o.ad, o.en].join(" ")))+'"><a href="'+ulkeLink(i)+'">'+flag(i)+'<span>'+esc(cName(i))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>'; }).join("")+'</ul></section>'+rtLater()+(setTimeout(ppCover, 0), '');
 }
@@ -294,9 +285,9 @@ const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || TRK.includes(f.k) |
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
   if (id==="ulkeler") return viewCountries(s);
-  if (s.gizli) return '<section class="sechead"><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
+  if (s.gizli) return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p></section><section class="grp"><ul class="soonlist">'+s.gruplar.flatMap(g=>g.feats).map(f=>'<li><b>'+esc(fAd(f))+'</b><span>'+esc(fD(f))+'</span></li>').join("")+'</ul></section>';
   if (id==="fiyat") return viewPrices(s);
-  let h = '<section class="sechead"><span class="secico">'+ico(id)+'</span><div class="eyebrow">'+esc(ui("secEyebrow"))+'</div><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
+  let h = '<section class="sechead"><span class="secico">'+ico(id)+'</span><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>';
   let gruplar = s.gruplar;
   { const f = RS.from || "";
     if (!(id==="pasaport" && f==="TR")){ const tr = []; gruplar = s.gruplar.map(g=>({...g, feats:g.feats.filter(x=>trOnly(x) ? (tr.push(x), false) : true)})).filter(g=>g.feats.length);
@@ -846,9 +837,8 @@ function show(keepScroll){
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);
   }
-  const mm = document.getElementById("mmore"); if (mm) mm.classList.toggle("on", !NAV1.includes(cur) && cur!=="ana");
-  setTimeout(fitMenu, 0);
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  { const tb = document.getElementById("tbtn"); if (tb) tb.classList.toggle("on", TOOLS.includes(cur)); }
   // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
   if (sb) sb.hidden = !own;
@@ -856,23 +846,30 @@ function show(keepScroll){
   pathLinks(); renderChip();
 }
 window.addEventListener("hashchange", ()=>show());
-function mClose(){ const d = document.getElementById("mdrop"); if (d) d.remove(); const b = document.getElementById("mmore"); if (b) b.setAttribute("aria-expanded","false"); }
-addEventListener("keydown", e=>{ if (e.key==="Escape" && document.getElementById("mdrop")){ mClose(); const b = document.getElementById("mmore"); if (b) b.focus(); } });
-addEventListener("resize", mClose); addEventListener("hashchange", mClose);
+function tClose(){ const p = document.getElementById("tpanel"), b = document.getElementById("tbtn"); if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded","false"); }
+const isNav = () => document.body.classList.contains("navopen");
+function navOpen(o){ const b = document.getElementById("hburger"), mf = document.getElementById("mfoot"), th = document.getElementById("themebtn"), lp = document.querySelector(".langpick");
+  if (!b || o===isNav()) return;
+  document.body.classList.toggle("navopen", o); b.setAttribute("aria-expanded", o?"true":"false"); b.setAttribute("aria-label", o ? (HN.close[L]||HN.close.en) : uu("more"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')+'"/></svg>';
+  if (o){ if (mf && th && lp) mf.append(th, lp); const f = document.querySelector("#menu a"); if (f) f.focus({preventScroll:true}); }
+  else if (th && lp) b.before(th, lp);
+}
+addEventListener("keydown", e=>{
+  if (e.key==="Escape"){ if (isNav()){ navOpen(false); document.getElementById("hburger").focus(); } else { const p = document.getElementById("tpanel"); if (p && !p.hidden){ tClose(); document.getElementById("tbtn").focus(); } } return; }
+  if (e.key==="ArrowDown" && e.target.id==="tbtn"){ e.preventDefault(); const p = document.getElementById("tpanel"); p.hidden = false; e.target.setAttribute("aria-expanded","true"); const f = p.querySelector("a"); if (f) f.focus(); return; }
+  if ((e.key==="ArrowDown"||e.key==="ArrowUp") && e.target.closest && e.target.closest("#tpanel")){ e.preventDefault(); const xs = [...document.querySelectorAll("#tpanel a")], i = xs.indexOf(e.target); const n = xs[(i + (e.key==="ArrowDown"?1:-1) + xs.length) % xs.length]; if (n) n.focus(); return; }
+  if (e.key==="Tab" && isNav()){ const xs = [...document.querySelectorAll("#menu a, #menu select, #menu button:not(.tbtn), #hburger")].filter(x=>x.offsetParent); if (!xs.length) return;
+    const i = xs.indexOf(document.activeElement); if (e.shiftKey && i<=0){ e.preventDefault(); xs[xs.length-1].focus(); } else if (!e.shiftKey && i===xs.length-1){ e.preventDefault(); xs[0].focus(); } }
+});
+addEventListener("resize", ()=>{ if (innerWidth >= 1024 && isNav()) navOpen(false); });
+addEventListener("hashchange", ()=>{ tClose(); navOpen(false); });
 document.addEventListener("click", e=>{
-  const mb = e.target.closest && e.target.closest("#mmore");
-  const dd = document.getElementById("mdrop");
-  if (mb){ if (dd){ mClose(); return; }
-    const m = document.getElementById("menu"), wide = innerWidth >= 720, cur = (m.querySelector('a[aria-current="page"]')||{}).dataset;
-    const ids = DSEC.filter(s=>!s.gizli&&s.menu!==0).map(s=>s.id).filter(id=>{ const a = m.querySelector('a[data-s="'+id+'"]'); return !a || !a.offsetParent; });
-    const d = document.createElement("nav"); d.id = "mdrop"; d.className = "mdrop"; d.setAttribute("aria-label", uu("more"));
-    d.innerHTML = ids.map(id=>'<a href="#'+id+'"'+(cur&&cur.s===id?' aria-current="page"':'')+'>'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+(!KURUMSAL || document.getElementById("bizl").offsetParent?'':'<a href="/'+L+'/kurumsal/">'+ico("guven")+'<span>'+esc(yui("biz"))+'</span></a>');
-    document.body.appendChild(d); pathLinks();
-    const r = mb.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl";
-    if (wide){ d.style.top = (r.bottom + 8)+"px"; if (rtl) d.style.left = Math.max(12, r.left)+"px"; else d.style.right = Math.max(12, innerWidth - r.right)+"px"; }
-    else { d.style.bottom = (innerHeight - r.top + 8)+"px"; d.style[rtl ? "left" : "right"] = "12px"; }
-    mb.setAttribute("aria-expanded", "true"); const f = d.querySelector("a"); if (f) f.focus({preventScroll:true}); return; }
-  if (dd && !(e.target.closest && e.target.closest("#mdrop") && !e.target.closest("a"))) mClose();
+  const t = e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest("#hburger")){ navOpen(!isNav()); return; }
+  if (t.closest("#tbtn")){ if (isNav()) return; const p = document.getElementById("tpanel"), o = p.hidden; p.hidden = !o; t.closest("#tbtn").setAttribute("aria-expanded", o?"true":"false"); return; }
+  if (t.closest("#menu a")){ tClose(); navOpen(false); }
+  else if (!t.closest(".tools")) tClose();
   const gb = e.target.closest && e.target.closest("#goback");
   if (gb){ if (NAVD.n > 0) history.back(); else location.hash = gb.dataset.up || "ana"; }
 });

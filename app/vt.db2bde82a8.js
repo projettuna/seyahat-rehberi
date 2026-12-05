@@ -506,7 +506,7 @@ async function flagCols(iso){
 }
 function heroBg(x){
   const el = document.getElementById("hbg"), cap = document.getElementById("hcap"), hero = el && el.parentNode; if (!el) return;
-  const hp = (YAPI.populer||[]).filter(i=>(ULKE.ulkeler[i]||{}).ft), iso = (typeof x==="string" && x) || (hp.length ? hp[Math.floor(Date.now()/864e5) % hp.length] : "GR"), u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
+  const hasF = i => !!(i && ((ULKE.ulkeler[i]||{}).ft || (ULKE.ftek||{})[i])), hp = (YAPI.populer||[]).filter(i=>(ULKE.ulkeler[i]||{}).ft).slice(0,6), rs = typeof RS==="object" && RS ? RS : {}, iso = (typeof x==="string" && x) || [rs.to, rs.from].find(hasF) || (hp.length ? hp[Math.floor(Date.now()/864e5) % hp.length] : "GR"), u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
   const off = () => { hero.classList.remove("ph"); el.classList.remove("on","fl"); cap.innerHTML = ""; el.style.backgroundImage = ""; };
   if (!u){ off(); el.dataset.iso = ""; return; }
   if (el.dataset.iso === iso) return; el.dataset.iso = iso;
@@ -708,17 +708,18 @@ const rmap = x => { const h = (x && x.harita)||[]; if (h.length<2) return ""; co
 const TEMS = {GB:"https://www.gov.uk/world/embassies", US:"https://www.usembassy.gov/", DE:"https://www.auswaertiges-amt.de/de/reiseundsicherheit/deutsche-auslandsvertretungen"};
 const temsil = (pf, iso) => !pf || pf===iso || pf==="TR" ? "" : '<div class="ztems"><h3>'+esc(zu("temsil"))+'</h3><p>'+(TEMS[pf] ? esc(fmt(zu("temsilT"),{p:cName(pf)}))+' <a href="'+esc(TEMS[pf])+'" target="_blank" rel="noopener">'+esc(zu("temsilL"))+'</a>' : esc(zu("temsilYok")))+'</p></div>';
 function pguide(iso, nm, ft, RH, Z, pf, o){
+  const anaF = o && o.anaFoto ? fotoYer(o.anaFoto)+"-800.webp" : fotoP(iso)+"-1600.webp";
   const gz = (RH.gezilecek||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), bg = (Z.bolgeler||[]).filter(x=>x && ltAd(x));
   if (!gz.length && !bg.length) return "";
   const img = (d, w, c) => d ? '<img class="'+c+'" src="'+fotoYer(d)+'-'+w+'.webp" alt="" loading="eager">' : "";
   const cr = f => f ? '<span class="pg-cr">'+esc(uu("photo"))+': '+esc(f.sahip||"")+(f.lisans?', '+esc(f.lisans):'')+'</span>' : "";
   const mp = x => x.harita ? '<a class="pg-map" href="'+esc(gmap(x.harita))+'">'+esc(zu("haritada"))+' ↗</a>' : "";
   const fy = (Z.fiyatlar||[]).filter(x=>x && lt(x.kalem) && x.deger), ui = (Z.ulasim_ici||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), kr = (Z.kurallar||[]).filter(x=>x && lt(x.metin));
-  const kol = (Z.bolgeler||[]).concat(Z.yeme_icme||[]).filter(x=>x && x.foto && /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto.d||"")).slice(0,4);
+  const kol = ((o && o.kol) || (Z.bolgeler||[]).concat(Z.yeme_icme||[])).filter(x=>x && x.foto && /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto.d||"")).slice(0,4);
   const kolOk = ft && kol.length>=2;
-  const kolS = kolOk ? '<div class="pg-kol k'+kol.length+'"><img src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">'+kol.map(x=>'<figure><img src="'+fotoYer(x.foto.d)+'-480.webp" alt="" loading="eager"><figcaption>'+esc(ltAd(x).replace(/\s*\(.*\)$/,""))+'</figcaption></figure>').join("")+'</div>' : '';
+  const kolS = kolOk ? '<div class="pg-kol k'+kol.length+'"><img src="'+anaF+'" alt="" loading="eager">'+kol.map(x=>'<figure><img src="'+fotoYer(x.foto.d)+'-480.webp" alt="" loading="eager"><figcaption>'+esc(ltAd(x).replace(/\s*\(.*\)$/,""))+'</figcaption></figure>').join("")+'</div>' : '';
   const kolC = kolOk ? kol.map(x=>esc(x.foto.sahip||"Wikimedia Commons")+(x.foto.lisans?' ('+esc(x.foto.lisans)+')':'')).join(", ") : '';
-  let h = '<div class="pg" aria-hidden="true"><section class="pg-cover'+(kolOk?' has-kol':'')+'">'+(kolOk?kolS:ft?'<img class="pg-cbg" src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+bg.map(x=>esc(ltAd(x).replace(/\s*\(.*\)$/,""))).join(" · ")+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2])+(kolC?', '+kolC:''):'')+'</div></div></section>';
+  let h = '<div class="pg" aria-hidden="true"><section class="pg-cover'+(kolOk?' has-kol':'')+'">'+(kolOk?kolS:ft?'<img class="pg-cbg" src="'+anaF+'" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+bg.map(x=>esc(ltAd(x).replace(/\s*\(.*\)$/,""))).join(" · ")+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2])+(kolC?', '+kolC:''):'')+'</div></div></section>';
   h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("bakista"))+'</h2>'+(Z.tanitim && lt(Z.tanitim.metin)?'<p class="pg-lead">'+esc(lt(Z.tanitim.metin))+'</p>':'')+
     (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
     (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</table></div>':'')+
@@ -807,7 +808,7 @@ function viewCity(iso, id){
   S.forEach(x=>{ x[2] = srcFold(x[2]); });
   h += '<nav class="jump cjump" aria-label="'+esc(cn)+'">'+S.filter(x=>x[0]!=="ulkeye").map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
   const oc = (ULKE.ulkeler||{})[iso] || {};
-  return h + S.map(x=>csec(x[0], x[1], x[2])).join("") + pguide(iso, cn, oc.ft, RH, Object.assign({}, Z, {bolgeler:[b]}), RS.from || "", oc);
+  return h + S.map(x=>csec(x[0], x[1], x[2])).join("") + pguide(iso, cn, f && b.foto.sahip ? [cn, b.foto.sahip, b.foto.lisans||""] : oc.ft, Object.assign({}, RH, {gezilecek:(RH.gezilecek||[]).filter(of)}), Object.assign({}, Z, {bolgeler:[b], fiyatlar:[], ulasim_ici:(Z.ulasim_ici||[]).filter(x=>of(x) && zok(x)), yeme_icme:(Z.yeme_icme||[]).filter(x=>of(x) && zok(x))}), RS.from || "", Object.assign({}, oc, {anaFoto: f ? b.foto.d : "", kol: (RH.gezilecek||[]).filter(x=>of(x) && x.foto).concat((Z.yeme_icme||[]).filter(x=>of(x) && x.foto)).slice(0,4)}));
 }
 // Şehirler sayfası: veri/ulke-rehber/sehirler.json (kaynak/rehber/sehir-sayfa.py üretir). Şehir verisi şimdilik tr ve en.
 let SEHIRLER = null;

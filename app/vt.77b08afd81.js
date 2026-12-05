@@ -324,7 +324,17 @@ view.addEventListener("keydown", e=>{ if (e.key!=="ArrowDown" && e.key!=="ArrowU
   if (e.key==="Escape"){ if (box && field){ e.preventDefault(); field.focus(); } return; }
   if (inp){ if (e.key==="ArrowDown" && ls.length && inp.value.trim()){ e.preventDefault(); ls[0].focus(); } return; }
   e.preventDefault(); if (e.key==="ArrowDown"){ if (k < ls.length-1) ls[k+1].focus(); } else if (k > 0) ls[k-1].focus(); else if (field) field.focus(); });
-view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-jump]"); if(!b) return; const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
+// Telefon (Tuna 5.12: "sürekli aşağı kaydırmak zorunda kalıyorsun, dağınık"): ≤700px'te ülke ve şehir sayfasındaki bölümler katlanır.
+// Sayfa önce bölüm başlıklarının kısa listesi olarak gelir; ilk bölüm açık, başlığa dokununca açılır/kapanır. Yazdırma ve geniş ekran etkilenmez.
+const katAc = (s, ac) => { s.classList.toggle("acik", ac); const h = s.querySelector(":scope>h2"); if (h) h.setAttribute("aria-expanded", ac ? "true" : "false"); };
+function katla(){
+  if (!matchMedia("(max-width:700px)").matches) return; const bs = [...view.querySelectorAll("section.cblock")]; if (bs.length < 3) return;
+  view.classList.add("katli"); bs.forEach((s, i)=>{ const h = s.querySelector(":scope>h2"); if (!h) return; s.classList.add("kat"); h.setAttribute("role", "button"); h.tabIndex = 0; katAc(s, s.id==="c-tanitim"); });
+  const hd = location.hash && /^#c-[a-z]/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (hd && hd.classList.contains("kat")) katAc(hd, true);
+}
+view.addEventListener("click", e=>{ const h = e.target.closest && e.target.closest(".cblock.kat>h2"); if (h) katAc(h.parentNode, !h.parentNode.classList.contains("acik")); });
+view.addEventListener("keydown", e=>{ const h = e.target.closest && e.target.closest(".cblock.kat>h2"); if (h && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); katAc(h.parentNode, !h.parentNode.classList.contains("acik")); } });
+view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-jump]"); if(!b) return; const el = document.getElementById(b.dataset.jump); if (el && el.classList.contains("kat")) katAc(el, true); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
 let frames = {};
 function themeAttr(){ return document.documentElement.getAttribute("data-theme"); }
 function frameFor(id){
@@ -1202,7 +1212,7 @@ function show(keepScroll){
     host.hidden = true; document.body.classList.remove("mod");
     const bb = up => '<div class="backbar">'+backBtn(up)+'</div>';
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
-    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
+    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.classList.remove("katli"); view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); katla(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);

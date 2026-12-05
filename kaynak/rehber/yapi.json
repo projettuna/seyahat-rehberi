@@ -1109,33 +1109,36 @@
    "t": "2026-11-29",
    "href": "#etias-eta",
    "kim": {
-    "tr": "Avrupa ve Birleşik Krallık'a gidenler için",
-    "en": "For travellers to Europe and the UK",
-    "de": "Für Reisende nach Europa und ins Vereinigte Königreich",
-    "fr": "Pour les voyageurs vers l’Europe et le Royaume-Uni",
-    "nl": "Voor reizigers naar Europa en het VK",
-    "es": "Para viajeros a Europa y el Reino Unido",
-    "it": "Per chi viaggia in Europa e nel Regno Unito",
-    "ru": "Для едущих в Европу и Великобританию",
-    "ar": "للمسافرين إلى أوروبا والمملكة المتحدة",
-    "zh": "适用于前往欧洲和英国的旅客",
-    "ja": "ヨーロッパ・英国へ渡航する方向け"
+    "tr": "Schengen'e vizesiz gidenler için",
+    "en": "For visa-free travellers to the Schengen area",
+    "de": "Für visumfreie Reisende in den Schengen-Raum",
+    "fr": "Pour les voyageurs exemptés de visa dans l’espace Schengen",
+    "nl": "Voor visumvrije reizigers naar het Schengengebied",
+    "es": "Para viajeros exentos de visado al espacio Schengen",
+    "it": "Per chi viaggia senza visto nell’area Schengen",
+    "ru": "Для путешествующих в Шенген без визы",
+    "ar": "للمسافرين المعفيين من التأشيرة إلى منطقة شنغن",
+    "zh": "适用于免签前往申根区的旅客",
+    "ja": "ビザなしでシェンゲン圏へ渡航する方へ"
    },
    "ad": {
-    "tr": "ETIAS henüz başlamadı; bugün ETIAS için ödeme isteyen site resmî değil. Birleşik Krallık'ın ETA'sı yürürlükte.",
-    "en": "ETIAS has not started yet, so any site asking you to pay for ETIAS today is not official. The UK ETA is in force.",
-    "de": "ETIAS ist noch nicht gestartet; jede Website, die heute Geld für ETIAS verlangt, ist nicht offiziell. Die britische ETA gilt bereits.",
-    "fr": "L’ETIAS n’a pas encore démarré : tout site qui demande aujourd’hui un paiement pour l’ETIAS n’est pas officiel. L’ETA britannique est en vigueur.",
-    "nl": "ETIAS is nog niet gestart; elke site die nu geld vraagt voor ETIAS is niet officieel. De Britse ETA is wel van kracht.",
-    "es": "ETIAS aún no ha comenzado: cualquier sitio que hoy pida un pago por ETIAS no es oficial. La ETA del Reino Unido ya está en vigor.",
-    "it": "L’ETIAS non è ancora partito: qualsiasi sito che oggi chiede un pagamento per l’ETIAS non è ufficiale. L’ETA del Regno Unito è in vigore.",
-    "ru": "ETIAS ещё не запущен: любой сайт, который сегодня берёт плату за ETIAS, неофициальный. Британский ETA уже действует.",
-    "ar": "لم يبدأ نظام ETIAS بعد، وأي موقع يطلب اليوم دفع رسوم مقابل ETIAS ليس رسميًا. أما تصريح ETA البريطاني فهو سارٍ.",
-    "zh": "ETIAS尚未启动，目前任何要求为ETIAS付费的网站都不是官方网站。英国ETA已实施。",
-    "ja": "ETIASはまだ始まっていません。現在ETIASの支払いを求めるサイトは公式ではありません。英国のETAは導入済みです。"
+    "tr": "ETIAS henüz başlamadı; bugün ETIAS için ödeme isteyen site resmî değil.",
+    "en": "ETIAS has not started yet, so any site asking you to pay for ETIAS today is not official.",
+    "de": "ETIAS ist noch nicht gestartet; jede Website, die heute Geld für ETIAS verlangt, ist nicht offiziell.",
+    "fr": "L’ETIAS n’a pas encore démarré : tout site qui demande aujourd’hui un paiement pour l’ETIAS n’est pas officiel.",
+    "nl": "ETIAS is nog niet gestart; elke site die nu geld vraagt voor ETIAS is niet officieel.",
+    "es": "ETIAS aún no ha comenzado: cualquier sitio que hoy pida un pago por ETIAS no es oficial.",
+    "it": "L’ETIAS non è ancora partito: qualsiasi sito che oggi chiede un pagamento per l’ETIAS non è ufficiale.",
+    "ru": "ETIAS ещё не запущен: любой сайт, который сегодня берёт плату за ETIAS, неофициальный.",
+    "ar": "لم يبدأ نظام ETIAS بعد، وأي موقع يطلب اليوم دفع رسوم مقابل ETIAS ليس رسميًا.",
+    "zh": "ETIAS尚未启动，目前任何要求为ETIAS付费的网站都不是官方网站。",
+    "ja": "ETIASはまだ始まっていません。現在ETIASの支払いを求めるサイトは公式ではありません。"
    },
    "kapsam": "global",
-   "kaynak": "https://travel-europe.europa.eu/etias"
+   "kaynak": "https://travel-europe.europa.eu/etias",
+   "hedef": "sch",
+   "muaf": "ab",
+   "vizesiz": true
   },
   {
    "t": "2026-04-10",
@@ -1167,7 +1170,9 @@
     "ar": "يعمل نظام الدخول والخروج الأوروبي (EES) بالكامل منذ 10 أبريل 2026؛ ويقدّم المسافرون من خارج الاتحاد الأوروبي بصمات الأصابع وصورة للوجه عند أول دخول.",
     "zh": "欧盟出入境系统（EES）自2026年4月10日起全面运行；非欧盟旅客首次入境时需采集指纹和面部图像。",
     "ja": "EUの出入国システム（EES）は2026年4月10日から全面運用されています。EU域外の旅行者は初回入国時に指紋と顔画像を登録します。"
-   }
+   },
+   "hedef": "sch",
+   "muaf": "ab"
   },
   {
    "t": "2026-04-08",
@@ -1199,7 +1204,15 @@
     "ar": "تبلغ رسوم تصريح ETA البريطاني 20 جنيهًا إسترلينيًا منذ 8 أبريل 2026. قدّم الطلب فقط عبر gov.uk أو تطبيق UK ETA الرسمي.",
     "zh": "自2026年4月8日起，英国ETA费用为20英镑。请仅通过gov.uk或官方UK ETA应用申请。",
     "ja": "英国ETAの料金は2026年4月8日から20ポンドです。申請はgov.ukまたは公式UK ETAアプリだけで行ってください。"
-   }
+   },
+   "hedef": [
+    "GB"
+   ],
+   "muaf": [
+    "GB",
+    "IE"
+   ],
+   "vizesiz": true
   },
   {
    "t": "2026-03-31",

@@ -1106,7 +1106,7 @@ function viewHome(){
   let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy"><div class="eyebrow">'+esc(ui("eyebrow"))+'</div><h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(yui("qD"))+'</p>';
   h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(yui("qPh"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
   h += '<ul class="trust">'+(ui("trust")||[]).map(t=>'<li>'+ico("check")+'<span>'+esc(t)+'</span></li>').join("")+'</ul></div></div></section>';
-  h += viewPopular() + viewNews(1);
+  h += viewPopular() + homeCities();
   h += '<p class="principle">'+ico("guven")+'<span>'+ui("principle")+'</span></p>';
   return h;
 }
@@ -1530,6 +1530,7 @@ const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:
 const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
 // Zengin ülke içeriği (İçerik 5.12): veri/ulke-rehber/XX.json içindeki "zengin"; her madde resmî kaynak + kontrol tarihi taşır. Metin yalnız sayfanın dilinde varsa görünür.
 const ZUI = {
+gnotT:{tr:"Bu pasaport için yeni giriş kuralları",en:"New entry rules for this passport",de:"Neue Einreiseregeln für diesen Pass",fr:"Nouvelles règles d’entrée pour ce passeport",nl:"Nieuwe inreisregels voor dit paspoort",es:"Nuevas normas de entrada para este pasaporte",it:"Nuove regole d’ingresso per questo passaporto",ru:"Новые правила въезда для этого паспорта",ar:"قواعد دخول جديدة لهذا الجواز",zh:"此护照的新入境规定",ja:"このパスポートの新しい入国ルール"},
 hvT:{tr:"Havalimanı",en:"Airport",de:"Flughafen",fr:"Aéroport",nl:"Luchthaven",es:"Aeropuerto",it:"Aeroporto",ru:"Аэропорт",ar:"المطار",zh:"机场",ja:"空港"},
 hvSehre:{tr:"Şehre ulaşım",en:"To the city",de:"In die Stadt",fr:"Vers la ville",nl:"Naar de stad",es:"Al centro",it:"Verso la città",ru:"До города",ar:"إلى المدينة",zh:"前往市区",ja:"市内へ"},
 hvTaksi:{tr:"Taksi",en:"Taxi",de:"Taxi",fr:"Taxi",nl:"Taxi",es:"Taxi",it:"Taxi",ru:"Такси",ar:"سيارة أجرة",zh:"出租车",ja:"タクシー"},
@@ -1780,6 +1781,7 @@ function viewCountry(iso){
   // Pasaport seçilmemişse genel kural notu; Türk dışı pasaportta doğrulanmış rota verisi ya da o hükümetin resmî sayfası.
   if (!pf) v += '<p class="muted">'+esc(uu("ppPickD"))+'</p>';
   else if (!trp) v += ppNoTr(pf, iso, nm);
+  v += gnot(iso, pf);
   if (trp) v += viewPassports(o);
   if (o.ada && trp) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
   if (o.bv && trp) v += '<div class="where"><h3>'+esc(uu("where"))+'</h3><p>'+esc(L==="tr" ? o.bv.nereye : ((o.bv.i18n||{})[L] || o.bv.en || o.bv.nereye))+'</p>'+(o.bv.araci?'<p class="muted">'+esc(uu("intermediary"))+': <b>'+esc(o.bv.araci)+'</b></p>':'')+'<a class="lrow" href="#basvuru-'+iso.toLowerCase()+'"><span>'+esc(uu("allAddr"))+'</span>'+ico("arrow","arrow")+'</a></div>';
@@ -1890,6 +1892,23 @@ function viewPopular(){
   if (f1 && f1!=="TR"){ ls.splice(Math.min(6, ls.length), 0, "TR"); if (ls.length>12){ const sch = ["NL","ES","FR","DE","IT","GR"].find(i=>ls.includes(i)); ls = ls.filter(i=>i!==sch); } }
   return '<section><div class="shead"><h2>'+esc(uu("popular"))+'</h2><p>'+esc(uu("popularD"))+'</p><a class="pphint" id="pphint" href="#pasaport"'+(RS.from?' hidden':'')+'>'+ico("pasaport")+'<span>'+esc(uu("pickPass"))+'</span></a></div><div class="dests">'+ls.map(i=>{ const o = ULKE.ulkeler[i] || TRO, f0 = RS.from || "", d = !f0 ? null : f0==="TR" ? (o.vt||[])[0] : "";
     return '<a class="dest'+(o.ft?' ph':'')+'" href="'+(i==="TR"?"#vize-giris":ulkeLink(i))+'">'+(o.ft?'<span class="dimg"><img src="'+fotoP(i)+'-480.webp" srcset="'+fotoP(i)+'-480.webp 480w, '+fotoP(i)+'-800.webp 800w" sizes="(max-width:640px) 140px, 180px" alt="" loading="lazy" decoding="async" width="480" height="320">'+flag(i)+'</span>':flag(i))+'<b>'+esc(cName(i))+'</b>'+dPill(d, i)+'</a>'; }).join("")+'</div></section>';
+}
+// Ana sayfa (Tuna 5.12): eski "Son değişiklikler" yerine şehir rehberleri. Giriş kuralı haberleri ülke sayfasında, yalnız etkilenen pasaporta (gnot).
+function homeCities(){
+  if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; const el = document.getElementById("hcity"); if (el) el.outerHTML = homeCities(); }); }
+  const pf = RS.from || "", xs = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad) && x.iso!==pf), by = {};
+  xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
+  const ks = Object.keys(by), sec = []; for (let i=0; sec.length<8 && ks.some(k=>by[k][i]); i++) ks.forEach(k=>{ if (by[k][i] && sec.length<8) sec.push(by[k][i]); });
+  if (!sec.length) return '<div id="hcity"></div>';
+  return '<section id="hcity"><div class="shead"><h2>'+esc(zu("sehirler"))+'</h2><p>'+esc(zu("sehirlerD"))+'</p></div><ul class="zcity">'+sec.map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
+    return '<li><a href="'+cityLink(x.iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(x.iso))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul><a class="lrow" href="#sehirler"><span>'+esc(zu("sehirler"))+' ('+xs.length+')</span>'+ico("arrow","arrow")+'</a></section>';
+}
+// vizesiz:true = yalnız vizesiz girenler (Türk pasaportunda Dışişleri verisi "vize" diyorsa gösterilmez).
+// Giriş kuralı haberleri (yapi.json guncel: hedef "sch" ya da [iso], muaf "ab" = AB/Schengen pasaportu ya da [iso]). Yalnız pasaport seçiliyse ve etkileniyorsa.
+function gnot(iso, pf){
+  if (!pf) return ""; const o = ULKE.ulkeler[iso] || {}, p = ULKE.ulkeler[pf] || {};
+  const g = (YAPI.guncel||[]).filter(n=>n.hedef && (n.hedef==="sch" ? o.sch : n.hedef.includes(iso)) && !(n.muaf==="ab" ? (p.eu || p.sch) : (n.muaf||[]).includes(pf)) && !(n.vizesiz && pf==="TR" && o.vt && o.vt[0]==="vize"));
+  return g.length ? '<h3>'+esc(zu("gnotT"))+'</h3><ul class="news gnot">'+g.map(n=>'<li><a href="'+esc(n.kaynak)+'" target="_blank" rel="noopener"><time>'+esc(dmy(n.t))+'</time><span><small class="nkim">'+esc(yT(n.kim))+'</small>'+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul>' : "";
 }
 function viewNews(onlyGlobal){
   const g = (YAPI.guncel||[]).filter(n=>!onlyGlobal || n.kapsam==="global"); if (!g.length) return "";

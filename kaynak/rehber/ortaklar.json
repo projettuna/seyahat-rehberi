@@ -44,6 +44,32 @@
    "kategori": "arac"
   },
   {
+   "id": "expedia",
+   "aktif": true,
+   "_not": "Hukuk şartı: gizlilik politikasındaki ortak takip paragrafı yayına çıkmadan aktif:true yapılmaz (Expedia md. 9.1.2). Konaklama.",
+   "ad": "Expedia",
+   "url": "https://expedia.com/affiliate/2p0wLmy",
+   "yer": {
+    "ulke": [
+     "*"
+    ]
+   },
+   "cta": {
+    "tr": "Otel fiyatlarını karşılaştır",
+    "en": "Compare hotel prices",
+    "de": "Hotelpreise vergleichen",
+    "fr": "Comparer les prix des hôtels",
+    "es": "Comparar precios de hoteles",
+    "it": "Confronta i prezzi degli hotel",
+    "nl": "Vergelijk hotelprijzen",
+    "ru": "Сравнить цены на отели",
+    "ar": "قارن أسعار الفنادق",
+    "ja": "ホテル料金を比較",
+    "zh": "比较酒店价格"
+   },
+   "kategori": "konaklama"
+  },
+  {
    "id": "omio",
    "aktif": true,
    "kategori": "ulasim",

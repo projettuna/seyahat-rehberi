@@ -1489,7 +1489,10 @@ function ppNoTr(pf, iso, nm){
 // Veri: ulke-ozet (vize, uyarı) ve açık veri /veri/ulke-rehber/<ISO>.json (gezilecek, havalimanlari, pratik; kaynak/rehber/ulke-rehber.js üretir,
 // Kalite doğrulamasından sonra). Rehber verisi yalnız index.json'da olan ülkede iner; gelince sayfa yeniden çizilir.
 const URH = {};
-function urh(iso){ if (URH[iso]) return URH[iso];
+// TR'ye özel maddeler (yalniz:"TR": kara sınır kapısı, Türkiye limanlarından feribot) yalnız ziyaretçi Türk pasaportunu seçtiyse görünür (Tuna 5.12 kuralı).
+const URF = {};
+const trSuz = d => { const c = x => Array.isArray(x) ? x.filter(y=>!(y && y.yalniz==="TR")).map(c) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,c(v)])) : x; return c(d); };
+function urh(iso){ if (URH[iso]){ if (RS.from==="TR") return URH[iso]; const u = URF[iso]; return u && u[0]===URH[iso] ? u[1] : (URF[iso] = [URH[iso], trSuz(URH[iso])])[1]; }
   if (URH[iso]===undefined){ URH[iso] = null;
     rtGet("ulke-rehber/index.json").then(ix => ix && (ix.ulkeler||[]).includes(iso) ? rtGet("ulke-rehber/"+iso+".json") : null)
       .then(d => { URH[iso] = d || {}; if (d && parse().ulke===iso) show(true); }); }

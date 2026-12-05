@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-04T03:37:35.734Z",
+ "tarih": "2026-12-05T11:15:22.414Z",
  "degisen": [
   {
    "id": "tavsiye-ca",
@@ -7,7 +7,7 @@
    "modul": "tavsiye",
    "konu": "Kanada seyahat tavsiyeleri (238 ülke, açık veri)",
    "son_bilinen": "Gitmeyin (seviye 3) olan ülkeler tavsiyeler.json'da; değişen ülke seviyelerini karşılaştır",
-   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796244016,\"date\":\"2026-12-02 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796330415,\"date\":\"2026-12-03 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#."
+   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796330415,\"date\":\"2026-12-03 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796420419,\"date\":\"2026-12-04 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#."
   },
   {
    "id": "tavsiye-de",
@@ -15,15 +15,7 @@
    "modul": "tavsiye",
    "konu": "Almanya Reisewarnungen (Auswärtiges Amt açık veri)",
    "son_bilinen": "warning=1 olan 19 ülke (AF, BY, CF, HT, IQ, IR, LY, ML, MM, NE, PS, RU, SA, SD, SO, SS, SY, UA, YE)",
-   "fark": "- \"lastModified\": 1791983713,\n- \"lastModified\": 1791882699,\n- \"lastModified\": 1791884284,\n- \"effective\": 1787217300,\n- \"lastModified\": 1792066702,\n- \"effective\": 1792066500,\n- \"lastModified\": 1791884110,\n- \"effective\": 1771582500,\n- \"lastModified\": 1795095109,\n- \"lastModified\": 1795167828,\n- \"lastModified\": 1791882674,\n- \"effective\": 1791549900,\n- \"lastModified\": 1793878726,\n- \"effective\": 1793878200,\n- \"lastModified\": 1795191557,\n- \"effective\": 1795184100,\n- \"lastModified\": 1796054132,\n- \"lastModified\": 1795532912,\n- \"lastModified\": 1796210149,\n- \"220382\",\n+ \"lastModified\": 1796290375,\n+ \"lastModified\": 1796290410,\n+ \"effective\": 1796290200,\n+ \"lastModified\": 1796290466,\n+ \"effective\": 1796290200,\n+ \"lastModified\": 1796290291,\n+ \"lastModified\": 1796291543,\n+ \"effective\": 1796291100,\n+ \"lastModified\": 1796291154,\n+ \"effective\": 1796291100,\n+ \"lastModified\": 1796293023,\n+ \"lastModified\": 1796292370,\n+ \"effective\": 1796292000,\n+ \"lastModified\": 1796298179,\n+ \"effective\": 1796295600,\n+ \"lastModified\": 1796305933,\n+ \"effective\": 1796306400,\n+ \"lastModified\": 1796308646,\n+ \"effective\": 1796308200,\n+ \"lastModified\": 1796311059,\n… toplam 21 satır çıktı, 25 satır geldi"
-  },
-  {
-   "id": "tavsiye-us",
-   "url": "https://travel.state.gov/_res/rss/TAsTWs.xml",
-   "modul": "tavsiye",
-   "konu": "ABD Travel Advisories (RSS)",
-   "son_bilinen": "Seviye 4 olan ülkeler tavsiyeler.json'da",
-   "fark": "- <p>The Federal Aviation Administration (FAA) issued a Notice to Airmen (NOTAM) that prohibits U.S. air carrier flights to Port-au-Prince due to ongoing instability.&nbsp;For more information, U.S. citizens should consult the <a href='https://travel.state.gov/content/travel/en/traveladvisories/travel\n+ <p><b>U.S. commercial flights are not currently operating to or from Port-au-Prince.&nbsp;</b></p>\n+ <p>The Federal Aviation Administration (FAA) issued a Notice to Airmen (NOTAM) that prohibits U.S. air carrier flights to Port-au-Prince due to ongoing instability.&nbsp;For more information, U.S. citizens should consult the <a href='https://www.faa.gov/air_traffic/publications/us_restrictions'>Fede"
+   "fark": "- \"lastModified\": 1794318463,\n- \"effective\": 1794319200,\n- \"lastModified\": 1793703223,\n- \"effective\": 1793703600,\n- \"lastModified\": 1793890902,\n- \"effective\": 1793103300,\n- \"lastModified\": 1791884697,\n- \"effective\": 1791811800,\n- \"lastModified\": 1796291154,\n- \"221078\",\n- \"220382\"\n+ \"lastModified\": 1796394690,\n+ \"effective\": 1796395500,\n+ \"lastModified\": 1796397922,\n+ \"effective\": 1796362800,\n+ \"lastModified\": 1796397102,\n+ \"effective\": 1796397300,\n+ \"lastModified\": 1796393040,\n+ \"effective\": 1796392800,\n+ \"lastModified\": 1796393728,\n+ \"effective\": 1796393700,\n+ \"220382\",\n+ \"221078\""
   },
   {
    "id": "tavsiye-uk",
@@ -32,6 +24,14 @@
    "konu": "Birleşik Krallık FCDO Foreign travel advice (content API)",
    "son_bilinen": "alert_status; büyük bölüm geçersiz kılmaları: Sudan, Somali, Libya, Orta Afrika C., Ukrayna (tamamına yakını gitmeyin), Eritre (zorunlu değilse)",
    "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f"
+  },
+  {
+   "id": "tavsiye-uk-pratik",
+   "url": "https://www.gov.uk/api/content/foreign-travel-advice/egypt",
+   "modul": "tavsiye",
+   "konu": "FCDO ülke sayfalarındaki pratik konu çapaları (226 ülke, 1327 bağlantı) ve 7 ülkenin para notu (EG, GE, MA, TN, UZ, IN, JO)",
+   "son_bilinen": "Tüm çapalar 29.11.2026'da sayfalarda mevcut. Para notları: EG 5.000 EGP, >10.000 USD beyan (27.10.2026); GE ödeme lari (12.11.2026); MA ≥100.000 MAD beyan (19.08.2026); TN dinar çıkarılamaz (24.07.2026); UZ som yurt dışında yok, karaborsa yasak (19.03.2026); IN >5.000 USD nakit / >10.000 USD nakit+çek beyan (07.10.2026); JO ATM'ler Amman ve büyük şehirlerde (18.11.2026). Ham: tavsiye/ham/uk-pratik.json, notlar: tavsiye/kaynak/para-notlari.json",
+   "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice/egypt\",\"content_id\":\"52e41c89-6f2c-4db6-9370-6d41fb44fd0f\",\"description\":\"FCDO travel advice for Egypt. Includes safety and security, insurance, entry requirements and legal differences. \",\"details\":{\"alert_status\":[\"avoid_all_travel_t\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice/egypt\",\"content_id\":\"52e41c89-6f2c-4db6-9370-6d41fb44fd0f\",\"description\":\"FCDO travel advice for Egypt. Includes safety and security, insurance, entry requirements and legal differences. \",\"details\":{\"alert_status\":[\"avoid_all_travel_t"
   },
   {
    "id": "esim-operator",
@@ -47,15 +47,7 @@
    "modul": "esim",
    "konu": "TCMB USD döviz satış kuru (eSIM TL karşılıkları)",
    "son_bilinen": "27.11.2026: 1 USD = 50,6955 TL",
-   "fark": "- 02.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n- Indicative Exchange Rates Announced at #saat# on 12/02/2026 by the Central Bank of Turkey\n- Bülten No: 2026/227\n- USD/TRY 1 ABD DOLARI 50.7677 50.8592 50.7322 50.9355\n- AUD/TRY 1 AVUSTRALYA DOLARI 33.5916 33.8107 33.4371 34.0136\n- DKK/TRY 1 DANİMARKA KRONU 7.3670 7.4032 7.3619 7.4202\n- EUR/TRY 1 EURO 55.1439 55.2432 55.1053 55.3261\n- GBP/TRY 1 İNGİLİZ STERLİNİ 65.9837 66.3277 65.9375 66.4272\n- CHF/TRY 1 İSVİÇRE FRANGI 59.7221 60.1056 59.6326 60.1957\n- SEK/TRY 1 İSVEÇ KRONU 4.9055 4.9563 4.9021 4.9677\n- CAD/TRY 1 KANADA DOLARI 35.5613 35.7217 35.4297 35.8574\n- KWD/TRY 1 KUVEYT DİNARI 163.1911 165.3264 160.7432 167.8063\n- NOK/TRY 1 NORVEÇ KRONU 5.1629 5.1976 5.1593 5.2096\n- SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5266 13.5510 13.4252 13.6526\n- JPY/TRY 100 JAPON YENİ 31.4298 31.6380 31.3135 31.7582\n- RON/TRY 1 RUMEN LEYİ 10.2713 10.4057\n- RUB/TRY 1 RUS RUBLESİ 0.60913 0.61710\n- CNY/TRY 1 ÇİN YUANI 7.5800 7.6792\n- PKR/TRY 1 PAKİSTAN RUPİSİ 0.18273 0.18512\n- QAR/TRY 1 KATAR RİYALİ 13.8490 14.0302\n+ 03.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n+ Indicative Exchange Rates Announced at #saat# on 12/03/2026 by the Central Bank of Turkey\n+ Bülten No: 2026/228\n+ USD/TRY 1 ABD DOLARI 50.7936 50.8851 50.7580 50.9614\n+ AUD/TRY 1 AVUSTRALYA DOLARI 33.5800 33.7990 33.4256 34.0018\n+ DKK/TRY 1 DANİMARKA KRONU 7.3470 7.3831 7.3419 7.4001\n+ EUR/TRY 1 EURO 54.9925 55.0916 54.9540 55.1742\n+ GBP/TRY 1 İNGİLİZ STERLİNİ 65.7879 66.1309 65.7418 66.2301\n+ CHF/TRY 1 İSVİÇRE FRANGI 59.6325 60.0153 59.5430 60.1054\n+ SEK/TRY 1 İSVEÇ KRONU 4.8826 4.9332 4.8792 4.9445\n+ CAD/TRY 1 KANADA DOLARI 35.5578 35.7182 35.4262 35.8539\n+ KWD/TRY 1 KUVEYT DİNARI 163.1951 165.3305 160.7472 167.8105\n+ NOK/TRY 1 NORVEÇ KRONU 5.1447 5.1793 5.1411 5.1912\n+ SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5330 13.5574 13.4315 13.6591\n+ JPY/TRY 100 JAPON YENİ 31.5495 31.7584 31.4327 31.8790\n+ RON/TRY 1 RUMEN LEYİ 10.2384 10.3724\n+ RUB/TRY 1 RUS RUBLESİ 0.60970 0.61768\n+ CNY/TRY 1 ÇİN YUANI 7.5846 7.6839\n+ PKR/TRY 1 PAKİSTAN RUPİSİ 0.18284 0.18523\n+ QAR/TRY 1 KATAR RİYALİ 13.8566 14.0379\n… toplam 45 satır çıktı, 45 satır geldi"
-  },
-  {
-   "id": "basvuru-sk",
-   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
-   "modul": "basvuru",
-   "konu": "Slovakya: Türkiye'den Schengen vizesi başvuru yeri / aracı kurum değişti mi",
-   "son_bilinen": "BLS, VFS Global | Başvuru yeri ikamet edilen ile göre değişir. Ankara ve Antalya bölgesindeki iller: BLS ve VFS Global vize merkezleri. İstanbul ve İzmir bölgesindeki iller (ör. ",
-   "fark": "- PDF 113.9 kB, 25.7.2022, 945 stiahnutí\n- PDF 204.6 kB, 25.7.2022, 631 stiahnutí\n- PDF 106.7 kB, 25.7.2022, 656 stiahnutí\n- PDF 204.6 kB, 25.7.2022, 977 stiahnutí\n- PDF 110.5 kB, 25.7.2022, 2338 stiahnutí\n- PDF 90.3 kB, 11.2.2026, 563 stiahnutí\n- PDF 114.6 kB, 25.7.2022, 1206 stiahnutí\n- PDF 106.7 kB, 4.11.2022, 462 stiahnutí\n- PDF 112.2 kB, 4.11.2022, 696 stiahnutí\n- PDF 115.2 kB, 4.11.2022, 746 stiahnutí\n+ PDF 113.9 kB, 25.7.2022, 947 stiahnutí\n+ PDF 204.6 kB, 25.7.2022, 632 stiahnutí\n+ PDF 106.7 kB, 25.7.2022, 657 stiahnutí\n+ PDF 204.6 kB, 25.7.2022, 978 stiahnutí\n+ PDF 110.5 kB, 25.7.2022, 2342 stiahnutí\n+ PDF 90.3 kB, 11.2.2026, 564 stiahnutí\n+ PDF 114.6 kB, 25.7.2022, 1207 stiahnutí\n+ PDF 106.7 kB, 4.11.2022, 463 stiahnutí\n+ PDF 112.2 kB, 4.11.2022, 698 stiahnutí\n+ PDF 115.2 kB, 4.11.2022, 747 stiahnutí"
+   "fark": "- 03.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n- Indicative Exchange Rates Announced at #saat# on 12/03/2026 by the Central Bank of Turkey\n- Bülten No: 2026/228\n- USD/TRY 1 ABD DOLARI 50.7936 50.8851 50.7580 50.9614\n- AUD/TRY 1 AVUSTRALYA DOLARI 33.5800 33.7990 33.4256 34.0018\n- DKK/TRY 1 DANİMARKA KRONU 7.3470 7.3831 7.3419 7.4001\n- EUR/TRY 1 EURO 54.9925 55.0916 54.9540 55.1742\n- GBP/TRY 1 İNGİLİZ STERLİNİ 65.7879 66.1309 65.7418 66.2301\n- CHF/TRY 1 İSVİÇRE FRANGI 59.6325 60.0153 59.5430 60.1054\n- SEK/TRY 1 İSVEÇ KRONU 4.8826 4.9332 4.8792 4.9445\n- CAD/TRY 1 KANADA DOLARI 35.5578 35.7182 35.4262 35.8539\n- KWD/TRY 1 KUVEYT DİNARI 163.1951 165.3305 160.7472 167.8105\n- NOK/TRY 1 NORVEÇ KRONU 5.1447 5.1793 5.1411 5.1912\n- SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5330 13.5574 13.4315 13.6591\n- JPY/TRY 100 JAPON YENİ 31.5495 31.7584 31.4327 31.8790\n- RON/TRY 1 RUMEN LEYİ 10.2384 10.3724\n- RUB/TRY 1 RUS RUBLESİ 0.60970 0.61768\n- CNY/TRY 1 ÇİN YUANI 7.5846 7.6839\n- PKR/TRY 1 PAKİSTAN RUPİSİ 0.18284 0.18523\n- QAR/TRY 1 KATAR RİYALİ 13.8566 14.0379\n+ 04.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n+ Indicative Exchange Rates Announced at #saat# on 12/04/2026 by the Central Bank of Turkey\n+ Bülten No: 2026/229\n+ USD/TRY 1 ABD DOLARI 50.8084 50.8999 50.7728 50.9763\n+ AUD/TRY 1 AVUSTRALYA DOLARI 33.3077 33.5249 33.1545 33.7260\n+ DKK/TRY 1 DANİMARKA KRONU 7.3328 7.3689 7.3277 7.3858\n+ EUR/TRY 1 EURO 54.8849 54.9838 54.8465 55.0663\n+ GBP/TRY 1 İNGİLİZ STERLİNİ 65.6076 65.9496 65.5617 66.0486\n+ CHF/TRY 1 İSVİÇRE FRANGI 59.4017 59.7831 59.3126 59.8728\n+ SEK/TRY 1 İSVEÇ KRONU 4.8611 4.9114 4.8577 4.9227\n+ CAD/TRY 1 KANADA DOLARI 35.5329 35.6931 35.4014 35.8288\n+ KWD/TRY 1 KUVEYT DİNARI 163.2427 165.3788 160.7941 167.8594\n+ NOK/TRY 1 NORVEÇ KRONU 5.1068 5.1411 5.1032 5.1530\n+ SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5365 13.5609 13.4350 13.6626\n+ JPY/TRY 100 JAPON YENİ 31.4794 31.6879 31.3630 31.8083\n+ RON/TRY 1 RUMEN LEYİ 10.2051 10.3386\n+ RUB/TRY 1 RUS RUBLESİ 0.60810 0.61606\n+ CNY/TRY 1 ÇİN YUANI 7.5746 7.6737\n+ PKR/TRY 1 PAKİSTAN RUPİSİ 0.18287 0.18527\n+ QAR/TRY 1 KATAR RİYALİ 13.8573 14.0386\n… toplam 44 satır çıktı, 44 satır geldi"
   },
   {
    "id": "k37",
@@ -63,7 +55,7 @@
    "modul": "hukuk",
    "konu": "KVKK Kurul kararları ve duyurular (çerez, yurt dışı aktarım, VERBİS)",
    "son_bilinen": "29.11.2026 durumu uyum siciline işlendi (hukuk/uyum-sicili.html)",
-   "fark": "- Kurumumuz, Küresel Mahremiyet Asamblesi’nin (GPA) 48'inci Konferansına Katılım Sağladı\n- 16 Kasım 2026\n- 01 Eylül 2026\n- KVKK Gündem (Ağustos 2026)\n+ İstihdamda Yapay Zekâ ve Kişisel Verilerin Korunması Sempozyumunun İlk Günü Gerçekleştirildi\n+ 03 Aralık 2026\n+ 03 Kasım 2026\n+ KVKK Gündem (Ekim 2026)"
+   "fark": "+ Ücretli Yol Kenarı Araç Park Yerlerinde Park Ücretinin Ödenmemesi Hâlinde Kişisel Verilerin İşlenmesine İlişkin Kamuoyu Duyurusu"
   },
   {
    "id": "k38",
@@ -71,7 +63,7 @@
    "modul": "hukuk",
    "konu": "KVKK duyurular",
    "son_bilinen": "29.11.2026 durumu uyum siciline işlendi (hukuk/uyum-sicili.html)",
-   "fark": "- Kurumumuz, Küresel Mahremiyet Asamblesi’nin (GPA) 48'inci Konferansına Katılım Sağladı\n- 16 Kasım 2026\n- 01 Eylül 2026\n- KVKK Gündem (Ağustos 2026)\n+ İstihdamda Yapay Zekâ ve Kişisel Verilerin Korunması Sempozyumunun İlk Günü Gerçekleştirildi\n+ 03 Aralık 2026\n+ 03 Kasım 2026\n+ KVKK Gündem (Ekim 2026)"
+   "fark": "+ Ücretli Yol Kenarı Araç Park Yerlerinde Park Ücretinin Ödenmemesi Hâlinde Kişisel Verilerin İşlenmesine İlişkin Kamuoyu Duyurusu"
   },
   {
    "id": "etias-durum",
@@ -79,7 +71,7 @@
    "modul": "etias-eta",
    "konu": "ETIAS başlangıç durumu",
    "son_bilinen": "ETIAS çalışmıyor, başvuru toplanmıyor; başlangıç birkaç ay önce duyurulacak",
-   "fark": "- News article | 2026-07-05 |\n- 5 things travel agents should know about ETIAS\n- News article | 2026-04-15 |\n- UK nationals and ETIAS\n- News article | 2025-12-17 |\n- Travelling to Europe with ETIAS by land\n- News article | 2025-09-14 |\n- Dual citizenship and ETIAS\n- News article | 2025-07-20 |\n- ETIAS will cost EUR 20"
+   "fark": "+ News article | 2026-07-05 |\n+ 5 things travel agents should know about ETIAS\n+ News article | 2026-04-15 |\n+ UK nationals and ETIAS\n+ News article | 2025-12-17 |\n+ Travelling to Europe with ETIAS by land\n+ News article | 2025-09-14 |\n+ Dual citizenship and ETIAS\n+ News article | 2025-07-20 |\n+ ETIAS will cost EUR 20"
   }
  ],
  "okunamayan": [
@@ -91,7 +83,7 @@
   {
    "id": "k14",
    "url": "https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/kara-hudut-kapilari",
-   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/"
+   "neden": "çok kısa metin (169 karakter)"
   },
   {
    "id": "k27",
@@ -134,8 +126,13 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "basvuru-mt",
-   "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/",
+   "id": "basvuru-se",
+   "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/turkey/going-to-sweden/visiting-sweden/applying-for-a-visa-in-istanbul/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "basvuru-sk",
+   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
    "neden": "HTTP 403"
   },
   {
@@ -169,6 +166,11 @@
    "neden": "çok kısa metin (30 karakter)"
   }
  ],
- "yeni": [],
- "ayni": 79
+ "yeni": [
+  {
+   "id": "basvuru-mt",
+   "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/"
+  }
+ ],
+ "ayni": 78
 }

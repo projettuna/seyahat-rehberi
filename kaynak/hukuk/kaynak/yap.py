@@ -86,6 +86,20 @@ GYG = {
 "ar":"بعض روابط الجولات والأنشطة لدينا هي روابط تسويق بالعمولة من GetYourGuide؛ عند النقر تستخدم GetYourGuide معرّف الشريك في الرابط لنسب الحجز إلينا، ولا ترسل إلينا بياناتك الشخصية.",
 "zh":"我们的部分游览和活动链接是 GetYourGuide 联盟链接；点击后，GetYourGuide 会使用链接中的合作伙伴 ID 将预订归属于我们，不会向我们发送您的个人数据。",
 "ja":"ツアーやアクティビティへのリンクの一部は GetYourGuide のアフィリエイトリンクです。クリックすると、GetYourGuide はリンク内のパートナーIDを使って予約を当サイトに帰属させます。お客様の個人データが当サイトに送られることはありません。"}
+# Aktif ortakların adları (Tuna 5.12: onaylı her ortak sitede ve gizlilik metninde). Yeni ortak onaylanınca buraya eklenir.
+ORTAKLIST = {
+ "tr": "Sitede şu iş ortaklarının ortaklık bağlantıları bulunur: Expedia (konaklama), Viator ve GetYourGuide (tur ve etkinlik), Omio (tren ve otobüs; impact.com ağı), DiscoverCars (araç kiralama), Kiwitaxi (havalimanı transferi). Bağlantıyı açtığınızda her biri kendi gizlilik politikasına göre işler.",
+ "en": "The site contains affiliate links to these partners: Expedia (accommodation), Viator and GetYourGuide (tours and activities), Omio (trains and buses; impact.com network), DiscoverCars (car rental), Kiwitaxi (airport transfers). When you open a link, each processes data under its own privacy policy.",
+ "de": "Die Website enthält Partnerlinks zu folgenden Anbietern: Expedia (Unterkünfte), Viator und GetYourGuide (Touren und Aktivitäten), Omio (Bahn und Bus; Netzwerk impact.com), DiscoverCars (Mietwagen), Kiwitaxi (Flughafentransfers). Wenn Sie einen Link öffnen, verarbeitet jeder Anbieter Daten nach seiner eigenen Datenschutzerklärung.",
+ "fr": "Le site contient des liens d’affiliation vers ces partenaires : Expedia (hébergement), Viator et GetYourGuide (visites et activités), Omio (trains et bus ; réseau impact.com), DiscoverCars (location de voitures), Kiwitaxi (transferts aéroport). Lorsque vous ouvrez un lien, chacun traite les données selon sa propre politique de confidentialité.",
+ "nl": "De site bevat affiliatelinks naar deze partners: Expedia (accommodatie), Viator en GetYourGuide (tours en activiteiten), Omio (trein en bus; netwerk impact.com), DiscoverCars (autoverhuur), Kiwitaxi (luchthaventransfers). Als u een link opent, verwerkt elke partner gegevens volgens zijn eigen privacybeleid.",
+ "es": "El sitio contiene enlaces de afiliado a estos socios: Expedia (alojamiento), Viator y GetYourGuide (tours y actividades), Omio (trenes y autobuses; red impact.com), DiscoverCars (alquiler de coches), Kiwitaxi (traslados al aeropuerto). Al abrir un enlace, cada uno trata los datos según su propia política de privacidad.",
+ "it": "Il sito contiene link di affiliazione a questi partner: Expedia (alloggi), Viator e GetYourGuide (tour e attività), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi (transfer aeroportuali). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy.",
+ "ru": "На сайте есть партнёрские ссылки на следующих партнёров: Expedia (жильё), Viator и GetYourGuide (экскурсии и развлечения), Omio (поезда и автобусы; сеть impact.com), DiscoverCars (аренда авто), Kiwitaxi (трансферы из аэропорта). Когда вы открываете ссылку, каждый из них обрабатывает данные по своей политике конфиденциальности.",
+ "ar": "يحتوي الموقع على روابط تسويق بالعمولة لهؤلاء الشركاء: Expedia (الإقامة)، وViator وGetYourGuide (الجولات والأنشطة)، وOmio (القطارات والحافلات؛ شبكة impact.com)، وDiscoverCars (تأجير السيارات)، وKiwitaxi (النقل من المطار). عند فتح الرابط يعالج كل منهم البيانات وفق سياسة الخصوصية الخاصة به.",
+ "zh": "本站包含以下合作伙伴的联盟链接：Expedia（住宿）、Viator 和 GetYourGuide（游览与活动）、Omio（火车和巴士；impact.com 网络）、DiscoverCars（租车）、Kiwitaxi（机场接送）。打开链接后，各合作伙伴按其自身的隐私政策处理数据。",
+ "ja": "当サイトには次の提携先へのアフィリエイトリンクがあります：Expedia（宿泊）、Viator と GetYourGuide（ツアー・アクティビティ）、Omio（鉄道・バス、impact.com ネットワーク）、DiscoverCars（レンタカー）、Kiwitaxi（空港送迎）。リンクを開くと、各社が自社のプライバシーポリシーに従ってデータを取り扱います。"
+}
 OLCUM = {
  "tr": "İzin verdiyseniz, bir ortaklık (reklam) bağlantısına tıkladığınızda hangi firmaya, sayfanın hangi bölümünden ve hangi dilde tıklandığı da Google Analytics'e olay olarak kaydedilir. Bunu, ortaklık gelirinin hangi sayfalardan geldiğini görmek için kullanırız. Ayrıca ortaklık bağlantısına yalnızca tıklamanın hangi sayfa ve dilden geldiğini gösteren bir etiket ekleriz; bu etiket sizinle ilgili hiçbir bilgi içermez ve izin vermeseniz de eklenir.",
  "en": "If you have consented, when you click an affiliate (advertising) link, the company, the part of the page and the language are also recorded as an event in Google Analytics. We use this to see which pages generate affiliate income. We also add a tag to affiliate links that shows only the page and language the click came from; this tag contains no information about you and is added even if you do not consent.",
@@ -108,6 +122,7 @@ for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", 
     d["gizlilik"]["bolumler"][4][1].append(HARITA[l])
     d["gizlilik"]["bolumler"][6][1].append(ORTAK[l])
     d["gizlilik"]["bolumler"][6][1].append(GYG[l])
+    d["gizlilik"]["bolumler"][6][1].append(ORTAKLIST[l])
     # OLCUM yalnız ortak_tik ölçümü sitede olunca eklenir (Hukuk 5.12)
     for k in ("gizlilik", "kosullar"):
         assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]), (l, k)

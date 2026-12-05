@@ -110,6 +110,9 @@ jobs:
             # Çapraz kontrol (kaynak/test/capraz-test.js): 11 pasaport × tr/en/de × ana sayfa, ülkeler, ülke/şehir sayfaları, araçlar
             node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log
             cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+            # Ortak yerleşimi (Tuna 5.12): ortaklar.json'daki her aktif ortak, 5 ülke ve şehir sayfalarının ilgili bölümünde
+            node kaynak/test/ortak-test.js > ortak.log 2>&1; k4=$?; cat ortak.log; cat ortak.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k || k4 ))
           elif [ "$PARCA" = ozellik ]; then
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"

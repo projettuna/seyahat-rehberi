@@ -15,7 +15,7 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   yayinla:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment: { name: github-pages, url: "${{ steps.yayin.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v7
@@ -26,6 +26,14 @@ jobs:
           sed -i "s/\"__SURUM__\"/\"$s\"/" sw.js
           grep -q "\"$s\"" sw.js
           echo "SURUM=$s" >> "$GITHUB_STEP_SUMMARY"
+      # Cep rehberi PDF'leri (Tuna 5.12): şehir ve rehberli ülke PDF'leri burada üretilir, pdf/ altında yayına girer (depoya yazılmaz).
+      # Playwright /tmp'ye kurulur ki node_modules yayına girmesin. Bir PDF bile üretilemezse yayın durur (eski site yayında kalır).
+      - name: PDF rehberleri
+        run: |
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
+          NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js | tee pdf.log
+          echo "PDF: $(grep -c ' KB$' pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"; rm -f pdf.log
       # v3: gizli dosyaları (.well-known/security.txt, .nojekyll) dahil eder; .git ve .github hariç
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }

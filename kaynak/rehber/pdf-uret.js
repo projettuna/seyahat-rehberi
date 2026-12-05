@@ -1,0 +1,52 @@
+// Cep rehberi PDF'leri (Tuna 5.12: "PDF hazır, kaydetmek için dokun" telefonda çalışmıyordu, tema da değişiyordu).
+// Yayın adımında (.github/workflows/yayin.yml) çalışır: her şehir sayfası ve şehirsiz rehberli ülke için
+// tr ve en dilinde, pasaportsuz (genel) ve TR pasaportlu iki sürüm üretir: pdf/<dil>/<iso>[-<şehir>][-tr].pdf
+// Sitedeki düğme bu dosyaya düz indirme bağlantısıdır (vt.js pdfUrl). Depoya yazılmaz; yalnız yayına girer.
+// Çalıştırma: yerel sunucu açıkken  BASE=http://localhost:8801 node kaynak/rehber/pdf-uret.js   (SINIR=n: ilk n iş, test için)
+// Herhangi bir PDF üretilemezse ya da çok küçükse çıkış kodu 1 olur ve yayın durur.
+const fs = require("fs"), path = require("path"), {chromium} = require("playwright");
+const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0;
+const SEH = JSON.parse(fs.readFileSync("veri/ulke-rehber/sehirler.json", "utf8")).sehirler || [];
+const isler = [];
+for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
+  for (const s of SEH) isler.push({l, pf, url: `/${l}/ulke-${s.iso.toLowerCase()}/${s.id}/`, dosya: `${l}/${s.iso.toLowerCase()}-${s.id}${pf ? "-tr" : ""}.pdf`});
+  for (const f of fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$/.test(f)).sort()) {
+    const iso = f.slice(0, 2), d = JSON.parse(fs.readFileSync("veri/ulke-rehber/" + f, "utf8"));
+    if (!d.zengin || SEH.some(s => s.iso === iso)) continue;
+    isler.push({l, pf, url: `/${l}/ulke-${iso.toLowerCase()}/`, dosya: `${l}/${iso.toLowerCase()}${pf ? "-tr" : ""}.pdf`});
+  }
+}
+const liste = SINIR ? isler.slice(0, SINIR) : isler;
+(async () => {
+  const b = await chromium.launch(), hata = [];
+  const tek = async is => {
+    const c = await b.newContext({viewport: {width: 1200, height: 900}, colorScheme: "light"});
+    await c.addInitScript(pf => { try { localStorage.setItem("vt-rota", JSON.stringify({from: pf, to: "", sel: pf ? 1 : 0})); localStorage.setItem("vt-theme", "light"); } catch (e) {} window.print = () => {}; }, is.pf);
+    const p = await c.newPage(), er = []; p.on("pageerror", e => er.push(e.message));
+    try {
+      await p.goto(BASE + is.url, {waitUntil: "networkidle", timeout: 60000});
+      await p.waitForSelector(".pg", {state: "attached", timeout: 20000});
+      // Sitedeki eski PDF düğmesinin yaptığı hazırlık: katlı bölümleri aç, rota haritalarını kur, fotoğrafları bekle.
+      await p.evaluate(async () => {
+        document.querySelectorAll(".cblock details").forEach(d => d.open = true);
+        document.body.classList.add("pgprep");
+        const ms = [...document.querySelectorAll(".pg .plmap")];
+        await Promise.race([Promise.all(ms.map(m => plMake(m))), new Promise(r => setTimeout(r, 15000))]);
+        const im = [...document.querySelectorAll(".pg img")];
+        await Promise.race([Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r); x.addEventListener("error", r); }))), new Promise(r => setTimeout(r, 15000))]);
+        await new Promise(r => setTimeout(r, 800));
+      });
+      const hedef = path.join(OUT, is.dosya); fs.mkdirSync(path.dirname(hedef), {recursive: true});
+      await p.pdf({path: hedef, preferCSSPageSize: true, printBackground: true});
+      const n = fs.statSync(hedef).size;
+      if (n < 30000) hata.push(is.dosya + ": çok küçük (" + n + " bayt)");
+      if (er.length) hata.push(is.dosya + ": sayfa hatası " + er.join("; "));
+      console.log(is.dosya, Math.round(n / 1024) + " KB");
+    } catch (e) { hata.push(is.dosya + ": " + e.message.split("\n")[0]); }
+    await c.close();
+  };
+  for (let i = 0; i < liste.length; i += 4) await Promise.all(liste.slice(i, i + 4).map(tek));
+  await b.close();
+  console.log(liste.length + " PDF, " + hata.length + " hata");
+  if (hata.length) { hata.forEach(h => console.error("HATA " + h)); process.exit(1); }
+})();

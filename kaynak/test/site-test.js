@@ -38,7 +38,7 @@ function orneklem(L){
   const sec=(arr,n)=>{if(!arr.length)return[];const o=[];for(let i=0;i<n;i++)o.push(arr[(gun*7+i*31+L.length)%arr.length]);return[...new Set(o)];};
   const ad=fs.readdirSync(d);
   const alt=k=>fs.existsSync(path.join(d,k))?fs.readdirSync(path.join(d,k)).filter(x=>fs.statSync(path.join(d,k,x)).isDirectory()).map(x=>`/${L}/${k}/${x}/`):[];
-  return [...sec(ad.filter(x=>x.startsWith('ulke-')).map(x=>`/${L}/${x}/`),3),...sec(ad.filter(x=>x.startsWith('basvuru-')).map(x=>`/${L}/${x}/`),1),...sec(ad.filter(x=>x.startsWith('sihirbaz-')).map(x=>`/${L}/${x}/`),1),...sec(alt('vize'),2),...sec(alt('vize-giris'),2),...sec(alt('kara-yolu'),1)];
+  return [...sec(ad.filter(x=>x.startsWith('ulke-')).map(x=>`/${L}/${x}/`),3),...sec(ad.filter(x=>x.startsWith('basvuru-')).map(x=>`/${L}/${x}/`),1),...sec(ad.filter(x=>x.startsWith('sihirbaz-')).map(x=>`/${L}/${x}/`),1),...sec(alt('vize'),2),...sec(alt('vize-giris'),2)];
 }
 
 async function yeniSayfa(ctx,hatalar){
@@ -230,29 +230,15 @@ async function ozellikler(b){
     await p.goto(BASE+'/tr/havalimani/');const f=await modul(p);await f.click('button.chip');await f.fill('#dep','14:30');await f.selectOption('#typ',{index:0});await bekle(300);
     const t=await f.evaluate(()=>document.body.innerText);if(!/En geç varış: 11:30/.test(t))return 'Hesap beklenen sonucu vermedi: '+(t.match(/En geç varış[^\n]*/)||['yok'])[0];
   });
-  // Yolda uyarı gönder
-  await dene('Yol uyarısı formu','İçerik','Zorunlu alanlar boşken gönderilmiyor, doluyken e-posta taslağı hazırlanıyor',async()=>{
-    await p.goto(BASE+'/tr/yol-uyari/');const f=await modul(p);
-    const once=(await f.evaluate(()=>document.body.innerText)).length;await f.click('#send');await bekle(300);
-    const bosT=await f.evaluate(()=>document.body.innerText);if(bosT.length<=once&&!(await f.evaluate(()=>!document.querySelector('#form').checkValidity())))return 'Boş form uyarı vermedi';
-    await f.fill('#yer','Kapıkule');await f.selectOption('#tur',{index:0});await f.fill('#aciklama','Otomatik test: bekleme 2 saat.');await f.fill('#kaynak','https://www.ticaret.gov.tr/');
-    const zorunlu=await f.$$eval('#form [required]',es=>es.filter(e=>!e.checkValidity()).map(e=>e.id||e.name));
-    for(const id of zorunlu){const el=await f.$('#'+id);const tp=await el.evaluate(e=>e.type);if(tp==='checkbox')await el.check();else if(tp!=='select-one')await el.fill('Test');}
-    const mail=await f.evaluate(()=>new Promise(res=>{let u='';document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(a){u=a.href;e.preventDefault();}},true);
-      const o=window.open;window.open=x=>{u=String(x);return null};
-      document.querySelector('#form').addEventListener('submit',()=>setTimeout(()=>res(u||document.querySelector('a[href^="mailto:"]')?.href||'gonderildi'),300),{once:true});
-      document.querySelector('#send').click();setTimeout(()=>res(u||'yanıt yok'),1500);}));
-    if(mail==='yanıt yok')return 'Gönder düğmesi bir şey yapmadı';
-  });
+  // Yolda uyarı formu ve kara yolu vinyet sayfası 5.12'de kaldırıldı (Tuna: sıla yolu/sınır kapısı sayfaları iptal); testleri de kalktı.
   // İçerik dolu mu: eSIM, vinyet, künye
   await dene('eSIM','Ticaret','eSIM karşılaştırması tabloyla yükleniyor',async()=>{await p.goto(BASE+'/tr/esim/');const f=await modul(p);const n=await f.$$eval('tr,li,.card',e=>e.length);if(n<5)return `Yalnızca ${n} satır`;});
-  await dene('Vinyet','İçerik','Kara yolu ülke sayfasında (Avusturya) vinyet fiyatları ve kaynak var',async()=>{await p.goto(BASE+'/tr/kara-yolu/avusturya/');await bekle(400);const t=await p.evaluate(()=>document.body.innerText+(document.querySelector('iframe')?.contentDocument?.body?.innerText||''));if(!/€/.test(t)||!/asfinag/i.test(t))return 'Fiyat ya da ASFINAG kaynağı yok';});
   await dene('Künye','Hukuk','Künye sayfasında iletişim adresi var',async()=>{await p.goto(BASE+'/tr/kunye/');const t=await p.innerText('body');if(!/@verotrip\.com/.test(t))return 'İletişim e-postası yok';});
   // Ortaklık bağlantıları (DiscoverCars): her dilde görünür, ortaklık kodu ve rel=sponsored taşıyor, hedef kodu koruyor
   for(const L of LANGS){
-    await dene('Ortaklık','Ticaret',`DiscoverCars bağlantısı (${L}): Fiyat karşılaştır ve Yol sayfalarında a_aid=verotrip ile`,async()=>{
+    await dene('Ortaklık','Ticaret',`DiscoverCars bağlantısı (${L}): Fiyat karşılaştır sayfasında a_aid=verotrip ile`,async()=>{
       const kotu=[];
-      for(const r of ['fiyat','yol']){
+      for(const r of ['fiyat']){
         const res=await p.goto(BASE+`/${L}/${r}/`);if(!res||res.status()>=400){kotu.push(`/${L}/${r}/ açılmadı`);continue;}await bekle(300);
         const a=await p.evaluate(()=>{let o=[...document.querySelectorAll('a[href*="discovercars"]')];document.querySelectorAll('iframe').forEach(f=>{try{o=o.concat([...f.contentDocument.querySelectorAll('a[href*="discovercars"]')])}catch(e){}});return o.map(x=>({h:x.href,rel:x.rel,vis:x.offsetParent!==null}))});
         if(!a.length)kotu.push(`/${L}/${r}/: bağlantı yok`);

@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
 const liste=(v,d)=>(v||d).split(',').map(s=>s.trim()).filter(Boolean);
 const BASE=(process.env.BASE||'https://verotrip.com').replace(/\/$/,'');
-const SAYFALAR=liste(process.env.SAYFALAR,'/,/kara-yolu/,/ulkeler/').map(s=>('/'+s.replace(/^\/+/,'')).replace(/([^/])$/,'$1/'));
+const SAYFALAR=liste(process.env.SAYFALAR,'/,/ulkeler/,/rehberler/').map(s=>('/'+s.replace(/^\/+/,'')).replace(/([^/])$/,'$1/'));
 // Dil öneki olmayan yollar (ör. /gom/): dil başına değil bir kez açılır, lang denetimi yapılmaz
 // Sorgu dizgesi olabilir (ör. /gom/?p=TR&h=JP&l=tr); o zaman sona / eklenmez
 const DILSIZ=liste(process.env.DILSIZ_YOLLAR,' ').map(s=>'/'+s.replace(/^\/+/,'')).map(s=>s.includes('?')?s:s.replace(/([^/])$/,'$1/'));

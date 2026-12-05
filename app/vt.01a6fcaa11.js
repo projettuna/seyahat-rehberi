@@ -136,8 +136,11 @@ function renderChrome(){
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
+  const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
+  if (inP && hb0) hb0.before(th0, lp0);
   m.innerHTML = ['ulkeler','pasaport','ucus','yol','fiyat','uyarilar','hazirlik'].map(id=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(dA(id))+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
+  if (inP) document.getElementById("mfoot").append(th0, lp0);
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");

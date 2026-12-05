@@ -771,6 +771,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .hburger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .hnav{display:none}
   body.navopen{overflow:hidden}
+  body.navopen .vt-cz{display:none!important}
   body.navopen .top{backdrop-filter:none;-webkit-backdrop-filter:none}
   body.navopen .hnav{display:flex;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;background:var(--surface);padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
   .hnav>a,.hnav .tbtn{justify-content:flex-start;font-size:18px;min-height:52px;padding:12px 14px;border-radius:12px}

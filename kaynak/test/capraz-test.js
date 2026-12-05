@@ -18,6 +18,8 @@
 //  G2 kirik          Kırık iç bağlantı, eksik görsel, HTTP 4xx/5xx, JS hatası yok.
 //  G3 foto           Ana sayfa arka planı seçili pasaportun ülkesine aittir (fotoğrafı yoksa o ülkenin bayrak renkleri); başka ülkenin
 //                    fotoğrafı ASLA çıkmaz. Pasaport listesindeki TÜM ülkelerle, tarayıcıda eski bir "hedef" kaydı varken de denenir.
+//  B1 bos-icerik    Hiçbir sayfanın içerik alanı boş/beyaz açılmaz (doğrudan adresle açılan eski sayfalar dahil; Alman ve Türk pasaportu, her dil).
+//  B2 bayat-kabuk    Modül dosyası bulunamazsa (yayından sonra eski sayfa açık kalınca) boş alan değil, yenileme mesajı görünür.
 //  M1 mobil-tasma   Telefonda (390 ve 360 px) sayfa yana taşmaz; menü/sekme şeritleri yana kaymaz.
 //  M2 mobil-kesik   Telefonda metin ve düğme kesilmez.
 //  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir (uyarı: PR'ı düşürmez).
@@ -132,6 +134,10 @@ const TR_MUAF=/Kuzey Kıbrıs Türk|Turkish Republic of Northern|Türkische Repu
 const TR_SAYFA=/\/(vize-giris|konsolosluk-turkiyede|ulke-tr|kunye|gizlilik|kosullar|cerez)(\/|$)/; // konusu Türkiye olan ya da hukuki sayfalar
 const BOZUK=/(?<![\p{L}\d_.])(undefined|NaN|\[object Object\])(?![\p{L}\d_])|(?<![\p{L}\d_."'])null(?![\p{L}\d_"'])|\{[a-z]\}/u;
 
+// Her dilde aynı adla bulunan sayfalar ortak modül/bölüm sayfasıdır. Yalnız bir dilde bulunan adres, konusu başlığında yazan arama açılış sayfasıdır
+// (ör. "Türk vatandaşları için Yunan adalarında kapıda vize"): kendi başlığı Türkiye'ye özel içerik sayılmaz, sayfanın geri kalanı sayılır.
+const ORTAK_SAYFA=new Set(fs.readdirSync(path.join(ROOT,'tr')).filter(d=>['en','de'].every(l=>var_(l+'/'+d+'/index.html'))));
+const seoBaslik=yol=>{try{const h=fs.readFileSync(path.join(ROOT,yol,'index.html'),'utf8');const m=h.match(/<article class="seo">[\s\S]{0,800}?<h1[^>]*>([^<]+)<\/h1>/);return m?m[1].replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").trim():''}catch(e){return''}};
 async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   const hata=[];const h1=e=>hata.push('JS hatası: '+String(e).slice(0,160));const h2=r=>{if(r.status()>=400&&r.url().startsWith(BASE))hata.push('HTTP '+r.status()+' '+r.url().replace(BASE,''))};
   p.on('pageerror',h1);p.on('response',h2);
@@ -142,6 +148,10 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   const olc=[];for(const f of p.frames()){try{olc.push(await f.evaluate(OLC))}catch(e){}}
   p.off('pageerror',h1);p.off('response',h2);
   const o=olc[0];if(!o){ekle('G2 kirik',L,yol,'sayfa ölçülemedi',P);return null}
+  // B1: içerik alanı boş kalamaz (modül çerçevesi boş/beyaz, ana bölüm metinsiz, "yüklenemedi" mesajı)
+  const bo=await p.evaluate(()=>{const m=document.querySelector('main');const fr=[...document.querySelectorAll('iframe.frame')].filter(e=>e.checkVisibility&&e.checkVisibility());
+    return{mt:m?(m.innerText||'').trim().length:0,ft:fr.map(f=>{try{return(f.contentDocument.body.innerText||'').trim().length}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
+  if(bo){if(bo.fail)ekle('B1 bos-icerik',L,yol,'modül yüklenemedi mesajı görünüyor',P);for(const n of bo.ft)if(n<40)ekle('B1 bos-icerik',L,yol,'modül alanı boş ('+n+' karakter metin)',P);if(!bo.ft.length&&!bo.fail&&bo.mt<60)ekle('B1 bos-icerik',L,yol,'içerik alanı boş ('+bo.mt+' karakter metin)',P)}
   // GORUNTU=<klasör>: ana sayfanın ekran görüntüsü (canlı doğrulama, capraz-canli.yml)
   if(process.env.GORUNTU&&tur==='ana'){fs.mkdirSync(process.env.GORUNTU,{recursive:true});await p.waitForTimeout(1200);await p.screenshot({path:path.join(process.env.GORUNTU,P+'-'+L+(mob?'-'+mob:'')+'.png')}).catch(()=>{})}
   if(mob){let ilk=true;for(const f of p.frames()){let m=null;try{m=await f.evaluate(OLCM,ilk)}catch(e){}const yer=ilk?'':'modül içinde: ';ilk=false;if(!m)continue;
@@ -158,7 +168,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     for(const l of c.link){const f=l.endsWith('/')?l+'index.html':l;if(!var_(decodeURIComponent(f))&&!var_(decodeURIComponent(l)+'/index.html'))ekle('G2 kirik',L,yol,'kırık iç bağlantı: '+l,P)}
     for(const g of c.gorsel)if(!var_(decodeURIComponent(g.split('?')[0])))ekle('G2 kirik',L,yol,'eksik görsel: '+g,P);
     for(const g of c.kirikGorsel)ekle('G2 kirik',L,yol,'yüklenmeyen görsel: '+g,P);
-    if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const t=c.metin.split('\n').filter(s=>!TR_MUAF.test(s));for(const s of t){const m=s.match(TR_OZEL);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
+    if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!TR_MUAF.test(s)&&!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=s.match(TR_OZEL);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
     // U3: başka pasaportun adı "… pasaportuyla" kalıbında geçmesin
     const kalip=(UI[L]||UI.en).withPass;
     for(const i of new Set([...SABIT,...POP]))if(i!==P){const s=fmt(kalip,{c:ad(i,L)});if(ad(i,L)!==pn&&(c.yon+' '+c.metin).includes(s)){ekle('U3 pasaport-adi',L,yol,'seçili pasaport '+pn+' iken sayfada "'+s+'" yazıyor',P);break}}
@@ -229,7 +239,7 @@ async function is(b,P,L,k,mob){
   for(let adim=0;adim<2;adim++){const sira=[...bag.keys()].filter(uygun);const sec=genis?sira:rast(sira,HIZLI?2:4,k+adim);
     for(const yol of sec){if(gezildi.has(yol))continue;gezildi.add(yol);const o=await sayfa(p,P,L,yol,'modul',durum,bag.get(yol),mob);n++;if(o)o.link.forEach(l=>bag.has(l)||bag.set(l,yol))}}
   // Menüde görünmeyen ama adresi bilinince (arama motorundan) açılan sayfalar: Alman pasaportuyla gezilir, Türkiye'ye özel içerik UYARI (T2) olarak listelenir.
-  if(genis&&P==='DE'){const kalan=fs.readdirSync(path.join(ROOT,L)).filter(d=>!MODUL_HARIC.test(d)&&var_(L+'/'+d+'/index.html')).map(d=>'/'+L+'/'+d+'/').filter(l=>!gezildi.has(l));
+  if(!HIZLI&&!mob&&(P==='DE'||P==='TR')){const kalan=fs.readdirSync(path.join(ROOT,L)).filter(d=>!MODUL_HARIC.test(d)&&var_(L+'/'+d+'/index.html')).map(d=>'/'+L+'/'+d+'/').filter(l=>!gezildi.has(l));
     for(const yol of kalan){gezildi.add(yol);await sayfa(p,P,L,yol,'dogrudan',durum,null,mob);n++}}
   await ctx.close();return n;
 }
@@ -259,12 +269,18 @@ async function fotoTuru(b,liste){
   if(process.env.MOBIL!=='0')for(const L of DILLER)for(const [P,w] of [['DE',390],['TR',360]])if(PASAPORT.includes(P))kuyruk.push([P,L,k++,w]);
   let toplam=0;
   const tumP=[...new Set(['TR',...Object.keys(OZET)])].filter(i=>var_('bayrak/'+i.toLowerCase()+'.svg')),fk=HIZLI?rast(tumP,12,1):tumP,parca=Array.from({length:ISCI},(_,i)=>fk.filter((_,j)=>j%ISCI===i));
+  // B2: modül dosyaları 404 dönerse sayfa boş kalmamalı
+  {const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await ctx.route('**/app/m/**',r=>r.fulfill({status:404,body:'yok'}));const p=await ctx.newPage();
+   const yol='/tr/'+(['kontrol','esim','tavsiye'].find(d=>var_('tr/'+d+'/index.html'))||'kontrol')+'/';
+   try{await p.goto(BASE+yol,{waitUntil:'load'});await p.waitForSelector('.modfail',{timeout:8000});const t=((await p.textContent('.modfail'))||'').trim();if(t.length<10)ekle('B2 bayat-kabuk','tr',yol,'modül dosyası yokken mesaj boş','DE')}
+   catch(e){ekle('B2 bayat-kabuk','tr',yol,'modül dosyası bulunamayınca içerik alanı boş kalıyor (yenileme mesajı yok)','DE')}
+   toplam++;await ctx.close()}
   if(!process.env.PASAPORT||process.env.FOTO)toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0);
   await Promise.all(Array.from({length:ISCI},async()=>{while(kuyruk.length){const [P,L,k,mob]=kuyruk.shift();try{toplam+=await is(b,P,L,k,mob)}catch(e){ekle('G2 kirik',L,'(tur)','tur yarıda kaldı: '+String(e).slice(0,160),P)}}}));
   await b.close();
   const hepsi=[...bulgu.values()].map(x=>({...x,pas:[...x.pas].sort()})).sort((a,c)=>a.kural.localeCompare(c.kural)||a.yer.localeCompare(c.yer));
   const metin=x=>x.kural+' | '+x.yer+' | '+x.ne;
-  const uyari=x=>x.kural.startsWith('T2')||x.kural.startsWith('M3');
+  const uyari=x=>x.kural.startsWith('M3');
   const yeni=hepsi.filter(x=>!uyari(x)&&!BILINEN.some(s=>s.desen?new RegExp(s.desen).test(metin(x)):metin(x).includes(s.anahtar))),eski=hepsi.filter(x=>!yeni.includes(x));
   const grup={};for(const x of yeni)(grup[x.kural]=grup[x.kural]||[]).push(x);
   let md='## Çapraz kontrol (pasaport × sayfa)\n\nPasaportlar: '+PASAPORT.join(', ')+' · Diller: '+DILLER.join(', ')+' · '+toplam+' sayfa · '+Math.round((Date.now()-t0)/1000)+' sn\n\n';

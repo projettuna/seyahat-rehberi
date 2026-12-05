@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Ülke → şehir yapısı (5.12.2026): şehir sayfaları, Şehirler ve Seyahatini planla sayfaları.
+Depo kökünde çalıştırın: python3 kaynak/rehber/sehir-sayfa.py
+- veri/ulke-rehber/<ISO>.json içindeki zengin.bolgeler[].sayfa=true şehirler için /<dil>/ulke-<iso>/<şehir>/ sayfası
+  (yalnız şehir adının bulunduğu dillerde: tr, en), ülke sayfası kalıp alınır; içerik kabuktaki viewCity() ile çizilir.
+- veri/ulke-rehber/sehirler.json (Şehirler listesi)
+- /<dil>/sehirler/ ve /<dil>/araclar/ (11 dil), /<dil>/ulkeler/ kalıp alınır.
+- sitemap.xml'e eksik adresler eklenir.
+uret.js tüm siteyi yeniden ürettiğinde bu betik ondan sonra yeniden çalıştırılmalı."""
+import json, os, re, glob, html, datetime
+SITE = 'https://verotrip.com'
+LANGS = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja']
+YIL = datetime.date.today().year
+BUGUN = datetime.date.today().isoformat()
+SH = open('kaynak/rehber/shell.html', encoding='utf-8').read()
+def zui(k):
+    m = re.search(r'\n  ' + k + r':\{(.*?)\},\n', SH)
+    return dict(re.findall(r'(\w\w):"((?:[^"\\]|\\.)*)"', m.group(1)))
+E = lambda s: html.escape(s, quote=True)
+def head_patch(src, path, title, desc, alts, key):
+    s = src
+    s = re.sub(r'<title>.*?</title>', '<title>' + E(title) + '</title>', s, count=1, flags=re.S)
+    s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(desc) + '">', s, count=1)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="' + SITE + path + '">', s, count=1)
+    s = re.sub(r'(<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?)+', ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (h, SITE, u) for h, u in alts), s, count=1)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + E(title) + '">', s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + E(desc) + '">', s, count=1)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + SITE + path + '">', s, count=1)
+    s = re.sub(r'<link rel="preload" as="image"[^>]*>\n?', '', s)
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc, "dateModified": BUGUN}, ensure_ascii=False).replace('</', '<\\/') + '</script>', s, count=1, flags=re.S)
+    s = re.sub(r'window\.VT_PAGE=\{.*?\};', 'window.VT_PAGE=' + json.dumps({"path": path, "key": key, "title": title}, ensure_ascii=False) + ';', s, count=1)
+    return s
+def write(rel, s):
+    os.makedirs(os.path.dirname(rel), exist_ok=True)
+    open(rel, 'w', encoding='utf-8').write(s)
+yeni = []  # (path, alts)
+# 1) Şehir sayfaları
+SEH = []
+T = {'tr': ('{s} Gezi Rehberi: Gezilecek Yerler, Rotalar, Nerede Kalınır ({y})', '{s} ({c}): gezilecek yerler, haritalı rotalar, hangi semtte kalınır, ne yenir ve şehir içi ulaşım. Her bilgi kaynaklı.'),
+     'en': ('{s} Travel Guide: Sights, Routes, Where to Stay ({y})', '{s} ({c}): sights, routes on a map, which area to stay in, what to eat and getting around. Every fact is sourced.')}
+for f in sorted(glob.glob('veri/ulke-rehber/[A-Z][A-Z].json')):
+    iso = os.path.basename(f)[:2]; d = json.load(open(f, encoding='utf-8')); z = d.get('zengin') or {}
+    for b in z.get('bolgeler', []):
+        if not b.get('sayfa'): continue
+        ad = {'tr': b.get('ad'), 'en': b.get('ad_en')}
+        ad = {l: re.sub(r'\s*\(.*\)$', '', v) for l, v in ad.items() if v}
+        of = lambda x: x.get('bolge') == b['id']
+        SEH.append({"iso": iso, "id": b['id'], "ad": ad, "foto": (b.get('foto') or {}).get('d'), "rota": len([x for x in z.get('planlayici', []) if of(x)]), "semt": len([x for x in z.get('kalinacak', []) if of(x)])})
+        langs = [l for l in ('tr', 'en') if l in ad]
+        alts = [(l, '/%s/ulke-%s/%s/' % (l, iso.lower(), b['id'])) for l in langs] + ([('x-default', '/en/ulke-%s/%s/' % (iso.lower(), b['id']))] if 'en' in ad else [])
+        for l in langs:
+            src = open('%s/ulke-%s/index.html' % (l, iso.lower()), encoding='utf-8').read()
+            c = re.search(r'"title":"([^"]*?)(?: Seyahat Rehberi| Travel Guide|:)', src)
+            cad = c.group(1) if c else iso
+            path = '/%s/ulke-%s/%s/' % (l, iso.lower(), b['id'])
+            write(path[1:] + 'index.html', head_patch(src, path, T[l][0].format(s=ad[l], y=YIL), T[l][1].format(s=ad[l], c=cad), alts, 'ulke-%s-%s' % (iso.lower(), b['id'])))
+            yeni.append((path, alts))
+json.dump({"_not": "kaynak/rehber/sehir-sayfa.py üretir", "sehirler": SEH}, open('veri/ulke-rehber/sehirler.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# 2) Şehirler ve Seyahatini planla (11 dil)
+for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'), ('araclar', 'araclar', 'araclarD')):
+    tt, dd = zui(tk), zui(dk)
+    alts = [(l, '/%s/%s/' % (l, key)) for l in LANGS] + [('x-default', '/en/%s/' % key)]
+    for l in LANGS:
+        src = open('%s/ulkeler/index.html' % l, encoding='utf-8').read()
+        path = '/%s/%s/' % (l, key)
+        write(path[1:] + 'index.html', head_patch(src, path, tt[l] + ' · VeroTrip', dd[l], alts, key))
+        yeni.append((path, alts))
+# 3) sitemap
+sm = open('sitemap.xml', encoding='utf-8').read()
+ek = ''
+for path, alts in yeni:
+    if '<loc>' + SITE + path + '</loc>' in sm: continue
+    ek += '<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>\n' % (SITE, path, BUGUN, ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (h, SITE, u) for h, u in alts if h != 'x-default'))
+if ek: sm = sm.replace('</urlset>', ek + '</urlset>')
+open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+print('sayfa', len(yeni), 'şehir', len(SEH), 'sitemap +', ek.count('<url>'))

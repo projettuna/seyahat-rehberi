@@ -682,6 +682,10 @@ const ZUI = {
   yerYe:{tr:"Nerede yenir",en:"Where to eat",de:"Wo essen",fr:"Où manger",nl:"Waar eten",es:"Dónde comer",it:"Dove mangiare",ru:"Где поесть",ar:"أين تأكل",zh:"去哪儿吃",ja:"どこで食べるか"},
   adet:{tr:"Sofra adetleri",en:"Dining customs",de:"Tischsitten",fr:"Usages à table",nl:"Tafelgewoonten",es:"Costumbres en la mesa",it:"Usanze a tavola",ru:"Застольные обычаи",ar:"آداب المائدة",zh:"用餐习俗",ja:"食事の習慣"},
   icecek:{tr:"İçecekler ve akşam",en:"Drinks and evenings",de:"Getränke und Abende",fr:"Boissons et soirées",nl:"Drankjes en avonden",es:"Bebidas y noches",it:"Bevande e serate",ru:"Напитки и вечер",ar:"المشروبات والسهرات",zh:"饮品与夜生活",ja:"飲み物と夜"},
+  hikaye:{tr:"Hikâyesi",en:"Its story",de:"Geschichte",fr:"Son histoire",nl:"Het verhaal",es:"Su historia",it:"La sua storia",ru:"История",ar:"الحكاية",zh:"故事",ja:"物語"},
+  efsane:{tr:"Efsaneler ve anlatılar",en:"Legends and tales",de:"Legenden und Geschichten",fr:"Légendes et récits",nl:"Legenden en verhalen",es:"Leyendas y relatos",it:"Leggende e racconti",ru:"Легенды и предания",ar:"أساطير وحكايات",zh:"传说与故事",ja:"伝説と逸話"},
+  rivayet:{tr:"Rivayet",en:"Legend",de:"Legende",fr:"Légende",nl:"Legende",es:"Leyenda",it:"Leggenda",ru:"Легенда",ar:"أسطورة",zh:"传说",ja:"伝説"},
+  oyku:{tr:"Hikâyesi",en:"The story",de:"Die Geschichte",fr:"L'histoire",nl:"Het verhaal",es:"La historia",it:"La storia",ru:"История",ar:"القصة",zh:"故事",ja:"由来"},
   neYenir:{tr:"Ne yenir",en:"What to eat",de:"Was essen",fr:"Que manger",nl:"Wat eten",es:"Qué comer",it:"Cosa mangiare",ru:"Что попробовать",ar:"ماذا تأكل",zh:"吃什么",ja:"何を食べるか"},
   planla:{tr:"Rota planlayıcı",en:"Route planner",de:"Routenplaner",fr:"Planificateur d’itinéraire",nl:"Routeplanner",es:"Planificador de rutas",it:"Pianificatore di percorsi",ru:"Планировщик маршрута",ar:"مخطط المسار",zh:"路线规划",ja:"ルートプランナー"},
   plYuru:{tr:"~{m} dk yürüme · ~{k} km",en:"~{m} min walk · ~{k} km",de:"~{m} Min. zu Fuß · ~{k} km",fr:"~{m} min à pied · ~{k} km",nl:"~{m} min lopen · ~{k} km",es:"~{m} min a pie · ~{k} km",it:"~{m} min a piedi · ~{k} km",ru:"~{m} мин пешком · ~{k} км",ar:"~{m} د سيرًا · ~{k} كم",zh:"步行约{m}分钟 · 约{k}公里",ja:"徒歩約{m}分 · 約{k}km"},
@@ -742,7 +746,11 @@ const plDur = ds => ds.filter(d=>d && ltAd(d) && isFinite(d.lat) && isFinite(d.l
 const plRoute = x => { const ds = nnOrd(plDur(x.duraklar||[])); if (ds.length<2) return ""; const g = rurl(ds.map(d=>d.harita || ltAd(d)))[0];
   return '<div class="plr"><h3>'+esc(lt(x.ad))+'</h3><div class="plmap" data-p="'+esc(JSON.stringify(ds.map(d=>[+d.lat,+d.lon,ltAd(d),gmap(d.harita||ltAd(d)),amap(d.harita||ltAd(d))])))+'" data-a="'+esc(zu("appleH"))+'">'+plSvg(ds, lt(x.ad))+'</div>'+'<ol class="plist">'+ds.map((d,i)=>{ let leg = ""; if (i){ const km = hav(ds[i-1], d)*1.3, m = Math.max(5, Math.round(km/4.5*60/5)*5); leg = '<span class="pleg">↓ '+esc(fmt(zu("plYuru"),{m:m, k:km.toFixed(1)}))+(m>20?' · '+esc(lt(x.uzun)||zu("plUzun")):'')+'</span>'; }
     return (leg?'<li>'+leg.replace('<span class="pleg">','<span class="pleg" style="grid-column:2">')+'</li>':'')+'<li><span class="pn">'+(i+1)+'</span><div><b>'+esc(ltAd(d))+'</b>'+(lt(d.not)?' <span class="pnt">· '+esc(lt(d.not))+'</span>':'')+zmap(d)+'</div></li>'; }).join("")+'</ol><p class="zmap"><a href="'+esc(g)+'" target="_blank" rel="noopener">'+esc(zu("plTum"))+' ↗</a></p>'+[...new Set(ds.map(d=>d.kaynak && d.kaynak.url))].filter(Boolean).map(u=>srcA(ds.find(d=>d.kaynak && d.kaynak.url===u).kaynak, x.kontrol)).join("")+'</div>'; };
-const zcards = (xs, ex) => '<ul class="zcards">'+xs.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+(ex?ex(x):'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
+// Hikâye (Tuna 5.12): kısa tarih paragrafları + efsaneler ("Rivayet" etiketli). Her parça kaynaklı; resmî olmayan kaynak işaretli.
+const hikH = x => { if (!x || !x.kaynak || !x.kaynak.url) return ""; const ps = (x.paragraflar||[]).map(lt).filter(Boolean), ef = (x.efsaneler||[]).filter(e=>e && e.kaynak && e.kaynak.url && lt(e.ad) && lt(e.metin)); if (!ps.length) return "";
+  return '<div class="zhik">'+ps.map(p=>'<p>'+esc(p)+'</p>').join("")+srcA(x.kaynak, x.kontrol)+(ef.length?'<h3 class="zsub">'+esc(zu("efsane"))+'</h3><ul class="zefs">'+ef.map(e=>'<li><span class="zriv">'+esc(zu("rivayet"))+'</span><h4>'+esc(lt(e.ad))+'</h4><p>'+esc(lt(e.metin))+'</p>'+srcA(e.kaynak, e.kontrol||x.kontrol)+'</li>').join("")+'</ul>':'')+'</div>'; };
+const oykuH = x => lt(x.oyku) && x.oyku_kaynak && x.oyku_kaynak.url ? '<p class="zoyku"><b>'+esc(zu("oyku"))+':</b> '+esc(lt(x.oyku))+'</p>'+srcA(x.oyku_kaynak, x.kontrol) : "";
+const zcards = (xs, ex) => '<ul class="zcards">'+xs.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+oykuH(x)+zmap(x)+(ex?ex(x):'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
 // Ortak tur bağlantısı (Viator): bağlantı olduğu gibi, "Reklam" etiketli; vize bloğundan uzak bölümlerde.
 const vtur = (Z, b, k, ad) => { const t = (Z.turlar||[]).find(y=>y.bolge===b && y.tur===k && /^https:\/\//.test(y.url||"")); return t && ad ? '<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(t.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(fmt(zu(k==="yemek"?"turYemek":"turGenel"),{s:ad}))+' ↗</a></p>' : ''; };
 // Bölüm içindeki kaynak satırları (src2) bölüm sonunda tek açılıra toplanır; aynı bağlantı bir kez yazılır.
@@ -781,6 +789,7 @@ function viewCity(iso, id){
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
   h += '<div class="stintro">'+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'</div>';
   const S = [];
+  { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
   if (gz.length) S.push(["gezi", uu("secSee"), '<ol class="glist">'+gz.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ol>'+vtur(Z, id, "genel", cn)]);
   const ro = (Z.rotalar||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && lt(x.ad) && (x.adimlar||[]).some(y=>lt(y)));
@@ -924,7 +933,8 @@ function viewCountry(iso){
     S.push(["sehirler", zu("sehirler"), cityCards(iso, Z)]);
     const ya = (Z.yeme_adet||[]).filter(x=>zok(x)), al = xs => '<ul class="zadet">'+xs.map(x=>'<li>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
     if (ya.length) S.push(["yeme", zu("yemeKultur"), (ya.filter(x=>x.tur!=="icecek").length?al(ya.filter(x=>x.tur!=="icecek")):'')+(ya.filter(x=>x.tur==="icecek").length?'<h3 class="zsub">'+esc(zu("icecek"))+'</h3>'+al(ya.filter(x=>x.tur==="icecek")):'')]); }
-  const ORD = ["tanitim","sehirler","vize","uyari","bolgeler","gezi","rotalar","planla","ucus","ulasim","kalinacak","yeme","butce","para","pratik","kurallar","zaman","sss","hazirlik"];
+  { const hk = hikH((Z.hikaye||[]).find(x=>x && !x.bolge)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
+  const ORD = ["tanitim","hikaye","sehirler","vize","uyari","bolgeler","gezi","rotalar","planla","ucus","ulasim","kalinacak","yeme","butce","para","pratik","kurallar","zaman","sss","hazirlik"];
   S.sort((a,b)=>{ const i = ORD.indexOf(a[0]), j = ORD.indexOf(b[0]); return (i<0?50:i)-(j<0?50:j); });
   const bolum = id => S.find(x=>x[0]===id && x[2]);
   cads2.forEach(a=>{ const yer = (ADYER[a.kategori]||[]).map(bolum).find(Boolean); if (yer) yer[2] += adBox(a, "kutu-"+yer[0]+"-"+iso, 1, cName(iso)); });

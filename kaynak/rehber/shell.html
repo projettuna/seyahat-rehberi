@@ -54,7 +54,7 @@ try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")documen
 .bizl[hidden]{display:none!important}
 .ppcov{margin:calc(-1*var(--s2)) 0 var(--s3);color:var(--muted);font-size:var(--t-sm)}
 .ppcov[hidden]{display:none}
-@media (max-width:1279px){.ppchip .pcm,.ppchip .pcd{display:none}.ppchip.none .pcs{display:inline}}
+@media (min-width:720px){.ppchip .pcm,.ppchip .pcd{display:none}.ppchip.none .pcs{display:inline}}
 @media (max-width:1279px) and (min-width:720px){.ppchip{padding:0 12px 0 8px}}
 @media (max-width:1099px) and (min-width:720px){.bizl{display:none!important}.ppchip .pcc{display:none!important}.ppchip{padding:0 10px}}
 @media (max-width:719px){.top .wrap{flex-wrap:wrap;row-gap:0}.ppchip{order:9;flex:1 1 100%;justify-content:center;gap:6px;min-height:36px;margin:0 0 8px;font-size:13.5px}.ppchip .pcm,.ppchip .pcd{display:inline}.ppchip.none .pcs{display:none}}
@@ -655,11 +655,12 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 .wzwarn li.top{font-weight:700;color:var(--risk);list-style:none;margin-inline-start:-1.2em;background:var(--risk-soft);border-radius:var(--r-s);padding:var(--s3)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 /* Başlık menüsü (5.12): Ülkeler · Vize · Yolculuk araçları; telefonda ve dar ekranda tam ekran panel */
-.hnav{display:flex;align-items:center;gap:4px;flex:1;min-width:0;justify-content:center}
-.hnav>a,.hnav .tbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:none;border:0;cursor:pointer;white-space:nowrap}
+.hnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;justify-content:center}
+.hnav>a,.hnav .tbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 11px;border-radius:999px;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:none;border:0;cursor:pointer;white-space:nowrap}
 .hnav>a:hover,.hnav .tbtn:hover{background:var(--surface-2)}
 .hnav>a[aria-current="page"],.hnav .tbtn.on{background:var(--accent-soft);color:var(--link);font-weight:600}
-.hnav>a svg,.hnav .tbtn svg.i{display:none}
+.hnav>a svg{display:none}
+@media (min-width:1024px) and (max-width:1279px){.hnav>a{padding:8px 8px;font-size:14px}.hnav{gap:0}.top .wrap{gap:6px}}
 .tbtn .car{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
 .tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .tools{position:relative}
@@ -681,7 +682,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   body.navopen .top{backdrop-filter:none;-webkit-backdrop-filter:none}
   body.navopen .hnav{display:flex;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;background:var(--surface);padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
   .hnav>a,.hnav .tbtn{justify-content:flex-start;font-size:18px;min-height:52px;padding:12px 14px;border-radius:12px}
-  .hnav>a svg,.hnav .tbtn svg.i{display:block;width:22px;height:22px;color:var(--accent)}
+  .hnav>a svg{display:block;width:22px;height:22px}
   .hnav .tbtn{pointer-events:none;width:100%}.hnav .tbtn .car{display:none}
   body.navopen .tpanel,body.navopen .tpanel[hidden]{position:static;display:grid;box-shadow:none;border:0;padding:0;padding-inline-start:28px;min-width:0;background:none}
   .tpanel a{font-size:16px;white-space:normal}
@@ -841,9 +842,7 @@ function renderChrome(){
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
-  m.innerHTML = ['ulkeler','pasaport'].map(id=>'<a href="#'+id+'" data-s="'+id+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
-    '<div class="tools"><button type="button" class="tbtn" id="tbtn" aria-expanded="false" aria-controls="tpanel">'+ico("hazirlik")+'<span>'+esc(navAd("hazirlik"))+'</span><svg class="car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
-    '<div class="tpanel" id="tpanel" hidden>'+TOOLS.map(id=>'<a href="#'+id+'" data-s="'+id+'">'+ico(id)+'<span>'+esc(id==="hazirlik"?yui("toolsMore"):dA(id))+'</span></a>').join("")+'</div></div>'+
+  m.innerHTML = ['ulkeler','pasaport','ucus','yol','fiyat','uyarilar','hazirlik'].map(id=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(dA(id))+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");

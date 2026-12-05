@@ -136,9 +136,7 @@ function renderChrome(){
   document.getElementById("skip").textContent = ui("skip");
   const m = document.getElementById("menu"); m.setAttribute("aria-label", ui("nav"));
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
-  m.innerHTML = ['ulkeler','pasaport'].map(id=>'<a href="#'+id+'" data-s="'+id+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
-    '<div class="tools"><button type="button" class="tbtn" id="tbtn" aria-expanded="false" aria-controls="tpanel">'+ico("hazirlik")+'<span>'+esc(navAd("hazirlik"))+'</span><svg class="car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
-    '<div class="tpanel" id="tpanel" hidden>'+TOOLS.map(id=>'<a href="#'+id+'" data-s="'+id+'">'+ico(id)+'<span>'+esc(id==="hazirlik"?yui("toolsMore"):dA(id))+'</span></a>').join("")+'</div></div>'+
+  m.innerHTML = ['ulkeler','pasaport','ucus','yol','fiyat','uyarilar','hazirlik'].map(id=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(dA(id))+'">'+ico(id)+'<span>'+esc(navAd(id))+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");

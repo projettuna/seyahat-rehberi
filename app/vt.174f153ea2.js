@@ -146,7 +146,7 @@ function renderChrome(){
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
   document.getElementById("footbrand").innerHTML = document.querySelector(".brand .mark").innerHTML + '<span>'+ui("brand")+'</span>';
-  document.getElementById("footnav").innerHTML = DSEC.map(s=>'<a href="#'+s.id+'">'+esc(sAd(s))+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
+  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")], ["araclar", zu("araclar")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
   const bz = document.getElementById("bizl"); if (bz && KURUMSAL){ bz.hidden = false; bz.href = "/"+L+"/kurumsal/"; bz.textContent = yui("biz"); }
   try { renderChip(); } catch(e) {}

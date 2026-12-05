@@ -781,3 +781,19 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .tpanel a{font-size:16px;white-space:normal}
   body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 }
+/* Ülke sayfası zengin bölümler (5.12): tanıtım, bölgeler, yeme içme, kurallar, para, SSS */
+.zlead{font-size:1.08rem;line-height:1.65;margin:0 0 var(--s2)}
+.zcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.zcards li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.zcards h3{margin:0;font-size:1.02rem}
+.zcards p{margin:0;line-height:1.5}
+.zcards .src2{margin-top:auto;font-size:12.5px}
+.zrules{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.zrules li{border-inline-start:4px solid var(--line);padding:4px 0 4px 12px}
+.zrules li.yasak{border-color:var(--risk)}
+.zrules .zt{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-inline-end:6px}
+.zrules li.yasak .zt{color:var(--risk)}
+.zsss details{border-bottom:1px solid var(--line);padding:10px 0}
+.zsss summary{cursor:pointer;font-weight:600}
+.zsss p{margin:8px 0 0;line-height:1.55}
+@media print{.zcards{grid-template-columns:1fr 1fr}.zcards li{break-inside:avoid}.zsss details{break-inside:avoid}}

@@ -603,6 +603,23 @@ const ltk = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : String(v);
 const srcA = (k, d) => k && k.url ? '<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad || k.url)+'</a>'+(d?' · '+esc(uu("checked"))+' '+esc(dmy(d)):'')+'</p>' : '';
 const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:'')+'" id="c-'+id+'"><h2>'+esc(t)+'</h2>'+body+'</section>' : '';
 const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
+// Zengin ülke içeriği (İçerik 5.12): veri/ulke-rehber/XX.json içindeki "zengin"; her madde resmî kaynak + kontrol tarihi taşır. Metin yalnız sayfanın dilinde varsa görünür.
+const ZUI = {tanitim:{tr:"Ülkeyi tanıyın",en:"About the country",de:"Das Land kennenlernen",fr:"Découvrir le pays",nl:"Over het land",es:"Conozca el país",it:"Conoscere il paese",ru:"О стране",ar:"تعرّف على البلد",zh:"国家概况",ja:"国の紹介"},
+  bolgeler:{tr:"Bölgeler ve şehirler",en:"Regions and cities",de:"Regionen und Städte",fr:"Régions et villes",nl:"Regio's en steden",es:"Regiones y ciudades",it:"Regioni e città",ru:"Регионы и города",ar:"المناطق والمدن",zh:"地区与城市",ja:"地域と都市"},
+  yeme:{tr:"Yeme içme",en:"Food and drink",de:"Essen und Trinken",fr:"Cuisine et boissons",nl:"Eten en drinken",es:"Comida y bebida",it:"Cibo e bevande",ru:"Еда и напитки",ar:"الطعام والشراب",zh:"美食",ja:"食べ物と飲み物"},
+  kurallar:{tr:"Yasalar ve gelenekler",en:"Laws and customs",de:"Gesetze und Bräuche",fr:"Lois et coutumes",nl:"Wetten en gewoonten",es:"Leyes y costumbres",it:"Leggi e usanze",ru:"Законы и обычаи",ar:"القوانين والعادات",zh:"法律与习俗",ja:"法律と習慣"},
+  yasak:{tr:"Yasak",en:"Prohibited",de:"Verboten",fr:"Interdit",nl:"Verboden",es:"Prohibido",it:"Vietato",ru:"Запрещено",ar:"محظور",zh:"禁止",ja:"禁止"},
+  gelenek:{tr:"Gelenek",en:"Custom",de:"Brauch",fr:"Coutume",nl:"Gewoonte",es:"Costumbre",it:"Usanza",ru:"Обычай",ar:"عادة",zh:"习俗",ja:"習慣"},
+  para:{tr:"Para ve ödeme",en:"Money and payments",de:"Geld und Bezahlen",fr:"Argent et paiement",nl:"Geld en betalen",es:"Dinero y pagos",it:"Denaro e pagamenti",ru:"Деньги и оплата",ar:"المال والدفع",zh:"货币与支付",ja:"お金と支払い"},
+  birim:{tr:"Para birimi",en:"Currency",de:"Währung",fr:"Monnaie",nl:"Munteenheid",es:"Moneda",it:"Valuta",ru:"Валюта",ar:"العملة",zh:"货币",ja:"通貨"},
+  kart:{tr:"Kartla ödeme",en:"Card payments",de:"Kartenzahlung",fr:"Paiement par carte",nl:"Betalen met kaart",es:"Pago con tarjeta",it:"Pagamenti con carta",ru:"Оплата картой",ar:"الدفع بالبطاقة",zh:"刷卡",ja:"カード払い"},
+  nakit:{tr:"Nakit",en:"Cash",de:"Bargeld",fr:"Espèces",nl:"Contant geld",es:"Efectivo",it:"Contanti",ru:"Наличные",ar:"النقد",zh:"现金",ja:"現金"},
+  bahsis:{tr:"Bahşiş",en:"Tipping",de:"Trinkgeld",fr:"Pourboire",nl:"Fooi",es:"Propinas",it:"Mance",ru:"Чаевые",ar:"البقشيش",zh:"小费",ja:"チップ"},
+  priz:{tr:"Priz ve voltaj",en:"Plugs and voltage",de:"Steckdosen und Spannung",fr:"Prises et tension",nl:"Stekkers en spanning",es:"Enchufes y voltaje",it:"Prese e tensione",ru:"Розетки и напряжение",ar:"المقابس والجهد",zh:"插座与电压",ja:"コンセントと電圧"},
+  sss:{tr:"Sık sorulan sorular",en:"Frequently asked questions",de:"Häufige Fragen",fr:"Questions fréquentes",nl:"Veelgestelde vragen",es:"Preguntas frecuentes",it:"Domande frequenti",ru:"Частые вопросы",ar:"أسئلة شائعة",zh:"常见问题",ja:"よくある質問"}};
+const zu = k => (ZUI[k]||{})[L] || (ZUI[k]||{}).en || k;
+const zok = x => x && x.kaynak && x.kaynak.url && lt(x.metin || x.aciklama);
+const zcards = xs => '<ul class="zcards">'+xs.map(x=>'<li><h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
@@ -612,7 +629,9 @@ function viewCountry(iso){
   // Pasaport ayarı: "Pasaportum: [bayrak] Almanya · değiştir". Bütün satır yerel seçiciyi açar (dokunma alanı 44 px).
   h += '<div class="ppbar"><span class="ppl">'+esc(uu("rtFrom"))+'</span><label class="ppsel">'+(pf?flag(pf):'<span class="flag any">'+ico("pasaport")+'</span>')+'<b>'+esc(pf?cName(pf):uu("pickPass"))+'</b>'+(pf?'<span class="ppchg">'+esc(uu("ppChange"))+'</span>':'')+'<select id="cpass" aria-label="'+esc(uu("rtFrom"))+'">'+(pf?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(pf)+'</select></label>'+(pf?'':'<span class="pphelp">'+esc(uu("ppPickMe"))+'</span>')+'</div></section>';
   // Bölüm atlama çipleri sonda eklenir (yalnız görünen bölümler).
-  const S = [];
+  const S = [], Z = RH.zengin || {};
+  // 0) Tanıtım
+  if (Z.tanitim && lt(Z.tanitim.metin)) S.push(["tanitim", zu("tanitim"), '<p class="zlead">'+esc(lt(Z.tanitim.metin))+'</p>'+(Z.tanitim.kaynaklar||[]).slice(0,2).map(k=>srcA(k, Z.tanitim.kontrol)).join("")]);
   // 1) Giriş ve vize
   const k = [];
   if (trp && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+((L==="tr"?o.vt[1]:ppStay(o.vt[1]))?'<span class="ks">'+esc(L==="tr"?o.vt[1]:ppStay(o.vt[1]))+'</span>':'')+'</a>');
@@ -645,6 +664,9 @@ function viewCountry(iso){
   if (o.sg) w.push('<a class="kpi" href="#saglik"><span class="kl">'+esc(uu("health"))+'</span><span class="st '+(["","ok","info","warn","risk"][Math.max(...o.sg.map(x=>x[0]))]||"plan")+'">'+esc(fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}))+'</span></a>');
   const wt = tilesH([["#tavsiye", uu("advices"), "uyarilar"], ["#hava", uu("weather"), "uyarilar"]]);
   S.push(["uyari", uu("secWarn"), (w.length?'<div class="kpis">'+w.join("")+'</div>':'')+(wt?'<div class="tiles">'+wt+'</div>':'')]);
+  { const kr = (Z.kurallar||[]).filter(zok); if (kr.length) S.push(["kurallar", zu("kurallar"), '<ul class="zrules">'+kr.map(x=>'<li class="'+(x.tur==="yasak"?"yasak":"gelenek")+'"><span class="zt">'+esc(zu(x.tur==="yasak"?"yasak":"gelenek"))+'</span>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>']); }
+  { const pa = Z.para || {}, rows = ["birim","kart","nakit","bahsis"].map(k=>[k, pa[k]]).concat([["priz", Z.priz]]).filter(r=>zok(r[1]));
+    if (rows.length) S.push(["para", zu("para"), '<ul class="zcards">'+rows.map(r=>'<li><h3>'+esc(zu(r[0]))+'</h3><p>'+esc(lt(r[1].metin))+'</p>'+srcA(r[1].kaynak, r[1].kontrol)+'</li>').join("")+'</ul>']); }
   // 3) Pratik bilgiler: para, priz, saat dilimi, acil numaralar, dil, trafik yönü. Her satırın kaynağı görünür.
   const ek = o.ek || {}, pk = (pr.kart||[]).filter(x=>x && ltk(x.v));
   if (ek.para && !pk.some(x=>x.k==="para")) pk.unshift({k:"para", v:ek.para, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
@@ -673,17 +695,20 @@ function viewCountry(iso){
   // 6) Konaklama, araç ve bilet: "Reklam" etiketli ortak kutuları; vize ve resmî bilgiden ayrı bölüm (Ticaret ve Hukuk kuralı).
   const cads = tek((ULKE.ort||[]).filter(a=>(isMv(a) ? !mv.length && uyar(a) : ((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso))));
   S.push(["ortak", uu("secStay"), cads.length ? '<div class="adgrid">'+cads.map(a=>adBox(a, "kutu-ulke-"+iso, cads.length, cName(iso))).join("")+'</div>' : '', "adsep"]);
+  { const bg = (Z.bolgeler||[]).filter(x=>zok(x) && ltAd(x)); if (bg.length) S.push(["bolgeler", zu("bolgeler"), zcards(bg)]); }
   // 7) Gezilecek yerler: kaynaklı kısa rehber; her maddenin kaynağı görünür. Ad ve açıklama yalnız sayfanın dilinde (Kalite şartı).
   const gz = (RH.gezilecek||[]).filter(x=>x && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
   S.push(["gezi", uu("secSee"), gz.length ? '<ol class="glist">'+gz.map(x=>'<li><h3>'+esc(ltAd(x))+'</h3>'+(ltYer(x)?'<p class="ks">'+esc(ltYer(x))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ol>' : '']);
+  { const ym = (Z.yeme_icme||[]).filter(x=>zok(x) && ltAd(x)); if (ym.length) S.push(["yeme", zu("yeme"), zcards(ym)]); }
   // 8) Ne zaman gidilir: aylık iklim (resmî meteoroloji) ve resmî tatiller.
   const ik = pr.iklim && (pr.iklim.aylar||[]).length===12 ? pr.iklim : null, tt = (pr.tatiller||[]).filter(x=>x && x.tarih && lt(x.ad));
-  let wh = '';
+  let wh = (Z.mevsimler||[]).filter(zok).map(x=>'<p>'+esc(lt(x.metin))+'</p>'+srcA(x.kaynak, x.kontrol)).join("");
   if (ik){ const mf = new Intl.DateTimeFormat(L, {month:"short"});
     wh += '<div class="clim" role="table" aria-label="'+esc(uu("climT"))+'"><div role="row"><span role="columnheader"></span>'+ik.aylar.map((m,i)=>'<span role="columnheader">'+esc(mf.format(new Date(2026, i, 15)))+'</span>').join("")+'</div>'+
       [["max","climMax","°"],["min","climMin","°"],["yagis","climRain"," mm"]].filter(r=>ik.aylar.some(m=>m[r[0]]!=null)).map(r=>'<div role="row"><span role="rowheader">'+esc(uu(r[1]))+'</span>'+ik.aylar.map(m=>'<span role="cell">'+(m[r[0]]==null?"–":esc(String(Math.round(m[r[0]])))+r[2])+'</span>').join("")+'</div>').join("")+'</div>'+srcA(ik.kaynak, ik.kontrol); }
   if (tt.length) wh += '<h3>'+esc(uu("holidays"))+'</h3><ul class="mlist hol">'+tt.map(x=>'<li><b>'+esc(dmy(x.tarih))+'</b> '+esc(lt(x.ad))+'</li>').join("")+'</ul>'+srcA(pr.tatil_kaynak || (tt[0]||{}).kaynak, pr.tatil_kontrol || (tt[0]||{}).kontrol);
   S.push(["zaman", uu("secWhen"), wh]);
+  { const sq = (Z.sss||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.soru) && lt(x.cevap)); if (sq.length) S.push(["sss", zu("sss"), '<div class="zsss">'+sq.map(x=>'<details><summary>'+esc(lt(x.soru))+'</summary><p>'+esc(lt(x.cevap))+'</p>'+srcA(x.kaynak, x.kontrol)+'</details>').join("")+'</div>']); }
   // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.
   const pp = tilesH([["#kontrol", uu("prep"), "planlama"]]);
   S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+'<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button><p class="muted">'+esc(uu("pdfD"))+'</p></div>']);

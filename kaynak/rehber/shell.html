@@ -1497,7 +1497,8 @@ const URF = {};
 const trSuz = d => { const c = x => Array.isArray(x) ? x.filter(y=>!(y && y.yalniz==="TR")).map(c) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,c(v)])) : x; return c(d); };
 function urh(iso){ if (URH[iso]){ if (RS.from==="TR") return URH[iso]; const u = URF[iso]; return u && u[0]===URH[iso] ? u[1] : (URF[iso] = [URH[iso], trSuz(URH[iso])])[1]; }
   if (URH[iso]===undefined){ URH[iso] = null;
-    rtGet("ulke-rehber/index.json").then(ix => ix && (ix.ulkeler||[]).includes(iso) ? rtGet("ulke-rehber/"+iso+".json") : null)
+    rtGet("ulke-rehber/index.json").then(ix => ix && (ix.ulkeler||[]).includes(iso) ? ix : fetch(VPATH+"ulke-rehber/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null))
+      .then(ix => ix && (ix.ulkeler||[]).includes(iso) ? rtGet("ulke-rehber/"+iso+".json") : null)
       .then(d => { URH[iso] = d || {}; if (d && parse().ulke===iso) show(true); }); }
   return {}; }
 // Pasaport ikincil bir ayardır: yalnız ziyaretçi seçer, hiçbir kaynaktan tahmin edilmez.

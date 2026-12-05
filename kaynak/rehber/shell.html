@@ -689,6 +689,147 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .tpanel a{font-size:16px;white-space:normal}
   body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 }
+/* Ülke sayfası zengin bölümler (5.12): tanıtım, bölgeler, yeme içme, kurallar, para, SSS */
+.zlead{font-size:1.08rem;line-height:1.65;margin:0 0 var(--s2)}
+.zcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.zcards li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.zcards h3{margin:0;font-size:1.02rem}
+.zcards p{margin:0;line-height:1.5}
+.zcards .src2{margin-top:auto;font-size:12.5px}
+.zrules{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.zrules li{border-inline-start:4px solid var(--line);padding:4px 0 4px 12px}
+.zrules li.yasak{border-color:var(--risk)}
+.zrules .zt{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-inline-end:6px}
+.zrules li.yasak .zt{color:var(--risk)}
+.zsss details{border-bottom:1px solid var(--line);padding:10px 0}
+.zsss summary{cursor:pointer;font-weight:600}
+.zsss p{margin:8px 0 0;line-height:1.55}
+@media print{.zcards{grid-template-columns:1fr 1fr}.zcards li{break-inside:avoid}.zsss details{break-inside:avoid}}
+/* Ülke rehberi şablonu (5.12, yeni yapı): bölüm sonunda tek "Kaynaklar" açılırı, bölüm içi ortak önerisi, hızlı bilgiler */
+details.srcs{margin-top:var(--s3);font-size:13px;color:var(--muted)}
+details.srcs summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.srcs summary::-webkit-details-marker{display:none}
+details.srcs summary::before{content:"ⓘ"}
+details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
+.cblock .vt-ad{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:var(--s3);padding:10px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+.cblock .vt-ad .vt-ad-d{flex:1 1 260px;margin:0;font-size:12.5px;color:var(--muted)}
+.cblock .vt-ad .vt-ad-go{font-weight:600}
+.zfacts{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0 0;padding:0;list-style:none}
+.zfacts li{background:var(--surface-2);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.zfacts b{font-weight:600;margin-inline-end:4px;color:var(--muted)}
+.zroute ol{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:6px}
+.ztable{width:100%;border-collapse:collapse;font-size:14.5px}
+.ztable th,.ztable td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.ztable td.v{white-space:nowrap;font-weight:600}
+@media print{details.srcs{display:block}details.srcs ul{display:grid}.cblock .vt-ad{display:none}}
+/* PDF cep rehberi kapağı (5.12): yalnız yazdırmada; ekranda gizli */
+.pcover{display:none}
+@media print{
+  .chero{display:none!important}
+  .pcover{display:flex;flex-direction:column;min-height:24cm;break-after:page;page-break-after:always}
+  .pcover .pcb{font-weight:700;font-size:13pt;letter-spacing:.02em;color:#0b5cad}
+  .pcover img{width:100%;height:10cm;object-fit:cover;border-radius:10px;margin:14pt 0}
+  .pcover .pct{display:flex;align-items:center;gap:12pt}
+  .pcover h1{font-size:34pt;margin:0;line-height:1.1}
+  .pcover .pcs{font-size:15pt;color:#444;margin:4pt 0 0}
+  .pcover h2{font-size:12pt;margin:16pt 0 6pt}
+  .pcover ol{columns:2;margin:0;padding-inline-start:18pt;font-size:11pt;line-height:1.6}
+  .pcover .pcd{margin-top:auto;font-size:9pt;color:#555}
+  .cblock>h2+*{break-before:avoid;page-break-before:avoid}
+}
+/* Nerede kalınır (5.12): resmî olmayan kaynak işareti, semt kartında otel bağlantısı (Reklam) */
+.unoff{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-inline-start:4px;white-space:nowrap}
+.zcards .zotel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px}
+.zcards .zotel a{font-weight:600}
+@media print{.zcards .zotel{display:none}}
+/* Yer ve semt fotoğrafları (5.12): Commons, kredi altta */
+.zimg{margin:0 0 10px}
+.zimg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--surface-2)}
+.zimg figcaption{font-size:11px;line-height:1.3;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.zimg figcaption a{color:inherit}
+@media print{.zimg img{max-height:3.6cm}.zimg figcaption{font-size:7pt}}
+/* Harita bağlantıları ve temsilcilik (5.12) */
+.zmap{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0;font-size:13px}
+.zmap a{font-weight:600}
+.ztems{margin-top:var(--s3)}
+/* PDF cep rehberi (5.12): ekranda gizli, yazdırmada A5 gezi kitapçığı */
+.pg{display:none}
+@media print{
+  @page{size:A5;margin:10mm 10mm 12mm}
+  @page pgcover{margin:0}
+  *:has(> .pg) > :not(.pg){display:none!important}
+  body:has(.pg) > :not(:has(.pg)):not(.pg){display:none!important}
+  *:has(.pg){width:auto!important;max-width:none!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;display:block!important}
+  .pg{width:128mm;overflow-wrap:anywhere}
+  .pg-cover{margin:0!important}
+  .pg{display:block;font-size:9.5pt;line-height:1.45;color:#1a1a1a}
+  .pg-page{break-before:page}
+  .pg-cover{page:pgcover;break-before:auto;position:relative;height:210mm;width:148mm;margin:0;overflow:hidden;color:#fff}
+  .pg-cbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pg-cin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12mm;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 50%,rgba(0,0,0,.75))}
+  .pg-brand{font-weight:800;font-size:14pt;letter-spacing:.04em}
+  .pg-kick{display:inline-block;font-size:8pt;text-transform:uppercase;letter-spacing:.12em;font-weight:700;opacity:.9}
+  .pg-ctitle h1{font-size:40pt;line-height:1;margin:2mm 0 3mm;color:#fff}
+  .pg-ctitle p{font-size:11pt;margin:0}
+  .pg-cfoot{font-size:7pt;opacity:.9}
+  .pg-h{font-size:18pt;margin:0 0 4mm;color:#0b5cad}
+  .pg-lead{font-size:10pt;margin:0 0 4mm}
+  .pg-box{border-radius:3mm;padding:3.5mm 4mm;margin:0 0 4mm;break-inside:avoid}
+  .pg-box h3{margin:0 0 2mm;font-size:11pt}
+  .pg-box ul,.pg-box ol{margin:0;padding-inline-start:5mm}
+  .pg-box li{margin:0 0 1.2mm}
+  .pg-blue{background:#e7f0fb;border-inline-start:2mm solid #0b5cad}
+  .pg-green{background:#e8f6ee;border-inline-start:2mm solid #1e8a4c}
+  .pg-red{background:#fdeceb;border-inline-start:2mm solid #c4372c}
+  .pg-sand{background:#fbf3e4;border-inline-start:2mm solid #c98a1b}
+  .pg-box table{width:100%;border-collapse:collapse}
+  .pg-box td{padding:1mm 0;border-bottom:.2mm solid rgba(0,0,0,.12);vertical-align:top}
+  .pg-box td.v{text-align:end;font-weight:700;white-space:nowrap;padding-inline-start:3mm}
+  .pg-hero{position:relative;height:62mm;border-radius:3mm;overflow:hidden;margin:0 0 1mm}
+  .pg-himg{width:100%;height:100%;object-fit:cover;display:block}
+  .pg-htxt{position:absolute;left:0;right:0;bottom:0;padding:4mm;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0))}
+  .pg-htxt h2{margin:0;font-size:22pt;color:#fff}
+  .pg-cr{display:block;font-size:6pt;color:#777;margin:0 0 2mm}
+  .pg-sub{font-size:12pt;margin:5mm 0 2.5mm;color:#0b5cad;break-after:avoid}
+  .pg-cards{display:grid;gap:3mm}
+  .pg-card{display:grid;grid-template-columns:40mm 1fr;gap:3mm;break-inside:avoid;align-items:start}
+  .pg-card img{width:40mm;height:27mm;object-fit:cover;border-radius:2mm;display:block}
+  .pg-card h4{margin:0 0 1mm;font-size:10pt}
+  .pg-card p{margin:0 0 1mm;font-size:8.6pt}
+  .pg-map{font-size:8pt;font-weight:700;color:#0b5cad;text-decoration:none}
+  .pg-stay{list-style:none;padding:0;margin:0}
+  .pg-stay li{break-inside:avoid;margin:0 0 2.5mm;font-size:8.6pt}
+  .pg-tag{font-size:7.5pt;background:#eef1f5;border-radius:1mm;padding:.3mm 1.5mm}
+  .pg-big{font-size:14pt;font-weight:800}
+  .pg-note{font-size:7.5pt;color:#666}
+}
+/* Yeme içme (5.12): nerede yenir, adetler, içecekler */
+.zye h3.zsub{margin:var(--s4) 0 var(--s2);font-size:17px}
+.zadet{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zadet li{padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14.5px}
+.zadet .src2{margin:4px 0 0}
+/* Rota planlayıcı (5.12): numaralı duraklar, şematik SVG, duraklar arası ulaşım */
+.plr{margin:0 0 var(--s5)}
+.plr h3{margin:0 0 var(--s2)}
+.plmap{position:relative;max-width:640px}
+.plmap.lf .plsvg{display:none}
+.plleaf{height:340px;margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:0}
+.plpin{background:#0b5cad;color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;font:700 13px system-ui,sans-serif}
+.plpin span{display:block;width:100%;line-height:24px;text-align:center}
+.plleaf .leaflet-popup-content{font:14px/1.5 system-ui,sans-serif;margin:10px 14px}
+@media screen{body.pgprep .pg{display:block!important;position:absolute;left:-9999px;top:0;width:128mm}}
+.plsvg{display:block;width:100%;max-width:640px;height:auto;margin:6px 0 10px;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.plsvg circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.plsvg text{fill:#fff;font:700 11px system-ui,sans-serif}
+.plist{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.plist li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.plist .pn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12.5px}
+.plist .pleg{grid-column:2;font-size:12.5px;color:var(--muted);padding:2px 0 6px}
+.plist .pnt{font-size:13px;color:var(--muted)}
+.plist .zmap{margin:2px 0 0}
+.plbox{padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:14px;margin-top:var(--s3)}
+.plbox p{margin:0 0 6px}
+@media print{.pg .plleaf{height:70mm;margin:2mm 0;border:0.2mm solid #ccc;border-radius:2mm}.pg .leaflet-control-zoom{display:none}.pg .leaflet-control-attribution{font-size:6pt}.pg .plr{break-before:page;break-inside:avoid}.pg .plr h3{break-after:avoid;font-size:12pt;color:#0b5cad}.pg .plsvg{max-height:72mm;width:auto;max-width:100%;margin:2mm auto}.pg .plist{font-size:8.5pt;gap:0}.pg .plist li{break-inside:avoid;grid-template-columns:6mm 1fr;gap:2mm}.pg .plist .pn{width:5mm;height:5mm;font-size:7.5pt}.pg .plist .pleg{font-size:7.5pt;padding:0 0 1mm}.plsvg{max-width:100%;border:0.2mm solid #ccc}.plsvg circle{fill:#0b5cad}.plist .pn{background:#0b5cad}}
 </style>
 
 <a class="skip" href="#view" id="skip">İçeriğe geç</a>
@@ -1213,7 +1354,7 @@ async function flagCols(iso){
 }
 function heroBg(x){
   const el = document.getElementById("hbg"), cap = document.getElementById("hcap"), hero = el && el.parentNode; if (!el) return;
-  const iso = (typeof x==="string" && x) || RS.to || "GR", u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
+  const hp = (YAPI.populer||[]).filter(i=>(ULKE.ulkeler[i]||{}).ft), iso = (typeof x==="string" && x) || (hp.length ? hp[Math.floor(Date.now()/864e5) % hp.length] : "GR"), u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
   const off = () => { hero.classList.remove("ph"); el.classList.remove("on","fl"); cap.innerHTML = ""; el.style.backgroundImage = ""; };
   if (!u){ off(); el.dataset.iso = ""; return; }
   if (el.dataset.iso === iso) return; el.dataset.iso = iso;
@@ -1269,7 +1410,23 @@ async function rtShow(){
 }
 // Ülke sayfasındaki pasaport ayarı: seçim kaydedilir ve sayfa yeniden çizilir (tahmin yok, yalnız ziyaretçinin seçimi).
 view.addEventListener("change", e=>{ if (e.target.id!=="cpass") return; RS.from = e.target.value; RS.touched = 1; RS.guess = 0; rtSave(); show(true); const s = document.getElementById("cpass"); if (s) s.focus({preventScroll:true}); });
-document.addEventListener("click", e=>{ if (e.target.closest && e.target.closest("#cpdf")){ document.querySelectorAll(".cblock details").forEach(d=>d.open = true); window.print(); } });
+// Rota haritası: Leaflet kendi sunucumuzda (/app/leaflet/), altlık OpenStreetMap döşemeleri; yalnız harita ekrana gelince yüklenir.
+let LFP = null;
+const lfLoad = () => LFP || (LFP = new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/app/leaflet/leaflet.css"; document.head.appendChild(c); const s = document.createElement("script"); s.src = "/app/leaflet/leaflet.js"; s.onload = () => ok(window.L); s.onerror = () => { LFP = null; no(); }; document.head.appendChild(s); }));
+const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); el.dataset.on = "1"; let P; try { P = JSON.parse(el.dataset.p); } catch(x){ return Promise.resolve(); }
+  return el._lfw = lfLoad().then(L => { const box = document.createElement("div"); box.className = "plleaf"; el.appendChild(box);
+    const m = L.map(box, {scrollWheelZoom:false, zoomSnap:0.25}), ll = P.map(p=>[p[0],p[1]]); m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(m);
+    L.polyline(ll, {color:"#0b5cad", weight:4, opacity:.8, dashArray:"8 6"}).addTo(m);
+    P.forEach((p,i)=>L.marker([p[0],p[1]], {title:(i+1)+". "+p[2], icon:L.divIcon({className:"plpin", html:"<span>"+(i+1)+"</span>", iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]})}).addTo(m).bindPopup('<b>'+(i+1)+'. '+esc(p[2])+'</b><br><a href="'+esc(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a> · <a href="'+esc(p[4])+'" target="_blank" rel="noopener">'+esc(el.dataset.a)+' ↗</a>'));
+    m.fitBounds(ll, {padding:[24,24]}); el.classList.add("lf");
+    return new Promise(r => { t.once("load", r); setTimeout(r, 6000); }); }).catch(() => { el.dataset.on = ""; }); };
+const plIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plIO.unobserve(e.target); plMake(e.target); } }), {rootMargin:"300px"}) : null;
+const plScan = () => document.querySelectorAll(".plmap:not([data-w])").forEach(el => { el.dataset.w = "1"; if (el.closest(".pg")) return; plIO ? plIO.observe(el) : plMake(el); });
+new MutationObserver(plScan).observe(document.body, {childList:true, subtree:true}); plScan();
+document.addEventListener("click", e=>{ if (e.target.closest && e.target.closest("#cpdf")){ document.querySelectorAll(".cblock details").forEach(d=>d.open = true);
+  const ms = [...document.querySelectorAll(".pg .plmap")]; if (!ms.length) return window.print();
+  document.body.classList.add("pgprep"); Promise.all(ms.map(plMake)).then(() => setTimeout(() => { window.print(); document.body.classList.remove("pgprep"); }, 400)); } });
 view.addEventListener("change", e=>{ const id = e.target.id; if (id!=="rtfrom" && id!=="rtto") return;
   RS[id==="rtfrom"?"from":"to"] = e.target.value; RS.touched = 1; RS.guess = 0; rtSave();
   const sel = e.target.closest(".rtsel"), fl = sel && sel.firstElementChild; if (fl) fl.outerHTML = e.target.value ? flag(e.target.value) : '<span class="flag any">'+ico("ulkeler")+'</span>';
@@ -1307,9 +1464,113 @@ const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad);
 const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir || "");
 // Pratik kartta dile bağlı olmayan değer (UTC+4, 112) her dilde gösterilir; dil nesnesi yalnız o dilde.
 const ltk = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : String(v);
-const srcA = (k, d) => k && k.url ? '<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad || k.url)+'</a>'+(d?' · '+esc(uu("checked"))+' '+esc(dmy(d)):'')+'</p>' : '';
+const srcA = (k, d) => k && k.url ? '<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad || k.url)+'</a>'+(k.resmi===false?'<span class="unoff">'+esc(zu("resmiDegil"))+'</span>':'')+(d?' · '+esc(uu("checked"))+' '+esc(dmy(d)):'')+'</p>' : '';
 const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:'')+'" id="c-'+id+'"><h2>'+esc(t)+'</h2>'+body+'</section>' : '';
 const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
+// Zengin ülke içeriği (İçerik 5.12): veri/ulke-rehber/XX.json içindeki "zengin"; her madde resmî kaynak + kontrol tarihi taşır. Metin yalnız sayfanın dilinde varsa görünür.
+const ZUI = {tanitim:{tr:"Ülkeyi tanıyın",en:"About the country",de:"Das Land kennenlernen",fr:"Découvrir le pays",nl:"Over het land",es:"Conozca el país",it:"Conoscere il paese",ru:"О стране",ar:"تعرّف على البلد",zh:"国家概况",ja:"国の紹介"},
+  bolgeler:{tr:"Bölgeler ve şehirler",en:"Regions and cities",de:"Regionen und Städte",fr:"Régions et villes",nl:"Regio's en steden",es:"Regiones y ciudades",it:"Regioni e città",ru:"Регионы и города",ar:"المناطق والمدن",zh:"地区与城市",ja:"地域と都市"},
+  yeme:{tr:"Yeme içme",en:"Food and drink",de:"Essen und Trinken",fr:"Cuisine et boissons",nl:"Eten en drinken",es:"Comida y bebida",it:"Cibo e bevande",ru:"Еда и напитки",ar:"الطعام والشراب",zh:"美食",ja:"食べ物と飲み物"},
+  kurallar:{tr:"Yasalar ve gelenekler",en:"Laws and customs",de:"Gesetze und Bräuche",fr:"Lois et coutumes",nl:"Wetten en gewoonten",es:"Leyes y costumbres",it:"Leggi e usanze",ru:"Законы и обычаи",ar:"القوانين والعادات",zh:"法律与习俗",ja:"法律と習慣"},
+  yasak:{tr:"Yasak",en:"Prohibited",de:"Verboten",fr:"Interdit",nl:"Verboden",es:"Prohibido",it:"Vietato",ru:"Запрещено",ar:"محظور",zh:"禁止",ja:"禁止"},
+  gelenek:{tr:"Gelenek",en:"Custom",de:"Brauch",fr:"Coutume",nl:"Gewoonte",es:"Costumbre",it:"Usanza",ru:"Обычай",ar:"عادة",zh:"习俗",ja:"習慣"},
+  para:{tr:"Para ve ödeme",en:"Money and payments",de:"Geld und Bezahlen",fr:"Argent et paiement",nl:"Geld en betalen",es:"Dinero y pagos",it:"Denaro e pagamenti",ru:"Деньги и оплата",ar:"المال والدفع",zh:"货币与支付",ja:"お金と支払い"},
+  birim:{tr:"Para birimi",en:"Currency",de:"Währung",fr:"Monnaie",nl:"Munteenheid",es:"Moneda",it:"Valuta",ru:"Валюта",ar:"العملة",zh:"货币",ja:"通貨"},
+  kart:{tr:"Kartla ödeme",en:"Card payments",de:"Kartenzahlung",fr:"Paiement par carte",nl:"Betalen met kaart",es:"Pago con tarjeta",it:"Pagamenti con carta",ru:"Оплата картой",ar:"الدفع بالبطاقة",zh:"刷卡",ja:"カード払い"},
+  nakit:{tr:"Nakit",en:"Cash",de:"Bargeld",fr:"Espèces",nl:"Contant geld",es:"Efectivo",it:"Contanti",ru:"Наличные",ar:"النقد",zh:"现金",ja:"現金"},
+  bahsis:{tr:"Bahşiş",en:"Tipping",de:"Trinkgeld",fr:"Pourboire",nl:"Fooi",es:"Propinas",it:"Mance",ru:"Чаевые",ar:"البقشيش",zh:"小费",ja:"チップ"},
+  priz:{tr:"Priz ve voltaj",en:"Plugs and voltage",de:"Steckdosen und Spannung",fr:"Prises et tension",nl:"Stekkers en spanning",es:"Enchufes y voltaje",it:"Prese e tensione",ru:"Розетки и напряжение",ar:"المقابس والجهد",zh:"插座与电压",ja:"コンセントと電圧"},
+  rotalar:{tr:"Hazır rotalar",en:"Suggested itineraries",de:"Routenvorschläge",fr:"Itinéraires suggérés",nl:"Voorgestelde routes",es:"Rutas sugeridas",it:"Itinerari consigliati",ru:"Готовые маршруты",ar:"مسارات مقترحة",zh:"推荐行程",ja:"おすすめルート"},
+  kalinacak:{tr:"Nerede kalınır",en:"Where to stay",de:"Wo übernachten",fr:"Où séjourner",nl:"Waar overnachten",es:"Dónde alojarse",it:"Dove alloggiare",ru:"Где остановиться",ar:"أين تقيم",zh:"住在哪里",ja:"どこに泊まるか"},
+  butce:{tr:"Bütçe ve tipik fiyatlar",en:"Budget and typical prices",de:"Budget und typische Preise",fr:"Budget et prix courants",nl:"Budget en gangbare prijzen",es:"Presupuesto y precios habituales",it:"Budget e prezzi tipici",ru:"Бюджет и типичные цены",ar:"الميزانية والأسعار المعتادة",zh:"预算与常见价格",ja:"予算と目安の価格"},
+  ulasimIci:{tr:"Ülke içinde ulaşım",en:"Getting around",de:"Unterwegs im Land",fr:"Se déplacer",nl:"Vervoer ter plaatse",es:"Cómo moverse",it:"Come spostarsi",ru:"Как передвигаться",ar:"التنقل داخل البلد",zh:"当地交通",ja:"国内の移動"},
+  oraya:{tr:"Oraya ulaşım",en:"Getting there",de:"Anreise",fr:"Comment y aller",nl:"Hoe kom je er",es:"Cómo llegar",it:"Come arrivare",ru:"Как добраться",ar:"الوصول",zh:"如何到达",ja:"アクセス"},
+  gezi2:{tr:"Nereleri görmeli",en:"Where to go",de:"Sehenswertes",fr:"Où aller",nl:"Waar naartoe",es:"Qué ver",it:"Cosa vedere",ru:"Что посмотреть",ar:"أماكن تستحق الزيارة",zh:"去哪里玩",ja:"見どころ"},
+  kaynaklar:{tr:"Kaynaklar",en:"Sources",de:"Quellen",fr:"Sources",nl:"Bronnen",es:"Fuentes",it:"Fonti",ru:"Источники",ar:"المصادر",zh:"来源",ja:"出典"},
+  kalem:{tr:"Kalem",en:"Item",de:"Posten",fr:"Poste",nl:"Post",es:"Concepto",it:"Voce",ru:"Статья",ar:"البند",zh:"项目",ja:"項目"},
+  fiyat:{tr:"Fiyat",en:"Price",de:"Preis",fr:"Prix",nl:"Prijs",es:"Precio",it:"Prezzo",ru:"Цена",ar:"السعر",zh:"价格",ja:"価格"},
+  kime:{tr:"Kime uygun",en:"Best for",de:"Ideal für",fr:"Idéal pour",nl:"Ideaal voor",es:"Ideal para",it:"Ideale per",ru:"Кому подойдёт",ar:"مناسب لـ",zh:"适合",ja:"おすすめの人"},
+  cep:{tr:"Cep rehberi",en:"Pocket guide",de:"Reiseführer für unterwegs",fr:"Guide de poche",nl:"Zakgids",es:"Guía de bolsillo",it:"Guida tascabile",ru:"Карманный путеводитель",ar:"دليل الجيب",zh:"口袋指南",ja:"ポケットガイド"},
+  icind:{tr:"İçindekiler",en:"Contents",de:"Inhalt",fr:"Sommaire",nl:"Inhoud",es:"Contenido",it:"Indice",ru:"Содержание",ar:"المحتويات",zh:"目录",ja:"目次"},
+  resmiDegil:{tr:"resmî olmayan kaynak",en:"unofficial source",de:"nicht amtliche Quelle",fr:"source non officielle",nl:"niet-officiële bron",es:"fuente no oficial",it:"fonte non ufficiale",ru:"неофициальный источник",ar:"مصدر غير رسمي",zh:"非官方来源",ja:"非公式の情報源"},
+  turYemek:{tr:"{s}: yemek turları (Viator)",en:"{s}: food tours (Viator)",de:"{s}: Food-Touren (Viator)",fr:"{s} : visites gastronomiques (Viator)",nl:"{s}: foodtours (Viator)",es:"{s}: tours gastronómicos (Viator)",it:"{s}: tour gastronomici (Viator)",ru:"{s}: гастрономические туры (Viator)",ar:"{s}: جولات الطعام (Viator)",zh:"{s}：美食之旅（Viator）",ja:"{s}：フードツアー（Viator）"},
+  turGenel:{tr:"{s}: en çok satan turlar (Viator)",en:"{s}: best-selling tours (Viator)",de:"{s}: beliebteste Touren (Viator)",fr:"{s} : visites les plus vendues (Viator)",nl:"{s}: best verkochte tours (Viator)",es:"{s}: tours más vendidos (Viator)",it:"{s}: tour più venduti (Viator)",ru:"{s}: самые популярные туры (Viator)",ar:"{s}: الجولات الأكثر مبيعًا (Viator)",zh:"{s}：热门之旅（Viator）",ja:"{s}：人気ツアー（Viator）"},
+  otelGor:{tr:"Bu bölgedeki otelleri gör",en:"See hotels in this area",de:"Hotels in dieser Gegend ansehen",fr:"Voir les hôtels du quartier",nl:"Bekijk hotels in deze buurt",es:"Ver hoteles en esta zona",it:"Vedi gli hotel in questa zona",ru:"Отели в этом районе",ar:"عرض الفنادق في هذه المنطقة",zh:"查看该区域的酒店",ja:"このエリアのホテルを見る"},
+  appleH:{tr:"Apple Haritalar",en:"Apple Maps",de:"Apple Karten",fr:"Plans d’Apple",nl:"Apple Kaarten",es:"Apple Mapas",it:"Apple Mappe",ru:"Apple Карты",ar:"خرائط Apple",zh:"Apple 地图",ja:"Apple マップ"},
+  rotaH:{tr:"Rotayı haritada aç",en:"Open the route on a map",de:"Route auf der Karte öffnen",fr:"Ouvrir l’itinéraire sur une carte",nl:"Route op de kaart openen",es:"Abrir la ruta en el mapa",it:"Apri il percorso sulla mappa",ru:"Открыть маршрут на карте",ar:"افتح المسار على الخريطة",zh:"在地图上打开路线",ja:"ルートを地図で開く"},
+  haritada:{tr:"Haritada aç",en:"Open in maps",de:"In Karten öffnen",fr:"Ouvrir dans une carte",nl:"Openen in kaarten",es:"Abrir en el mapa",it:"Apri nella mappa",ru:"Открыть на карте",ar:"افتح في الخريطة",zh:"在地图中打开",ja:"地図で開く"},
+  temsil:{tr:"Büyükelçilik ve konsolosluklar",en:"Embassies and consulates",de:"Botschaften und Konsulate",fr:"Ambassades et consulats",nl:"Ambassades en consulaten",es:"Embajadas y consulados",it:"Ambasciate e consolati",ru:"Посольства и консульства",ar:"السفارات والقنصليات",zh:"使领馆",ja:"大使館・領事館"},
+  temsilT:{tr:"{p} vatandaşları için temsilciliklerin resmî listesi:",en:"Official list of missions for citizens of {p}:",de:"Amtliche Liste der Vertretungen für Staatsangehörige von {p}:",fr:"Liste officielle des représentations pour les ressortissants de {p} :",nl:"Officiële lijst van vertegenwoordigingen voor burgers van {p}:",es:"Lista oficial de representaciones para ciudadanos de {p}:",it:"Elenco ufficiale delle rappresentanze per i cittadini di {p}:",ru:"Официальный список представительств для граждан страны {p}:",ar:"القائمة الرسمية للبعثات لمواطني {p}:",zh:"{p}公民的官方使领馆名录：",ja:"{p}国民向けの在外公館の公式一覧："},
+  temsilL:{tr:"Resmî temsilcilik bulucu",en:"Official embassy finder",de:"Amtliche Vertretungssuche",fr:"Annuaire officiel",nl:"Officiële zoekfunctie",es:"Buscador oficial",it:"Ricerca ufficiale",ru:"Официальный поиск",ar:"أداة البحث الرسمية",zh:"官方查询",ja:"公式検索"},
+  temsilYok:{tr:"Pasaportunuzun ülkesinin buradaki büyükelçiliğini kendi dışişleri bakanlığınızın sitesinde bulabilirsiniz.",en:"You can find your country’s embassy here on your own foreign ministry’s website.",de:"Die Botschaft Ihres Landes finden Sie auf der Website Ihres Außenministeriums.",fr:"Trouvez l’ambassade de votre pays sur le site de votre ministère des Affaires étrangères.",nl:"De ambassade van uw land vindt u op de website van uw ministerie van Buitenlandse Zaken.",es:"Encontrará la embajada de su país en la web de su ministerio de Asuntos Exteriores.",it:"Trovate l’ambasciata del vostro Paese sul sito del vostro ministero degli Esteri.",ru:"Посольство вашей страны можно найти на сайте вашего МИД.",ar:"يمكنك العثور على سفارة بلدك عبر موقع وزارة خارجيتك.",zh:"您可在本国外交部网站查到驻该国使馆。",ja:"自国の外務省サイトで当地の大使館を確認できます。"},
+  bakista:{tr:"Bir bakışta",en:"At a glance",de:"Auf einen Blick",fr:"En bref",nl:"In één oogopslag",es:"De un vistazo",it:"In breve",ru:"Коротко",ar:"لمحة سريعة",zh:"一览",ja:"ひと目でわかる"},
+  acilT:{tr:"Acil durumlar",en:"Emergencies",de:"Notfälle",fr:"Urgences",nl:"Noodgevallen",es:"Emergencias",it:"Emergenze",ru:"Экстренные случаи",ar:"حالات الطوارئ",zh:"紧急情况",ja:"緊急時"},
+  pgNot:{tr:"Bilgiler resmî ve belirtilen kaynaklardan derlendi; yola çıkmadan önce verotrip.com'da güncel hâline bakın.",en:"Compiled from official and cited sources; check the latest version on verotrip.com before you travel.",de:"Aus amtlichen und genannten Quellen zusammengestellt; prüfen Sie vor der Reise die aktuelle Fassung auf verotrip.com.",fr:"Compilé à partir de sources officielles et citées ; vérifiez la version à jour sur verotrip.com avant de partir.",nl:"Samengesteld uit officiële en vermelde bronnen; bekijk vóór vertrek de actuele versie op verotrip.com.",es:"Elaborado con fuentes oficiales y citadas; consulte la versión actual en verotrip.com antes de viajar.",it:"Compilato da fonti ufficiali e citate; controllate la versione aggiornata su verotrip.com prima di partire.",ru:"Составлено по официальным и указанным источникам; перед поездкой проверьте актуальную версию на verotrip.com.",ar:"جُمعت من مصادر رسمية ومذكورة؛ راجع النسخة المحدثة على verotrip.com قبل السفر.",zh:"根据官方及所列来源整理；出发前请在 verotrip.com 查看最新版本。",ja:"公式および記載の情報源をもとに作成。出発前に verotrip.com で最新版をご確認ください。"},
+  yerYe:{tr:"Nerede yenir",en:"Where to eat",de:"Wo essen",fr:"Où manger",nl:"Waar eten",es:"Dónde comer",it:"Dove mangiare",ru:"Где поесть",ar:"أين تأكل",zh:"去哪儿吃",ja:"どこで食べるか"},
+  adet:{tr:"Sofra adetleri",en:"Dining customs",de:"Tischsitten",fr:"Usages à table",nl:"Tafelgewoonten",es:"Costumbres en la mesa",it:"Usanze a tavola",ru:"Застольные обычаи",ar:"آداب المائدة",zh:"用餐习俗",ja:"食事の習慣"},
+  icecek:{tr:"İçecekler ve akşam",en:"Drinks and evenings",de:"Getränke und Abende",fr:"Boissons et soirées",nl:"Drankjes en avonden",es:"Bebidas y noches",it:"Bevande e serate",ru:"Напитки и вечер",ar:"المشروبات والسهرات",zh:"饮品与夜生活",ja:"飲み物と夜"},
+  neYenir:{tr:"Ne yenir",en:"What to eat",de:"Was essen",fr:"Que manger",nl:"Wat eten",es:"Qué comer",it:"Cosa mangiare",ru:"Что попробовать",ar:"ماذا تأكل",zh:"吃什么",ja:"何を食べるか"},
+  planla:{tr:"Rota planlayıcı",en:"Route planner",de:"Routenplaner",fr:"Planificateur d’itinéraire",nl:"Routeplanner",es:"Planificador de rutas",it:"Pianificatore di percorsi",ru:"Планировщик маршрута",ar:"مخطط المسار",zh:"路线规划",ja:"ルートプランナー"},
+  plYuru:{tr:"~{m} dk yürüme · ~{k} km",en:"~{m} min walk · ~{k} km",de:"~{m} Min. zu Fuß · ~{k} km",fr:"~{m} min à pied · ~{k} km",nl:"~{m} min lopen · ~{k} km",es:"~{m} min a pie · ~{k} km",it:"~{m} min a piedi · ~{k} km",ru:"~{m} мин пешком · ~{k} км",ar:"~{m} د سيرًا · ~{k} كم",zh:"步行约{m}分钟 · 约{k}公里",ja:"徒歩約{m}分 · 約{k}km"},
+  plUzun:{tr:"uzak: metro, otobüs, tramvay ya da taksi",en:"far: metro, bus, tram or taxi",de:"weit: U-Bahn, Bus, Tram oder Taxi",fr:"loin : métro, bus, tram ou taxi",nl:"ver: metro, bus, tram of taxi",es:"lejos: metro, autobús, tranvía o taxi",it:"lontano: metro, bus, tram o taxi",ru:"далеко: метро, автобус, трамвай или такси",ar:"بعيد: مترو أو حافلة أو ترام أو سيارة أجرة",zh:"较远：地铁、公交、电车或出租车",ja:"遠い：地下鉄・バス・トラム・タクシー"},
+  plNot:{tr:"Süreler kuş uçuşu mesafeden yaklaşık hesaplanır; kesin süre ve hat için Google Maps'i açın.",en:"Times are rough estimates from straight-line distance; open the map for exact times and lines.",de:"Zeiten grob aus Luftlinie geschätzt; genaue Zeiten und Linien in der Karte.",fr:"Durées estimées à vol d’oiseau ; ouvrez la carte pour les horaires et lignes exacts.",nl:"Tijden ruw geschat op basis van hemelsbrede afstand; open de kaart voor exacte tijden en lijnen.",es:"Tiempos estimados en línea recta; abra el mapa para tiempos y líneas exactos.",it:"Tempi stimati in linea d’aria; aprite la mappa per tempi e linee esatti.",ru:"Время оценено по прямой; точное время и маршруты — на карте.",ar:"الأوقات تقديرية حسب المسافة المستقيمة؛ افتح الخريطة للأوقات والخطوط الدقيقة.",zh:"时间按直线距离粗略估算；准确时间和线路请打开地图。",ja:"時間は直線距離からの概算です。正確な時間と路線は地図で確認してください。"},
+  plTum:{tr:"Tüm rotayı Google Maps'te aç",en:"Open the whole route in Google Maps",de:"Ganze Route in Google Maps öffnen",fr:"Ouvrir tout l’itinéraire dans Google Maps",nl:"Hele route openen in Google Maps",es:"Abrir toda la ruta en Google Maps",it:"Apri tutto il percorso in Google Maps",ru:"Открыть весь маршрут в Google Maps",ar:"افتح المسار كاملًا في خرائط Google",zh:"在 Google 地图中打开完整路线",ja:"ルート全体を Google マップで開く"},
+  plUlasim:{tr:"Duraklar arası ulaşım",en:"Getting between stops",de:"Zwischen den Stationen",fr:"Entre les étapes",nl:"Tussen de stops",es:"Entre paradas",it:"Tra le tappe",ru:"Между остановками",ar:"التنقل بين المحطات",zh:"站点之间的交通",ja:"スポット間の移動"},
+  sss:{tr:"Sık sorulan sorular",en:"Frequently asked questions",de:"Häufige Fragen",fr:"Questions fréquentes",nl:"Veelgestelde vragen",es:"Preguntas frecuentes",it:"Domande frequenti",ru:"Частые вопросы",ar:"أسئلة شائعة",zh:"常见问题",ja:"よくある質問"}};
+const zu = k => (ZUI[k]||{})[L] || (ZUI[k]||{}).en || k;
+const zok = x => x && x.kaynak && x.kaynak.url && lt(x.metin || x.aciklama);
+const fotoYer = d => (location.protocol==="file:"?"":"/")+"foto/yer/"+d;
+const zimg = x => { const f = x && x.foto; if (!f || !/^[a-z]{2}-[a-z0-9-]+$/.test(f.d||"")) return ""; const b = fotoYer(f.d);
+  return '<figure class="zimg"><img src="'+b+'-480.webp" srcset="'+b+'-480.webp 480w, '+b+'-800.webp 800w" sizes="(min-width:720px) 300px, 100vw" alt="'+esc(ltAd(x))+'" loading="lazy" decoding="async" width="480" height="300"><figcaption>'+esc(uu("photo"))+': '+(f.sayfa?'<a href="'+esc(f.sayfa)+'" target="_blank" rel="noopener">'+esc(f.sahip||"Wikimedia Commons")+'</a>':esc(f.sahip||""))+(f.lisans?', '+esc(f.lisans):'')+'</figcaption></figure>'; };
+const gmap = q => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const amap = q => "https://maps.apple.com/?q="+encodeURIComponent(q);
+const zmap = x => x && x.harita ? '<p class="zmap"><a href="'+esc(gmap(x.harita))+'" target="_blank" rel="noopener">Google Maps</a><a href="'+esc(amap(x.harita))+'" target="_blank" rel="noopener">'+esc(zu("appleH"))+'</a></p>' : '';
+const rurl = h => ["https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent(h[0])+"&destination="+encodeURIComponent(h[h.length-1])+(h.length>2?"&waypoints="+encodeURIComponent(h.slice(1,-1).join("|")):""), "https://maps.apple.com/?dirflg=w&saddr="+encodeURIComponent(h[0])+"&daddr="+encodeURIComponent(h[h.length-1])];
+const rmap = x => { const h = (x && x.harita)||[]; if (h.length<2) return ""; const u = rurl(h); return '<p class="zmap"><b>'+esc(zu("rotaH"))+':</b><a href="'+esc(u[0])+'" target="_blank" rel="noopener">Google Maps</a><a href="'+esc(u[1])+'" target="_blank" rel="noopener">'+esc(zu("appleH"))+'</a></p>'; };
+// Seçilen pasaportun temsilcilikleri: TR verisi modülde; diğerlerinde yalnız doğrulanmış resmî bulucu (5.12, tarayıcıda açıldı).
+const TEMS = {GB:"https://www.gov.uk/world/embassies", US:"https://www.usembassy.gov/", DE:"https://www.auswaertiges-amt.de/de/reiseundsicherheit/deutsche-auslandsvertretungen"};
+const temsil = (pf, iso) => !pf || pf===iso || pf==="TR" ? "" : '<div class="ztems"><h3>'+esc(zu("temsil"))+'</h3><p>'+(TEMS[pf] ? esc(fmt(zu("temsilT"),{p:cName(pf)}))+' <a href="'+esc(TEMS[pf])+'" target="_blank" rel="noopener">'+esc(zu("temsilL"))+'</a>' : esc(zu("temsilYok")))+'</p></div>';
+function pguide(iso, nm, ft, RH, Z, pf, o){
+  const gz = (RH.gezilecek||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), bg = (Z.bolgeler||[]).filter(x=>x && ltAd(x));
+  if (!gz.length && !bg.length) return "";
+  const img = (d, w, c) => d ? '<img class="'+c+'" src="'+fotoYer(d)+'-'+w+'.webp" alt="" loading="eager">' : "";
+  const cr = f => f ? '<span class="pg-cr">'+esc(uu("photo"))+': '+esc(f.sahip||"")+(f.lisans?', '+esc(f.lisans):'')+'</span>' : "";
+  const mp = x => x.harita ? '<a class="pg-map" href="'+esc(gmap(x.harita))+'">'+esc(zu("haritada"))+' ↗</a>' : "";
+  const fy = (Z.fiyatlar||[]).filter(x=>x && lt(x.kalem) && x.deger), ui = (Z.ulasim_ici||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), kr = (Z.kurallar||[]).filter(x=>x && lt(x.metin));
+  let h = '<div class="pg" aria-hidden="true"><section class="pg-cover">'+(ft?'<img class="pg-cbg" src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+bg.map(x=>esc(ltAd(x).replace(/\s*\(.*\)$/,""))).join(" · ")+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2]):'')+'</div></div></section>';
+  h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("bakista"))+'</h2>'+(Z.tanitim && lt(Z.tanitim.metin)?'<p class="pg-lead">'+esc(lt(Z.tanitim.metin))+'</p>':'')+
+    (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
+    (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</table></div>':'')+
+    (kr.length?'<div class="pg-box pg-red"><h3>'+esc(zu("kurallar"))+'</h3><ul>'+kr.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>';
+  { const ya = (Z.yeme_adet||[]).filter(x=>x && lt(x.metin)); if (ya.length) h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("yeme"))+'</h2><div class="pg-box pg-sand"><h3>'+esc(zu("adet"))+'</h3><ul>'+ya.filter(x=>x.tur!=="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>'+(ya.some(x=>x.tur==="icecek")?'<div class="pg-box pg-blue"><h3>'+esc(zu("icecek"))+'</h3><ul>'+ya.filter(x=>x.tur==="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>'; }
+  bg.forEach(b=>{ const pl = gz.filter(x=>x.bolge===b.id), ro = (Z.rotalar||[]).filter(r=>r.bolge===b.id && lt(r.ad)), kl = (Z.kalinacak||[]).filter(k=>k.bolge===b.id && ltAd(k)), ye = (Z.yeme_icme||[]).filter(x=>x.bolge===b.id && ltAd(x) && lt(x.aciklama)), yr = (Z.yeme_yer||[]).filter(x=>x.bolge===b.id && ltAd(x));
+    h += '<section class="pg-page pg-city"><div class="pg-hero">'+img(b.foto && b.foto.d, 800, "pg-himg")+'<div class="pg-htxt"><span class="pg-kick">'+esc(nm)+'</span><h2>'+esc(ltAd(b).replace(/\s*\(.*\)$/,""))+'</h2></div></div>'+cr(b.foto)+'<p class="pg-lead">'+esc(lt(b.aciklama))+'</p>'+
+      ro.map(r=>'<div class="pg-box pg-sand"><h3>'+esc(lt(r.ad))+'</h3><ol>'+(r.adimlar||[]).filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+((r.harita||[]).length>1?'<a class="pg-map" href="'+esc(rurl(r.harita)[0])+'">'+esc(zu("rotaH"))+' ↗</a>':'')+'</div>').join("")+
+      (Z.planlayici||[]).filter(r=>r.bolge===b.id && lt(r.ad)).map(plRoute).join("").replace(/<p class="src2">[\s\S]*?<\/p>/g,"").replace(/<p class="zmap">[\s\S]*?<\/p>/g,"")+
+      (pl.length?'<h3 class="pg-sub">'+esc(uu("secSee"))+'</h3><div class="pg-cards">'+pl.map(x=>'<article class="pg-card">'+img(x.foto && x.foto.d, 480, "")+'<div><h4>'+esc(ltAd(x))+'</h4><p>'+esc(lt(x.aciklama))+'</p>'+mp(x)+cr(x.foto)+'</div></article>').join("")+'</div>':'')+
+      (ye.length?'<h3 class="pg-sub">'+esc(zu("neYenir"))+'</h3><div class="pg-cards">'+ye.map(x=>'<article class="pg-card">'+img(x.foto && x.foto.d, 480, "")+'<div><h4>'+esc(ltAd(x))+'</h4><p>'+esc(lt(x.aciklama))+'</p>'+cr(x.foto)+'</div></article>').join("")+'</div>':'')+
+      (yr.length?'<div class="pg-box pg-green"><h3>'+esc(zu("yerYe"))+'</h3><ul>'+yr.map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+' '+mp(x)+'</li>').join("")+'</ul></div>':'')+
+      (kl.length?'<h3 class="pg-sub">'+esc(zu("kalinacak"))+'</h3><ul class="pg-stay">'+kl.map(x=>'<li><b>'+esc(ltAd(x))+'</b> <span class="pg-tag">'+esc(lt(x.kime))+'</span><br>'+esc(lt(x.aciklama))+' '+mp(x)+'</li>').join("")+'</ul>':'')+'</section>'; });
+  const ac = (((RH.pratik||{}).kart)||[]).filter(x=>x && x.k==="acil" && ltk(x.v));
+  h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("acilT"))+'</h2>'+(ac.length?'<div class="pg-box pg-red pg-big">'+ac.map(x=>esc(ltk(x.v))).join("<br>")+'</div>':'')+
+    '<div class="pg-box pg-blue"><h3>'+esc(zu("temsil"))+'</h3>'+(pf==="TR" && o.tk && o.tk.length ? '<ul>'+o.tk.map(t=>'<li>'+esc(tkAd(t))+'</li>').join("")+'</ul>' : pf && pf!==iso && TEMS[pf] ? '<p>'+esc(fmt(zu("temsilT"),{p:cName(pf)}))+'<br>'+esc(TEMS[pf])+'</p>' : '<p>'+esc(zu("temsilYok"))+'</p>')+'</div>'+
+    '<p class="pg-note">'+esc(zu("pgNot"))+'</p></section></div>';
+  return h;
+}
+const hav = (a,b) => { const r = Math.PI/180, dl = (b.lat-a.lat)*r, dn = (b.lon-a.lon)*r, x = Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2; return 12742*Math.asin(Math.sqrt(x)); };
+const nnOrd = ds => { const o = [ds[0]], r = ds.slice(1); while (r.length){ const l = o[o.length-1]; let bi = 0; r.forEach((d,i)=>{ if (hav(l,d) < hav(l,r[bi])) bi = i; }); o.push(r.splice(bi,1)[0]); } return o; };
+const plSvg = (ds, lab) => { const la = ds.map(d=>d.lat), lo = ds.map(d=>d.lon), a = Math.min(...la), b = Math.max(...la), c = Math.min(...lo), e = Math.max(...lo), k = Math.cos((a+b)/2*Math.PI/180), W = Math.max((e-c)*k, 1e-4), H = Math.max(b-a, 1e-4), sc = Math.min(560/W, 300/H), P = d=>[24+(d.lon-c)*k*sc, 24+(b-d.lat)*sc];
+  return '<svg class="plsvg" viewBox="0 0 '+Math.round(W*sc+48)+' '+Math.round(H*sc+48)+'" role="img" aria-label="'+esc(lab)+'"><polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" points="'+ds.map(d=>P(d).map(v=>v.toFixed(1)).join(",")).join(" ")+'"/>'+ds.map((d,i)=>{ const q = P(d); return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="11"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+(i+1)+'</text>'; }).join("")+'</svg>'; };
+const plDur = ds => ds.filter(d=>d && ltAd(d) && isFinite(d.lat) && isFinite(d.lon));
+const plRoute = x => { const ds = nnOrd(plDur(x.duraklar||[])); if (ds.length<2) return ""; const g = rurl(ds.map(d=>d.harita || ltAd(d)))[0];
+  return '<div class="plr"><h3>'+esc(lt(x.ad))+'</h3><div class="plmap" data-p="'+esc(JSON.stringify(ds.map(d=>[+d.lat,+d.lon,ltAd(d),gmap(d.harita||ltAd(d)),amap(d.harita||ltAd(d))])))+'" data-a="'+esc(zu("appleH"))+'">'+plSvg(ds, lt(x.ad))+'</div>'+'<ol class="plist">'+ds.map((d,i)=>{ let leg = ""; if (i){ const km = hav(ds[i-1], d)*1.3, m = Math.max(5, Math.round(km/4.5*60/5)*5); leg = '<span class="pleg">↓ '+esc(fmt(zu("plYuru"),{m:m, k:km.toFixed(1)}))+(m>20?' · '+esc(zu("plUzun")):'')+'</span>'; }
+    return (leg?'<li>'+leg.replace('<span class="pleg">','<span class="pleg" style="grid-column:2">')+'</li>':'')+'<li><span class="pn">'+(i+1)+'</span><div><b>'+esc(ltAd(d))+'</b>'+(lt(d.not)?' <span class="pnt">· '+esc(lt(d.not))+'</span>':'')+zmap(d)+'</div></li>'; }).join("")+'</ol><p class="zmap"><a href="'+esc(g)+'" target="_blank" rel="noopener">'+esc(zu("plTum"))+' ↗</a></p>'+[...new Set(ds.map(d=>d.kaynak && d.kaynak.url))].filter(Boolean).map(u=>srcA(ds.find(d=>d.kaynak && d.kaynak.url===u).kaynak, x.kontrol)).join("")+'</div>'; };
+const zcards = (xs, ex) => '<ul class="zcards">'+xs.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+(ex?ex(x):'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
+// Ortak tur bağlantısı (Viator): bağlantı olduğu gibi, "Reklam" etiketli; vize bloğundan uzak bölümlerde.
+const vtur = (Z, b, k, ad) => { const t = (Z.turlar||[]).find(y=>y.bolge===b && y.tur===k && /^https:\/\//.test(y.url||"")); return t && ad ? '<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(t.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(fmt(zu(k==="yemek"?"turYemek":"turGenel"),{s:ad}))+' ↗</a></p>' : ''; };
+// Bölüm içindeki kaynak satırları (src2) bölüm sonunda tek açılıra toplanır; aynı bağlantı bir kez yazılır.
+const srcFold = b => { const xs = [], seen = new Set(); b = b.replace(/<p class="src2">([\s\S]*?)<\/p>/g, (m, i) => { const u = (i.match(/href="([^"]+)"/)||[])[1]; if (u && !seen.has(u)){ seen.add(u); xs.push(i); } return ""; });
+  return xs.length ? b+'<details class="srcs"><summary>'+esc(zu("kaynaklar"))+' ('+xs.length+')</summary><ul>'+xs.map(i=>'<li>'+i+'</li>').join("")+'</ul></details>' : b; };
 function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
@@ -1319,7 +1580,9 @@ function viewCountry(iso){
   // Pasaport ayarı: "Pasaportum: [bayrak] Almanya · değiştir". Bütün satır yerel seçiciyi açar (dokunma alanı 44 px).
   h += '<div class="ppbar"><span class="ppl">'+esc(uu("rtFrom"))+'</span><label class="ppsel">'+(pf?flag(pf):'<span class="flag any">'+ico("pasaport")+'</span>')+'<b>'+esc(pf?cName(pf):uu("pickPass"))+'</b>'+(pf?'<span class="ppchg">'+esc(uu("ppChange"))+'</span>':'')+'<select id="cpass" aria-label="'+esc(uu("rtFrom"))+'">'+(pf?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(pf)+'</select></label>'+(pf?'':'<span class="pphelp">'+esc(uu("ppPickMe"))+'</span>')+'</div></section>';
   // Bölüm atlama çipleri sonda eklenir (yalnız görünen bölümler).
-  const S = [];
+  const S = [], Z = RH.zengin || {};
+  // 0) Tanıtım
+  if (Z.tanitim && lt(Z.tanitim.metin)) S.push(["tanitim", zu("tanitim"), '<p class="zlead">'+esc(lt(Z.tanitim.metin))+'</p><!--HIZLI-->'+(Z.tanitim.kaynaklar||[]).slice(0,2).map(k=>srcA(k, Z.tanitim.kontrol)).join("")]);
   // 1) Giriş ve vize
   const k = [];
   if (trp && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+((L==="tr"?o.vt[1]:ppStay(o.vt[1]))?'<span class="ks">'+esc(L==="tr"?o.vt[1]:ppStay(o.vt[1]))+'</span>':'')+'</a>');
@@ -1352,6 +1615,9 @@ function viewCountry(iso){
   if (o.sg) w.push('<a class="kpi" href="#saglik"><span class="kl">'+esc(uu("health"))+'</span><span class="st '+(["","ok","info","warn","risk"][Math.max(...o.sg.map(x=>x[0]))]||"plan")+'">'+esc(fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}))+'</span></a>');
   const wt = tilesH([["#tavsiye", uu("advices"), "uyarilar"], ["#hava", uu("weather"), "uyarilar"]]);
   S.push(["uyari", uu("secWarn"), (w.length?'<div class="kpis">'+w.join("")+'</div>':'')+(wt?'<div class="tiles">'+wt+'</div>':'')]);
+  { const kr = (Z.kurallar||[]).filter(zok); if (kr.length) S.push(["kurallar", zu("kurallar"), '<ul class="zrules">'+kr.map(x=>'<li class="'+(x.tur==="yasak"?"yasak":"gelenek")+'"><span class="zt">'+esc(zu(x.tur==="yasak"?"yasak":"gelenek"))+'</span>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>']); }
+  { const pa = Z.para || {}, rows = ["birim","kart","nakit","bahsis"].map(k=>[k, pa[k]]).concat([["priz", Z.priz]]).filter(r=>zok(r[1]));
+    if (rows.length) S.push(["para", zu("para"), '<ul class="zcards">'+rows.map(r=>'<li><h3>'+esc(zu(r[0]))+'</h3><p>'+esc(lt(r[1].metin))+'</p>'+srcA(r[1].kaynak, r[1].kontrol)+'</li>').join("")+'</ul>']); }
   // 3) Pratik bilgiler: para, priz, saat dilimi, acil numaralar, dil, trafik yönü. Her satırın kaynağı görünür.
   const ek = o.ek || {}, pk = (pr.kart||[]).filter(x=>x && ltk(x.v));
   if (ek.para && !pk.some(x=>x.k==="para")) pk.unshift({k:"para", v:ek.para, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
@@ -1365,7 +1631,7 @@ function viewCountry(iso){
   let fh = hv.length ? '<ul class="alist">'+hv.map(a=>'<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(a))+'</b>'+(a.iata||ltYer(a)?'<small>'+esc([a.iata, ltYer(a)].filter(Boolean).join(" · "))+'</small>':'')+'</a>'+(a.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(a.kontrol))+'</span>':'')+'</li>').join("")+'</ul>' : '';
   const ft2 = tilesH([iso==="TR"?["#havalimani", uu("airports"), "ucak"]:null, o.sila&&trp?["#kara-yolu", uu("sila"), "yol"]:null, o.kapi&&trp?["#kara-yolu-kapilar", uu("gates"), "yol"]:null].filter(Boolean));
   if (ft2) fh += '<div class="tiles">'+ft2+'</div>';
-  S.push(["ucus", uu("secFly"), fh]);
+  S.push(["ucus", zu("oraya"), fh]);
   // 5) Ülke içi ulaşım: metro, tren, otobüs, iç hat, feribot; resmî işletmeci bağlantısıyla.
   // Ticaret 01.12: metro, şehir otobüsü, banliyö reklamsız resmî bilgidir. Ticari kutular (yer.modul "ulasim": şehirlerarası tren/otobüs, feribot,
   // havalimanı transferi, şehir kartı) yalnız bölümün sonunda, kategori başına tek kutu. Resmî ulaşım verisi yoksa bu kutular 6. bölüme geçer.
@@ -1376,29 +1642,52 @@ function viewCountry(iso){
   const tek = xs => xs.sort((a,b)=>ks(a)-ks(b)).filter((a,i,ys)=>!a.kategori || ys.findIndex(b=>b.kategori===a.kategori)===i);
   const isMv = a => ((a.yer||{}).modul||[]).includes("ulasim"), uyar = a => { const u = (a.yer||{}).ulke; return !u || !u.length || u.some(x=>x==="*"||x===iso); };
   const mads = mv.length ? tek((ULKE.ort||[]).filter(a=>isMv(a) && uyar(a))) : [];
-  S.push(["ulasim", uu("secMove"), mv.length ? '<ul class="alist">'+mv.sort((a,b)=>MV.indexOf(a.tur)-MV.indexOf(b.tur)).map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(x))+'</b><small>'+esc([uu("mv_"+x.tur)||"", ltYer(x)].filter(Boolean).join(" · "))+'</small></a>'+(x.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(x.kontrol))+'</span>':'')+'</li>').join("")+'</ul>'+(mads.length?'<div class="adgrid adsep">'+mads.map(a=>adBox(a, "kutu-ulasim-"+iso, mads.length, cName(iso))).join("")+'</div>':'') : '']);
+  S.push(["ulasim", zu("ulasimIci"), mv.length ? '<ul class="alist">'+mv.sort((a,b)=>MV.indexOf(a.tur)-MV.indexOf(b.tur)).map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(x))+'</b><small>'+esc([uu("mv_"+x.tur)||"", ltYer(x)].filter(Boolean).join(" · "))+'</small></a>'+(x.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(x.kontrol))+'</span>':'')+'</li>').join("")+'</ul>'+((Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x)).length ? zcards((Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x))) : '') : ((Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x)).length ? zcards((Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x))) : '')]);
   // 6) Konaklama, araç ve bilet: "Reklam" etiketli ortak kutuları; vize ve resmî bilgiden ayrı bölüm (Ticaret ve Hukuk kuralı).
   const cads = tek((ULKE.ort||[]).filter(a=>(isMv(a) ? !mv.length && uyar(a) : ((a.yer||{}).ulke||[]).some(x=>x==="*"||x===iso))));
-  S.push(["ortak", uu("secStay"), cads.length ? '<div class="adgrid">'+cads.map(a=>adBox(a, "kutu-ulke-"+iso, cads.length, cName(iso))).join("")+'</div>' : '', "adsep"]);
+  // Yeni yapı (5.12): ortak önerileri ayrı bölümde değil, ilgili bölümün sonunda (konaklama → nerede kalınır, tur → gezi, transfer → oraya ulaşım, tren/araç → ülke içi ulaşım).
+  const ADYER = {konaklama:["kalinacak","bolgeler","gezi"], tur:["gezi","bolgeler","rotalar"], transfer:["ucus"], ulasim:["ulasim","ucus"], arac:["ulasim","ucus"]};
+  const cads2 = tek((ULKE.ort||[]).filter(a=>uyar(a) && (!isMv(a) || true)));
+  { const bg = (Z.bolgeler||[]).filter(x=>zok(x) && ltAd(x)); if (bg.length) S.push(["bolgeler", zu("gezi2"), zcards(bg, x=>vtur(Z, x.id, "genel", ltAd(x).replace(/\s*\(.*\)$/,"")))]); }
   // 7) Gezilecek yerler: kaynaklı kısa rehber; her maddenin kaynağı görünür. Ad ve açıklama yalnız sayfanın dilinde (Kalite şartı).
   const gz = (RH.gezilecek||[]).filter(x=>x && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
-  S.push(["gezi", uu("secSee"), gz.length ? '<ol class="glist">'+gz.map(x=>'<li><h3>'+esc(ltAd(x))+'</h3>'+(ltYer(x)?'<p class="ks">'+esc(ltYer(x))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ol>' : '']);
+  S.push(["gezi", Z.bolgeler && Z.bolgeler.length ? uu("secSee") : zu("gezi2"), gz.length ? '<ol class="glist">'+gz.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3>'+(ltYer(x)?'<p class="ks">'+esc(ltYer(x))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ol>' : '']);
+  { const ym = (Z.yeme_icme||[]).filter(x=>zok(x) && ltAd(x)), yy = (Z.yeme_yer||[]).filter(x=>zok(x) && ltAd(x)), ya = (Z.yeme_adet||[]).filter(x=>zok(x)), al = xs => '<ul class="zadet">'+xs.map(x=>'<li>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
+    const bn = id => { const b = (Z.bolgeler||[]).find(y=>y.id===id); return b ? ltAd(b).replace(/\s*\(.*\)$/,"") : ""; }, grp = [...new Set(ym.map(x=>x.bolge||""))];
+    if (ym.length) S.push(["yeme", zu("yeme"), '<div class="zye">'+(grp.length>1 ? grp.map(g=>(bn(g)?'<h3 class="zsub">'+esc(bn(g))+'</h3>':'')+zcards(ym.filter(x=>(x.bolge||"")===g))+vtur(Z, g, "yemek", bn(g))).join("") : zcards(ym))+
+      (yy.length?'<h3 class="zsub">'+esc(zu("yerYe"))+'</h3>'+zcards(yy):'')+
+      (ya.filter(x=>x.tur!=="icecek").length?'<h3 class="zsub">'+esc(zu("adet"))+'</h3>'+al(ya.filter(x=>x.tur!=="icecek")):'')+
+      (ya.filter(x=>x.tur==="icecek").length?'<h3 class="zsub">'+esc(zu("icecek"))+'</h3>'+al(ya.filter(x=>x.tur==="icecek")):'')+'</div>']); }
+  { const ro = (Z.rotalar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.ad) && (x.adimlar||[]).some(y=>lt(y))); if (ro.length) S.push(["rotalar", zu("rotalar"), ro.map(x=>'<div class="zroute"><h3>'+esc(lt(x.ad))+'</h3><ol>'+x.adimlar.filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+rmap(x)+srcA(x.kaynak, x.kontrol)+'</div>').join("")]); }
+  { const kl = (Z.kalinacak||[]).filter(x=>zok(x) && ltAd(x)); if (kl.length) S.push(["kalinacak", zu("kalinacak"), '<ul class="zcards">'+kl.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3>'+(lt(x.sehir)?'<p class="ks">'+esc(lt(x.sehir))+'</p>':'')+(lt(x.kime)?'<p><b>'+esc(zu("kime"))+':</b> '+esc(lt(x.kime))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+(x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗</a></p>':'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>']); }
+  { const fy = (Z.fiyatlar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.kalem) && x.deger); if (fy.length) S.push(["butce", zu("butce"), '<table class="ztable"><thead><tr><th>'+esc(zu("kalem"))+'</th><th>'+esc(zu("fiyat"))+'</th></tr></thead><tbody>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+(lt(x.not)?'<br><small class="muted">'+esc(lt(x.not))+'</small>':'')+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</tbody></table>'+fy.map(x=>srcA(x.kaynak, x.kontrol)).join("")]); }
+  { const pl = (Z.planlayici||[]).filter(x=>x && lt(x.ad)), pu = Z.planlayici_ulasim || {}; if (pl.length) S.push(["planla", zu("planla"), pl.map(plRoute).join("")+'<div class="plbox"><b>'+esc(zu("plUlasim"))+'</b>'+["toplu","taksi"].filter(k=>pu[k] && lt(pu[k].metin)).map(k=>'<p>'+esc(lt(pu[k].metin))+'</p>'+srcA(pu[k].kaynak, pu[k].kontrol)).join("")+'<p class="pnt">'+esc(zu("plNot"))+'</p>'+(pu.koordinat?srcA(pu.koordinat, ""):'')+'</div>']); }
   // 8) Ne zaman gidilir: aylık iklim (resmî meteoroloji) ve resmî tatiller.
   const ik = pr.iklim && (pr.iklim.aylar||[]).length===12 ? pr.iklim : null, tt = (pr.tatiller||[]).filter(x=>x && x.tarih && lt(x.ad));
-  let wh = '';
+  let wh = (Z.mevsimler||[]).filter(zok).map(x=>'<p>'+esc(lt(x.metin))+'</p>'+srcA(x.kaynak, x.kontrol)).join("");
   if (ik){ const mf = new Intl.DateTimeFormat(L, {month:"short"});
     wh += '<div class="clim" role="table" aria-label="'+esc(uu("climT"))+'"><div role="row"><span role="columnheader"></span>'+ik.aylar.map((m,i)=>'<span role="columnheader">'+esc(mf.format(new Date(2026, i, 15)))+'</span>').join("")+'</div>'+
       [["max","climMax","°"],["min","climMin","°"],["yagis","climRain"," mm"]].filter(r=>ik.aylar.some(m=>m[r[0]]!=null)).map(r=>'<div role="row"><span role="rowheader">'+esc(uu(r[1]))+'</span>'+ik.aylar.map(m=>'<span role="cell">'+(m[r[0]]==null?"–":esc(String(Math.round(m[r[0]])))+r[2])+'</span>').join("")+'</div>').join("")+'</div>'+srcA(ik.kaynak, ik.kontrol); }
   if (tt.length) wh += '<h3>'+esc(uu("holidays"))+'</h3><ul class="mlist hol">'+tt.map(x=>'<li><b>'+esc(dmy(x.tarih))+'</b> '+esc(lt(x.ad))+'</li>').join("")+'</ul>'+srcA(pr.tatil_kaynak || (tt[0]||{}).kaynak, pr.tatil_kontrol || (tt[0]||{}).kontrol);
   S.push(["zaman", uu("secWhen"), wh]);
+  { const sq = (Z.sss||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.soru) && lt(x.cevap)); if (sq.length) S.push(["sss", zu("sss"), '<div class="zsss">'+sq.map(x=>'<details><summary>'+esc(lt(x.soru))+'</summary><p>'+esc(lt(x.cevap))+'</p>'+srcA(x.kaynak, x.kontrol)+'</details>').join("")+'</div>']); }
   // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.
   const pp = tilesH([["#kontrol", uu("prep"), "planlama"]]);
   S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+'<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button><p class="muted">'+esc(uu("pdfD"))+'</p></div>']);
+  const ORD = ["tanitim","vize","uyari","bolgeler","gezi","rotalar","planla","ucus","ulasim","kalinacak","yeme","butce","para","pratik","kurallar","zaman","sss","hazirlik"];
+  S.sort((a,b)=>{ const i = ORD.indexOf(a[0]), j = ORD.indexOf(b[0]); return (i<0?50:i)-(j<0?50:j); });
+  const bolum = id => S.find(x=>x[0]===id && x[2]);
+  cads2.forEach(a=>{ const yer = (ADYER[a.kategori]||[]).map(bolum).find(Boolean); if (yer) yer[2] += adBox(a, "kutu-"+yer[0]+"-"+iso, 1, cName(iso)); });
+  { const t = bolum("tanitim"), hz = pk.filter(x=>["para","dil","saat"].includes(x.k)); if (t) t[2] = t[2].replace("<!--HIZLI-->", hz.length ? '<ul class="zfacts">'+hz.map(x=>'<li><b>'+esc(pkl(x))+'</b>'+esc(ltk(x.v) || tx(x.v))+'</li>').join("")+'</ul>' : ""); }
+  S.forEach(x=>{ if (x[2] && x[0]!=="vize") x[2] = srcFold(x[2]); });
+  { const pb = bolum("pratik"); if (pb) pb[2] += temsil(pf, iso); }
   const on = S.filter(x=>x[2]);
+  h += '<div class="pcover" aria-hidden="true"><div class="pcb">VeroTrip</div>'+(ft?'<img src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pct">'+flag(iso,"big")+'<div><h1>'+esc(nm)+'</h1><p class="pcs">'+esc(zu("cep"))+'</p></div></div><h2>'+esc(zu("icind"))+'</h2><ol>'+on.filter(x=>x[0]!=="hazirlik").map(x=>'<li>'+esc(x[1])+'</li>').join("")+'</ol><p class="pcd">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?' · '+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2]):'')+'</p></div>';
   h += '<nav class="jump cjump" aria-label="'+esc(nm)+'">'+on.map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
   // Yazdırmada yalnız bağlantı kutusu (modül kısayolu) taşıyan bölüm boş başlık bırakmasın.
   const yalnizKisayol = b => !b.replace(/<div class="tiles">[\s\S]*?<\/a><\/div>/g, "").replace(/<div class="cpdf">[\s\S]*$/, "").trim();
   h += on.map(x=>csec(x[0], x[1], x[2], [x[3], yalnizKisayol(x[2]) ? "noprint" : ""].filter(Boolean).join(" "))).join("");
+  h += pguide(iso, nm, ft, RH, Z, pf, o);
   h += '<p class="ponly pnote">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+'</p>';
   return h;
 }

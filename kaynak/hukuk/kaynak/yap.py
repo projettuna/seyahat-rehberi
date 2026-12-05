@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tr_en import TR, EN
 from ceviri_1 import DE, FR, NL, ES
 from ceviri_2 import IT, RU, AR, ZH, JA
+from harita import HARITA
 
 # Çerez sayfasının 2. paragrafı (eskisi aktarımı "açık rızaya dayanır" diye risk bilgisi vermeden anlatıyordu;
 # KVKK md. 9/6-a açık rızanın muhtemel riskler bildirilerek alınmasını şart koşar).
@@ -91,6 +92,7 @@ for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", 
     import copy; d["gizlilik"] = copy.deepcopy(d["gizlilik"])
     v = d["gizlilik"]["bolumler"][0][1]; v[0] = v[0] + " " + KUNYE_VERI["adres"] + " · " + KUNYE_VERI["tel"]
     d["gizlilik"]["bolumler"][4][1].append(ROTA[l])
+    d["gizlilik"]["bolumler"][4][1].append(HARITA[l])
     d["gizlilik"]["bolumler"][6][1].append(ORTAK[l])
     # OLCUM yalnız ortak_tik ölçümü sitede olunca eklenir (Hukuk 5.12)
     for k in ("gizlilik", "kosullar"):

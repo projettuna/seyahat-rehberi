@@ -1,0 +1,20 @@
+# Ülke sayfası yer/semt fotoğrafları: foto/yer/liste.json değişince Commons'tan indirir, lisans bilgisini yazar, aynı dala işler.
+name: Yer fotograflari
+on:
+  push:
+    branches: ["claude/project-thread-mnwqpr"]
+    paths: ["foto/yer/liste.json", "foto/yer/indir.py", ".github/workflows/foto-yer.yml"]
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
+      - run: python3 foto/yer/indir.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add foto/yer/
+          git diff --cached --quiet || (git commit -m "Yer fotoğrafları (Wikimedia Commons)" && (git push || (git pull --no-rebase --no-edit -X ours && git push)))

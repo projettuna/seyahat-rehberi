@@ -1181,7 +1181,7 @@ function viewPrices(s){
   return h;
 }
 // Türkiye'ye özel modül (yama 2): kapsam etiketi Türkiye'ye özel olanlar, Türk vatandaşlarına yönelik olanlar ve sihirbaz.
-const TRK = ["gumruk","tr-konsolosluk","yabanci-konsolosluk","uyari-yabanci","kapilar","yol-liste","etkinlik","guvenli-yerler","vize-giris","kontrol","esim","sila","para-ipucu"];
+const TRK = ["uyari-turk","gumruk","tr-konsolosluk","yabanci-konsolosluk","uyari-yabanci","kapilar","yol-liste","etkinlik","guvenli-yerler","vize-giris","kontrol","esim","sila","para-ipucu"];
 const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || TRK.includes(f.k) || ["scOut","scIn","scTr"].includes(SCOPE[f.mod+"-"+(f.hash||DEF_SUB[f.mod]||"")] || SCOPE[f.mod]);
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
@@ -1406,7 +1406,7 @@ async function flagCols(iso){
 }
 function heroBg(x){
   const el = document.getElementById("hbg"), cap = document.getElementById("hcap"), hero = el && el.parentNode; if (!el) return;
-  const hasF = i => !!(i && ((ULKE.ulkeler[i]||{}).ft || (ULKE.ftek||{})[i])), hp = (YAPI.populer||[]).filter(i=>(ULKE.ulkeler[i]||{}).ft).slice(0,6), rs = typeof RS==="object" && RS ? RS : {}, iso = (typeof x==="string" && x) || [rs.to, rs.from].find(hasF) || (hp.length ? hp[Math.floor(Date.now()/864e5) % hp.length] : "GR"), u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
+  const hasF = i => !!(i && ((ULKE.ulkeler[i]||{}).ft || (ULKE.ftek||{})[i])), hp = (YAPI.populer||[]).filter(i=>(ULKE.ulkeler[i]||{}).ft).slice(0,6), rs = typeof RS==="object" && RS ? RS : {}, iso = (typeof x==="string" && x) || rs.from || (hp.length ? hp[Math.floor(Date.now()/864e5) % hp.length] : "GR"), u = iso && (ULKE.ulkeler[iso] || ((ULKE.ftek||{})[iso] ? {ft: ULKE.ftek[iso]} : (iso==='TR' ? {} : null)));
   const off = () => { hero.classList.remove("ph"); el.classList.remove("on","fl"); cap.innerHTML = ""; el.style.backgroundImage = ""; };
   if (!u){ off(); el.dataset.iso = ""; return; }
   if (el.dataset.iso === iso) return; el.dataset.iso = iso;
@@ -1787,7 +1787,7 @@ function viewCountry(iso){
   if (o.tk && trp) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
   if (o.yk && trp) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (e) v += '<div class="ecols">'+e+'</div>';
-  v += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
+  if (trp) v += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
   S.push(["vize", uu("secVisa"), v]);
   // 2) Resmî uyarılar: seyahat tavsiyesi ve sağlık düzeyi, ayrıntı modüllerde.
   const w = [];
@@ -2003,7 +2003,14 @@ function howTo(mod){ const h = HOWTO[mod]; if (!h) return ""; const t = h[L] || 
 // Geri düğmesi: site içinde gezildiyse tarayıcı geçmişi, doğrudan gelindiyse üst sayfa.
 const NAVD = {n:0, pop:0, first:1};
 const backBtn = up => '<button type="button" class="goback" id="goback" data-up="'+esc(up)+'">'+ico("back")+'<span>'+esc(uu("back"))+'</span></button>';
+// Türkiye'ye özel sayfa + yabancı pasaport: içerik yerine not (çapraz kontrol T2). Türkiye'ye giriş vizesi her pasaporta açıktır;
+// Türkiye'ye gelenlere ait sayfalar (gümrük, etkinlik, Türkiye'deki temsilcilikler, para) hedef Türkiye seçiliyse açılır.
+const GATE_T = {"tr": ["Bu sayfa Türkiye bağlantılı yolculuklar için hazırlandı; {p} pasaportuyla sizin için geçerli olmayabilir.", "Yine de göster"], "en": ["This page was prepared for trips connected with Türkiye; it may not apply to you with a passport of {p}.", "Show anyway"], "de": ["Diese Seite wurde für Reisen mit Bezug zur Türkei erstellt; mit einem Pass von {p} trifft sie möglicherweise nicht auf Sie zu.", "Trotzdem anzeigen"], "fr": ["Cette page a été préparée pour les voyages liés à la Türkiye ; avec un passeport de {p}, elle peut ne pas vous concerner.", "Afficher quand même"], "nl": ["Deze pagina is gemaakt voor reizen die met Türkiye te maken hebben; met een paspoort van {p} is ze mogelijk niet op u van toepassing.", "Toch tonen"], "es": ["Esta página se preparó para viajes relacionados con Türkiye; con un pasaporte de {p} puede no ser aplicable a usted.", "Mostrar de todos modos"], "it": ["Questa pagina è stata preparata per i viaggi legati alla Türkiye; con un passaporto di {p} potrebbe non riguardarla.", "Mostra comunque"], "ru": ["Эта страница подготовлена для поездок, связанных с Турцией; с паспортом {p} она может к вам не относиться.", "Всё равно показать"], "ar": ["أُعدّت هذه الصفحة للرحلات المرتبطة بتركيا؛ وقد لا تنطبق عليك بجواز سفر {p}.", "اعرض على أي حال"], "zh": ["本页面是为与土耳其相关的行程准备的；持{p}护照时可能不适用于您。", "仍然显示"], "ja": ["このページはトルコに関係する旅行向けに作成されています。{p}のパスポートでは当てはまらない場合があります。", "それでも表示"]}, GATE_OK = {}, GATE_IN = ["gumruk","yabanci-konsolosluk","etkinlik","para-ipucu","uyari-yabanci","guvenli-yerler"];
+const gateOn = (fm, key) => { const pf = RS.from || ""; return !!(pf && pf!=="TR" && fm && fm.k!=="vize-giris" && trOnly(fm) && !GATE_OK[key] && !(RS.to==="TR" && (GATE_IN.includes(fm.k) || ["scIn","scTr"].includes(SCOPE[key] || SCOPE[fm.mod])))); };
+const gateBox = key => { const t = GATE_T[L] || GATE_T.en, u = DSEC.find(s=>s.id==="ulkeler"); return '<section class="sechead gate"><p class="lede">'+esc(fmt(t[0],{p:cName(RS.from)}))+'</p><a class="lrow" href="#ulkeler"><span>'+esc(u?sAd(u):"")+'</span>'+ico("arrow","arrow")+'</a><button type="button" class="lrow" data-gate="'+esc(key)+'"><span>'+esc(t[1])+'</span>'+ico("arrow","arrow")+'</button></section>'; };
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-gate]"); if (!b) return; GATE_OK[b.dataset.gate] = 1; show(); });
 function show(keepScroll){
+  let gated = false;
   if (NAVD.first) NAVD.first = 0; else if (NAVD.pop){ NAVD.n = Math.max(0, NAVD.n-1); NAVD.pop = 0; } else NAVD.n++;
   const r = parse();
   let cur = "ana", ttl = null;
@@ -2016,11 +2023,13 @@ function show(keepScroll){
     host.hidden = false; document.body.classList.add("mod");
     const sec = DSEC.find(s=>s.id===cur); ttl = fm ? fAd(fm) : mAd(r.mod);
     view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+howTo(r.mod);
-    const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) topNow();
+    gated = gateOn(fm, r.mod+"-"+want0);
+    if (gated){ host.hidden = true; document.body.classList.remove("mod"); view.innerHTML = '<div class="backbar">'+backBtn("ana")+'</div>'+gateBox(r.mod+"-"+want0); if(!keepScroll) window.scrollTo(0,0); }
+    else { const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) topNow();
     const want = r.sub || DEF_SUB[r.mod] || "";
     const ready = f.contentDocument && f.contentDocument.readyState==="complete" && String(f.contentWindow.location.href).indexOf("srcdoc")>-1;
     if (ready){ if (want && f.contentWindow.location.hash.slice(1) !== want){ f.contentWindow.location.hash = want; if(!keepScroll) window.scrollTo(0,0); } }
-    else if (want) f.dataset.pending = want;
+    else if (want) f.dataset.pending = want; }
   } else {
     host.hidden = true; document.body.classList.remove("mod");
     const bb = up => '<div class="backbar">'+backBtn(up)+'</div>';
@@ -2034,7 +2043,7 @@ function show(keepScroll){
   { const tb = document.getElementById("tbtn"); if (tb) tb.classList.toggle("on", TOOLS.includes(cur)); }
   // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
-  if (sb) sb.hidden = !own;
+  if (sb) sb.hidden = !own || gated;
   document.title = own && VT.title ? VT.title : (ttl ? ttl+" · VeroTrip" : "VeroTrip · "+ui("h1"));
   pathLinks(); renderChip();
 }

@@ -1,0 +1,51 @@
+# Çapraz kontrolün canlı siteye karşı koşusu (elle başlatılır): verotrip.com'u seçilen pasaportlarla gezer,
+# ana sayfa ekran görüntülerini ve raporu "capraz-canli" dalına yazar (bulut oturumları artifact indiremediği için dal).
+# Dal her koşuda baştan yazılır; main'e ve siteye dokunmaz.
+name: Capraz kontrol (canli)
+on:
+  workflow_dispatch:
+    inputs:
+      pasaportlar:
+        description: "Pasaportlar, virgülle (ör. TN,GR,DE,IN,BR,KE)"
+        default: "TN,GR,DE,US,JP,IN"
+      diller:
+        description: "Diller, virgülle"
+        default: "tr"
+permissions:
+  contents: write
+concurrency: { group: capraz-canli, cancel-in-progress: true }
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Canlı siteyi pasaportlarla gez
+        env:
+          BASE: https://verotrip.com
+          PASAPORT: ${{ inputs.pasaportlar }}
+          DILLER: ${{ inputs.diller }}
+          FOTO: "1"
+          GORUNTU: cikti
+        run: |
+          set +e
+          node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log
+          mkdir -p cikti; cp capraz-sonuc.md cikti/rapor.md
+          curl -s https://verotrip.com/sw.js | grep -o 'vt-[0-9-]*-[0-9a-f]*' | head -1 > cikti/surum.txt
+          cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          echo "KOD=$k" >> "$GITHUB_ENV"
+      - name: Sonuçları capraz-canli dalına yaz
+        run: |
+          cd cikti
+          git init -q -b capraz-canli
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -q -m "Çapraz kontrol canlı koşusu ${GITHUB_RUN_ID} (çıkış $KOD)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" capraz-canli
+      - name: Sonuç
+        run: exit "$KOD"

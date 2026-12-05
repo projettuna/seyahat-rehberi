@@ -1,11 +1,4 @@
 {
  "_not": "Çapraz kontrolün (capraz-test.js) bildiği, sahibine iletilmiş sorunlar. Uyarı olarak raporlanır, PR'ı düşürmez; listede olmayan YENİ ihlal kırmızı yapar. Düzelen kaydı silin. 'anahtar' bulgu satırının (kural | adres | açıklama) bir parçasıdır. 'desen' verilirse düzenli ifade olarak eşleştirilir.",
- "sorunlar": [
-  {
-   "desen": "T1 turkiye-ozel \\| /[a-z]{2}/hava/",
-   "sahip": "Ürün ve Site",
-   "tarih": "2026-12-05",
-   "not": "Hava modülündeki Türkiye (MGM, Türk meteoroloji servisi) bölümü yabancı pasaportta da görünüyor (11 dil); modül pasaporta duyarlı olunca bu kayıt silinecek."
-  }
- ]
+ "sorunlar": []
 }

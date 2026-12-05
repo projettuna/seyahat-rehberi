@@ -980,3 +980,10 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
 
 /* Ana sayfada tek arama (Tuna 5.12): kahraman araması ülke + şehir arar, üst çubuk araması yalnız iç sayfalarda. */
 body:has(.hero.hq) .hsearch,body:has(.hero.hq) .hsbtn{display:none!important}
+
+/* Boşluk ritmi (Tuna 5.12 "çok dip dibe"): şehir girişinde bilgi kartları tam genişlik ve aralıklı, PDF düğmesi ve katlanır başlıklardan önce nefes payı. Düzen testi en az 6 px arayı denetler. */
+.zfacts.stf{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.zfacts.stf li{padding:12px 14px;line-height:1.45}
+.stintro .cpdf{margin:20px 0 0}
+.stintro{margin-bottom:var(--s6)}
+.zcity+.lrow{margin-top:16px}

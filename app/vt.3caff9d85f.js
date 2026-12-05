@@ -911,7 +911,7 @@ function viewGuides(){
   if (!SEHIRLER) return head;
   const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
   return head+Object.keys(by).sort((a,b)=>cName(a).localeCompare(cName(b), L)).map(iso=>'<section class="grp"><h2><a href="#ulke-'+iso.toLowerCase()+'">'+flag(iso)+esc(cName(iso))+'</a></h2><ul class="zcity">'+by[iso].map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li>'+pdfA(iso, x.id, lt(x.ad))+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(zu("cep"))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
+    return '<li>'+pdfA(iso, x.id, lt(x.ad)).replace(' class="lrow"', '')+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(zu("cep"))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
 }
 // Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
 function hqRun(q){

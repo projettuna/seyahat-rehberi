@@ -54,6 +54,12 @@ function denetle(){
     if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)out.push(`${yer}sayfa yatayda taşıyor: ${doc.documentElement.scrollWidth}>${doc.documentElement.clientWidth}px`);
     // 4) Telefonda yatay kayan menü olmaz (Tuna 5.12: bölüm menüsü tek bakışta görünmeli)
     if(innerWidth<=480)for(const e of doc.querySelectorAll('nav,.jump,.cjump,[role=tablist]')){if(e.offsetParent!==null&&e.scrollWidth>e.clientWidth+1)out.push(`${yer}telefonda yatay kayan menü: ${ad(e)} ${e.scrollWidth}>${e.clientWidth}px`);}
+    // 5) Telefonda dip dibe kutular (Tuna 5.12 "çok dip dibe"): zemini ya da çerçevesi olan iki kutu arasında en az 6 px boşluk
+    if(innerWidth<=480){const kutuMu=e=>{const s=win.getComputedStyle(e);if(s.position==='fixed'||s.position==='absolute'||s.position==='sticky')return false;const bg=s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.backgroundColor!=='transparent';return bg||parseFloat(s.borderTopWidth)>0||parseFloat(s.borderBottomWidth)>0;};
+      const kk=[...doc.querySelectorAll('#view *, main *')].filter(e=>{if(gizli(e)||e.closest('table'))return false;const r=e.getBoundingClientRect();return r.height>18&&r.width>40&&kutuMu(e);});
+      const dip=new Set();
+      for(const A of kk){const a=A.getBoundingClientRect();for(const B of kk){if(A===B||A.contains(B)||B.contains(A))continue;const b=B.getBoundingClientRect();const g=b.top-a.bottom,x=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+        if(g>-0.5&&g<6&&x>20){const k=ad(A)+' → '+ad(B);if(!dip.has(k)){dip.add(k);out.push(`${yer}telefonda dip dibe kutular (${g.toFixed(0)} px): ${k}`);}}}}}
   };
   tara(document,'');
   document.querySelectorAll('iframe').forEach(f=>{try{f.contentDocument&&tara(f.contentDocument,'modül: ')}catch(e){}});

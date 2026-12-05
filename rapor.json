@@ -1,37 +1,13 @@
 {
- "tarih": "2026-12-05T11:15:22.414Z",
+ "tarih": "2026-12-05T17:57:05.602Z",
  "degisen": [
   {
-   "id": "tavsiye-ca",
-   "url": "https://data.international.gc.ca/travel-voyage/index-updated.json",
-   "modul": "tavsiye",
-   "konu": "Kanada seyahat tavsiyeleri (238 ülke, açık veri)",
-   "son_bilinen": "Gitmeyin (seviye 3) olan ülkeler tavsiyeler.json'da; değişen ülke seviyelerini karşılaştır",
-   "fark": "- {\"metadata\":{\"generated\":{\"timestamp\":1796330415,\"date\":\"2026-12-03 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#.\n+ {\"metadata\":{\"generated\":{\"timestamp\":1796420419,\"date\":\"2026-12-04 #saat#\"}},\"data\":{\"AF\":{\"country-id\":1000,\"country-iso\":\"AF\",\"country-eng\":\"Afghanistan\",\"country-fra\":\"Afghanistan\",\"advisory-state\":3,\"date-published\":{\"timestamp\":1796155603,\"date\":\"2026-12-01 #saat#\",\"asp\":\"2026-12-01T15:#saat#."
-  },
-  {
-   "id": "tavsiye-de",
-   "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
-   "modul": "tavsiye",
-   "konu": "Almanya Reisewarnungen (Auswärtiges Amt açık veri)",
-   "son_bilinen": "warning=1 olan 19 ülke (AF, BY, CF, HT, IQ, IR, LY, ML, MM, NE, PS, RU, SA, SD, SO, SS, SY, UA, YE)",
-   "fark": "- \"lastModified\": 1794318463,\n- \"effective\": 1794319200,\n- \"lastModified\": 1793703223,\n- \"effective\": 1793703600,\n- \"lastModified\": 1793890902,\n- \"effective\": 1793103300,\n- \"lastModified\": 1791884697,\n- \"effective\": 1791811800,\n- \"lastModified\": 1796291154,\n- \"221078\",\n- \"220382\"\n+ \"lastModified\": 1796394690,\n+ \"effective\": 1796395500,\n+ \"lastModified\": 1796397922,\n+ \"effective\": 1796362800,\n+ \"lastModified\": 1796397102,\n+ \"effective\": 1796397300,\n+ \"lastModified\": 1796393040,\n+ \"effective\": 1796392800,\n+ \"lastModified\": 1796393728,\n+ \"effective\": 1796393700,\n+ \"220382\",\n+ \"221078\""
-  },
-  {
-   "id": "tavsiye-uk",
-   "url": "https://www.gov.uk/api/content/foreign-travel-advice",
-   "modul": "tavsiye",
-   "konu": "Birleşik Krallık FCDO Foreign travel advice (content API)",
-   "son_bilinen": "alert_status; büyük bölüm geçersiz kılmaları: Sudan, Somali, Libya, Orta Afrika C., Ukrayna (tamamına yakını gitmeyin), Eritre (zorunlu değilse)",
-   "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f"
-  },
-  {
-   "id": "tavsiye-uk-pratik",
-   "url": "https://www.gov.uk/api/content/foreign-travel-advice/egypt",
-   "modul": "tavsiye",
-   "konu": "FCDO ülke sayfalarındaki pratik konu çapaları (226 ülke, 1327 bağlantı) ve 7 ülkenin para notu (EG, GE, MA, TN, UZ, IN, JO)",
-   "son_bilinen": "Tüm çapalar 29.11.2026'da sayfalarda mevcut. Para notları: EG 5.000 EGP, >10.000 USD beyan (27.10.2026); GE ödeme lari (12.11.2026); MA ≥100.000 MAD beyan (19.08.2026); TN dinar çıkarılamaz (24.07.2026); UZ som yurt dışında yok, karaborsa yasak (19.03.2026); IN >5.000 USD nakit / >10.000 USD nakit+çek beyan (07.10.2026); JO ATM'ler Amman ve büyük şehirlerde (18.11.2026). Ham: tavsiye/ham/uk-pratik.json, notlar: tavsiye/kaynak/para-notlari.json",
-   "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice/egypt\",\"content_id\":\"52e41c89-6f2c-4db6-9370-6d41fb44fd0f\",\"description\":\"FCDO travel advice for Egypt. Includes safety and security, insurance, entry requirements and legal differences. \",\"details\":{\"alert_status\":[\"avoid_all_travel_t\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice/egypt\",\"content_id\":\"52e41c89-6f2c-4db6-9370-6d41fb44fd0f\",\"description\":\"FCDO travel advice for Egypt. Includes safety and security, insurance, entry requirements and legal differences. \",\"details\":{\"alert_status\":[\"avoid_all_travel_t"
+   "id": "etkinlik-goturkiye",
+   "url": "https://goturkiye.com/tr/turkiye-events",
+   "modul": "etkinlik",
+   "konu": "Türkiye'deki yaklaşan etkinlikler, GoTürkiye (Kültür ve Turizm Bakanlığı)",
+   "son_bilinen": "29.11.2026: 40 yaklaşan etkinlik (İstanbul 33, Ankara 4, İzmir 1, Konya 1, Trabzon 1). Yeni etkinlikleri etkinlikler.json'a ekle, bitenler sayfada kendiliğinden gizlenir.",
+   "fark": "- Lang Lang & Genç Müzisyenler\n- İstanbul - Atatürk Kültür Merkezi\n- 02 Ara - 02 Ara / #saat#\n- Tanita Tikaram Konseri\n- 01 Ara / #saat#\n- Lang Lang & Genç Müzisyenler\n- İstanbul - Atatürk Kültür Merkezi\n- 02 Ara / #saat#\n- 2 GÜN KALDI\n- 30. İstanbul Tiyatro Festivali\n- İstanbul - Şehir Geneli\n- 22 Eki Perşembe / 03 Ara Perşembe\n- 3 GÜN KALDI\n- Alphaville Ankara Konseri\n- Ankara - ATO Congresium Kongre ve Sergi Merkezi\n- 04 Ara / #saat#\n- 3 GÜN KALDI\n- Jan Garbarek Group feat. Trilok Gurtu\n- 04 Ara / #saat#\n- 4 GÜN KALDI\n+ Ne Prosto Orchestra – Best of Ne Prosto Pop\n+ Bursa - Merinos Atatürk Kongre ve Kültür Merkezi\n+ 06 Ara / #saat#\n+ 22 GÜN KALDI\n+ 57 GÜN KALDI\n+ 71 GÜN KALDI\n+ Lumina: The Art of Color and Light Exhibition\n+ İzmir - Lucien Arkas Art Center\n+ 02 Eki Cuma / 14 Şub Pazar\n+ 146 GÜN KALDI\n+ 22 Eki Perşembe / 30 Nis Cuma\n+ Ne Prosto Orchestra – Best of Ne Prosto Pop\n+ Bursa - Merinos Atatürk Kongre ve Kültür Merkezi\n+ 06 Ara / #saat#\n+ Ne Prosto Orchestra – Best of Ne Prosto Pop\n+ İzmir - Ahmed Adnan Saygun Sanat Merkezi\n+ 07 Ara / #saat#\n+ Ne Prosto Orchestra – Best of Ne Prosto Pop\n+ Ankara - MEB Şura Salonu\n+ 09 Ara / #saat#\n… toplam 36 satır çıktı, 26 satır geldi"
   },
   {
    "id": "esim-operator",
@@ -40,38 +16,6 @@
    "konu": "Turkcell, Vodafone, Türk Telekom yurt dışı paket fiyatları",
    "son_bilinen": "Turkcell Avrupa Gezgin 1/3/10 GB 300/600/1200 TL, Global 1/3 GB 600/1200, TYG 500 TL/gün; Vodafone Yurt Dışı 1/3/5 GB 299/699/999 (süre yazmıyor), Red Pasaport 599/gün; TT Avrupa Avantaj 2/10 GB 400/1100, Konforlu 1/3 GB 550/1150. Diğer URL'ler: vodafone.com.tr/tarifeler/yurt-disi-paketleri, bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim",
    "fark": ""
-  },
-  {
-   "id": "esim-kur",
-   "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
-   "modul": "esim",
-   "konu": "TCMB USD döviz satış kuru (eSIM TL karşılıkları)",
-   "son_bilinen": "27.11.2026: 1 USD = 50,6955 TL",
-   "fark": "- 03.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n- Indicative Exchange Rates Announced at #saat# on 12/03/2026 by the Central Bank of Turkey\n- Bülten No: 2026/228\n- USD/TRY 1 ABD DOLARI 50.7936 50.8851 50.7580 50.9614\n- AUD/TRY 1 AVUSTRALYA DOLARI 33.5800 33.7990 33.4256 34.0018\n- DKK/TRY 1 DANİMARKA KRONU 7.3470 7.3831 7.3419 7.4001\n- EUR/TRY 1 EURO 54.9925 55.0916 54.9540 55.1742\n- GBP/TRY 1 İNGİLİZ STERLİNİ 65.7879 66.1309 65.7418 66.2301\n- CHF/TRY 1 İSVİÇRE FRANGI 59.6325 60.0153 59.5430 60.1054\n- SEK/TRY 1 İSVEÇ KRONU 4.8826 4.9332 4.8792 4.9445\n- CAD/TRY 1 KANADA DOLARI 35.5578 35.7182 35.4262 35.8539\n- KWD/TRY 1 KUVEYT DİNARI 163.1951 165.3305 160.7472 167.8105\n- NOK/TRY 1 NORVEÇ KRONU 5.1447 5.1793 5.1411 5.1912\n- SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5330 13.5574 13.4315 13.6591\n- JPY/TRY 100 JAPON YENİ 31.5495 31.7584 31.4327 31.8790\n- RON/TRY 1 RUMEN LEYİ 10.2384 10.3724\n- RUB/TRY 1 RUS RUBLESİ 0.60970 0.61768\n- CNY/TRY 1 ÇİN YUANI 7.5846 7.6839\n- PKR/TRY 1 PAKİSTAN RUPİSİ 0.18284 0.18523\n- QAR/TRY 1 KATAR RİYALİ 13.8566 14.0379\n+ 04.12.2026 Günü Saat #saat#'da Belirlenen Gösterge Niteliğindeki Türkiye Cumhuriyet Merkez Bankası Kurları\n+ Indicative Exchange Rates Announced at #saat# on 12/04/2026 by the Central Bank of Turkey\n+ Bülten No: 2026/229\n+ USD/TRY 1 ABD DOLARI 50.8084 50.8999 50.7728 50.9763\n+ AUD/TRY 1 AVUSTRALYA DOLARI 33.3077 33.5249 33.1545 33.7260\n+ DKK/TRY 1 DANİMARKA KRONU 7.3328 7.3689 7.3277 7.3858\n+ EUR/TRY 1 EURO 54.8849 54.9838 54.8465 55.0663\n+ GBP/TRY 1 İNGİLİZ STERLİNİ 65.6076 65.9496 65.5617 66.0486\n+ CHF/TRY 1 İSVİÇRE FRANGI 59.4017 59.7831 59.3126 59.8728\n+ SEK/TRY 1 İSVEÇ KRONU 4.8611 4.9114 4.8577 4.9227\n+ CAD/TRY 1 KANADA DOLARI 35.5329 35.6931 35.4014 35.8288\n+ KWD/TRY 1 KUVEYT DİNARI 163.2427 165.3788 160.7941 167.8594\n+ NOK/TRY 1 NORVEÇ KRONU 5.1068 5.1411 5.1032 5.1530\n+ SAR/TRY 1 SUUDİ ARABİSTAN RİYALİ 13.5365 13.5609 13.4350 13.6626\n+ JPY/TRY 100 JAPON YENİ 31.4794 31.6879 31.3630 31.8083\n+ RON/TRY 1 RUMEN LEYİ 10.2051 10.3386\n+ RUB/TRY 1 RUS RUBLESİ 0.60810 0.61606\n+ CNY/TRY 1 ÇİN YUANI 7.5746 7.6737\n+ PKR/TRY 1 PAKİSTAN RUPİSİ 0.18287 0.18527\n+ QAR/TRY 1 KATAR RİYALİ 13.8573 14.0386\n… toplam 44 satır çıktı, 44 satır geldi"
-  },
-  {
-   "id": "k37",
-   "url": "https://www.kvkk.gov.tr/Icerik/2071/Kurul-Kararlari",
-   "modul": "hukuk",
-   "konu": "KVKK Kurul kararları ve duyurular (çerez, yurt dışı aktarım, VERBİS)",
-   "son_bilinen": "29.11.2026 durumu uyum siciline işlendi (hukuk/uyum-sicili.html)",
-   "fark": "+ Ücretli Yol Kenarı Araç Park Yerlerinde Park Ücretinin Ödenmemesi Hâlinde Kişisel Verilerin İşlenmesine İlişkin Kamuoyu Duyurusu"
-  },
-  {
-   "id": "k38",
-   "url": "https://www.kvkk.gov.tr/Icerik/2052/Duyurular",
-   "modul": "hukuk",
-   "konu": "KVKK duyurular",
-   "son_bilinen": "29.11.2026 durumu uyum siciline işlendi (hukuk/uyum-sicili.html)",
-   "fark": "+ Ücretli Yol Kenarı Araç Park Yerlerinde Park Ücretinin Ödenmemesi Hâlinde Kişisel Verilerin İşlenmesine İlişkin Kamuoyu Duyurusu"
-  },
-  {
-   "id": "etias-durum",
-   "url": "https://travel-europe.europa.eu/etias",
-   "modul": "etias-eta",
-   "konu": "ETIAS başlangıç durumu",
-   "son_bilinen": "ETIAS çalışmıyor, başvuru toplanmıyor; başlangıç birkaç ay önce duyurulacak",
-   "fark": "+ News article | 2026-07-05 |\n+ 5 things travel agents should know about ETIAS\n+ News article | 2026-04-15 |\n+ UK nationals and ETIAS\n+ News article | 2025-12-17 |\n+ Travelling to Europe with ETIAS by land\n+ News article | 2025-09-14 |\n+ Dual citizenship and ETIAS\n+ News article | 2025-07-20 |\n+ ETIAS will cost EUR 20"
   }
  ],
  "okunamayan": [
@@ -83,7 +27,7 @@
   {
    "id": "k14",
    "url": "https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/kara-hudut-kapilari",
-   "neden": "çok kısa metin (169 karakter)"
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/"
   },
   {
    "id": "k27",
@@ -106,11 +50,6 @@
    "neden": "HTTP 404"
   },
   {
-   "id": "etkinlik-goturkiye",
-   "url": "https://goturkiye.com/tr/turkiye-events",
-   "neden": "HTTP 403"
-  },
-  {
    "id": "havalimani-ist",
    "url": "https://www.istairport.com/sikca-sorulan-sorular",
    "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://www.istairport.com/sikca-sorulan-sorular"
@@ -126,13 +65,13 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "basvuru-se",
-   "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/turkey/going-to-sweden/visiting-sweden/applying-for-a-visa-in-istanbul/",
+   "id": "basvuru-sk",
+   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
    "neden": "HTTP 403"
   },
   {
-   "id": "basvuru-sk",
-   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
+   "id": "basvuru-mt",
+   "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/",
    "neden": "HTTP 403"
   },
   {
@@ -164,13 +103,389 @@
    "id": "k40",
    "url": "https://ticaret.gov.tr/tuketici/reklam-kurulu",
    "neden": "çok kısa metin (30 karakter)"
+  },
+  {
+   "id": "r-AE-yvqn1s",
+   "url": "https://u.ae/en/information-and-services/infrastructure/civic-facilities/civil-airports",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-AE-1bpllws",
+   "url": "https://u.ae/en/information-and-services/transportation/public-transport",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-AE-hlq6vw",
+   "url": "https://u.ae/en/information-and-services/passports-and-traveling/flying-out-of-the-uae/getting-to-and-from-the-airport-",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-CN-hfxtm0",
+   "url": "https://whc.unesco.org/en/list/439/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EG-c9cq89",
+   "url": "https://cairo.gov.eg/en/culture/cairo-history/modern-landmarks/cairo-international-airport/",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-FR-170n240",
+   "url": "https://www.france.fr/en/destination/paris/",
+   "neden": "çok kısa metin (13 karakter)"
+  },
+  {
+   "id": "r-FR-1j3md0k",
+   "url": "https://www.iledefrance-mobilites.fr/en/titres-et-tarifs",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-GR-19927c6",
+   "url": "https://thessaloniki.travel/exploring-the-city/themed-routes/roman-route/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-GR-10t7eym",
+   "url": "https://www.ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/kara-hudut-kapilari",
+   "neden": "çok kısa metin (169 karakter)"
+  },
+  {
+   "id": "r-ID-1236ibc",
+   "url": "https://whc.unesco.org/en/list/609/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-IE-193t6pa",
+   "url": "https://luas.ie/",
+   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://luas.ie/"
+  },
+  {
+   "id": "r-IN-8u18k2",
+   "url": "https://whc.unesco.org/en/statesparties/in/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KR-t4nfri",
+   "url": "https://www.airport.kr/ap_lp/en/tpt/pblctpt/airtrainf/airtrainf.do",
+   "neden": "çok kısa metin (174 karakter)"
+  },
+  {
+   "id": "r-KR-zpgc8f",
+   "url": "https://www.airport.kr/ap_lp/en/dep/process/cityseoul/cityseoul.do",
+   "neden": "çok kısa metin (174 karakter)"
+  },
+  {
+   "id": "r-MA-cv9ad6",
+   "url": "https://onda.ma/en/I-am-passenger/Traveller-Guide/Airport-network",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MA-51ao9l",
+   "url": "https://onda.ma/en/Our-Airports/Casablanca-Mohammed-V-Airport/Access-Facilitations/By-train",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MY-1ia97cj",
+   "url": "https://airports.malaysiaairports.com.my/getting-around/transport/public-transport",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-TH-1ei6z1a",
+   "url": "https://whc.unesco.org/en/statesparties/th/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TH-1rc5tsj",
+   "url": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/",
+   "neden": "çok kısa metin (115 karakter)"
+  },
+  {
+   "id": "r-ZA-lvl2y0",
+   "url": "https://whc.unesco.org/en/list/915/",
+   "neden": "HTTP 403"
   }
  ],
  "yeni": [
   {
-   "id": "basvuru-mt",
-   "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/"
+   "id": "r-DE-rps95a",
+   "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+  },
+  {
+   "id": "r-AL-1b5io46",
+   "url": "https://www.tirana-airport.com"
+  },
+  {
+   "id": "r-AL-1y6kyls",
+   "url": "https://ekb.gov.al/wp-content/uploads/2015/07/Kushtetuta-Republikes-Shqiperise.pdf"
+  },
+  {
+   "id": "r-BR-1gunng0",
+   "url": "https://whc.unesco.org/en/list/445/"
+  },
+  {
+   "id": "r-CN-1k6xzl4",
+   "url": "https://english.pudong.gov.cn/2017-07/19/c_84852_2.htm"
+  },
+  {
+   "id": "r-DE-bs19ao",
+   "url": "https://www.visitberlin.de/en/berlins-top-10-attractions"
+  },
+  {
+   "id": "r-DE-1427bye",
+   "url": "https://www.muenchen.travel/artikel/stadt-viertel/sehenswuerdigkeiten-im-kurzueberblick"
+  },
+  {
+   "id": "r-DE-1ayyn09",
+   "url": "https://www.bvg.de/en/subscriptions-and-tickets/all-tickets"
+  },
+  {
+   "id": "r-DE-168snvk",
+   "url": "https://ber.berlin-airport.de/en/getting-here/public-transport.html"
+  },
+  {
+   "id": "r-DE-1woiauu",
+   "url": "https://www.mvg.de/abos-tickets/einzel-und-tageskarten.html"
+  },
+  {
+   "id": "r-DE-177ce14",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  {
+   "id": "r-DE-1cyv2fy",
+   "url": "https://www.gov.uk/foreign-travel-advice/germany/safety-and-security"
+  },
+  {
+   "id": "r-ES-t0pywy",
+   "url": "https://www.spain.info/en/route/madrid-two-days/"
+  },
+  {
+   "id": "r-ES-jlcuyj",
+   "url": "https://www.spain.info/en/destination/madrid/"
+  },
+  {
+   "id": "r-ES-hldukc",
+   "url": "https://www.spain.info/en/route/barcelona-two-days/"
+  },
+  {
+   "id": "r-ES-16tfgxp",
+   "url": "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas"
+  },
+  {
+   "id": "r-ES-14g3su6",
+   "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus"
+  },
+  {
+   "id": "r-ES-djwtd5",
+   "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security"
+  },
+  {
+   "id": "r-FR-1n2o4wu",
+   "url": "https://en.wikivoyage.org/wiki/Paris"
+  },
+  {
+   "id": "r-FR-w9juta",
+   "url": "https://www.explorenicecotedazur.com/en/explore/towns-villages/coastal-area/nice/"
+  },
+  {
+   "id": "r-FR-9cz13z",
+   "url": "https://www.explorenicecotedazur.com/en/practical-information/getting-around/"
+  },
+  {
+   "id": "r-FR-aanzoh",
+   "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
+  },
+  {
+   "id": "r-FR-10yzwy8",
+   "url": "https://en.wikipedia.org/wiki/French_onion_soup"
+  },
+  {
+   "id": "r-GE-1iohuj9",
+   "url": "https://tbilisiairport.com"
+  },
+  {
+   "id": "r-GR-kopqp2",
+   "url": "https://www.thisisathens.org/itineraries/48-hour-itinerary"
+  },
+  {
+   "id": "r-GR-9429mh",
+   "url": "https://en.wikivoyage.org/wiki/Thessaloniki"
+  },
+  {
+   "id": "r-GR-1i1hibp",
+   "url": "https://www.visitgreece.gr/en/mainland/thrace/alexandroupoli"
+  },
+  {
+   "id": "r-GR-n6x2ge",
+   "url": "https://www.visitgreece.gr/en/islands/cyclades/santorini"
+  },
+  {
+   "id": "r-GR-blw8qt",
+   "url": "https://www.visitgreece.gr/en/islands/cyclades/mykonos"
+  },
+  {
+   "id": "r-GR-1w9tj21",
+   "url": "https://www.visitgreece.gr/en/islands/dodecanese/rhodes"
+  },
+  {
+   "id": "r-GR-oeiiur",
+   "url": "https://www.visitgreece.gr/en/islands/crete/chania"
+  },
+  {
+   "id": "r-GR-fw6wsk",
+   "url": "https://www.visitgreece.gr/en/islands/crete/irakleio"
+  },
+  {
+   "id": "r-GR-1gqztvk",
+   "url": "https://www.visitgreece.gr/en/islands/north-aegean-islands/samothrace"
+  },
+  {
+   "id": "r-GR-1s9cnaw",
+   "url": "https://en.wikivoyage.org/wiki/Alexandroupolis"
+  },
+  {
+   "id": "r-GR-1tp36j7",
+   "url": "https://www.skg-airport.gr/en/"
+  },
+  {
+   "id": "r-GR-1xc3fo2",
+   "url": "https://www.jmk-airport.gr/en/"
+  },
+  {
+   "id": "r-GR-1se4h2t",
+   "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
+  },
+  {
+   "id": "r-GR-1j4jpf",
+   "url": "https://en.wikivoyage.org/wiki/Samothrace"
+  },
+  {
+   "id": "r-GR-gaezoj",
+   "url": "https://en.wikivoyage.org/wiki/Santorini"
+  },
+  {
+   "id": "r-GR-1gfdz5x",
+   "url": "https://en.wikivoyage.org/wiki/Mykonos"
+  },
+  {
+   "id": "r-GR-129soh5",
+   "url": "https://en.wikivoyage.org/wiki/Rhodes"
+  },
+  {
+   "id": "r-GR-1wkieti",
+   "url": "https://en.wikivoyage.org/wiki/Chania"
+  },
+  {
+   "id": "r-GR-1j4pkwb",
+   "url": "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security"
+  },
+  {
+   "id": "r-GR-ebn8ck",
+   "url": "https://en.wikipedia.org/wiki/Santorini"
+  },
+  {
+   "id": "r-ID-1psrtbg",
+   "url": "https://kemenkopmk.go.id/pemerintah-tetapkan-18-hari-libur-nasional-dan-8-cuti-bersama-tahun-2027"
+  },
+  {
+   "id": "r-IE-1eqqybk",
+   "url": "https://www.irishrail.ie/en-ie/"
+  },
+  {
+   "id": "r-IE-jzxjky",
+   "url": "https://www.buseireann.ie/"
+  },
+  {
+   "id": "r-IE-14gmrap",
+   "url": "https://www.irishrail.ie/en-ie/offer/airport-connections"
+  },
+  {
+   "id": "r-IE-1w7egmb",
+   "url": "https://www.transportforireland.ie/getting-around/visitor-travel-information/"
+  },
+  {
+   "id": "r-IE-1h8kqzc",
+   "url": "https://www.nationaltransport.ie/tfi-smarter-travel/resources-events/public-transport/"
+  },
+  {
+   "id": "r-IT-sl55sd",
+   "url": "https://www.italia.it/en/lazio/rome"
+  },
+  {
+   "id": "r-IT-1ugu05u",
+   "url": "https://www.trenitalia.com/en/connections/leonardo-express.html"
+  },
+  {
+   "id": "r-IT-1mz5s2f",
+   "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
+  },
+  {
+   "id": "r-IT-1lz2nm",
+   "url": "https://www.atac.roma.it/en/tickets-and-passes/bit"
+  },
+  {
+   "id": "r-IT-wuub1l",
+   "url": "https://cda.ve.it/en/"
+  },
+  {
+   "id": "r-IT-ltmi6t",
+   "url": "https://avm.avmspa.it/en/content/venice-urban-services-0"
+  },
+  {
+   "id": "r-IT-i17670",
+   "url": "https://en.wikipedia.org/wiki/Ponte_Vecchio"
+  },
+  {
+   "id": "r-KR-1ygur0u",
+   "url": "https://www.incheon.go.kr/en/EN030206"
+  },
+  {
+   "id": "r-KR-pja6p5",
+   "url": "https://www.airport.co.kr"
+  },
+  {
+   "id": "r-KR-1pqqyzi",
+   "url": "https://www.airport.kr/faqbbs/ap_en/faqBbsArtclList.do"
+  },
+  {
+   "id": "r-KR-1g1u39s",
+   "url": "https://www.busan.go.kr/eng/driving"
+  },
+  {
+   "id": "r-MX-szygrj",
+   "url": "https://mexicocity.cdmx.gob.mx/venues/aeropuerto-internacional-de-la-ciudad-de-mexico-aicm/?lang=en"
+  },
+  {
+   "id": "r-NZ-17yf9co",
+   "url": "https://nzta.govt.nz/safety/visiting-new-zealand"
+  },
+  {
+   "id": "r-RU-if4tw4",
+   "url": "https://xn--90aivcdt6dxbc.xn--p1ai/articles/news/stali-izvestny-daty-prazdnichnykh-i-vykhodnykh-nerabochikh-dney-v-2027-godu/"
+  },
+  {
+   "id": "r-SG-1dicnda",
+   "url": "https://www.changiairport.com/en/at-changi/transport-and-directions/leaving-the-airport.html"
+  },
+  {
+   "id": "r-TH-zv1zqt",
+   "url": "https://www.airportthai.co.th/en/aots-business/"
+  },
+  {
+   "id": "r-TH-1rpjp00",
+   "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+  },
+  {
+   "id": "r-VN-y1zquy",
+   "url": "https://noibaiairport.vn/"
+  },
+  {
+   "id": "r-VN-jrm1cn",
+   "url": "https://acv.vn/vi"
+  },
+  {
+   "id": "r-VN-181slsh",
+   "url": "https://acv.vn/vi/hui"
   }
  ],
- "ayni": 78
+ "ayni": 87
 }

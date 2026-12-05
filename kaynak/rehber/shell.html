@@ -796,6 +796,16 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
   .pg-page{break-before:page}
   .pg-cover{page:pgcover;break-before:auto;position:relative;height:210mm;width:148mm;margin:0;overflow:hidden;color:#fff}
   .pg-cbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pg-kol{position:absolute;inset:0 0 56mm 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr 1fr;gap:1.2mm;background:#fff}
+  .pg-kol.k2{grid-template-rows:1.6fr 1fr}
+  .pg-kol.k3{grid-template-columns:repeat(3,1fr);grid-template-rows:1.6fr 1fr}
+  .pg-kol>img{grid-column:1/-1}
+  .pg-kol img{width:100%;height:100%;object-fit:cover;display:block}
+  .pg-kol figure{margin:0;position:relative;overflow:hidden}
+  .pg-kol figcaption{position:absolute;left:3mm;top:2.5mm;font-weight:800;font-size:10pt;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+  .pg-cover.has-kol .pg-cin{justify-content:flex-start;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 14%)}
+  .pg-cover.has-kol{background:#0b2545}
+  .pg-cover.has-kol .pg-ctitle{margin-top:auto;margin-bottom:3mm}
   .pg-cin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12mm;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 50%,rgba(0,0,0,.75))}
   .pg-brand{font-weight:800;font-size:14pt;letter-spacing:.04em}
   .pg-kick{display:inline-block;font-size:8pt;text-transform:uppercase;letter-spacing:.12em;font-weight:700;opacity:.9}
@@ -1584,7 +1594,11 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   const cr = f => f ? '<span class="pg-cr">'+esc(uu("photo"))+': '+esc(f.sahip||"")+(f.lisans?', '+esc(f.lisans):'')+'</span>' : "";
   const mp = x => x.harita ? '<a class="pg-map" href="'+esc(gmap(x.harita))+'">'+esc(zu("haritada"))+' ↗</a>' : "";
   const fy = (Z.fiyatlar||[]).filter(x=>x && lt(x.kalem) && x.deger), ui = (Z.ulasim_ici||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), kr = (Z.kurallar||[]).filter(x=>x && lt(x.metin));
-  let h = '<div class="pg" aria-hidden="true"><section class="pg-cover">'+(ft?'<img class="pg-cbg" src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+bg.map(x=>esc(ltAd(x).replace(/\s*\(.*\)$/,""))).join(" · ")+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2]):'')+'</div></div></section>';
+  const kol = (Z.bolgeler||[]).concat(Z.yeme_icme||[]).filter(x=>x && x.foto && /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto.d||"")).slice(0,4);
+  const kolOk = ft && kol.length>=2;
+  const kolS = kolOk ? '<div class="pg-kol k'+kol.length+'"><img src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">'+kol.map(x=>'<figure><img src="'+fotoYer(x.foto.d)+'-480.webp" alt="" loading="eager"><figcaption>'+esc(ltAd(x).replace(/\s*\(.*\)$/,""))+'</figcaption></figure>').join("")+'</div>' : '';
+  const kolC = kolOk ? kol.map(x=>esc(x.foto.sahip||"Wikimedia Commons")+(x.foto.lisans?' ('+esc(x.foto.lisans)+')':'')).join(", ") : '';
+  let h = '<div class="pg" aria-hidden="true"><section class="pg-cover'+(kolOk?' has-kol':'')+'">'+(kolOk?kolS:ft?'<img class="pg-cbg" src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+bg.map(x=>esc(ltAd(x).replace(/\s*\(.*\)$/,""))).join(" · ")+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2])+(kolC?', '+kolC:''):'')+'</div></div></section>';
   h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("bakista"))+'</h2>'+(Z.tanitim && lt(Z.tanitim.metin)?'<p class="pg-lead">'+esc(lt(Z.tanitim.metin))+'</p>':'')+
     (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
     (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</table></div>':'')+

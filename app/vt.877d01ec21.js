@@ -568,7 +568,7 @@ const lfLoad = () => LFP || (LFP = new Promise((ok, no) => { const c = document.
 const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); el.dataset.on = "1"; let P; try { P = JSON.parse(el.dataset.p); } catch(x){ return Promise.resolve(); }
   return el._lfw = lfLoad().then(L => { const box = document.createElement("div"); box.className = "plleaf"; el.appendChild(box);
     const m = L.map(box, {scrollWheelZoom:false, zoomSnap:0.25}), ll = P.map(p=>[p[0],p[1]]); m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-    const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+    const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(m);
     L.polyline(ll, {color:"#0b5cad", weight:4, opacity:.8, dashArray:"8 6"}).addTo(m);
     P.forEach((p,i)=>L.marker([p[0],p[1]], {title:(i+1)+". "+p[2], icon:L.divIcon({className:"plpin", html:"<span>"+(i+1)+"</span>", iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]})}).addTo(m).bindPopup('<b>'+(i+1)+'. '+esc(p[2])+'</b><br><a href="'+esc(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a> · <a href="'+esc(p[4])+'" target="_blank" rel="noopener">'+esc(el.dataset.a)+' ↗</a>'));
     m.fitBounds(ll, {padding:[24,24]}); el.classList.add("lf");

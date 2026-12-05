@@ -576,6 +576,9 @@ const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); e
 const plIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plIO.unobserve(e.target); plMake(e.target); } }), {rootMargin:"300px"}) : null;
 const plScan = () => document.querySelectorAll(".plmap:not([data-w])").forEach(el => { el.dataset.w = "1"; if (el.closest(".pg")) return; plIO ? plIO.observe(el) : plMake(el); });
 new MutationObserver(plScan).observe(document.body, {childList:true, subtree:true}); plScan();
+document.addEventListener("click", e=>{ const ps = e.target.closest && e.target.closest("[data-pdfsehir]"); if (ps){ const [pi, pid] = ps.dataset.pdfsehir.split("|"); window._pdfNext = pid; location.hash = cityLink(pi, pid); } });
+const pdfNext = id => { if (!id || window._pdfNext !== id) return; window._pdfNext = ""; const im = [...view.querySelectorAll(".pg img")];
+  Promise.race([Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r); x.addEventListener("error", r); }))), new Promise(r => setTimeout(r, 8000))]).then(() => setTimeout(() => { const b = document.getElementById("cpdf"); if (b) b.click(); }, 300)); };
 document.addEventListener("click", e=>{ if (e.target.closest && e.target.closest("#cpdf")){ document.querySelectorAll(".cblock details").forEach(d=>d.open = true);
   const ms = [...document.querySelectorAll(".pg .plmap")]; if (!ms.length) return window.print();
   document.body.classList.add("pgprep"); Promise.all(ms.map(plMake)).then(() => setTimeout(() => { window.print(); document.body.classList.remove("pgprep"); }, 400)); } });
@@ -930,7 +933,8 @@ function viewCountry(iso){
   { const sq = (Z.sss||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.soru) && lt(x.cevap)); if (sq.length) S.push(["sss", zu("sss"), '<div class="zsss">'+sq.map(x=>'<details><summary>'+esc(lt(x.soru))+'</summary><p>'+esc(lt(x.cevap))+'</p>'+srcA(x.kaynak, x.kontrol)+'</details>').join("")+'</div>']); }
   // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.
   const pp = tilesH([["#kontrol", uu("prep"), "planlama"]]);
-  S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+'<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button><p class="muted">'+esc(uu("pdfD"))+'</p></div>']);
+  const spdf = (Z.bolgeler||[]).filter(b=>b && b.sayfa && ltAd(b));
+  S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>'<button type="button" class="lrow" data-pdfsehir="'+esc(iso+"|"+b.id)+'"><span>'+esc(cityAd(b))+': '+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>').join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p></div>' : '<div class="cpdf"><button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button><p class="muted">'+esc(uu("pdfD"))+'</p></div>')]);
   if ((Z.bolgeler||[]).some(b=>b.sayfa && ltAd(b))){ for (let i = S.length-1; i>=0; i--) if (["bolgeler","gezi","rotalar","planla","kalinacak","yeme"].includes(S[i][0])) S.splice(i, 1);
     S.push(["sehirler", zu("sehirler"), cityCards(iso, Z)]);
     const ya = (Z.yeme_adet||[]).filter(x=>zok(x)), al = xs => '<ul class="zadet">'+xs.map(x=>'<li>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
@@ -949,7 +953,7 @@ function viewCountry(iso){
   // Yazdırmada yalnız bağlantı kutusu (modül kısayolu) taşıyan bölüm boş başlık bırakmasın.
   const yalnizKisayol = b => !b.replace(/<div class="tiles">[\s\S]*?<\/a><\/div>/g, "").replace(/<div class="cpdf">[\s\S]*$/, "").trim();
   h += on.map(x=>csec(x[0], x[1], x[2], [x[3], yalnizKisayol(x[2]) ? "noprint" : ""].filter(Boolean).join(" "))).join("");
-  h += pguide(iso, nm, ft, RH, Z, pf, o);
+  if (!spdf.length) h += pguide(iso, nm, ft, RH, Z, pf, o);
   h += '<p class="ponly pnote">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+'</p>';
   return h;
 }
@@ -1094,7 +1098,7 @@ function show(keepScroll){
     host.hidden = true; document.body.classList.remove("mod");
     const bb = up => '<div class="backbar">'+backBtn(up)+'</div>';
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
-    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; } }
+    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = bb("ana")+(r.hub==="sehirler" ? viewCities() : viewTools()); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);

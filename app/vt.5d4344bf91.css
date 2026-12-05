@@ -821,7 +821,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 .zefs h4{margin:6px 0 4px;font-size:1rem}
 .zefs p{margin:0;line-height:1.6}
 .zriv{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a6508;background:rgba(184,134,11,.14);border-radius:6px;padding:2px 7px}
-.zoyku{font-size:.94rem;line-height:1.55;color:var(--muted)}
+.zoyku{font-size:.94rem;line-height:1.55;color:var(--muted)}.cpdfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}.cpdfs .muted{grid-column:1/-1;margin:4px 0 0}.cpdfs .lrow{text-align:start;justify-content:space-between}.cpdfs .lrow span{text-align:start}
 .zlead{font-size:1.08rem;line-height:1.65;margin:0 0 var(--s2)}
 .zcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .zcards li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}

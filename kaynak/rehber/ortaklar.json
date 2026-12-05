@@ -181,6 +181,35 @@
     "ja": "ツアーやアクティビティを見る",
     "zh": "浏览旅游和活动"
    }
+  },
+  {
+   "id": "getyourguide",
+   "aktif": true,
+   "kategori": "tur",
+   "_not": "Ticaret 5.12.2026: yalnız düz bağlantı, betik/widget yok, GYG fiyat/puan/fotoğraf kopyalanmaz, resmî bilgi bölümlerinde yok. Şehir sayfası bağlantısı vt.js gyg() ile (q=<şehir>&cmp=<ülke>).",
+   "ad": "GetYourGuide",
+   "url": "https://www.getyourguide.com/?partner_id=JYHSFHC&utm_medium=online_publisher",
+   "yer": {
+    "ulke": [
+     "*"
+    ],
+    "modul": [
+     "etkinlik"
+    ]
+   },
+   "cta": {
+    "tr": "GetYourGuide'da tur ve etkinlikler",
+    "en": "Tours and activities on GetYourGuide",
+    "de": "Touren und Aktivitäten auf GetYourGuide",
+    "fr": "Visites et activités sur GetYourGuide",
+    "es": "Tours y actividades en GetYourGuide",
+    "it": "Tour e attività su GetYourGuide",
+    "nl": "Tours en activiteiten op GetYourGuide",
+    "ru": "Экскурсии и развлечения на GetYourGuide",
+    "ar": "جولات وأنشطة على GetYourGuide",
+    "ja": "GetYourGuide のツアー・アクティビティ",
+    "zh": "GetYourGuide 上的游览与活动"
+   }
   }
  ]
 }

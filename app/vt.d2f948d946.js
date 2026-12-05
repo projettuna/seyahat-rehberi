@@ -138,7 +138,7 @@ function renderChrome(){
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
   const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
   if (inP && hb0) hb0.before(th0, lp0);
-  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["araclar", zu("araclar"), "planlama"]].map(([id, t, ic])=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(t)+'">'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
+  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"]].map(([id, t, ic])=>'<a href="#'+id+'" data-s="'+id+'" title="'+esc(t)+'">'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   if (inP) document.getElementById("mfoot").append(th0, lp0);
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
@@ -146,7 +146,7 @@ function renderChrome(){
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("footer");
   document.getElementById("footbrand").innerHTML = document.querySelector(".brand .mark").innerHTML + '<span>'+ui("brand")+'</span>';
-  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")], ["araclar", zu("araclar")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
+  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
   const bz = document.getElementById("bizl"); if (bz && KURUMSAL){ bz.hidden = false; bz.href = "/"+L+"/kurumsal/"; bz.textContent = yui("biz"); }
   try { renderChip(); } catch(e) {}
@@ -628,6 +628,11 @@ const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:
 const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
 // Zengin ülke içeriği (İçerik 5.12): veri/ulke-rehber/XX.json içindeki "zengin"; her madde resmî kaynak + kontrol tarihi taşır. Metin yalnız sayfanın dilinde varsa görünür.
 const ZUI = {
+hakkinda:{tr:"Ülke hakkında",en:"About the country",de:"Über das Land",fr:"À propos du pays",nl:"Over het land",es:"Sobre el país",it:"Il paese",ru:"О стране",ar:"عن البلد",zh:"国家概况",ja:"国について"},
+girmeden:{tr:"Girmeden önce",en:"Before you go",de:"Vor der Reise",fr:"Avant de partir",nl:"Voor vertrek",es:"Antes de ir",it:"Prima di partire",ru:"Перед поездкой",ar:"قبل السفر",zh:"出发前",ja:"出発前に"},
+ulasimG:{tr:"Ulaşım: gidiş ve ülke içi",en:"Getting there and around",de:"Anreise und unterwegs",fr:"Y aller et se déplacer",nl:"Heen en rondreizen",es:"Cómo llegar y moverse",it:"Arrivare e spostarsi",ru:"Как добраться и передвигаться",ar:"الوصول والتنقل",zh:"交通：抵达与境内出行",ja:"アクセスと国内移動"},
+sehirG:{tr:"Şehirler: gezme, yeme içme, konaklama",en:"Cities: sights, food and stays",de:"Städte: Sehenswertes, Essen, Unterkunft",fr:"Villes : visites, cuisine, hébergement",nl:"Steden: zien, eten, slapen",es:"Ciudades: qué ver, comer y dormir",it:"Città: cosa vedere, mangiare, dormire",ru:"Города: что посмотреть, еда, жильё",ar:"المدن: المعالم والطعام والإقامة",zh:"城市：景点、美食、住宿",ja:"都市：見どころ・食事・宿泊"},
+pratikG:{tr:"Para ve pratik bilgiler",en:"Money and practical info",de:"Geld und Praktisches",fr:"Argent et infos pratiques",nl:"Geld en praktische info",es:"Dinero e información práctica",it:"Soldi e info pratiche",ru:"Деньги и практическая информация",ar:"المال ومعلومات عملية",zh:"货币与实用信息",ja:"お金と実用情報"},
   sehirler:{tr:"Şehirler",en:"Cities",de:"Städte",fr:"Villes",nl:"Steden",es:"Ciudades",it:"Città",ru:"Города",ar:"المدن",zh:"城市",ja:"都市"},
   sehirlerD:{tr:"Şehir rehberleri: gezilecek yerler, haritalı rotalar, nerede kalınır, ne yenir.",en:"City guides: sights, routes on a map, where to stay, what to eat.",de:"Städteführer: Sehenswürdigkeiten, Routen auf der Karte, Unterkunft, Essen.",fr:"Guides de villes : à voir, itinéraires sur carte, où dormir, quoi manger.",nl:"Stedengidsen: bezienswaardigheden, routes op de kaart, overnachten, eten.",es:"Guías de ciudades: qué ver, rutas en mapa, dónde dormir, qué comer.",it:"Guide delle città: cosa vedere, percorsi su mappa, dove dormire, cosa mangiare.",ru:"Путеводители по городам: что посмотреть, маршруты на карте, где жить, что есть.",ar:"أدلة المدن: ما يُزار، مسارات على الخريطة، أين تقيم، ماذا تأكل.",zh:"城市指南：景点、地图路线、住宿区域、美食。",ja:"都市ガイド：見どころ、地図付きルート、宿泊エリア、グルメ。"},
   sehirYok:{tr:"Bu dilde şehir rehberi henüz yok; ülke sayfalarına bakın.",en:"No city guides in this language yet; see the country pages.",de:"Noch keine Städteführer in dieser Sprache; siehe die Länderseiten.",fr:"Pas encore de guides de villes dans cette langue ; voir les pages pays.",nl:"Nog geen stedengidsen in deze taal; zie de landenpagina's.",es:"Aún no hay guías de ciudades en este idioma; vea las páginas de países.",it:"Ancora nessuna guida delle città in questa lingua; vedi le pagine dei paesi.",ru:"Путеводителей по городам на этом языке пока нет; см. страницы стран.",ar:"لا توجد أدلة مدن بهذه اللغة بعد؛ راجع صفحات الدول.",zh:"此语言暂无城市指南，请查看国家页面。",ja:"この言語の都市ガイドはまだありません。国のページをご覧ください。"},
@@ -940,7 +945,8 @@ function viewCountry(iso){
     const ya = (Z.yeme_adet||[]).filter(x=>zok(x)), al = xs => '<ul class="zadet">'+xs.map(x=>'<li>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
     if (ya.length) S.push(["yeme", zu("yemeKultur"), (ya.filter(x=>x.tur!=="icecek").length?al(ya.filter(x=>x.tur!=="icecek")):'')+(ya.filter(x=>x.tur==="icecek").length?'<h3 class="zsub">'+esc(zu("icecek"))+'</h3>'+al(ya.filter(x=>x.tur==="icecek")):'')]); }
   { const hk = hikH((Z.hikaye||[]).find(x=>x && !x.bolge)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
-  const ORD = ["tanitim","hikaye","sehirler","vize","uyari","bolgeler","gezi","rotalar","planla","ucus","ulasim","kalinacak","yeme","butce","para","pratik","kurallar","zaman","sss","hazirlik"];
+  const GRP = [["hakkinda",["tanitim","hikaye"]],["girmeden",["vize","uyari","kurallar"]],["ulasimG",["ucus","ulasim"]],["sehirG",["sehirler","bolgeler","gezi","rotalar","planla","kalinacak","yeme"]],["pratikG",["para","butce","pratik","zaman","sss","hazirlik"]]];
+  const ORD = GRP.flatMap(g=>g[1]), grpOf = id => (GRP.find(g=>g[1].includes(id))||GRP[4])[0];
   S.sort((a,b)=>{ const i = ORD.indexOf(a[0]), j = ORD.indexOf(b[0]); return (i<0?50:i)-(j<0?50:j); });
   const bolum = id => S.find(x=>x[0]===id && x[2]);
   cads2.forEach(a=>{ const yer = (ADYER[a.kategori]||[]).map(bolum).find(Boolean); if (yer) yer[2] += adBox(a, "kutu-"+yer[0]+"-"+iso, 1, cName(iso)); });
@@ -949,10 +955,12 @@ function viewCountry(iso){
   { const pb = bolum("pratik"); if (pb) pb[2] += temsil(pf, iso); }
   const on = S.filter(x=>x[2]);
   h += '<div class="pcover" aria-hidden="true"><div class="pcb">VeroTrip</div>'+(ft?'<img src="'+fotoP(iso)+'-1600.webp" alt="" loading="eager">':'')+'<div class="pct">'+flag(iso,"big")+'<div><h1>'+esc(nm)+'</h1><p class="pcs">'+esc(zu("cep"))+'</p></div></div><h2>'+esc(zu("icind"))+'</h2><ol>'+on.filter(x=>x[0]!=="hazirlik").map(x=>'<li>'+esc(x[1])+'</li>').join("")+'</ol><p class="pcd">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?' · '+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2]):'')+'</p></div>';
-  h += '<nav class="jump cjump" aria-label="'+esc(nm)+'">'+on.map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
+  const gs = GRP.map(g=>g[0]).filter(g=>on.some(x=>grpOf(x[0])===g));
+  h += '<nav class="jump cjump" aria-label="'+esc(nm)+'">'+gs.map((g,i)=>'<button type="button" data-jump="g-'+g+'"><span class="cgn">'+(i+1)+'</span>'+esc(zu(g))+'</button>').join("")+'</nav>';
   // Yazdırmada yalnız bağlantı kutusu (modül kısayolu) taşıyan bölüm boş başlık bırakmasın.
   const yalnizKisayol = b => !b.replace(/<div class="tiles">[\s\S]*?<\/a><\/div>/g, "").replace(/<div class="cpdf">[\s\S]*$/, "").trim();
-  h += on.map(x=>csec(x[0], x[1], x[2], [x[3], yalnizKisayol(x[2]) ? "noprint" : ""].filter(Boolean).join(" "))).join("");
+  let gPrev = "";
+  h += on.map(x=>{ const g = grpOf(x[0]), gh = g!==gPrev ? '<div class="cgrp" id="g-'+g+'"><span class="cgn">'+(gs.indexOf(g)+1)+'</span>'+esc(zu(g))+'</div>' : ""; gPrev = g; return gh+csec(x[0], x[1], x[2], [x[3], yalnizKisayol(x[2]) ? "noprint" : ""].filter(Boolean).join(" ")); }).join("");
   if (!spdf.length) h += pguide(iso, nm, ft, RH, Z, pf, o);
   h += '<p class="ponly pnote">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+'</p>';
   return h;

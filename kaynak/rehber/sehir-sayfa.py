@@ -57,7 +57,11 @@ for f in sorted(glob.glob('veri/ulke-rehber/[A-Z][A-Z].json')):
             yeni.append((path, alts))
 json.dump({"_not": "kaynak/rehber/sehir-sayfa.py üretir", "sehirler": SEH}, open('veri/ulke-rehber/sehirler.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # 2) Şehirler ve Seyahatini planla (11 dil)
-for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'), ('araclar', 'araclar', 'araclarD')):
+# "Seyahatini planla" (araclar) 5.12 kaldırıldı: araçlar ülke/şehir akışına taşındı; eski adres ülkeler sayfasına yönlenir.
+for l in LANGS:
+    u = '/%s/ulkeler/' % l
+    write('%s/araclar/index.html' % l, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="https://verotrip.com%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search+location.hash)</script></head><body><a href="%s">%s</a></body></html>' % (l, u, u, u, u, u))
+for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'),):
     tt, dd = zui(tk), zui(dk)
     alts = [(l, '/%s/%s/' % (l, key)) for l in LANGS] + [('x-default', '/en/%s/' % key)]
     for l in LANGS:
@@ -67,6 +71,7 @@ for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'), ('araclar', 'araclar'
         yeni.append((path, alts))
 # 3) sitemap
 sm = open('sitemap.xml', encoding='utf-8').read()
+sm = re.sub(r'<url><loc>[^<]*/[a-z]{2}/araclar/</loc>.*?</url>\n?', '', sm, flags=re.S)
 ek = ''
 for path, alts in yeni:
     if '<loc>' + SITE + path + '</loc>' in sm: continue

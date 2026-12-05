@@ -932,7 +932,7 @@ try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-
 const VT = window.VT_PAGE || null, PATHS = !!VT;
 const pathSeg = () => location.pathname.split("/").filter(Boolean);
 if (PATHS && LANGS.includes(pathSeg()[0])) L = pathSeg()[0];
-const pathFor = k => { const c = /^(ulke-[a-z]{2})-([a-z0-9]+)$/.exec(k||""); return "/"+L+"/"+(c ? c[1]+"/"+c[2]+"/" : k&&k!=="ana" ? k+"/" : ""); };
+const pathFor = k => { const c = /^(ulke-[a-z]{2})-([a-z0-9-]+)$/.exec(k||""); return "/"+L+"/"+(c ? c[1]+"/"+c[2]+"/" : k&&k!=="ana" ? k+"/" : ""); };
 const toUrl = k => PATHS ? pathFor(k) : "#"+k;
 const T = () => CEVIRI[L] || CEVIRI.tr;
 const ui = k => (T().ui[k] ?? CEVIRI.en.ui[k] ?? CEVIRI.tr.ui[k]);
@@ -1303,12 +1303,12 @@ function frameFor(id){
   });
   host.appendChild(f); frames[id] = f; return f;
 }
-function isRoute(k){ return k==="ana" || k==="sehirler" || k==="rehberler" || k==="araclar" || (/^ulke-[a-z]{2}-[a-z0-9]+$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5,7).toUpperCase()]) || k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k) || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0) || (/^ulke-[a-z]{2}$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5).toUpperCase()]); }
+function isRoute(k){ return k==="ana" || k==="sehirler" || k==="rehberler" || k==="araclar" || (/^ulke-[a-z]{2}-[a-z0-9-]+$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5,7).toUpperCase()]) || k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k) || DSEC.some(s=>s.id===k) || !!OLDSEC[k] || Object.keys(MODULES).some(id=>k===id||k.indexOf(id+"-")===0) || (/^ulke-[a-z]{2}$/.test(k) && typeof ULKE!=="undefined" && !!ULKE.ulkeler[k.slice(5).toUpperCase()]); }
 function routeKey(){
   const h = (location.hash||"").slice(1);
   if (!PATHS) return h || "ana";
   if (h && isRoute(h)){ history.replaceState(null,"",pathFor(h)); return h; }
-  const s = pathSeg(), i = LANGS.includes(s[0]) ? 1 : 0; return (/^ulke-[a-z]{2}$/.test(s[i]||"") && /^[a-z0-9]+$/.test(s[i+1]||"") ? s[i]+"-"+s[i+1] : s[i]) || "ana";
+  const s = pathSeg(), i = LANGS.includes(s[0]) ? 1 : 0; return (/^ulke-[a-z]{2}$/.test(s[i]||"") && /^[a-z0-9][a-z0-9-]*$/.test(s[i+1]||"") ? s[i]+"-"+s[i+1] : s[i]) || "ana";
 }
 // Ekrandaki # bağlantılarını gerçek adrese çevirir (arama motoru bağlantıları izleyebilsin).
 function pathLinks(){ if (!PATHS) return; document.querySelectorAll('a[href^="#"]').forEach(a=>{ const k = a.getAttribute("href").slice(1); if (k && isRoute(k)) a.setAttribute("href", pathFor(k)); }); }
@@ -1573,11 +1573,17 @@ const URH = {};
 // TR'ye özel maddeler (yalniz:"TR": kara sınır kapısı, Türkiye limanlarından feribot) yalnız ziyaretçi Türk pasaportunu seçtiyse görünür (Tuna 5.12 kuralı).
 const URF = {};
 const trSuz = d => { const c = x => Array.isArray(x) ? x.filter(y=>!(y && y.yalniz==="TR")).map(c) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,c(v)])) : x; return c(d); };
+const URN = {};
 function urh(iso){ if (URH[iso]){ if (RS.from==="TR") return URH[iso]; const u = URF[iso]; return u && u[0]===URH[iso] ? u[1] : (URF[iso] = [URH[iso], trSuz(URH[iso])])[1]; }
-  if (URH[iso]===undefined){ URH[iso] = null;
-    rtGet("ulke-rehber/index.json").then(ix => ix && (ix.ulkeler||[]).includes(iso) ? ix : fetch(VPATH+"ulke-rehber/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null))
-      .then(ix => ix && (ix.ulkeler||[]).includes(iso) ? rtGet("ulke-rehber/"+iso+".json") : null)
-      .then(d => { URH[iso] = d || {}; if (d && parse().ulke===iso) show(true); }); }
+  // Yeni ülke/şehir yayınlandıktan hemen sonra tarayıcı ya da CDN eski index/veri verebilir: boş "…" sayfada kalma, tazeleyerek 3 kez dene, olmazsa ülke sayfasını göster.
+  if (URH[iso]===undefined){ URH[iso] = null; const n = URN[iso] = (URN[iso]||0)+1;
+    const gj = u => n>1 ? fetch(VPATH+u, {cache:"reload"}).then(r=>r.ok?r.json():null).catch(()=>null) : rtGet(u);
+    let ixOk = false, inIx = false;
+    gj("ulke-rehber/index.json").then(ix => ix && (ix.ulkeler||[]).includes(iso) ? ix : fetch(VPATH+"ulke-rehber/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null))
+      .then(ix => { ixOk = !!ix; inIx = !!ix && (ix.ulkeler||[]).includes(iso); return inIx ? gj("ulke-rehber/"+iso+".json") : null; })
+      .then(d => { const p = parse();
+        if (!d && n<3 && (!ixOk || inIx || (p.ulke===iso && p.sehir))){ setTimeout(()=>{ URH[iso] = undefined; if (parse().ulke===iso) show(true); }, 1500*n); return; }
+        URH[iso] = d || {}; if (p.ulke===iso) show(true); }); }
   return {}; }
 // Pasaport ikincil bir ayardır: yalnız ziyaretçi seçer, hiçbir kaynaktan tahmin edilmez.
 const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || "") : String(v);
@@ -1769,7 +1775,7 @@ const kalCards = xs => { if (!xs.length) return "";
       zmap(x)+srcA(x.kaynak, x.kontrol)+'</div></li>'; }).join("")+'</ul>'; };
 function viewCity(iso, id){
   const nm = cName(iso), RH = urh(iso), Z = RH.zengin || {}, up = "#ulke-"+iso.toLowerCase();
-  if (!RH.zengin) return '<section class="sechead"><p class="muted">…</p></section>';
+  if (!RH.zengin) return URH[iso] ? viewCountry(iso) : '<section class="sechead"><p class="muted">…</p></section>';
   const b = cityOf(Z, id); if (!b) return viewCountry(iso);
   const cn = cityAd(b), of = x => x && (x.bolge||"")===id, f = b.foto && /^[a-z]{2}-[a-z0-9-]+$/.test(b.foto.d||"") ? fotoYer(b.foto.d) : "";
   let h = '<section class="sthero'+(f?' has-ph':'')+'">'+(f?'<img src="'+f+'-800.webp" alt="" fetchpriority="high" decoding="async" width="800" height="500">':'')+
@@ -2094,7 +2100,7 @@ function parse(){
   const k = routeKey();
   if (k==="sihirbaz" || /^sihirbaz-[a-z]{2}$/.test(k)) return {wiz:(k.slice(9)||"").toUpperCase()||null};
   if (/^ulke-[a-z]{2}$/.test(k) && ULKE.ulkeler[k.slice(5).toUpperCase()]) return {ulke:k.slice(5).toUpperCase()};
-  if (/^ulke-[a-z]{2}-[a-z0-9]+$/.test(k) && ULKE.ulkeler[k.slice(5,7).toUpperCase()]) return {ulke:k.slice(5,7).toUpperCase(), sehir:k.slice(8)};
+  if (/^ulke-[a-z]{2}-[a-z0-9-]+$/.test(k) && ULKE.ulkeler[k.slice(5,7).toUpperCase()]) return {ulke:k.slice(5,7).toUpperCase(), sehir:k.slice(8)};
   if (k==="sehirler" || k==="araclar" || k==="rehberler") return {hub:k};
   // Emekli modüller (5.12): Türkiye merkezli araba yolculuğu (sıla yolu, sınır kapıları, HGS listesi, yolda uyarı, yakıt) kalktı; Ülkeler'e gider.
   if (/^(yol|yol-uyari|pratik-yakit|kara-yolu(-[a-z0-9-]+)?)$/.test(k)){ history.replaceState(null,"",toUrl("ulkeler")); return {sec:"ulkeler"}; }

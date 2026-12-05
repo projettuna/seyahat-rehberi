@@ -42,9 +42,10 @@ jobs:
           BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k4=$?; tail -1 pdf.log
           # Çapraz kontrol: pasaport × sayfa değişmezleri, tam turda 11 dilin hepsi
           DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
-          echo "kod=$(( k1 || k2 || k3 || k4 ))" >> "$GITHUB_OUTPUT"
+          node kaynak/test/bayat-veri-test.js; k5=$?
+          echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
           cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
-          exit $(( k1 || k2 || k3 ))
+          exit $(( k1 || k2 || k3 || k5 ))
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: test-sonuc, path: "*-sonuc.*", retention-days: 14 }
@@ -115,7 +116,9 @@ jobs:
             cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
             # Ortak yerleşimi (Tuna 5.12): ortaklar.json'daki her aktif ortak, 5 ülke ve şehir sayfalarının ilgili bölümünde
             node kaynak/test/ortak-test.js > ortak.log 2>&1; k4=$?; cat ortak.log; cat ortak.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k || k4 || k5 ))
+            # Bayat veri (Tuna 5.12): önceki sürümle ziyaret edilmiş tarayıcıda yeni şehir sayfası ilk açılışta boş kalmamalı
+            node kaynak/test/bayat-veri-test.js > bayat.log 2>&1; k6=$?; cat bayat.log; cat bayat.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k || k4 || k5 || k6 ))
           elif [ "$PARCA" = ozellik ]; then
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"

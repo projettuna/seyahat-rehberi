@@ -1327,12 +1327,10 @@ function viewCountry(iso){
   // 1) Giriş ve vize
   const k = [];
   if (trp && o.vt) k.push('<a class="kpi" href="#vize"><span class="kl">'+esc(uu("forTr"))+'</span>'+stPill(o.vt[0])+((L==="tr"?o.vt[1]:ppStay(o.vt[1]))?'<span class="ks">'+esc(L==="tr"?o.vt[1]:ppStay(o.vt[1]))+'</span>':'')+'</a>');
-  if (o.vg && pf===iso) k.push('<a class="kpi" href="#vize-giris"><span class="kl">'+esc(fmt(uu("forIn"),{c:nm}))+'</span>'+stPill(o.vg[0])+(o.vg[1]?'<span class="ks">'+esc(fmt(uu("days"),{n:o.vg[1]}))+'</span>':'')+'</a>');
+  // Barış/Nazlı 01.12: "{ülke} vatandaşları Türkiye'ye" bilgisi yalnız Türkiye'ye gidişle ilgilidir; ülke sayfasında hiçbir pasaportla çizilmez (Türkiye sayfasına ait).
   if (o.tk && trp) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
   let v = k.length ? '<div class="kpis">'+k.join("")+'</div>' : '';
   if (o.vt && L==="tr" && trp) v += '<blockquote class="quote">'+esc(o.vt[2])+'<cite>'+esc(uu("official"))+'</cite></blockquote>';
-  // İçerik 30.11.2026: vg metni bu ülkenin vatandaşlarının Türkiye'ye girişidir; yalnız o ülkenin pasaportu seçiliyse ve başlığıyla gösterilir.
-  else if (o.vg && pf===iso) v += '<blockquote class="quote" lang="en">'+esc(o.vg[2])+'<cite>'+esc(fmt(uu("forIn"),{c:nm}))+' · '+esc(uu("official"))+'</cite></blockquote>';
   // İçerik 30.11.2026: diğer dillerde Dışişleri metninin çevirisi; Türkçe metin değişmişse çeviri gösterilmez.
   else if (o.vt && trp){ v += '<div id="mfatr" data-i="'+iso+'"></div>';
     setTimeout(async ()=>{ const j = await rtGet("mfa-ceviri/"+L+".json"), el = document.getElementById("mfatr"); if (!el || el.dataset.i!==iso || !j || !j.n) return;

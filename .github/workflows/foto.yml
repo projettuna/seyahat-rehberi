@@ -5,6 +5,10 @@ on:
     branches: ["claude/project-thread-z28nqm"]
     paths: ["foto/kaynak.json", "foto/sec.py", "foto/red.json", "foto/liste.json", "foto/indir.py", ".github/workflows/foto.yml"]
   workflow_dispatch:
+    inputs:
+      mod:
+        description: "aday: eksik ülkeler için aday kontak sayfası (foto/aday/). indir: kaynak.json'daki onaylı dosyaları indir."
+        default: "indir"
 permissions:
   contents: write
 jobs:
@@ -13,8 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
-      - run: python3 foto/sec.py
-      - run: python3 foto/indir.py
+      - if: github.event_name == 'push'
+        run: python3 foto/sec.py
+      - if: inputs.mod == 'aday'
+        run: python3 foto/aday.py
+      - if: inputs.mod != 'aday'
+        run: python3 foto/indir.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"

@@ -900,3 +900,18 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
 .zadet{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .zadet li{padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14.5px}
 .zadet .src2{margin:4px 0 0}
+/* Rota planlayıcı (5.12): numaralı duraklar, şematik SVG, duraklar arası ulaşım */
+.plr{margin:0 0 var(--s5)}
+.plr h3{margin:0 0 var(--s2)}
+.plsvg{display:block;width:100%;max-width:640px;height:auto;margin:6px 0 10px;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.plsvg circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.plsvg text{fill:#fff;font:700 11px system-ui,sans-serif}
+.plist{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.plist li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.plist .pn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12.5px}
+.plist .pleg{grid-column:2;font-size:12.5px;color:var(--muted);padding:2px 0 6px}
+.plist .pnt{font-size:13px;color:var(--muted)}
+.plist .zmap{margin:2px 0 0}
+.plbox{padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:14px;margin-top:var(--s3)}
+.plbox p{margin:0 0 6px}
+@media print{.plsvg{max-width:100%;border:0.2mm solid #ccc}.plsvg circle{fill:#0b5cad}.plist .pn{background:#0b5cad}}

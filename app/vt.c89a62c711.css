@@ -987,3 +987,5 @@ body:has(.hero.hq) .hsearch,body:has(.hero.hq) .hsbtn{display:none!important}
 .stintro .cpdf{margin:20px 0 0}
 .stintro{margin-bottom:var(--s6)}
 .zcity+.lrow{margin-top:16px}
+
+.cics summary{list-style:none;cursor:pointer}.cics summary::-webkit-details-marker{display:none}.cicsf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s3) 0 0}.cicsf label{display:flex;align-items:center;gap:var(--s2);font-weight:600;font-size:var(--t-sm)}.cicsf input{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:var(--ink)}.cicsb{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 var(--t-sm) var(--f-body);cursor:pointer}.cicsf .muted{flex-basis:100%;margin:0}@media print{.cics{display:none}}

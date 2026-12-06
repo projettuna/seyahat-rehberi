@@ -1089,3 +1089,10 @@ body>footer a{color:#fff!important}
 }
 @media (prefers-reduced-motion:reduce){.hero.hq .hcopy>*{animation:none}.zcards>li,.dest,.tile,.kpi,.lrow,.cjump button{transition:none}.zcards>li:hover,.dest:hover,.tile:hover,.kpi:hover,.lrow:hover{transform:none}}
 }
+
+/* Fotoğrafsız kart (Tuna 6.12): lisanslı fotoğraf yoksa boşluk kalmaz; aynı ölçüde marka çizimi gösterilir (fotoğraf gibi sunulmaz). */
+@media screen{
+.glist:has(img)>li:not(:has(img))::before,.zcards:has(img)>li:not(:has(img))::before{content:"";display:block;width:100%;aspect-ratio:16/10;border-radius:10px;margin:0 0 26px;background:url(/app/ph-yer.4882e7fa16.svg) center/cover no-repeat}
+#c-yeme .zcards:has(img)>li:not(:has(img))::before,[id*=yeme] .zcards:has(img)>li:not(:has(img))::before{background-image:url(/app/ph-yemek.86f00dcf35.svg)}
+.kalph{height:170px!important;background:url(/app/ph-konak.39d37caa52.svg) center/cover no-repeat!important}
+}

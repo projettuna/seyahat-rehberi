@@ -3,7 +3,7 @@
 import json, os, re, subprocess, urllib.error, urllib.parse, urllib.request, html
 D = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "VeroTripFotoBot/1.0 (https://verotrip.com)"}
-OK = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d.*|FAL)$", re.I)
+OK = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d.*|FAL|KOGL Type 1)$", re.I)  # KOGL Type 1: Kore kamu lisansı, yalnız atıf (CC BY eşdeğeri)
 import time
 def get(u):
     for i in range(6):

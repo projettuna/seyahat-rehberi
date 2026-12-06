@@ -2,7 +2,7 @@
 // Yayın adımında (.github/workflows/yayin.yml) çalışır: her şehir sayfası ve şehirsiz rehberli ülke için
 // tr ve en dilinde, pasaportsuz (genel) ve TR pasaportlu iki sürüm üretir: pdf/<dil>/<iso>[-<şehir>][-tr].pdf
 // Sitedeki düğme bu dosyaya düz indirme bağlantısıdır (vt.js pdfUrl). Depoya yazılmaz; yalnız yayına girer.
-// Çalıştırma: yerel sunucu açıkken  BASE=http://localhost:8801 node kaynak/rehber/pdf-uret.js   (SINIR=n: ilk n iş, test için)
+// Çalıştırma: yerel sunucu açıkken  BASE=http://localhost:8801 node kaynak/rehber/pdf-uret.js   (SINIR=n: ilk n iş, SEC=desen: adı uyanlar; test için)
 // Herhangi bir PDF üretilemezse ya da çok küçükse çıkış kodu 1 olur ve yayın durur.
 const fs = require("fs"), path = require("path"), {chromium} = require("playwright");
 const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0;
@@ -16,7 +16,8 @@ for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
     isler.push({l, pf, url: `/${l}/ulke-${iso.toLowerCase()}/`, dosya: `${l}/${iso.toLowerCase()}${pf ? "-tr" : ""}.pdf`});
   }
 }
-const liste = SINIR ? isler.slice(0, SINIR) : isler;
+const SEC = process.env.SEC ? new RegExp(process.env.SEC) : null; // SEC=desen: yalnız adı uyan PDF'ler (yerel deneme)
+const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.test(x.dosya));
 (async () => {
   const b = await chromium.launch(), hata = [];
   const tek = async is => {
@@ -26,6 +27,8 @@ const liste = SINIR ? isler.slice(0, SINIR) : isler;
     try {
       await p.goto(BASE + is.url, {waitUntil: "networkidle", timeout: 60000});
       await p.waitForSelector(".pg", {state: "attached", timeout: 20000});
+      // Haritalar kâğıt boyutunda kurulur ve kadraja alınır (6.12: ekran boyutunda kurulunca duraklar PDF'te kesiliyordu).
+      await p.emulateMedia({media: "print"});
       // Sitedeki eski PDF düğmesinin yaptığı hazırlık: katlı bölümleri aç, rota haritalarını kur, fotoğrafları bekle.
       await p.evaluate(async () => {
         document.querySelectorAll(".cblock details").forEach(d => d.open = true);
@@ -34,8 +37,15 @@ const liste = SINIR ? isler.slice(0, SINIR) : isler;
         await Promise.race([Promise.all(ms.map(m => plMake(m))), new Promise(r => setTimeout(r, 15000))]);
         const im = [...document.querySelectorAll(".pg img")];
         await Promise.race([Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r); x.addEventListener("error", r); }))), new Promise(r => setTimeout(r, 15000))]);
-        await new Promise(r => setTimeout(r, 800));
+        if (window.plFitAll) window.plFitAll();
+        // Kadraj değişince yeni döşemeler iner: hepsi gelene kadar (en çok 12 sn) bekle.
+        const t0 = Date.now();
+        while (Date.now() - t0 < 12000) { await new Promise(r => setTimeout(r, 400)); const ts = [...document.querySelectorAll(".pg .leaflet-tile")]; if (ts.length && ts.every(x => x.complete)) break; }
+        await new Promise(r => setTimeout(r, 500));
       });
+      // Denetim: her rota haritasında bütün durak işaretleri harita kutusunun içinde olmalı.
+      const kes = await p.evaluate(() => [...document.querySelectorAll(".pg .plmap.lf")].flatMap(el => { const b = el.querySelector(".plleaf").getBoundingClientRect(); return [...el.querySelectorAll(".plpin")].filter(m => { const r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x < b.left || x > b.right || y < b.top || y > b.bottom; }).map(m => (el.closest(".plr") && el.closest(".plr").querySelector("h3") ? el.closest(".plr").querySelector("h3").textContent : "?") + " #" + m.textContent); }));
+      if (kes.length) hata.push(is.dosya + ": haritada kadraj dışı durak " + kes.join(", "));
       const hedef = path.join(OUT, is.dosya); fs.mkdirSync(path.dirname(hedef), {recursive: true});
       await p.pdf({path: hedef, preferCSSPageSize: true, printBackground: true});
       const n = fs.statSync(hedef).size;

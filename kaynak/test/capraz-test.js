@@ -10,6 +10,7 @@
 //  K2 kendi-ulke     Seçili pasaportun ülkesi listede rozetsiz çıkmaz; "kendi ülkeniz" diye işaretlidir.
 //  K3 turkiye-hedef  Yabancı pasaportta Türkiye de öne çıkan hedefler arasındadır.
 //  K4 rozet-tutarli  Ana sayfa kartındaki durum, ülke sayfasındaki durumla aynıdır.
+//  K7 net-cevap        Yabancı pasaportla Türkiye'ye giriş sayfasının üstünde bu pasaport için net vize cevabı; aramada Türkiye ilk sonuç.
 //  K6 ic-sayfa-kahraman Künye/gizlilik/çerez/koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez, başlık menünün altında kalmaz.
 //  K5 turkiye-rehber Yabancı pasaportta Türkiye kartı/satırı Türkiye rehberine (/ulke-tr/) gider, eski vize sayfasına değil; Türkiye rehberinde
 //                   "Türk vatandaşları/Türk pasaportuyla" geçmez ve vize bölümünde pasaportun durumu vardır; Türkiye'ye giriş (vize-giris)
@@ -249,6 +250,14 @@ async function is(b,P,L,k,mob){
   // K5: Türkiye'ye giriş sayfasında "Türk vatandaşları" sekmesi ve Türk pasaportu açıklaması görünmez (yabancı pasaport, masaüstü).
   if(P!=='TR'&&!mob&&var_(L+'/vize-giris/index.html')){try{await p.goto(BASE+'/'+L+'/vize-giris/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(1500);
     for(const f of p.frames()){const g=await f.evaluate(()=>{const n=document.querySelector('header nav a[data-tab="turk"]');return n?n.checkVisibility():null}).catch(()=>null);if(g)ekle('K5 turkiye-rehber',L,'/'+L+'/vize-giris/','"Türk vatandaşları" sekmesi yabancı pasaportla görünüyor',P)}}catch(e){}}
+  // K7 net-cevap (6.12, Tuna "gerekiyor mu gerekmiyor mu?"): yabancı pasaportla Türkiye'ye giriş sayfasının en üstünde bu pasaport için vize durumu görünür; aramada Türkiye'nin adının başı yazılınca ilk sonuç Türkiye ülke rehberidir.
+  if(P!=='TR'&&!mob&&var_(L+'/vize-giris/index.html')){try{await p.goto(BASE+'/'+L+'/vize-giris/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(1500);
+    const r=await p.evaluate(()=>{const b=document.querySelector('.vzcevap');return {kutu:!!b&&b.checkVisibility(),st:!!(b&&b.querySelector('#ppvz .st')),ust:b?Math.round(b.getBoundingClientRect().top+scrollY):9999}});
+    if(!r.kutu)ekle('K7 net-cevap',L,'/'+L+'/vize-giris/','seçili pasaport için Türkiye vize cevabı kutusu yok',P);else if(r.ust>700)ekle('K7 net-cevap',L,'/'+L+'/vize-giris/','vize cevabı sayfanın üstünde değil',P);
+    const ad=(ADB[L]||{}).TR;if(ad&&var_(L+'/index.html')){await p.goto(BASE+'/'+L+'/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(800);
+      const q=ad.slice(0,Math.min(4,ad.length));await p.fill('#q',q).catch(()=>{});await p.waitForTimeout(700);
+      const h=await p.evaluate(()=>{const a=document.querySelector('#results a[href]');return a?a.getAttribute('href'):''});
+      if(!/ulke-tr\b/.test(h))ekle('K7 net-cevap',L,'/'+L+'/','aramada "'+q+'" yazınca ilk sonuç Türkiye değil ('+(h||'sonuç yok')+')',P)}}catch(e){}}
   // K6 ic-sayfa-kahraman (6.12, Tuna): künye, gizlilik, çerez, koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez; metin üst menünün altında kalmaz.
   if(!HIZLI||mob){for(const d of ['kunye','gizlilik','cerez','kosullar']){const yol='/'+L+'/'+d+'/';if(!var_(L+'/'+d+'/index.html'))continue;try{await p.goto(BASE+yol,{waitUntil:'load',timeout:30000});await p.waitForTimeout(1200);
     const r=await p.evaluate(()=>{const v=e=>!!e&&e.checkVisibility();const h=document.querySelector('.hero.hq'),sh=document.getElementById('shell'),sb=document.querySelector('#seoblok h1'),t=document.querySelector('.top .wrap');return {hero:v(h),shell:v(sh)&&sh.offsetHeight>40,h1:v(sb),ust:sb&&t?sb.getBoundingClientRect().top-t.getBoundingClientRect().bottom:0}});

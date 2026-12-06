@@ -54,14 +54,16 @@
      [
       "Dil, tema ve çerez tercihiniz tarayıcınızın yerel deposunda tutulur. \"Seyahatim\" özelliğine girdiğiniz seyahatler, kontrol listesi işaretleri ve izin kayıtları yalnızca cihazınızda (IndexedDB) saklanır; sunucumuza gönderilmez. Konum izni verirseniz konumunuz cihazınızda yalnızca bulunduğunuz ülkeyi bulmak için kullanılır ve kaydedilmez. Bu bilgileri tarayıcı verilerini silerek ya da \"Seyahatim\"deki silme düğmesiyle istediğiniz an silebilirsiniz.",
       "Ana sayfadaki pasaport ve nereden-nereye seçiminiz yalnızca tarayıcınızda (localStorage) saklanır ve bize gönderilmez. Ana sayfa konumunuzu kullanmaz; konum yalnızca Seyahatim'de, izin verirseniz, bulunduğunuz ülkeyi bulmak için cihazınızda kullanılır ve kaydedilmez. Bu bilgiyi tarayıcı verilerini silerek kaldırabilirsiniz.",
-      "Rota haritası, harita görsellerini OpenStreetMap Foundation'ın (Birleşik Krallık) sunucularından yükler. Harita bölümüne geldiğinizde IP adresiniz ve tarayıcı bilginiz yalnızca bu görselleri göstermek için OSMF'ye iletilir; çerez kullanılmaz. Ayrıntılar: OSMF Gizlilik Politikası (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "Rota haritası, harita görsellerini OpenStreetMap Foundation'ın (Birleşik Krallık) sunucularından yükler. Harita bölümüne geldiğinizde IP adresiniz ve tarayıcı bilginiz yalnızca bu görselleri göstermek için OSMF'ye iletilir; çerez kullanılmaz. Ayrıntılar: OSMF Gizlilik Politikası (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "\"Tatilimi takvime ekle\" özelliği, seçtiğiniz tarih ve hatırlatmalarla takvim dosyasını (.ics) tamamen tarayıcınızda oluşturur ve cihazınıza indirir. Bu bilgiler bize gönderilmez ve saklanmaz; dosyayı istediğiniz zaman silebilirsiniz."
      ]
     ],
     [
      "4. Bize e-posta yazdığınızda",
      [
       "iletisim@verotrip.com adresine yazdığınızda e-posta adresiniz, adınız (yazdıysanız) ve mesajınızın içeriği işlenir. Gelen e-postalar ImprovMX hizmeti üzerinden Google'ın Gmail hizmetindeki kutumuza iletilir.",
-      "Amaç: sorunuzu yanıtlamak ve talebinizi yerine getirmek. Hukuki sebep: talebinizin yerine getirilmesi için gerekli olması ve meşru menfaat (KVKK md. 5/2-c ve f, GDPR md. 6/1-b ve f). Yazışmalar, talep sonuçlandıktan sonra en fazla 2 yıl saklanır ve sonra silinir; bir hukuki uyuşmazlık varsa ilgili zamanaşımı süresince saklanabilir."
+      "Amaç: sorunuzu yanıtlamak ve talebinizi yerine getirmek. Hukuki sebep: talebinizin yerine getirilmesi için gerekli olması ve meşru menfaat (KVKK md. 5/2-c ve f, GDPR md. 6/1-b ve f). Yazışmalar, talep sonuçlandıktan sonra en fazla 2 yıl saklanır ve sonra silinir; bir hukuki uyuşmazlık varsa ilgili zamanaşımı süresince saklanabilir.",
+      "Sitedeki \"Hata bildir\" formunu gönderdiğinizde yazdığınız metin, isteğe bağlı kaynak bağlantısı ve e-posta adresiniz ile sayfa adresi, sayfa başlığı, seçili pasaport ve dil bilgisi Web3Forms form hizmeti (web3forms.com) aracılığıyla iletisim@verotrip.com kutumuza e-posta olarak iletilir; gönderim sırasında IP adresiniz de Web3Forms sunucularına ulaşır. Web3Forms verileri yalnızca iletmek için, kendi gizlilik politikasına göre ve yurt dışındaki sunucularında işler. Amaç: hatayı düzeltmek ve isterseniz size dönmek. Hukuki sebep: talebinizin yerine getirilmesi ve meşru menfaat (KVKK md. 5/2-c ve f, GDPR md. 6/1-b ve f). Bildirimler e-postalarla aynı sürede (en fazla 2 yıl) saklanır. Formda kişisel bilgi yazmayın; e-posta alanı isteğe bağlıdır."
      ]
     ],
     [
@@ -71,7 +73,7 @@
       "Sitede resmî kurumlara ve firmalara bağlantılar vardır. Bir bağlantıya tıkladığınızda o sitenin kendi gizlilik kuralları geçerlidir. Bir ortaklık (affiliate) bağlantısına tıklarsanız iş ortağı, yönlendirmenin bizden geldiğini kendi sitesinde tanıyabilir; ortakların izleme kodlarını izniniz olmadan kendi sitemize koymayız.",
       "Ortaklık bağlantısına tıkladığınızda yönlendirme, bir ortaklık ağının (ör. Travelpayouts, Awin) ve iş ortağının sunucularından geçer. Bunlar, tıklamayı ve sonraki rezervasyonu kendi sitelerinde çerez, piksel ve benzeri teknolojilerle izler, komisyonu hesaplamak için kullanır ve kendi gizlilik politikalarına göre işler. Bu izleme bizim sitemizde değil, bağlantıyı açtığınızda onların sitesinde başlar; tarayıcınızın çerez ayarlarıyla sınırlayabilirsiniz.",
       "Tur ve etkinlik bağlantılarımızdan bazıları GetYourGuide ortaklık bağlantısıdır; tıkladığınızda GetYourGuide, satışı bize atfetmek için bağlantıdaki ortak kimliğini (partner_id) kullanır. Bize kişisel verinizi iletmez.",
-      "Sitede şu iş ortaklarının ortaklık bağlantıları bulunur: Expedia (konaklama), Viator ve GetYourGuide (tur ve etkinlik), Omio (tren ve otobüs; impact.com ağı), DiscoverCars (araç kiralama), Kiwitaxi (havalimanı transferi). Bağlantıyı açtığınızda her biri kendi gizlilik politikasına göre işler."
+      "Sitede şu iş ortaklarının ortaklık bağlantıları bulunur: Expedia (konaklama), Viator ve GetYourGuide (tur ve etkinlik), Omio (tren ve otobüs; impact.com ağı), DiscoverCars (araç kiralama), Kiwitaxi (havalimanı transferi), SafetyWing (seyahat ve göçebe sağlık sigortası; Türk pasaportu seçiliyken gösterilmez). Bağlantıyı açtığınızda her biri kendi gizlilik politikasına göre işler."
      ]
     ],
     [
@@ -209,14 +211,16 @@
      [
       "Your language, theme and cookie choice are kept in your browser's local storage. Trips, checklist ticks and consent records you enter in \"My trips\" are stored only on your device (IndexedDB) and are not sent to our server. If you allow location, it is used on your device only to find the country you are in and is not stored. You can delete this information at any time by clearing your browser data or with the delete button in \"My trips\".",
       "Your passport and from-to selection on the home page is stored only in your browser (localStorage) and is not sent to us. The home page does not use your location; location is used only in My trips, if you allow it, on your device to find the country you are in, and is not stored. You can remove it by clearing your browser data.",
-      "The route map loads map images from servers of the OpenStreetMap Foundation (United Kingdom). When you reach the map section, your IP address and browser information are sent to OSMF solely to display these images; no cookies are used. Details: OSMF Privacy Policy (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "The route map loads map images from servers of the OpenStreetMap Foundation (United Kingdom). When you reach the map section, your IP address and browser information are sent to OSMF solely to display these images; no cookies are used. Details: OSMF Privacy Policy (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "The \"Add my trip to calendar\" feature creates the calendar file (.ics) with your chosen dates and reminders entirely in your browser and downloads it to your device. This information is not sent to us or stored; you can delete the file at any time."
      ]
     ],
     [
      "4. When you email us",
      [
       "When you write to iletisim@verotrip.com we process your email address, your name (if given) and the content of your message. Incoming email is forwarded through the ImprovMX service to our mailbox at Google's Gmail.",
-      "Purpose: answering your question and handling your request. Legal basis: necessity for handling your request and legitimate interest (KVKK Art. 5(2)(c) and (f), GDPR Art. 6(1)(b) and (f)). Correspondence is kept for at most 2 years after the request is closed and then deleted; if there is a legal dispute it may be kept for the relevant limitation period."
+      "Purpose: answering your question and handling your request. Legal basis: necessity for handling your request and legitimate interest (KVKK Art. 5(2)(c) and (f), GDPR Art. 6(1)(b) and (f)). Correspondence is kept for at most 2 years after the request is closed and then deleted; if there is a legal dispute it may be kept for the relevant limitation period.",
+      "When you send the \"Report an error\" form, the text you write, the optional source link and email address, and the page address, page title, selected passport and language are sent to our inbox iletisim@verotrip.com through the Web3Forms form service (web3forms.com); your IP address also reaches Web3Forms servers during sending. Web3Forms processes the data only to deliver it, under its own privacy policy and on servers abroad. Purpose: fixing the error and, if you wish, replying to you. Legal basis: fulfilling your request and legitimate interest (KVKK Art. 5(2)(c) and (f), GDPR Art. 6(1)(b) and (f)). Reports are kept as long as emails (at most 2 years). Do not enter personal information in the form; the email field is optional."
      ]
     ],
     [
@@ -226,7 +230,7 @@
       "The site links to official bodies and companies. When you follow a link, that site's own privacy rules apply. If you click an affiliate link, the partner may recognise on its own site that you came from us; we do not place partners' tracking code on our site without your consent.",
       "When you click an affiliate link, the redirect passes through the servers of an affiliate network (e.g. Travelpayouts, Awin) and the partner. They track the click and any later booking on their own sites using cookies, pixels and similar technologies, use this to calculate commission, and process it under their own privacy policies. This tracking starts on their site when you open the link, not on ours; you can limit it in your browser's cookie settings.",
       "Some of our tour and activity links are GetYourGuide affiliate links; when you click, GetYourGuide uses the partner ID in the link to attribute the booking to us. It does not send us your personal data.",
-      "The site contains affiliate links to these partners: Expedia (accommodation), Viator and GetYourGuide (tours and activities), Omio (trains and buses; impact.com network), DiscoverCars (car rental), Kiwitaxi (airport transfers). When you open a link, each processes data under its own privacy policy."
+      "The site contains affiliate links to these partners: Expedia (accommodation), Viator and GetYourGuide (tours and activities), Omio (trains and buses; impact.com network), DiscoverCars (car rental), Kiwitaxi (airport transfers), SafetyWing (travel and nomad health insurance; not shown when a Turkish passport is selected). When you open a link, each processes data under its own privacy policy."
      ]
     ],
     [
@@ -364,14 +368,16 @@
      [
       "Sprache, Design und Cookie-Wahl werden im lokalen Speicher Ihres Browsers abgelegt. Reisen, Checklisten-Häkchen und Einwilligungen, die Sie unter \"Meine Reisen\" eingeben, werden nur auf Ihrem Gerät (IndexedDB) gespeichert und nicht an unseren Server gesendet. Erlauben Sie den Standort, wird er auf Ihrem Gerät nur zur Bestimmung Ihres Landes verwendet und nicht gespeichert. Sie können diese Daten jederzeit durch Löschen der Browserdaten oder mit der Löschtaste unter \"Meine Reisen\" entfernen.",
       "Ihre Pass- und Von-nach-Auswahl auf der Startseite wird nur in Ihrem Browser (localStorage) gespeichert und nicht an uns gesendet. Die Startseite verwendet Ihren Standort nicht; der Standort wird nur unter Meine Reisen mit Ihrer Erlaubnis auf Ihrem Gerät genutzt, um das Land zu bestimmen, in dem Sie sich befinden, und nicht gespeichert. Sie können sie durch Löschen der Browserdaten entfernen.",
-      "Die Routenkarte lädt Kartenbilder von Servern der OpenStreetMap Foundation (Vereinigtes Königreich). Wenn Sie den Kartenbereich erreichen, werden Ihre IP-Adresse und Browserinformationen ausschließlich zur Anzeige dieser Bilder an die OSMF übermittelt; es werden keine Cookies verwendet. Details: Datenschutzerklärung der OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "Die Routenkarte lädt Kartenbilder von Servern der OpenStreetMap Foundation (Vereinigtes Königreich). Wenn Sie den Kartenbereich erreichen, werden Ihre IP-Adresse und Browserinformationen ausschließlich zur Anzeige dieser Bilder an die OSMF übermittelt; es werden keine Cookies verwendet. Details: Datenschutzerklärung der OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "Die Funktion \"Reise zum Kalender hinzufügen\" erstellt die Kalenderdatei (.ics) mit den gewählten Daten und Erinnerungen vollständig in Ihrem Browser und lädt sie auf Ihr Gerät herunter. Diese Angaben werden weder an uns gesendet noch gespeichert; Sie können die Datei jederzeit löschen."
      ]
     ],
     [
      "4. Wenn Sie uns schreiben",
      [
       "Schreiben Sie an iletisim@verotrip.com, verarbeiten wir Ihre E-Mail-Adresse, Ihren Namen (falls angegeben) und den Inhalt Ihrer Nachricht. Eingehende E-Mails werden über den Dienst ImprovMX an unser Postfach bei Gmail (Google) weitergeleitet.",
-      "Zweck: Beantwortung Ihrer Frage und Bearbeitung Ihres Anliegens. Rechtsgrundlage: Erforderlichkeit zur Bearbeitung Ihres Anliegens und berechtigtes Interesse (KVKK Art. 5 Abs. 2 lit. c und f, DSGVO Art. 6 Abs. 1 lit. b und f). Korrespondenz wird höchstens 2 Jahre nach Abschluss aufbewahrt und dann gelöscht; bei einem Rechtsstreit ggf. für die Dauer der Verjährungsfrist."
+      "Zweck: Beantwortung Ihrer Frage und Bearbeitung Ihres Anliegens. Rechtsgrundlage: Erforderlichkeit zur Bearbeitung Ihres Anliegens und berechtigtes Interesse (KVKK Art. 5 Abs. 2 lit. c und f, DSGVO Art. 6 Abs. 1 lit. b und f). Korrespondenz wird höchstens 2 Jahre nach Abschluss aufbewahrt und dann gelöscht; bei einem Rechtsstreit ggf. für die Dauer der Verjährungsfrist.",
+      "Wenn Sie das Formular \"Fehler melden\" absenden, werden Ihr Text, der optionale Quellenlink und Ihre optionale E-Mail-Adresse sowie Seitenadresse, Seitentitel, gewählter Pass und Sprache über den Formulardienst Web3Forms (web3forms.com) per E-Mail an iletisim@verotrip.com gesendet; dabei erreicht auch Ihre IP-Adresse die Server von Web3Forms. Web3Forms verarbeitet die Daten nur zur Zustellung, nach eigener Datenschutzerklärung und auf Servern im Ausland. Zweck: Behebung des Fehlers und auf Wunsch Antwort an Sie. Rechtsgrundlage: Erfüllung Ihrer Anfrage und berechtigtes Interesse (KVKK Art. 5 Abs. 2 lit. c und f, DSGVO Art. 6 Abs. 1 lit. b und f). Meldungen werden wie E-Mails höchstens 2 Jahre gespeichert. Bitte keine personenbezogenen Daten eintragen; das E-Mail-Feld ist freiwillig."
      ]
     ],
     [
@@ -381,7 +387,7 @@
       "Die Website verlinkt auf Behörden und Unternehmen. Nach dem Klick gelten die Datenschutzregeln der jeweiligen Website. Bei einem Partnerlink (Affiliate) kann der Partner auf seiner Website erkennen, dass Sie von uns kommen; Tracking-Code von Partnern binden wir ohne Ihre Einwilligung nicht auf unserer Website ein.",
       "Wenn Sie auf einen Partnerlink klicken, läuft die Weiterleitung über die Server eines Partnernetzwerks (z. B. Travelpayouts, Awin) und des Partners. Diese erfassen den Klick und eine spätere Buchung auf ihren eigenen Websites mit Cookies, Pixeln und ähnlichen Technologien, nutzen dies zur Provisionsberechnung und verarbeiten es nach ihren eigenen Datenschutzerklärungen. Diese Erfassung beginnt auf deren Website, wenn Sie den Link öffnen, nicht auf unserer; Sie können sie in den Cookie-Einstellungen Ihres Browsers einschränken.",
       "Einige unserer Links zu Touren und Aktivitäten sind GetYourGuide-Partnerlinks; wenn Sie klicken, nutzt GetYourGuide die Partner-ID im Link, um uns die Buchung zuzuordnen. Ihre personenbezogenen Daten werden uns nicht übermittelt.",
-      "Die Website enthält Partnerlinks zu folgenden Anbietern: Expedia (Unterkünfte), Viator und GetYourGuide (Touren und Aktivitäten), Omio (Bahn und Bus; Netzwerk impact.com), DiscoverCars (Mietwagen), Kiwitaxi (Flughafentransfers). Wenn Sie einen Link öffnen, verarbeitet jeder Anbieter Daten nach seiner eigenen Datenschutzerklärung."
+      "Die Website enthält Partnerlinks zu folgenden Anbietern: Expedia (Unterkünfte), Viator und GetYourGuide (Touren und Aktivitäten), Omio (Bahn und Bus; Netzwerk impact.com), DiscoverCars (Mietwagen), Kiwitaxi (Flughafentransfers), SafetyWing (Reise- und Nomaden-Krankenversicherung; wird bei ausgewähltem türkischem Pass nicht angezeigt). Wenn Sie einen Link öffnen, verarbeitet jeder Anbieter Daten nach seiner eigenen Datenschutzerklärung."
      ]
     ],
     [
@@ -519,14 +525,16 @@
      [
       "Votre langue, votre thème et votre choix de cookies sont conservés dans le stockage local du navigateur. Les voyages, cases cochées et consentements saisis dans « Mes voyages » sont stockés uniquement sur votre appareil (IndexedDB) et ne sont pas envoyés à notre serveur. Si vous autorisez la localisation, elle sert uniquement, sur votre appareil, à déterminer le pays où vous êtes et n’est pas enregistrée. Vous pouvez effacer ces informations à tout moment en supprimant les données du navigateur ou avec le bouton de suppression de « Mes voyages ».",
       "Votre choix de passeport et de départ-arrivée sur la page d’accueil est enregistré uniquement dans votre navigateur (localStorage) et ne nous est pas envoyé. La page d’accueil n’utilise pas votre position ; la position n’est utilisée que dans Mes voyages, si vous l’autorisez, sur votre appareil pour trouver le pays où vous êtes, et n’est pas enregistrée. Vous pouvez le supprimer en effaçant les données du navigateur.",
-      "La carte d'itinéraire charge des images depuis les serveurs de l'OpenStreetMap Foundation (Royaume-Uni). Lorsque vous atteignez la section carte, votre adresse IP et les informations de votre navigateur sont transmises à l'OSMF uniquement pour afficher ces images ; aucun cookie n'est utilisé. Détails : politique de confidentialité de l'OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "La carte d'itinéraire charge des images depuis les serveurs de l'OpenStreetMap Foundation (Royaume-Uni). Lorsque vous atteignez la section carte, votre adresse IP et les informations de votre navigateur sont transmises à l'OSMF uniquement pour afficher ces images ; aucun cookie n'est utilisé. Détails : politique de confidentialité de l'OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "La fonction « Ajouter mon voyage au calendrier » crée le fichier de calendrier (.ics) avec les dates et rappels choisis entièrement dans votre navigateur et le télécharge sur votre appareil. Ces informations ne nous sont pas envoyées et ne sont pas conservées ; vous pouvez supprimer le fichier à tout moment."
      ]
     ],
     [
      "4. Lorsque vous nous écrivez",
      [
       "Lorsque vous écrivez à iletisim@verotrip.com, nous traitons votre adresse e-mail, votre nom (si indiqué) et le contenu de votre message. Les e-mails reçus sont transférés via le service ImprovMX vers notre boîte Gmail (Google).",
-      "Finalité : répondre à votre question et traiter votre demande. Base juridique : nécessité pour traiter votre demande et intérêt légitime (KVKK art. 5/2-c et f, RGPD art. 6, par. 1, b et f). La correspondance est conservée au maximum 2 ans après la clôture de la demande puis supprimée ; en cas de litige, elle peut l’être pendant le délai de prescription applicable."
+      "Finalité : répondre à votre question et traiter votre demande. Base juridique : nécessité pour traiter votre demande et intérêt légitime (KVKK art. 5/2-c et f, RGPD art. 6, par. 1, b et f). La correspondance est conservée au maximum 2 ans après la clôture de la demande puis supprimée ; en cas de litige, elle peut l’être pendant le délai de prescription applicable.",
+      "Lorsque vous envoyez le formulaire « Signaler une erreur », votre texte, le lien source et l’adresse e-mail facultatifs ainsi que l’adresse et le titre de la page, le passeport choisi et la langue sont transmis par e-mail à iletisim@verotrip.com via le service de formulaires Web3Forms (web3forms.com) ; votre adresse IP parvient aussi aux serveurs de Web3Forms lors de l’envoi. Web3Forms traite ces données uniquement pour les transmettre, selon sa propre politique de confidentialité et sur des serveurs situés à l’étranger. Finalité : corriger l’erreur et, si vous le souhaitez, vous répondre. Base légale : exécution de votre demande et intérêt légitime (KVKK art. 5/2-c et f, RGPD art. 6, par. 1, b et f). Les signalements sont conservés comme les e-mails (2 ans maximum). N’indiquez pas de données personnelles ; le champ e-mail est facultatif."
      ]
     ],
     [
@@ -536,7 +544,7 @@
       "Le site renvoie vers des organismes officiels et des entreprises. En suivant un lien, les règles de confidentialité de ce site s’appliquent. Si vous cliquez sur un lien d’affiliation, le partenaire peut reconnaître sur son site que vous venez de chez nous ; nous n’intégrons pas de code de suivi de partenaires sur notre site sans votre consentement.",
       "Lorsque vous cliquez sur un lien d’affiliation, la redirection passe par les serveurs d’un réseau d’affiliation (par ex. Travelpayouts, Awin) et du partenaire. Ceux-ci suivent le clic et toute réservation ultérieure sur leurs propres sites au moyen de cookies, pixels et technologies similaires, s’en servent pour calculer la commission et les traitent selon leurs propres politiques de confidentialité. Ce suivi commence sur leur site lorsque vous ouvrez le lien, pas sur le nôtre ; vous pouvez le limiter dans les paramètres de cookies de votre navigateur.",
       "Certains de nos liens vers des visites et activités sont des liens d’affiliation GetYourGuide ; lorsque vous cliquez, GetYourGuide utilise l’identifiant partenaire du lien pour nous attribuer la réservation. Il ne nous transmet pas vos données personnelles.",
-      "Le site contient des liens d’affiliation vers ces partenaires : Expedia (hébergement), Viator et GetYourGuide (visites et activités), Omio (trains et bus ; réseau impact.com), DiscoverCars (location de voitures), Kiwitaxi (transferts aéroport). Lorsque vous ouvrez un lien, chacun traite les données selon sa propre politique de confidentialité."
+      "Le site contient des liens d’affiliation vers ces partenaires : Expedia (hébergement), Viator et GetYourGuide (visites et activités), Omio (trains et bus ; réseau impact.com), DiscoverCars (location de voitures), Kiwitaxi (transferts aéroport), SafetyWing (assurance santé voyage et nomade ; non affichée lorsqu’un passeport turc est sélectionné). Lorsque vous ouvrez un lien, chacun traite les données selon sa propre politique de confidentialité."
      ]
     ],
     [
@@ -674,14 +682,16 @@
      [
       "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\".",
       "Uw paspoort- en van-naar-keuze op de startpagina wordt alleen in uw browser (localStorage) opgeslagen en niet naar ons verzonden. De startpagina gebruikt uw locatie niet; de locatie wordt alleen in Mijn reizen gebruikt, als u dat toestaat, op uw apparaat om het land te bepalen waar u bent, en wordt niet opgeslagen. U kunt dit verwijderen door uw browsergegevens te wissen.",
-      "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer je het kaartgedeelte bereikt, worden je IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer je het kaartgedeelte bereikt, worden je IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "De functie \"Reis aan agenda toevoegen\" maakt het agendabestand (.ics) met de gekozen datums en herinneringen volledig in uw browser en downloadt het naar uw apparaat. Deze gegevens worden niet naar ons verzonden of opgeslagen; u kunt het bestand op elk moment verwijderen."
      ]
     ],
     [
      "4. Als u ons e-mailt",
      [
       "Als u schrijft naar iletisim@verotrip.com, verwerken we uw e-mailadres, uw naam (indien vermeld) en de inhoud van uw bericht. Inkomende e-mail wordt via de dienst ImprovMX doorgestuurd naar onze Gmail-postbus (Google).",
-      "Doel: uw vraag beantwoorden en uw verzoek afhandelen. Grondslag: noodzaak voor de afhandeling en gerechtvaardigd belang (KVKK art. 5 lid 2 c en f, AVG art. 6 lid 1 b en f). Correspondentie wordt tot 2 jaar na afhandeling bewaard en dan gewist; bij een geschil zo nodig gedurende de verjaringstermijn."
+      "Doel: uw vraag beantwoorden en uw verzoek afhandelen. Grondslag: noodzaak voor de afhandeling en gerechtvaardigd belang (KVKK art. 5 lid 2 c en f, AVG art. 6 lid 1 b en f). Correspondentie wordt tot 2 jaar na afhandeling bewaard en dan gewist; bij een geschil zo nodig gedurende de verjaringstermijn.",
+      "Als u het formulier \"Fout melden\" verstuurt, worden uw tekst, de optionele bronlink en uw optionele e-mailadres, en het paginaadres, de paginatitel, het gekozen paspoort en de taal via de formulierdienst Web3Forms (web3forms.com) per e-mail naar iletisim@verotrip.com gestuurd; uw IP-adres bereikt daarbij ook de servers van Web3Forms. Web3Forms verwerkt de gegevens alleen om ze te bezorgen, volgens zijn eigen privacybeleid en op servers in het buitenland. Doel: de fout herstellen en u desgewenst antwoorden. Grondslag: uitvoering van uw verzoek en gerechtvaardigd belang (KVKK art. 5 lid 2 c en f, AVG art. 6 lid 1 b en f). Meldingen worden net als e-mails maximaal 2 jaar bewaard. Vul geen persoonsgegevens in; het e-mailveld is optioneel."
      ]
     ],
     [
@@ -691,7 +701,7 @@
       "De site linkt naar overheden en bedrijven. Na het klikken gelden de privacyregels van die site. Bij een affiliatelink kan de partner op zijn eigen site zien dat u via ons komt; trackingcode van partners plaatsen we niet zonder uw toestemming op onze site.",
       "Als u op een affiliatelink klikt, loopt de doorverwijzing via de servers van een affiliatenetwerk (bijv. Travelpayouts, Awin) en de partner. Zij volgen de klik en een latere boeking op hun eigen sites met cookies, pixels en vergelijkbare technieken, gebruiken dit om de commissie te berekenen en verwerken het volgens hun eigen privacybeleid. Dit volgen begint op hun site wanneer u de link opent, niet op de onze; u kunt het beperken via de cookie-instellingen van uw browser.",
       "Sommige van onze links naar tours en activiteiten zijn affiliatelinks van GetYourGuide; als u klikt, gebruikt GetYourGuide de partner-ID in de link om de boeking aan ons toe te rekenen. Uw persoonsgegevens worden niet aan ons doorgegeven.",
-      "De site bevat affiliatelinks naar deze partners: Expedia (accommodatie), Viator en GetYourGuide (tours en activiteiten), Omio (trein en bus; netwerk impact.com), DiscoverCars (autoverhuur), Kiwitaxi (luchthaventransfers). Als u een link opent, verwerkt elke partner gegevens volgens zijn eigen privacybeleid."
+      "De site bevat affiliatelinks naar deze partners: Expedia (accommodatie), Viator en GetYourGuide (tours en activiteiten), Omio (trein en bus; netwerk impact.com), DiscoverCars (autoverhuur), Kiwitaxi (luchthaventransfers), SafetyWing (reis- en nomadenziektekostenverzekering; niet getoond als een Turks paspoort is gekozen). Als u een link opent, verwerkt elke partner gegevens volgens zijn eigen privacybeleid."
      ]
     ],
     [
@@ -829,14 +839,16 @@
      [
       "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes».",
       "Su selección de pasaporte y de origen y destino en la página de inicio se guarda solo en su navegador (localStorage) y no se nos envía. La página de inicio no utiliza su ubicación; la ubicación solo se usa en Mis viajes, si lo permite, en su dispositivo para saber en qué país se encuentra, y no se guarda. Puede eliminarla borrando los datos del navegador.",
-      "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, tu dirección IP y la información de tu navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, tu dirección IP y la información de tu navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "La función «Añadir mi viaje al calendario» crea el archivo de calendario (.ics) con las fechas y recordatorios elegidos íntegramente en su navegador y lo descarga en su dispositivo. Esta información no se nos envía ni se guarda; puede eliminar el archivo en cualquier momento."
      ]
     ],
     [
      "4. Cuando nos escribe",
      [
       "Si escribe a iletisim@verotrip.com, tratamos su correo, su nombre (si lo indica) y el contenido del mensaje. Los correos se reenvían mediante el servicio ImprovMX a nuestro buzón de Gmail (Google).",
-      "Finalidad: responder y atender su solicitud. Base jurídica: necesidad para atender su solicitud e interés legítimo (KVKK art. 5.2.c y f, RGPD art. 6.1.b y f). La correspondencia se conserva como máximo 2 años tras cerrarse la solicitud y luego se borra; si hay un litigio, puede conservarse durante el plazo de prescripción."
+      "Finalidad: responder y atender su solicitud. Base jurídica: necesidad para atender su solicitud e interés legítimo (KVKK art. 5.2.c y f, RGPD art. 6.1.b y f). La correspondencia se conserva como máximo 2 años tras cerrarse la solicitud y luego se borra; si hay un litigio, puede conservarse durante el plazo de prescripción.",
+      "Cuando envía el formulario «Informar de un error», su texto, el enlace de fuente y el correo opcionales, así como la dirección y el título de la página, el pasaporte elegido y el idioma, se envían por correo a iletisim@verotrip.com mediante el servicio de formularios Web3Forms (web3forms.com); durante el envío su dirección IP también llega a los servidores de Web3Forms. Web3Forms trata los datos solo para entregarlos, según su propia política de privacidad y en servidores en el extranjero. Finalidad: corregir el error y, si lo desea, responderle. Base jurídica: atender su solicitud e interés legítimo (KVKK art. 5.2.c y f, RGPD art. 6.1.b y f). Los avisos se conservan como los correos (máximo 2 años). No escriba datos personales; el campo de correo es opcional."
      ]
     ],
     [
@@ -846,7 +858,7 @@
       "El sitio enlaza a organismos oficiales y empresas. Al seguir un enlace se aplican las normas de privacidad de ese sitio. Si hace clic en un enlace de afiliado, el socio puede reconocer en su propio sitio que llega desde nosotros; no colocamos código de seguimiento de socios en nuestro sitio sin su consentimiento.",
       "Al hacer clic en un enlace de afiliado, la redirección pasa por los servidores de una red de afiliación (p. ej., Travelpayouts, Awin) y del socio. Estos rastrean el clic y la reserva posterior en sus propios sitios mediante cookies, píxeles y tecnologías similares, lo usan para calcular la comisión y lo tratan según sus propias políticas de privacidad. Este seguimiento empieza en su sitio al abrir el enlace, no en el nuestro; puede limitarlo en la configuración de cookies de su navegador.",
       "Algunos de nuestros enlaces a tours y actividades son enlaces de afiliado de GetYourGuide; al hacer clic, GetYourGuide usa el identificador de socio del enlace para atribuirnos la reserva. No nos envía sus datos personales.",
-      "El sitio contiene enlaces de afiliado a estos socios: Expedia (alojamiento), Viator y GetYourGuide (tours y actividades), Omio (trenes y autobuses; red impact.com), DiscoverCars (alquiler de coches), Kiwitaxi (traslados al aeropuerto). Al abrir un enlace, cada uno trata los datos según su propia política de privacidad."
+      "El sitio contiene enlaces de afiliado a estos socios: Expedia (alojamiento), Viator y GetYourGuide (tours y actividades), Omio (trenes y autobuses; red impact.com), DiscoverCars (alquiler de coches), Kiwitaxi (traslados al aeropuerto), SafetyWing (seguro médico de viaje y para nómadas; no se muestra si se selecciona un pasaporte turco). Al abrir un enlace, cada uno trata los datos según su propia política de privacidad."
      ]
     ],
     [
@@ -984,14 +996,16 @@
      [
       "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
       "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la tua posizione; la posizione è usata solo in I miei viaggi, se lo consenti, sul dispositivo per trovare il paese in cui ti trovi, e non viene salvata. Puoi rimuoverla cancellando i dati del browser.",
-      "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungi la sezione della mappa, il tuo indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungi la sezione della mappa, il tuo indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "La funzione «Aggiungi il viaggio al calendario» crea il file di calendario (.ics) con le date e i promemoria scelti interamente nel tuo browser e lo scarica sul tuo dispositivo. Queste informazioni non ci vengono inviate né conservate; puoi eliminare il file in qualsiasi momento."
      ]
     ],
     [
      "4. Quando ci scrive",
      [
       "Se scrive a iletisim@verotrip.com trattiamo il suo indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio ImprovMX alla nostra casella Gmail (Google).",
-      "Finalità: rispondere e gestire la sua richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione."
+      "Finalità: rispondere e gestire la sua richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione.",
+      "Quando invii il modulo «Segnala un errore», il testo, il link alla fonte e l’e-mail facoltativi, nonché indirizzo e titolo della pagina, passaporto scelto e lingua sono inviati via e-mail a iletisim@verotrip.com tramite il servizio di moduli Web3Forms (web3forms.com); durante l’invio anche il tuo indirizzo IP raggiunge i server di Web3Forms. Web3Forms tratta i dati solo per consegnarli, secondo la propria informativa e su server all’estero. Finalità: correggere l’errore e, se lo desideri, risponderti. Base giuridica: esecuzione della richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). Le segnalazioni sono conservate come le e-mail (massimo 2 anni). Non inserire dati personali; il campo e-mail è facoltativo."
      ]
     ],
     [
@@ -1001,7 +1015,7 @@
       "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se clicca su un link di affiliazione, il partner può riconoscere sul proprio sito che arriva da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il suo consenso.",
       "Quando fai clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. Travelpayouts, Awin) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando apri il link, non sul nostro; puoi limitarlo nelle impostazioni dei cookie del browser.",
       "Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fai clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i tuoi dati personali.",
-      "Il sito contiene link di affiliazione a questi partner: Expedia (alloggi), Viator e GetYourGuide (tour e attività), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi (transfer aeroportuali). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
+      "Il sito contiene link di affiliazione a questi partner: Expedia (alloggi), Viator e GetYourGuide (tour e attività), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
      ]
     ],
     [
@@ -1139,14 +1153,16 @@
      [
       "Язык, тема и выбор по cookie хранятся в локальном хранилище браузера. Поездки, отметки и согласия в разделе «Мои поездки» хранятся только на вашем устройстве (IndexedDB) и не отправляются на наш сервер. Если вы разрешите геолокацию, она используется на устройстве только для определения страны и не сохраняется. Эти данные можно удалить в любой момент, очистив данные браузера или кнопкой удаления в «Мои поездки».",
       "Ваш выбор паспорта и маршрута «откуда–куда» на главной странице хранится только в браузере (localStorage) и не передаётся нам. Главная страница не использует ваше местоположение; оно используется только в разделе «Мои поездки», если вы разрешите, на вашем устройстве, чтобы определить страну, где вы находитесь, и не сохраняется. Удалить эти данные можно, очистив данные браузера.",
-      "Карта маршрута загружает изображения с серверов OpenStreetMap Foundation (Великобритания). Когда вы доходите до раздела с картой, ваш IP-адрес и данные браузера передаются OSMF только для показа этих изображений; файлы cookie не используются. Подробнее: политика конфиденциальности OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "Карта маршрута загружает изображения с серверов OpenStreetMap Foundation (Великобритания). Когда вы доходите до раздела с картой, ваш IP-адрес и данные браузера передаются OSMF только для показа этих изображений; файлы cookie не используются. Подробнее: политика конфиденциальности OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "Функция «Добавить поездку в календарь» создаёт файл календаря (.ics) с выбранными датами и напоминаниями полностью в вашем браузере и скачивает его на ваше устройство. Эти данные не отправляются нам и не хранятся; вы можете удалить файл в любой момент."
      ]
     ],
     [
      "4. Когда вы пишете нам",
      [
       "Когда вы пишете на iletisim@verotrip.com, мы обрабатываем ваш адрес e-mail, имя (если указано) и содержание сообщения. Входящие письма пересылаются через сервис ImprovMX в наш ящик Gmail (Google).",
-      "Цель: ответить и выполнить ваш запрос. Правовое основание: необходимость для выполнения запроса и законный интерес (KVKK ст. 5 ч. 2 п. c и f, GDPR ст. 6 ч. 1 п. b и f). Переписка хранится не более 2 лет после закрытия запроса и затем удаляется; при правовом споре — в течение срока исковой давности."
+      "Цель: ответить и выполнить ваш запрос. Правовое основание: необходимость для выполнения запроса и законный интерес (KVKK ст. 5 ч. 2 п. c и f, GDPR ст. 6 ч. 1 п. b и f). Переписка хранится не более 2 лет после закрытия запроса и затем удаляется; при правовом споре — в течение срока исковой давности.",
+      "При отправке формы «Сообщить об ошибке» ваш текст, необязательные ссылка на источник и e-mail, а также адрес и заголовок страницы, выбранный паспорт и язык отправляются письмом на iletisim@verotrip.com через сервис форм Web3Forms (web3forms.com); при отправке ваш IP-адрес также попадает на серверы Web3Forms. Web3Forms обрабатывает данные только для доставки, по своей политике конфиденциальности и на серверах за рубежом. Цель: исправить ошибку и при желании ответить вам. Основание: выполнение вашего запроса и законный интерес (KVKK ст. 5 ч. 2 пп. c и f, GDPR ст. 6 ч. 1 пп. b и f). Сообщения хранятся как письма (не более 2 лет). Не указывайте личные данные; поле e-mail необязательно."
      ]
     ],
     [
@@ -1156,7 +1172,7 @@
       "На сайте есть ссылки на официальные органы и компании. После перехода действуют правила конфиденциальности того сайта. При переходе по партнёрской ссылке партнёр может распознать на своём сайте, что вы пришли от нас; код отслеживания партнёров мы не размещаем на своём сайте без вашего согласия.",
       "Когда вы нажимаете партнёрскую ссылку, переход проходит через серверы партнёрской сети (например, Travelpayouts, Awin) и партнёра. Они отслеживают клик и последующее бронирование на своих сайтах с помощью файлов cookie, пикселей и похожих технологий, используют это для расчёта комиссии и обрабатывают по своим политикам конфиденциальности. Отслеживание начинается на их сайте при открытии ссылки, а не на нашем; его можно ограничить в настройках cookie вашего браузера.",
       "Некоторые наши ссылки на экскурсии и развлечения — партнёрские ссылки GetYourGuide; при переходе GetYourGuide использует партнёрский идентификатор в ссылке, чтобы засчитать бронирование нам. Ваши персональные данные нам не передаются.",
-      "На сайте есть партнёрские ссылки на следующих партнёров: Expedia (жильё), Viator и GetYourGuide (экскурсии и развлечения), Omio (поезда и автобусы; сеть impact.com), DiscoverCars (аренда авто), Kiwitaxi (трансферы из аэропорта). Когда вы открываете ссылку, каждый из них обрабатывает данные по своей политике конфиденциальности."
+      "На сайте есть партнёрские ссылки на следующих партнёров: Expedia (жильё), Viator и GetYourGuide (экскурсии и развлечения), Omio (поезда и автобусы; сеть impact.com), DiscoverCars (аренда авто), Kiwitaxi (трансферы из аэропорта), SafetyWing (медицинская страховка для путешествий и номадов; не показывается, если выбран турецкий паспорт). Когда вы открываете ссылку, каждый из них обрабатывает данные по своей политике конфиденциальности."
      ]
     ],
     [
@@ -1294,14 +1310,16 @@
      [
       "تُحفظ لغتك والمظهر واختيارك لملفات الارتباط في التخزين المحلي للمتصفح. الرحلات والعلامات والموافقات التي تدخلها في «رحلاتي» تُحفظ على جهازك فقط (IndexedDB) ولا تُرسل إلى خادمنا. إذا سمحت بالموقع الجغرافي فيُستخدم على جهازك فقط لمعرفة البلد الذي أنت فيه ولا يُحفظ. يمكنك حذف هذه المعلومات في أي وقت بمسح بيانات المتصفح أو بزر الحذف في «رحلاتي».",
       "يُحفظ اختيارك لجواز السفر و«من–إلى» في الصفحة الرئيسية في متصفحك فقط (localStorage) ولا يُرسل إلينا. لا تستخدم الصفحة الرئيسية موقعك الجغرافي؛ يُستخدم الموقع فقط في «رحلاتي» إذا سمحت بذلك، على جهازك، لمعرفة الدولة التي توجد فيها، ولا يُحفظ. يمكنك حذفه بمسح بيانات المتصفح.",
-      "تحمّل خريطة المسار صور الخرائط من خوادم مؤسسة OpenStreetMap (المملكة المتحدة). عند وصولك إلى قسم الخريطة، يُرسَل عنوان IP الخاص بك ومعلومات متصفحك إلى المؤسسة فقط لعرض هذه الصور، ولا تُستخدم ملفات تعريف الارتباط. التفاصيل: سياسة الخصوصية لمؤسسة OSMF (https://osmfoundation.org/wiki/Privacy_Policy)."
+      "تحمّل خريطة المسار صور الخرائط من خوادم مؤسسة OpenStreetMap (المملكة المتحدة). عند وصولك إلى قسم الخريطة، يُرسَل عنوان IP الخاص بك ومعلومات متصفحك إلى المؤسسة فقط لعرض هذه الصور، ولا تُستخدم ملفات تعريف الارتباط. التفاصيل: سياسة الخصوصية لمؤسسة OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "تُنشئ ميزة «أضف رحلتي إلى التقويم» ملف التقويم (.ics) بالتواريخ والتذكيرات التي تختارها بالكامل داخل متصفحك وتنزّله إلى جهازك. لا تُرسل هذه المعلومات إلينا ولا تُحفظ، ويمكنك حذف الملف في أي وقت."
      ]
     ],
     [
      "4. عندما تراسلنا",
      [
       "عندما تكتب إلى iletisim@verotrip.com نعالج بريدك الإلكتروني واسمك (إن ذكرته) ومحتوى رسالتك. تُعاد توجيه الرسائل الواردة عبر خدمة ImprovMX إلى صندوقنا في Gmail ‏(Google).",
-      "الغرض: الرد على سؤالك وتنفيذ طلبك. الأساس القانوني: ضرورة ذلك لتنفيذ طلبك والمصلحة المشروعة (KVKK المادة 5/2-ج و-و، GDPR المادة 6/1-ب و-و). تُحفظ المراسلات سنتين كحد أقصى بعد إغلاق الطلب ثم تُحذف، وقد تُحفظ طوال مدة التقادم إذا وُجد نزاع قانوني."
+      "الغرض: الرد على سؤالك وتنفيذ طلبك. الأساس القانوني: ضرورة ذلك لتنفيذ طلبك والمصلحة المشروعة (KVKK المادة 5/2-ج و-و، GDPR المادة 6/1-ب و-و). تُحفظ المراسلات سنتين كحد أقصى بعد إغلاق الطلب ثم تُحذف، وقد تُحفظ طوال مدة التقادم إذا وُجد نزاع قانوني.",
+      "عند إرسال نموذج «الإبلاغ عن خطأ» يُرسَل النص الذي تكتبه ورابط المصدر وبريدك الإلكتروني الاختياريان، مع عنوان الصفحة وعنوانها الرئيسي وجواز السفر المختار واللغة، بالبريد الإلكتروني إلى iletisim@verotrip.com عبر خدمة النماذج Web3Forms ‏(web3forms.com)؛ ويصل عنوان IP الخاص بك أيضًا إلى خوادم Web3Forms أثناء الإرسال. تعالج Web3Forms البيانات لتوصيلها فقط، وفق سياسة الخصوصية الخاصة بها وعلى خوادم خارج البلاد. الغرض: تصحيح الخطأ والرد عليك إن رغبت. الأساس القانوني: تلبية طلبك والمصلحة المشروعة (KVKK المادة 5/2-ج و-و، GDPR المادة 6/1-ب و-و). تُحفظ البلاغات مثل الرسائل (سنتان كحد أقصى). لا تكتب بيانات شخصية؛ حقل البريد اختياري."
      ]
     ],
     [
@@ -1311,7 +1329,7 @@
       "يحتوي الموقع على روابط لجهات رسمية وشركات. عند فتح رابط تنطبق قواعد الخصوصية لذلك الموقع. إذا نقرت على رابط شراكة (Affiliate) فقد يتعرّف الشريك في موقعه على أنك جئت من عندنا، ولا نضع شيفرات التتبع الخاصة بالشركاء في موقعنا دون موافقتك.",
       "عند النقر على رابط تسويق بالعمولة، يمر التحويل عبر خوادم شبكة تسويق بالعمولة (مثل Travelpayouts وAwin) وخوادم الشريك. وهؤلاء يتتبعون النقرة وأي حجز لاحق على مواقعهم باستخدام ملفات تعريف الارتباط والبكسلات وتقنيات مشابهة، ويستخدمون ذلك لحساب العمولة ويعالجونه وفق سياسات الخصوصية الخاصة بهم. يبدأ هذا التتبع على موقعهم عند فتح الرابط وليس على موقعنا، ويمكنك تقييده من إعدادات ملفات تعريف الارتباط في متصفحك.",
       "بعض روابط الجولات والأنشطة لدينا هي روابط تسويق بالعمولة من GetYourGuide؛ عند النقر تستخدم GetYourGuide معرّف الشريك في الرابط لنسب الحجز إلينا، ولا ترسل إلينا بياناتك الشخصية.",
-      "يحتوي الموقع على روابط تسويق بالعمولة لهؤلاء الشركاء: Expedia (الإقامة)، وViator وGetYourGuide (الجولات والأنشطة)، وOmio (القطارات والحافلات؛ شبكة impact.com)، وDiscoverCars (تأجير السيارات)، وKiwitaxi (النقل من المطار). عند فتح الرابط يعالج كل منهم البيانات وفق سياسة الخصوصية الخاصة به."
+      "يحتوي الموقع على روابط تسويق بالعمولة لهؤلاء الشركاء: Expedia (الإقامة)، وViator وGetYourGuide (الجولات والأنشطة)، وOmio (القطارات والحافلات؛ شبكة impact.com)، وDiscoverCars (تأجير السيارات)، وKiwitaxi (النقل من المطار)، وSafetyWing (تأمين صحي للسفر وللرحّالة الرقميين؛ لا يظهر عند اختيار جواز سفر تركي). عند فتح الرابط يعالج كل منهم البيانات وفق سياسة الخصوصية الخاصة به."
      ]
     ],
     [
@@ -1449,14 +1467,16 @@
      [
       "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。",
       "您在首页选择的护照以及出发地和目的地仅保存在您的浏览器中（localStorage），不会发送给我们。首页不使用您的位置；仅在“我的行程”中经您允许后，在您的设备上用于确定您所在的国家，且不会保存。清除浏览器数据即可删除。",
-      "路线地图从 OpenStreetMap 基金会（英国）的服务器加载地图图像。当您浏览到地图部分时，您的 IP 地址和浏览器信息会发送给 OSMF，仅用于显示这些图像；不使用 Cookie。详情： https://osmfoundation.org/wiki/Privacy_Policy （OSMF 隐私政策）。"
+      "路线地图从 OpenStreetMap 基金会（英国）的服务器加载地图图像。当您浏览到地图部分时，您的 IP 地址和浏览器信息会发送给 OSMF，仅用于显示这些图像；不使用 Cookie。详情： https://osmfoundation.org/wiki/Privacy_Policy （OSMF 隐私政策）。",
+      "“将行程添加到日历”功能会完全在您的浏览器中，根据您选择的日期和提醒生成日历文件（.ics），并下载到您的设备。这些信息不会发送给我们，也不会被保存；您可以随时删除该文件。"
      ]
     ],
     [
      "4. 当您给我们写信时",
      [
       "当您发送邮件至 iletisim@verotrip.com 时，我们会处理您的邮箱地址、姓名（如提供）和邮件内容。来信通过 ImprovMX 服务转发到我们在 Google Gmail 的邮箱。",
-      "目的：回复问题、处理请求。法律依据：处理您的请求所必需及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。通信在请求结束后最多保存 2 年，随后删除；如存在法律纠纷，可在相应诉讼时效期内保存。"
+      "目的：回复问题、处理请求。法律依据：处理您的请求所必需及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。通信在请求结束后最多保存 2 年，随后删除；如存在法律纠纷，可在相应诉讼时效期内保存。",
+      "当您提交“报告错误”表单时，您填写的文字、可选的来源链接和电子邮箱，以及页面地址、页面标题、所选护照和语言，会通过表单服务 Web3Forms（web3forms.com）以电子邮件形式发送到 iletisim@verotrip.com；发送时您的 IP 地址也会到达 Web3Forms 的服务器。Web3Forms 仅为投递而处理这些数据，适用其自身的隐私政策，服务器位于境外。目的：修正错误，并在您希望时回复您。法律依据：履行您的请求及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。报告与电子邮件保存期限相同（最长 2 年）。请勿填写个人信息；邮箱为选填项。"
      ]
     ],
     [
@@ -1466,7 +1486,7 @@
       "网站包含指向官方机构和企业的链接。点击后适用该网站自身的隐私规则。如果您点击联盟（affiliate）链接，合作方可在其网站上识别您来自本站；未经您同意，我们不会在本站放置合作方的跟踪代码。",
       "当您点击联盟推广链接时，跳转会经过联盟网络（如 Travelpayouts、Awin）和合作伙伴的服务器。他们会在自己的网站上使用 Cookie、像素及类似技术追踪该点击及之后的预订，用于计算佣金，并按其各自的隐私政策处理。这种追踪在您打开链接后于对方网站上开始，而不是在我们的网站上；您可以在浏览器的 Cookie 设置中加以限制。",
       "我们的部分游览和活动链接是 GetYourGuide 联盟链接；点击后，GetYourGuide 会使用链接中的合作伙伴 ID 将预订归属于我们，不会向我们发送您的个人数据。",
-      "本站包含以下合作伙伴的联盟链接：Expedia（住宿）、Viator 和 GetYourGuide（游览与活动）、Omio（火车和巴士；impact.com 网络）、DiscoverCars（租车）、Kiwitaxi（机场接送）。打开链接后，各合作伙伴按其自身的隐私政策处理数据。"
+      "本站包含以下合作伙伴的联盟链接：Expedia（住宿）、Viator 和 GetYourGuide（游览与活动）、Omio（火车和巴士；impact.com 网络）、DiscoverCars（租车）、Kiwitaxi（机场接送）、SafetyWing（旅行及数字游民医疗保险；选择土耳其护照时不显示）。打开链接后，各合作伙伴按其自身的隐私政策处理数据。"
      ]
     ],
     [
@@ -1604,14 +1624,16 @@
      [
       "言語、テーマ、Cookie の選択はブラウザのローカルストレージに保存されます。「マイトリップ」に入力した旅行、チェック、同意の記録は端末内（IndexedDB）にのみ保存され、当方のサーバーには送信されません。位置情報を許可した場合も、端末上で現在いる国を判定するためだけに使い、保存しません。これらはブラウザのデータ削除または「マイトリップ」の削除ボタンでいつでも消去できます。",
       "トップページで選んだパスポートと出発地・目的地は、お使いのブラウザ（localStorage）にのみ保存され、当方には送信されません。トップページは位置情報を使用しません。位置情報は「マイ旅行」でのみ、許可した場合に端末上で現在いる国を調べるために使われ、保存されません。ブラウザのデータを消去すると削除できます。",
-      "ルートマップは、OpenStreetMap Foundation（英国）のサーバーから地図画像を読み込みます。地図セクションに到達すると、これらの画像を表示する目的に限り、IPアドレスとブラウザ情報がOSMFに送信されます。Cookieは使用しません。詳細： https://osmfoundation.org/wiki/Privacy_Policy （OSMFプライバシーポリシー）。"
+      "ルートマップは、OpenStreetMap Foundation（英国）のサーバーから地図画像を読み込みます。地図セクションに到達すると、これらの画像を表示する目的に限り、IPアドレスとブラウザ情報がOSMFに送信されます。Cookieは使用しません。詳細： https://osmfoundation.org/wiki/Privacy_Policy （OSMFプライバシーポリシー）。",
+      "「旅行をカレンダーに追加」機能は、選択した日付とリマインダーを含むカレンダーファイル（.ics）をすべてブラウザ内で作成し、端末にダウンロードします。この情報は当方に送信・保存されません。ファイルはいつでも削除できます。"
      ]
     ],
     [
      "4. メールでご連絡いただいた場合",
      [
       "iletisim@verotrip.com にご連絡いただくと、メールアドレス、氏名（記載がある場合）、本文を取り扱います。受信メールは ImprovMX サービスを通じて Google の Gmail の受信箱に転送されます。",
-      "目的：ご質問への回答とご依頼への対応。法的根拠：ご依頼への対応に必要であることおよび正当な利益（KVKK 第 5 条第 2 項 c・f、GDPR 第 6 条第 1 項 b・f）。やり取りは対応完了後最長 2 年保存して削除します。法的紛争がある場合は該当する時効期間中保存することがあります。"
+      "目的：ご質問への回答とご依頼への対応。法的根拠：ご依頼への対応に必要であることおよび正当な利益（KVKK 第 5 条第 2 項 c・f、GDPR 第 6 条第 1 項 b・f）。やり取りは対応完了後最長 2 年保存して削除します。法的紛争がある場合は該当する時効期間中保存することがあります。",
+      "「エラーを報告」フォームを送信すると、入力した文章、任意の出典リンクとメールアドレス、ページのアドレスとタイトル、選択したパスポート、言語が、フォームサービス Web3Forms（web3forms.com）を通じて iletisim@verotrip.com にメールで送られます。送信時には IP アドレスも Web3Forms のサーバーに届きます。Web3Forms は配信のためだけに、自社のプライバシーポリシーに従い国外のサーバーでデータを取り扱います。目的：誤りの修正と、ご希望の場合の返信。法的根拠：ご依頼への対応と正当な利益（KVKK 第 5 条第 2 項 c・f、GDPR 第 6 条第 1 項 b・f）。報告はメールと同じく最長 2 年保存します。個人情報は入力しないでください。メール欄は任意です。"
      ]
     ],
     [
@@ -1621,7 +1643,7 @@
       "サイトには公的機関や企業へのリンクがあります。リンク先ではそのサイトのプライバシー規則が適用されます。アフィリエイトリンクをクリックすると、提携先は自社サイト上で当方経由の訪問と認識することがあります。同意なしに提携先のトラッキングコードを当サイトに設置することはありません。",
       "アフィリエイトリンクをクリックすると、転送はアフィリエイトネットワーク（例：Travelpayouts、Awin）と提携先のサーバーを経由します。これらは自社サイト上でクッキー、ピクセルなどの技術によりクリックとその後の予約を追跡し、手数料の計算に使い、各自のプライバシーポリシーに従って取り扱います。この追跡はリンクを開いた時点で相手のサイト上で始まり、当サイト上では行われません。ブラウザのクッキー設定で制限できます。",
       "ツアーやアクティビティへのリンクの一部は GetYourGuide のアフィリエイトリンクです。クリックすると、GetYourGuide はリンク内のパートナーIDを使って予約を当サイトに帰属させます。お客様の個人データが当サイトに送られることはありません。",
-      "当サイトには次の提携先へのアフィリエイトリンクがあります：Expedia（宿泊）、Viator と GetYourGuide（ツアー・アクティビティ）、Omio（鉄道・バス、impact.com ネットワーク）、DiscoverCars（レンタカー）、Kiwitaxi（空港送迎）。リンクを開くと、各社が自社のプライバシーポリシーに従ってデータを取り扱います。"
+      "当サイトには次の提携先へのアフィリエイトリンクがあります：Expedia（宿泊）、Viator と GetYourGuide（ツアー・アクティビティ）、Omio（鉄道・バス、impact.com ネットワーク）、DiscoverCars（レンタカー）、Kiwitaxi（空港送迎）、SafetyWing（旅行・ノマド向け医療保険。トルコのパスポート選択時は表示されません）。リンクを開くと、各社が自社のプライバシーポリシーに従ってデータを取り扱います。"
      ]
     ],
     [

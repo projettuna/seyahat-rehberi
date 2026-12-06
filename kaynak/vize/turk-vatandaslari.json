@@ -2,7 +2,7 @@
  "baslik": "Türk vatandaşlarının tabi olduğu vize uygulamaları (umuma mahsus / bordo pasaport)",
  "kaynak": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa",
  "kaynak_adi": "T.C. Dışişleri Bakanlığı",
- "son_kontrol": "2026-11-29",
+ "son_kontrol": "2026-12-06",
  "yontem": "Sayfa Tuna'nın bilgisayarındaki tarayıcıda okundu; her ülkenin metninden yalnızca umuma mahsus (bordo) pasaportu ilgilendiren cümleler kelimesi kelimesine alındı, yalnızca diplomatik/hususi/hizmet pasaportuna ait cümleler çıkarıldı. 'durum' ve 'sure' alanları bu metinden bizim çıkarımımızdır; esas olan resmi_metin'dir.",
  "durum_anlami": {
   "vizesiz": "Vizeden muaf",
@@ -1296,7 +1296,7 @@
   {
    "ulke": "Özbekistan",
    "durum": "vizesiz",
-   "resmi_metin": "Umuma Mahsus Pasaport Hamilleri 30 gün süreyle vizeden muaftır. Aksi takdirde kural ihlali yapanlara para cezası uygulanmaktadır.''",
+   "resmi_metin": "Umuma Mahsus Pasaport Hamilleri 30 gün süreyle vizeden muaftır. 3 günden fazla bir süre için Özbekistan’da kalacak yabancıların yerleşik uygulamalar çerçevesinde 3 gün içerisinde kaldıkları otelden geçici ikamet belgesi almaları, meskende konaklanacaksa 3 gün içerisinde geçici ikamet kaydı yaptırmaları ve sözkonusu belgeleri Özbekistan’dan ayrılırken ibraz etmeleri gerekmektedir. Aksi takdirde kural ihlali yapanlara para cezası uygulanmaktadır.",
    "iso": "UZ",
    "sure": {
     "gun": 30
@@ -1655,7 +1655,7 @@
   {
    "ulke": "Türkmenistan",
    "durum": "vize",
-   "resmi_metin": "Umuma mahsus pasaport hamilleri vizeye tabidir. Ülkede 3 günden fazla kalınması durumunda, Türkmenistan makamlarına ikamet kaydı yaptırılması zorunludur. Türkmenistan kara ve hava sınır kapılarından geri çevrilmektedirler.",
+   "resmi_metin": "Umuma mahsus pasaport hamilleri vizeye tabidir. Ülkede 3 günden fazla kalınması durumunda, Türkmenistan makamlarına ikamet kaydı yaptırılması zorunludur.",
    "iso": "TM",
    "sure": null,
    "sure_metin": null

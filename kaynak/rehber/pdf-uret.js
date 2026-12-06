@@ -47,6 +47,21 @@ const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.te
       const kes = await p.evaluate(() => [...document.querySelectorAll(".pg .plmap.lf")].flatMap(el => { const b = el.querySelector(".plleaf").getBoundingClientRect(); return [...el.querySelectorAll(".plpin")].filter(m => { const r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x < b.left || x > b.right || y < b.top || y > b.bottom; }).map(m => (el.closest(".plr") && el.closest(".plr").querySelector("h3") ? el.closest(".plr").querySelector("h3").textContent : "?") + " #" + m.textContent); }));
       if (kes.length) hata.push(is.dosya + ": haritada kadraj dışı durak " + kes.join(", "));
       const hedef = path.join(OUT, is.dosya); fs.mkdirSync(path.dirname(hedef), {recursive: true});
+      // Boyut (6.12): Chrome webp fotoğrafları PDF'e kayıpsız gömüyordu (şehir başı ~3 MB, yayın paketi 1 GB'ı aşıp Pages yüklemesi düşüyordu).
+      // Aynı kökenli fotoğraflar JPEG'e çevrilir; Chrome JPEG'i olduğu gibi gömer (~5 kat küçük). Harita döşemeleri ve SVG'ler dokunulmaz.
+      await p.evaluate(async () => {
+        for (const x of document.querySelectorAll(".pg img")) {
+          try {
+            const u = new URL(x.currentSrc || x.src, location.href);
+            if (u.origin !== location.origin || !/\.webp$/.test(u.pathname) || !x.naturalWidth) continue;
+            const c = document.createElement("canvas"); c.width = x.naturalWidth; c.height = x.naturalHeight;
+            c.getContext("2d").drawImage(x, 0, 0);
+            const j = c.toDataURL("image/jpeg", 0.82);
+            x.removeAttribute("srcset");
+            await new Promise(r => { x.onload = r; x.onerror = r; x.src = j; });
+          } catch (e) {}
+        }
+      });
       await p.pdf({path: hedef, preferCSSPageSize: true, printBackground: true});
       const n = fs.statSync(hedef).size;
       if (n < 30000) hata.push(is.dosya + ": çok küçük (" + n + " bayt)");

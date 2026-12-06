@@ -2160,18 +2160,6 @@
 "situationWarning": false,
 "situationPartWarning": false
 },
-"221882": {
-"lastModified": 1796218010,
-"effective": 1796216400,
-"title": "Guatemala: Reise- und Sicherheitshinweise",
-"countryCode": "GT",
-"iso3CountryCode": "GTM",
-"countryName": "Guatemala",
-"warning": false,
-"partialWarning": false,
-"situationWarning": false,
-"situationPartWarning": false
-},
 "200466": {
 "lastModified": 1796218693,
 "effective": 1796218200,
@@ -2400,6 +2388,18 @@
 "situationWarning": false,
 "situationPartWarning": false
 },
+"221882": {
+"lastModified": 1796510111,
+"effective": 1796509800,
+"title": "Guatemala: Reise- und Sicherheitshinweise",
+"countryCode": "GT",
+"iso3CountryCode": "GTM",
+"countryName": "Guatemala",
+"warning": false,
+"partialWarning": false,
+"situationWarning": false,
+"situationPartWarning": false
+},
 "contentList": [
 "226268",
 "210708",
@@ -2581,7 +2581,6 @@
 "201230",
 "200382",
 "200754",
-"221882",
 "200466",
 "223316",
 "212254",
@@ -2600,4 +2599,5 @@
 "212396",
 "201516",
 "209524",
-"221078"
+"221078",
+"221882"

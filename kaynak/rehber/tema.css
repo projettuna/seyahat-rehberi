@@ -470,3 +470,11 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 }
 /* Harita karoları yüklenemezse boş gri kutu gösterilmez (6.12) */
 .plmap.nomap{display:none!important}
+/* Sabit harita görseli (6.12): önce resim, dokununca hareketli harita */
+.plmap.plsab .plsvg,.plmap.lf .plst{display:none}
+.plst{display:block;position:relative;width:100%;padding:0;margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;font:inherit;color:inherit}
+.plst img{display:block;width:100%;height:auto;aspect-ratio:640/340;object-fit:cover}
+.plst span{position:absolute;left:10px;bottom:10px;background:rgba(20,50,74,.88);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none}
+.plst:hover span,.plst:focus-visible span{background:#0b5cad}
+.plst:disabled{cursor:progress}
+@media print{.pg .plst{border:.2mm solid #ccc;border-radius:2mm;margin:2mm 0}.pg .plst span{display:none}.pg .plst img{aspect-ratio:auto;max-height:80mm;object-fit:contain}}

@@ -1443,3 +1443,53 @@ const T=()=>document.querySelectorAll('main h1,main h2').forEach(W);let q=0;cons
 const S=()=>{T();const v=document.querySelector('main')||document.body;new MutationObserver(R).observe(v,{childList:true,subtree:true})};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',S):S()})();
 // Aramada Enter ilk sonucu açar (ana sayfa ve üst çubuk; 6.12).
 document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e.target.id!=="q" && e.target.id!=="hq")) return; const r = document.getElementById(e.target.id==="q" ? "results" : "hres"), a = r && !r.hidden && r.querySelector("a[href]"); if (a){ e.preventDefault(); a.click(); } });
+
+// ===== Tasarım dili v3 (Tuna 6.12: "SafetyWing gibi değil", "üst başka alt başka", "kaplumbağa aşağıda devam etmiyor") =====
+// Ülke/şehir sayfasındaki her bölüm grubu tam genişlikte kendi renk bandına alınır (dalga geçişli); grup başında Vero bölüme uygun eşyayla durur.
+// Bölüm menüsü sahne geçilince altta yapışık hap olur; bölümler kaydırınca yumuşakça belirir (hareketi azalt ayarında yok).
+(function(){
+  const S = 'viewBox="0 0 44 44" fill="#fff" stroke="#14324a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+  const PROP = [
+    '<svg '+S+'><path d="M5 9h12a5 5 0 0 1 5 5v22a4 4 0 0 0-4-4H5z"/><path d="M39 9H27a5 5 0 0 0-5 5v22a4 4 0 0 1 4-4h13z"/><path d="M10 16h7M10 22h7M27 16h7" fill="none"/></svg>',
+    '<svg '+S+'><rect x="9" y="4" width="26" height="36" rx="4" fill="#0b5cad"/><circle cx="22" cy="19" r="7" fill="#e0773a" stroke="#fff"/><path d="M15 32h14" stroke="#fff"/></svg>',
+    '<svg '+S+'><rect x="6" y="6" width="32" height="27" rx="6" fill="#e0773a"/><path d="M6 19h32" fill="none"/><rect x="10" y="10" width="11" height="7" rx="1.5"/><rect x="23" y="10" width="11" height="7" rx="1.5"/><circle cx="13" cy="36" r="3.5"/><circle cx="31" cy="36" r="3.5"/></svg>',
+    '<svg '+S+'><path d="M4 11l12-5 12 5 12-5v27l-12 5-12-5-12 5z" fill="#cfe4f7"/><path d="M16 6v27M28 11v27" fill="none"/><path d="M33 17s-5-5-5-8.5a5 5 0 0 1 10 0C38 12 33 17 33 17z" fill="#e0773a"/></svg>',
+    '<svg '+S+'><path d="M8 13l21-8 3 8" fill="#f3c34f"/><rect x="4" y="13" width="36" height="25" rx="5" fill="#1f8f6a"/><path d="M30 22h10v8H30a4 4 0 0 1 0-8z"/><circle cx="31" cy="26" r="1.2" fill="#14324a"/></svg>'];
+  const VERO = "/app/vero.813360a42a.svg";
+  const ANA = ()=>/^\/(?:[a-z]{2}\/?)?$/.test(location.pathname);
+  const az = !matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let io = null;
+  function goster(){ if (az || !("IntersectionObserver" in window)) return;
+    io = io || new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.classList.add("gor"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll("#view .band .cblock:not(.gor), #view .band .cgrp:not(.gor)").forEach(x=>{ const r = x.getBoundingClientRect(); if (r.top < innerHeight) x.classList.add("gor"); else { x.classList.add("rv"); io.observe(x); } }); }
+  function bandla(){
+    const v = document.getElementById("view"); if (!v) return;
+    if (ANA() && v.querySelector(":scope > section.hero.hq")) { [...v.querySelectorAll(":scope > section:not(.hero):not(.bandev)")].forEach(x=>{ const i = v.querySelectorAll(":scope > .bandev").length; x.classList.add("band", "bandev", "band"+(i%5)); }); document.body.classList.add("bantli"); return; }
+    const gs = [...v.querySelectorAll(":scope > .cgrp")]; if (!gs.length) return;
+    gs.forEach((g, i)=>{
+      const b = document.createElement("div"); b.className = "band band"+(i%5); b.dataset.g = g.id; g.before(b);
+      const ls = [g]; let n = g.nextElementSibling;
+      while (n && !n.classList.contains("cgrp") && n.matches("section.cblock, aside")) { ls.push(n); n = n.nextElementSibling; }
+      ls.forEach(x=>b.appendChild(x));
+      if (!g.querySelector(".cgv")) g.insertAdjacentHTML("beforeend", '<span class="cgv" aria-hidden="true"><img src="'+VERO+'" alt="" width="96" height="120" loading="lazy" decoding="async"><span class="cgp">'+PROP[i%5]+'</span></span>');
+    });
+    document.body.classList.add("bantli");
+    goster(); menu();
+  }
+  // Bölüm menüsü: sahne ekrandan çıkınca altta yapışık; görünen bölümün düğmesi vurgulanır.
+  let mio = null, bio = null;
+  function menu(){
+    const nav = document.querySelector("#view .cjump"), hero = document.querySelector("#view .chero, #view .shero, #view .sthero");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    if (mio) mio.disconnect(); if (bio) bio.disconnect();
+    const yer = document.createElement("div"); yer.className = "cjyer"; if (!nav.previousElementSibling || !nav.previousElementSibling.classList.contains("cjyer")) nav.before(yer);
+    mio = new IntersectionObserver(es=>es.forEach(e=>{ const y = !e.isIntersecting && e.boundingClientRect.top < 0, yr = nav.previousElementSibling; if (y && !nav.classList.contains("yapis")) yr.style.height = nav.offsetHeight+"px"; if (!y) yr.style.height = ""; nav.classList.toggle("yapis", y); }));
+    mio.observe(nav.previousElementSibling);
+    const bs = [...document.querySelectorAll("#view .band")], btn = [...nav.querySelectorAll("button[data-jump]")];
+    bio = new IntersectionObserver(es=>es.forEach(e=>{ if (!e.isIntersecting) return; const id = e.target.dataset.g; btn.forEach(x=>{ x.classList.toggle("on", x.dataset.jump===id); if (x.dataset.jump===id && nav.classList.contains("yapis")) nav.scrollLeft = x.offsetLeft - (nav.clientWidth - x.offsetWidth)/2; }); }), {rootMargin:"-45% 0px -50% 0px"});
+    bs.forEach(x=>bio.observe(x));
+  }
+  const v = document.getElementById("view");
+  if (v && "MutationObserver" in window) new MutationObserver(()=>{ if (v.querySelector(":scope > .cgrp") || (ANA() && v.querySelector(":scope > section.hero.hq") && v.querySelector(":scope > section:not(.hero):not(.bandev)"))) bandla(); }).observe(v, {childList:true});
+  bandla();
+})();

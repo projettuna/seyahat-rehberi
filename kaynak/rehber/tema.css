@@ -485,3 +485,4 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 .dest .st{display:flex;justify-self:stretch;align-items:flex-start;border-radius:8px;white-space:normal;line-height:1.25;font-size:11.5px;padding:4px 8px;text-align:start;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:manual!important;max-width:100%}
 .dest .st::before{flex:none;margin-top:.35em}
 @media (max-width:640px){.dests .dest{flex-basis:150px}}
+.dest.ph>.st{max-width:calc(100% - 2*var(--s4));min-width:0}

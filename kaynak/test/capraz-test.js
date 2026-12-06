@@ -131,9 +131,9 @@ const OLCM=ana=>{
     const r=e.getBoundingClientRect();if(r.height<28||r.width<28)o.kucuk.push(tn(e)+' '+Math.round(r.width)+'×'+Math.round(r.height))}
   // M6: kelime satır sonunda bölünmüş mü? Her kelimenin aralığı (Range) iki ayrı satıra düşüyorsa bölünmüştür.
   for(const e of document.querySelectorAll('.st,.badge,.pill,.tag,.pg-tag,.zt,h1,h2,h3,h4,button,.btn,summary,dt')){if(!gor(e)||e.closest('.vh,.skip,.pg'))continue;
-    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){const t=n.textContent;const re=/\S+/g;let m;
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){if(n.parentElement.closest('.vh'))continue;const t=n.textContent;const re=/[^\s・、，,。]+/g;let m;
       while((m=re.exec(t))){if(m[0].length<3)continue;const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rs=[...r.getClientRects()].filter(x=>x.width>0);
-        if(rs.length>1&&Math.abs(rs[rs.length-1].top-rs[0].top)>4){o.bol.push(tn(e).slice(0,50)+' → "'+m[0]+'"');break}}}}
+        if(rs.length>1&&Math.abs(rs[rs.length-1].top-rs[0].top)>rs[0].height*.6){o.bol.push(tn(e).slice(0,50)+' → "'+m[0]+'"');break}}}}
   if(ana){const m=document.querySelector('main');if(m){const k=[];
     for(const e of m.querySelectorAll('*')){if(!gor(e))continue;const ic=e.matches('img,svg,input,select,button,iframe,canvas,video,hr')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||(getComputedStyle(e).backgroundImage||'none')!=='none';if(!ic)continue;const r=e.getBoundingClientRect();if(r.right<=0||r.left>=W)continue;k.push([r.top+scrollY,r.bottom+scrollY,e])}
     k.sort((a,b)=>a[0]-b[0]);let alt=k.length?k[0][1]:0,son=k.length?k[0][2]:null;

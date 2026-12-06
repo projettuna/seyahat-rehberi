@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 0 3440 360" stroke="#1e2a35" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9e2b0"/><stop offset="1" stop-color="#86cf93"/></linearGradient>
+<linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4a0"/><stop offset="1" stop-color="#5fae8a"/></linearGradient>
+<linearGradient id="de" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1673c9"/><stop offset="1" stop-color="#0a4f95"/></linearGradient>
+<radialGradient id="gu" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#ffc25a"/><stop offset="1" stop-color="#f07c2a"/></radialGradient>
+<g id="bulut"><path d="M0 40q0-22 26-22q6-22 34-22q26 0 34 20q30-4 34 24z" fill="#fff"/></g>
+<g id="agac"><path d="M0 0v-18" stroke-width="3"/><circle cx="0" cy="-30" r="16" fill="#3f9e6e"/><path d="M-8-36q4-6 10-6" fill="none" stroke="#7fd3a2" stroke-width="3"/></g>
+<g id="ev"><path d="M0 0v-34h36v34z" fill="#fff6e6"/><path d="M-4-34l22-20 22 20z" fill="#e2603c"/><path d="M12 0v-14h12v14" fill="#7a4a2b"/><rect x="5" y="-28" width="8" height="8" fill="#5cb8ea" stroke-width="2"/><rect x="23" y="-28" width="8" height="8" fill="#5cb8ea" stroke-width="2"/></g>
+</defs>
+<style>.b1{animation:bulut 38s linear infinite alternate}.b2{animation:bulut 46s linear infinite alternate-reverse}.gemi{animation:sal 4s ease-in-out infinite;transform-origin:1085px 300px;transform-box:view-box}.dalga{animation:akis 9s linear infinite}.gunes{animation:parla 6s ease-in-out infinite;transform-origin:1380px 64px;transform-box:view-box}.kanat{animation:don 10s linear infinite;transform-origin:1270px 152px;transform-box:view-box}.isik{animation:yan 3s ease-in-out infinite}
+@keyframes bulut{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+@keyframes sal{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes akis{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes parla{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes don{to{transform:rotate(360deg)}}
+@keyframes yan{0%,100%{opacity:.35}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<!-- güneş -->
+<g class="gunes"><g stroke="#f7a43c" stroke-width="5"><path d="M1380 10v-10M1380 118v10M1326 64h-10M1434 64h10M1342 26l-7-7M1418 102l7 7M1418 26l7-7M1342 102l-7 7"/></g><circle cx="1380" cy="64" r="38" fill="url(#gu)"/><path d="M1358 50q8-14 24-14" fill="none" stroke="#ffe0a0" stroke-width="5"/></g>
+<!-- bulutlar -->
+<g stroke="none" opacity=".95"><g class="b1"><use href="#bulut" transform="translate(120 40) scale(1.5)"/><use href="#bulut" transform="translate(-620 70) scale(1.2)"/><use href="#bulut" transform="translate(620 30) scale(.9)"/></g><g class="b2"><use href="#bulut" transform="translate(980 24) scale(1.1)"/><use href="#bulut" transform="translate(1800 40) scale(1.3)"/><use href="#bulut" transform="translate(-260 30) scale(1)"/></g></g>
+<!-- kuşlar -->
+<path d="M760 70q8-8 16 0q8-8 16 0M820 52q6-6 12 0q6-6 12 0M-420 80q8-8 16 0q8-8 16 0M1960 110q8-8 16 0q8-8 16 0" fill="none" stroke-width="2.5"/>
+<!-- arka tepe -->
+<path d="M-1000 220 Q-760 170 -520 206 T-40 196 T420 200 T880 184 T1340 196 T1800 188 T2440 200 V360 H-1000Z" fill="url(#t2)"/>
+<!-- tapınak (sütunlu) -->
+<g transform="translate(372 0)"><path d="M0 226h150v-10H0z" fill="#f4ead2"/><path d="M6 216h138v-8H6z" fill="#f4ead2"/><path d="M4 152h142l-71-30z" fill="#f4ead2"/><path d="M60 146h30" stroke="#c9b892" stroke-width="3"/><path d="M4 152h142v10H4z" fill="#e8dbb9"/>
+<g fill="#fbf4e3"><rect x="14" y="162" width="14" height="46"/><rect x="42" y="162" width="14" height="46"/><rect x="70" y="162" width="14" height="46"/><rect x="98" y="162" width="14" height="46"/><rect x="124" y="162" width="14" height="46"/></g>
+<g stroke="#d8c9a3" stroke-width="2"><path d="M21 166v38M49 166v38M77 166v38M105 166v38M131 166v38"/></g></g>
+<!-- saat kulesi -->
+<g transform="translate(582 0)"><path d="M0 226v-118h44v118z" fill="#e9b47b"/><path d="M0 108l22-40 22 40z" fill="#c04a3a"/><path d="M22 68v-14" stroke-width="3"/><circle cx="22" cy="128" r="13" fill="#fff"/><path d="M22 128v-8M22 128l6 4" stroke-width="2.5"/>
+<g fill="#5b3a26"><rect x="9" y="152" width="9" height="16" rx="4"/><rect x="26" y="152" width="9" height="16" rx="4"/><rect x="9" y="180" width="9" height="16" rx="4"/><rect x="26" y="180" width="9" height="16" rx="4"/></g><path d="M16 226v-18q6-8 12 0v18" fill="#5b3a26"/><path d="M0 144h44M0 172h44" stroke="#c98d55" stroke-width="2.5"/></g>
+<!-- ağaçlar ve evler -->
+<use href="#agac" x="350" y="224"/><use href="#agac" x="545" y="222"/><use href="#agac" x="652" y="220"/><use href="#ev" x="690" y="220"/><use href="#ev" x="736" y="218"/>
+<!-- kubbeli yapı -->
+<g transform="translate(860 0)"><path d="M0 222v-60h120v60z" fill="#f1e6d3"/><path d="M14 162q0-50 46-50t46 50z" fill="#4aa3c9"/><path d="M28 150q6-26 30-30" fill="none" stroke="#9ad8ef" stroke-width="4"/><path d="M60 112v-16M54 102h12" stroke-width="3"/>
+<g fill="#5cb8ea" stroke-width="2"><path d="M18 222v-26q8-10 16 0v26z"/><path d="M52 222v-32q8-12 16 0v32z" fill="#7a4a2b"/><path d="M86 222v-26q8-10 16 0v26z"/></g><path d="M0 172h120" stroke="#cdbb9b" stroke-width="2.5"/>
+<path d="M-18 222v-96l9-16 9 16v96z" fill="#f1e6d3"/><path d="M120 222v-96l9-16 9 16v96z" fill="#f1e6d3"/></g>
+<!-- deniz feneri -->
+<g transform="translate(1130 0)"><path class="isik" d="M24 98l-90-26v30zM24 98l90-26v30z" fill="#fff6b0" stroke="none"/><path d="M6 230l6-120h24l6 120z" fill="#fff"/><path d="M10 160l28 0 1 20H9zM8 200h32l1 20H7z" fill="#e2453c" stroke="none"/><path d="M6 230l6-120h24l6 120z" fill="none"/><rect x="8" y="88" width="32" height="22" rx="3" fill="#f6d77a"/><path d="M4 88h40l-20-18z" fill="#e2453c"/><path d="M2 112h44" stroke-width="4"/></g>
+<!-- yel değirmeni -->
+<g transform="translate(0 0)"><path d="M1250 222l6-62h28l6 62z" fill="#fff"/><path d="M1246 162l24-22 24 22z" fill="#2f74c0"/><path d="M1264 222v-18q6-8 12 0v18" fill="#2f74c0"/>
+<g class="kanat" stroke-width="2.5"><path d="M1270 152v-62M1270 152h62M1270 152v62M1270 152h-62" stroke-width="4"/><path d="M1272 96h16v48h-16zM1326 154v16h-48v-16zM1268 208h-16v-48h16zM1214 150v-16h48v16z" fill="#f4ead2"/><path d="M1272 112h16M1272 128h16M1310 154v16M1294 154v16M1268 192h-16M1268 176h-16M1230 150v-16M1246 150v-16" stroke-width="2"/></g><circle cx="1270" cy="152" r="5" fill="#1e2a35"/></g>
+<!-- yan sahneler (geniş ekran) -->
+<use href="#ev" x="-520" y="214"/><use href="#ev" x="-470" y="212"/><use href="#agac" x="-560" y="212"/><use href="#agac" x="-380" y="210"/><use href="#agac" x="-140" y="212"/>
+<use href="#ev" x="1720" y="200"/><use href="#ev" x="1766" y="200"/><use href="#agac" x="1680" y="202"/><use href="#agac" x="1840" y="204"/><use href="#agac" x="2060" y="206"/>
+<g transform="translate(-860 0)"><path d="M0 214q10-60 4-96" fill="none" stroke="#8a5a32" stroke-width="8"/><path d="M4 118q-30-10-46 10q24-8 46-10q-10-28 14-44q-4 24-14 44q30-20 50 0q-30-6-50 0q14 20 6 46q-6-26-6-46z" fill="#3f9e6e"/></g>
+<g transform="translate(2200 0)"><path d="M0 210q10-60 4-96" fill="none" stroke="#8a5a32" stroke-width="8"/><path d="M4 114q-30-10-46 10q24-8 46-10q-10-28 14-44q-4 24-14 44q30-20 50 0q-30-6-50 0q14 20 6 46q-6-26-6-46z" fill="#3f9e6e"/></g>
+<!-- ön tepe -->
+<path d="M-1000 250 Q-760 214 -520 240 T-40 236 T330 236 T700 222 T1060 234 T1440 216 T1900 230 T2440 220 V360 H-1000Z" fill="url(#t1)"/>
+<path d="M-700 246q60-10 120 0M180 244q60-10 120 0M820 236q50-8 100 0M1560 232q60-10 120 0" fill="none" stroke="#c5ecc9" stroke-width="4" opacity=".9"/>
+<!-- deniz -->
+<path d="M-1000 288 Q-880 264 -760 288 T-520 288 T-280 288 T-40 288 T200 288 T440 288 T680 288 T920 288 T1160 288 T1400 288 T1640 288 T1880 288 T2120 288 T2440 288 V360 H-1000Z" fill="url(#de)"/>
+<path class="dalga" d="M-1000 314 Q-880 292 -760 314 T-520 314 T-280 314 T-40 314 T200 314 T440 314 T680 314 T920 314 T1160 314 T1400 314 T1640 314 T1880 314 T2120 314 T2360 314 T2600 314 T2840 314" fill="none" stroke="#fff" stroke-width="6" opacity=".9"/>
+<path d="M-1000 342 Q-880 322 -760 342 T-520 342 T-280 342 T-40 342 T200 342 T440 342 T680 342 T920 342 T1160 342 T1400 342 T1640 342 T1880 342 T2120 342 T2440 342 V360 H-1000Z" fill="#14324a" stroke="none"/>
+<!-- tekne -->
+<g class="gemi"><g transform="translate(1040 256)"><path d="M-6 22h104l-14 24H8z" fill="#fff"/><path d="M2 30h88" stroke="#e2453c" stroke-width="4"/><path d="M46 22v-56" stroke-width="3"/><path d="M48 18v-50l34 46z" fill="#f2b84b"/><path d="M44 18v-38l-28 34z" fill="#fff"/><path d="M46-34l14 5-14 5z" fill="#e2453c" stroke-width="2"/></g></g>
+</svg>

@@ -1017,8 +1017,8 @@ main h1,main h2{color:var(--head)}
 /* Ana sayfa kahramanı: turkuaz gökyüzü, hareketli sahne, Vero */
 .hero.hq{background:linear-gradient(180deg,var(--hero-top) 0%,var(--hero-mid) 55%,var(--hero-end) 100%)!important;color:var(--head)!important;margin-top:-80px;padding-top:130px!important;padding-bottom:clamp(170px,22vw,290px)!important;position:relative;overflow:hidden;min-height:0}
 .hero.hq .hbg,.hero.hq .hcap{display:none!important}
-.hero.hq::after{content:"";position:absolute;inset:auto 0 0 0;height:clamp(225px,25vw,360px);background:url(/app/sahne.bc861055dd.svg) center bottom/max(100%,900px) auto no-repeat;z-index:0;pointer-events:none;display:block!important;-webkit-mask:none;mask:none}
-.hero.hq::before{content:"";position:absolute;z-index:3;top:auto;right:auto;height:auto;left:max(12px,calc(50% - 640px));bottom:16px;width:clamp(116px,16vw,230px);aspect-ratio:220/280;background:url(/app/vero.813360a42a.svg) center/contain no-repeat;-webkit-mask-image:none;mask-image:none;pointer-events:none;display:block!important}
+.hero.hq::after{content:"";position:absolute;inset:auto 0 0 0;height:clamp(225px,25vw,360px);background:url(/app/sahne.d1850034f2.svg) center bottom/auto 100% no-repeat;z-index:0;pointer-events:none;display:block!important;-webkit-mask:none;mask:none}
+.hero.hq::before{content:"";position:absolute;z-index:3;top:auto;right:auto;height:auto;left:max(12px,calc(50% - 640px));bottom:16px;width:clamp(116px,16vw,230px);aspect-ratio:220/280;background:url(/app/vero.8b8122d65d.svg) center/contain no-repeat;-webkit-mask-image:none;mask-image:none;pointer-events:none;display:block!important}
 .hero.hq .hgrid{position:relative;z-index:2}
 .hero.hq h1{color:var(--head)!important;text-shadow:none!important;font-size:clamp(2.4rem,5.4vw,4.4rem);letter-spacing:-.02em;line-height:1.05}
 .hero.hq .lede{color:var(--lede)!important;opacity:1!important;text-shadow:none!important}
@@ -1027,7 +1027,7 @@ main h1,main h2{color:var(--head)}
 .hero.hq .hcopy>:nth-child(2){animation-delay:.08s}.hero.hq .hcopy>:nth-child(3){animation-delay:.16s}
 /* Ülke ve şehir sayfası başlığı: Vero köşede */
 .chero .ctop{position:relative}
-.chero .ctop::after{content:"";position:absolute;right:0;bottom:-8px;width:clamp(78px,10vw,150px);aspect-ratio:220/280;background:url(/app/vero.813360a42a.svg) center/contain no-repeat;pointer-events:none}
+.chero .ctop::after{content:"";position:absolute;right:0;bottom:-8px;width:clamp(78px,10vw,150px);aspect-ratio:220/280;background:url(/app/vero.8b8122d65d.svg) center/contain no-repeat;pointer-events:none}
 .chero .ctop h1{font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.025em}
 /* Bölüm gezintisi: beyaz kapsüller */
 .cjump{background:color-mix(in srgb,var(--bg) 88%,transparent)}
@@ -1069,7 +1069,7 @@ details.srcs>summary,.zsss summary{border-radius:999px}
 /* Altbilgi: lacivert, dalgalı üst kenar, Vero */
 .foot{position:relative;background:var(--navy);color:#cfe6ee;border-top:0!important;margin-top:120px!important}
 .foot::before{content:"";position:absolute;left:0;right:0;top:-58px;height:60px;background:url(/app/dalga.4d78d7966f.svg) center bottom/100% 100% no-repeat;pointer-events:none}
-.foot::after{content:"";position:absolute;right:max(16px,calc(50% - 600px));top:-96px;width:84px;aspect-ratio:220/280;background:url(/app/vero.813360a42a.svg) center/contain no-repeat;pointer-events:none}
+.foot::after{content:"";position:absolute;right:max(16px,calc(50% - 600px));top:-96px;width:84px;aspect-ratio:220/280;background:url(/app/vero.8b8122d65d.svg) center/contain no-repeat;pointer-events:none}
 .foot .fb,.foot .fb i{color:#fff!important}
 .foot *,body>footer,body>footer *{color:#cfe6ee!important}
 body>footer{background:var(--navy);margin:0;padding-bottom:16px}
@@ -1134,8 +1134,8 @@ em.vs,h1 em.vs,h2 em.vs,h3 em.vs,h1 em,h2 em,.hero h1 em{font-family:inherit!imp
 /* İlke kutusu: kahverengi değil, nane panel */
 .principle{background:var(--surface-2)!important;border:1px solid var(--line);border-radius:var(--r-kart)!important;color:var(--ink)!important}
 /* Koyu tema: sahne parlamasın (bulutlar, güneş) */
-:root[data-theme="dark"] .hero.hq::after{filter:brightness(.62) saturate(.85)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq::after{filter:brightness(.62) saturate(.85)}}
+:root[data-theme="dark"] .hero.hq::after{filter:brightness(.8) saturate(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq::after{filter:brightness(.8) saturate(.9)}}
 /* Rozetler ve hap düğmeler tek biçim */
 .st,.badge,.pill,.tag{border-radius:999px}
 /* Hukuk ve künye sayfaları (gizlilik, çerez, koşullar, künye): ana sayfa çizilmez, metin kart içinde */
@@ -1199,7 +1199,7 @@ body.navopen .hnav>a[aria-current] svg{color:var(--navy)!important}
 .pg-cin{background:linear-gradient(180deg,rgba(20,50,74,.55),rgba(20,50,74,0) 30%,rgba(20,50,74,0) 48%,rgba(20,50,74,.88))!important}
 .pg-brand{display:inline-flex;align-items:center;gap:2.5mm;letter-spacing:-.01em!important;font-size:15pt}
 .pg-brand::before{content:"";width:10mm;height:10mm;flex:none;border-radius:50%;box-shadow:0 0 0 .5mm #fff;background:url(/app/isaret.f61c405d36.svg) center/contain no-repeat}
-.pg-cover::after{content:"";position:absolute;z-index:2;right:9mm;top:9mm;width:24mm;aspect-ratio:220/280;background:url(/app/vero.813360a42a.svg) center/contain no-repeat}
+.pg-cover::after{content:"";position:absolute;z-index:2;right:9mm;top:9mm;width:24mm;aspect-ratio:220/280;background:url(/app/vero.8b8122d65d.svg) center/contain no-repeat}
 .pg-ctitle h1{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em}
 .pg-ctitle h1::after{content:"";display:block;width:16mm;height:1.5mm;border-radius:1mm;background:#f0955c;margin-top:3mm}
 .pg-note,.pg-cr{color:#5b7486}

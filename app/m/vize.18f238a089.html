@@ -87,6 +87,7 @@ a{color:var(--link)}
 .pt-cap{font-size:13px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.04em;text-transform:uppercase;margin-top:10px}
 [dir="rtl"] .row summary{text-align:right}
 [dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+.gonly header nav,.gonly #lede{display:none!important}
 </style>
 
 <header class="band">
@@ -497,6 +498,8 @@ function route(){
   if (PH[h]) { ptype = PH[h]; tIso = null; tf = null; renderPtype(); renderTurk(); }
   const k = m ? m[1].toLowerCase() : h === "giris" ? "giris" : "turk";
   if (m) focusCountry(k, m[2].toUpperCase());
+  // Tuna 6.12: Türkiye'ye gelenler sayfasında "Türk vatandaşları" sekmesi ve Türk pasaportu açıklaması görünmez (yalnız Türkiye'ye giriş).
+  document.body.classList.toggle("gonly", k==="giris");
   document.getElementById("turk").hidden = k!=="turk";
   document.getElementById("giris").hidden = k!=="giris";
   document.querySelectorAll("nav a").forEach(a => { if (a.dataset.tab===k) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });

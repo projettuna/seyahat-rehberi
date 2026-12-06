@@ -19,6 +19,8 @@ const u = iso => (O[iso] = O[iso] || {});
 (pt?.ulkeler || []).forEach(x => { if (!x.iso || x.iso.length !== 2 || !O[x.iso]) return; const r = {};
   ['hususi', 'hizmet', 'diplomatik'].forEach(t => { const v = (x.turler || {})[t]; if (v && v.durum && v.durum !== 'bilgi_yok') r[t] = [v.durum, v.kaynak || null, v.not || null]; });
   if (Object.keys(r).length) O[x.iso].pt = r; });
+// Türkiye de bir ülke sayfasıdır (Tuna 6.12): yabancı pasaportla Türkiye kartı eski vize sayfasına değil /ulke-tr/ rehberine gider. vt/vg yoktur; giriş kuralı ziyaretçinin pasaportunun vg'sinden gelir.
+Object.assign(u('TR'), {ad: 'Türkiye', en: 'Türkiye', ara: 'Turkey Turkiye Türkei Turquie Turquía Turchia Turkije Турция تركيا 土耳其 トルコ'});
 Object.entries(tv?.ulkeler || {}).forEach(([iso, x]) => { if (O[iso] && x.us) u(iso).tv = [x.us[0], x.us[1]]; });
 (sg?.cdc || []).forEach(c => (c.yer || []).forEach(iso => { if (O[iso]) (u(iso).sg = u(iso).sg || []).push([c.lv, c.t]); }));
 Object.keys(O).forEach(iso => { const o = O[iso];
@@ -27,7 +29,7 @@ Object.keys(O).forEach(iso => { const o = O[iso];
   if (ek[iso]) o.ek = ek[iso]; });
 const FTEK = {}; // listede olmayan ülkeler (ör. TR) için fotoğraf
 // Ülke fotoğrafları (Tasarım: depo foto/ iş akışı çıktısı, rehber/foto/fotolar.json): ft = [yer, sahip, lisans, lisans_url, commons sayfası]
-Object.entries((J('rehber/foto/fotolar.json') || {}).ulkeler || {}).forEach(([iso, f]) => { const ft = [f.yer, f.sahip, f.lisans, f.lisans_url, f.sayfa]; if (O[iso]) O[iso].ft = ft; else FTEK[iso] = ft; });
+Object.entries((J('rehber/foto/fotolar.json') || {}).ulkeler || {}).forEach(([iso, f]) => { const ft = [f.yer, f.sahip, f.lisans, f.lisans_url, f.sayfa]; if (O[iso]) O[iso].ft = ft; else FTEK[iso] = ft; if (iso === 'TR') FTEK.TR = ft; });
 const PT = pt ? {turler: Object.fromEntries(Object.entries(pt.turler).map(([k, v]) => [k, {renk: v.renk, ad: v.ad}])), kaynaklar: pt.kaynaklar, kanun: pt.kanun, son_kontrol: pt.son_kontrol} : null;
 // Ortaklık kutuları (Ticaret: rehber/kaynak/ortaklar.json); yalnızca aktif olanlar
 const ORT = ((J('rehber/kaynak/ortaklar.json') || {}).ortaklar || []).filter(o => o.aktif);

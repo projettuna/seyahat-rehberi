@@ -1190,7 +1190,7 @@ function viewCountries(s){
   return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
     '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form></section>'+
     viewPopular()+'<section><div class="shead"><h2>A–Z</h2><p>'+all.length+'</p></div>'+ppDir()+'<p class="ppcov" id="ppcov" hidden></p><ul class="clist" id="clist">'+all.map(i=>{ const o = ULKE.ulkeler[i] || {ad:"Türkiye", en:"Turkey Türkiye"};
-      return '<li data-n="'+esc(norm([cName(i), o.ad, o.en].join(" ")))+'"><a href="'+(i==="TR"?"#vize-giris":ulkeLink(i))+'">'+flag(i)+'<span>'+esc(cName(i))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>'; }).join("")+'</ul></section>'+rtLater()+(setTimeout(ppCover, 0), '');
+      return '<li data-n="'+esc(norm([cName(i), o.ad, o.en].join(" ")))+'"><a href="'+ulkeLink(i)+'">'+flag(i)+'<span>'+esc(cName(i))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>'; }).join("")+'</ul></section>'+rtLater()+(setTimeout(ppCover, 0), '');
 }
 // Kapsam notu: seçilen pasaport için doğrulanmış ülke sayısı (pasaport yoksa not yok).
 async function ppCover(){ const f = RS.from || ""; await rtDests(); const el = document.getElementById("ppcov"); if (!el || (RS.from||"")!==f) return;
@@ -1481,7 +1481,7 @@ async function rtShow(){
     else if (r) h += '<p class="rtbig">'+stPill(r.d)+(r.stay?'<span class="rtstay">'+esc(uu("rtStay"))+': <b>'+esc(r.stay)+'</b></span>':'')+'</p>'+(r.txt?'<blockquote>'+esc(r.txt)+'</blockquote>':'')+(r.note?'<p class="rtnote">'+esc(r.note)+'</p>':'')+
       '<p class="rtsrc">'+(r.src[1]?'<a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||uu("ptSrc"))+'</a> · ':'')+esc(uu("checked"))+' '+esc(dmy(r.date))+age(r.date, r.e)+'</p>';
     else h += '<p>'+esc(uu("rtNo"))+'</p>';
-    h += '<div class="rtact"><a class="lrow" href="'+(t==="TR"?"#vize-giris":ulkeLink(t))+'"><span>'+esc(cName(t))+'</span>'+ico("arrow","arrow")+'</a>'+(f==="TR"&&SHZ&&SHZ.sonuclar[t]&&r&&r.d!=="vizesiz"?'<a class="lrow" href="#sihirbaz-'+t.toLowerCase()+'"><span>'+esc(uu("rtWiz"))+'</span>'+ico("arrow","arrow")+'</a>':'')+'</div></div>';
+    h += '<div class="rtact"><a class="lrow" href="'+ulkeLink(t)+'"><span>'+esc(cName(t))+'</span>'+ico("arrow","arrow")+'</a>'+(f==="TR"&&SHZ&&SHZ.sonuclar[t]&&r&&r.d!=="vizesiz"?'<a class="lrow" href="#sihirbaz-'+t.toLowerCase()+'"><span>'+esc(uu("rtWiz"))+'</span>'+ico("arrow","arrow")+'</a>':'')+'</div></div>';
     box.innerHTML = h; pathLinks(); return;
   }
   // Yalnızca pasaport: Türk pasaportu için tüm ülkeler özeti; diğerleri için elimizdeki doğrulanmış hedefler.
@@ -1886,6 +1886,7 @@ function viewCountry(iso){
   // Pasaport seçilmemişse genel kural notu; Türk dışı pasaportta doğrulanmış rota verisi ya da o hükümetin resmî sayfası.
   if (!pf) v += '<p class="muted">'+esc(uu("ppPickD"))+'</p>';
   else if (!trp) v += ppNoTr(pf, iso, nm);
+  else if (iso==="TR") v += '<p class="muted">'+esc(uu("ppOwn"))+'</p>'; // Türkiye rehberi (6.12): Türk pasaportu kendi ülkesinde
   v += gnot(iso, pf);
   if (trp) v += viewPassports(o);
   if (o.ada && trp) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
@@ -1896,7 +1897,7 @@ function viewCountry(iso){
   if (o.tk && trp) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
   if (o.yk && trp) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (e) v += '<div class="ecols">'+e+'</div>';
-  if (trp) v += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
+  if (trp && iso!=="TR") v += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
   S.push(["vize", uu("secVisa"), v]);
   // 2) Resmî uyarılar: seyahat tavsiyesi ve sağlık düzeyi, ayrıntı modüllerde.
   const w = [];
@@ -1996,7 +1997,7 @@ function viewPopular(){
   let ls = (YAPI.populer||[]).filter(i=>ULKE.ulkeler[i] && i!==f1);
   if (f1 && f1!=="TR"){ ls.splice(Math.min(6, ls.length), 0, "TR"); if (ls.length>12){ const sch = ["NL","ES","FR","DE","IT","GR"].find(i=>ls.includes(i)); ls = ls.filter(i=>i!==sch); } }
   return '<section><div class="shead"><h2>'+esc(uu("popular"))+'</h2><p>'+esc(uu("popularD"))+'</p><a class="pphint" id="pphint" href="#pasaport"'+(RS.from?' hidden':'')+'>'+ico("pasaport")+'<span>'+esc(uu("pickPass"))+'</span></a></div><div class="dests">'+ls.map(i=>{ const o = ULKE.ulkeler[i] || TRO, f0 = RS.from || "", d = !f0 ? null : f0==="TR" ? (o.vt||[])[0] : "";
-    return '<a class="dest'+(o.ft?' ph':'')+'" href="'+(i==="TR"?"#vize-giris":ulkeLink(i))+'">'+(o.ft?'<span class="dimg"><img src="'+fotoP(i)+'-480.webp" srcset="'+fotoP(i)+'-480.webp 480w, '+fotoP(i)+'-800.webp 800w" sizes="(max-width:640px) 140px, 180px" alt="" loading="lazy" decoding="async" width="480" height="320">'+flag(i)+'</span>':flag(i))+'<b>'+esc(cName(i))+'</b>'+dPill(d, i)+'</a>'; }).join("")+'</div></section>';
+    return '<a class="dest'+(o.ft?' ph':'')+'" href="'+ulkeLink(i)+'">'+(o.ft?'<span class="dimg"><img src="'+fotoP(i)+'-480.webp" srcset="'+fotoP(i)+'-480.webp 480w, '+fotoP(i)+'-800.webp 800w" sizes="(max-width:640px) 140px, 180px" alt="" loading="lazy" decoding="async" width="480" height="320">'+flag(i)+'</span>':flag(i))+'<b>'+esc(cName(i))+'</b>'+dPill(d, i)+'</a>'; }).join("")+'</div></section>';
 }
 // Ana sayfa (Tuna 5.12): eski "Son değişiklikler" yerine şehir rehberleri. Giriş kuralı haberleri ülke sayfasında, yalnız etkilenen pasaporta (gnot).
 function homeCities(){
@@ -2022,7 +2023,7 @@ function viewNews(onlyGlobal){
 // Arama: ülke adları (11 dil + Türkçe resmi ad + İngilizce ad) en üstte.
 function countryHits(q){
   const w = norm(q).trim(); if (w.length < 2) return [];
-  return Object.keys(ULKE.ulkeler).map(i=>{ const o = ULKE.ulkeler[i]; const ns = [cName(i), o.ad, o.en].filter(Boolean).map(norm);
+  return Object.keys(ULKE.ulkeler).map(i=>{ const o = ULKE.ulkeler[i]; const ns = [cName(i), o.ad, o.en].concat((o.ara||"").split(" ")).filter(Boolean).map(norm);
     const sc = ns.some(n=>n===w) ? 3 : ns.some(n=>n.startsWith(w)) ? 2 : ns.some(n=>n.includes(w)) ? 1 : 0; return {i, sc}; })
     .filter(x=>x.sc).sort((a,b)=>b.sc-a.sc || cName(a.i).localeCompare(cName(b.i), L)).slice(0,4);
 }

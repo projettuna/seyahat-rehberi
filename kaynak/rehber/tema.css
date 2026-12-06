@@ -114,3 +114,103 @@ th,td,.tbl th,.tbl td{text-align:start}
 .vt-ad-go:hover{background:var(--surface-2)}
 .vt-ad-go::after{content:"↗";font-size:.9em;opacity:.7}
 @media print{.vt-ad{display:none}}
+
+/* === Tasarım 2026-12 (Tuna onayı 6.12): lacivert süzülen menü, kalın + eğik serif başlık, turkuaz sahne, Vero kaplumbağa. Yalnız ekran; yazdırma/PDF eskisi gibi. === */
+:root{--navy:#14324a;--teal:#7fd0cf;--teal-2:#bfe9e6;--mint:#eef8f6;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+ --bg:#f4faf9;--surface-2:#e9f5f3;--line:#d6e9e6;--sand:#fdf3dc;--brand:#14324a;--plan-soft:#e9f5f3;
+ --hero-top:#7fd0cf;--hero-mid:#a9e1dd;--hero-end:#dff3ef;--card-sh:0 1px 2px rgba(20,50,74,.05),0 10px 30px rgba(20,50,74,.07);--head:#14324a;--lede:#24506b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1419;--surface:#122029;--surface-2:#172a35;--line:#23394a;--sand:#2a241c;--mint:#122029;--hero-top:#0f3a45;--hero-mid:#12313c;--hero-end:#0b1419;--card-sh:0 1px 2px rgba(0,0,0,.3);--head:#eaf6f4;--lede:#b9dcd8}}
+:root[data-theme="dark"]{--bg:#0b1419;--surface:#122029;--surface-2:#172a35;--line:#23394a;--sand:#2a241c;--mint:#122029;--hero-top:#0f3a45;--hero-mid:#12313c;--hero-end:#0b1419;--card-sh:0 1px 2px rgba(0,0,0,.3);--head:#eaf6f4;--lede:#b9dcd8}
+@media screen{
+html,body{background:var(--bg)}
+/* Menü: süzülen lacivert kapsül */
+.top{position:sticky;top:10px;z-index:80;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 12px;backdrop-filter:none!important}
+.top>.wrap{background:var(--navy);border-radius:20px;box-shadow:0 12px 30px rgba(10,35,55,.28);padding:6px 10px 6px 16px}
+.top #brand,.top #brand i,.top .bsl,.top .hnav a,.top .hnav a span,.top .hburger{color:#fff!important}
+.top .bsl{opacity:.75}
+.top .hnav a{border-radius:999px;transition:background .2s,color .2s}
+.top .hnav a:hover{background:rgba(255,255,255,.12)}
+.top .hnav a[aria-current]{background:#fff!important;color:var(--navy)!important}
+.top .hnav a[aria-current] span{color:var(--navy)!important}
+.top .ppchip,.top .hsbtn,.top .themebtn,.top .langpick,.top .langpick select,.top .hburger{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:transparent!important}
+.top .ppchip *{color:#fff!important}
+.top svg{color:#fff}
+.top .hsearch input{border-radius:999px}
+/* Başlıklar: kalın + eğik serif vurgu */
+h1 em.vs,h2 em.vs,h1 em,.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+main h1,main h2{color:var(--head)}
+/* Ana sayfa kahramanı: turkuaz gökyüzü, hareketli sahne, Vero */
+.hero.hq{background:linear-gradient(180deg,var(--hero-top) 0%,var(--hero-mid) 55%,var(--hero-end) 100%)!important;color:var(--head)!important;margin-top:-80px;padding-top:130px!important;padding-bottom:clamp(170px,22vw,290px)!important;position:relative;overflow:hidden;min-height:0}
+.hero.hq .hbg,.hero.hq .hcap{display:none!important}
+.hero.hq::after{content:"";position:absolute;inset:auto 0 0 0;height:clamp(225px,25vw,360px);background:url(/app/sahne.bc861055dd.svg) center bottom/max(100%,900px) auto no-repeat;z-index:0;pointer-events:none;display:block!important;-webkit-mask:none;mask:none}
+.hero.hq::before{content:"";position:absolute;z-index:3;top:auto;right:auto;height:auto;left:max(12px,calc(50% - 640px));bottom:16px;width:clamp(116px,16vw,230px);aspect-ratio:220/280;background:url(/app/vero.4b2ec82f4d.svg) center/contain no-repeat;-webkit-mask-image:none;mask-image:none;pointer-events:none;display:block!important}
+.hero.hq .hgrid{position:relative;z-index:2}
+.hero.hq h1{color:var(--head)!important;text-shadow:none!important;font-size:clamp(2.4rem,5.4vw,4.4rem);letter-spacing:-.02em;line-height:1.05}
+.hero.hq .lede{color:var(--lede)!important;opacity:1!important;text-shadow:none!important}
+.hero.hq .search{box-shadow:0 14px 34px rgba(20,50,74,.22);border-radius:999px}
+.hero.hq .hcopy>*{animation:vtYuksel .7s cubic-bezier(.2,.7,.2,1) both}
+.hero.hq .hcopy>:nth-child(2){animation-delay:.08s}.hero.hq .hcopy>:nth-child(3){animation-delay:.16s}
+/* Ülke ve şehir sayfası başlığı: Vero köşede */
+.chero .ctop{position:relative}
+.chero .ctop::after{content:"";position:absolute;right:0;bottom:-8px;width:clamp(78px,10vw,150px);aspect-ratio:220/280;background:url(/app/vero.4b2ec82f4d.svg) center/contain no-repeat;pointer-events:none}
+.chero .ctop h1{font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.025em}
+/* Bölüm gezintisi: beyaz kapsüller */
+.cjump{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.cjump button,.cjump a{border-radius:999px!important;background:var(--surface)!important;box-shadow:var(--card-sh);border:1px solid var(--line)!important;transition:transform .2s,box-shadow .2s}
+.cjump button:hover,.cjump a:hover{transform:translateY(-2px)}
+.cgn{background:var(--navy)!important;color:#fff!important}
+/* Bölümler: geniş yuvarlak paneller */
+.cblock{background:var(--surface);border-radius:28px;padding:clamp(20px,3vw,40px)!important;box-shadow:var(--card-sh);border:1px solid var(--line);margin-top:clamp(18px,2.4vw,28px)!important}
+.cblock:nth-of-type(even){background:var(--mint)}
+.cblock>hr,.cblock+hr{display:none}
+.cgrp{border-top:0!important}
+.cgrp,.eyebrow{letter-spacing:.08em}
+.cblock h2{font-size:clamp(1.6rem,3vw,2.3rem)!important}
+.cblock h3{color:var(--head)}
+/* Kartlar, kutular, satırlar */
+.zcards>li,.zhik,.zefs>li,.pcard,.dest,.tile,.kpi,.zcity>li>a,.plr,.kalbd,.zsss details,.zye,.zroute,.plbox{border-radius:22px!important}
+.zcards>li,.zhik,.pcard,.kpi,.tile{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--card-sh)}
+.cblock:nth-of-type(odd) .zcards>li,.cblock:nth-of-type(odd) .zhik,.cblock:nth-of-type(odd) .pcard{background:var(--mint)!important}
+.zcards>li,.dest,.tile,.kpi,.lrow,.zcity>li>a{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.zcards>li:hover,.dest:hover,.tile:hover,.kpi:hover,.zcity>li>a:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(20,50,74,.14)}
+.zrules>li,.zadet>li,.zfacts>li{border-radius:14px}
+.lrow{border-radius:999px!important;background:var(--navy)!important;color:#fff!important;padding-inline:20px!important}
+.lrow svg{color:#fff!important}
+.lrow:hover{background:#0b5cad!important;transform:translateY(-2px)}
+.cics{border-radius:22px}
+.cicsb,.replink{border-radius:999px!important}
+.vt-ad,.cblock .vt-ad{border-radius:18px!important;border-style:solid!important;background:var(--surface)!important}
+/* Tablolar */
+.ztable,.kaltab table,.cblock table{border-collapse:separate!important;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.ztable thead th,.cblock table thead th{background:var(--navy);color:#fff}
+.ztable td,.ztable th{padding:10px 14px!important}
+.ztable tbody tr:nth-child(even) td{background:var(--mint)}
+/* Kaynaklar ve SSS */
+details.srcs>summary,.zsss summary{border-radius:999px}
+.zsss details{background:var(--surface);border:1px solid var(--line);padding:4px 16px;margin-bottom:8px}
+/* Ana sayfa ülke kartları */
+.dest{overflow:hidden;box-shadow:var(--card-sh)}
+.shead h2{font-size:clamp(1.8rem,3.4vw,2.6rem)!important}
+/* Altbilgi: lacivert, dalgalı üst kenar, Vero */
+.foot{position:relative;background:var(--navy);color:#cfe6ee;border-top:0!important;margin-top:120px!important}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-58px;height:60px;background:url(/app/dalga.4d78d7966f.svg) center bottom/100% 100% no-repeat;pointer-events:none}
+.foot::after{content:"";position:absolute;right:max(16px,calc(50% - 600px));top:-96px;width:84px;aspect-ratio:220/280;background:url(/app/vero.4b2ec82f4d.svg) center/contain no-repeat;pointer-events:none}
+.foot .fb,.foot .fb i{color:#fff!important}
+.foot *,body>footer,body>footer *{color:#cfe6ee!important}
+body>footer{background:var(--navy);margin:0;padding-bottom:16px}
+body>footer a{color:#fff!important}
+.foot nav a:hover{color:#fff!important}
+.repbar .replink{background:var(--surface);border:1px solid var(--line);box-shadow:var(--card-sh)}
+@keyframes vtYuksel{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:719px){
+ .top{top:8px;padding:0 8px}.top>.wrap{border-radius:18px}
+ .hero.hq{margin-top:-74px;padding-top:110px!important;padding-bottom:200px!important}
+ .hero.hq::before{width:104px;left:10px;bottom:10px}
+ .chero .ctop::after{width:70px;bottom:auto;top:-6px}
+ .chero .ctop h1{padding-inline-end:70px}
+ .cblock{border-radius:22px;padding:18px!important;margin-inline:-4px}
+ .foot::after{width:64px;top:-78px}
+ .top .ppchip.none .pcm{display:inline!important}
+}
+@media (prefers-reduced-motion:reduce){.hero.hq .hcopy>*{animation:none}.zcards>li,.dest,.tile,.kpi,.lrow,.cjump button{transition:none}.zcards>li:hover,.dest:hover,.tile:hover,.kpi:hover,.lrow:hover{transform:none}}
+}

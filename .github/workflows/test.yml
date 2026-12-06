@@ -43,6 +43,7 @@ jobs:
           # Çapraz kontrol: pasaport × sayfa değişmezleri, tam turda 11 dilin hepsi
           DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
           node kaynak/test/bayat-veri-test.js; k5=$?
+          node kaynak/test/arama-test.js || k5=1
           echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
           cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
@@ -118,6 +119,8 @@ jobs:
             node kaynak/test/ortak-test.js > ortak.log 2>&1; k4=$?; cat ortak.log; cat ortak.log >> "$GITHUB_STEP_SUMMARY"
             # Bayat veri (Tuna 5.12): önceki sürümle ziyaret edilmiş tarayıcıda yeni şehir sayfası ilk açılışta boş kalmamalı
             node kaynak/test/bayat-veri-test.js > bayat.log 2>&1; k6=$?; cat bayat.log; cat bayat.log >> "$GITHUB_STEP_SUMMARY"
+            # Ana sayfa araması (Tuna 5.12): yazarken fotoğraf başka ülkeye geçmez, Türk olmayan pasaportta Türkiye'ye özel sonuç yok
+            node kaynak/test/arama-test.js > arama.log 2>&1 || k6=1; cat arama.log; cat arama.log >> "$GITHUB_STEP_SUMMARY"
             k=$(( k || k4 || k5 || k6 ))
           elif [ "$PARCA" = ozellik ]; then
             node kaynak/test/site-test.js; k=$?

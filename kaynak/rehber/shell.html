@@ -1134,7 +1134,7 @@ function viewHome(){
 }
 const norm = x => String(x||"").toLocaleLowerCase(L).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
 // DE pasaportu kuralı (Tuna 5.12): "X vatandaşları için Türkiye vizesi" yalnız o pasaportla, Türk vatandaşının başvuru adresleri yalnız TR pasaportuyla aramada çıkar.
-const trOzel = x => { const h = x.href||"", m = /^#vize-giris-([a-z]{2})$/.exec(h); if (m) return m[1].toUpperCase()!==RS.from; return /^#basvuru-/.test(h) && RS.from!=="TR"; };
+const trOzel = x => { const h = x.href||"", m = /^#vize-giris-([a-z]{2})$/.exec(h); if (m) return m[1].toUpperCase()!==RS.from; if (/^#basvuru/.test(h)) return RS.from!=="TR"; return /^#(vize-turk|vize-yesil|konsolosluk)|^#vize$/.test(h) && !!RS.from && RS.from!=="TR"; };
 function runSearch(q){
   const r = document.getElementById("results"); if(!r) return;
   const w = norm(q).split(/\s+/).filter(Boolean);
@@ -1150,7 +1150,7 @@ function runSearch(q){
     // Nazlı (1.12): ülkenin başvuru, tavsiye, giriş ve kontrol sonuçları da listelenir; yalnız Türk vizesi ve temsilcilikler (Türkiye'ye özel) çıkar.
     (()=>{ let res = []; try { res = (window.VTSearch && window.VTSearch.search) ? (window.VTSearch.search(q, L) || []) : []; } catch(e) {}
       return res.filter(x=>x.tur!=="ulke" && !/^#(vize-turk|konsolosluk)/.test(x.href||"") && !trOzel(x)).slice(0, Math.max(0, 8-Math.min(cs0.length,8)))
-        .map(x=>'<li><a href="'+esc(x.href)+'"><b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>').join(""); })()+'</ul>'; heroBg(cs0[0].i); return; }
+        .map(x=>'<li><a href="'+esc(x.href)+'"><b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>').join(""); })()+'</ul>'; return; }
   // Arama motoru (arama/arama.js) yüklüyse onu kullan. Sözleşme: sıralı dizi, her öğe {tur, baslik, alt, href, skor}.
   if (window.VTSearch && window.VTSearch.search){
     let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}

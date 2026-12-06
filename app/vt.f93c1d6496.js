@@ -507,7 +507,7 @@ async function rtStatus0(f, t){
   const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
   if (f==="TR" && TRV(o)) { const v = TRV(o); return {d:v[0], stay:ppStay(v[1]), txt:L==="tr"?(v[2]||null):null, src:[mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3}; }
   if (t==="TR" && of.vg){ const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler.TR, jj = fn && await rtGet("rotalar/"+fn+".json"), pp = (jj && jj.pasaportlar && jj.pasaportlar[f]) || {};
-    return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2]||null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
+    return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2]||null, txtLang:"en", src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
   if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
@@ -675,7 +675,7 @@ function ppNoTr(pf, iso, nm){
   setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("ppvz"); if (!el || el.dataset.i!==iso+pf || (r && r.same)) return;
     if (!r || !r.d){ const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[iso], j = fn && await rtGet("rotalar/"+fn+".json"), k = j && (j.kaynaklar||[])[0];
       if (k && k.url && el.isConnected && el.dataset.i===iso+pf && !el.querySelector(".srcd")) el.insertAdjacentHTML("beforeend", '<p class="src2 srcd">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad||k.url)+'</a></p>'); return; }
-    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?'<p>'+esc(r.txt)+'</p>':'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':'');
+    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?(r.txtLang && r.txtLang!==L ? '<p><span class="muted">'+esc(uu("official"))+' ('+esc(dilAd(r.txtLang))+'):</span> <q lang="'+r.txtLang+'" dir="ltr">'+esc(r.txt)+'</q></p>' : '<p>'+esc(r.txt)+'</p>'):'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':'');
     // Denetim #19 (6.12): vize gereken pasaporta vizesizlere ait haber (ETIAS, ETA) gösterilmez.
     if (["vize","evize","kosullu_evize","kapida"].includes(r.d)){ const gw = el.parentNode && el.parentNode.querySelector(".gnotw"); if (gw){ gw.querySelectorAll("li.vzsz").forEach(x=>x.remove()); if (!gw.querySelector("li")) gw.remove(); } } }, 0);
   return '<div id="ppvz" data-i="'+iso+pf+'"><p class="muted">'+esc(fmt(uu("ppNoData"),{p:p, c:nm}))+'</p>'+(g?'<p class="src2"><a href="'+g+'" target="_blank" rel="noopener">'+esc(fmt(uu("ppGov"),{p:p}))+'</a></p>':'')+'</div>';
@@ -981,7 +981,7 @@ function viewCountry(iso){
   const o = ULKE.ulkeler[iso]; if (!o) return viewHome();
   const nm = cName(iso), tags = [o.sch?uu("schengen"):null, o.eu?uu("eu"):null].filter(Boolean);
   const ft = o.ft, back = '<button type="button" class="back" id="goback" data-up="ulkeler">'+ico("back")+esc(uu("back"))+'</button>';
-  let h = '<section class="chero'+(ft?' has-ph':'')+'">'+(ft?'<figure class="cph">'+back+'<img src="'+fotoP(iso)+'-1600.webp" srcset="'+fotoP(iso)+'-800.webp 800w, '+fotoP(iso)+'-1600.webp 1600w" sizes="100vw" alt="'+esc(ft[0])+'" fetchpriority="high" decoding="async"><figcaption>'+esc(ft[0])+' · '+esc(uu("photo"))+': <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>, <a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a></figcaption></figure>':'<div class="cnav">'+back+'</div>')+'<div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1'+(()=>{ const w = Math.max(...nm.split(/\s+/).map(x=>x.length)); return w>15?' class="xl"':w>10||nm.length>22?' class="lg"':''; })()+'>'+esc(nm)+'</h1></div></div>';
+  let h = '<section class="chero'+(ft?' has-ph':'')+'">'+(ft?'<figure class="cph">'+back+'<img src="'+fotoP(iso)+'-1600.webp" srcset="'+fotoP(iso)+'-800.webp 800w, '+fotoP(iso)+'-1600.webp 1600w" sizes="100vw" alt="'+esc(ft[0])+'" fetchpriority="high" decoding="async"><figcaption>'+esc(ft[0])+' · '+esc(uu("photo"))+': <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+esc(ft[1])+'</a>, <a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+esc(ft[2])+'</a></figcaption></figure>':'<div class="cnav">'+back+'</div>')+'<div class="ctop">'+flag(iso,"big")+'<div><div class="eyebrow">'+esc(uu("country"))+(tags.length?' · '+tags.map(esc).join(" · "):'')+'</div><h1'+(()=>{ const w = Math.max(...nm.split(/\s+/).map(x=>x.length)); return w>15?' class="xl"':w>10||nm.length>22?' class="lg"':''; })()+'>'+esc(nm)+'</h1>'+cvzBox(iso)+'</div></div>';
   const pf = RS.from || "", trp = pf==="TR", RH = urh(iso), pr = RH.pratik || {};
   // Pasaport ayarı: "Pasaportum: [bayrak] Almanya · değiştir". Bütün satır yerel seçiciyi açar (dokunma alanı 44 px).
   h += pf ? '</section>' : '<div class="ppbar"><span class="ppl">'+esc(uu("rtFrom"))+'</span><label class="ppsel">'+(pf?flag(pf):'<span class="flag any">'+ico("pasaport")+'</span>')+'<b>'+esc(pf?cName(pf):uu("pickPass"))+'</b>'+(pf?'<span class="ppchg">'+esc(uu("ppChange"))+'</span>':'')+'<select id="cpass" aria-label="'+esc(uu("rtFrom"))+'">'+(pf?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(pf)+'</select></label>'+(pf?'':'<span class="pphelp">'+esc(uu("ppPickMe"))+'</span>')+'</div></section>';
@@ -1256,6 +1256,14 @@ const HOWTO = {havalimani:{
 // Tuna 6.12 ("gerekiyor mu gerekmiyor mu?"): Türkiye'ye giriş sayfasında seçili pasaport için en üstte tek, net cevap.
 function vzCevap(mod){ const f = RS.from; if ((mod!=="vize" && mod!=="vize-giris") || !f || f==="TR") return "";
   return '<section class="vzcevap"><p class="eyebrow">'+flag(f)+' '+esc(cName(f))+' '+dAr()+' '+esc(cName("TR"))+'</p>'+ppNoTr(f, "TR", cName("TR"))+'<a class="lrow" href="/'+L+'/ulke-tr/#vize"><span>'+esc(cName("TR"))+' · '+esc(uu("secVisa"))+'</span>'+ico("arrow","arrow")+'</a></section>'; }
+// Denetim 6.12 (pr196 #1): ülke sayfasında giriş cevabı ülke adının hemen altında tek satır; ayrıntı "Giriş ve vize" bölümünde.
+const dilAd = k => { try { return new Intl.DisplayNames([L],{type:"language"}).of(k); } catch(e){ return k; } };
+function cvzBox(iso){ const f = RS.from || "";
+  if (!f) return '<p class="cvz"><a href="#pasaport">'+esc(uu("pickPass"))+' '+dAr()+'</a></p>';
+  if (f===iso) return "";
+  setTimeout(async ()=>{ const r = await rtStatus(f, iso), el = document.querySelector('.cvz[data-cvz="'+iso+f+'"]'); if (!el) return;
+    el.innerHTML = '<span class="kl">'+esc(fmt(uu("withPass"),{c:cName(f)}))+'</span> '+(r && r.d ? stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'') : '')+' <button type="button" class="cvzj" data-jump="c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</button>'; }, 0);
+  return '<p class="cvz" data-cvz="'+iso+f+'"><span class="kl">'+esc(fmt(uu("withPass"),{c:cName(f)}))+'</span></p>'; }
 function howTo(mod){ const h = HOWTO[mod]; if (!h) return ""; const t = h[L] || h.en;
   return '<details class="howto" open><summary>'+esc(t[0])+'</summary><ol>'+t[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details>'; }
 // Geri düğmesi: site içinde gezildiyse tarayıcı geçmişi, doğrudan gelindiyse üst sayfa.

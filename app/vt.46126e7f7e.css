@@ -1245,3 +1245,9 @@ div.kpi:hover{transform:none!important}
 @media (max-width:640px){.vzcevap{margin-inline:var(--s3);padding:var(--s4)}}
 /* v2s (6.12): şehir kartında uzun ülke adı (Amerika Birleşik Devletleri) telefonda kesilmez, alt satıra geçer */
 .zcity i{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* v2t (6.12): ülke başlığının altında tek satır giriş cevabı */
+.cvz{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600;font-size:var(--t-s,15px)}
+.cvz .kl{opacity:.92}
+.cvz a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cvz .st{font-size:.95em}
+.cvz .cvzj{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}

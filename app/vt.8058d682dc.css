@@ -1336,7 +1336,7 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
   .pg-cep .pg-box{margin:0 0 3.5mm}
   .pg-box th{text-align:start;font-size:8pt;text-transform:uppercase;letter-spacing:.06em;color:#14324a;padding:0 0 1mm;border-bottom:.3mm solid rgba(0,0,0,.25)}
   .pg-box th:last-child{text-align:end}
-  .pg-tab td:nth-child(2){white-space:nowrap;padding-inline:3mm;font-size:9pt}
+  .pg-tab td:nth-child(2){white-space:normal;width:28%;padding-inline:3mm;font-size:9pt}.pg-tab td:first-child{width:58%}.pg-tab td.v{white-space:nowrap}
   .pg-gun{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1.6mm 3mm}
   .pg-gun dt{font-weight:800;color:#8a5a0f;white-space:nowrap}
   .pg-gun dd{margin:0}

@@ -1525,7 +1525,9 @@ document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e
   let io = null;
   function goster(){ if (az || !("IntersectionObserver" in window)) return;
     io = io || new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.classList.add("gor"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
-    document.querySelectorAll("#view .band .cblock:not(.gor), #view .band .cgrp:not(.gor)").forEach(x=>{ const r = x.getBoundingClientRect(); if (r.top < innerHeight) x.classList.add("gor"); else { x.classList.add("rv"); io.observe(x); } }); }
+    document.querySelectorAll("#view .band .cblock:not(.gor), #view .band .cgrp:not(.gor)").forEach(x=>{ const r = x.getBoundingClientRect(); if (r.top < innerHeight) x.classList.add("gor"); else { x.classList.add("rv"); io.observe(x); } });
+    // Hızlı kaydırma ya da bölüm menüsüyle atlama (denetim 6.12): ekranın üstünde kalan bölüm asla gizli kalmaz.
+    if (!goster.k){ goster.k = 1; let t = 0; addEventListener("scroll", () => { if (t) return; t = setTimeout(() => { t = 0; document.querySelectorAll("#view .rv:not(.gor)").forEach(x=>{ if (x.getBoundingClientRect().top < innerHeight){ x.classList.add("gor"); io.unobserve(x); } }); }, 120); }, {passive:true}); } }
   function bandla(){
     const v = document.getElementById("view"); if (!v) return;
     if (ANA() && v.querySelector(":scope > section.hero.hq")) { [...v.querySelectorAll(":scope > section:not(.hero):not(.bandev)")].forEach(x=>{ const i = v.querySelectorAll(":scope > .bandev").length; x.classList.add("band", "bandev", "band"+(i%5)); }); document.body.classList.add("bantli"); return; }

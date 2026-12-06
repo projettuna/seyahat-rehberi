@@ -616,6 +616,9 @@ const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); e
     P.forEach((p,i)=>L.marker([p[0],p[1]], {title:(i+1)+". "+p[2], icon:L.divIcon({className:"plpin", html:"<span>"+(i+1)+"</span>", iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]})}).addTo(m).bindPopup('<b>'+(i+1)+'. '+esc(p[2])+'</b><br><a href="'+esc(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a> · <a href="'+esc(p[4])+'" target="_blank" rel="noopener">'+esc(el.dataset.a)+' ↗</a>'));
     el._lm = m; el._ll = ll; m.fitBounds(ll, {padding:[24,24]}); el.classList.add("lf");
     if ("ResizeObserver" in window) new ResizeObserver(() => plFit(el)).observe(box);
+    // Karo sunucusuna ulaşılamazsa (Tuna 6.12 "BU NE"): gri zemin üstünde yalnız noktalar gösterilmez, harita kutusu gizlenir; numaralı durak listesi kalır.
+    let ok = false; t.on("tileload", () => { ok = true; el.classList.remove("nomap"); });
+    setTimeout(() => { if (!ok) el.classList.add("nomap"); }, 9000);
     return new Promise(r => { t.once("load", r); setTimeout(r, 6000); }); }).catch(() => { el.dataset.on = ""; }); };
 // Harita kutusu boyut değiştirince (yazdırma, PDF, ekran dönmesi) tüm duraklar yeniden kadraja alınır (Tuna 6.12: PDF'te duraklar kesikti).
 const plFit = el => { const m = el && el._lm; if (!m) return; m.invalidateSize(false); m.fitBounds(el._ll, {padding:[24,24], animate:false}); };

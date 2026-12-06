@@ -361,3 +361,10 @@ div.kpi:hover{transform:none!important}
 .top .brand{flex:0 1 auto}
 .top .hsearch{min-width:170px}
 .top .brand .bsl{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+/* v2r (6.12): Türkiye'ye giriş sayfasında seçili pasaport için net cevap kutusu */
+.vzcevap{max-width:var(--w);margin:var(--s3) auto var(--s4);background:var(--surface);border:2px solid var(--accent);border-radius:var(--r-m);padding:var(--s4) var(--s5);display:grid;gap:var(--s2)}
+.vzcevap .eyebrow{margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
+.vzcevap #ppvz p{margin:0 0 6px}
+.vzcevap #ppvz .st{font-size:1rem}
+.vzcevap .lrow{margin-top:var(--s2)}
+@media (max-width:640px){.vzcevap{margin-inline:var(--s3);padding:var(--s4)}}

@@ -488,7 +488,7 @@ async function rtStatus(f, t){
   if (f===t) return {same:1};
   const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
   if (f==="TR" && TRV(o)) { const v = TRV(o); return {d:v[0], stay:ppStay(v[1]), txt:L==="tr"?(v[2]||null):null, src:[mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3}; }
-  if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:L==="en"?of.vg[2]:null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14};
+  if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2]||null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14};
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
   if (ph) return {d:ph.durum, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
@@ -972,7 +972,7 @@ function viewCountry(iso){
   if (Z.tanitim && lt(Z.tanitim.metin)) S.push(["tanitim", zu("tanitim"), '<p class="zlead">'+esc(lt(Z.tanitim.metin))+'</p><!--HIZLI-->'+(Z.tanitim.kaynaklar||[]).slice(0,2).map(k=>srcA(k, Z.tanitim.kontrol)).join("")]);
   // 1) Giriş ve vize
   const k = [];
-  { const tv0 = trp ? TRV(o) : null; if (tv0) k.push('<div class="kpi"><span class="kl">'+esc(uu("forTr"))+(trTur()!=="umuma"?' · '+esc(String(uu("pt_"+trTur())).split(" · ")[0]):'')+'</span>'+stPill(tv0[0])+((L==="tr"?tv0[1]:ppStay(tv0[1]))?'<span class="ks">'+esc(L==="tr"?tv0[1]:ppStay(tv0[1]))+'</span>':'')+(tv0[2]&&trTur()!=="umuma"&&L==="tr"?'<span class="ks">'+esc(tv0[2])+'</span>':'')+'</div>'); }
+  { const tv0 = trp ? TRV(o) : null; if (tv0) k.push('<div class="kpi kvz"><span class="kl">'+esc(uu("forTr"))+(trTur()!=="umuma"?' · '+esc(String(uu("pt_"+trTur())).split(" · ")[0]):'')+'</span>'+stPill(tv0[0])+((L==="tr"?tv0[1]:ppStay(tv0[1]))?'<span class="ks">'+esc(L==="tr"?tv0[1]:ppStay(tv0[1]))+'</span>':'')+(tv0[2]&&trTur()!=="umuma"&&L==="tr"?'<span class="ks">'+esc(tv0[2])+'</span>':'')+'</div>'); }
   // Barış/Nazlı 01.12: "{ülke} vatandaşları Türkiye'ye" bilgisi yalnız Türkiye'ye gidişle ilgilidir; ülke sayfasında hiçbir pasaportla çizilmez (Türkiye sayfasına ait).
   if (o.tk && trp) k.push('<a class="kpi" href="#konsolosluk"><span class="kl">'+esc(uu("missions"))+'</span><b>'+o.tk.length+'</b><span class="ks">'+esc(o.tk.slice(0,2).map(tkAd).join(", "))+'</span></a>');
   let v = k.length ? '<div class="kpis">'+k.join("")+'</div>' : '';
@@ -1229,6 +1229,9 @@ const HOWTO = {havalimani:{
   ar:["طريقة الاستخدام",["اختر مطار المغادرة.","أدخل موعد رحلتك وحدد إن كانت داخلية أو دولية.","اعرف آخر موعد للوصول إلى المطار؛ حالة الرحلة والمواقف والمواصلات في الأسفل."]],
   zh:["使用方法",["选择出发机场。","输入航班时间，并选择国内或国际航班。","查看最晚到达机场的时间；航班状态、停车和交通链接在下方。"]],
   ja:["使い方",["出発空港を選びます。","出発時刻と国内線・国際線を入力します。","空港に着くべき最終時刻がわかります。運航状況、駐車場、交通手段は下にあります。"]]}};
+// Tuna 6.12 ("gerekiyor mu gerekmiyor mu?"): Türkiye'ye giriş sayfasında seçili pasaport için en üstte tek, net cevap.
+function vzCevap(mod){ const f = RS.from; if (mod!=="vize-giris" || !f || f==="TR") return "";
+  return '<section class="vzcevap"><p class="eyebrow">'+flag(f)+' '+esc(cName(f))+' '+dAr()+' '+esc(cName("TR"))+'</p>'+ppNoTr(f, "TR", cName("TR"))+'<a class="lrow" href="/'+L+'/ulke-tr/#vize"><span>'+esc(cName("TR"))+' · '+esc(uu("secVisa"))+'</span>'+ico("arrow","arrow")+'</a></section>'; }
 function howTo(mod){ const h = HOWTO[mod]; if (!h) return ""; const t = h[L] || h.en;
   return '<details class="howto" open><summary>'+esc(t[0])+'</summary><ol>'+t[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details>'; }
 // Geri düğmesi: site içinde gezildiyse tarayıcı geçmişi, doğrudan gelindiyse üst sayfa.
@@ -1253,7 +1256,7 @@ function show(keepScroll){
     cur = loc ? loc.s.id : (OLDSEC[MODULES[r.mod].bolum] || "ana");
     host.hidden = false; document.body.classList.add("mod");
     const sec = DSEC.find(s=>s.id===cur); ttl = fm ? fAd(fm) : mAd(r.mod);
-    view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+howTo(r.mod);
+    view.innerHTML = '<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="#'+cur+'">'+esc(sec?sAd(sec):ui("home"))+'</a>'+(loc&&loc.g.ad?'<span class="crumb">'+esc(gAd(loc.g))+'</span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+vzCevap(r.mod)+howTo(r.mod);
     gated = gateOn(fm, r.mod+"-"+want0);
     if (gated){ host.hidden = true; document.body.classList.remove("mod"); view.innerHTML = '<div class="backbar">'+backBtn("ana")+'</div>'+gateBox(r.mod+"-"+want0); if(!keepScroll) window.scrollTo(0,0); }
     else { const f = frameFor(r.mod); f.hidden = false; if(!keepScroll) topNow();

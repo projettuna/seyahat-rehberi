@@ -221,3 +221,123 @@ body>footer a{color:#fff!important}
 #c-yeme .zcards:has(img)>li:not(:has(img))::before,[id*=yeme] .zcards:has(img)>li:not(:has(img))::before{background-image:url(/app/ph-yemek.86f00dcf35.svg)}
 .kalph{height:170px!important;background:url(/app/ph-konak.39d37caa52.svg) center/cover no-repeat!important}
 }
+/* ===== Tasarım dili v2 (6.12, Tuna: "yama gibi olmasın, birebir uyumlu") =====
+   Yazı: başlıklar Manrope, metin IBM Plex Sans (Arapça IBM Plex Sans Arabic, Çince/Japonca sistem yazı tipi). Eğik serif vurgu kaldırıldı:
+   sistem serifi Windows'ta Türkçe harfleri bozuyordu ("ülkeler"). Vurgu kelimesi aynı yazı tipinde, turuncu (güneş) renkte. */
+:root{--serif:var(--f-display);--vurgu:#b84d1c;--r-kart:22px;--h-ctl:44px}
+:root[data-theme="dark"]{--vurgu:#f4a26c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vurgu:#f4a26c}}
+em.vs,h1 em.vs,h2 em.vs,h3 em.vs,h1 em,h2 em,.hero h1 em{font-family:inherit!important;font-style:normal!important;font-weight:inherit!important;letter-spacing:inherit!important;color:var(--vurgu)!important}
+.zhik .dc,.dropcap,.zhik p:first-of-type::first-letter{font-family:var(--f-display)!important;font-style:normal!important}
+/* Logo: Vero çizim diliyle (lacivert kontur, nane gökyüzü, güneş, tepe, deniz, onay) */
+.brand .mark{background:url(/app/isaret.f61c405d36.svg) center/contain no-repeat}
+.brand .mark svg{visibility:hidden}
+/* Menü: bütün denetimler aynı yükseklikte hap; dil seçici gri kare değil */
+.top .langpick{background:none!important;padding:0!important;border-radius:999px}
+.langpick select{-webkit-appearance:none;appearance:none;border-radius:999px!important;min-height:var(--h-ctl)!important;height:var(--h-ctl);padding:0 34px 0 16px!important;font:600 14px var(--f-body)!important;max-width:9.5rem;cursor:pointer;border:0!important}
+.top .langpick select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important}
+.top .langpick select:hover,.top .themebtn:hover,.top .ppchip:hover,.top .hsbtn:hover,.top .hburger:hover{background-color:rgba(255,255,255,.22)!important}
+.langpick select option{color:#14324a;background:#fff}
+.top .themebtn,.top .hsbtn,.top .hburger{width:var(--h-ctl)!important;height:var(--h-ctl)!important;min-height:var(--h-ctl)!important;border-radius:999px!important}
+.top .ppchip{min-height:var(--h-ctl)!important}
+.top .langpick select:focus-visible,.top .themebtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Şehir kartları: ülke kartlarıyla aynı dil (fotoğraf üstte, ad ve ülke altta, beyaz kart). Fotoğraf üstündeki "Şehir rehberi" hapı kaldırıldı. */
+.zcity{grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr))!important;gap:16px!important}
+.zcity li>a,.zcity li>div{height:auto!important;display:flex!important;flex-direction:column;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--r-kart)!important;box-shadow:var(--card-sh);overflow:hidden}
+.zcity li>a::after,.zcity li>div::after{display:none!important}
+.zcity li>a::before,.zcity li>div::before{content:"";display:block;aspect-ratio:16/10;background:url(/app/ph-yer.4882e7fa16.svg) center/cover no-repeat}
+.zcity li>a:has(img)::before,.zcity li>div:has(img)::before{display:none}
+.zcity img{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover}
+.zcity b,.zcity i{position:static!important;text-shadow:none!important;padding-inline:16px;left:auto;right:auto}
+.zcity b{padding-top:12px;font:800 1.08rem/1.25 var(--f-display)!important;letter-spacing:-.01em;color:var(--ink)!important}
+.zcity i{padding-bottom:14px;padding-top:2px;color:var(--muted)!important;font-size:13px}
+.zcity li>div b,.zcity li>div i{color:inherit!important}
+.zcity .go{display:none!important}
+.zcity li>a:hover{box-shadow:0 16px 36px rgba(20,50,74,.14)}
+/* "Tüm şehirler" bağlantısı: tam genişlik çubuk değil, ortada birincil düğme */
+.zcity+.lrow{display:flex!important;width:max-content;max-width:100%;margin:24px auto 0!important;min-height:var(--h-ctl);gap:10px}
+/* İlke kutusu: kahverengi değil, nane panel */
+.principle{background:var(--surface-2)!important;border:1px solid var(--line);border-radius:var(--r-kart)!important;color:var(--ink)!important}
+/* Koyu tema: sahne parlamasın (bulutlar, güneş) */
+:root[data-theme="dark"] .hero.hq::after{filter:brightness(.62) saturate(.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq::after{filter:brightness(.62) saturate(.85)}}
+/* Rozetler ve hap düğmeler tek biçim */
+.st,.badge,.pill,.tag{border-radius:999px}
+/* Hukuk ve künye sayfaları (gizlilik, çerez, koşullar, künye): ana sayfa çizilmez, metin kart içinde */
+body.statik #shell{display:none}
+body.statik #seoblok{padding-top:clamp(28px,4vw,48px)}
+.statik .seo{max-width:860px;margin:0 auto!important;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--card-sh);padding:clamp(22px,4.5vw,56px)!important}
+.statik .seo-yol{font-size:14px;margin-bottom:8px}
+.statik .seo-yol a{color:var(--muted);text-decoration:none;border-radius:999px;background:var(--surface-2);padding:6px 14px;display:inline-block}
+.statik .seo h1{font:800 clamp(1.7rem,3.6vw,2.5rem)/1.15 var(--f-display)!important;color:var(--head,var(--ink));letter-spacing:-.02em;margin:14px 0 22px!important}
+.statik .seo h2{font:800 1.2rem/1.3 var(--f-display);color:var(--head,var(--ink));margin:30px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+.statik .seo p{line-height:1.7;margin:0 0 14px}
+.statik .seo p b{color:var(--head,var(--ink))}
+.statik .seo a{color:var(--link);text-underline-offset:3px}
+.statik .seo .seo-kaynak{display:inline-block;background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:13px}
+.statik .repbar{margin-top:32px}
+:lang(ar) .statik .seo h1,:lang(ar) .statik .seo h2,:lang(zh) .statik .seo h1,:lang(ja) .statik .seo h1{letter-spacing:0}
+@media (max-width:640px){.statik .seo{border-radius:22px}.zcity{gap:12px!important}.zcity b{font-size:1rem!important;padding-inline:12px}.zcity i{padding-inline:12px}}
+@media print{.brand .mark svg{visibility:visible}.brand .mark{background:none}.zcity li>a,.zcity li>div{box-shadow:none}}
+.top .brand .mark{border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.foot .fb svg{display:none}
+.foot .fb::before{content:"";flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85);background:url(/app/isaret.f61c405d36.svg) center/contain no-repeat}
+.zcity{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:960px){.zcity{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:640px){.zcity{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+:root[data-theme="dark"] .hero.hq::after{filter:brightness(.72) saturate(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq::after{filter:brightness(.72) saturate(.9)}}
+/* Telefon menüsü: panel lacivert (beyaz zemin üstünde beyaz bağlantı kalmasın, 6.12 tam tur P0) */
+body.navopen .hnav{background:var(--navy)!important}
+body.navopen .hnav>a,body.navopen .hnav .tbtn{border-radius:16px!important;color:#fff!important}
+body.navopen .hnav>a:hover{background:rgba(255,255,255,.1)!important}
+body.navopen .hnav>a[aria-current]{background:#fff!important;color:var(--navy)!important}
+body.navopen .hnav #mfoot,body.navopen .hnav .mfoot{color:#fff}
+/* Şehir başlığı: ülke sayfasıyla aynı geniş fotoğraf, ad alt kısımda */
+.sthero{min-height:clamp(300px,32vw,440px)!important;display:flex;flex-direction:column;justify-content:flex-end}
+.sthero .stin{position:relative;z-index:1;padding-bottom:clamp(18px,2.4vw,32px)}
+.sthero .stin h1{font-size:clamp(2.4rem,5vw,3.8rem)!important;letter-spacing:-.025em}
+.sthero .stin{width:100%;max-width:var(--w);margin-inline:auto!important;padding-inline:var(--gut);box-sizing:border-box;text-align:start}
+body.navopen .hnav>a[aria-current] svg{color:var(--navy)!important}
+/* PDF cep rehberi: sitenin tasarım diliyle (6.12, Tuna: "indirilen pdfleri de yeni şablona uygun hale getir").
+   Lacivert başlık + turuncu vurgu çizgisi, nane paneller (kalın renkli sol şerit yok), yuvarlak köşeler, yeni logo ve Vero kapakta. */
+@media print{
+.pg{font-family:var(--f-body);color:#14324a}
+.pg h1,.pg h2,.pg h3,.pg h4,.pg-h,.pg-sub,.pg-brand,.pg-big{font-family:var(--f-display);letter-spacing:-.01em}
+.pg-h{color:#14324a!important;font-weight:800;font-size:19pt}
+.pg-h::after{content:"";display:block;width:14mm;height:1.3mm;border-radius:1mm;background:#e0773a;margin-top:2mm}
+.pg-sub{color:#14324a!important;font-weight:800}
+.pg-lead{color:#24506b}
+.pg-box{border-radius:4mm!important;border:.3mm solid #d6e9e6!important;border-inline-start-width:.3mm!important;padding:4mm 4.5mm!important}
+.pg-box h3{color:#14324a;font-weight:800}
+.pg-blue{background:#eef8f6!important;border-color:#bfe9e6!important}
+.pg-green{background:#e8f6ee!important;border-color:#bfe6cf!important}
+.pg-red{background:#fdf0ee!important;border-color:#f3c9c2!important}
+.pg-sand{background:#fdf6e6!important;border-color:#f1dfb0!important}
+.pg-box h3::before{content:"";display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-inline-end:1.8mm;vertical-align:.4mm;background:#1f7fbf}
+.pg-green h3::before{background:#1e8a4c}.pg-red h3::before{background:#c4372c}.pg-sand h3::before{background:#e0773a}
+.pg-box td{border-bottom-color:#d6e9e6!important}
+.pg-hero{border-radius:5mm!important}
+.pg-card img{border-radius:3mm!important}
+.pg-tag{background:#e9f5f3!important;color:#14324a;border-radius:9mm!important;padding:.3mm 2mm!important}
+.pg-cover.has-kol{background:#14324a!important}
+.pg-cin{background:linear-gradient(180deg,rgba(20,50,74,.55),rgba(20,50,74,0) 30%,rgba(20,50,74,0) 48%,rgba(20,50,74,.88))!important}
+.pg-brand{display:inline-flex;align-items:center;gap:2.5mm;letter-spacing:-.01em!important;font-size:15pt}
+.pg-brand::before{content:"";width:10mm;height:10mm;flex:none;border-radius:50%;box-shadow:0 0 0 .5mm #fff;background:url(/app/isaret.f61c405d36.svg) center/contain no-repeat}
+.pg-cover::after{content:"";position:absolute;z-index:2;right:9mm;top:9mm;width:24mm;aspect-ratio:220/280;background:url(/app/vero.4b2ec82f4d.svg) center/contain no-repeat}
+.pg-ctitle h1{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em}
+.pg-ctitle h1::after{content:"";display:block;width:16mm;height:1.5mm;border-radius:1mm;background:#f0955c;margin-top:3mm}
+.pg-note,.pg-cr{color:#5b7486}
+.pg .plist .pn{background:#14324a!important;color:#fff!important}
+}
+.plpin{background:#14324a!important}
+.plsvg circle{fill:#14324a!important}
+.plist .pn{background:#14324a!important}
+@media print{.pg .plr h3{color:#14324a!important;font-family:var(--f-display);font-weight:800}.pg-map{color:#1f6fb3!important}}
+/* Bölüm menüsü masaüstünde sağdan kesilmez: satıra sığmayan düğme alt satıra iner (denetim #15) */
+@media (min-width:900px){.jump.cjump{flex-wrap:wrap;overflow-x:visible}}
+/* İlke kutusu ile altbilgi arası boşluk (denetim #12) */
+.foot{margin-top:96px!important}
+/* Ülke sayfası uyarı kutuları artık bağlantı değil: imleç ve kalkma efekti yok */
+div.kpi{cursor:default}
+div.kpi:hover{transform:none!important}

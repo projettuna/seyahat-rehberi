@@ -930,6 +930,8 @@ try { const v = localStorage.getItem("site-lang") || localStorage.getItem("vize-
 // Yol tabanlı adresler (SEO): verotrip.com statik sayfaları window.VT_PAGE tanımlar, adres /<dil>/<rota>/ olur.
 // Artifact önizlemesinde VT_PAGE yoktur, eski # adresleri kullanılır. Ayrıntı: kaynak/seo/uret.js
 const VT = window.VT_PAGE || null, PATHS = !!VT;
+// Kendi içeriği olan statik sayfa (künye, gizlilik, çerez, koşullar...: VT.key "__yok"). Uygulama bu adreste hiçbir görünüm çizmez (6.12: altında ana sayfa çiziliyordu).
+const STATIK = () => !!(VT && VT.key==="__yok" && VT.path && location.pathname===VT.path);
 const pathSeg = () => location.pathname.split("/").filter(Boolean);
 if (PATHS && LANGS.includes(pathSeg()[0])) L = pathSeg()[0];
 const pathFor = k => { const c = /^(ulke-[a-z]{2})-([a-z0-9-]+)$/.exec(k||""); return "/"+L+"/"+(c ? c[1]+"/"+c[2]+"/" : k&&k!=="ana" ? k+"/" : ""); };
@@ -1143,31 +1145,12 @@ function runSearch(q){
   const qs = norm(q).trim(), sh = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && [lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id].some(a=>a && norm(a).includes(qs))).slice(0,4)
     .map(x=>'<li><a class="hc" href="'+cityLink(x.iso, x.id)+'">'+flag(x.iso)+'<b>'+esc(lt(x.ad))+'</b><span class="w">'+esc(cName(x.iso))+'</span></a></li>').join("");
   if (sh && !countryHits(q).length){ r.innerHTML = '<ul>'+sh+'</ul>'; return; }
-  // Ülke odaklı ana sayfa (yama 1): ülke eşleşmesi varsa yalnız ülkeler listelenir. Durum rozeti yalnız seçilen pasaportun verisi varsa (Türk pasaportu); pasaport tahmin edilmez.
+  // Tasarım v2 (6.12): arama yalnız ülke ve şehir bulur; eski modüller, başvuru ve Türkiye'ye özel sayfalar aramada çıkmaz.
   const cs0 = countryHits(q);
-  if (cs0.length){ r.innerHTML = '<ul>'+sh+cs0.slice(0,8).map(({i})=>{ const d = RS.from==="TR" ? (ULKE.ulkeler[i].vt||[])[0] : null;
-    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+(d?stPill(d):'')+'</a></li>'; }).join("")+
-    // Nazlı (1.12): ülkenin başvuru, tavsiye, giriş ve kontrol sonuçları da listelenir; yalnız Türk vizesi ve temsilcilikler (Türkiye'ye özel) çıkar.
-    (()=>{ let res = []; try { res = (window.VTSearch && window.VTSearch.search) ? (window.VTSearch.search(q, L) || []) : []; } catch(e) {}
-      return res.filter(x=>x.tur!=="ulke" && !/^#(vize-turk|konsolosluk)/.test(x.href||"") && !trOzel(x)).slice(0, Math.max(0, 8-Math.min(cs0.length,8)))
-        .map(x=>'<li><a href="'+esc(x.href)+'"><b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span></a></li>').join(""); })()+'</ul>'; return; }
-  // Arama motoru (arama/arama.js) yüklüyse onu kullan. Sözleşme: sıralı dizi, her öğe {tur, baslik, alt, href, skor}.
-  if (window.VTSearch && window.VTSearch.search){
-    let res = []; try { res = window.VTSearch.search(q, L) || []; } catch(e) {}
-    res = res.filter(x=>!trOzel(x));
-    r.innerHTML = res.length ? '<ul>'+res.slice(0,8).map(x=>{ const m = /#ulke-([a-z]{2})$/.exec(x.href||"");
-      return '<li><a href="'+esc(x.href)+'"'+(m?' class="hc"':'')+'>'+(m?flag(m[1].toUpperCase()):'')+'<b>'+esc(x.baslik)+'</b><span class="w">'+esc(x.alt||"")+'</span>'+(m&&x.tur==="ulke"?dPill(RS.from?"":null, m[1].toUpperCase()):'')+'</a></li>'; }).join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
-    if (RS.from) setTimeout(rtDests, 0);
-    return;
-  }
-  const cs = countryHits(q).map(({i})=>'<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+dPill(RS.from?"":null, i)+'</a></li>');
-  if (cs.length) setTimeout(rtDests, 0);
-  const hits = Object.values(INV).map(f=>{ const loc = LOC[f.k]; const hay = norm([fAd(f), fD(f), f.ad, loc?sAd(loc.s):"", loc?gAd(loc.g):""].join(" "));
-    return {f, loc, ok: w.every(x=>hay.includes(x)), sc:(isLive(f)?0:1) + (norm(fAd(f)).includes(w[0])?0:.5)}; }).filter(x=>x.ok).sort((a,b)=>a.sc-b.sc).slice(0, cs.length ? 4 : 8);
-  const fs = hits.map(({f,loc})=>{ const where = loc ? esc(sAd(loc.s))+' · '+esc(gAd(loc.g)) : '';
-    const inner = '<b>'+esc(fAd(f))+'</b><span class="w">'+where+'</span>'+(isLive(f)?'':'<span class="pill plan">'+esc(yui("soon"))+'</span>');
-    return '<li>'+(isLive(f)?'<a href="'+featLink(f)+'">'+inner+'</a>':'<a href="#'+(loc?loc.s.id:"ana")+'">'+inner+'</a>')+'</li>'; });
-  r.innerHTML = (cs.length||fs.length) ? '<ul>'+cs.join("")+fs.join("")+'</ul>' : '<p class="none">'+esc(yui("none"))+'</p>';
+  if (cs0.length && RS.from) setTimeout(rtDests, 0);
+  const ul = sh + cs0.slice(0,8).map(({i})=>{ const d = RS.from==="TR" ? (ULKE.ulkeler[i].vt||[])[0] : null;
+    return '<li><a class="hc" href="'+ulkeLink(i)+'">'+flag(i)+'<b>'+esc(cName(i))+'</b><span class="w">'+esc(uu("country"))+'</span>'+(d?stPill(d):'')+'</a></li>'; }).join("");
+  r.innerHTML = ul ? '<ul>'+ul+'</ul>' : '<p class="none">'+esc(zu("hqYok"))+'</p>';
 }
 // Seçili pasaport satırı (bulgu 13): rozetlerin hangi pasaporta göre olduğunu söyler, yerinde değiştirilir. Pasaport tahmin edilmez.
 function ppFor(id){ const f = RS.from || "";
@@ -1816,6 +1799,8 @@ function viewCity(iso, id){
 }
 // Şehirler sayfası: veri/ulke-rehber/sehirler.json (kaynak/rehber/sehir-sayfa.py üretir). Şehir verisi şimdilik tr ve en.
 let SEHIRLER = null;
+// Tasarım v2 (6.12, denetim #11): Şehirler ve Cep rehberleri tek ızgara; öne çıkan ülkelerin şehirleri önce, sonra ülke adına göre.
+const SIRA = xs => xs.slice().sort((a,b)=>{ const p = YAPI.populer||[], i = p.indexOf(a.iso), j = p.indexOf(b.iso); return ((i<0?99:i)-(j<0?99:j)) || cName(a.iso).localeCompare(cName(b.iso), L) || lt(a.ad).localeCompare(lt(b.ad), L); });
 function viewCities(){
   const head = '<section class="sechead"><span class="secico">'+ico("pin")+'</span><h1>'+esc(zu("sehirler"))+'</h1><p class="lede">'+esc(zu("sehirlerD"))+'</p></section>';
   if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; if (["sehirler","rehberler"].includes(parse().hub)) show(true); }); }
@@ -1823,8 +1808,8 @@ function viewCities(){
   const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad));
   if (!xs.length) return head+'<section class="grp"><p class="muted">'+esc(zu("sehirYok"))+'</p><a class="lrow" href="#ulkeler"><span>'+esc(navAd("ulkeler"))+'</span>'+ico("arrow","arrow")+'</a></section>';
   const by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
-  return head+Object.keys(by).sort((a,b)=>cName(a).localeCompare(cName(b), L)).map(iso=>'<section class="grp"><h2><a href="#ulke-'+iso.toLowerCase()+'">'+flag(iso)+esc(cName(iso))+'</a></h2><ul class="zcity">'+by[iso].map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li><a href="'+cityLink(iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(fmt(zu("rotaSemt"),{r:x.rota||0, s:x.semt||0}))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
+  return head+'<section class="grp"><ul class="zcity">'+SIRA(xs).map(x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
+    return '<li><a href="'+cityLink(iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(fmt(zu("rotaSemt"),{r:x.rota||0, s:x.semt||0}).split(" · ").filter(t=>!/(^|\D)0(\D|$)/.test(t)).join(" · "))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul></section>';
 }
 // Cep rehberleri (Tuna 5.12): her şehrin PDF rehberi tek listede. Kart şehir sayfasını açıp PDF'i hazırlar (data-pdfsehir, pdfNext).
 function viewGuides(){
@@ -1832,8 +1817,8 @@ function viewGuides(){
   if (SEHIRLER===null) viewCities();
   if (!SEHIRLER) return head;
   const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
-  return head+Object.keys(by).sort((a,b)=>cName(a).localeCompare(cName(b), L)).map(iso=>'<section class="grp"><h2><a href="#ulke-'+iso.toLowerCase()+'">'+flag(iso)+esc(cName(iso))+'</a></h2><ul class="zcity">'+by[iso].map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li>'+pdfA(iso, x.id, lt(x.ad)).replace(' class="lrow"', '')+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(zu("cep"))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>').join("");
+  return head+'<section class="grp"><ul class="zcity">'+SIRA(xs).map(x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
+    return '<li>'+pdfA(iso, x.id, lt(x.ad)).replace(' class="lrow"', '')+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>';
 }
 // Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
 function hqRun(q){
@@ -1901,9 +1886,10 @@ function viewCountry(iso){
   S.push(["vize", uu("secVisa"), v]);
   // 2) Resmî uyarılar: seyahat tavsiyesi ve sağlık düzeyi, ayrıntı modüllerde.
   const w = [];
-  if (o.tv) w.push('<a class="kpi" href="#tavsiye"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></a>');
-  if (o.sg) w.push('<a class="kpi" href="#saglik"><span class="kl">'+esc(uu("health"))+'</span><span class="st '+(["","ok","info","warn","risk"][Math.max(...o.sg.map(x=>x[0]))]||"plan")+'">'+esc(fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}))+'</span></a>');
-  const wt = tilesH([["#tavsiye", uu("advices"), "uyarilar"], ["#hava", uu("weather"), "uyarilar"]]);
+  // Tasarım v2 (6.12, denetim #5): uyarı kutuları eski tavsiye/sağlık/hava modüllerine gitmez (oralarda Türkiye'ye özel metin vardı); yalnız bilgi.
+  if (o.tv) w.push('<div class="kpi"><span class="kl">'+esc(uu("advice"))+'</span><span class="st '+(["","ok","info","warn","risk"][o.tv[0]]||"plan")+'">'+esc(o.tv[0]+" · "+(uu("lvl")[o.tv[0]]||""))+'</span><span class="ks">'+esc(dmy(o.tv[1]))+'</span></div>');
+  if (o.sg) w.push('<div class="kpi"><span class="kl">'+esc(uu("health"))+'</span><span class="st '+(["","ok","info","warn","risk"][Math.max(...o.sg.map(x=>x[0]))]||"plan")+'">'+esc(fmt(uu("healthN"),{n:Math.max(...o.sg.map(x=>x[0]))}))+'</span></div>');
+  const wt = "";
   S.push(["uyari", uu("secWarn"), (w.length?'<div class="kpis">'+w.join("")+'</div>':'')+(wt?'<div class="tiles">'+wt+'</div>':'')]);
   { const kr = (Z.kurallar||[]).filter(zok); if (kr.length) S.push(["kurallar", zu("kurallar"), '<ul class="zrules">'+kr.map(x=>'<li class="'+(x.tur==="yasak"?"yasak":"gelenek")+'"><span class="zt">'+esc(zu(x.tur==="yasak"?"yasak":"gelenek"))+'</span>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>']); }
   { const pa = Z.para || {}, rows = ["birim","kart","nakit","bahsis"].map(k=>[k, pa[k]]).concat([["priz", Z.priz]]).filter(r=>zok(r[1]));
@@ -2004,10 +1990,10 @@ function homeCities(){
   if (SEHIRLER===null){ SEHIRLER = undefined; rtGet("ulke-rehber/sehirler.json").then(d=>{ SEHIRLER = d || {sehirler:[]}; const el = document.getElementById("hcity"); if (el) el.outerHTML = homeCities(); }); }
   const pf = RS.from || "", xs = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad) && x.iso!==pf), by = {};
   xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
-  const ks = Object.keys(by), sec = []; for (let i=0; sec.length<8 && ks.some(k=>by[k][i]); i++) ks.forEach(k=>{ if (by[k][i] && sec.length<8) sec.push(by[k][i]); });
+  const pop = (YAPI.populer||[]), ks = Object.keys(by).sort((a,b)=>{ const i = pop.indexOf(a), j = pop.indexOf(b); return (i<0?99:i)-(j<0?99:j); }), sec = []; for (let i=0; sec.length<8 && ks.some(k=>by[k][i]); i++) ks.forEach(k=>{ if (by[k][i] && sec.length<8) sec.push(by[k][i]); });
   if (!sec.length) return '<div id="hcity"></div>';
   return '<section id="hcity"><div class="shead"><h2>'+esc(zu("sehirler"))+'</h2><p>'+esc(zu("sehirlerD"))+'</p></div><ul class="zcity">'+sec.map(x=>{ const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li><a href="'+cityLink(x.iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(x.iso))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul><a class="lrow" href="#sehirler"><span>'+esc(zu("sehirler"))+' ('+xs.length+')</span>'+ico("arrow","arrow")+'</a></section>';
+    return '<li><a href="'+cityLink(x.iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(x.iso))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul><a class="lrow" href="#sehirler"><span>'+esc(zu("sehirler"))+' ('+((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)).length+')</span>'+ico("arrow","arrow")+'</a></section>';
 }
 // vizesiz:true = yalnız vizesiz girenler (Türk pasaportunda Dışişleri verisi "vize" diyorsa gösterilmez).
 // Giriş kuralı haberleri (yapi.json guncel: hedef "sch" ya da [iso], muaf "ab" = AB/Schengen pasaportu ya da [iso]). Yalnız pasaport seçiliyse ve etkileniyorsa.
@@ -2165,14 +2151,14 @@ function show(keepScroll){
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
     else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.classList.remove("katli"); view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); katla(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); }
-    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
+    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);
   }
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   { const tb = document.getElementById("tbtn"); if (tb) tb.classList.toggle("on", TOOLS.includes(cur)); }
   // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
-  if (sb) sb.hidden = !own || gated;
+  if (sb) sb.hidden = !own || gated; document.body.classList.toggle("statik", STATIK());
   document.title = own && VT.title ? VT.title : (ttl ? ttl+" · VeroTrip" : "VeroTrip · "+ui("h1"));
   pathLinks(); renderChip();
 }

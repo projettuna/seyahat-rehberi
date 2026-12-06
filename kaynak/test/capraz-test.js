@@ -10,6 +10,7 @@
 //  K2 kendi-ulke     Seçili pasaportun ülkesi listede rozetsiz çıkmaz; "kendi ülkeniz" diye işaretlidir.
 //  K3 turkiye-hedef  Yabancı pasaportta Türkiye de öne çıkan hedefler arasındadır.
 //  K4 rozet-tutarli  Ana sayfa kartındaki durum, ülke sayfasındaki durumla aynıdır.
+//  K6 ic-sayfa-kahraman Künye/gizlilik/çerez/koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez, başlık menünün altında kalmaz.
 //  K5 turkiye-rehber Yabancı pasaportta Türkiye kartı/satırı Türkiye rehberine (/ulke-tr/) gider, eski vize sayfasına değil; Türkiye rehberinde
 //                   "Türk vatandaşları/Türk pasaportuyla" geçmez ve vize bölümünde pasaportun durumu vardır; Türkiye'ye giriş (vize-giris)
 //                   sayfasında "Türk vatandaşları" sekmesi görünmez (Tuna 6.12: Norveç pasaportuyla Türkiye'ye tıklayınca eski sayfa açılıyordu).
@@ -158,7 +159,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   const o=olc[0];if(!o){ekle('G2 kirik',L,yol,'sayfa ölçülemedi',P);return null}
   // B1: içerik alanı boş kalamaz (modül çerçevesi boş/beyaz, ana bölüm metinsiz, "yüklenemedi" mesajı)
   const bo=await p.evaluate(()=>{const m=document.querySelector('main');const fr=[...document.querySelectorAll('iframe.frame')].filter(e=>e.checkVisibility&&e.checkVisibility());
-    return{mt:m?(m.innerText||'').trim().length:0,ft:fr.map(f=>{try{return(f.contentDocument.body.innerText||'').trim().length}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
+    const sb=document.body.classList.contains('statik')&&document.querySelector('#seoblok');return{mt:sb?(sb.innerText||'').trim().length:m?(m.innerText||'').trim().length:0,ft:fr.map(f=>{try{return(f.contentDocument.body.innerText||'').trim().length}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
   if(bo){if(bo.fail)ekle('B1 bos-icerik',L,yol,'modül yüklenemedi mesajı görünüyor',P);for(const n of bo.ft)if(n<40)ekle('B1 bos-icerik',L,yol,'modül alanı boş ('+n+' karakter metin)',P);if(!bo.ft.length&&!bo.fail&&bo.mt<60)ekle('B1 bos-icerik',L,yol,'içerik alanı boş ('+bo.mt+' karakter metin)',P)}
   // GORUNTU=<klasör>: ana sayfanın ekran görüntüsü (canlı doğrulama, capraz-canli.yml)
   if(process.env.GORUNTU&&tur==='ana'){fs.mkdirSync(process.env.GORUNTU,{recursive:true});await p.waitForTimeout(1200);await p.screenshot({path:path.join(process.env.GORUNTU,P+'-'+L+(mob?'-'+mob:'')+'.png')}).catch(()=>{})}
@@ -248,6 +249,10 @@ async function is(b,P,L,k,mob){
   // K5: Türkiye'ye giriş sayfasında "Türk vatandaşları" sekmesi ve Türk pasaportu açıklaması görünmez (yabancı pasaport, masaüstü).
   if(P!=='TR'&&!mob&&var_(L+'/vize-giris/index.html')){try{await p.goto(BASE+'/'+L+'/vize-giris/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(1500);
     for(const f of p.frames()){const g=await f.evaluate(()=>{const n=document.querySelector('header nav a[data-tab="turk"]');return n?n.checkVisibility():null}).catch(()=>null);if(g)ekle('K5 turkiye-rehber',L,'/'+L+'/vize-giris/','"Türk vatandaşları" sekmesi yabancı pasaportla görünüyor',P)}}catch(e){}}
+  // K6 ic-sayfa-kahraman (6.12, Tuna): künye, gizlilik, çerez, koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez; metin üst menünün altında kalmaz.
+  if(!HIZLI||mob){for(const d of ['kunye','gizlilik','cerez','kosullar']){const yol='/'+L+'/'+d+'/';if(!var_(L+'/'+d+'/index.html'))continue;try{await p.goto(BASE+yol,{waitUntil:'load',timeout:30000});await p.waitForTimeout(1200);
+    const r=await p.evaluate(()=>{const v=e=>!!e&&e.checkVisibility();const h=document.querySelector('.hero.hq'),sh=document.getElementById('shell'),sb=document.querySelector('#seoblok h1'),t=document.querySelector('.top .wrap');return {hero:v(h),shell:v(sh)&&sh.offsetHeight>40,h1:v(sb),ust:sb&&t?sb.getBoundingClientRect().top-t.getBoundingClientRect().bottom:0}});
+    if(r.hero||r.shell)ekle('K6 ic-sayfa-kahraman',L,yol,'iç sayfada ana sayfa görünümü çiziliyor',P);if(!r.h1)ekle('K6 ic-sayfa-kahraman',L,yol,'sayfa başlığı görünmüyor',P);else if(r.ust<0)ekle('K6 ic-sayfa-kahraman',L,yol,'başlık üst menünün altında kalıyor',P)}catch(e){}}}
   // Ziyaretçinin bu pasaportla tıklayarak ulaşabildiği modül sayfaları (2 adım derinlik): katı kurallar (T1).
   const uygun=l=>l.startsWith('/'+L+'/')&&!gezildi.has(l)&&!MODUL_HARIC.test(l.slice(L.length+2).replace(/\/$/,''))&&l.split('/').length===4&&var_(l+'index.html');
   const genis=!HIZLI&&L!=='de'&&['DE','GR','TR'].includes(P)&&!mob;

@@ -2,7 +2,7 @@
  "baslik": "Yabancıların Türkiye'ye girişte tabi olduğu vize rejimi (umuma mahsus / ordinary pasaport)",
  "kaynak": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
  "kaynak_adi": "Republic of Türkiye Ministry of Foreign Affairs",
- "son_kontrol": "2026-11-29",
+ "son_kontrol": "2026-12-06",
  "yontem": "Sayfa tarayıcıda okundu; her ülkenin paragrafından yalnızca ordinary (umuma mahsus) pasaportu ilgilendiren cümleler kelimesi kelimesine alındı. 'durum' ve 'sure' bizim çıkarımımız; esas olan resmi_metin_en. Kaynak sayfada Rwanda paragrafına bitişik yazılmış St. Kitts & Nevis ayrıldı.",
  "durum_anlami": {
   "vizesiz": "Visa-free",
@@ -951,9 +951,11 @@
   {
    "iso": "MU",
    "ulke_en": "Mauritius",
-   "durum": "vize",
-   "sure": null,
-   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye."
+   "durum": "evize",
+   "sure": {
+    "gun": 30
+   },
+   "resmi_metin_en": "Ordinary passport holders are required to have visa to enter Türkiye. They can obtain one month multiple entry e-Visas via the website www.evisa.gov.tr or three month period multi entry visas from Turkish diplomatic representations abroad."
   },
   {
    "iso": "MX",
@@ -1002,12 +1004,9 @@
   {
    "iso": "ME",
    "ulke_en": "Montenegro",
-   "durum": "vizesiz",
-   "sure": {
-    "gun": 90,
-    "donem": 180
-   },
-   "resmi_metin_en": "Official and Ordinary passport holders are exempt from visa for their travels up to 90 days within 6 months starting from the first entry date."
+   "durum": "vize",
+   "sure": null,
+   "resmi_metin_en": "Ordinary passport holders are required to obtain visa to enter into Türkiye as of 7 December 2026."
   },
   {
    "iso": "MA",

@@ -1475,7 +1475,7 @@ document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e
     '<svg '+S+'><rect x="6" y="6" width="32" height="27" rx="6" fill="#e0773a"/><path d="M6 19h32" fill="none"/><rect x="10" y="10" width="11" height="7" rx="1.5"/><rect x="23" y="10" width="11" height="7" rx="1.5"/><circle cx="13" cy="36" r="3.5"/><circle cx="31" cy="36" r="3.5"/></svg>',
     '<svg '+S+'><path d="M4 11l12-5 12 5 12-5v27l-12 5-12-5-12 5z" fill="#cfe4f7"/><path d="M16 6v27M28 11v27" fill="none"/><path d="M33 17s-5-5-5-8.5a5 5 0 0 1 10 0C38 12 33 17 33 17z" fill="#e0773a"/></svg>',
     '<svg '+S+'><path d="M8 13l21-8 3 8" fill="#f3c34f"/><rect x="4" y="13" width="36" height="25" rx="5" fill="#1f8f6a"/><path d="M30 22h10v8H30a4 4 0 0 1 0-8z"/><circle cx="31" cy="26" r="1.2" fill="#14324a"/></svg>'];
-  const VERO = "/app/vero.813360a42a.svg";
+  const VERO = "/app/vero.8b8122d65d.svg";
   const ANA = ()=>/^\/(?:[a-z]{2}\/?)?$/.test(location.pathname);
   const az = !matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
   let io = null;

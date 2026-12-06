@@ -1293,3 +1293,41 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 .bandev+.bandev{margin-top:0}
 .cjump.yapis button,.cjump.yapis a{width:auto!important;min-width:0!important;display:inline-flex!important;align-items:center;gap:6px}
 @media (max-width:640px){.cjump.yapis{max-width:calc(100vw - 20px)}.cjump.yapis{gap:2px}.cjump.yapis button:not(.on){font-size:0!important;padding:1px!important}.cjump.yapis button:not(.on) .cgn{font-size:.8rem;width:28px;height:28px;margin:0}.cjump.yapis button.on{font-size:.85rem!important;padding:6px 12px 6px 6px!important}}
+/* ===== Tuna 6.12 13:50 bulguları: nerede kalınır açıklaması, şehir fotoğraf kaynağı, PDF kapak, büyükelçilik ===== */
+.kaltab .kalacik{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.kaltab th{padding:8px 12px;text-align:start;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--surface-2,var(--surface))}
+.kaltab th:last-child{text-align:end}
+.kaltab td{padding:8px 12px}
+.sthero .sthcr{position:absolute;z-index:2;top:var(--s4);inset-inline-end:max(var(--gut),calc(50% - var(--w)/2));max-width:min(52%,420px);margin:0;font-size:11px;line-height:1.35;color:#fff!important;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:5px 10px;border-radius:12px;text-align:end}
+.sthero .sthcr a{color:inherit!important}
+@media print{
+  .pg-kol{inset:0 0 86mm 0!important}
+  .pg-kol figure::after{content:"";position:absolute;inset:0 0 auto 0;height:70%;background:linear-gradient(180deg,rgba(10,25,40,.72),rgba(10,25,40,0))}
+  .pg-kol figcaption{z-index:1;right:3mm;font-size:9.5pt!important;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+  .pg-cover.has-kol .pg-cin{background:linear-gradient(180deg,rgba(20,50,74,.5),rgba(20,50,74,0) 14%)!important}
+  .pg-cover.has-kol .pg-ctitle{position:relative}
+  .pg-cfoot{font-size:7pt;line-height:1.35}
+  .pg-tms{margin:2mm 0 0;padding-inline-start:4mm}
+  .pg-tms li{margin:0 0 2mm}
+  .pg-url{font-size:8pt;color:#1d5a8a;word-break:break-all}
+  .pg-cap{font-size:8pt;opacity:.8;margin:1mm 0 0}
+}
+@media print{
+  .pg-kol{grid-template-rows:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)!important}
+  .pg-kol.k2{grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)!important}
+  .pg-kol.k3{grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)!important}
+  .pg-kol>*{min-height:0;min-width:0}
+  .pg-cover:not(.has-kol) .pg-cin{background:linear-gradient(180deg,rgba(20,50,74,.55),rgba(20,50,74,0) 22%,rgba(20,50,74,0) 36%,rgba(20,50,74,.93) 62%)!important}
+}
+.sthero+.stintro{margin-top:clamp(18px,2.4vw,28px)!important}
+/* PDF boş yarım sayfalar (denetim tur 4: 561 sayfanın 160'ı yarı boş): kısa bölümler yeni sayfaya zorlanmaz, akar; şehir bölümleri yeni sayfada başlar. */
+@media print{
+  .pg-page:not(.pg-city){break-before:auto!important;margin-top:8mm}
+  .pg-page .pg-h{break-after:avoid}
+  .pg-box,.pg-card,.pg-stay li,.pg-tms li{break-inside:avoid}
+}
+@media print{
+  .pg-page:not(.pg-city)>.pg-h{break-inside:avoid;padding-bottom:45mm;margin-bottom:-41mm!important}
+  .pg-page.pg-city{break-before:auto!important;margin-top:8mm}
+  .pg-city>:first-child{break-inside:avoid}
+}

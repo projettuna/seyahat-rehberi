@@ -1355,3 +1355,8 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 @media print{.pg .plst{border:.2mm solid #ccc;border-radius:2mm;margin:2mm 0}.pg .plst span{display:none}.pg .plst img{aspect-ratio:auto;max-height:80mm;object-fit:contain}}
 /* Rozet ve etiketler kelime ortasından ya da tireden bölünmez (Tuna 6.12 "e-/kayıt") */
 .st,.badge,.pill,.tag,.pg-tag,.zt{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important}
+
+/* Kart rozetleri (Tuna 6.12 "e-/kayıt"): kelime ortasından asla bölünmez; dar kartta yalnız boşlukta, köşeli kutu olarak iki satıra iner */
+.dest .st{display:flex;justify-self:stretch;align-items:flex-start;border-radius:8px;white-space:normal;line-height:1.25;font-size:11.5px;padding:4px 8px;text-align:start;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:manual!important;max-width:100%}
+.dest .st::before{flex:none;margin-top:.35em}
+@media (max-width:640px){.dests .dest{flex-basis:150px}}

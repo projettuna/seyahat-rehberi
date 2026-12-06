@@ -896,7 +896,7 @@ const cityCards = (iso, Z) => { const bg = (Z.bolgeler||[]).filter(x=>ltAd(x)); 
     return '<li>'+(b.sayfa ? '<a href="'+cityLink(iso, b.id)+'">'+inner+'<span class="go">'+esc(zu("sehirAc"))+' ›</span></a>' : '<div>'+inner+'</div>')+'</li>'; }).join("")+'</ul>'; };
 // Nerede kalınır kartı (Hukuk 5.12): fotoğraf, kime uygun, artı/eksi, kaynaklı fiyat seviyesi, Expedia bağlantısı olduğu gibi. Tarih kutusu ve gecelik fiyat yok.
 const kalCards = xs => { if (!xs.length) return "";
-  const kx = xs.filter(x=>lt(x.kime)), tb = '<div class="kaltab"><h3>'+esc(zu("hangiSemt"))+'</h3><p class="kalacik">'+esc(zu("kalAcik"))+'</p>'+(kx.length ? '<table><thead><tr><th scope="col">'+esc(zu("kimIcin"))+'</th><th scope="col">'+esc(zu("semtB"))+'</th></tr></thead><tbody>'+kx.map(x=>'<tr><td>'+esc(lt(x.kime))+'</td><td>'+esc(ltAd(x))+'</td></tr>').join("")+'</tbody></table>' : '')+'</div>';
+  const kx = xs.filter(x=>lt(x.kime)), tb = kx.length < 2 ? '' : '<div class="kaltab"><h3>'+esc(zu("hangiSemt"))+'</h3><p class="kalacik">'+esc(zu("kalAcik"))+'</p>'+(kx.length > 1 ? '<table><thead><tr><th scope="col">'+esc(zu("kimIcin"))+'</th><th scope="col">'+esc(zu("semtB"))+'</th></tr></thead><tbody>'+kx.map(x=>'<tr><td>'+esc(lt(x.kime))+'</td><td>'+esc(ltAd(x))+'</td></tr>').join("")+'</tbody></table>' : '')+'</div>';
   return tb+'<ul class="kal">'+xs.map(x=>{ const ar = (x.arti||[]).map(lt).filter(Boolean), ek = (x.eksi||[]).map(lt).filter(Boolean);
     return '<li>'+(zimg(x) || '<div class="kalph" aria-hidden="true"></div>')+(x.seviye?'<span class="kalsv" title="'+esc(zu("seviye"))+'">'+esc(x.seviye)+'</span>':'')+'<div class="kalbd"><h3>'+esc(ltAd(x))+'</h3>'+
       (lt(x.kime)?'<p class="kaltg"><span>'+esc(zu("kimIcin"))+': '+esc(lt(x.kime))+'</span></p>':'')+
@@ -1029,6 +1029,9 @@ function viewCountry(iso){
   if (SHZ && SHZ.sonuclar[iso] && trp) v += '<a class="wiz live" href="#sihirbaz-'+iso.toLowerCase()+'"><div><b>'+esc(uu("wizard"))+'</b><p>'+esc(uu("wizardD"))+'</p></div><span class="go">'+esc(uu("open"))+ico("arrow","arrow")+'</span></a>';
   // Temsilcilikler Türkiye'den başvuru içindir: yalnız Türk pasaportunda.
   let e = '';
+  // Tuna 6.12: büyükelçilik kutusu her pasaportta bilgi versin; kayıt yoksa açıkça söyler ve resmî bulucuya bağlar.
+  if (pf && !trp && pf!==iso) { const tm = (RH.temsilcilik||[]).filter(x=>x && x.pasaport===pf && x.url && ltAd(x));
+    e += '<div class="ecol"><h3>'+esc(zu("tmsT"))+'</h3>'+(tm.length ? '<ul class="mlist">'+tm.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(ltAd(x))+'</a>'+(lt(x.sehir)?'<span class="muted"> · '+esc(lt(x.sehir))+'</span>':'')+(lt(x.adres)?'<br><span class="muted">'+esc(zu("adresK"))+': '+esc(lt(x.adres))+'</span>':'')+(x.tel?'<br>'+esc(zu("telK"))+': <a href="tel:'+esc(String(x.tel).replace(/[^+\d]/g,""))+'">'+esc(x.tel)+'</a>':'')+'</li>').join("")+'</ul>'+(tm.some(x=>x.tel) ? '' : '<p class="muted">'+esc(zu("telYok"))+'</p>') : '<p class="muted">'+esc(zu("tmsYok"))+(TEMS[pf] ? ' <a href="'+esc(TEMS[pf])+'" target="_blank" rel="noopener">'+esc(zu("temsilL"))+'</a>' : '')+'</p>')+'</div>'; }
   if (o.tk && trp) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
   if (o.yk && trp) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (e) v += '<div class="ecols">'+e+'</div>';

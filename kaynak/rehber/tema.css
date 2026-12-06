@@ -445,3 +445,14 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
   .pg-cover:not(.has-kol) .pg-cin{background:linear-gradient(180deg,rgba(20,50,74,.55),rgba(20,50,74,0) 22%,rgba(20,50,74,0) 36%,rgba(20,50,74,.93) 62%)!important}
 }
 .sthero+.stintro{margin-top:clamp(18px,2.4vw,28px)!important}
+/* PDF boş yarım sayfalar (denetim tur 4: 561 sayfanın 160'ı yarı boş): kısa bölümler yeni sayfaya zorlanmaz, akar; şehir bölümleri yeni sayfada başlar. */
+@media print{
+  .pg-page:not(.pg-city){break-before:auto!important;margin-top:8mm}
+  .pg-page .pg-h{break-after:avoid}
+  .pg-box,.pg-card,.pg-stay li,.pg-tms li{break-inside:avoid}
+}
+@media print{
+  .pg-page:not(.pg-city)>.pg-h{break-inside:avoid;padding-bottom:45mm;margin-bottom:-41mm!important}
+  .pg-page.pg-city{break-before:auto!important;margin-top:8mm}
+  .pg-city>:first-child{break-inside:avoid}
+}

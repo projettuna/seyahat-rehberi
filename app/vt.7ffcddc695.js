@@ -608,6 +608,15 @@ view.addEventListener("change", e=>{ if (e.target.id!=="cpass") return; RS.from 
 // Rota haritası: Leaflet kendi sunucumuzda (/app/leaflet/), altlık OpenStreetMap döşemeleri; yalnız harita ekrana gelince yüklenir.
 let LFP = null;
 const lfLoad = () => LFP || (LFP = new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/app/leaflet/leaflet.css"; document.head.appendChild(c); const s = document.createElement("script"); s.src = "/app/leaflet/leaflet.js"; s.onload = () => ok(window.L); s.onerror = () => { LFP = null; no(); }; document.head.appendChild(s); }));
+// Sabit harita görseli (6.12, Tuna "BU NE" gri harita): yayın adımı her rota haritasını /harita/<anahtar>.jpg olarak üretir (kaynak/rehber/harita-uret.js).
+// Sayfa önce bu görseli gösterir, dokununca hareketli harita açılır; görsel yoksa eskisi gibi Leaflet. Anahtar yalnız koordinatlardan (dilden bağımsız).
+const plKey = el => { let P; try { P = JSON.parse(el.dataset.p); } catch(x){ return ""; } let h = 0x811c9dc5; for (const ch of P.map(p=>(+p[0]).toFixed(5)+","+(+p[1]).toFixed(5)).join(";")){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8,"0"); };
+window.plKey = plKey;
+const plStatic = el => new Promise(res => { const k = plKey(el); if (!k || el.querySelector(".plst")) return res(!!el.querySelector(".plst")); const im = new Image(); im.alt = ""; im.decoding = "async";
+  im.onload = () => { const b = document.createElement(el.closest(".pg") ? "div" : "button"); b.className = "plst"; if (b.tagName==="BUTTON"){ b.type = "button"; b.setAttribute("aria-label", zu("haritaAc")); b.onclick = () => { b.disabled = true; plMake(el); }; }
+    b.appendChild(im); b.insertAdjacentHTML("beforeend", '<span>'+esc(zu("haritaAc"))+'</span>'); el.insertBefore(b, el.firstChild); el.classList.add("plsab"); res(true); };
+  im.onerror = () => res(false); im.src = "/harita/"+k+".jpg"; });
+window.plStatic = plStatic;
 const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); el.dataset.on = "1"; let P; try { P = JSON.parse(el.dataset.p); } catch(x){ return Promise.resolve(); }
   return el._lfw = lfLoad().then(L => { const box = document.createElement("div"); box.className = "plleaf"; el.appendChild(box);
     const m = L.map(box, {scrollWheelZoom:false, zoomSnap:0.25}), ll = P.map(p=>[p[0],p[1]]); m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
@@ -618,14 +627,14 @@ const plMake = el => { if (el.dataset.on) return el._lfw || Promise.resolve(); e
     if ("ResizeObserver" in window) new ResizeObserver(() => plFit(el)).observe(box);
     // Karo sunucusuna ulaşılamazsa (Tuna 6.12 "BU NE"): gri zemin üstünde yalnız noktalar gösterilmez, harita kutusu gizlenir; numaralı durak listesi kalır.
     let ok = false; t.on("tileload", () => { ok = true; el.classList.remove("nomap"); });
-    setTimeout(() => { if (!ok) el.classList.add("nomap"); }, 9000);
+    setTimeout(() => { if (ok) return; const st = el.querySelector(".plst"); if (st){ box.remove(); el.classList.remove("lf"); st.disabled = false; } else el.classList.add("nomap"); }, 9000);
     return new Promise(r => { t.once("load", r); setTimeout(r, 6000); }); }).catch(() => { el.dataset.on = ""; }); };
 // Harita kutusu boyut değiştirince (yazdırma, PDF, ekran dönmesi) tüm duraklar yeniden kadraja alınır (Tuna 6.12: PDF'te duraklar kesikti).
 const plFit = el => { const m = el && el._lm; if (!m) return; m.invalidateSize(false); m.fitBounds(el._ll, {padding:[24,24], animate:false}); };
 window.plFitAll = () => document.querySelectorAll(".plmap.lf").forEach(plFit);
 addEventListener("beforeprint", () => window.plFitAll());
-const plIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plIO.unobserve(e.target); plMake(e.target); } }), {rootMargin:"300px"}) : null;
-const plScan = () => document.querySelectorAll(".plmap:not([data-w])").forEach(el => { el.dataset.w = "1"; if (el.closest(".pg")) return; plIO ? plIO.observe(el) : plMake(el); });
+const plIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plIO.unobserve(e.target); plStatic(e.target).then(ok => { if (!ok) plMake(e.target); }); } }), {rootMargin:"300px"}) : null;
+const plScan = () => document.querySelectorAll(".plmap:not([data-w])").forEach(el => { el.dataset.w = "1"; if (el.closest(".pg")) return; plIO ? plIO.observe(el) : plStatic(el).then(ok => { if (!ok) plMake(el); }); });
 new MutationObserver(plScan).observe(document.body, {childList:true, subtree:true}); plScan();
 document.addEventListener("click", e=>{ const ps = e.target.closest && e.target.closest("[data-pdfsehir]"); if (ps){ const [pi, pid] = ps.dataset.pdfsehir.split("|"); window._pdfNext = pid; location.hash = cityLink(pi, pid); } });
 // Telefon (5.12, Tuna "cep rehberi telefondan inmedi"): iOS Safari ve Android Chrome window.print()'i yalnız dokunuşun içinde, beklemeden çağrılırsa açar.
@@ -768,6 +777,7 @@ pratikG:{tr:"Para ve pratik bilgiler",en:"Money and practical info",de:"Geld und
   kaynakK:{"tr":"Kaynak","en":"Source","de":"Quelle","fr":"Source","nl":"Bron","es":"Fuente","it":"Fonte","ru":"Источник","ar":"المصدر","zh":"来源","ja":"出典"},
   telAcilK:{"tr":"Acil hat","en":"Emergency line","de":"Notfallnummer","fr":"Ligne d'urgence","nl":"Noodlijn","es":"Línea de emergencia","it":"Linea di emergenza","ru":"Экстренная линия","ar":"خط الطوارئ","zh":"紧急电话","ja":"緊急連絡先"},
   telResmiYok:{"tr":"Resmî sayfa telefon numarası yayımlamıyor; iletişim resmî sayfadaki form üzerinden.","en":"The official page does not publish a phone number; contact is through the form on the official page.","de":"Die offizielle Seite nennt keine Telefonnummer; Kontakt über das Formular dort.","fr":"La page officielle ne publie pas de numéro ; le contact passe par son formulaire.","nl":"De officiële pagina vermeldt geen telefoonnummer; contact via het formulier daar.","es":"La página oficial no publica teléfono; el contacto es por su formulario.","it":"La pagina ufficiale non pubblica un numero; il contatto avviene tramite il suo modulo.","ru":"Официальная страница не публикует телефон; связь через форму на ней.","ar":"لا تنشر الصفحة الرسمية رقم هاتف؛ التواصل عبر النموذج فيها.","zh":"官方页面未公布电话，请通过其表单联系。","ja":"公式ページは電話番号を公開していません。公式ページのフォームから連絡できます。"},
+  haritaAc:{"tr":"Dokun: hareketli harita","en":"Tap for the interactive map","de":"Tippen: interaktive Karte","fr":"Touchez : carte interactive","nl":"Tik: interactieve kaart","es":"Toca: mapa interactivo","it":"Tocca: mappa interattiva","ru":"Нажмите: интерактивная карта","ar":"اضغط: خريطة تفاعلية","zh":"点按：互动地图","ja":"タップで動く地図"},
   telYok:{"tr":"Telefon ve adres bizde henüz doğrulanmadı; resmî sayfada var.","en":"We have not verified the phone and address yet; they are on the official page.","de":"Telefon und Adresse haben wir noch nicht geprüft; sie stehen auf der offiziellen Seite.","fr":"Téléphone et adresse pas encore vérifiés par nous ; ils figurent sur la page officielle.","nl":"Telefoon en adres hebben we nog niet gecontroleerd; ze staan op de officiële pagina.","es":"Aún no hemos verificado teléfono y dirección; están en la página oficial.","it":"Telefono e indirizzo non ancora verificati da noi; sono sulla pagina ufficiale.","ru":"Телефон и адрес мы ещё не проверили; они есть на официальной странице.","ar":"لم نتحقق بعد من الهاتف والعنوان؛ تجدهما في الصفحة الرسمية.","zh":"电话和地址我们尚未核实，可在官方页面查看。","ja":"電話と住所はまだ確認中です。公式ページに掲載されています。"},
   hangiSemt:{tr:"Hangi semtte kalmalı?",en:"Which area should you stay in?",de:"In welchem Viertel übernachten?",fr:"Dans quel quartier loger ?",nl:"In welke buurt overnachten?",es:"¿En qué zona alojarse?",it:"In quale zona dormire?",ru:"В каком районе остановиться?",ar:"في أي حي تقيم؟",zh:"住在哪个区域？",ja:"どのエリアに泊まる？"},
   seviye:{tr:"Fiyat seviyesi",en:"Price level",de:"Preisniveau",fr:"Niveau de prix",nl:"Prijsniveau",es:"Nivel de precios",it:"Livello di prezzo",ru:"Уровень цен",ar:"مستوى الأسعار",zh:"价格水平",ja:"価格帯"},

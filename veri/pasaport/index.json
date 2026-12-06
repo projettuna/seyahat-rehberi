@@ -1,297 +1,240 @@
 {
- "son_kontrol": "2026-11-29",
+ "son_kontrol": "2026-12-06",
  "hedef_sayisi": 63,
  "kapsam": {
-  "AD": 35,
-  "AE": 35,
-  "AF": 35,
-  "AG": 35,
-  "AI": 1,
-  "AL": 35,
-  "AM": 35,
-  "AO": 35,
-  "AR": 35,
-  "AT": 34,
-  "AU": 35,
-  "AZ": 35,
-  "BA": 35,
-  "BB": 35,
-  "BD": 35,
-  "BE": 34,
-  "BF": 35,
-  "BG": 34,
-  "BH": 35,
-  "BI": 35,
-  "BJ": 35,
-  "BM": 1,
-  "BN": 35,
-  "BO": 35,
-  "BR": 35,
-  "BS": 35,
-  "BT": 35,
-  "BW": 35,
-  "BY": 35,
-  "BZ": 35,
-  "CA": 34,
-  "CD": 35,
-  "CF": 35,
-  "CG": 35,
-  "CH": 34,
-  "CI": 35,
-  "CL": 35,
-  "CM": 35,
-  "CN": 48,
-  "CO": 35,
-  "CR": 35,
-  "CU": 35,
-  "CV": 35,
-  "CY": 34,
-  "CZ": 34,
-  "DE": 56,
-  "DJ": 35,
-  "DK": 34,
-  "DM": 35,
-  "DO": 35,
-  "DZ": 35,
-  "EC": 35,
-  "EE": 34,
-  "EG": 35,
-  "ER": 35,
-  "ES": 56,
-  "ET": 35,
-  "FI": 34,
-  "FJ": 35,
-  "FK": 1,
-  "FM": 35,
-  "FR": 56,
-  "GA": 35,
-  "GB": 56,
-  "GD": 35,
-  "GE": 35,
-  "GH": 35,
-  "GI": 1,
-  "GM": 35,
-  "GN": 35,
-  "GQ": 35,
-  "GR": 34,
-  "GT": 35,
-  "GW": 35,
-  "GY": 35,
-  "HK": 35,
-  "HN": 35,
-  "HR": 34,
-  "HT": 35,
-  "HU": 34,
-  "ID": 35,
-  "IE": 35,
-  "IL": 35,
-  "IN": 47,
-  "IQ": 35,
-  "IR": 35,
-  "IS": 34,
-  "IT": 56,
-  "JM": 35,
-  "JO": 35,
-  "JP": 57,
-  "KE": 35,
-  "KG": 35,
-  "KH": 35,
-  "KI": 35,
+  "AD": 40,
+  "AE": 40,
+  "AF": 40,
+  "AG": 40,
+  "AI": 2,
+  "AL": 40,
+  "AM": 40,
+  "AO": 40,
+  "AR": 40,
+  "AT": 39,
+  "AU": 40,
+  "AZ": 40,
+  "BA": 40,
+  "BB": 40,
+  "BD": 40,
+  "BE": 39,
+  "BF": 40,
+  "BG": 39,
+  "BH": 40,
+  "BI": 40,
+  "BJ": 40,
+  "BM": 2,
+  "BN": 41,
+  "BO": 40,
+  "BR": 39,
+  "BS": 40,
+  "BT": 40,
+  "BW": 40,
+  "BY": 41,
+  "BZ": 40,
+  "CA": 39,
+  "CD": 40,
+  "CF": 40,
+  "CG": 40,
+  "CH": 39,
+  "CI": 40,
+  "CL": 41,
+  "CM": 40,
+  "CN": 51,
+  "CO": 40,
+  "CR": 40,
+  "CU": 40,
+  "CV": 40,
+  "CY": 39,
+  "CZ": 39,
+  "DE": 57,
+  "DJ": 40,
+  "DK": 40,
+  "DM": 40,
+  "DO": 40,
+  "DZ": 40,
+  "EC": 40,
+  "EE": 39,
+  "EG": 40,
+  "ER": 40,
+  "ES": 57,
+  "ET": 40,
+  "FI": 40,
+  "FJ": 40,
+  "FK": 2,
+  "FM": 40,
+  "FR": 57,
+  "GA": 40,
+  "GB": 57,
+  "GD": 40,
+  "GE": 40,
+  "GH": 40,
+  "GI": 2,
+  "GM": 40,
+  "GN": 40,
+  "GQ": 40,
+  "GR": 39,
+  "GT": 40,
+  "GW": 40,
+  "GY": 40,
+  "HK": 39,
+  "HN": 40,
+  "HR": 39,
+  "HT": 40,
+  "HU": 39,
+  "ID": 41,
+  "IE": 40,
+  "IL": 40,
+  "IN": 50,
+  "IQ": 40,
+  "IR": 40,
+  "IS": 39,
+  "IT": 57,
+  "JM": 40,
+  "JO": 40,
+  "JP": 58,
+  "KE": 40,
+  "KG": 41,
+  "KH": 41,
+  "KI": 40,
   "KKTC": 1,
-  "KM": 35,
-  "KN": 35,
-  "KP": 35,
-  "KR": 35,
-  "KW": 35,
-  "KY": 1,
-  "KZ": 35,
-  "LA": 35,
-  "LB": 35,
-  "LC": 35,
-  "LI": 34,
-  "LK": 35,
-  "LR": 35,
-  "LS": 35,
-  "LT": 34,
-  "LU": 34,
-  "LV": 34,
-  "LY": 35,
-  "MA": 35,
-  "MC": 35,
-  "MD": 35,
-  "ME": 35,
-  "MG": 35,
-  "MH": 35,
-  "MK": 35,
-  "ML": 35,
-  "MM": 35,
-  "MN": 35,
-  "MO": 35,
-  "MP": 1,
-  "MR": 35,
-  "MS": 1,
-  "MT": 34,
-  "MU": 35,
-  "MV": 35,
-  "MW": 35,
-  "MX": 35,
-  "MY": 35,
-  "MZ": 35,
-  "NA": 35,
-  "NE": 35,
-  "NG": 35,
-  "NI": 35,
-  "NL": 55,
-  "NO": 34,
-  "NP": 35,
-  "NR": 35,
-  "NZ": 35,
-  "OM": 35,
-  "PA": 35,
-  "PE": 35,
-  "PG": 35,
-  "PH": 35,
-  "PK": 35,
-  "PL": 34,
-  "PN": 1,
-  "PS": 35,
-  "PT": 34,
-  "PW": 35,
-  "PY": 35,
-  "QA": 35,
-  "RO": 34,
-  "RS": 35,
-  "RU": 55,
-  "RW": 35,
-  "SA": 55,
-  "SB": 35,
-  "SC": 35,
-  "SD": 35,
-  "SE": 34,
-  "SG": 35,
-  "SH": 1,
-  "SI": 34,
-  "SK": 34,
-  "SL": 35,
-  "SM": 35,
-  "SN": 35,
-  "SO": 35,
-  "SR": 35,
-  "SS": 35,
-  "ST": 35,
-  "SV": 35,
-  "SY": 35,
-  "SZ": 35,
-  "TC": 1,
-  "TD": 35,
-  "TG": 35,
-  "TH": 35,
-  "TJ": 35,
-  "TL": 35,
-  "TM": 35,
-  "TN": 35,
-  "TO": 35,
+  "KM": 40,
+  "KN": 40,
+  "KP": 40,
+  "KR": 41,
+  "KW": 40,
+  "KY": 2,
+  "KZ": 41,
+  "LA": 41,
+  "LB": 40,
+  "LC": 40,
+  "LI": 39,
+  "LK": 40,
+  "LR": 40,
+  "LS": 40,
+  "LT": 39,
+  "LU": 39,
+  "LV": 39,
+  "LY": 40,
+  "MA": 39,
+  "MC": 40,
+  "MD": 40,
+  "ME": 40,
+  "MG": 40,
+  "MH": 40,
+  "MK": 40,
+  "ML": 40,
+  "MM": 41,
+  "MN": 41,
+  "MO": 39,
+  "MP": 2,
+  "MR": 40,
+  "MS": 2,
+  "MT": 39,
+  "MU": 40,
+  "MV": 40,
+  "MW": 40,
+  "MX": 40,
+  "MY": 41,
+  "MZ": 40,
+  "NA": 40,
+  "NE": 40,
+  "NG": 40,
+  "NI": 40,
+  "NL": 56,
+  "NO": 40,
+  "NP": 40,
+  "NR": 40,
+  "NZ": 39,
+  "OM": 40,
+  "PA": 41,
+  "PE": 40,
+  "PG": 40,
+  "PH": 41,
+  "PK": 40,
+  "PL": 39,
+  "PN": 2,
+  "PS": 38,
+  "PT": 39,
+  "PW": 40,
+  "PY": 40,
+  "QA": 40,
+  "RO": 39,
+  "RS": 40,
+  "RU": 56,
+  "RW": 40,
+  "SA": 56,
+  "SB": 40,
+  "SC": 40,
+  "SD": 40,
+  "SE": 40,
+  "SG": 40,
+  "SH": 2,
+  "SI": 39,
+  "SK": 39,
+  "SL": 40,
+  "SM": 40,
+  "SN": 40,
+  "SO": 40,
+  "SR": 40,
+  "SS": 40,
+  "ST": 40,
+  "SV": 40,
+  "SY": 40,
+  "SZ": 40,
+  "TC": 2,
+  "TD": 40,
+  "TG": 40,
+  "TH": 41,
+  "TJ": 40,
+  "TL": 40,
+  "TM": 40,
+  "TN": 40,
+  "TO": 40,
   "TR": 198,
-  "TT": 35,
-  "TV": 35,
-  "TW": 35,
-  "TZ": 35,
-  "UA": 35,
-  "UG": 35,
-  "US": 53,
-  "UY": 35,
-  "UZ": 35,
-  "VA": 35,
-  "VC": 35,
-  "VE": 35,
-  "VG": 1,
-  "VN": 35,
-  "VU": 35,
-  "WS": 35,
-  "XK": 35,
-  "YE": 35,
-  "ZA": 35,
-  "ZM": 35,
-  "ZW": 35
+  "TT": 40,
+  "TV": 40,
+  "TW": 37,
+  "TZ": 40,
+  "UA": 40,
+  "UG": 40,
+  "US": 54,
+  "UY": 40,
+  "UZ": 40,
+  "VA": 37,
+  "VC": 40,
+  "VE": 40,
+  "VG": 2,
+  "VN": 40,
+  "VU": 40,
+  "WS": 40,
+  "XK": 37,
+  "YE": 40,
+  "ZA": 39,
+  "ZM": 40,
+  "ZW": 40
  },
  "kaynaklar": {
-  "TR": [
+  "MA": [
    {
-    "ad": "T.C. Dışişleri Bakanlığı, Visa information for foreigners",
-    "ad_en": "Ministry of Foreign Affairs of Türkiye: Visa information for foreigners",
-    "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    "ad": "Ministry of Foreign Affairs of Morocco, consular portal: Countries whose nationals are exempt from entry visas",
+    "url": "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc"
+   }
+  ],
+  "MY": [
+   {
+    "ad": "Immigration Department of Malaysia: Visa requirement by country",
+    "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"
+   }
+  ],
+  "AE": [
+   {
+    "ad": "UAE Government portal (u.ae): Visa and Emirates ID (updated 13 July 2026)",
+    "url": "https://u.ae/en/information-and-services/visa-and-emirates-id"
    },
    {
-    "ad": "T.C. e-Vize resmî sitesi",
-    "ad_en": "Republic of Türkiye official e-Visa website",
-    "url": "https://www.evisa.gov.tr"
-   }
-  ],
-  "US": [
-   {
-    "ad": "U.S. Department of Homeland Security, U.S. Visa Waiver Program",
-    "url": "https://www.dhs.gov/visa-waiver-program"
-   },
-   {
-    "ad": "U.S. Department of State, Visa Waiver Program",
-    "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html"
-   }
-  ],
-  "schengen": [
-   {
-    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
-    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
-    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
-   },
-   {
-    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
-    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
-    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
-   }
-  ],
-  "CA": [
-   {
-    "ad": "Government of Canada (IRCC), What you need to enter Canada",
-    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html"
-   },
-   {
-    "ad": "Government of Canada (IRCC), eTA: Citizens from some visa-required countries",
-    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html"
-   }
-  ],
-  "JP": [
-   {
-    "ad": "Ministry of Foreign Affairs of Japan, Exemption of Visa (Short-Term Stay) (1 September 2025)",
-    "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"
-   }
-  ],
-  "GB": [
-   {
-    "ad": "GOV.UK, Immigration Rules Appendix Visitor: Visa national list",
-    "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list"
-   },
-   {
-    "ad": "GOV.UK, Check if you can get an electronic travel authorisation (ETA)",
-    "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta"
-   }
-  ],
-  "turk-vatandaslari": [
-   {
-    "ad": "T.C. Dışişleri Bakanlığı",
-    "ad_en": "Ministry of Foreign Affairs of Türkiye",
-    "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"
-   }
-  ],
-  "ID": [
-   {
-    "ad": "Directorate General of Immigration, Indonesia: Visa FAQ (e-VOA list)",
-    "url": "https://www.imigrasi.go.id/faq/visa?lang=en-US"
-   }
-  ],
-  "MV": [
-   {
-    "ad": "High Commission of the Maldives, London: Visa and passport information (2 July 2026)",
-    "url": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"
+    "ad": "Dubai Department of Economy and Tourism: Visa information",
+    "url": "https://www.visitdubai.com/en/plan-your-trip/visa-information"
    }
   ],
   "VN": [
@@ -318,58 +261,54 @@
     "url": "https://english.shanghai.gov.cn/en-VisaLatest/20260520/0b86f04686c84c4a8bdca4f77dbee1eb.html"
    }
   ],
-  "MY": [
+  "MV": [
    {
-    "ad": "Immigration Department of Malaysia: Visa requirement by country",
-    "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"
+    "ad": "High Commission of the Maldives, London: Visa and passport information (2 July 2026)",
+    "url": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"
    }
   ],
-  "QA": [
+  "schengen": [
    {
-    "ad": "Visit Qatar (Qatar Tourism): Visa details",
-    "url": "https://visitqatar.com/intl-en/plan-your-trip/visas/visa-details"
+    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
+    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
+   },
+   {
+    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
+    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
    }
   ],
-  "IN": [
+  "ID": [
    {
-    "ad": "Government of India, Indian Visa Online: e-Visa eligible countries",
-    "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+    "ad": "Directorate General of Immigration, Indonesia: Visa FAQ (e-VOA list)",
+    "url": "https://www.imigrasi.go.id/faq/visa?lang=en-US"
    }
   ],
-  "EG": [
+  "GB": [
    {
-    "ad": "Egypt e-Visa Portal (Government of Egypt): FAQ",
-    "url": "https://visa2egypt.gov.eg/eVisa/FAQ"
+    "ad": "GOV.UK, Immigration Rules Appendix Visitor: Visa national list",
+    "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list"
+   },
+   {
+    "ad": "GOV.UK, Check if you can get an electronic travel authorisation (ETA)",
+    "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta"
    }
   ],
-  "GE": [
+  "AL": [
    {
-    "ad": "Georgian National Tourism Administration: Visa information",
-    "url": "https://www.georgia.travel/en_US/article/good-news-about-visa-to-georgia"
+    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime for foreigners",
+    "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
+   },
+   {
+    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime by country",
+    "url": "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"
    }
   ],
-  "AZ": [
+  "TH": [
    {
-    "ad": "Ministry of Foreign Affairs of Azerbaijan: ASAN Visa",
-    "url": "https://mfa.gov.az/en/category/visa/asan-visa"
-   }
-  ],
-  "BR": [
-   {
-    "ad": "Ministry of Foreign Affairs of Brazil: Entry visas to Brazil (8 April 2025)",
-    "url": "https://cop30.br/en/cop30-services/visa/2025-04_entry-visas-to-brazil_en.pdf/@@download/file"
-   }
-  ],
-  "RU": [
-   {
-    "ad": "Embassy of Russia in the USA: Unified e-visa",
-    "url": "https://washington.mid.ru/en/consular-services/citizens-usa/visa-to-russia/e_visas/"
-   }
-  ],
-  "AU": [
-   {
-    "ad": "Federal Register of Legislation (Australia): IMMI 18/084 ETA-eligible passports (compilation 20 February 2022)",
-    "url": "https://www.legislation.gov.au/F2018L01110/2022-02-20/2022-02-20/text/original/epub/OEBPS/document_1/document_1.html"
+    "ad": "Ministry of Foreign Affairs of Thailand: Thai e-Visa official website (visa checker)",
+    "url": "https://www.thaievisa.go.th/"
    }
   ],
   "MX": [
@@ -378,62 +317,50 @@
     "url": "https://www.gob.mx/cms/uploads/attachment/file/895139/PAI_SES_QUE_NO_REQUIEREN_VISA.pdf"
    }
   ],
-  "AR": [
+  "QA": [
    {
-    "ad": "Ministry of Foreign Affairs of Argentina: Visa requirements for regular passports (undated)",
-    "url": "https://esuec.cancilleria.gob.ar/userfiles/v7/Visa%20requirements%20for%20regular%20passports_0.pdf"
+    "ad": "Visit Qatar (Qatar Tourism): Visa details",
+    "url": "https://visitqatar.com/intl-en/plan-your-trip/visas/visa-details"
    }
   ],
-  "DO": [
+  "SG": [
    {
-    "ad": "Ministry of Tourism of the Dominican Republic: Entry requirements",
-    "url": "https://www.godominicanrepublic.com/travel/entry-requirements"
+    "ad": "Immigration & Checkpoints Authority of Singapore: Visa requirements (updated 25 November 2026)",
+    "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
    }
   ],
-  "ZA": [
+  "AU": [
    {
-    "ad": "Department of International Relations and Cooperation (South Africa): Visa exemptions",
-    "url": "https://dirco.gov.za/canberra/visa-countries/"
+    "ad": "Federal Register of Legislation (Australia): IMMI 18/084 ETA-eligible passports (compilation 20 February 2022)",
+    "url": "https://www.legislation.gov.au/F2018L01110/2022-02-20/2022-02-20/text/original/epub/OEBPS/document_1/document_1.html"
    }
   ],
-  "ME": [
+  "TR": [
    {
-    "ad": "Government of Montenegro (27 July 2026): visa policy aligned with the EU",
-    "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa"
-   }
-  ],
-  "NZ": [
-   {
-    "ad": "Immigration New Zealand: Visa waiver countries and territories",
-    "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/"
-   }
-  ],
-  "RS": [
-   {
-    "ad": "Ministry of Foreign Affairs of Serbia: Visa requirements",
-    "url": "https://mfa.gov.rs/en/citizens/travel-serbia/visa-requirements"
-   }
-  ],
-  "TN": [
-   {
-    "ad": "Ministry of Foreign Affairs of Tunisia: Visa",
-    "url": "https://www.diplomatie.gov.tn/visa"
+    "ad": "T.C. Dışişleri Bakanlığı, Visa information for foreigners",
+    "ad_en": "Ministry of Foreign Affairs of Türkiye: Visa information for foreigners",
+    "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
    },
    {
-    "ad": "Ministry of Foreign Affairs of Tunisia: Visa regime with third countries (document dated 2023)",
-    "url": "https://back.diplomatie.gov.tn/storage/files/P5nMb6XXgrCwfKkpTn1HGTz6gglY8yKxRzvDd2Fp.pdf"
+    "ad": "T.C. e-Vize resmî sitesi",
+    "ad_en": "Republic of Türkiye official e-Visa website",
+    "url": "https://www.evisa.gov.tr"
    }
   ],
-  "MA": [
+  "SA": [
    {
-    "ad": "Ministry of Foreign Affairs of Morocco, consular portal: Countries whose nationals are exempt from entry visas",
-    "url": "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc"
+    "ad": "Saudi Arabia official eVisa portal (Visit Saudi)",
+    "url": "https://visa.visitsaudi.com/"
    }
   ],
-  "TH": [
+  "AZ": [
    {
-    "ad": "Ministry of Foreign Affairs of Thailand: Thai e-Visa official website (visa checker)",
-    "url": "https://www.thaievisa.go.th/"
+    "ad": "Ministry of Foreign Affairs of Azerbaijan: ASAN Visa",
+    "url": "https://mfa.gov.az/en/category/visa/asan-visa"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Azerbaijan: press release No:272/25 (24 June 2025), visa exemption agreement with China",
+    "url": "https://mfa.gov.az/en/news/no27225"
    }
   ],
   "KR": [
@@ -446,36 +373,117 @@
     "url": "https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884"
    }
   ],
-  "SA": [
+  "ZA": [
    {
-    "ad": "Saudi Arabia official eVisa portal (Visit Saudi)",
-    "url": "https://visa.visitsaudi.com/"
+    "ad": "Department of International Relations and Cooperation (South Africa): Passport holders exempt from South African visas",
+    "url": "https://dirco.gov.za/canberra/visa-countries/"
    }
   ],
-  "SG": [
+  "JP": [
    {
-    "ad": "Immigration & Checkpoints Authority of Singapore: Visa requirements (updated 25 November 2026)",
-    "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+    "ad": "Ministry of Foreign Affairs of Japan, Exemption of Visa (Short-Term Stay) (1 September 2025)",
+    "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"
    }
   ],
-  "AE": [
+  "RS": [
    {
-    "ad": "UAE Government portal (u.ae): Visa and Emirates ID (updated 13 July 2026)",
-    "url": "https://u.ae/en/information-and-services/visa-and-emirates-id"
+    "ad": "Ministry of Foreign Affairs of Serbia: Visa requirements",
+    "url": "https://mfa.gov.rs/en/citizens/travel-serbia/visa-requirements"
+   }
+  ],
+  "NZ": [
+   {
+    "ad": "Immigration New Zealand: Visa waiver countries and territories",
+    "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/"
+   }
+  ],
+  "GE": [
+   {
+    "ad": "Georgian National Tourism Administration: Visa information",
+    "url": "https://www.georgia.travel/en_US/article/good-news-about-visa-to-georgia"
+   }
+  ],
+  "CA": [
+   {
+    "ad": "Government of Canada (IRCC), What you need to enter Canada",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html"
    },
    {
-    "ad": "Dubai Department of Economy and Tourism: Visa information",
-    "url": "https://www.visitdubai.com/en/plan-your-trip/visa-information"
+    "ad": "Government of Canada (IRCC), eTA: Citizens from some visa-required countries",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html"
    }
   ],
-  "AL": [
+  "ME": [
    {
-    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime for foreigners",
-    "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
+    "ad": "Government of Montenegro (27 July 2026): visa policy aligned with the EU",
+    "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa"
+   }
+  ],
+  "US": [
+   {
+    "ad": "U.S. Department of Homeland Security, U.S. Visa Waiver Program",
+    "url": "https://www.dhs.gov/visa-waiver-program"
    },
    {
-    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime by country",
-    "url": "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"
+    "ad": "U.S. Department of State, Visa Waiver Program",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html"
+   }
+  ],
+  "IN": [
+   {
+    "ad": "Government of India, Indian Visa Online: e-Visa eligible countries",
+    "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+   }
+  ],
+  "AR": [
+   {
+    "ad": "Ministry of Foreign Affairs of Argentina: Visa requirements for regular passports (undated)",
+    "url": "https://esuec.cancilleria.gob.ar/userfiles/v7/Visa%20requirements%20for%20regular%20passports_0.pdf"
+   }
+  ],
+  "EG": [
+   {
+    "ad": "Egypt e-Visa Portal (Government of Egypt): FAQ",
+    "url": "https://visa2egypt.gov.eg/eVisa/FAQ"
+   }
+  ],
+  "DO": [
+   {
+    "ad": "Ministry of Tourism of the Dominican Republic: Entry requirements",
+    "url": "https://www.godominicanrepublic.com/travel/entry-requirements"
+   }
+  ],
+  "TN": [
+   {
+    "ad": "Ministry of Foreign Affairs of Tunisia: Visa",
+    "url": "https://www.diplomatie.gov.tn/visa"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Tunisia: Visa regime with third countries (document dated 2023)",
+    "url": "https://back.diplomatie.gov.tn/storage/files/P5nMb6XXgrCwfKkpTn1HGTz6gglY8yKxRzvDd2Fp.pdf"
+   }
+  ],
+  "RU": [
+   {
+    "ad": "Embassy of Russia in the USA: Unified e-visa",
+    "url": "https://washington.mid.ru/en/consular-services/citizens-usa/visa-to-russia/e_visas/"
+   }
+  ],
+  "BR": [
+   {
+    "ad": "Ministry of Foreign Affairs of Brazil: Entry visas to Brazil (8 April 2025)",
+    "url": "https://cop30.br/en/cop30-services/visa/2025-04_entry-visas-to-brazil_en.pdf/@@download/file"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Brazil: Electronic Visitor Visa (e-Visa) for U.S., Canadian and Australian citizens",
+    "url": "https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa"
+   }
+  ],
+  "turk-vatandaslari": [
+   {
+    "ad": "T.C. Dışişleri Bakanlığı",
+    "ad_en": "Ministry of Foreign Affairs of Türkiye",
+    "url": "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"
    }
   ]
  }

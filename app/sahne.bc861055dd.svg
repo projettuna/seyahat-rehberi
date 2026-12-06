@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" stroke="#1e2a35" stroke-width="3" stroke-linejoin="round">
+<style>.b1{animation:bulut 38s linear infinite alternate}.b2{animation:bulut 46s linear infinite alternate-reverse}.gemi{animation:sal 4s ease-in-out infinite;transform-origin:1085px 290px;transform-box:view-box}.dalga{animation:akis 9s linear infinite}.gunes{animation:parla 6s ease-in-out infinite;transform-origin:1150px 70px}
+@keyframes bulut{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+@keyframes sal{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes akis{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes parla{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g fill="#fff" stroke="none" opacity=".9"><g class="b1"><ellipse cx="180" cy="70" rx="90" ry="26"/><ellipse cx="240" cy="56" rx="60" ry="30"/></g><g class="b2"><ellipse cx="1230" cy="110" rx="110" ry="28"/><ellipse cx="1300" cy="92" rx="70" ry="32"/></g></g>
+<circle class="gunes" cx="1150" cy="70" r="34" fill="#f07c2a"/>
+<path d="M0 250 Q160 200 330 236 T700 220 T1060 232 T1440 214 V360 H0Z" fill="#9fd9a8"/>
+<g fill="#5fb7a8"><path d="M250 236 v-70 h14 v-26 l8-16 l8 16 v26 h14 v70z"/><path d="M420 232 l30-110 l30 110z"/><rect x="438" y="196" width="24" height="10" fill="#9fd9a8"/>
+<path d="M900 230 v-58 q40-34 80 0 v58z"/><path d="M1010 230 v-90 l20-30 l20 30 v90z"/><path d="M1180 228 h80 v-40 q-40-30-80 0z"/><path d="M1196 188 l24-30 l24 30"/></g>
+<path d="M0 286 Q120 262 240 286 T480 286 T720 286 T960 286 T1200 286 T1440 286 V360 H0Z" fill="#0b5cad"/>
+<path class="dalga" d="M0 312 Q120 290 240 312 T480 312 T720 312 T960 312 T1200 312 T1440 312 T1680 312" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M0 340 Q120 320 240 340 T480 340 T720 340 T960 340 T1200 340 T1440 340 V360 H0Z" fill="#14324a" stroke="none"/>
+<g class="gemi"><g transform="translate(1040 252)"><path d="M0 18 h90 l-12 22 h-66z" fill="#fff"/><path d="M44 18 v-46 l30 40z" fill="#f2b84b"/><path d="M40 18 v-34 l-24 30z" fill="#fff"/></g></g>
+</svg>

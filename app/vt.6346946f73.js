@@ -491,19 +491,31 @@ view.addEventListener("change", e=>{ if (e.target.id!=="ppfrom") return; RS.from
   view.innerHTML = viewSection("pasaport"); pathLinks(); ppShow(); });
 view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-pst]"); if (!b) return; PP.st = b.dataset.pst; ppShow(); });
 view.addEventListener("input", e=>{ if (e.target.id!=="ppq") return; PP.q = e.target.value; PP.focus = 1; ppShow(); });
+// Geçerlilik tarihleri (veri 6.12: gecerli_baslangic / gecerli_bitis): süresi geçmiş kural gösterilmez, ileri tarihli başlangıç ve bitiş rozetin yanında yazılır.
+const GB_L = {tr:"Başlangıç",en:"From",de:"Ab",fr:"À partir du",nl:"Vanaf",es:"Desde",it:"Dal",ru:"С",ar:"اعتبارًا من",zh:"生效日期",ja:"開始日"};
+const GE_L = {tr:"Bitiş",en:"Until",de:"Bis",fr:"Jusqu'au",nl:"Tot",es:"Hasta",it:"Fino al",ru:"До",ar:"حتى",zh:"截止日期",ja:"終了日"};
 async function rtStatus(f, t){
+  const r = await rtStatus0(f, t); if (!r || r.same) return r;
+  const bugun = new Date().toISOString().slice(0,10);
+  if (r.ge && r.ge < bugun) return null;
+  const g = []; if (r.gb && r.gb > bugun) g.push((GB_L[L]||GB_L.en)+" "+dmy(r.gb)); if (r.ge) g.push((GE_L[L]||GE_L.en)+" "+dmy(r.ge));
+  if (g.length) r.stay = [r.stay].concat(g).filter(Boolean).join(" · ");
+  return r;
+}
+async function rtStatus0(f, t){
   if (f===t) return {same:1};
   const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
   if (f==="TR" && TRV(o)) { const v = TRV(o); return {d:v[0], stay:ppStay(v[1]), txt:L==="tr"?(v[2]||null):null, src:[mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3}; }
-  if (t==="TR" && of.vg) return {d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2]||null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14};
+  if (t==="TR" && of.vg){ const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler.TR, jj = fn && await rtGet("rotalar/"+fn+".json"), pp = (jj && jj.pasaportlar && jj.pasaportlar[f]) || {};
+    return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2]||null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
-  if (ph) return {d:ph.durum, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
+  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
   if (!p) return null;
   const k = (j.kaynaklar||[])[0] || {};
-  return {d:p.durum, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
+  return {gb:p.gecerli_baslangic, ge:p.gecerli_bitis, d:p.durum, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
 }
 // Öne çıkan ülke rozetleri YALNIZ seçilen pasaporta göre (pasaport hiçbir şeyden tahmin edilmez, Türkçe dahil).
 // Pasaport yoksa rozet yerine gizli yer tutucu; verisi olmayan rotada nötr "Bilgi yakında".

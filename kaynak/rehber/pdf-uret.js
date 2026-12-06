@@ -40,12 +40,16 @@ const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.te
         if (window.plFitAll) window.plFitAll();
         // Kadraj değişince yeni döşemeler iner: hepsi gelene kadar (en çok 12 sn) bekle.
         const t0 = Date.now();
-        while (Date.now() - t0 < 12000) { await new Promise(r => setTimeout(r, 400)); const ts = [...document.querySelectorAll(".pg .leaflet-tile")]; if (ts.length && ts.every(x => x.complete)) break; }
+        while (Date.now() - t0 < 12000) { await new Promise(r => setTimeout(r, 400)); const ts = [...document.querySelectorAll(".pg .leaflet-tile")]; if (ts.length && ts.every(x => x.complete && x.naturalWidth > 0)) break; }
         await new Promise(r => setTimeout(r, 500));
       });
       // Denetim: her rota haritasında bütün durak işaretleri harita kutusunun içinde olmalı.
       const kes = await p.evaluate(() => [...document.querySelectorAll(".pg .plmap.lf")].flatMap(el => { const b = el.querySelector(".plleaf").getBoundingClientRect(); return [...el.querySelectorAll(".plpin")].filter(m => { const r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x < b.left || x > b.right || y < b.top || y > b.bottom; }).map(m => (el.closest(".plr") && el.closest(".plr").querySelector("h3") ? el.closest(".plr").querySelector("h3").textContent : "?") + " #" + m.textContent); }));
       if (kes.length) hata.push(is.dosya + ": haritada kadraj dışı durak " + kes.join(", "));
+      // Denetim (Tuna 6.12 "BU NE": gri zemin üstünde yalnız noktalar): her rota haritasında harita karoları gerçekten yüklenmiş olmalı.
+      // Karo sunucusuna ulaşılamazsa PDF yayına çıkmaz; boş gri harita asla basılmaz.
+      const gri = await p.evaluate(() => [...document.querySelectorAll(".pg .plmap")].map((el, i) => { const ts = [...el.querySelectorAll(".leaflet-tile")], ok = ts.filter(t => t.complete && t.naturalWidth > 0).length; return {i, lf: el.classList.contains("lf"), n: ts.length, ok}; }).filter(x => !x.lf || !x.n || x.ok < x.n));
+      if (gri.length) hata.push(is.dosya + ": haritada karo yok ya da eksik (gri harita) " + gri.map(x => "#" + (x.i + 1) + " " + x.ok + "/" + x.n).join(", "));
       const hedef = path.join(OUT, is.dosya); fs.mkdirSync(path.dirname(hedef), {recursive: true});
       // Boyut (6.12): Chrome webp fotoğrafları PDF'e kayıpsız gömüyordu (şehir başı ~3 MB, yayın paketi 1 GB'ı aşıp Pages yüklemesi düşüyordu).
       // Aynı kökenli fotoğraflar JPEG'e çevrilir; Chrome JPEG'i olduğu gibi gömer (~5 kat küçük). Harita döşemeleri ve SVG'ler dokunulmaz.

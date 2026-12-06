@@ -121,7 +121,9 @@ jobs:
             node kaynak/test/bayat-veri-test.js > bayat.log 2>&1; k6=$?; cat bayat.log; cat bayat.log >> "$GITHUB_STEP_SUMMARY"
             # Ana sayfa araması (Tuna 5.12): yazarken fotoğraf başka ülkeye geçmez, Türk olmayan pasaportta Türkiye'ye özel sonuç yok
             node kaynak/test/arama-test.js > arama.log 2>&1 || k6=1; cat arama.log; cat arama.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k || k4 || k5 || k6 ))
+            # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
+            node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k || k4 || k5 || k6 || k7 ))
           elif [ "$PARCA" = ozellik ]; then
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" stroke="#1b2733" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="ten" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#8fe0b4"/><stop offset=".6" stop-color="#62c592"/><stop offset="1" stop-color="#3f9f72"/></radialGradient>
+<radialGradient id="kab" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#3a9c74"/><stop offset="1" stop-color="#1f6a4d"/></radialGradient>
+<linearGradient id="gom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a96e0"/><stop offset="1" stop-color="#2560a8"/></linearGradient>
+<linearGradient id="sap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22b8b4"/><stop offset="1" stop-color="#0f8c89"/></linearGradient>
+<linearGradient id="pas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a63b5"/><stop offset="1" stop-color="#0a3f7d"/></linearGradient>
+<linearGradient id="cnt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8ea446"/><stop offset="1" stop-color="#6b7e30"/></linearGradient>
+</defs>
+<style>.v{animation:bob 3.4s ease-in-out infinite;transform-origin:120px 290px}.kol{animation:el 3.4s ease-in-out infinite;transform-origin:76px 158px}.goz{animation:kirp 5s infinite;transform-origin:124px 84px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes el{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}85%{transform:rotate(-6deg)}}
+@keyframes kirp{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.v,.kol,.goz{animation:none}}</style>
+<ellipse cx="122" cy="291" rx="72" ry="7" fill="#000" opacity=".16" stroke="none"/>
+<g class="v">
+<!-- sırt çantası -->
+<rect x="150" y="100" width="66" height="30" rx="15" fill="#f07c2a"/><path d="M168 101v28M198 101v28" stroke-width="3"/><path d="M156 108q20-4 54 0" fill="none" stroke="#ffb37a" stroke-width="3" opacity=".8"/>
+<path d="M158 126h48q12 0 12 14v72q0 14-14 14h-42z" fill="url(#cnt)"/><path d="M186 150h26v32h-26z" fill="#a3b95a"/><path d="M186 162h26" stroke-width="3"/><circle cx="199" cy="170" r="2.5" fill="#1b2733" stroke="none"/>
+<!-- kabuk -->
+<ellipse cx="122" cy="186" rx="82" ry="74" fill="url(#kab)"/>
+<path d="M56 158l14-14h20l8 14-8 14H70zM44 198l12-12h16l6 14-8 12H54zM168 148l14 2 10 14-6 14h-14l-8-14zM182 196l12 2 6 14-8 12h-12l-4-14z" fill="#4bb084" stroke-width="3"/>
+<path d="M48 176q4-40 38-58" fill="none" stroke="#6fd0a2" stroke-width="5" opacity=".7"/>
+<!-- bacaklar, ayakkabı -->
+<path d="M94 236q-4 22 2 34" fill="none" stroke="#1b2733" stroke-width="30"/><path d="M94 236q-4 22 2 34" fill="none" stroke="#62c592" stroke-width="22"/>
+<path d="M150 236q4 22-2 34" fill="none" stroke="#1b2733" stroke-width="30"/><path d="M150 236q4 22-2 34" fill="none" stroke="#62c592" stroke-width="22"/>
+<path d="M78 274q0-12 14-12h16q9 0 9 11v7q0 7-7 7H83q-7 0-5-7z" fill="#fff"/><path d="M79 280h37" stroke="#f07c2a" stroke-width="5"/>
+<path d="M132 273q0-11 9-11h16q14 0 14 12l-1 6q-1 7-8 7h-25q-6 0-5-7z" fill="#fff"/><path d="M132 280h38" stroke="#f07c2a" stroke-width="5"/>
+<!-- şort -->
+<path d="M78 218h88l6 32q-20 8-42 0h-4q-22 8-42 0z" fill="#e0bf82"/><path d="M122 220v28" stroke-width="3"/><path d="M84 230q6 4 14 2" fill="none" stroke="#b8955a" stroke-width="3"/>
+<!-- gömlek -->
+<path d="M72 146q50-24 100 0l6 80q-56 12-112 0z" fill="url(#gom)"/>
+<path d="M122 140v84" stroke-width="3"/><g fill="#fff" stroke-width="2"><circle cx="114" cy="164" r="3"/><circle cx="114" cy="186" r="3"/><circle cx="114" cy="208" r="3"/></g>
+<path d="M138 166h22v16h-22z" fill="#5a9de6" stroke-width="3"/><path d="M138 172h22" stroke-width="2.5"/>
+<path d="M96 142l-6 26 32-18 32 18-6-26z" fill="#f6d77a"/>
+<path d="M98 136q24 14 48 0l4 10q-28 16-56 0z" fill="#f07c2a"/><path d="M132 146l10 22 8-4-6-18z" fill="#f07c2a"/>
+<!-- sağ kol: telefon -->
+<path d="M168 158q26 12 26 42" fill="none" stroke="#1b2733" stroke-width="30"/><path d="M168 158q26 12 26 42" fill="none" stroke="url(#gom)" stroke-width="22"/>
+<path d="M194 196q3 8 0 14" fill="none" stroke="#1b2733" stroke-width="26"/><path d="M194 196q3 8 0 14" fill="none" stroke="#62c592" stroke-width="18"/>
+<g transform="rotate(10 190 216)"><rect x="177" y="198" width="26" height="42" rx="6" fill="#1b2733"/><rect x="182" y="203" width="16" height="28" rx="2" fill="#5cb8ea" stroke="none"/><path d="M185 208l10 10" stroke="#bfe6f8" stroke-width="2.5"/></g>
+<path d="M181 210q-6 8 2 16q8 4 16-2q6-8-2-16q-8-4-16 2z" fill="#62c592"/><path d="M184 220q6 2 12-2" fill="none" stroke-width="2.5"/>
+<!-- sol kol: pasaport -->
+<g class="kol">
+<path d="M78 158Q50 154 44 120" fill="none" stroke="#1b2733" stroke-width="30"/><path d="M78 158Q50 154 44 120" fill="none" stroke="url(#gom)" stroke-width="22"/>
+<path d="M48 132Q44 124 43 116" fill="none" stroke="#1b2733" stroke-width="26"/><path d="M48 132Q44 124 43 116" fill="none" stroke="#62c592" stroke-width="18"/>
+<g transform="rotate(-10 40 84)"><rect x="16" y="46" width="50" height="66" rx="6" fill="url(#pas)"/><path d="M22 50v58" stroke="#3b7fd0" stroke-width="2.5"/>
+<circle cx="42" cy="72" r="11" fill="none" stroke="#f6d77a" stroke-width="3"/><path d="M31 72h22M42 61q-8 11 0 22q8-11 0-22" fill="none" stroke="#f6d77a" stroke-width="2.5"/><path d="M30 94h24M34 101h16" stroke="#f6d77a" stroke-width="3"/></g>
+<path d="M30 108q-4 14 10 18q14 2 18-10q2-10-8-14q-12-4-20 6z" fill="#62c592"/>
+<path d="M33 106q-6-4-2-10q4-4 9 1z" fill="#62c592" stroke-width="3"/>
+<path d="M46 110q4 4 10 2M44 117q5 4 12 2" fill="none" stroke-width="2.5"/>
+</g>
+<!-- boyun, kafa -->
+<path d="M104 120q20 12 40 0v18q-20 8-40 0z" fill="#4fae80"/>
+<ellipse cx="124" cy="86" rx="61" ry="53" fill="url(#ten)"/>
+<path d="M78 70q10-22 34-26" fill="none" stroke="#b6edd0" stroke-width="7" opacity=".9"/>
+<g class="goz"><ellipse cx="102" cy="82" rx="15" ry="17" fill="#fff"/><ellipse cx="146" cy="82" rx="15" ry="17" fill="#fff"/>
+<circle cx="106" cy="86" r="8.5" fill="#6b4524" stroke="none"/><circle cx="142" cy="86" r="8.5" fill="#6b4524" stroke="none"/>
+<circle cx="107" cy="87" r="4.8" fill="#1b2733" stroke="none"/><circle cx="141" cy="87" r="4.8" fill="#1b2733" stroke="none"/>
+<circle cx="109.5" cy="82.5" r="2.8" fill="#fff" stroke="none"/><circle cx="144" cy="82.5" r="2.8" fill="#fff" stroke="none"/><circle cx="104" cy="90" r="1.3" fill="#fff" stroke="none"/><circle cx="139" cy="90" r="1.3" fill="#fff" stroke="none"/></g>
+<path d="M88 61q12-7 25-2M135 59q13-5 25 2" fill="none" stroke-width="4.5"/>
+<path d="M100 107q24 26 48 0q-24 8-48 0z" fill="#b8303f"/><path d="M114 119q10 6 20 0q-4-6-10-6t-10 6z" fill="#f28b9a" stroke-width="2.5"/><path d="M106 109q18 5 36 0" fill="#fff" stroke-width="2"/>
+<ellipse cx="83" cy="104" rx="9" ry="5" fill="#f4a3a8" stroke="none" opacity=".9"/><ellipse cx="165" cy="104" rx="9" ry="5" fill="#f4a3a8" stroke="none" opacity=".9"/>
+<!-- şapka -->
+<path d="M64 66q0-40 60-42q58 0 62 40q-62-10-122 2z" fill="url(#sap)"/><path d="M124 26q-4 18-2 34" fill="none" stroke-width="3"/><path d="M78 52q12-18 34-22" fill="none" stroke="#6fe0dc" stroke-width="4" opacity=".8"/>
+<path d="M150 60q38-6 58 6q-6 11-25 11q-21 0-35-7z" fill="#0b7a77"/>
+<circle cx="96" cy="44" r="8" fill="#fff" stroke-width="3"/><path d="M92 44l3 3 5-6" fill="none" stroke="#f07c2a" stroke-width="2.5"/>
+<circle cx="124" cy="24" r="5" fill="#f07c2a" stroke-width="3"/>
+</g></svg>

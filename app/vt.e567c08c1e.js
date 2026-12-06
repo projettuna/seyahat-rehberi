@@ -253,7 +253,7 @@ view.addEventListener("submit", e=>{ if (e.target.id!=="anyf") return; const a =
   RS.from = a; RS.to = b; RS.touched = 1; rtSave(); location.href = ulkeLink(b); });
 // Ülkeler: arama + A–Z liste (ülke sayfalarının girişi)
 function viewCountries(s){
-  const all = Object.keys(ULKE.ulkeler).concat(RS.from && RS.from!=="TR" && !ULKE.ulkeler.TR ? ["TR"] : []).sort((a,b)=>cName(a).localeCompare(cName(b), L));
+  const all = Object.keys(ULKE.ulkeler).filter(i=>i!=="EU").concat(RS.from && RS.from!=="TR" && !ULKE.ulkeler.TR ? ["TR"] : []).sort((a,b)=>cName(a).localeCompare(cName(b), L));
   return '<section class="sechead"><h1>'+esc(sAd(s))+'</h1><p class="lede">'+esc(sKisa(s))+'</p>'+
     '<form class="search" role="search" onsubmit="return false"><label class="vh" for="cq">'+esc(yui("search"))+'</label>'+ico("search")+'<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(uu("findC"))+'"></form></section>'+
     viewPopular()+'<section><div class="shead"><h2>A–Z</h2><p>'+all.length+'</p></div>'+ppDir()+'<p class="ppcov" id="ppcov" hidden></p><ul class="clist" id="clist">'+all.map(i=>{ const o = ULKE.ulkeler[i] || {ad:"Türkiye", en:"Turkey Türkiye"};
@@ -419,7 +419,9 @@ let RS = {}; try { RS = JSON.parse(localStorage.getItem("vt-rota")||"{}") || {};
 const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||"", sel:RS.from?1:0})); } catch(e) {} };
 if (RS.from && !RS.sel){ RS.from = ""; rtSave(); }
 const HERO_ARC = '<svg class="harc" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="harc-g" x1="0" x2="1"><stop offset="0" stop-color="#5fa3e0" stop-opacity="0"/><stop offset=".25" stop-color="#5fa3e0"/><stop offset=".8" stop-color="#e0773a"/><stop offset="1" stop-color="#e0773a" stop-opacity="0"/></linearGradient></defs><path class="harc-dots" d="M-20 240 C 300 20, 900 20, 1220 240"/><path class="harc-line" pathLength="1" d="M-20 240 C 300 20, 900 20, 1220 240"/></svg>';
-function rtOpts(sel, any){ const ks = ["TR"].concat(Object.keys(ULKE.ulkeler).filter(i=>i!=="TR")).sort((a,b)=>cName(a).localeCompare(cName(b), L));
+// Tasarım v2 (6.12, denetim #20): Avrupa Birliği ve verisi olmayan pasaportlar (Kuzey Mariana) seçicide yok; önceden seçilmişse görünür kalır.
+const PAS_DISI = ["EU","MP","KK"];
+function rtOpts(sel, any){ const ks = ["TR"].concat(Object.keys(ULKE.ulkeler).filter(i=>i!=="TR" && (!PAS_DISI.includes(i) || i===sel))).sort((a,b)=>cName(a).localeCompare(cName(b), L));
   return (any?'<option value="">'+esc(uu("rtAny"))+'</option>':'')+ks.map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(cName(i))+'</option>').join(""); }
 function viewRoute(){
   if (RS.from===undefined || RS.from===null) RS.from = rtGuess();
@@ -647,7 +649,9 @@ function ppNoTr(pf, iso, nm){
   setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("ppvz"); if (!el || el.dataset.i!==iso+pf || (r && r.same)) return;
     if (!r || !r.d){ const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[iso], j = fn && await rtGet("rotalar/"+fn+".json"), k = j && (j.kaynaklar||[])[0];
       if (k && k.url && el.isConnected && el.dataset.i===iso+pf && !el.querySelector(".srcd")) el.insertAdjacentHTML("beforeend", '<p class="src2 srcd">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad||k.url)+'</a></p>'); return; }
-    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?'<p>'+esc(r.txt)+'</p>':'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':''); }, 0);
+    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?'<p>'+esc(r.txt)+'</p>':'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':'');
+    // Denetim #19 (6.12): vize gereken pasaporta vizesizlere ait haber (ETIAS, ETA) gösterilmez.
+    if (["vize","evize","kosullu_evize","kapida"].includes(r.d)){ const gw = el.parentNode && el.parentNode.querySelector(".gnotw"); if (gw){ gw.querySelectorAll("li.vzsz").forEach(x=>x.remove()); if (!gw.querySelector("li")) gw.remove(); } } }, 0);
   return '<div id="ppvz" data-i="'+iso+pf+'"><p class="muted">'+esc(fmt(uu("ppNoData"),{p:p, c:nm}))+'</p>'+(g?'<p class="src2"><a href="'+g+'" target="_blank" rel="noopener">'+esc(fmt(uu("ppGov"),{p:p}))+'</a></p>':'')+'</div>';
 }
 // Ülke sayfası (Ürün kararı 01.12.2026, "ülke seç" ana akış): sitenin merkezi. Bölüm sırası:
@@ -1105,7 +1109,7 @@ function homeCities(){
 function gnot(iso, pf){
   if (!pf) return ""; const o = ULKE.ulkeler[iso] || {}, p = ULKE.ulkeler[pf] || {};
   const g = (YAPI.guncel||[]).filter(n=>n.hedef && (n.hedef==="sch" ? o.sch : n.hedef.includes(iso)) && !(n.muaf==="ab" ? (p.eu || p.sch) : (n.muaf||[]).includes(pf)) && !(n.vizesiz && pf==="TR" && o.vt && o.vt[0]==="vize"));
-  return g.length ? '<h3>'+esc(zu("gnotT"))+'</h3><ul class="news gnot">'+g.map(n=>'<li><a href="'+esc(n.kaynak)+'" target="_blank" rel="noopener"><time>'+esc(dmy(n.t))+'</time><span><small class="nkim">'+esc(yT(n.kim))+'</small>'+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul>' : "";
+  return g.length ? '<div class="gnotw"><h3>'+esc(zu("gnotT"))+'</h3><ul class="news gnot">'+g.map(n=>'<li'+(n.vizesiz?' class="vzsz"':'')+'><a href="'+esc(n.kaynak)+'" target="_blank" rel="noopener"><time>'+esc(dmy(n.t))+'</time><span><small class="nkim">'+esc(yT(n.kim))+'</small>'+esc(yT(n.ad))+'</span>'+ico("arrow","arrow")+'</a></li>').join("")+'</ul></div>' : "";
 }
 function viewNews(onlyGlobal){
   const g = (YAPI.guncel||[]).filter(n=>!onlyGlobal || n.kapsam==="global"); if (!g.length) return "";

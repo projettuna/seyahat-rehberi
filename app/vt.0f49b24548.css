@@ -1216,3 +1216,5 @@ body.navopen .hnav>a[aria-current] svg{color:var(--navy)!important}
 /* Ülke sayfası uyarı kutuları artık bağlantı değil: imleç ve kalkma efekti yok */
 div.kpi{cursor:default}
 div.kpi:hover{transform:none!important}
+/* Telefonda ülke başlığı: Vero "Ülke · Schengen bölgesi · Avrupa Birliği" satırının üstüne binmez (denetim #28) */
+@media (max-width:640px){.chero .ctop::after{display:none}.chero .ctop h1{padding-inline-end:0}}

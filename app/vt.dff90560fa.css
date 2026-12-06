@@ -1243,3 +1243,5 @@ div.kpi:hover{transform:none!important}
 .vzcevap #ppvz .st{font-size:1rem}
 .vzcevap .lrow{margin-top:var(--s2)}
 @media (max-width:640px){.vzcevap{margin-inline:var(--s3);padding:var(--s4)}}
+/* v2s (6.12): şehir kartında uzun ülke adı (Amerika Birleşik Devletleri) telefonda kesilmez, alt satıra geçer */
+.zcity i{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}

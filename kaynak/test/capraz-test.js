@@ -10,6 +10,11 @@
 //  K2 kendi-ulke     Seçili pasaportun ülkesi listede rozetsiz çıkmaz; "kendi ülkeniz" diye işaretlidir.
 //  K3 turkiye-hedef  Yabancı pasaportta Türkiye de öne çıkan hedefler arasındadır.
 //  K4 rozet-tutarli  Ana sayfa kartındaki durum, ülke sayfasındaki durumla aynıdır.
+//  K7 net-cevap        Yabancı pasaportla Türkiye'ye giriş sayfasının üstünde bu pasaport için net vize cevabı; aramada Türkiye ilk sonuç.
+//  K6 ic-sayfa-kahraman Künye/gizlilik/çerez/koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez, başlık menünün altında kalmaz.
+//  K5 turkiye-rehber Yabancı pasaportta Türkiye kartı/satırı Türkiye rehberine (/ulke-tr/) gider, eski vize sayfasına değil; Türkiye rehberinde
+//                   "Türk vatandaşları/Türk pasaportuyla" geçmez ve vize bölümünde pasaportun durumu vardır; Türkiye'ye giriş (vize-giris)
+//                   sayfasında "Türk vatandaşları" sekmesi görünmez (Tuna 6.12: Norveç pasaportuyla Türkiye'ye tıklayınca eski sayfa açılıyordu).
 //  U1 ulke-baslik    Ülke/şehir sayfasının başlığı, bayrağı ve kapak fotoğrafı o ülkeye aittir.
 //  U2 ulke-vize      Ülke sayfasında vize bölümü: durum rozeti ya da "doğrulanmadı" + resmî bağlantı; kendi ülkende "kendi ülkeniz".
 //  U3 pasaport-adi   Sayfada seçili pasaporttan başka bir pasaportun adı "… pasaportuyla" diye geçmez; pasaport çipi doğru bayrağı gösterir.
@@ -155,7 +160,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   const o=olc[0];if(!o){ekle('G2 kirik',L,yol,'sayfa ölçülemedi',P);return null}
   // B1: içerik alanı boş kalamaz (modül çerçevesi boş/beyaz, ana bölüm metinsiz, "yüklenemedi" mesajı)
   const bo=await p.evaluate(()=>{const m=document.querySelector('main');const fr=[...document.querySelectorAll('iframe.frame')].filter(e=>e.checkVisibility&&e.checkVisibility());
-    return{mt:m?(m.innerText||'').trim().length:0,ft:fr.map(f=>{try{return(f.contentDocument.body.innerText||'').trim().length}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
+    const sb=document.body.classList.contains('statik')&&document.querySelector('#seoblok');return{mt:sb?(sb.innerText||'').trim().length:m?(m.innerText||'').trim().length:0,ft:fr.map(f=>{try{return(f.contentDocument.body.innerText||'').trim().length}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
   if(bo){if(bo.fail)ekle('B1 bos-icerik',L,yol,'modül yüklenemedi mesajı görünüyor',P);for(const n of bo.ft)if(n<40)ekle('B1 bos-icerik',L,yol,'modül alanı boş ('+n+' karakter metin)',P);if(!bo.ft.length&&!bo.fail&&bo.mt<60)ekle('B1 bos-icerik',L,yol,'içerik alanı boş ('+bo.mt+' karakter metin)',P)}
   // GORUNTU=<klasör>: ana sayfanın ekran görüntüsü (canlı doğrulama, capraz-canli.yml)
   if(process.env.GORUNTU&&tur==='ana'){fs.mkdirSync(process.env.GORUNTU,{recursive:true});await p.waitForTimeout(1200);await p.screenshot({path:path.join(process.env.GORUNTU,P+'-'+L+(mob?'-'+mob:'')+'.png')}).catch(()=>{})}
@@ -192,11 +197,14 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     if(!one.length)ekle('K1 kart-rozet',L,yol,'ana sayfada öne çıkan ülke kartı yok',P);
     if(yabanci&&!one.some(k=>k.iso==='TR'))ekle('K3 turkiye-hedef',L,yol,'yabancı pasaportta Türkiye öne çıkan hedefler arasında yok',P);
     for(const k of one)if(k.rozet)durum[k.iso]=k.rozet;
+    if(yabanci)for(const k of one.filter(k=>k.iso==='TR'))if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'öne çıkan Türkiye kartı Türkiye rehberine değil +k.href+ adresine gidiyor',P);
     const hedef=var_('foto/'+P.toLowerCase()+'-480.webp')?P:null;
     if(hedef&&!new RegExp('/foto/'+P.toLowerCase()+'-').test(o.hbg))ekle('G3 foto',L,yol,'arka plan fotoğrafı pasaport ülkesine ('+pn+') ait değil: '+(o.hbg.match(/\/foto\/[^")]+/)||['fotoğraf yok'])[0],P);
     if(!hedef&&/\/foto\//.test(o.hbg))ekle('G3 foto',L,yol,pn+' için fotoğraf yokken başka ülkenin fotoğrafı çıkıyor: '+o.hbg.match(/\/foto\/[^")]+/)[0],P);
     if(!hedef&&!/gradient/.test(o.hbg))ekle('G3 foto',L,yol,'arka plan boş (fotoğraf da bayrak zemini de yok)',P);
   }
+  if(tur==='liste'&&yabanci){const t=o.kart.filter(k=>k.liste&&k.iso==='TR');if(!t.length)ekle('K5 turkiye-rehber',L,yol,'Ülkeler listesinde Türkiye yok',P);for(const k of t)if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'listede Türkiye satırı Türkiye rehberine değil "'+k.href+'" adresine gidiyor',P)}
+  if(yabanci&&/\/ulke-tr\//.test(yol)){const m=o.metin.match(/Türk vatandaş[\p{L}]*|Türk pasaportuyla|Turkish citizens|Turkish passport holders/u);if(m)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde yabancı pasaportla "'+m[0]+'" geçiyor',P);if(tur==='ulke'&&o.vize&&!o.vize.rozet)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde '+pn+' pasaportu için vize durumu yok',P)}
   if(tur==='ulke'||tur==='sehir'){
     const iso=yol.match(/\/ulke-([a-z]{2})\//)[1],un=ad(iso.toUpperCase(),L);
     if(tur==='ulke'){
@@ -222,7 +230,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
 // Bir pasaport × dil için gezilecek sayfalar (ziyaretçi turu): sabit sayfalar + öne çıkan ülkeler + şehirler + menüden ulaşılan modüller
 function plan(P,L,k){
   const s=P.toLowerCase(),tam=!HIZLI&&(L==='tr'||L==='en'),sehir=sehirListe().filter(x=>var_(L+'/ulke-'+x.iso.toLowerCase()+'/'+x.id+'/index.html'));
-  const ulke=[...new Set([var_(L+'/ulke-'+s+'/index.html')?P:null,...(tam&&SABIT.slice(0,3).includes(P)?POP:rast(POP,tam?4:2,k)),...rast(Object.keys(OZET).filter(i=>var_(L+'/ulke-'+i.toLowerCase()+'/index.html')),tam?2:1,k+5)].filter(Boolean))];
+  const ulke=[...new Set([var_(L+'/ulke-'+s+'/index.html')?P:null,P!=='TR'&&var_(L+'/ulke-tr/index.html')?'TR':null,...(tam&&SABIT.slice(0,3).includes(P)?POP:rast(POP,tam?4:2,k)),...rast(Object.keys(OZET).filter(i=>var_(L+'/ulke-'+i.toLowerCase()+'/index.html')),tam?2:1,k+5)].filter(Boolean))];
   const y=[['/'+L+'/','ana'],['/'+L+'/ulkeler/','liste']];
   for(const i of ulke)y.push(['/'+L+'/ulke-'+i.toLowerCase()+'/','ulke']);
   for(const x of rast(sehir,tam?3:1,k+2))y.push(['/'+L+'/ulke-'+x.iso.toLowerCase()+'/'+x.id+'/','sehir']);
@@ -239,6 +247,21 @@ async function is(b,P,L,k,mob){
   if(!ADB[L])ADB[L]=await p.evaluate(([is,L])=>{const o={};try{const d=new Intl.DisplayNames([L],{type:'region'});for(const i of is){const n=d.of(i);if(n&&n!==i)o[i]=n}}catch(e){}return o},[[...new Set([...Object.keys(OZET),...PAS,'TR'])],L]);
   for(const [yol,tur] of plan(P,L,k)){if(gezildi.has(yol))continue;gezildi.add(yol);const o=await sayfa(p,P,L,yol,tur,durum,null,mob);n++;
     if(o)o.link.forEach(l=>bag.has(l)||bag.set(l,yol));}
+  // K5: Türkiye'ye giriş sayfasında "Türk vatandaşları" sekmesi ve Türk pasaportu açıklaması görünmez (yabancı pasaport, masaüstü).
+  if(P!=='TR'&&!mob&&var_(L+'/vize-giris/index.html')){try{await p.goto(BASE+'/'+L+'/vize-giris/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(1500);
+    for(const f of p.frames()){const g=await f.evaluate(()=>{const n=document.querySelector('header nav a[data-tab="turk"]');return n?n.checkVisibility():null}).catch(()=>null);if(g)ekle('K5 turkiye-rehber',L,'/'+L+'/vize-giris/','"Türk vatandaşları" sekmesi yabancı pasaportla görünüyor',P)}}catch(e){}}
+  // K7 net-cevap (6.12, Tuna "gerekiyor mu gerekmiyor mu?"): yabancı pasaportla Türkiye'ye giriş sayfasının en üstünde bu pasaport için vize durumu görünür; aramada Türkiye'nin adının başı yazılınca ilk sonuç Türkiye ülke rehberidir.
+  if(P!=='TR'&&!mob&&var_(L+'/vize-giris/index.html')){try{await p.goto(BASE+'/'+L+'/vize-giris/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(1500);
+    const r=await p.evaluate(()=>{const b=document.querySelector('.vzcevap');return {kutu:!!b&&b.checkVisibility(),st:!!(b&&b.querySelector('#ppvz .st')),ust:b?Math.round(b.getBoundingClientRect().top+scrollY):9999}});
+    if(!r.kutu)ekle('K7 net-cevap',L,'/'+L+'/vize-giris/','seçili pasaport için Türkiye vize cevabı kutusu yok',P);else if(r.ust>700)ekle('K7 net-cevap',L,'/'+L+'/vize-giris/','vize cevabı sayfanın üstünde değil',P);
+    const ad=(ADB[L]||{}).TR;if(ad&&var_(L+'/index.html')){await p.goto(BASE+'/'+L+'/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(800);
+      const q=ad.slice(0,Math.min(4,ad.length));await p.fill('#q',q).catch(()=>{});await p.waitForTimeout(700);
+      const h=await p.evaluate(()=>{const a=document.querySelector('#results a[href]');return a?a.getAttribute('href'):''});
+      if(!/ulke-tr\b/.test(h))ekle('K7 net-cevap',L,'/'+L+'/','aramada "'+q+'" yazınca ilk sonuç Türkiye değil ('+(h||'sonuç yok')+')',P)}}catch(e){}}
+  // K6 ic-sayfa-kahraman (6.12, Tuna): künye, gizlilik, çerez, koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez; metin üst menünün altında kalmaz.
+  if(!HIZLI||mob){for(const d of ['kunye','gizlilik','cerez','kosullar']){const yol='/'+L+'/'+d+'/';if(!var_(L+'/'+d+'/index.html'))continue;try{await p.goto(BASE+yol,{waitUntil:'load',timeout:30000});await p.waitForTimeout(1200);
+    const r=await p.evaluate(()=>{const v=e=>!!e&&e.checkVisibility();const h=document.querySelector('.hero.hq'),sh=document.getElementById('shell'),sb=document.querySelector('#seoblok h1'),t=document.querySelector('.top .wrap');return {hero:v(h),shell:v(sh)&&sh.offsetHeight>40,h1:v(sb),ust:sb&&t?sb.getBoundingClientRect().top-t.getBoundingClientRect().bottom:0}});
+    if(r.hero||r.shell)ekle('K6 ic-sayfa-kahraman',L,yol,'iç sayfada ana sayfa görünümü çiziliyor',P);if(!r.h1)ekle('K6 ic-sayfa-kahraman',L,yol,'sayfa başlığı görünmüyor',P);else if(r.ust<0)ekle('K6 ic-sayfa-kahraman',L,yol,'başlık üst menünün altında kalıyor',P)}catch(e){}}}
   // Ziyaretçinin bu pasaportla tıklayarak ulaşabildiği modül sayfaları (2 adım derinlik): katı kurallar (T1).
   const uygun=l=>l.startsWith('/'+L+'/')&&!gezildi.has(l)&&!MODUL_HARIC.test(l.slice(L.length+2).replace(/\/$/,''))&&l.split('/').length===4&&var_(l+'index.html');
   const genis=!HIZLI&&L!=='de'&&['DE','GR','TR'].includes(P)&&!mob;

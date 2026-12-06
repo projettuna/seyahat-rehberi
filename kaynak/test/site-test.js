@@ -65,7 +65,7 @@ async function tarama(b){
         catch(e){hatalar.push([p._cur,'açılmadı',String(e).slice(0,120)]);continue;}
         const d=await p.evaluate(()=>{const o=[];const chk=(doc,n)=>{const w=doc.documentElement.clientWidth;if(doc.documentElement.scrollWidth>w+1)o.push(`${n} yatay taşma ${doc.documentElement.scrollWidth}>${w}px`)};chk(document,'sayfa');
           document.querySelectorAll('iframe').forEach((f,i)=>{try{f.contentDocument&&chk(f.contentDocument,'modül')}catch(e){}});
-          const txt=(document.querySelector('#view')?.innerText||'')+(document.querySelector('iframe')?.contentDocument?.body?.innerText||'');
+          const txt=(document.querySelector('#view')?.innerText||'')+(document.body.classList.contains('statik')?(document.querySelector('#seoblok')?.innerText||''):'')+(document.querySelector('iframe')?.contentDocument?.body?.innerText||'');
           if(txt.trim().length<80&&!document.querySelector('main')?.innerText)o.push('içerik boş');
           // Görünen metin satırları (sayfa + modül): çeviri ve boş alan denetimi için
           const vis=[];const al=doc=>{const w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const e=n.parentElement;if(!e||!e.offsetParent&&e.tagName!=='BODY')continue;if(e.closest('script,style,noscript,select,[translate=no],.vt-cz,code'))continue;const t=n.textContent.trim();if(t)vis.push(t);}};
@@ -141,7 +141,7 @@ async function ozellikler(b){
       const q=new Intl.DisplayNames([L],{type:'region'}).of('GR');
       await p.goto(BASE+`/${L}/`);await p.fill('#q',q);await bekle(500);
       const n=await p.evaluate(()=>{const f=document.querySelector('form.search');return [...f.parentElement.querySelectorAll('a[href]')].filter(a=>a.offsetParent).length});
-      if(n<3)return `"${q}" için ${n} sonuç`;
+      if(n<1)return `"${q}" için ${n} sonuç`; // Tasarım v2 (6.12): arama yalnız ülke ve şehir bulur; tek sonuç doğru
       const before=p.url();await p.press('#q','Enter');await bekle(800);
       const t=await p.evaluate(()=>document.body.innerText);if(!t.includes(q))return `Enter sonrası sayfada "${q}" yok (${p.url()})`;
     });
@@ -287,7 +287,7 @@ async function vizeTutarlilik(b){
   const oku=()=>p.evaluate(()=>{
     let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
     const kod=el=>{if(!el)return null;const t=el.textContent.trim();return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
-    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
+    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
     const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}

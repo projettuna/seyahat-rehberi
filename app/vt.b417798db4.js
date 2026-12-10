@@ -125,7 +125,7 @@ const IC = {
 };
 const ico = (k, cls) => '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const navAd = id => { const s = DSEC.find(x=>x.id===id); return s ? (yT(s.nav) || sAd(s)) : id; };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/\b(BY|NC|ND|SA)-(SA|NC|ND)\b/g, "$1\u2011$2");  // lisans adı (CC BY-SA) satır sonunda bölünmesin
 const pill = s => '<span class="pill '+s+'">'+esc(ui(s))+'</span>';
 const featLink = f => f.href ? f.href : f.mod ? '#'+f.mod+(f.hash&&f.hash!==DEF_SUB[f.mod]?'-'+f.hash:'') : null;
 

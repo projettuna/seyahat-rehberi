@@ -286,7 +286,8 @@ async function vizeTutarlilik(b){
   const hatalar=[];const p=await yeniSayfa(ctx,hatalar);
   const oku=()=>p.evaluate(()=>{
     let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
-    const kod=el=>{if(!el)return null;const t=el.textContent.trim();return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
+    const kod=el=>{if(!el)return null;const t=el.textContent.trim().replace(/\u2011/g,'-');  // rozetlerde bölünmez tire (U+2011)
+    return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
     const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler

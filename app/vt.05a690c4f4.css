@@ -1375,3 +1375,6 @@ select option,select optgroup{color:#111;background:#fff}
 :root[data-theme="dark"] .top .ppchip select option,:root[data-theme="dark"] .top .ppchip select optgroup{color:#f2f4f7!important;background:#1b2433!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top .ppchip select option,:root:not([data-theme="light"]) .top .ppchip select optgroup{color:#f2f4f7!important;background:#1b2433!important}}
 @media (max-width:640px){.dests .dest .st{font-size:11px;padding:4px 7px;gap:5px;letter-spacing:-.01em}}
+
+.sthero.has-ph .stin .crumbs{align-self:flex-start;display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin-bottom:10px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sthero.has-ph .stin .crumbs a{opacity:1}

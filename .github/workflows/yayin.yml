@@ -28,10 +28,15 @@ jobs:
           echo "SURUM=$s" >> "$GITHUB_STEP_SUMMARY"
       # Cep rehberi PDF'leri (Tuna 5.12): şehir ve rehberli ülke PDF'leri burada üretilir, pdf/ altında yayına girer (depoya yazılmaz).
       # Playwright /tmp'ye kurulur ki node_modules yayına girmesin. Bir PDF bile üretilemezse yayın durur (eski site yayında kalır).
-      - name: PDF rehberleri
+      # Sabit rota haritaları (6.12): PDF'lerden önce harita/<anahtar>.jpg üretilir; sayfa ve PDF önce bu görseli kullanır.
+      - name: Rota haritaları
         run: |
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
           (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
+          NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/harita-uret.js | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: PDF rehberleri
+        run: |
+          curl -sf -o /dev/null http://localhost:8801/ || { (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1; }
           NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js | tee pdf.log
           echo "PDF: $(grep -c ' KB$' pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"; rm -f pdf.log
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;

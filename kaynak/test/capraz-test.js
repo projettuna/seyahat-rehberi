@@ -29,6 +29,8 @@
 //  M2 mobil-kesik   Telefonda metin ve düğme kesilmez.
 //  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir (uyarı: PR'ı düşürmez).
 //  M4 mobil-bosluk  Telefonda ekranı kaplayan boş blok (320 px'ten uzun boşluk) yoktur.
+//  M7 menu-titresim Ülke sayfasında yüzen bölüm menüsü kaydırırken yapış/bırak döngüsüne girmez (Tuna 7.12 videosu: sayfa titriyordu).
+//  M6 mobil-bolunme Telefonda rozet, etiket, başlık ve düğmelerde bir kelime satır sonunda ortasından ya da tiresinden bölünmez (Tuna 6.12 "e-/kayıt").
 //  M5 mobil-dipdibe Telefonda zemini ya da çerçevesi olan iki kutu (kart, hap, düğme) arasında en az 6 px boşluk vardır (Tuna 5.12 "çok dip dibe").
 //  S1 veri-tutarli   veri/pasaport ile veri/rotalar aynı rota için aynı durumu söyler (tarayıcısız, tüm pasaportlar).
 //  S2 one-cikan      Öne çıkan her ülkenin 11 dilde sayfası, fotoğrafı ve bayrağı vardır.
@@ -118,7 +120,7 @@ const OLC=()=>{
 const OLCM=ana=>{
   const gor=e=>{if(!e.isConnected||(e.checkVisibility&&!e.checkVisibility()))return false;const s=getComputedStyle(e);if(s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
   const tn=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+' "'+((e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,28))+'"';
-  const de=document.documentElement,W=de.clientWidth,o={tasma:[],kayan:[],kesik:[],kucuk:[],bosluk:[],dip:[]};
+  const de=document.documentElement,W=de.clientWidth,o={tasma:[],kayan:[],kesik:[],kucuk:[],bosluk:[],dip:[],bol:[]};
   const kayar=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll|hidden|clip/.test(s.overflowX))return true}return false};
   if(de.scrollWidth>W+1){const su=[...document.querySelectorAll('body *')].filter(e=>gor(e)&&e.getBoundingClientRect().right>W+1&&!kayar(e)).slice(0,2).map(tn);o.tasma.push('sayfa '+de.scrollWidth+' px > ekran '+W+' px'+(su.length?' ('+su.join('; ')+')':''))}
   for(const e of document.querySelectorAll('nav,[role="tablist"],.jump,.chips,.tabs,#tabs,.modhead,.backbar')){if(!gor(e))continue;const s=getComputedStyle(e);if(/auto|scroll/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+8)o.kayan.push(tn(e).slice(0,40)+' '+e.scrollWidth+' px içerik, '+e.clientWidth+' px alan')}
@@ -128,6 +130,11 @@ const OLCM=ana=>{
     if(s.display==='inline'&&e.tagName==='A')continue; // metin içi bağlantı
     if(e.tagName==='INPUT'&&/checkbox|radio/.test(e.type)&&(e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]'))))continue;
     const r=e.getBoundingClientRect();if(r.height<28||r.width<28)o.kucuk.push(tn(e)+' '+Math.round(r.width)+'×'+Math.round(r.height))}
+  // M6: kelime satır sonunda bölünmüş mü? Her kelimenin aralığı (Range) iki ayrı satıra düşüyorsa bölünmüştür.
+  for(const e of document.querySelectorAll('.st,.badge,.pill,.tag,.pg-tag,.zt,h1,h2,h3,h4,button,.btn,summary,dt')){if(!gor(e)||e.closest('.vh,.skip,.pg'))continue;
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){if(n.parentElement.closest('.vh'))continue;const t=n.textContent;const re=/[^\s・、，,。\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g;  /* Çince/Japonca/Korece harf arasında satır kırılması normal */let m;
+      while((m=re.exec(t))){if(m[0].length<3)continue;const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rs=[...r.getClientRects()].filter(x=>x.width>0);
+        if(rs.length>1&&Math.abs(rs[rs.length-1].top-rs[0].top)>rs[0].height*.6){o.bol.push(tn(e).slice(0,50)+' → "'+m[0]+'"');break}}}}
   if(ana){const m=document.querySelector('main');if(m){const k=[];
     for(const e of m.querySelectorAll('*')){if(!gor(e))continue;const ic=e.matches('img,svg,input,select,button,iframe,canvas,video,hr')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||(getComputedStyle(e).backgroundImage||'none')!=='none';if(!ic)continue;const r=e.getBoundingClientRect();if(r.right<=0||r.left>=W)continue;k.push([r.top+scrollY,r.bottom+scrollY,e])}
     k.sort((a,b)=>a[0]-b[0]);let alt=k.length?k[0][1]:0,son=k.length?k[0][2]:null;
@@ -170,7 +177,8 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     for(const x of [...new Set(m.kesik)].slice(0,4))ekle('M2 mobil-kesik',L,yol,mob+' px: '+yer+'kesilen metin: '+x,P);
     for(const x of [...new Set(m.kucuk)].slice(0,4))ekle('M3 mobil-dokunma',L,yol,mob+' px: '+yer+'küçük dokunma hedefi: '+x,P);
     for(const x of m.bosluk.slice(0,3))ekle('M4 mobil-bosluk',L,yol,mob+' px: '+x,P);
-    for(const x of [...new Set(m.dip)].slice(0,3))ekle('M5 mobil-dipdibe',L,yol,mob+' px: '+yer+'dip dibe kutular '+x,P);}}
+    for(const x of [...new Set(m.dip)].slice(0,3))ekle('M5 mobil-dipdibe',L,yol,mob+' px: '+yer+'dip dibe kutular '+x,P);
+    for(const x of [...new Set(m.bol)].slice(0,4))ekle('M6 mobil-bolunme',L,yol,mob+' px: '+yer+'bölünen kelime: '+x,P);}}
   for(const x of new Set(hata))ekle('G2 kirik',L,yol,x,P);
   const pn=ad(P,L),yabanci=P!=='TR';
   for(const c of olc){
@@ -206,6 +214,9 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   if(tur==='liste'&&yabanci){const t=o.kart.filter(k=>k.liste&&k.iso==='TR');if(!t.length)ekle('K5 turkiye-rehber',L,yol,'Ülkeler listesinde Türkiye yok',P);for(const k of t)if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'listede Türkiye satırı Türkiye rehberine değil "'+k.href+'" adresine gidiyor',P)}
   if(yabanci&&/\/ulke-tr\//.test(yol)){const m=o.metin.match(/Türk vatandaş[\p{L}]*|Türk pasaportuyla|Turkish citizens|Turkish passport holders/u);if(m)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde yabancı pasaportla "'+m[0]+'" geçiyor',P);if(tur==='ulke'&&o.vize&&!o.vize.rozet)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde '+pn+' pasaportu için vize durumu yok',P)}
   if(tur==='ulke'||tur==='sehir'){
+    if(tur==='ulke'&&L===DILLER[0]&&P===PASAPORT[0]){try{await p.evaluate(()=>{window.__tt=0;new MutationObserver(m=>m.forEach(x=>{if(x.target.classList&&x.target.classList.contains('cjump'))__tt++})).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']})});
+      for(let i=0;i<120;i++){await p.mouse.wheel(0,15);await p.waitForTimeout(12)}await p.waitForTimeout(400);const tt=await p.evaluate(()=>window.__tt);await p.evaluate(()=>scrollTo(0,0));
+      if(tt>6)ekle('M7 menu-titresim',L,yol,(mob||'masaüstü')+': yüzen bölüm menüsü 1.800 px kaydırmada '+tt+' kez yapıştı/bıraktı (döngü, sayfa titrer)',P)}catch(e){}}
     const iso=yol.match(/\/ulke-([a-z]{2})\//)[1],un=ad(iso.toUpperCase(),L);
     if(tur==='ulke'){
       if(!o.h1.includes(un))ekle('U1 ulke-baslik',L,yol,'başlık "'+o.h1.join(' / ')+'", beklenen "'+un+'"',P);

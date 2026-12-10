@@ -30,6 +30,7 @@
 //  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir (uyarı: PR'ı düşürmez).
 //  M4 mobil-bosluk  Telefonda ekranı kaplayan boş blok (320 px'ten uzun boşluk) yoktur.
 //  M7 menu-titresim Ülke sayfasında yüzen bölüm menüsü kaydırırken yapış/bırak döngüsüne girmez (Tuna 7.12 videosu: sayfa titriyordu).
+//  M8 secici-okunur Pasaport seçicinin açılır listesinde ülke adı zeminle aynı renkte olmaz (Tuna 7.12: Windows Chrome'da beyaz üstüne beyaz).
 //  M6 mobil-bolunme Telefonda rozet, etiket, başlık ve düğmelerde bir kelime satır sonunda ortasından ya da tiresinden bölünmez (Tuna 6.12 "e-/kayıt").
 //  M5 mobil-dipdibe Telefonda zemini ya da çerçevesi olan iki kutu (kart, hap, düğme) arasında en az 6 px boşluk vardır (Tuna 5.12 "çok dip dibe").
 //  S1 veri-tutarli   veri/pasaport ile veri/rotalar aynı rota için aynı durumu söyler (tarayıcısız, tüm pasaportlar).
@@ -201,6 +202,8 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   for(const k of kendi){if(k.rozet===null||k.rozet==='')ekle('K2 kendi-ulke',L,yol,'kendi ülken ('+k.ad+') '+(k.liste?'listede':'öne çıkanlarda')+' rozetsiz duruyor',P);else if(!/\bown\b/.test(k.sinif))ekle('K2 kendi-ulke',L,yol,'kendi ülken ('+k.ad+') başka bir ülke gibi "'+k.rozet+'" rozetiyle gösteriliyor',P)}
   for(const k of o.kart)if(k.yon&&!k.yon.includes(pn))ekle('U3 pasaport-adi',L,yol,'kart yön metni seçili pasaportu ('+pn+') söylemiyor: '+k.yon,P);
   if(tur==='ana'){
+    try{const sc=await p.evaluate(()=>{const o=document.querySelector('#ppsel option:nth-child(3)')||document.querySelector('select option');if(!o)return null;const cs=getComputedStyle(o);return [cs.color,cs.backgroundColor]});
+      if(sc&&sc[0]===sc[1])ekle('M8 secici-okunur',L,yol,'pasaport seçici seçenekleri okunmuyor: yazı ve zemin '+sc[0],P)}catch(e){}
     const one=o.kart.filter(k=>!k.liste);
     if(!one.length)ekle('K1 kart-rozet',L,yol,'ana sayfada öne çıkan ülke kartı yok',P);
     if(yabanci&&!one.some(k=>k.iso==='TR'))ekle('K3 turkiye-hedef',L,yol,'yabancı pasaportta Türkiye öne çıkan hedefler arasında yok',P);

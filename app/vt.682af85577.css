@@ -1370,3 +1370,7 @@ select option,select optgroup{color:#111;background:#fff}
 :root[data-theme="dark"] select option,:root[data-theme="dark"] select optgroup{color:#f2f4f7;background:#1b2433}
 /* Hukuk sayfaları: uzun Almanca/Hollandaca bileşik başlıklar telefonda kelime ortasından bölünmesin */
 @media (max-width:640px){html .statik .seo h1,html body.statik h1{font-size:6.2vw!important;overflow-wrap:normal;hyphens:manual}}
+/* Pasaport seçici açılır listesi: ".top .ppchip *" beyaz yazıyı seçeneklere de veriyordu (Tuna 7.12) */
+.top .ppchip select option,.top .ppchip select optgroup{color:#111!important;background:#fff!important}
+:root[data-theme="dark"] .top .ppchip select option,:root[data-theme="dark"] .top .ppchip select optgroup{color:#f2f4f7!important;background:#1b2433!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top .ppchip select option,:root:not([data-theme="light"]) .top .ppchip select optgroup{color:#f2f4f7!important;background:#1b2433!important}}

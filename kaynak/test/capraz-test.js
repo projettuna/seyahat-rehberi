@@ -31,6 +31,7 @@
 //  M4 mobil-bosluk  Telefonda ekranı kaplayan boş blok (320 px'ten uzun boşluk) yoktur.
 //  M7 menu-titresim Ülke sayfasında yüzen bölüm menüsü kaydırırken yapış/bırak döngüsüne girmez (Tuna 7.12 videosu: sayfa titriyordu).
 //  M8 secici-okunur Pasaport seçicinin açılır listesinde ülke adı zeminle aynı renkte olmaz (Tuna 7.12: Windows Chrome'da beyaz üstüne beyaz).
+//  D2 dil-sizinti Türkçe dışındaki dillerde ülke/şehir sayfasında Türkçe metin (ğ, ı, İ içeren kelime) görünmez; özel adlar (Türkiye, İstanbul, Azerice adlar) hariç.
 //  M6 mobil-bolunme Telefonda rozet, etiket, başlık ve düğmelerde bir kelime satır sonunda ortasından ya da tiresinden bölünmez (Tuna 6.12 "e-/kayıt").
 //  M5 mobil-dipdibe Telefonda zemini ya da çerçevesi olan iki kutu (kart, hap, düğme) arasında en az 6 px boşluk vardır (Tuna 5.12 "çok dip dibe").
 //  S1 veri-tutarli   veri/pasaport ile veri/rotalar aynı rota için aynı durumu söyler (tarayıcısız, tüm pasaportlar).
@@ -217,6 +218,8 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   if(tur==='liste'&&yabanci){const t=o.kart.filter(k=>k.liste&&k.iso==='TR');if(!t.length)ekle('K5 turkiye-rehber',L,yol,'Ülkeler listesinde Türkiye yok',P);for(const k of t)if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'listede Türkiye satırı Türkiye rehberine değil "'+k.href+'" adresine gidiyor',P)}
   if(yabanci&&/\/ulke-tr\//.test(yol)){const m=o.metin.match(/Türk vatandaş[\p{L}]*|Türk pasaportuyla|Turkish citizens|Turkish passport holders/u);if(m)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde yabancı pasaportla "'+m[0]+'" geçiyor',P);if(tur==='ulke'&&o.vize&&!o.vize.rozet)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde '+pn+' pasaportu için vize durumu yok',P)}
   if(tur==='ulke'||tur==='sehir'){
+    if(L!=='tr'&&!/\/ulke-tr\//.test(yol)){const tk=await p.evaluate(()=>{const o=new Set(),ok=/^(Türkiye|Türkiye'[\p{L}]*|İstanbul|İzmir|Kadıköy|BakıKart|Bayramı|Bakı|Şəki|İçərişəhər|İstiklal|Topkapı|Kapalıçarşı|Nevşehir|Göreme|Konyaaltı|Kaleiçi|Ağa|Sarnıcı|Beyoğlu|Eminönü|Üsküdar|Kızılay|Dedeağaç)$/u;const w=document.createTreeWalker(document.body,4);for(let n=w.nextNode();n;n=w.nextNode()){const e=n.parentElement;if(!e||!e.offsetParent||e.closest('select,.vh'))continue;for(const k of n.textContent.match(/[\p{L}'’]*[ğışİ][\p{L}'’]*/gu)||[])if(!ok.test(k.replace(/[’']$/,'')))o.add(k)}return [...o].slice(0,6)});
+      if(tk.length)ekle('D2 dil-sizinti',L,yol,'Türkçe kelime: '+tk.join(', '),P)}
     if(tur==='ulke'&&L===DILLER[0]&&P===PASAPORT[0]){try{await p.evaluate(()=>{window.__tt=0;new MutationObserver(m=>m.forEach(x=>{if(x.target.classList&&x.target.classList.contains('cjump'))__tt++})).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']})});
       for(let i=0;i<120;i++){await p.mouse.wheel(0,15);await p.waitForTimeout(12)}await p.waitForTimeout(400);const tt=await p.evaluate(()=>window.__tt);await p.evaluate(()=>scrollTo(0,0));
       if(tt>6)ekle('M7 menu-titresim',L,yol,(mob||'masaüstü')+': yüzen bölüm menüsü 1.800 px kaydırmada '+tt+' kez yapıştı/bıraktı (döngü, sayfa titrer)',P)}catch(e){}}

@@ -726,17 +726,19 @@ function urh(iso){ if (URH[iso]){ if (RS.from==="TR") return URH[iso]; const u =
 const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || "") : String(v);
 // Kalite 01.12 (ONAY şartı): rehber verisinde (havalimanı, ulaşım, gezilecek, pratik kart, tatiller) yalnız sayfanın dilindeki metin gösterilir.
 // İçerik tr ve en yazar; diğer 9 dilde çeviri gelene kadar madde hiç görünmez, İngilizcesi yerine konmaz. Düz metin yalnız tr ve en sayfasında.
-const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : (L==="tr" || L==="en" ? String(v) : "");
+const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || (L!=="tr" && v.en ? "\u2063"+v.en : "")) : (L==="tr" || L==="en" ? String(v) : ""); // 9 dilde çevirisi olmayan zengin içerik İngilizce gösterilir; \u2063 işareti bölüm notu için (csec), çizimden önce silinir
 // Ad (özel isim, Nazlı 01.12): Türkçe sayfada ad; diğer dillerde ad_<dil>, yoksa ad_en. Açıklama gibi metinler ise yalnız o dilde (lt).
 const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad); return a==null ? "" : typeof a==="object" ? (a[L] || a.en || "") : String(a); };
 const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir || "");
 // Pratik kartta dile bağlı olmayan değer (UTC+4, 112) her dilde gösterilir; dil nesnesi yalnız o dilde.
 const ltk = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : String(v);
 const srcA = (k, d, g) => k && k.url ? '<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad || k.url)+'</a>'+(k.resmi===false?'<span class="unoff">'+esc(zu("resmiDegil"))+'</span>':'')+(d?' · '+esc(uu("checked"))+' '+esc(dmy(d))+((Date.now()-Date.parse(d))/864e5>(g||365)?'<span class="unoff eski">'+esc(zu("eskimis"))+'</span>':''):'')+'</p>' : '';
-const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:'')+'" id="c-'+id+'"><h2>'+esc(t)+'</h2>'+body+'</section>' : '';
+const csec = (id, t, body, cls) => body ? '<section class="cblock'+(cls?' '+cls:'')+'" id="c-'+id+'"><h2>'+esc(t)+'</h2>'+(body.indexOf("\u2063")>=0 ? '<p class="ennot">'+esc(zu("enNot"))+'</p>' : '')+body+'</section>' : '';
 const tilesH = t => t.filter(x=>Object.keys(MODULES).some(m=>x[0]==="#"+m||x[0].indexOf("#"+m+"-")===0)).map(x=>'<a class="tile" href="'+x[0]+'">'+ico(x[2])+'<span>'+esc(x[1])+'</span>'+ico("arrow","arrow")+'</a>').join("");
 // Zengin ülke içeriği (İçerik 5.12): veri/ulke-rehber/XX.json içindeki "zengin"; her madde resmî kaynak + kontrol tarihi taşır. Metin yalnız sayfanın dilinde varsa görünür.
+const noFb = h => String(h).replace(/\u2063/g, "");
 const ZUI = {
+  enNot:{tr:"",en:"",de:"Dieser Abschnitt ist vorerst nur auf Englisch verfügbar.",fr:"Cette section est pour l’instant disponible en anglais uniquement.",nl:"Dit gedeelte is voorlopig alleen in het Engels beschikbaar.",es:"Por ahora, esta sección solo está disponible en inglés.",it:"Per ora questa sezione è disponibile solo in inglese.",ru:"Пока этот раздел доступен только на английском.",ar:"هذا القسم متاح حالياً باللغة الإنجليزية فقط.",zh:"本部分目前仅提供英文版。",ja:"このセクションは現在英語のみです。"},
   pdfHaz:{tr:"PDF hazırlanıyor…",en:"Preparing PDF…",de:"PDF wird vorbereitet…",fr:"Préparation du PDF…",nl:"PDF wordt voorbereid…",es:"Preparando el PDF…",it:"Preparazione del PDF…",ru:"Готовим PDF…",ar:"جارٍ تجهيز PDF…",zh:"正在准备PDF…",ja:"PDFを準備中…"},
   pdfHazir:{tr:"PDF hazır: kaydetmek için dokun",en:"PDF ready: tap to save",de:"PDF bereit: zum Speichern tippen",fr:"PDF prêt : touchez pour l’enregistrer",nl:"PDF klaar: tik om op te slaan",es:"PDF listo: toca para guardarlo",it:"PDF pronto: tocca per salvarlo",ru:"PDF готов: нажмите, чтобы сохранить",ar:"ملف PDF جاهز: اضغط للحفظ",zh:"PDF已就绪：点按保存",ja:"PDFの準備完了：タップして保存"},
   rehberler:{tr:"Cep rehberleri",en:"Pocket guides",de:"Taschenführer",fr:"Guides de poche",nl:"Zakgidsen",es:"Guías de bolsillo",it:"Guide tascabili",ru:"Карманные путеводители",ar:"أدلة الجيب",zh:"口袋指南",ja:"ポケットガイド"},
@@ -1383,7 +1385,7 @@ function show(keepScroll){
     host.hidden = true; document.body.classList.remove("mod");
     const bb = up => '<div class="backbar">'+backBtn(up)+'</div>';
     if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; } view.innerHTML = viewWizard(r.wiz); }
-    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.classList.remove("katli"); view.innerHTML = langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)); katla(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
+    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.classList.remove("katli"); view.innerHTML = noFb(langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke))); katla(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = bb("ana")+viewSection(r.sec); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll) window.scrollTo(0,0);

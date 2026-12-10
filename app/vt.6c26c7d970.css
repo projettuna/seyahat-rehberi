@@ -1368,3 +1368,5 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 /* Tuna 7.12: pasaport seçici masaüstü Chrome/Windows açılır listesi beyaz üstüne beyaz yazıyordu; seçenekler her temada okunur */
 select option,select optgroup{color:#111;background:#fff}
 :root[data-theme="dark"] select option,:root[data-theme="dark"] select optgroup{color:#f2f4f7;background:#1b2433}
+/* Hukuk sayfaları: uzun Almanca/Hollandaca bileşik başlıklar telefonda kelime ortasından bölünmesin */
+@media (max-width:640px){html .statik .seo h1,html body.statik h1{font-size:6.2vw!important;overflow-wrap:normal;hyphens:manual}}

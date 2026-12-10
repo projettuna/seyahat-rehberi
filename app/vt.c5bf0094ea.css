@@ -1361,3 +1361,6 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 .dest .st::before{flex:none;margin-top:.35em}
 @media (max-width:640px){.dests .dest{flex-basis:150px}}
 .dest.ph>.st{max-width:calc(100% - 2*var(--s4));min-width:0}
+.dest.ph>.st{justify-self:stretch!important;width:auto!important;box-sizing:border-box}
+@media (max-width:640px){.dests .dest{flex-basis:172px}}
+.dest{grid-template-columns:minmax(0,1fr)}

@@ -29,6 +29,7 @@
 //  M2 mobil-kesik   Telefonda metin ve düğme kesilmez.
 //  M3 mobil-dokunma Telefonda dokunma hedefleri 28 px'ten küçük değildir (uyarı: PR'ı düşürmez).
 //  M4 mobil-bosluk  Telefonda ekranı kaplayan boş blok (320 px'ten uzun boşluk) yoktur.
+//  M7 menu-titresim Ülke sayfasında yüzen bölüm menüsü kaydırırken yapış/bırak döngüsüne girmez (Tuna 7.12 videosu: sayfa titriyordu).
 //  M6 mobil-bolunme Telefonda rozet, etiket, başlık ve düğmelerde bir kelime satır sonunda ortasından ya da tiresinden bölünmez (Tuna 6.12 "e-/kayıt").
 //  M5 mobil-dipdibe Telefonda zemini ya da çerçevesi olan iki kutu (kart, hap, düğme) arasında en az 6 px boşluk vardır (Tuna 5.12 "çok dip dibe").
 //  S1 veri-tutarli   veri/pasaport ile veri/rotalar aynı rota için aynı durumu söyler (tarayıcısız, tüm pasaportlar).
@@ -213,6 +214,9 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   if(tur==='liste'&&yabanci){const t=o.kart.filter(k=>k.liste&&k.iso==='TR');if(!t.length)ekle('K5 turkiye-rehber',L,yol,'Ülkeler listesinde Türkiye yok',P);for(const k of t)if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'listede Türkiye satırı Türkiye rehberine değil "'+k.href+'" adresine gidiyor',P)}
   if(yabanci&&/\/ulke-tr\//.test(yol)){const m=o.metin.match(/Türk vatandaş[\p{L}]*|Türk pasaportuyla|Turkish citizens|Turkish passport holders/u);if(m)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde yabancı pasaportla "'+m[0]+'" geçiyor',P);if(tur==='ulke'&&o.vize&&!o.vize.rozet)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde '+pn+' pasaportu için vize durumu yok',P)}
   if(tur==='ulke'||tur==='sehir'){
+    if(tur==='ulke'&&L===DILLER[0]&&P===PASAPORT[0]){try{await p.evaluate(()=>{window.__tt=0;new MutationObserver(m=>m.forEach(x=>{if(x.target.classList&&x.target.classList.contains('cjump'))__tt++})).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']})});
+      for(let i=0;i<120;i++){await p.mouse.wheel(0,15);await p.waitForTimeout(12)}await p.waitForTimeout(400);const tt=await p.evaluate(()=>window.__tt);await p.evaluate(()=>scrollTo(0,0));
+      if(tt>6)ekle('M7 menu-titresim',L,yol,(mob||'masaüstü')+': yüzen bölüm menüsü 1.800 px kaydırmada '+tt+' kez yapıştı/bıraktı (döngü, sayfa titrer)',P)}catch(e){}}
     const iso=yol.match(/\/ulke-([a-z]{2})\//)[1],un=ad(iso.toUpperCase(),L);
     if(tur==='ulke'){
       if(!o.h1.includes(un))ekle('U1 ulke-baslik',L,yol,'başlık "'+o.h1.join(' / ')+'", beklenen "'+un+'"',P);

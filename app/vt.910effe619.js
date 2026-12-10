@@ -1562,9 +1562,11 @@ document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e
     const nav = document.querySelector("#view .cjump"), hero = document.querySelector("#view .chero, #view .shero, #view .sthero");
     if (!nav || !("IntersectionObserver" in window)) return;
     if (mio) mio.disconnect(); if (bio) bio.disconnect();
-    const yer = document.createElement("div"); yer.className = "cjyer"; if (!nav.previousElementSibling || !nav.previousElementSibling.classList.contains("cjyer")) nav.before(yer);
-    mio = new IntersectionObserver(es=>es.forEach(e=>{ const y = !e.isIntersecting && e.boundingClientRect.top < 0, yr = nav.previousElementSibling; if (y && !nav.classList.contains("yapis")) yr.style.height = nav.offsetHeight+"px"; if (!y) yr.style.height = ""; nav.classList.toggle("yapis", y); }));
-    mio.observe(nav.previousElementSibling);
+    // Tuna 7.12 video: yer tutucunun kendisi gözlenince yüksekliği değişip yapışma aç/kapa döngüsüne giriyordu (sayfa titreşimi). Artık yüksekliği hiç değişmeyen ayrı bir işaret gözlenir; yer tutucu kenar boşluklarıyla birlikte navın tam yerini tutar.
+    if (!nav.previousElementSibling || !nav.previousElementSibling.classList.contains("cjyer")){ const yer = document.createElement("div"); yer.className = "cjyer"; nav.before(yer); }
+    const yr = nav.previousElementSibling; let goz = yr.previousElementSibling; if (!goz || !goz.classList.contains("cjgoz")){ goz = document.createElement("div"); goz.className = "cjgoz"; goz.setAttribute("aria-hidden","true"); yr.before(goz); }
+    mio = new IntersectionObserver(es=>es.forEach(e=>{ const y = !e.isIntersecting && e.boundingClientRect.top < 0; if (y && !nav.classList.contains("yapis")){ const cs = getComputedStyle(nav); yr.style.height = (nav.offsetHeight + parseFloat(cs.marginTop||0) + parseFloat(cs.marginBottom||0))+"px"; } if (!y) yr.style.height = ""; nav.classList.toggle("yapis", y); }));
+    mio.observe(goz);
     const bs = [...document.querySelectorAll("#view .band")], btn = [...nav.querySelectorAll("button[data-jump]")];
     bio = new IntersectionObserver(es=>es.forEach(e=>{ if (!e.isIntersecting) return; const id = e.target.dataset.g; btn.forEach(x=>{ x.classList.toggle("on", x.dataset.jump===id); if (x.dataset.jump===id && nav.classList.contains("yapis")) nav.scrollLeft = x.offsetLeft - (nav.clientWidth - x.offsetWidth)/2; }); }), {rootMargin:"-45% 0px -50% 0px"});
     bs.forEach(x=>bio.observe(x));

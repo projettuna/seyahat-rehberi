@@ -1364,3 +1364,7 @@ body.bantli #view>.band:last-of-type{margin-bottom:0}
 .dest.ph>.st{justify-self:stretch!important;width:auto!important;box-sizing:border-box}
 @media (max-width:640px){.dests .dest{flex-basis:172px}}
 .dest{grid-template-columns:minmax(0,1fr)}
+.cjgoz{height:0;margin:0;padding:0;border:0}
+/* Tuna 7.12: pasaport seçici masaüstü Chrome/Windows açılır listesi beyaz üstüne beyaz yazıyordu; seçenekler her temada okunur */
+select option,select optgroup{color:#111;background:#fff}
+:root[data-theme="dark"] select option,:root[data-theme="dark"] select optgroup{color:#f2f4f7;background:#1b2433}

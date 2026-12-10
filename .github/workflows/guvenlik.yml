@@ -36,9 +36,11 @@ jobs:
           add_c(){ crit="$crit\n- $1"; }; add_a(){ adv="$adv\n- $1"; }; add_i(){ info="$info\n- $1"; }
 
           # 1) Sızmış sır (tüm git geçmişi)
-          /tmp/gitleaks git --no-banner --redact --report-path /tmp/gl.json . >/dev/null 2>&1
+          /tmp/gitleaks git --no-banner --redact --config kaynak/guvenlik/gitleaks.toml --report-path /tmp/gl.json . >/dev/null 2>&1
           n=$(jq length /tmp/gl.json 2>/dev/null || echo 0)
-          if [ "$n" -gt 0 ]; then add_c "Depoda $n olası sızmış sır (gitleaks): $(jq -r '[.[]|.File+":"+(.StartLine|tostring)+" "+.RuleID]|.[0:5]|join(", ")' /tmp/gl.json)"; else add_i "gitleaks: sır yok"; fi
+          # Rapor yoksa gitleaks çalışmamıştır (ör. ayar dosyası hatalı): sessizce "sır yok" demesin
+          if [ ! -s /tmp/gl.json ]; then add_c "gitleaks çalışmadı (rapor üretilmedi): kaynak/guvenlik/gitleaks.toml ve araç kurulumu kontrol edilmeli"
+          elif [ "$n" -gt 0 ]; then add_c "Depoda $n olası sızmış sır (gitleaks): $(jq -r '[.[]|.File+":"+(.StartLine|tostring)+" "+.RuleID]|.[0:5]|join(", ")' /tmp/gl.json)"; else add_i "gitleaks: sır yok"; fi
 
           # 2) Mobil uygulama bağımlılıkları
           a=$(cd uygulama && npm audit --package-lock-only --json 2>/dev/null | jq '.metadata.vulnerabilities | (.high + .critical)')

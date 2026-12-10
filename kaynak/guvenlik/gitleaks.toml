@@ -1,0 +1,14 @@
+# Gitleaks ayarı: varsayılan kuralların hepsi geçerli, yalnızca aşağıdaki bilinen yanlış alarm hariç.
+# Web3Forms erişim anahtarı (hata bildirim formu) tarayıcıda çalışmak için herkese açık tasarlanmıştır;
+# gizli bir parola değildir. Yalnızca o form satırı hariç tutulur, başka sırlar yakalanmaya devam eder.
+title = "VeroTrip gitleaks ayarı"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Web3Forms herkese açık erişim anahtarı (hata bildirim formu)"
+regexTarget = "line"
+regexes = [
+  '''\{access_key:"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", subject:konu''',
+]

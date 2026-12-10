@@ -499,3 +499,4 @@ select option,select optgroup{color:#111;background:#fff}
 .top .ppchip select option,.top .ppchip select optgroup{color:#111!important;background:#fff!important}
 :root[data-theme="dark"] .top .ppchip select option,:root[data-theme="dark"] .top .ppchip select optgroup{color:#f2f4f7!important;background:#1b2433!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top .ppchip select option,:root:not([data-theme="light"]) .top .ppchip select optgroup{color:#f2f4f7!important;background:#1b2433!important}}
+@media (max-width:640px){.dests .dest .st{font-size:11px;padding:4px 7px;gap:5px;letter-spacing:-.01em}}

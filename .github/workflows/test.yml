@@ -71,7 +71,7 @@ jobs:
   parca:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30  # capraz parçası sayfa arttıkça ~20 dk'yı aştı (11.12.2026)
     strategy:
       fail-fast: false
       matrix:

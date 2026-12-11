@@ -16,13 +16,16 @@ on:
 permissions:
   contents: read
   issues: write
-concurrency: { group: "islev-testi-${{ github.event.pull_request.number || github.ref }}", cancel-in-progress: true }
+concurrency:
+  group: "islev-testi-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, github.event_name) }}"
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}   # gece turu iptal edilmez
 jobs:
   # Tam tur (main'e push, gece 05:20, elle): tek iş, 11 dil sırayla; başarısızsa issue açar.
+  # 7.12: push'ta tam tur yok (yaklaşık 10 dakikada bir gelen push'lar 45+ dakikalık turu hep kesiyordu); push'ta yalnız duman testi.
   tam-tur:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -66,6 +69,22 @@ jobs:
           elif [ -n "$n" ]; then
             gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Tüm testler geçti: $link"
           fi
+
+  # Duman testi (main'e push): TR ve AR ile özellik testleri ve tarama, birkaç dakika. Tam kapsam gece turunda.
+  duman:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test et
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          HIZLI=1 node kaynak/test/site-test.js
+          cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"
 
   # PR testi: aynı testler 7 paralel parçada (kapsam aynı; her parçada ≤2 dil). Zorunlu kontrol "test" aşağıdaki toplama işidir.
   parca:

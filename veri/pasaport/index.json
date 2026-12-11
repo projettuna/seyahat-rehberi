@@ -7,7 +7,7 @@
   "AF": 64,
   "AG": 70,
   "AI": 4,
-  "AL": 72,
+  "AL": 73,
   "AM": 68,
   "AO": 65,
   "AR": 73,
@@ -30,7 +30,7 @@
   "BS": 72,
   "BT": 65,
   "BW": 70,
-  "BY": 72,
+  "BY": 73,
   "BZ": 71,
   "CA": 77,
   "CD": 65,
@@ -67,7 +67,7 @@
   "GA": 64,
   "GB": 83,
   "GD": 70,
-  "GE": 70,
+  "GE": 71,
   "GH": 67,
   "GI": 4,
   "GM": 65,
@@ -118,7 +118,7 @@
   "LY": 63,
   "MA": 65,
   "MC": 75,
-  "MD": 69,
+  "MD": 70,
   "ME": 71,
   "MG": 66,
   "MH": 67,
@@ -160,8 +160,8 @@
   "PY": 68,
   "QA": 70,
   "RO": 77,
-  "RS": 72,
-  "RU": 78,
+  "RS": 73,
+  "RU": 79,
   "RW": 68,
   "SA": 76,
   "SB": 69,
@@ -170,7 +170,7 @@
   "SE": 79,
   "SG": 77,
   "SH": 3,
-  "SI": 76,
+  "SI": 77,
   "SK": 77,
   "SL": 66,
   "SM": 74,
@@ -196,7 +196,7 @@
   "TV": 68,
   "TW": 59,
   "TZ": 69,
-  "UA": 74,
+  "UA": 75,
   "UG": 66,
   "US": 79,
   "UY": 70,
@@ -208,13 +208,279 @@
   "VN": 67,
   "VU": 68,
   "WS": 67,
-  "XK": 53,
+  "XK": 54,
   "YE": 63,
   "ZA": 70,
   "ZM": 67,
   "ZW": 68
  },
  "kaynaklar": {
+  "QA": [
+   {
+    "ad": "Visit Qatar (Qatar Tourism): Visas and visa check",
+    "url": "https://visitqatar.com/intl-en/plan-your-trip/visas"
+   }
+  ],
+  "MC": [
+   {
+    "ad": "Gouvernement Princier de Monaco: Staying in Monaco (last updated 3 March 2023)",
+    "url": "https://monservicepublic.gouv.mc/en/themes/transport-and-mobility/travelling-abroad/visit-monaco/staying-in-monaco"
+   },
+   {
+    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
+    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
+   },
+   {
+    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
+    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
+   }
+  ],
+  "MK": [
+   {
+    "ad": "Ministry of Foreign Affairs and Foreign Trade of North Macedonia: Visa requirements for entering the Republic of North Macedonia",
+    "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/informacii-za-vlez-vo-rsm"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs and Foreign Trade of North Macedonia: Do you need a visa?",
+    "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/dali-ti-e-potrebna-viza"
+   }
+  ],
+  "DO": [
+   {
+    "ad": "Ministry of Tourism of the Dominican Republic: Entry requirements",
+    "url": "https://www.godominicanrepublic.com/travel/entry-requirements"
+   }
+  ],
+  "AU": [
+   {
+    "ad": "Australian Department of Home Affairs: Subclass 651 eVisitor (eligible passports)",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651"
+   },
+   {
+    "ad": "Australian Department of Home Affairs: Subclass 601 Electronic Travel Authority (eligible passports)",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601"
+   }
+  ],
+  "GE": [
+   {
+    "ad": "Georgian National Tourism Administration: Visa application (countries whose citizens do not require a visa)",
+    "url": "https://georgia.travel/coming-to-georgia/georgia-travel-visa-application"
+   }
+  ],
+  "SG": [
+   {
+    "ad": "Immigration & Checkpoints Authority of Singapore: Visa requirements (updated 25 November 2026)",
+    "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+   }
+  ],
+  "AG": [
+   {
+    "ad": "Antigua and Barbuda Tourism Authority: Visa requirements",
+    "url": "https://www.visitantiguabarbuda.com/visa-requirements"
+   }
+  ],
+  "ME": [
+   {
+    "ad": "Government of Montenegro (27 July 2026): visa policy aligned with the EU",
+    "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa"
+   },
+   {
+    "ad": "Government of Montenegro: Do I need a visa for Montenegro? (27 March 2025)",
+    "url": "https://www.gov.me/en/article/visas"
+   },
+   {
+    "ad": "Government of Montenegro: Decree on Visa Regime (text)",
+    "url": "https://wapi.gov.me/download/7f39896f-8462-4c44-b5d5-3b2e34db3432?version=1.0"
+   }
+  ],
+  "XK": [
+   {
+    "ad": "Embassies of the Republic of Kosovo (Ministry of Foreign Affairs and Diaspora): Visas (last modified 13 November 2025)",
+    "url": "https://ambasadat.net/visas/"
+   }
+  ],
+  "ID": [
+   {
+    "ad": "Directorate General of Immigration, Indonesia: Visa FAQ (e-VOA list)",
+    "url": "https://www.imigrasi.go.id/faq/visa?lang=en-US"
+   }
+  ],
+  "UG": [
+   {
+    "ad": "Uganda Directorate of Citizenship and Immigration Control: Visa exempt countries or regions",
+    "url": "https://www.immigration.go.ug/node/194"
+   }
+  ],
+  "BR": [
+   {
+    "ad": "Ministry of Foreign Affairs of Brazil: Entry visas to Brazil (8 April 2025)",
+    "url": "https://cop30.br/en/cop30-services/visa/2025-04_entry-visas-to-brazil_en.pdf/@@download/file"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Brazil: Electronic Visitor Visa (e-Visa) for U.S., Canadian and Australian citizens",
+    "url": "https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa"
+   }
+  ],
+  "BS": [
+   {
+    "ad": "Ministry of Foreign Affairs of The Bahamas: Visa information for foreigners (visa requirements by country)",
+    "url": "https://mofa.gov.bs/visa-information-for-foreigners/"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of The Bahamas: Who needs visas to enter The Bahamas",
+    "url": "https://mofa.gov.bs/consular-services/needs-visas-enter-bahamas/"
+   }
+  ],
+  "MD": [
+   {
+    "ad": "Ministry of Foreign Affairs of the Republic of Moldova: Visa regime for foreigners",
+    "url": "https://www.mfa.gov.md/en/node/1289"
+   }
+  ],
+  "MA": [
+   {
+    "ad": "Ministry of Foreign Affairs of Morocco, consular portal: Countries whose nationals are exempt from entry visas",
+    "url": "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc"
+   }
+  ],
+  "VN": [
+   {
+    "ad": "Ministry of Foreign Affairs of Viet Nam: Viet Nam's visa exemption list (30 June 2025)",
+    "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html"
+   }
+  ],
+  "SA": [
+   {
+    "ad": "Saudi Arabia official eVisa portal (Visit Saudi)",
+    "url": "https://visa.visitsaudi.com/"
+   }
+  ],
+  "ZA": [
+   {
+    "ad": "Department of International Relations and Cooperation (South Africa): Passport holders exempt from South African visas",
+    "url": "https://dirco.gov.za/canberra/visa-countries/"
+   }
+  ],
+  "SM": [
+   {
+    "ad": "GOV.UK foreign travel advice: San Marino, entry requirements",
+    "url": "https://www.gov.uk/foreign-travel-advice/san-marino/entry-requirements"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs Singapore: San Marino travel page (updated 11 December 2026)",
+    "url": "https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/san-marino/"
+   },
+   {
+    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
+    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
+   },
+   {
+    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
+    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
+   }
+  ],
+  "UY": [
+   {
+    "ad": "Ministry of the Interior of Uruguay: Visa regime for admission (19 August 2025)",
+    "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision"
+   }
+  ],
+  "RS": [
+   {
+    "ad": "Ministry of Foreign Affairs of Serbia: Visa regime (by state)",
+    "url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-regime"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Serbia: Visa requirements",
+    "url": "https://mfa.gov.rs/en/citizens/travel-serbia/visa-requirements"
+   }
+  ],
+  "IN": [
+   {
+    "ad": "Government of India, Indian Visa Online: e-Visa eligible countries",
+    "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+   }
+  ],
+  "BY": [
+   {
+    "ad": "Ministry of Foreign Affairs of Belarus: Visa-free entry for citizens of a number of European countries",
+    "url": "https://mfa.gov.by/en/visa/freemove/europe/"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Belarus: Visa-free travel (general information)",
+    "url": "https://mfa.gov.by/en/visa/freemove/general/"
+   }
+  ],
+  "AE": [
+   {
+    "ad": "Ministry of Foreign Affairs of the United Arab Emirates: Visa exemptions for non-citizens",
+    "url": "https://www.mofa.gov.ae/en/visa-exemptions-for-non-citizen"
+   },
+   {
+    "ad": "UAE Government portal (u.ae): Visa and Emirates ID (updated 13 July 2026)",
+    "url": "https://u.ae/en/information-and-services/visa-and-emirates-id"
+   },
+   {
+    "ad": "GDRFA Dubai: Visa on arrival for citizens of the Republic of India residing in the US, UK and EU countries",
+    "url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8"
+   },
+   {
+    "ad": "UAE Ministry of Foreign Affairs (25 June 2026): Visa on arrival for nationals of six countries residing outside their home countries",
+    "url": "https://www.mofa.gov.ae/en/mediahub/news/2026/6/25/uae-grants-visa-on-arrival"
+   }
+  ],
+  "KE": [
+   {
+    "ad": "Republic of Kenya, official eTA website: How to apply (who needs an eTA and exemptions)",
+    "url": "https://etakenya.go.ke/how-to-apply"
+   }
+  ],
+  "CA": [
+   {
+    "ad": "Government of Canada (IRCC), What you need to enter Canada",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html"
+   },
+   {
+    "ad": "Government of Canada (IRCC), eTA: Citizens from some visa-required countries",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html"
+   }
+  ],
+  "JP": [
+   {
+    "ad": "Ministry of Foreign Affairs of Japan, Exemption of Visa (Short-Term Stay) (1 September 2025)",
+    "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"
+   }
+  ],
+  "EG": [
+   {
+    "ad": "Egypt e-Visa Portal (Government of Egypt): FAQ",
+    "url": "https://visa2egypt.gov.eg/eVisa/FAQ"
+   }
+  ],
+  "MV": [
+   {
+    "ad": "High Commission of the Maldives, London: Visa and passport information (2 July 2026)",
+    "url": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"
+   },
+   {
+    "ad": "Maldives Immigration: Tourist visa requirements and process",
+    "url": "https://www.immigration.gov.mv/visa/tourist-visa"
+   }
+  ],
+  "GB": [
+   {
+    "ad": "GOV.UK, Immigration Rules Appendix Visitor: Visa national list",
+    "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list"
+   },
+   {
+    "ad": "GOV.UK, Check if you can get an electronic travel authorisation (ETA)",
+    "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta"
+   }
+  ],
   "CO": [
    {
     "ad": "Ministry of Foreign Affairs of Colombia: Resolution 5488 of 2022 (consolidated text), article 3, visa exemption for short stays",
@@ -225,10 +491,146 @@
     "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_12189_2026.htm"
    }
   ],
+  "MZ": [
+   {
+    "ad": "Republic of Mozambique: Decree 10/2023 of 31 March (Boletim da República, Series I, No. 63), visa exemption for 29 countries",
+    "url": "https://mozambiquehighcommission.org.uk/files/br_63_i_serie_2023-2[1].pdf"
+   }
+  ],
+  "TR": [
+   {
+    "ad": "T.C. Dışişleri Bakanlığı, Visa information for foreigners",
+    "ad_en": "Ministry of Foreign Affairs of Türkiye: Visa information for foreigners",
+    "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+   },
+   {
+    "ad": "T.C. e-Vize resmî sitesi",
+    "ad_en": "Republic of Türkiye official e-Visa website",
+    "url": "https://www.evisa.gov.tr"
+   }
+  ],
+  "NZ": [
+   {
+    "ad": "Immigration New Zealand: Visa waiver countries and territories",
+    "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/"
+   }
+  ],
+  "AZ": [
+   {
+    "ad": "Ministry of Foreign Affairs of Azerbaijan: ASAN Visa",
+    "url": "https://mfa.gov.az/en/category/visa/asan-visa"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Azerbaijan: press release No:272/25 (24 June 2025), visa exemption agreement with China",
+    "url": "https://mfa.gov.az/en/news/no27225"
+   }
+  ],
+  "TH": [
+   {
+    "ad": "Ministry of Foreign Affairs of Thailand: Thai e-Visa official website (visa checker)",
+    "url": "https://www.thaievisa.go.th/"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Thailand: The revision of Thailand's visa exemption and VoA schemes, 2026 (22 May 2026)",
+    "url": "https://image.mfa.go.th/mfa/0/wdW3FTtVMc/2026-05-22/ตารางทบทวนมาตรการ_ver._eng.pdf"
+   }
+  ],
   "PA": [
    {
     "ad": "Embassy of Panama in the United States: Visas (countries by visa category; Executive Decrees 521 of 2018 and 196 of 2024)",
     "url": "https://embassyofpanama.org/visas-1"
+   }
+  ],
+  "BA": [
+   {
+    "ad": "Ministry of Foreign Affairs of Bosnia and Herzegovina: Visa (country entries)",
+    "url": "https://mvp.gov.ba/en/visa"
+   }
+  ],
+  "schengen": [
+   {
+    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
+    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
+   },
+   {
+    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
+    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
+   }
+  ],
+  "AL": [
+   {
+    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime for foreigners",
+    "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
+   },
+   {
+    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime by country",
+    "url": "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"
+   }
+  ],
+  "KR": [
+   {
+    "ad": "Republic of Korea, K-ETA official website: Eligible countries",
+    "url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do"
+   },
+   {
+    "ad": "Republic of Korea, K-ETA official website: Notice (23 November 2026), exemption until 31 December 2027",
+    "url": "https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884"
+   },
+   {
+    "ad": "Embassy of the Republic of Korea in Singapore: Temporary exemption of K-ETA for 22 countries/regions (29 March 2023)",
+    "url": "https://overseas.mofa.go.kr/sg-en/brd/m_2435/view.do?seq=761438"
+   }
+  ],
+  "MX": [
+   {
+    "ad": "Instituto Nacional de Migración (Mexico): Countries and regions that do not require a visa",
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/895139/PAI_SES_QUE_NO_REQUIEREN_VISA.pdf"
+   },
+   {
+    "ad": "Instituto Nacional de Migración (Mexico): Countries and regions that require a visa, and documents accepted instead of a visa",
+    "url": "https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/"
+   },
+   {
+    "ad": "Embassy of Mexico in Canada: Visitors who do not require a visa (last updated 9 December 2024)",
+    "url": "https://embamex.sre.gob.mx/canada/index.php/en/sconeng/11352-visitorsnovisarequired"
+   }
+  ],
+  "IE": [
+   {
+    "ad": "Government of Ireland: List of Visa Required / Non Visa Required Nationalities (12 May 2025)",
+    "url": "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf"
+   },
+   {
+    "ad": "Immigration Service Delivery (Ireland): Visa and non-visa required nationalities",
+    "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/visa-non-visa-required-nationalities/"
+   },
+   {
+    "ad": "GOV.UK foreign travel advice: Ireland, entry requirements",
+    "url": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements"
+   }
+  ],
+  "AD": [
+   {
+    "ad": "Govern d'Andorra, Ministry of Foreign Affairs: Travel to Andorra",
+    "url": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra"
+   },
+   {
+    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
+    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
+   },
+   {
+    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
+    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
+   }
+  ],
+  "JM": [
+   {
+    "ad": "Passport, Immigration and Citizenship Agency of Jamaica (Visa Unit): Country listing, entry visa requirements (updated 13 March 2025)",
+    "url": "https://embwashington.mfaft.gov.jm/pdf/Country-Listing-March-3-2025.pdf"
    }
   ],
   "CL": [
@@ -255,127 +657,37 @@
     "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
    }
   ],
-  "DO": [
-   {
-    "ad": "Ministry of Tourism of the Dominican Republic: Entry requirements",
-    "url": "https://www.godominicanrepublic.com/travel/entry-requirements"
-   }
-  ],
-  "AD": [
-   {
-    "ad": "Govern d'Andorra, Ministry of Foreign Affairs: Travel to Andorra",
-    "url": "https://www.govern.ad/en/ministries-and-secretaries-of-state/ministry-of-foreign-affairs/travel-to-andorra"
-   },
-   {
-    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
-    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
-    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
-   },
-   {
-    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
-    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
-    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
-   }
-  ],
-  "UY": [
-   {
-    "ad": "Ministry of the Interior of Uruguay: Visa regime for admission (19 August 2025)",
-    "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision"
-   }
-  ],
-  "TR": [
-   {
-    "ad": "T.C. Dışişleri Bakanlığı, Visa information for foreigners",
-    "ad_en": "Ministry of Foreign Affairs of Türkiye: Visa information for foreigners",
-    "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
-   },
-   {
-    "ad": "T.C. e-Vize resmî sitesi",
-    "ad_en": "Republic of Türkiye official e-Visa website",
-    "url": "https://www.evisa.gov.tr"
-   }
-  ],
-  "BA": [
-   {
-    "ad": "Ministry of Foreign Affairs of Bosnia and Herzegovina: Visa (country entries)",
-    "url": "https://mvp.gov.ba/en/visa"
-   }
-  ],
-  "KR": [
-   {
-    "ad": "Republic of Korea, K-ETA official website: Eligible countries",
-    "url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do"
-   },
-   {
-    "ad": "Republic of Korea, K-ETA official website: Notice (23 November 2026), exemption until 31 December 2027",
-    "url": "https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884"
-   },
-   {
-    "ad": "Embassy of the Republic of Korea in Singapore: Temporary exemption of K-ETA for 22 countries/regions (29 March 2023)",
-    "url": "https://overseas.mofa.go.kr/sg-en/brd/m_2435/view.do?seq=761438"
-   }
-  ],
-  "SA": [
-   {
-    "ad": "Saudi Arabia official eVisa portal (Visit Saudi)",
-    "url": "https://visa.visitsaudi.com/"
-   }
-  ],
   "MY": [
    {
     "ad": "Immigration Department of Malaysia: Visa requirement by country",
     "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"
    }
   ],
-  "VN": [
+  "UA": [
    {
-    "ad": "Ministry of Foreign Affairs of Viet Nam: Viet Nam's visa exemption list (30 June 2025)",
-    "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html"
-   }
-  ],
-  "AU": [
-   {
-    "ad": "Australian Department of Home Affairs: Subclass 651 eVisitor (eligible passports)",
-    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651"
+    "ad": "Ministry of Foreign Affairs of Ukraine: Entry regime to Ukraine for foreign citizens (as of 8 June 2023)",
+    "url": "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens"
    },
    {
-    "ad": "Australian Department of Home Affairs: Subclass 601 Electronic Travel Authority (eligible passports)",
-    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601"
+    "ad": "GOV.UK foreign travel advice: Ukraine, entry requirements (3 December 2026)",
+    "url": "https://www.gov.uk/foreign-travel-advice/ukraine/entry-requirements"
    }
   ],
-  "ME": [
+  "AR": [
    {
-    "ad": "Government of Montenegro (27 July 2026): visa policy aligned with the EU",
-    "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa"
+    "ad": "Dirección Nacional de Migraciones (Argentina): Régimen de Visas",
+    "url": "https://www.migraciones.gob.ar/accesible/indexdnm.php?visas"
    },
    {
-    "ad": "Government of Montenegro: Do I need a visa for Montenegro? (27 March 2025)",
-    "url": "https://www.gov.me/en/article/visas"
+    "ad": "Dirección Nacional de Migraciones (Argentina): Autorización de Viaje Electrónica (AVE)",
+    "url": "https://www.migraciones.gob.ar/ave/index.htm"
    },
    {
-    "ad": "Government of Montenegro: Decree on Visa Regime (text)",
-    "url": "https://wapi.gov.me/download/7f39896f-8462-4c44-b5d5-3b2e34db3432?version=1.0"
+    "ad": "Argentina.gob.ar: Extranjeros",
+    "url": "https://www.argentina.gob.ar/node/10256"
    }
   ],
-  "GE": [
-   {
-    "ad": "Georgian National Tourism Administration: Visa application (countries whose citizens do not require a visa)",
-    "url": "https://georgia.travel/coming-to-georgia/georgia-travel-visa-application"
-   }
-  ],
-  "JM": [
-   {
-    "ad": "Passport, Immigration and Citizenship Agency of Jamaica (Visa Unit): Country listing, entry visa requirements (updated 13 March 2025)",
-    "url": "https://embwashington.mfaft.gov.jm/pdf/Country-Listing-March-3-2025.pdf"
-   }
-  ],
-  "MA": [
-   {
-    "ad": "Ministry of Foreign Affairs of Morocco, consular portal: Countries whose nationals are exempt from entry visas",
-    "url": "https://www.consulat.ma/fr/liste-des-pays-dont-les-ressortissants-sont-dispenses-du-visa-dentree-au-maroc"
-   }
-  ],
-  "schengen": [
+  "VA": [
    {
     "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
     "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
@@ -401,124 +713,6 @@
     "url": "https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm"
    }
   ],
-  "AR": [
-   {
-    "ad": "Dirección Nacional de Migraciones (Argentina): Régimen de Visas",
-    "url": "https://www.migraciones.gob.ar/accesible/indexdnm.php?visas"
-   },
-   {
-    "ad": "Dirección Nacional de Migraciones (Argentina): Autorización de Viaje Electrónica (AVE)",
-    "url": "https://www.migraciones.gob.ar/ave/index.htm"
-   },
-   {
-    "ad": "Argentina.gob.ar: Extranjeros",
-    "url": "https://www.argentina.gob.ar/node/10256"
-   }
-  ],
-  "ZA": [
-   {
-    "ad": "Department of International Relations and Cooperation (South Africa): Passport holders exempt from South African visas",
-    "url": "https://dirco.gov.za/canberra/visa-countries/"
-   }
-  ],
-  "BY": [
-   {
-    "ad": "Ministry of Foreign Affairs of Belarus: Visa-free entry for citizens of a number of European countries",
-    "url": "https://mfa.gov.by/en/visa/freemove/europe/"
-   }
-  ],
-  "ID": [
-   {
-    "ad": "Directorate General of Immigration, Indonesia: Visa FAQ (e-VOA list)",
-    "url": "https://www.imigrasi.go.id/faq/visa?lang=en-US"
-   }
-  ],
-  "MX": [
-   {
-    "ad": "Instituto Nacional de Migración (Mexico): Countries and regions that do not require a visa",
-    "url": "https://www.gob.mx/cms/uploads/attachment/file/895139/PAI_SES_QUE_NO_REQUIEREN_VISA.pdf"
-   },
-   {
-    "ad": "Instituto Nacional de Migración (Mexico): Countries and regions that require a visa, and documents accepted instead of a visa",
-    "url": "https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/"
-   },
-   {
-    "ad": "Embassy of Mexico in Canada: Visitors who do not require a visa (last updated 9 December 2024)",
-    "url": "https://embamex.sre.gob.mx/canada/index.php/en/sconeng/11352-visitorsnovisarequired"
-   }
-  ],
-  "GB": [
-   {
-    "ad": "GOV.UK, Immigration Rules Appendix Visitor: Visa national list",
-    "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list"
-   },
-   {
-    "ad": "GOV.UK, Check if you can get an electronic travel authorisation (ETA)",
-    "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta"
-   }
-  ],
-  "NZ": [
-   {
-    "ad": "Immigration New Zealand: Visa waiver countries and territories",
-    "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/"
-   }
-  ],
-  "SG": [
-   {
-    "ad": "Immigration & Checkpoints Authority of Singapore: Visa requirements (updated 25 November 2026)",
-    "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
-   }
-  ],
-  "UG": [
-   {
-    "ad": "Uganda Directorate of Citizenship and Immigration Control: Visa exempt countries or regions",
-    "url": "https://www.immigration.go.ug/node/194"
-   }
-  ],
-  "AZ": [
-   {
-    "ad": "Ministry of Foreign Affairs of Azerbaijan: ASAN Visa",
-    "url": "https://mfa.gov.az/en/category/visa/asan-visa"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs of Azerbaijan: press release No:272/25 (24 June 2025), visa exemption agreement with China",
-    "url": "https://mfa.gov.az/en/news/no27225"
-   }
-  ],
-  "MZ": [
-   {
-    "ad": "Republic of Mozambique: Decree 10/2023 of 31 March (Boletim da República, Series I, No. 63), visa exemption for 29 countries",
-    "url": "https://mozambiquehighcommission.org.uk/files/br_63_i_serie_2023-2[1].pdf"
-   }
-  ],
-  "AE": [
-   {
-    "ad": "Ministry of Foreign Affairs of the United Arab Emirates: Visa exemptions for non-citizens",
-    "url": "https://www.mofa.gov.ae/en/visa-exemptions-for-non-citizen"
-   },
-   {
-    "ad": "UAE Government portal (u.ae): Visa and Emirates ID (updated 13 July 2026)",
-    "url": "https://u.ae/en/information-and-services/visa-and-emirates-id"
-   },
-   {
-    "ad": "GDRFA Dubai: Visa on arrival for citizens of the Republic of India residing in the US, UK and EU countries",
-    "url": "https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8"
-   },
-   {
-    "ad": "UAE Ministry of Foreign Affairs (25 June 2026): Visa on arrival for nationals of six countries residing outside their home countries",
-    "url": "https://www.mofa.gov.ae/en/mediahub/news/2026/6/25/uae-grants-visa-on-arrival"
-   }
-  ],
-  "MK": [
-   {
-    "ad": "Ministry of Foreign Affairs and Foreign Trade of North Macedonia: Visa requirements for entering the Republic of North Macedonia",
-    "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/informacii-za-vlez-vo-rsm"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs and Foreign Trade of North Macedonia: Do you need a visa?",
-    "url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/dali-ti-e-potrebna-viza"
-   }
-  ],
   "AM": [
    {
     "ad": "Ministry of Foreign Affairs of Armenia: countries unilaterally exempt from the visa requirement (2 February 2024)",
@@ -533,98 +727,20 @@
     "url": "https://www.mfa.am/filemanager/consular/visa/2025/2025-12-30-LIST-OF-COUNTRIES-TEMPORARY-VISA-EXEMPTION.pdf"
    }
   ],
-  "KE": [
+  "TN": [
    {
-    "ad": "Republic of Kenya, official eTA website: How to apply (who needs an eTA and exemptions)",
-    "url": "https://etakenya.go.ke/how-to-apply"
-   }
-  ],
-  "QA": [
-   {
-    "ad": "Visit Qatar (Qatar Tourism): Visas and visa check",
-    "url": "https://visitqatar.com/intl-en/plan-your-trip/visas"
-   }
-  ],
-  "IE": [
-   {
-    "ad": "Government of Ireland: List of Visa Required / Non Visa Required Nationalities (12 May 2025)",
-    "url": "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf"
+    "ad": "Ministry of Foreign Affairs of Tunisia: Visa",
+    "url": "https://www.diplomatie.gov.tn/visa"
    },
    {
-    "ad": "Immigration Service Delivery (Ireland): Visa and non-visa required nationalities",
-    "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/visa-non-visa-required-nationalities/"
-   },
-   {
-    "ad": "GOV.UK foreign travel advice: Ireland, entry requirements",
-    "url": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements"
+    "ad": "Ministry of Foreign Affairs of Tunisia: Visa regime with third countries (document dated 2023)",
+    "url": "https://back.diplomatie.gov.tn/storage/files/P5nMb6XXgrCwfKkpTn1HGTz6gglY8yKxRzvDd2Fp.pdf"
    }
   ],
-  "MV": [
+  "AO": [
    {
-    "ad": "High Commission of the Maldives, London: Visa and passport information (2 July 2026)",
-    "url": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"
-   },
-   {
-    "ad": "Maldives Immigration: Tourist visa requirements and process",
-    "url": "https://www.immigration.gov.mv/visa/tourist-visa"
-   }
-  ],
-  "AL": [
-   {
-    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime for foreigners",
-    "url": "https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/"
-   },
-   {
-    "ad": "Ministry for Europe and Foreign Affairs of Albania: Visa regime by country",
-    "url": "https://punetejashtme.gov.al/en/informacione-mbi-regjimin-e-vizave-te-shtetasve-te-huaj/"
-   }
-  ],
-  "BS": [
-   {
-    "ad": "Ministry of Foreign Affairs of The Bahamas: Visa information for foreigners (visa requirements by country)",
-    "url": "https://mofa.gov.bs/visa-information-for-foreigners/"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs of The Bahamas: Who needs visas to enter The Bahamas",
-    "url": "https://mofa.gov.bs/consular-services/needs-visas-enter-bahamas/"
-   }
-  ],
-  "BR": [
-   {
-    "ad": "Ministry of Foreign Affairs of Brazil: Entry visas to Brazil (8 April 2025)",
-    "url": "https://cop30.br/en/cop30-services/visa/2025-04_entry-visas-to-brazil_en.pdf/@@download/file"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs of Brazil: Electronic Visitor Visa (e-Visa) for U.S., Canadian and Australian citizens",
-    "url": "https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa"
-   }
-  ],
-  "EG": [
-   {
-    "ad": "Egypt e-Visa Portal (Government of Egypt): FAQ",
-    "url": "https://visa2egypt.gov.eg/eVisa/FAQ"
-   }
-  ],
-  "MC": [
-   {
-    "ad": "Gouvernement Princier de Monaco: Staying in Monaco (last updated 3 March 2023)",
-    "url": "https://monservicepublic.gouv.mc/en/themes/transport-and-mobility/travelling-abroad/visit-monaco/staying-in-monaco"
-   },
-   {
-    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
-    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
-    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
-   },
-   {
-    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
-    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
-    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
-   }
-  ],
-  "IN": [
-   {
-    "ad": "Government of India, Indian Visa Online: e-Visa eligible countries",
-    "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+    "ad": "Government of Angola, official portal: Angola exempts citizens of 98 countries from tourist visas (Presidential Decree 189/23, 2 October 2023)",
+    "url": "https://governo.gov.ao/noticias/1046/governo/decreto-presidencial/angola-isenta-cidadaos-de-98-paises-de-vistos-de-turismo"
    }
   ],
   "US": [
@@ -647,118 +763,6 @@
    {
     "ad": "eCFR: 8 CFR 212.1(d), Citizens of the Freely Associated States",
     "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-212/section-212.1"
-   }
-  ],
-  "RS": [
-   {
-    "ad": "Ministry of Foreign Affairs of Serbia: Visa regime (by state)",
-    "url": "https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-regime"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs of Serbia: Visa requirements",
-    "url": "https://mfa.gov.rs/en/citizens/travel-serbia/visa-requirements"
-   }
-  ],
-  "VA": [
-   {
-    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
-    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
-    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
-   },
-   {
-    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
-    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
-    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
-   }
-  ],
-  "XK": [
-   {
-    "ad": "Embassies of the Republic of Kosovo (Ministry of Foreign Affairs and Diaspora): Visas (last modified 13 November 2025)",
-    "url": "https://ambasadat.net/visas/"
-   }
-  ],
-  "AG": [
-   {
-    "ad": "Antigua and Barbuda Tourism Authority: Visa requirements",
-    "url": "https://www.visitantiguabarbuda.com/visa-requirements"
-   }
-  ],
-  "SM": [
-   {
-    "ad": "GOV.UK foreign travel advice: San Marino, entry requirements",
-    "url": "https://www.gov.uk/foreign-travel-advice/san-marino/entry-requirements"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs Singapore: San Marino travel page (updated 11 December 2026)",
-    "url": "https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/san-marino/"
-   },
-   {
-    "ad": "AB Tüzüğü 2018/1806 (konsolide metin 30.12.2025), Ek I ve Ek II",
-    "ad_en": "Regulation (EU) 2018/1806 (consolidated text of 30 December 2025), Annexes I and II",
-    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230"
-   },
-   {
-    "ad": "EUR-Lex özet: AB vize muafiyeti anlaşmaları ve yürürlük tarihleri",
-    "ad_en": "EUR-Lex summary: EU visa waiver agreements and dates of entry into force",
-    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html"
-   }
-  ],
-  "CA": [
-   {
-    "ad": "Government of Canada (IRCC), What you need to enter Canada",
-    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html"
-   },
-   {
-    "ad": "Government of Canada (IRCC), eTA: Citizens from some visa-required countries",
-    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html"
-   }
-  ],
-  "AO": [
-   {
-    "ad": "Government of Angola, official portal: Angola exempts citizens of 98 countries from tourist visas (Presidential Decree 189/23, 2 October 2023)",
-    "url": "https://governo.gov.ao/noticias/1046/governo/decreto-presidencial/angola-isenta-cidadaos-de-98-paises-de-vistos-de-turismo"
-   }
-  ],
-  "UA": [
-   {
-    "ad": "Ministry of Foreign Affairs of Ukraine: Entry regime to Ukraine for foreign citizens (as of 8 June 2023)",
-    "url": "https://mfa.gov.ua/en/consular-affairs/entry-and-stay-foreigners-ukraine/entry-regime-ukraine-foreign-citizens"
-   },
-   {
-    "ad": "GOV.UK foreign travel advice: Ukraine, entry requirements (3 December 2026)",
-    "url": "https://www.gov.uk/foreign-travel-advice/ukraine/entry-requirements"
-   }
-  ],
-  "JP": [
-   {
-    "ad": "Ministry of Foreign Affairs of Japan, Exemption of Visa (Short-Term Stay) (1 September 2025)",
-    "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"
-   }
-  ],
-  "TH": [
-   {
-    "ad": "Ministry of Foreign Affairs of Thailand: Thai e-Visa official website (visa checker)",
-    "url": "https://www.thaievisa.go.th/"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs of Thailand: The revision of Thailand's visa exemption and VoA schemes, 2026 (22 May 2026)",
-    "url": "https://image.mfa.go.th/mfa/0/wdW3FTtVMc/2026-05-22/ตารางทบทวนมาตรการ_ver._eng.pdf"
-   }
-  ],
-  "MD": [
-   {
-    "ad": "Ministry of Foreign Affairs of the Republic of Moldova: Visa regime for foreigners",
-    "url": "https://www.mfa.gov.md/en/node/1289"
-   }
-  ],
-  "TN": [
-   {
-    "ad": "Ministry of Foreign Affairs of Tunisia: Visa",
-    "url": "https://www.diplomatie.gov.tn/visa"
-   },
-   {
-    "ad": "Ministry of Foreign Affairs of Tunisia: Visa regime with third countries (document dated 2023)",
-    "url": "https://back.diplomatie.gov.tn/storage/files/P5nMb6XXgrCwfKkpTn1HGTz6gglY8yKxRzvDd2Fp.pdf"
    }
   ],
   "turk-vatandaslari": [

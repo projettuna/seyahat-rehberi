@@ -503,3 +503,4 @@ select option,select optgroup{color:#111;background:#fff}
 
 /* uzun ülke adı telefonda bölünmesin (çapraz M6, 11.12.2026) */
 .chero .ctop h1.lg{font-size:clamp(24px,7vw,3.6rem)}
+@media (max-width:480px){.chero .ctop>.flag.big{align-self:flex-start;margin-top:56px}}

@@ -40,9 +40,9 @@ const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.te
         if (window.plFitAll) window.plFitAll();
         // Kadraj değişince yeni döşemeler iner: hepsi gelene kadar (en çok 12 sn) bekle.
         const t0 = Date.now();
-        while (Date.now() - t0 < 12000) { await new Promise(r => setTimeout(r, 400)); const ts = [...document.querySelectorAll(".pg .leaflet-tile")]; if (ts.length && ts.every(x => x.complete && x.naturalWidth > 0)) break;
-          // Tek döşeme ağ hatasıyla düşerse (11.12: Oslo #1 7/8) en çok 2 kez yeniden iste.
-          ts.filter(x => x.complete && !x.naturalWidth && +(x.dataset.rt || 0) < 2).forEach(x => { x.dataset.rt = +(x.dataset.rt || 0) + 1; x.src = x.src.replace(/([?&])rt=\d+/, "").replace(/[?&]$/, "") + (x.src.includes("?") ? "&" : "?") + "rt=" + x.dataset.rt; }); }
+        while (Date.now() - t0 < (document.querySelector(".pg .leaflet-tile[data-rt]") ? 30000 : 12000)) { await new Promise(r => setTimeout(r, 400)); const ts = [...document.querySelectorAll(".pg .leaflet-tile")]; if (ts.length && ts.every(x => x.complete && x.naturalWidth > 0)) break;
+          // Tek döşeme ağ hatasıyla düşerse (11.12: Oslo #1 7/8) en çok 5 kez, 2,5 sn arayla yeniden iste (bekleme 30 sn'ye uzar).
+          ts.filter(x => x.complete && !x.naturalWidth && +(x.dataset.rt || 0) < 5 && Date.now() - +(x.dataset.rtt || 0) > 2500).forEach(x => { x.dataset.rtt = Date.now(); x.dataset.rt = +(x.dataset.rt || 0) + 1; x.src = x.src.replace(/([?&])rt=\d+/, "").replace(/[?&]$/, "") + (x.src.includes("?") ? "&" : "?") + "rt=" + x.dataset.rt; }); }
         await new Promise(r => setTimeout(r, 500));
       });
       // Denetim: her rota haritasında bütün durak işaretleri harita kutusunun içinde olmalı.

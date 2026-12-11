@@ -168,8 +168,9 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   p.off('pageerror',h1);p.off('response',h2);
   const o=olc[0];if(!o){ekle('G2 kirik',L,yol,'sayfa ölçülemedi',P);return null}
   // B1: içerik alanı boş kalamaz (modül çerçevesi boş/beyaz, ana bölüm metinsiz, "yüklenemedi" mesajı)
+  // Uzunluk: Çince/Japonca/Korece karakter 2 sayılır (yoğun yazım; zh'de 45 karakterlik "yalnız Türkiye için" notu yanlış alarm veriyordu, 11.12).
   const bo=await p.evaluate(()=>{const m=document.querySelector('main');const fr=[...document.querySelectorAll('iframe.frame')].filter(e=>e.checkVisibility&&e.checkVisibility());
-    const sb=document.body.classList.contains('statik')&&document.querySelector('#seoblok');return{mt:sb?(sb.innerText||'').trim().length:m?(m.innerText||'').trim().length:0,ft:fr.map(f=>{try{return(f.contentDocument.body.innerText||'').trim().length}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
+    const sb=document.body.classList.contains('statik')&&document.querySelector('#seoblok');const U=s=>{s=(s||'').trim();const c=s.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g);return s.length+(c?c.length:0)};return{mt:sb?U(sb.innerText):m?U(m.innerText):0,ft:fr.map(f=>{try{return U(f.contentDocument.body.innerText)}catch(e){return -1}}),fail:!!document.querySelector('.modfail')}}).catch(()=>null);
   if(bo){if(bo.fail)ekle('B1 bos-icerik',L,yol,'modül yüklenemedi mesajı görünüyor',P);for(const n of bo.ft)if(n<40)ekle('B1 bos-icerik',L,yol,'modül alanı boş ('+n+' karakter metin)',P);if(!bo.ft.length&&!bo.fail&&bo.mt<60)ekle('B1 bos-icerik',L,yol,'içerik alanı boş ('+bo.mt+' karakter metin)',P)}
   // GORUNTU=<klasör>: ana sayfanın ekran görüntüsü (canlı doğrulama, capraz-canli.yml)
   if(process.env.GORUNTU&&tur==='ana'){fs.mkdirSync(process.env.GORUNTU,{recursive:true});await p.waitForTimeout(1200);await p.screenshot({path:path.join(process.env.GORUNTU,P+'-'+L+(mob?'-'+mob:'')+'.png')}).catch(()=>{})}

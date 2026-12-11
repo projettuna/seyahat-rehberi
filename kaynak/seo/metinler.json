@@ -279,48 +279,59 @@
  },
  "ulke": {
   "tr": [
-   "{c} Seyahat Rehberi: Vize, Konsolosluk, Acil Numara ({y})",
-   "{c} için Türk pasaportuyla vize durumu, başvuru yeri, Türk temsilcilikleri, Türkiye'ye giriş kuralı, acil numara ve resmi seyahat tavsiyesi; her bilgi resmi kaynaklı."
+   "{c} Seyahat Rehberi ve Vize Şartları ({y})",
+   "{c} için pasaportuna göre vize şartları, gezilecek yerler, nerede kalınır, ulaşım, temsilcilikler ve acil numaralar; her bilgi resmî kaynaklı.",
+   "{c} için pasaportuna göre vize şartları, temsilcilikler, acil numaralar ve resmî seyahat uyarıları; her bilgi resmî kaynaklı."
   ],
   "en": [
-   "{c} Travel Guide: Visa, Embassies, Emergency Number ({y})",
-   "{c}: visa rules for Türkiye, Turkish embassies and consulates, emergency number and official travel advice, each linked to an official source."
+   "{c} Travel Guide & Visa Requirements ({y})",
+   "{c} visa requirements for your passport, top sights, where to stay, getting around, embassies and emergency numbers. Every fact is linked to an official source.",
+   "{c} visa requirements for your passport, embassies, emergency numbers and official travel advice. Every fact is linked to an official source."
   ],
   "de": [
-   "{c} Reiseinfos: Visum, Botschaften, Notruf ({y})",
-   "{c}: Visumregeln für die Türkei, türkische Vertretungen, Notrufnummer und amtliche Reisehinweise, jeweils mit amtlicher Quelle."
+   "{c} Reiseführer & Einreisebestimmungen ({y})",
+   "{c}: Visum- und Einreisebestimmungen für Ihren Pass, Sehenswürdigkeiten, Unterkünfte, Verkehr, Botschaften und Notrufnummern, jeweils mit amtlicher Quelle.",
+   "{c}: Visum- und Einreisebestimmungen für Ihren Pass, Botschaften, Notrufnummern und amtliche Reisehinweise, jeweils mit amtlicher Quelle."
   ],
   "fr": [
-   "{c} : visa, ambassades, numéro d'urgence ({y})",
-   "{c} : règles de visa pour la Turquie, représentations turques, numéro d'urgence et conseils officiels aux voyageurs, avec sources officielles."
+   "{c} : guide de voyage et conditions de visa ({y})",
+   "{c} : conditions de visa selon votre passeport, sites à voir, où loger, transports, ambassades et numéros d'urgence, avec sources officielles.",
+   "{c} : conditions de visa selon votre passeport, ambassades, numéros d'urgence et conseils officiels aux voyageurs, avec sources officielles."
   ],
   "nl": [
-   "{c} reisinformatie: visum, ambassades, alarmnummer ({y})",
-   "{c}: visumregels voor Turkije, Turkse vertegenwoordigingen, alarmnummer en officieel reisadvies, met officiële bronnen."
+   "{c} reisgids en visumvereisten ({y})",
+   "{c}: visumvereisten voor uw paspoort, bezienswaardigheden, waar te verblijven, vervoer, ambassades en alarmnummers, met officiële bronnen.",
+   "{c}: visumvereisten voor uw paspoort, ambassades, alarmnummers en officieel reisadvies, met officiële bronnen."
   ],
   "es": [
-   "{c}: visado, embajadas y número de emergencia ({y})",
-   "{c}: requisitos de visado para Turquía, representaciones turcas, número de emergencia y recomendaciones oficiales de viaje, con fuentes oficiales."
+   "{c}: guía de viaje y requisitos de visado ({y})",
+   "{c}: requisitos de visado según tu pasaporte, qué ver, dónde alojarse, transporte, embajadas y números de emergencia, con fuentes oficiales.",
+   "{c}: requisitos de visado según tu pasaporte, embajadas, números de emergencia y recomendaciones oficiales de viaje, con fuentes oficiales."
   ],
   "it": [
-   "{c}: visto, ambasciate e numero di emergenza ({y})",
-   "{c}: regole sul visto per la Turchia, rappresentanze turche, numero di emergenza e avvisi ufficiali di viaggio, con fonti ufficiali."
+   "{c}: guida di viaggio e requisiti per il visto ({y})",
+   "{c}: requisiti per il visto in base al passaporto, cosa vedere, dove dormire, trasporti, ambasciate e numeri di emergenza, con fonti ufficiali.",
+   "{c}: requisiti per il visto in base al passaporto, ambasciate, numeri di emergenza e avvisi ufficiali di viaggio, con fonti ufficiali."
   ],
   "ru": [
-   "{c}: визы, посольства, экстренный номер ({y})",
-   "{c}: визовые правила для Турции, турецкие представительства, экстренный номер и официальные рекомендации, со ссылками на источники."
+   "{c}: путеводитель и визовые требования ({y})",
+   "{c}: визовые требования для вашего паспорта, достопримечательности, где остановиться, транспорт, посольства и экстренные номера, со ссылками на официальные источники.",
+   "{c}: визовые требования для вашего паспорта, посольства, экстренные номера и официальные рекомендации, со ссылками на официальные источники."
   ],
   "ar": [
-   "{c}: التأشيرة والسفارات ورقم الطوارئ ({y})",
-   "{c}: قواعد تأشيرة تركيا، البعثات التركية، رقم الطوارئ ونصائح السفر الرسمية، مع المصادر الرسمية."
+   "{c}: دليل السفر ومتطلبات التأشيرة ({y})",
+   "{c}: متطلبات التأشيرة حسب جواز سفرك، أبرز المعالم، أماكن الإقامة، التنقل، السفارات وأرقام الطوارئ، مع مصادر رسمية.",
+   "{c}: متطلبات التأشيرة حسب جواز سفرك، السفارات، أرقام الطوارئ ونصائح السفر الرسمية، مع مصادر رسمية."
   ],
   "zh": [
-   "{c}旅行指南：签证、使领馆、紧急电话（{y}）",
-   "{c}：土耳其签证规定、土耳其驻外使领馆、紧急电话和官方旅行建议，均附官方来源。"
+   "{c}旅行指南与签证要求（{y}）",
+   "{c}：按护照查看签证要求、主要景点、住宿区域、交通、使领馆和紧急电话，均附官方来源。",
+   "{c}：按护照查看签证要求、使领馆、紧急电话和官方旅行建议，均附官方来源。"
   ],
   "ja": [
-   "{c}渡航ガイド：ビザ・大使館・緊急番号（{y}年）",
-   "{c}：トルコのビザ規定、トルコ大使館・領事館、緊急番号、公式の渡航情報。すべて公式の出典付き。"
+   "{c}旅行ガイドとビザ要件（{y}年）",
+   "{c}：パスポート別のビザ要件、見どころ、宿泊エリア、交通、大使館、緊急番号。すべて公式の出典付き。",
+   "{c}：パスポート別のビザ要件、大使館、緊急番号、公式の渡航情報。すべて公式の出典付き。"
   ]
  },
  "sihirbaz": {

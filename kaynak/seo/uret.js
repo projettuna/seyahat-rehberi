@@ -215,7 +215,7 @@ if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.u
   for (const l of LANGS) {
     let c; try { c = l === 'tr' ? (o.ad || new Intl.DisplayNames(['tr'], {type: 'region'}).of(iso)) : new Intl.DisplayNames([l], {type: 'region'}).of(iso); } catch (e) { c = o.en || o.ad; }
     const t = M.ulke[l] || M.ulke.en;
-    add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill(t[1], {c}),
+    add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill((t[2] && !fs.existsSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'))) ? t[2] : t[1], {c}),
       crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol,
       hero: fs.existsSync(path.join(OUT, 'foto', iso.toLowerCase() + '-800.webp')) ? '/foto/' + iso.toLowerCase() : null});
   }

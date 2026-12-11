@@ -36,8 +36,8 @@ def write(rel, s):
 yeni = []  # (path, alts)
 # 1) Şehir sayfaları
 SEH = []
-T = {'tr': ('{s} Gezi Rehberi: Gezilecek Yerler, Rotalar, Nerede Kalınır ({y})', '{s} ({c}): gezilecek yerler, haritalı rotalar, hangi semtte kalınır, ne yenir ve şehir içi ulaşım. Her bilgi kaynaklı.'),
-     'en': ('{s} Travel Guide: Sights, Routes, Where to Stay ({y})', '{s} ({c}): sights, routes on a map, which area to stay in, what to eat and getting around. Every fact is sourced.')}
+T = {'tr': ('{s} Gezi Rehberi: Gezilecek Yerler, Rotalar, Nerede Kalınır ({y})', '{s} ({c}): gezilecek yerler, haritalı rotalar, hangi semtte kalınır, ne yenir, şehir içi ulaşım ve {c} vize şartları. Her bilgi kaynaklı.'),
+     'en': ('{s} Travel Guide: Sights, Routes, Where to Stay ({y})', '{s} ({c}): sights, routes on a map, which area to stay in, what to eat, getting around and {c} visa requirements. Every fact is sourced.')}
 for f in sorted(glob.glob('veri/ulke-rehber/[A-Z][A-Z].json')):
     iso = os.path.basename(f)[:2]; d = json.load(open(f, encoding='utf-8')); z = d.get('zengin') or {}
     for b in z.get('bolgeler', []):

@@ -990,7 +990,7 @@ function viewCity(iso, id){
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).split(/(?<=\.)\s/)[0])+'</li>');
   (RH.havalimanlari||[]).filter(a=>a && a.bolge===id && ltAd(a)).slice(0,2).forEach(a=>fc.push('<li><b>'+esc(zu("hvT"))+'</b>'+esc(ltAd(a))+(a.iata?' ('+esc(a.iata)+')':'')+'</li>'));
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+cvzBox(iso, 1)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>'+icsBox(iso, id, cn)+'</div></div>';
+  h += '<div class="stintro">'+cvzBox(iso, 1)+ilk60(iso)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>'+icsBox(iso, id, cn)+'</div></div>';
   const S = [];
   { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -1074,6 +1074,7 @@ function viewCountry(iso){
   const pf = RS.from || "", trp = pf==="TR", RH = urh(iso), pr = RH.pratik || {};
   // Pasaport ayarı: "Pasaportum: [bayrak] Almanya · değiştir". Bütün satır yerel seçiciyi açar (dokunma alanı 44 px).
   h += pf ? '</section>' : '<div class="ppbar"><span class="ppl">'+esc(uu("rtFrom"))+'</span><label class="ppsel">'+(pf?flag(pf):'<span class="flag any">'+ico("pasaport")+'</span>')+'<b>'+esc(pf?cName(pf):uu("pickPass"))+'</b>'+(pf?'<span class="ppchg">'+esc(uu("ppChange"))+'</span>':'')+'<select id="cpass" aria-label="'+esc(uu("rtFrom"))+'">'+(pf?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(pf)+'</select></label>'+(pf?'':'<span class="pphelp">'+esc(uu("ppPickMe"))+'</span>')+'</div></section>';
+  h += ilk60(iso);
   // Bölüm atlama çipleri sonda eklenir (yalnız görünen bölümler).
   const S = [], Z = RH.zengin || {};
   // 0) Tanıtım
@@ -1353,6 +1354,29 @@ function vzCevap(mod){ const f = RS.from; if ((mod!=="vize" && mod!=="vize-giris
   return '<section class="vzcevap"><p class="eyebrow">'+flag(f)+' '+esc(cName(f))+' '+dAr()+' '+esc(cName("TR"))+'</p>'+ppNoTr(f, "TR", cName("TR"))+'<a class="lrow" href="/'+L+'/ulke-tr/#vize"><span>'+esc(cName("TR"))+' · '+esc(uu("secVisa"))+'</span>'+ico("arrow","arrow")+'</a></section>'; }
 // Denetim 6.12 (pr196 #1): ülke sayfasında giriş cevabı ülke adının hemen altında tek satır; ayrıntı "Giriş ve vize" bölümünde.
 const dilAd = k => { try { return new Intl.DisplayNames([L],{type:"language"}).of(k); } catch(e){ return k; } };
+// "İlk 60 saniye" kutusu (Tuna 11.12): para, acil numara, yerel saat. Saat dilimi: IANA tz veritabanı.
+const I60TZ = {AD:"Europe/Andorra",AL:"Europe/Tirane",AT:"Europe/Vienna",BA:"Europe/Sarajevo",BE:"Europe/Brussels",BG:"Europe/Sofia",CH:"Europe/Zurich",CY:"Asia/Nicosia",CZ:"Europe/Prague",DE:"Europe/Berlin",DK:"Europe/Copenhagen",EE:"Europe/Tallinn",ES:"Europe/Madrid",FI:"Europe/Helsinki",FR:"Europe/Paris",GB:"Europe/London",GR:"Europe/Athens",HR:"Europe/Zagreb",HU:"Europe/Budapest",IE:"Europe/Dublin",IS:"Atlantic/Reykjavik",IT:"Europe/Rome",LI:"Europe/Vaduz",LT:"Europe/Vilnius",LU:"Europe/Luxembourg",LV:"Europe/Riga",MC:"Europe/Monaco",MD:"Europe/Chisinau",ME:"Europe/Podgorica",MK:"Europe/Skopje",MT:"Europe/Malta",NL:"Europe/Amsterdam",NO:"Europe/Oslo",PL:"Europe/Warsaw",PT:"Europe/Lisbon",RO:"Europe/Bucharest",RS:"Europe/Belgrade",SE:"Europe/Stockholm",SI:"Europe/Ljubljana",SK:"Europe/Bratislava",SM:"Europe/San_Marino",TR:"Europe/Istanbul",XK:"Europe/Belgrade",VA:"Europe/Vatican"};
+const I60L = {t:{tr:"İlk 60 saniye",en:"First 60 seconds",de:"Die ersten 60 Sekunden",fr:"Les 60 premières secondes",nl:"De eerste 60 seconden",es:"Los primeros 60 segundos",it:"I primi 60 secondi",ru:"Первые 60 секунд",ar:"أول 60 ثانية",zh:"最初60秒",ja:"最初の60秒"},
+ para:{tr:"Para",en:"Money",de:"Geld",fr:"Monnaie",nl:"Geld",es:"Dinero",it:"Valuta",ru:"Валюта",ar:"العملة",zh:"货币",ja:"通貨"},
+ acil:{tr:"Acil",en:"Emergency",de:"Notruf",fr:"Urgences",nl:"Noodnummer",es:"Emergencias",it:"Emergenze",ru:"Экстренный номер",ar:"الطوارئ",zh:"紧急电话",ja:"緊急番号"},
+ saat:{tr:"Yerel saat",en:"Local time",de:"Ortszeit",fr:"Heure locale",nl:"Lokale tijd",es:"Hora local",it:"Ora locale",ru:"Местное время",ar:"التوقيت المحلي",zh:"当地时间",ja:"現地時刻"},
+ h:{tr:"sa",en:"h",de:"Std.",fr:"h",nl:"u",es:"h",it:"h",ru:"ч",ar:"س",zh:"小时",ja:"時間"},
+ ayni:{tr:"sizinle aynı",en:"same as yours",de:"wie bei Ihnen",fr:"comme chez vous",nl:"zelfde als bij u",es:"igual que la suya",it:"come la vostra",ru:"как у вас",ar:"مثل توقيتك",zh:"与您相同",ja:"時差なし"},
+ fark:{tr:"sizden {d}",en:"{d} vs. you",de:"{d} ggü. Ihnen",fr:"{d} par rapport à vous",nl:"{d} t.o.v. u",es:"{d} respecto a usted",it:"{d} rispetto a voi",ru:"{d} от вашего",ar:"{d} عن توقيتك",zh:"比您{d}",ja:"あなたと{d}"},
+ tzk:{tr:"Saat dilimi",en:"Time zone",de:"Zeitzone",fr:"Fuseau horaire",nl:"Tijdzone",es:"Zona horaria",it:"Fuso orario",ru:"Часовой пояс",ar:"المنطقة الزمنية",zh:"时区",ja:"タイムゾーン"}};
+const i6 = k => I60L[k][L] || I60L[k].en;
+function i60off(z){ try { const d = new Date(), p = new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});
+  return (Date.UTC(+p.year, +p.month-1, +p.day, +p.hour, +p.minute) - Math.floor(d.getTime()/6e4)*6e4)/6e4; } catch(e){ return null; } }
+function ilk60(iso){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{}).birim, a = RH.acil || {}, n = (a.numaralar||[])[0], z = I60TZ[iso], li = [];
+  if (pb && lt(pb.metin)) li.push('<li><span>'+esc(i6("para"))+'</span><b>'+esc(lt(pb.metin))+'</b></li>');
+  if (n && n.no) li.push('<li><span>'+esc(i6("acil"))+'</span><b><a href="tel:'+esc(String(n.no).replace(/[^0-9+]/g,""))+'">'+esc(n.no)+'</a></b>'+(lt(n.metin)?'<i>'+esc(lt(n.metin))+'</i>':'')+'</li>');
+  if (z) { const o = i60off(z); if (o!==null) { const df = (o + new Date().getTimezoneOffset())/60, t = new Intl.DateTimeFormat(L,{timeZone:z,hour:"2-digit",minute:"2-digit"}).format(new Date());
+    li.push('<li><span>'+esc(i6("saat"))+'</span><b>'+esc(t)+'</b><i>'+(df ? esc(i6("fark").replace("{d}",(df>0?"+":"−")+String(Math.abs(df)).replace(".",",")+" "+i6("h"))) : esc(i6("ayni")))+'</i></li>'); } }
+  if (li.length < 2) return "";
+  return '<section class="ilk60" aria-label="'+esc(i6("t"))+'"><h2>'+esc(i6("t"))+'</h2><ul>'+li.join("")+'</ul><p class="i60k">'+
+    (pb && pb.kaynak && pb.kaynak.url ? '<a href="'+esc(pb.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("para"))+': '+esc(pb.kaynak.ad||"ISO 4217")+'</a> · ' : '')+
+    (a.kaynak && a.kaynak.url ? '<a href="'+esc(a.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("acil"))+': '+esc(a.kaynak.ad||a.kaynak.url)+'</a>'+(a.kontrol?' ('+esc(dmy(a.kontrol))+')':'')+' · ' : '')+
+    (z ? '<a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">'+esc(i6("tzk"))+': IANA tz ('+esc(z)+')</a>' : '')+'</p></section>'; }
 function cvzBox(iso, sehir){ const f = RS.from || "";
   if (!f) return '<p class="cvz"><a href="#pasaport">'+esc(uu("pickPass"))+' '+dAr()+'</a></p>';
   if (f===iso) return "";

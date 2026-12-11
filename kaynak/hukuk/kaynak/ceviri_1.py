@@ -139,7 +139,7 @@ NL = {
   "baslik": "Privacy en persoonsgegevens",
   "desc": "Welke persoonsgegevens VeroTrip verwerkt, waarom en op welke grondslag, wie ze ontvangt en uw rechten volgens de Turkse privacywet (KVKK) en de AVG.",
   "bolumler": [
-   ["Verwerkingsverantwoordelijke", [
+   ["Verantwoordelijke voor de verwerking", [
     "Verwerkingsverantwoordelijke is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com.",
     "Deze informatie wordt gegeven op grond van art. 10 van de Turkse wet nr. 6698 op de bescherming van persoonsgegevens (KVKK) en art. 13 van de Algemene Verordening Gegevensbescherming (AVG)."]],
    ["In het kort", [

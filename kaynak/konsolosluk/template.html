@@ -75,6 +75,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 .empty{color:var(--muted);padding:10px 0}
 [dir="rtl"] .row summary{text-align:right}
 [dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
+@media (max-width:480px){summary{grid-template-columns:minmax(0,1fr)!important}summary .pill{justify-self:start}nav a{white-space:normal}.vtm .band nav,nav{flex-wrap:wrap!important;overflow-x:visible!important}}
 </style>
 
 <header class="band">
@@ -132,6 +133,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 <script>
 const YD = __YD__;
 const TY = __TY__;
+const nbh = s => String(s).replace(/(\p{L})-(?=\p{L})/gu, "$1\u2011");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm = s => String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
 const tarih = d => d.split("-").reverse().join(".");
@@ -180,7 +182,7 @@ function renderYD(){
     if (ms.length) rows.push({u, n, ms, open: q && !cm});
   });
   if (L!=="tr") rows.sort((a,b) => a.n.localeCompare(b.n, L));
-  document.getElementById("ylist").innerHTML = rows.length ? rows.map(({n,ms,open})=>`<li><details class="row"${open?" open":""}><summary><span class="name">${esc(n)}</span><span class="pill">${ms.length}</span><span class="sub">${esc(ms.map(mname).join(" · "))}</span></summary><div class="body">${ms.map(m=>`<div class="m"><div class="t"><b>${esc(mname(m))}</b></div><a href="${esc(m.web)}" target="_blank" rel="noopener" dir="ltr">${esc(m.web.replace(/^https:\/\//,"").replace(/\/$/,""))}</a></div>`).join("")}</div></details></li>`).join("") : `<li class="empty">${esc(Y.empty)}</li>`;
+  document.getElementById("ylist").innerHTML = rows.length ? rows.map(({n,ms,open})=>`<li><details class="row"${open?" open":""}><summary><span class="name">${nbh(esc(n))}</span><span class="pill">${ms.length}</span><span class="sub">${nbh(esc(ms.map(mname).join(" · ")))}</span></summary><div class="body">${ms.map(m=>`<div class="m"><div class="t"><b>${esc(mname(m))}</b></div><a href="${esc(m.web)}" target="_blank" rel="noopener" dir="ltr">${esc(m.web.replace(/^https:\/\//,"").replace(/\/$/,""))}</a></div>`).join("")}</div></details></li>`).join("") : `<li class="empty">${esc(Y.empty)}</li>`;
 }
 document.getElementById("yq").addEventListener("input", renderYD);
 document.getElementById("ychips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; yf = yf===b.dataset.k?null:b.dataset.k; renderYD(); });
@@ -288,7 +290,7 @@ function renderTY(){
   const rows = TY.ulkeler.map(u => ({u, n: cname(u), ms: u.temsilcilikler.filter(m => !city || m.s===city)}))
     .filter(r => r.ms.length && (!q || norm(r.n).includes(q) || norm(r.u.ulke_en).includes(q)))
     .sort((a,b) => a.n.localeCompare(b.n, L));
-  document.getElementById("tlist").innerHTML = rows.length ? rows.map(({u,n,ms})=>`<li><details class="row"><summary><span class="name">${esc(n)}</span><span class="pill">${ms.length}</span><span class="sub">${esc([...new Set(ms.map(m=>U.T[m.tur]+" · "+m.s))].join(", "))}</span></summary><div class="body">${ms.map(m=>mcard(m,U)).join("")}</div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
+  document.getElementById("tlist").innerHTML = rows.length ? rows.map(({u,n,ms})=>`<li><details class="row"><summary><span class="name">${nbh(esc(n))}</span><span class="pill">${ms.length}</span><span class="sub">${nbh(esc([...new Set(ms.map(m=>U.T[m.tur]+" · "+m.s))].join(", ")))}</span></summary><div class="body">${ms.map(m=>mcard(m,U)).join("")}</div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
 document.getElementById("tq").addEventListener("input", renderTY);

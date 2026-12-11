@@ -318,6 +318,7 @@ function tname(u){
 const ptNot = s => { if (L === "tr") return s; const i = TU.tr.N.indexOf(s); return i >= 0 && TX().N[i] ? TX().N[i] : s; };
 const ptAd = k => L === "tr" ? PT.turler[k].ad : TX().P[k][0], ptRenk = k => L === "tr" ? PT.turler[k].renk : TX().P[k][1], ptKim = k => L === "tr" ? PT.turler[k].kim : TX().P[k][2];
 const dt = d => d.split("-").reverse().join(".");
+const nbh = s => String(s).replace(/(\p{L})-(?=\p{L})/gu, "$1\u2011");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const linkify = s => esc(s).replace(/(https?:\/\/[^\s"]+[^\s".,)]|www\.[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s"]*[^\s".,)])?)/gi, m => `<a href="${m.startsWith('http')?m:'https://'+m}" target="_blank" rel="noopener">${m}</a>`);
 const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
@@ -353,7 +354,7 @@ function renderTurk(){
   if (L !== "tr") rows.sort((a,b) => a.n.localeCompare(b.n, L));
   const off = L === "tr" ? u => `<div class="official">${X.off}</div><p>${linkify(u.resmi_metin)}</p>`
     : () => `<div class="official">${esc(X.off)}</div><p><a href="${TR.kaynak}" target="_blank" rel="noopener">${esc(X.mfaN)}</a></p>`;
-  document.getElementById("tlist").innerHTML = rows.length ? rows.map(({u,n})=>{ const d = st(u); return `<li><details class="row"><summary><span class="name">${esc(n)}</span><span class="pill p-${d}">${X.TL[d]}</span>${ptype==="umuma"&&u.sure?`<span class="dur">${X.dur(u.sure)}</span>`:""}</summary><div class="body">${off(u)}${ptTable(u)}</div></details></li>`; }).join("") : `<li class="empty">${esc(X.empty)}</li>`;
+  document.getElementById("tlist").innerHTML = rows.length ? rows.map(({u,n})=>{ const d = st(u); return `<li><details class="row"><summary><span class="name">${nbh(esc(n))}</span><span class="pill p-${d}">${X.TL[d]}</span>${ptype==="umuma"&&u.sure?`<span class="dur">${X.dur(u.sure)}</span>`:""}</summary><div class="body">${off(u)}${ptTable(u)}</div></details></li>`; }).join("") : `<li class="empty">${esc(X.empty)}</li>`;
 }
 function setTurk(){
   const X = TX(), tr = L === "tr", m = document.getElementById("turk");
@@ -485,7 +486,7 @@ function renderGiris(){
   const rows = GI.ulkeler.map(u => ({u, n: cname(u)}))
     .filter(r => (!gf||r.u.durum===gf) && (gIso ? r.u.iso===gIso : (!q || norm(r.n).includes(q) || norm(r.u.ulke_en).includes(q))))
     .sort((a,b) => a.n.localeCompare(b.n, L));
-  document.getElementById("glist").innerHTML = rows.length ? rows.map(({u,n})=>`<li><details class="row"><summary><span class="name">${esc(n)}</span><span class="pill p-${u.durum}">${U.S[u.durum]}</span>${u.sure?`<span class="dur">${U.dur(u.sure)}</span>`:""}</summary><div class="body" lang="en" dir="ltr"><div class="official">${esc(U.official)}</div><p>${linkify(u.resmi_metin_en)}</p></div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
+  document.getElementById("glist").innerHTML = rows.length ? rows.map(({u,n})=>`<li><details class="row"><summary><span class="name">${nbh(esc(n))}</span><span class="pill p-${u.durum}">${U.S[u.durum]}</span>${u.sure?`<span class="dur">${U.dur(u.sure)}</span>`:""}</summary><div class="body" lang="en" dir="ltr"><div class="official">${esc(U.official)}</div><p>${linkify(u.resmi_metin_en)}</p></div></details></li>`).join("") : `<li class="empty">${U.empty}</li>`;
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
 document.getElementById("gq").addEventListener("input", () => { gIso = null; renderGiris(); });
@@ -630,4 +631,5 @@ th,td,.tbl th,.tbl td{text-align:start}
 .vt-ad-go:hover{background:var(--surface-2)}
 .vt-ad-go::after{content:"↗";font-size:.9em;opacity:.7}
 @media print{.vt-ad{display:none}}
+@media (max-width:480px){summary{grid-template-columns:minmax(0,1fr)!important}summary .pill{justify-self:start}}
 </style>

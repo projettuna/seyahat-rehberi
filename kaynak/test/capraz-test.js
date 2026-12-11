@@ -2,7 +2,7 @@
 // Siteyi farklı pasaportlarla bir ziyaretçi gibi gezer ve her sayfada aynı kuralları sınar. Yeni ülke/şehir eklendikçe kendiliğinden kapsar.
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/capraz-test.js`
 //   BASE=https://verotrip.com (canlı site)  GORUNTU=klasör (ana sayfa ekran görüntüleri)
-//   PASAPORT=GR,DE  DILLER=tr,en  HIZLI=1 (az sayfa)  TOHUM=1 (sabit örneklem)  ISCI=4 (paralel sekme)
+//   PASAPORT=GR,DE  DILLER=tr,en  HIZLI=1 (az sayfa)  ULKELER=XK,CY (yalnız bu ülkeler)  TOHUM=1 (sabit örneklem)  ISCI=4 (paralel sekme)
 // Çıktı: capraz-sonuc.md / capraz-sonuc.json; capraz-bilinen.json'da olmayan ihlal varsa çıkış kodu 1.
 //
 // KURALLAR (kod → anlam):
@@ -42,6 +42,8 @@ const BASE=(process.env.BASE||'http://localhost:8765').replace(/\/$/,'');
 const ROOT=process.env.ROOT||process.cwd();
 const TOHUM=process.env.TOHUM?+process.env.TOHUM:Math.floor(Date.now()/864e5);
 const HIZLI=!!process.env.HIZLI;
+// ULKELER=XK,CY: PR'da yalnız değişen ülkeler (ülke + şehir sayfaları, o ülkelerin PDF'leri); tam tur gece (test.yml)
+const ULKELER=process.env.ULKELER?process.env.ULKELER.toLowerCase().split(',').filter(x=>/^[a-z]{2}$/.test(x)):null;
 const ISCI=+process.env.ISCI||4;
 const oku=f=>JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'));
 const var_=f=>fs.existsSync(path.join(ROOT,f));
@@ -187,7 +189,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   for(const c of olc){
     const m=c.metin.match(BOZUK);if(m){const k=c.metin.indexOf(m[0]);ekle('G1 bos-metin',L,yol,'"'+m[0]+'" → …'+c.metin.slice(Math.max(0,k-50),k+50).replace(/\s+/g,' ')+'…',P)}
     for(const b of [...new Set(c.bos)].slice(0,6))ekle('G1 bos-metin',L,yol,b,P);
-    for(const l of c.link){const f=l.endsWith('/')?l+'index.html':l;if(!var_(decodeURIComponent(f))&&!var_(decodeURIComponent(l)+'/index.html'))ekle('G2 kirik',L,yol,'kırık iç bağlantı: '+l,P)}
+    for(const l of c.link){if(ULKELER&&/^\/pdf\/.*\.pdf$/.test(l)&&!ULKELER.some(i=>new RegExp('/'+i+'[-.]').test(l)))continue;const f=l.endsWith('/')?l+'index.html':l;if(!var_(decodeURIComponent(f))&&!var_(decodeURIComponent(l)+'/index.html'))ekle('G2 kirik',L,yol,'kırık iç bağlantı: '+l,P)}
     for(const g of c.gorsel)if(!var_(decodeURIComponent(g.split('?')[0])))ekle('G2 kirik',L,yol,'eksik görsel: '+g,P);
     for(const g of c.kirikGorsel)ekle('G2 kirik',L,yol,'yüklenmeyen görsel: '+g,P);
     if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!TR_MUAF.test(s)&&!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=s.match(TR_OZEL);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
@@ -250,6 +252,7 @@ function plan(P,L,k){
   const s=P.toLowerCase(),tam=!HIZLI&&(L==='tr'||L==='en'),sehir=sehirListe().filter(x=>var_(L+'/ulke-'+x.iso.toLowerCase()+'/'+x.id+'/index.html'));
   const ulke=[...new Set([var_(L+'/ulke-'+s+'/index.html')?P:null,P!=='TR'&&var_(L+'/ulke-tr/index.html')?'TR':null,...(tam&&SABIT.slice(0,3).includes(P)?POP:rast(POP,tam?4:2,k)),...rast(Object.keys(OZET).filter(i=>var_(L+'/ulke-'+i.toLowerCase()+'/index.html')),tam?2:1,k+5)].filter(Boolean))];
   const y=[['/'+L+'/','ana'],['/'+L+'/ulkeler/','liste']];
+  if(ULKELER){for(const i of ULKELER)if(var_(L+'/ulke-'+i+'/index.html'))y.push(['/'+L+'/ulke-'+i+'/','ulke']);for(const x of rast(sehir.filter(x=>ULKELER.includes(x.iso.toLowerCase())),3,k+2))y.push(['/'+L+'/ulke-'+x.iso.toLowerCase()+'/'+x.id+'/','sehir']);for(const m of ['sehirler','rehberler'])if(var_(L+'/'+m+'/index.html'))y.push(['/'+L+'/'+m+'/','hub']);return y}
   for(const i of ulke)y.push(['/'+L+'/ulke-'+i.toLowerCase()+'/','ulke']);
   for(const x of rast(sehir,tam?3:1,k+2))y.push(['/'+L+'/ulke-'+x.iso.toLowerCase()+'/'+x.id+'/','sehir']);
   for(const m of ['sehirler','rehberler','araclar','pasaport'])if(var_(L+'/'+m+'/index.html'))y.push(['/'+L+'/'+m+'/','hub']);

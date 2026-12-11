@@ -131,8 +131,15 @@ jobs:
           if [ "$PARCA" = capraz ]; then
             # Çapraz kontrol (kaynak/test/capraz-test.js): 11 pasaport × tr/en/de × ana sayfa, ülkeler, ülke/şehir sayfaları, araçlar
             # Cep rehberi PDF'leri (Tuna 5.12): yayındaki gibi hepsi üretilir; biri bile üretilemezse kırmızı. Sayfalardaki PDF bağlantıları bunlara gider.
-            BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k5=$?; tail -3 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"
-            node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log; sed -n '/ihlal\*\*/,/^### Uyar/p' capraz-sonuc.md | head -80
+            # 11.12: PR'da kısa tur (HIZLI). Yalnız ülke verisi/sayfası değiştiyse yalnız o ülkeler + PDF'leri (ULKELER); şablon/test değiştiyse örneklem + tüm PDF'ler. Tam tur gece (tam-tur işi, 11 dil).
+            git config --global --add safe.directory "$GITHUB_WORKSPACE"
+            D=$(git diff --name-only HEAD^1 HEAD)
+            U=$( { printf '%s\n' "$D" | sed -nE 's#^veri/ulke-rehber/([A-Z]{2})\.json$#\1#p'; printf '%s\n' "$D" | sed -nE 's#^[a-z]{2}/ulke-([a-z]{2})/.*#\1#p'; } | tr 'A-Z' 'a-z' | sort -u | paste -sd, -)
+            if [ -n "$U" ] && ! printf '%s\n' "$D" | grep -qE '^(kaynak/test/|app/.*\.css$|app/m/|kaynak/rehber/[^/]*\.(js|css|html)$)'; then
+              export ULKELER="$U"; SEC="^[a-z]{2}/($(printf '%s' "$U" | tr ',' '|'))[-.]"; echo "Çapraz: yalnız $U" | tee -a "$GITHUB_STEP_SUMMARY"
+            else SEC=""; echo "Çapraz: kısa örneklem" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            SEC="$SEC" BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k5=$?; tail -3 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"
+            HIZLI=1 node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log; sed -n '/ihlal\*\*/,/^### Uyar/p' capraz-sonuc.md | head -80
             cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
             # Ortak yerleşimi (Tuna 5.12): ortaklar.json'daki her aktif ortak, 5 ülke ve şehir sayfalarının ilgili bölümünde
             node kaynak/test/ortak-test.js > ortak.log 2>&1; k4=$?; cat ortak.log; cat ortak.log >> "$GITHUB_STEP_SUMMARY"

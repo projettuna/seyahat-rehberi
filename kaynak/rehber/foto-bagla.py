@@ -8,7 +8,12 @@ Kartlar: gezilecek, zengin.yeme_icme, zengin.yeme_yer, zengin.kalinacak."""
 import json, os, glob
 K = json.load(open('foto/yer/kaynak.json', encoding='utf-8'))
 # Kart kimliği liste anahtarından farklıysa (ör. ID'de "yogyakarta" anahtarı şehir kapağına, Prambanan'a ait; gezilecek "yogyakarta" kartı Kraton'dur)
-ESLE = {('ID', 'gezilecek', 'yogyakarta'): 'kraton'}
+ESLE = {('ID', 'gezilecek', 'yogyakarta'): 'kraton',
+        # 11.12 Avrupa: aynı yeri gösteren mevcut fotoğraf
+        ('SK', 'yeme_yer', 'ufo-yemek'): 'ufo', ('TR', 'yeme_yer', 'kadikoy-yemek'): 'ist-kadikoy', ('ME', 'yeme_yer', 'istiridye-yemek'): 'hercegnovi',
+        ('IS', 'yeme_yer', 'midbaer-yemek'): 'reykjavik', ('IT', 'yeme_yer', 'bacari'): 'venedik-merkez', ('ES', 'yeme_yer', 'barceloneta-yemek'): 'barceloneta',
+        ('FR', 'yeme_yer', 'nissarde'): 'vieuxnice', ('GR', 'yeme_yer', 'dd-sahil-yemek'): 'fener',
+        ('NL', 'kalinacak', 'ams-noord'): 'noord', ('IS', 'kalinacak', 'rvk-laugardalur'): 'laugardalslaug', ('BG', 'kalinacak', 'sof-merkez'): 'serdika'}
 # Bilerek fotoğrafsız bırakılanlar (marka logosu görünüyordu, 6.12): bağlanmaz.
 HARIC = {('ID', 'sate-klathak'), ('VN', 'ca-phe-trung')}
 n = 0

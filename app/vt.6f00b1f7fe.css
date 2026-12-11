@@ -1385,3 +1385,18 @@ select option,select optgroup{color:#111;background:#fff}
 /* uzun ülke adı telefonda bölünmesin (çapraz M6, 11.12.2026) */
 .chero .ctop h1.lg{font-size:clamp(24px,7vw,3.6rem)}
 @media (max-width:480px){.chero .ctop>.flag.big{align-self:flex-start;margin-top:56px}}
+
+/* 11.12 (Tuna, iPhone): süzülen menü arkasında bulanık şerit: Safari -webkit-backdrop-filter'ı ayrıca okur */
+.top{-webkit-backdrop-filter:none!important}
+/* 11.12 (Tuna): seçili pasaportun giriş cevabı ülke ve şehir sayfasının en üstünde belirgin kutu */
+.cvz{padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:16px;line-height:1.35}
+.cvz .st{font-size:15px;font-weight:700;padding:4px 10px}
+.cvz.cvz-ok{background:#e3f5ea;border-color:#2f9e5d;color:#0f2a1b}
+.cvz.cvz-warn{background:#fdeed6;border-color:#d4861a;color:#3a2405}
+.cvz.cvz-info{background:#e5effb;border-color:#3a78cf;color:#0e2240}
+.cvz.cvz-ok .kl,.cvz.cvz-warn .kl,.cvz.cvz-info .kl{opacity:1}
+.stintro>.cvz{margin:0 0 14px}
+.cvz.cvz-ok .st{background:#2f9e5d;color:#fff}
+.cvz.cvz-warn .st{background:#c77a12;color:#fff}
+.cvz.cvz-info .st{background:#3a78cf;color:#fff}
+.cvz.cvz-ok .st::before,.cvz.cvz-warn .st::before,.cvz.cvz-info .st::before{background:#fff}

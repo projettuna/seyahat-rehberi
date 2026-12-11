@@ -983,7 +983,7 @@ function viewCity(iso, id){
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).split(/(?<=\.)\s/)[0])+'</li>');
   (RH.havalimanlari||[]).filter(a=>a && a.bolge===id && ltAd(a)).slice(0,2).forEach(a=>fc.push('<li><b>'+esc(zu("hvT"))+'</b>'+esc(ltAd(a))+(a.iata?' ('+esc(a.iata)+')':'')+'</li>'));
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>'+icsBox(iso, id, cn)+'</div></div>';
+  h += '<div class="stintro">'+cvzBox(iso, 1)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>'+icsBox(iso, id, cn)+'</div></div>';
   const S = [];
   { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -1087,6 +1087,7 @@ function viewCountry(iso){
   if (!pf) v += '<p class="muted">'+esc(uu("ppPickD"))+'</p>';
   else if (!trp) v += ppNoTr(pf, iso, nm);
   else if (iso==="TR") v += '<p class="muted">'+esc(uu("ppOwn"))+'</p>'; // Türkiye rehberi (6.12): Türk pasaportu kendi ülkesinde
+  else if (!TRV(o)) v += ppNoTr(pf, iso, nm); // 11.12: Dışişleri listesinde olmayan hedef (SM, VA): rota verisi/resmî bağlantı
   v += gnot(iso, pf);
   if (trp) v += viewPassports(o);
   if (o.ada && trp) v += '<a class="lrow" href="#vize"><span>'+esc(uu("islands"))+'</span>'+ico("arrow","arrow")+'</a>';
@@ -1343,11 +1344,12 @@ function vzCevap(mod){ const f = RS.from; if ((mod!=="vize" && mod!=="vize-giris
   return '<section class="vzcevap"><p class="eyebrow">'+flag(f)+' '+esc(cName(f))+' '+dAr()+' '+esc(cName("TR"))+'</p>'+ppNoTr(f, "TR", cName("TR"))+'<a class="lrow" href="/'+L+'/ulke-tr/#vize"><span>'+esc(cName("TR"))+' · '+esc(uu("secVisa"))+'</span>'+ico("arrow","arrow")+'</a></section>'; }
 // Denetim 6.12 (pr196 #1): ülke sayfasında giriş cevabı ülke adının hemen altında tek satır; ayrıntı "Giriş ve vize" bölümünde.
 const dilAd = k => { try { return new Intl.DisplayNames([L],{type:"language"}).of(k); } catch(e){ return k; } };
-function cvzBox(iso){ const f = RS.from || "";
+function cvzBox(iso, sehir){ const f = RS.from || "";
   if (!f) return '<p class="cvz"><a href="#pasaport">'+esc(uu("pickPass"))+' '+dAr()+'</a></p>';
   if (f===iso) return "";
   setTimeout(async ()=>{ const r = await rtStatus(f, iso), el = document.querySelector('.cvz[data-cvz="'+iso+f+'"]'); if (!el) return;
-    el.innerHTML = '<span class="kl">'+esc(fmt(uu("withPass"),{c:cName(f)}))+'</span> '+(r && r.d ? stPill(r.d, r.belge)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'') : '')+' <button type="button" class="cvzj" data-jump="c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</button>'; }, 0);
+    if (r && r.d) el.classList.add("cvz-"+(ST_CLS[r.d]||"plan"));
+    el.innerHTML = '<span class="kl">'+esc(fmt(uu("withPass"),{c:cName(f)}))+'</span> '+(r && r.d ? stPill(r.d, r.belge)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'') : '')+' '+(sehir ? '<a class="cvzj" href="/'+L+'/ulke-'+iso.toLowerCase()+'/">'+esc(uu("secVisa"))+' '+dAr()+'</a>' : '<button type="button" class="cvzj" data-jump="c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</button>'); }, 0);
   return '<p class="cvz" data-cvz="'+iso+f+'"><span class="kl">'+esc(fmt(uu("withPass"),{c:cName(f)}))+'</span></p>'; }
 function howTo(mod){ const h = HOWTO[mod]; if (!h) return ""; const t = h[L] || h.en;
   return '<details class="howto" open><summary>'+esc(t[0])+'</summary><ol>'+t[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details>'; }

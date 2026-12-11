@@ -1400,3 +1400,4 @@ select option,select optgroup{color:#111;background:#fff}
 .cvz.cvz-warn .st{background:#c77a12;color:#fff}
 .cvz.cvz-info .st{background:#3a78cf;color:#fff}
 .cvz.cvz-ok .st::before,.cvz.cvz-warn .st::before,.cvz.cvz-info .st::before{background:#fff}
+.zsgl{margin:14px 0 4px;font-weight:600;line-height:1.6}.zsgl a{white-space:nowrap}.zsgn{font-size:14px;opacity:.85;margin:6px 0 0;line-height:1.45}

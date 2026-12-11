@@ -207,6 +207,11 @@ for (const l of girLangs) {
     items.sort((a, b) => a[0].localeCompare(b[0], l)).map(([c, sl, st]) => '<li><a href="/' + l + '/vize-giris/' + sl + '/">' + esc(c) + '</a> · ' + esc(st) + '</li>').join('') + '</ul></details>';
 }
 
+// SSS → FAQPage (11.12): yalnız sayfada görünen, kaynaklı ve o dilde yazılmış soru-cevaplar (tr/en; diğer diller İngilizce yedeği gösterdiği için eklenmez).
+const sssOf = (iso, l) => { if (l !== 'tr' && l !== 'en') return null; try {
+  const z = (JSON.parse(fs.readFileSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'), 'utf8')).zengin || {});
+  const q = (z.sss || []).filter(x => x && x.kaynak && x.kaynak.url && x.soru && x.soru[l] && x.cevap && x.cevap[l]).map(x => [x.soru[l], x.cevap[l]]);
+  return q.length ? q : null; } catch (e) { return null; } };
 // Ülke sayfaları (/<dil>/ulke-<iso>/): içerik kabuktaki viewCountry() ile çizilir; burada yalnızca başlık, açıklama, hreflang.
 const ULKEF = P + 'rehber/kaynak/ulkeler-ozet.json';
 const ULK = fs.existsSync(ULKEF) ? JSON.parse(fs.readFileSync(ULKEF, 'utf8')) : null;
@@ -216,7 +221,7 @@ if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.u
     let c; try { c = l === 'tr' ? (o.ad || new Intl.DisplayNames(['tr'], {type: 'region'}).of(iso)) : new Intl.DisplayNames([l], {type: 'region'}).of(iso); } catch (e) { c = o.en || o.ad; }
     const t = M.ulke[l] || M.ulke.en;
     add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill((t[2] && !fs.existsSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'))) ? t[2] : t[1], {c}),
-      crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol,
+      crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol, faq: sssOf(iso, l),
       hero: fs.existsSync(path.join(OUT, 'foto', iso.toLowerCase() + '-800.webp')) ? '/foto/' + iso.toLowerCase() : null});
   }
 }
@@ -353,6 +358,7 @@ const ld = p => {
   if (p.dateModified) wp.dateModified = p.dateModified;
   if (p.basedOn) wp.isBasedOn = p.basedOn;
   g.push(wp);
+  if (p.faq) g.push({'@type': 'FAQPage', '@id': SITE + p.path + '#sss', inLanguage: p.lang, mainEntity: p.faq.map(q => ({'@type': 'Question', name: q[0], acceptedAnswer: {'@type': 'Answer', text: q[1]}}))});
   if (p.key === 'ana' && !p.noRoute) {
     g.push({'@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'VeroTrip', inLanguage: LANGS, publisher: {'@id': SITE + '/#org'}});
     g.push({'@type': 'Organization', '@id': SITE + '/#org', name: 'VeroTrip', url: SITE + '/', logo: SITE + '/marka/icon-512.png'});

@@ -135,7 +135,8 @@ jobs:
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             D=$(git diff --name-only HEAD^1 HEAD)
             U=$( { printf '%s\n' "$D" | sed -nE 's#^veri/ulke-rehber/([A-Z]{2})\.json$#\1#p'; printf '%s\n' "$D" | sed -nE 's#^[a-z]{2}/ulke-([a-z]{2})/.*#\1#p'; } | tr 'A-Z' 'a-z' | sort -u | paste -sd, -)
-            if [ -n "$U" ] && ! printf '%s\n' "$D" | grep -qE '^(kaynak/test/|app/.*\.css$|app/m/|kaynak/rehber/[^/]*\.(js|css|html)$)'; then
+            # vt.js yeniden hash'i her ülke sayfasını değiştirir: 8'den çok ülke = genel değişiklik, örneklem
+            if [ -n "$U" ] && [ "$(printf '%s' "$U" | tr ',' '\n' | wc -l)" -le 8 ] && ! printf '%s\n' "$D" | grep -qE '^(kaynak/test/|app/.*\.css$|app/m/|kaynak/rehber/[^/]*\.(js|css|html)$)'; then
               ULK="$U"; SEC="^[a-z]{2}/($(printf '%s' "$U" | tr ',' '|'))[-.]"; echo "Çapraz: yalnız $U" | tee -a "$GITHUB_STEP_SUMMARY"
             else ULK=""; SEC=""; echo "Çapraz: kısa örneklem" | tee -a "$GITHUB_STEP_SUMMARY"; fi
             SEC="$SEC" BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k5=$?; tail -3 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"

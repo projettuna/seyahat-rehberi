@@ -15,7 +15,7 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   yayinla:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60  # PDF üretimi ülke sayısıyla 26 dk+ sürüyor; 30 dk sınırı her yayını iptal ediyordu (11.12.2026)
     environment: { name: github-pages, url: "${{ steps.yayin.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v7

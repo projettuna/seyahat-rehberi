@@ -40,8 +40,16 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
   for(const k of liste){if(!k.url||!/^https?:/.test(k.url))continue;let h;try{h=new URL(k.url).host}catch(e){h=k.url}(gruplar.get(h)||gruplar.set(h,[]).get(h)).push(k);}
   const sira=[...gruplar.values()].sort((a,b)=>b.length-a.length);
   rapor.atlanan=0;
-  const isci=async()=>{for(let g;(g=sira.shift());)for(const k of g){if(Date.now()>BITIS){rapor.atlanan++;continue;}await oku(k);}};
+  // Bir sayfa askıda kalırsa (evaluate/body hiç dönmezse) işçi beklemez: kaynak başına en çok SINIR_SN (2 dk)
+  const SINIR=Number(process.env.SINIR_SN||120)*1000;
+  const sinirli=k=>{let t;return Promise.race([oku(k),new Promise(r=>{t=setTimeout(()=>{if(!yeniDurum[k.id]||yeniDurum[k.id].son_okuma!==rapor.tarih){rapor.okunamayan.push({id:k.id,url:k.url,neden:'süre sınırında bitmedi (askıda)'});yeniDurum[k.id]={...(eski[k.id]||{}),durum:'okunamadi',son_deneme:rapor.tarih,neden:'süre sınırında bitmedi (askıda)'};}r();},SINIR)})]).finally(()=>clearTimeout(t));};
+  // Bekçi: bütçeden 3 dk sonra ne olursa olsun okunanları yaz ve çık (iş 100 dk'da öldürülürse hiçbir şey kaydedilmiyordu)
+  setTimeout(()=>{console.log('bekçi: süre doldu, okunanlar yazılıyor');yaz();process.exit(0);},BITIS-Date.now()+180000).unref();
+  const isci=async()=>{for(let g;(g=sira.shift());)for(const k of g){if(Date.now()>BITIS){rapor.atlanan++;continue;}await sinirli(k);}};
   await Promise.all(Array.from({length:PARALEL},isci));
+  yaz();
+  await Promise.race([b.close(),new Promise(r=>setTimeout(r,10000))]);
+  process.exit(0);
   async function oku(k){
     const p=await ctx.newPage();let metin='',neden='';
     try{
@@ -74,10 +82,11 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
     fs.writeFileSync(mf,metin);
     yeniDurum[k.id]={hash:h,tarih:(once&&once.hash===h)?once.tarih:rapor.tarih,son_okuma:rapor.tarih,durum:'okundu',uzunluk:metin.length};
   }
-  await b.close();
+  function yaz(){
   fs.writeFileSync(pf,JSON.stringify(yeniDurum,null,1));
   fs.writeFileSync(path.join(DURUM,'rapor.json'),JSON.stringify(rapor,null,1));
   console.log(`değişen ${rapor.degisen.length}, okunamayan ${rapor.okunamayan.length}, yeni ${rapor.yeni.length}, aynı ${rapor.ayni}, süre bitince atlanan ${rapor.atlanan}`);
   for(const d of rapor.degisen)console.log('DEĞİŞTİ',d.id,d.url);
   for(const d of rapor.okunamayan)console.log('OKUNAMADI',d.id,d.neden);
+  }
 })();

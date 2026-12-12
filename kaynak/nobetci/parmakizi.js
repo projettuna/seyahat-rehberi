@@ -33,8 +33,16 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
   const ctx=await b.newContext({locale:'tr-TR',userAgent:'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 VeroTrip-Nobetci'});
   const rapor={tarih:new Date().toISOString(),degisen:[],okunamayan:[],yeni:[],ayni:0};
   const yeniDurum={...eski};
-  for(const k of liste){
-    if(!k.url||!/^https?:/.test(k.url))continue;
+  // Paralel okuma (12.12.2026: günde ~1000 kaynak, sıralı okuma 90 dk sınırını aşıyordu).
+  // Aynı sunucuya aynı anda tek istek: kaynaklar sunucuya göre gruplanır, her işçi bir grubu sırayla okur.
+  const PARALEL=Number(process.env.PARALEL||6),BITIS=Date.now()+Number(process.env.BUTCE_DK||80)*60000;
+  const gruplar=new Map();
+  for(const k of liste){if(!k.url||!/^https?:/.test(k.url))continue;let h;try{h=new URL(k.url).host}catch(e){h=k.url}(gruplar.get(h)||gruplar.set(h,[]).get(h)).push(k);}
+  const sira=[...gruplar.values()].sort((a,b)=>b.length-a.length);
+  rapor.atlanan=0;
+  const isci=async()=>{for(let g;(g=sira.shift());)for(const k of g){if(Date.now()>BITIS){rapor.atlanan++;continue;}await oku(k);}};
+  await Promise.all(Array.from({length:PARALEL},isci));
+  async function oku(k){
     const p=await ctx.newPage();let metin='',neden='';
     try{
       const r=await p.goto(k.url,{waitUntil:'domcontentloaded',timeout:45000});
@@ -56,7 +64,7 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
       }
     }
     await p.close();
-    if(neden){rapor.okunamayan.push({id:k.id,url:k.url,neden});yeniDurum[k.id]={...(eski[k.id]||{}),durum:'okunamadi',son_deneme:rapor.tarih,neden};continue;}
+    if(neden){rapor.okunamayan.push({id:k.id,url:k.url,neden});yeniDurum[k.id]={...(eski[k.id]||{}),durum:'okunamadi',son_deneme:rapor.tarih,neden};return;}
     const h=crypto.createHash('sha256').update(metin).digest('hex');
     const mf=path.join(DURUM,'metin',k.id+'.txt');
     const once=eski[k.id];
@@ -69,7 +77,7 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
   await b.close();
   fs.writeFileSync(pf,JSON.stringify(yeniDurum,null,1));
   fs.writeFileSync(path.join(DURUM,'rapor.json'),JSON.stringify(rapor,null,1));
-  console.log(`değişen ${rapor.degisen.length}, okunamayan ${rapor.okunamayan.length}, yeni ${rapor.yeni.length}, aynı ${rapor.ayni}`);
+  console.log(`değişen ${rapor.degisen.length}, okunamayan ${rapor.okunamayan.length}, yeni ${rapor.yeni.length}, aynı ${rapor.ayni}, süre bitince atlanan ${rapor.atlanan}`);
   for(const d of rapor.degisen)console.log('DEĞİŞTİ',d.id,d.url);
   for(const d of rapor.okunamayan)console.log('OKUNAMADI',d.id,d.neden);
 })();

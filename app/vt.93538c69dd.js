@@ -889,7 +889,7 @@ function pgTems(pf, iso, RH, o){
 function pgCep(c, nm){
   if (!c) return "";
   const ok = a => (a||[]).filter(x=>x && lt(x.metin));
-  const src = ks => { const a = [].concat(ks||[]).filter(k=>k && k.ad), t = c.kontrol ? ' · '+dmy(c.kontrol) : ''; return a.length ? '<p class="pg-src">'+esc(zu("kaynakK"))+': '+a.map(k=>esc(k.ad)).filter((x,i,y)=>y.indexOf(x)===i).join("; ")+t+'</p>' : ''; };
+  const src = ks => { const a = [].concat(ks||[]).flat().filter(k=>k && k.ad), t = c.kontrol ? ' · '+dmy(c.kontrol) : ''; return a.length ? '<p class="pg-src">'+esc(zu("kaynakK"))+': '+a.map(k=>esc(k.ad)).filter((x,i,y)=>y.indexOf(x)===i).join("; ")+t+'</p>' : ''; };
   const ul = a => '<ul>'+a.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul>'+src(a.map(x=>x.kaynak));
   const hv = (c.havalimani||[]).filter(x=>x && lt(x.ad)), ui = ok(c.ulasim), gn = ok(c.gunler), pr = ok(c.para), fy = (c.fiyatlar||[]).filter(x=>x && lt(x.kalem)), sa = ok(c.saatler), dk = ok(c.dikkat), kw = (c.kelimeler||[]).filter(x=>x && x.yerel), ac = (c.acil||[]).filter(x=>x && x.no);
   let h = '<section class="pg-page pg-cep"><h2 class="pg-h">'+esc(zu("cepP"))+': '+esc(nm)+'</h2>';

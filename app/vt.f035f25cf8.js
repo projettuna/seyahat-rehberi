@@ -1617,3 +1617,7 @@ document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e
   if (v && "MutationObserver" in window) new MutationObserver(()=>{ if (v.querySelector(":scope > .cgrp") || (ANA() && v.querySelector(":scope > section.hero.hq") && v.querySelector(":scope > section:not(.hero):not(.bandev)"))) bandla(); }).observe(v, {childList:true});
   bandla();
 })();
+// 12.12 (Tuna, iPhone): ana sayfada tarayıcı üst çubuğu kahramanın gökyüzü rengini alsın (açık tema).
+(function(){ const m = document.querySelector('meta[name="theme-color"][media*="light"]'), v = document.getElementById("view"); if (!m || !v || !("MutationObserver" in window)) return;
+  const o = m.content, f = () => { const h = v.querySelector(":scope > section.hero.hq"); m.content = h ? (getComputedStyle(h).getPropertyValue("--hero-top").trim() || o) : o; };
+  new MutationObserver(f).observe(v, {childList:true}); f(); })();

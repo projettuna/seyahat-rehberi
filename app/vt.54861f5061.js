@@ -1356,7 +1356,7 @@ function vzCevap(mod){ const f = RS.from; if ((mod!=="vize" && mod!=="vize-giris
 const dilAd = k => { try { return new Intl.DisplayNames([L],{type:"language"}).of(k); } catch(e){ return k; } };
 // "İlk 60 saniye" kutusu (Tuna 11.12): para, acil numara, yerel saat. Saat dilimi: IANA tz veritabanı.
 const I60TZ = {AD:"Europe/Andorra",AL:"Europe/Tirane",AT:"Europe/Vienna",BA:"Europe/Sarajevo",BE:"Europe/Brussels",BG:"Europe/Sofia",CH:"Europe/Zurich",CY:"Asia/Nicosia",CZ:"Europe/Prague",DE:"Europe/Berlin",DK:"Europe/Copenhagen",EE:"Europe/Tallinn",ES:"Europe/Madrid",FI:"Europe/Helsinki",FR:"Europe/Paris",GB:"Europe/London",GR:"Europe/Athens",HR:"Europe/Zagreb",HU:"Europe/Budapest",IE:"Europe/Dublin",IS:"Atlantic/Reykjavik",IT:"Europe/Rome",LI:"Europe/Vaduz",LT:"Europe/Vilnius",LU:"Europe/Luxembourg",LV:"Europe/Riga",MC:"Europe/Monaco",MD:"Europe/Chisinau",ME:"Europe/Podgorica",MK:"Europe/Skopje",MT:"Europe/Malta",NL:"Europe/Amsterdam",NO:"Europe/Oslo",PL:"Europe/Warsaw",PT:"Europe/Lisbon",RO:"Europe/Bucharest",RS:"Europe/Belgrade",SE:"Europe/Stockholm",SI:"Europe/Ljubljana",SK:"Europe/Bratislava",SM:"Europe/San_Marino",TR:"Europe/Istanbul",XK:"Europe/Belgrade",VA:"Europe/Vatican"};
-const I60L = {t:{tr:"İlk 60 saniye",en:"First 60 seconds",de:"Die ersten 60 Sekunden",fr:"Les 60 premières secondes",nl:"De eerste 60 seconden",es:"Los primeros 60 segundos",it:"I primi 60 secondi",ru:"Первые 60 секунд",ar:"أول 60 ثانية",zh:"最初60秒",ja:"最初の60秒"},
+const I60L = {priz:{tr:"Priz",en:"Plugs",de:"Steckdosen",fr:"Prises",nl:"Stopcontacten",es:"Enchufes",it:"Prese",ru:"Розетки",ar:"المقابس",zh:"插座",ja:"コンセント"},t:{tr:"İlk 60 saniye",en:"First 60 seconds",de:"Die ersten 60 Sekunden",fr:"Les 60 premières secondes",nl:"De eerste 60 seconden",es:"Los primeros 60 segundos",it:"I primi 60 secondi",ru:"Первые 60 секунд",ar:"أول 60 ثانية",zh:"最初60秒",ja:"最初の60秒"},
  para:{tr:"Para",en:"Money",de:"Geld",fr:"Monnaie",nl:"Geld",es:"Dinero",it:"Valuta",ru:"Валюта",ar:"العملة",zh:"货币",ja:"通貨"},
  acil:{tr:"Acil",en:"Emergency",de:"Notruf",fr:"Urgences",nl:"Noodnummer",es:"Emergencias",it:"Emergenze",ru:"Экстренный номер",ar:"الطوارئ",zh:"紧急电话",ja:"緊急番号"},
  saat:{tr:"Yerel saat",en:"Local time",de:"Ortszeit",fr:"Heure locale",nl:"Lokale tijd",es:"Hora local",it:"Ora locale",ru:"Местное время",ar:"التوقيت المحلي",zh:"当地时间",ja:"現地時刻"},
@@ -1372,10 +1372,12 @@ function ilk60(iso){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{})
   if (n && n.no) li.push('<li><span>'+esc(i6("acil"))+'</span><b><a href="tel:'+esc(String(n.no).replace(/[^0-9+]/g,""))+'">'+esc(n.no)+'</a></b>'+(lt(n.metin)?'<i>'+esc(lt(n.metin))+'</i>':'')+'</li>');
   if (z) { const o = i60off(z); if (o!==null) { const df = (o + new Date().getTimezoneOffset())/60, t = new Intl.DateTimeFormat(L,{timeZone:z,hour:"2-digit",minute:"2-digit"}).format(new Date());
     li.push('<li><span>'+esc(i6("saat"))+'</span><b>'+esc(t)+'</b><i>'+(df ? esc(i6("fark").replace("{d}",(df>0?"+":"−")+String(Math.abs(df)).replace(".",",")+" "+i6("h"))) : esc(i6("ayni")))+'</i></li>'); } }
+  const pz = Z.priz; if (pz && lt(pz.metin)) li.push('<li><span>'+esc(i6("priz"))+'</span><b>'+esc(lt(pz.metin))+'</b></li>');
   if (li.length < 2) return "";
   return '<section class="ilk60" aria-label="'+esc(i6("t"))+'"><h2>'+esc(i6("t"))+'</h2><ul>'+li.join("")+'</ul><p class="i60k">'+
     (pb && pb.kaynak && pb.kaynak.url ? '<a href="'+esc(pb.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("para"))+': '+esc(pb.kaynak.ad||"ISO 4217")+'</a> · ' : '')+
     (a.kaynak && a.kaynak.url ? '<a href="'+esc(a.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("acil"))+': '+esc(a.kaynak.ad||a.kaynak.url)+'</a>'+(a.kontrol?' ('+esc(dmy(a.kontrol))+')':'')+' · ' : '')+
+    (pz && pz.kaynak && pz.kaynak.url ? '<a href="'+esc(pz.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("priz"))+': '+esc(pz.kaynak.ad||pz.kaynak.url)+'</a>'+(pz.kontrol?' ('+esc(dmy(pz.kontrol))+')':'')+' · ' : '')+
     (z ? '<a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">'+esc(i6("tzk"))+': IANA tz ('+esc(z)+')</a>' : '')+'</p></section>'; }
 function cvzBox(iso, sehir){ const f = RS.from || "";
   if (!f) return '<p class="cvz"><a href="#pasaport">'+esc(uu("pickPass"))+' '+dAr()+'</a></p>';

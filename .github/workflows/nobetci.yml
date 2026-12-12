@@ -29,6 +29,8 @@ jobs:
         with: { node-version: 22 }
       - name: Playwright kur
         run: |
+          # Çalıştırıcı imajındaki Microsoft apt deposu 403/imzasız dönünce apt-get update düşüyor (12.12.2026); bize gerekmiyor
+          grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
       - name: Kaynakları oku

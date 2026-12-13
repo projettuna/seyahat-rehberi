@@ -1377,7 +1377,7 @@ function ilk60(iso){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{})
   return '<section class="ilk60" aria-label="'+esc(i6("t"))+'"><h2>'+esc(i6("t"))+'</h2><ul>'+li.join("")+'</ul><p class="i60k">'+
     (pb && pb.kaynak && pb.kaynak.url ? '<a href="'+esc(pb.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("para"))+': '+esc(pb.kaynak.ad||"ISO 4217")+'</a> · ' : '')+
     (a.kaynak && a.kaynak.url ? '<a href="'+esc(a.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("acil"))+': '+esc(a.kaynak.ad||a.kaynak.url)+'</a>'+(a.kontrol?' ('+esc(dmy(a.kontrol))+')':'')+' · ' : '')+
-    (pz && pz.kaynak && pz.kaynak.url ? '<a href="'+esc(pz.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("priz"))+': '+esc(pz.kaynak.ad||pz.kaynak.url)+'</a>'+(pz.kontrol?' ('+esc(dmy(pz.kontrol))+')':'')+' · ' : '')+
+    (pz && pz.kaynak ? [].concat(pz.kaynak).filter(k=>k&&k.url).map(k=>'<a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(i6("priz"))+': '+esc(k.ad||k.url)+'</a>').join(' · ')+(pz.kontrol?' ('+esc(dmy(pz.kontrol))+')':'')+' · ' : '')+
     (z ? '<a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">'+esc(i6("tzk"))+': IANA tz ('+esc(z)+')</a>' : '')+'</p></section>'; }
 function cvzBox(iso, sehir){ const f = RS.from || "";
   if (!f) return '<p class="cvz"><a href="#pasaport">'+esc(uu("pickPass"))+' '+dAr()+'</a></p>';

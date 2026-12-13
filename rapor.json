@@ -1,61 +1,173 @@
 {
- "tarih": "2026-12-12T17:25:21.068Z",
+ "tarih": "2026-12-13T16:43:12.592Z",
  "degisen": [
   {
-   "id": "tavsiye-uk",
-   "url": "https://www.gov.uk/api/content/foreign-travel-advice",
-   "modul": "tavsiye",
-   "konu": "Birleşik Krallık FCDO Foreign travel advice (content API)",
-   "son_bilinen": "alert_status; büyük bölüm geçersiz kılmaları: Sudan, Somali, Libya, Orta Afrika C., Ukrayna (tamamına yakını gitmeyin), Eritre (zorunlu değilse)",
-   "fark": "- {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f\n+ {\"analytics_identifier\":null,\"base_path\":\"/foreign-travel-advice\",\"content_id\":\"08d48cdd-6b50-43ff-a53b-beab47f4aab0\",\"description\":\"Get advice and warnings about travel abroad, including entry requirements, safety and security, health risks and legal differences.\",\"details\":{\"email_signup_link\":\"/f"
+   "id": "r-CY-1nop622",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/agios-ioannis-st-john-s-cathedral/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Hamam Omeriye\n- Agios Minas Convent\n- Agios Antonios Church - Kelia village\n- Agia Moni Monastery\n- Makronissos Tombs\n- Faneromeni Church\n- Panagia Chryseleousa Church\n- Kalavasos - Tenta Archaeological Site\n+ Panagia Asinou Church\n+ Tombs of the Kings\n+ Agia Paraskevi Byzantine Church - Geroskipou village\n+ Agios Georgios Arperas Chapel\n+ Timios Stavros tou Agiasmati Church\n+ St. Catherine’s Catholic Church\n+ Kykkos Monastery\n+ Panagia tou Sinti Monastery"
+  },
+  {
+   "id": "r-CY-e9gldl",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/famagusta-gate-pyli-ammochostou/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Hala Sultan Tekke\n- Archangelos Michael Convent\n- Kition Archaeological Site\n- Tamasos Archaeological Site\n- Early Christian Basilica-St. Paul’s Pillar-Chrysopolitissa / Agia Kyriaki Church\n- Kamares Aqueduct\n- Agios Ioannis Lampadistis Church\n- Sculpture Park Petreon - Mazotos village\n+ Saranta Kolones (Forty Columns) Castle\n+ Amathous Archaeological Site\n+ Agios Georgios Arperas Chapel\n+ Timios Stavros Church in Pelendri village\n+ Choirokoitia Archaeological Site (Neolithic Settlement)\n+ Panagia Chryseleousa Church\n+ Church of Panagia Iamatiki\n+ Amathous Harbour"
+  },
+  {
+   "id": "etkinlik-goturkiye",
+   "url": "https://goturkiye.com/tr/turkiye-events",
+   "modul": "etkinlik",
+   "konu": "Türkiye'deki yaklaşan etkinlikler, GoTürkiye (Kültür ve Turizm Bakanlığı)",
+   "son_bilinen": "29.11.2026: 40 yaklaşan etkinlik (İstanbul 33, Ankara 4, İzmir 1, Konya 1, Trabzon 1). Yeni etkinlikleri etkinlikler.json'a ekle, bitenler sayfada kendiliğinden gizlenir.",
+   "fark": "- Saint Levant \"Afandi World Tour\"\n- İstanbul - Volkswagen Arena\n- 10 Ara - 10 Ara\n- Ne Prosto Orchestra – Best of Ne Prosto Pop\n- İzmir - Ahmed Adnan Saygun Sanat Merkezi\n- 07 Ara / #saat#\n- 2 GÜN KALDI\n- Ne Prosto Orchestra – Best of Ne Prosto Pop\n- Ankara - MEB Şura Salonu\n- 09 Ara / #saat#\n- 3 GÜN KALDI\n- Saint Levant \"Afandi World Tour\"\n- İstanbul - Volkswagen Arena\n- 10 Ara\n- İstanbul - İstanbul Lütfi Kırdar Uluslararası Kongre ve Sergi Sarayı\n- 11 Ara / #saat#\n- 6 GÜN KALDI\n- 10 GÜN KALDI\n- 20 GÜN KALDI\n- 55 GÜN KALDI\n+ 14 GÜN KALDI\n+ 49 GÜN KALDI\n+ 63 GÜN KALDI\n+ Lumina: The Art of Color and Light Exhibition\n+ İzmir - Lucien Arkas Art Center\n+ 02 Eki Cuma / 14 Şub Pazar\n+ 138 GÜN KALDI\n+ 22 Eki Perşembe / 30 Nis Cuma\n+ 2. Trabzon Altın Taka Film Festivali\n+ Trabzon - Film Gösterimleri // Forum Trabzon AVM – Paribu Cineverse Sinemaları\n+ 15 Ara Salı / 20 Ara Pazar\n+ Lords Of The Sound – Harry’s Magic Symphony\n+ Bursa - Merinos Atatürk Kongre ve Kültür Merkezi\n+ 25 Ara / #saat#\n+ Gürcistan Devlet Balesi \"Fındıkkıran Balesi\"\n+ 26 Ara\n… toplam 31 satır çıktı, 16 satır geldi"
+  },
+  {
+   "id": "r-CY-1m10c5n",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/lemesos-limassol-medieval-castle/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Agios Neophytos Monastery\n- Ancient Idalion Archaeological Site\n- Theatre of Kourion\n- Panagia Asinou Church\n- Agios Nikolaos tis Stegis Church\n- Faneromeni Church\n- Agia Napa Sculpture Park / Park of Mediterranean Plants, Cacti and Succulents\n- Timios Stavros Church in Pelendri village\n+ Kebir Mosque (The Great Mosque) - Lemesos (Limassol)\n+ The Agia Napa Aqueduct\n+ Agios Panteleimon Convent\n+ Panagia Chrysospiliotissa Church\n+ Agia Paraskevi Byzantine Church - Geroskipou village\n+ Maa - Palaeokastro Archaeological Site and Museum\n+ Terra Santa Catholic Church\n+ Multifunctional Seaside Park"
+  },
+  {
+   "id": "r-CY-vt75k",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/kolossi-medieval-castle/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Timios Stavros Church in Pelendri village\n- Panagia Chrysokourdaliotissa Church\n- Archaeological Park of Kato Pafos (Paphos)\n- Holy Cross Catholic Church\n- Bayraktar Mosque\n- Lempa Prehistoric Settlement\n- Agios Nikolaos ton Gaton Convent - St. Nicholas of the Cats Convent\n- Early Christian Basilica-St. Paul’s Pillar-Chrysopolitissa / Agia Kyriaki Church\n+ Hala Sultan Tekke\n+ Saranta Kolones (Forty Columns) Castle\n+ Kition Archaeological Site\n+ Kourion Stadium\n+ Kykkos Monastery\n+ Pafos (Paphos) Castle\n+ Machairas Monastery\n+ The Agia Napa Aqueduct"
+  },
+  {
+   "id": "r-CY-wrjcm8",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/palaipafos-kouklia-archaeological-site/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Tuzla Mosque\n- Royal Chapel of Agia Aikaterini (St. Catherine) - Pyrga village\n- Saint George’s Church - Lazanias village\n- Faneromeni Church\n- Agia Paraskevi Byzantine Church - Geroskipou village\n- Church of Panagia Iamatiki\n- Pafos (Paphos) Gate\n- Birthplace of Aphrodite - Petra tou Romiou\n+ Archangelos Michael Convent\n+ Agia Anastasia Church\n+ Sanctuary of Aphrodite at Palaipafos\n+ Agios Nikolaos tis Stegis Church\n+ Tamasos Archaeological Site\n+ Timios Stavros Church in Pelendri village\n+ Theatre of Kourion\n+ Agia Moni Monastery"
+  },
+  {
+   "id": "r-CY-5dhftp",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/agios-lazaros-church/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Pafos (Paphos) Castle\n- Agios Kirykos and Agia Ioulitti Church\n- Kourion Archaeological Site\n- Archaeological Park of Kato Pafos (Paphos)\n- Tombs of the Kings\n- Agios Irakleidios Convent\n- Palaipafos - Kouklia Archaeological Site\n- Kykkos Monastery\n+ Machairas Monastery\n+ Agia Anastasia Church\n+ Archangelos Michael Trypiotis Church\n+ Tamasos Archaeological Site\n+ Chrysaliniotissa Crafts Centre\n+ Makronissos Tombs\n+ Agios Georgios Makris Chapel\n+ Timios Stavros tou Agiasmati Church"
+  },
+  {
+   "id": "r-GR-1j4jpf",
+   "url": "https://en.wikivoyage.org/wiki/Samothrace",
+   "modul": "rehber",
+   "konu": "GR kaynaklar",
+   "fark": "- Get ineditadd listing\n- Get aroundeditadd listing\n- 5 km\n- Wikimedia maps | Map data © OpenStreetMap contributors\n- Seeeditadd listing\n- 40.500825.53011 Sanctuary of the Great Gods (Ιερό των Μεγάλων Θεών, Ieró ton Megalón Theón). #saat#-#saat#. Major archaeological site of the centre of a mystery cult that rivaled Delphi, dating back to the pre-Greek period (Bronze Age). Numerous famous ancient people were initiates, including the hi\n- 40.474425.47232 Kamariotissa. Kamariotissa, where the ferries arrive, is located on the west side of the island and is surrounded by hills with grass and some trees and with the high barren mountain Fengari (1660 m) as background. Kamariotissa is pretty green and there are several restaurants, coffe\n- 40.474325.52453 Chora (Samotraki). The capital of the island is Chora (Samothrace), about 5 km east of Kamariotissa. Worth seeing are the small and tightly packed houses. Chora is located at the foot of a hill, almost invisible from the sea. It was built hidden to be protected from pirate attacks fr\n- 40.496825.60394 Therma. Therma is also one of the attractions of Samothrace. Especially in high season it is flooded by young people who camp in one of the camping sites there. The village is in the north of the island 13 km from Kamariotissa in a forest of trees (a bus twice a day). There are heali\n- 40.4987125.601935 Hot Pools of Therma. The pool is somewhat hidden, so ask locals. Coming from the beach, turn right directly in front of the bathing house and follow the dirt road about 200 m to reach the larger basins with warm water and sea views. After about 100m on the way to the larger pool, a\n- 40.4987125.601936 Natural Pools of Vathres. A few kilometres from Therma are the natural basins of the creek Platia (Kria Vathra) and Tsumar (Mikres Vathres). Although the walk to the pools is not difficult it's better to wear sport shoes than sandles. Both basins are not deep enough for swimming bu\n- 40.484625.6527 Fonias Pools. East of Therma, are the cold pools and waterfalls of the river Fonias. You can walk from the car park near to the bridge on the main road in about 45 minutes (5 km) along the Fonias Gorge to the first and most beautiful pool with a 12-m waterfall (signposted). Caution an\n- 40.4587225.667328 Ano Merida. Settlement in a remarkable landscape with plane trees and oak trees. A tavern, 1 km above Ano Merida, has good panoramic views of the countryside. (updated Oct 2016 | edit)\n- 40.432225.54459 Profit Ilias. Lakoma and Profit Ilias are simple, beautifully situated mountain villages with good tavernas, where you can enjoy particularly good goat dishes with a view of the south coast. (updated Oct 2016 | edit)\n- 40.40625.586210 Chapel of Panagia Krimniotissa. Above the beach of Pachia Ammos is the chapel \"Panagia Krimniotisa\" that should be visited for its magnificent views. The turnoff to the dirt road to the church is signposted and is located on the hill before it goes downhill to the beach. A simple res\n- Beacheseditadd listing\n- 40.395325.57931 Pachia Amos Beach. The best beach on the island of Samothrace is the \"Pachia Ammos Beach\". This beach is located in the south of the island, about 15 km from Kamariotissa and is accessible by bus too. Pachia Ammos is located between two rocks, and is about 800 m long. It's a sandy be\n- 40.395625.60422 Vatos Beach. Beautiful beach with sand and pebbles at the mouth of the Vatos gorge. There is no road connection. You can reach the beach either by boat or on foot after a difficult path through rocks. It's an excellent nudist beach, as are the bays to the east of Vatos Beach which ar\n- 40.503825.60413 Therma Beach. One of the most popular beaches on the north side with a beautiful beach bar, sun beds and umbrellas next to the small fishing port of Therma (updated Apr 2018 | edit)\n- 40.421925.68914 Kipos Beach. Another \"popular\" beach on the east side of Samothrace, about 18 km from Therma. This pebble beach is about a kilometre long and a destination for naturists (unofficial nudist beach). Kipos Beach is also accessible by bus. Along the South coast there are a number of othe\n+ Get inedit\n+ Get aroundedit\n+ Seeedit\n+ 40.500825.53011 Sanctuary of the Great Gods (Ιερό των Μεγάλων Θεών, Ieró ton Megalón Theón). #saat#-#saat#. Major archaeological site of the centre of a mystery cult that rivaled Delphi, dating back to the pre-Greek period (Bronze Age). Numerous famous ancient people were initiates, including the hi\n+ 40.474425.47232 Kamariotissa. Kamariotissa, where the ferries arrive, is located on the west side of the island and is surrounded by hills with grass and some trees and with the high barren mountain Fengari (1660 m) as background. Kamariotissa is pretty green and there are several restaurants, coffe\n+ 40.474325.52453 Chora (Samotraki). The capital of the island is Chora (Samothrace), about 5 km east of Kamariotissa. Worth seeing are the small and tightly packed houses. Chora is located at the foot of a hill, almost invisible from the sea. It was built hidden to be protected from pirate attacks fr\n+ 40.496825.60394 Therma. Therma is also one of the attractions of Samothrace. Especially in high season it is flooded by young people who camp in one of the camping sites there. The village is in the north of the island 13 km from Kamariotissa in a forest of trees (a bus twice a day). There are heali\n+ 40.4987125.601935 Hot Pools of Therma. The pool is somewhat hidden, so ask locals. Coming from the beach, turn right directly in front of the bathing house and follow the dirt road about 200 m to reach the larger basins with warm water and sea views. After about 100m on the way to the larger pool, a\n+ 40.4987125.601936 Natural Pools of Vathres. A few kilometres from Therma are the natural basins of the creek Platia (Kria Vathra) and Tsumar (Mikres Vathres). Although the walk to the pools is not difficult it's better to wear sport shoes than sandles. Both basins are not deep enough for swimming bu\n+ 40.484625.6527 Fonias Pools. East of Therma, are the cold pools and waterfalls of the river Fonias. You can walk from the car park near to the bridge on the main road in about 45 minutes (5 km) along the Fonias Gorge to the first and most beautiful pool with a 12-m waterfall (signposted). Caution an\n+ 40.4587225.667328 Ano Merida. Settlement in a remarkable landscape with plane trees and oak trees. A tavern, 1 km above Ano Merida, has good panoramic views of the countryside. (updated Oct 2016)\n+ 40.432225.54459 Profit Ilias. Lakoma and Profit Ilias are simple, beautifully situated mountain villages with good tavernas, where you can enjoy particularly good goat dishes with a view of the south coast. (updated Oct 2016)\n+ 40.40625.586210 Chapel of Panagia Krimniotissa. Above the beach of Pachia Ammos is the chapel \"Panagia Krimniotisa\" that should be visited for its magnificent views. The turnoff to the dirt road to the church is signposted and is located on the hill before it goes downhill to the beach. A simple res\n+ Beachesedit\n+ 40.395325.57931 Pachia Amos Beach. The best beach on the island of Samothrace is the \"Pachia Ammos Beach\". This beach is located in the south of the island, about 15 km from Kamariotissa and is accessible by bus too. Pachia Ammos is located between two rocks, and is about 800 m long. It's a sandy be\n+ 40.395625.60422 Vatos Beach. Beautiful beach with sand and pebbles at the mouth of the Vatos gorge. There is no road connection. You can reach the beach either by boat or on foot after a difficult path through rocks. It's an excellent nudist beach, as are the bays to the east of Vatos Beach which ar\n+ 40.503825.60413 Therma Beach. One of the most popular beaches on the north side with a beautiful beach bar, sun beds and umbrellas next to the small fishing port of Therma (updated Apr 2018)\n+ 40.421925.68914 Kipos Beach. Another \"popular\" beach on the east side of Samothrace, about 18 km from Therma. This pebble beach is about a kilometre long and a destination for naturists (unofficial nudist beach). Kipos Beach is also accessible by bus. Along the South coast there are a number of othe\n+ Doedit\n+ Buyedit\n… toplam 42 satır çıktı, 40 satır geldi"
+  },
+  {
+   "id": "r-CY-s1dtk",
+   "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/kamares-aqueduct/",
+   "modul": "rehber",
+   "konu": "CY kaynaklar",
+   "fark": "- Panagia Chrysospiliotissa Church\n- Archangelos Michael Convent\n- Traditional Handicrafts\n- Church of Timiou Stavrou (Holy Cross) - Anogyra\n- Bayraktar Mosque\n- Sanctuary of Apollon Hylates\n- Loutra - Ottoman Hamam\n- Machairas Monastery\n+ Panagia Chryseleousa Church\n+ Archangelos Michael Church\n+ Kalavasos - Tenta Archaeological Site\n+ Sculpture Park Petreon - Mazotos village\n+ Agia Solomoni Christian Catacomb\n+ Timios Stavros Church in Pelendri village\n+ Ancient Idalion Archaeological Site\n+ The Old Carob Mill"
   },
   {
    "id": "r-CH-93lhkb",
    "url": "https://www.zuerich.com/en/visit/attractions/grossmunster",
    "modul": "rehber",
    "konu": "CH kaynaklar",
-   "fark": "- Open\n+ Closed"
+   "fark": "- Closed\n+ OpenCloses in 16 minutes"
   },
   {
    "id": "r-CH-75kpn2",
    "url": "https://www.zuerich.com/en/visit/attractions/fraumunster-art-history-and-divine-stained-glass-windows",
    "modul": "rehber",
    "konu": "CH kaynaklar",
-   "fark": "- Open\n+ Closed"
-  },
-  {
-   "id": "r-CH-1ve2v3h",
-   "url": "https://www.zuerich.com/en/visit/attractions/st-peter-the-oldest-parish-church-in-zurich",
-   "modul": "rehber",
-   "konu": "CH kaynaklar",
-   "fark": "- Open\n+ Closed"
-  },
-  {
-   "id": "r-CH-xi7jtm",
-   "url": "https://www.zuerich.com/en/visit/attractions/swiss-national-museum-zurich",
-   "modul": "rehber",
-   "konu": "CH kaynaklar",
-   "fark": "- Open"
+   "fark": "- Closed\n+ OpenCloses in 16 minutes"
   },
   {
    "id": "r-CH-19eumi3",
    "url": "https://www.zuerich.com/en/visit/culture/kunsthaus-zurich",
    "modul": "rehber",
    "konu": "CH kaynaklar",
-   "fark": "- Open"
+   "fark": "+ OpenCloses in 16 minutes"
+  },
+  {
+   "id": "r-RU-n73hb0",
+   "url": "https://www.gov.uk/foreign-travel-advice/russia",
+   "modul": "rehber",
+   "konu": "RU kurallar",
+   "fark": "- 12 December 2026\n+ 13 December 2026"
   },
   {
    "id": "r-CH-1p46zbv",
    "url": "https://www.zuerich.com/en/visit/culture/fifa-museum",
    "modul": "rehber",
    "konu": "CH kaynaklar",
-   "fark": "- Open"
+   "fark": "+ OpenCloses in 15 minutes"
+  },
+  {
+   "id": "r-CH-fwftfr",
+   "url": "https://www.zuerich.com/en/inform-plan/getting-there-and-mobility-on-location/getting-around-in-zurich/public-transport",
+   "modul": "rehber",
+   "konu": "CH kaynaklar",
+   "fark": "+ OpenCloses in 15 minutes"
   },
   {
    "id": "r-CH-1a5cfzm",
    "url": "https://www.zuerich.com/en/zurich-card-city-guide-app/zurich-card",
    "modul": "rehber",
    "konu": "CH kurallar",
+   "fark": "+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes\n+ OpenCloses in 15 minutes"
+  },
+  {
+   "id": "r-XK-jk53sf",
+   "url": "https://www.gov.uk/foreign-travel-advice/kosovo/print",
+   "modul": "rehber",
+   "konu": "XK kurallar",
+   "fark": "- 12 December 2026\n+ 13 December 2026"
+  },
+  {
+   "id": "r-BE-z3j9sk",
+   "url": "https://www.visit.brussels/en/visitors/venue-details.Cathedrale-Saints-Michel-et-Gudule.478",
+   "modul": "rehber",
+   "konu": "BE kaynaklar",
+   "fark": "- slide 1 to 3 of 3\n- No picture available yet...\n- Sat 12 December\n- Gudula26 - The restoration of the Cathedral of Saints Michael and Gudula\n- Free\n- Conferences and conventionsCathedrale Saints Michel et Gudule\n+ slide 1 to 2 of 2"
+  },
+  {
+   "id": "r-BE-ui33fj",
+   "url": "https://www.visit.brussels/en/visitors/venue-details.Royal-Museums-of-Fine-Arts-of-Belgium.488",
+   "modul": "rehber",
+   "konu": "BE kaynaklar",
+   "fark": ""
+  },
+  {
+   "id": "r-FI-st9x6m",
+   "url": "https://www.myhelsinki.fi/places/ateneum-art-museum/",
+   "modul": "rehber",
+   "konu": "FI kaynaklar",
+   "fark": "+ MapLibre | © MapTiler © OpenStreetMap contributors"
+  },
+  {
+   "id": "r-BE-qz0z9p",
+   "url": "https://www.visit.brussels/en/visitors/venue-details.Comic-Art-Museum.202864",
+   "modul": "rehber",
+   "konu": "BE kaynaklar",
+   "fark": "- Until Sun 31 January 2027\n- Mayhem at the Workshop!\n+ Until Thu 31 December\n+ Sunday sketching sessions - 2026\n+ €11\n+ Courses and workshopsComic Art Museum"
+  },
+  {
+   "id": "r-FI-lvoeb3",
+   "url": "https://www.myhelsinki.fi/places/amos-rex/",
+   "modul": "rehber",
+   "konu": "FI kaynaklar",
+   "fark": "+ MapLibre | © MapTiler © OpenStreetMap contributors"
+  },
+  {
+   "id": "r-CZ-4xnx7z",
+   "url": "https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem/",
+   "modul": "rehber",
+   "konu": "CZ kaynaklar",
+   "fark": "- 12. 12. 2026, #saat#\n- 5 dates\n+ 15. 12. 2026, #saat#\n+ 4 dates"
+  },
+  {
+   "id": "r-BE-2l2pmf",
+   "url": "https://www.visit.brussels/en/visitors/venue-details.Horta-Museum.241873",
+   "modul": "rehber",
+   "konu": "BE kaynaklar",
    "fark": ""
   },
   {
@@ -63,147 +175,42 @@
    "url": "https://www.visitoslo.com/attraction/the-norwegian-national-opera-ballet",
    "modul": "rehber",
    "konu": "NO kaynaklar",
-   "fark": "- Opens: Today #saat# – #saat#\n+ Opens: Tomorrow #saat# – #saat#"
+   "fark": "- 12.\n- 12. dec\n+ 18. dec"
   },
   {
-   "id": "r-FI-st9x6m",
-   "url": "https://www.myhelsinki.fi/places/ateneum-art-museum/",
+   "id": "r-BE-cp1ged",
+   "url": "https://www.visit.brussels/en/visitors/venue-details.Atomium.1213",
    "modul": "rehber",
-   "konu": "FI kaynaklar",
-   "fark": "- MapLibre | © MapTiler © OpenStreetMap contributors"
-  },
-  {
-   "id": "r-FI-lvoeb3",
-   "url": "https://www.myhelsinki.fi/places/amos-rex/",
-   "modul": "rehber",
-   "konu": "FI kaynaklar",
-   "fark": "- MapLibre | © MapTiler © OpenStreetMap contributors"
-  },
-  {
-   "id": "r-AL-satmso",
-   "url": "https://akt.gov.al/en/attractions/bunker-1/",
-   "modul": "rehber",
-   "konu": "AL kaynaklar",
-   "fark": "+ Skip to Content\n+ Skip to Navigation\n+ Open Accessibility Toolbar\n+ Skip to Footer"
-  },
-  {
-   "id": "r-AL-1nv0oyv",
-   "url": "https://akt.gov.al/en/attractions/house-of-leaves/",
-   "modul": "rehber",
-   "konu": "AL kaynaklar",
-   "fark": "- Skip to Content\n- Skip to Navigation\n- Open Accessibility Toolbar\n- Skip to Footer"
-  },
-  {
-   "id": "r-FI-1muadc2",
-   "url": "https://www.myhelsinki.fi/places/seurasaari-open-air-museum/",
-   "modul": "rehber",
-   "konu": "FI kaynaklar",
-   "fark": "- MapLibre | © MapTiler © OpenStreetMap contributors\n+ MapLibre"
-  },
-  {
-   "id": "r-FI-vodzht",
-   "url": "https://www.myhelsinki.fi/places/loyly/",
-   "modul": "rehber",
-   "konu": "FI kaynaklar",
-   "fark": "- MapLibre | © MapTiler © OpenStreetMap contributors"
-  },
-  {
-   "id": "r-AL-hve46n",
-   "url": "https://akt.gov.al/en/culinary/brush-2/",
-   "modul": "rehber",
-   "konu": "AL yeme_icme",
-   "fark": "+ Skip to Content\n+ Skip to Navigation\n+ Open Accessibility Toolbar\n+ Skip to Footer"
+   "konu": "BE kaynaklar",
+   "fark": ""
   },
   {
    "id": "r-HU-1h3hd01",
    "url": "https://www.budapestinfo.hu/en/parliament",
    "modul": "rehber",
    "konu": "HU kaynaklar",
-   "fark": "- Hungarian Academy of Sciences\n- The Hungarian Academy of Sciences (MTA) is not only an iconic building in Budapest, but also the centre of Hungarian scientific life.\n+ Gellért Hill and the Citadel\n+ The Gellért Hill is the capital’s popular excursion place. The Citadel can also be found here."
+   "fark": "- New York Café\n- Among Budapest’s many historic cafés, New York Café stands out with its unmatched elegance—it’s not just a coffee house, it’s a journey back in time. This is one of those places you have to visit at least once in your life—because what awaits you here is nothing short of unforgettable.\n- Gellért Hill and the Citadel\n- The Gellért Hill is the capital’s popular excursion place. The Citadel can also be found here.\n+ The Buda Castle District and Its Surroundings\n+ Welcome to the Castle District of Buda, where history resonates through ancient walls, and modern vitality thrives amidst timeless charm. Here, in the heart of Hungary's capital, Budapest, history, culture, arts, and gastronomy blend seamlessly within the aged ramparts, offering everything essential\n+ City Park Ice Rink\n+ The City Park Ice Rink is one of the capital city’s most marvellous winter attractions. Put on your ice skates and prepare for an unforgettable experience on the frozen lake of the City Park!"
   },
   {
    "id": "r-HU-y3a0yg",
    "url": "https://www.budapestinfo.hu/en/buda-castle-and-the-matthias-church",
    "modul": "rehber",
    "konu": "HU kaynaklar",
-   "fark": "- Main slider\n- 2019 - Travel Trade News\n- Budapest was voted best European destination in the 2019 European Best Destination poll, outpacing classic urban destinations like Paris, London, Florence and Geneva. Being awarded the title gave momentum to Budapest’s already flourishing tourism and increased accommodation revenues by another 10%. \n+ Publications\n+ Choose one of our free publications! Read Budapest’s exclusive English-language magazine, browse the capital’s official city guide. Consult the MICE Guide if you are interested in Budapest’s conference, event and incentive offering."
+   "fark": "- Publications\n- Choose one of our free publications! Read Budapest’s exclusive English-language magazine, browse the capital’s official city guide. Consult the MICE Guide if you are interested in Budapest’s conference, event and incentive offering.\n+ Budapest Christmas Fair on CNN\n+ Budapest has been voted one of the 20 best Christmas Fair locations in the world by CNN Travel. CNN has compared holiday season fairs across continents from Germany to Switzerland and Singapore to New York, and found that some have become such spectacular tourist attractions that they justify a trip\n+ Statues, Chimney Cake and Caves – Eight Budapest Experiences You Cannot Miss\n+ Budapest does not give itself up easily. There are places where you need to stand in the concrete symbolism of the Cold War to understand what it felt like. Others where you need to descend into the silence of a cave. And there are places where the scent of a freshly baked chimney cake is enough to "
   },
   {
    "id": "r-HU-1ol67kc",
    "url": "https://www.budapestinfo.hu/en/st-stephens-basilica-en",
    "modul": "rehber",
    "konu": "HU kaynaklar",
-   "fark": "- The Protestant church on Kálvin Square\n- A noble simplicity: the Neoclassical church near the Hungarian National Museum has been the centre of Budapest’s Protestant community for nearly two centuries.\n- Margaret Island\n- The island is one of the most important and beautiful recreational sites in Budapest. It is named after Princess Margaret of the House of Árpád, daughter of King Béla IV, who, with her life and miracles, occupies a special place in Hungarian history. Until 1901, the island was accessible only by shi\n- Fisherman’s Bastion\n- The Fisherman’s Bastion in the Buda Castle District is one of the most famous sights in the Hungarian capital: a romantic building, beautiful panorama and a historic atmosphere await you there.\n+ Church of St. Anne\n+ “Batthyány Square, Church of St. Anne. The sweet joy of the chosen ones. As we pass by it, we share a smug smile: we know that it is the most beautiful building in the city... A few years later, everyone will know the secret...” wrote Antal Szerb of this church.\n+ Buda Castle Funicular\n+ The Buda Castle Funicular is not just one of the city's iconic means of public transportation but also a true journey back in time. Hop on the funicular at Clark Ádám Square and enjoy the unparalleled views!\n+ Liszt Ferenc Academy of Music\n+ Liszt Ferenc Academy of Music is one of the best-known institutions of Hungarian classical music. Situated in the heart of the inner city, Liszt Academy of Music is internationally renowned and popular: the building is both a home to an institution of higher education and a concert centre."
+   "fark": "- Church of St. Anne\n- “Batthyány Square, Church of St. Anne. The sweet joy of the chosen ones. As we pass by it, we share a smug smile: we know that it is the most beautiful building in the city... A few years later, everyone will know the secret...” wrote Antal Szerb of this church.\n- Liszt Ferenc Academy of Music\n- Liszt Ferenc Academy of Music is one of the best-known institutions of Hungarian classical music. Situated in the heart of the inner city, Liszt Academy of Music is internationally renowned and popular: the building is both a home to an institution of higher education and a concert centre.\n+ New York Café\n+ Among Budapest’s many historic cafés, New York Café stands out with its unmatched elegance—it’s not just a coffee house, it’s a journey back in time. This is one of those places you have to visit at least once in your life—because what awaits you here is nothing short of unforgettable.\n+ City Park Ice Rink\n+ The City Park Ice Rink is one of the capital city’s most marvellous winter attractions. Put on your ice skates and prepare for an unforgettable experience on the frozen lake of the City Park!"
   },
   {
    "id": "r-HU-1r54c8t",
    "url": "https://www.budapestinfo.hu/en/heroes-square",
    "modul": "rehber",
    "konu": "HU kaynaklar",
-   "fark": "- Margaret Island\n- The island is one of the most important and beautiful recreational sites in Budapest. It is named after Princess Margaret of the House of Árpád, daughter of King Béla IV, who, with her life and miracles, occupies a special place in Hungarian history. Until 1901, the island was accessible only by shi\n- The Museum of Fine Arts\n- The Museum of Fine Arts is one of Budapest's most visited art institutions, offering an unmissable experience for enthusiasts of art, history, and culture with its exceptionally rich collection and captivating exhibitions.\n+ Fisherman’s Bastion\n+ The Fisherman’s Bastion in the Buda Castle District is one of the most famous sights in the Hungarian capital: a romantic building, beautiful panorama and a historic atmosphere await you there.\n+ The Tomb of Gül Baba\n+ Not far from the Buda end of the Margaret Bridge lies one of the most marvellous places in Budapest: the Tomb of Gül Baba is a true gem from the capital city’s Turkish Era. With their peaceful ambience and historical importance, the 16th-century tomb chapel and the surrounding rose garden will capti"
-  },
-  {
-   "id": "r-HU-14d1hrk",
-   "url": "https://www.budapestinfo.hu/en/dohany-street-synagogue-5",
-   "modul": "rehber",
-   "konu": "HU kaynaklar",
-   "fark": "- Tracing Jewish Heritage in Budapest\n- Budapest is home to a rich Jewish heritage and history. Discover the past and traditions of the Hungarian Jewish community – visit iconic synagogues, stop by remembrance sites, and wrap up your day with a real kosher dinner!\n- Rumbach Street Synagogue\n- The synagogue on Rumbach Sebestyén Street is not only a religious building, but also one of the most important architectural monuments in Budapest.\n- Gresham Palace\n- At Széchenyi Square in front of the Chain Bridge you will find one of Budapest's most beautiful Art Nouveau buildings, the Gresham Palace.\n+ New York Café\n+ Among Budapest’s many historic cafés, New York Café stands out with its unmatched elegance—it’s not just a coffee house, it’s a journey back in time. This is one of those places you have to visit at least once in your life—because what awaits you here is nothing short of unforgettable.\n+ Margaret Island Water Tower\n+ Margaret Island Water Tower is one of the most special industrial monuments of not only Budapest, but the whole country—and as such, make sure it is included in your itinerary when you go strolling on Margaret Island!\n+ Kunsthalle\n+ Kunsthalle on Heroes’ Square is a major centre for contemporary art. Its exhibition space hosts exhibitions of the best of Hungarian and international contemporary art. In addition to the exhibitions, there is a souvenir and bookshop in the lobby, a café on the terrace and on the lower ground floor."
-  },
-  {
-   "id": "r-IE-1w0ymic",
-   "url": "https://www.visitdublin.com/trinity-college",
-   "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "- Cathy Whelan - Independent Tours - Ireland\n- The Jeanie Johnston\n- Castles\n- Ardgillan Castle and Gardens\n+ Viking Legacy Trails\n+ Walk Dublin\n+ Dublin à pied"
-  },
-  {
-   "id": "r-HU-lbh7ml",
-   "url": "https://www.budapestinfo.hu/en/gellert-hill-and-the-citadel",
-   "modul": "rehber",
-   "konu": "HU kaynaklar",
-   "fark": "- The Buda Castle District and Its Surroundings\n- Welcome to the Castle District of Buda, where history resonates through ancient walls, and modern vitality thrives amidst timeless charm. Here, in the heart of Hungary's capital, Budapest, history, culture, arts, and gastronomy blend seamlessly within the aged ramparts, offering everything essential\n- Hospital In The Rock Nuclear Bunker Museum\n- Beneath the Buda Castle District lies a network of mysterious tunnels hiding a unique historical site. At the Hospital in the Rock Nuclear Bunker Museum, you can witness the dramatic events of the past while learning about peace and the value of human resilience.\n+ Andrássy Avenue\n+ Andrássy Avenue is one of the capital's most famous spots: luxury shops, fashion boutiques, restaurants, and a variety of cultural institutions await you along this charming boulevard.\n+ Ludwig Museum\n+ Dive into the world of contemporary art! Explore the Ludwig Museum's unmatched collection of Hungarian and international masterpieces, along with exciting temporary exhibitions that constantly offer fresh perspectives for art lovers!"
-  },
-  {
-   "id": "r-HU-ija5fn",
-   "url": "https://www.budapestinfo.hu/en/margaret-island-1",
-   "modul": "rehber",
-   "konu": "HU kaynaklar",
-   "fark": "- Hungarian State Opera\n- The Hungarian State Opera House is located on the famous Andrássy Avenue and is considered to be one of Budapest’s most famous and significant historical buildings. The home of opera and ballet lovers was built in the late 19th century to the designs of Miklós Ybl.\n+ Hungarian Academy of Sciences\n+ The Hungarian Academy of Sciences (MTA) is not only an iconic building in Budapest, but also the centre of Hungarian scientific life."
-  },
-  {
-   "id": "r-IE-npa4gu",
-   "url": "https://www.visitdublin.com/christ-church-cathedral",
-   "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "+ Neapolitan Crib\n+ Fri, 11 Dec 2026 - Sun, 3 Jan 2027"
-  },
-  {
-   "id": "r-HU-vr6qeq",
-   "url": "https://www.budapestinfo.hu/en/andrassy-avenue",
-   "modul": "rehber",
-   "konu": "HU kaynaklar",
-   "fark": "- Hungarian National Museum\n- Discover everything about Hungarian history and culture at the Hungarian National Museum! Its impressive collection takes you on a journey through the country’s rich past.\n+ Hospital In The Rock Nuclear Bunker Museum\n+ Beneath the Buda Castle District lies a network of mysterious tunnels hiding a unique historical site. At the Hospital in the Rock Nuclear Bunker Museum, you can witness the dramatic events of the past while learning about peace and the value of human resilience.\n+ City Park Boating Lake\n+ The City Park is a veritable green oasis in the heart of the city, full of possibility and adventure. It is also home to the City Park Boating Lake, which offers very special opportunities all year round."
-  },
-  {
-   "id": "r-IE-be59g6",
-   "url": "https://www.visitdublin.com/chester-beatty",
-   "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "- Castles\n- Ardgillan Castle and Gardens\n- National Museum of Ireland, Kildare Street\n+ City tours\n+ John's Tours of Ireland\n+ Day tours\n+ Wild Willow Tours"
-  },
-  {
-   "id": "r-IE-19h8tfd",
-   "url": "https://www.visitdublin.com/ha-penny-bridge",
-   "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "- N&S Luxury Travel Services\n- Food & drink tours\n- McNally Family Farm Tour\n- Food & drink tours\n- The Herb School\n- Tours\n- Dublin Bay Sea Safaris\n- Chester Beatty\n+ Historic barracks & jails\n+ Kilmainham Gaol\n+ Breweries & distilleries\n+ The Dublin Liberties Distillery\n+ City tours\n+ Historical Walking Tour Of Dublin\n+ Arts & culture\n+ CRAICLY Stories\n+ Museum of Curiosities"
-  },
-  {
-   "id": "r-IE-dkitow",
-   "url": "https://www.visitdublin.com/national-gallery-of-ireland",
-   "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "- Inclusive Accessible Tour | Hilma af Klint: Artist and Visionary\n- Fri, 11 Dec #saat#\n- Inclusive Accessible Tour | Hilma af Klint: Artist and Visionary\n- Fri, 11 Dec"
+   "fark": "- Shoes on the Danube Bank\n- The Danube embankment between the Chain Bridge and Margaret Bridge is a World Heritage Site and offers a beautiful view regardless of the season or time of day. This stretch is also home to one of Budapest’s most famous Holocaust memorials, 60 pairs of men’s, women’s and children’s cast iron shoes.\n- The Tomb of Gül Baba\n- Not far from the Buda end of the Margaret Bridge lies one of the most marvellous places in Budapest: the Tomb of Gül Baba is a true gem from the capital city’s Turkish Era. With their peaceful ambience and historical importance, the 16th-century tomb chapel and the surrounding rose garden will capti\n+ The Buda Castle District and Its Surroundings\n+ Welcome to the Castle District of Buda, where history resonates through ancient walls, and modern vitality thrives amidst timeless charm. Here, in the heart of Hungary's capital, Budapest, history, culture, arts, and gastronomy blend seamlessly within the aged ramparts, offering everything essential\n+ Parliament\n+ The Hungarian Parliament building, the “House of the Country”, located on the Danube bank, is an iconic building of Budapest’s World Heritage and is the home of legislature and the guardian of the Hungarian Holy Crown."
   },
   {
    "id": "r-MC-1fqrwpt",
@@ -213,508 +220,613 @@
    "fark": ""
   },
   {
-   "id": "r-IE-132npcm",
-   "url": "https://www.visitdublin.com/national-museum-of-ireland-kildare-street",
+   "id": "r-HU-14d1hrk",
+   "url": "https://www.budapestinfo.hu/en/dohany-street-synagogue-5",
    "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": ""
+   "konu": "HU kaynaklar",
+   "fark": "- New York Café\n- Among Budapest’s many historic cafés, New York Café stands out with its unmatched elegance—it’s not just a coffee house, it’s a journey back in time. This is one of those places you have to visit at least once in your life—because what awaits you here is nothing short of unforgettable.\n- Margaret Island Water Tower\n- Margaret Island Water Tower is one of the most special industrial monuments of not only Budapest, but the whole country—and as such, make sure it is included in your itinerary when you go strolling on Margaret Island!\n- Kunsthalle\n- Kunsthalle on Heroes’ Square is a major centre for contemporary art. Its exhibition space hosts exhibitions of the best of Hungarian and international contemporary art. In addition to the exhibitions, there is a souvenir and bookshop in the lobby, a café on the terrace and on the lower ground floor.\n+ Ghetto Wall Exhibition\n+ Hidden in the heart of Budapest’s Jewish Quarter, at 15 Király Street, lies a moving and powerful exhibition you won’t want to miss. The Ghetto Wall Exhibition offers a unique opportunity to explore the city’s Jewish history and heritage up close.\n+ The Museum of Fine Arts\n+ The Museum of Fine Arts is one of Budapest's most visited art institutions, offering an unmissable experience for enthusiasts of art, history, and culture with its exceptionally rich collection and captivating exhibitions.\n+ Gresham Palace\n+ At Széchenyi Square in front of the Chain Bridge you will find one of Budapest's most beautiful Art Nouveau buildings, the Gresham Palace."
   },
   {
-   "id": "r-IE-120hu9b",
-   "url": "https://www.visitdublin.com/epic-the-irish-emigration-museum",
+   "id": "r-HU-lbh7ml",
+   "url": "https://www.budapestinfo.hu/en/gellert-hill-and-the-citadel",
    "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "+ Slow Airs in Fast Cars | The Story of Claddagh Records\n+ Fri, 18 Dec 2026 - Wed, 31 Mar 2027"
+   "konu": "HU kaynaklar",
+   "fark": "- Andrássy Avenue\n- Andrássy Avenue is one of the capital's most famous spots: luxury shops, fashion boutiques, restaurants, and a variety of cultural institutions await you along this charming boulevard.\n- Ludwig Museum\n- Dive into the world of contemporary art! Explore the Ludwig Museum's unmatched collection of Hungarian and international masterpieces, along with exciting temporary exhibitions that constantly offer fresh perspectives for art lovers!\n+ Margaret Island Water Tower\n+ Margaret Island Water Tower is one of the most special industrial monuments of not only Budapest, but the whole country—and as such, make sure it is included in your itinerary when you go strolling on Margaret Island!\n+ City Park Boating Lake\n+ The City Park is a veritable green oasis in the heart of the city, full of possibility and adventure. It is also home to the City Park Boating Lake, which offers very special opportunities all year round."
   },
   {
-   "id": "r-IE-3mrkjg",
-   "url": "https://www.visitdublin.com/kilmainham-gaol",
+   "id": "r-HU-ija5fn",
+   "url": "https://www.budapestinfo.hu/en/margaret-island-1",
    "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "- Castles\n- Ardgillan Castle and Gardens\n+ City tours\n+ John's Tours of Ireland"
+   "konu": "HU kaynaklar",
+   "fark": "- Hungarian Academy of Sciences\n- The Hungarian Academy of Sciences (MTA) is not only an iconic building in Budapest, but also the centre of Hungarian scientific life.\n+ Széchenyi Medicinal Bath and Swimming Pool\n+ The medicinal water of Széchenyi Bath rises to the surface through Budapest’s second deepest well, from a depth of 1246 metres. The temperature of the water is 76 °C and it essentially supplies each of the 21 pools."
   },
   {
-   "id": "r-IE-19fbxaw",
-   "url": "https://www.visitdublin.com/dublin-castle",
+   "id": "r-HU-vr6qeq",
+   "url": "https://www.budapestinfo.hu/en/andrassy-avenue",
    "modul": "rehber",
-   "konu": "IE kaynaklar",
-   "fark": "- City tours\n- John's Tours of Ireland\n- Castles\n- Ardgillan Castle and Gardens\n+ MoLI - Museum of Literature Ireland\n+ GPO Museum"
+   "konu": "HU kaynaklar",
+   "fark": "- Liszt Ferenc Academy of Music\n- Liszt Ferenc Academy of Music is one of the best-known institutions of Hungarian classical music. Situated in the heart of the inner city, Liszt Academy of Music is internationally renowned and popular: the building is both a home to an institution of higher education and a concert centre.\n- Hospital In The Rock Nuclear Bunker Museum\n- Beneath the Buda Castle District lies a network of mysterious tunnels hiding a unique historical site. At the Hospital in the Rock Nuclear Bunker Museum, you can witness the dramatic events of the past while learning about peace and the value of human resilience.\n- City Park Boating Lake\n- The City Park is a veritable green oasis in the heart of the city, full of possibility and adventure. It is also home to the City Park Boating Lake, which offers very special opportunities all year round.\n+ Váci Street\n+ Váci Street is one of Budapest’s most famous pedestrian and shopping streets, lined with fashion stores, grand buildings, and great restaurants. It’s always buzzing—expect real city vibes here!\n+ Café Gerbeaud\n+ If you happen to be in the heart of Budapest, you cannot miss the famous Café Gerbeaud! This breathtaking building is not only one of the jewels of Vörösmarty Square but also an iconic place of Hungarian pastry art.\n+ Metropolitan Ervin Szabó Library\n+ If you’re a fan of unique buildings and the world of books, the Metropolitan Ervin Szabó Library will be paradise itself for you! The library located near Kálvin Square is not only the home of knowledge but also a true architectural wonder."
   },
   {
-   "id": "r-MC-1d5j5cn",
-   "url": "https://www.visitmonaco.com/en/explore/monaco-s-12-must-see-attractions/casino-de-monte-carlo",
+   "id": "r-AL-1kzmsmb",
+   "url": "https://akt.gov.al/en/attractions/the-castle-of-tirana/",
    "modul": "rehber",
-   "konu": "MC kaynaklar",
-   "fark": "- Closed\n+ Open"
+   "konu": "AL kaynaklar",
+   "fark": "- Skip to Content\n- Skip to Navigation\n- Open Accessibility Toolbar\n- Skip to Footer"
   },
   {
-   "id": "r-MC-1yyevlb",
-   "url": "https://www.visitmonaco.com/en/explore/monaco-s-12-must-see-attractions/la-condamine-market",
+   "id": "r-AL-paq5iq",
+   "url": "https://akt.gov.al/en/attractions/bunker-2/",
    "modul": "rehber",
-   "konu": "MC kaynaklar",
-   "fark": "- Open\n+ Closed"
+   "konu": "AL kaynaklar",
+   "fark": "- Skip to Content\n- Skip to Navigation\n- Open Accessibility Toolbar\n- Skip to Footer"
+  },
+  {
+   "id": "r-AL-1rvrm5w",
+   "url": "https://akt.gov.al/en/attractions/the-pyramid-of-tyranny/",
+   "modul": "rehber",
+   "konu": "AL kaynaklar",
+   "fark": "+ Skip to Content\n+ Skip to Navigation\n+ Open Accessibility Toolbar\n+ Skip to Footer"
+  },
+  {
+   "id": "r-AL-k182iu",
+   "url": "https://akt.gov.al/en/attractions/Archaeological-Museum-of-Tirana/",
+   "modul": "rehber",
+   "konu": "AL kaynaklar",
+   "fark": "+ Skip to Content\n+ Skip to Navigation\n+ Open Accessibility Toolbar\n+ Skip to Footer"
   },
   {
    "id": "r-MC-158zpsw",
    "url": "https://www.visitmonaco.com/en/plan-your-stay/access-and-transport/getting-around/travelling-by-bus",
    "modul": "rehber",
    "konu": "MC kaynaklar",
-   "fark": "- Bus Hairpin Fairmont"
+   "fark": "+ Bus Hairpin Fairmont"
+  },
+  {
+   "id": "r-IE-1w0ymic",
+   "url": "https://www.visitdublin.com/trinity-college",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- Historic barracks & jails\n- Kilmainham Gaol\n- Dublin North East Inner City Walking Tours\n- Day tours\n- Wild Willow Tours\n- City tours\n- John's Tours of Ireland\n- The Dubline Trail\n- City tours\n- Viking Legacy Trails\n- Walk Dublin\n- City tours\n- Dublin à pied\n+ The Jeanie Johnston\n+ Cathy Whelan - Independent Tours - Ireland\n+ GPO Museum\n+ MoLI - Museum of Literature Ireland\n+ National Museum of Ireland, Kildare Street\n+ Churches & religious sites\n+ Newman University Church, Our Lady Seat of Wisdom\n+ EPIC The Irish Emigration Museum\n+ Castles\n+ Ardgillan Castle and Gardens"
+  },
+  {
+   "id": "r-IE-npa4gu",
+   "url": "https://www.visitdublin.com/christ-church-cathedral",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- Wreath Making Workshop at Christ Church Cathedral\n- Sat, 12 Dec #saat#\n- Wreath Making Workshop at Christ Church Cathedral\n- Sat, 12 Dec\n+ City tours\n+ Viking Legacy Trails\n+ Hiking\n+ The Dubline Trail\n+ City tours\n+ John's Tours of Ireland\n+ Day tours\n+ Wild Willow Tours\n+ Tours\n+ Dublin North East Inner City Walking Tours\n+ Historic barracks & jails\n+ Kilmainham Gaol\n+ Museums\n+ National Museum of Ireland, Merrion Street\n+ Hiking\n+ Land & Legend Trails\n+ Museums\n+ Chester Beatty\n+ Museums\n+ Trinity College"
+  },
+  {
+   "id": "r-IE-be59g6",
+   "url": "https://www.visitdublin.com/chester-beatty",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- MoLI - Museum of Literature Ireland\n+ The Dubline Trail"
+  },
+  {
+   "id": "r-LV-1fhboe5",
+   "url": "https://www.liveriga.com/en/1158-riga-dome-cathedral-1",
+   "modul": "rehber",
+   "konu": "LV kaynaklar",
+   "fark": "- 12 Dec\n- Inese Galante and Friends. Christmas Prelude"
+  },
+  {
+   "id": "r-LV-1dqxfhg",
+   "url": "https://www.liveriga.com/en/1628-st-peter-s-church",
+   "modul": "rehber",
+   "konu": "LV kaynaklar",
+   "fark": "- 12 Dec"
+  },
+  {
+   "id": "r-IE-19h8tfd",
+   "url": "https://www.visitdublin.com/ha-penny-bridge",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- Theatre & events venues\n- Viking Theatre\n- Hiking\n- Land & Legend Trails\n- Paddywagon Tours\n- Leinster Taxi Dublin\n- Shops\n- Claddagh Jewellers\n- Hiking\n- Barnaslingan - Scalp Lookout Trail (Red)\n- Museums\n- National Museum of Ireland, Merrion Street\n- Historic barracks & jails\n- Kilmainham Gaol\n- Breweries & distilleries\n- The Dublin Liberties Distillery\n- Historical Walking Tour Of Dublin\n- Arts & culture\n- CRAICLY Stories\n- Museums\n+ Adventure activities\n+ Experience Gaelic Games\n+ Things to see & do\n+ Incognito Escape Room - Usher's Quay\n+ Activity tours\n+ Lemonrock Motorcycle Tours\n+ MP Tour Guiding\n+ Newgrange Day Tours\n+ Galleries\n+ Royal Hibernian Academy\n+ Tours\n+ Walk Dublin\n+ Food & drink tours\n+ Walking Food Tours - Dublin\n+ Activity tours\n+ Wild N Happy Travel\n+ Horse & equestrian\n+ The Paddocks Riding Centre\n+ Viking Legacy Trails\n+ Adventure activities\n… toplam 21 satır çıktı, 21 satır geldi"
+  },
+  {
+   "id": "r-IE-132npcm",
+   "url": "https://www.visitdublin.com/national-museum-of-ireland-kildare-street",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- Crafted Encounters: Christmas Calligraphy Workshop\n- Sat, 12 Dec #saat#\n- National Museum of Ireland, Kildare St\n- Crafted Encounters: Christmas Calligraphy Workshop\n- Sat, 12 Dec\n- National Museum of Ireland, Kildare St"
+  },
+  {
+   "id": "r-IE-120hu9b",
+   "url": "https://www.visitdublin.com/epic-the-irish-emigration-museum",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": ""
+  },
+  {
+   "id": "r-LV-f11y4n",
+   "url": "https://www.liveriga.com/en/6461-national-library-of-latvia",
+   "modul": "rehber",
+   "konu": "LV kaynaklar",
+   "fark": "- 23 Oct - 12 Dec\n- Contemporary art\n- Contemporary Art Exhibition Climate Imagination"
+  },
+  {
+   "id": "r-IE-3mrkjg",
+   "url": "https://www.visitdublin.com/kilmainham-gaol",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- MoLI - Museum of Literature Ireland\n+ The Dubline Trail"
   },
   {
    "id": "r-PT-1qvv0qo",
    "url": "https://www.visitlisboa.com/en/places/jeronimos-monastery",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Eat & Drink\n- Lisboa is waiting for you\n+ Culture, Art & Architecture\n+ Family & Kids"
+   "fark": "- Culture, Art & Architecture\n- Family & Kids\n+ Lisboa is waiting for you\n+ Explore the Nature"
+  },
+  {
+   "id": "r-IE-19fbxaw",
+   "url": "https://www.visitdublin.com/dublin-castle",
+   "modul": "rehber",
+   "konu": "IE kaynaklar",
+   "fark": "- MoLI - Museum of Literature Ireland\n+ City tours\n+ John's Tours of Ireland"
+  },
+  {
+   "id": "r-PT-19h9u44",
+   "url": "https://www.visitlisboa.com/en/places/torre-de-belem",
+   "modul": "rehber",
+   "konu": "PT kaynaklar",
+   "fark": "- Beaches around the corner\n+ What's On"
   },
   {
    "id": "r-PT-135rnc3",
    "url": "https://www.visitlisboa.com/en/places/monument-to-the-discoveries",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Family & Kids\n+ Culture, Art & Architecture"
+   "fark": ""
   },
   {
    "id": "r-PT-tgl9z3",
    "url": "https://www.visitlisboa.com/en/places/castelo-de-sao-jorge",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Eat & Drink\n+ What's On"
+   "fark": "- Where to stay\n- What's On\n+ Explore the Nature\n+ Family & Kids"
   },
   {
    "id": "r-PT-k5jj9n",
    "url": "https://www.visitlisboa.com/en/places/praca-do-comercio-terreiro-do-paco",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Where to stay\n- Lisboa is waiting for you\n+ What's On\n+ Beaches around the corner"
+   "fark": "- What's On\n- Beaches around the corner\n+ Eat & Drink\n+ Where to stay"
   },
   {
    "id": "r-PT-12mspvp",
    "url": "https://www.visitlisboa.com/en/places/miradouro-de-santa-luzia",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Lisboa is waiting for you\n- Family & Kids\n+ Beaches around the corner\n+ Eat & Drink"
+   "fark": "- Eat & Drink\n+ What's On"
   },
   {
    "id": "r-PT-583qp7",
    "url": "https://www.visitlisboa.com/en/places/no-28-tram",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Where to stay\n- Beaches around the corner\n+ Explore the Nature\n+ Lisboa is waiting for you"
+   "fark": "- Explore the Nature\n- Lisboa is waiting for you\n+ What's On\n+ Eat & Drink"
   },
   {
    "id": "r-PT-a7ejp6",
    "url": "https://www.visitlisboa.com/en/places/elevador-de-santa-justa",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Where to stay\n+ Culture, Art & Architecture"
+   "fark": "- Culture, Art & Architecture\n- Lisboa is waiting for you\n+ Where to stay\n+ Explore the Nature"
   },
   {
    "id": "r-PT-1d03rm7",
    "url": "https://www.visitlisboa.com/en/places/national-tile-museum",
    "modul": "rehber",
    "konu": "PT kaynaklar",
-   "fark": "- Culture, Art & Architecture\n- Eat & Drink\n+ Lisboa is waiting for you\n+ Beaches around the corner"
-  },
-  {
-   "id": "r-PT-uc0sl3",
-   "url": "https://www.visitlisboa.com/en/places/gulbenkian-museum",
-   "modul": "rehber",
-   "konu": "PT kaynaklar",
-   "fark": "- Culture, Art & Architecture\n- Lisboa is waiting for you\n+ Eat & Drink\n+ Where to stay"
-  },
-  {
-   "id": "r-PT-7epqd3",
-   "url": "https://www.visitlisboa.com/en/places/maat-museum-of-art-architecture-and-technology",
-   "modul": "rehber",
-   "konu": "PT kaynaklar",
-   "fark": "- Lisboa is waiting for you\n- What's On\n+ Beaches around the corner\n+ Eat & Drink"
-  },
-  {
-   "id": "r-PT-131cx5x",
-   "url": "https://www.visitlisboa.com/en/places/oceanario-de-lisboa",
-   "modul": "rehber",
-   "konu": "PT kaynaklar",
-   "fark": "- Explore the Nature\n+ Eat & Drink"
+   "fark": "- Lisboa is waiting for you\n- Beaches around the corner\n+ What's On\n+ Explore the Nature"
   },
   {
    "id": "r-SE-1f98h2z",
    "url": "https://www.visitstockholm.com/see-do/attractions/attractions-in-gamla-stan/",
    "modul": "rehber",
    "konu": "SE kaynaklar",
-   "fark": "- Things to Do in Vasastan\n- Things to Do in Vasastan\n- What's on in Stockholm this season\n- What's on in Stockholm this season\n- ACTIVITIES\n+ Christmas Concerts and Events in Stockholm 2026\n+ Christmas Concerts and Events in Stockholm 2026\n+ Lucia in Stockholm 2026\n+ Lucia in Stockholm 2026"
+   "fark": "- Lucia in Stockholm 2026\n- Lucia in Stockholm 2026\n+ Things to Do in Vasastan\n+ Things to Do in Vasastan"
   },
   {
-   "id": "r-ZA-12ppxf5",
-   "url": "https://www.southafrica.net/gl/en/travel/article/va-waterfront",
+   "id": "r-PT-uc0sl3",
+   "url": "https://www.visitlisboa.com/en/places/gulbenkian-museum",
    "modul": "rehber",
-   "konu": "ZA kaynaklar",
-   "fark": "- addToWishlist\n+ BUSTLING CITY LIFE\n+ BUSTLING CITY LIFE\n+ BREATHTAKING SCENERY\n+ BREATHTAKING SCENERY\n+ BUSTLING CITY LIFE\n+ BREATHTAKING SCENERY\n+ BUSTLING CITY LIFE\n+ BUSTLING CITY LIFE\n+ BUSTLING CITY LIFE\n+ BUSTLING CITY LIFE\n+ BUSTLING CITY LIFE\n+ BUSTLING CITY LIFE"
+   "konu": "PT kaynaklar",
+   "fark": "- Eat & Drink\n- Where to stay\n+ Family & Kids\n+ Culture, Art & Architecture"
+  },
+  {
+   "id": "r-PT-7epqd3",
+   "url": "https://www.visitlisboa.com/en/places/maat-museum-of-art-architecture-and-technology",
+   "modul": "rehber",
+   "konu": "PT kaynaklar",
+   "fark": "- Beaches around the corner\n+ Culture, Art & Architecture"
+  },
+  {
+   "id": "r-PT-131cx5x",
+   "url": "https://www.visitlisboa.com/en/places/oceanario-de-lisboa",
+   "modul": "rehber",
+   "konu": "PT kaynaklar",
+   "fark": "- Family & Kids\n+ Lisboa is waiting for you"
   },
   {
    "id": "r-SE-zhihpi",
    "url": "https://www.visitstockholm.com/travel-info/airport-transfer/",
    "modul": "rehber",
    "konu": "SE kaynaklar",
-   "fark": "- To Stockholm by train\n- To Stockholm by train\n+ Tourist information\n+ Tourist information"
-  },
-  {
-   "id": "r-US-oett1s",
-   "url": "https://www.nyctourism.com/attractions-tours/brooklyn-bridge/",
-   "modul": "rehber",
-   "konu": "US kaynaklar",
-   "fark": "+ Museum of the Moving Image\n+ Witness the art, technology and social impact of film, television and digital media at this Queens institution.\n+ LEARN MORE\n+ VISIT WEBSITE\n+ The Tenement Museum\n+ The Tenement Museum is a portrait of immigrant life in 19th- and early 20th-century New York City.\n+ LEARN MORE\n+ VISIT WEBSITE\n+ Center for Brooklyn History\n+ Founded in 1863 as the Brooklyn Historical Society, the center preserves the borough's 400-year history.\n+ LEARN MORE\n+ VISIT WEBSITE"
-  },
-  {
-   "id": "r-US-1y07wll",
-   "url": "https://www.nyctourism.com/neighborhoods/",
-   "modul": "rehber",
-   "konu": "US kaynaklar",
-   "fark": "+ Play Video\n+ The Bronx\n+ The Bronx is packed with New York City history and culture. It’s where Babe Ruth became a baseball legend, where the sounds and styles of hip-hop were born and where you can feast on old-world classics in its own Little Italy.\n+ VIEW BOROUGH\n+ The\n+ Bronx\n+ Manhattan\n+ Queens\n+ Brooklyn\n+ Staten\n+ Island\n+ Manhattan\n+ Washington Heights & Inwood\n+ The northern tip of Manhattan offers awe-inspiring Hudson River views, along with plenty of dining options.\n+ Brooklyn\n+ Brighton Beach\n+ Explore Russian culture, food and nightlife.\n+ Manhattan\n+ Upper East Side\n+ The refined enclave is defined by big-name museums and high-class shopping.\n… toplam 0 satır çıktı, 52 satır geldi"
+   "fark": "- Transportation\n- Transportation\n- YOUR LIFE IN STOCKHOLM\n+ To Stockholm by train\n+ To Stockholm by train"
   },
   {
    "id": "r-ZA-127iucc",
    "url": "https://www.southafrica.net/gl/en/travel/article/the-face-of-an-uprising-the-hector-pieterson-museum-soweto",
    "modul": "rehber",
    "konu": "ZA kaynaklar",
-   "fark": "- BUSTLING CITY LIFE\n- VIBRANT CULTURE\n- ACTIVE ADVENTURE\n- BUSTLING CITY LIFE\n- VIBRANT CULTURE\n- VIBRANT CULTURE\n- VIBRANT CULTURE\n- VIBRANT CULTURE\n- VIBRANT CULTURE\n- VIBRANT CULTURE\n- VIBRANT CULTURE\n- VIBRANT CULTURE"
-  },
-  {
-   "id": "r-SA-1181t0m",
-   "url": "https://www.visitsaudi.com/en/jeddah/stories/touring-jeddah-s-best-museums",
-   "modul": "rehber",
-   "konu": "SA kaynaklar",
-   "fark": "+ Enjoy Some Of The Best Arts In The World\n+ Bait Nassif, which once was resided by King Abdulaziz AlSaud in 1925 AD, has been transformed into a museum and a cultural center for the Kingdom’s history. You can walk the same hallways that at times hosted many ambassadors and see pictures that capture many stories. The museum is located in one o\n+ House Of Jeddah And Our Good Days\n+ One of the ancient houses in Jeddah has been renovated into what is now called the House of Jeddah and Our Good Days Museum. It has wonderfully preserved all its belongings as if it were a time capsule for Al-Balad ‎area. Although it shares the same place and time as Bait Nassif, it distinctly ‎pres\n+ Tayebat Museum\n+ Located in the Al Faisaliyah district, Tayebat Museum is almost like a city inside a larger city. For, it re-creates the traditional Hijazi architecture of the old city with 150 suites and 365 rooms in a true mixture of civilization and heritage. The indoor designs capture interesting times for Saud\n+ Two minutes away from the museum, still inside Tayebat City, you will find Sheikh Abdul Raouf Khalil Museum, the person behind Tayebat Museum. He came up with the idea and started his collection and documentation mission around 44 years ago. There, you will find manuscripts and very exclusive antiqu\n+ Jeddah Open Museum\n+ Jeddah Sculptures Museum is the first open museum in the city, and one of the largest collections of sculptures and statues in the world. This 7-square-kilometer museum of 21 artworks is situated on the wonderful new Corniche that offers a variety of picnic options. It is a constantly changing art s\n+ Museum Of Home Art\n+ Museum of Home Art was once a 5,000 square meters private residence. It holds a large assortment of antiques, luxurious and vintage home furniture, and another collection of rare pieces. This charming mixture of rare antique pieces and vintage furniture will with no doubt fill your photo album and p\n+ Keep Exploring\n+ ASEER\n+ ADVENTURE\n+ Cable Car Adventures in Aseer\n+ AL BAHA\n+ NATURE\n+ Top 5 Things to Do in Al Baha\n+ ASEER\n+ ADVENTURE\n… toplam 0 satır çıktı, 41 satır geldi"
+   "fark": "+ BUSTLING CITY LIFE\n+ VIBRANT CULTURE\n+ ACTIVE ADVENTURE\n+ BUSTLING CITY LIFE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE\n+ VIBRANT CULTURE"
   },
   {
    "id": "r-KR-ld3dit",
    "url": "https://english.visitseoul.net/attractions/Gyeongbokgung/ENP000072",
    "modul": "rehber",
    "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n- Moderate\n- Moderate\n+ 5°\n+ 4.0°\n+ 7.0°"
   },
   {
    "id": "r-KR-1lccf4o",
    "url": "https://english.visitseoul.net/attractions/Bukchon-Hanok-Village/ENP000261",
    "modul": "rehber",
    "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
-  },
-  {
-   "id": "r-SA-1bhnscm",
-   "url": "https://www.visitsaudi.com/en/riyadh",
-   "modul": "rehber",
-   "konu": "SA kaynaklar",
-   "fark": "- 19.1\n+ 17.7"
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n- Moderate\n- Moderate\n+ 5°\n+ 4.0°\n+ 7.0°"
   },
   {
    "id": "r-KR-1m2s4r0",
    "url": "https://english.visitseoul.net/attractions/Jongmyo/ENP000507",
    "modul": "rehber",
    "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n- Moderate\n- Moderate\n+ 5°\n+ 4.0°\n+ 7.0°"
   },
   {
-   "id": "r-SA-2v5a7n",
-   "url": "https://www.visitsaudi.com/en/jeddah",
+   "id": "r-SA-1bhnscm",
+   "url": "https://www.visitsaudi.com/en/riyadh",
    "modul": "rehber",
    "konu": "SA kaynaklar",
-   "fark": "- 30.6\n+ 26.6"
-  },
-  {
-   "id": "r-KR-6679yb",
-   "url": "https://english.visitseoul.net/attractions/Deoksugung-Palace/ENP002046",
-   "modul": "rehber",
-   "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
-  },
-  {
-   "id": "r-KR-12400wg",
-   "url": "https://english.visitseoul.net/attractions/Namsan-Seoul-Tower/ENP000036",
-   "modul": "rehber",
-   "konu": "KR kaynaklar",
-   "fark": "- 4°\n- 0.0°\n- 6.0°\n- Partly cloudy weather.\n+ 2°\n+ 2.0°\n+ 9.0°\n+ Overcast weather."
-  },
-  {
-   "id": "r-KR-yx84s8",
-   "url": "https://english.visitseoul.net/attractions/Namsangol-Hanok-Village/ENP000276",
-   "modul": "rehber",
-   "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
-  },
-  {
-   "id": "r-KR-11cqm2w",
-   "url": "https://english.visitseoul.net/attractions/Myeongdong-Cathedral/ENP004036",
-   "modul": "rehber",
-   "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
-  },
-  {
-   "id": "r-KR-nz5iwm",
-   "url": "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679",
-   "modul": "rehber",
-   "konu": "KR kaynaklar",
-   "fark": "- 3°\n- -1.0°\n- 6.0°\n- Partly cloudy weather.\n+ 1°\n+ 1.0°\n+ 8.0°\n+ Overcast weather.\n+ Good"
+   "fark": "- Sat, 12 Dec #saat# PM\n- 17.7\n- Aquarabia: Water fun awaits!\n- Largest water theme park in the region bringing world-breaking aquatic experiences at the heart of Qiddiya City\n- Explore Now\n+ Sun, 13 Dec #saat# PM\n+ 20.3"
   },
   {
    "id": "r-GR-1i1hibp",
    "url": "https://www.visitgreece.gr/en/mainland/thrace/alexandroupoli",
    "modul": "rehber",
    "konu": "GR kaynaklar",
-   "fark": "- 12°C\n- Humidity 85%\n- Wind speed 10.1 km/h\n+ 5°C\n+ Humidity 76%\n+ Wind speed 8.2 km/h"
+   "fark": "- 12/12/2026\n- Humidity 76%\n- Wind speed 8.2 km/h\n- 12/12/2026\n- Alexandroupoli - Samothraki - Myrina - Agios Efstratios - Piraeus\n- 12/12/2026\n- Piraeus - Agios Efstratios - Myrina - Samothraki - Alexandroupoli\n+ 13/12/2026\n+ Humidity 63%\n+ Wind speed 4.4 km/h\n+ 13/12/2026\n+ Alexandroupoli - Samothraki\n+ 13/12/2026\n+ Samothraki - Alexandroupoli\n+ Samothraki - Alexandroupoli"
+  },
+  {
+   "id": "r-SA-2v5a7n",
+   "url": "https://www.visitsaudi.com/en/jeddah",
+   "modul": "rehber",
+   "konu": "SA kaynaklar",
+   "fark": "- Sat, 12 Dec #saat# PM\n- 26.6\n- Clear\n+ Sun, 13 Dec #saat# PM\n+ 26.7\n+ Clouds"
+  },
+  {
+   "id": "r-KR-6679yb",
+   "url": "https://english.visitseoul.net/attractions/Deoksugung-Palace/ENP002046",
+   "modul": "rehber",
+   "konu": "KR kaynaklar",
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n+ 5°\n+ 4.0°\n+ 7.0°"
   },
   {
    "id": "r-GR-n6x2ge",
    "url": "https://www.visitgreece.gr/en/islands/cyclades/santorini",
    "modul": "rehber",
    "konu": "GR kaynaklar",
-   "fark": "- Santorini (Thera)\n- Share\n- 17°C\n- Santorini (Thera)\n- 12/12/2026\n- Humidity 64%\n- Wind speed 26.5 km/h\n- Santorini, known in ancient times as Thera, is one of the most famous islands in the world. It owes this to its active volcano, in whose caldera you can stay, enjoy exceptional local products, and have a drink or coffee while taking in an unparalleled view.\n- Santorini is located at the southernmost point of the Cyclades and comprises a complex of islands: Thera, Thirasia, Aspronisi, Palea Kameni and Nea Kameni. Behind its current image lies a fascinating geological history: successive major explosive phases over hundreds of thousands of years shaped the\n- This created a unique setting found nowhere else on the planet. Impressive hamlets spread across the rim of the caldera, like works of art carved into the rocks created by volcanic lava. Beaches that impress with their colours: black, red, and white sand, multicoloured pebbles, and steep cliffs that\n- Santorini is an arid island, which nonetheless has fertile soil and unique crops, mainly vines, yellow split peas, and tomatoes. It is an international gastronomic destination with distinct local recipes, such as melitzanosalata (aubergine dip) made with white aubergines and the famous tomatokeftede\n- Cosmopolitan and romantic, yet with an intense night-life, Santorini is ethereally seductive. As the blue of the Aegean Sea blends with the reddish rocks and the dazzling white of the houses, it will enchant you with its beauty and energy. Here, every moment feels like a dream and every image like a\n- Highlights\n- Enchanting View of the Caldera: Impressive cliffs and unforgettable sunsets.\n- Volcanic Beaches: Black and red sand.\n- Historic Settlements: Oia and Fira with traditional architecture.\n- Cycladic Cuisine\n- Cycladic Cuisine\n- Flavours from Santorini\n- Flavours from Santorini\n+ 500\n+ Let's guide you back to the light\n+ It looks like this link has faded into the shadows. Let us shed some light on your journey and guide you back to the bright spots of Greece.\n+ Show Me the Light (Home)\n+ Plan your trip\n… toplam 54 satır çıktı, 5 satır geldi"
+   "fark": "- 500\n- Let's guide you back to the light\n- It looks like this link has faded into the shadows. Let us shed some light on your journey and guide you back to the bright spots of Greece.\n- Show Me the Light (Home)\n- Plan your trip\n+ Santorini (Thera)\n+ Share\n+ —°C\n+ Santorini (Thera)\n+ Humidity —%\n+ Wind speed — km/h\n+ Santorini, known in ancient times as Thera, is one of the most famous islands in the world. It owes this to its active volcano, in whose caldera you can stay, enjoy exceptional local products, and have a drink or coffee while taking in an unparalleled view.\n+ Santorini is located at the southernmost point of the Cyclades and comprises a complex of islands: Thera, Thirasia, Aspronisi, Palea Kameni and Nea Kameni. Behind its current image lies a fascinating geological history: successive major explosive phases over hundreds of thousands of years shaped the\n+ This created a unique setting found nowhere else on the planet. Impressive hamlets spread across the rim of the caldera, like works of art carved into the rocks created by volcanic lava. Beaches that impress with their colours: black, red, and white sand, multicoloured pebbles, and steep cliffs that\n+ Santorini is an arid island, which nonetheless has fertile soil and unique crops, mainly vines, yellow split peas, and tomatoes. It is an international gastronomic destination with distinct local recipes, such as melitzanosalata (aubergine dip) made with white aubergines and the famous tomatokeftede\n+ Cosmopolitan and romantic, yet with an intense night-life, Santorini is ethereally seductive. As the blue of the Aegean Sea blends with the reddish rocks and the dazzling white of the houses, it will enchant you with its beauty and energy. Here, every moment feels like a dream and every image like a\n+ Highlights\n+ Enchanting View of the Caldera: Impressive cliffs and unforgettable sunsets.\n+ Volcanic Beaches: Black and red sand.\n+ Historic Settlements: Oia and Fira with traditional architecture.\n+ Cycladic Cuisine\n+ Cycladic Cuisine\n+ Flavours from Santorini\n+ Flavours from Santorini\n+ Exhibitions\n… toplam 5 satır çıktı, 53 satır geldi"
   },
   {
    "id": "r-GR-blw8qt",
    "url": "https://www.visitgreece.gr/en/islands/cyclades/mykonos",
    "modul": "rehber",
    "konu": "GR kaynaklar",
-   "fark": "- 16°C\n- Humidity 80%\n- Wind speed 32.1 km/h\n+ 15°C\n+ Humidity 91%\n+ Wind speed 11.2 km/h"
+   "fark": "- 15°C\n- 12/12/2026\n- Humidity 91%\n- Wind speed 11.2 km/h\n- 12/12/2026\n- 12/12/2026\n+ 10°C\n+ 13/12/2026\n+ Humidity 62%\n+ Wind speed 33 km/h\n+ 13/12/2026\n+ Mykonos (Tourlos) - Syros - Piraeus\n+ 13/12/2026\n+ +1 day\n+ Thessaloniki - Myrina - Mytilini - Chios - Vathy - Karlovassi - Fourni - Evdilos - Mykonos (Tourlos)"
   },
   {
    "id": "r-GR-1w9tj21",
    "url": "https://www.visitgreece.gr/en/islands/dodecanese/rhodes",
    "modul": "rehber",
    "konu": "GR kaynaklar",
-   "fark": "- 15°C\n- Humidity 82%\n- Wind speed 26.5 km/h\n+ 14°C\n+ Humidity 68%\n+ Wind speed 26.4 km/h"
-  },
-  {
-   "id": "r-GR-oeiiur",
-   "url": "https://www.visitgreece.gr/en/islands/crete/chania",
-   "modul": "rehber",
-   "konu": "GR kaynaklar",
-   "fark": "- —°C\n- Humidity —%\n- Wind speed — km/h\n+ 17°C\n+ Humidity 67%\n+ Wind speed 10.9 km/h"
-  },
-  {
-   "id": "r-GR-fw6wsk",
-   "url": "https://www.visitgreece.gr/en/islands/crete/irakleio",
-   "modul": "rehber",
-   "konu": "GR kaynaklar",
-   "fark": "- 18°C\n- Humidity 64%\n- Wind speed 30.9 km/h\n+ 16°C\n+ Humidity 77%\n+ Wind speed 18 km/h"
-  },
-  {
-   "id": "r-GR-1gqztvk",
-   "url": "https://www.visitgreece.gr/en/islands/north-aegean-islands/samothrace",
-   "modul": "rehber",
-   "konu": "GR kaynaklar",
-   "fark": "- Humidity 94%\n- Wind speed 10.6 km/h\n+ Humidity 91%\n+ Wind speed 9.9 km/h"
+   "fark": "- 14°C\n- 12/12/2026\n- Humidity 68%\n- Wind speed 26.4 km/h\n- 12/12/2026\n- No ferry schedules for this date.\n- 12/12/2026\n- +1 day\n- Piraeus - Syros - Patmos - Leros - Kalymnos - Kos - Rhodes\n+ 8°C\n+ 13/12/2026\n+ Humidity 71%\n+ Wind speed 38 km/h\n+ 13/12/2026\n+ Rhodes - Chalki - Diafani - Karpathos - Kassos - Sitia - Heraklio - Anafi - Santorini - Piraeus\n+ Rhodes - Kos - Kalymnos - Leros - Patmos - Syros - Piraeus\n+ 13/12/2026\n+ Kassos - Karpathos - Diafani - Chalki - Rhodes"
   },
   {
    "id": "r-IN-1186km7",
    "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/red-fort",
    "modul": "rehber",
    "konu": "IN kaynaklar",
-   "fark": "- 2 of 5\n- Top picks for a luxury weekend break from Delhi\n- Agrasen Ki Baoli\n+ Delhi\n+ Red Fort\n+ 1 of 5\n+ Delhi’s top 10 (original) eateries according to celebrated food critic Marryam Reshii\n+ Chandni Chowk"
+   "fark": "- Delhi\n- Red Fort\n- 1 of 5\n- Delhi’s top 10 (original) eateries according to celebrated food critic Marryam Reshii\n- National War Memorial - India’s Pride\n- Chandni Chowk\n- Raj Ghat\n+ 3 of 5\n+ Top picks for a luxury weekend break from Delhi\n+ Humayun's Tomb - Taj Mahal of Delhi in shining Red stone and a popular UNESCO World Heritage site in Indian capital\n+ Agrasen Ki Baoli\n+ Gurudwara Bangla Sahib"
   },
   {
-   "id": "r-SG-8ap357",
-   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/chinatown/",
+   "id": "r-KR-12400wg",
+   "url": "https://english.visitseoul.net/attractions/Namsan-Seoul-Tower/ENP000036",
    "modul": "rehber",
-   "konu": "SG kaynaklar",
-   "fark": "- Katong-Joo Chiat\n- Home to Peranakan culture in Singapore, Katong-Joo Chiat is filled with local flavours, boutique cafes, and charming heritage shophouses.\n- Singapore River\n- From delectable food to buzzing nightlife, the Singapore River's trio of quays are bound to deliver a wave of exciting experiences.\n+ Civic District\n+ Skyscrapers and colonial buildings sit side by side in the Civic District, home to some of the island's finest museums and art galleries.\n+ Sentosa Island\n+ Endless discovery awaits at Sentosa, from golden beaches and tranquil escapes to thrilling attractions. Spend the day chasing adventure or simply unwinding - the fun never stops on Singapore’s sunny island."
+   "konu": "KR kaynaklar",
+   "fark": "- 2°\n- 2.0°\n- 9.0°\n- Traveler Rating (Based on 9695 Traveler)\n+ 6°\n+ 4.0°\n+ 8.0°\n+ Traveler Rating (Based on 9681 Traveler)"
+  },
+  {
+   "id": "r-GR-oeiiur",
+   "url": "https://www.visitgreece.gr/en/islands/crete/chania",
+   "modul": "rehber",
+   "konu": "GR kaynaklar",
+   "fark": "- 17°C\n- 12/12/2026\n- Humidity 67%\n- Wind speed 10.9 km/h\n- 12/12/2026\n- 12/12/2026\n+ 12°C\n+ 13/12/2026\n+ Humidity 74%\n+ Wind speed 15.2 km/h\n+ 13/12/2026\n+ 13/12/2026"
   },
   {
    "id": "r-IN-1h91hoy",
    "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/humayuns-tomb",
    "modul": "rehber",
    "konu": "IN kaynaklar",
-   "fark": "- Iftar at Jama Masjid, Delhi\n- National Gallery of Modern Art\n+ Exploring Delhi’s entertainment delights\n+ Waste to Wonder Park"
+   "fark": "- Delhi\n- Humayun's Tomb\n- 1 of 5\n- Exploring Delhi’s entertainment delights\n- Waste to Wonder Park\n+ 2 of 5\n+ Iftar at Jama Masjid, Delhi\n+ National Gallery of Modern Art"
+  },
+  {
+   "id": "r-GR-fw6wsk",
+   "url": "https://www.visitgreece.gr/en/islands/crete/irakleio",
+   "modul": "rehber",
+   "konu": "GR kaynaklar",
+   "fark": "- 16°C\n- 12/12/2026\n- Humidity 77%\n- Wind speed 18 km/h\n- 12/12/2026\n- Heraklio - Sitia - Kassos - Karpathos - Diafani - Chalki - Rhodes\n- 12/12/2026\n- Piraeus - Serifos - Heraklio\n- Piraeus - Santorini - Anafi - Heraklio\n+ 12°C\n+ 13/12/2026\n+ Humidity 64%\n+ Wind speed 20.2 km/h\n+ 13/12/2026\n+ Heraklio - Anafi - Santorini - Piraeus\n+ 13/12/2026\n+ Piraeus - Santorini - Heraklio\n+ Rhodes - Chalki - Diafani - Karpathos - Kassos - Sitia - Heraklio"
+  },
+  {
+   "id": "r-GR-1gqztvk",
+   "url": "https://www.visitgreece.gr/en/islands/north-aegean-islands/samothrace",
+   "modul": "rehber",
+   "konu": "GR kaynaklar",
+   "fark": "- 6°C\n- 12/12/2026\n- Humidity 91%\n- Wind speed 9.9 km/h\n- 12/12/2026\n- Samothraki - Myrina - Agios Efstratios - Piraeus\n- 12/12/2026\n- Piraeus - Agios Efstratios - Myrina - Samothraki\n+ -2°C\n+ 13/12/2026\n+ Humidity 59%\n+ Wind speed 6.8 km/h\n+ 13/12/2026\n+ 13/12/2026"
   },
   {
    "id": "r-IN-1i84y75",
    "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/qutub-minar",
    "modul": "rehber",
    "konu": "IN kaynaklar",
-   "fark": "- Iftar at Jama Masjid, Delhi\n- Mehrauli Archaeological Park\n+ Exploring Delhi’s entertainment delights\n+ Garden of Five Senses"
+   "fark": "- Delhi\n- Qutub Minar\n- 1 of 4\n- Exploring Delhi’s entertainment delights\n- Delhi’s top 10 (original) eateries according to celebrated food critic Marryam Reshii\n- National War Memorial - India’s Pride\n- From North to South - A culinary expedition through Delhi's Pan-Indian restaurants\n- Garden of Five Senses\n- Kiran Nadar Museum of Art\n- Dilli Haat\n- National Rail Museum\n+ 3 of 4\n+ Iftar at Jama Masjid, Delhi\n+ Top picks for a luxury weekend break from Delhi\n+ Humayun's Tomb - Taj Mahal of Delhi in shining Red stone and a popular UNESCO World Heritage site in Indian capital\n+ 80 Places to visit around Delhi to gain some unforgettable experience\n+ Mehrauli Archaeological Park\n+ National Rose Garden\n+ ISKCON Temple\n+ Tughlaqabad Fort"
   },
   {
    "id": "r-IN-1uy5fin",
    "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/jama-masjid",
    "modul": "rehber",
    "konu": "IN kaynaklar",
-   "fark": "- Iftar at Jama Masjid, Delhi\n+ Exploring Delhi’s entertainment delights"
+   "fark": "- Delhi\n- Jama Masjid\n- 1 of 4\n- Exploring Delhi’s entertainment delights\n- Delhi’s top 10 (original) eateries according to celebrated food critic Marryam Reshii\n- National War Memorial - India’s Pride\n- From North to South - A culinary expedition through Delhi's Pan-Indian restaurants\n- Red Fort\n- Raj Ghat\n- Feroz Shah Kotla Fort\n+ 3 of 4\n+ Iftar at Jama Masjid, Delhi\n+ Top picks for a luxury weekend break from Delhi\n+ Humayun's Tomb - Taj Mahal of Delhi in shining Red stone and a popular UNESCO World Heritage site in Indian capital\n+ 80 Places to visit around Delhi to gain some unforgettable experience\n+ Agrasen Ki Baoli\n+ Gurudwara Bangla Sahib\n+ National Crafts Museum & Hastkala Academy"
   },
   {
-   "id": "r-SG-eifxbr",
-   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/little-india/",
+   "id": "r-KR-yx84s8",
+   "url": "https://english.visitseoul.net/attractions/Namsangol-Hanok-Village/ENP000276",
    "modul": "rehber",
-   "konu": "SG kaynaklar",
-   "fark": "- Sentosa Island\n- Endless discovery awaits at Sentosa, from golden beaches and tranquil escapes to thrilling attractions. Spend the day chasing adventure or simply unwinding - the fun never stops on Singapore’s sunny island.\n- Orchard Road\n- Orchard Road is the beating heart of Singapore. From luxury shopping to subculture hangouts, there’s a new surprise waiting for you at every corner. Go where your heart takes you and experience the hottest attractions around. Or, take a look at our curated itineraries to find your place in Singapore\n+ Mandai\n+ Ignite your love for nature with majestic wildlife, immersive nature-themed attractions, and lush greenery. Get up close with fascinating animals and discover a wilder side of Singapore at Mandai.\n+ Singapore River\n+ From delectable food to buzzing nightlife, the Singapore River's trio of quays are bound to deliver a wave of exciting experiences."
-  },
-  {
-   "id": "r-IN-155m3ju",
-   "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/india-gate",
-   "modul": "rehber",
-   "konu": "IN kaynaklar",
-   "fark": "- Iftar at Jama Masjid, Delhi\n- Old Fort\n+ Exploring Delhi’s entertainment delights\n+ National war memorial"
+   "konu": "KR kaynaklar",
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n+ 5°\n+ 4.0°\n+ 7.0°"
   },
   {
    "id": "r-MX-ynys8",
    "url": "https://mexicocity.cdmx.gob.mx/venues/plaza-de-la-constitucion-the-zocalo/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☀️\n- 11.3°\n+ --°"
-  },
-  {
-   "id": "r-IN-10d4225",
-   "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
-   "modul": "rehber",
-   "konu": "IN kaynaklar",
-   "fark": "- Iftar at Jama Masjid, Delhi\n- Top picks for a luxury weekend break from Delhi\n- Humayun's Tomb - Taj Mahal of Delhi in shining Red stone and a popular UNESCO World Heritage site in Indian capital\n- 80 Places to visit around Delhi to gain some unforgettable experience\n- India Gate\n- Jama Masjid\n- Shankar's International Dolls Museum\n- Feroz Shah Kotla Fort\n+ Exploring Delhi’s entertainment delights\n+ Delhi’s top 10 (original) eateries according to celebrated food critic Marryam Reshii\n+ National War Memorial - India’s Pride\n+ From North to South - A culinary expedition through Delhi's Pan-Indian restaurants\n+ Agrasen Ki Baoli\n+ Talkatora Garden\n+ National Museum\n+ Chandni Chowk"
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
   },
   {
    "id": "r-MX-lmrsmd",
    "url": "https://mexicocity.cdmx.gob.mx/venues/templo-mayor/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☀️\n- 11.3°\n+ --°"
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
+  },
+  {
+   "id": "r-IN-155m3ju",
+   "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/india-gate",
+   "modul": "rehber",
+   "konu": "IN kaynaklar",
+   "fark": "- Delhi\n- India Gate\n- 1 of 6\n- Exploring Delhi’s entertainment delights\n- Delhi’s top 10 (original) eateries according to celebrated food critic Marryam Reshii\n- National War Memorial - India’s Pride\n- From North to South - A culinary expedition through Delhi's Pan-Indian restaurants\n- National war memorial\n- National Gallery of Modern Art\n- National Museum\n- National Crafts Museum & Hastkala Academy\n+ 3 of 6\n+ Iftar at Jama Masjid, Delhi\n+ Top picks for a luxury weekend break from Delhi\n+ Humayun's Tomb - Taj Mahal of Delhi in shining Red stone and a popular UNESCO World Heritage site in Indian capital\n+ 80 Places to visit around Delhi to gain some unforgettable experience\n+ Old Fort\n+ Agrasen Ki Baoli\n+ National Science Centre\n+ National Zoological Park"
   },
   {
    "id": "r-MX-m1bt9p",
    "url": "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☀️\n- 11.3°\n+ --°"
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
   },
   {
-   "id": "r-SG-19dbkea",
-   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/kampong-gelam/",
+   "id": "r-IN-10d4225",
+   "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
    "modul": "rehber",
-   "konu": "SG kaynaklar",
-   "fark": "- Orchard Road\n- Orchard Road is the beating heart of Singapore. From luxury shopping to subculture hangouts, there’s a new surprise waiting for you at every corner. Go where your heart takes you and experience the hottest attractions around. Or, take a look at our curated itineraries to find your place in Singapore\n+ Marina Bay\n+ With its soaring skyscrapers and gorgeous skyline, the Marina Bay we see today is made up of 38 hectares of reclaimed land."
+   "konu": "IN kaynaklar",
+   "fark": "- Exploring Delhi’s entertainment delights\n- Agrasen Ki Baoli\n+ Iftar at Jama Masjid, Delhi\n+ India Gate"
+  },
+  {
+   "id": "r-KR-11cqm2w",
+   "url": "https://english.visitseoul.net/attractions/Myeongdong-Cathedral/ENP004036",
+   "modul": "rehber",
+   "konu": "KR kaynaklar",
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n+ 5°\n+ 4.0°\n+ 7.0°"
   },
   {
    "id": "r-MX-nr7e93",
    "url": "https://mexicocity.cdmx.gob.mx/venues/national-museum-of-anthropology/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☀️\n- 11.3°\n+ --°"
-  },
-  {
-   "id": "r-SG-3cpyxi",
-   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/sentosa-island/",
-   "modul": "rehber",
-   "konu": "SG kaynaklar",
-   "fark": "- Orchard Road\n- Orchard Road is the beating heart of Singapore. From luxury shopping to subculture hangouts, there’s a new surprise waiting for you at every corner. Go where your heart takes you and experience the hottest attractions around. Or, take a look at our curated itineraries to find your place in Singapore\n- Dempsey\n- Discover things to do in the Dempsey enclave, which covers the Dempsey, Minden, and Loewen clusters. Our guide covers unique shopping spots and what to eat at restaurants on Dempsey.\n+ Civic District\n+ Skyscrapers and colonial buildings sit side by side in the Civic District, home to some of the island's finest museums and art galleries.\n+ Little India\n+ Walk the streets of Little India, and discover a harmonious blend of age-old tradition, cutting edge architecture and shops selling traditional garments and intricate jewellery."
-  },
-  {
-   "id": "r-SG-1xs8tts",
-   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/marina-bay/",
-   "modul": "rehber",
-   "konu": "SG kaynaklar",
-   "fark": "- Singapore River\n- From delectable food to buzzing nightlife, the Singapore River's trio of quays are bound to deliver a wave of exciting experiences.\n- Katong-Joo Chiat\n- Home to Peranakan culture in Singapore, Katong-Joo Chiat is filled with local flavours, boutique cafes, and charming heritage shophouses.\n+ Orchard Road\n+ Orchard Road is the beating heart of Singapore. From luxury shopping to subculture hangouts, there’s a new surprise waiting for you at every corner. Go where your heart takes you and experience the hottest attractions around. Or, take a look at our curated itineraries to find your place in Singapore\n+ Sentosa Island\n+ Endless discovery awaits at Sentosa, from golden beaches and tranquil escapes to thrilling attractions. Spend the day chasing adventure or simply unwinding - the fun never stops on Singapore’s sunny island."
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
   },
   {
    "id": "r-MX-47h1h2",
    "url": "https://mexicocity.cdmx.gob.mx/venues/chapultepec-castle/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☀️\n- 11.3°\n+ --°"
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
   },
   {
-   "id": "r-IN-xtm9c4",
-   "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
+   "id": "r-SG-8ap357",
+   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/chinatown/",
    "modul": "rehber",
-   "konu": "IN kaynaklar",
-   "fark": "- Iftar at Jama Masjid, Delhi\n- Shankar's International Dolls Museum\n+ Exploring Delhi’s entertainment delights\n+ India Gate"
+   "konu": "SG kaynaklar",
+   "fark": "- Little India\n- Walk the streets of Little India, and discover a harmonious blend of age-old tradition, cutting edge architecture and shops selling traditional garments and intricate jewellery.\n- Civic District\n- Skyscrapers and colonial buildings sit side by side in the Civic District, home to some of the island's finest museums and art galleries.\n+ Singapore River\n+ From delectable food to buzzing nightlife, the Singapore River's trio of quays are bound to deliver a wave of exciting experiences.\n+ Mandai\n+ Ignite your love for nature with majestic wildlife, immersive nature-themed attractions, and lush greenery. Get up close with fascinating animals and discover a wilder side of Singapore at Mandai."
   },
   {
    "id": "r-MX-1thocdx",
    "url": "https://mexicocity.cdmx.gob.mx/venues/frida-kahlo-museum-casa-azul/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☁️"
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
+  },
+  {
+   "id": "r-IN-xtm9c4",
+   "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
+   "modul": "rehber",
+   "konu": "IN kaynaklar",
+   "fark": "- Exploring Delhi’s entertainment delights\n- India Gate\n+ Iftar at Jama Masjid, Delhi\n+ Shankar's International Dolls Museum"
+  },
+  {
+   "id": "r-MX-1nze5sl",
+   "url": "https://mexicocity.cdmx.gob.mx/e/getting-around/using-the-metro/",
+   "modul": "rehber",
+   "konu": "MX kaynaklar",
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
+  },
+  {
+   "id": "r-KR-nz5iwm",
+   "url": "https://english.visitseoul.net/attractions/Dongdaemun-Design-Plaza-en/ENP024679",
+   "modul": "rehber",
+   "konu": "KR kaynaklar",
+   "fark": "- 1°\n- 1.0°\n- 8.0°\n- 2026 Next Creative : SEOUL\n- New technology, art and the imagination of citizens come together in a four-day winter night media festival that lights up the giant 222m DDP media facade!\n- 2026-12-10 ~ 2026-12-13\n+ 5°\n+ 4.0°\n+ 7.0°\n+ BEAUTY IN LAYERS\n+ Beauty routines, tech-driven experiences and soothing moments of rest amid the deep hues of autumn and the cozy warmth of winter — an immersive exhibition at DDP B the B where you can discover new way\n+ 2026-10-01 ~ 2027-02-09"
   },
   {
    "id": "r-MX-17dgwoo",
    "url": "https://mexicocity.cdmx.gob.mx/venues/lago-de-xochimilco-embarcadero-de-cuemanco/",
    "modul": "rehber",
    "konu": "MX kaynaklar",
-   "fark": "- ☀️\n- 11.3°\n+ --°"
+   "fark": "- Sábado 12 de Diciembre 2026\n- --°\n+ Domingo 13 de Diciembre 2026\n+ 18.9°"
+  },
+  {
+   "id": "r-SG-eifxbr",
+   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/little-india/",
+   "modul": "rehber",
+   "konu": "SG kaynaklar",
+   "fark": "- Mandai\n- Ignite your love for nature with majestic wildlife, immersive nature-themed attractions, and lush greenery. Get up close with fascinating animals and discover a wilder side of Singapore at Mandai.\n- Kampong Gelam\n- Timeless tradition and bold new cultures come together on the streets of Kampong Gelam, where street art and trendy hangouts sit alongside traditional landmarks.\n+ Dempsey\n+ Discover things to do in the Dempsey enclave, which covers the Dempsey, Minden, and Loewen clusters. Our guide covers unique shopping spots and what to eat at restaurants on Dempsey.\n+ Chinatown\n+ An inspiring blend of hip meets heritage, Chinatown is home to trendy eateries, buzzing watering holes and old-school charm."
+  },
+  {
+   "id": "r-SG-19dbkea",
+   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/kampong-gelam/",
+   "modul": "rehber",
+   "konu": "SG kaynaklar",
+   "fark": "- Civic District\n- Skyscrapers and colonial buildings sit side by side in the Civic District, home to some of the island's finest museums and art galleries.\n- Marina Bay\n- With its soaring skyscrapers and gorgeous skyline, the Marina Bay we see today is made up of 38 hectares of reclaimed land.\n+ Chinatown\n+ An inspiring blend of hip meets heritage, Chinatown is home to trendy eateries, buzzing watering holes and old-school charm.\n+ Sentosa Island\n+ Endless discovery awaits at Sentosa, from golden beaches and tranquil escapes to thrilling attractions. Spend the day chasing adventure or simply unwinding - the fun never stops on Singapore’s sunny island."
+  },
+  {
+   "id": "r-SG-3cpyxi",
+   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/sentosa-island/",
+   "modul": "rehber",
+   "konu": "SG kaynaklar",
+   "fark": "- Marina Bay\n- With its soaring skyscrapers and gorgeous skyline, the Marina Bay we see today is made up of 38 hectares of reclaimed land.\n- Civic District\n- Skyscrapers and colonial buildings sit side by side in the Civic District, home to some of the island's finest museums and art galleries.\n- Little India\n- Walk the streets of Little India, and discover a harmonious blend of age-old tradition, cutting edge architecture and shops selling traditional garments and intricate jewellery.\n+ Katong-Joo Chiat\n+ Home to Peranakan culture in Singapore, Katong-Joo Chiat is filled with local flavours, boutique cafes, and charming heritage shophouses.\n+ Dempsey\n+ Discover things to do in the Dempsey enclave, which covers the Dempsey, Minden, and Loewen clusters. Our guide covers unique shopping spots and what to eat at restaurants on Dempsey.\n+ Chinatown\n+ An inspiring blend of hip meets heritage, Chinatown is home to trendy eateries, buzzing watering holes and old-school charm."
+  },
+  {
+   "id": "r-SG-1xs8tts",
+   "url": "https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/marina-bay/",
+   "modul": "rehber",
+   "konu": "SG kaynaklar",
+   "fark": "- Orchard Road\n- Orchard Road is the beating heart of Singapore. From luxury shopping to subculture hangouts, there’s a new surprise waiting for you at every corner. Go where your heart takes you and experience the hottest attractions around. Or, take a look at our curated itineraries to find your place in Singapore\n- Little India\n- Walk the streets of Little India, and discover a harmonious blend of age-old tradition, cutting edge architecture and shops selling traditional garments and intricate jewellery.\n+ Mandai\n+ Ignite your love for nature with majestic wildlife, immersive nature-themed attractions, and lush greenery. Get up close with fascinating animals and discover a wilder side of Singapore at Mandai.\n+ Singapore River\n+ From delectable food to buzzing nightlife, the Singapore River's trio of quays are bound to deliver a wave of exciting experiences."
+  },
+  {
+   "id": "r-NL-hruqev",
+   "url": "https://www.iamsterdam.com/en/explore/neighbourhoods/centrum",
+   "modul": "rehber",
+   "konu": "NL kaynaklar",
+   "fark": "- until 12\n- Ligconcert® presents: lying down concert at the Maritime Museum\n- The National Maritime Museum\n+ until 25\n+ Jul '27\n+ Sunday afternoon jazz sessions at Café De Engelbewaarder\n+ De Engelbewaarder"
+  },
+  {
+   "id": "r-NZ-283hlp",
+   "url": "https://www.aucklandnz.com/explore/sky-tower-skycity-auckland",
+   "modul": "rehber",
+   "konu": "NZ kaynaklar",
+   "fark": "- #saat# AM – #saat# PM\n+ #saat# AM – 8 PM"
+  },
+  {
+   "id": "r-CN-3ygehr",
+   "url": "https://www.meet-in-shanghai.net/en/guide/explore-shanghais-most-iconic-sights-classic-sights-and-skyline-views-220538/",
+   "modul": "rehber",
+   "konu": "CN kaynaklar",
+   "fark": "- December 12, 2026\n+ December 13, 2026"
+  },
+  {
+   "id": "r-NZ-1v2zs4d",
+   "url": "https://www.aucklandnz.com/explore/auckland-museum",
+   "modul": "rehber",
+   "konu": "NZ kaynaklar",
+   "fark": "- 9 AM – 5 PM\n+ 10 AM – 5 PM"
+  },
+  {
+   "id": "r-CN-if2qa8",
+   "url": "https://www.meet-in-shanghai.net/en/pudong-new-area/the-oriental-pearl-tv-tower-341119/",
+   "modul": "rehber",
+   "konu": "CN kaynaklar",
+   "fark": "- December 12, 2026\n+ December 13, 2026"
+  },
+  {
+   "id": "r-CN-g1bkox",
+   "url": "https://www.meet-in-shanghai.net/en/tourist-attraction/yuyuan-garden-998246",
+   "modul": "rehber",
+   "konu": "CN kaynaklar",
+   "fark": "- December 12, 2026\n+ December 13, 2026"
+  },
+  {
+   "id": "r-CN-1t9wu34",
+   "url": "https://www.meet-in-shanghai.net/en/tourist-attraction/zhujiajiao-ancient-town-760071",
+   "modul": "rehber",
+   "konu": "CN kaynaklar",
+   "fark": "- December 12, 2026\n+ December 13, 2026"
   },
   {
    "id": "r-AR-gmlci",
    "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-ateneo-grand-splendid",
    "modul": "rehber",
    "konu": "AR kaynaklar",
-   "fark": "+ También lo vas a encontrar en:\n+ Imperdibles |\n+ Recoleta |\n+ SANTA FE AV. 1860\n+ 5411 4813 6052\n+ splendid@elateneo.com\n+ Ver sitio web\n+ Lunes a sábados, de 9 a 21 h. Domingos, de 11 a 21 h.\n+ metros\n+ 60.5\n+ 121.0"
+   "fark": "- También lo vas a encontrar en:\n- Imperdibles |\n- Recoleta |\n- SANTA FE AV. 1860\n- 5411 4813 6052\n- splendid@elateneo.com\n- Ver sitio web\n- Lunes a sábados, de 9 a 21 h. Domingos, de 11 a 21 h.\n- metros\n- 60.5\n- 121.0"
+  },
+  {
+   "id": "r-CN-etqm33",
+   "url": "https://www.meet-in-shanghai.net/en/traffic/metro--maglev-train-072860/",
+   "modul": "rehber",
+   "konu": "CN kaynaklar",
+   "fark": "- December 12, 2026\n+ December 13, 2026"
+  },
+  {
+   "id": "r-CN-npjmeo",
+   "url": "https://www.meet-in-shanghai.net/en/traffic/airports-826834/",
+   "modul": "rehber",
+   "konu": "CN kaynaklar",
+   "fark": "- December 12, 2026\n+ December 13, 2026"
   },
   {
    "id": "r-AR-a3hyfe",
    "url": "https://turismo.buenosaires.gob.ar/es/article/moverse-por-la-ciudad",
    "modul": "rehber",
    "konu": "AR kaynaklar",
-   "fark": "+ La info que necesitás\n+ Visitas, paseos y experiencias\n+ Qué hacer esta semana\n+ Visitas guiadas del Ente de Turismo"
+   "fark": "- La info que necesitás\n- Visitas, paseos y experiencias\n- Qué hacer esta semana\n- Visitas guiadas del Ente de Turismo"
   },
   {
-   "id": "r-RU-1ilivsf",
-   "url": "https://visit-petersburg.ru/leisure/places/zimniy-dvorets-gosudarstvennyy-ermitazh/",
+   "id": "r-MD-6pz8yn",
+   "url": "https://turism.gov.md/en/obiective-turistice/",
    "modul": "rehber",
-   "konu": "RU kaynaklar",
-   "fark": "- Напишите нам, мы онлайн!\n+ Отправьте нам сообщение"
+   "konu": "MD kaynaklar",
+   "fark": ""
   },
   {
-   "id": "r-PE-la08hv",
-   "url": "https://www.peru.travel/en/attractions/san-blas-neighborhood",
+   "id": "r-ES-jlcuyj",
+   "url": "https://www.spain.info/en/destination/madrid/",
    "modul": "rehber",
-   "konu": "PE kaynaklar",
-   "fark": "- Leaflet\n+ In this Page"
-  },
-  {
-   "id": "r-RU-ufcaxx",
-   "url": "https://visit-petersburg.ru/leisure/places/tp-196893-dvortsovaya-ploshchad/",
-   "modul": "rehber",
-   "konu": "RU kaynaklar",
-   "fark": "- Напишите нам, мы онлайн!\n+ Отправьте нам сообщение"
-  },
-  {
-   "id": "r-RU-pn7lu0",
-   "url": "https://visit-petersburg.ru/leisure/places/muzey-pamyatnik-spas-na-krovi/",
-   "modul": "rehber",
-   "konu": "RU kaynaklar",
-   "fark": "- Напишите нам, мы онлайн!\n+ Отправьте нам сообщение"
-  },
-  {
-   "id": "r-RU-62zwpr",
-   "url": "https://visit-petersburg.ru/leisure/places/kazanskiy-kafedralnyy-sobor/",
-   "modul": "rehber",
-   "konu": "RU kaynaklar",
-   "fark": "- Напишите нам, мы онлайн!\n+ Отправьте нам сообщение"
-  },
-  {
-   "id": "r-PE-tyq859",
-   "url": "https://www.peru.travel/en/stories/cusco-6-destinations-you-should-not-miss-on-your-trip-to-the-navel-of-the-world",
-   "modul": "rehber",
-   "konu": "PE kaynaklar",
-   "fark": "- In this Page"
-  },
-  {
-   "id": "r-RU-1rlbg8d",
-   "url": "https://visit-petersburg.ru/leisure/places/muzey-antropologii-i-etnografii-im-petra-velikogo-rossiyskoy-akademii-nauk-kunstkamera/",
-   "modul": "rehber",
-   "konu": "RU kaynaklar",
-   "fark": "- Напишите нам, мы онлайн!\n+ Отправьте нам сообщение"
+   "konu": "ES kaynaklar",
+   "fark": "- Max 12ºC / Min 2ºC\n+ Max 11ºC / Min 3ºC"
   },
   {
    "id": "r-SI-7t2qxi",
    "url": "https://www.slovenia.info/en/places-to-go/regions/alpine-slovenia/bled",
    "modul": "rehber",
    "konu": "SI kaynaklar",
-   "fark": "- from 398,00 €\n- This two-day retreat for total relaxation combines massages, a private VIP spa, and unlimited access to the wellness centre. The peaceful atmosphere,...\n- Price in EUR From 398,00\n- on: Luxury Wellness Retreat\n- Luxury Wellness Retreat\n- Maribor\n- Habakuk Hotel d.o.o.\n- from 172,00 €\n- Hiking tour with culinary experience at Visoko Manor, including overnight stay for two people and local delicacies.\n- Price in EUR From 172,00\n- on: From the peaks to the Visoko smokehouse kitchen\n- From the peaks to the Visoko smokehouse kitchen\n+ from 200,00 €\n+ Wake up to the ancient charm of Škofja Loka. Explore together the magical countryside of Poljane Valley, embraced by pristine nature and idyllic views....\n+ Price in EUR From 200,00\n+ on: Romantic pampering for two in Visoko Manor\n+ Romantic pampering for two in Visoko Manor\n+ Towns, history, culture\n+ from 225,00 €\n+ Immerse yourself in a stunning world of hotel comfort, endless fun and tiny moments of relaxation. The right choice for a quick escape to an idyllic setting,...\n+ Price in EUR From 225,00\n+ on: Gourmet\n+ Gourmet\n+ Gastronomy\n+ Šentilj v Slov.Goricah\n+ Mond****superior Resort & Entertainment"
+   "fark": "- from 200,00 €\n- Wake up to the ancient charm of Škofja Loka. Explore together the magical countryside of Poljane Valley, embraced by pristine nature and idyllic views....\n- Price in EUR From 200,00\n- on: Romantic pampering for two in Visoko Manor\n- Romantic pampering for two in Visoko Manor\n- Towns, history, culture\n- from 741,00 €\n- Experience the luxury of Alpine Relaxation by Lake Bohinj. This exclusive package combines private wellness, cosy evenings by the fireplace and an unforgettable...\n- Price in EUR From 741,00\n- on: Alpine Relaxation\n- Alpine Relaxation\n- Bohinj Pokljuka\n- Privillage Stare\n+ from 398,00 €\n+ This two-day retreat for total relaxation combines massages, a private VIP spa, and unlimited access to the wellness centre. The peaceful atmosphere,...\n+ Price in EUR From 398,00\n+ on: Luxury Wellness Retreat\n+ Luxury Wellness Retreat\n+ Maribor\n+ Habakuk Hotel d.o.o.\n+ from 172,00 €\n+ Hiking tour with culinary experience at Visoko Manor, including overnight stay for two people and local delicacies.\n+ Price in EUR From 172,00\n+ on: From the peaks to the Visoko smokehouse kitchen\n+ From the peaks to the Visoko smokehouse kitchen"
   },
   {
    "id": "r-SI-2jimov",
    "url": "https://www.slovenia.info/en/places-to-go/regions/alpine-slovenia/bohinj",
    "modul": "rehber",
    "konu": "SI kaynaklar",
-   "fark": "- from 741,00 €\n- Experience the luxury of Alpine Relaxation by Lake Bohinj. This exclusive package combines private wellness, cosy evenings by the fireplace and an unforgettable...\n- Price in EUR From 741,00\n- on: Alpine Relaxation\n- Alpine Relaxation\n- Health and well-being\n- Bohinj Pokljuka\n- Privillage Stare\n+ from 225,00 €\n+ Immerse yourself in a stunning world of hotel comfort, endless fun and tiny moments of relaxation. The right choice for a quick escape to an idyllic setting,...\n+ Price in EUR From 225,00\n+ on: Gourmet\n+ Gourmet\n+ Gastronomy\n+ Šentilj v Slov.Goricah\n+ Mond****superior Resort & Entertainment"
+   "fark": "- from 172,00 €\n- Hiking tour with culinary experience at Visoko Manor, including overnight stay for two people and local delicacies.\n- Price in EUR From 172,00\n- on: From the peaks to the Visoko smokehouse kitchen\n- From the peaks to the Visoko smokehouse kitchen\n- Active holidays\n- from 180,00 €\n- A cycling adventure through the Poljane Valley, leading past the mysterious fortifications of the Rupnik Line to panoramic views and local culinary stops.\n- Price in EUR From 180,00\n- on: From bunkers to unforgettable views\n- From bunkers to unforgettable views\n- Active holidays\n+ from 741,00 €\n+ Experience the luxury of Alpine Relaxation by Lake Bohinj. This exclusive package combines private wellness, cosy evenings by the fireplace and an unforgettable...\n+ Price in EUR From 741,00\n+ on: Alpine Relaxation\n+ Alpine Relaxation\n+ Health and well-being\n+ Bohinj Pokljuka\n+ Privillage Stare\n+ from 398,00 €\n+ This two-day retreat for total relaxation combines massages, a private VIP spa, and unlimited access to the wellness centre. The peaceful atmosphere,...\n+ Price in EUR From 398,00\n+ on: Luxury Wellness Retreat\n+ Luxury Wellness Retreat\n+ Health and well-being\n+ Maribor\n+ Habakuk Hotel d.o.o."
   },
   {
    "id": "r-SI-10uitqu",
@@ -724,53 +836,61 @@
    "fark": ""
   },
   {
-   "id": "r-EE-txd4v4",
-   "url": "https://www.visittallinn.ee/eng/visitor/ideas-tips/tips-and-guides/top-must-see-sights",
-   "modul": "rehber",
-   "konu": "EE kaynaklar",
-   "fark": "- Hellemann Tower and Town Wall\n- Kiek in de Kök Fortifications Museum\n- The Cathedral of Saint Mary the Virgin in Tallinn and its bell tower\n- Churches\n- Danish King's Garden\n- House of Peter the Great Museum\n- Eduard Vilde Museum / Castellan House Gallery\n- Miiamilla Children's Museum\n- Mikkel Museum\n+ See all\n+ See all\n+ See all"
-  },
-  {
-   "id": "r-BA-jnd8b0",
-   "url": "https://www.visitsarajevo.ba/top-attractions/",
-   "modul": "rehber",
-   "konu": "BA kaynaklar",
-   "fark": "- Murder on the Orient Express\n- World Theatre Day at Teatar071\n- Bosnia and Herzegovina Joins the European Trade Fair Network: “100 Largest” and 100 EXPO Bring the Region Together in Sarajevo\n- Excellent Attendance: Sarajevo Promotes Tourism at the İzmir Travel Fair\n+ Sarajevo at BIT Milano Travel Fair\n+ Sarajevo and Bosnia and Herzegovina Presented at IBTM World in Barcelona for the First Time – the World’s Leading MICE Trade Show\n+ Sarajevo Canton Tourist Board Presents Sarajevo as a Meeting Point of Cultures at Ferienmesse Wien 2026\n+ Sarajevo Canton Tourist Board Successfully Presents Its Tourism Offer at FITUR in Madrid"
-  },
-  {
-   "id": "r-BA-qv8j18",
-   "url": "https://www.visitsarajevo.ba/useful-information/",
-   "modul": "rehber",
-   "konu": "BA kurallar",
-   "fark": "- Tourism Expo Sarajevo 2026 Officially Opened: Over 200 Tourism Representatives, a Rich Program, and More Than 50 Valuable Prizes Still Awaiting Their Winners\n- Sarajevo Welcomes 2026 with an Increase in Tourist Arrivals and Overnight Stays\n- Murder on the Orient Express\n+ The Last Piano Lesson\n+ Sarajevo Canton Tourist Board Presents Sarajevo as a Meeting Point of Cultures at Ferienmesse Wien 2026\n+ Sarajevo at BIT Milano Travel Fair"
-  },
-  {
-   "id": "r-AL-1b5io46",
-   "url": "https://www.tirana-airport.com",
-   "modul": "rehber",
-   "konu": "AL havalimanlari",
-   "fark": "- 9°C\n- London Luton (GB)\n- Wizz Air UK\n- W9 5004\n- Lyon (FR)\n- W4 5144\n- Birmingham (GB)\n- Ryanair UK\n- RK 6222\n- Dortmund (DE)\n- W4 5102\n- Delayed\n+ 7°C\n+ Berlin Brandenburg (DE)\n+ W4 5148\n+ Perugia (IT)\n+ W4 5076\n+ Hamburg (DE)\n+ W4 5108\n+ On Time\n+ Bratislava Stefanik (SK)\n+ Ryanair\n+ FR 3637"
+   "id": "esim-operator",
+   "url": "https://www.turkcell.com.tr/paket-ve-tarifeler/yurt-disinda-kullanim",
+   "modul": "esim",
+   "konu": "Turkcell, Vodafone, Türk Telekom yurt dışı paket fiyatları",
+   "son_bilinen": "Turkcell Avrupa Gezgin 1/3/10 GB 300/600/1200 TL, Global 1/3 GB 600/1200, TYG 500 TL/gün; Vodafone Yurt Dışı 1/3/5 GB 299/699/999 (süre yazmıyor), Red Pasaport 599/gün; TT Avrupa Avantaj 2/10 GB 400/1100, Konforlu 1/3 GB 550/1150. Diğer URL'ler: vodafone.com.tr/tarifeler/yurt-disi-paketleri, bireysel.turktelekom.com.tr/mobil/yurt-disi/yurt-disinda-faturali-kullanim",
+   "fark": ""
   },
   {
    "id": "r-AZ-1slbh9d",
    "url": "https://azerbaijan.travel/explore-bakus-old-city",
    "modul": "rehber",
    "konu": "AZ kaynaklar",
-   "fark": "- 8.8°C\n- 7 – 9.9°C / 44.6–49.8°F\n- 6.7°C\n- 3.4 – 9°C / 38.1–48.2°F\n- Decreasing clouds\n- speed 14.8 km/h\n+ 7.7°C\n+ 6.3 – 9.9°C / 43.3–49.8°F\n+ 3.1°C\n+ 2.2 – 12.1°C / 36.0–53.8°F\n+ Clouds giving way to some sun\n+ speed 9.3 km/h"
+   "fark": "- 7.7°C\n- 6.3 – 9.9°C / 43.3–49.8°F\n- 3.1°C\n- 2.2 – 12.1°C / 36.0–53.8°F\n- Clouds giving way to some sun\n- ENE\n- speed 9.3 km/h\n+ 8.8°C\n+ 7.2 – 10.7°C / 45.0–51.3°F\n+ 3°C\n+ 4.5 – 8.5°C / 40.1–47.3°F\n+ Increasingly windy\n+ SSW\n+ speed 22.2 km/h\n+ Klavye kısayolları\n+ Harita verileri ©2026 Google\n+ Şartlar\n+ Harita hatası bildirin"
   },
   {
-   "id": "r-VN-jrm1cn",
-   "url": "https://acv.vn/vi",
+   "id": "r-CL-1alugxl",
+   "url": "https://chile.travel/destinos/santiago-capital/",
    "modul": "rehber",
-   "konu": "VN havalimanlari",
-   "fark": "- #saat# | 11/12/2026 | 207 lượt xem\n- #saat# | 10/12/2026 | 390 lượt xem\n- #saat# | 10/12/2026 | 181 lượt xem\n- #saat# | 08/12/2026 | 276 lượt xem\n- 207 lượt xem\n- 276 lượt xem\n- 543 lượt xem\n- #saat# | 10/12/2026 | 390 lượt xem\n- #saat# | 30/11/2026 | 792 lượt xem\n- #saat# | 27/08/2026 | 5326 lượt xem\n- #saat# | 19/08/2026 | 5012 lượt xem\n+ #saat# | 11/12/2026 | 260 lượt xem\n+ #saat# | 10/12/2026 | 422 lượt xem\n+ #saat# | 10/12/2026 | 199 lượt xem\n+ #saat# | 08/12/2026 | 309 lượt xem\n+ 260 lượt xem\n+ 309 lượt xem\n+ 571 lượt xem\n+ #saat# | 10/12/2026 | 422 lượt xem\n+ #saat# | 30/11/2026 | 808 lượt xem\n+ #saat# | 27/08/2026 | 5339 lượt xem\n+ #saat# | 19/08/2026 | 5026 lượt xem"
+   "konu": "CL kaynaklar",
+   "fark": "- Maitencillo, Zapallar y Papudo\n- Viña del Mar y Reñaca\n+ Harita\n+ Uydu\n+ Klavye kısayolları\n+ Harita verileri ©2026 Google\n+ Şartlar\n+ Harita hatası bildirin\n+ Parque Nacional Radal Siete Tazas\n+ Matanzas"
   },
   {
-   "id": "r-VN-181slsh",
-   "url": "https://acv.vn/vi/hui",
+   "id": "r-BA-jnd8b0",
+   "url": "https://www.visitsarajevo.ba/top-attractions/",
    "modul": "rehber",
-   "konu": "VN havalimanlari",
-   "fark": "- #saat# | 27/03/2026 | 942 lượt xem\n- #saat# | 25/03/2026 | 710 lượt xem\n- #saat# | 16/03/2026 | 792 lượt xem\n- #saat# | 12/03/2026 | 810 lượt xem\n- 42 lượt xem\n- 3132 lượt xem\n+ #saat# | 27/03/2026 | 943 lượt xem\n+ #saat# | 25/03/2026 | 712 lượt xem\n+ #saat# | 16/03/2026 | 794 lượt xem\n+ #saat# | 12/03/2026 | 811 lượt xem\n+ 44 lượt xem\n+ 3133 lượt xem"
+   "konu": "BA kaynaklar",
+   "fark": "- Sarajevo Canton Tourist Board Presents Sarajevo as a Meeting Point of Cultures at Ferienmesse Wien 2026\n- Sarajevo Canton Tourist Board Successfully Presents Its Tourism Offer at FITUR in Madrid\n+ Murder on the Orient Express\n+ Tourism Expo Sarajevo 2026 Officially Opened: Over 200 Tourism Representatives, a Rich Program, and More Than 50 Valuable Prizes Still Awaiting Their Winners"
+  },
+  {
+   "id": "r-GR-1rnjle7",
+   "url": "https://www.skg-airport.gr/en/flights--more/flights--destinations",
+   "modul": "rehber",
+   "konu": "GR havalimanlari",
+   "fark": "- Sunday, December 6, 2026\n- airHaifa E2762 Haifa #saat# 29-31 1 22 Gate Open\n- Aegean Airlines A3586 Mytilini #saat# 22-28 2 02\n- Aegean Airlines A3117 EK4944, MS9239 Athens #saat# 22-28 2 12\n- Sky Express GQ590 Dusseldorf #saat# 05-07 2 10\n- Aegean Airlines A3532 BT5454, LH5918, SQ2874 Frankfurt #saat# 22-28 2 14\n- Ryanair FR2778 Krakow #saat# 01-04 2 04\n- Sky Express GQ500 Mytilini #saat# 08-09 2 02\n- Austrian OS824 Vienna #saat# 32-34 1 14\n- Air Serbia JU543 Belgrade #saat# 42-44 1 21\n- Aegean Airlines A3119 MS9242, MS9247 Athens #saat# 22-28 2 12\n- Last Update: 06-12-2026 #saat#\n+ Sunday, December 13, 2026\n+ Aegean Airlines A3123 EK4902, MS9252, SV6616 Athens #saat# 22-28 2 12\n+ Aegean Airlines A3572 Heraklion #saat# 22-28 2 14\n+ Ryanair FR1879 Memmingen #saat# 01-04 2 02\n+ Ryanair FR3093 Paris BVA #saat# 01-04 2 04\n+ Aegean Airlines A3125 Athens #saat# 22-28 2 12\n+ Aegean Airlines A3127 TP7395 Athens #saat# 22-28 2 12\n+ Turkish Airlines TK1894 Istanbul IST #saat# 42-44 1 24\n+ Ryanair FR181 Vienna #saat# 01-04 2 02\n+ Transavia HV5810 Amsterdam #saat# 29-31 1 14\n+ Sky Express GQ389 Athens #saat# 05-07 2 04\n+ Last Update: 13-12-2026 #saat#"
+  },
+  {
+   "id": "r-MA-1wvinho",
+   "url": "https://www.visitmorocco.com/en/travel/marrakesh",
+   "modul": "rehber",
+   "konu": "MA kaynaklar",
+   "fark": ""
+  },
+  {
+   "id": "r-BA-qv8j18",
+   "url": "https://www.visitsarajevo.ba/useful-information/",
+   "modul": "rehber",
+   "konu": "BA kurallar",
+   "fark": "- Successful Promotion of Sarajevo and Bosnia and Herzegovina at EMITT Tourism Fair in Istanbul\n+ Murder on the Orient Express"
+  },
+  {
+   "id": "r-RU-18exb8u",
+   "url": "https://shm.ru/museum/hvb/",
+   "modul": "rehber",
+   "konu": "RU kaynaklar",
+   "fark": "- 12 декабря #saat#-#saat#\n+ 13 декабря #saat#-#saat#"
   },
   {
    "id": "esim-yabanci",
@@ -778,78 +898,64 @@
    "modul": "esim",
    "konu": "Airalo, Holafly, Nomad, Saily Avrupa eSIM fiyatları (sitelerine bağlantı verilmez)",
    "son_bilinen": "Airalo sınırsız 7/15/30 gün 25/40/60 USD; Holafly 27.50/51.50/76.50; Nomad 1GB/7g 5.50, 3GB/30g 12, 10GB/30g 29.90; Saily 1GB/7g 4.99, 3GB/30g 12.49, 10GB/30g 35.99. Diğerleri: esim.holafly.com/esim-europe/, nomadesim.com/europe-esim, saily.com/esim-europe/",
-   "fark": "- 10.50 €\n- 16.50 €\n- 24.00 €\n- 28.50 €\n- 38.00 €\n- 57.00 €\n- 5.00 €\n+ $11.00\n+ USD\n+ $17.00\n+ USD\n+ $25.00\n+ USD\n+ $30.00\n+ USD\n+ $40.00\n+ USD\n+ $60.00\n+ USD\n+ $5.00\n+ USD"
+   "fark": "- $11.00\n- USD\n- $17.00\n- USD\n- $25.00\n- USD\n- $30.00\n- USD\n- $40.00\n- USD\n- $60.00\n- USD\n- $5.00\n- USD\n+ 10.50 €\n+ 16.50 €\n+ 24.00 €\n+ 28.50 €\n+ 38.00 €\n+ 57.00 €\n+ 5.00 €"
   },
   {
-   "id": "basvuru-dk",
-   "url": "https://um.dk/tyrkiet",
+   "id": "basvuru-sk",
+   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
    "modul": "basvuru",
-   "konu": "Danimarka: Türkiye'den Schengen vizesi başvuru yeri / aracı kurum değişti mi",
-   "son_bilinen": "VFS Global | Başvuru için VFS Global'den randevu alınır; başvurular VFS Global'in Türkiye'deki merkezlerinde yapılır.",
-   "fark": "- Hjemmesiden er ikke tilgængelig lige nu\n- Grundet tekniske problemer er Udenrigsministeriets hjemmesider ikke tilgængelige lige nu. Prøv venligst senere.\n- Det globale vagtcenter\n- I tilfælde af akut krise i udlandet kan du kontakte Udenrigsministeriets globale vagtcenter hele døgnet på tlf.: +45 33 92 11 12 eller bbb@um.dk. Kontakt også vagtcentret for at tilgå rejsevejledninger og melde dig på Danskerlisten. Du kan fortsat også tilmelde dig Danskerlisten og tilgå rejsevejled\n- LinkedIn\n- Twitter\n- Facebook\n+ Vigtig information om visum til Danmark\n+ Den danske ambassade i Ankara indfører venteliste for turistvisum til Danmark\n+ UDENRIGSMINISTERIET\n+ Danmark i Tyrkiet\n+ Nyheder\n+ 2026\n+ Den danske ambassade i Ankara indfører venteliste for turistvisum til Danmark\n+ Vi søger praktikanter\n+ VFS will be closed for applications from 06-10 July 2026 due to the NATO Summit\n+ Embassy Closing Days in May\n+ VISA DEPARTMENT CLOSING DAYS IN MAY 2026\n+ Brevstem i udlandet til folketingsvalget\n+ 2024\n+ Ændret ansøgningstidspunkt i sager om bevis for bevarelse af dansk statsborgerskab\n+ Denmark.dk\n+ Denmark.dk\n+ The Trade Council\n+ The Trade Council\n+ Denmark in the world\n+ Denmark in the world"
+   "konu": "Slovakya: Türkiye'den Schengen vizesi başvuru yeri / aracı kurum değişti mi",
+   "son_bilinen": "BLS, VFS Global | Başvuru yeri ikamet edilen ile göre değişir. Ankara ve Antalya bölgesindeki iller: BLS ve VFS Global vize merkezleri. İstanbul ve İzmir bölgesindeki iller (ör. ",
+   "fark": "- PDF 113.9 kB, 25.7.2022, 956 stiahnutí\n- PDF 204.6 kB, 25.7.2022, 642 stiahnutí\n- PDF 110.5 kB, 25.7.2022, 2358 stiahnutí\n- PDF 90.3 kB, 11.2.2026, 577 stiahnutí\n- PDF 114.6 kB, 25.7.2022, 1217 stiahnutí\n- Excel 24.4 kB, 4.11.2022, 679 stiahnutí\n- Excel 20.2 kB, 4.11.2022, 2086 stiahnutí\n- PDF 106.7 kB, 4.11.2022, 467 stiahnutí\n- PDF 115.2 kB, 4.11.2022, 761 stiahnutí\n+ PDF 113.9 kB, 25.7.2022, 957 stiahnutí\n+ PDF 204.6 kB, 25.7.2022, 643 stiahnutí\n+ PDF 110.5 kB, 25.7.2022, 2359 stiahnutí\n+ PDF 90.3 kB, 11.2.2026, 579 stiahnutí\n+ PDF 114.6 kB, 25.7.2022, 1218 stiahnutí\n+ Excel 24.4 kB, 4.11.2022, 680 stiahnutí\n+ Excel 20.2 kB, 4.11.2022, 2088 stiahnutí\n+ PDF 106.7 kB, 4.11.2022, 468 stiahnutí\n+ PDF 115.2 kB, 4.11.2022, 762 stiahnutí"
   },
   {
    "id": "r-BR-710z9l",
    "url": "https://visitbrasil.com/en/location/rio-de-janeiro-en/",
    "modul": "rehber",
    "konu": "BR kaynaklar",
-   "fark": "- NOW\n- 26°\n- °C\n- °F\n- TODAY\n- 28°24°\n- SUNDAY\n- 28°23°\n- MONDAY\n- 30°23°"
+   "fark": "+ NOW\n+ 27°\n+ °C\n+ °F\n+ TODAY\n+ 27°23°\n+ MONDAY\n+ 29°23°\n+ TUESDAY\n+ 33°25°"
   },
   {
    "id": "r-CY-iqy9kz",
    "url": "https://www.mof.gov.cy/mof/customs/customs.nsf/All/05AEEF243C9BFC8BC22572BF002D0A28",
    "modul": "rehber",
    "konu": "CY kurallar",
-   "fark": "- List of goods that are allowed or prohibited (Size: 75.62 Kb)\n+ List of goods that are allowed or prohibited (Size: 75,62 Kb)"
+   "fark": "- List of goods that are allowed or prohibited (Size: 75,62 Kb)\n+ List of goods that are allowed or prohibited (Size: 75.62 Kb)"
   },
   {
-   "id": "r-EE-1j98gl7",
-   "url": "https://visitestonia.com/en/planning",
+   "id": "r-BR-q0fec3",
+   "url": "https://www.gru.com.br/en",
    "modul": "rehber",
-   "konu": "EE cep",
-   "fark": "- -2.2\n- Cloudy\n+ -2.1\n+ Light snow"
+   "konu": "BR havalimanlari",
+   "fark": "- 27/11/2026 - #saat#\n- GRU Airport promove encontro para aproximar Brasil e Grécia\n- Encontro reuniu lideranças de aviação, turismo e relações institucionais para ampliar a cooperação e explorar oportunidades de conexão entre São Paulo e Atenas.\n- 23/11/2026 - #saat#\n- Black Friday aterrissa no Aeroporto Internacional de São Paulo com ofertas especiais\n- Passageiros encontram promoções em produtos de beleza, alimentação, conectividade e hospedagem nos terminais do GRU\n+ 09/12/2026 - #saat#\n+ De Guarulhos para o Brasil: GRU Airport amplia atuação em três regiões do país\n+ Concessionária de Guarulhos chega a oito estados com 12 aeroportos regionais e reforça investimento nacional na aviação.\n+ 02/12/2026 - #saat#\n+ GRU Airport celebra nova conexão aérea entre São Paulo e o Canadá\n+ Encontro reuniu autoridades e representantes dos setores de aviação e turismo para apresentar Calgary. A operação que conectará os destinos três vezes por semana"
   },
   {
-   "id": "r-GE-1iohuj9",
-   "url": "https://tbilisiairport.com",
+   "id": "r-ME-rrotec",
+   "url": "https://montenegroairports.com/en/?p=9315",
    "modul": "rehber",
-   "konu": "GE havalimanlari",
-   "fark": "- #saat# #saat# XY 624 JEDDAH\n- 22\n- #saat# #saat# A4 7010 MOSCOW-VNUKOVO\n- GATE CLOSED\n- #saat# #saat# QR 256 DOHA\n- 01\n- #saat# #saat# J9 614 KUWAIT\n- 33\n- FINAL CALL\n+ #saat# #saat# A4 6154 MINERALNYE VODY\n+ 26\n+ #saat# HRS DELAYED\n+ #saat# #saat# A9 773 LARNACA\n+ #saat# #saat# KC 140 ALMATY\n+ 11\n+ COUNTER OPEN\n+ #saat# #saat# CZ 8144 BEIJING-URUMQI\n+ 16\n+ COUNTER OPEN"
+   "konu": "ME havalimanlari",
+   "fark": "- 4°C\n- 1.54 m/s\n- JU4681\n- #saat# #saat# Memmingen\n- Delayed\n+ 3°C\n+ 2.06 m/s\n+ #saat# Memmingen\n+ #saat# Vienna\n+ OS736"
   },
   {
-   "id": "r-GR-1tp36j7",
-   "url": "https://www.skg-airport.gr/en/",
+   "id": "r-NL-7zik53",
+   "url": "https://www.gvb.nl/en/travel-products/travel-occasionally",
    "modul": "rehber",
-   "konu": "GR havalimanlari",
-   "fark": "- Sky Express GQ383 Athens #saat# 05-07 2 06 Gate Closed\n- Aegean Airlines A3115 EK4900 Athens #saat# 22-28 2 12 Gate Open\n- Sky Express GQ510 Samos #saat# 08-09 2 02\n- Swiss International Airlines LX1851 Zurich #saat# 42-44 1 14 New Time #saat#\n- Aegean Airlines A3576 Chania #saat# 22-28 2 10\n- Ryanair FR458 Paphos #saat# 01-04 2 23\n- Aegean Airlines A3117 EK4944, MS9239 Athens #saat# 22-28 2 12\n- Aegean Airlines A3560 TP7411, V75010 Barcelona #saat# 22-28 2 14\n- Sky Express GQ500 Mytilini #saat# 07-08 2 02\n- Air Serbia JU543 Belgrade #saat# 29-31 1 21\n+ Aegean Airlines A3123 EK4902, MS9252, SV6616 Athens #saat# 22-28 2 12 Departed #saat#\n+ Sky Express GQ387 Athens #saat# 08-10 2 10 Boarding\n+ Ryanair FR4485 Nuremberg #saat# 01-04 2 04 New Time #saat#\n+ Ryanair FR4998 Brussels CRL #saat# 01-04 2 02 Boarding\n+ Eurowings EW653 A33890 Cologne #saat# 33-35 1 14\n+ Aegean Airlines A3127 TP7395 Athens #saat# 22-28 2 12\n+ Turkish Airlines TK1894 Istanbul IST #saat# 42-44 1 21\n+ Sky Express GQ560 Heraklion #saat# 05-07 2 04\n+ Sky Express GQ389 Athens #saat# 08-10 2 02\n+ Transavia HV5810 Amsterdam #saat# 29-31 1 14"
+   "konu": "NL kaynaklar",
+   "fark": "+ New timetable starts on 13 December"
   },
   {
-   "id": "r-MD-3na3pj",
-   "url": "https://rtec.md/tarife/",
+   "id": "r-RU-1tewycl",
+   "url": "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/",
    "modul": "rehber",
-   "konu": "MD fiyatlar",
-   "fark": "- 13 noiembrie 2026\n- Suspendarea totală a circulației rutiere pe strada Ismail, în perioada: 14.11.2026 (00.00) – 16.11.2026 (#saat#)\n+ 12 decembrie 2026\n+ Suspendarea traficului rutier în centrul capitalei, duminică, 13 decembrie 2026, în legătură cu desfășurarea evenimentului sportiv „Maratonul de Crăciun”"
-  },
-  {
-   "id": "r-KR-pja6p5",
-   "url": "https://www.airport.co.kr",
-   "modul": "rehber",
-   "konu": "KR havalimanlari",
-   "fark": "- 2020.12.17\n- 항공권예약부터 주차예약까지 ONE-STOP! KAC 통합예약사이트\n+ 2024.11.14\n+ 공공개방 자원 예약시스템 이용안내(알리오플러스 바로가기)"
+   "konu": "RU kaynaklar",
+   "fark": "- Завтра #saat# — #saat# (кассы и вход до #saat#)\n+ Завтра выходной"
   },
   {
    "id": "r-TH-1selmiq",
    "url": "https://thailand.go.th/page/capital-city",
    "modul": "rehber",
    "konu": "TH kaynaklar",
-   "fark": "- Web Traffic Statistics : 205,846,744\n+ Web Traffic Statistics : 205,910,732"
-  },
-  {
-   "id": "r-VN-104rwgf",
-   "url": "https://hatinh.gov.vn/vi/bai-viet/lich-nghi-tet-nguyen-dan-binh-ngo-2026-va-cac-chi-dao-to-chuc-vui-xuan-don-tet-072633939",
-   "modul": "rehber",
-   "konu": "VN tatil_kaynak",
-   "fark": "- Lượt xem: 13959\n+ Lượt xem: 13965"
+   "fark": "- Web Traffic Statistics : 205,910,732\n+ Web Traffic Statistics : 206,157,919"
   }
  ],
  "okunamayan": [
@@ -914,11 +1020,6 @@
    "neden": "çok kısa metin (0 karakter)"
   },
   {
-   "id": "etkinlik-goturkiye",
-   "url": "https://goturkiye.com/tr/turkiye-events",
-   "neden": "HTTP 403"
-  },
-  {
    "id": "r-BG-q3nsb4",
    "url": "https://www.visitsofia.bg/en/cityinfrastructure/what-to-see/museums/national-history-museum",
    "neden": "çok kısa metin (0 karakter)"
@@ -979,113 +1080,13 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-FI-vif93r",
-   "url": "https://www.myhelsinki.fi/places/temppeliaukio-church/",
-   "neden": "HTTP 429"
-  },
-  {
    "id": "r-BR-1335fbi",
    "url": "https://whc.unesco.org/en/list/1100/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-NO-1ivz93x",
-   "url": "https://www.visitoslo.com/attraction/munch",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-FI-1g5c294",
-   "url": "https://www.myhelsinki.fi/places/market-square/",
-   "neden": "HTTP 429"
-  },
-  {
    "id": "r-BR-1eaocpf",
    "url": "https://whc.unesco.org/en/list/309/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-NO-q7cddv",
-   "url": "https://www.visitoslo.com/attraction/vigeland-sculpture-park",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-FI-1felz8u",
-   "url": "https://www.myhelsinki.fi/places/old-market-hall/",
-   "neden": "HTTP 429"
-  },
-  {
-   "id": "r-BR-9i3rll",
-   "url": "https://whc.unesco.org/en/list/124/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-NO-7xx77n",
-   "url": "https://www.visitoslo.com/attraction/akershus-fortress",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-FI-160dlle",
-   "url": "https://www.myhelsinki.fi/places/oodi-helsinki-central-library/",
-   "neden": "HTTP 429"
-  },
-  {
-   "id": "r-BR-adxkfc",
-   "url": "https://whc.unesco.org/en/list/355/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-4633nj",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/belgrade-fortress",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-NO-1l065bd",
-   "url": "https://www.visitoslo.com/attraction/the-royal-palace",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-BR-1gunng0",
-   "url": "https://whc.unesco.org/en/list/445/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-FI-h40stf",
-   "url": "https://www.myhelsinki.fi/places/national-museum-of-finland/",
-   "neden": "HTTP 429"
-  },
-  {
-   "id": "r-NO-g2sew",
-   "url": "https://www.visitoslo.com/attraction/oslo-city-hall",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-BR-1vxc6o0",
-   "url": "https://whc.unesco.org/en/list/999/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-FI-1owbfon",
-   "url": "https://www.myhelsinki.fi/places/design-museum/",
-   "neden": "HTTP 429"
-  },
-  {
-   "id": "r-NO-sct3uy",
-   "url": "https://www.visitoslo.com/attraction/the-national-museum",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-CN-hfxtm0",
-   "url": "https://whc.unesco.org/en/list/439/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-1co4lp1",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/knez-mihailova",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-NO-1dhivkd",
-   "url": "https://www.visitoslo.com/attraction/fram-museum-the-polar-exploration-museum",
    "neden": "HTTP 403"
   },
   {
@@ -1094,13 +1095,18 @@
    "neden": "HTTP 429"
   },
   {
-   "id": "r-CN-12zc6e9",
-   "url": "https://whc.unesco.org/en/list/881/",
+   "id": "r-NO-1ivz93x",
+   "url": "https://www.visitoslo.com/attraction/munch",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-NO-xm44v7",
-   "url": "https://www.visitoslo.com/attraction/the-kon-tiki-museum",
+   "id": "r-BR-9i3rll",
+   "url": "https://whc.unesco.org/en/list/124/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-q7cddv",
+   "url": "https://www.visitoslo.com/attraction/vigeland-sculpture-park",
    "neden": "HTTP 403"
   },
   {
@@ -1109,13 +1115,63 @@
    "neden": "engel/bot sayfası"
   },
   {
+   "id": "r-BR-adxkfc",
+   "url": "https://whc.unesco.org/en/list/355/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-7xx77n",
+   "url": "https://www.visitoslo.com/attraction/akershus-fortress",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BR-1gunng0",
+   "url": "https://whc.unesco.org/en/list/445/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-1l065bd",
+   "url": "https://www.visitoslo.com/attraction/the-royal-palace",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BR-1vxc6o0",
+   "url": "https://whc.unesco.org/en/list/999/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-g2sew",
+   "url": "https://www.visitoslo.com/attraction/oslo-city-hall",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CN-hfxtm0",
+   "url": "https://whc.unesco.org/en/list/439/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-sct3uy",
+   "url": "https://www.visitoslo.com/attraction/the-national-museum",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CN-12zc6e9",
+   "url": "https://whc.unesco.org/en/list/881/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-1dhivkd",
+   "url": "https://www.visitoslo.com/attraction/fram-museum-the-polar-exploration-museum",
+   "neden": "HTTP 403"
+  },
+  {
    "id": "r-CN-13pkmnj",
    "url": "https://whc.unesco.org/en/list/880/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-NO-bht04z",
-   "url": "https://www.visitoslo.com/attraction/norsk-folkemuseum-norwegian-museum-of-cultural-history",
+   "id": "r-NO-xm44v7",
+   "url": "https://www.visitoslo.com/attraction/the-kon-tiki-museum",
    "neden": "HTTP 403"
   },
   {
@@ -1124,13 +1180,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-RS-671r7j",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/republic-square",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/belgrade-attractions/republic-squar"
-  },
-  {
-   "id": "r-NO-1rbe3n7",
-   "url": "https://www.visitoslo.com/attraction/holmenkollen-ski-museum-tower",
+   "id": "r-NO-bht04z",
+   "url": "https://www.visitoslo.com/attraction/norsk-folkemuseum-norwegian-museum-of-cultural-history",
    "neden": "HTTP 403"
   },
   {
@@ -1139,8 +1190,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-NO-2ysu0k",
-   "url": "https://www.visitoslo.com/attraction/astrup-fearnley-museet",
+   "id": "r-NO-1rbe3n7",
+   "url": "https://www.visitoslo.com/attraction/holmenkollen-ski-museum-tower",
    "neden": "HTTP 403"
   },
   {
@@ -1149,58 +1200,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-NO-1fqpojt",
-   "url": "https://www.visitoslo.com/en/activities-and-attractions/boroughs/city-centre",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-CN-ngqyt6",
-   "url": "https://whc.unesco.org/en/list/707/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-1qvwaua",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/skadarlija",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/belgrade-attractions/skadarlija"
-  },
-  {
-   "id": "r-NO-15i6lzm",
-   "url": "https://www.visitoslo.com/en/transport/in-oslo",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-EG-1wlrnbr",
-   "url": "https://whc.unesco.org/en/list/86/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-NO-quridq",
-   "url": "https://www.visitoslo.com/en/transport/transport-airport/oslo-gardermoen",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-EG-68rv40",
-   "url": "https://whc.unesco.org/en/list/89/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-EG-1aqgh9n",
-   "url": "https://whc.unesco.org/en/list/87/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-w3x0f5",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/kosancicev-venac",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-EG-d53v7k",
-   "url": "https://whc.unesco.org/en/list/88/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-EG-13du8uj",
-   "url": "https://whc.unesco.org/en/list/954/",
+   "id": "r-NO-2ysu0k",
+   "url": "https://www.visitoslo.com/attraction/astrup-fearnley-museet",
    "neden": "HTTP 403"
   },
   {
@@ -1209,24 +1210,49 @@
    "neden": "çok kısa metin (121 karakter)"
   },
   {
-   "id": "r-EG-nef18z",
-   "url": "https://whc.unesco.org/en/list/1186/",
+   "id": "r-CN-ngqyt6",
+   "url": "https://whc.unesco.org/en/list/707/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-RS-sqes7g",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/st-sava-church",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-SA-3kztlc",
-   "url": "https://www.visitsaudi.com/en/riyadh/attractions/al-masmak-palace-in-riyadh",
-   "neden": "çok kısa metin (45 karakter)"
-  },
-  {
-   "id": "r-GE-q3sy6j",
-   "url": "https://whc.unesco.org/en/list/710/",
+   "id": "r-NO-1fqpojt",
+   "url": "https://www.visitoslo.com/en/activities-and-attractions/boroughs/city-centre",
    "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EG-1wlrnbr",
+   "url": "https://whc.unesco.org/en/list/86/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NO-15i6lzm",
+   "url": "https://www.visitoslo.com/en/transport/in-oslo",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EG-68rv40",
+   "url": "https://whc.unesco.org/en/list/89/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-AE-10zxth",
+   "url": "https://www.visitdubai.com/en/places-to-visit/dubai-mall",
+   "neden": "çok kısa metin (102 karakter)"
+  },
+  {
+   "id": "r-NO-quridq",
+   "url": "https://www.visitoslo.com/en/transport/transport-airport/oslo-gardermoen",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EG-1aqgh9n",
+   "url": "https://whc.unesco.org/en/list/87/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-AE-1jf4c2j",
+   "url": "https://www.visitdubai.com/en/places-to-visit/al-fahidi-historical-neighbourhood",
+   "neden": "çok kısa metin (118 karakter)"
   },
   {
    "id": "r-SA-uvl401",
@@ -1239,59 +1265,9 @@
    "neden": "çok kısa metin (93 karakter)"
   },
   {
-   "id": "r-AE-10zxth",
-   "url": "https://www.visitdubai.com/en/places-to-visit/dubai-mall",
-   "neden": "çok kısa metin (102 karakter)"
-  },
-  {
-   "id": "r-SA-w9j87s",
-   "url": "https://www.visitsaudi.com/en/alula/attractions/jabal-alfil-in-alula",
-   "neden": "çok kısa metin (60 karakter)"
-  },
-  {
-   "id": "r-SI-1rp62n3",
-   "url": "https://www.visitljubljana.com/en/poi/ljubljana-castle",
+   "id": "r-EG-d53v7k",
+   "url": "https://whc.unesco.org/en/list/88/",
    "neden": "HTTP 403"
-  },
-  {
-   "id": "r-JO-9k56d",
-   "url": "https://whc.unesco.org/en/list/327/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-SA-6cvcp6",
-   "url": "https://www.visitsaudi.com/en/destinations/jeddah/attractions/visit-king-fahd-s-fountain",
-   "neden": "çok kısa metin (62 karakter)"
-  },
-  {
-   "id": "r-SA-wudtcw",
-   "url": "https://www.visitsaudi.com/en/destinations/jeddah/attractions/jeddah-corniche",
-   "neden": "çok kısa metin (95 karakter)"
-  },
-  {
-   "id": "r-AE-1jf4c2j",
-   "url": "https://www.visitdubai.com/en/places-to-visit/al-fahidi-historical-neighbourhood",
-   "neden": "çok kısa metin (118 karakter)"
-  },
-  {
-   "id": "r-SI-10b07gk",
-   "url": "https://www.visitljubljana.com/en/poi/triple-bridge",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-xpo62l",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/zemun",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/belgrade-attractions/zemun"
-  },
-  {
-   "id": "r-JO-1rit36a",
-   "url": "https://whc.unesco.org/en/list/689/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-SA-1pnpw0r",
-   "url": "https://www.visitsaudi.com/en/alula/attractions/alula-old-town",
-   "neden": "çok kısa metin (92 karakter)"
   },
   {
    "id": "r-AE-1k4dssn",
@@ -1299,18 +1275,18 @@
    "neden": "çok kısa metin (82 karakter)"
   },
   {
-   "id": "r-SI-1tgw3c",
-   "url": "https://www.visitljubljana.com/en/poi/presernov-trg-square",
-   "neden": "HTTP 403"
+   "id": "r-SA-w9j87s",
+   "url": "https://www.visitsaudi.com/en/alula/attractions/jabal-alfil-in-alula",
+   "neden": "çok kısa metin (60 karakter)"
   },
   {
-   "id": "r-MK-d7lsn9",
-   "url": "https://whc.unesco.org/en/list/99/",
-   "neden": "HTTP 403"
+   "id": "r-SA-6cvcp6",
+   "url": "https://www.visitsaudi.com/en/destinations/jeddah/attractions/visit-king-fahd-s-fountain",
+   "neden": "çok kısa metin (62 karakter)"
   },
   {
-   "id": "r-SI-15lwhnp",
-   "url": "https://www.visitljubljana.com/en/poi/dragon-bridge",
+   "id": "r-EG-13du8uj",
+   "url": "https://whc.unesco.org/en/list/954/",
    "neden": "HTTP 403"
   },
   {
@@ -1319,13 +1295,18 @@
    "neden": "çok kısa metin (104 karakter)"
   },
   {
-   "id": "r-MX-1r06iw7",
-   "url": "https://whc.unesco.org/en/list/412/",
+   "id": "r-SA-wudtcw",
+   "url": "https://www.visitsaudi.com/en/destinations/jeddah/attractions/jeddah-corniche",
+   "neden": "çok kısa metin (95 karakter)"
+  },
+  {
+   "id": "r-EG-nef18z",
+   "url": "https://whc.unesco.org/en/list/1186/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-SI-1d1xqld",
-   "url": "https://www.visitljubljana.com/en/poi/central-market",
+   "id": "r-SI-1rp62n3",
+   "url": "https://www.visitljubljana.com/en/poi/ljubljana-castle",
    "neden": "HTTP 403"
   },
   {
@@ -1334,18 +1315,18 @@
    "neden": "çok kısa metin (105 karakter)"
   },
   {
-   "id": "r-RS-hvdxtx",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/savamala-district",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/belgrade-attractions/savamala-distr"
+   "id": "r-SA-1pnpw0r",
+   "url": "https://www.visitsaudi.com/en/alula/attractions/alula-old-town",
+   "neden": "çok kısa metin (92 karakter)"
   },
   {
-   "id": "r-MX-1i429i2",
-   "url": "https://whc.unesco.org/en/list/414/",
+   "id": "r-IN-yil6g8",
+   "url": "https://whc.unesco.org/en/list/252/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-SI-cc75lr",
-   "url": "https://www.visitljubljana.com/en/poi/the-cathedral-church-of-st-nicholas",
+   "id": "r-SI-10b07gk",
+   "url": "https://www.visitljubljana.com/en/poi/triple-bridge",
    "neden": "HTTP 403"
   },
   {
@@ -1354,13 +1335,13 @@
    "neden": "çok kısa metin (120 karakter)"
   },
   {
-   "id": "r-MX-v1lk1b",
-   "url": "https://whc.unesco.org/en/list/483/",
+   "id": "r-JO-9k56d",
+   "url": "https://whc.unesco.org/en/list/327/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-SI-1o0h7ud",
-   "url": "https://www.visitljubljana.com/en/poi/town-hall",
+   "id": "r-SI-1tgw3c",
+   "url": "https://www.visitljubljana.com/en/poi/presernov-trg-square",
    "neden": "HTTP 403"
   },
   {
@@ -1369,8 +1350,48 @@
    "neden": "çok kısa metin (124 karakter)"
   },
   {
-   "id": "r-MX-1bu0sh1",
-   "url": "https://whc.unesco.org/en/list/415/",
+   "id": "r-JO-1rit36a",
+   "url": "https://whc.unesco.org/en/list/689/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SI-15lwhnp",
+   "url": "https://www.visitljubljana.com/en/poi/dragon-bridge",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KR-zzzwp4",
+   "url": "https://whc.unesco.org/en/list/976/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SI-1d1xqld",
+   "url": "https://www.visitljubljana.com/en/poi/central-market",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MK-d7lsn9",
+   "url": "https://whc.unesco.org/en/list/99/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SI-cc75lr",
+   "url": "https://www.visitljubljana.com/en/poi/the-cathedral-church-of-st-nicholas",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MX-1r06iw7",
+   "url": "https://whc.unesco.org/en/list/412/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SI-1o0h7ud",
+   "url": "https://www.visitljubljana.com/en/poi/town-hall",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MX-1i429i2",
+   "url": "https://whc.unesco.org/en/list/414/",
    "neden": "HTTP 403"
   },
   {
@@ -1379,13 +1400,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-RS-1s2e5nt",
-   "url": "https://www.tob.rs/en/what-to-see/museums-and-arts/the-national-museum",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/museums-and-arts/the-national-museu"
-  },
-  {
-   "id": "r-MX-19lwqs7",
-   "url": "https://whc.unesco.org/en/list/411/",
+   "id": "r-MX-v1lk1b",
+   "url": "https://whc.unesco.org/en/list/483/",
    "neden": "HTTP 403"
   },
   {
@@ -1394,8 +1410,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-MX-s23uku",
-   "url": "https://whc.unesco.org/en/list/482/",
+   "id": "r-MX-1bu0sh1",
+   "url": "https://whc.unesco.org/en/list/415/",
    "neden": "HTTP 403"
   },
   {
@@ -1404,43 +1420,13 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-MY-2z1w2n",
-   "url": "https://whc.unesco.org/en/list/1223/",
+   "id": "r-MT-1ow58uc",
+   "url": "https://www.visitmalta.com/en/info/valletta-malta",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-SI-nehf3n",
-   "url": "https://www.visitljubljana.com/en/visitors/sights-and-activities/ljubljana-card",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-12esbha",
-   "url": "https://www.tob.rs/en/what-to-see/museums-and-arts/princess-ljubicas-residence",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-MY-1ggi9sl",
-   "url": "https://whc.unesco.org/en/list/1012/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-MY-1dey20w",
-   "url": "https://whc.unesco.org/en/list/1013/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-MY-l4vuxp",
-   "url": "https://whc.unesco.org/en/canopy/georgetown-2/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RS-1qdub3c",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/royal-comlex-on-dedinje",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/belgrade-attractions/royal-comlex-o"
-  },
-  {
-   "id": "r-NZ-1fkeci",
-   "url": "https://whc.unesco.org/en/list/551/",
+   "id": "r-MX-19lwqs7",
+   "url": "https://whc.unesco.org/en/list/411/",
    "neden": "HTTP 403"
   },
   {
@@ -1449,24 +1435,24 @@
    "neden": "çok kısa metin (51 karakter)"
   },
   {
-   "id": "r-MT-1ow58uc",
-   "url": "https://www.visitmalta.com/en/info/valletta-malta",
+   "id": "r-MT-jncho4",
+   "url": "https://www.visitmalta.com/en/info/unesco-hal-saflieni-hypogeum",
    "neden": "HTTP 403"
   },
   {
    "id": "r-MD-v4s45a",
    "url": "https://turism.gov.md/en/obiective_turistice/catedrala-mitropolitana-nasterea-domnului/",
-   "neden": "çok kısa metin (59 karakter)"
+   "neden": "çok kısa metin (27 karakter)"
+  },
+  {
+   "id": "r-MX-s23uku",
+   "url": "https://whc.unesco.org/en/list/482/",
+   "neden": "HTTP 403"
   },
   {
    "id": "r-MD-slu2u5",
    "url": "https://turism.gov.md/en/obiective_turistice/arcul-de-triumf/",
-   "neden": "çok kısa metin (23 karakter)"
-  },
-  {
-   "id": "r-RU-1a33ebi",
-   "url": "https://whc.unesco.org/en/list/1097",
-   "neden": "HTTP 403"
+   "neden": "çok kısa metin (30 karakter)"
   },
   {
    "id": "r-ME-1mgm6c7",
@@ -1476,26 +1462,26 @@
   {
    "id": "r-MD-153z9sp",
    "url": "https://turism.gov.md/en/obiective_turistice/muzeul-de-istorie-a-orasului-chisinau/",
-   "neden": "çok kısa metin (30 karakter)"
+   "neden": "çok kısa metin (25 karakter)"
   },
   {
    "id": "r-MD-tpbvzw",
    "url": "https://turism.gov.md/en/obiective_turistice/rezervatia-cultural-naturala-orheiul-vechi/",
-   "neden": "çok kısa metin (23 karakter)"
-  },
-  {
-   "id": "r-MT-jncho4",
-   "url": "https://www.visitmalta.com/en/info/unesco-hal-saflieni-hypogeum",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RU-1y4bllg",
-   "url": "https://whc.unesco.org/en/list/540/",
-   "neden": "HTTP 403"
+   "neden": "çok kısa metin (57 karakter)"
   },
   {
    "id": "r-MT-l48qo3",
    "url": "https://www.visitmalta.com/en/info/malta-gozo-unesco-sites",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MY-2z1w2n",
+   "url": "https://whc.unesco.org/en/list/1223/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MT-jq482b",
+   "url": "https://www.visitmalta.com/en/info/mdina-malta-old-capital",
    "neden": "HTTP 403"
   },
   {
@@ -1504,13 +1490,8 @@
    "neden": "çok kısa metin (169 karakter)"
   },
   {
-   "id": "r-RS-1mxna0n",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/ada-ciganlija",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-RU-6pt2k4",
-   "url": "https://whc.unesco.org/en/list/544/",
+   "id": "r-MY-1ggi9sl",
+   "url": "https://whc.unesco.org/en/list/1012/",
    "neden": "HTTP 403"
   },
   {
@@ -1519,23 +1500,13 @@
    "neden": "çok kısa metin (30 karakter)"
   },
   {
-   "id": "r-MT-jq482b",
-   "url": "https://www.visitmalta.com/en/info/mdina-malta-old-capital",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-RU-1bgc9tj",
-   "url": "https://whc.unesco.org/en/list/633/",
-   "neden": "HTTP 403"
-  },
-  {
    "id": "r-MT-162b5bb",
    "url": "https://www.visitmalta.com/en/info/visiting-gozo/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-RU-qojrjh",
-   "url": "https://whc.unesco.org/en/list/754/",
+   "id": "r-MY-1dey20w",
+   "url": "https://whc.unesco.org/en/list/1013/",
    "neden": "HTTP 403"
   },
   {
@@ -1544,43 +1515,18 @@
    "neden": "HTTP 404"
   },
   {
-   "id": "r-RS-gr4xxh",
-   "url": "https://www.tob.rs/en/what-to-see/belgrade-attractions/mountain-avala",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/what-to-see/belgrade-attractions/mountain-avala"
-  },
-  {
-   "id": "r-RU-3f4now",
-   "url": "https://whc.unesco.org/en/list/765/",
+   "id": "r-MT-2un600",
+   "url": "https://www.visitmalta.com/en/a/electricity/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-AE-1bpllws",
-   "url": "https://u.ae/en/information-and-services/transportation/public-transport",
-   "neden": "HTTP 404"
-  },
-  {
-   "id": "r-RU-purdv6",
-   "url": "https://whc.unesco.org/en/list/545",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-AE-hlq6vw",
-   "url": "https://u.ae/en/information-and-services/passports-and-traveling/flying-out-of-the-uae/getting-to-and-from-the-airport-",
-   "neden": "HTTP 404"
-  },
-  {
-   "id": "r-GB-iavjgr",
-   "url": "https://www.visitlondon.com/things-to-do/sightseeing/london-attraction/top-ten-attractions",
+   "id": "r-MY-l4vuxp",
+   "url": "https://whc.unesco.org/en/canopy/georgetown-2/",
    "neden": "HTTP 403"
   },
   {
    "id": "r-JP-1kkzqxd",
    "url": "https://www.tokyometro.jp/en/ticket/index.html",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-SA-1nwpnfi",
-   "url": "https://whc.unesco.org/en/list/1329/",
    "neden": "HTTP 403"
   },
   {
@@ -1609,29 +1555,24 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-RS-b6n139",
-   "url": "https://www.tob.rs/en/info/useful-info/city-public-transport",
-   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.tob.rs/en/info/useful-info/city-public-transport"
+   "id": "r-GB-iavjgr",
+   "url": "https://www.visitlondon.com/things-to-do/sightseeing/london-attraction/top-ten-attractions",
+   "neden": "HTTP 403"
   },
   {
-   "id": "r-BA-15541xb",
-   "url": "https://www.visitsarajevo.ba/official-city-card/",
+   "id": "r-NZ-1fkeci",
+   "url": "https://whc.unesco.org/en/list/551/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-AE-1bpllws",
+   "url": "https://u.ae/en/information-and-services/transportation/public-transport",
    "neden": "HTTP 404"
   },
   {
-   "id": "r-SA-qrxut4",
-   "url": "https://whc.unesco.org/en/list/1293/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-SA-nnwfs",
-   "url": "https://whc.unesco.org/en/list/1361/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-SA-18xsi8t",
-   "url": "https://whc.unesco.org/en/list/1472/",
-   "neden": "HTTP 403"
+   "id": "r-AE-hlq6vw",
+   "url": "https://u.ae/en/information-and-services/passports-and-traveling/flying-out-of-the-uae/getting-to-and-from-the-airport-",
+   "neden": "HTTP 404"
   },
   {
    "id": "k27",
@@ -1644,9 +1585,9 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-RO-4wp20j",
-   "url": "https://www.romania.travel/en/page/city-break-en/",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+   "id": "r-RU-1a33ebi",
+   "url": "https://whc.unesco.org/en/list/1097",
+   "neden": "HTTP 403"
   },
   {
    "id": "k34",
@@ -1659,33 +1600,33 @@
    "neden": "çok kısa metin (87 karakter)"
   },
   {
-   "id": "r-RS-bl2w6x",
-   "url": "https://www.tob.rs/en/info/getting-here",
+   "id": "r-RU-1y4bllg",
+   "url": "https://whc.unesco.org/en/list/540/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-RO-4wp20j",
+   "url": "https://www.romania.travel/en/page/city-break-en/",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
-   "id": "r-SM-12yyy4t",
-   "url": "https://whc.unesco.org/en/list/1245/",
+   "id": "k37",
+   "url": "https://www.kvkk.gov.tr/Icerik/2071/Kurul-Kararlari",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.kvkk.gov.tr/Icerik/2071/Kurul-Kararlari"
+  },
+  {
+   "id": "r-RU-6pt2k4",
+   "url": "https://whc.unesco.org/en/list/544/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-FR-170n240",
-   "url": "https://www.france.fr/en/destination/paris/",
-   "neden": "çok kısa metin (13 karakter)"
+   "id": "k38",
+   "url": "https://www.kvkk.gov.tr/Icerik/2052/Duyurular",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.kvkk.gov.tr/Icerik/2052/Duyurular"
   },
   {
-   "id": "r-TH-1ei6z1a",
-   "url": "https://whc.unesco.org/en/statesparties/th/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-FR-1azxf8z",
-   "url": "https://www.france.fr/nl/artikel/survival-woorden-het-frans/",
-   "neden": "çok kısa metin (18 karakter)"
-  },
-  {
-   "id": "r-TN-nft1gt",
-   "url": "https://whc.unesco.org/en/list/36/",
+   "id": "r-RU-1bgc9tj",
+   "url": "https://whc.unesco.org/en/list/633/",
    "neden": "HTTP 403"
   },
   {
@@ -1694,14 +1635,14 @@
    "neden": "HTTP 403"
   },
   {
+   "id": "r-RU-qojrjh",
+   "url": "https://whc.unesco.org/en/list/754/",
+   "neden": "HTTP 403"
+  },
+  {
    "id": "r-RO-pclefu",
    "url": "https://www.romania.travel/en/page/brasov-county/",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-TN-hvd1fs",
-   "url": "https://whc.unesco.org/en/list/37/",
-   "neden": "HTTP 403"
   },
   {
    "id": "r-GB-nlxbmo",
@@ -1714,8 +1655,8 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-TN-7ufe6d",
-   "url": "https://whc.unesco.org/en/list/38/",
+   "id": "r-RU-3f4now",
+   "url": "https://whc.unesco.org/en/list/765/",
    "neden": "HTTP 403"
   },
   {
@@ -1724,18 +1665,28 @@
    "neden": "HTTP 404"
   },
   {
+   "id": "r-RU-purdv6",
+   "url": "https://whc.unesco.org/en/list/545",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SA-1nwpnfi",
+   "url": "https://whc.unesco.org/en/list/1329/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "k17",
+   "url": "https://tuerkei.diplo.de/tr-de/service/05-visaeinreise/2729790-2729790",
+   "neden": "HTTP 400"
+  },
+  {
    "id": "r-RO-1vzxby5",
    "url": "https://www.romania.travel/en/page/sibiu-county/",
    "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.romania.travel/en/page/sibiu-county/"
   },
   {
-   "id": "r-TN-1xvdi4a",
-   "url": "https://whc.unesco.org/en/list/499/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "r-TN-ovq1wj",
-   "url": "https://whc.unesco.org/en/list/794/",
+   "id": "r-SA-qrxut4",
+   "url": "https://whc.unesco.org/en/list/1293/",
    "neden": "HTTP 403"
   },
   {
@@ -1744,28 +1695,23 @@
    "neden": "HTTP 404"
   },
   {
+   "id": "tavsiye-de",
+   "url": "https://www.auswaertiges-amt.de/opendata/travelwarning",
+   "neden": "HTTP 400"
+  },
+  {
    "id": "k02",
    "url": "https://evinjeta.dars.si/en",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
-   "id": "r-XK-1jlhmnu",
-   "url": "https://whc.unesco.org/en/list/724",
+   "id": "r-SA-nnwfs",
+   "url": "https://whc.unesco.org/en/list/1361/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-ZA-1qzdhsr",
-   "url": "https://whc.unesco.org/en/list/916/",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "k16",
-   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-ZA-1qpclhz",
-   "url": "https://whc.unesco.org/en/list/1007/",
+   "id": "r-SA-18xsi8t",
+   "url": "https://whc.unesco.org/en/list/1472/",
    "neden": "HTTP 403"
   },
   {
@@ -1774,13 +1720,13 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-ZA-lvl2y0",
-   "url": "https://whc.unesco.org/en/list/915/",
-   "neden": "HTTP 403"
+   "id": "k16",
+   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/YabanciPlakaliAraclar.pdf",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
-   "id": "basvuru-se",
-   "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/turkey/going-to-sweden/visiting-sweden/applying-for-a-visa-in-istanbul/",
+   "id": "r-SM-12yyy4t",
+   "url": "https://whc.unesco.org/en/list/1245/",
    "neden": "HTTP 403"
   },
   {
@@ -1789,18 +1735,8 @@
    "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://www.istairport.com/sikca-sorulan-sorular"
   },
   {
-   "id": "basvuru-sk",
-   "url": "https://www.mzv.sk/web/ankara-en/visa-and-services/applying-in-turkiye",
-   "neden": "HTTP 403"
-  },
-  {
-   "id": "saglik-thssgm",
-   "url": "https://www.seyahatsagligi.gov.tr/Site/YetkiliMerkezler",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
-  },
-  {
-   "id": "r-ZA-1at6jrz",
-   "url": "https://whc.unesco.org/en/list/914/",
+   "id": "basvuru-mt",
+   "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/",
    "neden": "HTTP 403"
   },
   {
@@ -1809,13 +1745,18 @@
    "neden": "çok kısa metin (0 karakter)"
   },
   {
-   "id": "basvuru-mt",
-   "url": "https://missions.foreign.gov.mt/embassies/turkiye/services/",
-   "neden": "HTTP 403"
+   "id": "saglik-thssgm",
+   "url": "https://www.seyahatsagligi.gov.tr/Site/YetkiliMerkezler",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
    "id": "vize-hedef-jp",
    "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TH-1ei6z1a",
+   "url": "https://whc.unesco.org/en/statesparties/th/",
    "neden": "HTTP 403"
   },
   {
@@ -1824,24 +1765,24 @@
    "neden": "çok kısa metin (89 karakter)"
   },
   {
-   "id": "r-ZA-1oetcdz",
-   "url": "https://whc.unesco.org/en/list/985/",
-   "neden": "HTTP 403"
-  },
-  {
    "id": "esim-global",
    "url": "https://saily.com/esim-global/ ; https://esim.holafly.com/esim-global/ ; https://www.nomadesim.com/global-eSIM",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-CY-6yyl8m",
-   "url": "https://www.cylaw.org/KDP/data/2022_1_303.pdf",
+   "id": "r-TN-nft1gt",
+   "url": "https://whc.unesco.org/en/list/36/",
    "neden": "HTTP 403"
   },
   {
    "id": "basvuru-ro",
    "url": "https://ankara.mae.ro/node/847",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-TN-hvd1fs",
+   "url": "https://whc.unesco.org/en/list/37/",
+   "neden": "HTTP 403"
   },
   {
    "id": "r-CY-10kimc1",
@@ -1854,19 +1795,24 @@
    "neden": "çok kısa metin (162 karakter)"
   },
   {
+   "id": "r-TN-7ufe6d",
+   "url": "https://whc.unesco.org/en/list/38/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-FR-170n240",
+   "url": "https://www.france.fr/en/destination/paris/",
+   "neden": "çok kısa metin (13 karakter)"
+  },
+  {
    "id": "r-FI-17ngyfo",
    "url": "https://www.hsl.fi/en/tickets-and-fares/penalty-fare",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-FR-1j3md0k",
-   "url": "https://www.iledefrance-mobilites.fr/en/titres-et-tarifs",
+   "id": "r-TN-1xvdi4a",
+   "url": "https://whc.unesco.org/en/list/499/",
    "neden": "HTTP 403"
-  },
-  {
-   "id": "r-CN-1y8le3z",
-   "url": "https://english.beijing.gov.cn/livinginbeijing/transportation/202005/t20200513_1895880.html",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
    "id": "r-GB-z8g7uh",
@@ -1874,19 +1820,9 @@
    "neden": "HTTP 403"
   },
   {
-   "id": "r-GR-xz74w7",
-   "url": "https://chaniabus.gr/en/tickets",
-   "neden": "çok kısa metin (50 karakter)"
-  },
-  {
-   "id": "r-GR-wd654z",
-   "url": "https://astiko-irakleiou.gr/eisitiria/",
-   "neden": "çok kısa metin (57 karakter)"
-  },
-  {
-   "id": "r-IE-193t6pa",
-   "url": "https://luas.ie/",
-   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://luas.ie/"
+   "id": "r-GR-zj2ftc",
+   "url": "https://www.aia.gr/en/traveller/transportation-airport/public-transportation-airport",
+   "neden": "HTTP 403"
   },
   {
    "id": "r-GR-10t7eym",
@@ -1894,14 +1830,29 @@
    "neden": "çok kısa metin (169 karakter)"
   },
   {
+   "id": "r-TN-ovq1wj",
+   "url": "https://whc.unesco.org/en/list/794/",
+   "neden": "HTTP 403"
+  },
+  {
    "id": "r-GR-19927c6",
    "url": "https://thessaloniki.travel/exploring-the-city/themed-routes/roman-route/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-KR-zpgc8f",
-   "url": "https://www.airport.kr/ap_lp/en/dep/process/cityseoul/cityseoul.do",
-   "neden": "çok kısa metin (174 karakter)"
+   "id": "r-DE-g3urvi",
+   "url": "https://www.rki.de/SharedDocs/FAQs/DE/Impfen/FSME-Impfung/Liste_Impfempfehlung.html",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-IN-zh7zli",
+   "url": "https://www.aai.aero/en/airports/chennai",
+   "neden": "çok kısa metin (100 karakter)"
+  },
+  {
+   "id": "r-XK-1jlhmnu",
+   "url": "https://whc.unesco.org/en/list/724",
+   "neden": "HTTP 403"
   },
   {
    "id": "r-MK-180pl6h",
@@ -1919,19 +1870,29 @@
    "neden": "HTTP 525"
   },
   {
-   "id": "r-LT-ldy6jn",
-   "url": "https://vilnius.policija.lrv.lt/en/news/the-police-will-not-tolerate-public-drunkenness-or-public-order-offences-video",
+   "id": "r-ZA-1qzdhsr",
+   "url": "https://whc.unesco.org/en/list/916/",
    "neden": "HTTP 403"
-  },
-  {
-   "id": "r-MY-1ia97cj",
-   "url": "https://airports.malaysiaairports.com.my/getting-around/transport/public-transport",
-   "neden": "HTTP 404"
   },
   {
    "id": "r-MY-tg64g8",
    "url": "https://kekloksitemple.com/?page_id=5",
-   "neden": "çok kısa metin (44 karakter)"
+   "neden": "HTTP 401"
+  },
+  {
+   "id": "r-RO-11gw8g8",
+   "url": "https://kostence-bk.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TOO_MANY_REDIRECTS at https://kostence-bk.mfa.gov.tr/"
+  },
+  {
+   "id": "r-SA-lpoyte",
+   "url": "https://kkia.sa/en/Parking-And-Transport/Metro",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-ZA-1qpclhz",
+   "url": "https://whc.unesco.org/en/list/1007/",
+   "neden": "HTTP 403"
   },
   {
    "id": "r-SK-dd79x1",
@@ -1944,14 +1905,19 @@
    "neden": "çok kısa metin (95 karakter)"
   },
   {
-   "id": "r-TH-x7cj50",
-   "url": "https://metro.bemplc.co.th/EMV-Contactless?lang=en",
+   "id": "r-ZA-lvl2y0",
+   "url": "https://whc.unesco.org/en/list/915/",
    "neden": "HTTP 403"
   },
   {
-   "id": "r-MX-1k8ngmj",
-   "url": "https://tramites.cdmx.gob.mx/cursos/public/pdf/RT2021CDMX.pdf",
-   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+   "id": "r-ZA-1at6jrz",
+   "url": "https://whc.unesco.org/en/list/914/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-ZA-1oetcdz",
+   "url": "https://whc.unesco.org/en/list/985/",
+   "neden": "HTTP 403"
   },
   {
    "id": "r-TR-y65igz",
@@ -1959,21 +1925,257 @@
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   },
   {
-   "id": "r-TR-1h0fwcb",
-   "url": "https://www.istanbulkart.istanbul/ucretler-limitler",
+   "id": "r-TR-194doyw",
+   "url": "https://www.metro.istanbul/seferdurumlari/biletucretleri",
    "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
   }
  ],
  "yeni": [
   {
-   "id": "r-DE-g3urvi",
-   "url": "https://www.rki.de/SharedDocs/FAQs/DE/Impfen/FSME-Impfung/Liste_Impfempfehlung.html"
+   "id": "r-AD-a6r9do",
+   "url": "https://www.gov.uk/world/andorra"
   },
   {
-   "id": "r-VN-104oupb",
-   "url": "https://hanoi-be.mfa.gov.tr/"
+   "id": "r-AU-kx9uug",
+   "url": "https://www.gov.uk/world/organisations/british-consulate-general-sydney"
+  },
+  {
+   "id": "r-BA-orten0",
+   "url": "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/getting-help"
+  },
+  {
+   "id": "r-AL-rgiqrc",
+   "url": "https://en.wikivoyage.org/wiki/Albania"
+  },
+  {
+   "id": "r-FI-yztak5",
+   "url": "https://en.wikivoyage.org/wiki/Finland"
+  },
+  {
+   "id": "r-GE-14n4ael",
+   "url": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "id": "r-DE-ge7x3g",
+   "url": "https://www.gov.uk/foreign-travel-advice/germany/getting-help"
+  },
+  {
+   "id": "r-EG-uyss38",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-cairo"
+  },
+  {
+   "id": "r-IS-1j0cm2s",
+   "url": "https://en.wikivoyage.org/wiki/Iceland"
+  },
+  {
+   "id": "r-LV-o7kwbb",
+   "url": "https://en.wikivoyage.org/wiki/Latvia"
+  },
+  {
+   "id": "r-ID-hn6nvo",
+   "url": "https://www.gov.uk/world/organisations/british-consulate-bali"
+  },
+  {
+   "id": "r-PL-1sh5bm0",
+   "url": "https://en.wikivoyage.org/wiki/Poland"
+  },
+  {
+   "id": "r-IN-18szxtw",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-new-delhi"
+  },
+  {
+   "id": "r-RS-11ziccj",
+   "url": "https://en.wikivoyage.org/wiki/Serbia"
+  },
+  {
+   "id": "r-CY-1rn1g5g",
+   "url": "https://www.visitcyprus.com/discover-cyprus/regions-cities/larnaka-regions-cities/larnaka-larnaca-city/"
+  },
+  {
+   "id": "r-US-o2i5ag",
+   "url": "https://www.gov.uk/world/organisations/british-consulate-general-new-york"
+  },
+  {
+   "id": "r-CH-n2ufmw",
+   "url": "https://www.zuerich.com/en/inform-plan/useful-information-and-services/zurich-dialect"
+  },
+  {
+   "id": "r-SK-1kj3kmw",
+   "url": "https://www.visitbratislava.com/events/christmas-markets-bratislava/"
+  },
+  {
+   "id": "r-GR-9pt98g",
+   "url": "https://www.visitgreece.gr/islands/north-aegean-islands/samothrace"
+  },
+  {
+   "id": "r-ES-1rn69wc",
+   "url": "https://www.spain.info/en/discover-spain/history-great-civilisations-spain/"
+  },
+  {
+   "id": "r-GR-1tly4jg",
+   "url": "https://www.thisisathens.org/useful-tips/holidays-opening-hours"
+  },
+  {
+   "id": "r-GR-n09du0",
+   "url": "https://www.thisisathens.org/useful-tips/safety-tips"
+  },
+  {
+   "id": "r-MD-clcro0",
+   "url": "https://visit.chisinau.md/en/obiective_turistice/parcul-valea-morilor/"
+  },
+  {
+   "id": "r-BR-3tik84",
+   "url": "https://worldweather.wmo.int/en/json/290_en.json"
+  },
+  {
+   "id": "r-IE-m7xmqs",
+   "url": "https://worldweather.wmo.int/en/json/188_en.json"
+  },
+  {
+   "id": "r-FR-nf4gfg",
+   "url": "https://www.iledefrance-mobilites.fr/tarifs-titre-de-transport-en-commun-2026"
+  },
+  {
+   "id": "r-DE-delm1w",
+   "url": "https://www.muenchen.travel/rubriken/entdecken/essen-trinken/biergaerten-in-und-um-muenchen"
+  },
+  {
+   "id": "r-TN-1kntpb3",
+   "url": "https://www.oaca.nat.tn/web/aeroport-tunis-carthage"
+  },
+  {
+   "id": "r-TN-q18mn4",
+   "url": "https://www.oaca.nat.tn/web/aeroport-tunis-carthage/quitter-l-aeroport"
+  },
+  {
+   "id": "r-AD-1tgxpds",
+   "url": "https://bus.ad/punts-venda-bitllets-bus/"
+  },
+  {
+   "id": "r-AD-15rh0w0",
+   "url": "https://www.anwb.nl/vakantie/andorra/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-AR-nykyj8",
+   "url": "https://argentina.gob.ar/pais"
+  },
+  {
+   "id": "r-AR-qmp1tg",
+   "url": "https://www.argentina.gob.ar/sube/terminos-y-condiciones-sitio-oficial-sube/apertura-de-sube-nuevos-medios-de-pago"
+  },
+  {
+   "id": "r-AZ-1n0twe4",
+   "url": "https://baku-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-CY-spsw7u",
+   "url": "https://cyprusinuk.com/visa-information/"
+  },
+  {
+   "id": "r-DE-stzvb4",
+   "url": "https://www.deutschland.de/en/topic/culture/grimms-fairy-tales-germany-significance-worldwide"
+  },
+  {
+   "id": "r-DE-1c9ifig",
+   "url": "https://www.vbb.de/en/driving-information/ber-airport/all-you-need-to-know/"
+  },
+  {
+   "id": "r-DK-q6ezuk",
+   "url": "https://denmark.dk/people-and-culture/danish-language/"
+  },
+  {
+   "id": "r-DE-1k8jbns",
+   "url": "https://www.berlin.de/en/attractions-and-sights/district/friedrichshain-kreuzberg/"
+  },
+  {
+   "id": "r-EE-b6hn74",
+   "url": "https://tallin-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-FR-10mapcc",
+   "url": "https://www.elysee.fr/en/french-presidency/liberty-equality-fraternity"
+  },
+  {
+   "id": "r-FR-1ionqzw",
+   "url": "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883"
+  },
+  {
+   "id": "r-FR-1p4z5tw",
+   "url": "https://parisjetaime.com/eng/article/in-case-of-difficulty-in-paris-a1642"
+  },
+  {
+   "id": "r-GB-ot6oq8",
+   "url": "https://edinburgh.org/neighbourhoods/leith/"
+  },
+  {
+   "id": "r-GR-i7rhwi",
+   "url": "https://ktelevrou.gr/en/destinations.html"
+  },
+  {
+   "id": "r-GR-1wsk1ne",
+   "url": "https://ktel-santorini.gr/pricetable/"
+  },
+  {
+   "id": "r-GR-1u6kknj",
+   "url": "https://www.rho-airport.gr/en/category-detailed/ctg_id-265/nd_id-973"
+  },
+  {
+   "id": "r-GR-8i66hk",
+   "url": "https://ambatene.esteri.it/it/"
+  },
+  {
+   "id": "r-IE-4fjvbg",
+   "url": "https://dublin-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-IT-t3kh0k",
+   "url": "https://www.destinationflorence.com/en/editorial-staff/arriving-plane"
+  },
+  {
+   "id": "r-IT-qmcqy4",
+   "url": "https://www.visittuscany.com/en/attractions/ponte-vecchio/"
+  },
+  {
+   "id": "r-JP-1bezj18",
+   "url": "https://jp.usembassy.gov/"
+  },
+  {
+   "id": "r-IT-vhnnic",
+   "url": "https://www.veneziaunica.it/it/acquista-i-biglietti/transfer-aeroporti-marco-polo-e-canova"
+  },
+  {
+   "id": "r-KR-ini4j0",
+   "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=54677"
+  },
+  {
+   "id": "r-LV-1yzbz8",
+   "url": "https://riga-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-MK-1l4z65x",
+   "url": "https://airports.com.mk/en/faq"
+  },
+  {
+   "id": "r-NL-9acthc",
+   "url": "https://www.holland.com/global/tourism/getting-around/interests/water-story/holland-land-of-water"
+  },
+  {
+   "id": "r-NO-12agqig",
+   "url": "https://flytoget.no/en/"
+  },
+  {
+   "id": "r-RU-1todnav",
+   "url": "https://electronic-visa.kdmid.ru/faq.html"
+  },
+  {
+   "id": "r-SK-1crhekc",
+   "url": "https://bratislava-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-XK-122f45w",
+   "url": "https://trafikurban-pr.com/2022/paguani-bileten-tuaj-permes-sms/"
   }
  ],
- "ayni": 719,
+ "ayni": 678,
  "atlanan": 0
 }

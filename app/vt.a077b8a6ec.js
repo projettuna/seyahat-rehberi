@@ -1623,3 +1623,10 @@ document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e
 (function(){ const m = document.querySelector('meta[name="theme-color"][media*="light"]'), v = document.getElementById("view"); if (!m || !v || !("MutationObserver" in window)) return;
   const o = m.content, f = () => { const h = v.querySelector(":scope > section.hero.hq"); m.content = h ? (getComputedStyle(h).getPropertyValue("--hero-top").trim() || o) : o; };
   new MutationObserver(f).observe(v, {childList:true}); f(); })();
+// 14.12 (Tuna, iPhone): iOS Safari üst çubuğu sayfanın en üstüne değen sabit, tam genişlikte bir öğenin rengini alır; menü kartı 8–10 px aşağıda yüzdüğü için çubuk altındaki içerik gri/bulanık görünüyordu. Üstte düz bir şerit (body::before) var; ana sayfada kahraman görünürken gökyüzü rengini alır.
+(function(){ const v = document.getElementById("view"), r = document.documentElement; if (!v) return;
+  const f = () => { const h = v.querySelector(":scope > section.hero.hq"); let c = "";
+    if (h && h.getBoundingClientRect().bottom > 120) c = getComputedStyle(h).getPropertyValue("--hero-top").trim();
+    if (c) r.style.setProperty("--vt-ust", c); else r.style.removeProperty("--vt-ust"); };
+  addEventListener("scroll", f, {passive:true}); addEventListener("resize", f, {passive:true});
+  if ("MutationObserver" in window) new MutationObserver(f).observe(v, {childList:true}); f(); })();

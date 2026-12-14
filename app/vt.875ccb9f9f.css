@@ -1405,3 +1405,7 @@ select option,select optgroup{color:#111;background:#fff}
 /* 12.12 (Tuna, iPhone): telefonda menü iki satır olunca -80px yetmiyordu; kahraman gökyüzü sayfanın en üstüne (durum çubuğu altına) kadar uzanır. İçerik yeri aynı kalır (+50px). */
 .hero.hq{margin-top:-360px!important;padding-top:410px!important}
 @media (max-width:719px){.hero.hq{margin-top:-360px!important;padding-top:396px!important}}
+/* 14.12 (Tuna, iPhone): iOS Safari üst çubuğu için en üstte düz şerit; menü kartı arasındaki boşluğu da kapatır, içerik çubuk altında gri/bulanık görünmez. */
+body::before{height:calc(env(safe-area-inset-top,0px) + 10px)!important;background:var(--vt-ust,var(--bg))!important;z-index:79!important;pointer-events:none}
+@media (max-width:719px){body::before{height:calc(env(safe-area-inset-top,0px) + 8px)!important}}
+body.navopen::before{background:var(--surface)!important}

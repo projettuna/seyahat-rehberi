@@ -1,0 +1,161 @@
+{
+ "_not": "Ne değişti sayfasının kayıtları. Her kayıt resmî kaynakla doğrulanır; teyitsiz bilgi girmez. Üretim: python3 kaynak/degisiklik/uret.py (depo kökünde). tarih = kuralın yürürlük ya da duyuru tarihi; tur: vize | ucret | para | uyari | site.",
+ "son_kontrol": "2026-12-14",
+ "kayitlar": [
+  {
+   "id": "bb-abd-uyari-2026-12",
+   "tarih": "2026-12-11",
+   "tur": "uyari",
+   "ulke": "BB",
+   "baslik": {
+    "tr": "Barbados: ABD seyahat uyarısı Seviye 2",
+    "en": "Barbados: US travel advisory at Level 2"
+   },
+   "metin": {
+    "tr": "ABD Dışişleri Bakanlığı Barbados için seyahat uyarısını 11 Aralık 2026'da Seviye 2'de (\"Exercise Increased Caution\", daha dikkatli olun) yayımladı. Bu bir giriş kuralı değil, ABD hükümetinin güvenlik tavsiyesidir; gitmeden önce kendi ülkenizin güncel uyarısına da bakın.",
+    "en": "On 11 December 2026 the US Department of State issued its Barbados travel advisory at Level 2 (\"Exercise Increased Caution\"). It is a safety advisory from the US government, not an entry rule; check your own government's current advice before you go."
+   },
+   "etkilenen": {
+    "tr": "Tüm yolcular (ABD hükümetinin tavsiyesi)",
+    "en": "All travellers (US government advice)"
+   },
+   "kaynaklar": [
+    {
+     "ad": "U.S. Department of State: Travel Advisories",
+     "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
+    }
+   ]
+  },
+  {
+   "id": "me-vize-2026-11",
+   "tarih": "2026-11-01",
+   "tur": "vize",
+   "ulke": "ME",
+   "baslik": {
+    "tr": "Karadağ: beş ülkenin vatandaşlarına vize zorunluluğu",
+    "en": "Montenegro: visa now required for citizens of five countries"
+   },
+   "metin": {
+    "tr": "Karadağ vize politikasını Avrupa Birliği'ninkiyle uyumlu hale getirdi. 1 Kasım 2026'dan beri Belarus, Çin, Rusya, Suudi Arabistan ve Türkiye vatandaşları Karadağ'a girmek için vize almalı. İstisna: pasaportunda geçerli Schengen vizesi ya da Avustralya, Japonya, Kanada, Yeni Zelanda, İrlanda, ABD veya Birleşik Krallık vizesi bulunanlar ve bu ülkelerden ya da bir Schengen ülkesinden oturma izni olanlar 30 güne kadar vizesiz kalabilir; vize ya da izin daha önce bitiyorsa en fazla bitiş tarihine kadar. Başvuru Karadağ temsilciliklerine ya da VFS Global başvuru merkezlerine yapılır.",
+    "en": "Montenegro has aligned its visa policy with the European Union. Since 1 November 2026, citizens of Belarus, China, Russia, Saudi Arabia and Türkiye need a visa to enter Montenegro. Exception: holders of a valid Schengen visa or a valid visa of Australia, Japan, Canada, New Zealand, Ireland, the United States or the United Kingdom in their passport, and holders of a residence permit of one of those countries or of a Schengen state, may stay up to 30 days without a visa, but not beyond the expiry of that visa or permit. Applications go to Montenegrin missions or VFS Global visa application centres."
+   },
+   "etkilenen": {
+    "tr": "Belarus, Çin, Rusya, Suudi Arabistan ve Türkiye pasaportları",
+    "en": "Passports of Belarus, China, Russia, Saudi Arabia and Türkiye"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Government of Montenegro (27 July 2026): visa policy aligned with the EU",
+     "url": "https://www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa"
+    },
+    {
+     "ad": "Official Gazette of Montenegro: Decree on Visa Regime (Sl. list CG 158/2026)",
+     "url": "https://www.sluzbenilist.me/propisi/399550"
+    }
+   ]
+  },
+  {
+   "id": "gb-eta-ucret-2026-04",
+   "tarih": "2026-04-08",
+   "tur": "ucret",
+   "ulke": "GB",
+   "baslik": {
+    "tr": "Birleşik Krallık: ETA ücreti 16 sterlinden 20 sterline çıktı",
+    "en": "United Kingdom: ETA fee rose from £16 to £20"
+   },
+   "metin": {
+    "tr": "Birleşik Krallık'a vizesiz giren yolcuların alması gereken elektronik seyahat izninin (ETA) resmî ücreti 8 Nisan 2026'da 16 sterlinden 20 sterline yükseldi. Başvuru yalnız gov.uk/eta ve resmî UK ETA uygulamasından yapılır; daha fazla ücret isteyen siteler resmî değildir.",
+    "en": "The official fee for the Electronic Travel Authorisation (ETA), needed by travellers who enter the United Kingdom without a visa, rose from £16 to £20 on 8 April 2026. Apply only on gov.uk/eta or the official UK ETA app; sites that charge more are not official."
+   },
+   "etkilenen": {
+    "tr": "Birleşik Krallık'a vizesiz giren tüm uyruklar (ör. AB ülkeleri, ABD, Kanada, Avustralya, Japonya); İngiliz ve İrlanda vatandaşları hariç",
+    "en": "All nationalities that enter the UK without a visa (e.g. EU countries, the US, Canada, Australia, Japan); British and Irish citizens are exempt"
+   },
+   "kaynaklar": [
+    {
+     "ad": "GOV.UK: Home Office immigration and nationality fees, 8 April 2026",
+     "url": "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-april-2026"
+    },
+    {
+     "ad": "GOV.UK: Get an electronic travel authorisation (ETA)",
+     "url": "https://www.gov.uk/eta"
+    }
+   ],
+   "ic": [
+    "etias-eta"
+   ]
+  },
+  {
+   "id": "bg-avro-2026-01",
+   "tarih": "2026-01-01",
+   "tur": "para",
+   "ulke": "BG",
+   "baslik": {
+    "tr": "Bulgaristan avroya geçti",
+    "en": "Bulgaria switched to the euro"
+   },
+   "metin": {
+    "tr": "Bulgaristan 1 Ocak 2026'da avro bölgesine katıldı; ülkenin para birimi artık avro (EUR), Bulgar levası (BGN) değil.",
+    "en": "Bulgaria joined the euro area on 1 January 2026; the country's currency is now the euro (EUR), not the Bulgarian lev (BGN)."
+   },
+   "etkilenen": {
+    "tr": "Tüm yolcular",
+    "en": "All travellers"
+   },
+   "kaynaklar": [
+    {
+     "ad": "European Central Bank: Bulgaria joins the euro area",
+     "url": "https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html"
+    }
+   ]
+  }
+ ],
+ "site": [
+  {
+   "id": "cy-schengen-2026-12",
+   "tarih": "2026-12-13",
+   "ulke": "CY",
+   "baslik": {
+    "tr": "Kıbrıs: Schengen vizesi her pasaporta yetmez",
+    "en": "Cyprus: a Schengen visa is not enough for every passport"
+   },
+   "metin": {
+    "tr": "Kıbrıs Schengen bölgesinde değil. Vize gereken yolcular çoğu durumda geçerli Schengen vizesiyle girebilir (AB Kararı 565/2014), ama bu kural Türkiye ve Azerbaycan pasaportlarına uygulanmıyor; bu yolcular Kıbrıs Cumhuriyeti'nin ulusal vizesini almalı.",
+    "en": "Cyprus is not in the Schengen area. Most visa-required travellers can enter with a valid Schengen visa (EU Decision 565/2014), but this does not apply to passports of Türkiye and Azerbaijan; these travellers need a national visa of the Republic of Cyprus."
+   },
+   "etkilenen": {
+    "tr": "Türkiye ve Azerbaycan pasaportları",
+    "en": "Passports of Türkiye and Azerbaijan"
+   },
+   "kaynaklar": [
+    {
+     "ad": "High Commission of the Republic of Cyprus in London: Visa information",
+     "url": "https://cyprusinuk.com/visa-information/"
+    }
+   ]
+  },
+  {
+   "id": "ru-evize-2026-12",
+   "tarih": "2026-12-13",
+   "ulke": "RU",
+   "baslik": {
+    "tr": "Rusya: e-vize yalnız resmî siteden",
+    "en": "Russia: e-visa only from the official site"
+   },
+   "metin": {
+    "tr": "Rusya e-vizesi yalnız resmî electronic-visa.kdmid.ru sitesinden alınır; davetiye gerekmez, başvuru gidişten en geç 4 gün önce yapılır. Vize 120 gün geçerlidir ve en fazla 30 gün kalış sağlar; giriş yalnız listelenen kapılardan yapılır.",
+    "en": "The Russian e-visa is issued only on the official electronic-visa.kdmid.ru site; no invitation is needed and you must apply at least 4 days before travel. It is valid for 120 days and allows a stay of up to 30 days; entry only through the listed border points."
+   },
+   "etkilenen": {
+    "tr": "E-vizeye uygun pasaportlar (liste resmî sitede)",
+    "en": "Passports eligible for the e-visa (listed on the official site)"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Ministry of Foreign Affairs of Russia: e-visa FAQ",
+     "url": "https://electronic-visa.kdmid.ru/faq.html"
+    }
+   ]
+  }
+ ]
+}

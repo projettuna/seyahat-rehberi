@@ -1,0 +1,10 @@
+{
+ "_not": "Instagram profil bağlantı sayfası (/ig/). Yeni gönderi = en üste bir satır, sonra python3 kaynak/degisiklik/uret.py. tarih = paylaşım günü; ileri tarihli gönderi o güne kadar sayfada gizli kalır. Her bağlantıya utm_source=instagram&utm_medium=social&utm_campaign=<id> eklenir.",
+ "gonderiler": [
+  {"id": "g11-prag", "tarih": "2026-12-20", "en": "Prague: the first 60 seconds", "tr": "Prag: ilk 60 saniye", "yol": "ulke-cz/prag/"},
+  {"id": "g10-dublin", "tarih": "2026-12-18", "en": "Dublin: the first 60 seconds", "tr": "Dublin: ilk 60 saniye", "yol": "ulke-ie/dublin/"},
+  {"id": "g09-resmi-site", "tarih": "2026-12-16", "en": "3 checks before you pay for a visa or travel permit", "tr": "Vize ya da seyahat izni için ödeme yapmadan önce 3 kontrol", "yol": "dogrulayici/"},
+  {"id": "g08-uk-eta", "tarih": "2026-12-14", "en": "Going to the UK? The ETA costs £20", "tr": "Birleşik Krallık'a mı gidiyorsun? ETA 20 sterlin", "yol": "etias-eta/"},
+  {"id": "g07-etias-eta", "tarih": "2026-12-02", "en": "ETIAS is not live yet, the UK ETA is", "tr": "ETIAS henüz yok, UK ETA var", "yol": "etias-eta/"}
+ ]
+}

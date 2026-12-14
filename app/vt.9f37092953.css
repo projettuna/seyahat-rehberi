@@ -1409,3 +1409,7 @@ select option,select optgroup{color:#111;background:#fff}
 body::before{height:calc(env(safe-area-inset-top,0px) + 10px)!important;background:var(--vt-ust,var(--bg))!important;z-index:79!important;pointer-events:none}
 @media (max-width:719px){body::before{height:calc(env(safe-area-inset-top,0px) + 8px)!important}}
 body.navopen::before{background:var(--surface)!important}
+/* 14.12 (2) Tuna iPhone: bant sürdü. iOS 26 Safari üst çubuk rengini en üste değen sabit/yapışkan, tam genişlikte öğeden alır; ince şerit (body::before) yetmedi. Başlık sarmalayıcısı artık en üste (top:0) değer, tam genişlikte ve düz renkte; kart görünümü iç boşlukla korunur. */
+.top{top:0!important;padding-top:10px!important;background:var(--vt-ust,var(--bg))!important}
+@media (max-width:719px){.top{padding-top:8px!important}}
+body.navopen .top{background:var(--surface)!important}

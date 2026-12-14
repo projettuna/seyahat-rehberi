@@ -1,8 +1,11 @@
-# Test ve Nöbet: canlı kontrol. Yayından sonra (Yayın sorumlusu elle başlatır) verotrip.com'u gerçek tarayıcıyla açar;
+# Test ve Nöbet: canlı kontrol. Her başarılı yayından sonra kendiliğinden (workflow_run) ya da elle çalışır; verotrip.com'u gerçek tarayıcıyla açar;
 # istenen sayfa × dil × genişlik için ekran görüntüsü + rapor.json üretir ve "canli-kontrol" artifact'ı olarak yükler.
 # Sorun (HTTP hatası, JS hatası, taşma, kesilen metin, kırık görsel, küçük logo) varsa çalıştırma kırmızı olur.
 name: Canli kontrol
 on:
+  workflow_run:
+    workflows: [Yayin]
+    types: [completed]
   workflow_dispatch:
     inputs:
       sayfalar:
@@ -25,10 +28,13 @@ permissions:
 concurrency: { group: canli-kontrol, cancel-in-progress: false }
 jobs:
   kontrol:
+    # Otomatik koşu yalnız main'deki başarılı yayından sonra
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 300 }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Playwright kur
@@ -37,11 +43,13 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
       - name: Canlı siteyi kontrol et
         env:
-          SAYFALAR: ${{ inputs.sayfalar }}
-          DILLER: ${{ inputs.diller }}
+          SAYFALAR: ${{ inputs.sayfalar || '/,/ulkeler/,/rehberler/' }}
+          DILLER: ${{ inputs.diller || 'tr,en,de,ar' }}
           DILSIZ_YOLLAR: ${{ inputs.dilsiz_yollar }}
-          GENISLIKLER: ${{ inputs.genislikler }}
+          GENISLIKLER: ${{ inputs.genislikler || '390,1440' }}
           BEKLENEN_SW: ${{ inputs.beklenen_sw }}
+          # Otomatik koşuda beklenen sürüm yayınlanan commit'ten (vt-<tarih>-<sha7>)
+          YAYIN_SHA: ${{ github.event.workflow_run.head_sha }}
           BEKLE_SN: "600"
           CIKTI: canli
         run: |

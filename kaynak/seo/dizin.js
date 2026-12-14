@@ -5,7 +5,7 @@
 // Bu betik yalnız yayın paketini değiştirir (depoya yazılmaz; yayin.yml'de PDF'lerden sonra çalışır):
 //  1) İnce sayfalar: noindex,follow + site haritasından çıkar. Ziyaretçi için sayfa aynen durur.
 //     - /<dil>/vize-giris/… (hepsi)
-//     - /<dil>/ulke-xx/ : veri/ulke-rehber/XX.json olmayan (rehbersiz) ülkeler
+//     - /<dil>/ulke-xx/ : veri/ulke-rehber/XX.json olmayan (rehbersiz) ülkeler, TR ve EN hariç
 //     Rehber eklenen ülke otomatik olarak dizine geri girer.
 //  2) Ön çizim: site haritasında kalan ve <main id="view"> boş olan sayfalar tarayıcıda açılır; çizilen içerik,
 //     menü, altbilgi ve atla bağlantısı HTML'e yazılır. vt.js açılışta view.innerHTML'i baştan yazdığı için
@@ -16,7 +16,8 @@
 const fs = require('fs'), path = require('path');
 const R = path.resolve(process.argv[2] || '.'), BASE = process.argv[3] || '', SITE = 'https://verotrip.com';
 const rehber = new Set(fs.readdirSync(path.join(R, 'veri/ulke-rehber')).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => f.slice(0, 2).toLowerCase()));
-const ince = p => /^\/[a-z]{2}\/vize-giris\//.test(p) || ((m => m && !rehber.has(m[1]))(p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\/$/)));
+// Rehbersiz ülke sayfası TR ve EN'de dizinde kalır (Google gösterimi bu sayfalardan geliyor, ör. en/ulke-gt "guatemala visa requirements").
+const ince = p => /^\/[a-z]{2}\/vize-giris\//.test(p) || ((m => m && !/^(tr|en)$/.test(m[1]) && !rehber.has(m[2]))(p.match(/^\/([a-z]{2})\/ulke-([a-z]{2})\/$/)));
 const dosya = p => path.join(R, p.slice(1), 'index.html');
 
 // ---- 1. ince sayfalar ----

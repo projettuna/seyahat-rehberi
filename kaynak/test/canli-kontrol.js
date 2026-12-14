@@ -36,9 +36,12 @@ function olc(){
   // Yayın bitmeden koşmamak için: BEKLENEN_SW (boşsa depodaki sw.js) canlıda görünene kadar 30 sn'de bir, en fazla BEKLE_SN (600) bekle
   const swOku=async()=>{try{const r=await fetch(BASE+'/sw.js?t='+Date.now(),{cache:'no-store'});const t=await r.text();return((t.match(/SURUM\s*=\s*"([^"]+)"/)||[])[1])||(t.match(/vt-[0-9a-z-]+/)||[''])[0];}catch(e){return'okunamadı: '+String(e.message||e).split('\n')[0].slice(0,80);}};
   // Beklenen sürüm: BEKLENEN_SW; boşsa depodaki sw.js. sw.js'de __SURUM__ varsa (yayin.yml yazar) canlıda vt-<tarih>-<GITHUB_SHA ilk 7> beklenir.
-  let beklenen=process.env.BEKLENEN_SW||'';const sha7=(process.env.GITHUB_SHA||'').slice(0,7);
+  let beklenen=process.env.BEKLENEN_SW||'';const sha7=(process.env.YAYIN_SHA||process.env.GITHUB_SHA||'').slice(0,7);
   if(!beklenen){try{const t=fs.readFileSync(path.join(__dirname,'..','..','sw.js'),'utf8');beklenen=/"__SURUM__"/.test(t)?(sha7?'*-'+sha7:''):((t.match(/SURUM\s*=\s*"([^"]+)"/)||[])[1]||'');}catch(e){}}
-  const uyar=sw=>beklenen.startsWith('*-')?sw.endsWith(beklenen.slice(1)):sw===beklenen;
+  // Yayından sonra otomatik koşuda (workflow_run) bu arada daha yeni bir yayın canlıya çıkmış olabilir:
+  // canlı sürümün commit'i beklenen commit'i içeriyorsa (git ata kontrolü) yayın canlıya ulaşmış sayılır.
+  const icerir=sw=>{const m=String(sw).match(/-([0-9a-f]{7})$/);if(!m||!sha7)return false;try{require('child_process').execSync(`git merge-base --is-ancestor ${sha7} ${m[1]}`,{stdio:'ignore'});return true;}catch(e){return false;}};
+  const uyar=sw=>beklenen.startsWith('*-')?(sw.endsWith(beklenen.slice(1))||icerir(sw)):sw===beklenen;
   let sw=await swOku();const t0=Date.now(),sinir=(+process.env.BEKLE_SN||600)*1000;
   while(beklenen&&!uyar(sw)&&Date.now()-t0<sinir){console.log(`canlı sw ${sw}, beklenen ${beklenen}; 30 sn sonra yeniden`);await new Promise(r=>setTimeout(r,30000));sw=await swOku();}
   const swUyumsuz=!!beklenen&&!uyar(sw);if(swUyumsuz)console.log(`UYARI: ${Math.round((Date.now()-t0)/1000)} sn sonra canlı sw hâlâ ${sw}, beklenen ${beklenen}`);

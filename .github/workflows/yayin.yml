@@ -39,6 +39,12 @@ jobs:
           curl -sf -o /dev/null http://localhost:8801/ || { (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1; }
           NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js | tee pdf.log
           echo "PDF: $(grep -c ' KB$' pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"; rm -f pdf.log
+      # Google dizini (14.12.2026): ince sayfalar noindex + site haritasından çıkar; kalan sayfaların içeriği HTML'e ön çizilir.
+      # Ayrıntı kaynak/seo/dizin.js başında. Bir hata olursa yayın durur (eski site yayında kalır).
+      - name: Google dizini
+        run: |
+          curl -sf -o /dev/null http://localhost:8801/ || { (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1; }
+          NODE_PATH=/tmp/pw/node_modules node kaynak/seo/dizin.js . http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY"
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;
       # include-hidden-files: true onları yayına alır (.git ve .github her durumda hariç). Bu satır silinirse security.txt 404 olur.
       - uses: actions/upload-pages-artifact@v5

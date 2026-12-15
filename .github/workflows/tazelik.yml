@@ -1,0 +1,37 @@
+# Tazelik taraması (15.12.2026, Tuna: eski fiyat kalmasın). Avrupa rehber verisindeki fiyat/ücret/saat kayıtlarında
+# kaynak ve kontrol tarihi var mı, kontrol 90 günden eski mi bakar (kaynak/test/tazelik-tarama.js).
+# Sorun varsa "Tazelik taraması: eskiyen fiyat ve saat kayıtları" issue'su açar ya da günceller; temizse kapatır.
+name: Tazelik
+on:
+  schedule:
+    - cron: "30 4 * * 1"   # her pazartesi 07:30 İstanbul
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+concurrency: tazelik
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tara
+        id: t
+        run: |
+          node kaynak/test/tazelik-tarama.js | tee ozet.txt
+          cat tazelik-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          grep -q "kaynak yok 0, kontrol tarihi yok 0, .* eski 0\." ozet.txt && echo "temiz=1" >> "$GITHUB_OUTPUT" || echo "temiz=0" >> "$GITHUB_OUTPUT"
+      - name: Issue aç / güncelle / kapat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEMIZ: ${{ steps.t.outputs.temiz }}
+        run: |
+          t="Tazelik taraması: eskiyen fiyat ve saat kayıtları"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          printf '\n\nÇalıştırma: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> tazelik-sonuc.md
+          if [ "$TEMIZ" != "1" ]; then
+            if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body-file tazelik-sonuc.md; else gh issue edit "$n" -R "$GITHUB_REPOSITORY" --body-file tazelik-sonuc.md && gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$(head -1 tazelik-sonuc.md)"; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Temiz: $(cat ozet.txt)"
+          fi

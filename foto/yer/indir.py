@@ -19,21 +19,6 @@ for iso, xs in src.items():
     for k, f in xs.items():
         b = os.path.join(D, iso.lower()+"-"+k)
         e = eski.get(iso, {}).get(k)
-        if isinstance(f, dict):
-            # Flickr (15.12.2026): {"flickr": sayfa, "img": live.staticflickr.com adresi, "sahip", "lisans", "lisans_url", "kirp": "GxY+X+Y" (isteğe bağlı)}.
-            # Lisans sayfadan denetlenir: sayfada lisans_url yoksa indirilmez. Kırpılınca lisans metnine ", cropped" eklenir.
-            if e and e.get("sayfa") == f["flickr"] and all(os.path.exists(f"{b}-{w}.webp") for w in (800, 480)):
-                out.setdefault(iso, {})[k] = e; continue
-            if not OK.match(f["lisans"]) or not f["img"].startswith("https://live.staticflickr.com/"): print("RED", k); continue
-            sayfa = get(f["flickr"]).decode("utf-8", "replace")
-            if f["lisans_url"].split("://")[1].rstrip("/") not in sayfa: print("RED lisans sayfada yok", k); continue
-            raw = os.path.join(D, "_tmp"); open(raw, "wb").write(get(f["img"]))
-            kirp = ["-crop", f["kirp"], "+repage"] if f.get("kirp") else []
-            for w in (800, 480):
-                subprocess.run(["convert", raw] + kirp + ["-resize", f"{w}x", "-strip", "-quality", "80", f"{b}-{w}.webp"], check=True)
-            os.remove(raw)
-            out.setdefault(iso, {})[k] = {"dosya": f["img"], "sahip": f["sahip"], "lisans": f["lisans"] + (", cropped" if kirp else ""), "lisans_url": f["lisans_url"], "sayfa": f["flickr"]}
-            print("ok flickr", k); continue
         # Aynı dosya zaten indirilmişse Commons'a tekrar sorma (429 sınırı)
         if e and e.get("dosya") == f and all(os.path.exists(f"{b}-{w}.webp") for w in (800, 480)):
             out.setdefault(iso, {})[k] = e; continue

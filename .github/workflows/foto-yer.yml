@@ -1,8 +1,8 @@
-# Ülke sayfası yer/semt fotoğrafları: foto/yer/liste.json değişince Commons'tan (ya da Flickr'dan, lisansı sayfada denetlenerek) indirir, lisans bilgisini yazar, aynı dala işler.
+# Ülke sayfası yer/semt fotoğrafları: foto/yer/liste.json değişince Commons'tan indirir, lisans bilgisini yazar, aynı dala işler.
 name: Yer fotograflari
 on:
   push:
-    branches: ["claude/project-thread-mnwqpr", "claude/project-thread-jq38an"]
+    branches: ["claude/project-thread-mnwqpr"]
     paths: ["foto/yer/liste.json", "foto/yer/indir.py", ".github/workflows/foto-yer.yml"]
 permissions:
   contents: write

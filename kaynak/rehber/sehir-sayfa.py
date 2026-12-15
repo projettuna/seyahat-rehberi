@@ -37,21 +37,29 @@ yeni = []  # (path, alts)
 # 1) Şehir sayfaları
 SEH = []
 T = {'tr': ('{s} Gezi Rehberi: Gezilecek Yerler, Rotalar, Nerede Kalınır ({y})', '{s} ({c}): gezilecek yerler, haritalı rotalar, hangi semtte kalınır, ne yenir, şehir içi ulaşım ve {c} vize şartları. Her bilgi kaynaklı.'),
-     'en': ('{s} Travel Guide: Sights, Routes, Where to Stay ({y})', '{s} ({c}): sights, routes on a map, which area to stay in, what to eat, getting around and {c} visa requirements. Every fact is sourced.')}
+     'en': ('{s} Travel Guide: Sights, Routes, Where to Stay ({y})', '{s} ({c}): sights, routes on a map, which area to stay in, what to eat, getting around and {c} visa requirements. Every fact is sourced.'),
+     'de': ('{s} Reiseführer: Sehenswertes, Routen, Unterkunft ({y})', '{s} ({c}): Sehenswürdigkeiten, Routen auf der Karte, wo übernachten, was essen, unterwegs vor Ort und Visabestimmungen für {c}. Jede Angabe mit Quelle.'),
+     'fr': ('Guide de voyage {s} : à voir, itinéraires, où loger ({y})', '{s} ({c}) : à voir, itinéraires sur carte, quel quartier pour loger, que manger, se déplacer et conditions de visa pour {c}. Chaque information est sourcée.'),
+     'es': ('Guía de viaje de {s}: qué ver, rutas, dónde alojarse ({y})', '{s} ({c}): qué ver, rutas en el mapa, en qué zona alojarse, qué comer, cómo moverse y requisitos de visado de {c}. Cada dato con su fuente.')}
+# 15.12.2026: Avrupa şehirleri de/fr/es dillerinde de üretilir (ülke sayfası gibi: arayüz o dilde, çevirisi olmayan içerik "şimdilik İngilizce" notuyla).
+# Şehir adı ad_<dil> (Wikidata etiketi; urun-site/sehir-3dil/adlar.py), yoksa İngilizce ad. vt.js cityLink aynı listeyi (C3) kullanır.
+AVRUPA = set('AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR XK VA'.split())
+EK_DIL = ('de', 'fr', 'es')
 for f in sorted(glob.glob('veri/ulke-rehber/[A-Z][A-Z].json')):
     iso = os.path.basename(f)[:2]; d = json.load(open(f, encoding='utf-8')); z = d.get('zengin') or {}
     for b in z.get('bolgeler', []):
         if not b.get('sayfa'): continue
         ad = {'tr': b.get('ad'), 'en': b.get('ad_en')}
+        if iso in AVRUPA and b.get('ad_en'): ad.update({l: b.get('ad_' + l) or b.get('ad_en') for l in EK_DIL})
         ad = {l: re.sub(r'\s*\(.*\)$', '', v) for l, v in ad.items() if v}
         of = lambda x: x.get('bolge') == b['id']
         SEH.append({"iso": iso, "id": b['id'], "ad": ad, "foto": (b.get('foto') or {}).get('d'), "rota": len([x for x in z.get('planlayici', []) if of(x)]), "semt": len([x for x in z.get('kalinacak', []) if of(x)])})
-        langs = [l for l in ('tr', 'en') if l in ad]
+        langs = [l for l in ('tr', 'en') + EK_DIL if l in ad]
         alts = [(l, '/%s/ulke-%s/%s/' % (l, iso.lower(), b['id'])) for l in langs] + ([('x-default', '/en/ulke-%s/%s/' % (iso.lower(), b['id']))] if 'en' in ad else [])
         for l in langs:
             src = open('%s/ulke-%s/index.html' % (l, iso.lower()), encoding='utf-8').read()
-            c = re.search(r'"title":"([^"]*?)(?: Seyahat Rehberi| Travel Guide|:)', src)
-            cad = c.group(1) if c else iso
+            c = re.search(r'"title":"([^"]*?)(?: Seyahat Rehberi| Travel Guide| Reiseführer| guide de voyage|:| – | - | \| |")', src)
+            cad = c.group(1).strip() if c else iso
             path = '/%s/ulke-%s/%s/' % (l, iso.lower(), b['id'])
             write(path[1:] + 'index.html', head_patch(src, path, T[l][0].format(s=ad[l], y=YIL), T[l][1].format(s=ad[l], c=cad), alts, 'ulke-%s-%s' % (iso.lower(), b['id'])))
             yeni.append((path, alts))

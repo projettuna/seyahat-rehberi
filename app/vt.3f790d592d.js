@@ -993,7 +993,9 @@ const srcFold = b => { const xs = [], seen = new Set(); b = b.replace(/<p class=
 // Şehir sayfası yalnız zengin.bolgeler[].sayfa olan ve sayfanın dilinde adı bulunan şehirler için çizilir (veri tr+en).
 const cityOf = (Z, id) => (Z.bolgeler||[]).find(x=>x.id===id && x.sayfa && ltAd(x));
 const cityAd = b => ltAd(b).replace(/\s*\(.*\)$/,"");
-const cityLink = (iso, id) => L==="tr" || L==="en" ? "#ulke-"+iso.toLowerCase()+"-"+id : "/en/ulke-"+iso.toLowerCase()+"/"+id+"/";
+// 15.12: Avrupa şehir sayfaları de/fr/es dillerinde de var (kaynak/rehber/sehir-sayfa.py AVRUPA); diğerleri İngilizce sayfaya gider.
+const C3 = new Set("AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR XK VA".split(" "));
+const cityLink = (iso, id) => L==="tr" || L==="en" || (C3.has(iso) && ["de","fr","es"].includes(L)) ? "#ulke-"+iso.toLowerCase()+"-"+id : "/en/ulke-"+iso.toLowerCase()+"/"+id+"/";
 const cityCards = (iso, Z) => { const bg = (Z.bolgeler||[]).filter(x=>ltAd(x)); if (!bg.length) return "";
   return '<ul class="zcity">'+bg.map(b=>{ const of = x => (x.bolge||"")===b.id, r = (Z.planlayici||[]).filter(of).length, s = (Z.kalinacak||[]).filter(of).length, f = b.foto && /^[a-z]{2}-[a-z0-9-]+$/.test(b.foto.d||"") ? fotoYer(b.foto.d) : "";
     const inner = (f?'<img src="'+f+'-480.webp" srcset="'+f+'-480.webp 480w, '+f+'-800.webp 800w" sizes="(min-width:720px) 320px, 50vw" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(cityAd(b))+'</b><i>'+esc(b.sayfa ? fmt(zu("rotaSemt"),{r, s}) : lt(b.aciklama))+'</i>';

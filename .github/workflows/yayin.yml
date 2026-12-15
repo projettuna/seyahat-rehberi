@@ -11,12 +11,14 @@ permissions:
   contents: read
   pages: write
   id-token: write
+# Yayın sırası (15.12): çalışan yayın iptal edilmez. GitHub aynı grupta yalnız EN SON bekleyen işi tutar; arada bekleyenler "cancelled" görünür
+# ama kayıp yoktur: son iş main'in en yeni hâlini (önceki birleştirmeler dahil) yayınlar. Arka arkaya birleştirmede canlıya çıkış = çalışan yayının
+# kalanı + bir yayın süresi. Süreyi kısaltmak için PDF üretimi iş havuzuyla çalışır (pdf-uret.js, PDF_PAR).
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   yayinla:
     runs-on: ubuntu-latest
     timeout-minutes: 60  # PDF üretimi ülke sayısıyla 26 dk+ sürüyor; 30 dk sınırı her yayını iptal ediyordu (11.12.2026)
-    environment: { name: github-pages, url: "${{ steps.yayin.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v7
       - name: Sürümü yaz
@@ -49,7 +51,16 @@ jobs:
       # include-hidden-files: true onları yayına alır (.git ve .github her durumda hariç). Bu satır silinirse security.txt 404 olur.
       - uses: actions/upload-pages-artifact@v5
         with: { path: ., include-hidden-files: true }
-      # Pages tarafının işlemesi büyük pakette 10 dakikayı aşabiliyor (11.12.2026 c5415ac zaman aşımı); 25 dk bekle.
+  # Dağıtım ayrı işte (15.12.2026): aynı işte yüklemeden hemen sonra çağrılınca deploy-pages paketi bazen göremiyordu
+  # ("No artifacts named github-pages were found", b6e4c8d yayını 40 dk üretimden sonra düştü). Ayrı iş GitHub'ın önerdiği düzen;
+  # paket iş bitince kesinleşir. Yine düşerse yalnız bu iş yeniden çalıştırılır (40 dk üretim tekrarlanmaz).
+  dagit:
+    needs: yayinla
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: "${{ steps.yayin.outputs.page_url }}" }
+    steps:
+      # deploy-pages zaman aşımı üst sınırı 10 dk (daha büyük değer uyarıyla 10 dk'ya iniyordu).
       - id: yayin
         uses: actions/deploy-pages@v5
-        with: { timeout: 1500000 }
+        with: { timeout: 600000 }

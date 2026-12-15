@@ -76,7 +76,9 @@ const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.te
     } catch (e) { hata.push(is.dosya + ": " + e.message.split("\n")[0]); }
     await c.close();
   };
-  for (let i = 0; i < liste.length; i += 4) await Promise.all(liste.slice(i, i + 4).map(tek));
+  // 15.12: 4'lü gruplar en yavaş sayfayı bekliyordu (yayın 28 dk). Artık iş havuzu: biri bitince sıradaki başlar. PDF_PAR eşzamanlı sekme (varsayılan 5).
+  const kuyruk = liste.slice();
+  await Promise.all(Array.from({length: +process.env.PDF_PAR || 5}, async () => { for (let is; (is = kuyruk.shift());) await tek(is); }));
   await b.close();
   console.log(liste.length + " PDF, " + hata.length + " hata");
   if (hata.length) { hata.forEach(h => console.error("HATA " + h)); process.exit(1); }

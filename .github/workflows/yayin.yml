@@ -11,6 +11,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+# Yayın sırası (15.12): çalışan yayın iptal edilmez. GitHub aynı grupta yalnız EN SON bekleyen işi tutar; arada bekleyenler "cancelled" görünür
+# ama kayıp yoktur: son iş main'in en yeni hâlini (önceki birleştirmeler dahil) yayınlar. Arka arkaya birleştirmede canlıya çıkış = çalışan yayının
+# kalanı + bir yayın süresi. Süreyi kısaltmak için PDF üretimi iş havuzuyla çalışır (pdf-uret.js, PDF_PAR).
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   yayinla:

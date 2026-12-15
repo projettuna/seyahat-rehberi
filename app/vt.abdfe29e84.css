@@ -1423,3 +1423,11 @@ body.navopen .top{background:var(--surface)!important}
 .zcepl{margin:0;padding-inline-start:1.2em}.zcepg{margin:0;padding:0;list-style:none}.zcepl li,.zcepg li{margin:0 0 6px}
 .zcepb .pcard{margin:6px 0 0}
 @media print{.zcep{display:none}}
+/* PDF yarı boş sayfalar (15.12, Roma PDF'inde 2/3/5. sayfalar): uzun kutular ve şehir bölümünün ilk bloğu bölünebilir; satır, tablo satırı ve kutu başlığı bölünmez. Haritanın +/− düğmeleri baskıda gizli. */
+@media print{
+  .pg .pg-box,.pg .pg-city>:first-child,.pg .plr{break-inside:auto!important}
+  .pg .pg-box li,.pg .pg-box tr,.pg .pg-box dt,.pg .pg-box dd,.pg .plr li,.pg .pg-card{break-inside:avoid}
+  .pg .pg-box h3,.pg .plr h3,.pg .pg-sub{break-after:avoid}
+  .pg .pg-note{break-before:avoid;margin-top:2mm}
+  .leaflet-control-container,.leaflet-control-zoom,.leaflet-control,.plmap .zoom,.plmap button{display:none!important}
+}

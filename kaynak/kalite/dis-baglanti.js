@@ -53,8 +53,13 @@ const sinif = r => r.durum >= 200 && r.durum < 400 ? 'ok' : [404, 410].includes(
   : [401, 403, 429, 451].includes(r.durum) ? 'engel' : r.durum >= 500 ? 'sunucu'
   : r.hata === 'zaman' ? 'zaman' : /ENOTFOUND|ECONNREFUSED|EAI_AGAIN|CERT|ERR_TLS|UNABLE_TO_VERIFY/.test(r.hata || '') ? 'kirik' : 'zaman';
 
+// Parçalı tarama (15.12.2026): PARCALAR=n PARCA=k ile yalnız k. parçadaki alan adları taranır
+// (aynı alan adı hep aynı parçada kalır, alan başına sınır korunur). Kırık/sunucu/zaman satırları
+// günlüğe de yazılır; yapıt indirilemese de sonuç Actions günlüğünden okunur.
+const PARCALAR = +process.env.PARCALAR || 1, PARCA = +process.env.PARCA || 0;
+const parcaOf = u => { let h = ''; try { h = new URL(u).host; } catch {} let x = 0; for (const c of h) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x % PARCALAR; };
 (async () => {
-  const urls = [...kaynak.keys()].sort(); const sonuc = []; let i = 0;
+  const urls = [...kaynak.keys()].sort().filter(u => parcaOf(u) === PARCA); const sonuc = []; let i = 0;
   // Aynı alan adına aynı anda en çok 2 istek; toplam 8 eşzamanlı.
   const alanda = new Map();
   async function isci() {
@@ -77,4 +82,5 @@ const sinif = r => r.durum >= 200 && r.durum < 400 ? 'ok' : [404, 410].includes(
     '| sınıf | durum | URL | dosya |', '|---|---|---|---|', ...sonuc.filter(r => r.sinif !== 'ok').map(satir)].join('\n');
   fs.writeFileSync('dis-baglanti.md', md);
   console.log(md.split('\n').slice(0, 4).join('\n'));
+  for (const r of sonuc) if (['kirik', 'sunucu', 'zaman'].includes(r.sinif)) console.log('SONUC ' + satir(r));
 })();

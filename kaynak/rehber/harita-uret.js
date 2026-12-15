@@ -38,7 +38,7 @@ const liste = yollar.filter(y => !SEC || SEC.test(y));
         if (!tamam) { bos.push(y + " " + k); continue; }
         await p.waitForTimeout(300);
         const kutu = await p.evaluateHandle(k => [...document.querySelectorAll("#view .plmap:not(.pg .plmap)")].find(x => window.plKey(x) === k).querySelector(".plleaf"), k);
-        await kutu.asElement().screenshot({path: hedef, type: "jpeg", quality: 82});
+        await kutu.asElement().screenshot({path: hedef, type: "jpeg", quality: 82, style: ".leaflet-control-zoom{display:none!important}"}); // 15.12: +/− düğmeleri görsele basılıp PDF'te görünüyordu; OSM atfı kalır
         yeni++; console.log(y, k);
       }
     } catch (e) { bos.push(y + " " + e.message.split("\n")[0]); }

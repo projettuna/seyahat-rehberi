@@ -1413,3 +1413,13 @@ body.navopen::before{background:var(--surface)!important}
 .top{top:0!important;padding-top:10px!important;background:var(--vt-ust,var(--bg))!important}
 @media (max-width:719px){.top{padding-top:8px!important}}
 body.navopen .top{background:var(--surface)!important}
+/* PDF: iOS üst şeridi (body::before, #299/#304) sabit konumlu olduğu için her PDF sayfasının üstüne basılıp ilk satırı kesiyordu (15.12) */
+@media print{body::before{display:none!important;content:none!important}}
+/* Şehir sayfasında cep rehberi (pratik bilgiler) kutuları (15.12) */
+.zcep{display:grid;gap:var(--s3,14px)}
+.zcepb{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--surface)}
+.zcepb h3{margin:0 0 8px;font-size:1.05rem}
+.zcepb.zc-r{border-left:4px solid #d9534f}.zcepb.zc-b{border-left:4px solid #2f7fd1}.zcepb.zc-g{border-left:4px solid #2e9e6b}.zcepb.zc-s{border-left:4px solid #e0a23a}
+.zcepl{margin:0;padding-inline-start:1.2em}.zcepg{margin:0;padding:0;list-style:none}.zcepl li,.zcepg li{margin:0 0 6px}
+.zcepb .pcard{margin:6px 0 0}
+@media print{.zcep{display:none}}

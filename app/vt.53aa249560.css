@@ -1431,3 +1431,6 @@ body.navopen .top{background:var(--surface)!important}
   .pg .pg-note{break-before:avoid;margin-top:2mm}
   .leaflet-control-container,.leaflet-control-zoom,.leaflet-control,.plmap .zoom,.plmap button{display:none!important}
 }
+@media print{.pg .pg-page:not(.pg-city)>.pg-h{padding-bottom:0!important;margin-bottom:4mm!important}}
+@media print{.pg .plst img{max-height:56mm!important;width:auto!important;max-width:100%;margin:0 auto}.pg .plst{text-align:center}}
+@media print{.pg .pg-city .pg-hero{height:44mm!important}}

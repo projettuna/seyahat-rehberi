@@ -5,14 +5,13 @@ S = {
  "mgm": ["Meteoroloji Genel Müdürlüğü, MeteoUyarı Türkiye", "https://www.mgm.gov.tr/Meteouyari/turkiye.aspx"],
  "mgmn": ["MGM, MeteoUyarı nedir?", "https://www.mgm.gov.tr/Meteouyari/meteouyari-nedir.aspx"],
  "ma": ["Meteoalarm (EUMETNET)", "https://meteoalarm.org/"],
- "fmi": ["Finlandiya Meteoroloji Enstitüsü, Meteoalarm tanıtımı", "https://en.ilmatieteenlaitos.fi/meteoalarm"],
  "wmo": ["WMO Severe Weather Information Centre", "https://severeweather.wmo.int/about.html"],
  "c28": ["AB Adalet Divanı, C-28/20 Airhelp, 23.03.2021", "https://fra.europa.eu/en/caselaw-reference/cjeu-case-c-2820-judgment"],
  "mit": ["İtalya Altyapı ve Ulaştırma Bakanlığı, grev takvimi", "https://www.mit.gov.it/calendario-scioperi"],
 }
 M = [  # id, sekme, tür, kaynaklar, rehber bağlantısı
  ("mgm", "hava", "kural", ["mgm", "mgmn"], None),
- ("meteoalarm", "hava", "kural", ["ma", "fmi"], None),
+ ("meteoalarm", "hava", "kural", ["ma"], None),
  ("wmo", "hava", "kural", ["wmo"], None),
  ("yol", "hava", "oneri", [], "#kara-yolu"),
  ("ucak", "hava", "oneri", [], None),

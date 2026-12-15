@@ -13,10 +13,6 @@
    "Meteoalarm (EUMETNET)",
    "https://meteoalarm.org/"
   ],
-  "fmi": [
-   "Finlandiya Meteoroloji Enstitüsü, Meteoalarm tanıtımı",
-   "https://en.ilmatieteenlaitos.fi/meteoalarm"
-  ],
   "wmo": [
    "WMO Severe Weather Information Centre",
    "https://severeweather.wmo.int/about.html"
@@ -46,8 +42,8 @@
    "sekme": "hava",
    "tur": "kural",
    "kaynak": [
-    "ma",
-    "fmi"
+    "ma"
+    
    ],
    "rehber": null
   },

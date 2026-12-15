@@ -8,7 +8,8 @@ const KOK = path.resolve(process.argv[2] || '.');
 const KAPSAM = ['tr', 'app/m', 'veri', 'kaynak', 'gom'];
 const ATLA = /(^|\/)(node_modules|\.git|foto|font|bayrak)(\/|$)/;
 const URL_RE = /https?:\/\/[^\s"'<>\]\\`{}|^]+/g;
-const YOKSAY = [/^https?:\/\/(www\.)?verotrip\.(com|com\.tr|site|online)/, /^https?:\/\/(localhost|127\.0\.0\.1)/,
+const YOKSAY = [/\*/, /^https:\/\/www\.googletagmanager\.com$/, // CSP'deki joker/yalnız alan adı girdileri bağlantı değil
+  /^https?:\/\/(www\.)?verotrip\.(com|com\.tr|site|online)/, /^https?:\/\/(localhost|127\.0\.0\.1)/,
   /fonts\.(googleapis|gstatic)\.com/, /^https?:\/\/schema\.org/, /^https?:\/\/www\.w3\.org/, /\$/, /example\.(com|org)/];
 
 function dosyalar(d, out = []) {
@@ -25,7 +26,7 @@ const kaynak = new Map(); // url -> Set(dosya)
 for (const k of KAPSAM) for (const f of dosyalar(path.join(KOK, k))) {
   const s = fs.readFileSync(f, 'utf8');
   for (let u of s.match(URL_RE) || []) {
-    u = u.replace(/&amp;/g, '&').replace(/[.,;:!?]+$/, '');
+    u = u.replace(/&amp;/g, '&').replace(/&quot;?.*$/, '').replace(/[\u3000-\u30ff\uff00-\uffef].*$/, '').replace(/[.,;:!?]+$/, '');
     while (u.endsWith(')') && (u.split('(').length < u.split(')').length)) u = u.slice(0, -1).replace(/[.,;:!?]+$/, '');
     if (YOKSAY.some(r => r.test(u))) continue;
     if (!kaynak.has(u)) kaynak.set(u, new Set());
@@ -49,9 +50,14 @@ async function dene(u) {
   }
   return { durum: 0, hata: 'bilinmiyor' };
 }
-const sinif = r => r.durum >= 200 && r.durum < 400 ? 'ok' : [404, 410].includes(r.durum) ? 'kirik'
+// Tarayıcıda elle doğrulandı (15.12.2026): sunucu 404/DNS hatası veriyor ama ziyaretçi sayfayı görüyor.
+// kotor.travel tek sayfalık uygulama (doğrudan adreste 404 durum kodu, içerik geliyor); cd.mfa.gov.tr yalnız Türkiye'den çözülüyor.
+const ELLE_OK = [/^https:\/\/kotor\.travel\/visitors-info$/, /^https:\/\/cd\.mfa\.gov\.tr\//];
+const sinif0 = r => r.durum >= 200 && r.durum < 400 ? 'ok' : [404, 410].includes(r.durum) ? 'kirik'
   : [401, 403, 429, 451].includes(r.durum) ? 'engel' : r.durum >= 500 ? 'sunucu'
-  : r.hata === 'zaman' ? 'zaman' : /ENOTFOUND|ECONNREFUSED|EAI_AGAIN|CERT|ERR_TLS|UNABLE_TO_VERIFY/.test(r.hata || '') ? 'kirik' : 'zaman';
+  : r.hata === 'zaman' ? 'zaman' : /UNABLE_TO_VERIFY_LEAF_SIGNATURE/.test(r.hata || '') ? 'sertifika' // ara sertifika eksik: Node açmaz, tarayıcılar çoğunlukla açar
+  : /ENOTFOUND|ECONNREFUSED|EAI_AGAIN|CERT|ERR_TLS|UNABLE_TO_VERIFY/.test(r.hata || '') ? 'kirik' : 'zaman';
+const sinif = (r, u) => { const k = sinif0(r); return k === 'kirik' && ELLE_OK.some(x => x.test(u)) ? 'elle-ok' : k; };
 
 // Parçalı tarama (15.12.2026): PARCALAR=n PARCA=k ile yalnız k. parçadaki alan adları taranır
 // (aynı alan adı hep aynı parçada kalır, alan başına sınır korunur). Kırık/sunucu/zaman satırları
@@ -68,7 +74,7 @@ const parcaOf = u => { let h = ''; try { h = new URL(u).host; } catch {} let x =
       while ((alanda.get(h) || 0) >= 2) await new Promise(r => setTimeout(r, 200));
       alanda.set(h, (alanda.get(h) || 0) + 1);
       const r = await dene(u); alanda.set(h, alanda.get(h) - 1);
-      sonuc.push({ url: u, ...r, sinif: sinif(r), dosya: [...kaynak.get(u)].slice(0, 5) });
+      sonuc.push({ url: u, ...r, sinif: sinif(r, u), dosya: [...kaynak.get(u)].slice(0, 5) });
     }
   }
   await Promise.all(Array.from({ length: 8 }, isci));
@@ -78,9 +84,9 @@ const parcaOf = u => { let h = ''; try { h = new URL(u).host; } catch {} let x =
   const satir = r => `| ${r.sinif} | ${r.durum || r.hata} | ${r.url} | ${(r.dosya || []).join(', ')} |`;
   const md = [`# Dış bağlantı taraması (${new Date().toISOString().slice(0, 16)}Z)`, '',
     `Toplam ${sonuc.length} farklı URL. ` + Object.entries(say).map(([k, v]) => `${k}: ${v}`).join(', '), '',
-    'kirik = sahibine 48 saat; engel/zaman/sunucu = Kalite tarayıcıyla elle bakar.', '',
+    'kirik = sahibine 48 saat; engel/zaman/sunucu/sertifika = Kalite tarayıcıyla elle bakar; elle-ok = tarayıcıda doğrulandı.', '',
     '| sınıf | durum | URL | dosya |', '|---|---|---|---|', ...sonuc.filter(r => r.sinif !== 'ok').map(satir)].join('\n');
   fs.writeFileSync('dis-baglanti.md', md);
   console.log(md.split('\n').slice(0, 4).join('\n'));
-  for (const r of sonuc) if (['kirik', 'sunucu', 'zaman'].includes(r.sinif)) console.log('SONUC ' + satir(r));
+  for (const r of sonuc) if (['kirik', 'sunucu', 'zaman', 'sertifika'].includes(r.sinif)) console.log('SONUC ' + satir(r));
 })();

@@ -918,10 +918,14 @@ function pgTems(pf, iso, RH, o){
   return TEMS[pf] ? '<p>'+esc(fmt(zu("temsilT"),{p:cName(pf)}))+' '+esc(TEMS[pf])+'</p>' : '';
 }
 // Cep rehberi pratik sayfası (Tuna 6.12 "cep rehberinde bilgiler yetersiz, faydalı içerik olsun"): havalimanı, ulaşım, gün gün plan, para, fiyat, saatler, güvenlik, kelimeler, acil numaralar. Her kutunun altında kaynak ve kontrol tarihi.
+// Cep kaynak adları Türkçe açıklama taşıyor ("Visit London (Londra resmî turizm sitesi)"): tr dışı dillerde Türkçe parantez ve bilinen Türkçe adlar ayıklanır (15.12, çapraz test D2).
+const CEPAD = {"Selanik Belediyesi":"Municipality of Thessaloniki","Barcelona Belediyesi":"Barcelona City Council","Floransa Valiliği / Emniyet Müdürlüğü: Ziyaretçiler için davranış kuralları (Decalogo)":"Prefecture and Police of Florence: rules of conduct for visitors (Decalogo)"};
+const cepAd = a => { a = a && typeof a==="object" ? lt(a) : String(a||""); if (L==="tr") return a; Object.keys(CEPAD).forEach(k=>{ a = a.split(k).join(CEPAD[k]); }); return a.replace(/\s*\(([^)]*)\)/g, (m, i) => /[çğıİşÇĞŞ]|resmî|Belediye|işletme|Birliği|Turizm/.test(i) ? "" : m); };
+const cepK = k => k && k.url ? Object.assign({}, k, {ad: cepAd(k.ad)}) : null;
 function pgCep(c, nm){
   if (!c) return "";
   const ok = a => (a||[]).filter(x=>x && lt(x.metin));
-  const src = ks => { const a = [].concat(ks||[]).flat().filter(k=>k && k.ad), t = c.kontrol ? ' · '+dmy(c.kontrol) : ''; return a.length ? '<p class="pg-src">'+esc(zu("kaynakK"))+': '+a.map(k=>esc(k.ad)).filter((x,i,y)=>y.indexOf(x)===i).join("; ")+t+'</p>' : ''; };
+  const src = ks => { const a = [].concat(ks||[]).flat().filter(k=>k && k.ad), t = c.kontrol ? ' · '+dmy(c.kontrol) : ''; return a.length ? '<p class="pg-src">'+esc(zu("kaynakK"))+': '+a.map(k=>esc(cepAd(k.ad))).filter((x,i,y)=>y.indexOf(x)===i).join("; ")+t+'</p>' : ''; };
   const ul = a => '<ul>'+a.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul>'+src(a.map(x=>x.kaynak));
   const hv = (c.havalimani||[]).filter(x=>x && lt(x.ad)), ui = ok(c.ulasim), gn = ok(c.gunler), pr = ok(c.para), fy = (c.fiyatlar||[]).filter(x=>x && lt(x.kalem)), sa = ok(c.saatler), dk = ok(c.dikkat), kw = (c.kelimeler||[]).filter(x=>x && x.yerel), ac = (c.acil||[]).filter(x=>x && x.no);
   let h = '<section class="pg-page pg-cep"><h2 class="pg-h">'+esc(zu("cepP"))+': '+esc(nm)+'</h2>';
@@ -1013,19 +1017,19 @@ const kalCards = xs => { if (!xs.length) return "";
 // Cep rehberi sayfada (AR-GE 15.12, Tuna "cep rehberi yetersiz"): PDF'teki pratik bilgiler (havalimanı ücretleri, gün gün plan, para, fiyatlar, saatler, dikkat, kelimeler) şehir sayfasında da görünür. Fiyat/ücret kaynağı 180 günden eskiyse "eskimiş" uyarısı çıkar.
 function cepWeb(c){
   if (!c) return "";
-  const ok = a => (a||[]).filter(x=>x && lt(x.metin)), sr = (x, g) => srcA(x && x.kaynak, (x && x.kontrol) || c.kontrol, g);
+  const ok = a => (a||[]).filter(x=>x && lt(x.metin)), sr = (x, g) => [].concat((x && x.kaynak)||[]).map(k=>srcA(cepK(k), (x && x.kontrol) || c.kontrol, g)).join("");
   const hv = (c.havalimani||[]).filter(x=>x && lt(x.ad)), ui = ok(c.ulasim), gn = ok(c.gunler), pr = ok(c.para), fy = (c.fiyatlar||[]).filter(x=>x && lt(x.kalem)), sa = ok(c.saatler), dk = ok(c.dikkat), kw = (c.kelimeler||[]).filter(x=>x && x.yerel);
   const li = (a, g) => '<ul class="zcepl">'+a.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul>'+a.map(x=>sr(x, g)).join("");
   const box = (t, b, cl) => '<div class="zcepb'+(cl?' '+cl:'')+'"><h3>'+esc(zu(t))+'</h3>'+b+'</div>';
   let h = "";
-  if (hv.length) h += box("havaS", (lt(c.giris)?'<p>'+esc(lt(c.giris))+'</p>':'')+'<dl class="pcard">'+hv.map(x=>'<div><dt>'+esc(lt(x.ad))+'</dt><dd>'+[lt(x.sure), x.fiyat].filter(Boolean).map(esc).join(" · ")+(lt(x.not)?'<br><span class="muted">'+esc(lt(x.not))+'</span>':'')+'</dd></div>').join("")+'</dl>'+srcA(c.giris_kaynak, c.kontrol, 180)+hv.map(x=>sr(x, 180)).join(""), "zc-b");
+  if (hv.length) h += box("havaS", (lt(c.giris)?'<p>'+esc(lt(c.giris))+'</p>':'')+'<dl class="pcard">'+hv.map(x=>'<div><dt>'+esc(lt(x.ad))+'</dt><dd>'+[lt(x.sure), x.fiyat].filter(Boolean).map(esc).join(" · ")+(lt(x.not)?'<br><span class="muted">'+esc(lt(x.not))+'</span>':'')+'</dd></div>').join("")+'</dl>'+srcA(cepK(c.giris_kaynak), c.kontrol, 180)+hv.map(x=>sr(x, 180)).join(""), "zc-b");
   if (ui.length) h += box("dolas", li(ui, 180), "zc-g");
   if (gn.length) h += box("gunPlan", '<ol class="zcepg">'+gn.map(x=>'<li><b>'+esc(fmt(zu("gunN"),{n:x.gun}))+'</b> '+esc(lt(x.metin))+'</li>').join("")+'</ol>'+gn.map(x=>sr(x)).join(""), "zc-s");
   if (pr.length) h += box("paraB", li(pr, 180), "zc-b");
-  if (fy.length) h += box("neKadar", (lt(c.fiyat_not)?'<p class="muted">'+esc(lt(c.fiyat_not))+'</p>':'')+'<dl class="pcard">'+fy.map(x=>'<div><dt>'+esc(lt(x.kalem))+'</dt><dd>'+esc(lt(x.deger))+'</dd></div>').join("")+'</dl>'+[].concat(c.fiyat_kaynak||[]).map(k=>srcA(k, c.kontrol, 180)).join(""), "zc-g");
+  if (fy.length) h += box("neKadar", (lt(c.fiyat_not)?'<p class="muted">'+esc(lt(c.fiyat_not))+'</p>':'')+'<dl class="pcard">'+fy.map(x=>'<div><dt>'+esc(lt(x.kalem))+'</dt><dd>'+esc(lt(x.deger))+'</dd></div>').join("")+'</dl>'+[].concat(c.fiyat_kaynak||[]).map(k=>srcA(cepK(k), c.kontrol, 180)).join(""), "zc-g");
   if (sa.length) h += box("saatB", li(sa, 180), "zc-s");
   if (dk.length) h += box("dikkatB", li(dk), "zc-r");
-  if (kw.length) h += box("kelimeB", '<dl class="pcard">'+kw.map(x=>'<div><dt>'+esc(x.yerel)+'</dt><dd>'+esc(lt(x.anlam))+'</dd></div>').join("")+'</dl>'+(lt(c.kelime_not)?'<p class="muted">'+esc(lt(c.kelime_not))+'</p>':'')+[].concat(c.kelime_kaynak||[]).map(k=>srcA(k, c.kontrol)).join(""), "zc-b");
+  if (kw.length) h += box("kelimeB", '<dl class="pcard">'+kw.map(x=>'<div><dt>'+esc(x.yerel)+'</dt><dd>'+esc(lt(x.anlam))+'</dd></div>').join("")+'</dl>'+(lt(c.kelime_not)?'<p class="muted">'+esc(lt(c.kelime_not))+'</p>':'')+[].concat(c.kelime_kaynak||[]).map(k=>srcA(cepK(k), c.kontrol)).join(""), "zc-b");
   return h ? '<div class="zcep">'+h+'</div>' : "";
 }
 function viewCity(iso, id){

@@ -966,6 +966,7 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   const cepAc = bg.length && bg.every(b=>((Z.cep||{})[b.id]||{}).acil); // pratik sayfada acil numaralar varsa ayrı "Acil durumlar" başlığı tekrar edilmez (yarım boş son sayfa)
   h += '<section class="pg-page">'+(cepAc?'':'<h2 class="pg-h">'+esc(zu("acilT"))+'</h2>')+(ac.length && !cepAc?'<div class="pg-box pg-red pg-big">'+ac.map(x=>esc(ltk(x.v))).join("<br>")+'</div>':'')+
     (pf===iso ? '' : (q => q ? '<div class="pg-box pg-blue"><h3>'+esc(zu("temsil"))+'</h3>'+q+'</div>' : '')(pgTems(pf, iso, RH, o)))+
+    (u => '<div class="pg-box pg-green pg-plan"><h3>'+esc(L==="tr"?"Planla ve rezerve et":"Plan and book")+'</h3><p>'+esc(L==="tr"?"Otel, tur, bilet ve ulaşım seçeneklerini bu rehberin canlı sayfasında görün; pasaportunuza uygun ortak bağlantıları orada gösteririz:":"See hotel, tour, ticket and transport options on this guide's live page, where we show partner links that match your passport:")+' <a href="'+esc(u)+'">'+esc(u.replace(/^https:\/\//,""))+'</a></p></div>')("https://verotrip.com"+location.pathname)+
     '<p class="pg-note">'+esc(zu("pgNot"))+'</p></section></div>';
   return h;
 }

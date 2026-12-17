@@ -7,6 +7,11 @@
 //     - /<dil>/vize-giris/… (hepsi)
 //     - /<dil>/ulke-xx/ : veri/ulke-rehber/XX.json olmayan (rehbersiz) ülkeler, TR ve EN hariç
 //     Rehber eklenen ülke otomatik olarak dizine geri girer.
+//     17.12.2026 (Tuna onayı, "ince sayfaları ayıkla"): TR ve EN DIŞINDAKİ 9 dilde yalnız gerçekten çevrilmiş sayfa
+//     türleri (CEVRILI) dizine girer. Ülke/şehir rehberi gövdesi yalnız tr/en yazılı (9 dilde İngilizce metin),
+//     sihirbaz sayfaları 11 dilde aynı kalıp → noindex. Yeni üretilen sayfa türü de TUR listesine elle eklenmedikçe
+//     noindex olur (yeni kalıp sayfa çoğaltma durur). Dizinden çıkan sayfalara giden hreflang bağlantıları
+//     site haritasından ve sayfa başlarından silinir.
 //  2) Ön çizim: site haritasında kalan ve <main id="view"> boş olan sayfalar tarayıcıda açılır; çizilen içerik,
 //     menü, altbilgi ve atla bağlantısı HTML'e yazılır. vt.js açılışta view.innerHTML'i baştan yazdığı için
 //     ziyaretçi aynı sayfayı görür; Google ise içeriği JavaScript beklemeden okur.
@@ -17,20 +22,38 @@ const fs = require('fs'), path = require('path');
 const R = path.resolve(process.argv[2] || '.'), BASE = process.argv[3] || '', SITE = 'https://verotrip.com';
 const rehber = new Set(fs.readdirSync(path.join(R, 'veri/ulke-rehber')).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => f.slice(0, 2).toLowerCase()));
 // Rehbersiz ülke sayfası TR ve EN'de dizinde kalır (Google gösterimi bu sayfalardan geliyor, ör. en/ulke-gt "guatemala visa requirements").
-const ince = p => /^\/[a-z]{2}\/vize-giris\//.test(p) || ((m => m && !/^(tr|en)$/.test(m[1]) && !rehber.has(m[2]))(p.match(/^\/([a-z]{2})\/ulke-([a-z]{2})\/$/)));
+// Dizine girebilen sayfa türleri (adresin dilden sonraki ilk parçası; ulke-xx → ulke, sihirbaz-xx → sihirbaz).
+// YENİ TÜR EKLEMEDEN ÖNCE: gerçek, sayfaya özgü içerik mi? 11 dilde aynı kalıbı çoğaltan tür eklenmez (8-9.12 spam güncellemesi).
+const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'etias-eta', 'dogrulayici', 'basvuru', 'vize', 'vize-yesil',
+  'konsolosluk', 'konsolosluk-turkiyede', 'seyahatim', 'tavsiye', 'saglik', 'saglik-asi', 'kontrol', 'esim', 'hava', 'hava-grev', 'pratik',
+  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
+  'greek-islands-visa-on-arrival', 'griechische-inseln-visum-bei-ankunft', 'ulke', 'sihirbaz']);
+// tr/en'de dizinde kalan ama 9 dilde çevirisi olmayan türler (gövde yalnız tr/en ya da 11 dilde aynı kalıp).
+const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz']);
+const tur = p => { const m = p.match(/^\/[a-z]{2}\/([^/]*)/); return m ? m[1].replace(/^(ulke|sihirbaz|basvuru)-[a-z]{2}$/, '$1') : null; };
+const ince = p => {
+  const m = p.match(/^\/([a-z]{2})\//); if (!m) return false;
+  const l = m[1], t = tur(p), trEn = /^(tr|en)$/.test(l);
+  if (!TUR.has(t)) return true;
+  if (!trEn && YALNIZ_TR_EN.has(t)) return true;
+  const u = p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\/$/);
+  return !!(u && !trEn && !rehber.has(u[1]));
+};
 const dosya = p => path.join(R, p.slice(1), 'index.html');
 
 // ---- 1. ince sayfalar ----
 let smPath = path.join(R, 'sitemap.xml'), sm = fs.readFileSync(smPath, 'utf8'), cik = 0, ni = 0;
 sm = sm.replace(/<url><loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>.*?<\/url>\n?/g, (u, p) => ince(p) ? (cik++, '') : u);
+const altSil = h => h.replace(/<(?:xhtml:)?link rel="alternate" hreflang="[^"]+" href="https:\/\/verotrip\.com(\/[^"]*)"\/?>\n?/g, (a, p) => ince(p) ? '' : a);
+sm = altSil(sm);
 fs.writeFileSync(smPath, sm);
 const gez = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? gez(path.join(d, e.name)) : e.name === 'index.html' ? [path.join(d, e.name)] : []);
 for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d) && fs.statSync(path.join(R, d)).isDirectory())) {
   for (const f of gez(path.join(R, l))) {
     const p = '/' + path.relative(R, path.dirname(f)).split(path.sep).join('/') + '/';
-    if (!ince(p)) continue;
     let h = fs.readFileSync(f, 'utf8');
-    if (/<meta name="robots"/.test(h)) continue;
+    const h0 = h; h = altSil(h);
+    if (!ince(p) || /<meta name="robots"/.test(h)) { if (h !== h0) fs.writeFileSync(f, h); continue; }
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
     h = h.replace(/<script type="application\/ld\+json">.*?<\/script>\n?/, '');
     fs.writeFileSync(f, h); ni++;

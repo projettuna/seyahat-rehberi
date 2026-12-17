@@ -238,6 +238,33 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   if (b.dataset.hlo==="ac"){ const p = document.getElementById("hlo"); if (p){ p.outerHTML = helloH(1); const i = document.getElementById("hloi"); if (i) i.focus(); } }
   else hloSet(""); });
 document.addEventListener("submit", e => { if (e.target.id==="hlof"){ e.preventDefault(); hloSet(String((document.getElementById("hloi")||{}).value||"").replace(/[<>]/g,"").trim().slice(0,24)); } });
+// "Ne zaman gidiyorsun?" (Tuna 5.12, rapor: tarihe göre etkinlikler): tarih yalnız bu cihazda (localStorage vt-tarih). Seçilen aralıktaki resmî tatiller ve iklim ayları işaretlenir; tatil hatırlatıcısının tarihi de dolar.
+const TDU = {tr:["Ne zaman gidiyorsun?","Gidiş","Dönüş","Tarihlerine denk gelen resmî tatiller:","Seçtiğin tarihlerde listemizdeki resmî tatillerden hiçbiri yok.","Tarih yalnız bu cihazda kalır."],
+ en:["When are you going?","Arrive","Leave","Public holidays during your dates:","None of the public holidays we list falls on your dates.","Your dates stay on this device only."],
+ de:["Wann reist du?","Ankunft","Abreise","Feiertage in deinem Zeitraum:","Keiner der aufgeführten Feiertage fällt in deinen Zeitraum.","Deine Daten bleiben nur auf diesem Gerät."],
+ fr:["Quand pars-tu ?","Arrivée","Départ","Jours fériés pendant ton séjour :","Aucun des jours fériés listés ne tombe pendant ton séjour.","Tes dates restent uniquement sur cet appareil."],
+ nl:["Wanneer ga je?","Aankomst","Vertrek","Feestdagen tijdens je reis:","Geen van de vermelde feestdagen valt in je reisperiode.","Je data blijven alleen op dit apparaat."],
+ es:["¿Cuándo viajas?","Llegada","Salida","Festivos durante tus fechas:","Ninguno de los festivos de la lista cae en tus fechas.","Tus fechas se quedan solo en este dispositivo."],
+ it:["Quando parti?","Arrivo","Partenza","Festività durante il viaggio:","Nessuna delle festività elencate cade nelle tue date.","Le date restano solo su questo dispositivo."],
+ ru:["Когда вы едете?","Прибытие","Отъезд","Праздники в ваши даты:","Ни один из указанных праздников не выпадает на ваши даты.","Даты хранятся только на этом устройстве."],
+ ar:["متى ستسافر؟","الوصول","المغادرة","العطلات الرسمية خلال تواريخك:","لا تصادف أي عطلة رسمية مدرجة تواريخك.","تبقى تواريخك على هذا الجهاز فقط."],
+ zh:["你什么时候去？","到达","离开","你的行程期间的公共假日：","所列公共假日均不在你的行程日期内。","日期只保存在本设备上。"],
+ ja:["いつ行きますか？","到着","出発","旅行期間中の祝日：","掲載している祝日は旅行期間に含まれていません。","日付はこの端末にのみ保存されます。"]};
+const tdu = i => (TDU[L]||TDU.en)[i];
+const tdGet = () => { try { const o = JSON.parse(localStorage.getItem("vt-tarih")||"{}"); return {b:/^\d{4}-\d\d-\d\d$/.test(o.b)?o.b:"", e:/^\d{4}-\d\d-\d\d$/.test(o.e)?o.e:""}; } catch(e) { return {b:"",e:""}; } };
+const tdBox = (hasHol) => '<div class="tdate" data-hol="'+(hasHol?1:0)+'"><h3>'+esc(tdu(0))+'</h3><div class="tdf"><label>'+esc(tdu(1))+' <input type="date" class="tdb"></label><label>'+esc(tdu(2))+' <input type="date" class="tde"></label></div><p class="tdo" aria-live="polite"></p><small class="muted">'+esc(tdu(5))+'</small></div>';
+const tdApply = () => { const bx = document.querySelector(".tdate"); if (!bx) return; const t = tdGet(), ib = bx.querySelector(".tdb"), ie = bx.querySelector(".tde");
+  if (ib && document.activeElement!==ib) ib.value = t.b; if (ie && document.activeElement!==ie) ie.value = t.e; if (ie) ie.min = t.b || "";
+  const b = t.b, e = t.e && t.e>=t.b ? t.e : t.b, o = bx.querySelector(".tdo");
+  document.querySelectorAll(".hol li[data-d]").forEach(li=>li.classList.toggle("tdin", !!b && li.dataset.d>=b && li.dataset.d<=e));
+  const ms = new Set(); if (b){ let d = new Date(b+"T12:00:00"), z = new Date(e+"T12:00:00"); for (let i=0; d<=z && i<13; i++){ ms.add(d.getMonth()); d = new Date(d.getFullYear(), d.getMonth()+1, 1, 12); } }
+  document.querySelectorAll(".clim [data-m]").forEach(x=>x.classList.toggle("tdin", ms.has(+x.dataset.m)));
+  if (o){ const hs = [...document.querySelectorAll(".hol li.tdin")].map(li=>li.textContent.trim()); const tx = !b || bx.dataset.hol!=="1" ? "" : (hs.length ? tdu(3)+" "+hs.join(" · ") : tdu(4)); if (o.textContent!==tx) o.textContent = tx; }
+  const ic = document.querySelector(".icsd"); if (ic && b && !ic.value) ic.value = b; };
+document.addEventListener("change", e => { const x = e.target; if (!x.classList || !(x.classList.contains("tdb") || x.classList.contains("tde"))) return; const bx = x.closest(".tdate");
+  const v = {b: bx.querySelector(".tdb").value||"", e: bx.querySelector(".tde").value||""}; if (v.b && v.e && v.e < v.b) v.e = v.b;
+  try { (v.b||v.e) ? localStorage.setItem("vt-tarih", JSON.stringify(v)) : localStorage.removeItem("vt-tarih"); } catch(er) {} tdApply(); });
+try { new MutationObserver(()=>{ if (document.querySelector(".tdate")) tdApply(); }).observe(document.documentElement, {childList:true, subtree:true}); } catch(e) {}
 function viewHome(){
   let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy">'+helloH()+'<h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(zu("evD"))+'</p>';
   h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
@@ -1256,9 +1283,10 @@ function viewCountry(iso){
   const ik = pr.iklim && (pr.iklim.aylar||[]).length===12 ? pr.iklim : null, tt = (pr.tatiller||[]).filter(x=>x && x.tarih && lt(x.ad));
   let wh = (Z.mevsimler||[]).filter(zok).map(x=>'<p>'+esc(lt(x.metin))+'</p>'+srcA(x.kaynak, x.kontrol, fgun(x))).join("");
   if (ik){ const mf = new Intl.DateTimeFormat(L, {month:"short"});
-    wh += '<div class="clim" role="table" aria-label="'+esc(uu("climT"))+'"><div role="row"><span role="columnheader"></span>'+ik.aylar.map((m,i)=>'<span role="columnheader">'+esc(mf.format(new Date(2026, i, 15)))+'</span>').join("")+'</div>'+
+    wh += '<div class="clim" role="table" aria-label="'+esc(uu("climT"))+'"><div role="row"><span role="columnheader"></span>'+ik.aylar.map((m,i)=>'<span role="columnheader" data-m="'+i+'">'+esc(mf.format(new Date(2026, i, 15)))+'</span>').join("")+'</div>'+
       [["max","climMax","°"],["min","climMin","°"],["yagis","climRain"," mm"]].filter(r=>ik.aylar.some(m=>m[r[0]]!=null)).map(r=>'<div role="row"><span role="rowheader">'+esc(uu(r[1]))+'</span>'+ik.aylar.map(m=>'<span role="cell">'+(m[r[0]]==null?"–":esc(String(Math.round(m[r[0]])))+r[2])+'</span>').join("")+'</div>').join("")+'</div>'+srcA(ik.kaynak, ik.kontrol, fgun(ik)); }
-  if (tt.length) wh += '<h3>'+esc(uu("holidays"))+'</h3><ul class="mlist hol">'+tt.map(x=>'<li><b>'+esc(dmy(x.tarih))+'</b> '+esc(lt(x.ad))+'</li>').join("")+'</ul>'+srcA(pr.tatil_kaynak || (tt[0]||{}).kaynak, pr.tatil_kontrol || (tt[0]||{}).kontrol);
+  if (tt.length || ik) wh = tdBox(tt.length) + wh;
+  if (tt.length) wh += '<h3>'+esc(uu("holidays"))+'</h3><ul class="mlist hol">'+tt.map(x=>'<li data-d="'+esc(x.tarih)+'"><b>'+esc(dmy(x.tarih))+'</b> '+esc(lt(x.ad))+'</li>').join("")+'</ul>'+srcA(pr.tatil_kaynak || (tt[0]||{}).kaynak, pr.tatil_kontrol || (tt[0]||{}).kontrol);
   S.push(["zaman", uu("secWhen"), wh]);
   { const sq = (Z.sss||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.soru) && lt(x.cevap)); if (sq.length) S.push(["sss", zu("sss"), '<div class="zsss">'+sq.map(x=>'<details><summary>'+esc(lt(x.soru))+'</summary><p>'+esc(lt(x.cevap))+'</p>'+srcA(x.kaynak, x.kontrol, fgun(x))+'</details>').join("")+'</div>']); }
   // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.

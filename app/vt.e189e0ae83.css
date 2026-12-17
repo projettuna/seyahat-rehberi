@@ -1434,3 +1434,5 @@ body.navopen .top{background:var(--surface)!important}
 @media print{.pg .pg-page:not(.pg-city)>.pg-h{padding-bottom:0!important;margin-bottom:4mm!important}}
 @media print{.pg .plst img{max-height:56mm!important;width:auto!important;max-width:100%;margin:0 auto}.pg .plst{text-align:center}}
 @media print{.pg .pg-city .pg-hero{height:44mm!important}}
+.hello{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font-weight:700;font-size:1.05rem;color:var(--head)}.hello .hlo-e{background:none;border:0;padding:4px 2px;color:inherit;font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.85;cursor:pointer}.hlof input{font:inherit;font-size:16px;font-weight:500;padding:6px 10px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--ink,inherit);min-width:0;width:12em}.hlof .hlo-k{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:10px;border:0;background:var(--brand,#0b6e4f);color:#fff;cursor:pointer}.hlof small{flex-basis:100%;font-weight:500;font-size:.8rem;color:var(--lede,inherit)}
+.hero.hq .hcopy>.hlof{animation:none}

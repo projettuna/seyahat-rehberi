@@ -216,8 +216,30 @@ const SCENE = '<svg class="scene" viewBox="0 80 1200 220" preserveAspectRatio="x
 // Ülke odaklı ana sayfa (yama 1): tek soru "Nereye gidiyorsun?" + ülke arama; altında popüler ülkeler. Kitle yolları ve Türkiye kartları kalktı.
 // /kurumsal sayfaları yayına girene kadar Kurumsal bağlantıları gizli (Nazlı); yayına girince true yapılır.
 var KURUMSAL = false;
+// "Merhaba Gezgin" (Tuna 5.12): ad yalnız bu cihazda (localStorage vt-ad), hiçbir yere gönderilmez.
+const HELLO = {tr:["Merhaba, {n}!","Gezgin","Adını yaz","Adın","Kaydet","Adın yalnız bu cihazda saklanır, hiçbir yere gönderilmez.","Sil"],
+ en:["Hello, {n}!","traveller","Add your name","Your name","Save","Your name stays on this device only and is never sent anywhere.","Remove"],
+ de:["Hallo, {n}!","Weltenbummler","Namen eingeben","Dein Name","Speichern","Dein Name bleibt nur auf diesem Gerät und wird nirgendwohin gesendet.","Löschen"],
+ fr:["Bonjour, {n} !","globe-trotteur","Ajouter ton prénom","Ton prénom","Enregistrer","Ton prénom reste uniquement sur cet appareil et n'est envoyé nulle part.","Supprimer"],
+ nl:["Hallo, {n}!","reiziger","Je naam invullen","Je naam","Opslaan","Je naam blijft alleen op dit apparaat en wordt nergens naartoe gestuurd.","Wissen"],
+ es:["¡Hola, {n}!","trotamundos","Escribe tu nombre","Tu nombre","Guardar","Tu nombre se guarda solo en este dispositivo y no se envía a ningún sitio.","Borrar"],
+ it:["Ciao, {n}!","giramondo","Scrivi il tuo nome","Il tuo nome","Salva","Il tuo nome resta solo su questo dispositivo e non viene inviato da nessuna parte.","Cancella"],
+ ru:["Привет, {n}!","путешественник","Указать имя","Ваше имя","Сохранить","Имя хранится только на этом устройстве и никуда не отправляется.","Удалить"],
+ ar:["مرحبًا يا {n}!","مسافر","اكتب اسمك","اسمك","حفظ","يبقى اسمك على هذا الجهاز فقط ولا يُرسل إلى أي مكان.","حذف"],
+ zh:["你好，{n}！","旅行者","填写名字","你的名字","保存","名字只保存在本设备上，不会发送到任何地方。","删除"],
+ ja:["こんにちは、{n}さん！","旅人","名前を入力","お名前","保存","名前はこの端末にのみ保存され、どこにも送信されません。","削除"]};
+const hlo = i => (HELLO[L]||HELLO.en)[i];
+const hloAd = () => { try { return (localStorage.getItem("vt-ad")||"").slice(0,24); } catch(e) { return ""; } };
+const helloH = (ed) => { const a = hloAd();
+  if (ed) return '<form class="hello hlof" id="hlof" onsubmit="return false"><label class="vh" for="hloi">'+esc(hlo(3))+'</label><input id="hloi" maxlength="24" autocomplete="given-name" placeholder="'+esc(hlo(3))+'" value="'+esc(a)+'"><button type="submit" class="hlo-k">'+esc(hlo(4))+'</button>'+(a?'<button type="button" class="hlo-e" data-hlo="sil">'+esc(hlo(6))+'</button>':'')+'<small>'+esc(hlo(5))+'</small></form>';
+  return '<p class="hello" id="hlo">'+esc(hlo(0).replace("{n}", a || hlo(1)))+' <button type="button" class="hlo-e" data-hlo="ac">'+esc(a ? "✎" : hlo(2))+'</button></p>'; };
+const hloSet = (x) => { try { x ? localStorage.setItem("vt-ad", x) : localStorage.removeItem("vt-ad"); } catch(e) {} const f = document.getElementById("hlof"); if (f) f.outerHTML = helloH(); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hlo]"); if (!b) return;
+  if (b.dataset.hlo==="ac"){ const p = document.getElementById("hlo"); if (p){ p.outerHTML = helloH(1); const i = document.getElementById("hloi"); if (i) i.focus(); } }
+  else hloSet(""); });
+document.addEventListener("submit", e => { if (e.target.id==="hlof"){ e.preventDefault(); hloSet(String((document.getElementById("hloi")||{}).value||"").replace(/[<>]/g,"").trim().slice(0,24)); } });
 function viewHome(){
-  let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy"><h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(zu("evD"))+'</p>';
+  let h = '<section class="hero hq"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy">'+helloH()+'<h1>'+esc(yui("q"))+'</h1><p class="lede">'+esc(zu("evD"))+'</p>';
   h += '<form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div>';
   // Tuna 5.12 ("çok anlamsız bir düzen"): ana sayfada tek arama (ülke + şehir); üst çubuk araması burada gizli (CSS :has(.hero.hq)).
   h += '</div></div></section>';

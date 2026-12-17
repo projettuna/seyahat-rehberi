@@ -1444,3 +1444,6 @@ body.navopen .top{background:var(--surface)!important}
 .vozl,.vozp{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
 .vozl li,.vozp li{display:flex;align-items:center;gap:6px;min-height:32px}
 .vozp .flag{width:24px;height:18px;border-radius:2px}
+.voznav{margin:var(--s6) 0 var(--s4);display:grid;gap:var(--s3)}
+.voznav h2{margin:0}
+.voznav .vozp a{display:flex;align-items:center;gap:6px;min-height:44px}

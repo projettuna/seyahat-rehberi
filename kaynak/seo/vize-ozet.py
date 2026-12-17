@@ -34,7 +34,9 @@ for h, x in sorted(D.items()):
     O[h] = {"n": n, "c": [x["c"].get(d, 0) for d in SIRA],
             "s": x["s"].most_common(1)[0][0] if x["s"] and x["s"].most_common(1)[0][1] * 2 >= x["c"]["vizesiz"] else "",
             "d": min(t for t in x["t"] if t), "p": [[p, x["p"][p]] for p in POP if p in x["p"]], "k": src[:2]}
-js = '/*VOZ*/const VOZ = ' + json.dumps({"sira": SIRA, "h": O}, ensure_ascii=False, separators=(',', ':')) + ';/*VOZ-SON*/'
+# İç bağlantı (17.12.2026): gezilecek yeri olan (rehberli) ülkeler; ülke sayfası altında "diğer Schengen rehberleri" için.
+REH = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{R}/veri/ulke-rehber/[A-Z][A-Z].json') if (json.load(open(f, encoding='utf-8')).get('gezilecek')))
+js = '/*VOZ*/const VOZ = ' + json.dumps({"sira": SIRA, "h": O, "r": REH}, ensure_ascii=False, separators=(',', ':')) + ';/*VOZ-SON*/'
 vt = glob.glob(f'{R}/app/vt.*.js'); vt = [p for p in vt if p.endswith('.js')]
 assert len(vt) == 1, vt
 s = open(vt[0], encoding='utf-8').read()

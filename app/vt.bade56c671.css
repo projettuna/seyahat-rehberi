@@ -1438,3 +1438,12 @@ body.navopen .top{background:var(--surface)!important}
 .hero.hq .hcopy>.hlof{animation:none}
 .tdate{margin:0 0 18px;padding:14px 16px;border:1px solid var(--line,#e7e2d9);border-radius:14px}.tdate h3{margin:0 0 8px}.tdf{display:flex;flex-wrap:wrap;gap:8px 14px}.tdf label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600}.tdf input{font:inherit;font-size:16px;padding:6px 8px;border-radius:10px;border:1px solid var(--line,#e7e2d9);background:var(--bg,#fff);color:inherit}.tdo{margin:10px 0 4px;font-weight:600}.tdo:empty{display:none}.hol li.tdin{font-weight:700;background:rgba(20,120,80,.12);border-radius:8px}.clim .tdin{background:rgba(20,120,80,.16);border-radius:6px;font-weight:700}
 @media print{.pg .pg-plan{padding-top:2.5mm;padding-bottom:2.5mm}.pg .pg-plan h3{margin:0 0 1mm}.pg .pg-plan p{margin:1mm 0;font-size:8.5pt;line-height:1.35}}
+.voz{background:var(--surface);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--lift);display:grid;gap:var(--s2);margin:var(--s4) 0}
+.voz h3{margin:0}
+.voz p{margin:0}
+.vozl,.vozp{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.vozl li,.vozp li{display:flex;align-items:center;gap:6px;min-height:32px}
+.vozp .flag{width:24px;height:18px;border-radius:2px}
+.voznav{margin:var(--s6) 0 var(--s4);display:grid;gap:var(--s3)}
+.voznav h2{margin:0;font-size:clamp(1.25rem,5vw,1.75rem);overflow-wrap:normal}
+.voznav .vozp a{display:flex;align-items:center;gap:6px;min-height:44px}

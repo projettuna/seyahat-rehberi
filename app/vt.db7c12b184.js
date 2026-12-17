@@ -992,6 +992,9 @@ function pgCep(c, nm){
   if (ac.length) h += '<div class="pg-box pg-red"><h3>'+esc(zu("acilNo"))+'</h3><table class="pg-acil">'+ac.map(x=>'<tr><td class="v">'+esc(x.no)+'</td><td>'+esc(lt(x.ad))+'</td></tr>').join("")+'</table>'+src(c.acil_kaynak)+'</div>';
   return h+'</section>';
 }
+// PDF "Plan and book" GetYourGuide satırı: GYG yazılı izni 16.12.2026 (ticket #24251487, md.5.3): tek bölüm, "Reklam" etiketli, düz metin partner bağlantısı; logo/fiyat/puan yok.
+const pgGyg = (bg, iso, ic) => { if (/^(RU|BY|UA)$/.test(iso)) return ""; const xs = (bg||[]).map(b=>[gq(b), ltAd(b).replace(/\s*\(.*\)$/,"")]).filter(x=>x[0] && x[1]).slice(0,4);
+  return xs.length ? (ic ? ' · ' : '<p class="pg-ad"><b>'+esc(uu("adTag"))+'</b> '+esc(fmt(uu("adD"),{a:"GetYourGuide"}))+' ')+xs.map(x=>'<a href="https://www.getyourguide.com/s/?q='+encodeURIComponent(x[0])+'&amp;partner_id=JYHSFHC&amp;utm_medium=online_publisher&amp;cmp='+iso.toLowerCase()+'-pdf" rel="sponsored nofollow noopener">'+esc(fmt(zu("gygT"),{s:x[1]}))+'</a>').join(" · ")+(ic ? '' : '</p>') : ""; };
 function pguide(iso, nm, ft, RH, Z, pf, o){
   const anaF = o && o.anaFoto ? fotoYer(o.anaFoto)+"-800.webp" : fotoP(iso)+"-1600.webp";
   const gz = (RH.gezilecek||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), bg = (Z.bolgeler||[]).filter(x=>x && ltAd(x));
@@ -1022,7 +1025,7 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   const cepAc = bg.length && bg.every(b=>((Z.cep||{})[b.id]||{}).acil); // pratik sayfada acil numaralar varsa ayrı "Acil durumlar" başlığı tekrar edilmez (yarım boş son sayfa)
   h += '<section class="pg-page">'+(cepAc?'':'<h2 class="pg-h">'+esc(zu("acilT"))+'</h2>')+(ac.length && !cepAc?'<div class="pg-box pg-red pg-big">'+ac.map(x=>esc(ltk(x.v))).join("<br>")+'</div>':'')+
     (pf===iso ? '' : (q => q ? '<div class="pg-box pg-blue"><h3>'+esc(zu("temsil"))+'</h3>'+q+'</div>' : '')(pgTems(pf, iso, RH, o)))+
-    (u => '<div class="pg-box pg-green pg-plan"><h3>'+esc(L==="tr"?"Planla ve rezerve et":"Plan and book")+'</h3><p>'+esc(L==="tr"?"Otel, tur, bilet ve ulaşım seçeneklerini bu rehberin canlı sayfasında görün; pasaportunuza uygun ortak bağlantıları orada gösteririz:":"See hotel, tour, ticket and transport options on this guide's live page, where we show partner links that match your passport:")+' <a href="'+esc(u)+'">'+esc(u.replace(/^https:\/\//,""))+'</a></p>'+((ULKE.ort||[]).some(a=>a.id==="omio") ? '<p class="pg-ad"><b>'+esc(uu("adTag"))+'</b> '+esc(fmt(uu("adD"),{a:"Omio"}))+' '+esc(L==="tr"?"Tren ve otobüs seferleri:":"Train and bus tickets:")+' <a href="https://verotrip.com/git/omio/" rel="sponsored nofollow noopener">verotrip.com/git/omio</a></p>' : '')+'</div>')("https://verotrip.com"+location.pathname)+
+    (u => '<div class="pg-box pg-green pg-plan"><h3>'+esc(L==="tr"?"Planla ve rezerve et":"Plan and book")+'</h3><p>'+esc(L==="tr"?"Pasaportunuza uygun otel, tur ve ulaşım seçenekleri canlı sayfada:":"Hotel, tour and transport options for your passport are on the live page:")+' <a href="'+esc(u)+'">'+esc(u.replace(/^https:\/\//,""))+'</a></p>'+((ULKE.ort||[]).some(a=>a.id==="omio") ? '<p class="pg-ad"><b>'+esc(uu("adTag"))+'</b> '+esc(fmt(uu("adD"),{a:pgGyg(bg, iso)?"Omio · GetYourGuide":"Omio"}))+' '+esc(L==="tr"?"Tren ve otobüs seferleri:":"Train and bus tickets:")+' <a href="https://verotrip.com/git/omio/" rel="sponsored nofollow noopener">verotrip.com/git/omio</a>'+pgGyg(bg, iso, 1)+'</p>' : pgGyg(bg, iso))+'</div>')("https://verotrip.com"+location.pathname)+
     '<p class="pg-note">'+esc(zu("pgNot"))+'</p></section></div>';
   return h;
 }

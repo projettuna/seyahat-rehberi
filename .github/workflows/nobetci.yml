@@ -53,7 +53,14 @@ jobs:
         run: |
           node -e '
             const r=require("./durum/rapor.json");
-            const d=(r.degisen||[]).filter(x=>x.modul==="rehber");
+            // SEO/rehber 17.12.2026: 12 günlük kayıtta (6-17.12, 302 adres) değişikliklerin neredeyse tamamı gürültüydü
+            // (rastgele "ilgili yerler" listesi, hava durumu, "Open/Closed", erişilebilirlik düğmesi). Kayıt yalnız
+            // fiyat/saat/bilet gibi olgu satırı gerçekten değiştiyse açılır; iki yönde de görünen (yer değiştiren) satır sayılmaz.
+            const OLGU=/(€|£|\$|¥|₺|CHF|Kč|zł|\bkr\b|\blei\b|\bFt\b|baht|AED|QAR|SAR|\d\s?(am|pm)\b|\d{1,2}[.:]\d{2}\s?(-|–|to)|#saat#\s?(-|–)|\b(fare|price|admission|ticket|closed|opening hours|öffnungszeiten|horaires|orari|tarif))/i;
+            const GURULTU=/^(open|closed|feedback|share|open accessibility toolbar)$|closes in \d+ minutes|opens in \d+ minutes|^today\b|^opens:|^(open|closed) now|^(from|price in eur from) [\d.,]+/i;
+            const olgu=x=>{const L=String(x.fark||"").split("\n").filter(s=>/^[-+] /.test(s)),S=new Set(L.map(s=>s.slice(2)));
+              const n=L.filter(s=>{const t=s.slice(2),k=(s[0]==="+"?"- ":"+ ")+t;return !L.includes(k)&&!GURULTU.test(t.trim())&&OLGU.test(t);});return n.length>0;};
+            const d=(r.degisen||[]).filter(x=>x.modul==="rehber"&&olgu(x));
             if(!d.length)process.exit(0);
             const b=["Ülke rehberlerinde kullandığımız "+d.length+" kaynak sayfası değişti. Her biri için veriyi (veri/ulke-rehber/<ülke>.json) kaynakla karşılaştır; bilgi değiştiyse metni ve kontrol tarihini güncelle, değişmediyse yalnız kontrol tarihini yenile.",""];
             for(const x of d)b.push("### "+x.konu+"\n"+x.url+"\n```diff\n"+String(x.fark||"").slice(0,1500)+"\n```");

@@ -150,7 +150,7 @@ const OLCM=ana=>{
   return o;
 };
 // Türkiye'ye özel içerik işaretleri (ülke adı olarak "Türkiye/Turkey" serbest; KKTC, Türkmenistan, Turks ve Caicos ülke adıdır)
-const TR_OZEL=/([Tt]ürk(?!iye|ei(?![\p{L}])|m[eé]n)[\p{L}]*(?:\s+[\p{L}]+){0,2}|Turk(?!ey|iye|ije|m[eé]n|s (?:and|&) Caicos)[\p{L}]*(?:\s+[\p{L}]+){0,2}|[Tt]urc(?!hia)[\p{L}]*|[Тт]ур(?:ец|ок|к[аио])[\p{L}]*|土耳其(?:公民|护照|人)|トルコ(?:国民|国籍|人)|(?<![\p{L}])HGS(?![\p{L}])|Kapıkule|[Ss]ıla yolu|gurbetçi)/u;
+const TR_OZEL=/([Tt]ürk(?!iye|ei(?![\p{L}])|m[eé]n)[\p{L}]*(?:\s+[\p{L}]+){0,2}|Turk(?!ey|iye|ije|m[eé]n|s (?:and|&) Caicos)[\p{L}]*(?:\s+[\p{L}]+){0,2}|(?<![\p{L}])[Tt]urc(?!hia)[\p{L}]*|[Тт]ур(?:ец|ок|к[аио])[\p{L}]*|土耳其(?:公民|护照|人)|トルコ(?:国民|国籍|人)|(?<![\p{L}])HGS(?![\p{L}])|Kapıkule|[Ss]ıla yolu|gurbetçi)/u;
 const TR_MUAF=/Kuzey Kıbrıs Türk|Turkish Republic of Northern|Türkische Republik Nordzypern|Turks (?:and|ve|und) Caicos|Turkmenistan|Türkmenistan|Azerbaycan Türkçesi/;
 const TR_SAYFA=/\/(vize-giris|konsolosluk-turkiyede|ulke-tr|kunye|gizlilik|kosullar|cerez)(\/|$)/; // konusu Türkiye olan ya da hukuki sayfalar
 const BOZUK=/(?<![\p{L}\d_.])(undefined|NaN|\[object Object\])(?![\p{L}\d_])|(?<![\p{L}\d_."'])null(?![\p{L}\d_"'])|\{[a-z]\}/u;

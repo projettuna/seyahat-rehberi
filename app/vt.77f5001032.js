@@ -927,7 +927,7 @@ const cepK = k => k && k.url ? Object.assign({}, k, {ad: cepAd(k.ad)}) : null;
 function pgCep(c, nm){
   if (!c) return "";
   const ok = a => (a||[]).filter(x=>x && lt(x.metin));
-  const src = ks => { const a = [].concat(ks||[]).flat().filter(k=>k && k.ad), t = c.kontrol ? ' · '+dmy(c.kontrol) : ''; return a.length ? '<p class="pg-src">'+esc(zu("kaynakK"))+': '+a.map(k=>esc(cepAd(k.ad))).filter((x,i,y)=>y.indexOf(x)===i).join("; ")+t+'</p>' : ''; };
+  const src = (ks, kd) => { const a = [].concat(ks||[]).flat().filter(k=>k && k.ad), t = (kd||c.kontrol) ? ' · '+dmy(kd||c.kontrol) : ''; return a.length ? '<p class="pg-src">'+esc(zu("kaynakK"))+': '+a.map(k=>esc(cepAd(k.ad))).filter((x,i,y)=>y.indexOf(x)===i).join("; ")+t+'</p>' : ''; };
   const ul = a => '<ul>'+a.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul>'+src(a.map(x=>x.kaynak));
   const hv = (c.havalimani||[]).filter(x=>x && lt(x.ad)), ui = ok(c.ulasim), gn = ok(c.gunler), pr = ok(c.para), fy = (c.fiyatlar||[]).filter(x=>x && lt(x.kalem)), sa = ok(c.saatler), dk = ok(c.dikkat), kw = (c.kelimeler||[]).filter(x=>x && x.yerel), ac = (c.acil||[]).filter(x=>x && x.no);
   let h = '<section class="pg-page pg-cep"><h2 class="pg-h">'+esc(zu("cepP"))+': '+esc(nm)+'</h2>';
@@ -935,7 +935,7 @@ function pgCep(c, nm){
   if (ui.length) h += '<div class="pg-box pg-green"><h3>'+esc(zu("dolas"))+'</h3>'+ul(ui)+'</div>';
   if (gn.length) h += '<div class="pg-box pg-sand"><h3>'+esc(zu("gunPlan"))+'</h3><dl class="pg-gun">'+gn.map(x=>'<dt>'+esc(fmt(zu("gunN"),{n:x.gun}))+'</dt><dd>'+esc(lt(x.metin))+'</dd>').join("")+'</dl>'+src(gn.map(x=>x.kaynak))+'</div>';
   if (pr.length) h += '<div class="pg-box pg-blue"><h3>'+esc(zu("paraB"))+'</h3>'+ul(pr)+'</div>';
-  if (fy.length) h += '<div class="pg-box pg-green"><h3>'+esc(zu("neKadar"))+'</h3>'+(lt(c.fiyat_not)?'<p class="pg-cap">'+esc(lt(c.fiyat_not))+'</p>':'')+'<table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(lt(x.deger))+'</td></tr>').join("")+'</table>'+src(c.fiyat_kaynak)+'</div>';
+  if (fy.length) h += '<div class="pg-box pg-green"><h3>'+esc(zu("neKadar"))+'</h3>'+(lt(c.fiyat_not)?'<p class="pg-cap">'+esc(lt(c.fiyat_not))+'</p>':'')+'<table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(lt(x.deger))+'</td></tr>').join("")+'</table>'+src(c.fiyat_kaynak, c.fiyat_kontrol)+'</div>';
   if (sa.length) h += '<div class="pg-box pg-sand"><h3>'+esc(zu("saatB"))+'</h3>'+ul(sa)+'</div>';
   if (dk.length) h += '<div class="pg-box pg-red"><h3>'+esc(zu("dikkatB"))+'</h3>'+ul(dk)+'</div>';
   if (kw.length) h += '<div class="pg-box pg-blue"><h3>'+esc(zu("kelimeB"))+'</h3><table>'+kw.map(x=>'<tr><td><b>'+esc(x.yerel)+'</b></td><td>'+esc(lt(x.anlam))+'</td></tr>').join("")+'</table>'+(lt(c.kelime_not)?'<p class="pg-cap">'+esc(lt(c.kelime_not))+'</p>':'')+src(c.kelime_kaynak)+'</div>';
@@ -1031,7 +1031,7 @@ function cepWeb(c){
   if (ui.length) h += box("dolas", li(ui, 180), "zc-g");
   if (gn.length) h += box("gunPlan", '<ol class="zcepg">'+gn.map(x=>'<li><b>'+esc(fmt(zu("gunN"),{n:x.gun}))+'</b> '+esc(lt(x.metin))+'</li>').join("")+'</ol>'+gn.map(x=>sr(x)).join(""), "zc-s");
   if (pr.length) h += box("paraB", li(pr, 180), "zc-b");
-  if (fy.length) h += box("neKadar", (lt(c.fiyat_not)?'<p class="muted">'+esc(lt(c.fiyat_not))+'</p>':'')+'<dl class="pcard">'+fy.map(x=>'<div><dt>'+esc(lt(x.kalem))+'</dt><dd>'+esc(lt(x.deger))+'</dd></div>').join("")+'</dl>'+[].concat(c.fiyat_kaynak||[]).map(k=>srcA(cepK(k), c.kontrol, 180)).join(""), "zc-g");
+  if (fy.length) h += box("neKadar", (lt(c.fiyat_not)?'<p class="muted">'+esc(lt(c.fiyat_not))+'</p>':'')+'<dl class="pcard">'+fy.map(x=>'<div><dt>'+esc(lt(x.kalem))+'</dt><dd>'+esc(lt(x.deger))+'</dd></div>').join("")+'</dl>'+[].concat(c.fiyat_kaynak||[]).map(k=>srcA(cepK(k), c.fiyat_kontrol||c.kontrol, 180)).join(""), "zc-g");
   if (sa.length) h += box("saatB", li(sa, 180), "zc-s");
   if (dk.length) h += box("dikkatB", li(dk), "zc-r");
   if (kw.length) h += box("kelimeB", '<dl class="pcard">'+kw.map(x=>'<div><dt>'+esc(x.yerel)+'</dt><dd>'+esc(lt(x.anlam))+'</dd></div>').join("")+'</dl>'+(lt(c.kelime_not)?'<p class="muted">'+esc(lt(c.kelime_not))+'</p>':'')+[].concat(c.kelime_kaynak||[]).map(k=>srcA(cepK(k), c.kontrol)).join(""), "zc-b");

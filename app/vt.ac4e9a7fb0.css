@@ -787,6 +787,9 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 .hnav>a[aria-current="page"],.hnav .tbtn.on{background:var(--accent-soft);color:var(--link);font-weight:600}
 .hnav>a svg{display:none}
 @media (min-width:1024px) and (max-width:1279px){.hnav>a{padding:8px 8px;font-size:14px}.hnav{gap:0}.top .wrap{gap:6px}}
+/* Araçlar (18.12): dar masaüstünde yalnız simge, marka adı kesilmesin (ru/es/tr) */
+@media (min-width:1024px) and (max-width:1279px){.hnav>a[data-s="araclar"] span{display:none}.hnav>a[data-s="araclar"] svg{display:block;width:20px;height:20px}}
+@media (min-width:1024px){html[lang="ru"] .hnav>a[data-s="araclar"]{display:none}}
 .tbtn .car{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
 .tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .tools{position:relative}

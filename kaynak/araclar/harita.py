@@ -20,7 +20,9 @@ def veri():
             su = v.get('sure')
             if isinstance(su, dict): su = str(su['gun']) + ('/' + str(su['donem']) if su.get('donem') else '')
             elif su == '1 yıl': su = '1y'
-            s.append(k + K[v['durum']] + ('|' + su if su else ''))
+            # Geçerlilik tarihi olan kural (ör. 31.12.2026'da biten muafiyet): sayfa tarihe göre kendisi gizler (18.12.2026).
+            gb, ge = v.get('gecerli_baslangic') or '', v.get('gecerli_bitis') or ''
+            s.append(k + K[v['durum']] + ('|' + (su or '') + '|' + ge + '|' + gb if (gb or ge) else ('|' + su if su else '')))
         p[d['pasaport']] = ' '.join(s); sk.append(d['son_kontrol'])
     ulke = sorted(x[len(f'{R}/tr/ulke-'):-1].upper() for x in glob.glob(f'{R}/tr/ulke-??/'))
     out = {'son_kontrol': max(sk), 'p': p, 'u': ulke}
@@ -71,7 +73,8 @@ var dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
 function ad(c){if(c==="KKTC")return LG==="tr"?"KKTC":"Northern Cyprus (TRNC)";try{return dn?dn.of(c):c}catch(e){return c}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sure(s){if(!s)return"";if(s==="1y")return U.yil;return s+" "+U.gun}
-function coz(p){var o={};(D.p[p]||"").split(" ").forEach(function(t){if(!t)return;var b=t.split("|"),m=b[0].match(/^([A-Z]+)([a-z])$/);if(m)o[m[1]]={d:m[2],s:b[1]||""}});return o}
+var BUGUN=new Date().toISOString().slice(0,10);
+function coz(p){var o={};(D.p[p]||"").split(" ").forEach(function(t){if(!t)return;var b=t.split("|"),m=b[0].match(/^([A-Z]+)([a-z])$/);if((b[2]&&BUGUN>b[2])||(b[3]&&BUGUN<b[3]))return;if(m)o[m[1]]={d:m[2],s:b[1]||""}});return o}
 function ciz(){var svg=el("vh-svg"),h="";Object.keys(G).forEach(function(c){var d="";G[c].forEach(function(r){var mn=1e9,mx=-1e9;for(var j=0;j<r.length;j+=2){mn=Math.min(mn,r[j]);mx=Math.max(mx,r[j])}var sar=mx-mn>1800;for(var i=0;i<r.length;i+=2){var x=r[i];if(sar&&x<0)x+=3600;d+=(i?"L":"M")+(x/10)+" "+(-r[i+1]/10)}d+="Z"});h+='<path data-c="'+c+'" d="'+d+'"><title>'+esc(ad(c))+'</title></path>'});svg.innerHTML=h;
  svg.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c)bilgi(c)})}
 function boya(){var m=P?coz(P):{};[].forEach.call(el("vh-svg").querySelectorAll("path"),function(p){var c=p.getAttribute("data-c"),x=m[c];p.style.fill=c===P?"#0b5cad":x?RENK[x.d]:"";p.classList.toggle("sec",c===sel)})}

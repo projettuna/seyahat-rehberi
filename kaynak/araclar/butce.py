@@ -16,7 +16,7 @@ ORT = '/mnt/project-files/rehber/kaynak/ortaklar.json'
 # gun: 24 saatlik bilet (sayı) ya da gün katmanları {gün: fiyat}; tek: tek bilet; hav: havalimanı→merkez tek yön; vergi: {"kg": kişi/gece} ya da {"yuzde": oda %}
 # n: not anahtarları; 27: 1.1.2027'den geçerli yeni fiyatlar {alan: fiyat}
 SEH = [
- dict(id="paris", cc="FR", tr="Paris", en="Paris", cur="EUR", tek=2.55, gun=12.30, hav=14.00, vergi=None,
+ dict(id="paris", cc="FR", tr="Paris", en="Paris", cur="EUR", tek=2.55, gun=12.30, hav=14.00, vergi=None, t27={"tek": 2.60, "gun": 12.60, "hav": 14.90},
       y=[["Louvre", "Louvre", 32, None], ["Eyfel Kulesi (zirve)", "Eiffel Tower (top)", 36.70, None], ["Orsay Müzesi (online)", "Musée d'Orsay (online)", 16, None]], n=["louvre"]),
  dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.75, gun=8.90, hav=None, vergi=None,
       y=[["Tower of London", "Tower of London", 38.00, None], ["British Museum", "British Museum", 0, None], ["Natural History Museum", "Natural History Museum", 0, None]], n=["tavan"]),
@@ -45,7 +45,7 @@ SEH = [
  dict(id="dublin", cc="IE", tr="Dublin", en="Dublin", cur="EUR", tek=2, gun={"1": 8, "3": 18}, hav=2.60, vergi=None,
       y=[["İrlanda Ulusal Galerisi", "National Gallery of Ireland", 0, None], ["Guinness Storehouse", "Guinness Storehouse", 14, None], ["Book of Kells (Trinity College)", "Book of Kells (Trinity College)", 21.50, None]], n=["baslangic"]),
  dict(id="floransa", cc="IT", tr="Floransa", en="Florence", cur="EUR", tek=2, gun=None, hav=2, vergi={"kg": 8},
-      y=[["Uffizi Galerisi", "Uffizi Galleries", 29, None], ["Accademia Galerisi", "Galleria dell'Accademia", 27, None], ["Bargello Müzesi", "Bargello Museum", 12, None]], n=["floransa"]),
+      y=[["Uffizi Galerisi", "Uffizi Galleries", 29, 30], ["Accademia Galerisi", "Galleria dell'Accademia", 27, None], ["Bargello Müzesi", "Bargello Museum", 12, None]], n=["floransa"]),
 ]
 
 def kaynaklar():
@@ -75,7 +75,7 @@ T = {
       "Fiyatlar şehrin para biriminde gösterilir (Prag'da Kč, Budapeşte'de Ft, Londra'da £, İstanbul'da TL). Kur çevirisi yapmıyoruz; bankanın günlük kuru farklı olabilir."]),
     ("Neden otel ve yemek fiyatı vermiyoruz?", ["Otel ve restoran fiyatları tarihe, semte ve tercihe göre çok değişir; resmî bir kaynağı yoktur. Uydurma bir ortalama yerine kendi bulduğun fiyatı yazmanı istiyoruz. Konaklama fiyatına bakmak için şehir rehberindeki konaklama bölümünü kullanabilirsin."])],
   sss=[("Paris'te 3 gün kaça olur?", "Bu araçta Paris'i ve 3 günü seç: Navigo Jour günlük bileti, havalimanı treni ve Louvre/Eyfel giriş ücretleri resmî fiyatlarla toplanır; otel ve yemek tutarını sen eklersin."),
-       ("Fiyatlar güncel mi?", "Her fiyat resmî kaynağından okunmuştur; son kontrol tarihi sayfada yazar. 1 Ocak 2027'de değişeceği açıklanan fiyatlar (ör. Vatikan Müzeleri, Viyana tek bilet, Berlin günlük bilet) gezi tarihin 2027'deyse otomatik kullanılır."),
+       ("Fiyatlar güncel mi?", "Her fiyat resmî kaynağından okunmuştur; son kontrol tarihi sayfada yazar. 1 Ocak 2027'de değişeceği açıklanan fiyatlar (ör. Paris metro bileti, Vatikan Müzeleri, Uffizi, Viyana tek bilet, Berlin günlük bilet) gezi tarihin 2027'deyse otomatik kullanılır."),
        ("Şehir kartı almak daha mı ucuz?", "Şehir rehberlerimizde Roma Pass, Lisboa Card, Prague Visitor Pass gibi kartların resmî fiyatları var. Gireceğin yerlerin toplamı kart fiyatını geçiyorsa kart avantajlı olabilir; kartın kapsadığı yerleri resmî sayfasından kontrol et.")],
   sssb="Sık sorulanlar"),
 'en': dict(baslik="Trip budget calculator: European cities", title="Trip Budget Calculator: Paris, Rome, Prague… How Much Do I Need? | VeroTrip",
@@ -99,7 +99,7 @@ T = {
       "Prices are shown in the local currency (Kč in Prague, Ft in Budapest, £ in London, TL in Istanbul). We do not convert currencies; your bank's rate on the day may differ."]),
     ("Why don't you give hotel and food prices?", ["Hotel and restaurant prices change a lot with dates, area and taste, and there is no official source for them. Instead of an invented average, we ask you to enter the price you find. To check accommodation, use the accommodation section of the city guide."])],
   sss=[("How much does 3 days in Paris cost?", "Choose Paris and 3 days here: the Navigo Jour day ticket, the airport train and Louvre/Eiffel Tower admission are added at official prices; you add your hotel and food."),
-       ("Are the prices up to date?", "Every price was read from its official source; the last-checked date is shown on the page. Prices already announced to change on 1 January 2027 (e.g. Vatican Museums, Vienna single ticket, Berlin day ticket) are used automatically if your trip is in 2027."),
+       ("Are the prices up to date?", "Every price was read from its official source; the last-checked date is shown on the page. Prices already announced to change on 1 January 2027 (e.g. Paris metro ticket, Vatican Museums, Uffizi, Vienna single ticket, Berlin day ticket) are used automatically if your trip is in 2027."),
        ("Is a city card cheaper?", "Our city guides list official prices for cards such as Roma Pass, Lisboa Card and Prague Visitor Pass. If the places you visit add up to more than the card, it may pay off; check what the card covers on its official page.")],
   sssb="Frequently asked questions")}
 

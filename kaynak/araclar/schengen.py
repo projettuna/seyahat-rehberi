@@ -9,9 +9,12 @@ from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'schengen-90-180'
 KONTROL = '2026-12-18'
-KAYNAK = [("Tüzük (AB) 2016/399, Schengen Sınırlar Kodu, md. 6(1)", "Regulation (EU) 2016/399, Schengen Borders Code, Art. 6(1)", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399"),
+KAYNAK = [("Tüzük (AB) 2016/399, Schengen Sınırlar Kodu, md. 6 (konsolide metin 12.10.2025)", "Regulation (EU) 2016/399, Schengen Borders Code, Art. 6 (consolidated text of 12.10.2025)", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02016R0399-20251012"),
           ("Avrupa Komisyonu: Kısa kalış hesaplayıcısı", "European Commission: Short-stay calculator", "https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en"),
-          ("İsviçre Göç Dairesi (SEM): Hesaplama kuralları", "Swiss State Secretariat for Migration (SEM): Rules of calculation", "https://www.bj.admin.ch/sem/en/home/themen/einreise/aufenthaltsrechner/berechnungsregeln.html")]
+          ("Avrupa Komisyonu: Hesaplayıcı kullanım kılavuzu", "European Commission: Calculator user manual", "https://ec.europa.eu/assets/home/visa-calculator/docs/short_stay_schengen_calculator_user_manual_en.pdf"),
+          ("Sınır Polisleri için Uygulama El Kitabı, C(2022) 7591", "Practical Handbook for Border Guards, C(2022) 7591", "https://home-affairs.ec.europa.eu/system/files/2022-11/Practical%20handbook%20for%20border%20guards_en.pdf"),
+          ("AB Konseyi: Bulgaristan ve Romanya kara sınır kontrollerinin kaldırılması (12.12.2024)", "Council of the EU: land border checks lifted for Bulgaria and Romania (12.12.2024)", "https://www.consilium.europa.eu/en/press/press-releases/2024/12/12/schengen-council-decides-to-lift-land-border-controls-with-bulgaria-and-romania/"),
+          ("Komisyon bildirimi 2019/C 130/07: ikili vize muafiyeti anlaşmaları", "Commission notice 2019/C 130/07: bilateral visa waiver agreements", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52019XC0408(02)")]
 ULKE = {'tr': "Almanya, Avusturya, Belçika, Bulgaristan, Çekya, Danimarka, Estonya, Finlandiya, Fransa, Hırvatistan, Hollanda, İspanya, İsveç, İsviçre, İtalya, İzlanda, Letonya, Lihtenştayn, Litvanya, Lüksemburg, Macaristan, Malta, Norveç, Polonya, Portekiz, Romanya, Slovakya, Slovenya, Yunanistan",
         'en': "Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland"}
 T = {
@@ -20,18 +23,23 @@ T = {
   ana="Ana sayfa",
   lede="Vizesiz girenler ve kısa süreli Schengen vizesiyle gelenler, Schengen bölgesinde <b>herhangi bir 180 günlük dönemde en fazla 90 gün</b> kalabilir. Önceki giriş ve çıkış tarihlerini yaz; araç, seçtiğin tarihte kaç gün kullandığını, kaç gün kaldığını ve o tarihte girersen en geç ne zaman çıkman gerektiğini hesaplar.",
   ui=dict(gecmis="Schengen'deki kalışların", giris="Giriş", cikis="Çıkış", ekle="+ Kalış ekle", sil="Sil", kontrol="Kontrol tarihi (bugün ya da planladığın giriş günü)",
-    hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Kalan gün", gun="gün",
+    hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Bu tarihten itibaren kalabileceğin", gun="gün",
     pencere="Sayılan dönem: {a} – {b}", enGec="Bu tarihte girersen kesintisiz en geç {d} günü çıkmalısın ({n} gün).", yok="Bu tarihte giremezsin: 180 günlük dönemde 90 gün dolu. En erken {d} günü 1 günlük kalış için hakkın açılır.",
     asim="Dikkat: {d} günü 90 gün sınırı aşılmış görünüyor ({n} gün). Tarihleri kontrol et.", hata="Bir kalışta çıkış tarihi girişten önce.", bos="En az bir kalış gir ya da yalnız kontrol tarihiyle hesapla.",
-    cihaz="Tarihler yalnız bu cihazda saklanır; hiçbir yere gönderilmez."),
+    cihaz="Tarihler yalnız bu cihazda saklanır; hiçbir yere gönderilmez.",
+    ozel="Seçtiğin pasaport için AB'nin vize muafiyeti anlaşmasında \"6 ayda 3 ay\" tanımı geçiyor; bu hesap yanıltıcı olabilir. Ülkenin resmî makamına danış.",
+    ees="Bu hesap bilgi amaçlıdır. Bağlayıcı hesap, sınırda Giriş/Çıkış Sistemi (EES) kaydına göre yapılır. Resmî hesaplayıcı: ec.europa.eu/assets/home/visa-calculator"),
   bolumler=[
    ("Kural nasıl sayılır?", ["Kural, Schengen Sınırlar Kodu'nun (Tüzük (AB) 2016/399) 6. maddesinde yazılıdır: her kalış günü için, o günden geriye doğru 180 günlük dönem dikkate alınır ve bu dönemdeki günlerin toplamı 90'ı geçemez. Yani sabit bir \"altı ay\" yoktur; pencere her gün bir gün kayar.",
-     "<b>Giriş ve çıkış günleri de sayılır.</b> Sabah girip akşam çıktığın bir gün, 1 gün kullanılmış sayılır. Farklı Schengen ülkelerinde geçen günler toplanır; ülke değiştirmek süreyi sıfırlamaz."]),
+     "<b>Giriş ve çıkış günleri de sayılır.</b> Sabah girip akşam çıktığın bir gün, 1 gün kullanılmış sayılır. Farklı Schengen ülkelerinde geçen günler toplanır; ülke değiştirmek süreyi sıfırlamaz. Schengen dışında kesintisiz 90 gün geçiren kişi yeniden 90 güne kadar kalabilir."]),
    ("Hangi ülkeler sayılır?", [f"Schengen bölgesi 29 ülkeden oluşur: {ULKE['tr']}. Bulgaristan ve Romanya 1 Ocak 2025'ten beri tam üyedir.",
-     "İrlanda ve Kıbrıs Schengen bölgesinde değildir; oralarda geçen günler bu 90 güne eklenmez (bu ülkelerin kendi giriş kuralları geçerlidir)."]),
+     "İrlanda, Kıbrıs ve Birleşik Krallık Schengen bölgesinde değildir; oralarda geçen günler bu 90 güne eklenmez (kendi giriş kuralları geçerlidir).",
+     "Monako, San Marino, Vatikan ve Andorra'da geçen günlerin nasıl sayılacağını Avrupa Komisyonu'nun hesaplayıcı belgeleri açıkça yazmıyor. Bu ülkelerde kalacaksan ilgili ülkenin resmî makamına danış."]),
    ("Bu hesap kimin için?", ["Schengen'e vizesiz giren her pasaport sahibi ve kısa süreli (C tipi) Schengen vizesiyle gelenler için. Vizen varsa vizedeki gün sayısı ve geçerlilik tarihleri de ayrıca sınırdır; ikisinden hangisi önce dolarsa o geçerlidir.",
-     "Bir Schengen ülkesinin oturma izni ya da ulusal uzun süreli (D tipi) vizesiyle o ülkede geçen günler bu hesaba girmez. Bazı ülkelerin bazı pasaportlarla yaptığı ikili vize muafiyeti anlaşmaları o ülkede ek kalışa izin verebilir; bunu yalnız ilgili ülkenin resmî makamı teyit edebilir.",
-     "Avrupa Birliği'nin Giriş/Çıkış Sistemi (EES), sınırda giriş ve çıkışları dijital olarak kaydeder ve kalış süresini otomatik hesaplar. Bu araç bir ön kontrol içindir; sınırdaki karar resmî kayıtlara göre verilir."])],
+     "Bir Schengen ülkesinin oturma izni ya da ulusal uzun süreli (D tipi) vizesiyle geçen günler bu hesaba girmez.",
+     "Brezilya pasaportu için AB'nin vize muafiyeti anlaşması \"6 ayda 3 ay\" tanımını kullanır; Komisyon bu pasaportla hesaplayıcıyı önermez. Sınır Polisleri El Kitabı (2022) aynı durumu Bahamalar, Saint Kitts ve Nevis, Mauritius ve Seyşeller için de yazar.",
+     'Bazı Schengen ülkelerinin, Schengen\'den önce imzaladığı ikili vize muafiyeti anlaşmaları, 90 gün dolduktan sonra <b>yalnız o ülkede</b> ek kalışa izin verebilir. Uzatma en geç 90. günün son iş gününde istenmeli ve çıkış o ülkenin dış sınırından yapılmalıdır. Komisyon\'un yayımladığı son liste 2019 tarihlidir (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52019XC0408(02)" rel="noopener" target="_blank">2019/C 130/07</a>); güncel durumu ilgili ülkenin resmî makamından teyit et.',
+     "Avrupa Birliği'nin Giriş/Çıkış Sistemi (EES) 10 Nisan 2026'dan beri tüm dış sınır kapılarında giriş ve çıkışları dijital olarak kaydeder. Bu araç bilgi amaçlıdır; bağlayıcı hesap sınırdaki EES kaydına göre yapılır ve kurala uyma sorumluluğu yolcudadır."])],
   sss=[("Schengen'de 90 gün nasıl hesaplanır?", "Kontrol ettiğin günden geriye 180 günlük dönem alınır (kontrol günü dahil) ve bu dönemde Schengen'de geçirdiğin günler sayılır. Toplam 90'ı geçmemeli. Giriş ve çıkış günleri de sayılır."),
        ("Giriş ve çıkış günü sayılır mı?", "Evet. Resmî hesapta giriş günü de çıkış günü de kalış günü sayılır."),
        ("90 günü doldurunca ne zaman tekrar girebilirim?", "Pencere her gün kaydığı için, 180 gün önceki kalış günlerin dönemden çıktıkça yeniden gün hakkı açılır. Aracın kontrol tarihini ileri alarak hangi tarihte kaç gün hakkın olduğunu görebilirsin."),
@@ -43,18 +51,23 @@ T = {
   ana="Home",
   lede="Visa-exempt travellers and holders of a short-stay Schengen visa may stay in the Schengen Area for <b>no more than 90 days in any 180-day period</b>. Enter your previous entry and exit dates; the calculator shows how many days you have used on a chosen date, how many are left and, if you enter on that date, the latest day you must leave.",
   ui=dict(gecmis="Your stays in the Schengen Area", giris="Entry", cikis="Exit", ekle="+ Add stay", sil="Remove", kontrol="Control date (today or your planned entry day)",
-    hesapla="Calculate", temizle="Clear all", kullanilan="Used in the last 180 days", kalan="Days left", gun="days",
+    hesapla="Calculate", temizle="Clear all", kullanilan="Used in the last 180 days", kalan="You can stay from this date", gun="days",
     pencere="Period counted: {a} – {b}", enGec="If you enter on this date you must leave by {d} at the latest ({n} days in a row).", yok="You cannot enter on this date: the 90 days in the 180-day period are used up. The earliest date you get a 1-day stay again is {d}.",
     asim="Warning: the 90-day limit appears to be exceeded on {d} ({n} days). Check your dates.", hata="In one stay the exit date is before the entry date.", bos="Enter at least one stay, or calculate with the control date only.",
-    cihaz="Your dates are stored only on this device and are not sent anywhere."),
+    cihaz="Your dates are stored only on this device and are not sent anywhere.",
+    ozel="For the passport you selected, the EU visa waiver agreement uses a \"3 months in 6 months\" definition; this calculation may be misleading. Ask the country's official authority.",
+    ees="This calculation is for information only. The binding count is made at the border from your Entry/Exit System (EES) record. Official calculator: ec.europa.eu/assets/home/visa-calculator"),
   bolumler=[
    ("How is the rule counted?", ["The rule is set out in Article 6 of the Schengen Borders Code (Regulation (EU) 2016/399): for each day of stay, the 180-day period preceding that day is considered, and the days in that period may not add up to more than 90. There is no fixed \"six months\"; the window moves forward one day every day.",
-     "<b>Entry and exit days both count.</b> A day on which you enter in the morning and leave in the evening counts as 1 day. Days in different Schengen countries are added together; changing country does not reset the count."]),
+     "<b>Entry and exit days both count.</b> A day on which you enter in the morning and leave in the evening counts as 1 day. Days in different Schengen countries are added together; changing country does not reset the count. After 90 days in a row outside the Schengen Area you can again stay up to 90 days."]),
    ("Which countries count?", [f"The Schengen Area has 29 countries: {ULKE['en']}. Bulgaria and Romania have been full members since 1 January 2025.",
-     "Ireland and Cyprus are not in the Schengen Area; days spent there are not added to the 90 days (their own entry rules apply)."]),
+     "Ireland, Cyprus and the United Kingdom are not in the Schengen Area; days spent there are not added to the 90 days (their own entry rules apply).",
+     "The European Commission's calculator documents do not say clearly how days in Monaco, San Marino, Vatican City and Andorra are counted. If you will stay there, ask that country's official authority."]),
    ("Who is this calculation for?", ["Any passport holder who enters the Schengen Area visa-free, and travellers with a short-stay (type C) Schengen visa. If you have a visa, the number of days and validity dates on the visa are a separate limit; whichever runs out first applies.",
-     "Days spent in a Schengen country on that country's residence permit or national long-stay (type D) visa do not count. Some countries have bilateral visa waiver agreements with certain passports that may allow an extra stay in that country; only that country's official authority can confirm this.",
-     "The EU Entry/Exit System (EES) records entries and exits digitally at the border and calculates the length of stay automatically. This calculator is for a preliminary check; the decision at the border is based on the official records."])],
+     "Days spent on a Schengen country's residence permit or national long-stay (type D) visa do not count.",
+     "For Brazilian passports the EU visa waiver agreement uses a \"3 months in 6 months\" definition, and the Commission does not recommend the calculator for them. The Practical Handbook for Border Guards (2022) says the same for the Bahamas, Saint Kitts and Nevis, Mauritius and Seychelles.",
+     'Some Schengen countries have bilateral visa waiver agreements, signed before Schengen, that may allow an extra stay <b>in that country only</b> after the 90 days. The extension must be requested by the last working day of the 90-day stay, and you must leave through that country\'s external border. The latest list published by the Commission dates from 2019 (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52019XC0408(02)" rel="noopener" target="_blank">2019/C 130/07</a>); confirm the current position with that country\'s official authority.',
+     "Since 10 April 2026 the EU Entry/Exit System (EES) has recorded entries and exits digitally at all external border crossings. This calculator is for information only; the binding count is made from your EES record at the border, and complying with the rule is the traveller's responsibility."])],
   sss=[("How are the 90 days in Schengen calculated?", "Take the 180-day period ending on the day you are checking (that day included) and count the days you spent in the Schengen Area in that period. The total must not exceed 90. Entry and exit days both count."),
        ("Do entry and exit days count?", "Yes. In the official calculation both the day of entry and the day of exit count as days of stay."),
        ("When can I return after using my 90 days?", "Because the window moves every day, days of stay older than 180 days drop out and you regain days. Move the control date forward in the calculator to see how many days you have on any date."),
@@ -79,15 +92,17 @@ function hesap(){var k=oku(),out=el("sch-sonuc");try{localStorage.setItem(K,JSON
  if(hata){out.innerHTML='<p class="kotu">'+U.hata+'</p>';out.hidden=false;return}
  var c=g(el("sch-c").value)||Math.floor(Date.now()/864e5);
  function say(d){var n=0;for(var i=d-179;i<=d;i++)if(gun[i])n++;return n}
- var h="",used=say(c),kal=Math.max(0,90-used);
+ var used=say(c),n=0;
  // Kontrol günü giriş günü sayılırsa: o gün dahil kesintisiz kalış
- var n=0;while(n<200){var d=c+n,s=0;for(var i=d-179;i<=d;i++)if(gun[i]||(i>=c&&i<=d))s++;if(s>90)break;n++}
- h+='<div class="satir"><div><div class="not">'+U.kullanilan+'</div><div class="buyuk">'+used+' '+U.gun+'</div></div><div><div class="not">'+U.kalan+'</div><div class="buyuk '+(kal>0?"iyi":"kotu")+'">'+kal+' '+U.gun+'</div></div></div>';
+ while(n<200){var d=c+n,s=0;for(var i=d-179;i<=d;i++)if(gun[i]||(i>=c&&i<=d))s++;if(s>90)break;n++}
+ var h="";
+ h+='<div class="satir"><div><div class="not">'+U.kullanilan+'</div><div class="buyuk">'+used+' '+U.gun+'</div></div><div><div class="not">'+U.kalan+'</div><div class="buyuk '+(n>0?"iyi":"kotu")+'">'+n+' '+U.gun+'</div></div></div>';
  h+='<p class="not">'+t(U.pencere,{a:f(c-179),b:f(c)})+'</p>';
  if(n>0)h+='<p><b>'+t(U.enGec,{d:f(c+n-1),n:n})+'</b></p>';
  else{var e=c;while(e<c+400){e++;var s2=0;for(var j=e-179;j<=e;j++)if(gun[j]||j===e)s2++;if(s2<=90)break}h+='<p class="kotu"><b>'+t(U.yok,{d:f(e)})+'</b></p>'}
  var ks=Object.keys(gun).map(Number).sort(function(a,b){return a-b});for(var q=0;q<ks.length;q++){var m=say(ks[q]);if(m>90){h+='<p class="kotu">'+t(U.asim,{d:f(ks[q]),n:m})+'</p>';break}}
- out.innerHTML=h;out.hidden=false}
+ var r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}if(r&&r.sel&&["BR","BS","KN","MU","SC"].indexOf(r.from)>=0)h+='<p class="kotu">'+U.ozel+'</p>';
+ h+='<p class="not">'+U.ees+'</p>';out.innerHTML=h;out.hidden=false}
 el("sch-ekle").onclick=function(){satir();};el("sch-hesapla").onclick=hesap;
 el("sch-temizle").onclick=function(){liste.innerHTML="";satir();el("sch-sonuc").hidden=true;try{localStorage.removeItem(K)}catch(e){}};
 el("sch-c").value=iso(Math.floor(Date.now()/864e5));

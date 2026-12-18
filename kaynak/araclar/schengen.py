@@ -5,7 +5,7 @@ Hesap tamamen tarayıcıda; girilen tarihler yalnız cihazda (localStorage vt-sc
 Kullanım: python3 kaynak/araclar/schengen.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'schengen-90-180' olmalı)"""
 import html, json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'schengen-90-180'
 KONTROL = '2026-12-18'
@@ -123,9 +123,9 @@ def govde(l):
     kay = f'<h2>{t["kaynakb"]}</h2><ul class="seo-kaynak">' + ''.join(
         f'<li><a href="{u_}" rel="noopener" target="_blank">{html.escape(a if l == "tr" else b)}</a></li>' for a, b, u_ in KAYNAK) + f'</ul><p class="seo-not">{t["kontrol_yazi"]}: {KONTROL}</p>'
     js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB'))
-    return CSS + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], t['sss']) + kay + js
+    return CSS + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('a', l), 'Kaynak' if l == 'tr' else 'Source') + kay + js
 
 for l in T:
-    sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(T[l]['sss'])])
+    sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(sss_yukle('a', l))])
 sitemap(R, SLUG)
 print('tr/en', SLUG, '+ sitemap')

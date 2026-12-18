@@ -27,10 +27,19 @@ def sayfa(R, l, slug, t, govde, ld_ek):
     os.makedirs(f'{R}/{l}/{slug}', exist_ok=True); open(f'{R}/{l}/{slug}/index.html', 'w', encoding='utf-8').write(s)
 
 def faq_ld(sss):
-    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in sss]}
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": x[0], "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', x[1])}} for x in sss]}
 
-def sss_html(baslik, sss):
-    return f'<h2>{html.escape(baslik)}</h2>' + ''.join(f'<details class="arac-sss"><summary>{html.escape(q)}</summary><p>{a}</p></details>' for q, a in sss)
+def sss_html(baslik, sss, kay='Kaynak'):
+    """sss: [soru, cevap(HTML), (isteğe bağlı) kaynak URL listesi]"""
+    def k(x):
+        if len(x) < 3 or not x[2]: return ''
+        return f'<br><span class="seo-kaynak">{kay}: ' + ' · '.join(f'<a href="{html.escape(u)}" rel="noopener" target="_blank">{html.escape(re.sub(r"^https?://(www\.)?", "", u).split("/")[0])}</a>' for u in x[2]) + '</span>'
+    return f'<h2>{html.escape(baslik)}</h2>' + ''.join(f'<details class="arac-sss"><summary>{html.escape(x[0])}</summary><p>{x[1]}{k(x)}</p></details>' for x in sss)
+
+def sss_yukle(arac, l):
+    """kaynak/araclar/sss.json: Duet 18.12.2026 SSS metinleri (resmî kaynaklı; tarihe bağlı cevaplar 1.1.2027'de yeniden kontrol)."""
+    import os
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sss.json'), encoding='utf-8'))[arac][l]
 
 def sitemap(R, slug):
     sm = open(f'{R}/sitemap.xml', encoding='utf-8').read()

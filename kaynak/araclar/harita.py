@@ -5,7 +5,7 @@ Veri: veri/pasaport/*.json (sitenin vize verisi, resmî kaynaklı) → veri/arac
 Vize verisi değişince bu betiği yeniden koş. Kullanım: python3 kaynak/araclar/harita.py <depo>"""
 import html, json, sys, os, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'visa-free-map'
 K = {'serbest_dolasim': 's', 'vizesiz': 'v', 'kapida': 'k', 'on_izin': 'o', 'evize': 'e', 'kosullu_evize': 'c', 'vize': 'x', 'ozel': 'z'}
@@ -124,10 +124,10 @@ def govde(l, d):
             f'<p id="vh-ozet"></p><h2>{u["liste"]}</h2><div id="vh-liste"></div><p class="not" id="vh-kontrol"></p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
     js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB')).replace('__LG__', json.dumps(l))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], t['sss']) + js
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + [t['sss'][i] for i in (1, 2)], 'Kaynak' if l == 'tr' else 'Source') + js
 
 d = veri()
 for l in T:
-    sayfa(R, l, SLUG, T[l], govde(l, d), [faq_ld(T[l]['sss'])])
+    sayfa(R, l, SLUG, T[l], govde(l, d), [faq_ld(sss_yukle('b', l) + [T[l]['sss'][i] for i in (1, 2)])])
 sitemap(R, SLUG)
 print('tr/en', SLUG, len(d['p']), 'pasaport')

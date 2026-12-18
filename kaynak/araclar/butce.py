@@ -7,7 +7,7 @@ Fiyat değişince (ör. 1.1.2027) burada ve fiyat-15-sehir.py'de birlikte günce
 (Booking yalnız CJ bölge pasaportuna, GetYourGuide önce, Viator ikinci). Kullanım: python3 kaynak/araclar/butce.py <depo>"""
 import html, json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'trip-budget'
 KONTROL = '2026-12-15'
@@ -169,7 +169,7 @@ def govde(l, seh, bk):
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
     js = (JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__S__', json.dumps(seh, ensure_ascii=False, separators=(',', ':')))
           .replace('__B__', json.dumps(bk, separators=(',', ':'))).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB')).replace('__LG__', json.dumps(l)))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], t['sss']) + js
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('c', l) + [t['sss'][i] for i in (0, 1, 2)], 'Kaynak' if l == 'tr' else 'Source') + js
 
 # Numbeo (kitle kaynaklı, resmî değil; Duet 18.12.2026): ucuz restoran, orta segment kişi başı (2 kişilik/2, hesap), kahve, sayfa adı, para, Numbeo güncelleme
 NB = {'paris': (18, 35, 4.91, 'Paris', 'EUR', '17.12.2026'), 'londra': (20, 38.55, 4.22, 'London', 'GBP', '16.12.2026'), 'roma': (16, 35, 1.73, 'Rome', 'EUR', '16.12.2026'), 'amsterdam': (20, 40, 4.04, 'Amsterdam', 'EUR', '17.12.2026'), 'prag': (238.5, 517, 80.39, 'Prague', 'CZK', '16.12.2026'), 'viyana': (16.9, 39.95, 4.61, 'Vienna', 'EUR', '14.12.2026'), 'berlin': (15, 34.1, 3.83, 'Berlin', 'EUR', '17.12.2026'), 'lizbon': (15, 27.5, 2.76, 'Lisbon', 'EUR', '17.12.2026'), 'madrid': (16, 32.5, 3.06, 'Madrid', 'EUR', '15.12.2026'), 'barselona': (15.75, 30, 2.92, 'Barcelona', 'EUR', '14.12.2026'), 'budapeste': (4500, 10335, 1091.29, 'Budapest', 'HUF', '17.12.2026'), 'atina': (15, 31, 3.67, 'Athens', 'EUR', '14.12.2026'), 'istanbul': (600, 1450, 221.48, 'Istanbul', 'TRY', '16.12.2026'), 'dublin': (20, 45, 4.41, 'Dublin', 'EUR', '16.12.2026'), 'floransa': (20, 34.5, 2, 'Florence', 'EUR', '14.12.2026')}
@@ -186,6 +186,6 @@ for s in SEH:
 bk = [{"u": o['url'], "p": o['yer']['pasaport']} for o in json.load(open(ORT, encoding='utf-8'))['ortaklar']
       if o.get('aktif') and o['id'].startswith('booking-') and o.get('yer', {}).get('pasaport')]
 for l in T:
-    sayfa(R, l, SLUG, T[l], govde(l, SEH, bk), [faq_ld(T[l]['sss'])])
+    sayfa(R, l, SLUG, T[l], govde(l, SEH, bk), [faq_ld(sss_yukle('c', l) + [T[l]['sss'][i] for i in (0, 1, 2)])])
 sitemap(R, SLUG)
 print('tr/en', SLUG, len(SEH), 'şehir,', len(bk), 'Booking bölgesi')

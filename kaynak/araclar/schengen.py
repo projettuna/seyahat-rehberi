@@ -47,7 +47,7 @@ T = {
        ("Bulgaristan, Romanya ve Hırvatistan sayılır mı?", "Evet. Üçü de Schengen üyesidir; buralarda geçen günler 90 güne eklenir."),
        ("İrlanda ve Kıbrıs sayılır mı?", "Hayır. İrlanda ve Kıbrıs Schengen bölgesinde değildir; buralarda geçen günler Schengen'in 90 gününe eklenmez.")],
   sssb="Sık sorulanlar", kaynakb="Kaynaklar", kontrol_yazi="Son kontrol"),
-'en': dict(baslik="Schengen 90/180-day calculator", title="Schengen 90/180 Calculator: How Many Days Do I Have Left? | VeroTrip",
+'en': dict(baslik="Schengen 90/180 calculator", title="Schengen 90/180 Calculator: How Many Days Do I Have Left? | VeroTrip",
   desc="Calculate how many days you have used in the Schengen Area and how long you can still stay. Enter your entry and exit dates; it applies the official 180-day rolling window. Free, no sign-up.",
   ana="Home",
   lede="Visa-exempt travellers and holders of a short-stay Schengen visa may stay in the Schengen Area for <b>no more than 90 days in any 180-day period</b>. Enter your previous entry and exit dates; the calculator shows how many days you have used on a chosen date, how many are left and, if you enter on that date, the latest day you must leave.",

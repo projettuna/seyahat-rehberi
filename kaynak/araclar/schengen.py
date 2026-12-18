@@ -28,6 +28,7 @@ T = {
     asim="Dikkat: {d} günü 90 gün sınırı aşılmış görünüyor ({n} gün). Tarihleri kontrol et.", hata="Bir kalışta çıkış tarihi girişten önce.", bos="En az bir kalış gir ya da yalnız kontrol tarihiyle hesapla.",
     cihaz="Tarihler yalnız bu cihazda saklanır; hiçbir yere gönderilmez.",
     ozel="Seçtiğin pasaport için AB'nin vize muafiyeti anlaşmasında \"6 ayda 3 ay\" tanımı geçiyor; bu hesap yanıltıcı olabilir. Ülkenin resmî makamına danış.",
+    ikili="Bazı pasaportlar bazı Schengen ülkelerinde ikili anlaşmayla ek kalış hakkına sahip olabilir. Bu yalnız o ülkede geçerlidir, 90. günden önce başvuru gerekir; güncel durumu ilgili ülkenin resmî makamından teyit et.", ikiliL="Komisyon listesi (son resmî liste 2019)",
     ees="Bu hesap bilgi amaçlıdır. Bağlayıcı hesap, sınırda Giriş/Çıkış Sistemi (EES) kaydına göre yapılır. Resmî hesaplayıcı: ec.europa.eu/assets/home/visa-calculator"),
   bolumler=[
    ("Kural nasıl sayılır?", ["Kural, Schengen Sınırlar Kodu'nun (Tüzük (AB) 2016/399) 6. maddesinde yazılıdır: her kalış günü için, o günden geriye doğru 180 günlük dönem dikkate alınır ve bu dönemdeki günlerin toplamı 90'ı geçemez. Yani sabit bir \"altı ay\" yoktur; pencere her gün bir gün kayar.",
@@ -56,6 +57,7 @@ T = {
     asim="Warning: the 90-day limit appears to be exceeded on {d} ({n} days). Check your dates.", hata="In one stay the exit date is before the entry date.", bos="Enter at least one stay, or calculate with the control date only.",
     cihaz="Your dates are stored only on this device and are not sent anywhere.",
     ozel="For the passport you selected, the EU visa waiver agreement uses a \"3 months in 6 months\" definition; this calculation may be misleading. Ask the country's official authority.",
+    ikili="Some passports may have an extra stay in some Schengen countries under a bilateral agreement. It applies only in that country and must be requested before day 90; confirm the current position with that country's official authority.", ikiliL="Commission list (latest official list: 2019)",
     ees="This calculation is for information only. The binding count is made at the border from your Entry/Exit System (EES) record. Official calculator: ec.europa.eu/assets/home/visa-calculator"),
   bolumler=[
    ("How is the rule counted?", ["The rule is set out in Article 6 of the Schengen Borders Code (Regulation (EU) 2016/399): for each day of stay, the 180-day period preceding that day is considered, and the days in that period may not add up to more than 90. There is no fixed \"six months\"; the window moves forward one day every day.",
@@ -102,7 +104,7 @@ function hesap(){var k=oku(),out=el("sch-sonuc");try{localStorage.setItem(K,JSON
  else{var e=c;while(e<c+400){e++;var s2=0;for(var j=e-179;j<=e;j++)if(gun[j]||j===e)s2++;if(s2<=90)break}h+='<p class="kotu"><b>'+t(U.yok,{d:f(e)})+'</b></p>'}
  var ks=Object.keys(gun).map(Number).sort(function(a,b){return a-b});for(var q=0;q<ks.length;q++){var m=say(ks[q]);if(m>90){h+='<p class="kotu">'+t(U.asim,{d:f(ks[q]),n:m})+'</p>';break}}
  var r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}if(r&&r.sel&&["BR","BS","KN","MU","SC"].indexOf(r.from)>=0)h+='<p class="kotu">'+U.ozel+'</p>';
- h+='<p class="not">'+U.ees+'</p>';out.innerHTML=h;out.hidden=false}
+ h+='<p class="not">'+U.ikili+' <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52019XC0408(02)" rel="noopener" target="_blank">'+U.ikiliL+'</a></p><p class="not">'+U.ees+'</p>';out.innerHTML=h;out.hidden=false}
 el("sch-ekle").onclick=function(){satir();};el("sch-hesapla").onclick=hesap;
 el("sch-temizle").onclick=function(){liste.innerHTML="";satir();el("sch-sonuc").hidden=true;try{localStorage.removeItem(K)}catch(e){}};
 el("sch-c").value=iso(Math.floor(Date.now()/864e5));

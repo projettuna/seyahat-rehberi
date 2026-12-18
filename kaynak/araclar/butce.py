@@ -24,7 +24,7 @@ SEH = [
       y=[["Kolezyum – Roma Forumu – Palatino", "Colosseum – Roman Forum – Palatine", 18, None], ["Vatikan Müzeleri", "Vatican Museums", 20, 22], ["Pantheon", "Pantheon", 7, None]]),
  dict(id="barselona", cc="ES", tr="Barselona", en="Barcelona", cur="EUR", tek=2.90, gun=12, hav=5.90, vergi=None,
       y=[["Sagrada Família", "Sagrada Família", 26, None], ["Park Güell", "Park Güell", 18, None]]),
- dict(id="amsterdam", cc="NL", tr="Amsterdam", en="Amsterdam", cur="EUR", tek=None, gun={"1": 23, "2": 34, "3": 44}, hav=None, vergi={"yuzde": 12.5},
+ dict(id="amsterdam", cc="NL", tr="Amsterdam", en="Amsterdam", cur="EUR", tek=3.40, gun=10, hav=None, vergi={"yuzde": 12.5}, t27={"tek": 3.70, "gun": 10.50},
       y=[["Rijksmuseum", "Rijksmuseum", 25, 26.50], ["Van Gogh Müzesi", "Van Gogh Museum", 25, None], ["Anne Frank Evi", "Anne Frank House", 16.50, 17]]),
  dict(id="prag", cc="CZ", tr="Prag", en="Prague", cur="CZK", tek=39, gun=150, hav=50, vergi={"kg": 50},
       y=[["Prag Kalesi", "Prague Castle", 450, None], ["Yahudi Müzesi", "Jewish Museum in Prague", 600, None]]),
@@ -37,7 +37,7 @@ SEH = [
  dict(id="madrid", cc="ES", tr="Madrid", en="Madrid", cur="EUR", tek=2, gun=10.30, hav=None, vergi=None,
       y=[["Prado Müzesi", "Prado Museum", 15, None], ["Reina Sofía Müzesi", "Reina Sofía Museum", 12, None], ["Kraliyet Sarayı", "Royal Palace", 18, None]]),
  dict(id="budapeste", cc="HU", tr="Budapeşte", en="Budapest", cur="HUF", tek=500, gun=2750, hav=2500, vergi=None,
-      y=[["Güzel Sanatlar Müzesi", "Museum of Fine Arts", 5800, None], ["Macar Ulusal Müzesi", "Hungarian National Museum", 1500, None]]),
+      y=[["Güzel Sanatlar Müzesi", "Museum of Fine Arts", 5800, None], ["Macar Ulusal Müzesi", "Hungarian National Museum", 1500, None], ["Macaristan Parlamentosu (AB/AEA dışı)", "Hungarian Parliament (non-EU/EEA)", 14000, None]], n=["parlamento"]),
  dict(id="atina", cc="GR", tr="Atina", en="Athens", cur="EUR", tek=1.20, gun=4.10, hav=5.50, vergi=None,
       y=[["Akropolis", "Acropolis", 30, None], ["Akropolis Müzesi", "Acropolis Museum", 20, None], ["Ulusal Arkeoloji Müzesi", "National Archaeological Museum", 20, None]]),
  dict(id="istanbul", cc="TR", tr="İstanbul", en="Istanbul", cur="TRY", tek=65, gun=615, hav=92.40, vergi=None,
@@ -67,11 +67,11 @@ T = {
     adTag="Reklam", adD="VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
     gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama ara: Booking.com",
     nb="Fikir vermesi için Numbeo ortalamaları (kitle kaynaklı, resmî değil; tahmini): ucuz restoran {a}, orta segment restoran kişi başı {b} (iki kişilik fiyatın yarısı), kahve {c}. Numbeo güncellemesi {d}.", nbYok="Bu şehir için yemek fiyatı verimiz yok.",
-    notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
+    notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", parlamento="Parlamento: AB/AEA dışı ziyaretçi tarifesi (AB/AEA vatandaşı 7.000 Ft).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
       ist="İstanbul: tek bilet kartsız tek geçiş fiyatıdır; günlük bilet Turistik İstanbulkart (1 gün). Galata Kulesi avroyla ayrı gösterilir.",
       baslangic="Dublin: Guinness ve Book of Kells için en düşük (başlangıç) fiyat alındı.", floransa="Floransa: günlük bilet yok, tek bilet × yolculuk sayısı; konaklama vergisi otel sınıfına göre 3,50–8 €, en yüksek alındı.",
       y27="1 Ocak 2027'den sonraki gezilerde yeni tarife kullanılır.", hav="Havalimanı yolu: verimizdeki en ucuz resmî seçenek.")),
-  bolumler=[("Hesap nasıl yapılıyor?", ["<b>Toplu taşıma:</b> şehirde 24 saatlik ya da günlük bilet varsa gün sayısı kadar alınır (Amsterdam ve Dublin'de çok günlük bilet katmanları kullanılır); yoksa tek bilet × günlük yolculuk sayısı. <b>Havalimanı:</b> verimizdeki en ucuz resmî yolla gidiş-dönüş. <b>Giriş ücretleri:</b> seçtiğin yerlerin tam yetişkin fiyatı. <b>Konaklama vergisi:</b> şehrin resmî tarifesi (kişi başı gece ya da oda fiyatının yüzdesi).",
+  bolumler=[("Hesap nasıl yapılıyor?", ["<b>Toplu taşıma:</b> şehirde 24 saatlik ya da günlük bilet varsa gün sayısı kadar alınır (Dublin'de çok günlük bilet katmanları kullanılır); yoksa tek bilet × günlük yolculuk sayısı. <b>Havalimanı:</b> verimizdeki en ucuz resmî yolla gidiş-dönüş. <b>Giriş ücretleri:</b> seçtiğin yerlerin tam yetişkin fiyatı. <b>Konaklama vergisi:</b> şehrin resmî tarifesi (kişi başı gece ya da oda fiyatının yüzdesi).",
       "Fiyatlar şehrin para biriminde gösterilir (Prag'da Kč, Budapeşte'de Ft, Londra'da £, İstanbul'da TL). Kur çevirisi yapmıyoruz; bankanın günlük kuru farklı olabilir."]),
     ("Neden otel ve yemek fiyatı vermiyoruz?", ["Otel ve restoran fiyatları tarihe, semte ve tercihe göre çok değişir; resmî bir kaynağı yoktur. Uydurma bir ortalama yerine kendi bulduğun fiyatı yazmanı istiyoruz. Konaklama fiyatına bakmak için şehir rehberindeki konaklama bölümünü kullanabilirsin."])],
   sss=[("Paris'te 3 gün kaça olur?", "Bu araçta Paris'i ve 3 günü seç: Navigo Jour günlük bileti, havalimanı treni ve Louvre/Eyfel giriş ücretleri resmî fiyatlarla toplanır; otel ve yemek tutarını sen eklersin."),
@@ -91,11 +91,11 @@ T = {
     adTag="Ad", adD="VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change.",
     gyg="{s}: tours and tickets on GetYourGuide", via="{s}: tours and activities on Viator", bk="Find a place to stay in {s}: Booking.com",
     nb="As a rough guide, Numbeo averages (crowd-sourced, not official; estimates): inexpensive restaurant {a}, mid-range restaurant per person {b} (half the price for two), coffee {c}. Numbeo updated {d}.", nbYok="We have no food price data for this city.",
-    notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",
+    notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", parlamento="Parliament: non-EU/EEA visitor price (EU/EEA citizens 7,000 Ft).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",
       ist="Istanbul: the single ticket is the price without a card; the day ticket is the Tourist İstanbulkart (1 day). Galata Tower is shown separately in euros.",
       baslangic="Dublin: the lowest (from) price is used for Guinness and the Book of Kells.", floransa="Florence: no day ticket, so single tickets × rides; tourist tax depends on hotel class (€3.50–8), the highest is used.",
       y27="For trips after 1 January 2027 the new fare is used.", hav="Airport journey: the cheapest official option in our data.")),
-  bolumler=[("How is it calculated?", ["<b>Public transport:</b> if the city has a 24-hour or day ticket, one per day is counted (multi-day ticket tiers in Amsterdam and Dublin); otherwise single tickets × rides per day. <b>Airport:</b> a return journey by the cheapest official option in our data. <b>Admission:</b> the full adult price of the places you tick. <b>Tourist tax:</b> the city's official rate (per person per night or a percentage of the room price).",
+  bolumler=[("How is it calculated?", ["<b>Public transport:</b> if the city has a 24-hour or day ticket, one per day is counted (multi-day ticket tiers in Dublin); otherwise single tickets × rides per day. <b>Airport:</b> a return journey by the cheapest official option in our data. <b>Admission:</b> the full adult price of the places you tick. <b>Tourist tax:</b> the city's official rate (per person per night or a percentage of the room price).",
       "Prices are shown in the local currency (Kč in Prague, Ft in Budapest, £ in London, TL in Istanbul). We do not convert currencies; your bank's rate on the day may differ."]),
     ("Why don't you give hotel and food prices?", ["Hotel and restaurant prices change a lot with dates, area and taste, and there is no official source for them. Instead of an invented average, we ask you to enter the price you find. To check accommodation, use the accommodation section of the city guide."])],
   sss=[("How much does 3 days in Paris cost?", "Choose Paris and 3 days here: the Navigo Jour day ticket, the airport train and Louvre/Eiffel Tower admission are added at official prices; you add your hotel and food."),
@@ -172,12 +172,14 @@ def govde(l, seh, bk):
     return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], t['sss']) + js
 
 # Numbeo (kitle kaynaklı, resmî değil; Duet 18.12.2026): ucuz restoran, orta segment kişi başı (2 kişilik/2, hesap), kahve, sayfa adı, para, Numbeo güncelleme
-NB = {'paris': (18, 35, 4.91, 'Paris', 'EUR', '17.12.2026'), 'londra': (20, 38.55, 4.22, 'London', 'GBP', '16.12.2026'), 'roma': (16, 35, 1.73, 'Rome', 'EUR', '16.12.2026'), 'amsterdam': (20, 40, 4.04, 'Amsterdam', 'EUR', '17.12.2026'), 'prag': (238.5, 517, 80.39, 'Prague', 'CZK', '16.12.2026'), 'viyana': (16.9, 39.95, 4.61, 'Vienna', 'EUR', '14.12.2026'), 'berlin': (15, 34.1, 3.83, 'Berlin', 'EUR', '17.12.2026'), 'lizbon': (15, 27.5, 2.76, 'Lisbon', 'EUR', '17.12.2026'), 'madrid': (16, 32.5, 3.06, 'Madrid', 'EUR', '15.12.2026'), 'budapeste': (4500, 10335, 1091.29, 'Budapest', 'HUF', '17.12.2026'), 'atina': (15, 31, 3.67, 'Athens', 'EUR', '14.12.2026'), 'istanbul': (600, 1450, 221.48, 'Istanbul', 'TRY', '16.12.2026'), 'dublin': (20, 45, 4.41, 'Dublin', 'EUR', '16.12.2026'), 'floransa': (20, 34.5, 2, 'Florence', 'EUR', '14.12.2026')}
+NB = {'paris': (18, 35, 4.91, 'Paris', 'EUR', '17.12.2026'), 'londra': (20, 38.55, 4.22, 'London', 'GBP', '16.12.2026'), 'roma': (16, 35, 1.73, 'Rome', 'EUR', '16.12.2026'), 'amsterdam': (20, 40, 4.04, 'Amsterdam', 'EUR', '17.12.2026'), 'prag': (238.5, 517, 80.39, 'Prague', 'CZK', '16.12.2026'), 'viyana': (16.9, 39.95, 4.61, 'Vienna', 'EUR', '14.12.2026'), 'berlin': (15, 34.1, 3.83, 'Berlin', 'EUR', '17.12.2026'), 'lizbon': (15, 27.5, 2.76, 'Lisbon', 'EUR', '17.12.2026'), 'madrid': (16, 32.5, 3.06, 'Madrid', 'EUR', '15.12.2026'), 'barselona': (15.75, 30, 2.92, 'Barcelona', 'EUR', '14.12.2026'), 'budapeste': (4500, 10335, 1091.29, 'Budapest', 'HUF', '17.12.2026'), 'atina': (15, 31, 3.67, 'Athens', 'EUR', '14.12.2026'), 'istanbul': (600, 1450, 221.48, 'Istanbul', 'TRY', '16.12.2026'), 'dublin': (20, 45, 4.41, 'Dublin', 'EUR', '16.12.2026'), 'floransa': (20, 34.5, 2, 'Florence', 'EUR', '14.12.2026')}
 KAY = kaynaklar()
 for s in SEH:
     s['k'] = KAY[s['id']]
     if s['id'] in NB:
         a, b, c, ad, cur, gun = NB[s['id']]; s['nb'] = [a, b, c, f'https://www.numbeo.com/cost-of-living/in/{ad}?displayCurrency={cur}', gun]
+    if s['id'] == 'amsterdam': s['k'] = s['k'] + [{'ad': 'GVB: Tarieven', 'url': 'https://www.gvb.nl/tarieven'}]
+    if s['id'] == 'budapeste': s['k'] = s['k'] + [{'ad': 'Hungarian Parliament: Admission fees (1.1.2026)', 'url': 'https://parlament.jegymester.hu/docs/parlament/2021/hungarian_parliament_admission_fees_01012026.pdf'}]
     if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': "Musée d'Orsay: Tarifs", 'url': 'https://www.musee-orsay.fr/fr/visite/tarifs'}]
     for y in s['y']:
         if len(y) == 4: y.append(None)

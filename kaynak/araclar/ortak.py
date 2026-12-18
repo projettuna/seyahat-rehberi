@@ -1,0 +1,59 @@
+"""Ücretsiz araç sayfaları için ortak kalıp (18.12.2026). Kalıp: aynı dildeki /kunye/ sayfası (baş, kabuk, altbilgi),
+hakkimizda.py ile aynı yöntem. Araç gövdesi <div class="wrap" id="seoblok"> içine yazılır; etkileşim satır içi betikle
+(CSP 'unsafe-inline' izinli, dış kaynak yok). Yalnız TR+EN. Yeni araç türü kaynak/seo/dizin.js TUR listesine eklenmeli."""
+import html, json, os, re, datetime
+BUGUN = datetime.date.today().isoformat()
+
+def sayfa(R, l, slug, t, govde, ld_ek):
+    """t: title, desc, baslik, ana. govde: article içi HTML. ld_ek: @graph'a eklenecek nesneler."""
+    s = open(f'{R}/{l}/kunye/index.html', encoding='utf-8').read()
+    eT = re.search(r'<title>([^<]*)</title>', s).group(1); eD = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
+    s = s.replace(eT, html.escape(t['title'])).replace(eD, html.escape(t['desc']))
+    s = re.sub(r'<link rel="alternate" hreflang="[a-zA-Z-]+" href="https://verotrip\.com/[a-z]{2}/kunye/">\n', '', s)
+    s = s.replace(f'/{l}/kunye/"', f'/{l}/{slug}/"').replace(f'/{l}/kunye/</', f'/{l}/{slug}/</')
+    s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">', f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">\n' + ''.join(
+        f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in ('tr', 'en')) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
+    url = f"https://verotrip.com/{l}/{slug}/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t['ana'], "item": f"https://verotrip.com/{l}/"},
+                                                        {"@type": "ListItem", "position": 2, "name": t['baslik'], "item": url}]},
+        {"@type": "WebApplication", "@id": url, "url": url, "name": t['baslik'], "description": t['desc'], "inLanguage": l, "dateModified": BUGUN,
+         "applicationCategory": "TravelApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "VeroTrip", "url": "https://verotrip.com/"}}] + ld_ek}
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>', s, count=1, flags=re.S)
+    s = re.sub(r'window\.VT_PAGE=\{[^<]*\};', lambda m: 'window.VT_PAGE=' + json.dumps({"path": f"/{l}/{slug}/", "key": "__yok", "title": t['title']}, ensure_ascii=False) + ';', s, count=1)
+    g = f'<article class="seo arac" id="arac-{slug}"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a></nav><h1>{html.escape(t["baslik"])}</h1>{govde}</article>'
+    s = re.sub(r'(<div class="wrap" id="seoblok">)<article class="seo">.*?</article>', lambda m: m.group(1) + g, s, count=1, flags=re.S)
+    os.makedirs(f'{R}/{l}/{slug}', exist_ok=True); open(f'{R}/{l}/{slug}/index.html', 'w', encoding='utf-8').write(s)
+
+def faq_ld(sss):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in sss]}
+
+def sss_html(baslik, sss):
+    return f'<h2>{html.escape(baslik)}</h2>' + ''.join(f'<details class="arac-sss"><summary>{html.escape(q)}</summary><p>{a}</p></details>' for q, a in sss)
+
+def sitemap(R, slug):
+    sm = open(f'{R}/sitemap.xml', encoding='utf-8').read()
+    alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/"/>' for x in ('tr', 'en'))
+    sm = re.sub(r'<url><loc>https://verotrip\.com/[a-z]{2}/' + re.escape(slug) + r'/</loc>.*?</url>\n', '', sm)
+    yeni = ''.join(f'<url><loc>https://verotrip.com/{l}/{slug}/</loc><lastmod>{BUGUN}</lastmod>{alt}</url>\n' for l in ('tr', 'en'))
+    sm = sm.replace('<url><loc>https://verotrip.com/tr/kunye/</loc>', yeni + '<url><loc>https://verotrip.com/tr/kunye/</loc>', 1)
+    open(f'{R}/sitemap.xml', 'w', encoding='utf-8').write(sm)
+
+# Araçların ortak görünümü (tema değişkenleri; açık/koyu tema uyumlu)
+CSS = """<style>
+.arac{max-width:760px}
+.arac-kutu{margin:16px 0 20px;padding:16px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:16px;background:var(--surface,var(--card,transparent))}
+.arac label{display:block;font-size:14px;font-weight:600;margin:0 0 4px}
+.arac input,.arac select{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.35));background:var(--bg,#fff);color:inherit;min-width:0;max-width:100%}
+.arac .satir{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 10px}
+.arac .satir>div{flex:1 1 140px}
+.arac button{font:inherit;font-size:15px;border-radius:999px;padding:9px 16px;border:1px solid var(--accent,#0b5cad);background:transparent;color:inherit;cursor:pointer}
+.arac button.ana{background:var(--accent,#0b5cad);color:#fff}
+.arac button.sil{border-color:var(--line,rgba(127,127,127,.35));padding:9px 12px}
+.arac-sonuc{margin:14px 0 0;padding:14px;border-radius:12px;background:var(--surface-2,var(--accent-soft,rgba(11,92,173,.07)))}
+.arac-sonuc .buyuk{font-size:28px;font-weight:700;line-height:1.2}
+.arac-sonuc .iyi{color:var(--ok,#17803d)}.arac-sonuc .kotu{color:var(--danger,#b3261e)}
+.arac-sss summary{cursor:pointer;font-weight:600;padding:8px 0}
+.arac .not{font-size:14px;color:var(--muted,#666)}
+</style>"""

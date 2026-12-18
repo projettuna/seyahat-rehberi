@@ -146,7 +146,7 @@ function renderChrome(){
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
   const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
   if (inP && hb0) hb0.before(th0, lp0);
-  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["rehberler", zu("rehberler"), "rehber"], ["araclar", zu("araclar"), "planlama"]].map(([id, t, ic])=>'<a href="'+(id==="araclar" ? "/"+aracL()+"/travel-tools/" : "#"+id)+'" data-s="'+id+'" title="'+esc(t)+'">'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
+  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["rehberler", zu("rehberler"), "rehber"], ["araclar", ({tr:"Araçlar",en:"Tools",de:"Tools",fr:"Outils",nl:"Tools",es:"Herramientas",it:"Strumenti",ru:"Сервисы",ar:"أدوات",zh:"工具",ja:"ツール"})[L]||"Tools", "planlama"]].map(([id, t, ic])=>'<a href="'+(id==="araclar" ? "/"+aracL()+"/travel-tools/" : "#"+id)+'" data-s="'+id+'" title="'+esc(t)+'">'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   if (inP) document.getElementById("mfoot").append(th0, lp0);
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));

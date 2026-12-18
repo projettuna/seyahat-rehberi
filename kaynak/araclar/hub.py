@@ -1,0 +1,28 @@
+"""Ücretsiz araçlar sayfası /tr|en/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; üç aracı tanıtır.
+Kullanım: python3 kaynak/araclar/hub.py <depo>. Yeni araç eklenince ARAC listesine ve vt.js ARAC3'e ekle."""
+import sys, os, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ortak import sayfa, sitemap, CSS
+R = sys.argv[1] if len(sys.argv) > 1 else '.'
+SLUG = 'travel-tools'
+ARAC = [
+    ('schengen-90-180', {'tr': ('Schengen 90/180 gün hesaplayıcı', 'Schengen bölgesinde vizesiz ya da kısa süreli vizeyle kalanlar için: giriş-çıkış tarihlerini gir, seçtiğin tarihte son 180 günde kaç gün kullandığını ve daha kaç gün kalabileceğini gör. Hesap, AB Schengen Sınırlar Kodu Madde 6 ve Avrupa Komisyonu kullanım kılavuzundaki örneklerle doğrulandı.'),
+                         'en': ('Schengen 90/180 calculator', 'For short stays in the Schengen area: enter your entry and exit dates and see how many days you have used in the last 180 days and how many more you can stay. The calculation follows Article 6 of the Schengen Borders Code and was checked against the European Commission user manual examples.')}),
+    ('visa-free-map', {'tr': ('Pasaportumla vizesiz nereye?', 'Pasaportunu seç; vizesiz, kapıda vize, e-vize ya da ön izin (ETA) gereken ülkeleri dünya haritasında ve listede gör. Veri, sitedeki pasaport sayfalarıyla aynı resmî kaynaklardan gelir; verisi olmayan ülkeler ayrıca işaretlenir.'),
+                       'en': ('Visa-free map', 'Pick your passport and see on a world map and in a list where you can go visa-free, with a visa on arrival, an e-visa or a travel authorisation (ETA). The data comes from the same official sources as our passport pages; countries without data are marked separately.')}),
+    ('trip-budget', {'tr': ('Gezi bütçe hesaplayıcı', '15 Avrupa şehri için toplu taşıma bileti ve önemli müzelerin giriş ücretleriyle gezi bütçeni çıkar; konaklama ve yemek tutarını sen girersin. Fiyatlar resmî işletme sayfalarından alınır, tarih belirtilir; 2027 zamları ayrıca işaretlidir.'),
+                     'en': ('Trip budget calculator', 'Estimate your trip budget for 15 European cities with public transport tickets and major museum entry fees; you enter accommodation and food. Prices come from official operator pages with a date, and 2027 increases are marked.')}),
+]
+T = {
+    'tr': {'title': 'Ücretsiz seyahat araçları: Schengen 90/180, vizesiz harita, bütçe | VeroTrip', 'desc': 'Schengen 90/180 gün hesaplayıcı, pasaportuna göre vizesiz ülkeler haritası ve Avrupa şehirleri için gezi bütçe hesaplayıcı. Ücretsiz, kayıt yok, resmî kaynaklı.',
+           'baslik': 'Ücretsiz seyahat araçları', 'ana': 'Ana sayfa', 'giris': 'Seyahatini planlarken işine yarayacak üç ücretsiz araç. Kayıt gerekmez; girdiğin bilgiler yalnız senin tarayıcında kalır. Her aracın altında kullandığımız resmî kaynaklar yazar.', 'ac': 'Aracı aç'},
+    'en': {'title': 'Free travel tools: Schengen 90/180, visa-free map, budget | VeroTrip', 'desc': 'Schengen 90/180 day calculator, a visa-free map for your passport and a trip budget calculator for European cities. Free, no sign-up, based on official sources.',
+           'baslik': 'Free travel tools', 'ana': 'Home', 'giris': 'Three free tools to help you plan a trip. No sign-up; what you enter stays in your own browser. Each tool lists the official sources it uses.', 'ac': 'Open the tool'},
+}
+for l in ('tr', 'en'):
+    t = T[l]
+    g = CSS + "<style>.arac-kutu h2{margin-top:0;padding-top:0;border:0}</style>" + f'<p>{html.escape(t["giris"])}</p>' + ''.join(
+        f'<div class="arac-kutu"><h2><a href="/{l}/{s}/">{html.escape(d[l][0])}</a></h2><p>{html.escape(d[l][1])}</p><p><a href="/{l}/{s}/">{t["ac"]} →</a></p></div>' for s, d in ARAC)
+    ld = [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/{s}/", "name": d[l][0]} for i, (s, d) in enumerate(ARAC)]}]
+    sayfa(R, l, SLUG, t, g, ld)
+sitemap(R, SLUG)

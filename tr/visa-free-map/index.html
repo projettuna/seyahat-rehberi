@@ -90,12 +90,12 @@ function ciz(){var svg=el("vh-svg"),h="";Object.keys(G).forEach(function(c){var 
 function boya(){var m=P?coz(P):{};[].forEach.call(el("vh-svg").querySelectorAll("path"),function(p){var c=p.getAttribute("data-c"),x=m[c];p.style.fill=c===P?"#0b5cad":x?RENK[x.d]:"";p.classList.toggle("sec",c===sel)})}
 function bilgi(c){sel=c;boya();var m=P?coz(P):{},x=m[c],h='<b>'+esc(ad(c))+'</b>';
  if(!P)h+='<p>'+U.secin+'</p>';else if(x){h+='<p><span class="vh-n" style="background:'+RENK[x.d]+'"></span>'+U.durum[x.d]+(x.s?' · '+U.sure+': '+esc(sure(x.s)):"")+'</p>'}else if(c!==P)h+='<p>'+U.veriYok+'</p>';
- if(D.u.indexOf(c)>=0)h+='<p><a href="/'+LG+'/ulke-'+c.toLowerCase()+'/">'+U.rehber+' →</a></p>';el("vh-bilgi").innerHTML=h}
+ if(D.u.indexOf(c)>=0)h+='<p><a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+U.rehber+' →</a></p>';el("vh-bilgi").innerHTML=h}
 function guncelle(){var m=coz(P),say={},top=0;SIRA.split("").forEach(function(k){say[k]=[]});Object.keys(m).forEach(function(c){say[m[c].d].push(c)});
  var hep=D.u.slice();Object.keys(G).forEach(function(c){if(hep.indexOf(c)<0)hep.push(c)});var yok=hep.filter(function(c){return !m[c]&&c!==P});
  el("vh-ozet").textContent=U.ozet.replace("{p}",ad(P)).replace("{v}",say.s.length+say.v.length).replace("{k}",say.k.length).replace("{e}",say.o.length+say.e.length+say.c.length).replace("{x}",say.x.length).replace("{n}",yok.length);
  var h="";SIRA.split("").forEach(function(k){var a=say[k];if(!a.length)return;a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)});
-  h+='<details'+(k==="v"||k==="s"?" open":"")+'><summary><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+' ('+a.length+')</summary><ul>'+a.map(function(c){return'<li>'+(D.u.indexOf(c)>=0?'<a href="/'+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(m[c].s?' <span class="not">'+esc(sure(m[c].s))+'</span>':"")+'</li>'}).join("")+'</ul></details>'});
+  h+='<details'+(k==="v"||k==="s"?" open":"")+'><summary><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+' ('+a.length+')</summary><ul>'+a.map(function(c){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(m[c].s?' <span class="not">'+esc(sure(m[c].s))+'</span>':"")+'</li>'}).join("")+'</ul></details>'});
  el("vh-liste").innerHTML=h;boya();if(sel)bilgi(sel);
  try{history.replaceState(null,"","?p="+P)}catch(e){}}
 var lg='<div class="vh-lej">'+"svkoex".split("").map(function(k){return'<span><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+'</span>'}).join("")+'<span><span class="vh-n vh-gri"></span>'+U.durum.n+'</span></div>';

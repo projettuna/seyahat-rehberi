@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
 const [,,DURUM,...EK]=process.argv;
 const ENCOK=Number(process.env.KANIT_EN_COK||15);
-const TARIH=/(date issued|issued|still current at|last updated|updated|page last reviewed|latest update|published|summary of latest changes|güncelleme)[^\n]{0,120}/ig;
+const TARIH=/(date issued|issued|still current at|last updated|updated|page last reviewed|latest update|published|summary of latest changes|güncelleme)[: \t]*\n?[ \t]*[^\n]{0,120}/ig;
 
 function adresler(){
   const s=new Set(EK.join(' ').split(/\s+/).filter(u=>/^https:\/\//.test(u)));

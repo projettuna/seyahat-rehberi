@@ -21,9 +21,25 @@ function adresler(){
       const f=String(d.fark||'');
       for(const m of f.matchAll(/\/foreign-travel-advice\/[a-z-]+/g))s.add('https://www.gov.uk'+m[0]);
       for(const m of f.matchAll(/https:\/\/(?:travel\.state\.gov|wwwnc\.cdc\.gov|www\.cdc\.gov|travel\.gc\.ca|www\.auswaertiges-amt\.de)\/[^\s"'<>)\]]+/g))s.add(m[0].replace(/[.,;]+$/,''));
+      if((d.id||'')==='tavsiye-us')for(const m of f.matchAll(/^\+\s*(?:<title>)?([A-Z][^<\n]+?) - Level \d/gm))s.add('abd:'+m[1].trim());
     }
   }
   return [...s].slice(0,ENCOK);
+}
+// ABD: travel.state.gov sayfaları GitHub sunucularına Cloudflare 403 veriyor (aşılmaz). Kanıt olarak nöbetçinin de okuduğu
+// resmî RSS'teki kayıt yazılır: başlıktaki "Level N", yayın tarihi (pubDate / "Date issued"), kaynak adresi, okuma saati (Hakan 21.12).
+const ABD_RSS='https://travel.state.gov/_res/rss/TAsTWs.xml';
+const abdUlke=u=>{const m=u.match(/travel\.state\.gov\/.*\/([a-z-]+?)-travel-advisory\.html/i);return m?m[1].replace(/-/g,' '):null};
+const temiz=x=>String(x||'').replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+function abdKayit(xml,ulke){
+  const n=ulke.toLowerCase();
+  for(const it of xml.split(/<item>/i).slice(1)){
+    const al=t=>{const m=it.match(new RegExp('<'+t+'[^>]*>([\\s\\S]*?)</'+t+'>','i'));return m?temiz(m[1]):''};
+    const baslik=al('title');if(!baslik.toLowerCase().startsWith(n+' - level'))continue;
+    const ac=al('description'),di=ac.match(/date issued:?\s*([^.;]{4,40})/i);
+    return {abd_baslik:baslik,seviye:(baslik.match(/Level (\d)/)||[])[1]||null,abd_sayfa:al('link'),yayin_tarihi:al('pubDate')||(di?di[1].trim():null)};
+  }
+  return null;
 }
 const ad=u=>u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,90);
 
@@ -35,9 +51,10 @@ const ad=u=>u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-
   const b=await chromium.launch();
   const ctx=await b.newContext({locale:'en-GB',viewport:{width:1280,height:900},userAgent:'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 VeroTrip-Nobetci'});
   const kf=path.join(dir,'kanit.json'),kayit=fs.existsSync(kf)?JSON.parse(fs.readFileSync(kf,'utf8')):[];
+  let abdXml=null,abdHttp=null;
   for(const url of liste){
     const p=await ctx.newPage(),k={url,okundu_utc:new Date().toISOString()};
-    try{
+    if(!url.startsWith('abd:'))try{
       const res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
       await p.waitForTimeout(2500);
       k.http=res?res.status():null;
@@ -48,8 +65,17 @@ const ad=u=>u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-
       await p.screenshot({path:path.join(dir,k.goruntu),fullPage:false});
     }catch(e){k.hata=String(e.message||e).replace(/\u001b\[[0-9;]*m/g,"").split("\n")[0].slice(0,200);}
     await p.close();
+    const ulke=url.startsWith('abd:')?url.slice(4):(k.http!==200?abdUlke(url):null);
+    if(ulke){
+      try{
+        if(abdXml===null){const r=await ctx.request.get(ABD_RSS,{timeout:45000});abdXml=r.ok()?await r.text():'';abdHttp=r.status();}
+        k.kaynak=ABD_RSS;k.kaynak_http=abdHttp;k.kaynak_okundu_utc=new Date().toISOString();
+        const a=abdXml&&abdKayit(abdXml,ulke);
+        if(a)Object.assign(k,a);else k.abd_not='RSS\'te "'+ulke+' - Level" kaydı bulunamadı';
+      }catch(e){k.abd_hata=String(e.message||e).split('\n')[0].slice(0,200);}
+    }
     kayit.push(k);
-    console.log('KANIT',k.http||'-',url,'|',(k.tarih_satirlari||[]).join(' / ')||k.hata||'');
+    console.log('KANIT',k.http||'-',url,'|',(k.tarih_satirlari||[]).join(' / ')||k.hata||'',k.abd_baslik?'| RSS: '+k.abd_baslik+' · '+(k.yayin_tarihi||'tarih yok'):(k.abd_not||k.abd_hata||''));
   }
   await b.close();
   fs.writeFileSync(kf,JSON.stringify(kayit,null,1));

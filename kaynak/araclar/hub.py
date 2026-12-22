@@ -16,6 +16,8 @@ ARAC = [
                       'en': ('World events calendar', 'Enter your travel dates and see which carnivals, festivals and sports events take place around the world. The first period is January–March 2027. Every date links to the organiser or official tourism body.')}),
     ('airport-to-city', {'tr': ('Havalimanından şehir merkezine ulaşım', 'Avrupa\'nın en yoğun havalimanlarından 25\'inde tren, metro, otobüs ve taksiyi süre ve fiyatla yan yana gör. Bütün bilgiler resmî sayfalardan; kaynak ve kontrol tarihi yazılı.'),
                          'en': ('Airport to city centre', 'Compare train, metro, bus and taxi by time and price at 25 of Europe\'s busiest airports. Everything comes from official pages, with sources and a check date.')}),
+    ('europe-vignettes', {'tr': ('Avrupa vinyet fiyatları', "Avusturya, İsviçre, Slovenya, Macaristan ve beş ülke daha: otomobil vinyeti kaç para, kaç gün geçerli, resmî satış sayfası hangisi? Gün sayını yaz, en uygun vinyeti gör."),
+                          'en': ('Europe vignette prices', 'Austria, Switzerland, Slovenia, Hungary and five more countries: what a car vignette costs, how long it lasts and which sales page is official. Enter your number of days to see the best option.')})
 ]
 T = {
     'tr': {'title': 'Ücretsiz seyahat araçları: Schengen 90/180, vizesiz harita, bütçe | VeroTrip', 'desc': 'Schengen 90/180 gün hesaplayıcı, pasaportuna göre vizesiz ülkeler haritası, gezi bütçe hesaplayıcı, etkinlik takvimi ve havalimanı ulaşımı. Ücretsiz, kayıt yok, resmî kaynaklı.',

@@ -44,6 +44,7 @@ const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım a
         const ms = [...document.querySelectorAll(".pg .plmap")];
         await Promise.race([Promise.all(ms.map(m => (window.plStatic ? plStatic(m) : Promise.resolve(false)).then(ok => ok || plMake(m)))), new Promise(r => setTimeout(r, 15000))]); // önce yayında üretilen sabit harita görseli (harita-uret.js)
         const im = [...document.querySelectorAll(".pg img")];
+        im.forEach(x => x.loading = "eager"); // sayfada tembel yüklenir (telefon boşuna indirmesin), PDF için hepsi gelsin
         await Promise.race([Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r); x.addEventListener("error", r); }))), new Promise(r => setTimeout(r, 15000))]);
         if (window.plFitAll) window.plFitAll();
         // Kadraj değişince yeni döşemeler iner: hepsi gelene kadar (en çok 12 sn) bekle.

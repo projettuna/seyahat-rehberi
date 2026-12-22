@@ -50,6 +50,7 @@ jobs:
           node kaynak/test/bayat-veri-test.js; k5=$?
           # Güncellik (Tuna 22.12): her fiyat, ücret ve saat kaydında resmî kaynak adresi ve kontrol tarihi zorunlu
           node kaynak/nobetci/guncellik.js --pr || k5=1
+          node kaynak/test/ustmenu-test.js || k5=1
           node kaynak/test/arama-test.js || k5=1
           node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
           echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
@@ -161,6 +162,8 @@ jobs:
             cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;
           ek)
             # Ortak yerleşimi (Tuna 5.12): ortaklar.json'daki her aktif ortak, 5 ülke ve şehir sayfalarının ilgili bölümünde
+            # Üst menü (Tuna 22.12): logo, sekmeler, arama ve pasaport adı 11 dilde üst üste binmez, kesilmez; yan yana koşar
+            node kaynak/test/ustmenu-test.js > ustmenu.log 2>&1 & um=$!
             node kaynak/test/ortak-test.js > ortak.log 2>&1; k4=$?; cat ortak.log; cat ortak.log >> "$GITHUB_STEP_SUMMARY"
             # Bayat veri (Tuna 5.12): önceki sürümle ziyaret edilmiş tarayıcıda yeni şehir sayfası ilk açılışta boş kalmamalı
             node kaynak/test/bayat-veri-test.js > bayat.log 2>&1; k6=$?; cat bayat.log; cat bayat.log >> "$GITHUB_STEP_SUMMARY"
@@ -170,7 +173,8 @@ jobs:
             node kaynak/nobetci/guncellik.js --pr > guncellik.log 2>&1 || k6=1; cat guncellik.log; cat guncellik.log >> "$GITHUB_STEP_SUMMARY"
             # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
             node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 )) ;;
+            wait $um; k8=$?; cat ustmenu.log; cat ustmenu.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k4 || k6 || k7 || k8 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

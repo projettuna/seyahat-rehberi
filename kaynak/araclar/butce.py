@@ -18,7 +18,7 @@ ORT = '/mnt/project-files/rehber/kaynak/ortaklar.json'
 SEH = [
  dict(id="paris", cc="FR", tr="Paris", en="Paris", cur="EUR", tek=2.55, gun=12.30, hav=14.00, vergi=None, t27={"tek": 2.60, "gun": 12.60, "hav": 14.90},
       y=[["Louvre", "Louvre", 32, None], ["Eyfel Kulesi (zirve)", "Eiffel Tower (top)", 36.70, None], ["Orsay Müzesi (online)", "Musée d'Orsay (online)", 16, None]], n=["louvre"]),
- dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.75, gun=8.90, hav=None, vergi=None,
+ dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.85, gun=8.90, hav=None, vergi=None,
       y=[["Tower of London", "Tower of London", 38.00, None], ["British Museum", "British Museum", 0, None], ["Natural History Museum", "Natural History Museum", 0, None]], n=["tavan"]),
  dict(id="roma", cc="IT", tr="Roma", en="Rome", cur="EUR", tek=1.50, gun=8.50, hav=8, vergi=None,
       y=[["Kolezyum – Roma Forumu – Palatino", "Colosseum – Roman Forum – Palatine", 18, None], ["Vatikan Müzeleri", "Vatican Museums", 20, 22], ["Pantheon", "Pantheon", 7, None]]),

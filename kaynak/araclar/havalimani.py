@@ -15,6 +15,22 @@ AY = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım A
 KD = datetime.date.fromisoformat(D['kontrol'])
 KONTROL = {'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
 
+# Ortak bağlantıları (22.12.2026): seçeneklerin altında, "Reklam" etiketli düz bağlantı; resmî fiyatların arasına girmez.
+# Omio yalnız hizmet verdiği ülkelerde ve ülkenin tren/otobüs sayfasına; adresler kaynak/rehber/ortaklar.json'dan.
+ORT = {o['id']: o for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['aktif']}
+def ortak(h, l):
+    x = []
+    k, o = ORT.get('kiwitaxi'), ORT.get('omio')
+    if k: x.append((k['url'], {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'}[l]))
+    if o and h['iso'] in o['yer']['ulke']:
+        p = o['derin']['s'].get(h['iso'])
+        x.append((o['derin']['u'].replace('{s}', p) if p else o['url'], {'tr': 'Şehirler arası tren ve otobüs (Omio)', 'en': 'Onward trains and coaches (Omio)'}[l]))
+    if not x: return ''
+    et, ac = {'tr': ('Reklam', 'Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
+              'en': ('Reklam · Advertisement', 'If you buy through these links we earn a commission; your price does not change.')}[l]
+    return (f'<div class="hv-s hv-r"><span class="vt-ad-tag">{et}</span><p>' + ' · '.join(f'<a href="{e(u)}" target="_blank" rel="sponsored nofollow noopener">{e(a)} ↗</a>' for u, a in x)
+            + f'</p><p class="not">{ac}</p></div>')
+
 T = {
 'tr': dict(baslik="Havalimanından şehir merkezine ulaşım", title="Havalimanından Şehir Merkezine: 25 Avrupa Havalimanı, Süre ve Fiyat | VeroTrip",
   desc="Londra, Paris, Roma, Barselona, İstanbul ve 20 havalimanı daha: şehir merkezine tren, metro, otobüs ve taksi süreleri, güncel bilet fiyatları ve resmî kaynaklar.",
@@ -86,7 +102,7 @@ def kart(h, l, t):
               + f'<p>{e(s["bilgi"][l])}</p><p class="seo-kaynak">{t["kaynak"]}: {kay}</p></div>')
     n = f'<p>{e(h["not"][l])}</p>' if h['not'] else ''
     r = f'<p><a href="/{l}/ulke-{h["iso"].lower()}/{h["rehber"]}/">{e(t["rehber"].format(s=h["sehir"][l]))} →</a></p>' if h['rehber'] else ''
-    return f'<section class="arac-kutu hv" id="{h["kod"].lower()}"><h2>{e(etiket(h, l))}</h2>{n}{g}{r}</section>'
+    return f'<section class="arac-kutu hv" id="{h["kod"].lower()}"><h2>{e(etiket(h, l))}</h2>{n}{g}{ortak(h, l)}{r}</section>'
 
 def govde(l):
     t = T[l]; hs = sira(l)

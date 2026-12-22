@@ -502,7 +502,9 @@ const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span
 // Veri: Türk pasaportu -> tüm ülkeler (ULKE.vt), tüm pasaportlar -> Türkiye (ULKE.vg), diğer hedefler İçerik'in veri/rotalar/<dosya>.json'u (tıklanınca yüklenir).
 const VPATH = location.protocol==="file:" ? "veri/" : "/veri/";
 const RT = {files:{}};
-const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).catch(()=>null));
+// "sonra": tarihi belli gelecek kural (gecerli_baslangic ile). Günü gelince eski kuralın yerine geçer.
+const rtSonra = j => { const h = j && (j.hedefler || j.pasaportlar), b = new Date().toISOString().slice(0,10); if (h) for (const k in h) { const s = h[k] && h[k].sonra; if (s && s.gecerli_baslangic <= b) h[k] = {...h[k], gecerli_bitis:null, sonra:null, ...s}; } return j; };
+const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).then(rtSonra).catch(()=>null));
 let RS = {}; try { RS = JSON.parse(localStorage.getItem("vt-rota")||"{}") || {}; } catch(e) {}
 // Pasaport yalnız ziyaretçi seçtiyse tutulur ("sel":1). Eski sürümlerin dil/saat dilimi/konumdan tahmin edip kaydettiği pasaport silinir.
 const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||"", sel:RS.from?1:0, tur:RS.tur||""})); } catch(e) {} };

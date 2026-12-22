@@ -1574,3 +1574,8 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 :root:not([data-theme="light"]) :is(.nd-et,.cblock time){color:#a9bccb}
 :root:not([data-theme="light"]) :is(.skip,.cicsb,.arac-kutu .ana){background:#2468b8;color:#fff}
 }
+/* Sayfa çizilene kadar alt bilgi yukarıda durup sonra aşağı zıplıyordu (düzen kayması 0,54–1,03) */
+@media screen{#view{min-height:calc(100vh - 110px)}}
+/* PDF: sayfa sonunda bölünen kutunun kenarı yuvarlak ve boşluklu kalsın; acil numaralar tek parça */
+@media print{.pg .pg-box{-webkit-box-decoration-break:clone;box-decoration-break:clone}.pg .pg-box.pg-big,.pg .pg-box:has(>.pg-acil){break-inside:avoid!important}}
+.cph img[src*="/foto/fr-"]{object-position:50% 14%}

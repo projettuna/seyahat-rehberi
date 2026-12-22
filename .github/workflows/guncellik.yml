@@ -1,0 +1,71 @@
+# Güncellik denetimi (22.12.2026, Tuna: "arka planda güncellik hep kontrol edilmeli").
+# Nöbetçinin (02:50 UTC) o gün okuduğu resmî kaynak metinlerini rehber verisindeki her fiyat/ücret/saat kaydıyla karşılaştırır:
+# kaynakta artık geçmeyen tutar, tarihi gelip geçmiş "…'den itibaren" notu, süresi dolan kontrol, aynı bilginin iki yerde
+# farklı yazılması, eksik kaynak. Vize tablosu için: hedefin resmî vize sayfalarını her gün okur, son kontrolden sonra
+# değişen sayfayı, 30 günü geçen kontrolü ve bitmiş ya da 10 gün içinde bitecek tarihli kuralı listeler. Sonuç "Güncellik: bakılacak kayıtlar" issue'sunda; temizse issue kapanır.
+# Durum "nobetci-durum" dalında guncellik/durum.json. Token harcamaz; site (main) değişmez.
+name: Güncellik
+on:
+  schedule:
+    - cron: "40 4 * * *"   # her gün 07:40 İstanbul, nöbetçi okumasından sonra
+  workflow_dispatch:
+permissions: {}
+concurrency: guncellik
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # yalnız nobetci-durum dalındaki guncellik/ klasörü
+      issues: write     # "Güncellik: bakılacak kayıtlar"
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Resmî vize sayfalarını oku
+        env:
+          DEPO_ADRESI: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+          BUTCE_DK: 25
+        run: |
+          # Vize tablosunun (veri/rotalar) kaynak adresleri; robots.txt'ye uyulur, bot koruması zorlanmaz ("okunamadi" kalır)
+          git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
+          mkdir -p /tmp/vize && cp -r /tmp/durum/guncellik/vize/. /tmp/vize/ 2>/dev/null || true
+          ADRESLER="$(node kaynak/nobetci/guncellik.js --vize-adresler)" node kaynak/nobetci/kaynak-oku-liste.js /tmp/vize-liste.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node kaynak/nobetci/parmakizi.js /tmp/vize-liste.json /tmp/vize | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Tara ve durumu kaydet
+        id: t
+        env:
+          DEPO_ADRESI: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          for deneme in 1 2 3 4 5 6; do
+            rm -rf /tmp/durum && git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
+            mkdir -p /tmp/durum/guncellik/vize && cp -r /tmp/vize/. /tmp/durum/guncellik/vize/
+            node kaynak/nobetci/guncellik.js /tmp/durum | tee ozet.txt
+            cd /tmp/durum
+            git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
+            git add -A guncellik && git commit -qm "Güncellik $(date -u +%F)" || { cd "$GITHUB_WORKSPACE"; break; }
+            if git push -q origin HEAD:nobetci-durum; then cd "$GITHUB_WORKSPACE"; break; fi
+            cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 20 + 5))
+          done
+          cat guncellik-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          grep -q "kaynak değişti 0, tarihi geçti 0, süresi doldu 0, olası çelişki [0-9]*, kaynak/tarih eksik 0, elle sırası 0\\." ozet.txt && echo "temiz=1" >> "$GITHUB_OUTPUT" || echo "temiz=0" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: guncellik-sonuc, path: guncellik-sonuc.json, retention-days: 30 }
+      - name: Issue aç / güncelle / kapat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEMIZ: ${{ steps.t.outputs.temiz }}
+        run: |
+          t="Güncellik: bakılacak kayıtlar"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$t\"" --json number,title -q ".[] | select(.title==\"$t\") | .number" | head -1)
+          if [ "$TEMIZ" = "1" ]; then
+            [ -n "$n" ] && gh issue close "$n" -R "$GITHUB_REPOSITORY" -c "$(cat ozet.txt)"
+            exit 0
+          fi
+          if [ -n "$n" ]; then gh issue edit "$n" -R "$GITHUB_REPOSITORY" -F guncellik-sonuc.md
+          else gh issue create -R "$GITHUB_REPOSITORY" -t "$t" -F guncellik-sonuc.md; fi

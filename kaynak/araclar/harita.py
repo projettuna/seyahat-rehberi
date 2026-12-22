@@ -124,7 +124,7 @@ def govde(l, d):
             f'<button type="button" id="vh-paylas">{u["paylas"]}</button></div>'
             f'<div class="vh-harita"><svg id="vh-svg" viewBox="-180 -84 360 144" role="img" aria-label="{html.escape(t["baslik"])}"></svg><div id="vh-yuk">{u["yuk"]}</div></div>'
             f'<div id="vh-lejant"></div><div class="arac-sonuc" id="vh-bilgi" aria-live="polite">{u["bos"]}</div>'
-            f'<p id="vh-ozet"></p><h2>{u["liste"]}</h2><div id="vh-liste"></div><p class="not" id="vh-kontrol"></p></div>')
+            f'<p id="vh-ozet"></p><p><a href="/{l}/visa-free-together/">{"Farklı pasaportlarla mı gezeceksiniz? Birlikte vizesiz ülkeleri görün" if l == "tr" else "Travelling with other passports? See where you can all go visa-free"} →</a></p><h2>{u["liste"]}</h2><div id="vh-liste"></div><p class="not" id="vh-kontrol"></p><p class="not"><a href="/{l}/open-visa-data/">{"Bu veriyi indir (CSV, JSON)" if l == "tr" else "Download this data (CSV, JSON)"}</a></p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
     js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB')).replace('__LG__', json.dumps(l))
     return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + [t['sss'][i] for i in (1, 2)], 'Kaynak' if l == 'tr' else 'Source') + js
@@ -134,3 +134,6 @@ for l in T:
     sayfa(R, l, SLUG, T[l], govde(l, d), [faq_ld(sss_yukle('b', l) + [T[l]['sss'][i] for i in (1, 2)])])
 sitemap(R, SLUG)
 print('tr/en', SLUG, len(d['p']), 'pasaport')
+# Aynı veriden üretilen açık veri dosyaları da birlikte yenilensin
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acik_veri.py'), R], check=True)

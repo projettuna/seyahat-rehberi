@@ -2,7 +2,7 @@
 // Kullanım: node kaynak/kalite/dis-baglanti.js [kök=.]   Çıktı: dis-baglanti.json + dis-baglanti.md
 // Sayfalar 11 dilde aynı bağlantıları taşıdığı için yalnız tr/ + app/m + veri/ + kaynak/**/*.json taranır.
 // Sınıflar: kirik (404/410, alan adı yok, bağlantı reddi), engel (401/403/429/451: bot engeli olabilir, elle bakılır),
-// sunucu (5xx), zaman (zaman aşımı), ok (2xx/3xx).
+// yumusak404 (200 ama "bulunamadı" sayfası), yon-ana / yon-alan (ana sayfaya / başka alana yönlendi), sunucu (5xx), zaman (zaman aşımı), ok (2xx/3xx).
 const fs = require('fs'), path = require('path');
 const KOK = path.resolve(process.argv[2] || '.');
 const KAPSAM = ['tr', 'app/m', 'veri', 'kaynak', 'gom'];
@@ -34,26 +34,34 @@ for (const k of KAPSAM) for (const f of dosyalar(path.join(KOK, k))) {
   }
 }
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 VeroTrip-link-check';
+// 22.12.2026: doğrudan GET. 200 dönen ama aslında "sayfa bulunamadı" gösteren (yumuşak 404) ve ana sayfaya ya da
+// başka siteye yönlendirilen adresler de yakalanır; yalnız durum koduna bakmak bunları "ok" sayıyordu.
+const YUMUSAK = /<title[^>]*>[^<]*(\b404\b|not found|page introuvable|nicht gefunden|no encontrad|non trovata|niet gevonden|sayfa bulunamad|nem található|nenalezen|nie znalezion|stranica nije|не найден)/i;
+const yolu = u => { try { return new URL(u).pathname.replace(/\/(index\.\w+)?$/, ''); } catch { return ''; } };
+const alani = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; } };
+function yon(u, son) { // '' | 'ana' (derin adres ana sayfaya düştü) | 'alan' (başka alan adına gitti)
+  if (!son || son === u) return '';
+  if (yolu(u).length > 3 && /^(\/[a-z]{2}([-_][a-z]{2})?)?$/i.test(yolu(son))) return 'ana';
+  return alani(u) !== alani(son) ? 'alan' : '';
+}
 async function dene(u) {
-  for (const method of ['HEAD', 'GET']) {
+  let sonHata = 'bilinmiyor';
+  for (let k = 0; k < 2; k++) {
     const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 20000);
     try {
-      const r = await fetch(u, { method, redirect: 'follow', signal: ac.signal, headers: { 'user-agent': UA, 'accept': '*/*' } });
-      clearTimeout(t);
-      if (method === 'HEAD' && [403, 404, 405, 429, 501].includes(r.status)) continue; // HEAD'i sevmeyen sunucular
-      return { durum: r.status, son: r.url };
-    } catch (e) {
-      clearTimeout(t);
-      if (method === 'HEAD') continue;
-      return { durum: 0, hata: e.name === 'AbortError' ? 'zaman' : (e.cause && e.cause.code) || e.message };
-    }
+      const r = await fetch(u, { redirect: 'follow', signal: ac.signal, headers: { 'user-agent': UA, 'accept': '*/*' } });
+      const o = { durum: r.status, son: r.url, yon: r.ok ? yon(u, r.url) : '' };
+      if (r.ok && /html/.test(r.headers.get('content-type') || '')) { if (YUMUSAK.test((await r.text()).slice(0, 200000))) o.yumusak = true; }
+      else ac.abort();
+      clearTimeout(t); return o;
+    } catch (e) { clearTimeout(t); sonHata = e.name === 'AbortError' ? 'zaman' : (e.cause && e.cause.code) || e.message; }
   }
-  return { durum: 0, hata: 'bilinmiyor' };
+  return { durum: 0, hata: sonHata };
 }
 // Tarayıcıda elle doğrulandı (15.12.2026): sunucu 404/DNS hatası veriyor ama ziyaretçi sayfayı görüyor.
 // kotor.travel tek sayfalık uygulama (doğrudan adreste 404 durum kodu, içerik geliyor); cd.mfa.gov.tr yalnız Türkiye'den çözülüyor.
 const ELLE_OK = [/^https:\/\/kotor\.travel\/visitors-info$/, /^https:\/\/cd\.mfa\.gov\.tr\//];
-const sinif0 = r => r.durum >= 200 && r.durum < 400 ? 'ok' : [404, 410].includes(r.durum) ? 'kirik'
+const sinif0 = r => r.durum >= 200 && r.durum < 400 ? (r.yumusak ? 'yumusak404' : r.yon ? 'yon-' + r.yon : 'ok') : [404, 410].includes(r.durum) ? 'kirik'
   : [401, 403, 429, 451].includes(r.durum) ? 'engel' : r.durum >= 500 ? 'sunucu'
   : r.hata === 'zaman' ? 'zaman' : /UNABLE_TO_VERIFY_LEAF_SIGNATURE/.test(r.hata || '') ? 'sertifika' // ara sertifika eksik: Node açmaz, tarayıcılar çoğunlukla açar
   : /ENOTFOUND|ECONNREFUSED|EAI_AGAIN|CERT|ERR_TLS|UNABLE_TO_VERIFY/.test(r.hata || '') ? 'kirik' : 'zaman';
@@ -81,12 +89,12 @@ const parcaOf = u => { let h = ''; try { h = new URL(u).host; } catch {} let x =
   sonuc.sort((a, b) => a.sinif.localeCompare(b.sinif) || a.url.localeCompare(b.url));
   const say = {}; for (const r of sonuc) say[r.sinif] = (say[r.sinif] || 0) + 1;
   fs.writeFileSync('dis-baglanti.json', JSON.stringify({ tarih: new Date().toISOString(), toplam: sonuc.length, say, sonuc }, null, 1));
-  const satir = r => `| ${r.sinif} | ${r.durum || r.hata} | ${r.url} | ${(r.dosya || []).join(', ')} |`;
+  const satir = r => `| ${r.sinif} | ${r.durum || r.hata} | ${r.url}${r.yon ? ' → ' + r.son : ''} | ${(r.dosya || []).join(', ')} |`;
   const md = [`# Dış bağlantı taraması (${new Date().toISOString().slice(0, 16)}Z)`, '',
     `Toplam ${sonuc.length} farklı URL. ` + Object.entries(say).map(([k, v]) => `${k}: ${v}`).join(', '), '',
-    'kirik = sahibine 48 saat; engel/zaman/sunucu/sertifika = Kalite tarayıcıyla elle bakar; elle-ok = tarayıcıda doğrulandı.', '',
+    'kirik = sahibine 48 saat; yumusak404/yon-*/engel/zaman/sunucu/sertifika = Kalite tarayıcıyla elle bakar; elle-ok = tarayıcıda doğrulandı.', '',
     '| sınıf | durum | URL | dosya |', '|---|---|---|---|', ...sonuc.filter(r => r.sinif !== 'ok').map(satir)].join('\n');
   fs.writeFileSync('dis-baglanti.md', md);
   console.log(md.split('\n').slice(0, 4).join('\n'));
-  for (const r of sonuc) if (['kirik', 'sunucu', 'zaman', 'sertifika'].includes(r.sinif)) console.log('SONUC ' + satir(r));
+  for (const r of sonuc) if (r.sinif !== 'ok') console.log('SONUC ' + satir(r));
 })();

@@ -1,5 +1,5 @@
 {
- "son_kontrol": "2026-11-29",
+ "son_kontrol": "2026-12-22",
  "kaynaklar": {
   "cdc": [
    "ABD CDC, Travel Health Notices",
@@ -152,6 +152,51 @@
   },
   {
    "lv": 2,
+   "h": "chik",
+   "yer": [
+    "CU"
+   ],
+   "bolge": "",
+   "t": "2026-12-10"
+  },
+  {
+   "lv": 2,
+   "h": "polio",
+   "yer": [
+    "GLOBAL"
+   ],
+   "bolge": "",
+   "t": "2026-12-09"
+  },
+  {
+   "lv": 2,
+   "h": "yf",
+   "yer": [
+    "VE"
+   ],
+   "bolge": "La Guaira",
+   "t": "2026-12-02"
+  },
+  {
+   "lv": 2,
+   "h": "yf",
+   "yer": [
+    "SS"
+   ],
+   "bolge": "Yei, Morobo",
+   "t": "2026-11-25"
+  },
+  {
+   "lv": 2,
+   "h": "chik",
+   "yer": [
+    "HN"
+   ],
+   "bolge": "El Paraíso",
+   "t": "2026-11-25"
+  },
+  {
+   "lv": 2,
    "h": "malaria",
    "yer": [
     "PA"
@@ -178,15 +223,6 @@
    ],
    "bolge": "",
    "t": "2026-10-16"
-  },
-  {
-   "lv": 2,
-   "h": "polio",
-   "yer": [
-    "GLOBAL"
-   ],
-   "bolge": "",
-   "t": "2026-09-23"
   },
   {
    "lv": 2,
@@ -254,21 +290,48 @@
   },
   {
    "lv": 1,
+   "h": "dengue",
+   "yer": [
+    "GLOBAL"
+   ],
+   "bolge": "",
+   "t": "2026-12-16"
+  },
+  {
+   "lv": 1,
+   "h": "nipah",
+   "yer": [
+    "IN"
+   ],
+   "bolge": "Telangana",
+   "t": "2026-12-16"
+  },
+  {
+   "lv": 1,
+   "h": "rmsf",
+   "yer": [
+    "MX"
+   ],
+   "bolge": "",
+   "t": "2026-12-10"
+  },
+  {
+   "lv": 1,
+   "h": "diph",
+   "yer": [
+    "SSA"
+   ],
+   "bolge": "",
+   "t": "2026-12-08"
+  },
+  {
+   "lv": 1,
    "h": "mdrtyph",
    "yer": [
     "SN"
    ],
    "bolge": "",
    "t": "2026-11-18"
-  },
-  {
-   "lv": 1,
-   "h": "dengue",
-   "yer": [
-    "GLOBAL"
-   ],
-   "bolge": "",
-   "t": "2026-11-10"
   },
   {
    "lv": 1,
@@ -301,15 +364,6 @@
    "lv": 1,
    "h": "diph",
    "yer": [
-    "SSA"
-   ],
-   "bolge": "",
-   "t": "2026-08-25"
-  },
-  {
-   "lv": 1,
-   "h": "diph",
-   "yer": [
     "HT"
    ],
    "bolge": "",
@@ -323,15 +377,6 @@
    ],
    "bolge": "",
    "t": "2026-06-04"
-  },
-  {
-   "lv": 1,
-   "h": "rmsf",
-   "yer": [
-    "MX"
-   ],
-   "bolge": "",
-   "t": "2025-12-23"
   },
   {
    "lv": 1,
@@ -379,7 +424,8 @@
     "paraty": "الحمى نظيرة التيفية",
     "diph": "الدفتيريا",
     "rmsf": "حمى جبال روكي المبقعة",
-    "measles": "الحصبة"
+    "measles": "الحصبة",
+    "nipah": "فيروس نيباه"
    },
    "_lv": {
     "4": "تجنب كل السفر",
@@ -389,7 +435,7 @@
    },
    "_yer": {
     "GLOBAL": "عالمي (بلدان كثيرة)",
-    "SSA": "أفريقيا جنوب الصحراء"
+    "SSA": "أفريقيا (عدة بلدان)"
    },
    "cdc": [
     "تنبيهات صحة المسافرين من CDC الأمريكية",
@@ -471,7 +517,8 @@
     "paraty": "Paratyphus",
     "diph": "Diphtherie",
     "rmsf": "Rocky-Mountain-Fleckfieber",
-    "measles": "Masern"
+    "measles": "Masern",
+    "nipah": "Nipah-Virus"
    },
    "_lv": {
     "4": "Alle Reisen vermeiden",
@@ -481,7 +528,7 @@
    },
    "_yer": {
     "GLOBAL": "Weltweit (viele Länder)",
-    "SSA": "Afrika südlich der Sahara"
+    "SSA": "Afrika (mehrere Länder)"
    },
    "cdc": [
     "Reisegesundheitshinweise der US-CDC",
@@ -563,7 +610,8 @@
     "paraty": "Paratyphoid fever",
     "diph": "Diphtheria",
     "rmsf": "Rocky Mountain spotted fever",
-    "measles": "Measles"
+    "measles": "Measles",
+    "nipah": "Nipah virus"
    },
    "_lv": {
     "4": "Avoid all travel",
@@ -573,7 +621,7 @@
    },
    "_yer": {
     "GLOBAL": "Global (many countries)",
-    "SSA": "Sub-Saharan Africa"
+    "SSA": "Africa (several countries)"
    },
    "cdc": [
     "US CDC travel health notices",
@@ -655,7 +703,8 @@
     "paraty": "Fiebre paratifoidea",
     "diph": "Difteria",
     "rmsf": "Fiebre manchada de las Montañas Rocosas",
-    "measles": "Sarampión"
+    "measles": "Sarampión",
+    "nipah": "Virus Nipah"
    },
    "_lv": {
     "4": "Evitar todo viaje",
@@ -665,7 +714,7 @@
    },
    "_yer": {
     "GLOBAL": "Mundial (muchos países)",
-    "SSA": "África subsahariana"
+    "SSA": "África (varios países)"
    },
    "cdc": [
     "Avisos de salud para viajeros de los CDC de EE. UU.",
@@ -747,7 +796,8 @@
     "paraty": "Fièvre paratyphoïde",
     "diph": "Diphtérie",
     "rmsf": "Fièvre pourprée des montagnes Rocheuses",
-    "measles": "Rougeole"
+    "measles": "Rougeole",
+    "nipah": "Virus Nipah"
    },
    "_lv": {
     "4": "Éviter tout voyage",
@@ -757,7 +807,7 @@
    },
    "_yer": {
     "GLOBAL": "Mondial (nombreux pays)",
-    "SSA": "Afrique subsaharienne"
+    "SSA": "Afrique (plusieurs pays)"
    },
    "cdc": [
     "Avis sanitaires aux voyageurs des CDC américains",
@@ -839,7 +889,8 @@
     "paraty": "Febbre paratifoide",
     "diph": "Difterite",
     "rmsf": "Febbre maculosa delle Montagne Rocciose",
-    "measles": "Morbillo"
+    "measles": "Morbillo",
+    "nipah": "Virus Nipah"
    },
    "_lv": {
     "4": "Evitare ogni viaggio",
@@ -849,7 +900,7 @@
    },
    "_yer": {
     "GLOBAL": "Mondiale (molti paesi)",
-    "SSA": "Africa subsahariana"
+    "SSA": "Africa (diversi paesi)"
    },
    "cdc": [
     "Avvisi sanitari per i viaggiatori dei CDC statunitensi",
@@ -931,7 +982,8 @@
     "paraty": "パラチフス",
     "diph": "ジフテリア",
     "rmsf": "ロッキー山紅斑熱",
-    "measles": "麻疹（はしか）"
+    "measles": "麻疹（はしか）",
+    "nipah": "ニパウイルス"
    },
    "_lv": {
     "4": "すべての渡航を避ける",
@@ -941,7 +993,7 @@
    },
    "_yer": {
     "GLOBAL": "世界（多くの国）",
-    "SSA": "サハラ以南アフリカ"
+    "SSA": "アフリカ（複数の国）"
    },
    "cdc": [
     "米国CDCの渡航者向け健康情報",
@@ -1023,7 +1075,8 @@
     "paraty": "Paratyfus",
     "diph": "Difterie",
     "rmsf": "Rocky Mountain spotted fever",
-    "measles": "Mazelen"
+    "measles": "Mazelen",
+    "nipah": "Nipahvirus"
    },
    "_lv": {
     "4": "Vermijd alle reizen",
@@ -1033,7 +1086,7 @@
    },
    "_yer": {
     "GLOBAL": "Wereldwijd (veel landen)",
-    "SSA": "Afrika ten zuiden van de Sahara"
+    "SSA": "Afrika (meerdere landen)"
    },
    "cdc": [
     "Reisgezondheidsmeldingen van de Amerikaanse CDC",
@@ -1115,7 +1168,8 @@
     "paraty": "Паратиф",
     "diph": "Дифтерия",
     "rmsf": "Пятнистая лихорадка Скалистых гор",
-    "measles": "Корь"
+    "measles": "Корь",
+    "nipah": "Вирус Нипах"
    },
    "_lv": {
     "4": "Избегать любых поездок",
@@ -1125,7 +1179,7 @@
    },
    "_yer": {
     "GLOBAL": "Весь мир (много стран)",
-    "SSA": "Африка южнее Сахары"
+    "SSA": "Африка (несколько стран)"
    },
    "cdc": [
     "Предупреждения CDC США для путешественников",
@@ -1207,7 +1261,8 @@
     "paraty": "Paratifo",
     "diph": "Difteri",
     "rmsf": "Kayalık Dağlar benekli ateşi",
-    "measles": "Kızamık"
+    "measles": "Kızamık",
+    "nipah": "Nipah virüsü"
    },
    "_lv": {
     "4": "Tüm seyahatlerden kaçının",
@@ -1217,7 +1272,7 @@
    },
    "_yer": {
     "GLOBAL": "Küresel (birçok ülke)",
-    "SSA": "Sahra Altı Afrika"
+    "SSA": "Afrika (birçok ülke)"
    },
    "cdc": [
     "ABD CDC seyahat sağlık uyarıları",
@@ -1299,7 +1354,8 @@
     "paraty": "副伤寒",
     "diph": "白喉",
     "rmsf": "落基山斑疹热",
-    "measles": "麻疹"
+    "measles": "麻疹",
+    "nipah": "尼帕病毒"
    },
    "_lv": {
     "4": "避免一切旅行",
@@ -1309,7 +1365,7 @@
    },
    "_yer": {
     "GLOBAL": "全球（多个国家）",
-    "SSA": "撒哈拉以南非洲"
+    "SSA": "非洲（多个国家）"
    },
    "cdc": [
     "美国 CDC 旅行健康通告",

@@ -31,6 +31,7 @@ const koy = async (s, ad, veri, tur, eski) => {
   const gec = eski ? 'gecici-' + ad : ad, u = `https://uploads.github.com/repos/${REPO}/releases/${s.id}/assets?name=${encodeURIComponent(gec)}`;
   const y = await api(u, {method: 'POST', body: veri, headers: {'content-type': tur}});
   if (eski) { await api('/releases/assets/' + eski.id, {method: 'DELETE', yok: true}); await api('/releases/assets/' + y.id, {method: 'PATCH', body: JSON.stringify({name: ad})}); }
+  return y.id;
 };
 const tamamlar = async () => { const o = {}; for (const l of DIL) { const s = await surum(l), v = new Set(s ? (await dosyalar(s)).map(d => d.name) : []), u = {};
   for (const [iso, d] of beklenen(l)) u[iso] = (u[iso] !== false) && v.has(d); o[l] = Object.keys(u).filter(i => u[i]).sort(); } return o; };
@@ -50,8 +51,9 @@ const dolu = l => beklenen(l).length > 0;
     const a = await dosyalar(s), v = new Map(a.map(d => [d.name, d])), y = JSON.parse(fs.readFileSync(path.join(yer, 'ozet.json'), 'utf8')), son = (await ozetOku(a)).ozet;
     // Önceki koşu yarıda kesildiyse: aslı silinmiş geçici dosyaya asıl adı verilir, aslı duran silinir.
     for (const d of a.filter(d => d.name.startsWith('gecici-'))) { const ad = d.name.slice(7); if (v.has(ad)) await api('/releases/assets/' + d.id, {method: 'DELETE', yok: true}); else { await api('/releases/assets/' + d.id, {method: 'PATCH', body: JSON.stringify({name: ad})}); v.set(ad, d); } }
-    let n = 0, dur = '', is2 = Object.keys(y.ozet); const kaydet = () => koy(s, 'ozet.json', JSON.stringify({ozet: son, kalan: y.kalan + is2.length - n}), 'application/json', v.get('ozet.json'));
-    try { for (const ad of is2) { delete son[ad]; await koy(s, ad, fs.readFileSync(path.join(yer, ad)), 'application/pdf', v.get(ad)); son[ad] = y.ozet[ad]; n++; } }
+    let n = 0, dur = '', is2 = Object.keys(y.ozet); const kaydet = async () => v.set('ozet.json', {id: await koy(s, 'ozet.json', JSON.stringify({ozet: son, kalan: y.kalan + is2.length - n}), 'application/json', v.get('ozet.json'))});
+    try { for (const ad of is2) { if (n % 25 === 0) await kaydet(); // sınıra takılınca özet de yazılamaz: ilerleme arada kaydedilir
+       delete son[ad]; await koy(s, ad, fs.readFileSync(path.join(yer, ad)), 'application/pdf', v.get(ad)); son[ad] = y.ozet[ad]; n++; } }
     catch (e) { if (!(e instanceof Sinir)) { dur = e.message; process.exitCode = 1; } else dur = e.message; }
     if (n || y.kalan || !v.has('ozet.json')) try { await kaydet(); } catch (e) { console.log('::warning::özet kaydedilemedi: ' + e.message); }
     console.log(`${l}: ${n} PDF yüklendi, sonraki koşuya kalan ${y.kalan + is2.length - n}` + (dur ? ' (' + dur + ')' : ''));

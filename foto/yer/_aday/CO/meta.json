@@ -12,8 +12,37 @@
   ]
  },
  "museo-tairona": {
-  "q": "ara:Casa de la Aduana Santa Marta Colombia",
-  "c": []
+  "q": "ara:Casa de la Aduana Santa Marta|ara:Museo del Oro Tairona",
+  "c": [
+   {
+    "dosya": "Narigueras de oro. Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Narigueras_de_oro._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   },
+   {
+    "dosya": "Figuras ceremoniales de oro. Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Figuras_ceremoniales_de_oro._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   },
+   {
+    "dosya": "Ranas ceremoniales de oro . Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Ranas_ceremoniales_de_oro_._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   },
+   {
+    "dosya": "Pectorales zoomórficos de oro. Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Pectorales_zoom%C3%B3rficos_de_oro._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   }
+  ]
  },
  "taganga": {
   "q": "Taganga",
@@ -51,7 +80,34 @@
   ]
  },
  "salento-alabalik": {
-  "q": "ara:trucha Salento Quindío",
-  "c": []
+  "q": "ara:trucha Salento Quindío|ara:trucha patacón Colombia|ara:trucha al ajillo",
+  "c": [
+   {
+    "dosya": "20170811 Bolivia 1735+7 Copacabana sRGB (26204419589).jpg",
+    "sahip": "Dan Lundberg",
+    "lisans": "CC BY-SA 2.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:20170811_Bolivia_1735%2B7_Copacabana_sRGB_(26204419589).jpg"
+   }
+  ]
+ },
+ "salento-kahve": {
+  "q": "ara:Salento Quindío café finca|ara:coffee farm Salento Colombia|ara:cafetal Quindío",
+  "c": [
+   {
+    "dosya": "Viaducto Cafetal.jpg",
+    "sahip": "CamiloB4",
+    "lisans": "CC BY-SA 4.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Viaducto_Cafetal.jpg"
+   },
+   {
+    "dosya": "Enciclopedia de la América del Sur; obra sintética de la historia, geografia, productos naturales, comercio é industrias del continente sud-americano .. (IA enciclopediadela02koeb).pdf",
+    "sahip": "Koebel, W. H. (William Henry), 1872-1923",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Enciclopedia_de_la_Am%C3%A9rica_del_Sur;_obra_sint%C3%A9tica_de_la_historia,_geografia,_productos_naturales,_comercio_%C3%A9_industrias_del_continente_sud-americano_.._(IA_enciclopediadela02koeb).pdf"
+   }
+  ]
  }
 }

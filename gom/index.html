@@ -48,7 +48,7 @@ async function j(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
     if(!x)return show("yakinda");
     const g=x.sure&&typeof x.sure==="object"?x.sure.gun:(/^\d+$/.test(x.sure||"")?x.sure:null);
     let src=["",""];if(x.kaynak==="turk-vatandaslari"||(x.kaynak==="TR"&&L!=="tr"))src=[L==="tr"?"T.C. Dışişleri Bakanlığı":"Ministry of Foreign Affairs of Türkiye",x.kaynak==="TR"?"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa":"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
-    else{const a=((ix.kaynaklar||{})[x.kaynak]||[])[0];if(a)src=[a.ad,a.url]}
+    else{const a=((ix.kaynaklar||{})[x.kaynak]||[])[0];if(a)src=[L==="tr"?a.ad:(a.ad_en||a.ad),a.url]}
     show(x.durum,g?t.days.replace("{n}",g):null,src,d.son_kontrol);
   }catch(x){show("yakinda")}
 })();

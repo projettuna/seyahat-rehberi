@@ -186,8 +186,12 @@ async function ozellikler(b){
   await dene('Hata bildir','İçerik','"Hata mı gördünüz?" formu açılıyor, site içinden gönderiyor (sayfa, pasaport, dil ekli), teşekkür gösteriyor',async()=>{
     let giden=null;await p.route('https://api.web3forms.com/**',r=>{giden=r.request().postData()||'';r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"success":true}'});});
     try{
-      await p.goto(BASE+'/tr/esim/');await modul(p);await bekle(300);await p.click('#repbtn');await bekle(300);
-      if(!await p.evaluate(()=>document.querySelector('#repdlg')?.open))return 'Form penceresi açılmadı';
+      await p.goto(BASE+'/tr/esim/');await p.waitForSelector('iframe',{state:'attached',timeout:10000}).catch(()=>{});await modul(p);
+      // Düğme modülün altında: modül verisini alıp uzadıkça düğme aşağı kayar, basış ile bırakış ayrı yere düşerse tarayıcı tıklama üretmez. Sayfa boyu 600 ms sabit kalınca tıkla.
+      await p.waitForFunction(()=>{const h=document.documentElement.scrollHeight,t=performance.now();if(window.__boy!==h){window.__boy=h;window.__boyT=t}return t-window.__boyT>600},null,{timeout:15000,polling:50});
+      await p.evaluate(()=>{window.__iz=[];for(const k of ['pointerdown','pointerup','click'])addEventListener(k,e=>window.__iz.push(k+':'+(e.target.closest?.('[id]')?.id||e.target.tagName)),true)});
+      await p.click('#repbtn');
+      if(!await p.waitForFunction(()=>document.querySelector('#repdlg')?.open,null,{timeout:3000}).then(()=>true,()=>false))return 'Form penceresi açılmadı (olaylar: '+(await p.evaluate(()=>window.__iz.join(', ')))+')';
       if(!await p.$('#repmail'))return 'İsteğe bağlı e-posta alanı yok';
       await p.fill('#repform textarea','Test: otomatik işlev testi');await p.click('#repsend');await bekle(800);
       if(!giden)return 'Gönder düğmesi bildirimi göndermedi';

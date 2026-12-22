@@ -1,7 +1,7 @@
 // Kalite: sitedeki dış bağlantıların taraması (haftalık, elle de başlatılır).
 // Kullanım: node kaynak/kalite/dis-baglanti.js [kök=.]   Çıktı: dis-baglanti.json + dis-baglanti.md
 // Sayfalar 11 dilde aynı bağlantıları taşıdığı için yalnız tr/ + app/m + veri/ + kaynak/**/*.json taranır.
-// Sınıflar: kirik (404/410, alan adı yok, bağlantı reddi), engel (401/403/429/451: bot engeli olabilir, elle bakılır),
+// Sınıflar: kirik (404/410, alan adı yok, bağlantı reddi), engel (400/401/403/406/429/451: bot engeli olabilir, elle bakılır),
 // yumusak404 (200 ama "bulunamadı" sayfası), yon-ana / yon-alan (ana sayfaya / başka alana yönlendi), sunucu (5xx), zaman (zaman aşımı), ok (2xx/3xx).
 const fs = require('fs'), path = require('path');
 const KOK = path.resolve(process.argv[2] || '.');
@@ -38,9 +38,11 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 // başka siteye yönlendirilen adresler de yakalanır; yalnız durum koduna bakmak bunları "ok" sayıyordu.
 const YUMUSAK = /<title[^>]*>[^<]*(\b404\b|not found|page introuvable|nicht gefunden|no encontrad|non trovata|niet gevonden|sayfa bulunamad|nem található|nenalezen|nie znalezion|stranica nije|не найден)/i;
 const yolu = u => { try { return new URL(u).pathname.replace(/\/(index\.\w+)?$/, ''); } catch { return ''; } };
+// Bot kontrol sayfasına düşen adres kırık değildir; ziyaretçi asıl sayfayı görür.
+const BOT = /perfdrive\.com|validate\.|captcha/i;
 const alani = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; } };
 function yon(u, son) { // '' | 'ana' (derin adres ana sayfaya düştü) | 'alan' (başka alan adına gitti)
-  if (!son || son === u) return '';
+  if (!son || son === u || BOT.test(son)) return '';
   if (yolu(u).length > 3 && /^(\/[a-z]{2}([-_][a-z]{2})?)?$/i.test(yolu(son))) return 'ana';
   return alani(u) !== alani(son) ? 'alan' : '';
 }
@@ -56,16 +58,41 @@ async function dene(u) {
       clearTimeout(t); return o;
     } catch (e) { clearTimeout(t); sonHata = e.name === 'AbortError' ? 'zaman' : (e.cause && e.cause.code) || e.message; }
   }
+  // GET düştüyse HEAD: bazı sunucular (ör. *.mfa.gov.tr) veri merkezine gövde vermiyor ama adresin yaşadığını söylüyor.
+  try {
+    const r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': UA, 'accept': '*/*' } });
+    if (r.ok) return { durum: r.status, son: r.url, yon: yon(u, r.url) };
+  } catch { /* GET hatası bildirilir */ }
   return { durum: 0, hata: sonHata };
 }
 // Tarayıcıda elle doğrulandı (15.12.2026): sunucu 404/DNS hatası veriyor ama ziyaretçi sayfayı görüyor.
 // kotor.travel tek sayfalık uygulama (doğrudan adreste 404 durum kodu, içerik geliyor); cd.mfa.gov.tr yalnız Türkiye'den çözülüyor.
 const ELLE_OK = [/^https:\/\/kotor\.travel\/visitors-info$/, /^https:\/\/cd\.mfa\.gov\.tr\//];
 const sinif0 = r => r.durum >= 200 && r.durum < 400 ? (r.yumusak ? 'yumusak404' : r.yon ? 'yon-' + r.yon : 'ok') : [404, 410].includes(r.durum) ? 'kirik'
-  : [401, 403, 429, 451].includes(r.durum) ? 'engel' : r.durum >= 500 ? 'sunucu'
+  : [400, 401, 403, 406, 429, 451].includes(r.durum) ? 'engel' : r.durum >= 500 ? 'sunucu'
   : r.hata === 'zaman' ? 'zaman' : /UNABLE_TO_VERIFY_LEAF_SIGNATURE/.test(r.hata || '') ? 'sertifika' // ara sertifika eksik: Node açmaz, tarayıcılar çoğunlukla açar
   : /ENOTFOUND|ECONNREFUSED|EAI_AGAIN|CERT|ERR_TLS|UNABLE_TO_VERIFY/.test(r.hata || '') ? 'kirik' : 'zaman';
 const sinif = (r, u) => { const k = sinif0(r); return k === 'kirik' && ELLE_OK.some(x => x.test(u)) ? 'elle-ok' : k; };
+
+// Wikimedia Commons dosya sayfaları (fotoğraf künyeleri, ~1.500 adres) tek tek açılınca 429 veriyor; Commons API'sine 50'lik gruplarla sorulur.
+const COMMONS = /^https:\/\/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)$/;
+async function commons(urls) { // → Map(url → sonuç)
+  const out = new Map(), ad = u => { try { return decodeURIComponent(u.match(COMMONS)[1]).replace(/_/g, ' '); } catch { return ''; } };
+  for (let k = 0; k < urls.length; k += 50) {
+    const grup = urls.slice(k, k + 50); let q = null;
+    for (let d = 0; d < 4 && !q; d++) {
+      if (k || d) await new Promise(r => setTimeout(r, d ? 15000 * d : 1500));
+      try {
+        const r = await fetch('https://commons.wikimedia.org/w/api.php', { method: 'POST', signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'VeroTrip-link-check/1.0' },
+          body: new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', titles: grup.map(ad).join('|') }) });
+        if (r.ok) q = (await r.json()).query || null;
+      } catch { /* yeniden denenir */ }
+    }
+    const duz = new Map(((q && q.normalized) || []).map(n => [n.from, n.to])), yok = new Map(((q && q.pages) || []).map(p => [p.title, !!(p.missing || p.invalid)]));
+    for (const u of grup) { const y = yok.get(duz.get(ad(u)) || ad(u)); out.set(u, y === undefined ? { durum: 0, hata: 'zaman' } : { durum: y ? 404 : 200, son: u, yon: '' }); }
+  }
+  return out;
+}
 
 // Parçalı tarama (15.12.2026): PARCALAR=n PARCA=k ile yalnız k. parçadaki alan adları taranır
 // (aynı alan adı hep aynı parçada kalır, alan başına sınır korunur). Kırık/sunucu/zaman satırları
@@ -74,11 +101,14 @@ const PARCALAR = +process.env.PARCALAR || 1, PARCA = +process.env.PARCA || 0;
 const parcaOf = u => { let h = ''; try { h = new URL(u).host; } catch {} let x = 0; for (const c of h) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x % PARCALAR; };
 (async () => {
   const urls = [...kaynak.keys()].sort().filter(u => parcaOf(u) === PARCA); const sonuc = []; let i = 0;
+  const cm = await commons(urls.filter(u => COMMONS.test(u)));
   // Aynı alan adına aynı anda en çok 2 istek; toplam 8 eşzamanlı.
   const alanda = new Map();
   async function isci() {
     while (i < urls.length) {
-      const u = urls[i++]; let h; try { h = new URL(u).host; } catch { sonuc.push({ url: u, durum: 0, hata: 'gecersiz', sinif: 'kirik' }); continue; }
+      const u = urls[i++]; let h;
+      if (cm.has(u)) { const r = cm.get(u); sonuc.push({ url: u, ...r, sinif: sinif(r, u), dosya: [...kaynak.get(u)].slice(0, 5) }); continue; }
+      try { h = new URL(u).host; } catch { sonuc.push({ url: u, durum: 0, hata: 'gecersiz', sinif: 'kirik' }); continue; }
       while ((alanda.get(h) || 0) >= 2) await new Promise(r => setTimeout(r, 200));
       alanda.set(h, (alanda.get(h) || 0) + 1);
       const r = await dene(u); alanda.set(h, alanda.get(h) - 1);

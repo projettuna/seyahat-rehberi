@@ -1,0 +1,21 @@
+# Tüm site haritasını Bing, Yandex, Naver, Seznam ve Yep'e bildirir. Yalnız elle başlatılır; siteyi derlemez, dağıtmaz.
+# Günlük bildirim yayin.yml'deki "bildir" işindedir ve yalnız değişen sayfaları gönderir. Bu akış, o bildirim reddedildiğinde kullanılır
+# (22.12.2026: ilk yayında anahtar dosyası henüz tanınmadığı için 1.061 adres HTTP 403 almıştı).
+name: IndexNow tam bildirim
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Canlı site haritasındaki adresler
+        run: |
+          set -o pipefail
+          curl -fsS --retry 3 https://verotrip.com/sitemap.xml | grep -o '<loc>https://verotrip.com[^<]*' | sed 's#<loc>https://verotrip.com##' | jq -R . | jq -s . > /tmp/liste.json
+          echo "Adres: $(jq length /tmp/liste.json)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$(jq length /tmp/liste.json)" -gt 0 ]
+      - run: node kaynak/seo/indexnow.js gonder /tmp/liste.json | tee -a "$GITHUB_STEP_SUMMARY"

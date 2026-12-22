@@ -50,15 +50,16 @@
       "en": "Under 45 min"
      },
      "fiyat": {
-      "tr": "13,90 £",
-      "en": "£13.90"
+      "tr": "14,60 £",
+      "en": "£14.60"
      },
      "bilgi": {
       "tr": "Merkezin 1. bölgesine aktarmasız. Temassız kartla geçilir.",
       "en": "Direct to central London (zone 1). Tap in with a contactless card."
      },
      "kaynak": [
-      0
+      0,
+      3
      ]
     },
     {
@@ -117,16 +118,16 @@
       "en": "At least an hour"
      },
      "fiyat": {
-      "tr": "Taksimetre",
-      "en": "Metered"
+      "tr": "70–120 £",
+      "en": "£70–120"
      },
      "bilgi": {
-      "tr": "Bütün siyah taksiler temassız kart kabul eder.",
-      "en": "All black cabs take contactless cards."
+      "tr": "Taksimetreyle; TfL tahmini. Bütün siyah taksiler temassız kart kabul eder.",
+      "en": "Metered; TfL estimate. All black cabs take contactless cards."
      },
      "kaynak": [
       0,
-      3
+      4
      ]
     }
    ],
@@ -134,7 +135,8 @@
     "https://www.heathrow.com/transport-and-directions/getting-to-central-london",
     "https://www.heathrowexpress.com/ticket-fares",
     "https://api.tfl.gov.uk/Stoppoint/940GZZLUHRC/FareTo/940GZZLUPCC",
-    "https://tfl.gov.uk/modes/taxis-and-minicabs/taxi-fares"
+    "https://api.tfl.gov.uk/Stoppoint/910GHTRWAPT/FareTo/910GPADTLL",
+    "https://content.tfl.gov.uk/taxi-and-private-hire-information.pdf"
    ]
   },
   {
@@ -1458,19 +1460,19 @@
       "en": "Airport Express FEX"
      },
      "sure": {
-      "tr": "",
-      "en": ""
+      "tr": "23 dk (Hauptbahnhof)",
+      "en": "23 min (Hauptbahnhof)"
      },
      "fiyat": {
       "tr": "5 €; 1 Ocak 2027'den 5,20 €",
       "en": "€5; €5.20 from 1 January 2027"
      },
      "bilgi": {
-      "tr": "30 dakikada bir Hauptbahnhof'a. ABC bölgeli tek bilet gerekir.",
-      "en": "Every 30 minutes to Hauptbahnhof. You need an ABC single ticket."
+      "tr": "15 dakikada bir Südkreuz ve Potsdamer Platz üzerinden Hauptbahnhof'a. ABC bölgeli tek bilet gerekir.",
+      "en": "Every 15 minutes via Südkreuz and Potsdamer Platz to Hauptbahnhof. You need an ABC single ticket."
      },
      "kaynak": [
-      0
+      2
      ]
     },
     {
@@ -1542,7 +1544,8 @@
    ],
    "kaynak": [
     "https://www.vbb.de/en/driving-information/ber-airport/all-you-need-to-know/",
-    "https://www.visitberlin.de/en/airport-transfer-berlin"
+    "https://www.visitberlin.de/en/airport-transfer-berlin",
+    "https://ber.berlin-airport.de/en/getting-here/public-transport.html"
    ]
   },
   {

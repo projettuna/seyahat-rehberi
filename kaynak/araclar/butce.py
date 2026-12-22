@@ -18,13 +18,13 @@ ORT = '/mnt/project-files/rehber/kaynak/ortaklar.json'
 SEH = [
  dict(id="paris", cc="FR", tr="Paris", en="Paris", cur="EUR", tek=2.55, gun=12.30, hav=14.00, vergi=None, t27={"tek": 2.60, "gun": 12.60, "hav": 14.90},
       y=[["Louvre", "Louvre", 32, None], ["Eyfel Kulesi (zirve)", "Eiffel Tower (top)", 36.70, None], ["Orsay Müzesi (online)", "Musée d'Orsay (online)", 16, None]], n=["louvre"]),
- dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.75, gun=8.90, hav=None, vergi=None,
+ dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.85, gun=8.90, hav=None, vergi=None,
       y=[["Tower of London", "Tower of London", 38.00, None], ["British Museum", "British Museum", 0, None], ["Natural History Museum", "Natural History Museum", 0, None]], n=["tavan"]),
  dict(id="roma", cc="IT", tr="Roma", en="Rome", cur="EUR", tek=1.50, gun=8.50, hav=8, vergi=None,
       y=[["Kolezyum – Roma Forumu – Palatino", "Colosseum – Roman Forum – Palatine", 18, None], ["Vatikan Müzeleri", "Vatican Museums", 20, 22], ["Pantheon", "Pantheon", 7, None]]),
  dict(id="barselona", cc="ES", tr="Barselona", en="Barcelona", cur="EUR", tek=2.90, gun=12, hav=5.90, vergi=None, t27={"tek": 3.00, "gun": 12.60},
       y=[["Sagrada Família", "Sagrada Família", 26, None], ["Park Güell", "Park Güell", 18, None]]),
- dict(id="amsterdam", cc="NL", tr="Amsterdam", en="Amsterdam", cur="EUR", tek=3.40, gun=10, hav=None, vergi={"yuzde": 12.5}, t27={"tek": 3.70, "gun": 10.50},
+ dict(id="amsterdam", cc="NL", tr="Amsterdam", en="Amsterdam", cur="EUR", tek=3.40, gun=10, hav=None, vergi={"yuzde": 12.5}, t27={"tek": 3.70, "gun": 10.50, "vergi": {"yuzde": 16}},
       y=[["Rijksmuseum", "Rijksmuseum", 25, 26.50], ["Van Gogh Müzesi", "Van Gogh Museum", 25, None], ["Anne Frank Evi", "Anne Frank House", 16.50, 17]]),
  dict(id="prag", cc="CZ", tr="Prag", en="Prague", cur="CZK", tek=39, gun=150, hav=50, vergi={"kg": 50},
       y=[["Prag Kalesi", "Prague Castle", 450, None], ["Yahudi Müzesi", "Jewish Museum in Prague", 600, None]]),
@@ -123,7 +123,7 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  ekle(U.k_hav,k+" × 2",f("hav")==null?null:k*2*f("hav"));
  [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=(y27&&y[3]!=null)?y[3]:y[2];ekle(LG==="tr"?y[0]:y[1],k+" ×",k*p,y[4])});
  var otel=+el("bt-o").value||0,yem=+el("bt-m").value||0;
- if(!s.vergi)ekle(U.k_vergi,"",null);else if(s.vergi.kg!=null)ekle(U.k_vergi,t(U.kg,{v:para(s.vergi.kg,s.cur)}),k*gece*s.vergi.kg);else ekle(U.k_vergi,t(U.yuzde,{n:new Intl.NumberFormat(L).format(s.vergi.yuzde)})+(otel?"":" · "+U.girOtel),otel?gece*otel*s.vergi.yuzde/100:null);
+ var vg=f("vergi");if(!vg)ekle(U.k_vergi,"",null);else if(vg.kg!=null)ekle(U.k_vergi,t(U.kg,{v:para(vg.kg,s.cur)}),k*gece*vg.kg);else ekle(U.k_vergi,t(U.yuzde,{n:new Intl.NumberFormat(L).format(vg.yuzde)})+(otel?"":" · "+U.girOtel),otel?gece*otel*vg.yuzde/100:null);
  var resmi=JSON.parse(JSON.stringify(top));
  if(otel)ekle(U.k_otel,t(U.geceSayisi,{n:gece}),gece*otel);if(yem)ekle(U.k_yemek,k+" × "+g,k*g*yem);
  var fm=function(o){return Object.keys(o).map(function(c){return para(o[c],c)}).join(" + ")||"–"};

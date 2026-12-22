@@ -1,0 +1,719 @@
+{
+ "tarih": "2026-12-22T22:07:51.714Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "r-BB-1gtgbb",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-bridgetown",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-TO-1lvlzj8",
+   "url": "https://www.tongatourism.travel/see-and-do/haamonga-a-maui",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "r-BT-131tlc9",
+   "url": "https://whc.unesco.org/en/tentativelists/5695/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TO-1q83fmj",
+   "url": "https://www.tongatourism.travel/plan/getting-around",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KN-cuvtke",
+   "url": "https://www.gov.uk/foreign-travel-advice/saint-kitts-and-nevis/getting-help",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-CR-1x58qum",
+   "url": "https://whc.unesco.org/en/list/928/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TO-1acug6w",
+   "url": "https://www.tongatourism.travel/our-islands/vavau",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-DZ-18hc9rb",
+   "url": "https://whc.unesco.org/en/list/565/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TO-1pb16nl",
+   "url": "https://www.tongatourism.travel/food-feasting",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BT-1mhrw1l",
+   "url": "https://holidays.drukair.com.bt/kuzuzangpo-package/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BT-1bjfb1e",
+   "url": "https://holidays.drukair.com.bt/gyalrab-ghe-zhingkham-historical-havens/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-DZ-1720ivz",
+   "url": "https://whc.unesco.org/en/list/193/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TO-1dlnrcb",
+   "url": "https://www.tongatourism.travel/our-islands/tongatapu",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-OM-1b3tox5",
+   "url": "https://www.nm.gov.om/en/faq",
+   "neden": "çok kısa metin (194 karakter)"
+  },
+  {
+   "id": "r-CR-10jlpyv",
+   "url": "https://sanhose-be.mfa.gov.tr/",
+   "neden": "çok kısa metin (144 karakter)"
+  },
+  {
+   "id": "r-DZ-1r6kq64",
+   "url": "https://whc.unesco.org/en/list/191/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-DZ-1c8gipr",
+   "url": "https://legacy.trade.gov/mas/ian/ECW/all.html",
+   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://legacy.trade.gov/mas/ian/ECW/all.html"
+  },
+  {
+   "id": "r-ZM-7aybko",
+   "url": "https://www.zambia.travel/nationalparks.html",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MZ-1rau8re",
+   "url": "https://www.anac.gov.mz/en/parques/bazaruto/",
+   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://www.anac.gov.mz/en/parques/bazaruto/"
+  },
+  {
+   "id": "r-DZ-1yuedqz",
+   "url": "https://whc.unesco.org/en/list/194/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-RW-nr9tdb",
+   "url": "https://specialist.visitrwanda.com/newsletter/december-2025/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-DZ-1avt11f",
+   "url": "https://whc.unesco.org/en/list/188/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-DZ-tgfukl",
+   "url": "https://www.m-culture.gov.dz/images/DCRPC/LBCP_PDF/25-Constantine.pdf",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-GH-1xy9tez",
+   "url": "https://whc.unesco.org/en/list/34",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-s7mgf4",
+   "url": "https://ccf.gov.lk/vsl/tickets",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-HN-3f5yxk",
+   "url": "https://whc.unesco.org/en/list/129/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KN-1xv9fdm",
+   "url": "https://whc.unesco.org/en/list/910/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-me3ewz",
+   "url": "https://whc.unesco.org/en/list/561",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-4y9csi",
+   "url": "https://whc.unesco.org/en/list/450",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-1wl3rzz",
+   "url": "https://whc.unesco.org/en/list/451",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-zlhvc2",
+   "url": "https://whc.unesco.org/en/list/202",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-pkto3t",
+   "url": "https://whc.unesco.org/en/list/451/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MZ-9yo8ga",
+   "url": "https://whc.unesco.org/en/list/599/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-OM-19ep1d6",
+   "url": "https://whc.unesco.org/en/list/433",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-OM-15zhxsm",
+   "url": "https://whc.unesco.org/en/list/1207",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-UY-220a7o",
+   "url": "https://whc.unesco.org/en/list/747/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-ZM-rrukw6",
+   "url": "https://whc.unesco.org/en/list/509",
+   "neden": "HTTP 403"
+  }
+ ],
+ "yeni": [
+  {
+   "id": "r-BB-1o51uvr",
+   "url": "https://www.gov.uk/foreign-travel-advice/barbados/safety-and-security"
+  },
+  {
+   "id": "r-DZ-rnt3uw",
+   "url": "https://worldweather.wmo.int/en/json/242_en.json"
+  },
+  {
+   "id": "r-DZ-e6jvvt",
+   "url": "https://en.wikipedia.org/wiki/Notre-Dame_d%27Afrique"
+  },
+  {
+   "id": "r-TO-qhond2",
+   "url": "https://www.tongatourism.travel/library/files/Tongatapu%20Highlights%20Map.pdf"
+  },
+  {
+   "id": "r-BB-1fsg7ob",
+   "url": "https://www.gov.uk/foreign-travel-advice/barbados/getting-help"
+  },
+  {
+   "id": "r-TO-12nchyh",
+   "url": "https://www.tongatourism.travel/library/files/TongaStopoverHandbook.pdf"
+  },
+  {
+   "id": "r-DZ-s6b1ya",
+   "url": "https://en.wikipedia.org/wiki/Maqam_Echahid"
+  },
+  {
+   "id": "r-DZ-vzt679",
+   "url": "https://worldweather.wmo.int/en/json/1360_en.json"
+  },
+  {
+   "id": "r-BB-d357v2",
+   "url": "https://www.gov.uk/foreign-travel-advice/barbados/entry-requirements"
+  },
+  {
+   "id": "r-BB-1d1uyh7",
+   "url": "https://whc.unesco.org/en/list/1376/"
+  },
+  {
+   "id": "r-GH-sftlmm",
+   "url": "https://worldweather.wmo.int/en/json/921_en.json"
+  },
+  {
+   "id": "r-DZ-12ucs5c",
+   "url": "https://en.wikipedia.org/wiki/Constantine,_Algeria"
+  },
+  {
+   "id": "r-MZ-nexl0j",
+   "url": "https://worldweather.wmo.int/en/json/128_en.json"
+  },
+  {
+   "id": "r-BT-1f1yj7d",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan/entry-requirements"
+  },
+  {
+   "id": "r-RW-1bqyxy2",
+   "url": "https://worldweather.wmo.int/en/json/254_en.json"
+  },
+  {
+   "id": "r-ZM-xe9h4o",
+   "url": "https://worldweather.wmo.int/en/json/1307_en.json"
+  },
+  {
+   "id": "r-BT-1l1cle2",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  },
+  {
+   "id": "r-LK-kynrca",
+   "url": "https://en.wikipedia.org/wiki/Sri_Lanka"
+  },
+  {
+   "id": "r-BT-1jple88",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan/getting-help"
+  },
+  {
+   "id": "r-LK-akhi29",
+   "url": "https://en.wikipedia.org/wiki/Sigiriya"
+  },
+  {
+   "id": "r-CR-idu8ko",
+   "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security"
+  },
+  {
+   "id": "r-TO-34yzam",
+   "url": "https://www.tongatourism.travel/library/files/Vava'u%20Highlights%20Map.pdf"
+  },
+  {
+   "id": "r-LK-1rfaxyj",
+   "url": "https://en.wikipedia.org/wiki/Kandy"
+  },
+  {
+   "id": "r-CR-wwdv30",
+   "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/getting-help"
+  },
+  {
+   "id": "r-GH-13izfoq",
+   "url": "https://visitghana.com/kwame-nkrumah-memorial-park/"
+  },
+  {
+   "id": "r-LK-19yr822",
+   "url": "https://en.wikipedia.org/wiki/Galle"
+  },
+  {
+   "id": "r-MZ-pozjtt",
+   "url": "https://en.wikipedia.org/wiki/Maputo"
+  },
+  {
+   "id": "r-CR-l0ocf8",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-in-costa-rica"
+  },
+  {
+   "id": "r-GH-wxw7d4",
+   "url": "https://visitghana.com/greater-accra/"
+  },
+  {
+   "id": "r-MZ-d1jsay",
+   "url": "https://en.wikipedia.org/wiki/Mozambican_cuisine"
+  },
+  {
+   "id": "r-DZ-18jxrrh",
+   "url": "https://www.gov.uk/foreign-travel-advice/algeria/safety-and-security"
+  },
+  {
+   "id": "r-OM-1euae5v",
+   "url": "https://en.wikipedia.org/wiki/Oman"
+  },
+  {
+   "id": "r-GH-jirbt2",
+   "url": "https://visitghana.com/cape-coast-castle/"
+  },
+  {
+   "id": "r-DZ-h6ro7w",
+   "url": "https://www.gov.uk/foreign-travel-advice/algeria/getting-help"
+  },
+  {
+   "id": "r-OM-agoq6h",
+   "url": "https://en.wikipedia.org/wiki/Muscat"
+  },
+  {
+   "id": "r-BB-v1su5",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/barbados"
+  },
+  {
+   "id": "r-DZ-1gdbwpl",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-algiers"
+  },
+  {
+   "id": "r-GH-yyk0tv",
+   "url": "https://visitghana.com/kakum-national-park/"
+  },
+  {
+   "id": "r-DZ-cf7ava",
+   "url": "https://www.gov.uk/foreign-travel-advice/algeria/entry-requirements"
+  },
+  {
+   "id": "r-MZ-15gs00a",
+   "url": "https://mozambiquehighcommission.org.uk/the-maputo-city-(as-province).html"
+  },
+  {
+   "id": "r-MZ-8yft9",
+   "url": "https://mozambiquehighcommission.org.uk/the-provinces.html"
+  },
+  {
+   "id": "r-DZ-k754md",
+   "url": "https://www.gov.uk/foreign-travel-advice/algeria"
+  },
+  {
+   "id": "r-MZ-1tzj3jz",
+   "url": "https://mozambiquehighcommission.org.uk/inhambane.html"
+  },
+  {
+   "id": "r-GH-1f8hfcm",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana/safety-and-security"
+  },
+  {
+   "id": "r-MZ-1nuwemx",
+   "url": "https://mozambiquehighcommission.org.uk/nampula.html"
+  },
+  {
+   "id": "r-GH-1yon8xl",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana/getting-help"
+  },
+  {
+   "id": "r-BT-5mcq6q",
+   "url": "https://bhutan.travel/faqs"
+  },
+  {
+   "id": "r-GH-n6kv8m",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-accra"
+  },
+  {
+   "id": "r-GH-1y7h9ll",
+   "url": "https://visitghana.com/?p=12571"
+  },
+  {
+   "id": "r-BT-444762",
+   "url": "https://bhutan.travel/visa"
+  },
+  {
+   "id": "r-GH-12ucgrh",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana/entry-requirements"
+  },
+  {
+   "id": "r-BT-1wqrmbe",
+   "url": "https://bhutan.travel/journal/editorial/the-diverse-and-delicious-food-of-bhutan"
+  },
+  {
+   "id": "r-GH-1kvk668",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana"
+  },
+  {
+   "id": "r-HN-m0e9pl",
+   "url": "https://www.gov.uk/foreign-travel-advice/honduras/safety-and-security"
+  },
+  {
+   "id": "r-HN-1g7ebme",
+   "url": "https://www.gov.uk/foreign-travel-advice/honduras/getting-help"
+  },
+  {
+   "id": "r-HN-1tr7oq0",
+   "url": "https://www.gov.uk/foreign-travel-advice/honduras/entry-requirements"
+  },
+  {
+   "id": "r-KN-1qzeyef",
+   "url": "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis/safety-and-security"
+  },
+  {
+   "id": "r-BT-1b6hxk3",
+   "url": "https://www.anwb.nl/vakantie/bhutan/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KN-ekx0lk",
+   "url": "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis/entry-requirements"
+  },
+  {
+   "id": "r-BT-171t5hu",
+   "url": "https://travel.gc.ca/destinations/bhutan"
+  },
+  {
+   "id": "r-LK-l69787",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+  },
+  {
+   "id": "r-LK-cvyxuw",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka"
+  },
+  {
+   "id": "r-CR-mo7dnq",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/costa-rica"
+  },
+  {
+   "id": "r-LK-9ods4v",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/entry-requirements"
+  },
+  {
+   "id": "r-DZ-tq61dl",
+   "url": "https://travel.gc.ca/destinations/algeria"
+  },
+  {
+   "id": "r-LK-13207ua",
+   "url": "https://www.anwb.nl/vakantie/sri-lanka/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-LK-1ompb6x",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/getting-help"
+  },
+  {
+   "id": "r-MZ-23qev8",
+   "url": "https://www.gov.uk/foreign-travel-advice/mozambique/safety-and-security"
+  },
+  {
+   "id": "r-MZ-1ho3e3b",
+   "url": "https://www.gov.uk/foreign-travel-advice/mozambique/getting-help"
+  },
+  {
+   "id": "r-OM-1mew75r",
+   "url": "https://www.anwb.nl/vakantie/oman/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-MZ-1mmz7cn",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-maputo"
+  },
+  {
+   "id": "r-MZ-ljm1wr",
+   "url": "https://travel.gc.ca/destinations/mozambique"
+  },
+  {
+   "id": "r-MZ-1rka85a",
+   "url": "https://www.gov.uk/foreign-travel-advice/mozambique"
+  },
+  {
+   "id": "r-MZ-1oy0obg",
+   "url": "https://www.gov.uk/foreign-travel-advice/mozambique/entry-requirements"
+  },
+  {
+   "id": "r-MZ-12gs5y5",
+   "url": "https://www.gov.uk/foreign-travel-advice/mozambique/health"
+  },
+  {
+   "id": "r-OM-1melt69",
+   "url": "https://www.gov.uk/foreign-travel-advice/oman/safety-and-security"
+  },
+  {
+   "id": "r-OM-1pk6dn3",
+   "url": "https://experienceoman.om/destinations/muscat/sultan-qaboos-grand-mosque"
+  },
+  {
+   "id": "r-OM-85ev4u",
+   "url": "https://www.gov.uk/foreign-travel-advice/oman"
+  },
+  {
+   "id": "r-OM-4n9dfx",
+   "url": "https://www.gov.uk/foreign-travel-advice/oman/entry-requirements"
+  },
+  {
+   "id": "r-OM-1lrkfqh",
+   "url": "https://www.gov.uk/foreign-travel-advice/oman/getting-help"
+  },
+  {
+   "id": "r-RW-dikpc8",
+   "url": "https://www.gov.uk/foreign-travel-advice/rwanda/safety-and-security"
+  },
+  {
+   "id": "r-RW-1k5mdh2",
+   "url": "https://www.gov.uk/foreign-travel-advice/rwanda/getting-help"
+  },
+  {
+   "id": "r-RW-4tegv1",
+   "url": "https://visitrwanda.com/interests/gorilla-tracking/"
+  },
+  {
+   "id": "r-RW-rlth98",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-kigali"
+  },
+  {
+   "id": "r-OM-1psx5ow",
+   "url": "https://experienceoman.om/destinations/muscat"
+  },
+  {
+   "id": "r-RW-1q9wob8",
+   "url": "https://www.gov.uk/foreign-travel-advice/rwanda/entry-requirements"
+  },
+  {
+   "id": "r-HN-2mi6vz",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/honduras"
+  },
+  {
+   "id": "r-RW-1vy32b0",
+   "url": "https://www.gov.uk/foreign-travel-advice/rwanda"
+  },
+  {
+   "id": "r-TO-fdvq9a",
+   "url": "https://www.gov.uk/foreign-travel-advice/tonga/safety-and-security"
+  },
+  {
+   "id": "r-TO-1vcf9zk",
+   "url": "https://www.gov.uk/foreign-travel-advice/tonga/getting-help"
+  },
+  {
+   "id": "r-RW-1ilcs9z",
+   "url": "https://visitrwanda.com/interests/canopy-walkway/"
+  },
+  {
+   "id": "r-TO-13shtsr",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-nukualofa"
+  },
+  {
+   "id": "r-OM-wxy9d8",
+   "url": "https://experienceoman.om/destinations/muscat/mutrah-souq"
+  },
+  {
+   "id": "r-TO-14zdn20",
+   "url": "https://www.gov.uk/foreign-travel-advice/tonga/entry-requirements"
+  },
+  {
+   "id": "r-UY-5dh87t",
+   "url": "https://www.gov.uk/foreign-travel-advice/uruguay/safety-and-security"
+  },
+  {
+   "id": "r-RW-f5s4p4",
+   "url": "https://visitrwanda.com/interests/kigali-genocide-memorial/"
+  },
+  {
+   "id": "r-UY-1i38etu",
+   "url": "https://www.gov.uk/foreign-travel-advice/uruguay/getting-help"
+  },
+  {
+   "id": "r-UY-wjosow",
+   "url": "https://www.gov.uk/foreign-travel-advice/uruguay/entry-requirements"
+  },
+  {
+   "id": "r-UY-11wsb2y",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-montevideo"
+  },
+  {
+   "id": "r-DZ-1i5xe7x",
+   "url": "https://www.lonelyplanet.com/articles/best-places-to-visit-in-algeria"
+  },
+  {
+   "id": "r-ZM-4bst88",
+   "url": "https://www.gov.uk/foreign-travel-advice/zambia/safety-and-security"
+  },
+  {
+   "id": "r-ZM-1fbe2hr",
+   "url": "https://www.gov.uk/foreign-travel-advice/zambia/getting-help"
+  },
+  {
+   "id": "r-ZM-7qbk3b",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-lusaka"
+  },
+  {
+   "id": "r-OM-vh02qr",
+   "url": "https://www.nm.gov.om/en/working-hours"
+  },
+  {
+   "id": "r-ZM-1cfvpkx",
+   "url": "https://www.zambia.travel/destinationszambia.html"
+  },
+  {
+   "id": "r-KN-7ec9fi",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/st-kitts-and-nevis"
+  },
+  {
+   "id": "r-GH-zofmtw",
+   "url": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-ghana"
+  },
+  {
+   "id": "r-BB-ohgkzs",
+   "url": "https://cdn.who.int/media/docs/default-source/travel-and-health/countries-with-risk-of-yellow-fever-transmission.pdf?sfvrsn=bf42ac59_4&download=true"
+  },
+  {
+   "id": "r-BB-rps95a",
+   "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+  },
+  {
+   "id": "r-BB-1sp4ejj",
+   "url": "https://www.wikidata.org/"
+  },
+  {
+   "id": "r-DZ-1r45msw",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "id": "r-CR-1jjuuvk",
+   "url": "https://www.visitcostarica.com/en/costa-rica/where-to-go"
+  },
+  {
+   "id": "r-CR-1yhlvaw",
+   "url": "https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa"
+  },
+  {
+   "id": "r-DZ-1issou6",
+   "url": "https://cezayir-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-DZ-rer14z",
+   "url": "https://ich.unesco.org/en/RL/couscous-mediterranean-01602"
+  },
+  {
+   "id": "r-LK-1cgm1kn",
+   "url": "https://www.trade.gov/country-commercial-guides/sri-lanka-business-travel"
+  },
+  {
+   "id": "r-UY-dglqb0",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/uruguay"
+  },
+  {
+   "id": "r-MZ-6mdnyt",
+   "url": "https://parquemaputo.gov.mz/en/the-park/rates-and-fees"
+  },
+  {
+   "id": "r-LK-92qngi",
+   "url": "https://www.immigration.gov.lk/content/files/visa/Free%20Tourist%20Visas%20for%20Nationals%20of%2040%20Selected%20Countries.pdf"
+  },
+  {
+   "id": "r-MZ-n0emr5",
+   "url": "https://marinemegafauna.org/mozambique-projects"
+  },
+  {
+   "id": "r-MZ-1sc8ocy",
+   "url": "https://gorongosa.org/park-fees-and-rules/"
+  },
+  {
+   "id": "r-MZ-1ojnz7o",
+   "url": "https://maputo-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-OM-98h5iu",
+   "url": "https://nizwafort.om/en/"
+  },
+  {
+   "id": "r-RW-1n00c0j",
+   "url": "https://visitakagera.org/sites/default/files/akagera/documents/Akagera-NP-Pricing-List-2026-2027-1.pdf"
+  },
+  {
+   "id": "r-OM-i6fdq2",
+   "url": "https://muscatairport.co.om/content/to-from"
+  },
+  {
+   "id": "r-TO-q8vg3",
+   "url": "https://www.met.gov.to/index_files/climate_summary_tonga.pdf"
+  },
+  {
+   "id": "r-UY-1drrxnr",
+   "url": "https://descubrimontevideo.uy/en"
+  },
+  {
+   "id": "r-OM-1036vok",
+   "url": "https://www.fm.gov.om/en/entry-visa/"
+  },
+  {
+   "id": "r-UY-okmmu3",
+   "url": "https://montevideo-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-ZM-13wxh29",
+   "url": "https://www.mot.gov.zm/dnpw/?page_id=1726"
+  },
+  {
+   "id": "r-ZM-fpye7i",
+   "url": "https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-1623/"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

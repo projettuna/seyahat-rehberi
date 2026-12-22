@@ -1612,7 +1612,7 @@ const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || ""
 const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : (L==="tr" || L==="en" ? String(v) : "");
 // Ad (özel isim, Nazlı 01.12): Türkçe sayfada ad; diğer dillerde ad_<dil>, yoksa ad_en. Açıklama gibi metinler ise yalnız o dilde (lt).
 const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad); return a==null ? "" : typeof a==="object" ? (a[L] || a.en || "") : String(a); };
-const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir || "");
+const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir_en || "");
 // Pratik kartta dile bağlı olmayan değer (UTC+4, 112) her dilde gösterilir; dil nesnesi yalnız o dilde.
 const ltk = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : String(v);
 const srcA = (k, d, g) => k && k.url ? '<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad || k.url)+'</a>'+(k.resmi===false?'<span class="unoff">'+esc(zu("resmiDegil"))+'</span>':'')+(d?' · '+esc(uu("checked"))+' '+esc(dmy(d))+((Date.now()-Date.parse(d))/864e5>(g||365)?'<span class="unoff eski">'+esc(zu("eskimis"))+'</span>':''):'')+'</p>' : '';

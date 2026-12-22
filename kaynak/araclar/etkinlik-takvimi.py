@@ -46,7 +46,7 @@ def tarih(s, e, l):
     if (a.year, a.month) == (b.year, b.month): return f'{a.day}–{b.day} {m[a.month-1]} {a.year}'
     return f'{a.day} {m[a.month-1]} – {b.day} {m[b.month-1]} {b.year}'
 
-# Ortak bağlantıları (22.12.2026): etkinliğin şehrinde tur (GetYourGuide) ve listenin altında otel (Expedia); hepsi "Reklam" etiketli.
+# Ortak bağlantıları (22.12.2026): etkinliğin şehrinde tur (GetYourGuide konum sayfası; g alanı, düz ad araması başka ülkedeki adaş şehri getirebiliyor) ve listenin altında otel (Expedia); hepsi "Reklam" etiketli.
 EXP = next((o['url'] for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['id'] == 'expedia' and o['aktif']), '')
 REK = {'tr': ('Reklam', 'Bu şehirde turlar', 'Etkinlik günlerinde oteller erken dolar: fiyatları karşılaştır (Expedia)', 'Reklam bağlantılarından satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
        'en': ('Reklam · Advertisement', 'Tours in this city', 'Hotels fill up early on event days: compare prices (Expedia)', 'If you buy through the advertising links we earn a commission; your price does not change.')}
@@ -59,7 +59,7 @@ def kart(x, l):
     iso = x.get('iso')
     rehber = f' · <a href="/{l}/ulke-{iso.lower()}/">{t["ulke"]}</a>' if iso and os.path.isdir(f'{R}/{l}/ulke-{iso.lower()}') else ''
     k = gun(x.get('kontrol', V['kontrol']))
-    tur = (f'<p class="we-r"><span class="vt-ad-tag">{REK[l][0]}</span> <a href="https://www.getyourguide.com/s/?q={x["q"].replace(" ", "%20")}&amp;partner_id=JYHSFHC&amp;utm_medium=online_publisher&amp;cmp=events" target="_blank" rel="sponsored nofollow noopener">{REK[l][1]} (GetYourGuide) ↗</a></p>') if x.get('q') else ''
+    tur = (f'<p class="we-r"><span class="vt-ad-tag">{REK[l][0]}</span> <a href="https://www.getyourguide.com/{x["g"]}/?partner_id=JYHSFHC&amp;utm_medium=online_publisher&amp;cmp=events" target="_blank" rel="sponsored nofollow noopener">{REK[l][1]} (GetYourGuide) ↗</a></p>') if x.get('g') else ''
     yer = f'<span class="we-yer">{e(x["yer"][l])}</span>' if x.get('yer') else ''
     return (f'<li class="we-e" data-s="{x["s"]}" data-e="{x["e"]}"' + (f' data-b="{x["b"]}"' if x.get('b') else '') + f'><time datetime="{x["s"]}">{tarih(x["s"], x["e"], l)}</time>'
             f'<h3>{e(x["ad"][l])}</h3>{yer}<p>{e(x["not"][l])}</p>'

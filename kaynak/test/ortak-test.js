@@ -8,6 +8,9 @@ const ORT=JSON.parse(fs.readFileSync(path.join(__dirname,'../rehber/ortaklar.jso
 const ULKELER=(process.env.ULKELER||'IT,GR,FR,ES,DE,JP,US,EG').split(',');
 const BOL={konaklama:'kalinacak',tur:'gezi',transfer:'havalimani',arac:'havalimani',ulasim:'ulasim'};
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
+// Tur ortakları konum tablosuna göre (kaynak/rehber/tur-konum.json, 22.12.2026): tabloda "yok" denen şehirde bağlantı OLMAMALI (Dedeağaç'ta Mısır İskenderiyesi'nin turları çıkıyordu).
+const KONUM=JSON.parse(fs.readFileSync(path.join(__dirname,'../rehber/tur-konum.json'),'utf8')).sehir;
+const turYok=(o,k)=>{const t=KONUM[k];return !!t&&(o.id==='getyourguide'?!t.g:o.id==='viator'&&(t.v===false||(!t.v&&!t.g)))};
 const uyar=(o,iso)=>{const u=(o.yer||{}).ulke;return !u||!u.length||u.includes('*')||u.includes(iso)};
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const hata=[];let n=0;
   const oku=async u=>{await p.goto(BASE+u,{waitUntil:'networkidle'});await p.waitForTimeout(800);
@@ -21,6 +24,7 @@ const uyar=(o,iso)=>{const u=(o.yer||{}).ulke;return !u||!u.length||u.includes('
       for(const o of ORT){const bl=BOL[o.kategori];if(!bl||!uyar(o,iso)||!s[bl])continue;
         // bolge.tursuz: GetYourGuide/Viator bu şehirde tur satmıyor, arama başka şehirleri gösteriyor (Dedeağaç, 22.12.2026). Orada bağlantı OLMAMALI.
         if(c.tursuz&&['getyourguide','viator'].includes(o.id)){if(s[bl].includes(host(o.url)))hata.push(`${u} #${bl}: ${o.id} var ama şehir tursuz`);continue;}
+        if(turYok(o,iso+':'+c.id)){if(s[bl].includes(host(o.url)))hata.push(`${u} #${bl}: ${o.id} var ama bu şehirde satışı yok`);continue;}
         if(!s[bl].includes(host(o.url)))hata.push(`${u} #${bl}: ${o.id} yok`);}
     }
   }

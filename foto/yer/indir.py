@@ -14,7 +14,9 @@ def get(u):
 src = json.load(open(os.path.join(D, "liste.json")))
 try: eski = json.load(open(os.path.join(D, "kaynak.json")))
 except Exception: eski = {}
-out = {}
+# Listede olmayan ya da bu koşuda alınamayan ama fotoğrafı depoda duran kartların künyesi korunur (22.12.2026: 420 künye siliniyordu)
+out = {iso: {k: e for k, e in xs.items() if all(os.path.exists(os.path.join(D, f"{iso.lower()}-{k}-{w}.webp")) for w in (800, 480))} for iso, xs in eski.items()}
+out = {iso: xs for iso, xs in out.items() if xs}
 for iso, xs in src.items():
     for k, f in xs.items():
         b = os.path.join(D, iso.lower()+"-"+k)

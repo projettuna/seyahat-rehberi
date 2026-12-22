@@ -26,9 +26,9 @@ for i3,lv,d,ad,fips in us['c']:
     if not prev or lv>prev[0]: o['us']=[lv,d,i3]
 # İngiltere: slug -> ISO2. Önce Kanada'nın slug'ı ve adlar, sonra elle.
 cas={x[4]:x[0] for x in ca['c'] if len(x[0])==2}
-UKM={'usa':'US','canada':'CA','turkey':'TR','the-gambia':'GM','congo':'CG','democratic-republic-of-the-congo':'CD','cote-d-ivoire':'CI','palestine':'PS','israel':'IL','myanmar':'MM','macao':'MO','bonaire-st-eustatius-saba':'BQ','st-kitts-and-nevis':'KN','st-lucia':'LC','st-maarten':'SX','st-martin-and-st-barthelemy':'MF','st-pierre-and-miquelon':'PM','st-vincent-and-the-grenadines':'VC','cape-verde':'CV','timor-leste':'TL','federated-states-of-micronesia':'FM','micronesia':'FM','cook-islands-tokelau-and-niue':'CK','antarctica-british-antarctic-territory':'AQ','western-sahara':'EH','pitcairn-island':'PN','wallis-and-futuna':'WF','south-georgia-and-south-sandwich-islands':'GS','st-helena-ascension-and-tristan-da-cunha':'SH','british-indian-ocean-territory':'IO','united-arab-emirates':'AE','north-korea':'KP','south-korea':'KR','bahamas':'BS','sao-tome-and-principe':'ST','kosovo':'XK','mayotte':'YT','reunion':'RE','curacao':'CW','vatican-city':'VA'}
-# Resmi metne göre "ülkenin büyük bölümü": bayrak "parts" olsa da metin ülkenin tamamına yakınını kapsıyor (29.11.2026, warnings-and-insurance sayfaları).
-UKBUYUK={'sudan':'A','somalia':'A','libya':'A','central-african-republic':'A','ukraine':'A','eritrea':'E'}
+UKM={'usa':'US','canada':'CA','turkey':'TR','the-gambia':'GM','congo':'CG','democratic-republic-of-the-congo':'CD','cote-d-ivoire':'CI','palestine':'PS','israel':'IL','myanmar':'MM','macao':'MO','bonaire-sint-eustatius-saba':'BQ','st-kitts-and-nevis':'KN','st-lucia':'LC','sint-maarten':'SX','st-martin-and-st-barthelemy':'MF','st-pierre-and-miquelon':'PM','st-vincent-and-the-grenadines':'VC','cape-verde':'CV','timor-leste':'TL','federated-states-of-micronesia':'FM','micronesia':'FM','cook-islands-tokelau-and-niue':'CK','antarctica-british-antarctic-territory':'AQ','western-sahara':'EH','pitcairn-island':'PN','wallis-and-futuna':'WF','south-georgia-and-south-sandwich-islands':'GS','st-helena-ascension-and-tristan-da-cunha':'SH','british-indian-ocean-territory':'IO','united-arab-emirates':'AE','north-korea':'KP','south-korea':'KR','the-bahamas':'BS','sao-tome-and-principe':'ST','kosovo':'XK','naoero':'NR','mayotte':'YT','reunion':'RE','curacao':'CW','vatican-city':'VA'}
+# Resmi metne göre "ülkenin büyük bölümü": bayrak "parts" olsa da metin ülkenin tamamına yakınını kapsıyor (29.11.2026; 22.12.2026'da on ülke yeniden okundu, warnings-and-insurance sayfaları).
+UKBUYUK={'sudan':'A','somalia':'A','libya':'A','central-african-republic':'A','ukraine':'A','eritrea':'E','saudi-arabia':'E','iraq':'E','chad':'E','venezuela':'E'}
 for slug,ad,st,d in uk['c']:
     iso=UKM.get(slug) or cas.get(slug)
     if not iso: miss.append(('uk',slug,ad)); continue
@@ -39,7 +39,7 @@ for slug,ad,st,d in uk['c']:
     elif s: lv='P'
     else: lv=''
     g(iso)['uk']=[lv,d,slug]+([ukp[slug]] if ukp.get(slug) else [])
-out={'son_kontrol':'2026-11-29','kaynaklar':{
+out={'son_kontrol':'2026-12-22','kaynaklar':{
  'ca':{'ad':'Government of Canada, Travel Advice and Advisories','url':'https://travel.gc.ca/travelling/advisories','veri':'https://data.international.gc.ca/travel-voyage/index-updated.json','uretim':ca['g']},
  'de':{'ad':'Auswärtiges Amt, Reise- und Sicherheitshinweise','url':'https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/reise-und-sicherheitshinweise','veri':'https://www.auswaertiges-amt.de/opendata/travelwarning'},
  'us':{'ad':'U.S. Department of State, Travel Advisories','url':'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html','veri':'https://travel.state.gov/_res/rss/TAsTWs.xml'},

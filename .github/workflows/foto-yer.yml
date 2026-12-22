@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ulke: ["BR", "AR", "CL CO", "PE", "EC BO UY"]
+        ulke: ["CO"]
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null

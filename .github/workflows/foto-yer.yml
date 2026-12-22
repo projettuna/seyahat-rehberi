@@ -2,7 +2,7 @@
 name: Yer fotograflari
 on:
   push:
-    branches: ["claude/project-thread-50ny78", "claude/project-thread-yxkx29"]
+    branches: ["claude/project-thread-50ny78"]
     paths: ["foto/yer/liste.json", "foto/yer/indir.py", "foto/yer/aday.json", ".github/workflows/foto-yer.yml"]
 permissions:
   contents: write

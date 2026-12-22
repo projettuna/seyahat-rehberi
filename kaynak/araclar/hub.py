@@ -1,4 +1,4 @@
-"""Ücretsiz araçlar sayfası /tr|en/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; üç aracı tanıtır.
+"""Ücretsiz araçlar sayfası /tr|en/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; araçları tanıtır.
 Kullanım: python3 kaynak/araclar/hub.py <depo>. Yeni araç eklenince ARAC listesine ve vt.js ARAC3'e ekle."""
 import sys, os, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,12 +12,14 @@ ARAC = [
                        'en': ('Visa-free map', 'Pick your passport and see on a world map and in a list where you can go visa-free, with a visa on arrival, an e-visa or a travel authorisation (ETA). The data comes from the same official sources as our passport pages; countries without data are marked separately.')}),
     ('trip-budget', {'tr': ('Gezi bütçe hesaplayıcı', '15 Avrupa şehri için toplu taşıma bileti ve önemli müzelerin giriş ücretleriyle gezi bütçeni çıkar; konaklama ve yemek tutarını sen girersin. Fiyatlar resmî işletme sayfalarından alınır, tarih belirtilir; 2027 zamları ayrıca işaretlidir.'),
                      'en': ('Trip budget calculator', 'Estimate your trip budget for 15 European cities with public transport tickets and major museum entry fees; you enter accommodation and food. Prices come from official operator pages with a date, and 2027 increases are marked.')}),
+    ('airport-to-city', {'tr': ('Havalimanından şehir merkezine ulaşım', 'Avrupa\'nın en yoğun havalimanlarından 25\'inde tren, metro, otobüs ve taksiyi süre ve fiyatla yan yana gör. Bütün bilgiler resmî sayfalardan; kaynak ve kontrol tarihi yazılı.'),
+                         'en': ('Airport to city centre', 'Compare train, metro, bus and taxi by time and price at 25 of Europe\'s busiest airports. Everything comes from official pages, with sources and a check date.')}),
 ]
 T = {
-    'tr': {'title': 'Ücretsiz seyahat araçları: Schengen 90/180, vizesiz harita, bütçe | VeroTrip', 'desc': 'Schengen 90/180 gün hesaplayıcı, pasaportuna göre vizesiz ülkeler haritası ve Avrupa şehirleri için gezi bütçe hesaplayıcı. Ücretsiz, kayıt yok, resmî kaynaklı.',
-           'baslik': 'Ücretsiz seyahat araçları', 'ana': 'Ana sayfa', 'giris': 'Seyahatini planlarken işine yarayacak üç ücretsiz araç. Kayıt gerekmez; girdiğin bilgiler yalnız senin tarayıcında kalır. Her aracın altında kullandığımız resmî kaynaklar yazar.', 'ac': 'Aracı aç'},
-    'en': {'title': 'Free travel tools: Schengen 90/180, visa-free map, budget | VeroTrip', 'desc': 'Schengen 90/180 day calculator, a visa-free map for your passport and a trip budget calculator for European cities. Free, no sign-up, based on official sources.',
-           'baslik': 'Free travel tools', 'ana': 'Home', 'giris': 'Three free tools to help you plan a trip. No sign-up; what you enter stays in your own browser. Each tool lists the official sources it uses.', 'ac': 'Open the tool'},
+    'tr': {'title': 'Ücretsiz seyahat araçları: Schengen 90/180, vizesiz harita, bütçe | VeroTrip', 'desc': 'Schengen 90/180 gün hesaplayıcı, pasaportuna göre vizesiz ülkeler haritası ve gezi bütçe hesaplayıcı ve havalimanından merkeze ulaşım. Ücretsiz, kayıt yok, resmî kaynaklı.',
+           'baslik': 'Ücretsiz seyahat araçları', 'ana': 'Ana sayfa', 'giris': 'Seyahatini planlarken işine yarayacak ücretsiz araçlar. Kayıt gerekmez; girdiğin bilgiler yalnız senin tarayıcında kalır. Her aracın altında kullandığımız resmî kaynaklar yazar.', 'ac': 'Aracı aç'},
+    'en': {'title': 'Free travel tools: Schengen 90/180, visa-free map, budget | VeroTrip', 'desc': 'Schengen 90/180 day calculator, a visa-free map for your passport, a trip budget calculator and airport to city transport. Free, no sign-up, based on official sources.',
+           'baslik': 'Free travel tools', 'ana': 'Home', 'giris': 'Free tools to help you plan a trip. No sign-up; what you enter stays in your own browser. Each tool lists the official sources it uses.', 'ac': 'Open the tool'},
 }
 for l in ('tr', 'en'):
     t = T[l]

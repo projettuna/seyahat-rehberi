@@ -1,0 +1,68 @@
+# Cep rehberi PDF'leri, 11 dil (22.12.2026): yayın canlıya çıkınca içeriği değişen PDF'leri üretip GitHub sürüm dosyalarına (cep-<dil>) yükler.
+# Site paketi büyümez (Pages sınırı 1 GB) ve yayın PDF'leri beklemez. Ayrıntı: kaynak/rehber/pdf-yukle.js, kaynak/rehber/pdf-uret.js (SURUMLU).
+# Bir koşuda dil başına en çok EN_COK PDF yüklenir (GitHub istek sınırı); kalan varsa saatlik koşu sürdürür, kalan yoksa saatlik koşu hemen biter.
+name: PDF dilleri
+on:
+  workflow_run: { workflows: [Yayin], types: [completed], branches: [main] }
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+    inputs:
+      diller: { description: "Virgüllü dil listesi (boş: hepsi)", required: false, default: "" }
+permissions: { contents: read }
+concurrency: { group: pdf-dil, cancel-in-progress: false }
+jobs:
+  plan:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: { diller: "${{ steps.p.outputs.diller }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
+      - id: p
+        env: { GH_TOKEN: "${{ github.token }}", OLAY: "${{ github.event_name }}", DILLER: "${{ inputs.diller }}" }
+        run: |
+          d=$(node kaynak/rehber/pdf-yukle.js plan) || exit 1
+          echo "diller=$d" | tee -a "$GITHUB_OUTPUT"
+  pdf:
+    needs: plan
+    if: needs.plan.outputs.diller != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: { contents: write }
+    strategy:
+      fail-fast: false
+      max-parallel: 4   # PR testlerine yer kalsın
+      matrix: { dil: "${{ fromJSON(needs.plan.outputs.diller) }}" }
+    name: pdf ${{ matrix.dil }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
+      - run: node kaynak/yayin/ad-hash.js
+      - name: Değişen PDF'leri üret ve yükle
+        env: { GH_TOKEN: "${{ github.token }}", DIL: "${{ matrix.dil }}" }
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          case "$DIL" in ar|zh|ja|ru) sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk >/dev/null || exit 1; fc-cache -f ;; esac   # Arapça, Çince, Japonca, Kiril yazı tipleri
+          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
+          node kaynak/rehber/pdf-yukle.js eski "$DIL" /tmp/eski.json || exit 1
+          k=0; SURUMLU=1 EN_COK=200 ESKI=/tmp/eski.json OUT=/tmp/cep HARITA=https://verotrip.com NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js 2>&1 | tee /tmp/pdf.log || k=1
+          [ -f /tmp/cep/ozet.json ] || exit 1
+          python3 -m venv /tmp/pk && /tmp/pk/bin/pip -q install pikepdf==10.18.5 && /tmp/pk/bin/python kaynak/rehber/pdf-sik.py /tmp/cep || echo "::warning::PDF sıkıştırma atlandı"
+          node kaynak/rehber/pdf-yukle.js yukle "$DIL" /tmp/cep | tee -a "$GITHUB_STEP_SUMMARY" || k=1
+          grep '^HATA' /tmp/pdf.log | tee -a "$GITHUB_STEP_SUMMARY" || true
+          exit $k   # hatalı PDF yüklenmez; sağlamlar yüklenmiş olur, iş kırmızı görünür
+  # Bir ülkenin PDF'leri bir dilde yeni tamamlandıysa düğmenin bunu bilmesi için site yeniden yayınlanır (pdf.json yayında yazılır).
+  yayin-yenile:
+    needs: pdf
+    if: always() && needs.pdf.result != 'skipped' && needs.pdf.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@v7
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          s=$(node kaynak/rehber/pdf-yukle.js yenile) || exit 1; echo "Yayın yenilensin mi: $s"
+          if [ "$s" = evet ]; then gh workflow run yayin.yml --ref main; fi

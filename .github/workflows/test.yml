@@ -137,7 +137,7 @@ jobs:
             # 11.12: PR'da kısa tur (HIZLI). Yalnız ülke verisi/sayfası değiştiyse yalnız o ülkeler + PDF'leri (ULKELER); şablon/test değiştiyse örneklem + tüm PDF'ler. Tam tur gece (tam-tur işi, 11 dil).
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             D=$(git diff --name-only HEAD^1 HEAD)
-            U=$( { printf '%s\n' "$D" | sed -nE 's#^veri/ulke-rehber/([A-Z]{2})\.json$#\1#p'; printf '%s\n' "$D" | sed -nE 's#^[a-z]{2}/ulke-([a-z]{2})/.*#\1#p'; } | tr 'A-Z' 'a-z' | sort -u | paste -sd, -)
+            U=$( { printf '%s\n' "$D" | sed -nE 's#^veri/ulke-rehber/(ceviri/[a-z]{2}/)?([A-Z]{2})\.json$#\2#p'; printf '%s\n' "$D" | sed -nE 's#^[a-z]{2}/ulke-([a-z]{2})/.*#\1#p'; } | tr 'A-Z' 'a-z' | sort -u | paste -sd, -)
             # Ortak betik/stil (app/*.js, app/*.css) değiştiyse her sayfa etkilenir: örneklem + tüm PDF'ler. 8'den çok ülke de genel değişiklik sayılır.
             if [ -n "$U" ] && [ "$(printf '%s' "$U" | tr ',' '\n' | wc -l)" -le 8 ] && ! printf '%s\n' "$D" | grep -qE '^(kaynak/test/|app/.*\.(css|js)$|app/m/|kaynak/rehber/[^/]*\.(js|css|html)$)'; then
               ULK="$U"; SEC="^[a-z]{2}/($(printf '%s' "$U" | tr ',' '|'))[-.]"; echo "Çapraz: yalnız $U" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -146,7 +146,12 @@ jobs:
           case "$PARCA" in
           pdf-*)
             # Cep rehberi PDF'leri (Tuna 5.12): yayındaki gibi hepsi üretilir (3 parçada); biri bile üretilemezse kırmızı.
-            PDF_PARCA="${PARCA#pdf-}" SEC="$SEC" BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k=$?; tail -5 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY" ;;
+            PDF_PARCA="${PARCA#pdf-}" SEC="$SEC" BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k=$?; tail -5 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"
+            # Çeviri dilleri: bu PR'da çevirisi değişen her dilden 2 örnek PDF (hepsini yayından sonra pdf-dil.yml üretir)
+            if [ "$PARCA" = pdf-1/3 ]; then echo '{}' > bos.json
+              for l in $(printf '%s\n' "$D" | sed -nE 's#^veri/ulke-rehber/ceviri/([a-z]{2})/[A-Z]{2}\.json$#\1#p' | sort -u); do
+                i=$(printf '%s\n' "$D" | sed -nE "s#^veri/ulke-rehber/ceviri/$l/([A-Z]{2})\.json\$#\1#p" | tr 'A-Z' 'a-z' | paste -sd'|' -)
+                SURUMLU=1 DIL=$l SEC="^VeroTrip-($i)-" ESKI=bos.json EN_COK=2 OUT=pdf-$l BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf-$l.log 2>&1 || k=1; tail -4 pdf-$l.log; done; fi ;;
           capraz-*)
             # Çapraz kontrol (kaynak/test/capraz-test.js): 11 pasaport × tr/en/de × ana sayfa, ülkeler, ülke/şehir sayfaları, araçlar
             # Sayfalardaki PDF bağlantıları beklenen dosya listesine göre denetlenir (boş yer tutucular); dosyaların kendisini pdf-* parçaları üretip sınar.
@@ -163,7 +168,9 @@ jobs:
             node kaynak/test/arama-test.js > arama.log 2>&1 || k6=1; cat arama.log; cat arama.log >> "$GITHUB_STEP_SUMMARY"
             # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
             node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 )) ;;
+            # Rehber çevirileri (22.12): rakam, saat, adres ve bağlantılar İngilizcesiyle aynı olmalı
+            node kaynak/rehber/ceviri.js denetle > ceviri.log 2>&1; k8=$?; cat ceviri.log; tail -1 ceviri.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k4 || k6 || k7 || k8 )) ;;
           ozellik)
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;

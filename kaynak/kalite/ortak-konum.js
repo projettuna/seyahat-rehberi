@@ -42,5 +42,14 @@ const loc = s => [...s.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => m[1]);
     if (gOk && x.gy && !GY.has(no(x.gy))) { k++; console.log('SONUC | konum-yok | GetYourGuide yemek |', s, '|', x.gy); }
     if (vOk && x.v && !V.has(no(x.v)) && !x.elle) { k++; console.log('SONUC | konum-yok | Viator |', s, '|', x.v); }
   }
+  // Konum sayfası gerçekten o yerin turlarını mı gösteriyor? (sayfada yakındaki başka şehirler sıralanıyor olabilir)
+  if (process.argv[2] === 'liste') for (const [s, x] of Object.entries(D)) {
+    if (!x.g) continue;
+    const id = x.g.match(/-l(\d+)$/)[1], t = await al(`https://www.getyourguide.com/${x.g}/`); await bekle(1200);
+    if (!t) { console.log('SAYFA |', s, '|', x.g, '| okunamadı'); continue; }
+    const say = {}, gor = new Set(); for (const m of t.matchAll(/\/([a-z0-9-]+-l(\d+))\/[a-z0-9-]+-t(\d+)/g)) if (!gor.has(m[3])) { gor.add(m[3]); say[m[1]] = (say[m[1]] || 0) + 1; }
+    const kirinti = [...t.matchAll(/"@type":"ListItem"[^}]*?"name":"([^"]+)"/g)].map(m => m[1]).slice(0, 5).join(' > ');
+    console.log('SAYFA |', s, '|', x.g, '|', (t.match(/<title[^>]*>([^<]*)/) || [])[1] || '', '|', kirinti, '| kendi', say[x.g] || 0, '/', gor.size, '|', Object.entries(say).sort((a, b) => b[1] - a[1]).slice(0, 5).map(e => e.join(':')).join(' '));
+  }
   console.log(`Tabloda ${n} şehir, ortakta bulunamayan ${k}.`);
 })();

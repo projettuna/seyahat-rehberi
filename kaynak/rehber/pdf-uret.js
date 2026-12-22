@@ -16,6 +16,7 @@ for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
   for (const f of fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$/.test(f)).sort()) {
     const iso = f.slice(0, 2), d = JSON.parse(fs.readFileSync("veri/ulke-rehber/" + f, "utf8"));
     if (!d.zengin || SEH.some(s => s.iso === iso)) continue;
+    if (!(d.gezilecek || []).length && !(d.zengin.bolgeler || []).length) continue; // yalnız vize + güvenlik ülkesi (ET, NG): sayfada da PDF yok
     isler.push({l, pf, url: `/${l}/ulke-${iso.toLowerCase()}/`, dosya: `${l}/${iso.toLowerCase()}${pf ? "-tr" : ""}.pdf`});
   }
 }

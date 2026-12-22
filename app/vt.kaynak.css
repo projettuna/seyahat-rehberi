@@ -1555,8 +1555,8 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 .dests{scroll-padding-inline:var(--gut)}
 .band .cgrp{padding-inline-end:132px!important;font-size:clamp(1.6rem,7vw,1.9rem)}
 .cph::after{height:70%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 70%,transparent) 50%,var(--bg) 80%)}
-.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
-.foot nav a{display:flex;align-items:center;min-height:44px;line-height:1.3}
+.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s4)}
+.foot nav a{display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:4px;overflow-wrap:anywhere;min-height:44px;line-height:1.3}
 }
 @media (max-width:480px){.chero .ctop>.flag.big{margin-top:28px}
 .cjump:not(.yapis) button{padding-inline:9px;gap:6px;font-size:13.5px;hyphens:manual}}

@@ -15,7 +15,7 @@ const pf=path.join(DURUM,'parmakizi.json');
 const eski=fs.existsSync(pf)?JSON.parse(fs.readFileSync(pf,'utf8')):{};
 const ENGEL=/access denied|request rejected|attention required|just a moment|captcha|cloudflare|forbidden|bot detection|incapsula|the requested url was rejected|erişim engellendi/i;
 
-// SAAT_SAKLA=1 ("Kaynak oku" iş akışı): açılış saatleri maskelenmez, PDF/XML gibi dosyaların metni de çıkarılır.
+// SAAT_SAKLA=1 ("Kaynak oku" iş akışı): açılış saatleri maskelenmez, PDF/XML gibi dosyaların ve kapalı açılır bölümlerin metni de çıkarılır.
 // Nöbetçinin günlük turunda kapalıdır; orada amaç yalnız değişikliği yakalamak.
 const SAKLA=process.env.SAAT_SAKLA==='1';
 function ikili(buf){
@@ -72,8 +72,11 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
       const ct=(r&&r.headers()['content-type'])||'';
       if((SAKLA?/pdf|spreadsheet|octet-stream|zip|xml|json/:/pdf|spreadsheet|octet-stream|zip/).test(ct)&&!/xhtml/.test(ct)){const buf=await r.body();metin=ikili(buf);}
       else{
-        metin=sade(await p.evaluate((sec)=>{const root=(sec&&document.querySelector(sec))||document.querySelector('main,[role=main],#content,article')||document.body;
-          root.querySelectorAll('script,style,noscript,nav,footer,header,[aria-hidden=true],iframe').forEach(e=>e.remove());return root.innerText||''},k.secici||null));
+        metin=sade(await p.evaluate(({sec,ac})=>{const root=(sec&&document.querySelector(sec))||document.querySelector('main,[role=main],#content,article')||document.body;
+          // Denetimde sayfadaki kapalı açılır bölümler (akordeon, sekme) de okunur; içerik zaten sayfanın içindedir
+          root.querySelectorAll('script,style,noscript,nav,footer,header,iframe'+(ac?'':',[aria-hidden=true]')).forEach(e=>e.remove());
+          if(ac)root.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e);if(c.display==='none')e.style.setProperty('display','block','important');if(c.visibility==='hidden')e.style.setProperty('visibility','visible','important');if(c.overflow==='hidden'&&e.offsetHeight<2&&e.scrollHeight>10)e.style.setProperty('height','auto','important');});
+          return root.innerText||''},{sec:k.secici||null,ac:SAKLA}));
         if(st>=400)neden=`HTTP ${st}`;
         else if(metin.length<200)neden=`çok kısa metin (${metin.length} karakter)`;
         else if(ENGEL.test(metin.slice(0,1500))&&metin.length<5000)neden='engel/bot sayfası';

@@ -36,11 +36,15 @@ const rakamFark = (en, c) => { const a = sayilar(en, 1), b = cok(sayilar(c).t), 
   return {eks, fazla: fazla.filter(k => !(a.o.length && +k <= 24))}; };
 const yuzyil = /\b\d{1,2}(?:st|nd|rd|th)[- ]centur/i;
 const YAZI = {ru: /[а-я]/i, ar: /[\u0600-\u06ff]/, zh: /[\u4e00-\u9fff]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/};
+const AY = 'January February March April May June July August September October November December'.split(' ');
 const sorun = (l, en, c) => { const s = [];
   if (!c || !c.trim()) return ['boş'];
   if (/[\t\n\r\u2063]|<[a-z/]/i.test(c)) s.push('biçim karakteri');
-  const {eks, fazla} = rakamFark(en, c); // Romen rakamıyla yüzyıl (fr/es/it/ru) serbest
-  if (eks.length && !(yuzyil.test(en) && /\b[IVX]{1,5}\b/.test(c))) s.push('eksik rakam ' + eks.join(', '));
+  // Çince ve Japoncada ay adı rakamla yazılır (4月): sayım dışı tutulur, İngilizcedeki aylarla ayrıca karşılaştırılır.
+  if (l === 'zh' || l === 'ja') { const ay = duz(c).match(/\d{1,2}(?=\s*月)/g) || []; AY.forEach((a, i) => { if (a !== 'May' && en.includes(a) && ay.length && !ay.some(x => +x === i + 1)) s.push('ay ' + a); });
+    if (AY.some(a => en.includes(a))) c = duz(c).replace(/\d{1,2}(\s*月)/g, '$1'); }
+  const {eks, fazla} = rakamFark(en, /24[- ]hour|24\/7|around the clock/i.test(en) ? c.replace(/\b24 (?:heures |ore )?(?:sur|su) 24\b/i, '24') : c); // Romen rakamıyla yüzyıl (fr/es/it/ru) serbest
+  if (eks.length && !(yuzyil.test(en) && /\b[IVX]{1,5}(?:er|e)?\b/.test(c))) s.push('eksik rakam ' + eks.join(', '));
   if (fazla.length) s.push('fazla rakam ' + fazla.join(', '));
   const u = t => (t.match(/\b(?:https?:\/\/|www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|gov|eu|gr|int|info|fr|de|it|es|uk|tr|va)(?:\/[^\s,;)。、）]*)?/gi) || []).map(x => x.replace(/[.]$/, '').toLowerCase());
   const U = u(c); u(en).forEach(x => { if (!U.includes(x)) s.push('adres ' + x); });
@@ -59,7 +63,7 @@ const dizin = l => { const f = `${C}/${l}/index.json`, eski = varmi(f) ? oku(f) 
     if (e && !((eski.ulkeler || []).includes(iso) && e <= t.length * 0.1)) continue;
     ulkeler.push(iso); ((oku(`${V}/${iso}.json`).zengin || {}).bolgeler || []).forEach(b => { const a = b['ad_' + l] || d[b.ad_en]; if (b.sayfa && a) sehir[iso + ':' + b.id] = a.replace(/\s*[(（].*[)）]$/, ''); }); }
   fs.mkdirSync(`${C}/${l}`, {recursive: true});
-  fs.writeFileSync(f, JSON.stringify({ulkeler, pdf: ulkeler, sehir}, null, 0) + '\n'); return ulkeler; };
+  fs.writeFileSync(f, JSON.stringify({ulkeler, sehir}, null, 0) + '\n'); return ulkeler; };
 
 const [, , is, ...a] = process.argv, liste = s => s.toUpperCase().split(',').filter(x => { if (!ISO.includes(x)) throw new Error('rehber yok: ' + x); return true; });
 if (is === 'durum') {

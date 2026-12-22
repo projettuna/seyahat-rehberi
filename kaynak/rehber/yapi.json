@@ -3,7 +3,7 @@
  "bolumler": [
   {
    "id": "ulkeler",
-   "eski": [],
+   "eski": ["yakinda", "topluluk", "firmalar"],
    "ad": {
     "tr": "Ülkeler",
     "en": "Countries",
@@ -587,10 +587,7 @@
   {
    "id": "yakinda",
    "gizli": 1,
-   "eski": [
-    "topluluk",
-    "firmalar"
-   ],
+   "eski": [],
    "ad": {
     "tr": "Yakında",
     "en": "Coming soon",

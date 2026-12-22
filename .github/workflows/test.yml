@@ -37,6 +37,7 @@ jobs:
       - name: Test et
         id: t
         run: |
+          node kaynak/yayin/ad-hash.js || exit 1   # yayındaki özetli dosya adlarıyla sına
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           set +e
@@ -81,6 +82,7 @@ jobs:
       - name: Test et
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          node kaynak/yayin/ad-hash.js || exit 1   # yayındaki özetli dosya adlarıyla sına
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           HIZLI=1 node kaynak/test/site-test.js
@@ -125,6 +127,7 @@ jobs:
           TOHUM: "1"   # PR'da sabit örneklem (aynı commit = aynı sonuç)
           PARCA: ${{ matrix.parca }}
         run: |
+          node kaynak/yayin/ad-hash.js || exit 1   # yayındaki özetli dosya adlarıyla sına
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           set +e

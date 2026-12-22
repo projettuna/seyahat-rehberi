@@ -25,10 +25,13 @@ def basgorsel(madde):
                 try: F += [r["pageimage"] for r in api(l + ".wikipedia.org", titles=dil[l], prop="pageimages", piprop="name") if r.get("pageimage")]
                 except Exception as e: print("api", l, madde, e)
     return F
+def ara(q):
+    r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", list="search", srnamespace=6, srlimit=12, srsearch=q + " filetype:bitmap"))))
+    return [x["title"][5:] for x in r["query"]["search"]]
 def adaylar(q):
     F = []
     for k in q.split("|"):
-        try: F += [k[5:]] if k.startswith("File:") else basgorsel(k)
+        try: F += [k[5:]] if k.startswith("File:") else ara(k[4:]) if k.startswith("ara:") else basgorsel(k)
         except Exception as e: print("api", k, e)
     F = [f.replace("_", " ") for f in dict.fromkeys(F)]; C = []
     for f in F:

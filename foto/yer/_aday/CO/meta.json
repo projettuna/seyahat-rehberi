@@ -12,8 +12,37 @@
   ]
  },
  "museo-tairona": {
-  "q": "ara:Casa de la Aduana Santa Marta Colombia",
-  "c": []
+  "q": "ara:Casa de la Aduana Santa Marta|ara:Museo del Oro Tairona",
+  "c": [
+   {
+    "dosya": "Narigueras de oro. Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Narigueras_de_oro._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   },
+   {
+    "dosya": "Figuras ceremoniales de oro. Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Figuras_ceremoniales_de_oro._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   },
+   {
+    "dosya": "Ranas ceremoniales de oro . Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Ranas_ceremoniales_de_oro_._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   },
+   {
+    "dosya": "Pectorales zoomórficos de oro. Casa de la Aduana. Santa Marta. Colombia.JPG",
+    "sahip": "Kamilokardona",
+    "lisans": "CC BY-SA 3.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Pectorales_zoom%C3%B3rficos_de_oro._Casa_de_la_Aduana._Santa_Marta._Colombia.JPG"
+   }
+  ]
  },
  "taganga": {
   "q": "Taganga",
@@ -51,7 +80,48 @@
   ]
  },
  "salento-alabalik": {
-  "q": "ara:trucha Salento Quindío",
-  "c": []
+  "q": "ara:trucha Salento Quindío|ara:trucha patacón Colombia|ara:trucha al ajillo",
+  "c": [
+   {
+    "dosya": "20170811 Bolivia 1735+7 Copacabana sRGB (26204419589).jpg",
+    "sahip": "Dan Lundberg",
+    "lisans": "CC BY-SA 2.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:20170811_Bolivia_1735%2B7_Copacabana_sRGB_(26204419589).jpg"
+   }
+  ]
+ },
+ "salento-kahve": {
+  "q": "Colombian coffee growing axis|ara:cafetal Quindío Colombia finca|ara:coffee plantation Quindío|ara:Coffea arabica Colombia farm|ara:café Quindío cosecha",
+  "c": [
+   {
+    "dosya": "Cafetales, en Colombia.jpg",
+    "sahip": "Triángulo del Café Travel",
+    "lisans": "CC BY 2.0",
+    "lisans_url": "https://creativecommons.org/licenses/by/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Cafetales,_en_Colombia.jpg"
+   },
+   {
+    "dosya": "Foreign agriculture circular. Coffee (IA CAT77680994068).pdf",
+    "sahip": "United States. Foreign Agricultural Service",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Foreign_agriculture_circular._Coffee_(IA_CAT77680994068).pdf"
+   },
+   {
+    "dosya": "Foreign agriculture circular. Coffee (IA CAT77680994033).pdf",
+    "sahip": "United States. Foreign Agricultural Service",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Foreign_agriculture_circular._Coffee_(IA_CAT77680994033).pdf"
+   },
+   {
+    "dosya": "Foreign agriculture circular. Coffee (IA CAT77680994065).pdf",
+    "sahip": "United States. Foreign Agricultural Service",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Foreign_agriculture_circular._Coffee_(IA_CAT77680994065).pdf"
+   }
+  ]
  }
 }

@@ -22,6 +22,11 @@
 //     Kök sayfa (/) İngilizce çizilir (başlığı da İngilizce). Baskı kapağı (.pcover) ve yerel saat HTML'e yazılmaz.
 //  3) Site haritasında lastmod gerçek güne çekilir (kayıtların çoğu 29.11'de kalmıştı): ülke/şehir sayfasında ülke verisindeki
 //     (veri/ulke-rehber/XX.json) en yeni kontrol günü; ayrıca HTML içeriği değişen her sayfa için en az ICERIK günü.
+//  4) Dizine alma ölçütü (22.12.2026, Tuna "dizine alma ölçütü"): ülke ve şehir rehberleri çizildikten sonra ölçülür. Sayfanın kendi
+//     metni = aynı dildeki en çok 2 rehber sayfasında geçen 5 kelimelik dizilerin kapladığı kelime sayısı; özel ad ve rakamlar
+//     maskelenir, yani kalıp cümlede yalnız ülke adını değiştirmek "kendi metni" sayılmaz. TR ve EN ortalaması OLCUT'un altındaysa
+//     sayfa ziyaretçiye açık kalır ama noindex olur ve haritadan çıkar; metni zenginleşince sonraki yayında kendiliğinden döner.
+//     22.12 ölçümü (EN): rehbersiz ülke kalıbı 0-23, rehberli ülke ortanca 301, şehir ortanca 1.281 kelime. Sayılar yayın özetinde.
 // Kullanım: node kaynak/seo/dizin.js <kök> [taban-url]   (taban verilmezse yalnız 1. adım)
 //           DIZIN_DIL=tr,en ile ön çizim dillere sınırlanır; DIZIN_PAR eşzamanlı sekme sayısı (varsayılan 6).
 'use strict';
@@ -46,7 +51,10 @@ const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'e
 // oturanlar içindir; 9 dilde arama karşılığı yok.
 const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogrulayici']);
 const tur = p => { const m = p.match(/^\/[a-z]{2}\/([^/]*)/); return m ? m[1].replace(/^(ulke|sihirbaz|basvuru)-[a-z]{2}$/, '$1') : null; };
+const OLCUT = {ulke: 145, sehir: 350};  // kendi metni en az bu kadar kelime (TR+EN ortalaması)
+const kapali = new Set();               // ölçütü geçmeyen rehber sayfaları (4. adım doldurur)
 const ince = p => {
+  if (kapali.has(p)) return true;
   const m = p.match(/^\/([a-z]{2})\//); if (!m) return false;
   const l = m[1], t = tur(p), trEn = /^(tr|en)$/.test(l);
   if (!TUR.has(t)) return true;
@@ -73,6 +81,8 @@ sm = sm.replace(/<loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc><lastmod>([^<]*)<\/
 const altSil = h => h.replace(/<(?:xhtml:)?link rel="alternate" hreflang="[^"]+" href="https:\/\/verotrip\.com(\/[^"]*)"\/?>\n?/g, (a, p) => ince(p) ? '' : a);
 sm = altSil(sm);
 fs.writeFileSync(smPath, sm);
+const noindex = h => h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">')
+  .replace(/<script type="application\/ld\+json">.*?<\/script>\n?/, '');
 const gez = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? gez(path.join(d, e.name)) : e.name === 'index.html' ? [path.join(d, e.name)] : []);
 for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d) && fs.statSync(path.join(R, d)).isDirectory())) {
   for (const f of gez(path.join(R, l))) {
@@ -80,9 +90,7 @@ for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d) && fs.statSyn
     let h = fs.readFileSync(f, 'utf8');
     const h0 = h; h = altSil(h);
     if (!ince(p) || /<meta name="robots"/.test(h)) { if (h !== h0) fs.writeFileSync(f, h); continue; }
-    h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
-    h = h.replace(/<script type="application\/ld\+json">.*?<\/script>\n?/, '');
-    fs.writeFileSync(f, h); ni++;
+    fs.writeFileSync(f, noindex(h)); ni++;
   }
 }
 const kalan = [...sm.matchAll(/<loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>/g)].map(m => m[1]);
@@ -93,6 +101,40 @@ if (!BASE) process.exit(0);
 const diller = (process.env.DIZIN_DIL || '').split(',').filter(Boolean);
 const is = kalan.filter(p => fs.existsSync(dosya(p)) && (!diller.length || diller.includes(p.split('/')[1] || 'en')))
   .filter(p => /<main id="view" tabindex="-1"><\/main>/.test(fs.readFileSync(dosya(p), 'utf8')));
+// ---- 3. dizine alma ölçütü ----
+const olc = () => {
+  if (diller.length && !(diller.includes('tr') && diller.includes('en'))) return;
+  const puan = {}, say = {ulke: 0, sehir: 0};
+  for (const l of ['tr', 'en']) {
+    const gecis = new Map(), sayfa = kalan.map(p => p.match(/^\/([a-z]{2})(\/ulke-([a-z]{2})\/(?:[^/]+\/)?)$/)).filter(m => m && m[1] === l && rehber.has(m[3])).map(m => {
+      const h = fs.readFileSync(dosya(m[0]), 'utf8'), i = h.indexOf('<main id="view"');
+      const t = h.slice(i, h.indexOf('</main>', i)).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+      const w = (t.match(/[\p{L}\p{N}]+/gu) || []).map(x => /^\p{Lu}|\d/u.test(x) ? '#' : x);
+      return {ad: m[2], w, dizi: w.slice(4).map((_, k) => w.slice(k, k + 5).join(' '))};
+    });
+    for (const s of sayfa) for (const d of new Set(s.dizi)) gecis.set(d, (gecis.get(d) || 0) + 1);
+    for (const s of sayfa) {
+      const c = new Uint8Array(s.w.length);
+      s.dizi.forEach((d, k) => { if (gecis.get(d) <= 2 && d.split('#').length <= 3) c.fill(1, k, k + 5); });
+      if (s.w.length) (puan[s.ad] ??= []).push(c.reduce((a, x) => a + x, 0));  // çizilemeyen (boş) sayfa ölçülmez, 2. adımda raporlanır
+    }
+  }
+  const zayif = Object.entries(puan).map(([ad, x]) => [ad, Math.round(x.reduce((a, b) => a + b, 0) / x.length)])
+    .filter(([ad, x]) => { const t = /^\/ulke-..\/$/.test(ad) ? 'ulke' : 'sehir'; say[t]++; return x < OLCUT[t]; }).sort((a, b) => a[1] - b[1]);
+  // Yarıdan çoğu düşüyorsa sayfa kalıbı değişmiş ve ölçüm bozulmuş demektir: rehberleri topluca dizinden çıkarma, uyar.
+  if (zayif.length * 2 > say.ulke + say.sehir) { console.log('::warning::Dizin ölçütü rehberlerin yarısından çoğunu eledi, uygulanmadı (dizin.js OLCUT)'); return; }
+  for (const [ad] of zayif) for (const l of ['tr', 'en']) kapali.add('/' + l + ad);
+  sm = altSil(sm.replace(/<url><loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>.*?<\/url>\n?/g, (u, p) => kapali.has(p) ? '' : u));
+  fs.writeFileSync(smPath, sm);
+  for (const [ad] of zayif) for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d))) {
+    const f = dosya('/' + l + ad); if (!fs.existsSync(f)) continue;
+    const h = altSil(fs.readFileSync(f, 'utf8'));
+    fs.writeFileSync(f, /<meta name="robots"/.test(h) ? h : noindex(h));
+  }
+  console.log('Dizine alma ölçütü: ' + say.ulke + ' ülke ve ' + say.sehir + ' şehir rehberi ölçüldü, ' + zayif.length + ' tanesi kendi metni az olduğu için noindex' +
+    (zayif.length ? ': ' + zayif.map(z => z.join(' ')).join(', ') : '') + ' (en az ülke ' + OLCUT.ulke + ', şehir ' + OLCUT.sehir + ' kelime)');
+};
+
 const pw = require('playwright');
 // Tarayıcıda çalışır: çerçevedeki görünen içeriği düz başlık/paragraf/liste/tablo olarak döndürür (betik, form, simge ve kapalı açılır kutular yok).
 const modulMetni = () => {
@@ -167,4 +209,5 @@ const modulMetni = () => {
   await Promise.all(Array.from({length: +process.env.DIZIN_PAR || 6}, isci));
   await b.close();
   console.log('Ön çizim: ' + ok + '/' + is.length + ' sayfa (' + mod + ' modül metni), ' + Math.round((Date.now() - t0) / 1000) + ' sn' + (bos.length ? '; çizilemeyen ' + bos.length + ': ' + bos.slice(0, 10).join(', ') : ''));
+  olc();
 })().catch(e => { console.error(e); process.exit(1); });

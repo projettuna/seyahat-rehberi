@@ -100,8 +100,9 @@ jobs:
       # GitHub Pages site paketi üst sınırı 1 GB. Sınır aşılırsa dağıtım düşer; burada neyin büyüdüğü açık yazılsın.
       - name: Paket boyutu
         run: |
-          mb=$(du -sm --exclude=./.git --exclude=./.github . | cut -f1)
-          echo "Paket: $mb MB (sınır 1024 MB) · $(du -sm pdf foto harita | awk '{printf "%s %s MB  ", $2, $1}')" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -rf sosyal uygulama   # siteden bağlantı verilmeyen kaynaklar (eski Instagram görselleri, mobil uygulama kodu); depoda durur
+          mb=$(du -sm --apparent-size --exclude=./.git --exclude=./.github . | cut -f1)
+          echo "Paket: $mb MB (sınır 1024 MB) · $(du -sm --apparent-size pdf foto harita | awk '{printf "%s %s MB  ", $2, $1}')" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$mb" -gt 1020 ]; then echo "::error::Site paketi $mb MB, GitHub Pages sınırını aşıyor"; exit 1; fi
           if [ "$mb" -gt 850 ]; then echo "::warning::Site paketi $mb MB, 1 GB sınırına yaklaşıyor"; fi
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;

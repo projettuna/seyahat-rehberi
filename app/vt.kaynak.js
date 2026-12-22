@@ -715,7 +715,7 @@ const PDF_FARE = () => matchMedia("(pointer:fine)").matches;
 // Tuna 5.12 ("basınca koyu temadan açığa geçiyor"): tema artık değiştirilmez; yazdırma CSS'i (@media print) renkleri açık temaya çeker.
 // Şehir ve rehberli ülke PDF'leri yayında önceden üretilir (kaynak/rehber/pdf-uret.js); düğme düz indirme bağlantısıdır, tek dokunuş.
 const PDFDIL = () => L==="tr" ? "tr" : "en";
-const pdfUrl = (iso, id) => "/pdf/"+PDFDIL()+"/"+iso.toLowerCase()+(id?"-"+id:"")+(RS.from==="TR"?"-tr":"")+".pdf";
+const pdfUrl = (iso, id) => "/pdf/"+PDFDIL()+"/"+iso.toLowerCase()+(id?"-"+id:"")+(RS.from==="TR"&&(PDFDIL()==="tr"||!id)?"-tr":"")+".pdf";
 // Tatil hatırlatıcısı (Tuna 6.12): tarih girilir, tarayıcıda .ics dosyası üretilir; telefon takvimi 30/7/1 gün kala hatırlatır.
 // Veri cihazdan çıkmaz (Hukuk KVKK görüşü 6.12). Dosyada ticari bağlantı yok; yalnız bu rehberin adresi.
 const icsBox = (iso, id, ad) => '<details class="cics"><summary class="lrow"><span>'+esc(uu("icsB"))+'</span>'+ico("arrow","arrow")+'</summary><div class="cicsf"><label>'+esc(uu("icsT"))+' <input type="date" class="icsd"></label><button type="button" class="cicsb" data-ics="'+esc(iso+"|"+(id||"")+"|"+ad)+'">'+esc(uu("icsI"))+'</button><p class="muted">'+esc(uu("icsD"))+'</p></div></details>';

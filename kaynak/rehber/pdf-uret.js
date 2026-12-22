@@ -11,7 +11,8 @@ const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT 
 const SEH = JSON.parse(fs.readFileSync("veri/ulke-rehber/sehirler.json", "utf8")).sehirler || [];
 const isler = [];
 for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
-  for (const s of SEH) isler.push({l, pf, url: `/${l}/ulke-${s.iso.toLowerCase()}/${s.id}/`, dosya: `${l}/${s.iso.toLowerCase()}-${s.id}${pf ? "-tr" : ""}.pdf`});
+  // İngilizce şehir PDF'inin TR pasaportlu sürümü 22.12'den beri üretilmez: genelden tek farkı konsolosluk kutusuydu, yayın paketi 1 GB sınırına dayandı. vt.js pdfUrl aynı kuralı uygular.
+  if (!(l === "en" && pf)) for (const s of SEH) isler.push({l, pf, url: `/${l}/ulke-${s.iso.toLowerCase()}/${s.id}/`, dosya: `${l}/${s.iso.toLowerCase()}-${s.id}${pf ? "-tr" : ""}.pdf`});
   for (const f of fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$/.test(f)).sort()) {
     const iso = f.slice(0, 2), d = JSON.parse(fs.readFileSync("veri/ulke-rehber/" + f, "utf8"));
     if (!d.zengin || SEH.some(s => s.iso === iso)) continue;

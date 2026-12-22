@@ -34,7 +34,8 @@ const kayitlar = [];
 function gez(o, yol, iso, kay, kon) {
   if (Array.isArray(o)) return o.forEach((x, i) => gez(x, yol + "[" + (x && x.id ? x.id : i) + "]", iso, kay, kon));
   if (!o || typeof o !== "object") return;
-  const k = o.kaynak !== undefined ? o.kaynak : o.kaynaklar !== undefined ? o.kaynaklar : kay, t = o.kontrol || kon;
+  const sirali = Array.isArray(o.kaynak) && o.kaynak.length && o.kaynak.every(Number.isInteger);   // üst listedeki sıra numaraları (havalimanı aracı)
+  const k = sirali ? o.kaynak.map(i => [].concat(kay || [])[i]) : o.kaynak !== undefined ? o.kaynak : o.kaynaklar !== undefined ? o.kaynaklar : kay, t = o.kontrol || kon;
   for (const a of ALAN) {
     const v = o[a], nesne = v && typeof v === "object" && !Array.isArray(v);
     const tr = nesne ? (v.tr || v.en || "") : typeof v === "string" ? v : "", en = nesne ? (v.en || "") : "";
@@ -46,6 +47,12 @@ function gez(o, yol, iso, kay, kon) {
     gez(v, yol + "." + kk, iso, o[kk + "_kaynak"] || o[kk.replace(/lar$|ler$/, "") + "_kaynak"] || k, t);
 }
 for (const f of fs.readdirSync(D).filter(f => /^[A-Z]{2}\.json$/.test(f))) gez(JSON.parse(fs.readFileSync(path.join(D, f), "utf8")), f.slice(0, 2), f.slice(0, 2));
+// Araç sayfaları (havalimanı ulaşımı, vinyet): aynı kural; kimlik "ARAC"
+const DA = path.join(__dirname, "../../veri/araclar");
+for (const f of ["havalimani-ulasim.json", "vinyet.json"]) if (fs.existsSync(path.join(DA, f))) gez(JSON.parse(fs.readFileSync(path.join(DA, f), "utf8")), f.replace(".json", ""), "ARAC");
+// Vize tablosu (veri/rotalar/<hedef>.json): hedefin resmî kaynak adresleri, son_kontrol ve tarihli kurallar
+const DR = path.join(__dirname, "../../veri/rotalar"), rotalar = fs.existsSync(DR) ? fs.readdirSync(DR).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(DR, f), "utf8"))) : [];
+if (process.argv.includes("--vize-adresler")) { console.log([...new Set(rotalar.flatMap(r => adresler(r.kaynaklar)))].join(" ")); process.exit(0); }
 
 const elle = [], bulgu = [], say = {kayit: kayitlar.length, izlenen: 0, izlenemeyen: 0, okunamayan: 0};
 const ekle = (r, sinif, not) => bulgu.push({iso: r.iso, yol: r.yol, sinif, not, metin: r.tr.replace(/\s+/g, " ").slice(0, 120), kaynak: r.url[0] || ""});
@@ -54,9 +61,14 @@ for (const r of kayitlar) {
   else if (!/^20\d\d-\d\d-\d\d$/.test(r.kontrol) || isNaN(Date.parse(r.kontrol))) ekle(r, "KAYNAK", "kontrol tarihi yok ya da biçimi bozuk");
   else if (Date.parse(r.kontrol) > BUGUN.getTime() + 864e5) ekle(r, "KAYNAK", "kontrol tarihi gelecekte (" + r.kontrol + ")");
 }
+const vize = (r, sinif, not, p) => bulgu.push({iso: r.hedef, yol: "vize" + (p ? "." + p : ""), sinif, not, metin: p ? JSON.stringify((r.pasaportlar || {})[p]).slice(0, 120) : "", kaynak: adresler(r.kaynaklar)[0] || ""});
+for (const r of rotalar) {
+  if (!adresler(r.kaynaklar).length) vize(r, "KAYNAK", "vize hedefinin resmî kaynak adresi yok");
+  else if (!/^20\d\d-\d\d-\d\d$/.test(r.son_kontrol || "")) vize(r, "KAYNAK", "vize hedefinde son_kontrol yok ya da biçimi bozuk");
+}
 if (PR) {
   const k = bulgu.filter(b => b.sinif === "KAYNAK");
-  console.log(`Güncellik (PR): ${say.kayit} fiyat/saat kaydı; kaynağı ya da kontrol tarihi eksik ${k.length}.`);
+  console.log(`Güncellik (PR): ${say.kayit} fiyat/saat kaydı ve ${rotalar.length} vize hedefi; kaynağı ya da kontrol tarihi eksik ${k.length}.`);
   k.slice(0, 50).forEach(b => console.log(`✗ ${b.iso} ${b.yol}: ${b.not} — ${b.metin}`));
   if (k.length) console.log("Her fiyat, ücret ve saat kaydında resmî kaynak adresi (kaynak.url) ve okunduğu gün (kontrol: YYYY-AA-GG) zorunludur.");
   process.exit(k.length ? 1 : 0);
@@ -72,7 +84,7 @@ const metinBul = (iso, u) => { let en = null;   // iki okuma klasöründen en ye
   return en; };
 const gun = BUGUN.toISOString().slice(0, 10), yeni = {}, etiket = {};
 for (const r of kayitlar) {
-  const anahtar = r.iso + r.yol, d = durum[anahtar], oz = ozet(r.tr);
+  const anahtar = r.iso + " " + r.yol, d = durum[anahtar], oz = ozet(r.tr);
   const yas = r.kontrol ? Math.floor((BUGUN - Date.parse(r.kontrol)) / 864e5) : null;
   if (yas !== null && yas > SURE[r.tur]) ekle(r, "SURE", `${yas} gün önce kontrol edildi (${r.kontrol}); ${r.tur} için sınır ${SURE[r.tur]} gün`);
   const gecen = tarihler(r.tr).filter(t => t <= BUGUN && r.kontrol && t > new Date(r.kontrol + "T23:59:59Z"));
@@ -92,12 +104,30 @@ for (const r of kayitlar) {
   if (r.tur === "fiyat") { let m; const re = new RegExp("((?:[A-Za-zÇĞİÖŞÜçğıöşü0-9’'-]{3,}\\s){2})(?:yaklaşık\\s)?(\\d[\\d.,]*\\d|\\d)\\s?(" + BIRIM + ")(?![A-Za-zçğıöşü])", "g");
     while ((m = re.exec(r.tr))) { const e = r.iso + "|" + m[1].trim().toLowerCase() + "|" + m[3]; (etiket[e] = etiket[e] || new Map()).set(m[2], r); } }
 }
+// Vize: süre (30 gün), tarihli kuralın bitişi, resmî kaynak sayfasının son kontrolden sonra değişmesi
+const SV = +process.env.SURE_VIZE || 30, vp = DURUM ? oku(path.join(DURUM, "guncellik/vize/parmakizi.json")) : {}, vd = durum["#vize"] || {}, vy = {};
+say.vize = rotalar.length; say.vizeKaynak = 0; say.vizeOkunan = 0;
+for (const r of rotalar) {
+  if (!/^20\d\d-\d\d-\d\d$/.test(r.son_kontrol || "")) continue;
+  const yas = Math.floor((BUGUN - Date.parse(r.son_kontrol)) / 864e5);
+  if (yas > SV) vize(r, "SURE", `vize tablosu ${yas} gün önce kontrol edildi (${r.son_kontrol}); sınır ${SV} gün`);
+  for (const [p, v] of Object.entries(r.pasaportlar || {})) { if (!v || !v.gecerli_bitis) continue;
+    const kalan = Math.ceil((Date.parse(v.gecerli_bitis + "T23:59:59Z") - BUGUN) / 864e5);
+    if (kalan < 0) vize(r, "TARIH", `tarihli kural ${v.gecerli_bitis} günü bitti; hücre hâlâ "${v.durum}". Uzatma var mı resmî kaynaktan bak, yoksa hücreyi güncelle`, p);
+    else if (kalan <= 10) vize(r, "TARIH", `tarihli kural ${kalan} gün sonra bitiyor (${v.gecerli_bitis}); uzatma ya da yeni kuralı resmî kaynaktan teyit et`, p); }
+  for (const u of adresler(r.kaynaklar)) { const id = "x-" + ozet(u), e = vp[id]; say.vizeKaynak++;
+    if (!e || (e.durum || "okundu") !== "okundu" || !e.hash) continue; say.vizeOkunan++;
+    const o = vd[id], deg = (e.tarih || "").slice(0, 10);
+    if (!o || o.hash === e.hash || r.son_kontrol >= deg) { vy[id] = {hash: !o || r.son_kontrol >= deg ? e.hash : o.hash}; continue; }
+    vy[id] = o; vize(r, "DEGISTI", `resmî vize sayfası ${deg} günü değişti, tablo en son ${r.son_kontrol} günü kontrol edildi: ${u}`); }
+}
+yeni["#vize"] = vy;
 for (const [e, m] of Object.entries(etiket)) if (m.size > 1) { const r = [...m.values()]; ekle(r[0], "CELISKI", `"${e.split("|")[1]}" yanında farklı tutarlar: ${[...m.keys()].join(" / ")} ${e.split("|")[2]}; öteki kayıt ${r[1].yol}`); }
 
 elle.sort((a, b) => (a.kontrol || "").localeCompare(b.kontrol || "") || (a.iso + a.yol).localeCompare(b.iso + b.yol));
 for (const r of elle.slice(0, +process.env.GUNLUK || 30)) ekle(r, "ELLE", "otomatik eşleşmiyor; son kontrol " + (r.kontrol || "yok"));
 const sinif = s => bulgu.filter(b => b.sinif === s).length;
-const oz = `Güncellik ${gun}: ${say.kayit} fiyat/saat kaydı; kaynakla bugün eşleşen ${say.izlenen}, otomatik eşleşmeyen ${say.izlenemeyen} (kaynağı okunamayan ${say.okunamayan}). Bakılacak: kaynak değişti ${sinif("DEGISTI")}, tarihi geçti ${sinif("TARIH")}, süresi doldu ${sinif("SURE")}, olası çelişki ${sinif("CELISKI")}, kaynak/tarih eksik ${sinif("KAYNAK")}, elle sırası ${sinif("ELLE")}.`;
+const oz = `Güncellik ${gun}: ${say.kayit} fiyat/saat kaydı; kaynakla bugün eşleşen ${say.izlenen}, otomatik eşleşmeyen ${say.izlenemeyen} (kaynağı okunamayan ${say.okunamayan}); ${say.vize} vize hedefi, ${say.vizeKaynak} resmî vize sayfasından ${say.vizeOkunan} okundu. Bakılacak: kaynak değişti ${sinif("DEGISTI")}, tarihi geçti ${sinif("TARIH")}, süresi doldu ${sinif("SURE")}, olası çelişki ${sinif("CELISKI")}, kaynak/tarih eksik ${sinif("KAYNAK")}, elle sırası ${sinif("ELLE")}.`;
 const SIRA = ["DEGISTI", "TARIH", "KAYNAK", "SURE", "ELLE", "CELISKI"]; bulgu.sort((a, b) => SIRA.indexOf(a.sinif) - SIRA.indexOf(b.sinif) || a.iso.localeCompare(b.iso));
 let md = "### " + oz + "\n\nHer satır resmî kaynaktan yeniden okunur; değer ve `kontrol` tarihi güncellenir. Teyit edilemeyen tutar kesin bilgi gibi bırakılmaz. Liste her gün yeniden üretilir.\n\n";
 md += bulgu.length ? "| Sınıf | Ülke | Kayıt | Neden | Metin | Kaynak |\n|---|---|---|---|---|---|\n" + bulgu.slice(0, 250).map(b => "| " + [b.sinif, b.iso, b.yol, b.not, b.metin, b.kaynak].map(x => String(x).replace(/\|/g, "/")).join(" | ") + " |").join("\n") + (bulgu.length > 250 ? `\n\n…ve ${bulgu.length - 250} kayıt daha (guncellik-sonuc.json).` : "") : "Bakılacak kayıt yok.";

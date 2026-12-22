@@ -4,7 +4,7 @@ Sabit giderler (toplu taşıma, havalimanı yolu, müze/gezilecek yer girişleri
 /mnt/project-files/ar-ge/betik/fiyat-15-sehir.py (Duet 15.12 + WebFetch kontrolü 15-17.12.2026; sitedeki "Ne kadar tutar" kutusu).
 Konaklama ve yemek tutarını kullanıcı kendisi girer: otel/yemek fiyatı için doğrulanmış verimiz yok, tahmin yazmayız.
 Fiyat değişince (ör. 1.1.2027) burada ve fiyat-15-sehir.py'de birlikte güncelle. Reklam: yalnız "Reklam" etiketli düz bağlantı
-(Booking yalnız CJ bölge pasaportuna, GetYourGuide önce, Viator ikinci). Kullanım: python3 kaynak/araclar/butce.py <depo>"""
+(Booking yalnız CJ bölge pasaportuna, ötekilere Expedia şehir bağlantısı, GetYourGuide önce, Viator ikinci). Kullanım: python3 kaynak/araclar/butce.py <depo>"""
 import html, json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
@@ -65,7 +65,7 @@ T = {
     yuzde="oda fiyatının %{n}'i", kg="kişi/gece {v}", girOtel="Otel fiyatını girersen vergi de hesaplanır.",
     rehber="{s} rehberi: gezilecek yerler, ulaşım, semtler", kaynak="Fiyat kaynakları", kontrol="Fiyatlar son kontrol",
     adTag="Reklam", adD="VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
-    gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama ara: Booking.com",
+    gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama ara: Booking.com", ex="{s} otel fiyatlarını karşılaştır: Expedia",
     nb="Fikir vermesi için Numbeo ortalamaları (kitle kaynaklı, resmî değil; tahmini): ucuz restoran {a}, orta segment restoran kişi başı {b} (iki kişilik fiyatın yarısı), kahve {c}. Numbeo güncellemesi {d}.", nbYok="Bu şehir için yemek fiyatı verimiz yok.",
     notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", eyfel="Eyfel Kulesi zirve bileti 11 Ocak 2027'den itibaren 37,70 €.", viyana="Viyana: 24 saatlik biletin 2027 fiyatını doğrulayamadık; 2026 fiyatı kullanılıyor.", parlamento="Parlamento: AB/AEA dışı ziyaretçi tarifesi (AB/AEA vatandaşı 7.000 Ft).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
       ist="İstanbul: tek bilet kartsız tek geçiş fiyatıdır; günlük bilet Turistik İstanbulkart (1 gün). Galata Kulesi avroyla ayrı gösterilir.",
@@ -89,7 +89,7 @@ T = {
     yuzde="{n}% of the room price", kg="{v} per person per night", girOtel="Enter a hotel price and the tax is calculated too.",
     rehber="{s} guide: sights, transport, neighbourhoods", kaynak="Price sources", kontrol="Prices last checked",
     adTag="Ad", adD="VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change.",
-    gyg="{s}: tours and tickets on GetYourGuide", via="{s}: tours and activities on Viator", bk="Find a place to stay in {s}: Booking.com",
+    gyg="{s}: tours and tickets on GetYourGuide", via="{s}: tours and activities on Viator", bk="Find a place to stay in {s}: Booking.com", ex="Compare hotel prices in {s}: Expedia",
     nb="As a rough guide, Numbeo averages (crowd-sourced, not official; estimates): inexpensive restaurant {a}, mid-range restaurant per person {b} (half the price for two), coffee {c}. Numbeo updated {d}.", nbYok="We have no food price data for this city.",
     notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", eyfel="Eiffel Tower summit ticket: €37.70 from 11 January 2027.", viyana="Vienna: we could not confirm the 2027 price of the 24-hour ticket, so the 2026 price is used.", parlamento="Parliament: non-EU/EEA visitor price (EU/EEA citizens 7,000 Ft).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",
       ist="Istanbul: the single ticket is the price without a card; the day ticket is the Tourist İstanbulkart (1 day). Galata Tower is shown separately in euros.",
@@ -137,9 +137,10 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  // Rehber + reklam bağlantıları
  var sad=s[LG],en=s.en,a='<p><a href="'+"/"+LG+'/ulke-'+s.cc.toLowerCase()+'/'+s.id+'/">'+esc(t(U.rehber,{s:sad}))+' →</a></p>';
  var r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}var pp=r&&r.sel?r.from:"";
- var bk=B.filter(function(b){return b.p.indexOf(pp)>=0})[0];
- function ad(firma,url,metin){return'<aside class="vt-ad" aria-label="'+U.adTag+'"><span class="vt-ad-tag">'+U.adTag+'</span><p class="vt-ad-d">'+esc(t(U.adD,{a:firma}))+'</p><a class="vt-ad-go" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(metin)+'</a></aside>'}
- if(bk)a+=ad("Booking.com",bk.u,t(U.bk,{s:sad}));
+ var RT=(pp==="TR"&&LG!=="tr"?"Reklam · ":"")+U.adTag,bk=B.filter(function(b){return b.p.indexOf(pp)>=0})[0];
+ function ad(firma,url,metin){return'<aside class="vt-ad" aria-label="'+RT+'"><span class="vt-ad-tag">'+RT+'</span><p class="vt-ad-d">'+esc(t(U.adD,{a:firma}))+'</p><a class="vt-ad-go" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(metin)+'</a></aside>'}
+ if(bk)a+=ad("Booking.com",bk.u.replace(/([?&]url=)[^&]*/,"$1"+encodeURIComponent("https://www.booking.com/searchresults.html?ss="+encodeURIComponent(s.en+", "+s.cc_en))),t(U.bk,{s:sad}));
+ else if(s.ex)a+=ad("Expedia","https://expedia.com/affiliate/"+s.ex,t(U.ex,{s:sad}));
  a+=ad("GetYourGuide","https://www.getyourguide.com/s/?q="+encodeURIComponent(en)+"&partner_id=JYHSFHC&utm_medium=online_publisher&cmp=butce-"+s.id,t(U.gyg,{s:sad}));
  a+=ad("Viator","https://www.viator.com/searchResults/all?text="+encodeURIComponent(en)+"+tours&pid=P00334896&mcid=42383&medium=link&campaign=butce-"+s.id,t(U.via,{s:sad}));
  el("bt-link").innerHTML=a;
@@ -186,6 +187,9 @@ for s in SEH:
     if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': 'La tour Eiffel: 2027 rates (from 11.1.2027)', 'url': 'https://www.toureiffel.paris/sites/default/files/2026-10/tarifs_2027_en.pdf'}]
     for y in s['y']:
         if len(y) == 4: y.append(None)
+EXP = dict(x.split('=') for x in '''paris=H2Vj38s londra=dkawwkh roma=saOSmab barselona=gon91qn amsterdam=KCEiSCM prag=bZiNT3M viyana=UU1N0tU berlin=Gl04Cf6 lizbon=DtsXgB6 madrid=ieJ2bgb budapeste=CnEQJMH atina=JFzj9lH istanbul=yZhNVlK dublin=Jj44tRE floransa=xowrwwY'''.split())  # Expedia Creator kısa adresleri, şehir şehir (22.12.2026)
+ULK = dict(FR='France', GB='United Kingdom', IT='Italy', ES='Spain', NL='Netherlands', CZ='Czech Republic', AT='Austria', DE='Germany', PT='Portugal', HU='Hungary', GR='Greece', TR='Turkey', IE='Ireland')
+for s in SEH: s['ex'] = EXP.get(s['id'], ''); s['cc_en'] = ULK[s['cc']]
 bk = [{"u": o['url'], "p": o['yer']['pasaport']} for o in json.load(open(ORT, encoding='utf-8'))['ortaklar']
       if o.get('aktif') and o['id'].startswith('booking-') and o.get('yer', {}).get('pasaport')]
 for l in T:

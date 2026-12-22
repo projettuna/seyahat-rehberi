@@ -10,26 +10,26 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'trip-budget'
-KONTROL = '2026-12-15'
+KONTROL = '2026-12-22'
 ORT = '/mnt/project-files/rehber/kaynak/ortaklar.json'
-# y: gezilecek yer [ad_tr, ad_en, fiyat, 2027 fiyatı ya da None, para birimi (yoksa şehrinki)]
+# y: gezilecek yer [ad_tr, ad_en, fiyat, 2027 fiyatı ya da None, para birimi (yoksa şehrinki), yeni fiyatın başladığı gün (yoksa 2027-01-01)]
 # gun: 24 saatlik bilet (sayı) ya da gün katmanları {gün: fiyat}; tek: tek bilet; hav: havalimanı→merkez tek yön; vergi: {"kg": kişi/gece} ya da {"yuzde": oda %}
 # n: not anahtarları; 27: 1.1.2027'den geçerli yeni fiyatlar {alan: fiyat}
 SEH = [
  dict(id="paris", cc="FR", tr="Paris", en="Paris", cur="EUR", tek=2.55, gun=12.30, hav=14.00, vergi=None, t27={"tek": 2.60, "gun": 12.60, "hav": 14.90},
-      y=[["Louvre", "Louvre", 32, None], ["Eyfel Kulesi (zirve)", "Eiffel Tower (top)", 36.70, None], ["Orsay Müzesi (online)", "Musée d'Orsay (online)", 16, None]], n=["louvre"]),
- dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.75, gun=8.90, hav=None, vergi=None,
+      y=[["Louvre", "Louvre", 32, None], ["Eyfel Kulesi (zirve)", "Eiffel Tower (top)", 36.70, 37.70, None, "2027-01-11"], ["Orsay Müzesi (online)", "Musée d'Orsay (online)", 16, None]], n=["louvre", "eyfel"]),
+ dict(id="londra", cc="GB", tr="Londra", en="London", cur="GBP", tek=1.85, gun=8.90, hav=None, vergi=None,
       y=[["Tower of London", "Tower of London", 38.00, None], ["British Museum", "British Museum", 0, None], ["Natural History Museum", "Natural History Museum", 0, None]], n=["tavan"]),
  dict(id="roma", cc="IT", tr="Roma", en="Rome", cur="EUR", tek=1.50, gun=8.50, hav=8, vergi=None,
       y=[["Kolezyum – Roma Forumu – Palatino", "Colosseum – Roman Forum – Palatine", 18, None], ["Vatikan Müzeleri", "Vatican Museums", 20, 22], ["Pantheon", "Pantheon", 7, None]]),
- dict(id="barselona", cc="ES", tr="Barselona", en="Barcelona", cur="EUR", tek=2.90, gun=12, hav=5.90, vergi=None, t27={"tek": 3.00, "gun": 12.60},
+ dict(id="barselona", cc="ES", tr="Barselona", en="Barcelona", cur="EUR", tek=2.90, gun=12, hav=5.90, vergi=None, t27={"tek": 3.00, "gun": 12.60, "hav": 6.15},
       y=[["Sagrada Família", "Sagrada Família", 26, None], ["Park Güell", "Park Güell", 18, None]]),
- dict(id="amsterdam", cc="NL", tr="Amsterdam", en="Amsterdam", cur="EUR", tek=3.40, gun=10, hav=None, vergi={"yuzde": 12.5}, t27={"tek": 3.70, "gun": 10.50},
+ dict(id="amsterdam", cc="NL", tr="Amsterdam", en="Amsterdam", cur="EUR", tek=3.40, gun=10, hav=None, vergi={"yuzde": 12.5}, t27={"tek": 3.70, "gun": 10.50, "vergi": {"yuzde": 16}},
       y=[["Rijksmuseum", "Rijksmuseum", 25, 26.50], ["Van Gogh Müzesi", "Van Gogh Museum", 25, None], ["Anne Frank Evi", "Anne Frank House", 16.50, 17]]),
  dict(id="prag", cc="CZ", tr="Prag", en="Prague", cur="CZK", tek=39, gun=150, hav=50, vergi={"kg": 50},
       y=[["Prag Kalesi", "Prague Castle", 450, None], ["Yahudi Müzesi", "Jewish Museum in Prague", 600, None]]),
  dict(id="viyana", cc="AT", tr="Viyana", en="Vienna", cur="EUR", tek=3.20, gun=10.20, hav=None, vergi=None, t27={"tek": 3.30},
-      y=[["Schönbrunn Sarayı", "Schönbrunn Palace", 42, None], ["Sanat Tarihi Müzesi", "Kunsthistorisches Museum", 24, None], ["Yukarı Belvedere", "Upper Belvedere", 23, None]]),
+      y=[["Schönbrunn Sarayı", "Schönbrunn Palace", 42, None], ["Sanat Tarihi Müzesi", "Kunsthistorisches Museum", 24, None], ["Yukarı Belvedere", "Upper Belvedere", 23, None]], n=["viyana"]),
  dict(id="berlin", cc="DE", tr="Berlin", en="Berlin", cur="EUR", tek=4, gun=11.20, hav=5, vergi={"yuzde": 7.5}, t27={"gun": 11.50, "hav": 5.20},
       y=[["Neues Museum", "Neues Museum", 14, None], ["Reichstag kubbesi (önceden kayıt)", "Reichstag dome (advance registration)", 0, None]]),
  dict(id="lizbon", cc="PT", tr="Lizbon", en="Lisbon", cur="EUR", tek=1.90, gun=7.25, hav=1.90, vergi={"kg": 4}, t27={"tek": 2.00, "gun": 7.55, "hav": 2.00},
@@ -40,7 +40,7 @@ SEH = [
       y=[["Güzel Sanatlar Müzesi", "Museum of Fine Arts", 5800, None], ["Macar Ulusal Müzesi", "Hungarian National Museum", 1500, None], ["Macaristan Parlamentosu (AB/AEA dışı)", "Hungarian Parliament (non-EU/EEA)", 14000, None]], n=["parlamento"]),
  dict(id="atina", cc="GR", tr="Atina", en="Athens", cur="EUR", tek=1.20, gun=4.10, hav=5.50, vergi=None,
       y=[["Akropolis", "Acropolis", 30, None], ["Akropolis Müzesi", "Acropolis Museum", 20, None], ["Ulusal Arkeoloji Müzesi", "National Archaeological Museum", 20, None]]),
- dict(id="istanbul", cc="TR", tr="İstanbul", en="Istanbul", cur="TRY", tek=65, gun=615, hav=92.40, vergi=None,
+ dict(id="istanbul", cc="TR", tr="İstanbul", en="Istanbul", cur="TRY", tek=65, gun=615, hav=47.89, vergi=None,
       y=[["Topkapı Sarayı (kombine, yabancı ziyaretçi)", "Topkapi Palace (combined, foreign visitors)", 2750, None], ["Galata Kulesi (yabancı ziyaretçi)", "Galata Tower (foreign visitors)", 30, None, "EUR"]], n=["ist"]),
  dict(id="dublin", cc="IE", tr="Dublin", en="Dublin", cur="EUR", tek=2, gun={"1": 8, "3": 18}, hav=2.60, vergi=None,
       y=[["İrlanda Ulusal Galerisi", "National Gallery of Ireland", 0, None], ["Guinness Storehouse", "Guinness Storehouse", 14, None], ["Book of Kells (Trinity College)", "Book of Kells (Trinity College)", 21.50, None]], n=["baslangic"]),
@@ -67,7 +67,7 @@ T = {
     adTag="Reklam", adD="VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
     gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama ara: Booking.com", ex="{s} otel fiyatlarını karşılaştır: Expedia",
     nb="Fikir vermesi için Numbeo ortalamaları (kitle kaynaklı, resmî değil; tahmini): ucuz restoran {a}, orta segment restoran kişi başı {b} (iki kişilik fiyatın yarısı), kahve {c}. Numbeo güncellemesi {d}.", nbYok="Bu şehir için yemek fiyatı verimiz yok.",
-    notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", parlamento="Parlamento: AB/AEA dışı ziyaretçi tarifesi (AB/AEA vatandaşı 7.000 Ft).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
+    notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", eyfel="Eyfel Kulesi zirve bileti 11 Ocak 2027'den itibaren 37,70 €.", viyana="Viyana: 24 saatlik biletin 2027 fiyatını doğrulayamadık; 2026 fiyatı kullanılıyor.", parlamento="Parlamento: AB/AEA dışı ziyaretçi tarifesi (AB/AEA vatandaşı 7.000 Ft).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
       ist="İstanbul: tek bilet kartsız tek geçiş fiyatıdır; günlük bilet Turistik İstanbulkart (1 gün). Galata Kulesi avroyla ayrı gösterilir.",
       baslangic="Dublin: Guinness ve Book of Kells için en düşük (başlangıç) fiyat alındı.", floransa="Floransa: günlük bilet yok, tek bilet × yolculuk sayısı; konaklama vergisi otel sınıfına göre 3,50–8 €, en yüksek alındı.",
       y27="1 Ocak 2027'den sonraki gezilerde yeni tarife kullanılır.", hav="Havalimanı yolu: verimizdeki en ucuz resmî seçenek.")),
@@ -91,7 +91,7 @@ T = {
     adTag="Ad", adD="VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change.",
     gyg="{s}: tours and tickets on GetYourGuide", via="{s}: tours and activities on Viator", bk="Find a place to stay in {s}: Booking.com", ex="Compare hotel prices in {s}: Expedia",
     nb="As a rough guide, Numbeo averages (crowd-sourced, not official; estimates): inexpensive restaurant {a}, mid-range restaurant per person {b} (half the price for two), coffee {c}. Numbeo updated {d}.", nbYok="We have no food price data for this city.",
-    notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", parlamento="Parliament: non-EU/EEA visitor price (EU/EEA citizens 7,000 Ft).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",
+    notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", eyfel="Eiffel Tower summit ticket: €37.70 from 11 January 2027.", viyana="Vienna: we could not confirm the 2027 price of the 24-hour ticket, so the 2026 price is used.", parlamento="Parliament: non-EU/EEA visitor price (EU/EEA citizens 7,000 Ft).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",
       ist="Istanbul: the single ticket is the price without a card; the day ticket is the Tourist İstanbulkart (1 day). Galata Tower is shown separately in euros.",
       baslangic="Dublin: the lowest (from) price is used for Guinness and the Book of Kells.", floransa="Florence: no day ticket, so single tickets × rides; tourist tax depends on hotel class (€3.50–8), the highest is used.",
       y27="For trips after 1 January 2027 the new fare is used.", hav="Airport journey: the cheapest official option in our data.")),
@@ -112,7 +112,8 @@ function t(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
 var ss=el("bt-s");ss.innerHTML=S.map(function(s,i){return'<option value="'+i+'">'+esc(s[LG])+'</option>'}).join("");
 var q=(location.search.match(/[?&]s=([a-z]+)/)||[])[1];S.forEach(function(s,i){if(s.id===q)ss.value=i});
 el("bt-t").value=new Date().toISOString().slice(0,10);
-function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=y[2];return'<label class="bt-c"><input type="checkbox" data-i="'+i+'" checked> '+esc(LG==="tr"?y[0]:y[1])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
+function yf(y){return y[3]!=null&&el("bt-t").value>=(y[5]||"2027-01-01")?y[3]:y[2]}
+function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=yf(y);return'<label class="bt-c"><input type="checkbox" data-i="'+i+'" checked> '+esc(LG==="tr"?y[0]:y[1])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
  el("bt-tek").hidden=!!s.gun;el("bt-nb").innerHTML=s.nb?esc(t(U.nb,{a:para(s.nb[0],s.cur),b:para(s.nb[1],s.cur),c:para(s.nb[2],s.cur),d:s.nb[4]}))+' <a href="'+esc(s.nb[3])+'" rel="noopener" target="_blank">Numbeo</a>':esc(U.nbYok);hesap()}
 function katman(g,n){var ks=Object.keys(g).map(Number).sort(function(a,b){return b-a}),top=0,kalan=n;while(kalan>0){var k=ks.find(function(x){return x<=kalan})||ks[ks.length-1];top+=g[k];kalan-=k}return top}
 function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.max(1,+el("bt-k").value||1),gece=Math.max(0,g-1),y27=el("bt-t").value>="2027-01-01";
@@ -121,9 +122,10 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  if(s.gun){if(typeof s.gun==="number")ekle(U.k_ulasim,k+" × "+t(U.gunluk,{n:1})+" × "+g,k*g*f("gun"));else ekle(U.k_ulasim,k+" × "+g+" "+U.gun.toLowerCase(),k*katman(s.gun,g))}
  else{var r=Math.max(0,+el("bt-r").value||0);ekle(U.k_ulasim,k+" × "+t(U.tekBilet,{n:r*g}),k*r*g*f("tek"))}
  ekle(U.k_hav,k+" × 2",f("hav")==null?null:k*2*f("hav"));
- [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=(y27&&y[3]!=null)?y[3]:y[2];ekle(LG==="tr"?y[0]:y[1],k+" ×",k*p,y[4])});
+ [].forEach.call(el("bt-y").querySelectorAll("input"),function(c){var y=s.y[+c.dataset.i];if(y[2])c.parentNode.querySelector(".not").textContent=para(yf(y),y[4]||s.cur)});
+ [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=yf(y);ekle(LG==="tr"?y[0]:y[1],k+" ×",k*p,y[4])});
  var otel=+el("bt-o").value||0,yem=+el("bt-m").value||0;
- if(!s.vergi)ekle(U.k_vergi,"",null);else if(s.vergi.kg!=null)ekle(U.k_vergi,t(U.kg,{v:para(s.vergi.kg,s.cur)}),k*gece*s.vergi.kg);else ekle(U.k_vergi,t(U.yuzde,{n:new Intl.NumberFormat(L).format(s.vergi.yuzde)})+(otel?"":" · "+U.girOtel),otel?gece*otel*s.vergi.yuzde/100:null);
+ var vg=f("vergi");if(!vg)ekle(U.k_vergi,"",null);else if(vg.kg!=null)ekle(U.k_vergi,t(U.kg,{v:para(vg.kg,s.cur)}),k*gece*vg.kg);else ekle(U.k_vergi,t(U.yuzde,{n:new Intl.NumberFormat(L).format(vg.yuzde)})+(otel?"":" · "+U.girOtel),otel?gece*otel*vg.yuzde/100:null);
  var resmi=JSON.parse(JSON.stringify(top));
  if(otel)ekle(U.k_otel,t(U.geceSayisi,{n:gece}),gece*otel);if(yem)ekle(U.k_yemek,k+" × "+g,k*g*yem);
  var fm=function(o){return Object.keys(o).map(function(c){return para(o[c],c)}).join(" + ")||"–"};
@@ -182,6 +184,7 @@ for s in SEH:
     if s['id'] == 'amsterdam': s['k'] = s['k'] + [{'ad': 'GVB: Tarieven', 'url': 'https://www.gvb.nl/tarieven'}]
     if s['id'] == 'budapeste': s['k'] = s['k'] + [{'ad': 'Hungarian Parliament: Admission fees (1.1.2026)', 'url': 'https://parlament.jegymester.hu/docs/parlament/2021/hungarian_parliament_admission_fees_01012026.pdf'}]
     if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': "Musée d'Orsay: Tarifs", 'url': 'https://www.musee-orsay.fr/fr/visite/tarifs'}]
+    if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': 'La tour Eiffel: 2027 rates (from 11.1.2027)', 'url': 'https://www.toureiffel.paris/sites/default/files/2026-10/tarifs_2027_en.pdf'}]
     for y in s['y']:
         if len(y) == 4: y.append(None)
 EXP = dict(x.split('=') for x in '''paris=H2Vj38s londra=dkawwkh roma=saOSmab barselona=gon91qn amsterdam=KCEiSCM prag=bZiNT3M viyana=UU1N0tU berlin=Gl04Cf6 lizbon=DtsXgB6 madrid=ieJ2bgb budapeste=CnEQJMH atina=JFzj9lH istanbul=yZhNVlK dublin=Jj44tRE floransa=xowrwwY'''.split())  # Expedia Creator kısa adresleri, şehir şehir (22.12.2026)

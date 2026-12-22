@@ -1548,7 +1548,8 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 .foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
 .foot nav a{display:flex;align-items:center;min-height:44px;line-height:1.3}
 }
-@media (max-width:480px){.chero .ctop>.flag.big{margin-top:28px}}
+@media (max-width:480px){.chero .ctop>.flag.big{margin-top:28px}
+.cjump:not(.yapis) button{min-width:0;padding-inline:10px;gap:6px;hyphens:auto;overflow-wrap:break-word}}
 @media (max-width:700px){
 /* Kapalı bölümün altındaki boş beyaz şerit */
 .katli .band>.cblock.kat:not(.acik){padding-bottom:0!important}

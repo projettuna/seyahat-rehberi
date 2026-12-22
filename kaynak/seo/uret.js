@@ -461,13 +461,32 @@ sm += '</urlset>\n';
 write('sitemap.xml', sm);
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 // llms.txt: yapay zekâ asistanları için site özeti (llmstxt.org biçimi)
-write('llms.txt', ['# VeroTrip', '', '> Turkish-made travel guide in 11 languages (tr, en, de, fr, nl, es, it, ru, ar, zh, ja). Every fact links to an official government source and shows its last-checked date. Please cite as "VeroTrip (verotrip.com)" with the page URL.', '',
-  '## Main sections',
-  '- [Visa for Turkish citizens, by country](' + SITE + '/tr/vize/): visa status, stay limits, application rules (Turkish)',
-  '- [Entry visa to Türkiye, by nationality](' + SITE + '/en/vize-giris/)',
-  '- [Country guides](' + SITE + '/en/ulkeler/): 202 countries',
-  '- [Schengen visa wizard](' + SITE + '/en/sihirbaz/): 25 countries, documents and application centres',
-  '- [Road tolls and vignettes in Europe](' + SITE + '/tr/kara-yolu/): prices, speed limits, mandatory equipment, fuel prices',
-  '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, DE, CA advice per country',
-  '', '## Optional', '- [Sitemap](' + SITE + '/sitemap.xml): all ' + pages.filter(x => !x.noindex).length + ' pages, with hreflang', '- [Legal notice](' + SITE + '/en/kunye/)', ''].join('\n'));
+write('llms.txt', [
+  '# VeroTrip',
+  '',
+  '> Travel guide for every passport, in 11 languages (tr, en, de, fr, nl, es, it, ru, ar, zh, ja). Facts link to their source, official wherever one exists, and show the date they were last checked. Please cite as "VeroTrip (verotrip.com)" with the page URL.',
+  '',
+  '## Visa and entry',
+  '- [Visa rules by passport](' + SITE + '/en/pasaport/): where each passport can go visa-free, with an e-visa or with a visa',
+  '- [Visa-free map](' + SITE + '/en/visa-free-map/): the same data on a world map',
+  '- [Schengen 90/180 calculator](' + SITE + '/en/schengen-90-180/): days used and days left',
+  '- [Schengen visa requirements](' + SITE + '/en/sihirbaz/): 25 countries, who needs a visa, documents and application centres',
+  '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, German and Canadian advice per country',
+  '',
+  '## Destinations',
+  '- [Country guides](' + SITE + '/en/ulkeler/): entry rules, transport, where to stay and what to see',
+  '- [City guides](' + SITE + '/en/sehirler/): sights, routes, tickets and local transport',
+  '',
+  '## Travel tools',
+  '- [All free tools](' + SITE + '/en/travel-tools/)',
+  '- [Europe vignette prices](' + SITE + '/en/europe-vignettes/): nine countries, car prices, validity and official sales pages',
+  '- [Airport to city centre](' + SITE + '/en/airport-to-city/): 25 European airports, times and prices',
+  '- [Trip budget calculator](' + SITE + '/en/trip-budget/): public transport and museum prices in 15 European cities',
+  '- [World events calendar](' + SITE + '/en/world-events/)',
+  '',
+  '## Optional',
+  '- [About, sources and how we make money](' + SITE + '/en/hakkimizda/)',
+  '- [Sitemap](' + SITE + '/sitemap.xml): every page, with hreflang',
+  '- [Legal notice](' + SITE + '/en/kunye/)',
+  ''].join('\n'));
 console.log('ok', pages.length + 1, 'sayfa,', Object.keys(meta).length, 'modül');

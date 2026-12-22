@@ -89,6 +89,12 @@ jobs:
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
           (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
           NODE_PATH=/tmp/pw/node_modules node kaynak/seo/dizin.js . http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY"
+      # IndexNow (22.12.2026): canlıdaki sürüme göre içeriği değişen adresleri bul; bildirim aşağıdaki "bildir" işinde, yayın canlıya çıkınca.
+      - name: Değişen sayfalar
+        run: |
+          node kaynak/seo/indexnow.js hazirla . /tmp/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: { name: indexnow, path: /tmp/indexnow.json, retention-days: 7 }
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;
       # include-hidden-files: true onları yayına alır (.git ve .github her durumda hariç). Bu satır silinirse security.txt 404 olur.
       - uses: actions/upload-pages-artifact@v5
@@ -106,3 +112,14 @@ jobs:
       - id: yayin
         uses: actions/deploy-pages@v5
         with: { timeout: 600000 }
+  # Bing, Yandex, Naver, Seznam ve Yep'e değişen sayfaları bildirir (kaynak/seo/indexnow.js). Bildirim düşerse yayın yine başarılı sayılır.
+  bildir:
+    needs: dagit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: indexnow, path: /tmp/indexnow }
+      - run: node kaynak/seo/indexnow.js gonder /tmp/indexnow/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"

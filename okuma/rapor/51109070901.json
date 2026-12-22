@@ -1,0 +1,824 @@
+{
+ "tarih": "2026-12-22T16:27:44.707Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "r-BN-1ggp0zb",
+   "url": "https://www.visitsoutheastasia.travel/top-sights/sultan-omar-ali-saifuddien-mosque/",
+   "neden": "engel/bot sayfası"
+  },
+  {
+   "id": "r-BB-1gtgbb",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-bridgetown",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-AM-1ph465e",
+   "url": "https://whc.unesco.org/en/list/1011",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BS-4eqkw5",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/bahamas",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-AM-7a8nph",
+   "url": "https://whc.unesco.org/en/list/960",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-AM-1eonjtt",
+   "url": "https://whc.unesco.org/en/list/777",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BH-3vpjvq",
+   "url": "https://legacy.trade.gov/mas/ian/ECW/ba.html",
+   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://legacy.trade.gov/mas/ian/ECW/ba.html"
+  },
+  {
+   "id": "r-FJ-1c8gipr",
+   "url": "https://legacy.trade.gov/mas/ian/ECW/all.html",
+   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://legacy.trade.gov/mas/ian/ECW/all.html"
+  },
+  {
+   "id": "r-BT-1mhrw1l",
+   "url": "https://holidays.drukair.com.bt/kuzuzangpo-package/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BT-1bjfb1e",
+   "url": "https://holidays.drukair.com.bt/gyalrab-ghe-zhingkham-historical-havens/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BB-1d1uyh7",
+   "url": "https://whc.unesco.org/en/list/1376/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BH-134h3x0",
+   "url": "https://whc.unesco.org/en/list/1192",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CA-1j1noj0",
+   "url": "https://www.destinationtoronto.com/things-to-do/attractions/st-lawrence-market-district-3982",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "r-BH-bhlzqi",
+   "url": "https://whc.unesco.org/en/list/1364",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BH-1vnj8xj",
+   "url": "https://whc.unesco.org/en/list/1542",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BO-1i0mkx7",
+   "url": "https://lapaz-be.mfa.gov.tr/",
+   "neden": "çok kısa metin (144 karakter)"
+  },
+  {
+   "id": "r-BH-1lakcxx",
+   "url": "https://www.bahrain.com/en/try-these-places-for-a-taste-of-authentic-bahraini-breakfast",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "r-BW-86qcdv",
+   "url": "https://dailynews.gov.bw/news-detail/92045",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-CA-1vw1b1n",
+   "url": "https://espacepourlavie.ca/en/botanical-garden",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BO-iqda9x",
+   "url": "https://whc.unesco.org/en/list/567/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CA-17z59s1",
+   "url": "https://vancouver.ca/parks-recreation-culture/stanley-park.aspx",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BO-f34ysv",
+   "url": "https://whc.unesco.org/en/list/566/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BO-1l7acpw",
+   "url": "https://whc.unesco.org/en/list/420/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CA-1xif8if",
+   "url": "https://ottava-be.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://ottava-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-CA-1q56ga3",
+   "url": "https://toronto-bk.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://toronto-bk.mfa.gov.tr/"
+  },
+  {
+   "id": "r-BT-131tlc9",
+   "url": "https://whc.unesco.org/en/tentativelists/5695/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CA-p4w7a2",
+   "url": "https://montreal-bk.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://montreal-bk.mfa.gov.tr/"
+  },
+  {
+   "id": "r-CA-7n04u5",
+   "url": "https://vancouver-bk.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://vancouver-bk.mfa.gov.tr/"
+  },
+  {
+   "id": "r-GD-qe5n1n",
+   "url": "https://www.onecaribbean.org/destinations/grenada/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.onecaribbean.org/destinations/grenada/"
+  },
+  {
+   "id": "r-CR-10jlpyv",
+   "url": "https://sanhose-be.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://sanhose-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-BW-19fl537",
+   "url": "https://whc.unesco.org/en/list/1432",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CU-ymv2si",
+   "url": "https://havana-be.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://havana-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-EC-159c8a3",
+   "url": "https://kito-be.mfa.gov.tr/",
+   "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://kito-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-BW-y7xx5d",
+   "url": "https://whc.unesco.org/en/list/1021",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-BZ-2lr63m",
+   "url": "https://whc.unesco.org/en/list/764/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CA-1b6g1ez",
+   "url": "https://whc.unesco.org/en/list/300/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CA-bleve9",
+   "url": "https://whc.unesco.org/en/list/304/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CR-1x58qum",
+   "url": "https://whc.unesco.org/en/list/928/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CU-1cm0aod",
+   "url": "https://whc.unesco.org/en/list/204/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CU-vevr6z",
+   "url": "https://whc.unesco.org/en/list/460/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CU-z7w6wd",
+   "url": "https://whc.unesco.org/en/list/840/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CU-qgnpdw",
+   "url": "https://whc.unesco.org/en/list/1202/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CU-lb6wa1",
+   "url": "https://whc.unesco.org/en/list/841/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CW-uqe5v3",
+   "url": "https://whc.unesco.org/en/list/819/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-DM-1y7l06v",
+   "url": "https://whc.unesco.org/en/list/814/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EC-1kepkxp",
+   "url": "https://whc.unesco.org/en/list/2/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EC-1or31zs",
+   "url": "https://whc.unesco.org/en/list/1/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-EC-1wj7bc0",
+   "url": "https://whc.unesco.org/en/list/863/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-FJ-k2mccw",
+   "url": "https://whc.unesco.org/en/list/1399",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-GH-1xy9tez",
+   "url": "https://whc.unesco.org/en/list/34",
+   "neden": "HTTP 403"
+  }
+ ],
+ "yeni": [
+  {
+   "id": "r-BW-8f3xbe",
+   "url": "https://www.botswanatourism.co.bw/explore/moremi-game-reserve"
+  },
+  {
+   "id": "r-AG-1feia8h",
+   "url": "https://www.gov.uk/foreign-travel-advice/antigua-and-barbuda/safety-and-security"
+  },
+  {
+   "id": "r-BW-3ev3ei",
+   "url": "https://www.botswanatourism.co.bw/explore/chobe-national-park"
+  },
+  {
+   "id": "r-AG-1kry4t9",
+   "url": "https://www.gov.uk/foreign-travel-advice/antigua-and-barbuda/getting-help"
+  },
+  {
+   "id": "r-FJ-c3fenb",
+   "url": "https://www.fiji.travel/things-to-know/getting-around/water"
+  },
+  {
+   "id": "r-BW-1q5gi0l",
+   "url": "https://www.botswanatourism.co.bw/explore/makgadikgadi-pans-game-reserve"
+  },
+  {
+   "id": "r-BW-1br4vgs",
+   "url": "https://www.botswanatourism.co.bw/explore/maun"
+  },
+  {
+   "id": "r-AM-1vle81r",
+   "url": "https://www.gov.uk/foreign-travel-advice/armenia/safety-and-security"
+  },
+  {
+   "id": "r-AG-16rj29s",
+   "url": "https://whc.unesco.org/en/list/1499/"
+  },
+  {
+   "id": "r-BW-1j58wcy",
+   "url": "https://www.botswanatourism.co.bw/explore/gaborone"
+  },
+  {
+   "id": "r-BW-1jpo2by",
+   "url": "https://www.botswanatourism.co.bw/explore/okavango-delta"
+  },
+  {
+   "id": "r-AM-ng06v0",
+   "url": "https://www.gov.uk/foreign-travel-advice/armenia"
+  },
+  {
+   "id": "r-AM-1rfqyfu",
+   "url": "https://www.gov.uk/foreign-travel-advice/armenia/getting-help"
+  },
+  {
+   "id": "r-FJ-1i7vusr",
+   "url": "https://www.fiji.travel/places-to-go/yasawa-islands/locations/ultimate-guide-to-the-yasawa-islands"
+  },
+  {
+   "id": "r-BB-1o51uvr",
+   "url": "https://www.gov.uk/foreign-travel-advice/barbados/safety-and-security"
+  },
+  {
+   "id": "r-BB-1fsg7ob",
+   "url": "https://www.gov.uk/foreign-travel-advice/barbados/getting-help"
+  },
+  {
+   "id": "r-FJ-1f1qzzn",
+   "url": "https://www.fiji.travel/things-to-know/destination-guide/first-trip-to-fiji"
+  },
+  {
+   "id": "r-FJ-1siu7og",
+   "url": "https://www.fiji.travel/things-to-know/getting-around/land-airport-transfers"
+  },
+  {
+   "id": "r-BH-bc9r1f",
+   "url": "https://www.gov.uk/foreign-travel-advice/bahrain/safety-and-security"
+  },
+  {
+   "id": "r-AG-md4u0k",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/antigua-and-barbuda"
+  },
+  {
+   "id": "r-BN-27vh7h",
+   "url": "https://www.visitsoutheastasia.travel/activity/tour-the-kampong-ayer-water-village/"
+  },
+  {
+   "id": "r-BH-vw1ubc",
+   "url": "https://www.gov.uk/foreign-travel-advice/bahrain/getting-help"
+  },
+  {
+   "id": "r-FJ-p4hw2q",
+   "url": "https://www.fiji.travel/things-to-know/destination-guide/culture-language-region-of-fiji"
+  },
+  {
+   "id": "r-BN-y6448m",
+   "url": "https://www.visitsoutheastasia.travel/activity/plunge-deep-into-the-jungle-at-ulu-temburong/"
+  },
+  {
+   "id": "r-BH-16fs8yj",
+   "url": "https://www.bahrain.com/en/bahrain-national-museum"
+  },
+  {
+   "id": "r-BH-snggi5",
+   "url": "https://www.gov.uk/foreign-travel-advice/bahrain/entry-requirements"
+  },
+  {
+   "id": "r-BN-7zb8oe",
+   "url": "https://www.gov.uk/foreign-travel-advice/brunei/safety-and-security"
+  },
+  {
+   "id": "r-BN-i4q56e",
+   "url": "https://www.visitsoutheastasia.travel/guides/cultural-wonders-of-brunei-darussalam/"
+  },
+  {
+   "id": "r-BN-6f8ut",
+   "url": "https://www.gov.uk/foreign-travel-advice/brunei/entry-requirements"
+  },
+  {
+   "id": "r-BN-n4waex",
+   "url": "https://www.visitsoutheastasia.travel/guides/dining-in-brunei/"
+  },
+  {
+   "id": "r-FJ-fb8dxf",
+   "url": "https://www.fiji.travel/things-to-do/local-eats/how-to-make-fijian-kokoda"
+  },
+  {
+   "id": "r-BN-1fubjm7",
+   "url": "https://www.gov.uk/foreign-travel-advice/brunei/getting-help"
+  },
+  {
+   "id": "r-BO-1r1953d",
+   "url": "https://www.gov.uk/foreign-travel-advice/bolivia/safety-and-security"
+  },
+  {
+   "id": "r-GH-13izfoq",
+   "url": "https://visitghana.com/kwame-nkrumah-memorial-park/"
+  },
+  {
+   "id": "r-BO-16fknoa",
+   "url": "https://www.gov.uk/foreign-travel-advice/bolivia/getting-help"
+  },
+  {
+   "id": "r-GH-wxw7d4",
+   "url": "https://visitghana.com/greater-accra/"
+  },
+  {
+   "id": "r-BO-1x1cjsn",
+   "url": "https://www.gov.uk/foreign-travel-advice/bolivia"
+  },
+  {
+   "id": "r-GH-jirbt2",
+   "url": "https://visitghana.com/cape-coast-castle/"
+  },
+  {
+   "id": "r-BO-4t2wcc",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-la-paz"
+  },
+  {
+   "id": "r-GH-yyk0tv",
+   "url": "https://visitghana.com/kakum-national-park/"
+  },
+  {
+   "id": "r-BS-1lfvo8v",
+   "url": "https://www.gov.uk/foreign-travel-advice/bahamas/getting-help"
+  },
+  {
+   "id": "r-BB-v1su5",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/barbados"
+  },
+  {
+   "id": "r-BS-10jbi9s",
+   "url": "https://www.gov.uk/foreign-travel-advice/bahamas/safety-and-security"
+  },
+  {
+   "id": "r-BH-1p0qbbi",
+   "url": "https://www.bahrain.com/en/al-fateh-grand-mosque"
+  },
+  {
+   "id": "r-BT-1f1yj7d",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan/entry-requirements"
+  },
+  {
+   "id": "r-BT-1l1cle2",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  },
+  {
+   "id": "r-CA-76tb0w",
+   "url": "https://www.destinationtoronto.com/things-to-do/attractions/cn-tower-43079"
+  },
+  {
+   "id": "r-BT-1jple88",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan/getting-help"
+  },
+  {
+   "id": "r-GH-1y7h9ll",
+   "url": "https://visitghana.com/?p=12571"
+  },
+  {
+   "id": "r-BW-1mptxgh",
+   "url": "https://www.gov.uk/foreign-travel-advice/botswana/safety-and-security"
+  },
+  {
+   "id": "r-BW-uyuqna",
+   "url": "https://www.gov.uk/foreign-travel-advice/botswana/getting-help"
+  },
+  {
+   "id": "r-CA-d9pnsx",
+   "url": "https://parks.canada.ca/lhn-nhs/qc/fortifications"
+  },
+  {
+   "id": "r-BW-16ae3ym",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-gaborone"
+  },
+  {
+   "id": "r-CA-1m1j7nv",
+   "url": "https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise"
+  },
+  {
+   "id": "r-CA-hkasmi",
+   "url": "https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees"
+  },
+  {
+   "id": "r-BZ-gtwwv9",
+   "url": "https://www.gov.uk/foreign-travel-advice/belize/safety-and-security"
+  },
+  {
+   "id": "r-BZ-cc2r9f",
+   "url": "https://www.gov.uk/foreign-travel-advice/belize/getting-help"
+  },
+  {
+   "id": "r-CA-1am4osh",
+   "url": "https://parks.canada.ca/pn-np/ab/banff"
+  },
+  {
+   "id": "r-CA-3zc3om",
+   "url": "https://www.gov.uk/foreign-travel-advice/canada/getting-help"
+  },
+  {
+   "id": "r-BT-5mcq6q",
+   "url": "https://bhutan.travel/faqs"
+  },
+  {
+   "id": "r-CA-72wmme",
+   "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security"
+  },
+  {
+   "id": "r-BT-444762",
+   "url": "https://bhutan.travel/visa"
+  },
+  {
+   "id": "r-BZ-tn2hr1",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/belize"
+  },
+  {
+   "id": "r-CA-1l9vlnv",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-ottawa"
+  },
+  {
+   "id": "r-BT-1wqrmbe",
+   "url": "https://bhutan.travel/journal/editorial/the-diverse-and-delicious-food-of-bhutan"
+  },
+  {
+   "id": "r-BH-1rugye9",
+   "url": "https://www.bahrain.com/en/manama-souq"
+  },
+  {
+   "id": "r-BW-1eq2mct",
+   "url": "https://worldweather.wmo.int/en/json/1544_en.json"
+  },
+  {
+   "id": "r-CR-idu8ko",
+   "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security"
+  },
+  {
+   "id": "r-FJ-1teyryw",
+   "url": "https://worldweather.wmo.int/en/json/94_en.json"
+  },
+  {
+   "id": "r-CR-wwdv30",
+   "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/getting-help"
+  },
+  {
+   "id": "r-GH-sftlmm",
+   "url": "https://worldweather.wmo.int/en/json/921_en.json"
+  },
+  {
+   "id": "r-CA-1x775lp",
+   "url": "https://www.destinationtoronto.com/things-to-do/attractions/royal-ontario-museum-rom-46776"
+  },
+  {
+   "id": "r-CR-l0ocf8",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-in-costa-rica"
+  },
+  {
+   "id": "r-CU-1lqp87n",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba/safety-and-security"
+  },
+  {
+   "id": "r-CU-26lvq6",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba/getting-help"
+  },
+  {
+   "id": "r-AM-1otrd9i",
+   "url": "https://www.anwb.nl/vakantie/armenie/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-CU-1m2bo9v",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba"
+  },
+  {
+   "id": "r-CU-e7ty58",
+   "url": "https://www.gov.uk/foreign-travel-advice/cuba/entry-requirements"
+  },
+  {
+   "id": "r-BT-1b6hxk3",
+   "url": "https://www.anwb.nl/vakantie/bhutan/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-CU-1ozdc12",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-havana"
+  },
+  {
+   "id": "r-CW-1ac6wpr",
+   "url": "https://www.gov.uk/foreign-travel-advice/curacao/safety-and-security"
+  },
+  {
+   "id": "r-CA-1dkogwo",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/canada"
+  },
+  {
+   "id": "r-CW-cnzchd",
+   "url": "https://www.gov.uk/foreign-travel-advice/curacao/getting-help"
+  },
+  {
+   "id": "r-BH-1b57nfv",
+   "url": "https://www.bahrain.com/en/tree-of-life"
+  },
+  {
+   "id": "r-DM-ib5oxx",
+   "url": "https://www.gov.uk/foreign-travel-advice/dominica/safety-and-security"
+  },
+  {
+   "id": "r-DM-1m1gsa1",
+   "url": "https://www.gov.uk/foreign-travel-advice/dominica/getting-help"
+  },
+  {
+   "id": "r-CA-ecgrsi",
+   "url": "https://www.destinationtoronto.com/things-to-do/attractions/casa-loma-44838"
+  },
+  {
+   "id": "r-EC-exdl2x",
+   "url": "https://www.gov.uk/foreign-travel-advice/ecuador/safety-and-security"
+  },
+  {
+   "id": "r-EC-m8i75f",
+   "url": "https://www.gov.uk/foreign-travel-advice/ecuador/getting-help"
+  },
+  {
+   "id": "r-EC-r9mvyu",
+   "url": "https://www.gov.uk/foreign-travel-advice/ecuador"
+  },
+  {
+   "id": "r-EC-15t2307",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-quito"
+  },
+  {
+   "id": "r-FJ-4cz74v",
+   "url": "https://www.gov.uk/foreign-travel-advice/fiji/getting-help"
+  },
+  {
+   "id": "r-CR-mo7dnq",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/costa-rica"
+  },
+  {
+   "id": "r-FJ-oi25o8",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-suva"
+  },
+  {
+   "id": "r-CA-2owhfo",
+   "url": "https://www.destinationvancouver.com/neighbourhoods/granville-island"
+  },
+  {
+   "id": "r-BH-k4fpk5",
+   "url": "https://www.bahrain.com/en/bahrain-fort-site-museum"
+  },
+  {
+   "id": "r-FJ-eiltfd",
+   "url": "https://www.gov.uk/foreign-travel-advice/fiji/safety-and-security"
+  },
+  {
+   "id": "r-FJ-ar2wpu",
+   "url": "https://www.gov.uk/foreign-travel-advice/fiji/entry-requirements"
+  },
+  {
+   "id": "r-GD-yfmai5",
+   "url": "https://www.gov.uk/foreign-travel-advice/grenada/safety-and-security"
+  },
+  {
+   "id": "r-AG-ohgkzs",
+   "url": "https://cdn.who.int/media/docs/default-source/travel-and-health/countries-with-risk-of-yellow-fever-transmission.pdf?sfvrsn=bf42ac59_4&download=true"
+  },
+  {
+   "id": "r-GD-zvx3wg",
+   "url": "https://www.gov.uk/foreign-travel-advice/grenada/getting-help"
+  },
+  {
+   "id": "r-AG-rps95a",
+   "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+  },
+  {
+   "id": "r-GH-1f8hfcm",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana/safety-and-security"
+  },
+  {
+   "id": "r-AG-1sp4ejj",
+   "url": "https://www.wikidata.org/"
+  },
+  {
+   "id": "r-GH-1yon8xl",
+   "url": "https://www.gov.uk/foreign-travel-advice/ghana/getting-help"
+  },
+  {
+   "id": "r-GH-n6kv8m",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-accra"
+  },
+  {
+   "id": "r-BH-965h86",
+   "url": "https://www.bahrain.com/en/get-around-bahrain"
+  },
+  {
+   "id": "r-CA-12j56be",
+   "url": "https://www.destinationvancouver.com/neighbourhoods/gastown"
+  },
+  {
+   "id": "r-AM-bgz94k",
+   "url": "https://historymuseum.am/en/hours-and-admission/"
+  },
+  {
+   "id": "r-CU-jjemv0",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/cuba"
+  },
+  {
+   "id": "r-BH-1ysn64t",
+   "url": "https://journey.bahrainbus.bh/optibus/ttm/A1"
+  },
+  {
+   "id": "r-AM-1x7hk6h",
+   "url": "https://matenadaran.am/en/matenadaran/museum-and-gallery/working-hours-and-tickets/"
+  },
+  {
+   "id": "r-BN-8qouop",
+   "url": "https://www.trade.gov/country-commercial-guides/brunei-business-travel"
+  },
+  {
+   "id": "r-AM-1mjqm8c",
+   "url": "https://zvartnots.aero/EN/Content/Transport"
+  },
+  {
+   "id": "r-BH-18rq5ip",
+   "url": "https://www.mtt.gov.bh/bus-fares-and-go-cards"
+  },
+  {
+   "id": "r-BO-1yhlvaw",
+   "url": "https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa"
+  },
+  {
+   "id": "r-BW-1r45msw",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "id": "r-BN-1tx4ic9",
+   "url": "https://travel.gc.ca/destinations/brunei"
+  },
+  {
+   "id": "r-CW-1il59u",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/curacao"
+  },
+  {
+   "id": "r-CA-f1bx2y",
+   "url": "https://moa.ubc.ca/about-moa/"
+  },
+  {
+   "id": "r-CA-1yb0uiy",
+   "url": "https://www.basiliquenotredame.ca/en/history"
+  },
+  {
+   "id": "r-CA-1my3xdv",
+   "url": "https://montreal.ca/en/places/parc-du-mont-royal"
+  },
+  {
+   "id": "r-BS-1s9rrso",
+   "url": "https://www.bahamas.com/islands/nassau-paradise-island"
+  },
+  {
+   "id": "r-CA-l9s3fc",
+   "url": "https://www.sepaq.com/destinations/parc-chute-montmorency/index.dot?language_id=1"
+  },
+  {
+   "id": "r-DM-128l15e",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/dominica"
+  },
+  {
+   "id": "r-CA-1626min",
+   "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/toronto-island-park/"
+  },
+  {
+   "id": "r-CA-614h4h",
+   "url": "https://www.gotransit.com/en/niagara"
+  },
+  {
+   "id": "r-CA-n3vldn",
+   "url": "https://www.upexpress.com/"
+  },
+  {
+   "id": "r-CA-tq9zmg",
+   "url": "https://www.ttc.ca/Fares-and-passes"
+  },
+  {
+   "id": "r-CA-1rped8n",
+   "url": "https://www.stm.info/en/info/fares/transit-fares"
+  },
+  {
+   "id": "r-CA-1877zw2",
+   "url": "https://www.translink.ca/transit-fares/pricing-and-fare-zones"
+  },
+  {
+   "id": "r-CA-x45s4",
+   "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/ivc-rnc-eng.html"
+  },
+  {
+   "id": "r-CA-5ibgy8",
+   "url": "https://www.saint-joseph.org/en/"
+  },
+  {
+   "id": "r-GD-658oaq",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/grenada"
+  },
+  {
+   "id": "r-CA-87sgfb",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html"
+  },
+  {
+   "id": "r-CR-1jjuuvk",
+   "url": "https://www.visitcostarica.com/en/costa-rica/where-to-go"
+  },
+  {
+   "id": "r-FJ-1atoe9z",
+   "url": "https://nationaltrust.org.fj/ssd/"
+  },
+  {
+   "id": "r-FJ-1i9mvyr",
+   "url": "https://fijimuseum.org.fj/wp-content/uploads/2024/09/FM-New-Exhibition-and-Pricing.pdf"
+  },
+  {
+   "id": "r-FJ-1b4u4pf",
+   "url": "https://fj.usembassy.gov/contact/"
+  },
+  {
+   "id": "r-GD-16keozw",
+   "url": "https://www.puregrenada.com/underwatersculpturepark/"
+  },
+  {
+   "id": "r-GH-zofmtw",
+   "url": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-ghana"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

@@ -19,6 +19,8 @@ const uyar=(o,iso)=>{const u=(o.yer||{}).ulke;return !u||!u.length||u.includes('
     for(const c of (R.zengin.bolgeler||[]).filter(x=>x.sayfa)){
       const u=`/tr/ulke-${iso.toLowerCase()}/${c.id}/`;const s=await oku(u);n++;
       for(const o of ORT){const bl=BOL[o.kategori];if(!bl||!uyar(o,iso)||!s[bl])continue;
+        // bolge.tursuz: GetYourGuide/Viator bu şehirde tur satmıyor, arama başka şehirleri gösteriyor (Dedeağaç, 22.12.2026). Orada bağlantı OLMAMALI.
+        if(c.tursuz&&['getyourguide','viator'].includes(o.id)){if(s[bl].includes(host(o.url)))hata.push(`${u} #${bl}: ${o.id} var ama şehir tursuz`);continue;}
         if(!s[bl].includes(host(o.url)))hata.push(`${u} #${bl}: ${o.id} yok`);}
     }
   }

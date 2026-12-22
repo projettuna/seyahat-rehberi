@@ -27,8 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
       - name: Playwright kur
         run: |
@@ -51,7 +52,7 @@ jobs:
           echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
           cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: test-sonuc, path: "*-sonuc.*", retention-days: 14 }
       - name: Issue aç / kapat
@@ -78,7 +79,8 @@ jobs:
     timeout-minutes: 15
     container: mcr.microsoft.com/playwright:v1.63.0-noble
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - name: Test et
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
@@ -101,8 +103,8 @@ jobs:
     # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
     container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
     steps:
-      - uses: actions/checkout@v7
-        with: { fetch-depth: 2 }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 2, persist-credentials: false }
       - name: Sayfa kaybı kapısı
         if: matrix.parca == 'ozellik'
         env:
@@ -175,7 +177,7 @@ jobs:
             cat test-sonuc.md duzen-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;
           esac
           exit $k
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: "test-sonuc-${{ strategy.job-index }}", path: "*-sonuc.*", retention-days: 14 }
 

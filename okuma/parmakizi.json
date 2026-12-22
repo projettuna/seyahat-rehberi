@@ -3191,9 +3191,11 @@
   "uzunluk": 3978
  },
  "x-1f2437v": {
-  "durum": "okunamadi",
-  "son_deneme": "2026-12-22T11:44:39.299Z",
-  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  "hash": "d3c899c1f8095a2acfc085d6391f988d6a28e6f1cbb3aaebbbebe193ea639423",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 7038
  },
  "x-1whkito": {
   "hash": "aaf6d085bf18044cde0a3f44201984311fd341617314156a7f25582c1c8fc3f8",
@@ -16243,5 +16245,72 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-22T12:05:49.522Z",
   "neden": "çok kısa metin (162 karakter)"
+ },
+ "x-1ldf8iq": {
+  "hash": "6da106846ebd49d6a9f244f30a0f1141e0b7e448f0a13b4842c98bef9152d81c",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 4965
+ },
+ "x-tkptvc": {
+  "hash": "9b749bf82c7adfe411416388c06ab15de9030e6e1829c3daf13c2be69e5cb3a6",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 466
+ },
+ "x-1x6y0k0": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T12:11:08.080Z",
+  "neden": "HTTP 503"
+ },
+ "x-xlc19v": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T12:11:08.080Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.cgt-paris.diplomatie.gov.tn/index.php?id=139"
+ },
+ "x-efzxnf": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T12:11:08.080Z",
+  "neden": "HTTP 403"
+ },
+ "x-dfi1w5": {
+  "hash": "9ced92cea2e9d783fccd7682a6747985a0fb68b15c24d42c042caf298c65a8ac",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 1428
+ },
+ "x-apwziu": {
+  "hash": "35cea0d066679f7f5b607140e9a27a4624acbc118f445204ac833e5b1ddc932b",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 2712
+ },
+ "x-x0bpfm": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T12:11:08.080Z",
+  "neden": "HTTP 403"
+ },
+ "x-1kn3bzf": {
+  "hash": "a4cefd391a524e0c3a0b2dd5f2a954c4fe42728b4f7324e455de4c20e2109129",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 5906
+ },
+ "x-1qnvgwl": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T12:11:08.080Z",
+  "neden": "HTTP 403"
+ },
+ "x-3wzigm": {
+  "hash": "d0062378a4686845bd641513391064f88fac9f8d04e59803a966f74322a206b6",
+  "tarih": "2026-12-22T12:11:08.080Z",
+  "son_okuma": "2026-12-22T12:11:08.080Z",
+  "durum": "okundu",
+  "uzunluk": 1145
  }
 }

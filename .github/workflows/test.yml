@@ -1,5 +1,5 @@
 # Test ve Nöbet: sitenin işlev testi. Her yayında (main'e push), her gün 05:20 İstanbul ve elle çalışır.
-# PR: 14 paralel parça (site-test/duzen-test 7, çapraz kontrol 3, PDF 3, ek testler 1; PARCA ortam değişkeni), hedef < 4 dk. Tam tur tek işte.
+# PR: 16 paralel parça (site-test/duzen-test 7, çapraz kontrol 3, PDF 3, ek testler 1, denetim kapısı 2; PARCA ortam değişkeni), hedef < 4 dk. Tam tur tek işte.
 # 11 dil, mobil + masaüstü, açık + koyu tema, görsel düzen (360-1440 px: kesilen/üst üste binen metin); arama, sihirbaz, doğrulayıcı, Seyahatim, formlar, çerez bandı, menü, bağlantılar.
 # Başarısız olursa "İşlev testi başarısız (otomatik)" issue'su açar/günceller (GitHub e-postayla bildirir), düzelince kapatır.
 # Erişim (site kapalı, SSL, yönlendirme) BT'nin uptime.yml işidir; burada tekrarlanmaz.
@@ -27,8 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
       - name: Playwright kur
         run: |
@@ -47,11 +48,16 @@ jobs:
           # Çapraz kontrol: pasaport × sayfa değişmezleri, tam turda 11 dilin hepsi
           DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
           node kaynak/test/bayat-veri-test.js; k5=$?
+          # Güncellik (Tuna 22.12): her fiyat, ücret ve saat kaydında resmî kaynak adresi ve kontrol tarihi zorunlu
+          node kaynak/nobetci/guncellik.js --pr || k5=1
+          node kaynak/test/ustmenu-test.js || k5=1
           node kaynak/test/arama-test.js || k5=1
+          node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
+          node kaynak/test/metin-test.js || k5=1
           echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
-          cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: test-sonuc, path: "*-sonuc.*", retention-days: 14 }
       - name: Issue aç / kapat
@@ -78,7 +84,8 @@ jobs:
     timeout-minutes: 15
     container: mcr.microsoft.com/playwright:v1.63.0-noble
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - name: Test et
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
@@ -96,13 +103,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parca: [ozellik, ek, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        parca: [ozellik, ek, denetim-1/2, denetim-2/2, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
     name: parça ${{ matrix.parca }}
     # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
     container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
     steps:
-      - uses: actions/checkout@v7
-        with: { fetch-depth: 2 }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 2, persist-credentials: false }
       - name: Sayfa kaybı kapısı
         if: matrix.parca == 'ozellik'
         env:
@@ -161,16 +168,26 @@ jobs:
             cat capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;
           ek)
             # Ortak yerleşimi (Tuna 5.12): ortaklar.json'daki her aktif ortak, 5 ülke ve şehir sayfalarının ilgili bölümünde
+            # Üst menü (Tuna 22.12): logo, sekmeler, arama ve pasaport adı 11 dilde üst üste binmez, kesilmez; yan yana koşar
+            node kaynak/test/ustmenu-test.js > ustmenu.log 2>&1 & um=$!
             node kaynak/test/ortak-test.js > ortak.log 2>&1; k4=$?; cat ortak.log; cat ortak.log >> "$GITHUB_STEP_SUMMARY"
             # Bayat veri (Tuna 5.12): önceki sürümle ziyaret edilmiş tarayıcıda yeni şehir sayfası ilk açılışta boş kalmamalı
             node kaynak/test/bayat-veri-test.js > bayat.log 2>&1; k6=$?; cat bayat.log; cat bayat.log >> "$GITHUB_STEP_SUMMARY"
             # Ana sayfa araması (Tuna 5.12): yazarken fotoğraf başka ülkeye geçmez, Türk olmayan pasaportta Türkiye'ye özel sonuç yok
             node kaynak/test/arama-test.js > arama.log 2>&1 || k6=1; cat arama.log; cat arama.log >> "$GITHUB_STEP_SUMMARY"
+            # Güncellik (Tuna 22.12): her fiyat, ücret ve saat kaydında resmî kaynak adresi ve kontrol tarihi zorunlu
+            node kaynak/nobetci/guncellik.js --pr > guncellik.log 2>&1 || k6=1; cat guncellik.log; cat guncellik.log >> "$GITHUB_STEP_SUMMARY"
             # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
             node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+            wait $um; k8=$?; cat ustmenu.log; cat ustmenu.log >> "$GITHUB_STEP_SUMMARY"
+            # Metin kalitesi (22.12): yer tutucu, kaynağı ya da rehberin kendisini anlatan cümle, tek dilde boş metin, uzun cep notu
+            node kaynak/test/metin-test.js > metin.log 2>&1; k9=$?; cat metin.log; tail -20 metin.log >> "$GITHUB_STEP_SUMMARY"
             # Rehber çevirileri (22.12): rakam, saat, adres ve bağlantılar İngilizcesiyle aynı olmalı
-            node kaynak/rehber/ceviri.js denetle > ceviri.log 2>&1; k8=$?; cat ceviri.log; tail -1 ceviri.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 || k8 )) ;;
+            node kaynak/rehber/ceviri.js denetle > ceviri.log 2>&1; k10=$?; cat ceviri.log; tail -1 ceviri.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k4 || k6 || k7 || k8 || k9 || k10 )) ;;
+          denetim-*)
+            # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
+            DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;
           ozellik)
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;
@@ -182,7 +199,7 @@ jobs:
             cat test-sonuc.md duzen-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;
           esac
           exit $k
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: "test-sonuc-${{ strategy.job-index }}", path: "*-sonuc.*", retention-days: 14 }
 

@@ -6,11 +6,28 @@ on:
   schedule:
     - cron: "37 5 * * 3,5"   # çarşamba ve cuma 08:37 İstanbul
   workflow_dispatch:
+    inputs:
+      yalniz_konum:
+        description: "Yalnız ortak konum tablosunu denetle ve bütün konumları listele"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: dis-baglanti
 jobs:
+  konum:
+    # 22.12.2026: tur bağlantılarının konum tablosu ortakların site haritalarıyla karşılaştırılır (ad karışıklığı olmasın).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Konum tablosu
+        run: node kaynak/kalite/ortak-konum.js ${{ inputs.yalniz_konum && 'liste' || '' }}
   tara:
+    if: ${{ !inputs.yalniz_konum }}
     # 15.12.2026: tek iş 30 dk sınırına takılıyordu (~5.000 adres). Alan adına göre 8 parçaya bölündü;
     # her parça ayrı makinede, 60 dk sınırla çalışır. Kırık/sunucu/zaman satırları günlüğe "SONUC" diye de yazılır.
     runs-on: ubuntu-latest
@@ -20,8 +37,9 @@ jobs:
       matrix:
         parca: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Tara
@@ -33,7 +51,7 @@ jobs:
           if [ -f dis-baglanti.md ]; then
             head -c 900000 dis-baglanti.md >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dis-baglanti-${{ matrix.parca }}

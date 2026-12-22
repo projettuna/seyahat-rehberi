@@ -3,7 +3,7 @@
 // Ana listeye (kaynaklar.json) yalnız BUGÜN sırası gelen rehber kaynaklarını ekler; böylece 500+ adres
 // tek günde değil, sıklığına göre dağıtılarak okunur (token harcamaz, yalnız GitHub Actions).
 //   gunluk  : ülkenin resmî kaynak listesi (giriş/uyarı), kurallar
-//   haftalik: havalimanı, ulaşım, fiyat, para, bütçe  (adresin özetine göre haftanın bir günü)
+//   haftalik: havalimanı, ulaşım, fiyat, para, bütçe  (22.12.2026'dan beri her gün)
 //   aylik   : diğerleri (gezilecek yer, hikâye, yeme içme...)  (adresin özetine göre ayın bir günü, 1-28)
 // Reklam/ortak bağlantıları (otel_url, Expedia, Viator, Omio) taranmaz.
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
@@ -37,7 +37,8 @@ const ek=[];const say={gunluk:0,haftalik:0,aylik:0};
 for(const [url,e] of kay){
   say[e.siklik]++;
   const h=parseInt(crypto.createHash('sha1').update(url).digest('hex').slice(0,8),16);
-  const sirada=e.siklik==='gunluk'||(e.siklik==='haftalik'&&h%7===gun)||(e.siklik==='aylik'&&(h%28)+1===ay);
+  // 22.12.2026 (Tuna: güncellik her gün): haftalık sınıf (havalimanı, ulaşım, fiyat) da her gün okunur; +~160 sayfa, +3 dk
+  const sirada=e.siklik==='gunluk'||e.siklik==='haftalik'||(e.siklik==='aylik'&&(h%28)+1===ay);
   if(sirada)ek.push({id:'r-'+e.iso+'-'+(h>>>0).toString(36),modul:'rehber',konu:e.konu,url,siklik:e.siklik});
 }
 const ana=JSON.parse(fs.readFileSync(ANA,'utf8'));

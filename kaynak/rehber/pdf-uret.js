@@ -3,6 +3,8 @@
 // tr ve en dilinde, pasaportsuz (genel) ve TR pasaportlu iki sürüm üretir: pdf/<dil>/<iso>[-<şehir>][-tr].pdf
 // Sitedeki düğme bu dosyaya düz indirme bağlantısıdır (vt.js pdfUrl). Depoya yazılmaz; yalnız yayına girer.
 // Çalıştırma: yerel sunucu açıkken  BASE=http://localhost:8801 node kaynak/rehber/pdf-uret.js   (SINIR=n: ilk n iş, SEC=desen: adı uyanlar; test için)
+// PDF_PARCA=i/n: işin i. parçası (1..n). Parçalar kesişmez, birlikte tam listeyi verir; PR testi ve yayın paralel koşar (22.12.2026).
+// LISTE=1: tarayıcı açmadan beklenen dosya yollarını yazar (çapraz testte bağlantı denetimi için; PDF'lerin kendisini parçalar üretir).
 // Herhangi bir PDF üretilemezse ya da çok küçükse çıkış kodu 1 olur ve yayın durur.
 const fs = require("fs"), path = require("path"), {chromium} = require("playwright");
 const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0;
@@ -16,8 +18,11 @@ for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
     isler.push({l, pf, url: `/${l}/ulke-${iso.toLowerCase()}/`, dosya: `${l}/${iso.toLowerCase()}${pf ? "-tr" : ""}.pdf`});
   }
 }
+const [PI, PN] = (process.env.PDF_PARCA || "1/1").split("/").map(Number);
+if (!(PN >= 1 && PI >= 1 && PI <= PN)) { console.error("HATA PDF_PARCA geçersiz: " + process.env.PDF_PARCA); process.exit(1); }
 const SEC = process.env.SEC ? new RegExp(process.env.SEC) : null; // SEC=desen: yalnız adı uyan PDF'ler (yerel deneme)
-const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.test(x.dosya));
+const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.test(x.dosya)).filter((_, k) => k % PN === PI - 1);
+if (process.env.LISTE) { liste.forEach(x => console.log(OUT + "/" + x.dosya)); process.exit(0); }
 (async () => {
   const b = await chromium.launch(), hata = [];
   const tek = async is => {

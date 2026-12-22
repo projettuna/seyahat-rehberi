@@ -1,0 +1,817 @@
+{
+ "tarih": "2026-12-22T16:29:01.070Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-1lvlzj8",
+   "url": "https://www.tongatourism.travel/see-and-do/haamonga-a-maui",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-41h91k",
+   "url": "https://barilocheturismo.gob.ar/en/home",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "x-1h36rw7",
+   "url": "https://madagascar-tourisme.com/en/circuits-ideas/call-of-the-baobab/",
+   "neden": "çok kısa metin (168 karakter)"
+  },
+  {
+   "id": "x-13zuhb5",
+   "url": "https://madagascar-tourisme.com/en/discover/the-highlands/antananarivo/",
+   "neden": "çok kısa metin (168 karakter)"
+  },
+  {
+   "id": "x-ly2ovq",
+   "url": "https://madagascar-tourisme.com/en/discover/the-southwest/morondava/",
+   "neden": "çok kısa metin (168 karakter)"
+  },
+  {
+   "id": "x-17dci62",
+   "url": "https://visitbrasil.com/en/location/recife-2/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-sio5nm",
+   "url": "https://www.onecaribbean.org/destinations/curacao/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.onecaribbean.org/destinations/curacao/"
+  },
+  {
+   "id": "x-vvq01j",
+   "url": "https://www.onecaribbean.org/destinations/st-kitts-nevis/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.onecaribbean.org/destinations/st-kitts-nevis/"
+  },
+  {
+   "id": "x-1fftsp6",
+   "url": "https://www.tourismpanama.com/nature-and-parks/islands/san-blas-islands/",
+   "neden": "çok kısa metin (107 karakter)"
+  },
+  {
+   "id": "x-1vdsrwf",
+   "url": "https://www.visitloscabos.travel/places-to-visit/san-jose-del-cabo/",
+   "neden": "çok kısa metin (21 karakter)"
+  },
+  {
+   "id": "x-1cr886t",
+   "url": "https://abuja-be.mfa.gov.tr/",
+   "neden": "çok kısa metin (144 karakter)"
+  },
+  {
+   "id": "x-1o5i1cb",
+   "url": "https://www.visitloscabos.travel/things-to-do/beaches/swimming-and-safety/",
+   "neden": "çok kısa metin (21 karakter)"
+  },
+  {
+   "id": "x-id1mww",
+   "url": "https://disneyworld.disney.go.com/destinations/all-parks/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://disneyworld.disney.go.com/destinations/all-parks/"
+  },
+  {
+   "id": "x-uecxs3",
+   "url": "https://www.tourismpanama.com/places-to-visit/bocas-del-toro/",
+   "neden": "çok kısa metin (14 karakter)"
+  },
+  {
+   "id": "x-1un2g",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/vanuatu",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-2mye3e",
+   "url": "https://www.visit-caboverde.com/en/islands/fogo-island",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-dkrw1k",
+   "url": "https://stlucia.org/en/places-to-visit/north-saint-lucia/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-n5io0",
+   "url": "https://visitquito.ec/the-7-wonders-of-the-world-in-quito-a-guide-for-your-next-visit/",
+   "neden": "çok kısa metin (175 karakter)"
+  },
+  {
+   "id": "x-js4y2",
+   "url": "https://en.shaanxi.gov.cn/tourism/aic/xa_2120/201712/t20171210_1595308.html",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-1t26flo",
+   "url": "https://travel.state.gov/en/international-travel/travel-advisories/ethiopia.html",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-13vy1b1",
+   "url": "https://turismo-sigap.conap.gob.gt/en/rutas-turisticas/ruta-aventura-dentro-de-la-selva-verapaces/monumento-natural-semuc-champey/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-1h26x5k",
+   "url": "https://www.visit-caboverde.com/en/islands/santiago-island",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-olz3w0",
+   "url": "https://www.gov.kz/article/33969?lang=en",
+   "neden": "çok kısa metin (35 karakter)"
+  },
+  {
+   "id": "x-1uv03k6",
+   "url": "https://www.cubatravel.cu/en/Where-to-go/Varadero-Matanzas/What-to-Do/Sun-and-Beach",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-1g5i9bg",
+   "url": "https://www.gz.gov.cn/zt/mlxgzjqswy/english/content/post_10386911.html",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-xjk8zy",
+   "url": "https://www.nationalww2museum.org/visit",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-1d5jv3s",
+   "url": "https://www.neworleans.com/plan/neighborhoods/french-quarter/",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "x-n5wnlt",
+   "url": "https://www.honolulu.gov/dts/skyline/transit-fares/",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-p55uyj",
+   "url": "https://www.puregrenada.com/paradise-beach/",
+   "neden": "çok kısa metin (75 karakter)"
+  },
+  {
+   "id": "x-d5zlft",
+   "url": "https://www.stkittstourism.kn/about/explore",
+   "neden": "Error: page.goto: net::ERR_SSL_VERSION_OR_CIPHER_MISMATCH at https://www.stkittstourism.kn/about/explore"
+  },
+  {
+   "id": "x-tgfukl",
+   "url": "https://www.m-culture.gov.dz/images/DCRPC/LBCP_PDF/25-Constantine.pdf",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-1s7lq4x",
+   "url": "https://www.tatnews.org/2018/01/rediscovering-many-different-facets-of-pattaya-and-more/",
+   "neden": "çok kısa metin (100 karakter)"
+  },
+  {
+   "id": "x-16ijb73",
+   "url": "https://www.visitbrasil.com/en/location/florianopolis-en/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-jnaty1",
+   "url": "https://www.sandiego.org/article/fun-filled-1-day-itineraries",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-90mzp4",
+   "url": "https://www.visitorlando.com/things-to-do/theme-parks/walt-disney-world-resort/",
+   "neden": "çok kısa metin (190 karakter)"
+  },
+  {
+   "id": "x-igouby",
+   "url": "https://www.visitjamaica.com/resort-areas/negril/",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "x-18e97tf",
+   "url": "https://www.tourismthailand.org/Articles/slow-lane-in-ayutthaya",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-4rquuw",
+   "url": "https://www.travelbelize.org/destinations/north-islands/caye-caulker/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-fijyta",
+   "url": "https://www.tourism.rajasthan.gov.in/jantar-mantar.html",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-16drij5",
+   "url": "https://chile.travel/en/attractions/altiplanic-lagoons/"
+  },
+  {
+   "id": "x-c6l2cv",
+   "url": "https://www.samoa.travel/dirpreview/national-landmarks"
+  },
+  {
+   "id": "x-k0p2ol",
+   "url": "https://www.visitcentroamerica.com/en/experiences/gastronomy/"
+  },
+  {
+   "id": "x-1nvgv7d",
+   "url": "https://chile.travel/en/attractions/tatio-geysers/"
+  },
+  {
+   "id": "x-uhsm15",
+   "url": "https://chile.travel/en/blog/torres-del-paine-how-to-get-there-and-where-to-stay-to-enjoy-its-landscapes/"
+  },
+  {
+   "id": "x-6v80y5",
+   "url": "https://www.samoa.travel/experience/places-to-explore/"
+  },
+  {
+   "id": "x-xrxlnq",
+   "url": "https://www.visitcentroamerica.com/en/visit/lake-atitlan-and-sorrounding-towns/"
+  },
+  {
+   "id": "x-3hl2ek",
+   "url": "https://chile.travel/en/destinations/san-pedro-de-atacama/"
+  },
+  {
+   "id": "x-19y0sxy",
+   "url": "https://www.vanuatu.travel/en/about-vanuatu/provinces/sanma/santo/relax-recharge-with-four-fabulous-days-on-santo"
+  },
+  {
+   "id": "x-rkvhea",
+   "url": "https://www.samoa.travel/plan-book/activities/alofaaga-blowholespa-sopoia-cave/"
+  },
+  {
+   "id": "x-12d22o4",
+   "url": "https://www.visitcentroamerica.com/en/visit/panajachel/"
+  },
+  {
+   "id": "x-14clcab",
+   "url": "https://www.vanuatu.travel/en/about-vanuatu/provinces/tafea/tanna/guide-to-tanna"
+  },
+  {
+   "id": "x-19hkddb",
+   "url": "https://www.nps.gov/bost/planyourvisit/fees.htm"
+  },
+  {
+   "id": "x-v5hku7",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/cape-verde"
+  },
+  {
+   "id": "x-kh9h3r",
+   "url": "https://www.samoa.travel/plan-book/activities/papaseea-sliding-rocks/"
+  },
+  {
+   "id": "x-1nm3pc7",
+   "url": "https://www.visitcentroamerica.com/en/visit/santo-tomas-church-pascual-abaj-shrine-and-chichicastenango-market/"
+  },
+  {
+   "id": "x-ufzrx9",
+   "url": "https://www.visitcentroamerica.com/en/visit/tela/"
+  },
+  {
+   "id": "x-s6s7je",
+   "url": "https://www.samoa.travel/plan-book/activities/saleaula-lava-field/"
+  },
+  {
+   "id": "x-qnytqn",
+   "url": "https://www.vanuatu.travel/en/plan/planning-tools/guides/how-to-get-around-efate"
+  },
+  {
+   "id": "x-xdbi0z",
+   "url": "https://www.samoa.travel/samoa-travel-advice/currency-banks/"
+  },
+  {
+   "id": "x-aim07s",
+   "url": "https://www.visitcentroamerica.com/visitar/las-verapaces/"
+  },
+  {
+   "id": "x-12nchyh",
+   "url": "https://www.tongatourism.travel/library/files/TongaStopoverHandbook.pdf"
+  },
+  {
+   "id": "x-tqh8wi",
+   "url": "https://osaka-info.jp/en/information/osaka-faq/"
+  },
+  {
+   "id": "x-34yzam",
+   "url": "https://www.tongatourism.travel/library/files/Vava'u%20Highlights%20Map.pdf"
+  },
+  {
+   "id": "x-1acug6w",
+   "url": "https://www.tongatourism.travel/our-islands/vavau"
+  },
+  {
+   "id": "x-86tv2x",
+   "url": "https://www.peru.travel/attractions/colca-canyon"
+  },
+  {
+   "id": "x-1932o64",
+   "url": "https://www.nps.gov/places/000/grand-prismatic-spring.htm"
+  },
+  {
+   "id": "x-10tlqm5",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/ivory-coast"
+  },
+  {
+   "id": "x-1317bzz",
+   "url": "https://www.peru.travel/attractions/paracas-and-ballestas-islands"
+  },
+  {
+   "id": "x-1134rm5",
+   "url": "https://www.vanuatu.travel/en/things-to-do/volcanos"
+  },
+  {
+   "id": "x-1c4zp0u",
+   "url": "https://osaka-info.jp/en/spot/osaka-aquarium-kaiyukan/"
+  },
+  {
+   "id": "x-3p1zn4",
+   "url": "https://www.peru.travel/destinations/arequipa"
+  },
+  {
+   "id": "x-1dy3f58",
+   "url": "https://www.vanuatu.travel/en/things-to-know/travel-tips/using-local-transport"
+  },
+  {
+   "id": "x-1bhur1g",
+   "url": "https://barilocheturismo.gob.ar/en/civic-centre"
+  },
+  {
+   "id": "x-1k485fm",
+   "url": "https://www.nps.gov/yell/planyourvisit/canyonplan.htm"
+  },
+  {
+   "id": "x-ckmzzx",
+   "url": "https://barilocheturismo.gob.ar/en/public-transportation"
+  },
+  {
+   "id": "x-1q0q7lm",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/mozambique"
+  },
+  {
+   "id": "x-tq61dl",
+   "url": "https://travel.gc.ca/destinations/algeria"
+  },
+  {
+   "id": "x-t5aagz",
+   "url": "https://travel.gc.ca/destinations/ethiopia"
+  },
+  {
+   "id": "x-1hp412f",
+   "url": "https://www.argentina.travel/en/activities/mendoza-wines"
+  },
+  {
+   "id": "x-1rydvhg",
+   "url": "https://travel.gc.ca/destinations/nigeria"
+  },
+  {
+   "id": "x-12xliyi",
+   "url": "https://osaka-info.jp/en/spot/sumiyoshitaisha/"
+  },
+  {
+   "id": "x-1q3fobp",
+   "url": "https://www.peru.travel/destinations/puno"
+  },
+  {
+   "id": "x-15tw9z",
+   "url": "https://www.argentina.travel/en/news/mendoza-the-capital-of-argentine-wine"
+  },
+  {
+   "id": "x-gtmo1e",
+   "url": "https://osaka-info.jp/experience/en/osaka/spot/286"
+  },
+  {
+   "id": "x-1fuwce",
+   "url": "https://www.nps.gov/yell/planyourvisit/fees.htm"
+  },
+  {
+   "id": "x-o3dhd1",
+   "url": "https://www.argentina.travel/en/pr/tierra-del-fuego"
+  },
+  {
+   "id": "x-1rxp3te",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/papua-new-guinea"
+  },
+  {
+   "id": "x-1u165jr",
+   "url": "http://www.jnht.com/site_negril_point_lighthouse.php"
+  },
+  {
+   "id": "x-4kbk8q",
+   "url": "https://www.nps.gov/yell/planyourvisit/safety.htm"
+  },
+  {
+   "id": "x-v6qv2y",
+   "url": "https://www.jnht.com/site_port_royal.php"
+  },
+  {
+   "id": "x-643yhn",
+   "url": "https://colombia.travel/en/blog/things-do-land-and-sea-in-lush-tayrona-national-park"
+  },
+  {
+   "id": "x-d1h8d8",
+   "url": "https://www.nps.gov/yose/planyourvisit/fees.htm"
+  },
+  {
+   "id": "x-7ejrov",
+   "url": "https://www.incredibleindia.gov.in/en/goa/goa/se-cathedral"
+  },
+  {
+   "id": "x-p355db",
+   "url": "https://colombia.travel/en/santa-marta"
+  },
+  {
+   "id": "x-xu1gbe",
+   "url": "https://mexicancaribbean.travel/destinations/playa-del-carmen"
+  },
+  {
+   "id": "x-16spty3",
+   "url": "https://www.visitbarbados.org/bathsheba-beach"
+  },
+  {
+   "id": "x-1pq716d",
+   "url": "https://mexicancaribbean.travel/es/destino/isla-mujeres/"
+  },
+  {
+   "id": "x-398h1c",
+   "url": "https://danangfantasticity.com/en/discovery/hoi-an-ancient-town-entrance-tickets-2026"
+  },
+  {
+   "id": "x-1rwgmvt",
+   "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/the-gateway-of-india"
+  },
+  {
+   "id": "x-1nuwemx",
+   "url": "https://mozambiquehighcommission.org.uk/nampula.html"
+  },
+  {
+   "id": "x-8yft9",
+   "url": "https://mozambiquehighcommission.org.uk/the-provinces.html"
+  },
+  {
+   "id": "x-1uk5f43",
+   "url": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=261&lang_cd=en"
+  },
+  {
+   "id": "x-rx75y",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/the-gambia"
+  },
+  {
+   "id": "x-i3a4ad",
+   "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal"
+  },
+  {
+   "id": "x-pouz5u",
+   "url": "https://danangfantasticity.com/en/travel-information/guide-for-visitors-arriving-at-and-departing-from-da-nang-international-airport"
+  },
+  {
+   "id": "x-7r3lz1",
+   "url": "https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc/"
+  },
+  {
+   "id": "x-7uljyr",
+   "url": "https://visitbrasil.com/en/location/foz-do-iguacu-en/"
+  },
+  {
+   "id": "x-lyudn9",
+   "url": "https://www.bahamas.com/experiences/official-home-swimming-pigs"
+  },
+  {
+   "id": "x-1ywpffu",
+   "url": "https://vietnam.travel/things-to-do/travellers-guide-vietnams-airports/"
+  },
+  {
+   "id": "x-jw23wq",
+   "url": "https://www.indonesia.travel/in/en/travel-ideas/adventure/explore-6-iconic-spots-in-jakarta"
+  },
+  {
+   "id": "x-1ka9g5i",
+   "url": "https://www.bahamas.com/natural-wonders/harbour-island-pink-sand-beach"
+  },
+  {
+   "id": "x-qxzg30",
+   "url": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&uc_seq=373&lang_cd=en"
+  },
+  {
+   "id": "x-10fl9y1",
+   "url": "https://www.indonesia.travel/us/en/travel-ideas/wellness/enchanting-gems-of-ubud-bali-explore-the-top-10-must-experience-spots"
+  },
+  {
+   "id": "x-unnzt2",
+   "url": "https://www.visitbarbados.org/huntes-gardens"
+  },
+  {
+   "id": "x-1dvnu62",
+   "url": "https://www.visitcostarica.com/blog/Corcovado-National-Park"
+  },
+  {
+   "id": "x-1n4um8y",
+   "url": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000303012002000"
+  },
+  {
+   "id": "x-ivn06t",
+   "url": "https://www.visitcostarica.com/where-to-go/south-pacific"
+  },
+  {
+   "id": "x-d6oivj",
+   "url": "https://www.visitbarbados.org/whats-in-a-town-oistins"
+  },
+  {
+   "id": "x-44n7f1",
+   "url": "https://admobility.gov.ae/en/pb-bus-service/hafilat-public-buses-fees"
+  },
+  {
+   "id": "x-1q10rma",
+   "url": "https://agra.nic.in/tourist-place/fatehpur-sikri/"
+  },
+  {
+   "id": "x-vmk0n7",
+   "url": "https://azerbaijan.travel/gutab-with-herbs"
+  },
+  {
+   "id": "x-1cd8hmq",
+   "url": "https://casapueblo.com.uy/"
+  },
+  {
+   "id": "x-11rluyd",
+   "url": "https://cv.usembassy.gov/"
+  },
+  {
+   "id": "x-1itxauv",
+   "url": "https://asi.nic.in/pages/WorldHeritageElephantaCaves"
+  },
+  {
+   "id": "x-te1ubh",
+   "url": "https://elsalvador.travel/esp/en/top-10-de-destinos-imperdibles-en-el-salvador/"
+  },
+  {
+   "id": "x-19jjcgf",
+   "url": "https://economist.kg/exclusive/2026/12/03/proizvodstvennyy-kalendar-kyrgyzstan-2027/"
+  },
+  {
+   "id": "x-1h568ns",
+   "url": "https://dinhdoclap.gov.vn/en/"
+  },
+  {
+   "id": "x-1fc7ez5",
+   "url": "https://goa-tourism.com/church/basilica-of-bom-jesus/"
+  },
+  {
+   "id": "x-1sc8ocy",
+   "url": "https://gorongosa.org/park-fees-and-rules/"
+  },
+  {
+   "id": "x-gkprte",
+   "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1691691504798126082.html"
+  },
+  {
+   "id": "x-ulk7tf",
+   "url": "https://ich.unesco.org/en/RL/know-how-related-to-attieke-production-in-cote-d-ivoire-02086"
+  },
+  {
+   "id": "x-zh8ssq",
+   "url": "https://ktclgoa.com/wp-content/uploads/2026/03/citizen-charter-2026.pdf"
+  },
+  {
+   "id": "x-lpoje0",
+   "url": "https://legacy.discoverdominica.com/en/places/78/fort-shirley"
+  },
+  {
+   "id": "x-18ikr9x",
+   "url": "https://info.newsgd.com/node_ed2910caae/50adbcf15a.shtml"
+  },
+  {
+   "id": "x-i5vyy0",
+   "url": "https://naturallylangkawi.my/wp-content/uploads/pdf/Top_10_Attractions_in_Langkawi.pdf"
+  },
+  {
+   "id": "x-lkw6xb",
+   "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064"
+  },
+  {
+   "id": "x-nj9bao",
+   "url": "https://monkeyforestubud.com/visit/"
+  },
+  {
+   "id": "x-1ojnz7o",
+   "url": "https://maputo-be.mfa.gov.tr/"
+  },
+  {
+   "id": "x-135wf5g",
+   "url": "https://nichbelize.org/ia-sites/xunantunich-2/"
+  },
+  {
+   "id": "x-80wmz5",
+   "url": "https://noticias.mcd.gob.gt/2026/01/21/palacio-nacional-de-la-cultura-ofrece-recorridos-guiados/"
+  },
+  {
+   "id": "x-1aqyntd",
+   "url": "https://novascotia.com/listing/canadian-museum-of-immigration-at-pier-21/"
+  },
+  {
+   "id": "x-6mdnyt",
+   "url": "https://parquemaputo.gov.mz/en/the-park/rates-and-fees"
+  },
+  {
+   "id": "x-vd5kx2",
+   "url": "https://parcs-madagascar.com/en/parc/isalo-2/"
+  },
+  {
+   "id": "x-1upwg6w",
+   "url": "https://pg.usembassy.gov/"
+  },
+  {
+   "id": "x-1rd7snn",
+   "url": "https://roatantourismbureau.com/roatan-island"
+  },
+  {
+   "id": "x-2qhek4",
+   "url": "https://phpa2.gov.bt/holiday-list/"
+  },
+  {
+   "id": "x-1on9zk6",
+   "url": "https://science.nasa.gov/earth/earth-observatory/an-expanse-of-white-in-bolivia-84853/"
+  },
+  {
+   "id": "x-ed19tv",
+   "url": "https://saudipedia.com/en/article/3596/society/food-and-drinks/list-of-five-saudi-dishes-made-with-rice"
+  },
+  {
+   "id": "x-147lung",
+   "url": "https://specialist.samoa.travel/home/page/1064"
+  },
+  {
+   "id": "x-1qk7puz",
+   "url": "https://tequiero.guadalajara.gob.mx/planea-tu-viaje/explora/centro-historico"
+  },
+  {
+   "id": "x-1xa5swa",
+   "url": "https://ottawatourism.ca/en/ottawa-insider/free-or-nearly-free-winter-activities-in-ottawa"
+  },
+  {
+   "id": "x-1g19ni0",
+   "url": "https://turismoushuaia.com/zonas/canal-beagle/?lang=es_AR"
+  },
+  {
+   "id": "x-74gd66",
+   "url": "https://visasnews.com/en/cape-verde-e-visa-in-the-works-for-91-countries-as-ease-airport-fee-rises-to-44/"
+  },
+  {
+   "id": "x-1izlbr3",
+   "url": "https://visitmexico.com/en/destino/2184/hierve-el-agua-oaxaca"
+  },
+  {
+   "id": "x-d6tlsf",
+   "url": "https://visitpuertovallarta.com/blog/top-3-must-visit-islands-near-puerto-vallarta"
+  },
+  {
+   "id": "x-c5w4b3",
+   "url": "https://visithcmc.vn/war-remnants-museum/"
+  },
+  {
+   "id": "x-vpsw6h",
+   "url": "https://www.accessgambia.com/information/taxis.html"
+  },
+  {
+   "id": "x-15srfkl",
+   "url": "https://www.climate-chance.org/wp-content/uploads/2026/07/circuits-touristique-dabidjan_amuga-2026.pdf"
+  },
+  {
+   "id": "x-hbi1q8",
+   "url": "https://visitseattle.org/press/press-kit/seattle-on-a-budget/"
+  },
+  {
+   "id": "x-1mmld2c",
+   "url": "https://www.curacao.com/en/article/curacao-in-5-days"
+  },
+  {
+   "id": "x-1qjqov5",
+   "url": "https://www.godominicanrepublic.com/destinations/samana"
+  },
+  {
+   "id": "x-1hw2thv",
+   "url": "https://www.calgarystampede.com/upcoming-stampede-dates"
+  },
+  {
+   "id": "x-46q0zz",
+   "url": "https://www.canada.ca/cra-public-holidays"
+  },
+  {
+   "id": "x-1dbcfn2",
+   "url": "https://www.historymuseum.ca/plan-your-visit"
+  },
+  {
+   "id": "x-wudwy",
+   "url": "https://www.gmanetwork.com/news/topstories/nation/1001999/malaca-ang-bares-holidays-for-2027/story"
+  },
+  {
+   "id": "x-xznyth",
+   "url": "https://www.japan.travel/en/guide/sushi-in-japan/"
+  },
+  {
+   "id": "x-1hlc9ty",
+   "url": "https://www.kennedyspacecenter.com/info/plan-your-visit/hours-of-operation/"
+  },
+  {
+   "id": "x-1i5xe7x",
+   "url": "https://www.lonelyplanet.com/articles/best-places-to-visit-in-algeria"
+  },
+  {
+   "id": "x-sy6wd6",
+   "url": "https://www.maldonado.gub.uy/pagina/punta-del-este"
+  },
+  {
+   "id": "x-q8vg3",
+   "url": "https://www.met.gov.to/index_files/climate_summary_tonga.pdf"
+  },
+  {
+   "id": "x-15jm9pg",
+   "url": "https://www.gouv.ci/uploads/publications/1705065321AKWABA12012024.pdf"
+  },
+  {
+   "id": "x-qw6wmy",
+   "url": "https://www.museumnasional.or.id/287/"
+  },
+  {
+   "id": "x-lcwfjk",
+   "url": "https://www.nevisisland.com/things-to-do/activities/botanical-gardens-of-nevis"
+  },
+  {
+   "id": "x-1rm7xui",
+   "url": "https://www.mfa.org/visit"
+  },
+  {
+   "id": "x-a6un8o",
+   "url": "https://www.octranspo.com/en/fares/"
+  },
+  {
+   "id": "x-1nvas9b",
+   "url": "https://www.pikeplacemarket.org/market-history/"
+  },
+  {
+   "id": "x-nm6b6r",
+   "url": "https://www.parquesnacionales.gov.co/nuestros-parques/pnn-tayrona/"
+  },
+  {
+   "id": "x-1l01dey",
+   "url": "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+  },
+  {
+   "id": "x-1c1xs6c",
+   "url": "https://www.newsgd.com/node_ee25b9577b/f7879fcd94.shtml"
+  },
+  {
+   "id": "x-1u2x2g8",
+   "url": "https://www.sandiego.gov/lifeguards/beaches/cove"
+  },
+  {
+   "id": "x-19jls75",
+   "url": "https://www.siteur.gob.mx/index.php/forma-de-pago/tarifas-y-transferencias"
+  },
+  {
+   "id": "x-1a7p82q",
+   "url": "https://www.seattlecenter.com/explore/attractions"
+  },
+  {
+   "id": "x-12gsa3f",
+   "url": "https://www.soundtransit.org/ride-with-us/how-to-pay/fares"
+  },
+  {
+   "id": "x-50ofb5",
+   "url": "https://www.tajmahal.gov.in/getting-around-taj-mahal.aspx"
+  },
+  {
+   "id": "x-54rzws",
+   "url": "https://www.thefreedomtrail.org/visit"
+  },
+  {
+   "id": "x-14pm31i",
+   "url": "https://www.unesco.org/en/mab/ometepe-island"
+  },
+  {
+   "id": "x-1031w24",
+   "url": "https://www.usbr.gov/lc/hooverdam/service/index.html"
+  },
+  {
+   "id": "x-1t8prj8",
+   "url": "https://www.visitcalgary.com/plan-and-stay/itineraries-and-travel-inspiration/calgary-attractions"
+  },
+  {
+   "id": "x-19y2y4",
+   "url": "https://yucatan.travel/en/region/merida/"
+  },
+  {
+   "id": "x-1wn2l2t",
+   "url": "https://www.wied.uscourts.gov/court-holidays-2027"
+  },
+  {
+   "id": "x-7sk66d",
+   "url": "https://www.zayedinternationalairport.ae/en/parking-and-transport/transport/city-bus-routes-and-timetables"
+  },
+  {
+   "id": "x-14c3f6e",
+   "url": "https://www.visitantiguabarbuda.com/things-to-do/barbuda-must-see-attractions/"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

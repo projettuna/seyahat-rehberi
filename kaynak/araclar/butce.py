@@ -40,7 +40,7 @@ SEH = [
       y=[["Güzel Sanatlar Müzesi", "Museum of Fine Arts", 5800, None], ["Macar Ulusal Müzesi", "Hungarian National Museum", 1500, None], ["Macaristan Parlamentosu (AB/AEA dışı)", "Hungarian Parliament (non-EU/EEA)", 14000, None]], n=["parlamento"]),
  dict(id="atina", cc="GR", tr="Atina", en="Athens", cur="EUR", tek=1.20, gun=4.10, hav=5.50, vergi=None,
       y=[["Akropolis", "Acropolis", 30, None], ["Akropolis Müzesi", "Acropolis Museum", 20, None], ["Ulusal Arkeoloji Müzesi", "National Archaeological Museum", 20, None]]),
- dict(id="istanbul", cc="TR", tr="İstanbul", en="Istanbul", cur="TRY", tek=65, gun=615, hav=92.40, vergi=None,
+ dict(id="istanbul", cc="TR", tr="İstanbul", en="Istanbul", cur="TRY", tek=65, gun=615, hav=47.89, vergi=None,
       y=[["Topkapı Sarayı (kombine, yabancı ziyaretçi)", "Topkapi Palace (combined, foreign visitors)", 2750, None], ["Galata Kulesi (yabancı ziyaretçi)", "Galata Tower (foreign visitors)", 30, None, "EUR"]], n=["ist"]),
  dict(id="dublin", cc="IE", tr="Dublin", en="Dublin", cur="EUR", tek=2, gun={"1": 8, "3": 18}, hav=2.60, vergi=None,
       y=[["İrlanda Ulusal Galerisi", "National Gallery of Ireland", 0, None], ["Guinness Storehouse", "Guinness Storehouse", 14, None], ["Book of Kells (Trinity College)", "Book of Kells (Trinity College)", 21.50, None]], n=["baslangic"]),

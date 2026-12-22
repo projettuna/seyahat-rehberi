@@ -32,7 +32,7 @@ def reklam(g, l):
     t = T[l]; q = g['gyg']; c = g['iso'].lower() + '-guide'
     x = [(f'https://www.getyourguide.com/s/?q={q.replace(" ", "%20")}&partner_id=JYHSFHC&utm_medium=online_publisher&cmp={c}', g['gygad'][l] + ' (GetYourGuide)'),
          (f'https://www.viator.com/searchResults/all?text={q.replace(" ", "+")}&pid=P00334896&mcid=42383&medium=link&campaign={c}', g['gygad'][l] + ' (Viator)')]
-    if 'expedia' in ORT: x.append((ORT['expedia']['url'], t['otel']))
+    if 'expedia' in ORT: x.append((f"https://expedia.com/affiliate/{g['expedia']}", t['otel']))  # şehrin Expedia kısa adresi (butce.py EXP ile aynı)
     return (f'<div class="arac-kutu gz-r"><span class="vt-ad-tag">{t["et"]}</span>' + ''.join(f'<p><a href="{e(u)}" target="_blank" rel="sponsored nofollow noopener">{e(a)} ↗</a></p>' for u, a in x)
             + f'<p class="not">{t["ac"]}</p></div>')
 

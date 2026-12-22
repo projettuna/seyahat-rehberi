@@ -1,0 +1,66 @@
+// VeroTrip üst menü testi (Tuna 22.12.2026: logo yazısı "Ülkeler" düğmesinin altına giriyor, arama yazısı kesik çıkıyordu).
+// duzen-test bunu kaçırdı: pasaport seçilmeden gezer ve metin çakışmasını ancak dörtte biri örtülünce sayar.
+// 11 dil × pasaport (yok, TR, uzun adlı BA ve VC) × 12 genişlik × ana sayfa, ülkeler (seçili sekme), ülke sayfası.
+// Bakılan: menü öğeleri üst üste binmez, çubuğun dışına çıkmaz, yazılar iki satıra bölünmez ve kesilmez.
+// Telefonda uzun slogan iki satır olabilir.
+// Uzun pasaport adı "…" ile kısalabilir (tam ad seçim kutusunda durur); en az 44 px'i görünmeli.
+// Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/ustmenu-test.js`
+const {chromium}=require('playwright');
+const BASE=(process.env.BASE||'http://localhost:8765').replace(/\/$/,'');
+const LANGS=(process.env.DILLER||'tr,en,de,fr,nl,es,it,ru,ar,zh,ja').split(',');
+const PAS=['','TR','BA','VC'];
+const EN=[360,390,768,820,1023,1024,1180,1280,1366,1440,1512,1890];
+const SAYFA=['/','/ulkeler/','/ulke-it/'];
+
+function bak(){
+  const out=[],wrap=document.querySelector('.top .wrap');if(!wrap)return ['üst menü yok'];
+  const gor=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>1&&r.height>1;};
+  const ad=e=>(e.id?'#'+e.id:'.'+e.classList[0])+' "'+(e.innerText||'').trim().replace(/\s+/g,' ').slice(0,24)+'"';
+  const kesisme=(a,b)=>[Math.min(a.right,b.right)-Math.max(a.left,b.left),Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)];
+  // Kapalı telefon menüsü görünmez; masaüstünde her bağlantı ayrı öğe
+  const nav=document.querySelector('.top .hnav'),acik=innerWidth>=1024;
+  const oge=[...wrap.children].filter(e=>e!==nav&&gor(e));if(acik&&gor(nav))oge.push(...[...nav.querySelectorAll(':scope>a')].filter(gor));
+  const kutu=oge.map(e=>{const r=e.getBoundingClientRect();const k={left:r.left,right:r.right,top:r.top,bottom:r.bottom};
+    // Öğenin kutusundan taşan yazı da sayılır (hata tam olarak buydu)
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(!n.textContent.trim()||p.closest('select,.vh,.hres')||!gor(p))continue;
+      if(getComputedStyle(p).overflowX!=='visible')continue;const g=document.createRange();g.selectNodeContents(n);for(const b of g.getClientRects()){k.left=Math.min(k.left,b.left);k.right=Math.max(k.right,b.right);}}
+    return {e,k};});
+  for(let i=0;i<kutu.length;i++)for(let j=i+1;j<kutu.length;j++){const [x,y]=kesisme(kutu[i].k,kutu[j].k);if(x>1&&y>1)out.push(`üst üste (${Math.round(x)} px): ${ad(kutu[i].e)} ↔ ${ad(kutu[j].e)}`);}
+  const c=wrap.getBoundingClientRect();
+  for(const {e,k} of kutu)if(k.left<c.left-1||k.right>c.right+1||k.left<-1||k.right>innerWidth+1)out.push(`çubuğun dışında: ${ad(e)}`);
+  for(const {e} of kutu)for(const t of [e,...e.querySelectorAll('*')]){
+    if(!gor(t)||t.closest('select,.vh,.hres,svg')||![...t.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+    if(t.classList.contains('pcn')){if(t.scrollWidth>t.clientWidth+1&&t.clientWidth<44)out.push(`pasaport adı okunmuyor (${t.clientWidth} px): ${ad(t)}`);continue;}
+    if(getComputedStyle(t).overflowX!=='visible'&&t.scrollWidth>t.clientWidth+1)out.push(`kesik yazı: ${ad(t)} ${t.scrollWidth}>${t.clientWidth} px`);
+    const g=document.createRange();g.selectNodeContents(t);const satir=new Set([...g.getClientRects()].filter(b=>b.width>2).map(b=>Math.round(b.top/8)));
+    if(t.tagName!=='A'&&satir.size>1&&t.id!=='brand'&&!(t.id==='bsl'&&satir.size<3))out.push(`iki satıra bölünen yazı: ${ad(t)}`);}
+  const cv=document.createElement('canvas').getContext('2d');
+  const sigar=(el,yazi,ne)=>{const s=getComputedStyle(el);cv.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;const yer=el.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),w=cv.measureText(yazi).width;if(w>yer+1)out.push(`kesik ${ne}: "${yazi}" ${Math.round(w)}>${Math.round(yer)} px`);};
+  const hq=document.querySelector('.top #hq');if(gor(hq))sigar(hq,hq.placeholder,'arama yazısı');
+  const sl=document.querySelector('.top #sitelang');if(gor(sl)&&sl.selectedOptions[0])sigar(sl,sl.selectedOptions[0].text,'dil adı');
+  return [...new Set(out)];
+}
+
+(async()=>{
+  const t0=Date.now(),b=await chromium.launch(),bulgu=new Map();let n=0;
+  const is=[];for(const L of LANGS)for(const P of PAS)for(const s of SAYFA)is.push([L,P,s]);
+  const isci=async()=>{for(let j;j=is.shift();){const [L,P,s]=j;
+    const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block',colorScheme:P==='TR'?'dark':'light'});
+    await ctx.addInitScript(p=>{try{localStorage.setItem('vt-cerez','0');if(p)localStorage.setItem('vt-rota',JSON.stringify({from:p,to:'',sel:1}))}catch(e){}},P);
+    const p=await ctx.newPage();const u=`/${L}${s}`;
+    const r=await p.goto(BASE+u,{waitUntil:'load',timeout:30000}).catch(()=>null);
+    if(!r||r.status()>=400){bulgu.set('sayfa açılmadı',[u]);await ctx.close();continue;}
+    await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+    for(const w of EN){await p.setViewportSize({width:w,height:800});
+      for(const ara of w>=768?[0,1]:[0]){ // büyüteçle açılan arama kutusu da ölçülür
+        if(ara){const v=await p.evaluate(()=>{const d=document.querySelector('.top .hsbtn');if(!d||getComputedStyle(d).display==='none')return 0;document.body.classList.add('hsopen');return 1;});if(!v)continue;}
+        await p.waitForTimeout(60);n++;
+        for(const x of await p.evaluate(bak)){if(!bulgu.has(x))bulgu.set(x,[]);bulgu.get(x).push(`${u} ${P||'pasaportsuz'} @${w}${ara?' arama açık':''}`);}
+        if(ara)await p.evaluate(()=>document.body.classList.remove('hsopen'));}}
+    await ctx.close();}};
+  await Promise.all([1,2,3,4].map(isci));await b.close();
+  const l=[...bulgu].sort((a,b)=>b[1].length-a[1].length);
+  console.log(`# Üst menü testi\n\n${n} görünüm · ${Math.round((Date.now()-t0)/1000)} sn · ${l.length?`**${l.length} sorun**`:'**temiz**'}\n`);
+  for(const [x,y] of l.slice(0,60))console.log(`- ${x}\n  ${y.length} görünüm, ör. ${y.slice(0,3).join(', ')}`);
+  process.exit(l.length?1:0);
+})();

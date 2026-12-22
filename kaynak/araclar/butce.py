@@ -135,14 +135,14 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  var n=(s.n||[]).map(function(x){return U.notlar[x]});if(s.t27||s.y.some(function(y){return y[3]!=null}))n.push(U.notlar.y27);n.push(U.notlar.hav);
  h+='<ul class="not">'+n.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';el("bt-sonuc").innerHTML=h;
  // Rehber + reklam bağlantıları
- var sad=s[LG],en=s.en,a='<p><a href="'+"/"+LG+'/ulke-'+s.cc.toLowerCase()+'/'+s.id+'/">'+esc(t(U.rehber,{s:sad}))+' →</a></p>';
+ var sad=s[LG],a='<p><a href="'+"/"+LG+'/ulke-'+s.cc.toLowerCase()+'/'+s.id+'/">'+esc(t(U.rehber,{s:sad}))+' →</a></p>';
  var r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}var pp=r&&r.sel?r.from:"";
  var RT=(pp==="TR"&&LG!=="tr"?"Reklam · ":"")+U.adTag,bk=B.filter(function(b){return b.p.indexOf(pp)>=0})[0];
  function ad(firma,url,metin){return'<aside class="vt-ad" aria-label="'+RT+'"><span class="vt-ad-tag">'+RT+'</span><p class="vt-ad-d">'+esc(t(U.adD,{a:firma}))+'</p><a class="vt-ad-go" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(metin)+'</a></aside>'}
  if(bk)a+=ad("Booking.com",bk.u.replace(/([?&]url=)[^&]*/,"$1"+encodeURIComponent("https://www.booking.com/searchresults.html?ss="+encodeURIComponent(s.en+", "+s.cc_en))),t(U.bk,{s:sad}));
  else if(s.ex)a+=ad("Expedia","https://expedia.com/affiliate/"+s.ex,t(U.ex,{s:sad}));
- a+=ad("GetYourGuide","https://www.getyourguide.com/s/?q="+encodeURIComponent(en)+"&partner_id=JYHSFHC&utm_medium=online_publisher&cmp=butce-"+s.id,t(U.gyg,{s:sad}));
- a+=ad("Viator","https://www.viator.com/searchResults/all?text="+encodeURIComponent(en)+"+tours&pid=P00334896&mcid=42383&medium=link&campaign=butce-"+s.id,t(U.via,{s:sad}));
+ if(s.g)a+=ad("GetYourGuide","https://www.getyourguide.com/"+s.g+"/?partner_id=JYHSFHC&utm_medium=online_publisher&cmp=butce-"+s.id,t(U.gyg,{s:sad}));
+ if(s.v)a+=ad("Viator","https://www.viator.com/"+s.v+"-ttd?pid=P00334896&mcid=42383&medium=link&campaign=butce-"+s.id,t(U.via,{s:sad}));
  el("bt-link").innerHTML=a;
  el("bt-kay").innerHTML=s.k.map(function(x){return'<li><a href="'+esc(x.url)+'" rel="noopener" target="_blank">'+esc(x.ad)+'</a></li>'}).join("");
  try{history.replaceState(null,"","?s="+s.id)}catch(e){}}
@@ -190,6 +190,8 @@ for s in SEH:
 EXP = dict(x.split('=') for x in '''paris=H2Vj38s londra=dkawwkh roma=saOSmab barselona=gon91qn amsterdam=KCEiSCM prag=bZiNT3M viyana=UU1N0tU berlin=Gl04Cf6 lizbon=DtsXgB6 madrid=ieJ2bgb budapeste=CnEQJMH atina=JFzj9lH istanbul=yZhNVlK dublin=Jj44tRE floransa=xowrwwY'''.split())  # Expedia Creator kısa adresleri, şehir şehir (22.12.2026)
 ULK = dict(FR='France', GB='United Kingdom', IT='Italy', ES='Spain', NL='Netherlands', CZ='Czech Republic', AT='Austria', DE='Germany', PT='Portugal', HU='Hungary', GR='Greece', TR='Turkey', IE='Ireland')
 for s in SEH: s['ex'] = EXP.get(s['id'], ''); s['cc_en'] = ULK[s['cc']]
+KNM = json.load(open(f'{R}/kaynak/rehber/tur-konum.json', encoding='utf-8'))['sehir']
+for s in SEH: k = KNM[s['cc'] + ':' + s['id']]; s['g'], s['v'] = k.get('g') or '', k.get('v') or ''
 bk = [{"u": o['url'], "p": o['yer']['pasaport']} for o in json.load(open(ORT, encoding='utf-8'))['ortaklar']
       if o.get('aktif') and o['id'].startswith('booking-') and o.get('yer', {}).get('pasaport')]
 for l in T:

@@ -1,0 +1,58 @@
+# Veri denetimi: resmî kaynak sayfalarının metnini istek üzerine okur (22.12.2026).
+# Ülke rehberlerinin (veri/ulke-rehber/<ISO>.json) kaynak adreslerini ve verilen ek adresleri nöbetçinin okuyucusuyla
+# (kaynak/nobetci/parmakizi.js: gerçek tarayıcı, sunucu başına tek istek) açar; sade metni "nobetci-durum" dalında
+# okuma/metin/<kimlik>.txt olarak saklar, adres → kimlik eşlemesi okuma/dizin.json. Site (main) değişmez.
+# Yalnız herkese açık sayfalar; robots.txt'ye uyulur; bot koruması/403 veren sayfa zorlanmaz, "okunamadi" kalır.
+# Nöbetçinin kendi parmak izi (kök klasör) değişmez, böylece günlük değişiklik takibi etkilenmez.
+name: Kaynak oku
+on:
+  workflow_dispatch:
+    inputs:
+      ulkeler:
+        description: "ISO kodları (boşlukla), ör. GR CY. Tüm rehberler için: hepsi"
+        required: false
+        default: ""
+      adresler:
+        description: "Ek resmî adresler (boşlukla)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: nobetci
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+      - name: Durum dalını al
+        run: |
+          if git ls-remote --exit-code --heads origin nobetci-durum >/dev/null; then
+            git fetch -q --depth 1 origin nobetci-durum && git worktree add durum FETCH_HEAD
+          else
+            mkdir durum
+          fi
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Kaynakları oku
+        env:
+          ULKELER: ${{ inputs.ulkeler }}
+          ADRESLER: ${{ inputs.adresler }}
+        run: |
+          mkdir -p durum/okuma
+          node kaynak/nobetci/kaynak-oku-liste.js /tmp/okuma.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node kaynak/nobetci/parmakizi.js /tmp/okuma.json durum/okuma | tee -a "$GITHUB_STEP_SUMMARY"
+          # adres → kimlik dizini birikimli tutulur
+          node -e 'const fs=require("fs"),f="durum/okuma/dizin.json";const e=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};Object.assign(e,JSON.parse(fs.readFileSync("/tmp/okuma-dizin.json")));fs.writeFileSync(f,JSON.stringify(e,null,1));'
+      - name: Durumu kaydet
+        run: |
+          cd durum
+          if [ -e .git ]; then git checkout -q -B nobetci-durum; else git init -q -b nobetci-durum; fi
+          git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
+          git add -A && git commit -qm "Kaynak oku $(date -u +%FT%H:%M)" || exit 0
+          git push -q "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:nobetci-durum

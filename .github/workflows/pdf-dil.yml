@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 10
     outputs: { diller: "${{ steps.p.outputs.diller }}" }
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
       - id: p
         env: { GH_TOKEN: "${{ github.token }}", OLAY: "${{ github.event_name }}", DILLER: "${{ inputs.diller }}" }
@@ -36,7 +36,7 @@ jobs:
       matrix: { dil: "${{ fromJSON(needs.plan.outputs.diller) }}" }
     name: pdf ${{ matrix.dil }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
       - run: node kaynak/yayin/ad-hash.js
       - name: Değişen PDF'leri üret ve yükle
@@ -61,7 +61,7 @@ jobs:
     timeout-minutes: 10
     permissions: { contents: read, actions: write }
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           s=$(node kaynak/rehber/pdf-yukle.js yenile) || exit 1; echo "Yayın yenilensin mi: $s"

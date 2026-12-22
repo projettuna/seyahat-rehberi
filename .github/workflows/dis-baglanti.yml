@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
       - name: Tara
-        run: node kaynak/kalite/dis-baglanti.js .
+        run: node --max-http-header-size=65536 kaynak/kalite/dis-baglanti.js .
         env: { PARCALAR: 8, PARCA: "${{ matrix.parca }}" }
       - name: Özet
         if: always()

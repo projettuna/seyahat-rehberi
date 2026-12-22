@@ -57,7 +57,8 @@ for (const [id, m] of Object.entries(MODULES)) {
   meta[id] = {ad: m.ad, bolum: m.bolum, src: '/' + f};
 }
 code = code.slice(0, ma) + JSON.stringify(meta) + code.slice(mb);
-const jsFile = 'app/vt.' + hash(code) + '.js';
+// Ortak dosyaların adı depoda sabittir; özetli adı yayın adımı verir (kaynak/yayin/ad-hash.js, 22.12.2026).
+const jsFile = 'app/vt.kaynak.js';
 write(jsFile, code);
 
 // Baş (head) ve gövde ayrımı; stiller tek CSS dosyasına.
@@ -65,7 +66,7 @@ let rest = html.slice(0, sOpen) + '<script src="/' + jsFile + '"></script>' + ht
 const bodyAt = rest.search(/\n<(a|div|header|main|nav)\b/);
 let head = rest.slice(0, bodyAt), body = rest.slice(bodyAt + 1);
 let css = ''; head = head.replace(/<style>([\s\S]*?)<\/style>\n?/g, (m, c) => { css += c + '\n'; return ''; });
-const cssFile = 'app/vt.' + hash(css) + '.css';
+const cssFile = 'app/vt.kaynak.css';
 write(cssFile, css);
 head = head
   .replace(/<title>[\s\S]*?<\/title>\n?/, '')
@@ -77,7 +78,7 @@ head = head
   + '<link rel="stylesheet" href="/' + cssFile + '">\n';
 body = body.replace(/(href|src)="(?!https?:|data:|\/|#|mailto:)([^"]+\.(png|svg|webmanifest|js|json))"/g, '$1="/$2"');
 // Büyük satır içi betikler (ör. arama dizini) her sayfaya gömülmesin: önbelleklenen ayrı dosyaya taşınır (sıra korunur).
-const extScripts = t => t.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { if (c.length < 8000) return m; const f = 'app/x.' + hash(c) + '.js'; write(f, c); return '<script src="/' + f + '"></script>'; });
+const extScripts = t => t.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { if (c.length < 8000) return m; const f = 'app/x.kaynak.js'; if (fs.existsSync(path.join(OUT, f)) && fs.readFileSync(path.join(OUT, f), 'utf8') !== c) throw new Error('ikinci büyük satır içi betik: x.kaynak.js adı tek dosya içindir'); write(f, c); return '<script src="/' + f + '"></script>'; });
 head = extScripts(head); body = extScripts(body);
 if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) { const i = /<\/body>\s*$/.test(body) ? body.lastIndexOf('</body>') : -1; const tag = '<script src="/pwa.js" defer></script>\n'; body = i < 0 ? body + tag : body.slice(0, i) + tag + body.slice(i); }
 
@@ -373,10 +374,10 @@ const consent = l => {
     '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button> · <a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a> · <a href="/' + l + '/kunye/">' + esc(hk(l).nav.kunye) + '</a></div>';
 };
 const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID).replace('__CZ__', () => JSON.stringify(Object.fromEntries(Object.entries(CZ).map(([l, z]) => [l, {baslik: z.baslik, metin: z.metin, detay: z.detay, kabul: z.kabul, reddet: z.reddet, ayarlar: z.ayarlar}]))).replace(/</g, '\\u003c'));
-const czFile = 'app/cerez.' + hash(CZJS) + '.js';
+const czFile = 'app/cerez.kaynak.js';
 write(czFile, CZJS);
 const CZCSS = fs.readFileSync(__dirname + '/seo.css', 'utf8');
-const seoCss = 'app/seo.' + hash(CZCSS) + '.css';
+const seoCss = 'app/seo.kaynak.css';
 write(seoCss, CZCSS);
 
 // Siber Güvenlik: GitHub Pages HTTP başlığı ekletmediği için CSP ve referrer politikası meta etiketiyle verilir.

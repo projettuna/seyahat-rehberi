@@ -36,9 +36,13 @@ const rakamFark = (en, c) => { const a = sayilar(en, 1), b = cok(sayilar(c).t), 
   return {eks, fazla: fazla.filter(k => !(a.o.length && +k <= 24))}; };
 const yuzyil = /\b\d{1,2}(?:st|nd|rd|th)[- ]centur/i;
 const YAZI = {ru: /[а-я]/i, ar: /[\u0600-\u06ff]/, zh: /[\u4e00-\u9fff]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/};
+const AY = 'January February March April May June July August September October November December'.split(' ');
 const sorun = (l, en, c) => { const s = [];
   if (!c || !c.trim()) return ['boş'];
   if (/[\t\n\r\u2063]|<[a-z/]/i.test(c)) s.push('biçim karakteri');
+  // Çince ve Japoncada ay adı rakamla yazılır (4月): sayım dışı tutulur, İngilizcedeki aylarla ayrıca karşılaştırılır.
+  if (l === 'zh' || l === 'ja') { const ay = duz(c).match(/\d{1,2}(?=\s*月)/g) || []; AY.forEach((a, i) => { if (a !== 'May' && en.includes(a) && ay.length && !ay.some(x => +x === i + 1)) s.push('ay ' + a); });
+    if (AY.some(a => en.includes(a))) c = duz(c).replace(/\d{1,2}(\s*月)/g, '$1'); }
   const {eks, fazla} = rakamFark(en, /24[- ]hour|24\/7|around the clock/i.test(en) ? c.replace(/\b24 (?:heures |ore )?(?:sur|su) 24\b/i, '24') : c); // Romen rakamıyla yüzyıl (fr/es/it/ru) serbest
   if (eks.length && !(yuzyil.test(en) && /\b[IVX]{1,5}(?:er|e)?\b/.test(c))) s.push('eksik rakam ' + eks.join(', '));
   if (fazla.length) s.push('fazla rakam ' + fazla.join(', '));

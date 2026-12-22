@@ -1204,6 +1204,8 @@ body.navopen .hnav>a[aria-current] svg{color:var(--navy)!important}
 .pg-brand{display:inline-flex;align-items:center;gap:2.5mm;letter-spacing:-.01em!important;font-size:15pt}
 .pg-brand::before{content:"";width:10mm;height:10mm;flex:none;border-radius:50%;box-shadow:0 0 0 .5mm #fff;background:url(/app/isaret.f61c405d36.svg) center/contain no-repeat}
 .pg-cover::after{content:"";position:absolute;z-index:2;right:9mm;top:9mm;width:24mm;aspect-ratio:220/280;background:url(/app/vero.8b8122d65d.svg) center/contain no-repeat}
+[dir=rtl] .pg-cover::after{right:auto;left:9mm}
+:lang(ja) .pg-ctitle h1{font-size:30pt;line-height:1.1}
 .pg-ctitle h1{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em}
 .pg-ctitle h1::after{content:"";display:block;width:16mm;height:1.5mm;border-radius:1mm;background:#f0955c;margin-top:3mm}
 .pg-note,.pg-cr{color:#5b7486}

@@ -44,7 +44,7 @@ const kalanUlke = new Set([...GOSTERIM, ...Object.keys(JSON.parse(voz).h).map(k 
 // YENİ TÜR EKLEMEDEN ÖNCE: gerçek, sayfaya özgü içerik mi? 11 dilde aynı kalıbı çoğaltan tür eklenmez (8-9.12 spam güncellemesi).
 const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'etias-eta', 'dogrulayici', 'basvuru', 'vize', 'vize-yesil',
   'konsolosluk', 'konsolosluk-turkiyede', 'seyahatim', 'tavsiye', 'saglik', 'saglik-asi', 'kontrol', 'esim', 'hava', 'hava-grev', 'pratik',
-  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'hakkimizda', 'schengen-90-180', 'visa-free-map', 'visa-free-together', 'open-visa-data', 'trip-budget', 'world-events', 'travel-tools', 'airport-to-city', 'guides', 'europe-vignettes', 'city-pass-calculator', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
+  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'hakkimizda', 'schengen-90-180', 'visa-free-map', 'visa-free-together', 'open-visa-data', 'digital-arrival-cards', 'trip-budget', 'world-events', 'travel-tools', 'airport-to-city', 'guides', 'europe-vignettes', 'city-pass-calculator', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
   'greek-islands-visa-on-arrival', 'griechische-inseln-visum-bei-ankunft', 'ulke', 'sihirbaz']);
 // tr/en'de dizinde kalan ama 9 dilde çevirisi olmayan türler (gövde yalnız tr/en ya da 11 dilde aynı kalıp).
 // 22.12.2026: vize-yesil (Türk yeşil/gri/siyah pasaportu), basvuru ve dogrulayici (Türkiye'den Schengen başvurusu) yalnız Türkiye'de

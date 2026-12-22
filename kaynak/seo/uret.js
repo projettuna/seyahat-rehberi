@@ -295,7 +295,7 @@ const SHZD = fs.existsSync(SHZF) && /viewWizard/.test(code) ? JSON.parse(fs.read
 if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr', 'en']).includes(x))) {
   const t = M.sihirbaz[l] || M.sihirbaz.en, kap = (SHZD.kapsam || {})[l] || (SHZD.kapsam || {}).en || '';
   const kay = Object.values(SHZD.kaynaklar || {}).filter(k => Array.isArray(k) && /^https:/.test(k[1]));
-  const src = kay.length ? '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': ' + kay.map(k => '<a href="' + esc(k[1]) + '" rel="noopener">' + esc(k[0]) + '</a>').join(' · ') + ' · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>' : '';
+  const src = kay.length ? '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': ' + kay.map(k => '<a href="' + esc(k[1]) + '" rel="noopener">' + esc(l === 'tr' ? k[0] : k[2] || k[0]) + '</a>').join(' · ') + ' · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>' : '';
   let dn; try { dn = new Intl.DisplayNames([l], {type: 'region'}); } catch (e) { dn = null; }
   const ul = Object.keys(SHZD.sonuclar).map(iso => [iso, l === 'tr' ? SHZD.sonuclar[iso].ad : ((dn && dn.of(iso)) || SHZD.sonuclar[iso].ad)]).sort((a, b) => a[1].localeCompare(b[1], l));
   add({path: '/' + l + '/sihirbaz/', lang: l, key: 'sihirbaz', group: 'sz', title: sfx(fill(t[0], {y: yil})), h1: fill(t[0], {y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), desc: t[1], lede: kap,

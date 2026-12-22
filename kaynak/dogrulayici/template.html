@@ -84,7 +84,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </style>
 
 <div class="band"><div class="wrap">
-  <div class="eyebrow">Türk pasaportuyla vize başvurusu · prototip v0.1</div>
+  <div class="eyebrow">Türk pasaportuyla vize başvurusu</div>
   <h1>Bu site resmi mi?</h1>
   <p class="lede">Vize randevusu ya da başvurusu için açtığınız adresi yapıştırın. Konsoloslukların kendi sitelerinde adını verdiği resmi kanallarla karşılaştırıyoruz ve resmi bir adrese benzetilmiş olabilecek işaretleri gösteriyoruz.</p>
   <form id="form" autocomplete="off">
@@ -112,7 +112,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <div><h4>Resmi listede mi?</h4><p>Adres, konsolosluk ya da bakanlık sayfasında adıyla geçen bir alan adı ya da onun alt alan adı mı.</p></div>
       <div><h4>Resmi bir ada benziyor mu?</h4><p>Bir ya da iki harf farkı (idata → ldata), farklı uzantı (idata.com.tr → idata.com), araya tire ya da kelime eklenmesi, resmi adın başka bir sitenin başına yazılması.</p></div>
       <div><h4>Adres gizleniyor mu?</h4><p>Latin harfine benzeyen başka alfabe harfleri (xn-- ile başlayan adresler), @ hilesi, kısa bağlantı servisleri, doğrudan IP adresi.</p></div>
-      <div><h4>Alan adı yaşı</h4><p>Yeni açılmış alan adları daha riskli olabilir. Bu prototipte otomatik sorgu yok; sonuçta bir sorgu bağlantısı veriyoruz. Sonraki sürümde sunucu tarafında yapılacak.</p></div>
+      <div><h4>Alan adı yaşı</h4><p>Yeni açılmış alan adları daha riskli olabilir. Bu araçta otomatik sorgu yok; sonuçta bir sorgu bağlantısı veriyoruz. Sonraki sürümde sunucu tarafında yapılacak.</p></div>
     </div>
   </section>
 
@@ -253,7 +253,7 @@ function render(res){
   }
   if (res.level!=="ok"){
     h += '<div class="tips"><b>Ödeme yapmadan önce</b><ul><li>VFS Global randevu satmadığını ve e-posta, SMS ya da telefonla ön ödeme istemediğini duyuruyor.</li><li>Polonya temsilciliği, başvurunun aracı ile değil yalnızca başvuru sahibince yapılabileceğini yazıyor.</li><li>Doğru adresi, başvuracağınız ülkenin büyükelçilik ya da konsolosluk sitesinden bulun.</li></ul></div>';
-    h += '<div class="note">Alan adı yaşı bu prototipte otomatik kontrol edilmiyor. '+(res.ageLink?'<span class="src"><a href="'+res.ageLink+'" target="_blank" rel="noopener">'+esc(res.reg)+' kayıt bilgisine bakın</a></span>.':'.tr uzantılı alan adları için kayıt tarihi sorgusu sonraki sürümde gelecek.')+'</div>';
+    h += '<div class="note">Alan adı yaşı bu araçta otomatik kontrol edilmiyor. '+(res.ageLink?'<span class="src"><a href="'+res.ageLink+'" target="_blank" rel="noopener">'+esc(res.reg)+' kayıt bilgisine bakın</a></span>.':'.tr uzantılı alan adları için kayıt tarihi sorgusu sonraki sürümde gelecek.')+'</div>';
   }
   h += '</div></div>';
   out.innerHTML = h;

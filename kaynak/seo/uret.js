@@ -323,12 +323,12 @@ for (const l of LANGS) {
   const h = hk(l);
   for (const k of ['gizlilik', 'kosullar']) {
     const t = h[k];
-    const extra = '<p class="seo-kaynak">' + esc(h.guncel) + ': ' + trDate(HK.guncelleme) + (h.ceviri_notu ? ' · ' + esc(h.ceviri_notu) : '') + '</p>' +
+    const extra = '<p class="seo-kaynak">' + esc(h.guncel) + ': ' + trDate((HK.guncelleme_sayfa||{})[k]||HK.guncelleme) + (h.ceviri_notu ? ' · ' + esc(h.ceviri_notu) : '') + '</p>' +
       t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + esc(x).replace(/iletisim@verotrip\.com/g, '<a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a>') + '</p>').join('')).join('') +
       '<p><a href="/' + l + '/' + (k === 'gizlilik' ? 'kosullar' : 'gizlilik') + '/">' + esc(h.nav[k === 'gizlilik' ? 'kosullar' : 'gizlilik']) + '</a> · <a href="/' + l + '/cerez/">' + esc(h.nav.cerez) + '</a> · <a href="/' + l + '/kunye/">' + esc(h.nav.kunye) + '</a></p>' +
       (k === 'gizlilik' ? '<p><button type="button" class="vt-cz-ac">' + esc((CZ[l] || CZ.en).ayarlar) + '</button></p>' : '');
     add({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: k, title: sfx(t.baslik), h1: t.baslik, desc: t.desc, lede: '', extra,
-      crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true, dateModified: HK.guncelleme});
+      crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true, dateModified: (HK.guncelleme_sayfa||{})[k]||HK.guncelleme});
   }
 }
 
@@ -427,7 +427,7 @@ write('index.html', page(root, {noBlock: true, vt: {path: '/', key: 'ana', title
   // Omio / impact.com site doğrulaması (Ticaret, 1.12.2026): yalnız kök sayfada; betik değil, CSP'yi etkilemez.
   .replace('</title>\n', '</title>\n<meta name="impact-site-verification" value="cc7e2a77-2240-4948-b578-0167a17e46ab">\n<meta name="a8368aa36cb2ec5" content="7b813e5b0ac40de31818a3a65acd435c" />\n<meta name="p:domain_verify" content="1cc67d9d177c423ff307462788a53a1d"/>\n'));
 // 404: tanımsız adresler (ör. modülün hazır olmadığı dil) kabuğa düşer, dizine eklenmez.
-write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null}}));
+write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', title: 'VeroTrip', desc: M.ev.en[1]}, {noindex: true, noBlock: true, vt: {path: null, key: null, title: null, nf: 1}}));
 
 // Yalnız Türkçe olan rotalar: diğer dillerden gelen bağlantılar 404 olmasın (Kalite, 29.11.2026).
 // Kabuk "yalnızca Türkçe" mesajını gösterir; sayfa noindex, sitemap'te yok, HTTP 200.
@@ -444,8 +444,8 @@ write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', titl
 }
 // Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
-  if (YAPI.bolumler.some(x => x.id === o)) continue;
-  for (const l of LANGS) { const to = '/' + l + '/' + b.id + '/';
+  if (YAPI.bolumler.some(x => x.id === o && !x.gizli)) continue;
+  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/' + (l === 'tr' || l === 'en' ? 'hakkimizda/' : '') : '/' + l + '/' + b.id + '/';
     write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
 }
 // ---------- 4. sitemap.xml ve robots.txt ----------
@@ -469,6 +469,9 @@ write('llms.txt', [
   '## Visa and entry',
   '- [Visa rules by passport](' + SITE + '/en/pasaport/): where each passport can go visa-free, with an e-visa or with a visa',
   '- [Visa-free map](' + SITE + '/en/visa-free-map/): the same data on a world map',
+  '- [Visa-free together](' + SITE + '/en/visa-free-together/): countries a group with different passports can all enter visa-free',
+  '- [Open visa data](' + SITE + '/en/open-visa-data/): CSV and JSON, CC BY 4.0, source and check date on every row',
+  '- [Digital arrival cards](' + SITE + '/en/digital-arrival-cards/): official entry form address, timing and fee for 28 countries',
   '- [Schengen 90/180 calculator](' + SITE + '/en/schengen-90-180/): days used and days left',
   '- [Schengen visa requirements](' + SITE + '/en/sihirbaz/): 25 countries, who needs a visa, documents and application centres',
   '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, German and Canadian advice per country',
@@ -479,6 +482,7 @@ write('llms.txt', [
   '',
   '## Travel tools',
   '- [All free tools](' + SITE + '/en/travel-tools/)',
+  '- [Country of the day](' + SITE + '/en/daily-country/): a daily country quiz with visa and travel clues',
   '- [Europe vignette prices](' + SITE + '/en/europe-vignettes/): nine countries, car prices, validity and official sales pages',
   '- [Airport to city centre](' + SITE + '/en/airport-to-city/): 25 European airports, times and prices',
   '- [Trip budget calculator](' + SITE + '/en/trip-budget/): public transport and museum prices in 15 European cities',

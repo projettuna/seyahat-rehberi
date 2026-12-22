@@ -229,7 +229,7 @@
    "kaynak": [
     "cob"
    ],
-   "rehber": "#kara-yolu-liste"
+   "rehber": null
   },
   {
    "id": "yol-tr",
@@ -243,7 +243,7 @@
    "tur": "oneri",
    "grup": "arac",
    "kaynak": [],
-   "rehber": "#kara-yolu"
+   "rehber": null
   },
   {
    "id": "hgs",
@@ -436,7 +436,7 @@
    ],
    "harc": [
     "رسم الخروج من تركيا: 1٬250 ليرة",
-    "‏1٬250 ليرة منذ 1 يناير 2026، يُدفع قبل المغادرة في مكتب الضرائب أو البنك أو PTT أو مكتب الضرائب الرقمي التابع لـ GİB أو تطبيق GİB أو عبر الخدمات المصرفية الإلكترونية. المعفون: حاملو تصريح إقامة في الخارج، والأطفال دون 7 سنوات، والمسافرون إلى جمهورية شمال قبرص التركية ببطاقة الهوية، والخارجون بوثيقة «باساوان»، وطواقم المركبات التجارية. يمكن طلب الاسترداد إذا لم تسافر."
+    "‏1٬250 ليرة منذ 1 يناير 2026، يُدفع قبل المغادرة في مكتب الضرائب أو البنك أو PTT أو مكتب الضرائب الرقمي التابع لـ GİB أو تطبيق GİB أو عبر الخدمات المصرفية الإلكترونية. المعفون: حاملو تصريح إقامة في الخارج، والأطفال دون 7 سنوات، والمسافرون إلى جمهورية شمال قبرص التركية ببطاقة الهوية، والخارجون بوثيقة «باساوان»، وطواقم المركبات التجارية. يمكن طلب الاسترداد إذا لم تسافر. يُعدَّل المبلغ في 1 يناير من كل عام؛ إذا كنت ستغادر في يناير فتحقق من المبلغ الحالي في صفحة الدفع."
    ],
    "nakit": [
     "النقود: صرّح بها فوق الحدود",
@@ -447,8 +447,8 @@
     "تركيا ضمن نظام البطاقة الخضراء لكنها ليست في الاتفاقية متعددة الأطراف، لذلك تحتاج المركبة المسجلة في تركيا إلى بطاقة خضراء في الخارج. تحقق من سريان البطاقة في جميع دول طريقك."
    ],
    "yol-tr": [
-    "الملصقات والرسوم وقائمة الطريق",
-    "الملصقات ورسوم الطرق وحدود السرعة وقائمة ما قبل الانطلاق، بلدًا بلدًا، في الدليل."
+    "الملصقات ورسوم الطرق السريعة",
+    "قبل الانطلاق، تحقق من قواعد الملصقات والرسوم وحدود السرعة في كل بلد ستمر به."
    ],
    "hgs": [
     "الطرق السريعة في تركيا: HGS",
@@ -556,7 +556,7 @@
    ],
    "harc": [
     "Ausreisegebühr der Türkei: 1.250 TL",
-    "Seit 1. Januar 2026 1.250 TL, vor der Ausreise zu zahlen beim Finanzamt, bei Banken, der PTT, im Digitalen Finanzamt der GİB, in der GİB-App oder per Online-/Mobile-Banking. Befreit: Inhaber eines Aufenthaltstitels im Ausland, Kinder unter 7, Reisen in die TRNZ mit Personalausweis, Ausreise mit Pasavan, Besatzung gewerblicher Fahrzeuge. Bei nicht angetretener Reise ist eine Erstattung möglich."
+    "Seit 1. Januar 2026 1.250 TL, vor der Ausreise zu zahlen beim Finanzamt, bei Banken, der PTT, im Digitalen Finanzamt der GİB, in der GİB-App oder per Online-/Mobile-Banking. Befreit: Inhaber eines Aufenthaltstitels im Ausland, Kinder unter 7, Reisen in die TRNZ mit Personalausweis, Ausreise mit Pasavan, Besatzung gewerblicher Fahrzeuge. Bei nicht angetretener Reise ist eine Erstattung möglich. Der Betrag wird jedes Jahr zum 1. Januar angepasst; bei Ausreise im Januar gilt der Betrag auf der Zahlungsseite."
    ],
    "nakit": [
     "Bargeld: über den Grenzen anmelden",
@@ -567,8 +567,8 @@
     "Die Türkei gehört zum Grüne-Karte-System, aber nicht zum Multilateralen Abkommen; ein in der Türkei zugelassenes Fahrzeug braucht im Ausland eine Grüne Karte. Prüfen Sie, ob alle Länder Ihrer Route auf der Karte gültig sind."
    ],
    "yol-tr": [
-    "Vignetten, Maut und Routen-Checkliste",
-    "Vignetten und Maut, Tempolimits und eine Liste vor der Abfahrt, Land für Land, im Reiseführer."
+    "Vignetten und Autobahnmaut",
+    "Prüfen Sie vor der Abfahrt für jedes Land auf Ihrer Strecke Vignette, Maut und Tempolimits."
    ],
    "hgs": [
     "Autobahnen in der Türkei: HGS",
@@ -676,7 +676,7 @@
    ],
    "harc": [
     "Türkiye exit fee: 1,250 TL",
-    "1,250 TL since 1 January 2026, paid before departure at a tax office, bank, PTT, the GİB Digital Tax Office, the GİB mobile app or online/mobile banking. Exempt: holders of a residence permit abroad, children under 7, travel to the TRNC with an ID card, exit with a pasavan, crew of commercial vehicles. A refund can be requested if you do not travel."
+    "1,250 TL since 1 January 2026, paid before departure at a tax office, bank, PTT, the GİB Digital Tax Office, the GİB mobile app or online/mobile banking. Exempt: holders of a residence permit abroad, children under 7, travel to the TRNC with an ID card, exit with a pasavan, crew of commercial vehicles. A refund can be requested if you do not travel. The amount is revised every 1 January; if you leave in January, check the current amount on the payment screen."
    ],
    "nakit": [
     "Cash: declare it above the limits",
@@ -687,8 +687,8 @@
     "Türkiye is in the Green Card system but not in the Multilateral Agreement, so a Turkish-registered vehicle needs a Green Card abroad. Check that every country on your route is valid on the card."
    ],
    "yol-tr": [
-    "Vignettes, tolls and route checklist",
-    "Vignettes and tolls, speed limits and a pre-departure list, country by country, in the guide."
+    "Vignettes and motorway tolls",
+    "Before you set off, check the vignette, toll and speed-limit rules of every country you will drive through."
    ],
    "hgs": [
     "Motorways in Türkiye: HGS",
@@ -796,7 +796,7 @@
    ],
    "harc": [
     "Tasa de salida de Turquía: 1250 TL",
-    "1250 TL desde el 1 de enero de 2026; se paga antes de salir en la oficina de Hacienda, el banco, PTT, la Oficina Fiscal Digital de la GİB, la app de la GİB o banca en línea/móvil. Exentos: titulares de permiso de residencia en el extranjero, menores de 7 años, viajes a la RTNC con documento de identidad, salida con pasavan, tripulación de vehículos comerciales. Si no viajas, puedes pedir el reembolso."
+    "1250 TL desde el 1 de enero de 2026; se paga antes de salir en la oficina de Hacienda, el banco, PTT, la Oficina Fiscal Digital de la GİB, la app de la GİB o banca en línea/móvil. Exentos: titulares de permiso de residencia en el extranjero, menores de 7 años, viajes a la RTNC con documento de identidad, salida con pasavan, tripulación de vehículos comerciales. Si no viajas, puedes pedir el reembolso. El importe se actualiza cada 1 de enero; si viajas en enero, comprueba el importe en la página de pago."
    ],
    "nakit": [
     "Efectivo: declara por encima de los límites",
@@ -807,8 +807,8 @@
     "Turquía está en el sistema de carta verde pero no en el Acuerdo Multilateral; un vehículo matriculado en Turquía necesita carta verde en el extranjero. Comprueba que todos los países de tu ruta sean válidos en la carta."
    ],
    "yol-tr": [
-    "Viñetas, peajes y lista de ruta",
-    "Viñetas y peajes, límites de velocidad y lista antes de salir, país por país, en la guía."
+    "Viñetas y peajes",
+    "Antes de salir, comprueba las normas de viñeta, peaje y velocidad de cada país que vayas a cruzar."
    ],
    "hgs": [
     "Autopistas en Turquía: HGS",
@@ -916,7 +916,7 @@
    ],
    "harc": [
     "Taxe de sortie de Turquie : 1 250 TL",
-    "1 250 TL depuis le 1er janvier 2026, à payer avant le départ au centre des impôts, en banque, à la PTT, au Bureau fiscal numérique de la GİB, sur l’appli GİB ou par banque en ligne/mobile. Exonérés : titulaires d’un titre de séjour à l’étranger, enfants de moins de 7 ans, voyage vers la RTCN avec carte d’identité, sortie avec un pasavan, équipage de véhicules commerciaux. Remboursement possible si vous ne partez pas."
+    "1 250 TL depuis le 1er janvier 2026, à payer avant le départ au centre des impôts, en banque, à la PTT, au Bureau fiscal numérique de la GİB, sur l’appli GİB ou par banque en ligne/mobile. Exonérés : titulaires d’un titre de séjour à l’étranger, enfants de moins de 7 ans, voyage vers la RTCN avec carte d’identité, sortie avec un pasavan, équipage de véhicules commerciaux. Remboursement possible si vous ne partez pas. Le montant est révisé chaque 1er janvier ; pour un départ en janvier, vérifiez le montant sur la page de paiement."
    ],
    "nakit": [
     "Espèces : déclarez au-delà des seuils",
@@ -927,8 +927,8 @@
     "La Turquie fait partie du système de la carte verte mais pas de l’Accord multilatéral : un véhicule immatriculé en Turquie a besoin d’une carte verte à l’étranger. Vérifiez que tous les pays de votre trajet sont valables sur la carte."
    ],
    "yol-tr": [
-    "Vignettes, péages et liste de route",
-    "Vignettes et péages, limitations de vitesse et liste avant départ, pays par pays, dans le guide."
+    "Vignettes et péages",
+    "Avant de partir, vérifiez les règles de vignette, de péage et de vitesse de chaque pays traversé."
    ],
    "hgs": [
     "Autoroutes en Turquie : HGS",
@@ -1036,7 +1036,7 @@
    ],
    "harc": [
     "Tassa di uscita dalla Turchia: 1.250 TL",
-    "1.250 TL dal 1° gennaio 2026, da pagare prima della partenza presso uffici delle imposte, banche, PTT, l’Ufficio fiscale digitale GİB, l’app GİB o home/mobile banking. Esenti: titolari di permesso di soggiorno all’estero, bambini sotto i 7 anni, viaggi verso la RTCN con carta d’identità, uscita con pasavan, equipaggi di veicoli commerciali. Rimborso possibile se non si parte."
+    "1.250 TL dal 1° gennaio 2026, da pagare prima della partenza presso uffici delle imposte, banche, PTT, l’Ufficio fiscale digitale GİB, l’app GİB o home/mobile banking. Esenti: titolari di permesso di soggiorno all’estero, bambini sotto i 7 anni, viaggi verso la RTCN con carta d’identità, uscita con pasavan, equipaggi di veicoli commerciali. Rimborso possibile se non si parte. L’importo viene aggiornato ogni 1° gennaio; se parti a gennaio, controlla l’importo nella pagina di pagamento."
    ],
    "nakit": [
     "Contanti: dichiara oltre le soglie",
@@ -1047,8 +1047,8 @@
     "La Turchia fa parte del sistema carta verde ma non dell’Accordo multilaterale: un veicolo immatricolato in Turchia ha bisogno della carta verde all’estero. Controlla che tutti i paesi del percorso siano validi sulla carta."
    ],
    "yol-tr": [
-    "Vignette, pedaggi e lista di viaggio",
-    "Vignette e pedaggi, limiti di velocità e lista prima della partenza, paese per paese, nella guida."
+    "Vignette e pedaggi",
+    "Prima di partire controlla vignetta, pedaggi e limiti di velocità di ogni paese che attraversi."
    ],
    "hgs": [
     "Autostrade in Turchia: HGS",
@@ -1156,7 +1156,7 @@
    ],
    "harc": [
     "トルコ出国税：1,250リラ",
-    "2026年1月1日から1,250リラ。出国前に税務署、銀行、PTT、GİBデジタル税務署、GİBアプリ、ネット／モバイルバンキングで支払います。免除：海外の在留許可を持つ人、7歳未満の子ども、身分証で北キプロス・トルコ共和国へ行く人、パサヴァンで出国する人、商用輸送の乗務員。出国しなかった場合は返金を申請できます。"
+    "2026年1月1日から1,250リラ。出国前に税務署、銀行、PTT、GİBデジタル税務署、GİBアプリ、ネット／モバイルバンキングで支払います。免除：海外の在留許可を持つ人、7歳未満の子ども、身分証で北キプロス・トルコ共和国へ行く人、パサヴァンで出国する人、商用輸送の乗務員。出国しなかった場合は返金を申請できます。金額は毎年1月1日に改定されます。1月に出国する場合は、支払い画面で最新の金額を確認してください。"
    ],
    "nakit": [
     "現金：上限を超えたら申告",
@@ -1167,8 +1167,8 @@
     "トルコはグリーンカード制度に加盟していますが多国間協定には入っていないため、トルコ登録の車は国外でグリーンカードが必要です。経路上のすべての国がカードで有効か確認してください。"
    ],
    "yol-tr": [
-    "ビニエット、通行料、ルートのリスト",
-    "国ごとのビニエットと通行料、制限速度、出発前リストはガイドに。"
+    "ビニエットと高速道路料金",
+    "出発前に、通過するすべての国のビニエット、通行料、制限速度の規則を確認してください。"
    ],
    "hgs": [
     "トルコの高速道路：HGS",
@@ -1276,7 +1276,7 @@
    ],
    "harc": [
     "Turkse vertrekheffing: 1.250 TL",
-    "Sinds 1 januari 2026 1.250 TL, te betalen voor vertrek bij een belastingkantoor, bank, PTT, het Digitale Belastingkantoor van de GİB, de GİB-app of via internet-/mobiel bankieren. Vrijgesteld: houders van een verblijfsvergunning in het buitenland, kinderen onder 7, reizen naar de TRNC met identiteitskaart, vertrek met een pasavan, bemanning van bedrijfsvoertuigen. Terugbetaling mogelijk als je niet reist."
+    "Sinds 1 januari 2026 1.250 TL, te betalen voor vertrek bij een belastingkantoor, bank, PTT, het Digitale Belastingkantoor van de GİB, de GİB-app of via internet-/mobiel bankieren. Vrijgesteld: houders van een verblijfsvergunning in het buitenland, kinderen onder 7, reizen naar de TRNC met identiteitskaart, vertrek met een pasavan, bemanning van bedrijfsvoertuigen. Terugbetaling mogelijk als je niet reist. Het bedrag wordt elk jaar op 1 januari aangepast; vertrek je in januari, controleer dan het bedrag op de betaalpagina."
    ],
    "nakit": [
     "Contant geld: aangeven boven de grens",
@@ -1287,8 +1287,8 @@
     "Turkije zit in het groenekaartsysteem maar niet in de Multilaterale Overeenkomst; een in Turkije geregistreerde auto heeft in het buitenland een groene kaart nodig. Controleer of alle landen op je route geldig zijn op de kaart."
    ],
    "yol-tr": [
-    "Vignetten, tol en routelijst",
-    "Vignetten en tol, snelheidslimieten en een lijst voor vertrek, per land, in de gids."
+    "Vignetten en tol",
+    "Controleer voor vertrek de regels voor vignet, tol en snelheid van elk land waar je doorheen rijdt."
    ],
    "hgs": [
     "Snelwegen in Turkije: HGS",
@@ -1396,7 +1396,7 @@
    ],
    "harc": [
     "Сбор за выезд из Турции: 1 250 TL",
-    "С 1 января 2026 г. — 1 250 TL; оплачивается до выезда в налоговой, банке, PTT, в Цифровой налоговой GİB, приложении GİB или через интернет/мобильный банк. Освобождены: имеющие вид на жительство за рубежом, дети до 7 лет, выезжающие в ТРСК по удостоверению личности, выезжающие по пасавану, экипажи коммерческого транспорта. Если поездка не состоялась, можно запросить возврат."
+    "С 1 января 2026 г. — 1 250 TL; оплачивается до выезда в налоговой, банке, PTT, в Цифровой налоговой GİB, приложении GİB или через интернет/мобильный банк. Освобождены: имеющие вид на жительство за рубежом, дети до 7 лет, выезжающие в ТРСК по удостоверению личности, выезжающие по пасавану, экипажи коммерческого транспорта. Если поездка не состоялась, можно запросить возврат. Сумма пересматривается каждый год 1 января; при выезде в январе проверьте её на странице оплаты."
    ],
    "nakit": [
     "Наличные: декларируйте сверх лимита",
@@ -1407,8 +1407,8 @@
     "Турция входит в систему «Зелёная карта», но не в Многостороннее соглашение, поэтому автомобилю с турецкой регистрацией за границей нужна Зелёная карта. Проверьте, что все страны маршрута действуют в карте."
    ],
    "yol-tr": [
-    "Виньетки, платные дороги и список",
-    "Виньетки и платные дороги, ограничения скорости и список перед выездом по странам — в путеводителе."
+    "Виньетки и платные дороги",
+    "Перед выездом проверьте правила по виньеткам, платным дорогам и скорости для каждой страны на маршруте."
    ],
    "hgs": [
     "Автомагистрали в Турции: HGS",
@@ -1516,7 +1516,7 @@
    ],
    "harc": [
     "Yurt dışı çıkış harcı: 1.250 TL",
-    "1 Ocak 2026'dan beri 1.250 TL. Çıkmadan önce vergi dairesi, banka, PTT, Dijital Vergi Dairesi, GİB mobil uygulaması ya da internet/mobil bankacılıkla ödenir. Muaf olanlar: yurt dışında oturma izni olanlar, 7 yaşını doldurmamış çocuklar, KKTC'ye kimlikle çıkanlar, pasavanla çıkanlar, ticari araç mürettebatı. Yolculuk yapılmazsa iade istenebilir."
+    "1 Ocak 2026'dan beri 1.250 TL. Çıkmadan önce vergi dairesi, banka, PTT, Dijital Vergi Dairesi, GİB mobil uygulaması ya da internet/mobil bankacılıkla ödenir. Muaf olanlar: yurt dışında oturma izni olanlar, 7 yaşını doldurmamış çocuklar, KKTC'ye kimlikle çıkanlar, pasavanla çıkanlar, ticari araç mürettebatı. Yolculuk yapılmazsa iade istenebilir. Tutar her yıl 1 Ocak'ta yenilenir; ocak ayında çıkacaksanız güncel tutarı ödeme ekranında görün."
    ],
    "nakit": [
     "Nakit para: sınırı aşarsanız beyan edin",
@@ -1527,8 +1527,8 @@
     "Türkiye Yeşil Kart sisteminde ama Çok Taraflı Anlaşma'da değil; bu yüzden Türkiye plakalı araçla yurt dışında yeşil kart gerekir. Güzergâhınızdaki tüm ülkelerin kodlarının kartta geçerli olduğunu kontrol edin."
    ],
    "yol-tr": [
-    "Vinyet, otoyol ücretleri ve yol listesi",
-    "Ülke ülke vinyet ve otoyol ücretleri, hız sınırları ve yola çıkış listesi rehberde."
+    "Vinyet ve otoyol ücretleri",
+    "Geçeceğiniz her ülkenin vinyet, otoyol ücreti ve hız sınırı kuralını yola çıkmadan kontrol edin."
    ],
    "hgs": [
     "Türkiye'de otoyol: HGS",
@@ -1636,7 +1636,7 @@
    ],
    "harc": [
     "土耳其出境费：1,250里拉",
-    "自2026年1月1日起为1,250里拉，出境前在税务局、银行、PTT、GİB数字税务局、GİB手机应用或网上/手机银行缴纳。免缴：持有国外居留许可者、未满7岁儿童、持身份证前往北塞浦路斯土耳其共和国者、持边境通行证（pasavan）出境者、商用交通工具乘务人员。未出行可申请退款。"
+    "自2026年1月1日起为1,250里拉，出境前在税务局、银行、PTT、GİB数字税务局、GİB手机应用或网上/手机银行缴纳。免缴：持有国外居留许可者、未满7岁儿童、持身份证前往北塞浦路斯土耳其共和国者、持边境通行证（pasavan）出境者、商用交通工具乘务人员。未出行可申请退款。金额每年1月1日调整；如1月出行，请在缴费页面确认最新金额。"
    ],
    "nakit": [
     "现金：超过限额须申报",
@@ -1647,8 +1647,8 @@
     "土耳其属于绿卡体系，但不在多边协议之内，因此土耳其牌照车辆出境须持绿卡。请确认行程中所有国家在卡上均有效。"
    ],
    "yol-tr": [
-    "通行贴纸、过路费与路线清单",
-    "各国的通行贴纸和过路费、限速及出发前清单，见指南。"
+    "通行贴纸与高速过路费",
+    "出发前，请查清沿途每个国家的通行贴纸、过路费和限速规定。"
    ],
    "hgs": [
     "土耳其高速公路：HGS",

@@ -20,7 +20,7 @@ jobs:
           set +e
           fail=""
           for u in https://verotrip.com/tr/ https://verotrip.com/tr/ulke-gr/; do
-            npx -y lighthouse@12 "$u" --quiet --only-categories=performance \
+            npx -y lighthouse@12.8.2 "$u" --quiet --only-categories=performance \
               --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json >/dev/null 2>&1
             s=$(jq -r '(.categories.performance.score // 0) * 100 | floor' lh.json 2>/dev/null)
             lcp=$(jq -r '.audits["largest-contentful-paint"].numericValue // 0 | . / 1000 | . * 10 | floor / 10' lh.json 2>/dev/null)

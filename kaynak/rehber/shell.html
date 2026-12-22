@@ -724,7 +724,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 }
 /* Ülke sayfası zengin bölümler (5.12): tanıtım, bölgeler, yeme içme, kurallar, para, SSS */
-.zhik .zhtx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}.zhik .zhtx p{line-height:1.7;margin:0}.zhik .zhtx p:first-child::first-letter{float:left;font-size:2.9em;line-height:.9;font-weight:700;margin:4px 8px 0 0;color:#b8860b}.zhik .zsub{margin-top:var(--s5)}
+.zhik .zhtx{columns:2 340px;column-gap:36px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}.zhik .zhtx p{line-height:1.7;margin:0;break-inside:avoid}.zhik .zhtx p:not(:last-child){margin-bottom:14px}.zhik .zhtx p:first-child::first-letter{float:left;font-size:2.9em;line-height:.9;font-weight:700;margin:4px 8px 0 0;color:#b8860b}.zhik .zsub{margin-top:var(--s5)}
 .zefs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .zefs li{background:var(--surface);border:1px solid var(--line);border-left:4px solid #b8860b;border-radius:12px;padding:14px 16px}
 .zefs h4{margin:6px 0 4px;font-size:1rem}
@@ -970,7 +970,7 @@ const SECTIONS = [
     {k:"yabanci-konsolosluk", ad:"Türkiye'deki yabancı konsolosluklar", d:"169 ülkenin Türkiye'deki büyükelçilik ve konsoloslukları: adres, telefon, e-posta, saatler; şehre göre süzülür. Türkçe, İngilizce, Almanca, Rusça, Arapça.", s:"live", mod:"konsolosluk", hash:"turkiyede"},
     {k:"uyari-turk", ad:"Türklere yurt dışı seyahat uyarıları", d:"Dışişleri'nin ülke uyarıları; güvenlik, salgın, doğal afet.", s:"plan"},
     {k:"seyahatim", ad:"Seyahatim: seyahatinize özel uyarılar", d:"Ülkeyi, tarihleri ve nasıl gideceğinizi girin; vize, hükümetlerin seyahat uyarıları, sınır kapıları, hava, grev ve nöbetçinin bulduğu resmi değişiklikler tek ekranda. İsterseniz bildirim ve konum; bilgileriniz yalnızca cihazınızda.", s:"live", mod:"seyahatim"},
-    {k:"tavsiye", ad:"Ülkelerin resmi seyahat tavsiyeleri", d:"ABD, Birleşik Krallık, Almanya ve Kanada'nın kendi vatandaşlarına verdiği tavsiyeler, ülke ülke ve tarihli (238 ülke). Bir hükümet \"gitmeyin\" diyorsa (ör. Afganistan) burada görünür. T.C. Dışişleri uyarıları için konsolosluk.gov.tr.", s:"live", mod:"tavsiye"},
+    {k:"tavsiye", ad:"Ülkelerin resmi seyahat tavsiyeleri", d:"ABD, Birleşik Krallık, Almanya ve Kanada'nın kendi vatandaşlarına verdiği tavsiyeler, ülke ülke ve tarihli (238 ülke). Bir hükümet \"gitmeyin\" diyorsa (ör. Afganistan) burada görünür. Kendi ülkenizin resmî uyarılarını da kontrol edin.", s:"live", mod:"tavsiye"},
     {k:"uyari-yabanci", ad:"Yabancılara Türkiye uyarıları", d:"Türkiye'ye gelen turistler için güncel uyarılar ve dikkat edilecekler, birçok dilde.", s:"plan"},
     {k:"salgin", ad:"Salgın ve sağlık uyarıları", d:"ABD CDC'nin güncel salgın uyarıları düzeyleriyle, ülkeye ya da hastalığa göre aranır; Avrupa için ECDC. Resmî kaynaklı ve tarihli.", s:"live", mod:"saglik", hash:"salgin"},
     {k:"pratik", ad:"Ülke ülke pratik uyarılar", d:"226 ülke için para, dolandırıcılık, taksi, alkol, kıyafet, fotoğraf ve suç gibi konularda resmî tavsiyeye doğrudan bağlantı; seçili ülkelerde para ve nakit notu.", s:"live", mod:"tavsiye"},
@@ -986,7 +986,7 @@ const SECTIONS = [
     {k:"yakit", ad:"Yakıt alırken dikkat edilecekler", d:"AB pompa etiketleri (daire benzin, kare dizel, eşkenar dörtgen gaz), aracınıza uygun yakıtı seçme, yanlış yakıtta ne yapılır; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"yakit"},
     {k:"kapi-yogunluk", ad:"Kapı yoğunluğu uyarıları ve anlık bildirim", d:"\"İpsala yoğun, Pazarkule'yi kullanın\" gibi uyarılar. Resmi anlık veri kaynağı aranıyor.", s:"plan"},
     {k:"yesil-kart", ad:"Yeşil kart fiyatları", d:"Satış yok; fiyat karşılaştırması, kaynak ve tarihle.", s:"plan"},
-    {k:"meteoroloji", ad:"Meteoroloji uyarıları", d:"Türkiye (MGM), Avrupa (Meteoalarm) ve dünya (WMO) için resmî canlı uyarı haritaları, renklerin anlamı; araçla ve uçakla gidenlere öneriler.", s:"live", mod:"hava", hash:"hava"},
+    {k:"meteoroloji", ad:"Meteoroloji uyarıları", d:"Avrupa (Meteoalarm) ve dünya (WMO) için resmî canlı uyarı haritaları, renklerin anlamı; araçla ve uçakla gidenlere öneriler.", s:"live", mod:"hava", hash:"hava"},
     {k:"grev", ad:"Grevler ve ulaşım aksamaları", d:"AB'de havayolu personeli grevinde tazminat hakkı (AB Adalet Divanı kararı), İtalya'nın resmî grev takvimi, grev günlerinde yapılacaklar.", s:"live", mod:"hava", hash:"grev"},
     {k:"firmalar-ulasim", ad:"Güvenilir otobüs ve feribot firmaları", d:"Belgesi doğrulanmış firmalar listesi.", s:"plan"}
   ]},
@@ -1340,7 +1340,9 @@ const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span
 // Veri: Türk pasaportu -> tüm ülkeler (ULKE.vt), tüm pasaportlar -> Türkiye (ULKE.vg), diğer hedefler İçerik'in veri/rotalar/<dosya>.json'u (tıklanınca yüklenir).
 const VPATH = location.protocol==="file:" ? "veri/" : "/veri/";
 const RT = {files:{}};
-const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).catch(()=>null));
+// "sonra": tarihi belli gelecek kural (gecerli_baslangic ile). Günü gelince eski kuralın yerine geçer.
+const rtSonra = j => { const h = j && (j.hedefler || j.pasaportlar), b = new Date().toISOString().slice(0,10); if (h) for (const k in h) { const s = h[k] && h[k].sonra; if (s && s.gecerli_baslangic <= b) h[k] = {...h[k], gecerli_bitis:null, sonra:null, ...s}; } return j; };
+const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).then(rtSonra).catch(()=>null));
 let RS = {}; try { RS = JSON.parse(localStorage.getItem("vt-rota")||"{}") || {}; } catch(e) {}
 // Pasaport yalnız ziyaretçi seçtiyse tutulur ("sel":1). Eski sürümlerin dil/saat dilimi/konumdan tahmin edip kaydettiği pasaport silinir.
 const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||"", sel:RS.from?1:0})); } catch(e) {} };
@@ -1768,7 +1770,7 @@ const plRoute = x => { const ds = nnOrd(plDur(x.duraklar||[])); if (ds.length<2)
     return (leg?'<li>'+leg.replace('<span class="pleg">','<span class="pleg" style="grid-column:2">')+'</li>':'')+'<li><span class="pn">'+(i+1)+'</span><div><b>'+esc(ltAd(d))+'</b>'+(lt(d.not)?' <span class="pnt">· '+esc(lt(d.not))+'</span>':'')+zmap(d)+'</div></li>'; }).join("")+'</ol><p class="zmap"><a href="'+esc(g)+'" target="_blank" rel="noopener">'+esc(zu("plTum"))+' ↗</a></p>'+[...new Set(ds.map(d=>d.kaynak && d.kaynak.url))].filter(Boolean).map(u=>srcA(ds.find(d=>d.kaynak && d.kaynak.url===u).kaynak, x.kontrol)).join("")+'</div>'; };
 // Hikâye (Tuna 5.12): kısa tarih paragrafları + efsaneler ("Rivayet" etiketli). Her parça kaynaklı; resmî olmayan kaynak işaretli.
 const hikH = x => { if (!x || !x.kaynak || !x.kaynak.url) return ""; const ps = (x.paragraflar||[]).map(lt).filter(Boolean), ef = (x.efsaneler||[]).filter(e=>e && e.kaynak && e.kaynak.url && lt(e.ad) && lt(e.metin)); if (!ps.length) return "";
-  return '<div class="zhik"><div class="zhtx">'+ps.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+srcA(x.kaynak, x.kontrol)+(ef.length?'<h3 class="zsub">'+esc(zu("efsane"))+'</h3><ul class="zefs">'+ef.map(e=>'<li><span class="zriv">'+esc(zu("rivayet"))+'</span><h4>'+esc(lt(e.ad))+'</h4><p>'+esc(lt(e.metin))+'</p>'+srcA(e.kaynak, e.kontrol||x.kontrol)+'</li>').join("")+'</ul>':'')+'</div>'; };
+  return '<div class="zhik"><div class="zhtx">'+ps.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+[x.kaynak].concat(x.kaynaklar||[]).map(k=>srcA(k, x.kontrol)).join("")+(ef.length?'<h3 class="zsub">'+esc(zu("efsane"))+'</h3><ul class="zefs">'+ef.map(e=>'<li><span class="zriv">'+esc(zu("rivayet"))+'</span><h4>'+esc(lt(e.ad))+'</h4><p>'+esc(lt(e.metin))+'</p>'+srcA(e.kaynak, e.kontrol||x.kontrol)+'</li>').join("")+'</ul>':'')+'</div>'; };
 const oykuH = x => lt(x.oyku) && x.oyku_kaynak && x.oyku_kaynak.url ? '<p class="zoyku"><b>'+esc(zu("oyku"))+':</b> '+esc(lt(x.oyku))+'</p>'+srcA(x.oyku_kaynak, x.kontrol) : "";
 const zcards = (xs, ex) => '<ul class="zcards">'+xs.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3><p>'+esc(lt(x.aciklama))+'</p>'+oykuH(x)+zmap(x)+(ex?ex(x):'')+srcA(x.kaynak, x.kontrol)+'</li>').join("")+'</ul>';
 // Ortak tur bağlantısı (Viator): bağlantı olduğu gibi, "Reklam" etiketli; vize bloğundan uzak bölümlerde.

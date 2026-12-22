@@ -152,9 +152,8 @@ const OLCM=ana=>{
       if(g>-0.5&&g<6&&x>20)o.dip.push(Math.round(g)+' px: '+tn(A).slice(0,40)+' → '+tn(B).slice(0,40))}}}
   return o;
 };
-// Türkiye'ye özel içerik işaretleri (ülke adı olarak "Türkiye/Turkey" serbest; KKTC, Türkmenistan, Turks ve Caicos ülke adıdır)
-const TR_OZEL=/([Tt]ürk(?!iye|istan|ei(?![\p{L}])|m[eé]n)[\p{L}]*(?:\s+[\p{L}]+){0,2}|Turk(?!ey|iye|ije|[ei]stan|m[eé]n|s (?:and|&) Caicos)[\p{L}]*(?:\s+[\p{L}]+){0,2}|(?<![\p{L}])[Tt]urc(?!hia)[\p{L}]*|[Тт]ур(?:ец|ок|к[аио])[\p{L}]*|土耳其(?:公民|护照|人)|トルコ(?:国民|国籍|人)|(?<![\p{L}])HGS(?![\p{L}])|Kapıkule|[Ss]ıla yolu|gurbetçi)/u;
-const TR_MUAF=/Kuzey Kıbrıs Türk|Turkish Republic of Northern|Türkische Republik Nordzypern|Turks (?:and|ve|und) Caicos|Turkmenistan|Türkmenistan|Azerbaycan Türkçesi/;
+// Türkiye'ye özel içerik işaretleri: ortak liste turkiye-isaret.js
+const {bul:trBul}=require('./turkiye-isaret.js');
 const TR_SAYFA=/\/(vize-giris|konsolosluk-turkiyede|ulke-tr|kunye|gizlilik|kosullar|cerez)(\/|$)/; // konusu Türkiye olan ya da hukuki sayfalar
 const BOZUK=/(?<![\p{L}\d_.])(undefined|NaN|\[object Object\])(?![\p{L}\d_])|(?<![\p{L}\d_."'])null(?![\p{L}\d_"'])|\{[a-z]\}/u;
 
@@ -195,7 +194,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     for(const l of c.link){if(ULKELER&&/^\/pdf\/.*\.pdf$/.test(l)&&!ULKELER.some(i=>new RegExp('/'+i+'[-.]').test(l)))continue;const f=l.endsWith('/')?l+'index.html':l;if(!var_(decodeURIComponent(f))&&!var_(decodeURIComponent(l)+'/index.html'))ekle('G2 kirik',L,yol,'kırık iç bağlantı: '+l,P)}
     for(const g of c.gorsel)if(!var_(decodeURIComponent(g.split('?')[0])))ekle('G2 kirik',L,yol,'eksik görsel: '+g,P);
     for(const g of c.kirikGorsel)ekle('G2 kirik',L,yol,'yüklenmeyen görsel: '+g,P);
-    if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!TR_MUAF.test(s)&&!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=s.match(TR_OZEL);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
+    if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=trBul(s,yol);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
     // U3: başka pasaportun adı "… pasaportuyla" kalıbında geçmesin
     const kalip=(UI[L]||UI.en).withPass;
     for(const i of new Set([...SABIT,...POP]))if(i!==P){const s=fmt(kalip,{c:ad(i,L)});if(ad(i,L)!==pn&&(c.yon+' '+c.metin).includes(s)){ekle('U3 pasaport-adi',L,yol,'seçili pasaport '+pn+' iken sayfada "'+s+'" yazıyor',P);break}}

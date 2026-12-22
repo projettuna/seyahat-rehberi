@@ -7,7 +7,7 @@ on:
     - cron: "41 3 * * *"   # her gün 06:41 İstanbul
   workflow_dispatch:
   pull_request:
-    paths: [".github/workflows/guvenlik.yml", "kaynak/guvenlik/**"]
+    paths: [".github/workflows/**", "kaynak/guvenlik/**", "uygulama/package*.json"]
 permissions:
   contents: read
   issues: write
@@ -17,14 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
 
       - name: Araçları kur
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y dnsutils >/dev/null
-          pip install -q dnstwist dnspython
+          pip install -q dnstwist==20250130 dnspython==2.9.2
           curl -sSL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
+          echo "5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba  /tmp/gl.tgz" | sha256sum -c -   # indirilen araç beklenen dosya mı
           tar -xzf /tmp/gl.tgz -C /tmp gitleaks
 
       - name: Denetle
@@ -46,6 +47,10 @@ jobs:
           a=$(cd uygulama && npm audit --package-lock-only --json 2>/dev/null | jq '.metadata.vulnerabilities | (.high + .critical)')
           if [ "${a:-0}" -gt 0 ]; then add_c "uygulama/ bağımlılıklarında $a yüksek/kritik açık (npm audit)"; else add_i "npm audit: yüksek/kritik açık yok"; fi
 
+          # 2b) Eylemler commit özetiyle sabit olmalı (etiket sonradan başka koda taşınabilir)
+          acik=$(grep -rnoE 'uses: +[^ ]+@[^ ]+' .github/workflows | grep -vE '@[0-9a-f]{40}$' | head -5)
+          [ -n "$acik" ] && add_c "Sabitlenmemiş GitHub eylemi: $(echo $acik)" || add_i "GitHub eylemleri sabit"
+
           # 3) Yayındaki sayfada CSP ve referrer meta etiketi
           page=$(curl -s --max-time 20 https://$D/tr/)
           echo "$page" | grep -q 'http-equiv="Content-Security-Policy"' || add_c "https://$D/tr/ sayfasında CSP meta etiketi yok"
@@ -64,7 +69,7 @@ jobs:
           spf=$(dig +short TXT $D | tr -d '"' | grep '^v=spf1')
           [ -z "$spf" ] && add_c "SPF kaydı yok (alan adımızla sahte e-posta gönderilebilir)" || add_i "SPF: $spf"
           dm=$(dig +short TXT _dmarc.$D | tr -d '"' | grep '^v=DMARC1')
-          if [ -z "$dm" ]; then add_c "DMARC kaydı yok"; else add_i "DMARC: $dm"; echo "$dm" | grep -qE 'p=(quarantine|reject)' || add_a "DMARC politikası p=none: sahte e-postalar yalnızca izleniyor, engellenmiyor (rua raporu ekleyip quarantine'e geçilmeli)"; fi
+          if [ -z "$dm" ]; then add_c "DMARC kaydı yok"; else add_i "DMARC: $dm"; echo "$dm" | grep -qE 'p=(quarantine|reject)' || add_a "DMARC politikası p=none: sahte e-postalar yalnızca izleniyor, engellenmiyor. Önce alan adımızla DKIM imzalı gönderim kurulmalı; yoksa quarantine iletisim@ adresinden giden kendi e-postalarımızı da spam'e düşürebilir"; fi
           caa=$(dig +short CAA $D)
           [ -z "$caa" ] && add_a "CAA kaydı yok: her sertifika otoritesi $D için sertifika verebilir (öneri: 0 issue \"letsencrypt.org\")" || add_i "CAA: $(echo $caa)"
           ds=$(dig +short DS $D)

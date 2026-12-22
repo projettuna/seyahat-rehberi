@@ -1452,6 +1452,22 @@ body.navopen .top{background:var(--surface)!important}
 .voznav h2{margin:0;font-size:clamp(1.25rem,5vw,1.75rem);overflow-wrap:normal}
 .voznav .vozp a{display:flex;align-items:center;gap:6px;min-height:44px}
 
+/* Ziyaretçi denetimi 22.12.2026 */
+.byol[hidden]{display:none}
+.tvust{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--risk-soft);color:var(--ink);font-size:var(--t-sm)}
+.tvust .st.risk{background:var(--risk);color:var(--surface)}
+.tvust button{border:0;background:none;padding:var(--s2) 0;min-height:44px;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* Ziyaretçi denetimi 22.12.2026, P1 */
+.enk{font-weight:500;opacity:.75;font-size:.8em;white-space:nowrap}
+.nf{text-align:center}.nf .lede,.nf .search,.nf .results{max-width:38rem!important;width:100%;margin-inline:auto!important}.nf .results{text-align:start}
+.modhead .crumb a{color:inherit;text-decoration:none}.modhead .crumb a:hover{text-decoration:underline}
+/* Arapça sayfada İngilizce kalan paragraf kendi yönünde dizilir (nokta ve parantez başa geçmesin). */
+html[dir=rtl] .cblock :is(p,li,td,h3,b,i,dd,summary){unicode-bidi:plaintext}
+/* Modül sayfasının altındaki özet: kırıntı üstte zaten var. */
+body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
+/* 1024-1360 px: pasaport çipinde "değiştir" sözcüğü gizlenir, logo menüye binmez, arama ipucu kesilmez (açılır liste aynen çalışır). */
+@media (min-width:1024px) and (max-width:1360px){.top .ppchip:has(+.pptur) :is(.pcd,.pcc){display:none!important}}
 .ilk60 li.gen{grid-column:1/-1}
 .zbil{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;font-size:14px}
 .zbil a{font-weight:600;display:inline-flex;align-items:center;min-height:24px}
@@ -1477,8 +1493,3 @@ body.navopen .top{background:var(--surface)!important}
 .ilk60 .prz figure{width:112px}
 .zcards .przk{font-size:12.5px;opacity:.8}
 .zcards.zpara>li:not(:has(img))::before{display:none!important}
-/* Ziyaretçi denetimi 22.12.2026 */
-.byol[hidden]{display:none}
-.tvust{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:var(--s4) 0;padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--risk-soft);color:var(--ink);font-size:var(--t-sm)}
-.tvust .st.risk{background:var(--risk);color:var(--surface)}
-.tvust button{border:0;background:none;padding:var(--s2) 0;min-height:44px;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}

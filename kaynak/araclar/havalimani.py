@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""/tr|en/airport-to-city/: Avrupa'nın 25 büyük havalimanından şehir merkezine ulaşım (22.12.2026, Tuna isteği).
+Veri: veri/araclar/havalimani-ulasim.json. Her seçeneğin süresi ve fiyatı resmî işletme, belediye ya da turizm sayfasından;
+resmî sayfada olmayan tutar "Resmî sayfada tutar yok" yazar, tahmin konmaz. Fiyat değişince JSON'u ve "kontrol" tarihini güncelle.
+"ozet": karşılaştırma tablosunda gösterilecek seçeneğin sırası. Tarihli fiyatlar ("1 Ocak 2027'den ...") günü geçince sadeleştirilir.
+Kullanım: python3 kaynak/araclar/havalimani.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'airport-to-city' olmalı)"""
+import datetime, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+R = sys.argv[1] if len(sys.argv) > 1 else '.'
+SLUG = 'airport-to-city'
+D = json.load(open(f'{R}/veri/araclar/havalimani-ulasim.json', encoding='utf-8'))
+e = html.escape
+AY = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
+KD = datetime.date.fromisoformat(D['kontrol'])
+KONTROL = {'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
+
+T = {
+'tr': dict(baslik="Havalimanından şehir merkezine ulaşım", title="Havalimanından Şehir Merkezine: 25 Avrupa Havalimanı, Süre ve Fiyat | VeroTrip",
+  desc="Londra, Paris, Roma, Barselona, İstanbul ve 20 havalimanı daha: şehir merkezine tren, metro, otobüs ve taksi süreleri, güncel bilet fiyatları ve resmî kaynaklar.",
+  ana="Ana sayfa",
+  lede="Avrupa'nın en yoğun havalimanlarından 25'inde şehir merkezine nasıl gidilir, ne kadar sürer, kaç para tutar? Havalimanını seç; tren, metro, otobüs ve taksi seçeneklerini yan yana gör. Bütün süre ve fiyatlar resmî sayfalardan alındı.",
+  sec="Havalimanını seç", hepsi="Bütün havalimanları", tablo="Kısa karşılaştırma", tnot="Tabloda her havalimanı için şehir merkezine giden bir toplu taşıma seçeneği var. Diğer seçenekler aşağıdaki ayrıntıda.",
+  th=("Havalimanı", "Seçenek", "Süre", "Tek yön"), yok="Yazmıyor", rehber="{s} şehir rehberi", kaynak="Kaynak", kontrol="Son kontrol",
+  not_="Fiyatlar aksi yazmadıkça bir yetişkin için tek yöndür. Süreyi yazmadığımız yerde resmî sayfa süre vermiyor. İşletmeler fiyatı değiştirebilir; yola çıkmadan önce kaynak bağlantısından bak.",
+  sssb="Sık sorulanlar",
+  sss=[("Bilet almak için yerel para ya da kart çıkarmam gerekir mi?", "Çoğu yerde hayır. Londra, Manchester, Amsterdam, Lizbon ve Antalya'da turnikeden ya da araçtaki okuyucudan temassız banka kartıyla geçebilirsin. Dublin'de belediye otobüsüne nakit binersen yalnız madenî para geçer, para üstü verilmez.",
+         ["https://www.heathrow.com/transport-and-directions/getting-to-central-london", "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/", "https://www.dublinbus.ie/journey-information/dublin-airport-hub"]),
+       ("Normal metro bileti havalimanında geçer mi?", "Her şehirde geçmez. Paris'te (CDG ve Orly metrosu, RER) ve Barselona'da (L9 Sud) ayrı havalimanı bileti, Madrid'de normal bilete ek 3 € gerekir. Kopenhag'da 17 Ocak 2027'den itibaren yetişkin biletine 20 kr eklenir.",
+         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport", "https://www.crtm.es/billetes-sencillos-diez-viajes?lang=es", "https://m.dk/en/travel-with-the-metro/tickets/"]),
+       ("Hangi havalimanlarında taksi sabit ücretli?", "Bu listede Paris (CDG 56 € / 65 €, Orly 36 € / 45 €), Madrid (33 €), Roma Fiumicino (48 €), Milano Malpensa (114 €) ve Atina (40 €, gece 55 €) için resmî sabit ücret var. Sabit ücret belirli bir bölge için geçerlidir; ayrıntısı ilgili havalimanında yazıyor.",
+         ["https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078", "https://www.esmadrid.com/en/node/65572", "https://turismoroma.it/en/page/plane", "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi"]),
+       ("1 Ocak 2027'de hangi fiyatlar değişiyor?", "Paris havalimanı bileti 14 €'dan 14,90 €'ya, Berlin ABC tek bileti 5 €'dan 5,20 €'ya, Lizbon metrosu temassız kartla 1,92 €'dan 1,99 €'ya çıkıyor. Hollanda trenleri ortalama %4,7 zamlanıyor. Frankfurt'ta tek ve günlük bilet fiyatı aynı kalıyor.",
+         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
+'en': dict(baslik="Airport to city centre", title="Airport to City Centre: 25 European Airports, Times and Prices | VeroTrip",
+  desc="London, Paris, Rome, Barcelona, Istanbul and 20 more airports: train, metro, bus and taxi times to the city centre, current ticket prices and official sources.",
+  ana="Home",
+  lede="How do you get to the city centre from 25 of Europe's busiest airports, how long does it take and what does it cost? Pick an airport and compare train, metro, bus and taxi side by side. All times and prices come from official pages.",
+  sec="Choose an airport", hepsi="All airports", tablo="Quick comparison", tnot="The table shows one public transport option to the centre for each airport. The other options are in the details below.",
+  th=("Airport", "Option", "Time", "One way"), yok="Not stated", rehber="{s} city guide", kaynak="Source", kontrol="Last checked",
+  not_="Unless stated otherwise, prices are one way for one adult. Where we give no time, the official page does not state one. Operators can change prices, so check the source link before you travel.",
+  sssb="Frequently asked questions",
+  sss=[("Do I need local cash or a travel card?", "In most places, no. In London, Manchester, Amsterdam, Lisbon and Antalya you can tap a contactless bank card at the gate or reader. If you pay cash on a Dublin city bus, only coins are accepted and no change is given.",
+         ["https://www.heathrow.com/transport-and-directions/getting-to-central-london", "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/", "https://www.dublinbus.ie/journey-information/dublin-airport-hub"]),
+       ("Is a normal metro ticket valid at the airport?", "Not everywhere. Paris (CDG, Orly metro and RER) and Barcelona (L9 Sud) need a separate airport ticket, and Madrid adds a €3 supplement to the normal ticket. In Copenhagen a DKK 20 surcharge is added to adult tickets from 17 January 2027.",
+         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport", "https://www.crtm.es/billetes-sencillos-diez-viajes?lang=es", "https://m.dk/en/travel-with-the-metro/tickets/"]),
+       ("Which airports have flat taxi fares?", "On this list, Paris (CDG €56 / €65, Orly €36 / €45), Madrid (€33), Rome Fiumicino (€48), Milan Malpensa (€114) and Athens (€40, €55 at night) have official flat fares. A flat fare covers a defined area; see the details for each airport.",
+         ["https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078", "https://www.esmadrid.com/en/node/65572", "https://turismoroma.it/en/page/plane", "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi"]),
+       ("Which prices change on 1 January 2027?", "The Paris airport ticket goes from €14 to €14.90, the Berlin ABC single from €5 to €5.20 and the Lisbon metro by contactless card from €1.92 to €1.99. Dutch trains go up by 4.7% on average. Single and day tickets in Frankfurt stay the same.",
+         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
+}
+IKON = {'tren': '🚆', 'metro': '🚇', 'otobus': '🚌', 'taksi': '🚕'}
+STIL = """<style>
+.hv-tab{overflow-x:auto;margin:0 0 8px}.hv-tab table{width:100%;border-collapse:collapse;font-size:15px}
+.hv-tab th,.hv-tab td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+.hv{scroll-margin-top:120px}.arac.seo .hv h2{margin-top:0;padding-top:0;border:0}
+.hv-s{padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.25))}
+.hv-s h3{margin:0 0 4px;font-size:17px}.hv-s p{margin:4px 0 0}
+.hv-o{display:flex;flex-wrap:wrap;gap:2px 16px}.hv-o b{font-size:17px}
+@media(max-width:560px){.hv-tab thead{display:none}.hv-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}.hv-tab td{display:block;border:0;padding:1px 0}.hv-tab td:first-child{font-weight:600}}
+</style>"""
+JS = """<script>(function(){
+var s=document.getElementById("hv-sec"),k=[].slice.call(document.querySelectorAll(".hv"));
+function goster(v,kay){var x=v&&document.getElementById(v);k.forEach(function(d){d.hidden=!!x&&d!==x});
+ document.getElementById("hv-genel").hidden=!!x;s.value=x?v:"";if(x&&kay)x.scrollIntoView({block:"start"})}
+s.onchange=function(){goster(s.value,true);try{history.replaceState(null,"",s.value?"#"+s.value:location.pathname)}catch(e){}};
+function hash(){var h=location.hash.slice(1);if(/^[a-z]{3}$/.test(h))goster(h,true)}
+addEventListener("hashchange",hash);hash();
+})();</script>"""
+
+def fy(x): return re.sub(r'(?<=\d) (?=(€|£|TL|kr|CHF|dk)\b|€|£)', '\u00a0', e(x))  # tutar ile birimi aynı satırda kalır
+def alan(u): return re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+def sira(l):
+    abc = {c: i for i, c in enumerate('abcçdefgğhıijklmnoöpqrsştuüvwxyz')}
+    return sorted(D['havalimani'], key=lambda h: ([abc.get(c, 99) for c in h['sehir'][l].replace('İ', 'i').lower()], h['ad'][l]))
+def etiket(h, l):
+    s, a = h['sehir'][l], h['ad'][l]
+    return f"{a if s in a or a.startswith(s) else s + ' ' + a} ({h['kod']})"
+
+def kart(h, l, t):
+    g = ''
+    for s in h['secenek']:
+        kay = ' · '.join(f'<a href="{e(h["kaynak"][i])}" rel="noopener" target="_blank">{e(alan(h["kaynak"][i]))}</a>' for i in s['kaynak'])
+        ust = ''.join(f'<span>{x}</span>' for x in ((f'<b>{fy(s["fiyat"][l])}</b>' if s['fiyat'][l] else ''), e(s['sure'][l])) if x)
+        g += (f'<div class="hv-s"><h3><span aria-hidden="true">{IKON[s["tur"]]}</span> {e(s["ad"][l])}</h3>' + (f'<div class="hv-o">{ust}</div>' if ust else '')
+              + f'<p>{e(s["bilgi"][l])}</p><p class="seo-kaynak">{t["kaynak"]}: {kay}</p></div>')
+    n = f'<p>{e(h["not"][l])}</p>' if h['not'] else ''
+    r = f'<p><a href="/{l}/ulke-{h["iso"].lower()}/{h["rehber"]}/">{e(t["rehber"].format(s=h["sehir"][l]))} →</a></p>' if h['rehber'] else ''
+    return f'<section class="arac-kutu hv" id="{h["kod"].lower()}"><h2>{e(etiket(h, l))}</h2>{n}{g}{r}</section>'
+
+def govde(l):
+    t = T[l]; hs = sira(l)
+    sec = (f'<div class="arac-kutu"><label for="hv-sec">{t["sec"]}</label><select id="hv-sec" style="width:100%"><option value="">{t["hepsi"]}</option>'
+           + ''.join(f'<option value="{h["kod"].lower()}">{e(etiket(h, l))}</option>' for h in hs) + '</select></div>')
+    def sat(h):
+        s = h['secenek'][h['ozet']]
+        return (f'<tr><td><a href="#{h["kod"].lower()}">{e(etiket(h, l))}</a></td><td>{e(s["ad"][l])}</td><td>{e(s["sure"][l]) or t["yok"]}</td><td>{fy(s["fiyat"][l])}</td></tr>')
+    tab = (f'<div id="hv-genel"><h2>{t["tablo"]}</h2><div class="hv-tab"><table><thead><tr>' + ''.join(f'<th>{x}</th>' for x in t['th']) + '</tr></thead><tbody>'
+           + ''.join(map(sat, hs)) + f'</tbody></table></div><p class="not">{t["tnot"]}</p></div>')
+    return (CSS + STIL + f'<p class="seo-lede">{t["lede"]}</p>' + sec + tab + ''.join(kart(h, l, t) for h in hs)
+            + f'<p class="not">{t["not_"]}</p>' + sss_html(t['sssb'], t['sss'], t['kaynak']) + f'<p class="seo-not">{t["kontrol"]}: {KONTROL[l]}</p>' + JS)
+
+for h in D['havalimani']:  # bağlantı verilen şehir rehberi gerçekten var mı, her seçeneğin kaynağı var mı
+    assert not h['rehber'] or os.path.isdir(f'{R}/tr/ulke-{h["iso"].lower()}/{h["rehber"]}'), h['kod']
+    assert all(s['kaynak'] for s in h['secenek']) and set(range(len(h['kaynak']))) == {i for s in h['secenek'] for i in s['kaynak']}, h['kod']
+for l in T:
+    sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(T[l]['sss'])])
+sitemap(R, SLUG)
+print('tr/en', SLUG, len(D['havalimani']), 'havalimanı + sitemap')

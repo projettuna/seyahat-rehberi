@@ -5,7 +5,7 @@
 // Bu betik yalnız yayın paketini değiştirir (depoya yazılmaz; yayin.yml'de PDF'lerden sonra çalışır):
 //  1) İnce sayfalar: noindex,follow + site haritasından çıkar. Ziyaretçi için sayfa aynen durur.
 //     - /<dil>/vize-giris/… (hepsi)
-//     - /<dil>/ulke-xx/ : veri/ulke-rehber/XX.json olmayan (rehbersiz) ülkeler, TR ve EN hariç
+//     - /<dil>/ulke-xx/ : veri/ulke-rehber/XX.json olmayan (rehbersiz) ülkeler; TR ve EN'de kalanUlke hariç
 //     Rehber eklenen ülke otomatik olarak dizine geri girer.
 //     17.12.2026 (Tuna onayı, "ince sayfaları ayıkla"): TR ve EN DIŞINDAKİ 9 dilde yalnız gerçekten çevrilmiş sayfa
 //     türleri (CEVRILI) dizine girer. Ülke/şehir rehberi gövdesi yalnız tr/en yazılı (9 dilde İngilizce metin),
@@ -28,12 +28,18 @@
 const fs = require('fs'), path = require('path');
 const R = path.resolve(process.argv[2] || '.'), BASE = process.argv[3] || '', SITE = 'https://verotrip.com';
 const rehber = new Set(fs.readdirSync(path.join(R, 'veri/ulke-rehber')).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => f.slice(0, 2).toLowerCase()));
-// Rehbersiz ülke sayfası TR ve EN'de dizinde kalır (Google gösterimi bu sayfalardan geliyor, ör. en/ulke-gt "guatemala visa requirements").
+// Rehbersiz ülke sayfası TR ve EN'de yalnız şu durumda dizinde kalır (22.12.2026; öncesinde hepsi kalıyordu, 129 ülke × 2 dil ~330 kelimelik kalıp):
+//  - her pasaport için vize özeti olan hedefler (vt.js VOZ verisi, kaynak/seo/vize-ozet.py), ya da
+//  - 30.11-8.12.2026'da Search Console'da en az 10 gösterim alan ülkeler (GOSTERIM). Rehberi yazılan ülke kendiliğinden döner.
+const GOSTERIM = ['gt', 'gq', 'cv', 'fj', 'uy', 'am', 'az', 'sy', 'mg', 'mx', 'hk', 'by'];
+const voz = (fs.readFileSync(path.join(R, 'app', fs.readdirSync(path.join(R, 'app')).find(f => /^vt\.[0-9a-f]+\.js$/.test(f))), 'utf8').match(/\/\*VOZ\*\/const VOZ = (\{.*?\});?\s*\/\*VOZ-SON/s) || [])[1];
+if (!voz) throw new Error('vt.js içinde VOZ verisi bulunamadı');
+const kalanUlke = new Set([...GOSTERIM, ...Object.keys(JSON.parse(voz).h).map(k => k.toLowerCase())]);
 // Dizine girebilen sayfa türleri (adresin dilden sonraki ilk parçası; ulke-xx → ulke, sihirbaz-xx → sihirbaz).
 // YENİ TÜR EKLEMEDEN ÖNCE: gerçek, sayfaya özgü içerik mi? 11 dilde aynı kalıbı çoğaltan tür eklenmez (8-9.12 spam güncellemesi).
 const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'etias-eta', 'dogrulayici', 'basvuru', 'vize', 'vize-yesil',
   'konsolosluk', 'konsolosluk-turkiyede', 'seyahatim', 'tavsiye', 'saglik', 'saglik-asi', 'kontrol', 'esim', 'hava', 'hava-grev', 'pratik',
-  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'hakkimizda', 'schengen-90-180', 'visa-free-map', 'trip-budget', 'world-events', 'travel-tools', 'airport-to-city', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
+  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'hakkimizda', 'schengen-90-180', 'visa-free-map', 'trip-budget', 'world-events', 'travel-tools', 'airport-to-city', 'europe-vignettes', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
   'greek-islands-visa-on-arrival', 'griechische-inseln-visum-bei-ankunft', 'ulke', 'sihirbaz']);
 // tr/en'de dizinde kalan ama 9 dilde çevirisi olmayan türler (gövde yalnız tr/en ya da 11 dilde aynı kalıp).
 // 22.12.2026: vize-yesil (Türk yeşil/gri/siyah pasaportu), basvuru ve dogrulayici (Türkiye'den Schengen başvurusu) yalnız Türkiye'de
@@ -46,7 +52,7 @@ const ince = p => {
   if (!TUR.has(t)) return true;
   if (!trEn && YALNIZ_TR_EN.has(t)) return true;
   const u = p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\/$/);
-  return !!(u && !trEn && !rehber.has(u[1]));
+  return !!(u && !rehber.has(u[1]) && !(trEn && kalanUlke.has(u[1])));
 };
 const cokAyni = p => /^\/tr\/vize\/[^/]+\/$/.test(p);
 const dosya = p => path.join(R, p.slice(1), 'index.html');
@@ -81,8 +87,6 @@ for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d) && fs.statSyn
 }
 const kalan = [...sm.matchAll(/<loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>/g)].map(m => m[1]);
 console.log('Dizin: ' + ni + ' ince sayfa noindex, site haritasından ' + cik + ' adres çıktı, ' + kalan.length + ' adres kaldı');
-const llms = path.join(R, 'llms.txt');
-if (fs.existsSync(llms)) fs.writeFileSync(llms, fs.readFileSync(llms, 'utf8').replace(/all \d+ pages/, 'all ' + kalan.length + ' pages'));
 if (!BASE) process.exit(0);
 
 // ---- 2. ön çizim ----

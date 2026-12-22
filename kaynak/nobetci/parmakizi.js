@@ -15,12 +15,25 @@ const pf=path.join(DURUM,'parmakizi.json');
 const eski=fs.existsSync(pf)?JSON.parse(fs.readFileSync(pf,'utf8')):{};
 const ENGEL=/access denied|request rejected|attention required|just a moment|captcha|cloudflare|forbidden|bot detection|incapsula|the requested url was rejected|erişim engellendi/i;
 
+// SAAT_SAKLA=1 ("Kaynak oku" iş akışı): açılış saatleri maskelenmez, PDF/XML gibi dosyaların metni de çıkarılır.
+// Nöbetçinin günlük turunda kapalıdır; orada amaç yalnız değişikliği yakalamak.
+const SAKLA=process.env.SAAT_SAKLA==='1';
+function ikili(buf){
+  if(SAKLA){
+    let t='';
+    if(buf.subarray(0,5).toString('latin1')==='%PDF-'){
+      try{t=require('child_process').execFileSync('pdftotext',['-layout','-','-'],{input:buf,maxBuffer:64*1024*1024,timeout:60000,stdio:['pipe','pipe','ignore']}).toString('utf8');}catch(e){t='';}
+    }else if(/^\s*(<\?xml|[{\[])/.test(buf.subarray(0,200).toString('utf8').replace(/^\uFEFF/,'')))t=buf.toString('utf8');
+    t=sade(t);if(t.length>=200)return t.slice(0,2000000);
+  }
+  return 'ikili dosya sha256:'+crypto.createHash('sha256').update(buf).digest('hex')+' boyut:'+buf.length;
+}
 // Sayfa metnini sadeleştir: boşluklar, tarih/saat damgaları, sayaçlar gibi her gün değişen gürültüyü at
 function sade(t){
   return t.split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>s.length>1)
     .filter(s=>!/^(©|copyright)/i.test(s))
     .filter(s=>!/^<(pubDate|lastBuildDate|dc:date|updated|published)>/i.test(s))// RSS/Atom tarih damgaları (içerik değişince başlık/açıklama satırı da değişir)
-    .map(s=>s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,'#saat#'))
+    .map(s=>SAKLA?s:s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,'#saat#'))
     .join('\n');
 }
 function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırlar, en fazla 40
@@ -57,7 +70,7 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
       await p.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{});
       const st=r?r.status():0;
       const ct=(r&&r.headers()['content-type'])||'';
-      if(/pdf|spreadsheet|octet-stream|zip/.test(ct)){const buf=await r.body();metin='ikili dosya sha256:'+crypto.createHash('sha256').update(buf).digest('hex')+' boyut:'+buf.length;}
+      if((SAKLA?/pdf|spreadsheet|octet-stream|zip|xml|json/:/pdf|spreadsheet|octet-stream|zip/).test(ct)&&!/xhtml/.test(ct)){const buf=await r.body();metin=ikili(buf);}
       else{
         metin=sade(await p.evaluate((sec)=>{const root=(sec&&document.querySelector(sec))||document.querySelector('main,[role=main],#content,article')||document.body;
           root.querySelectorAll('script,style,noscript,nav,footer,header,[aria-hidden=true],iframe').forEach(e=>e.remove());return root.innerText||''},k.secici||null));
@@ -68,7 +81,7 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
     }catch(e){
       neden=String(e).split('\n')[0].slice(0,120);
       if(/Download is starting/.test(neden)){// PDF/XLSX gibi indirilen dosya: gövdeyi doğrudan al
-        try{const r=await ctx.request.get(k.url,{timeout:45000});if(r.ok()){const buf=await r.body();metin='ikili dosya sha256:'+crypto.createHash('sha256').update(buf).digest('hex')+' boyut:'+buf.length;neden='';}else neden=`HTTP ${r.status()}`;}catch(e2){neden=String(e2).split('\n')[0].slice(0,120);}
+        try{const r=await ctx.request.get(k.url,{timeout:45000});if(r.ok()){const buf=await r.body();metin=ikili(buf);neden='';}else neden=`HTTP ${r.status()}`;}catch(e2){neden=String(e2).split('\n')[0].slice(0,120);}
       }
     }
     await p.close();

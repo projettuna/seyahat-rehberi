@@ -4,7 +4,7 @@ S = {
  "dcc": ["AB Tüzüğü 2019/518 (924/2009 md. 3a)", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R0518"],
  "euro": ["AB Tüzüğü 2021/1230 md. 3", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R1230"],
  "ym": ["Hazine ve Maliye Bakanlığı, Yetkili Müesseseler Rehberi 2026", "https://ms.hmb.gov.tr/uploads/2026/04/Ek-1-2026-YETKILI-MUESSESELER-REHBERI-aedf4ee1bf55cbb5.pdf"],
- "afid": ["AB Direktifi 2014/94/EU md. 7", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014L0094"],
+ "afid": ["AB Tüzüğü 2023/1804 md. 19", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1804"],
  "cen": ["CEN-CENELEC, Avrupa yakıt etiketleri (EN 16942)", "https://www.cencenelec.eu/areas-of-work/fuel/"],
 }
 M = [  # id, sekme, tür, kaynaklar, rehber bağlantısı

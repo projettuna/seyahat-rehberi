@@ -1,54 +1,66 @@
-# Fotoğraf adayı toplar (seçim yine gözle yapılır): foto/yer/aday.json {"ISO:kart-id": ["Wikipedia maddesi", "Commons kategorisi", ...]}
-# İlk ad İngilizce Wikipedia maddesidir (baş görseli alınır), kalanlar Commons kategorileridir (ödüllü ve yatay fotoğraflar öne).
-# Çıktı: foto/yer/_aday/sayfa-N.jpg kontak sayfaları ve aday.json (dosya adları). İş akışında çalışır; _aday klasörü PR'dan önce silinir.
-import io, json, os, re, time, urllib.error, urllib.parse, urllib.request
-from PIL import Image, ImageDraw
-D = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(D, "_aday"); os.makedirs(O, exist_ok=True)
-UA = {"User-Agent": "VeroTripFotoBot/1.0 (https://verotrip.com)"}
-OK = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d.*|FAL|KOGL Type 1)$", re.I)
+# Yer fotoğrafı adayları: foto/yer/aday.json {"ISO": {"kart-kimligi": "Vikipedi maddesi|File:Tek dosya.jpg"}}
+# Her kart için maddenin en/de/fr/es/it/nl/pt baş görsellerinden özgür lisanslı en çok 4 fotoğrafı foto/yer/_aday/<ISO>/<kart>_<n>-{800,480}.webp olarak indirir,
+# künyeleri _aday/<ISO>/meta.json'a yazar. Seçim gözle yapılır; seçilenler foto/yer/ altına taşınır, _aday/ main'e BİRLEŞTİRİLMEZ.
+import json, os, re, subprocess, sys, time, html, urllib.error, urllib.parse, urllib.request
+D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, "_aday")
+UA = {"User-Agent": "guide-photo-fetcher/1.0 (python-urllib)"}
+OK = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d.*|FAL)$", re.I)
+KOTU = re.compile(r"\b(18\d\d|19[0-7]\d)\b|\bmaps?\b|\bplan\b|logo|\bsign\b|flag of|coat of arms|collage|montage|plaque|postcard|protest|\.(tiff?|png|svg)$", re.I)
 def get(u):
-    for i in range(5):
-        time.sleep(0.3)
+    for i in range(8):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
         except urllib.error.HTTPError as e:
-            if e.code != 429 or i == 4: print("HATA", e.code, u[:90]); return None
-            time.sleep(int(e.headers.get("Retry-After") or 0) or 10 * (i + 1))
-def api(host, **p):
-    r = get("https://%s/w/api.php?" % host + urllib.parse.urlencode({"action": "query", "format": "json", **p}))
-    return (json.loads(r).get("query") or {}) if r else {}
-BILGI = dict(prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=330, iiextmetadatafilter="LicenseShortName|Assessments")
-def uygun(x):
-    i = (x.get("imageinfo") or [{}])[0]; e = i.get("extmetadata", {})
-    if not OK.match((e.get("LicenseShortName") or {}).get("value", "")) or i.get("width", 0) < 1000: return None
-    return {"ad": x["title"][5:], "url": i["thumburl"], "oran": i["width"] / i["height"], "gen": i["width"], "odul": bool((e.get("Assessments") or {}).get("value"))}
-def kategori(c):
-    q = api("commons.wikimedia.org", generator="categorymembers", gcmtitle="Category:" + c, gcmtype="file", gcmlimit=200, **BILGI)
-    a = [u for x in (q.get("pages") or {}).values() if x["title"].lower().endswith((".jpg", ".jpeg", ".png")) for u in [uygun(x)] if u and 1.2 < u["oran"] < 2]
-    return sorted(a, key=lambda u: (not u["odul"], -min(u["gen"], 6000)))
-L = list(json.load(open(os.path.join(D, "aday.json"), encoding="utf-8")).items()); S = {}
-madde = sorted({v[0] for _, v in L if v[0]}); bas = {}
-for i in range(0, len(madde), 50):
-    q = api("en.wikipedia.org", titles="|".join(madde[i:i+50]), prop="pageimages", piprop="name", pilimit=50, redirects=1)
-    ad = {p["title"]: p.get("pageimage") for p in (q.get("pages") or {}).values()}
-    yon = {x["from"]: x["to"] for x in q.get("normalized", []) + q.get("redirects", [])}
-    for m in madde[i:i+50]:
-        t = m
-        for _ in range(3): t = yon.get(t, t)
-        bas[m] = ad.get(t)
-for n in range(0, len(L), 8):
-    B = L[n:n+8]; im = Image.new("RGB", (4 * 250, 186 * len(B)), "white"); d = ImageDraw.Draw(im)
-    for r, (k, v) in enumerate(B):
-        c = []
-        if bas.get(v[0]):
-            q = api("commons.wikimedia.org", titles="File:" + bas[v[0]].replace("_", " "), **BILGI)
-            c += [u for x in (q.get("pages") or {}).values() if "imageinfo" in x for u in [uygun(x)] if u]
-        for ct in v[1:]:
-            if len(c) < 4: c += [u for u in kategori(ct) if u["ad"] not in {y["ad"] for y in c}][:4 - len(c)]
-        S[k] = [u["ad"] for u in c]; d.text((2, r * 186 + 2), "%s | %s" % (k, "wiki+" if bas.get(v[0]) else "yalniz kategori"), fill="red")
-        for j, u in enumerate(c):
-            b = get(u["url"])
-            if b:
-                a = Image.open(io.BytesIO(b)).convert("RGB"); a.thumbnail((246, 168)); im.paste(a, (j * 250, r * 186 + 16))
-        print(k, len(c), flush=True)
-    im.save(os.path.join(O, "sayfa-%d.jpg" % (n // 8)), quality=80)
-json.dump(S, open(os.path.join(O, "aday.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            if e.code != 429 or i == 7: raise
+            time.sleep(min(int(e.headers.get("Retry-After") or 0) or 10 * (i + 1), 120))
+def api(host="commons.wikimedia.org", **q):
+    q.update(action="query", format="json", redirects=1)
+    return (json.loads(get("https://" + host + "/w/api.php?" + urllib.parse.urlencode(q))).get("query") or {}).get("pages", {}).values()
+def basgorsel(madde):
+    F = []
+    for p in api("en.wikipedia.org", titles=madde, prop="pageimages|langlinks", piprop="name", lllimit=500):
+        if p.get("pageimage"): F.append(p["pageimage"])
+        dil = {x["lang"]: x["*"] for x in p.get("langlinks", [])}
+        for l in ("de", "fr", "es"):
+            if l in dil:
+                try: F += [r["pageimage"] for r in api(l + ".wikipedia.org", titles=dil[l], prop="pageimages", piprop="name") if r.get("pageimage")]
+                except Exception as e: print("api", l, madde, e)
+    return F
+def ara(q):
+    for i in range(6):
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", list="search", srnamespace=6, srlimit=12, srsearch=q))))
+        if "query" in r: break
+        print("ara", q, str(r)[:200]); time.sleep(8 * (i + 1))
+    return [x["title"][5:] for x in r["query"]["search"]]
+def adaylar(q):
+    F = []
+    for k in q.split("|"):
+        try: F += [k[5:]] if k.startswith("File:") else ara(k[4:]) if k.startswith("ara:") else basgorsel(k)
+        except Exception as e: print("api", k, e)
+    F = [f.replace("_", " ") for f in dict.fromkeys(F)]; C = []
+    for f in F:
+        if len(C) == 4: break
+        if KOTU.search(f): continue
+        try: r = list(api(titles="File:" + f, prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist"))
+        except Exception as e: print("api", f, e); continue
+        for p in r:
+            if "imageinfo" not in p: continue
+            i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = (m.get("LicenseShortName") or {}).get("value", "")
+            if i["width"] < 800 or not .5 <= i["width"] / i["height"] <= 3.2 or not OK.match(lic): continue
+            art = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", (m.get("Artist") or {}).get("value", "")))).strip()[:80]
+            C.append((0, f, i["thumburl"], {"dosya": f, "sahip": art, "lisans": lic, "lisans_url": (m.get("LicenseUrl") or {}).get("value", ""), "sayfa": i["descriptionurl"]}))
+    return C
+for iso, xs in json.load(open(os.path.join(D, "aday.json"))).items():
+    if sys.argv[1:] and iso not in sys.argv[1:]: continue
+    d = os.path.join(A, iso); os.makedirs(d, exist_ok=True); mp = os.path.join(d, "meta.json")
+    M = json.load(open(mp)) if os.path.exists(mp) else {}
+    for k, q in xs.items():
+        if M.get(k, {}).get("q") == q and (M[k]["c"] or not q.startswith("ara:")): continue
+        L = []
+        for n, (_, f, u, v) in enumerate(adaylar(q)):
+            try: open("/tmp/_a", "wb").write(get(u))
+            except Exception as e: print("inmedi", iso, k, f, e); continue
+            for w in (800, 480): subprocess.run(["convert", "/tmp/_a", "-resize", f"{w}x", "-gravity", "center", "-crop", f"{w}x{w*3//4}+0+0", "+repage", "-strip", "-quality", "80", os.path.join(d, f"{k}_{len(L)}-{w}.webp")], check=True)
+            L.append(v)
+        M[k] = {"q": q, "c": L}; print(iso, k, len(L), flush=True)
+        json.dump(M, open(mp, "w"), ensure_ascii=False, indent=1)
+    json.dump(M, open(mp, "w"), ensure_ascii=False, indent=1)

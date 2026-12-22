@@ -23,14 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - run: node kaynak/yayin/ad-hash.js   # ortak dosyalara özetli ad (app/vt.kaynak.js → app/vt.<özet>.js)
       - name: Rota haritaları
         run: |
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
           (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
           NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/harita-uret.js | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: harita, path: harita, if-no-files-found: error, retention-days: 1, compression-level: 0 }
   # Cep rehberi PDF'leri (Tuna 5.12): şehir ve rehberli ülke PDF'leri burada üretilir, pdf/ altında yayına girer (depoya yazılmaz).
   # Playwright /tmp'ye kurulur ki node_modules yayına girmesin. Bir PDF bile üretilemezse yayın durur (eski site yayında kalır).
@@ -43,9 +44,10 @@ jobs:
         parca: [1, 2, 3, 4]
     name: pdf ${{ matrix.parca }}/4
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - run: node kaynak/yayin/ad-hash.js   # ortak dosyalara özetli ad (app/vt.kaynak.js → app/vt.<özet>.js)
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: harita, path: harita }
       - name: PDF rehberleri
         run: |
@@ -56,14 +58,15 @@ jobs:
           # Sıkıştırma (22.12): PDF iç yapısı kayıpsız sıkıştırılır (dosya başına ~45 KB). Araç kurulamaz ya da bir dosyada düşerse özgün PDF kalır.
           python3 -m venv /tmp/pk && /tmp/pk/bin/pip -q install pikepdf==10.18.5 && /tmp/pk/bin/python kaynak/rehber/pdf-sik.py pdf || echo "::warning::PDF sıkıştırma atlandı, özgün dosyalar yayına gidiyor"
           echo "PDF: $(grep -c ' KB$' /tmp/pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: "pdf-${{ matrix.parca }}", path: pdf, if-no-files-found: error, retention-days: 1, compression-level: 0 }
   yayinla:
     needs: [harita, pdf]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - run: node kaynak/yayin/ad-hash.js   # ortak dosyalara özetli ad (app/vt.kaynak.js → app/vt.<özet>.js)
       - name: Sürümü yaz
         run: |
@@ -72,9 +75,9 @@ jobs:
           sed -i "s/\"__SURUM__\"/\"$s\"/" sw.js
           grep -q "\"$s\"" sw.js
           echo "SURUM=$s" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: harita, path: harita }
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { pattern: "pdf-*", path: pdf, merge-multiple: true }
       # Parçaların birleşimi beklenen listeyle aynı olmalı; eksik PDF varsa yayın durur.
       - name: PDF sayımı
@@ -95,11 +98,12 @@ jobs:
       - name: Değişen sayfalar
         run: |
           node kaynak/seo/indexnow.js hazirla . /tmp/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: indexnow, path: /tmp/indexnow.json, retention-days: 7 }
       # GitHub Pages site paketi üst sınırı 1 GB. Sınır aşılırsa dağıtım düşer; burada neyin büyüdüğü açık yazılsın.
       - name: Paket boyutu
         run: |
+          rm -rf kaynak README.md .gitignore   # üretim betikleri ve iç notlar (ör. olay planı); site bunları kullanmaz
           rm -rf sosyal uygulama   # siteden bağlantı verilmeyen kaynaklar (eski Instagram görselleri, mobil uygulama kodu); depoda durur
           mb=$(du -sm --apparent-size --exclude=./.git --exclude=./.github . | cut -f1)
           echo "Paket: $mb MB (sınır 1024 MB) · $(du -sm --apparent-size pdf foto harita | awk '{printf "%s %s MB  ", $2, $1}')" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -107,7 +111,7 @@ jobs:
           if [ "$mb" -gt 850 ]; then echo "::warning::Site paketi $mb MB, 1 GB sınırına yaklaşıyor"; fi
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;
       # include-hidden-files: true onları yayına alır (.git ve .github her durumda hariç). Bu satır silinirse security.txt 404 olur.
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with: { path: ., include-hidden-files: true }
   # Dağıtım ayrı işte (15.12.2026): aynı işte yüklemeden hemen sonra çağrılınca deploy-pages paketi bazen göremiyordu
   # ("No artifacts named github-pages were found", b6e4c8d yayını 40 dk üretimden sonra düştü). Ayrı iş GitHub'ın önerdiği düzen;
@@ -120,7 +124,7 @@ jobs:
     steps:
       # deploy-pages zaman aşımı üst sınırı 10 dk (daha büyük değer uyarıyla 10 dk'ya iniyordu).
       - id: yayin
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with: { timeout: 600000 }
   # Bing, Yandex, Naver, Seznam ve Yep'e değişen sayfaları bildirir (kaynak/seo/indexnow.js). Bildirim düşerse yayın yine başarılı sayılır.
   bildir:
@@ -129,7 +133,8 @@ jobs:
     timeout-minutes: 5
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: indexnow, path: /tmp/indexnow }
       - run: node kaynak/seo/indexnow.js gonder /tmp/indexnow/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"

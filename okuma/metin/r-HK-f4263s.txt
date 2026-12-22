@@ -15,25 +15,25 @@ Timetable
 Departure from Central
 Time Frequency (min)
 Monday to Friday (excluding public holidays)
-#saat# – #saat# 10 / 12
-#saat# – #saat# 6
-#saat# – #saat# 6 / 8
-#saat# – #saat# 10 / 12
+06:30 – 07:25 10 / 12
+07:25 – 09:55 6
+09:55 – 20:40 6 / 8
+20:40 – 23:30 10 / 12
 Saturdays, Sundays, and public holidays
-#saat# – #saat# 10 / 12
-#saat# – #saat# 6 / 8
-#saat# – #saat# 10 / 12
+06:30 – 07:25 10 / 12
+07:25 – 22:40 6 / 8
+22:40 – 23:30 10 / 12
 Departure from Tsim Sha Tsui
 Time Frequency (min)
 Monday to Friday (excluding public holidays)
-#saat# – #saat# 10 / 12
-#saat# – #saat# 6
-#saat# – #saat# 6 / 8
-#saat# – #saat# 10 / 12
+06:30 – 07:15 10 / 12
+07:15 – 09:45 6
+09:45 – 20:30 6 / 8
+20:30 – 23:30 10 / 12
 Saturdays, Sundays, and public holidays
-#saat# – #saat# 10 / 12
-#saat# – #saat# 6 / 8
-#saat# – #saat# 10 / 12
+06:30 – 07:15 10 / 12
+07:15 – 22:30 6 / 8
+22:30 – 23:30 10 / 12
 Fare Table
 Adult
 Monday to Friday (excluding public holidays)
@@ -72,32 +72,32 @@ Timetable
 Departure from Wanchai
 Time Frequency (min)
 Mon – Sat (Except Public Holidays)
-#saat# – #saat# 11
-#saat# – #saat# 8
-#saat# – #saat# 12
-#saat# – #saat# 8
-#saat# – #saat# 12
-#saat# – #saat# 10 / 14
-#saat# – #saat# 20
+07:30 – 07:52 11
+07:52 – 09:12 8
+09:12 – 16:48 12
+16:48 – 18:24 8
+18:24 – 20:00 12
+20:00 – 22:20 10 / 14
+22:20 – 23:00 20
 Sun & Public Holidays
-#saat# – #saat# 20
-#saat# – #saat# 12
-#saat# – #saat# 10 / 14
-#saat# – #saat# 20
+07:40 – 13:00 20
+13:00 – 19:00 12
+19:00 – 22:20 10 / 14
+22:20 – 23:00 20
 Departure from Tsim Sha Tsui
 Time Frequency (min)
 Mon – Sat (Except Public Holidays)
-#saat# – #saat# 10
-#saat# – #saat# 11
-#saat# – #saat# 8
-#saat# – #saat# 12
-#saat# – #saat# 10 / 14
-#saat# – #saat# 20
+07:20 – 07:30 10
+07:30 – 07:41 11
+07:41 – 09:00 8
+09:00 – 16:36 12
+19:36 – 22:30 10 / 14
+22:30 – 22:50 20
 Sun & Public Holidays
-#saat# – #saat# 20
-#saat# – #saat# 12
-#saat# – #saat# 10 / 14
-#saat# – #saat# 20
+07:30 – 12:50 20
+12:50 – 19:00 12
+19:00 – 22:30 10 / 14
+22:30 – 22:50 20
 Fare Table
 Adult
 Mon - Fri (Except Public Holidays)

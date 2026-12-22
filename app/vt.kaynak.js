@@ -821,7 +821,7 @@ const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || ""
 const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || (L!=="tr" && v.en ? "\u2063"+v.en : "")) : (L==="tr" || L==="en" ? String(v) : ""); // 9 dilde çevirisi olmayan zengin içerik İngilizce gösterilir; \u2063 işareti bölüm notu için (csec), çizimden önce silinir
 // Ad (özel isim, Nazlı 01.12): Türkçe sayfada ad; diğer dillerde ad_<dil>, yoksa ad_en. Açıklama gibi metinler ise yalnız o dilde (lt).
 const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad); return a==null ? "" : typeof a==="object" ? (a[L] || a.en || "") : String(a); };
-const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir || "");
+const ltYer = x => L==="tr" ? (x.sehir||"") : (x["sehir_"+L] || x.sehir_en || "");
 // Pratik kartta dile bağlı olmayan değer (UTC+4, 112) her dilde gösterilir; dil nesnesi yalnız o dilde.
 const ltk = v => v==null ? "" : typeof v==="object" ? (v[L] || "") : String(v);
 const fgun = o => /\d\s?(€|£|\$|TL|₺|Kč|zł|Ft|lei|KM|kn|CHF|kr|лв|RSD|ден|lek|MDL|EUR|GBP|USD)(?![A-Za-z])|(€|£|\$|₺)\s?\d/.test(JSON.stringify(o||"")) ? 180 : 0;

@@ -1,0 +1,65 @@
+// Cep rehberi PDF'lerini GitHub sürüm dosyalarında tutar (22.12.2026): 11 dilin PDF'i Pages'in 1 GB paket sınırına sığmıyor, sürüm dosyaları ücretsiz ve sınırın dışında.
+// Her dilin bir sürümü var: etiket cep-<dil>, dosya VeroTrip-<iso>[-<şehir>][-tc]-<dil>.pdf (vt.js pdfUrl aynı adı kurar). ozet.json: {ozet: {dosya: içerik özeti}, kalan: n}.
+//   node kaynak/rehber/pdf-yukle.js plan                 (OLAY=schedule: yalnız önceki koşudan işi kalan diller) → iş akışı matrisi için JSON dil listesi
+//   node kaynak/rehber/pdf-yukle.js eski <dil> <dosya>   sürümde gerçekten duran dosyaların özetleri (pdf-uret.js ESKI)
+//   node kaynak/rehber/pdf-yukle.js yukle <dil> <klasör> klasördeki PDF'leri yükler; aynı adlı dosya ancak yenisi yüklendikten sonra silinir, bağlantı boşta kalmaz
+//   node kaynak/rehber/pdf-yukle.js dizin [dosya]        yayın adımı: hangi ülke hangi dilde eksiksiz yüklü → veri/ulke-rehber/pdf.json; düğme yalnız bunlara bağlanır
+//   node kaynak/rehber/pdf-yukle.js yenile               yeni tamamlanan ülke varsa ve bekleyen dosya kalmadıysa "evet" yazar (iş akışı Yayin'i yeniden başlatır)
+'use strict';
+const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
+const DIL = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'], REPO = process.env.GITHUB_REPOSITORY || 'projettuna/seyahat-rehberi';
+const bekle = ms => new Promise(r => setTimeout(r, ms));
+class Sinir extends Error {}
+// GitHub isteği; saatlik/dakikalık sınıra takılırsa kısa süre bekleyip yeniden dener, uzun sürecekse Sinir atar (kalan dosyalar sonraki koşuya kalır).
+const api = async (yol, o = {}) => {
+  for (let k = 0; ; k++) {
+    let y; try { y = await fetch(yol.startsWith('https') ? yol : 'https://api.github.com/repos/' + REPO + yol, {...o, headers: {authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json', 'user-agent': 'pdf-yukle', ...(o.headers || {})}}); }
+    catch (e) { if (k < 4) { await bekle(3000 * (k + 1)); continue; } throw e; }
+    if (y.ok) return y.status === 204 ? null : y.json();
+    if (y.status === 404 && o.yok) return null;
+    const m = await y.text();
+    if (y.status === 429 || (y.status === 403 && /rate limit|abuse/i.test(m))) { const sn = +y.headers.get('retry-after') || 60; if (k < 3 && sn <= 120 && y.headers.get('x-ratelimit-remaining') !== '0') { await bekle(sn * 1000); continue; } throw new Sinir('GitHub istek sınırı: ' + m.slice(0, 160)); }
+    if (y.status >= 500 && k < 4) { await bekle(4000 * (k + 1)); continue; }
+    throw new Error(y.status + ' ' + yol + ': ' + m.slice(0, 200));
+  }
+};
+const surum = l => api('/releases/tags/cep-' + l, {yok: true});
+const dosyalar = async s => { const a = []; for (let i = 1; ; i++) { const x = await api(`/releases/${s.id}/assets?per_page=100&page=${i}`); a.push(...x); if (x.length < 100) return a.filter(d => d.state === 'uploaded'); } };
+const ozetOku = async a => { const d = a.find(x => x.name === 'ozet.json'); return d ? api(d.url, {headers: {accept: 'application/octet-stream'}}) : {ozet: {}, kalan: 0}; };
+const beklenen = l => execFileSync('node', ['kaynak/rehber/pdf-uret.js'], {env: {...process.env, LISTE: '2', DIL: l, SURUMLU: '1'}, encoding: 'utf8'}).split('\n').filter(Boolean).map(x => x.split(' '));
+const koy = async (s, ad, veri, tur, eski) => {
+  const gec = eski ? 'gecici-' + ad : ad, u = `https://uploads.github.com/repos/${REPO}/releases/${s.id}/assets?name=${encodeURIComponent(gec)}`;
+  const y = await api(u, {method: 'POST', body: veri, headers: {'content-type': tur}});
+  if (eski) { await api('/releases/assets/' + eski.id, {method: 'DELETE', yok: true}); await api('/releases/assets/' + y.id, {method: 'PATCH', body: JSON.stringify({name: ad})}); }
+};
+const tamamlar = async () => { const o = {}; for (const l of DIL) { const s = await surum(l), v = new Set(s ? (await dosyalar(s)).map(d => d.name) : []), u = {};
+  for (const [iso, d] of beklenen(l)) u[iso] = (u[iso] !== false) && v.has(d); o[l] = Object.keys(u).filter(i => u[i]).sort(); } return o; };
+const dolu = l => beklenen(l).length > 0;
+
+(async () => {
+  const [, , is, l, yer] = process.argv;
+  if (is === 'plan') {
+    let d = (process.env.DILLER ? process.env.DILLER.split(',') : DIL).filter(x => DIL.includes(x) && dolu(x));
+    if (process.env.OLAY === 'schedule') { const k = []; for (const x of d) { const s = await surum(x); if (s && (await ozetOku(await dosyalar(s))).kalan > 0) k.push(x); } d = k; }
+    console.log(JSON.stringify(d));
+  } else if (is === 'eski') {
+    const s = await surum(l), a = s ? await dosyalar(s) : [], o = (await ozetOku(a)).ozet, v = new Set(a.map(d => d.name)), e = {};
+    Object.keys(o).filter(k => v.has(k)).forEach(k => e[k] = o[k]); fs.writeFileSync(yer, JSON.stringify(e)); console.log(l + ': sürümde ' + Object.keys(e).length + ' güncel kayıtlı PDF');
+  } else if (is === 'yukle') {
+    const s = await surum(l) || await api('/releases', {method: 'POST', body: JSON.stringify({tag_name: 'cep-' + l, target_commitish: 'main', name: 'Cep rehberleri (' + l + ')', body: 'VeroTrip cep rehberi PDF dosyaları. Otomatik yüklenir; elle silmeyin, verotrip.com indirme düğmeleri bu dosyalara bağlıdır.', make_latest: 'false'})});
+    const a = await dosyalar(s), v = new Map(a.map(d => [d.name, d])), y = JSON.parse(fs.readFileSync(path.join(yer, 'ozet.json'), 'utf8')), son = (await ozetOku(a)).ozet;
+    // Önceki koşu yarıda kesildiyse: aslı silinmiş geçici dosyaya asıl adı verilir, aslı duran silinir.
+    for (const d of a.filter(d => d.name.startsWith('gecici-'))) { const ad = d.name.slice(7); if (v.has(ad)) await api('/releases/assets/' + d.id, {method: 'DELETE', yok: true}); else { await api('/releases/assets/' + d.id, {method: 'PATCH', body: JSON.stringify({name: ad})}); v.set(ad, d); } }
+    let n = 0, dur = '', is2 = Object.keys(y.ozet); const kaydet = () => koy(s, 'ozet.json', JSON.stringify({ozet: son, kalan: y.kalan + is2.length - n}), 'application/json', v.get('ozet.json'));
+    try { for (const ad of is2) { delete son[ad]; await koy(s, ad, fs.readFileSync(path.join(yer, ad)), 'application/pdf', v.get(ad)); son[ad] = y.ozet[ad]; n++; } }
+    catch (e) { if (!(e instanceof Sinir)) { dur = e.message; process.exitCode = 1; } else dur = e.message; }
+    if (n || y.kalan || !v.has('ozet.json')) try { await kaydet(); } catch (e) { console.log('::warning::özet kaydedilemedi: ' + e.message); }
+    console.log(`${l}: ${n} PDF yüklendi, sonraki koşuya kalan ${y.kalan + is2.length - n}` + (dur ? ' (' + dur + ')' : ''));
+  } else if (is === 'dizin') {
+    const o = await tamamlar(); fs.writeFileSync(l || 'veri/ulke-rehber/pdf.json', JSON.stringify(o) + '\n'); console.log('Cep rehberi hazır ülke: ' + DIL.map(x => x + ' ' + o[x].length).join(', '));
+  } else if (is === 'yenile') {
+    for (const x of DIL) { const s = await surum(x); if (s && (await ozetOku(await dosyalar(s))).kalan > 0) { console.log('hayir'); return; } }
+    const o = await tamamlar(), y = await fetch('https://verotrip.com/veri/ulke-rehber/pdf.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    console.log(DIL.some(x => o[x].some(i => !(y[x] || []).includes(i))) ? 'evet' : 'hayir');
+  } else { console.error('Kullanım için dosyanın başına bakın'); process.exit(2); }
+})().catch(e => { console.error('::error::' + e.message); process.exit(1); });

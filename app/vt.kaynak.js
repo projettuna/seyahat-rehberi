@@ -720,9 +720,10 @@ const PDF_FARE = () => matchMedia("(pointer:fine)").matches;
 // Şehir ve rehberli ülke PDF'leri yayında önceden üretilir (kaynak/rehber/pdf-uret.js); düğme düz indirme bağlantısıdır, tek dokunuş.
 // Rehber çevirisi (Tuna 22.12 "kullanıcı hangi dilde görüntülüyorsa o dilde insin"): tr ve en ülke JSON'unda, öbür 9 dil veri/ulke-rehber/ceviri/<dil>/<ISO>.json
 // ({İngilizce metin: çeviri}, kaynak/rehber/ceviri.js). İngilizce metin değişince eski çeviri kendiliğinden devre dışı kalır, yerine güncel İngilizcesi görünür.
-// CVX = o dilin dizini: ulkeler (çevirisi biten), pdf (o dilde PDF'i yayında olan), sehir (şehir adları).
-let CVX = null;
-const cvIx = () => L==="tr" || L==="en" ? Promise.resolve(null) : rtGet("ulke-rehber/ceviri/"+L+"/index.json").then(d => CVX = d || {});
+// CVX = o dilin dizini: ulkeler (çevirisi biten), sehir (şehir adları). PDX = {dil: [ülkeler]}: cep rehberi GitHub sürüm dosyasında hazır olanlar;
+// yayın adımı yazar (kaynak/rehber/pdf-yukle.js dizin), depoda boştur: o zaman tr/en /pdf/ altından, öbür diller çeviri dizininden varsayılır.
+let CVX = null, PDX = null;
+const cvIx = () => Promise.all([L==="tr" || L==="en" ? null : rtGet("ulke-rehber/ceviri/"+L+"/index.json"), rtGet("ulke-rehber/pdf.json")]).then(([d, p]) => { CVX = d || {}; PDX = p || {}; });
 const cvVar = iso => !!(CVX && (CVX.ulkeler||[]).includes(iso));
 const shGet = () => Promise.all([rtGet("ulke-rehber/sehirler.json"), cvIx()]).then(([d]) => { const a = (CVX||{}).sehir || {}; if (d) (d.sehirler||[]).forEach(x => { const k = x.iso+":"+x.id; if (a[k] && x.ad) x.ad[L] = a[k]; }); return d; });
 /*CEVIRI-GEZ*/
@@ -731,9 +732,11 @@ const cvGez = (o, l, al, gec, ata) => { if (Array.isArray(o)) return o.forEach(x
   if (typeof o.en==="string") { if (!o[l] && o.en) (gec ? (o[l] = o.en) : al(o, l, o.en)); return; }
   Object.keys(o).forEach(k => { const v = o[k]; if (typeof v==="string") { if ((k==="ad_en" || k==="sehir_en") && v && !gec && !o[k.slice(0,-2)+l]) al(o, k.slice(0,-2)+l, v); } else cvGez(v, l, al, gec || k==="adres" || /kaynak/.test(k), k); }); };
 /*CEVIRI-GEZ-SON*/
-const PDFDIL = iso => L==="tr" || L==="en" ? L : (CVX && (CVX.pdf||[]).includes(iso)) ? L : "en";
-const PDFYER = "https://github.com/projettuna/seyahat-rehberi/releases/download/cep-"; // 9 dilin PDF'leri GitHub sürüm dosyasında (Pages paketi 1 GB sınırı); .github/workflows/pdf-dil.yml yükler
-const pdfUrl = (iso, id) => { const d = PDFDIL(iso), a = iso.toLowerCase()+(id?"-"+id:""); return d==="tr" || d==="en" ? "/pdf/"+d+"/"+a+(RS.from==="TR"&&(d==="tr"||!id)?"-tr":"")+".pdf" : PDFYER+d+"/VeroTrip-"+a+"-"+d+".pdf"; };
+const PDFYER = "https://github.com/projettuna/seyahat-rehberi/releases/download/cep-"; // PDF'ler GitHub sürüm dosyasında (Pages paketi 1 GB sınırı); .github/workflows/pdf-dil.yml yükler
+const pdfSur = (l, iso) => PDX && PDX[l] ? PDX[l].includes(iso) : l!=="tr" && l!=="en" && cvVar(iso);
+const PDFDIL = iso => L==="tr" || L==="en" || pdfSur(L, iso) ? L : "en";
+const pdfUrl = (iso, id) => { const d = PDFDIL(iso), a = iso.toLowerCase()+(id?"-"+id:""), tc = RS.from==="TR" && (d==="tr" || (d==="en" && !id));
+  return pdfSur(d, iso) ? PDFYER+d+"/VeroTrip-"+a+(tc?"-tc":"")+"-"+d+".pdf" : "/pdf/"+d+"/"+a+(tc?"-tr":"")+".pdf"; };
 // Çevirisi hazır olmayan ülkede düğme inecek dosyanın dilini açıkça yazar.
 const pdfDn = iso => PDFDIL(iso)===L ? "" : " · "+dilAd(PDFDIL(iso));
 // Tatil hatırlatıcısı (Tuna 6.12): tarih girilir, tarayıcıda .ics dosyası üretilir; telefon takvimi 30/7/1 gün kala hatırlatır.

@@ -1,6 +1,6 @@
 {
  "kontrol": "2026-12-22",
- "_not": "Her satırın 2027 tarihi 'url' sayfasında okundu (22.12.2026). Eklenmeyenler: resmî sayfası tarih yazmayan ya da çelişen etkinlikler.",
+ "_not": "Her satırın 2027 tarihi 'url' sayfasında okundu (22.12.2026). Eklenmeyenler: resmî sayfası tarih yazmayan ya da çelişen etkinlikler. q: GetYourGuide arama sözcüğü (etkinliğin şehri).",
  "etkinlik": [
   {
    "s": "2027-01-07",
@@ -19,7 +19,8 @@
     "tr": "Kentin yaz sanat festivali: tiyatro, müzik ve dans.",
     "en": "The city's summer arts festival, with theatre, music and dance."
    },
-   "url": "https://www.sydney.com/node/221345"
+   "url": "https://www.sydney.com/node/221345",
+   "q": "Sydney"
   },
   {
    "s": "2027-01-09",
@@ -57,7 +58,8 @@
     "tr": "Yılın ilk Grand Slam tenis turnuvası. Açılış haftası 11–16 Ocak, ana tablo 17–31 Ocak.",
     "en": "The first Grand Slam tennis tournament of the year. Opening Week 11–16 January, main draw 17–31 January."
    },
-   "url": "https://www.melbournepark.com.au/event/australian-open-2027/"
+   "url": "https://www.melbournepark.com.au/event/australian-open-2027/",
+   "q": "Melbourne"
   },
   {
    "s": "2027-01-18",
@@ -76,7 +78,8 @@
     "tr": "Yarışlar 22–24 Ocak: cuma Super G, cumartesi Streif inişi, pazar slalom.",
     "en": "Races on 22–24 January: Super G on Friday, the Streif downhill on Saturday, slalom on Sunday."
    },
-   "url": "https://www.kitzbuehel.com/en/all-highlight-events/hahnenkamm-race/"
+   "url": "https://www.kitzbuehel.com/en/all-highlight-events/hahnenkamm-race/",
+   "q": "Kitzbuhel"
   },
   {
    "s": "2027-01-23",
@@ -95,7 +98,8 @@
     "tr": "Maskeleri ve kostümleriyle bilinen karnaval; 9 Şubat Salı günü biter.",
     "en": "The carnival famous for its masks and costumes; it ends on Tuesday 9 February."
    },
-   "url": "https://www.carnevale.venezia.it/en/"
+   "url": "https://www.carnevale.venezia.it/en/",
+   "q": "Venice"
   },
   {
    "s": "2027-01-26",
@@ -133,7 +137,8 @@
     "tr": "İsveç Laponyası'nda kar festivali.",
     "en": "Snow festival in Swedish Lapland."
    },
-   "url": "https://kirunalapland.se/en/snow-festival/"
+   "url": "https://kirunalapland.se/en/snow-festival/",
+   "q": "Kiruna"
   },
   {
    "s": "2027-01-29",
@@ -152,7 +157,8 @@
     "tr": "Kanada başkent bölgesinin kış şenliği. Bazı etkinlikler ücretli.",
     "en": "Winter celebration in Canada's Capital Region. Some events are paid."
    },
-   "url": "https://www.canada.ca/en/canadian-heritage/campaigns/winterlude"
+   "url": "https://www.canada.ca/en/canadian-heritage/campaigns/winterlude",
+   "q": "Ottawa"
   },
   {
    "s": "2027-02-04",
@@ -171,7 +177,8 @@
     "tr": "Viyana balo sezonunun en ünlü gecesi.",
     "en": "The best-known night of Vienna's ball season."
    },
-   "url": "https://www.wien.info/en/music-stage-shows/dance/opera-ball-354680"
+   "url": "https://www.wien.info/en/music-stage-shows/dance/opera-ball-354680",
+   "q": "Vienna"
   },
   {
    "s": "2027-02-04",
@@ -190,7 +197,8 @@
     "tr": "Sokak karnavalı 4 Şubat Perşembe (Weiberfastnacht) başlar; büyük geçit günü Rosenmontag 8 Şubat Pazartesi.",
     "en": "Street carnival starts on Thursday 4 February (Weiberfastnacht); Rosenmontag, the main parade day, is Monday 8 February."
    },
-   "url": "https://www.koeln.de/karneval/wann-ist-karneval/"
+   "url": "https://www.koeln.de/karneval/wann-ist-karneval/",
+   "q": "Cologne"
   },
   {
    "s": "2027-02-04",
@@ -209,7 +217,8 @@
     "tr": "Kar ve buz heykelleri, üç ayrı alanda.",
     "en": "Snow and ice sculptures at three sites."
    },
-   "url": "https://www.sapporo.travel/ko/event/event-list/sapporo_snow_festival/"
+   "url": "https://www.sapporo.travel/ko/event/event-list/sapporo_snow_festival/",
+   "q": "Sapporo"
   },
   {
    "s": "2027-02-05",
@@ -228,7 +237,8 @@
     "tr": "Etkinliklere giriş kartı, karnavalın resmî simgesi olan Effigy.",
     "en": "The Effigy is the carnival's official pass for its winter activities."
    },
-   "url": "https://carnaval.qc.ca/en/"
+   "url": "https://carnaval.qc.ca/en/",
+   "q": "Quebec City"
   },
   {
    "s": "2027-02-06",
@@ -247,7 +257,8 @@
     "tr": "Karayip kıyısında dört gün süren karnaval, cumartesiden salıya.",
     "en": "Four days of carnival on the Caribbean coast, Saturday to Tuesday."
    },
-   "url": "https://www.carnavaldebarranquilla.org/"
+   "url": "https://www.carnavaldebarranquilla.org/",
+   "q": "Barranquilla"
   },
   {
    "s": "2027-02-07",
@@ -266,7 +277,8 @@
     "tr": "Samba okullarının ana geçitleri pazar, pazartesi ve salı.",
     "en": "The top samba schools parade on Sunday, Monday and Tuesday."
    },
-   "url": "https://liesa.org.br/"
+   "url": "https://liesa.org.br/",
+   "q": "Rio de Janeiro"
   },
   {
    "s": "2027-02-07",
@@ -323,7 +335,8 @@
     "tr": "Mardi Gras günü 9 Şubat Salı.",
     "en": "Mardi Gras day is Tuesday 9 February."
    },
-   "url": "https://www.neworleans.com/events/holidays-seasonal/mardi-gras/future-mardi-gras-dates"
+   "url": "https://www.neworleans.com/events/holidays-seasonal/mardi-gras/future-mardi-gras-dates",
+   "q": "New Orleans"
   },
   {
    "s": "2027-02-09",
@@ -342,7 +355,8 @@
     "tr": "2027 teması \"Vive l'Amour\" (Yaşasın aşk).",
     "en": "The 2027 theme is \"Vive l'Amour\" (Long live love)."
    },
-   "url": "https://www.explorenicecotedazur.com/en/event/carnaval-de-nice-2027-vive-lamour/"
+   "url": "https://www.explorenicecotedazur.com/en/event/carnaval-de-nice-2027-vive-lamour/",
+   "q": "Nice France"
   },
   {
    "s": "2027-02-10",
@@ -361,7 +375,8 @@
     "tr": "Berlin Uluslararası Film Festivali; ödül töreni 19 Şubat Cuma.",
     "en": "Berlin International Film Festival; the awards ceremony is on Friday 19 February."
    },
-   "url": "https://www.visitberlin.de/en/event/berlinale-2027"
+   "url": "https://www.visitberlin.de/en/event/berlinale-2027",
+   "q": "Berlin"
   },
   {
    "s": "2027-02-11",
@@ -380,7 +395,8 @@
     "tr": "Kuzey Kutup Dairesi'nin üstünde müzik festivali (Nordlysfestivalen).",
     "en": "Music festival above the Arctic Circle (Nordlysfestivalen)."
    },
-   "url": "https://www.nordlysfestivalen.no/en"
+   "url": "https://www.nordlysfestivalen.no/en",
+   "q": "Tromso"
   },
   {
    "s": "2027-02-13",
@@ -399,7 +415,8 @@
     "tr": "93. Fête du Citron. Ücretsiz girenler dahil herkesin bilet alması gerekir.",
     "en": "The 93rd Fête du Citron. Everyone needs an admission ticket, including those with free entry."
    },
-   "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/93rd-fete-du-citron-douce-france-menton-en-2915923/"
+   "url": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/93rd-fete-du-citron-douce-france-menton-en-2915923/",
+   "q": "Menton"
   },
   {
    "s": "2027-02-14",
@@ -418,7 +435,8 @@
     "tr": "Amerikan futbolu final maçı.",
     "en": "The American football championship game."
    },
-   "url": "https://www.nfl.com/news/super-bowl-lxi-event-info-overview"
+   "url": "https://www.nfl.com/news/super-bowl-lxi-event-info-overview",
+   "q": "Los Angeles"
   },
   {
    "s": "2027-02-15",
@@ -437,7 +455,8 @@
     "tr": "Pazartesi sabahı 04.00'te Morgenstreich ile başlar.",
     "en": "Starts with Morgenstreich at 4 am on Monday."
    },
-   "url": "https://www.basel.com/en/carnival-in-basel/dates-carnival-basel"
+   "url": "https://www.basel.com/en/carnival-in-basel/dates-carnival-basel",
+   "q": "Basel"
   },
   {
    "s": "2027-02-18",
@@ -456,7 +475,8 @@
     "tr": "Giriş ücretsiz ama bilet almak gerekir.",
     "en": "Free entry, but you need a ticket."
    },
-   "url": "https://www.aucklandnz.com/lantern"
+   "url": "https://www.aucklandnz.com/lantern",
+   "q": "Auckland"
   },
   {
    "s": "2027-02-19",
@@ -475,7 +495,8 @@
     "tr": "Singapur'un çok kültürlü büyük geçit töreni.",
     "en": "Singapore's large multicultural parade."
    },
-   "url": "https://chingay.gov.sg"
+   "url": "https://chingay.gov.sg",
+   "q": "Singapore"
   },
   {
    "s": "2027-02-19",
@@ -494,7 +515,8 @@
     "tr": "Tiyatro, komedi, müzik ve sirk gösterileriyle bir aylık sanat festivali.",
     "en": "A month-long arts festival with theatre, comedy, music and circus."
    },
-   "url": "https://avr.adelaidefringe.com.au/blog/events/key-dates"
+   "url": "https://avr.adelaidefringe.com.au/blog/events/key-dates",
+   "q": "Adelaide"
   },
   {
    "s": "2027-02-20",
@@ -532,7 +554,8 @@
     "tr": "Açık hava sahnesinde altı gece canlı müzik.",
     "en": "Six nights of live music at an open-air venue."
    },
-   "url": "https://chile.travel/en/events/vina-del-mar-festival-2027/"
+   "url": "https://chile.travel/en/events/vina-del-mar-festival-2027/",
+   "q": "Vina del Mar"
   },
   {
    "s": "2027-02-27",
@@ -551,7 +574,8 @@
     "tr": "Vía Blanca geçidi 5 Mart, Carrusel ve ana gösteri 6 Mart, tekrarı 7 Mart.",
     "en": "Vía Blanca parade on 5 March, Carrusel and the main show on 6 March, repeated on 7 March."
    },
-   "url": "https://www.argentina.travel/en/news/what-to-do-in-mendoza-during-the-2027-grape-harvest-festival"
+   "url": "https://www.argentina.travel/en/news/what-to-do-in-mendoza-during-the-2027-grape-harvest-festival",
+   "q": "Mendoza"
   },
   {
    "s": "2027-03-01",
@@ -570,7 +594,8 @@
     "tr": "1 Mart'tan itibaren her gün 14.00'te mascletà. Dev heykeller 16 Mart'ta kurulur, 19 Mart gecesi yakılır (Cremà).",
     "en": "Mascletà every day at 2 pm from 1 March. The giant figures go up on 16 March and burn on the night of 19 March (Cremà)."
    },
-   "url": "https://www.visitvalencia.com/en/events-valencia/fallas-2027-programme"
+   "url": "https://www.visitvalencia.com/en/events-valencia/fallas-2027-programme",
+   "q": "Valencia"
   },
   {
    "s": "2027-03-01",
@@ -589,7 +614,8 @@
     "tr": "Büyük mobil teknoloji fuarı. Barselona'ya gidiyorsan oteli erken ayır.",
     "en": "Major mobile technology trade show. Book hotels early if you are visiting Barcelona."
    },
-   "url": "https://www.gsma.com/about-us/regions/europe/gsma_events/mwc27-barcelona/"
+   "url": "https://www.gsma.com/about-us/regions/europe/gsma_events/mwc27-barcelona/",
+   "q": "Barcelona"
   },
   {
    "s": "2027-03-07",
@@ -608,7 +634,8 @@
     "tr": "Maraton 09.10'da Tokyo Büyükşehir Yönetimi binasından başlar.",
     "en": "The marathon starts at 9:10 am at the Tokyo Metropolitan Government Building."
    },
-   "url": "https://www.marathon.tokyo/en/about/outline/"
+   "url": "https://www.marathon.tokyo/en/about/outline/",
+   "q": "Tokyo"
   },
   {
    "s": "2027-03-12",
@@ -627,7 +654,8 @@
     "tr": "2027 sezonunun ilk yarışı.",
     "en": "The first race of the 2027 season."
    },
-   "url": "https://www.formula1.com/en/racing/2027"
+   "url": "https://www.formula1.com/en/racing/2027",
+   "q": "Bahrain"
   },
   {
    "s": "2027-03-13",
@@ -646,7 +674,8 @@
     "tr": "Pasifik adalarının kültür festivali. Giriş ücretsiz.",
     "en": "Festival of Pacific island cultures. Free entry."
    },
-   "url": "https://www.aucklandnz.com/pasifika"
+   "url": "https://www.aucklandnz.com/pasifika",
+   "q": "Auckland"
   },
   {
    "s": "2027-03-13",
@@ -665,7 +694,8 @@
     "tr": "Büyük geçit 17 Mart Çarşamba 12.00'de Parnell Meydanı'ndan başlar.",
     "en": "The parade starts at 12 noon on Wednesday 17 March from Parnell Square."
    },
-   "url": "https://stpatricksfestival.ie/the-parade"
+   "url": "https://stpatricksfestival.ie/the-parade",
+   "q": "Dublin"
   },
   {
    "s": "2027-03-14",
@@ -684,7 +714,8 @@
     "tr": "Büyük katılımlı yol bisikleti etkinliği. O gün araçla dolaşacaksan yol kapanışlarını kontrol et.",
     "en": "Mass-participation road cycling event. If you are driving that day, check for road closures."
    },
-   "url": "https://capetowncycletour.com/"
+   "url": "https://capetowncycletour.com/",
+   "q": "Cape Town"
   },
   {
    "s": "2027-03-15",
@@ -703,7 +734,8 @@
     "tr": "Müzik, film ve teknoloji festivali.",
     "en": "Music, film and technology festival."
    },
-   "url": "https://sxsw.com/?p=182688"
+   "url": "https://sxsw.com/?p=182688",
+   "q": "Austin Texas"
   },
   {
    "s": "2027-03-16",
@@ -722,7 +754,8 @@
     "tr": "Büyük seyahat sektörü fuarı. O günlerde Berlin otelleri dolabilir.",
     "en": "Major travel trade show. Berlin hotels can fill up on these days."
    },
-   "url": "https://www.itb.com/en/press/press-releases/news_32001.html"
+   "url": "https://www.itb.com/en/press/press-releases/news_32001.html",
+   "q": "Berlin"
   },
   {
    "s": "2027-03-18",
@@ -741,7 +774,8 @@
     "tr": "Bahçe yılda yalnız bu haftalarda açık.",
     "en": "The garden is open only during these weeks each year."
    },
-   "url": "https://keukenhof.nl/en/frequently-asked-questions"
+   "url": "https://keukenhof.nl/en/frequently-asked-questions",
+   "q": "Amsterdam"
   },
   {
    "s": "2027-03-19",
@@ -779,7 +813,8 @@
     "tr": "Afrika müziği festivali.",
     "en": "African music festival."
    },
-   "url": "https://busaramusic.org"
+   "url": "https://busaramusic.org",
+   "q": "Zanzibar"
   }
  ],
  "tatil": [

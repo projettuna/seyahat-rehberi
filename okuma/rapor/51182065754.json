@@ -1,0 +1,685 @@
+{
+ "tarih": "2026-12-22T22:07:51.434Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "r-BN-1ggp0zb",
+   "url": "https://www.visitsoutheastasia.travel/top-sights/sultan-omar-ali-saifuddien-mosque/",
+   "neden": "engel/bot sayfası"
+  },
+  {
+   "id": "r-GT-a5a1lt",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-guatemala-city",
+   "neden": "HTTP 410"
+  },
+  {
+   "id": "r-CV-17w23am",
+   "url": "https://whc.unesco.org/en/list/1310",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-1ls8e9l",
+   "url": "https://magicalkenya.com/city/mombasa/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-GT-1kibyvg",
+   "url": "https://whc.unesco.org/en/list/65/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-350l3g",
+   "url": "https://magicalkenya.com/place-to-go/diani/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CV-1xtar2q",
+   "url": "https://www.visit-caboverde.com/en/islands/sal-island",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-VC-1mu66cv",
+   "url": "https://www.gov.uk/foreign-travel-advice/saint-vincent-and-the-grenadines/getting-help",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-GT-1wo9556",
+   "url": "https://whc.unesco.org/en/list/64/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-VC-36xgcz",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/st-vincent-and-the-grenadines",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-KE-2dd2k6",
+   "url": "https://magicalkenya.com/maasai-mara/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TW-1izejoo",
+   "url": "https://www.travel.taipei/en/attraction/details/487",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-1ta9iv6",
+   "url": "https://whc.unesco.org/en/list/156",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-p2g4r",
+   "url": "https://magicalkenya.com/experience/swahili-dishes/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-ET-1t26flo",
+   "url": "https://travel.state.gov/en/international-travel/travel-advisories/ethiopia.html",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-TW-9k3fps",
+   "url": "https://www.travel.taipei/en/information/taoyuanmetro",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KZ-b570iq",
+   "url": "https://whc.unesco.org/en/list/1145",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NG-oqclh5",
+   "url": "https://travel.state.gov/en/international-travel/travel-advisories/nigeria.html",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-fhjcus",
+   "url": "https://montsame.mn/en/read/131014",
+   "neden": "çok kısa metin (76 karakter)"
+  },
+  {
+   "id": "r-CV-1h26x5k",
+   "url": "https://www.visit-caboverde.com/en/islands/santiago-island",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-CV-1c8gipr",
+   "url": "https://legacy.trade.gov/mas/ian/ECW/all.html",
+   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://legacy.trade.gov/mas/ian/ECW/all.html"
+  },
+  {
+   "id": "r-KZ-ad4she",
+   "url": "https://whc.unesco.org/en/list/1693",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-ET-q6lgfv",
+   "url": "https://addisababa-be.mfa.gov.tr/",
+   "neden": "çok kısa metin (144 karakter)"
+  },
+  {
+   "id": "r-MN-6qitvm",
+   "url": "https://montsame.mn/en/read/136726",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KZ-9ayiaq",
+   "url": "https://whc.unesco.org/en/list/1103",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-1c12d3p",
+   "url": "https://www.smartraveller.gov.au/destinations/asia/mongolia",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.smartraveller.gov.au/destinations/asia/mongolia"
+  },
+  {
+   "id": "r-TW-ja0k2w",
+   "url": "https://www.npm.gov.tw/Articles.aspx?sno=02007004&l=2",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-VC-1q3vj18",
+   "url": "https://www.onecaribbean.org/destinations/st-vincent-the-grenadines/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.onecaribbean.org/destinations/st-vincent-the-grenadines/"
+  },
+  {
+   "id": "r-MN-1vvbxmv",
+   "url": "https://www.montsame.mn/en/read/290461",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KZ-cdv6sc",
+   "url": "https://whc.unesco.org/en/list/1102",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CV-ijfn3l",
+   "url": "https://www.visit-caboverde.com/en/islands/sao-vicente-island",
+   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.visit-caboverde.com/en/islands/sao-vicente-island"
+  },
+  {
+   "id": "r-KZ-3n7ks0",
+   "url": "https://whc.unesco.org/en/list/1103/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-ahj9zd",
+   "url": "https://whc.unesco.org/en/list/1081",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-6rk1md",
+   "url": "https://whc.unesco.org/document/151692",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CV-1cqoptl",
+   "url": "https://www.visit-caboverde.com/en/islands",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-SN-43ftaa",
+   "url": "https://whc.unesco.org/en/list/26",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SN-pvrkul",
+   "url": "https://whc.unesco.org/en/list/1359",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-SN-1xm6lyu",
+   "url": "https://whc.unesco.org/en/list/956",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-CV-2mye3e",
+   "url": "https://www.visit-caboverde.com/en/islands/fogo-island",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "r-BN-7zb8oe",
+   "url": "https://www.gov.uk/foreign-travel-advice/brunei/safety-and-security"
+  },
+  {
+   "id": "r-KZ-1p27ec4",
+   "url": "https://en.wikipedia.org/wiki/Kazakhstan"
+  },
+  {
+   "id": "r-BN-6f8ut",
+   "url": "https://www.gov.uk/foreign-travel-advice/brunei/entry-requirements"
+  },
+  {
+   "id": "r-BN-1fubjm7",
+   "url": "https://www.gov.uk/foreign-travel-advice/brunei/getting-help"
+  },
+  {
+   "id": "r-KZ-1xorwoz",
+   "url": "https://en.wikipedia.org/wiki/Almaty"
+  },
+  {
+   "id": "r-BZ-gtwwv9",
+   "url": "https://www.gov.uk/foreign-travel-advice/belize/safety-and-security"
+  },
+  {
+   "id": "r-BZ-cc2r9f",
+   "url": "https://www.gov.uk/foreign-travel-advice/belize/getting-help"
+  },
+  {
+   "id": "r-KZ-2f4m04",
+   "url": "https://en.wikipedia.org/wiki/Turkistan_(city)"
+  },
+  {
+   "id": "r-BZ-2lr63m",
+   "url": "https://whc.unesco.org/en/list/764/"
+  },
+  {
+   "id": "r-BZ-x0ti7z",
+   "url": "https://www.gov.uk/foreign-travel-advice/belize/entry-requirements"
+  },
+  {
+   "id": "r-CV-t64wbc",
+   "url": "https://www.gov.uk/foreign-travel-advice/cape-verde/safety-and-security"
+  },
+  {
+   "id": "r-TW-82cil0",
+   "url": "https://en.wikipedia.org/wiki/Taiwan"
+  },
+  {
+   "id": "r-CV-1hp60c3",
+   "url": "https://www.gov.uk/foreign-travel-advice/cape-verde/getting-help"
+  },
+  {
+   "id": "r-CV-w9hq7j",
+   "url": "https://www.gov.uk/foreign-travel-advice/cape-verde/entry-requirements"
+  },
+  {
+   "id": "r-CV-boz2zr",
+   "url": "https://www.gov.uk/foreign-travel-advice/cape-verde/health"
+  },
+  {
+   "id": "r-TW-o83ufo",
+   "url": "https://en.wikipedia.org/wiki/Taipei"
+  },
+  {
+   "id": "r-KE-u7kqhu",
+   "url": "https://magicalkenya.com/city/nairobi/"
+  },
+  {
+   "id": "r-ET-12qp0iz",
+   "url": "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help"
+  },
+  {
+   "id": "r-ET-dfj0su",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-addis-ababa"
+  },
+  {
+   "id": "r-ET-cgmmhh",
+   "url": "https://www.gov.uk/foreign-travel-advice/ethiopia"
+  },
+  {
+   "id": "r-BN-27vh7h",
+   "url": "https://www.visitsoutheastasia.travel/activity/tour-the-kampong-ayer-water-village/"
+  },
+  {
+   "id": "r-ET-qgoyjj",
+   "url": "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security"
+  },
+  {
+   "id": "r-BN-1tx4ic9",
+   "url": "https://travel.gc.ca/destinations/brunei"
+  },
+  {
+   "id": "r-ET-a7tjrm",
+   "url": "https://www.gov.uk/foreign-travel-advice/ethiopia/health"
+  },
+  {
+   "id": "r-ET-1ghh020",
+   "url": "https://www.gov.uk/foreign-travel-advice/ethiopia/entry-requirements"
+  },
+  {
+   "id": "r-BN-y6448m",
+   "url": "https://www.visitsoutheastasia.travel/activity/plunge-deep-into-the-jungle-at-ulu-temburong/"
+  },
+  {
+   "id": "r-GT-dvrf7b",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala/safety-and-security"
+  },
+  {
+   "id": "r-ET-t5aagz",
+   "url": "https://travel.gc.ca/destinations/ethiopia"
+  },
+  {
+   "id": "r-GT-q5cogt",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala/getting-help"
+  },
+  {
+   "id": "r-BN-i4q56e",
+   "url": "https://www.visitsoutheastasia.travel/guides/cultural-wonders-of-brunei-darussalam/"
+  },
+  {
+   "id": "r-GT-9yfuwd",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala"
+  },
+  {
+   "id": "r-BN-n4waex",
+   "url": "https://www.visitsoutheastasia.travel/guides/dining-in-brunei/"
+  },
+  {
+   "id": "r-NG-1rydvhg",
+   "url": "https://travel.gc.ca/destinations/nigeria"
+  },
+  {
+   "id": "r-GT-11c347c",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements"
+  },
+  {
+   "id": "r-CV-qgej71",
+   "url": "https://worldweather.wmo.int/en/json/196_en.json"
+  },
+  {
+   "id": "r-KE-zcgeov",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security"
+  },
+  {
+   "id": "r-PG-ca0oa3",
+   "url": "https://travel.gc.ca/destinations/papua-new-guinea"
+  },
+  {
+   "id": "r-KE-9tj09w",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya/getting-help"
+  },
+  {
+   "id": "r-KE-31mok6",
+   "url": "https://worldweather.wmo.int/en/json/251_en.json"
+  },
+  {
+   "id": "r-KE-17w9nzz",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-nairobi"
+  },
+  {
+   "id": "r-KE-1iopyw1",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya"
+  },
+  {
+   "id": "r-PG-1l1eyys",
+   "url": "https://worldweather.wmo.int/en/json/1246_en.json"
+  },
+  {
+   "id": "r-KE-1h6on5r",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements"
+  },
+  {
+   "id": "r-SN-11uz4y1",
+   "url": "https://worldweather.wmo.int/en/json/244_en.json"
+  },
+  {
+   "id": "r-KZ-c316dp",
+   "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/safety-and-security"
+  },
+  {
+   "id": "r-KZ-zf3uki",
+   "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/entry-requirements"
+  },
+  {
+   "id": "r-KZ-j39q",
+   "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/getting-help"
+  },
+  {
+   "id": "r-MN-vdoico",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia/safety-and-security"
+  },
+  {
+   "id": "r-MN-14min5v",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia/entry-requirements"
+  },
+  {
+   "id": "r-MN-1jwvh52",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia"
+  },
+  {
+   "id": "r-KZ-ibb6nz",
+   "url": "https://www.anwb.nl/vakantie/kazachstan/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-MN-h67u2y",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia/getting-help"
+  },
+  {
+   "id": "r-NG-nw231j",
+   "url": "https://www.gov.uk/foreign-travel-advice/nigeria/getting-help"
+  },
+  {
+   "id": "r-NG-11ojs8j",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-abuja"
+  },
+  {
+   "id": "r-NG-1onmbwu",
+   "url": "https://www.gov.uk/foreign-travel-advice/nigeria"
+  },
+  {
+   "id": "r-NG-pfixiv",
+   "url": "https://www.gov.uk/foreign-travel-advice/nigeria/safety-and-security"
+  },
+  {
+   "id": "r-MN-4gm2pc",
+   "url": "https://www.anwb.nl/vakantie/mongolie/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-NG-sla42u",
+   "url": "https://www.gov.uk/foreign-travel-advice/nigeria/entry-requirements"
+  },
+  {
+   "id": "r-PG-1b19ykz",
+   "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/getting-help"
+  },
+  {
+   "id": "r-BZ-tn2hr1",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/belize"
+  },
+  {
+   "id": "r-PG-1h4hait",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-port-moresby"
+  },
+  {
+   "id": "r-TW-15hpdiz",
+   "url": "https://www.anwb.nl/vakantie/taiwan/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-PG-1rshf1n",
+   "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea"
+  },
+  {
+   "id": "r-PG-1quhl98",
+   "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/entry-requirements"
+  },
+  {
+   "id": "r-PG-1d51sng",
+   "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/regional-risks"
+  },
+  {
+   "id": "r-PG-ffz0z0",
+   "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/safety-and-security"
+  },
+  {
+   "id": "r-SN-h1i7uf",
+   "url": "https://www.visitezlesenegal.com/en/saint-louis/"
+  },
+  {
+   "id": "r-SN-79e0sy",
+   "url": "https://www.gov.uk/foreign-travel-advice/senegal/safety-and-security"
+  },
+  {
+   "id": "r-SN-ow6uru",
+   "url": "https://www.gov.uk/foreign-travel-advice/senegal/getting-help"
+  },
+  {
+   "id": "r-SN-s5tn0h",
+   "url": "https://www.visitezlesenegal.com/en/quoi-faire/gastronomie/"
+  },
+  {
+   "id": "r-SN-xjzter",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-dakar"
+  },
+  {
+   "id": "r-SN-1vt7y6j",
+   "url": "https://www.gov.uk/foreign-travel-advice/senegal/entry-requirements"
+  },
+  {
+   "id": "r-SN-1sb343a",
+   "url": "https://www.visitezlesenegal.com/en/destinations/dakar/ile-de-goree/"
+  },
+  {
+   "id": "r-TW-fh1gq9",
+   "url": "https://www.gov.uk/foreign-travel-advice/taiwan/safety-and-security"
+  },
+  {
+   "id": "r-TW-188p10b",
+   "url": "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements"
+  },
+  {
+   "id": "r-TW-y9h710",
+   "url": "https://www.gov.uk/foreign-travel-advice/taiwan/health"
+  },
+  {
+   "id": "r-TW-1q20zgz",
+   "url": "https://www.travel.taipei/en/attraction/details/445"
+  },
+  {
+   "id": "r-TW-1ixks1q",
+   "url": "https://www.gov.uk/foreign-travel-advice/taiwan/getting-help"
+  },
+  {
+   "id": "r-VC-10u80rd",
+   "url": "https://www.gov.uk/foreign-travel-advice/st-vincent-and-the-grenadines/safety-and-security"
+  },
+  {
+   "id": "r-VC-1maoape",
+   "url": "https://www.gov.uk/foreign-travel-advice/st-vincent-and-the-grenadines/entry-requirements"
+  },
+  {
+   "id": "r-GT-rduaeg",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/guatemala"
+  },
+  {
+   "id": "r-CV-74gd66",
+   "url": "https://visasnews.com/en/cape-verde-e-visa-in-the-works-for-91-countries-as-ease-airport-fee-rises-to-44/"
+  },
+  {
+   "id": "r-MN-161auve",
+   "url": "https://visasnews.com/en/china-mongolia-south-korea-visa-exemptions-set-to-expire-at-the-end-of-2026/"
+  },
+  {
+   "id": "r-TW-1hnwsz0",
+   "url": "https://eng.taiwan.net.tw/m1.aspx?sno=0002114"
+  },
+  {
+   "id": "r-KE-rktl4d",
+   "url": "https://museums.or.ke/wp-content/uploads/2026/04/Revision-of-NMK-admission-fees-2026-Website.pdf"
+  },
+  {
+   "id": "r-KE-f1bxwq",
+   "url": "https://museums.or.ke/our-rates/"
+  },
+  {
+   "id": "r-KE-1gy1thq",
+   "url": "https://krc.co.ke/wp-content/uploads/2026/01/Madaraka-Express-Passenger-Service-Train-Schedule.pdf"
+  },
+  {
+   "id": "r-KE-9tom4a",
+   "url": "https://krc.co.ke/wp-content/uploads/2025/07/Nairobi-Commuter-Rail-Bus-Schedules.pdf"
+  },
+  {
+   "id": "r-KZ-11wc0pj",
+   "url": "https://kazakhstan.travel/en/attractions/400"
+  },
+  {
+   "id": "r-KZ-1vghaox",
+   "url": "https://oq.gov.kz/en/abai/sharyn-shatqaly"
+  },
+  {
+   "id": "r-KZ-18hioz1",
+   "url": "https://kazakhstan.travel/en/attractions/68"
+  },
+  {
+   "id": "r-TW-ljhxk7",
+   "url": "https://eng.taiwan.net.tw/m1.aspx?id=250&sno=0002016"
+  },
+  {
+   "id": "r-KZ-ek4xfz",
+   "url": "https://oq.gov.kz/en/abai/qazaq-taghamdary"
+  },
+  {
+   "id": "r-MN-t16e6b",
+   "url": "https://en.ulaanbaatar-airport.mn/public-transportation-service"
+  },
+  {
+   "id": "r-MN-2dmqtc",
+   "url": "https://en.ulaanbaatar-airport.mn/vip-taxi"
+  },
+  {
+   "id": "r-BN-rps95a",
+   "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+  },
+  {
+   "id": "r-BN-8qouop",
+   "url": "https://www.trade.gov/country-commercial-guides/brunei-business-travel"
+  },
+  {
+   "id": "r-BN-ohgkzs",
+   "url": "https://cdn.who.int/media/docs/default-source/travel-and-health/countries-with-risk-of-yellow-fever-transmission.pdf?sfvrsn=bf42ac59_4&download=true"
+  },
+  {
+   "id": "r-BN-1sp4ejj",
+   "url": "https://www.wikidata.org/"
+  },
+  {
+   "id": "r-CV-1r45msw",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "id": "r-CV-11rluyd",
+   "url": "https://cv.usembassy.gov/"
+  },
+  {
+   "id": "r-ET-1yhlvaw",
+   "url": "https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa"
+  },
+  {
+   "id": "r-TW-1xsppi2",
+   "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0024013"
+  },
+  {
+   "id": "r-CV-jj5z7w",
+   "url": "https://www.gov.cv/en/paises-com-visto-obrigatorio-para-cabo-verde"
+  },
+  {
+   "id": "r-KE-buz1h2",
+   "url": "https://www.maratriangle.org/conservation-fees-1"
+  },
+  {
+   "id": "r-GT-96c7v1",
+   "url": "https://guatemala-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-KE-5fsx4c",
+   "url": "https://ke.usembassy.gov/contact/"
+  },
+  {
+   "id": "r-KE-qxl07y",
+   "url": "https://etakenya.go.ke/how-to-apply"
+  },
+  {
+   "id": "r-KE-1fgwkio",
+   "url": "https://nairobi-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-KE-k9g0uv",
+   "url": "https://www.giraffecentre.org/faqs/"
+  },
+  {
+   "id": "r-KE-7ekcdp",
+   "url": "https://kws.go.ke/park/nairobi-national-park/"
+  },
+  {
+   "id": "r-MN-1ioippm",
+   "url": "https://eurasianet.org/the-dumpling-that-conquered-mongolia"
+  },
+  {
+   "id": "r-MN-1hfamg4",
+   "url": "https://chinggismuseum.com/en/visit"
+  },
+  {
+   "id": "r-MN-rmbsy6",
+   "url": "https://amp.cnn.com/cnn/travel/best-mongolia-foods-cmd"
+  },
+  {
+   "id": "r-PG-1upwg6w",
+   "url": "https://pg.usembassy.gov/"
+  },
+  {
+   "id": "r-NG-1cr886t",
+   "url": "https://abuja-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-SN-1l3553q",
+   "url": "https://visitezlesenegal.com/en/destinations/dakar/"
+  },
+  {
+   "id": "r-VC-3xdzyk",
+   "url": "https://discoversvg.com/what-to-do/yachting/"
+  },
+  {
+   "id": "r-TW-1n33y9y",
+   "url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html"
+  },
+  {
+   "id": "r-TW-wibm00",
+   "url": "https://www.taipei-101.com.tw/en/observatory/ticket"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

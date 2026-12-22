@@ -1112,7 +1112,8 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
     if (navigator.share) navigator.share({title:kyu(2), text:tx}).catch(()=>{}); else if (navigator.clipboard) navigator.clipboard.writeText(tx).then(ok, ()=>{}); } });
 window.addEventListener("storage", e => { if (e.key==="vt-yer") kyApply(); });
 try { new MutationObserver(()=>{ if (document.querySelector(".kyb:not([data-g]),[data-kyx]:not([data-im])")) { document.querySelectorAll(".kyb:not([data-g])").forEach(b=>{ b.dataset.g = 1; }); kyApply(); } }).observe(document.documentElement, {childList:true, subtree:true}); } catch(e) {}
-const gq = b => ((b && (b.ad_en||b.harita))||"").split(",")[0].replace(/\s*\(.*\)$/,"");
+// bolge.tursuz: GetYourGuide ve Viator araması bu şehir için tur vermiyor (Dedeağaç'ta Mısır İskenderiyesi çıkıyordu, 22.12.2026); tur bağlantısı çizilmez.
+const gq = b => b && b.tursuz ? "" : ((b && (b.ad_en||b.harita))||"").split(",")[0].replace(/\s*\(.*\)$/,"");
 const gyg = (q, iso, ad, k) => q && ad && !/^(RU|BY|UA)$/.test(iso) ? '<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="https://www.getyourguide.com/s/?q='+encodeURIComponent(k==="yemek"?q+" food tour":q)+'&amp;partner_id=JYHSFHC&amp;utm_medium=online_publisher&amp;cmp='+iso.toLowerCase()+'" target="_blank" rel="sponsored nofollow noopener">'+esc(fmt(zu(k==="yemek"?"gygYemek":"gygT"),{s:ad}))+' ↗</a></p>' : '';
 // Elle seçilmiş Viator turu olmayan şehirde Viator'un kendi şehir araması.
 const vara = (b, iso, ad) => { const q = gq(b); return q && ad && !/^(RU|BY|UA)$/.test(iso) ? '<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="https://www.viator.com/searchResults/all?text='+encodeURIComponent(q)+'+tours&amp;pid=P00334896&amp;mcid=42383&amp;medium=link&amp;campaign='+iso.toLowerCase()+'-'+sKey(b)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(fmt(zu("turGenel"),{s:ad}))+' ↗</a></p>' : ""; };

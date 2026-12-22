@@ -16,6 +16,8 @@ ARAC = [
                       'en': ('World events calendar', 'Enter your travel dates and see which carnivals, festivals and sports events take place around the world. The first period is January–March 2027. Every date links to the organiser or official tourism body.')}),
     ('airport-to-city', {'tr': ('Havalimanından şehir merkezine ulaşım', 'Avrupa\'nın en yoğun havalimanlarından 25\'inde tren, metro, otobüs ve taksiyi süre ve fiyatla yan yana gör. Bütün bilgiler resmî sayfalardan; kaynak ve kontrol tarihi yazılı.'),
                          'en': ('Airport to city centre', 'Compare train, metro, bus and taxi by time and price at 25 of Europe\'s busiest airports. Everything comes from official pages, with sources and a check date.')}),
+    ('city-pass-calculator', {'tr': ('Şehir kartı hesaplayıcı', "Paris Museum Pass ve Roma Pass değer mi? Gezeceğin yerleri işaretle, tek tek biletle kartın fiyatını yan yana gör."),
+                              'en': ('City pass calculator', 'Are the Paris Museum Pass and Roma Pass worth it? Tick the sights you plan to see and compare single tickets with the pass.')}),
     ('europe-vignettes', {'tr': ('Avrupa vinyet fiyatları', "Avusturya, İsviçre, Slovenya, Macaristan ve beş ülke daha: otomobil vinyeti kaç para, kaç gün geçerli, resmî satış sayfası hangisi? Gün sayını yaz, en uygun vinyeti gör."),
                           'en': ('Europe vignette prices', 'Austria, Switzerland, Slovenia, Hungary and five more countries: what a car vignette costs, how long it lasts and which sales page is official. Enter your number of days to see the best option.')})
 ]
@@ -30,5 +32,6 @@ for l in ('tr', 'en'):
     g = CSS + "<style>.arac-kutu h2{margin-top:0;padding-top:0;border:0}</style>" + f'<p>{html.escape(t["giris"])}</p>' + ''.join(
         f'<div class="arac-kutu"><h2><a href="/{l}/{s}/">{html.escape(d[l][0])}</a></h2><p>{html.escape(d[l][1])}</p><p><a href="/{l}/{s}/">{t["ac"]} →</a></p></div>' for s, d in ARAC)
     ld = [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/{s}/", "name": d[l][0]} for i, (s, d) in enumerate(ARAC)]}]
+    g += f'<p><a href="/{l}/guides/">{"Gezi türüne göre rehberler: çocukla, çift olarak, az bütçeyle" if l == "tr" else "Guides by trip type: with kids, as a couple, on a budget"} →</a></p>'
     sayfa(R, l, SLUG, t, g, ld)
 sitemap(R, SLUG)

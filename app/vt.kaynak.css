@@ -1467,3 +1467,28 @@ html[dir=rtl] .cblock :is(p,li,td,h3,b,i,dd,summary){unicode-bidi:plaintext}
 body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
 /* 1024-1360 px: pasaport çipinde "değiştir" sözcüğü gizlenir, logo menüye binmez, arama ipucu kesilmez (açılır liste aynen çalışır). */
 @media (min-width:1024px) and (max-width:1360px){.top .ppchip:has(+.pptur) :is(.pcd,.pcc){display:none!important}}
+.ilk60 li.gen{grid-column:1/-1}
+.zbil{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;font-size:14px}
+.zbil a{font-weight:600;display:inline-flex;align-items:center;min-height:24px}
+.zsaat{font-size:13px;color:var(--muted,#666)}
+.gzr{margin:14px 0;font-weight:600}.gzr a{display:inline-block;min-height:24px}
+@media print{.gzr,.zbil{display:none}}
+
+.ikc{margin:14px 0 4px}
+.kyp{margin:6px 0 0}.kyb,.kya button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line,#c9d6df);background:transparent;color:var(--link,#0b5cad);cursor:pointer}
+.kyb[aria-pressed="true"]{border-color:currentColor}
+.kybx{margin:18px 0;padding:16px 18px;border:1px solid var(--line,#c9d6df);border-radius:var(--r-m,16px);background:var(--surface,#fff)}.kybx[hidden]{display:none}
+.kybx h3{margin:0 0 6px}.kybx .kys{margin:10px 0 2px;font-weight:600}.kybx ul{list-style:none;margin:0;padding:0}
+.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
+.kybx li button{font:inherit;font-size:20px;line-height:1;width:36px;height:36px;border:0;background:transparent;color:inherit;cursor:pointer}
+.kya{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 6px}
+@media print{.kyp,.kya,.kybx li button{display:none}}
+/* Priz tipi fotoğrafları (Tuna 22.12.2026) */
+.prz{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0}
+.prz figure{margin:0;width:calc(50% - 5px);max-width:150px}
+.prz img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.prz figcaption{font-size:13px;font-weight:600;margin-top:4px;text-align:center}
+.ilk60 .prz{gap:8px;margin-top:6px}
+.ilk60 .prz figure{width:112px}
+.zcards .przk{font-size:12.5px;opacity:.8}
+.zcards.zpara>li:not(:has(img))::before{display:none!important}

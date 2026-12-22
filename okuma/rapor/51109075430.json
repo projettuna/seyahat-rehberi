@@ -1,0 +1,914 @@
+{
+ "tarih": "2026-12-22T16:28:17.893Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "r-GT-a5a1lt",
+   "url": "https://www.gov.uk/world/organisations/british-embassy-guatemala-city",
+   "neden": "HTTP 410"
+  },
+  {
+   "id": "r-JM-7gzh68",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-kingston",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-GT-1wo9556",
+   "url": "https://whc.unesco.org/en/list/64/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-1ls8e9l",
+   "url": "https://magicalkenya.com/city/mombasa/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KN-cuvtke",
+   "url": "https://www.gov.uk/foreign-travel-advice/saint-kitts-and-nevis/getting-help",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-HN-3f5yxk",
+   "url": "https://whc.unesco.org/en/list/129/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LC-lo3unv",
+   "url": "https://www.gov.uk/foreign-travel-advice/saint-lucia/getting-help",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-KE-350l3g",
+   "url": "https://magicalkenya.com/place-to-go/diani/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-JM-1nkzkj6",
+   "url": "https://whc.unesco.org/en/list/1356/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-2dd2k6",
+   "url": "https://magicalkenya.com/maasai-mara/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LC-gz900u",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/st-lucia",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-KE-1ta9iv6",
+   "url": "https://whc.unesco.org/en/list/156",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-p2g4r",
+   "url": "https://magicalkenya.com/experience/swahili-dishes/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KG-110acw7",
+   "url": "https://whc.unesco.org/en/tentativelists/5518/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KG-7x34n5",
+   "url": "https://whc.unesco.org/en/list/1230",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-fhjcus",
+   "url": "https://montsame.mn/en/read/131014",
+   "neden": "çok kısa metin (76 karakter)"
+  },
+  {
+   "id": "r-NA-5lbm1x",
+   "url": "https://visitnamibia.com.na/uniquely-namibian-food",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "r-KH-64qk1",
+   "url": "https://whc.unesco.org/en/list/668",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-GY-r9tgeg",
+   "url": "https://www.onecaribbean.org/destinations/guyana/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.onecaribbean.org/destinations/guyana/"
+  },
+  {
+   "id": "r-GT-96c7v1",
+   "url": "https://guatemala-be.mfa.gov.tr/",
+   "neden": "çok kısa metin (144 karakter)"
+  },
+  {
+   "id": "r-GY-15fpgza",
+   "url": "https://guyanatourism.com/georgetown-city-tour/",
+   "neden": "HTTP 502"
+  },
+  {
+   "id": "r-MN-6qitvm",
+   "url": "https://montsame.mn/en/read/136726",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-JM-uwv9qz",
+   "url": "https://www.visitjamaica.com/things-to-do/",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "r-KH-1ronvsi",
+   "url": "https://whc.unesco.org/en/list/1748",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KE-1c8gipr",
+   "url": "https://legacy.trade.gov/mas/ian/ECW/all.html",
+   "neden": "Error: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://legacy.trade.gov/mas/ian/ECW/all.html"
+  },
+  {
+   "id": "r-KW-1jy29ki",
+   "url": "https://e.gov.kw/sites/kgoenglish/Pages/Visitors/TourismInKuwait/ActivitiesInKuwaitAttractiveSpots.aspx",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KN-1xv9fdm",
+   "url": "https://whc.unesco.org/en/list/910/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KW-1u1ags",
+   "url": "https://whc.unesco.org/en/tentativelists/6800/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-1c12d3p",
+   "url": "https://www.smartraveller.gov.au/destinations/asia/mongolia",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.smartraveller.gov.au/destinations/asia/mongolia"
+  },
+  {
+   "id": "r-MN-1vvbxmv",
+   "url": "https://www.montsame.mn/en/read/290461",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KZ-b570iq",
+   "url": "https://whc.unesco.org/en/list/1145",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KG-114e0tg",
+   "url": "https://rsis.ramsar.org/ris/1231",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-KZ-ad4she",
+   "url": "https://whc.unesco.org/en/list/1693",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-s7mgf4",
+   "url": "https://ccf.gov.lk/vsl/tickets",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "r-MU-uhkmxd",
+   "url": "https://mauritius-airport.atol.aero/passengers/to-from-airport/public-bus",
+   "neden": "çok kısa metin (0 karakter)"
+  },
+  {
+   "id": "r-KZ-9ayiaq",
+   "url": "https://whc.unesco.org/en/list/1103",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-KZ-cdv6sc",
+   "url": "https://whc.unesco.org/en/list/1102",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LA-hc5lkx",
+   "url": "https://whc.unesco.org/en/list/481",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LA-1dusfll",
+   "url": "https://whc.unesco.org/en/list/1587",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LA-1wmivst",
+   "url": "https://whc.unesco.org/en/list/479",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LC-16ao108",
+   "url": "https://whc.unesco.org/en/list/1161/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-me3ewz",
+   "url": "https://whc.unesco.org/en/list/561",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-4y9csi",
+   "url": "https://whc.unesco.org/en/list/450",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-1wl3rzz",
+   "url": "https://whc.unesco.org/en/list/451",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-LK-zlhvc2",
+   "url": "https://whc.unesco.org/en/list/202",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-ahj9zd",
+   "url": "https://whc.unesco.org/en/list/1081",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MN-6rk1md",
+   "url": "https://whc.unesco.org/document/151692",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-MO-37ixbt",
+   "url": "https://whc.unesco.org/en/list/1110",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NA-19z9jvb",
+   "url": "https://whc.unesco.org/en/list/1430",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NA-14wbfqv",
+   "url": "https://whc.unesco.org/en/list/1255",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NI-1uw6y9u",
+   "url": "https://whc.unesco.org/en/list/1236/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "r-NP-qnsqfa",
+   "url": "https://whc.unesco.org/en/list/121",
+   "neden": "HTTP 403"
+  }
+ ],
+ "yeni": [
+  {
+   "id": "r-GT-dvrf7b",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala/safety-and-security"
+  },
+  {
+   "id": "r-GT-q5cogt",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala/getting-help"
+  },
+  {
+   "id": "r-GT-9yfuwd",
+   "url": "https://www.gov.uk/foreign-travel-advice/guatemala"
+  },
+  {
+   "id": "r-GT-1kibyvg",
+   "url": "https://whc.unesco.org/en/list/65/"
+  },
+  {
+   "id": "r-GY-ul4usd",
+   "url": "https://www.gov.uk/foreign-travel-advice/guyana/safety-and-security"
+  },
+  {
+   "id": "r-HK-1pdm3q9",
+   "url": "https://www.anwb.nl/vakantie/hongkong/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-GY-rg4v4t",
+   "url": "https://www.gov.uk/foreign-travel-advice/guyana/getting-help"
+  },
+  {
+   "id": "r-HK-1m272jy",
+   "url": "https://www.gov.uk/foreign-travel-advice/hong-kong/safety-and-security"
+  },
+  {
+   "id": "r-HK-1bae7oc",
+   "url": "https://www.gov.uk/foreign-travel-advice/hong-kong/getting-help"
+  },
+  {
+   "id": "r-HN-m0e9pl",
+   "url": "https://www.gov.uk/foreign-travel-advice/honduras/safety-and-security"
+  },
+  {
+   "id": "r-KE-u7kqhu",
+   "url": "https://magicalkenya.com/city/nairobi/"
+  },
+  {
+   "id": "r-KG-1skk2jl",
+   "url": "https://www.anwb.nl/vakantie/kirgizie/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-HN-1g7ebme",
+   "url": "https://www.gov.uk/foreign-travel-advice/honduras/getting-help"
+  },
+  {
+   "id": "r-JM-i1hu4l",
+   "url": "https://www.gov.uk/foreign-travel-advice/jamaica/safety-and-security"
+  },
+  {
+   "id": "r-JM-im4pfa",
+   "url": "https://www.gov.uk/foreign-travel-advice/jamaica/getting-help"
+  },
+  {
+   "id": "r-KH-lpa2z",
+   "url": "https://www.anwb.nl/vakantie/cambodja/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KE-zcgeov",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security"
+  },
+  {
+   "id": "r-KE-9tj09w",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya/getting-help"
+  },
+  {
+   "id": "r-GT-rduaeg",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/guatemala"
+  },
+  {
+   "id": "r-KZ-ibb6nz",
+   "url": "https://www.anwb.nl/vakantie/kazachstan/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KE-17w9nzz",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-nairobi"
+  },
+  {
+   "id": "r-KE-1iopyw1",
+   "url": "https://www.gov.uk/foreign-travel-advice/kenya"
+  },
+  {
+   "id": "r-KG-1lbi1dc",
+   "url": "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/safety-and-security"
+  },
+  {
+   "id": "r-LA-1c5ww67",
+   "url": "https://www.anwb.nl/vakantie/laos/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KG-1bveg3y",
+   "url": "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/entry-requirements"
+  },
+  {
+   "id": "r-KG-c0x356",
+   "url": "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/getting-help"
+  },
+  {
+   "id": "r-KH-1c8khqc",
+   "url": "https://www.gov.uk/foreign-travel-advice/cambodia"
+  },
+  {
+   "id": "r-LK-13207ua",
+   "url": "https://www.anwb.nl/vakantie/sri-lanka/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KH-olcoec",
+   "url": "https://www.gov.uk/foreign-travel-advice/cambodia/safety-and-security"
+  },
+  {
+   "id": "r-KH-v2t5au",
+   "url": "https://www.gov.uk/foreign-travel-advice/cambodia/getting-help"
+  },
+  {
+   "id": "r-KN-1qzeyef",
+   "url": "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis/safety-and-security"
+  },
+  {
+   "id": "r-MN-4gm2pc",
+   "url": "https://www.anwb.nl/vakantie/mongolie/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KH-1tii3mr",
+   "url": "https://apsaraauthority.gov.kh/2021/06/14/angkor-wat/"
+  },
+  {
+   "id": "r-KW-1eag5o0",
+   "url": "https://www.gov.uk/foreign-travel-advice/kuwait/safety-and-security"
+  },
+  {
+   "id": "r-KW-4rg82f",
+   "url": "https://www.gov.uk/foreign-travel-advice/kuwait"
+  },
+  {
+   "id": "r-KW-19puo1b",
+   "url": "https://www.gov.uk/foreign-travel-advice/kuwait/entry-requirements"
+  },
+  {
+   "id": "r-NP-12d2ulw",
+   "url": "https://www.anwb.nl/vakantie/nepal/reisvoorbereiding/praktisch-ter-plaatse"
+  },
+  {
+   "id": "r-KW-k27qsr",
+   "url": "https://www.gov.uk/foreign-travel-advice/kuwait/getting-help"
+  },
+  {
+   "id": "r-KZ-c316dp",
+   "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/safety-and-security"
+  },
+  {
+   "id": "r-HN-2mi6vz",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/honduras"
+  },
+  {
+   "id": "r-KZ-zf3uki",
+   "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/entry-requirements"
+  },
+  {
+   "id": "r-KZ-j39q",
+   "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/getting-help"
+  },
+  {
+   "id": "r-LA-rmn1r4",
+   "url": "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security"
+  },
+  {
+   "id": "r-NP-1atef7x",
+   "url": "https://ntb.gov.np/plan-your-trip/before-you-come/heritage-site-entry-fees"
+  },
+  {
+   "id": "r-LA-1muxnxi",
+   "url": "https://www.gov.uk/foreign-travel-advice/laos"
+  },
+  {
+   "id": "r-LA-vdrsav",
+   "url": "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements"
+  },
+  {
+   "id": "r-LA-1oestb9",
+   "url": "https://www.gov.uk/foreign-travel-advice/laos/getting-help"
+  },
+  {
+   "id": "r-NP-dz1648",
+   "url": "https://ntb.gov.np/pokhara"
+  },
+  {
+   "id": "r-LC-nxdkqz",
+   "url": "https://www.gov.uk/foreign-travel-advice/st-lucia/safety-and-security"
+  },
+  {
+   "id": "r-NP-1i0ufyw",
+   "url": "https://ntb.gov.np/world-peace-pagoda"
+  },
+  {
+   "id": "r-LK-l69787",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+  },
+  {
+   "id": "r-LK-9ods4v",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/entry-requirements"
+  },
+  {
+   "id": "r-NP-1ef67pv",
+   "url": "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa"
+  },
+  {
+   "id": "r-LK-1ompb6x",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/getting-help"
+  },
+  {
+   "id": "r-MN-vdoico",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia/safety-and-security"
+  },
+  {
+   "id": "r-MN-h67u2y",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia/getting-help"
+  },
+  {
+   "id": "r-NP-4dgx4u",
+   "url": "https://ntb.gov.np/things-to-do/food-&-culinary"
+  },
+  {
+   "id": "r-MN-14min5v",
+   "url": "https://www.gov.uk/foreign-travel-advice/mongolia/entry-requirements"
+  },
+  {
+   "id": "r-MO-5agijo",
+   "url": "https://www.gov.uk/foreign-travel-advice/macao/safety-and-security"
+  },
+  {
+   "id": "r-MO-1gb3rz5",
+   "url": "https://www.gov.uk/foreign-travel-advice/macao/entry-requirements"
+  },
+  {
+   "id": "r-KH-1f1ihgd",
+   "url": "https://www.trade.gov/country-commercial-guides/cambodia-business-travel"
+  },
+  {
+   "id": "r-MO-1ce1hyw",
+   "url": "https://www.gov.uk/foreign-travel-advice/macao/getting-help"
+  },
+  {
+   "id": "r-KW-1uy09ad",
+   "url": "https://www.trade.gov/country-commercial-guides/kuwait-business-travel"
+  },
+  {
+   "id": "r-KH-crqvcl",
+   "url": "https://apsaraauthority.gov.kh/2021/07/03/angkor-thom/"
+  },
+  {
+   "id": "r-MU-ti3833",
+   "url": "https://www.gov.uk/foreign-travel-advice/mauritius/getting-help"
+  },
+  {
+   "id": "r-JM-16mwl22",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/jamaica"
+  },
+  {
+   "id": "r-LA-16gdlaf",
+   "url": "https://www.trade.gov/country-commercial-guides/laos-business-travel"
+  },
+  {
+   "id": "r-MU-1mofhab",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-port-louis"
+  },
+  {
+   "id": "r-MU-1fqzhex",
+   "url": "https://www.gov.uk/foreign-travel-advice/mauritius/safety-and-security"
+  },
+  {
+   "id": "r-MU-r1sgjk",
+   "url": "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements"
+  },
+  {
+   "id": "r-LK-1cgm1kn",
+   "url": "https://www.trade.gov/country-commercial-guides/sri-lanka-business-travel"
+  },
+  {
+   "id": "r-NA-1uu17f1",
+   "url": "https://www.gov.uk/foreign-travel-advice/namibia/safety-and-security"
+  },
+  {
+   "id": "r-NA-18mj8rr",
+   "url": "https://www.gov.uk/foreign-travel-advice/namibia/getting-help"
+  },
+  {
+   "id": "r-LA-1vd6kkg",
+   "url": "https://tourismluangprabang.org/things-to-do/culture-history/national-museum/"
+  },
+  {
+   "id": "r-NA-fqcadf",
+   "url": "https://www.gov.uk/world/organisations/british-high-commission-windhoek"
+  },
+  {
+   "id": "r-LA-12y4p2b",
+   "url": "https://tourismluangprabang.org/things-to-do/nature/kuang-si-waterfall/"
+  },
+  {
+   "id": "r-NI-1sf39hf",
+   "url": "https://www.gov.uk/foreign-travel-advice/nicaragua/safety-and-security"
+  },
+  {
+   "id": "r-LA-16uok5m",
+   "url": "https://tourismluangprabang.org/things-to-do/culture-history/luang-prabang-cuisine/"
+  },
+  {
+   "id": "r-NI-9pju9w",
+   "url": "https://www.gov.uk/foreign-travel-advice/nicaragua/getting-help"
+  },
+  {
+   "id": "r-NP-11a75r4",
+   "url": "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security"
+  },
+  {
+   "id": "r-LA-1kq0vri",
+   "url": "https://tourismluangprabang.org/things-to-do/buddhism/morning-alms-sai-bat/"
+  },
+  {
+   "id": "r-NP-yuvp0n",
+   "url": "https://www.gov.uk/foreign-travel-advice/nepal/getting-help"
+  },
+  {
+   "id": "r-KE-31mok6",
+   "url": "https://worldweather.wmo.int/en/json/251_en.json"
+  },
+  {
+   "id": "r-MU-1coa68z",
+   "url": "https://worldweather.wmo.int/en/json/1219_en.json"
+  },
+  {
+   "id": "r-NA-1oepq3t",
+   "url": "https://worldweather.wmo.int/en/json/1830_en.json"
+  },
+  {
+   "id": "r-KN-7ec9fi",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/st-kitts-and-nevis"
+  },
+  {
+   "id": "r-KW-uuj5mh",
+   "url": "https://kuwaittimes.com/article/10772/kuwait/other-news/divine-by-design/amp"
+  },
+  {
+   "id": "r-KW-15vehe8",
+   "url": "https://kuwaittimes.com/souq-al-mubarakiya-traditional-market-with-modern-appeal/"
+  },
+  {
+   "id": "r-KW-qx7fxx",
+   "url": "https://kuwaittimes.com/traditional-kuwaiti-food-items-still-present-in-ramadan-meals/"
+  },
+  {
+   "id": "r-KH-1bxpsd1",
+   "url": "https://apsaraauthority.gov.kh/2021/08/04/baphuon/"
+  },
+  {
+   "id": "r-MO-b4j0of",
+   "url": "https://www.macaotourism.gov.mo/en/article/taste-of-macao/macanese-and-portuguese-dishes"
+  },
+  {
+   "id": "r-KG-9304bn",
+   "url": "https://24.kg/obschestvo/347590_vbishkeke_namarshrute_153_zapuskayut_nochnyie_reysyi_doaeroporta_manas/"
+  },
+  {
+   "id": "r-NA-lnrgop",
+   "url": "https://www.nwr.com.na/resorts/okaukuejo-resort/"
+  },
+  {
+   "id": "r-NA-5dw2nw",
+   "url": "https://www.nwr.com.na/resorts/sossus-dune-lodge/"
+  },
+  {
+   "id": "r-NI-1ckunsb",
+   "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/nicaragua"
+  },
+  {
+   "id": "r-HK-dmrdvq",
+   "url": "https://www.hongkongairport.com/en/transport/to-from-airport/airport-express.page"
+  },
+  {
+   "id": "r-NA-1yo3xa2",
+   "url": "https://www.nwr.com.na/park-entrance-and-conservation-fees-2/"
+  },
+  {
+   "id": "r-HK-1xmldf7",
+   "url": "https://www.hongkongairport.com/en/transport/to-from-airport/public-buses.page"
+  },
+  {
+   "id": "r-KE-rktl4d",
+   "url": "https://museums.or.ke/wp-content/uploads/2026/04/Revision-of-NMK-admission-fees-2026-Website.pdf"
+  },
+  {
+   "id": "r-KE-1gy1thq",
+   "url": "https://krc.co.ke/wp-content/uploads/2026/01/Madaraka-Express-Passenger-Service-Train-Schedule.pdf"
+  },
+  {
+   "id": "r-KE-9tom4a",
+   "url": "https://krc.co.ke/wp-content/uploads/2025/07/Nairobi-Commuter-Rail-Bus-Schedules.pdf"
+  },
+  {
+   "id": "r-KE-f1bxwq",
+   "url": "https://museums.or.ke/our-rates/"
+  },
+  {
+   "id": "r-KH-1835cv2",
+   "url": "https://tuolsleng.gov.kh/en/?p=128"
+  },
+  {
+   "id": "r-KG-1qucse3",
+   "url": "https://24.kg/english/380451_Night_bus_fare_in_Bishkek_set_at_7090_soms/"
+  },
+  {
+   "id": "r-MO-1c7s9d0",
+   "url": "https://www.macaotourism.gov.mo/en/article/taste-of-macao/local-food"
+  },
+  {
+   "id": "r-KH-1f9f2k6",
+   "url": "https://tuolsleng.gov.kh/en/?p=18"
+  },
+  {
+   "id": "r-KZ-11wc0pj",
+   "url": "https://kazakhstan.travel/en/attractions/400"
+  },
+  {
+   "id": "r-KH-4pzvpf",
+   "url": "https://apsaraauthority.gov.kh/2021/08/04/banteay-srei/"
+  },
+  {
+   "id": "r-KG-l7h9gd",
+   "url": "https://24.kg/obschestvo/380248_vyihodite_izsalona_kak_vavtobusah_bishkeka_prohodit_pervyiy_den_bez_nalichki/"
+  },
+  {
+   "id": "r-KZ-1vghaox",
+   "url": "https://oq.gov.kz/en/abai/sharyn-shatqaly"
+  },
+  {
+   "id": "r-KZ-18hioz1",
+   "url": "https://kazakhstan.travel/en/attractions/68"
+  },
+  {
+   "id": "r-MN-t16e6b",
+   "url": "https://en.ulaanbaatar-airport.mn/public-transportation-service"
+  },
+  {
+   "id": "r-MN-2dmqtc",
+   "url": "https://en.ulaanbaatar-airport.mn/vip-taxi"
+  },
+  {
+   "id": "r-NA-1hcf8jp",
+   "url": "https://visitnamibia.com.na/explore/erongo-region/"
+  },
+  {
+   "id": "r-MO-s9ditf",
+   "url": "https://www.macaotourism.gov.mo/en/article/before-you-travel/practical-info"
+  },
+  {
+   "id": "r-GT-rps95a",
+   "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+  },
+  {
+   "id": "r-GT-ohgkzs",
+   "url": "https://cdn.who.int/media/docs/default-source/travel-and-health/countries-with-risk-of-yellow-fever-transmission.pdf?sfvrsn=bf42ac59_4&download=true"
+  },
+  {
+   "id": "r-GT-1sp4ejj",
+   "url": "https://www.wikidata.org/"
+  },
+  {
+   "id": "r-KZ-ek4xfz",
+   "url": "https://oq.gov.kz/en/abai/qazaq-taghamdary"
+  },
+  {
+   "id": "r-GT-1yhlvaw",
+   "url": "https://www.mfa.gov.tr/yurtdisi-teskilati.tr.mfa"
+  },
+  {
+   "id": "r-HK-1pmfpu1",
+   "url": "https://thepeak.com.hk/en/getting-to-the-peak/opening-hours"
+  },
+  {
+   "id": "r-HK-f4263s",
+   "url": "https://www.starferry.com.hk/en/service"
+  },
+  {
+   "id": "r-HK-3wwtes",
+   "url": "https://discoverhongkong.com/uk/explore/culture/find-your-zen-in-the-best-temples-in-hong-kong.html"
+  },
+  {
+   "id": "r-HK-19sbevg",
+   "url": "https://www.discoverhongkong.com/eng/food-and-drink/must-try-street-food-in-hong-kong.html"
+  },
+  {
+   "id": "r-KH-1edhowz",
+   "url": "https://apsaraauthority.gov.kh/2021/08/04/banteay-samre-2/"
+  },
+  {
+   "id": "r-KE-buz1h2",
+   "url": "https://www.maratriangle.org/conservation-fees-1"
+  },
+  {
+   "id": "r-KE-1r45msw",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "id": "r-KE-k9g0uv",
+   "url": "https://www.giraffecentre.org/faqs/"
+  },
+  {
+   "id": "r-KE-5fsx4c",
+   "url": "https://ke.usembassy.gov/contact/"
+  },
+  {
+   "id": "r-KE-qxl07y",
+   "url": "https://etakenya.go.ke/how-to-apply"
+  },
+  {
+   "id": "r-KE-7ekcdp",
+   "url": "https://kws.go.ke/park/nairobi-national-park/"
+  },
+  {
+   "id": "r-HK-9unskd",
+   "url": "https://www.hkpm.org.hk/en/visit/plan-your-visit"
+  },
+  {
+   "id": "r-KG-2qjk1t",
+   "url": "https://en.kabar.kg/news/winter-fairy-tale-in-ala-archa-nature-park/"
+  },
+  {
+   "id": "r-KE-1fgwkio",
+   "url": "https://nairobi-be.mfa.gov.tr/"
+  },
+  {
+   "id": "r-KG-1f927os",
+   "url": "https://en.archive.kabar.kg/news/son-kol-lake-in-kyrgyzstan/"
+  },
+  {
+   "id": "r-KH-bweq0q",
+   "url": "https://www.techoairport.com.kh/transportation/public"
+  },
+  {
+   "id": "r-KG-173251w",
+   "url": "https://ich.unesco.org/en/RL/traditional-knowledge-and-cultural-contexts-of-making-maksym-a-traditional-kyrgyz-beverage-02123"
+  },
+  {
+   "id": "r-KG-g2fweq",
+   "url": "https://timesca.com/kumys-beshbarmak-and-other-wonders-of-the-kazakh-feast/"
+  },
+  {
+   "id": "r-KH-19y4698",
+   "url": "https://www.angkorenterprise.gov.kh/en/faqs"
+  },
+  {
+   "id": "r-KW-1ls8tiq",
+   "url": "https://kuwaitairport.gov.kw/en/from-and-to-the-airport/transport/airport-taxies-and-buses"
+  },
+  {
+   "id": "r-LA-fl1bvb",
+   "url": "https://kpl.gov.la/En/Detail.aspx?id=70197"
+  },
+  {
+   "id": "r-LK-92qngi",
+   "url": "https://www.immigration.gov.lk/content/files/visa/Free%20Tourist%20Visas%20for%20Nationals%20of%2040%20Selected%20Countries.pdf"
+  },
+  {
+   "id": "r-KH-5fszb2",
+   "url": "https://apsaraauthority.gov.kh/2021/08/03/bakong/"
+  },
+  {
+   "id": "r-KW-1r3jqkb",
+   "url": "https://www.tec.com.kw/Attractions/detail/Kuwait-Tower"
+  },
+  {
+   "id": "r-MN-1hfamg4",
+   "url": "https://chinggismuseum.com/en/visit"
+  },
+  {
+   "id": "r-MN-1ioippm",
+   "url": "https://eurasianet.org/the-dumpling-that-conquered-mongolia"
+  },
+  {
+   "id": "r-MN-rmbsy6",
+   "url": "https://amp.cnn.com/cnn/travel/best-mongolia-foods-cmd"
+  },
+  {
+   "id": "r-MN-161auve",
+   "url": "https://visasnews.com/en/china-mongolia-south-korea-visa-exemptions-set-to-expire-at-the-end-of-2026/"
+  },
+  {
+   "id": "r-KH-clff0i",
+   "url": "https://apsaraauthority.gov.kh/temples-new"
+  },
+  {
+   "id": "r-MO-hikigb",
+   "url": "https://www.wh.mo/timetable/E"
+  },
+  {
+   "id": "r-MO-1dlbdwl",
+   "url": "https://www.macau-airport.com/en/transportation/public-transport"
+  },
+  {
+   "id": "r-MO-1mmcnl",
+   "url": "https://m.icm.gov.mo/en/GuiaFortress"
+  },
+  {
+   "id": "r-MO-4c1yub",
+   "url": "https://www.mlm.com.mo/en/general_ticket.html"
+  },
+  {
+   "id": "r-MU-1w8jetj",
+   "url": "https://lemorneheritage.govmu.org/lmh/wp-content/uploads/2024/06/General-practical-information.pdf"
+  },
+  {
+   "id": "r-MU-1xb3087",
+   "url": "https://aapravasi.govmu.org/aapravasi/?page_id=816"
+  },
+  {
+   "id": "r-MU-y09tn0",
+   "url": "https://www.chamarel7colouredearth.com/faq"
+  },
+  {
+   "id": "r-MU-3l9rig",
+   "url": "https://govmu.org/EN/Pages/exploremauritius.aspx"
+  },
+  {
+   "id": "r-MU-1eelni4",
+   "url": "https://mu.usembassy.gov/"
+  },
+  {
+   "id": "r-MU-1yy69ki",
+   "url": "https://tourism.govmu.org/Pages/Services/NewTouristinfo.aspx"
+  },
+  {
+   "id": "r-MU-xc3ei8",
+   "url": "https://npcs.govmu.org/Pages/National%20Parks/Black-River-Gorges-National-Parks.aspx"
+  },
+  {
+   "id": "r-MU-16parta",
+   "url": "https://ssrbg.govmu.org/Pages/Visit/Opening-Hours-and-Entrance-Fee.aspx"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

@@ -1,8 +1,31 @@
-{"BR":{"parque-aves":"Parque das Aves","tres-fronteiras":"ara:Marco das Três Fronteiras Foz do Iguaçu","manaus":"Manaus","teatro-amazonas":"Amazon Theatre","encontro":"Meeting of Waters","mercado-manaus":"ara:Mercado Municipal Adolpho Lisboa Manaus","florianopolis":"Florianópolis","hercilio":"Hercílio Luz Bridge","joaquina":"ara:Praia da Joaquina Florianópolis","lagoa":"Lagoa da Conceição|ara:Lagoa da Conceição","recife":"Recife","recife-antigo":"ara:Marco Zero Recife","olinda":"Olinda","boa-viagem":"ara:Praia de Boa Viagem Recife","brennand":"ara:Instituto Ricardo Brennand"},
-"AR":{"cerro-gloria":"ara:Cerro de la Gloria Mendoza","maipu":"ara:viñedos Mendoza Luján de Cuyo","civico":"ara:Centro Cívico Bariloche","campanario":"ara:Cerro Campanario Bariloche vista","catedral-b":"Cerro Catedral","curanto":"ara:Colonia Suiza curanto Bariloche","tdf":"Tierra del Fuego National Park","beagle":"Les Eclaireurs Lighthouse","martial":"Martial Glacier|ara:Glaciar Martial Ushuaia","presidio":"ara:Museo del Presidio Ushuaia","tren":"Southern Fuegian Railway","centolla":"ara:centolla Ushuaia"},
-"CL":{"piedras-rojas":"ara:Piedras Rojas Atacama","lagunas":"Miscanti Lake","milodon":"Cueva del Milodón Natural Monument","grey":"Grey Glacier","paine-massif":"ara:Cuernos del Paine lago"},
-"CO":{"quinta":"Quinta de San Pedro Alejandrino","museo-tairona":"ara:Casa de la Aduana Santa Marta Colombia","taganga":"Taganga","kahve":"ara:coffee farm Quindío Salento","smr-balik":"ara:mojarra frita patacones arroz de coco","salento-alabalik":"ara:trucha Salento Quindío"},
-"PE":{"sillustani":"Sillustani","ballestas":"Ballestas Islands","huacachina":"Huacachina","rocoto":"Rocoto relleno|ara:rocoto relleno","trucha":"ara:trucha frita Puno","taquile":"Taquile Island"},
-"EC":{"las-penas":"ara:Las Peñas Guayaquil","santa-ana":"ara:Cerro Santa Ana Guayaquil","seminario":"ara:Parque Seminario iguana Guayaquil","katedral-gye":"Guayaquil Metropolitan Cathedral","encebollado":"Encebollado"},
-"BO":{"incahuasi":"Incahuasi Island|ara:Isla Incahuasi Uyuni","tren-mezarligi":"ara:train cemetery Uyuni","laguna-colorada":"Laguna Colorada"},
-"UY":{"mano":"La Mano de Punta del Este|ara:La Mano Punta del Este","faro-pde":"ara:Faro Punta del Este","gorriti":"Gorriti Island","lobos":"Isla de Lobos"}}
+{
+ "BR": {
+  "floripa-merkez": "Mercado Público de Florianópolis|ara:Mercado Público Florianópolis|ara:Catedral Metropolitana Florianópolis",
+  "campeche": "ara:Ilha do Campeche|ara:Ilha do Campeche Florianópolis praia",
+  "brennand": "Ricardo Brennand Institute|Instituto Ricardo Brennand|ara:Instituto Brennand Recife castelo",
+  "foz-balik": "ara:dourado assado peixe prato|ara:surubim prato peixe|ara:Salminus brasiliensis",
+  "istiridye": "ara:ostras Florianópolis|ara:ostras Ribeirão da Ilha|ara:oysters plate Brazil",
+  "amazon-balik": "ara:tambaqui assado|ara:pirarucu prato|ara:tambaqui Manaus",
+  "bolo-de-rolo": "Bolo de rolo|ara:bolo de rolo"
+ },
+ "AR": {
+  "puente-inca": "Puente del Inca|ara:Puente del Inca Mendoza"
+ },
+ "CL": {
+  "natales-kuzu": "ara:cordero al palo Patagonia|ara:cordero magallánico|ara:asado al palo cordero",
+  "portal-fernandez": "ara:Portal Fernández Concha"
+ },
+ "CO": {
+  "museo-tairona": "ara:Casa de la Aduana Santa Marta|ara:Museo del Oro Tairona",
+  "salento-kahve": "ara:Salento Quindío café finca|ara:coffee farm Salento Colombia|ara:cafetal Quindío",
+  "salento-alabalik": "ara:trucha Salento Quindío|ara:trucha patacón Colombia|ara:trucha al ajillo"
+ },
+ "UY": {
+  "faro-pde": "ara:Faro Punta del Este|ara:Punta del Este lighthouse",
+  "la-barra": "ara:Puente Leonel Viera|ara:Puente de La Barra Maldonado"
+ },
+ "BO": {
+  "tunupa": "Tunupa|ara:Tunupa volcano Uyuni",
+  "casa-libertad": "ara:Casa de la Libertad Sucre"
+ }
+}

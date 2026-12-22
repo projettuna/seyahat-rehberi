@@ -18,20 +18,13 @@ on:
         default: ""
 permissions:
   contents: write
-concurrency: nobetci
+# Eşzamanlılık grubu yok: aynı anda birkaç koşu çalışabilir; kayıt adımı dalı yeniden alıp birleştirerek iter.
 jobs:
   oku:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v7
-      - name: Durum dalını al
-        run: |
-          if git ls-remote --exit-code --heads origin nobetci-durum >/dev/null; then
-            git fetch -q --depth 1 origin nobetci-durum && git worktree add durum FETCH_HEAD
-          else
-            mkdir durum
-          fi
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Playwright kur
@@ -44,15 +37,24 @@ jobs:
           ULKELER: ${{ inputs.ulkeler }}
           ADRESLER: ${{ inputs.adresler }}
         run: |
-          mkdir -p durum/okuma
+          mkdir -p /tmp/yeni
           node kaynak/nobetci/kaynak-oku-liste.js /tmp/okuma.json | tee -a "$GITHUB_STEP_SUMMARY"
-          node kaynak/nobetci/parmakizi.js /tmp/okuma.json durum/okuma | tee -a "$GITHUB_STEP_SUMMARY"
-          # adres → kimlik dizini birikimli tutulur
-          node -e 'const fs=require("fs"),f="durum/okuma/dizin.json";const e=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};Object.assign(e,JSON.parse(fs.readFileSync("/tmp/okuma-dizin.json")));fs.writeFileSync(f,JSON.stringify(e,null,1));'
+          node kaynak/nobetci/parmakizi.js /tmp/okuma.json /tmp/yeni | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Durumu kaydet
+        env:
+          DEPO_ADRESI: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         run: |
-          cd durum
-          if [ -e .git ]; then git checkout -q -B nobetci-durum; else git init -q -b nobetci-durum; fi
-          git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
-          git add -A && git commit -qm "Kaynak oku $(date -u +%FT%H:%M)" || exit 0
-          git push -q "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:nobetci-durum
+          # Başka koşular aynı dala yazabilir: her denemede dalın son halini al, bu koşunun sonucunu üstüne birleştir, it.
+          for deneme in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/durum && git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
+            mkdir -p /tmp/durum/okuma/metin /tmp/durum/okuma/rapor
+            cp /tmp/yeni/metin/*.txt /tmp/durum/okuma/metin/ 2>/dev/null || true
+            cp /tmp/yeni/rapor.json "/tmp/durum/okuma/rapor/$GITHUB_RUN_ID.json"
+            node -e 'const fs=require("fs");const birlestir=(f,y)=>{const e=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};Object.assign(e,JSON.parse(fs.readFileSync(y)));fs.writeFileSync(f,JSON.stringify(e,null,1));};birlestir("/tmp/durum/okuma/dizin.json","/tmp/okuma-dizin.json");birlestir("/tmp/durum/okuma/parmakizi.json","/tmp/yeni/parmakizi.json");'
+            cd /tmp/durum
+            git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
+            git add -A && git commit -qm "Kaynak oku $(date -u +%FT%H:%M) ($GITHUB_RUN_ID)" || exit 0
+            if git push -q origin HEAD:nobetci-durum; then exit 0; fi
+            cd /; sleep $((RANDOM % 20 + 5))
+          done
+          echo "Dal sekiz denemede itilemedi" >&2; exit 1

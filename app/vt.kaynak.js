@@ -1017,7 +1017,8 @@ const pgGyg = (bg, iso, ic) => { if (/^(RU|BY|UA)$/.test(iso)) return ""; const 
 function pguide(iso, nm, ft, RH, Z, pf, o){
   const anaF = o && o.anaFoto ? fotoYer(o.anaFoto)+"-800.webp" : fotoP(iso)+"-1600.webp";
   const gz = (RH.gezilecek||[]).filter(x=>x && ltAd(x) && lt(x.aciklama)), bg = (Z.bolgeler||[]).filter(x=>x && ltAd(x));
-  if (!gz.length && !bg.length) return "";
+  const uyariSayfa = !gz.length && !bg.length; // gezi rehberi olmayan, yalnız uyarı + giriş bilgisi veren ülke (ör. PG): PDF uyarı ve kuralları basar, rezervasyon kutusu yok
+  if (uyariSayfa && !(Z.kurallar||[]).some(x=>x && lt(x.metin))) return "";
   const img = (d, w, c) => d ? '<img class="'+c+'" src="'+fotoYer(d)+'-'+w+'.webp" alt="" loading="eager">' : "";
   const cr = f => f ? '<span class="pg-cr">'+esc(uu("photo"))+': '+esc(f.sahip||"")+(f.lisans?', '+esc(f.lisans):'')+'</span>' : "";
   const mp = x => x.harita ? '<a class="pg-map" href="'+esc(gmap(x.harita))+'">'+esc(zu("haritada"))+' ↗</a>' : "";
@@ -1044,7 +1045,7 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   const cepAc = bg.length && bg.every(b=>((Z.cep||{})[b.id]||{}).acil); // pratik sayfada acil numaralar varsa ayrı "Acil durumlar" başlığı tekrar edilmez (yarım boş son sayfa)
   h += '<section class="pg-page">'+(cepAc?'':'<h2 class="pg-h">'+esc(zu("acilT"))+'</h2>')+(ac.length && !cepAc?'<div class="pg-box pg-red pg-big">'+ac.map(x=>esc(ltk(x.v))).join("<br>")+'</div>':'')+
     (pf===iso ? '' : (q => q ? '<div class="pg-box pg-blue"><h3>'+esc(zu("temsil"))+'</h3>'+q+'</div>' : '')(pgTems(pf, iso, RH, o)))+
-    (u => '<div class="pg-box pg-green pg-plan"><h3>'+esc(L==="tr"?"Planla ve rezerve et":"Plan and book")+'</h3><p>'+esc(L==="tr"?"Pasaportunuza uygun otel, tur ve ulaşım seçenekleri canlı sayfada:":"Hotel, tour and transport options for your passport are on the live page:")+' <a href="'+esc(u)+'">'+esc(u.replace(/^https:\/\//,""))+'</a></p>'+((ULKE.ort||[]).some(a=>a.id==="omio" && ((a.yer||{}).ulke||[]).includes(iso)) ? '<p class="pg-ad"><b>'+esc(uu("adTag"))+'</b> '+esc(fmt(uu("adD"),{a:pgGyg(bg, iso)?"Omio · GetYourGuide":"Omio"}))+' '+esc(L==="tr"?"Tren ve otobüs seferleri:":"Train and bus tickets:")+' <a href="https://verotrip.com/git/omio/" rel="sponsored nofollow noopener">verotrip.com/git/omio</a>'+pgGyg(bg, iso, 1)+'</p>' : pgGyg(bg, iso))+'</div>')("https://verotrip.com"+location.pathname)+
+    (uyariSayfa ? '' : (u => '<div class="pg-box pg-green pg-plan"><h3>'+esc(L==="tr"?"Planla ve rezerve et":"Plan and book")+'</h3><p>'+esc(L==="tr"?"Pasaportunuza uygun otel, tur ve ulaşım seçenekleri canlı sayfada:":"Hotel, tour and transport options for your passport are on the live page:")+' <a href="'+esc(u)+'">'+esc(u.replace(/^https:\/\//,""))+'</a></p>'+((ULKE.ort||[]).some(a=>a.id==="omio" && ((a.yer||{}).ulke||[]).includes(iso)) ? '<p class="pg-ad"><b>'+esc(uu("adTag"))+'</b> '+esc(fmt(uu("adD"),{a:pgGyg(bg, iso)?"Omio · GetYourGuide":"Omio"}))+' '+esc(L==="tr"?"Tren ve otobüs seferleri:":"Train and bus tickets:")+' <a href="https://verotrip.com/git/omio/" rel="sponsored nofollow noopener">verotrip.com/git/omio</a>'+pgGyg(bg, iso, 1)+'</p>' : pgGyg(bg, iso))+'</div>')("https://verotrip.com"+location.pathname))+
     '<p class="pg-note">'+esc(zu("pgNot"))+'</p></section></div>';
   return h;
 }

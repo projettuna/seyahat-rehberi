@@ -15,6 +15,22 @@ AY = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım A
 KD = datetime.date.fromisoformat(D['kontrol'])
 KONTROL = {'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
 
+# Ortak bağlantıları (22.12.2026): seçeneklerin altında, "Reklam" etiketli düz bağlantı; resmî fiyatların arasına girmez.
+# Omio yalnız hizmet verdiği ülkelerde ve ülkenin tren/otobüs sayfasına; adresler kaynak/rehber/ortaklar.json'dan.
+ORT = {o['id']: o for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['aktif']}
+def ortak(h, l):
+    x = []
+    k, o = ORT.get('kiwitaxi'), ORT.get('omio')
+    if k: x.append((k['url'], {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'}[l]))
+    if o and h['iso'] in o['yer']['ulke']:
+        p = o['derin']['s'].get(h['iso'])
+        x.append((o['derin']['u'].replace('{s}', p) if p else o['url'], {'tr': 'Şehirler arası tren ve otobüs (Omio)', 'en': 'Onward trains and coaches (Omio)'}[l]))
+    if not x: return ''
+    et, ac = {'tr': ('Reklam', 'Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
+              'en': ('Reklam · Advertisement', 'If you buy through these links we earn a commission; your price does not change.')}[l]
+    return (f'<div class="hv-s hv-r"><span class="vt-ad-tag">{et}</span><p>' + ' · '.join(f'<a href="{e(u)}" target="_blank" rel="sponsored nofollow noopener">{e(a)} ↗</a>' for u, a in x)
+            + f'</p><p class="not">{ac}</p></div>')
+
 T = {
 'tr': dict(baslik="Havalimanından şehir merkezine ulaşım", title="Havalimanından Şehir Merkezine: 25 Avrupa Havalimanı, Süre ve Fiyat | VeroTrip",
   desc="Londra, Paris, Roma, Barselona, İstanbul ve 20 havalimanı daha: şehir merkezine tren, metro, otobüs ve taksi süreleri, güncel bilet fiyatları ve resmî kaynaklar.",
@@ -28,10 +44,10 @@ T = {
          ["https://www.heathrow.com/transport-and-directions/getting-to-central-london", "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/", "https://www.dublinbus.ie/journey-information/dublin-airport-hub"]),
        ("Normal metro bileti havalimanında geçer mi?", "Her şehirde geçmez. Paris'te (CDG ve Orly metrosu, RER) ve Barselona'da (L9 Sud) ayrı havalimanı bileti, Madrid'de normal bilete ek 3 € gerekir. Kopenhag'da 17 Ocak 2027'den itibaren yetişkin biletine 20 kr eklenir.",
          ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport", "https://www.crtm.es/billetes-sencillos-diez-viajes?lang=es", "https://m.dk/en/travel-with-the-metro/tickets/"]),
-       ("Hangi havalimanlarında taksi sabit ücretli?", "Bu listede Paris (CDG 56 € / 65 €, Orly 36 € / 45 €), Madrid (33 €), Roma Fiumicino (48 €), Milano Malpensa (114 €) ve Atina (40 €, gece 55 €) için resmî sabit ücret var. Sabit ücret belirli bir bölge için geçerlidir; ayrıntısı ilgili havalimanında yazıyor.",
-         ["https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078", "https://www.esmadrid.com/en/node/65572", "https://turismoroma.it/en/page/plane", "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi"]),
-       ("1 Ocak 2027'de hangi fiyatlar değişiyor?", "Paris havalimanı bileti 14 €'dan 14,90 €'ya, Berlin ABC tek bileti 5 €'dan 5,20 €'ya, Lizbon metrosu temassız kartla 1,92 €'dan 1,99 €'ya çıkıyor. Hollanda trenleri ortalama %4,7 zamlanıyor. Frankfurt'ta tek ve günlük bilet fiyatı aynı kalıyor.",
-         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
+       ("Hangi havalimanlarında taksi sabit ücretli?", "Bu listede Paris (CDG 56 € / 65 €, Orly 36 € / 45 €), Madrid (33 €), Roma Fiumicino (55 €), Milano Malpensa (114 €) ve Atina (50 €, gece 65 €) için resmî sabit ücret var. Sabit ücret belirli bir bölge için geçerlidir; ayrıntısı ilgili havalimanında yazıyor.",
+         ["https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078", "https://www.esmadrid.com/en/node/65572", "https://romamobilita.it/muoversi-a-roma/taxi/", "https://www.aia.gr/en/traveller/transportation-airport/private-transportation"]),
+       ("1 Ocak 2027'de hangi fiyatlar değişiyor?", "Paris havalimanı bileti 14 €'dan 14,90 €'ya, Berlin ABC tek bileti 5 €'dan 5,20 €'ya, Lizbon metrosu temassız kartla 1,92 €'dan 1,99 €'ya, Barselona havalimanı metro bileti 5,90 €'dan 6,15 €'ya çıkıyor. Madrid'de havalimanı metrosu 4,50 € oluyor. Hollanda trenleri ortalama %4,7 zamlanıyor. Frankfurt'ta tek ve günlük bilet fiyatı aynı kalıyor.",
+         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares", "https://www.comunidad.madrid/noticias/2026/12/09/comunidad-madrid-fija-150-euros-billete-sencillo-metro-zona-mantiene-descuentos-transporte-publico-2027", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
 'en': dict(baslik="Airport to city centre", title="Airport to City Centre: 25 European Airports, Times and Prices | VeroTrip",
   desc="London, Paris, Rome, Barcelona, Istanbul and 20 more airports: train, metro, bus and taxi times to the city centre, current ticket prices and official sources.",
   ana="Home",
@@ -44,10 +60,10 @@ T = {
          ["https://www.heathrow.com/transport-and-directions/getting-to-central-london", "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/", "https://www.dublinbus.ie/journey-information/dublin-airport-hub"]),
        ("Is a normal metro ticket valid at the airport?", "Not everywhere. Paris (CDG, Orly metro and RER) and Barcelona (L9 Sud) need a separate airport ticket, and Madrid adds a €3 supplement to the normal ticket. In Copenhagen a DKK 20 surcharge is added to adult tickets from 17 January 2027.",
          ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport", "https://www.crtm.es/billetes-sencillos-diez-viajes?lang=es", "https://m.dk/en/travel-with-the-metro/tickets/"]),
-       ("Which airports have flat taxi fares?", "On this list, Paris (CDG €56 / €65, Orly €36 / €45), Madrid (€33), Rome Fiumicino (€48), Milan Malpensa (€114) and Athens (€40, €55 at night) have official flat fares. A flat fare covers a defined area; see the details for each airport.",
-         ["https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078", "https://www.esmadrid.com/en/node/65572", "https://turismoroma.it/en/page/plane", "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi"]),
-       ("Which prices change on 1 January 2027?", "The Paris airport ticket goes from €14 to €14.90, the Berlin ABC single from €5 to €5.20 and the Lisbon metro by contactless card from €1.92 to €1.99. Dutch trains go up by 4.7% on average. Single and day tickets in Frankfurt stay the same.",
-         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
+       ("Which airports have flat taxi fares?", "On this list, Paris (CDG €56 / €65, Orly €36 / €45), Madrid (€33), Rome Fiumicino (€55), Milan Malpensa (€114) and Athens (€50, €65 at night) have official flat fares. A flat fare covers a defined area; see the details for each airport.",
+         ["https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078", "https://www.esmadrid.com/en/node/65572", "https://romamobilita.it/muoversi-a-roma/taxi/", "https://www.aia.gr/en/traveller/transportation-airport/private-transportation"]),
+       ("Which prices change on 1 January 2027?", "The Paris airport ticket goes from €14 to €14.90, the Berlin ABC single from €5 to €5.20, the Lisbon metro by contactless card from €1.92 to €1.99 and the Barcelona airport metro ticket from €5.90 to €6.15. The Madrid airport metro becomes €4.50. Dutch trains go up by 4.7% on average. Single and day tickets in Frankfurt stay the same.",
+         ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares", "https://www.comunidad.madrid/noticias/2026/12/09/comunidad-madrid-fija-150-euros-billete-sencillo-metro-zona-mantiene-descuentos-transporte-publico-2027", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
 }
 IKON = {'tren': '🚆', 'metro': '🚇', 'otobus': '🚌', 'taksi': '🚕'}
 STIL = """<style>
@@ -86,7 +102,7 @@ def kart(h, l, t):
               + f'<p>{e(s["bilgi"][l])}</p><p class="seo-kaynak">{t["kaynak"]}: {kay}</p></div>')
     n = f'<p>{e(h["not"][l])}</p>' if h['not'] else ''
     r = f'<p><a href="/{l}/ulke-{h["iso"].lower()}/{h["rehber"]}/">{e(t["rehber"].format(s=h["sehir"][l]))} →</a></p>' if h['rehber'] else ''
-    return f'<section class="arac-kutu hv" id="{h["kod"].lower()}"><h2>{e(etiket(h, l))}</h2>{n}{g}{r}</section>'
+    return f'<section class="arac-kutu hv" id="{h["kod"].lower()}"><h2>{e(etiket(h, l))}</h2>{n}{g}{ortak(h, l)}{r}</section>'
 
 def govde(l):
     t = T[l]; hs = sira(l)

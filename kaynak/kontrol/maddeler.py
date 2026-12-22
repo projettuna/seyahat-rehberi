@@ -33,8 +33,8 @@ M = [
  ("bilet",   ["tr","yab"], None, None, "oneri", "belge", [], None),
  ("harc",    ["tr"], None, None,  "kural", "para", ["harc26","harcteb"], None),
  ("nakit",   ["tr","yab"], None, None, "kural", "para", ["nakittr","nakittr2","nakitab"], None),
- ("yesil-tr",["tr"], ["arac"], None, "kural", "arac", ["cob"], "#kara-yolu-liste"),
- ("yol-tr",  ["tr"], ["arac"], None, "oneri", "arac", [], "#kara-yolu"),
+ ("yesil-tr",["tr"], ["arac"], None, "kural", "arac", ["cob"], None),
+ ("yol-tr",  ["tr"], ["arac"], None, "oneri", "arac", [], None),
  ("hgs",     ["yab"], ["arac"], None, "kural", "arac", ["kgm"], None),
  ("yesil-yab",["yab"], ["arac"], None, "oneri", "arac", [], None),
  ("tavsiye", ["tr","yab"], None, None, "oneri", "guven", [], "#tavsiye"),
@@ -56,5 +56,5 @@ for l, t in metin.items():
 out = {"son_kontrol": K, "kaynaklar": S,
        "maddeler": [dict(id=a, kim=b, ulasim=c, sch=d, tur=e, grup=f, kaynak=g, rehber=h) for a,b,c,d,e,f,g,h in M],
        "metin": metin}
-json.dump(out, open(os.path.join(D, "..", "kontrol.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(D, "kontrol.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", len(M), "madde,", len(metin), "dil")

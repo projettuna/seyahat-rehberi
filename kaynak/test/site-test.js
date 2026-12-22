@@ -48,7 +48,8 @@ async function yeniSayfa(ctx,hatalar){
   p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(BASE)&&!/\/(olmayan|yok-boyle)/.test(r.url()))hatalar.push([p._cur,'HTTP '+r.status(),r.url().replace(BASE,'')])});
   return p;
 }
-async function modul(p){const h=await p.$('iframe');return h?await h.contentFrame():null;}
+// #370'ten beri iframe HTML'de hazır geliyor: içi yüklenmeden dönme, yoksa boş belge okunur.
+async function modul(p){const h=await p.$('iframe');const f=h?await h.contentFrame():null;if(f){await f.waitForURL(u=>u.href!=='about:blank',{timeout:10000}).catch(()=>{});await f.waitForLoadState('load',{timeout:10000}).catch(()=>{});}return f;}
 
 // 1) Tarama: her sayfa açılıyor mu, JS hatası, kırık istek, yatay taşma, dil/yön, boş içerik
 const TRK=/(?<![\p{L}])(için|ile|bir|değil|olan|gibi|daha|göster|karşılaştır|fiyatları|kaynak|ülke|bilgi|seyahat|başvuru|yolculuk|sayfa|resmi|resmî|nasıl|nerede|hakkında|tarihi|kontrol|arama|uyarı|ayrıntı)(?![\p{L}])/gu;
@@ -185,7 +186,7 @@ async function ozellikler(b){
   await dene('Hata bildir','İçerik','"Hata mı gördünüz?" formu açılıyor, site içinden gönderiyor (sayfa, pasaport, dil ekli), teşekkür gösteriyor',async()=>{
     let giden=null;await p.route('https://api.web3forms.com/**',r=>{giden=r.request().postData()||'';r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"success":true}'});});
     try{
-      await p.goto(BASE+'/tr/esim/');await p.click('#repbtn');await bekle(300);
+      await p.goto(BASE+'/tr/esim/');await modul(p);await bekle(300);await p.click('#repbtn');await bekle(300);
       if(!await p.evaluate(()=>document.querySelector('#repdlg')?.open))return 'Form penceresi açılmadı';
       if(!await p.$('#repmail'))return 'İsteğe bağlı e-posta alanı yok';
       await p.fill('#repform textarea','Test: otomatik işlev testi');await p.click('#repsend');await bekle(800);

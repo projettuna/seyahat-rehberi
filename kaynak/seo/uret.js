@@ -57,7 +57,8 @@ for (const [id, m] of Object.entries(MODULES)) {
   meta[id] = {ad: m.ad, bolum: m.bolum, src: '/' + f};
 }
 code = code.slice(0, ma) + JSON.stringify(meta) + code.slice(mb);
-const jsFile = 'app/vt.' + hash(code) + '.js';
+// Ortak dosyaların adı depoda sabittir; özetli adı yayın adımı verir (kaynak/yayin/ad-hash.js, 22.12.2026).
+const jsFile = 'app/vt.kaynak.js';
 write(jsFile, code);
 
 // Baş (head) ve gövde ayrımı; stiller tek CSS dosyasına.
@@ -65,7 +66,7 @@ let rest = html.slice(0, sOpen) + '<script src="/' + jsFile + '"></script>' + ht
 const bodyAt = rest.search(/\n<(a|div|header|main|nav)\b/);
 let head = rest.slice(0, bodyAt), body = rest.slice(bodyAt + 1);
 let css = ''; head = head.replace(/<style>([\s\S]*?)<\/style>\n?/g, (m, c) => { css += c + '\n'; return ''; });
-const cssFile = 'app/vt.' + hash(css) + '.css';
+const cssFile = 'app/vt.kaynak.css';
 write(cssFile, css);
 head = head
   .replace(/<title>[\s\S]*?<\/title>\n?/, '')
@@ -77,7 +78,7 @@ head = head
   + '<link rel="stylesheet" href="/' + cssFile + '">\n';
 body = body.replace(/(href|src)="(?!https?:|data:|\/|#|mailto:)([^"]+\.(png|svg|webmanifest|js|json))"/g, '$1="/$2"');
 // Büyük satır içi betikler (ör. arama dizini) her sayfaya gömülmesin: önbelleklenen ayrı dosyaya taşınır (sıra korunur).
-const extScripts = t => t.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { if (c.length < 8000) return m; const f = 'app/x.' + hash(c) + '.js'; write(f, c); return '<script src="/' + f + '"></script>'; });
+const extScripts = t => t.replace(/<script>([\s\S]*?)<\/script>/g, (m, c) => { if (c.length < 8000) return m; const f = 'app/x.kaynak.js'; if (fs.existsSync(path.join(OUT, f)) && fs.readFileSync(path.join(OUT, f), 'utf8') !== c) throw new Error('ikinci büyük satır içi betik: x.kaynak.js adı tek dosya içindir'); write(f, c); return '<script src="/' + f + '"></script>'; });
 head = extScripts(head); body = extScripts(body);
 if (!/\/pwa\.js/.test(body) && fs.existsSync(path.join(OUT, 'pwa.js'))) { const i = /<\/body>\s*$/.test(body) ? body.lastIndexOf('</body>') : -1; const tag = '<script src="/pwa.js" defer></script>\n'; body = i < 0 ? body + tag : body.slice(0, i) + tag + body.slice(i); }
 
@@ -373,10 +374,10 @@ const consent = l => {
     '<div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button> · <a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a> · <a href="/' + l + '/kunye/">' + esc(hk(l).nav.kunye) + '</a></div>';
 };
 const CZJS = fs.readFileSync(__dirname + '/cerez.js', 'utf8').replace('__GA__', GA_ID).replace('__CZ__', () => JSON.stringify(Object.fromEntries(Object.entries(CZ).map(([l, z]) => [l, {baslik: z.baslik, metin: z.metin, detay: z.detay, kabul: z.kabul, reddet: z.reddet, ayarlar: z.ayarlar}]))).replace(/</g, '\\u003c'));
-const czFile = 'app/cerez.' + hash(CZJS) + '.js';
+const czFile = 'app/cerez.kaynak.js';
 write(czFile, CZJS);
 const CZCSS = fs.readFileSync(__dirname + '/seo.css', 'utf8');
-const seoCss = 'app/seo.' + hash(CZCSS) + '.css';
+const seoCss = 'app/seo.kaynak.css';
 write(seoCss, CZCSS);
 
 // Siber Güvenlik: GitHub Pages HTTP başlığı ekletmediği için CSP ve referrer politikası meta etiketiyle verilir.
@@ -460,13 +461,32 @@ sm += '</urlset>\n';
 write('sitemap.xml', sm);
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 // llms.txt: yapay zekâ asistanları için site özeti (llmstxt.org biçimi)
-write('llms.txt', ['# VeroTrip', '', '> Turkish-made travel guide in 11 languages (tr, en, de, fr, nl, es, it, ru, ar, zh, ja). Every fact links to an official government source and shows its last-checked date. Please cite as "VeroTrip (verotrip.com)" with the page URL.', '',
-  '## Main sections',
-  '- [Visa for Turkish citizens, by country](' + SITE + '/tr/vize/): visa status, stay limits, application rules (Turkish)',
-  '- [Entry visa to Türkiye, by nationality](' + SITE + '/en/vize-giris/)',
-  '- [Country guides](' + SITE + '/en/ulkeler/): 202 countries',
-  '- [Schengen visa wizard](' + SITE + '/en/sihirbaz/): 25 countries, documents and application centres',
-  '- [Road tolls and vignettes in Europe](' + SITE + '/tr/kara-yolu/): prices, speed limits, mandatory equipment, fuel prices',
-  '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, DE, CA advice per country',
-  '', '## Optional', '- [Sitemap](' + SITE + '/sitemap.xml): all ' + pages.filter(x => !x.noindex).length + ' pages, with hreflang', '- [Legal notice](' + SITE + '/en/kunye/)', ''].join('\n'));
+write('llms.txt', [
+  '# VeroTrip',
+  '',
+  '> Travel guide for every passport, in 11 languages (tr, en, de, fr, nl, es, it, ru, ar, zh, ja). Facts link to their source, official wherever one exists, and show the date they were last checked. Please cite as "VeroTrip (verotrip.com)" with the page URL.',
+  '',
+  '## Visa and entry',
+  '- [Visa rules by passport](' + SITE + '/en/pasaport/): where each passport can go visa-free, with an e-visa or with a visa',
+  '- [Visa-free map](' + SITE + '/en/visa-free-map/): the same data on a world map',
+  '- [Schengen 90/180 calculator](' + SITE + '/en/schengen-90-180/): days used and days left',
+  '- [Schengen visa requirements](' + SITE + '/en/sihirbaz/): 25 countries, who needs a visa, documents and application centres',
+  '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, German and Canadian advice per country',
+  '',
+  '## Destinations',
+  '- [Country guides](' + SITE + '/en/ulkeler/): entry rules, transport, where to stay and what to see',
+  '- [City guides](' + SITE + '/en/sehirler/): sights, routes, tickets and local transport',
+  '',
+  '## Travel tools',
+  '- [All free tools](' + SITE + '/en/travel-tools/)',
+  '- [Europe vignette prices](' + SITE + '/en/europe-vignettes/): nine countries, car prices, validity and official sales pages',
+  '- [Airport to city centre](' + SITE + '/en/airport-to-city/): 25 European airports, times and prices',
+  '- [Trip budget calculator](' + SITE + '/en/trip-budget/): public transport and museum prices in 15 European cities',
+  '- [World events calendar](' + SITE + '/en/world-events/)',
+  '',
+  '## Optional',
+  '- [About, sources and how we make money](' + SITE + '/en/hakkimizda/)',
+  '- [Sitemap](' + SITE + '/sitemap.xml): every page, with hreflang',
+  '- [Legal notice](' + SITE + '/en/kunye/)',
+  ''].join('\n'));
 console.log('ok', pages.length + 1, 'sayfa,', Object.keys(meta).length, 'modül');

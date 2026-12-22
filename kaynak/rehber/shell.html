@@ -1325,7 +1325,9 @@ function age(t, e){ if (!t) return ""; const d = Math.max(0, Math.floor((Date.no
 const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
 // Ortaklık kutusu: "Reklam" etiketi en üstte, açıklama, düz bağlantı; görsel yok (Ticaret + Hukuk şartı)
 // Ülkeye özel derin bağlantı (15.12.2026): ortaklar.json "derin" {u: şablon, s: {ISO: parça}}; ülke yoksa genel bağlantı.
-const ouA = (a, iso) => { const d = a.derin, s = d && d.s && iso && d.s[iso]; return s ? Object.assign({}, a, {url: d.u.replace("{s}", s).replace("{i}", iso.toLowerCase())}) : a; };
+// 22.12.2026: tabloda olmayan ülkede parça ülke JSON'undan (derin:{discovercars:"kenya"}) ya da GYG/Viator için İngilizce ülke adından gelir; yeni ülke vt.js değişikliği istemez.
+const ouAd = (a, iso) => { if (!/^(getyourguide|viator)$/.test(a.id) || /^(RU|BY|UA)$/.test(iso)) return ""; try { return encodeURIComponent(new Intl.DisplayNames(["en"], {type:"region"}).of(iso)).replace(/%20/g, "+"); } catch(e) { return ""; } };
+const ouA = (a, iso) => { const d = a.derin, s = d && d.s && iso && (d.s[iso] || ((urh(iso)||{}).derin||{})[a.id] || ouAd(a, iso)); return s ? Object.assign({}, a, {url: d.u.replace("{s}", s).replace("{i}", iso.toLowerCase())}) : a; };
 const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><p class="vt-ad-d">'+esc(fmt(uu("adD"),{a:a.ad}))+'</p><a class="vt-ad-go" href="'+esc(a.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc((a.cta||{})[L]||(a.cta||{}).en||a.ad)+'</a></aside>';
 // ===== Nereden, nereye (Tuna): pasaport + varış ülkesi seçici. Seçim yalnızca bu cihazda (localStorage "vt-rota").
 // Veri: Türk pasaportu -> tüm ülkeler (ULKE.vt), tüm pasaportlar -> Türkiye (ULKE.vg), diğer hedefler İçerik'in veri/rotalar/<dosya>.json'u (tıklanınca yüklenir).

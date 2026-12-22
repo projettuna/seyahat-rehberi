@@ -73,7 +73,7 @@ for l, t in T.items():
     g += f'<h2>{t["alan"]}</h2><div class="av-t"><table>' + ''.join(f'<tr><td><code>{a}</code></td><td>{html.escape(b)}</td></tr>' for a, b in zip(ALAN, t['ac'])) + '</table></div>'
     g += '<p><code>status</code>: ' + ', '.join(f'<code>{x}</code>' for x in D.values()) + f'</p><h2>{t["eksik"]}</h2><p>{t["eks"]}</p><p>{t["hata"]}</p>'
     g += f'<h2>{t["atif"]}</h2><p>{t["at"]}</p><p><code>{html.escape(f"""<a href="https://verotrip.com/{l}/{SLUG}/">VeroTrip open visa data</a>, CC BY 4.0""")}</code></p>'
-    g += f'<h2>{t["lis"]}</h2><p><a href="{LIS}" rel="license noopener" target="_blank">CC BY 4.0</a></p>' + ''.join(f'<p class="not" lang="{k}"' + (' dir="rtl"' if k == 'ar' else '') + f'>{html.escape(v)}</p>' for k, v in sorted(NOT11.items(), key=lambda x: x[0] != l))
+    g += f'<h2>{t["lis"]}</h2><p><a href="{LIS}" rel="license noopener" target="_blank">CC BY 4.0</a></p>' + ''.join(f'<p class="not" translate="no" lang="{k}"' + (' dir="rtl"' if k == 'ar' else '') + f'>{html.escape(v)}</p>' for k, v in sorted(NOT11.items(), key=lambda x: x[0] != l))
     ds = {"@type": "Dataset", "name": t['baslik'], "description": t['desc'] + ' ' + t['lede'], "url": f"https://verotrip.com/{l}/{SLUG}/", "license": LIS, "isAccessibleForFree": True, "dateModified": kont,
           "creator": {"@type": "Organization", "name": "VeroTrip", "url": "https://verotrip.com/"}, "variableMeasured": ALAN,
           "distribution": [{"@type": "DataDownload", "encodingFormat": m, "contentUrl": U + a} for a, m in (('visa-requirements.csv', 'text/csv'), ('visa-requirements.json', 'application/json'))]}

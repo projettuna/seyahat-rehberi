@@ -83,7 +83,7 @@ function kad(k){return k.filter(Boolean).map(ad).join(" + ")}
 function form(){var ks=sirala(Object.keys(D.p)),h="";K.forEach(function(k,i){var o=function(j){return'<option value="">'+(j?U.iki:U.sec)+'</option>'+ks.map(function(c){return'<option value="'+c+'"'+(k[j]===c?" selected":"")+'>'+esc(ad(c))+'</option>'}).join("")};
  var et=U.kisi.replace("{n}",i+1);h+='<div class="satir vb-k"><div><label for="vb-'+i+'-0">'+et+'</label><select id="vb-'+i+'-0">'+o(0)+'</select></div><div><label for="vb-'+i+'-1" class="vb-iki">'+U.iki+'</label><select id="vb-'+i+'-1">'+o(1)+'</select></div>'+(K.length>2?'<button type="button" class="sil" data-sil="'+i+'" aria-label="'+U.sil+' '+(i+1)+'">✕</button>':"")+'</div>'});
  el("vb-form").innerHTML=h;el("vb-ekle").hidden=K.length>=6}
-function yaz(c,ek){return'<li>'+(D.u.indexOf(c)>=0?'<a href="/'+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(ek?' <span class="not">'+esc(ek)+'</span>':"")+'</li>'}
+function yaz(c,ek){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+["",LG,"ulke-"+c.toLowerCase(),""].join("/")+'">'+esc(ad(c))+'</a>':esc(ad(c)))+(ek?' <span class="not">'+esc(ek)+'</span>':"")+'</li>'}
 function hesap(){var g=K.filter(function(k){return k[0]||k[1]});var q=g.map(function(k){return k.filter(Boolean).join(".")}).join(",");try{history.replaceState(null,"",q?"?g="+q:location.pathname)}catch(e){}
  var pay=[el("vb-paylas"),el("vb-gorsel")];SON=null;
  if(g.length<2){el("vb-son").innerHTML='<p>'+U.az+'</p>';pay.forEach(function(b){b.hidden=true});return}

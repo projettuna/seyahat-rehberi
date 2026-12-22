@@ -1,0 +1,45 @@
+{
+ "tarih": "2026-12-22T11:57:20.060Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-1qh0xcn",
+   "url": "https://www.mfa.gov.kosovo",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.mfa.gov.kosovo/"
+  },
+  {
+   "id": "x-1mck8g",
+   "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/visa-non-visa-required-nationalities/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-11lv0be",
+   "url": "https://overseas.mofa.go.kr/sg-en/brd/m_2435/view.do?seq=761438",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-njudw5",
+   "url": "https://mfa-ks.net/"
+  },
+  {
+   "id": "x-1oj1b2g",
+   "url": "https://www.argentina.gob.ar/node/10256"
+  },
+  {
+   "id": "x-wezsop",
+   "url": "https://www.evisa.gov.md/"
+  },
+  {
+   "id": "x-nlc472",
+   "url": "https://www.argentina.gob.ar/interior/migraciones"
+  },
+  {
+   "id": "x-105auur",
+   "url": "https://uk.embassy.gov.au/lhlh/visas_and_migration.html"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

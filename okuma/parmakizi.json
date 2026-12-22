@@ -3170,7 +3170,7 @@
  },
  "x-1mck8g": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T11:44:39.299Z",
+  "son_deneme": "2026-12-22T11:57:20.060Z",
   "neden": "HTTP 403"
  },
  "x-9cpz5j": {
@@ -4323,8 +4323,8 @@
  },
  "x-njudw5": {
   "hash": "327482a6b4e17150ae4920e6f794b5a245ca039b7756110ea900c4240bdeaa9c",
-  "tarih": "2026-12-22T11:49:16.614Z",
-  "son_okuma": "2026-12-22T11:49:16.614Z",
+  "tarih": "2026-12-22T11:57:20.060Z",
+  "son_okuma": "2026-12-22T11:57:20.060Z",
   "durum": "okundu",
   "uzunluk": 8457
  },
@@ -11269,6 +11269,44 @@
  "x-1vs6lra": {
   "durum": "okunamadi",
   "son_deneme": "2026-12-22T11:56:59.609Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-1qh0xcn": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T11:57:20.060Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.mfa.gov.kosovo/"
+ },
+ "x-1oj1b2g": {
+  "hash": "f8331ea8cd169865f9bceb117f1e04296f8d0f714fa8e19c220597e3ce911740",
+  "tarih": "2026-12-22T11:57:20.060Z",
+  "son_okuma": "2026-12-22T11:57:20.060Z",
+  "durum": "okundu",
+  "uzunluk": 1054
+ },
+ "x-wezsop": {
+  "hash": "0f9ad01034bf0675080feed50f2ad851f540ed022dc05e49d880f378b9118050",
+  "tarih": "2026-12-22T11:57:20.060Z",
+  "son_okuma": "2026-12-22T11:57:20.060Z",
+  "durum": "okundu",
+  "uzunluk": 303
+ },
+ "x-nlc472": {
+  "hash": "b9c4182437cbe741ef73e729f7cdc384c7fde578696e9ef6d463daea1e107648",
+  "tarih": "2026-12-22T11:57:20.060Z",
+  "son_okuma": "2026-12-22T11:57:20.060Z",
+  "durum": "okundu",
+  "uzunluk": 2326
+ },
+ "x-105auur": {
+  "hash": "4105fbe665ff2044212a1f2a3f8a0fa0bf67935b5e9ea96257c56083b71dde33",
+  "tarih": "2026-12-22T11:57:20.060Z",
+  "son_okuma": "2026-12-22T11:57:20.060Z",
+  "durum": "okundu",
+  "uzunluk": 940
+ },
+ "x-11lv0be": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T11:57:20.060Z",
   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
  }
 }

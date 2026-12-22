@@ -610,7 +610,7 @@ async function rtStatus0(f, t){
   if (t==="TR" && of.vg){ const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler.TR, jj = fn && await rtGet("rotalar/"+fn+".json"), pp = (jj && jj.pasaportlar && jj.pasaportlar[f]) || {};
     return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:of.vg[2]||null, txtLang:"en", src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
-  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:ph.k||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
+  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];

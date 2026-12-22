@@ -68,6 +68,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - run: node kaynak/yayin/ad-hash.js   # ortak dosyalara özetli ad (app/vt.kaynak.js → app/vt.<özet>.js)
+      - run: node kaynak/nobetci/guncellik.js --vize-kontrol-yaz   # pasaport sayfasındaki vize kontrol tarihi hedefin kendi son_kontrol'ünden
       - name: Sürümü yaz
         run: |
           s="vt-$(TZ=Europe/Istanbul date +%F)-${GITHUB_SHA::7}"

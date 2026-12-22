@@ -1493,3 +1493,82 @@ body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
 .ilk60 .prz figure{width:112px}
 .zcards .przk{font-size:12.5px;opacity:.8}
 .zcards.zpara>li:not(:has(img))::before{display:none!important}
+/* ===== Tasarım denetimi 22.12.2026 ===== */
+@media screen{
+/* Üst menü: masaüstünde logo "Ülkeler" düğmesinin altına giriyordu (Türk pasaportu, 9 dil) */
+@media (min-width:1024px){
+.top .brand{flex:0 0 auto!important;margin-inline-end:var(--s2)}
+}
+/* Menü en çok 1200 px olduğundan geniş ekranda da aynı düzen */
+@media (min-width:1024px){
+.top .hnav{margin-inline-end:auto}
+.top .brand{font-size:1.55rem;gap:9px}
+.top .brand .mark,.top .brand .mark svg{width:46px;height:46px}
+.top .brand .bsl{display:none}
+.top .hnav{gap:0}
+.top .hnav>a{padding:8px 9px;font-size:14.5px}
+.top .pptur{width:44px;padding:0;justify-content:center;font-size:0;gap:0}
+.top .pptur>:not(.pp):not(select){display:none!important}
+/* Arama kutusunun yazısı kesik kalıyordu: büyüteç düğmesi */
+.top .hsearch{display:none}
+.top .hsbtn{display:inline-grid}
+body.hsopen .top .hsearch{display:flex;position:absolute;inset-inline-end:max(12px,calc(50% - 300px));inset-inline-start:auto;width:min(600px,calc(100vw - 24px));max-width:none;top:calc(100% + 8px);z-index:65}
+body.hsopen .top .hsearch input{background:var(--surface);box-shadow:var(--lift)}
+body:has(.hero.hq) .top .hsbtn{display:none!important}
+}
+.top .hsearch input{padding-inline:40px 14px}
+
+/* Vero sağdan sola dilde bayrağı ve ülke adını örtüyordu */
+.chero .ctop::after{right:auto;inset-inline-end:0}
+.band .cgrp{padding-right:0!important;padding-inline-end:clamp(120px,18vw,220px)!important}
+.band .cgv{right:auto;inset-inline-end:0}
+[dir="rtl"] .band .cgp{left:auto;right:-22%}
+
+/* Vize cevabı etiketi: beyaz yazı 3,4:1 idi, en az 5:1 */
+.cvz.cvz-ok .st{background:#1f7a45}
+.cvz.cvz-warn .st{background:#985708}
+.cvz.cvz-info .st{background:#2a62b3}
+.kalcta a{background:#ad4f0a}
+.cph .back,.cph figcaption,.sthero .sthcr{background:rgba(0,0,0,.62)}
+.bandev h2{--vurgu:#7a2c0a}
+:root[data-theme="dark"] .bandev h2{--vurgu:#ffc46b}
+:root[data-theme="dark"] .zriv{color:#f0c25a}
+:root[data-theme="dark"] :is(.nd-et,.cblock time){color:#a9bccb}
+:root[data-theme="dark"] :is(.skip,.cicsb,.arac-kutu .ana){background:#2468b8;color:#fff}
+
+/* Karşılama satırı başlıkla aynı eksende */
+.hero.hq .hello{justify-content:center}
+/* Bölüm düğmelerinde ikinci satır numaranın altına kaymasın */
+.cjump:not(.yapis) button{display:flex;align-items:center;gap:8px}
+.cjump:not(.yapis) button .cgn{flex:none}
+/* Araç kutularında başlığın üstündeki fazladan çizgi */
+.arac-kutu h2{border:0!important;margin-top:0!important;padding-top:0!important}
+.arac-kutu .sch-s label{display:flex;flex-direction:column;gap:4px}
+.zsub+ul,.zsub+.zadet{margin-top:10px}
+/* Art arda reklam kutuları: açıklamaları durur, aralıkları kapanır */
+.vt-ad+.vt-ad,.cblock .vt-ad+.vt-ad{margin-top:8px}
+/* Arapça sayfada İngilizce kalan bölümler: her paragraf kendi yönünde */
+[dir="rtl"] .cblock:has(>.ennot) :is(p,li,td,h3,summary):not(.ennot){unicode-bidi:plaintext;text-align:start}
+
+@media (max-width:640px){
+/* Yatay kaydırılan ülke kartları ekranın kenarına yapışıyordu */
+.dests{scroll-padding-inline:var(--gut)}
+.band .cgrp{padding-inline-end:132px!important;font-size:clamp(1.6rem,7vw,1.9rem)}
+.cph::after{height:70%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 70%,transparent) 50%,var(--bg) 80%)}
+.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
+.foot nav a{display:flex;align-items:center;min-height:44px;line-height:1.3}
+}
+@media (max-width:480px){.chero .ctop>.flag.big{margin-top:28px}
+.cjump:not(.yapis) button{padding-inline:9px;gap:6px;font-size:13.5px;hyphens:manual}}
+@media (max-width:700px){
+/* Kapalı bölümün altındaki boş beyaz şerit */
+.katli .band>.cblock.kat:not(.acik){padding-bottom:0!important}
+.katli .band>.cblock.kat:not(.acik)>h2:first-child{border-radius:inherit}
+}
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .bandev h2{--vurgu:#ffc46b}
+:root:not([data-theme="light"]) .zriv{color:#f0c25a}
+:root:not([data-theme="light"]) :is(.nd-et,.cblock time){color:#a9bccb}
+:root:not([data-theme="light"]) :is(.skip,.cicsb,.arac-kutu .ana){background:#2468b8;color:#fff}
+}

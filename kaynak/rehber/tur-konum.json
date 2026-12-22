@@ -1,0 +1,1539 @@
+{
+ "_": "Şehir sayfalarındaki tur bağlantılarının konumları (22.12.2026). g: GetYourGuide konum sayfası, gy: aynı yerin yemek turları sayfası, v: Viator konum sayfası. Kaynak: ortakların site haritaları; denetim: kaynak/kalite/ortak-konum.js.",
+ "sehir": {
+  "AD:andorra": {
+   "g": "andorra-la-vella-l7925",
+   "gy": "andorra-la-vella-l7925/food-drinks-tc103",
+   "v": "Andorra-la-Vella/d50643"
+  },
+  "AE:dubai": {
+   "g": "dubai-l173",
+   "gy": "dubai-l173/food-drinks-tc103",
+   "v": "Dubai/d828"
+  },
+  "AG:english-harbour": {
+   "g": "english-harbour-l177570",
+   "gy": "english-harbour-l177570/food-drinks-tc103",
+   "v": false
+  },
+  "AL:tiran": {
+   "g": "tirana-l2468",
+   "gy": "tirana-l2468/street-food-tc248",
+   "v": "Tirana/d23957"
+  },
+  "AM:erivan": {
+   "g": "yerevan-l1406",
+   "gy": "yerevan-l1406/street-food-tc248",
+   "v": "Yerevan/d22425"
+  },
+  "AR:buenos-aires": {
+   "g": "buenos-aires-l1",
+   "gy": "buenos-aires-l1/food-drinks-tc103"
+  },
+  "AR:el-calafate": {
+   "g": "el-calafate-l544",
+   "gy": "el-calafate-l544/food-drinks-tc103"
+  },
+  "AR:puerto-iguazu": {
+   "g": "puerto-iguazu-l538",
+   "gy": "puerto-iguazu-l538/food-drinks-tc103"
+  },
+  "AT:viyana": {
+   "g": "vienna-l7",
+   "gy": "vienna-l7/street-food-tc248",
+   "v": "Vienna/d454"
+  },
+  "AU:sidney": {
+   "g": "sydney-l200",
+   "gy": "sydney-l200/street-food-tc248"
+  },
+  "AU:melbourne": {
+   "g": "melbourne-l202",
+   "gy": "melbourne-l202/street-food-tc248"
+  },
+  "AZ:baku": {
+   "g": "baku-l1408",
+   "gy": "baku-l1408/food-drinks-tc103"
+  },
+  "BA:sarajevo": {
+   "g": "sarajevo-l2281",
+   "gy": "sarajevo-l2281/street-food-tc248",
+   "v": "Sarajevo/d22427"
+  },
+  "BB:bridgetown": {
+   "g": "bridgetown-l345",
+   "gy": "bridgetown-l345/food-drinks-tc103",
+   "v": "Bridgetown/d50217"
+  },
+  "BE:bruksel": {
+   "g": "brussels-l8",
+   "gy": "brussels-l8/street-food-tc248",
+   "v": "Brussels/d458"
+  },
+  "BG:sofya": {
+   "g": "sofia-l158",
+   "gy": "sofia-l158/street-food-tc248",
+   "v": "Sofia/d5630"
+  },
+  "BH:manama": {
+   "g": "manama-l151830",
+   "gy": "manama-l151830/food-drinks-tc103"
+  },
+  "BN:bandar": {
+   "g": "bandar-seri-begawan-l496",
+   "gy": "bandar-seri-begawan-l496/food-drinks-tc103",
+   "v": false
+  },
+  "BO:la-paz": {
+   "g": "la-paz-l4674",
+   "gy": "la-paz-l4674/street-food-tc248"
+  },
+  "BO:sucre": {
+   "g": "sucre-l2927",
+   "gy": "sucre-l2927/food-drinks-tc103",
+   "v": false
+  },
+  "BO:potosi": {
+   "g": "potosi-l32503",
+   "v": false
+  },
+  "BR:rio-de-janeiro": {
+   "g": "rio-de-janeiro-l9",
+   "gy": "rio-de-janeiro-l9/street-food-tc248"
+  },
+  "BR:sao-paulo": {
+   "g": "sao-paulo-l384",
+   "gy": "sao-paulo-l384/street-food-tc248"
+  },
+  "BR:salvador-sehir": {
+   "g": "salvador-brazil-l1430",
+   "gy": "salvador-brazil-l1430/street-food-tc248",
+   "v": false
+  },
+  "BS:nassau": {
+   "g": "nassau-l326",
+   "gy": "nassau-l326/food-drinks-tc103",
+   "v": "Nassau/d420"
+  },
+  "BT:thimphu": {
+   "g": "thimphu-l1780",
+   "gy": "thimphu-l1780/food-drinks-tc103"
+  },
+  "BT:paro": {
+   "g": "paro-l2347",
+   "gy": "paro-l2347/food-drinks-tc103",
+   "v": false
+  },
+  "BW:maun": {
+   "g": "maun-botswana-l116302",
+   "gy": "maun-botswana-l116302/food-drinks-tc103",
+   "v": false
+  },
+  "BW:kasane": {
+   "g": "kasane-botswana-l32673",
+   "gy": "kasane-botswana-l32673/food-drinks-tc103",
+   "v": false
+  },
+  "BW:gaborone": {
+   "g": "gaborone-l148568",
+   "gy": "gaborone-l148568/food-drinks-tc103",
+   "v": false
+  },
+  "BZ:san-pedro-bz": {
+   "g": "ambergris-caye-l32287",
+   "gy": "ambergris-caye-l32287/food-drinks-tc103",
+   "v": false
+  },
+  "CA:toronto": {
+   "g": "toronto-l177",
+   "gy": "toronto-l177/food-drinks-tc103"
+  },
+  "CA:vancouver": {
+   "g": "vancouver-l189",
+   "gy": "vancouver-l189/food-drinks-tc103"
+  },
+  "CA:montreal": {
+   "g": "montreal-l195",
+   "gy": "montreal-l195/food-drinks-tc103"
+  },
+  "CA:quebec": {
+   "g": "quebec-city-l281",
+   "gy": "quebec-city-l281/street-food-tc248"
+  },
+  "CA:banff": {
+   "g": "banff-l284",
+   "gy": "banff-l284/street-food-tc248"
+  },
+  "CH:zurih": {
+   "g": "zurich-l55",
+   "gy": "zurich-l55/food-drinks-tc103",
+   "v": "Zurich/d577"
+  },
+  "CI:abidjan": {
+   "g": "abidjan-l32556",
+   "gy": "abidjan-l32556/food-drinks-tc103"
+  },
+  "CI:grand-bassam": {
+   "g": "grand-bassam-l222449",
+   "gy": "grand-bassam-l222449/food-drinks-tc103",
+   "v": false
+  },
+  "CI:yamoussoukro": {
+   "g": "yamoussoukro-l202133",
+   "v": false
+  },
+  "CL:santiago": {
+   "g": "santiago-chile-l226",
+   "gy": "santiago-chile-l226/food-drinks-tc103",
+   "v": false
+  },
+  "CL:valparaiso": {
+   "g": "valparaiso-l880",
+   "gy": "valparaiso-l880/street-food-tc248",
+   "v": false
+  },
+  "CL:rapa-nui": {
+   "g": "easter-island-l1859",
+   "gy": "easter-island-l1859/food-drinks-tc103"
+  },
+  "CN:sanghay": {
+   "g": "shanghai-l178",
+   "gy": "shanghai-l178/street-food-tc248"
+  },
+  "CN:pekin": {
+   "g": "beijing-l186",
+   "gy": "beijing-l186/food-drinks-tc103"
+  },
+  "CO:bogota": {
+   "g": "bogota-l361",
+   "gy": "bogota-l361/street-food-tc248",
+   "v": "Bogota/d4560"
+  },
+  "CO:cartagena": {
+   "g": "cartagena-l362",
+   "gy": "cartagena-l362/street-food-tc248",
+   "v": false
+  },
+  "CO:medellin": {
+   "g": "medellin-l1215",
+   "gy": "medellin-l1215/food-drinks-tc103"
+  },
+  "CR:san-jose": {
+   "g": "san-jose-costa-rica-l379",
+   "gy": "san-jose-costa-rica-l379/street-food-tc248",
+   "v": "San-Jose/d793"
+  },
+  "CR:la-fortuna": {
+   "g": "la-fortuna-l1904",
+   "gy": "la-fortuna-l1904/food-drinks-tc103",
+   "v": false
+  },
+  "CR:guanacaste": {
+   "g": "guanacaste-l592",
+   "gy": "guanacaste-l592/food-drinks-tc103"
+  },
+  "CU:havana": {},
+  "CU:trinidad": {},
+  "CU:vinales": {},
+  "CU:cienfuegos": {},
+  "CV:sal": {
+   "g": "sal-l32380",
+   "gy": "sal-l32380/food-drinks-tc103",
+   "v": false
+  },
+  "CV:praia": {
+   "g": "praia-l143215",
+   "gy": "praia-l143215/food-drinks-tc103",
+   "v": false
+  },
+  "CV:mindelo": {
+   "g": "mindelo-l143220",
+   "gy": "mindelo-l143220/street-food-tc248",
+   "v": false
+  },
+  "CV:fogo": {
+   "g": "fogo-island-l143228",
+   "gy": "fogo-island-l143228/food-drinks-tc103",
+   "v": false
+  },
+  "CW:willemstad": {
+   "g": "willemstad-l351",
+   "gy": "willemstad-l351/food-drinks-tc103",
+   "v": "Willemstad/d50233"
+  },
+  "CY:lefkosa": {
+   "g": "nicosia-l415",
+   "gy": "nicosia-l415/food-drinks-tc103",
+   "v": "Nicosia/d26434"
+  },
+  "CY:limasol": {
+   "g": "limassol-l32399",
+   "gy": "limassol-l32399/food-drinks-tc103",
+   "v": "Limassol/d4429"
+  },
+  "CY:baf": {
+   "g": "paphos-l426",
+   "gy": "paphos-l426/food-drinks-tc103",
+   "v": "Paphos/d5629"
+  },
+  "CY:larnaka": {
+   "g": "larnaca-l1587",
+   "gy": "larnaca-l1587/food-drinks-tc103",
+   "v": "Larnaca/d22376"
+  },
+  "CZ:prag": {
+   "g": "prague-l10",
+   "gy": "prague-l10/food-drinks-tc103",
+   "v": "Prague/d462"
+  },
+  "DE:berlin": {
+   "g": "berlin-l17",
+   "gy": "berlin-l17/street-food-tc248",
+   "v": "Berlin/d488"
+  },
+  "DE:munih": {
+   "g": "munich-l26",
+   "gy": "munich-l26/street-food-tc248",
+   "v": "Munich/d487"
+  },
+  "DK:kopenhag": {
+   "g": "copenhagen-l12",
+   "gy": "copenhagen-l12/street-food-tc248",
+   "v": "Copenhagen/d463"
+  },
+  "DM:roseau": {
+   "g": "roseau-l352",
+   "gy": "roseau-l352/food-drinks-tc103",
+   "v": "Dominica/d814"
+  },
+  "DO:santo-domingo": {
+   "g": "santo-domingo-l471",
+   "gy": "santo-domingo-l471/street-food-tc248",
+   "v": "Santo-Domingo/d5622"
+  },
+  "DO:punta-cana": {
+   "g": "punta-cana-l411",
+   "gy": "punta-cana-l411/street-food-tc248",
+   "v": "Punta-Cana/d794"
+  },
+  "DZ:cezayir": {
+   "g": "algiers-l179835",
+   "gy": "algiers-l179835/street-food-tc248"
+  },
+  "DZ:konstantin": {
+   "g": "constantine-l181641",
+   "gy": "constantine-l181641/food-drinks-tc103",
+   "v": false
+  },
+  "DZ:gardaya": {
+   "g": "ghardaia-l245676",
+   "v": false
+  },
+  "EC:quito": {
+   "g": "quito-l504",
+   "gy": "quito-l504/food-drinks-tc103",
+   "v": "Quito/d735"
+  },
+  "EC:galapagos": {
+   "g": "galapagos-islands-l396",
+   "gy": "galapagos-islands-l396/food-drinks-tc103"
+  },
+  "EC:cuenca": {
+   "g": "cuenca-ecuador-l368",
+   "gy": "cuenca-ecuador-l368/food-drinks-tc103",
+   "v": false
+  },
+  "EE:tallinn": {
+   "g": "tallinn-l394",
+   "gy": "tallinn-l394/food-drinks-tc103",
+   "v": "Tallinn/d4147"
+  },
+  "EG:kahire": {
+   "g": "cairo-l92",
+   "gy": "cairo-l92/food-drinks-tc103",
+   "v": "Cairo/d782"
+  },
+  "EG:luksor": {
+   "g": "luxor-l109",
+   "gy": "luxor-l109/food-drinks-tc103",
+   "v": "Luxor/d826"
+  },
+  "ES:madrid": {
+   "g": "madrid-l46",
+   "gy": "madrid-l46/street-food-tc248",
+   "v": "Madrid/d566"
+  },
+  "ES:barselona": {
+   "g": "barcelona-l45",
+   "gy": "barcelona-l45/street-food-tc248",
+   "v": "Barcelona/d562"
+  },
+  "FI:helsinki": {
+   "g": "helsinki-l13",
+   "gy": "helsinki-l13/street-food-tc248",
+   "v": "Helsinki/d803"
+  },
+  "FJ:nadi": {
+   "g": "nadi-l2472",
+   "gy": "nadi-l2472/food-drinks-tc103"
+  },
+  "FJ:suva": {
+   "g": "suva-l1578",
+   "gy": "suva-l1578/food-drinks-tc103",
+   "v": false
+  },
+  "FJ:coral": {
+   "g": "coral-coast-viti-levu-l103962",
+   "gy": "coral-coast-viti-levu-l103962/food-drinks-tc103",
+   "v": false
+  },
+  "FR:paris": {
+   "g": "paris-l16",
+   "gy": "paris-l16/street-food-tc248",
+   "v": "Paris/d479"
+  },
+  "FR:nice": {
+   "g": "nice-l314",
+   "gy": "nice-l314/street-food-tc248",
+   "v": "Nice/d478"
+  },
+  "GB:londra": {
+   "g": "london-l57",
+   "gy": "london-l57/street-food-tc248",
+   "v": "London/d737"
+  },
+  "GB:edinburgh": {
+   "g": "edinburgh-l44",
+   "gy": "edinburgh-l44/street-food-tc248",
+   "v": "Edinburgh/d739"
+  },
+  "GD:st-georges": {
+   "g": "st-george-s-l1516",
+   "gy": "st-george-s-l1516/food-drinks-tc103",
+   "v": "St-Georges/d50254"
+  },
+  "GE:tiflis": {
+   "g": "tbilisi-l1379",
+   "gy": "tbilisi-l1379/street-food-tc248",
+   "v": "Tbilisi/d22516"
+  },
+  "GE:batum": {
+   "g": "batumi-l32542",
+   "gy": "batumi-l32542/food-drinks-tc103",
+   "v": "Batumi/d24045"
+  },
+  "GH:accra": {
+   "g": "accra-l506",
+   "gy": "accra-l506/street-food-tc248"
+  },
+  "GH:cape-coast": {
+   "g": "cape-coast-l147824",
+   "gy": "cape-coast-l147824/food-drinks-tc103",
+   "v": false
+  },
+  "GH:kumasi": {
+   "g": "kumasi-l2248",
+   "v": false
+  },
+  "GM:kololi": {
+   "g": "senegambia-l242751",
+   "v": false
+  },
+  "GM:banjul": {
+   "g": "banjul-l32548",
+   "gy": "banjul-l32548/food-drinks-tc103",
+   "v": false
+  },
+  "GM:janjanbureh": {
+   "g": "janjanbureh-l191739",
+   "v": false
+  },
+  "GR:atina": {
+   "g": "athens-l91",
+   "gy": "athens-l91/street-food-tc248",
+   "v": "Athens/d496"
+  },
+  "GR:selanik": {
+   "g": "thessaloniki-l115",
+   "gy": "thessaloniki-l115/food-drinks-tc103",
+   "v": "Thessaloniki/d23853"
+  },
+  "GR:dedeagac": {},
+  "GR:santorini": {
+   "g": "santorini-l753",
+   "gy": "santorini-l753/street-food-tc248",
+   "v": "Santorini/d959"
+  },
+  "GR:mikonos": {
+   "g": "mykonos-l472",
+   "gy": "mykonos-l472/food-drinks-tc103",
+   "v": "Mykonos/d958"
+  },
+  "GR:rodos": {
+   "g": "rhodes-l409",
+   "gy": "rhodes-l409/food-drinks-tc103",
+   "v": "Rhodes/d4272"
+  },
+  "GR:girit": {
+   "g": "crete-l404",
+   "gy": "crete-l404/street-food-tc248",
+   "v": "Crete/d960"
+  },
+  "GR:semadirek": {},
+  "GT:antigua-gt": {
+   "g": "antigua-guatemala-l1619",
+   "gy": "antigua-guatemala-l1619/street-food-tc248",
+   "v": false
+  },
+  "GT:flores": {
+   "g": "flores-guatemala-l32495",
+   "gy": "flores-guatemala-l32495/food-drinks-tc103",
+   "v": false
+  },
+  "GY:georgetown": {
+   "g": "georgetown-guyana-l32334",
+   "gy": "georgetown-guyana-l32334/food-drinks-tc103",
+   "v": "Georgetown/d28060"
+  },
+  "HK:hong-kong": {
+   "g": "hong-kong-l174",
+   "gy": "hong-kong-l174/food-drinks-tc103"
+  },
+  "HN:copan-ruinas": {},
+  "HR:zagreb": {
+   "g": "zagreb-l803",
+   "gy": "zagreb-l803/food-drinks-tc103",
+   "v": "Zagreb/d5391"
+  },
+  "HU:budapeste": {
+   "g": "budapest-l29",
+   "gy": "budapest-l29/food-drinks-tc103",
+   "v": "Budapest/d499"
+  },
+  "ID:yogyakarta": {
+   "g": "yogyakarta-l349",
+   "gy": "yogyakarta-l349/street-food-tc248"
+  },
+  "ID:bali": {
+   "g": "bali-l347",
+   "gy": "bali-l347/food-drinks-tc103"
+  },
+  "IE:dublin": {
+   "g": "dublin-l31",
+   "gy": "dublin-l31/street-food-tc248",
+   "v": "Dublin/d503"
+  },
+  "IN:delhi": {
+   "g": "delhi-india-l3877",
+   "gy": "delhi-india-l3877/street-food-tc248"
+  },
+  "IS:reykjavik": {
+   "g": "reykjavik-l30",
+   "gy": "reykjavik-l30/food-drinks-tc103",
+   "v": "Reykjavik/d905"
+  },
+  "IT:roma": {
+   "g": "rome-l33",
+   "gy": "rome-l33/food-drinks-tc103",
+   "v": "Rome/d511"
+  },
+  "IT:floransa": {
+   "g": "florence-l32",
+   "gy": "florence-l32/food-drinks-tc103",
+   "v": "Florence/d519"
+  },
+  "IT:venedik": {
+   "g": "venice-l35",
+   "gy": "venice-l35/street-food-tc248",
+   "v": "Venice/d522"
+  },
+  "IT:napoli": {
+   "g": "naples-l162",
+   "gy": "naples-l162/food-drinks-tc103",
+   "v": "Naples/d508"
+  },
+  "JM:montego-bay": {
+   "g": "montego-bay-l238",
+   "gy": "montego-bay-l238/street-food-tc248",
+   "v": "Montego-Bay/d432"
+  },
+  "JM:kingston": {
+   "g": "kingston-jamaica-l322",
+   "gy": "kingston-jamaica-l322/street-food-tc248",
+   "v": "Kingston/d22634"
+  },
+  "JM:ocho-rios": {
+   "g": "ocho-rios-l325",
+   "gy": "ocho-rios-l325/street-food-tc248",
+   "v": "Ocho-Rios/d434"
+  },
+  "JO:amman": {
+   "g": "amman-l1035",
+   "gy": "amman-l1035/food-drinks-tc103",
+   "v": "Amman/d5503"
+  },
+  "JO:petra": {
+   "g": "wadi-musa-jordan-l176323",
+   "gy": "wadi-musa-jordan-l176323/food-drinks-tc103",
+   "v": "Petra/d24520"
+  },
+  "JP:tokyo": {
+   "g": "tokyo-l193",
+   "gy": "tokyo-l193/food-drinks-tc103",
+   "v": "Tokyo/d334"
+  },
+  "JP:kyoto": {
+   "g": "kyoto-l96826",
+   "gy": "kyoto-l96826/food-drinks-tc103",
+   "v": "Kyoto/d332"
+  },
+  "KE:nairobi": {
+   "g": "nairobi-l267",
+   "gy": "nairobi-l267/street-food-tc248"
+  },
+  "KE:maasai-mara": {},
+  "KE:mombasa": {
+   "g": "mombasa-l443",
+   "gy": "mombasa-l443/food-drinks-tc103"
+  },
+  "KG:biskek": {
+   "g": "bishkek-l1420",
+   "gy": "bishkek-l1420/food-drinks-tc103"
+  },
+  "KG:os": {
+   "g": "osh-l154288",
+   "gy": "osh-l154288/food-drinks-tc103",
+   "v": false
+  },
+  "KH:siem-reap": {
+   "g": "siem-reap-l274",
+   "gy": "siem-reap-l274/food-drinks-tc103"
+  },
+  "KH:phnom-penh": {
+   "g": "phnom-penh-l273",
+   "gy": "phnom-penh-l273/food-drinks-tc103"
+  },
+  "KN:basseterre": {
+   "g": "basseterre-l1462",
+   "gy": "basseterre-l1462/food-drinks-tc103",
+   "v": "St-Kitts/d930"
+  },
+  "KR:seul": {
+   "g": "seoul-l197",
+   "gy": "seoul-l197/food-drinks-tc103"
+  },
+  "KW:kuveyt": {
+   "g": "kuwait-city-l32578",
+   "v": false
+  },
+  "KZ:almati": {
+   "g": "almaty-city-l1414",
+   "gy": "almaty-city-l1414/street-food-tc248"
+  },
+  "KZ:turkistan": {
+   "g": "turkistan-l189734",
+   "gy": "turkistan-l189734/food-drinks-tc103",
+   "v": false
+  },
+  "LA:luang-prabang": {
+   "g": "luang-prabang-l397",
+   "gy": "luang-prabang-l397/food-drinks-tc103"
+  },
+  "LA:vientiane": {
+   "g": "vientiane-l399",
+   "gy": "vientiane-l399/food-drinks-tc103"
+  },
+  "LC:soufriere": {
+   "g": "soufriere-quarter-saint-lucia-l164402",
+   "gy": "soufriere-quarter-saint-lucia-l164402/food-drinks-tc103",
+   "v": "Soufriere/d50297"
+  },
+  "LI:vaduz": {
+   "g": "vaduz-l122800",
+   "gy": "vaduz-l122800/food-drinks-tc103",
+   "v": "Vaduz/d50933"
+  },
+  "LK:sigiriya": {
+   "g": "sigiriya-l193352",
+   "gy": "sigiriya-l193352/food-drinks-tc103"
+  },
+  "LK:kandy": {
+   "g": "kandy-l2093",
+   "gy": "kandy-l2093/food-drinks-tc103",
+   "v": false
+  },
+  "LK:galle": {
+   "g": "galle-l1817",
+   "gy": "galle-l1817/street-food-tc248",
+   "v": false
+  },
+  "LT:vilnius": {
+   "g": "vilnius-l245",
+   "gy": "vilnius-l245/street-food-tc248",
+   "v": "Vilnius/d5479"
+  },
+  "LU:luksemburg": {
+   "g": "luxembourg-l430",
+   "gy": "luxembourg-l430/food-drinks-tc103",
+   "v": "Luxembourg-City/d36689"
+  },
+  "LV:riga": {
+   "g": "riga-l213",
+   "gy": "riga-l213/food-drinks-tc103",
+   "v": "Riga/d4480"
+  },
+  "MA:marakes": {
+   "g": "marrakesh-l208",
+   "gy": "marrakesh-l208/food-drinks-tc103",
+   "v": "Marrakech/d5408"
+  },
+  "MA:fes": {
+   "g": "fes-l829",
+   "gy": "fes-l829/food-drinks-tc103",
+   "v": "Fez/d22151"
+  },
+  "MA:kazablanka": {
+   "g": "casablanca-l244",
+   "gy": "casablanca-l244/food-drinks-tc103",
+   "v": "Casablanca/d4396"
+  },
+  "MA:safsavan": {
+   "g": "chefchaouen-l104265",
+   "gy": "chefchaouen-l104265/street-food-tc248",
+   "v": "Chefchaouen/d50203"
+  },
+  "MC:monako": {
+   "g": "monaco-l515",
+   "gy": "monaco-l515/food-drinks-tc103",
+   "v": "Monaco/d948"
+  },
+  "MD:chisinau": {
+   "g": "chisinau-l1008",
+   "gy": "chisinau-l1008/food-drinks-tc103",
+   "v": "Chisinau/d25271"
+  },
+  "ME:kotor": {
+   "g": "kotor-l32202",
+   "gy": "kotor-l32202/street-food-tc248",
+   "v": "Kotor/d23078"
+  },
+  "MG:tana": {
+   "g": "antananarivo-l2548",
+   "gy": "antananarivo-l2548/food-drinks-tc103"
+  },
+  "MG:morondava": {
+   "g": "morondava-l226807",
+   "v": false
+  },
+  "MG:nosybe": {
+   "g": "nosy-be-l192867",
+   "gy": "nosy-be-l192867/food-drinks-tc103",
+   "v": false
+  },
+  "MK:skopje": {
+   "g": "skopje-l2398",
+   "gy": "skopje-l2398/street-food-tc248",
+   "v": "Skopje/d26711"
+  },
+  "MK:ohrid": {
+   "g": "ohrid-l2416",
+   "gy": "ohrid-l2416/food-drinks-tc103",
+   "v": "Ohrid/d28588"
+  },
+  "MN:ulan-batur": {
+   "g": "ulaanbaatar-l968",
+   "gy": "ulaanbaatar-l968/food-drinks-tc103"
+  },
+  "MO:mo-merkez": {
+   "g": "macau-l180",
+   "gy": "macau-l180/street-food-tc248"
+  },
+  "MT:valletta": {
+   "g": "valletta-l1195",
+   "gy": "valletta-l1195/street-food-tc248",
+   "v": "Valletta/d4142"
+  },
+  "MT:gozo": {
+   "g": "gozo-l299",
+   "gy": "gozo-l299/street-food-tc248",
+   "v": "Gozo/d28021"
+  },
+  "MU:port-louis": {
+   "g": "port-louis-l1858",
+   "gy": "port-louis-l1858/food-drinks-tc103"
+  },
+  "MU:grand-baie": {
+   "g": "grand-baie-l2072",
+   "gy": "grand-baie-l2072/street-food-tc248"
+  },
+  "MU:le-morne": {
+   "g": "le-morne-l174821",
+   "gy": "le-morne-l174821/food-drinks-tc103",
+   "v": false
+  },
+  "MV:male": {
+   "g": "male-l159176",
+   "gy": "male-l159176/food-drinks-tc103",
+   "v": false
+  },
+  "MX:meksiko": {
+   "g": "mexico-city-l194",
+   "gy": "mexico-city-l194/street-food-tc248",
+   "v": "Mexico-City/d628"
+  },
+  "MX:cancun": {
+   "g": "cancun-l150",
+   "gy": "cancun-l150/street-food-tc248"
+  },
+  "MX:tulum": {
+   "g": "tulum-l248",
+   "gy": "tulum-l248/food-drinks-tc103",
+   "v": "Tulum/d23012"
+  },
+  "MX:oaxaca": {
+   "g": "oaxaca-de-juarez-l681",
+   "gy": "oaxaca-de-juarez-l681/food-drinks-tc103"
+  },
+  "MY:kuala-lumpur": {
+   "g": "kuala-lumpur-l171",
+   "gy": "kuala-lumpur-l171/food-drinks-tc103"
+  },
+  "MY:penang": {
+   "g": "penang-l32562",
+   "gy": "penang-l32562/food-drinks-tc103"
+  },
+  "MZ:maputo": {
+   "g": "maputo-l2519",
+   "gy": "maputo-l2519/street-food-tc248"
+  },
+  "MZ:tofo": {
+   "g": "tofo-l905",
+   "gy": "tofo-l905/food-drinks-tc103",
+   "v": false
+  },
+  "MZ:vilankulo": {},
+  "MZ:mozambik-adasi": {},
+  "NA:windhoek": {
+   "g": "windhoek-l852",
+   "gy": "windhoek-l852/street-food-tc248"
+  },
+  "NA:swakopmund": {
+   "g": "swakopmund-l850",
+   "gy": "swakopmund-l850/street-food-tc248"
+  },
+  "NA:sossusvlei": {
+   "g": "sesriem-l143532",
+   "v": false
+  },
+  "NA:etosha": {},
+  "NI:leon-ni": {
+   "g": "leon-nicaragua-l376",
+   "gy": "leon-nicaragua-l376/food-drinks-tc103",
+   "v": "Leon/d22384"
+  },
+  "NL:amsterdam": {
+   "g": "amsterdam-l36",
+   "gy": "amsterdam-l36/street-food-tc248",
+   "v": "Amsterdam/d525"
+  },
+  "NO:oslo": {
+   "g": "oslo-l38",
+   "gy": "oslo-l38/street-food-tc248",
+   "v": "Oslo/d902"
+  },
+  "NP:katmandu": {
+   "g": "kathmandu-l101",
+   "gy": "kathmandu-l101/food-drinks-tc103"
+  },
+  "NP:pokhara": {
+   "g": "pokhara-l277",
+   "gy": "pokhara-l277/street-food-tc248"
+  },
+  "NZ:auckland": {
+   "g": "auckland-l822",
+   "gy": "auckland-l822/street-food-tc248"
+  },
+  "NZ:queenstown": {
+   "g": "queenstown-l498",
+   "gy": "queenstown-l498/food-drinks-tc103"
+  },
+  "OM:maskat": {
+   "g": "muscat-l233",
+   "gy": "muscat-l233/street-food-tc248"
+  },
+  "PA:panama-city": {
+   "g": "panama-city-l811",
+   "gy": "panama-city-l811/street-food-tc248"
+  },
+  "PE:cusco": {
+   "g": "cusco-l359",
+   "gy": "cusco-l359/food-drinks-tc103"
+  },
+  "PE:lima": {
+   "g": "lima-l39",
+   "gy": "lima-l39/food-drinks-tc103",
+   "v": "Lima/d928"
+  },
+  "PH:manila": {
+   "g": "manila-l235",
+   "gy": "manila-l235/street-food-tc248"
+  },
+  "PH:palawan": {
+   "g": "palawan-l973",
+   "gy": "palawan-l973/food-drinks-tc103",
+   "v": false
+  },
+  "PL:varsova": {
+   "g": "warsaw-l41",
+   "gy": "warsaw-l41/food-drinks-tc103",
+   "v": "Warsaw/d528"
+  },
+  "PT:lizbon": {
+   "g": "lisbon-l42",
+   "gy": "lisbon-l42/street-food-tc248",
+   "v": "Lisbon/d538"
+  },
+  "PY:asuncion": {
+   "g": "asuncion-l32308",
+   "gy": "asuncion-l32308/food-drinks-tc103",
+   "v": false
+  },
+  "PY:encarnacion": {
+   "g": null
+  },
+  "QA:doha": {
+   "g": "doha-l1885",
+   "gy": "doha-l1885/street-food-tc248"
+  },
+  "RO:bukres": {
+   "g": "bucharest-l111",
+   "gy": "bucharest-l111/street-food-tc248",
+   "v": "Bucharest/d22134"
+  },
+  "RO:brasov": {
+   "g": "brasov-l2003",
+   "gy": "brasov-l2003/food-drinks-tc103",
+   "v": "Brasov/d23067"
+  },
+  "RO:sibiu": {
+   "g": "sibiu-l1833",
+   "gy": "sibiu-l1833/food-drinks-tc103",
+   "v": "Sibiu/d22624"
+  },
+  "RS:belgrad": {
+   "g": "belgrade-l1688",
+   "gy": "belgrade-l1688/food-drinks-tc103",
+   "v": "Belgrade/d22817"
+  },
+  "RU:moskova": {},
+  "RU:petersburg": {},
+  "RW:kigali": {
+   "g": "kigali-l32466",
+   "gy": "kigali-l32466/street-food-tc248"
+  },
+  "RW:musanze": {
+   "g": "musanze-l146059",
+   "gy": "musanze-l146059/food-drinks-tc103",
+   "v": false
+  },
+  "SA:riyad": {
+   "g": "riyadh-l153731",
+   "gy": "riyadh-l153731/street-food-tc248"
+  },
+  "SA:alula": {
+   "g": "al-ula-l175362",
+   "gy": "al-ula-l175362/food-drinks-tc103"
+  },
+  "SA:cidde": {
+   "g": "jeddah-l99843",
+   "gy": "jeddah-l99843/food-drinks-tc103"
+  },
+  "SC:mahe": {
+   "g": "mahe-l1014",
+   "gy": "mahe-l1014/food-drinks-tc103",
+   "v": false
+  },
+  "SC:praslin": {
+   "g": "praslin-island-l108962",
+   "gy": "praslin-island-l108962/food-drinks-tc103",
+   "v": false
+  },
+  "SC:la-digue": {
+   "g": "la-digue-island-l117525",
+   "gy": "la-digue-island-l117525/food-drinks-tc103",
+   "v": false
+  },
+  "SE:stokholm": {
+   "g": "stockholm-l50",
+   "gy": "stockholm-l50/street-food-tc248",
+   "v": "Stockholm/d907"
+  },
+  "SG:singapur": {
+   "g": "singapore-l170",
+   "gy": "singapore-l170/food-drinks-tc103"
+  },
+  "SI:ljubljana": {
+   "g": "ljubljana-l318",
+   "gy": "ljubljana-l318/food-drinks-tc103",
+   "v": "Ljubljana/d5257"
+  },
+  "SI:bled": {
+   "g": "bled-l1336",
+   "gy": "bled-l1336/food-drinks-tc103",
+   "v": "Bled/d22044"
+  },
+  "SK:bratislava": {
+   "g": "bratislava-l765",
+   "gy": "bratislava-l765/street-food-tc248",
+   "v": "Bratislava/d5561"
+  },
+  "SM:san-marino": {
+   "g": "san-marino-l1506",
+   "gy": "san-marino-l1506/food-drinks-tc103",
+   "v": false
+  },
+  "SN:dakar": {
+   "g": "dakar-l32481",
+   "gy": "dakar-l32481/food-drinks-tc103"
+  },
+  "SN:saint-louis": {
+   "g": "saint-louis-senegal-l144959",
+   "v": false
+  },
+  "SR:paramaribo": {
+   "g": "paramaribo-l32296",
+   "gy": "paramaribo-l32296/food-drinks-tc103"
+  },
+  "SV:san-salvador": {
+   "g": "san-salvador-l1495",
+   "gy": "san-salvador-l1495/food-drinks-tc103",
+   "v": "San-Salvador/d5585"
+  },
+  "TH:bangkok": {
+   "g": "bangkok-l169",
+   "gy": "bangkok-l169/food-drinks-tc103"
+  },
+  "TH:chiang-mai": {
+   "g": "chiang-mai-l271",
+   "gy": "chiang-mai-l271/street-food-tc248"
+  },
+  "TH:phuket": {
+   "g": "phuket-l32123",
+   "gy": "phuket-l32123/food-drinks-tc103"
+  },
+  "TH:krabi": {
+   "g": "krabi-l2174",
+   "gy": "krabi-l2174/food-drinks-tc103"
+  },
+  "TH:ayutthaya": {
+   "g": "ayutthaya-l2399",
+   "gy": "ayutthaya-l2399/street-food-tc248"
+  },
+  "TH:pattaya": {
+   "g": "pattaya-l182",
+   "gy": "pattaya-l182/food-drinks-tc103"
+  },
+  "TN:tunus": {
+   "g": "tunis-l304",
+   "gy": "tunis-l304/food-drinks-tc103"
+  },
+  "TN:susa": {
+   "g": "sousse-l478",
+   "gy": "sousse-l478/food-drinks-tc103"
+  },
+  "TO:tongatapu": {
+   "g": "nuku-alofa-l143130",
+   "v": false
+  },
+  "TO:vavau": {},
+  "TR:istanbul": {
+   "g": "istanbul-l56",
+   "gy": "istanbul-l56/food-drinks-tc103",
+   "v": "Istanbul/d585"
+  },
+  "TR:kapadokya": {
+   "g": "cappadocia-l1400",
+   "gy": "cappadocia-l1400/street-food-tc248",
+   "v": "Cappadocia/d5609"
+  },
+  "TR:antalya": {
+   "g": "antalya-l172",
+   "gy": "antalya-l172/street-food-tc248",
+   "v": "Antalya/d586"
+  },
+  "TT:port-of-spain": {
+   "g": "port-of-spain-l336",
+   "gy": "port-of-spain-l336/street-food-tc248",
+   "v": "Port-of-Spain/d50554"
+  },
+  "TT:tobago": {
+   "g": "tobago-l124227",
+   "gy": "tobago-l124227/food-drinks-tc103",
+   "v": "Tobago/d30971"
+  },
+  "TW:taipei": {
+   "g": "taipei-city-l190",
+   "gy": "taipei-city-l190/street-food-tc248"
+  },
+  "TZ:zanzibar": {
+   "g": "zanzibar-l871",
+   "gy": "zanzibar-l871/food-drinks-tc103"
+  },
+  "TZ:arusha": {
+   "g": "arusha-l505",
+   "gy": "arusha-l505/food-drinks-tc103",
+   "v": "Arusha/d5593"
+  },
+  "UG:kampala": {
+   "g": "kampala-l908",
+   "gy": "kampala-l908/street-food-tc248"
+  },
+  "UG:entebbe": {
+   "g": "entebbe-l1151",
+   "gy": "entebbe-l1151/food-drinks-tc103",
+   "v": false
+  },
+  "UG:jinja": {
+   "g": "jinja-l2529",
+   "gy": "jinja-l2529/food-drinks-tc103",
+   "v": false
+  },
+  "US:new-york": {
+   "g": "new-york-city-l59",
+   "gy": "new-york-city-l59/food-drinks-tc103",
+   "v": "New-York-City/d687"
+  },
+  "US:washington": {
+   "g": "washington-dc-l62",
+   "gy": "washington-dc-l62/street-food-tc248"
+  },
+  "US:los-angeles": {
+   "g": "los-angeles-l179",
+   "gy": "los-angeles-l179/street-food-tc248"
+  },
+  "US:san-francisco": {
+   "g": "san-francisco-l61",
+   "gy": "san-francisco-l61/food-drinks-tc103"
+  },
+  "US:las-vegas": {
+   "g": "las-vegas-l58",
+   "gy": "las-vegas-l58/food-drinks-tc103"
+  },
+  "US:miami": {
+   "g": "miami-l176",
+   "gy": "miami-l176/street-food-tc248"
+  },
+  "US:chicago": {
+   "g": "chicago-l225",
+   "gy": "chicago-l225/street-food-tc248"
+  },
+  "UY:montevideo": {
+   "g": "montevideo-l539",
+   "gy": "montevideo-l539/food-drinks-tc103"
+  },
+  "UY:colonia": {
+   "g": "colonia-del-sacramento-l1111",
+   "gy": "colonia-del-sacramento-l1111/food-drinks-tc103",
+   "v": false
+  },
+  "UZ:semerkant": {
+   "g": "samarkand-l32506",
+   "gy": "samarkand-l32506/street-food-tc248"
+  },
+  "UZ:buhara": {
+   "g": "bukhara-l143829",
+   "gy": "bukhara-l143829/food-drinks-tc103"
+  },
+  "UZ:hive": {
+   "g": "khiva-l179618",
+   "gy": "khiva-l179618/street-food-tc248"
+  },
+  "VC:kingstown": {
+   "g": "kingstown-l2556",
+   "v": false
+  },
+  "VC:bequia": {
+   "g": "bequia-l253510",
+   "v": false
+  },
+  "VN:hanoi": {
+   "g": "hanoi-l205",
+   "gy": "hanoi-l205/street-food-tc248"
+  },
+  "VU:vila": {
+   "g": "port-vila-l32388",
+   "gy": "port-vila-l32388/street-food-tc248"
+  },
+  "VU:tanna": {
+   "g": "tanna-l32668",
+   "gy": "tanna-l32668/food-drinks-tc103",
+   "v": false
+  },
+  "VU:santo": {
+   "g": "espiritu-santo-l128013",
+   "gy": "espiritu-santo-l128013/food-drinks-tc103",
+   "v": false
+  },
+  "WS:apia": {
+   "g": "apia-l500",
+   "gy": "apia-l500/food-drinks-tc103",
+   "v": false
+  },
+  "WS:upolu": {
+   "g": "upolu-l1127",
+   "gy": "upolu-l1127/food-drinks-tc103",
+   "v": false
+  },
+  "WS:savaii": {
+   "g": "savai-i-l143109",
+   "v": false
+  },
+  "XK:prishtina": {
+   "g": "pristina-l2520",
+   "gy": "pristina-l2520/food-drinks-tc103",
+   "v": "Pristina/d26853"
+  },
+  "XK:prizren": {
+   "g": "prizren-l139001",
+   "gy": "prizren-l139001/food-drinks-tc103",
+   "v": false
+  },
+  "ZA:cape-town": {
+   "g": "cape-town-l103",
+   "gy": "cape-town-l103/street-food-tc248"
+  },
+  "ZA:johannesburg": {
+   "g": "johannesburg-l104",
+   "gy": "johannesburg-l104/street-food-tc248"
+  },
+  "ZM:livingstone": {
+   "g": "livingstone-l501",
+   "gy": "livingstone-l501/street-food-tc248",
+   "v": false
+  },
+  "ZM:lusaka": {
+   "g": "lusaka-l888",
+   "gy": "lusaka-l888/food-drinks-tc103"
+  },
+  "ZW:victoria-falls": {
+   "g": "victoria-falls-town-l127068",
+   "gy": "victoria-falls-town-l127068/food-drinks-tc103",
+   "v": false
+  },
+  "ZW:harare": {
+   "g": "harare-l875",
+   "gy": "harare-l875/food-drinks-tc103"
+  },
+  "ZW:bulawayo": {
+   "g": "bulawayo-l150354",
+   "gy": "bulawayo-l150354/food-drinks-tc103",
+   "v": false
+  },
+  "AR:mendoza": {
+   "g": "mendoza-l673",
+   "gy": "mendoza-l673/food-drinks-tc103",
+   "v": false
+  },
+  "AR:bariloche": {
+   "g": "san-carlos-de-bariloche-l531",
+   "gy": "san-carlos-de-bariloche-l531/food-drinks-tc103"
+  },
+  "AR:ushuaia": {
+   "g": "ushuaia-l1851",
+   "gy": "ushuaia-l1851/food-drinks-tc103"
+  },
+  "BO:uyuni": {
+   "g": "uyuni-l32222",
+   "gy": "uyuni-l32222/food-drinks-tc103"
+  },
+  "BR:foz-do-iguacu": {
+   "g": "foz-do-iguacu-l497",
+   "gy": "foz-do-iguacu-l497/street-food-tc248"
+  },
+  "BR:florianopolis": {
+   "g": "florianopolis-l246",
+   "gy": "florianopolis-l246/food-drinks-tc103"
+  },
+  "BR:manaus": {
+   "g": "manaus-l917",
+   "gy": "manaus-l917/street-food-tc248"
+  },
+  "BR:recife": {
+   "g": "recife-l1836",
+   "v": false
+  },
+  "CL:san-pedro-de-atacama": {
+   "g": "san-pedro-de-atacama-l1862",
+   "gy": "san-pedro-de-atacama-l1862/food-drinks-tc103",
+   "v": "San-Pedro-de-Atacama/d5499"
+  },
+  "CL:puerto-natales": {
+   "g": "puerto-natales-l32145",
+   "gy": "puerto-natales-l32145/food-drinks-tc103"
+  },
+  "CO:santa-marta": {
+   "g": "santa-marta-l32129",
+   "gy": "santa-marta-l32129/street-food-tc248",
+   "v": false
+  },
+  "CO:salento": {
+   "g": "salento-colombia-l32675",
+   "gy": "salento-colombia-l32675/food-drinks-tc103",
+   "v": false
+  },
+  "PE:arequipa": {
+   "g": "arequipa-l2859",
+   "gy": "arequipa-l2859/street-food-tc248"
+  },
+  "PE:puno": {
+   "g": "puno-l32157",
+   "gy": "puno-l32157/street-food-tc248",
+   "v": false
+  },
+  "PE:paracas-nazca": {
+   "g": "paracas-l32470",
+   "gy": "paracas-l32470/food-drinks-tc103",
+   "v": false
+  },
+  "UY:punta-del-este": {
+   "g": "punta-del-este-l739",
+   "gy": "punta-del-este-l739/food-drinks-tc103"
+  },
+  "CA:ottawa": {
+   "g": "ottawa-l285",
+   "gy": "ottawa-l285/food-drinks-tc103"
+  },
+  "CA:calgary": {
+   "g": "calgary-l1783",
+   "gy": "calgary-l1783/street-food-tc248"
+  },
+  "CA:halifax": {
+   "g": "halifax-l280",
+   "gy": "halifax-l280/food-drinks-tc103",
+   "v": false
+  },
+  "MX:guadalajara": {
+   "g": "guadalajara-l677",
+   "gy": "guadalajara-l677/food-drinks-tc103",
+   "v": false
+  },
+  "MX:merida": {
+   "g": "merida-l1903",
+   "gy": "merida-l1903/food-drinks-tc103",
+   "v": false
+  },
+  "MX:playa-del-carmen": {
+   "g": "playa-del-carmen-l308",
+   "gy": "playa-del-carmen-l308/food-drinks-tc103"
+  },
+  "MX:isla-mujeres": {
+   "g": "isla-mujeres-l1078",
+   "gy": "isla-mujeres-l1078/street-food-tc248"
+  },
+  "MX:puerto-vallarta": {
+   "g": "puerto-vallarta-l265",
+   "gy": "puerto-vallarta-l265/street-food-tc248"
+  },
+  "MX:los-cabos": {
+   "g": "los-cabos-l264",
+   "gy": "los-cabos-l264/food-drinks-tc103",
+   "v": false
+  },
+  "US:new-orleans": {
+   "g": "new-orleans-l370",
+   "gy": "new-orleans-l370/food-drinks-tc103"
+  },
+  "US:orlando": {
+   "g": "orlando-l191",
+   "gy": "orlando-l191/street-food-tc248"
+  },
+  "US:san-diego": {
+   "g": "san-diego-l263",
+   "gy": "san-diego-l263/food-drinks-tc103"
+  },
+  "US:seattle": {
+   "g": "seattle-l198",
+   "gy": "seattle-l198/food-drinks-tc103"
+  },
+  "US:boston": {
+   "g": "boston-l260",
+   "gy": "boston-l260/street-food-tc248"
+  },
+  "US:honolulu": {
+   "g": "honolulu-l261",
+   "gy": "honolulu-l261/street-food-tc248"
+  },
+  "US:yosemite": {
+   "g": "yosemite-national-park-l1662",
+   "gy": "yosemite-national-park-l1662/food-drinks-tc103"
+  },
+  "US:yellowstone": {
+   "g": "yellowstone-national-park-l993",
+   "gy": "yellowstone-national-park-l993/food-drinks-tc103"
+  },
+  "AE:abudabi": {
+   "g": "abu-dhabi-l494",
+   "gy": "abu-dhabi-l494/food-drinks-tc103",
+   "v": "Abu-Dhabi/d4474"
+  },
+  "CN:xian": {
+   "g": "xi-an-l270",
+   "gy": "xi-an-l270/street-food-tc248"
+  },
+  "CN:guangzhou": {
+   "g": "guangzhou-l184",
+   "gy": "guangzhou-l184/food-drinks-tc103"
+  },
+  "ID:cakarta": {
+   "g": "jakarta-l278",
+   "gy": "jakarta-l278/food-drinks-tc103"
+  },
+  "IN:mumbai": {
+   "g": "mumbai-l201",
+   "gy": "mumbai-l201/food-drinks-tc103"
+  },
+  "IN:jaipur": {
+   "g": "jaipur-l1149",
+   "gy": "jaipur-l1149/food-drinks-tc103"
+  },
+  "IN:agra": {
+   "g": "agra-l824",
+   "gy": "agra-l824/street-food-tc248"
+  },
+  "IN:goa": {
+   "g": "goa-l825",
+   "gy": "goa-l825/street-food-tc248"
+  },
+  "JO:akabe": {
+   "g": "aqaba-l1037",
+   "gy": "aqaba-l1037/street-food-tc248"
+  },
+  "JP:osaka": {
+   "g": "osaka-l1204",
+   "gy": "osaka-l1204/food-drinks-tc103",
+   "v": "Osaka/d333"
+  },
+  "KR:busan": {
+   "g": "busan-l32281",
+   "gy": "busan-l32281/food-drinks-tc103"
+  },
+  "MY:langkawi": {
+   "g": "langkawi-l903",
+   "gy": "langkawi-l903/food-drinks-tc103"
+  },
+  "VN:saygon": {
+   "g": "ho-chi-minh-city-l272",
+   "gy": "ho-chi-minh-city-l272/street-food-tc248"
+  },
+  "VN:danang": {
+   "g": "da-nang-l939",
+   "gy": "da-nang-l939/street-food-tc248"
+  },
+  "AG:st-johns": {
+   "g": "st-john-s-l329",
+   "gy": "st-john-s-l329/food-drinks-tc103",
+   "v": "St-Johns/d22047"
+  },
+  "AG:barbuda": {
+   "g": "barbuda-l201766",
+   "v": false
+  },
+  "BB:speightstown": {
+   "g": "speightstown-l159908",
+   "gy": "speightstown-l159908/food-drinks-tc103",
+   "v": false
+  },
+  "BS:harbour-island": {
+   "g": "harbour-island-bahamas-l163574",
+   "v": false
+  },
+  "BS:andros": {},
+  "BZ:san-ignacio-bz": {
+   "g": "san-ignacio-belize-l32678",
+   "gy": "san-ignacio-belize-l32678/food-drinks-tc103",
+   "v": false
+  },
+  "BZ:caye-caulker": {
+   "g": "caye-caulker-l2496",
+   "gy": "caye-caulker-l2496/food-drinks-tc103"
+  },
+  "CR:manuel-antonio": {
+   "g": "manuel-antonio-l142888",
+   "gy": "manuel-antonio-l142888/food-drinks-tc103"
+  },
+  "CR:osa": {
+   "g": "drake-costa-rica-l237222",
+   "v": false
+  },
+  "CU:varadero": {},
+  "CW:bandabou": {
+   "g": "bandabou-l248131",
+   "gy": "bandabou-l248131/food-drinks-tc103",
+   "v": false
+  },
+  "DM:portsmouth-dm": {
+   "g": "portsmouth-dominica-l141191",
+   "gy": "portsmouth-dominica-l141191/food-drinks-tc103",
+   "v": "Dominica/d814"
+  },
+  "DO:puerto-plata": {
+   "g": "puerto-plata-l475",
+   "gy": "puerto-plata-l475/food-drinks-tc103",
+   "v": "Puerto-Plata/d795"
+  },
+  "DO:samana": {
+   "g": "samana-l145033",
+   "gy": "samana-l145033/food-drinks-tc103",
+   "v": "Samana/d4177"
+  },
+  "GD:carriacou": {},
+  "GT:atitlan": {
+   "g": "panajachel-l1910",
+   "gy": "panajachel-l1910/food-drinks-tc103"
+  },
+  "GT:guatemala-city": {
+   "g": "guatemala-city-l1654",
+   "gy": "guatemala-city-l1654/food-drinks-tc103"
+  },
+  "GT:semuc": {},
+  "HN:roatan": {
+   "g": "roatan-l806",
+   "gy": "roatan-l806/food-drinks-tc103"
+  },
+  "JM:negril": {
+   "g": "negril-l323",
+   "gy": "negril-l323/street-food-tc248",
+   "v": "Negril/d433"
+  },
+  "KN:nevis": {
+   "g": "nevis-l32175",
+   "gy": "nevis-l32175/food-drinks-tc103",
+   "v": "Nevis/d5500"
+  },
+  "LC:rodney-bay": {
+   "g": "rodney-bay-l192747",
+   "gy": "rodney-bay-l192747/food-drinks-tc103",
+   "v": "Gros-Islet/d50301"
+  },
+  "NI:granada-ni": {
+   "g": "granada-nicaragua-l375",
+   "gy": "granada-nicaragua-l375/food-drinks-tc103",
+   "v": "Granada/d4853"
+  },
+  "PA:bocas": {
+   "g": "bocas-del-toro-l32250",
+   "gy": "bocas-del-toro-l32250/food-drinks-tc103"
+  },
+  "PA:guna-yala": {
+   "g": "san-blas-islands-l123270",
+   "gy": "san-blas-islands-l123270/food-drinks-tc103",
+   "v": false
+  },
+  "SV:suchitoto": {
+   "g": "suchitoto-l198805",
+   "gy": "suchitoto-l198805/food-drinks-tc103",
+   "v": false
+  },
+  "SV:el-tunco": {}
+ }
+}

@@ -1305,8 +1305,8 @@ function viewCountry(iso){
   { const hs = (SCH29.includes(iso) ? [ETIAS_H] : []).concat((Z.hatalar||[]).filter(zok));
     if (hs.length) S.push(["hatalar", zu("hatalar"), '<ul class="zrules">'+hs.map(x=>'<li class="yasak"><span class="zt">'+esc(zu("yapma"))+'</span>'+esc(lt(x.metin))+(x.ceza && lt(x.ceza) ? '<br><b>'+esc(zu("cezaK"))+':</b> '+esc(lt(x.ceza)) : '')+(x.kaynak2 ? srcA(x.kaynak, x.kontrol, 0)+srcA(x.kaynak2, x.kontrol, 0) : srcA(x.kaynak, x.kontrol, fgun(x)))+'</li>').join("")+'</ul>']); }
   { const kr = (Z.kurallar||[]).filter(zok); if (kr.length) S.push(["kurallar", zu("kurallar"), '<ul class="zrules">'+kr.map(x=>'<li class="'+(x.tur==="yasak"||x.tur==="yasa"?"yasak":"gelenek")+'"><span class="zt">'+esc(zu(x.tur==="yasak"||x.tur==="yasa"||x.tur==="uyari"?x.tur:"gelenek"))+'</span>'+esc(lt(x.metin))+srcA(x.kaynak, x.kontrol, fgun(x))+'</li>').join("")+'</ul>']); }
-  { const pa = Z.para || {}, rows = ["birim","kart","nakit","bahsis"].map(k=>[k, pa[k]]).concat([["priz", Z.priz]]).filter(r=>zok(r[1]));
-    if (rows.length) S.push(["para", zu("para"), '<ul class="zcards">'+rows.map(r=>'<li><h3>'+esc(zu(r[0]))+'</h3><p>'+esc(lt(r[1].metin))+'</p>'+srcA(r[1].kaynak, r[1].kontrol, fgun(r[1]))+'</li>').join("")+'</ul>']); }
+  { const pa = Z.para || {}, rows = ["birim","kart","nakit","bahsis"].map(k=>[k, pa[k]]).concat([["priz", Z.priz]]).filter(r=>r[1] && lt(r[1].metin) && [].concat(r[1].kaynak).some(k=>k&&k.url));
+    if (rows.length) S.push(["para", zu("para"), '<ul class="zcards zpara">'+rows.map(r=>'<li><h3>'+esc(zu(r[0]))+'</h3><p>'+esc(lt(r[1].metin))+'</p>'+(r[0]==="priz" && przT(r[1]).length ? przImg(r[1])+'<p class="przk">'+esc(PRZ_U.sol[L])+'. '+przKr(r[1])+'</p>' : '')+[].concat(r[1].kaynak).filter(k=>k&&k.url).map((k,i,a)=>srcA(k, i===a.length-1 ? r[1].kontrol : null, fgun(r[1]))).join("")+'</li>').join("")+'</ul>']); }
   // 3) Pratik bilgiler: para, priz, saat dilimi, acil numaralar, dil, trafik yönü. Her satırın kaynağı görünür.
   const ek = o.ek || {}, pk = (pr.kart||[]).filter(x=>x && ltk(x.v));
   if (ek.para && !pk.some(x=>x.k==="para")) pk.unshift({k:"para", v:ek.para, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
@@ -1563,18 +1563,30 @@ const i60y = () => L !== "tr" && L !== "en";
 const i60para = pb => { const t = lt(pb.metin), m = i60y() && /\(([A-Z]{3})/.exec((pb.metin||{}).en||""); if (m) try { const n = new Intl.DisplayNames([L], {type:"currency"}).of(m[1]); if (n && n !== m[1]) return n + " (" + m[1] + ")"; } catch(e){} return t; };
 const i60acil = n => !i60y() ? lt(n.metin) : ((I60E[(n.metin||{}).en]||{})[L] || "");
 const i60priz = pz => !i60y() || !pz.v ? lt(pz.metin) : ((pz.tip||[]).length ? I60T[L] + " " + pz.tip.join("/") + " · " : pz.pim && I60P[pz.pim] ? I60P[pz.pim][L] + " · " : "") + pz.v;
+// Priz tipi fotoğrafları (Tuna 22.12.2026): tip harfini bilmeyen ziyaretçi fişi ve prizi görsün. foto/priz/<tip>.webp: solda fiş, sağda priz.
+// Harf ya da pim bilgisi ülke verisinden (kaynaklı) gelir; "2y" = kaynak harf vermiyor, "iki yuvarlak pim" diyor (C fotoğrafı, harf yazılmaz).
+const PRZ_WS = "Conrad H. McGregor", PRZ_K = {A:[["Shoestring","Public domain","Type_A.png"]],B:[[PRZ_WS,"Public domain","B_plug.jpg"]],C:[[PRZ_WS,"Public domain","C_plug.jpg"]],D:[[PRZ_WS,"Public domain","D_plug.jpg"]],
+  E:[["Looxix, Etienne Rastoul, Hic et nunc","CC BY-SA 3.0","E_plug_and_socket.jpg"]],F:[["Chameleon, bran, plugwash","Public domain","Schuko_plug_and_socket.png"]],G:[["Deucharman, Maca eglarest","Public domain","G_type_plug_and_socket.png"]],
+  I:[[PRZ_WS,"Public domain","I_plug.jpg"]],J:[["Filzstift","CC BY-SA 4.0","SEV_1011_2009_Typ_12_L%2BN%2BPE_Stecker.jpg"],["Filzstift","CC BY-SA 4.0","SEV_1011_Typ_13_Steckdose.jpg"]],L:[[PRZ_WS,"Public domain","L_plug.jpg"]],M:[[PRZ_WS,"Public domain","M_plug.jpg"]],
+  N:[["Boivie","CC0","SANS_164-2_plug_05.jpg"],["FF-UK","CC BY-SA 4.0","SANS_164-2_sockets.jpg"]]};
+const PRZ_U = {sol:{tr:"Solda fiş, sağda priz",en:"Plug on the left, socket on the right",de:"Links der Stecker, rechts die Steckdose",fr:"À gauche la fiche, à droite la prise",nl:"Links de stekker, rechts het stopcontact",es:"A la izquierda la clavija, a la derecha el enchufe",it:"A sinistra la spina, a destra la presa",ru:"Слева вилка, справа розетка",ar:"القابس على اليسار والمقبس على اليمين",zh:"左为插头，右为插座",ja:"左がプラグ、右がコンセント"},
+  krp:{tr:"kırpıldı",en:"cropped",de:"zugeschnitten",fr:"recadrée",nl:"bijgesneden",es:"recortada",it:"ritagliata",ru:"обрезано",ar:"مقصوصة",zh:"已裁剪",ja:"トリミング済み"}};
+const przT = pz => (pz && (pz.tip||[]).length ? pz.tip : pz && pz.pim==="3k" ? ["G"] : pz && pz.pim==="2y" ? ["2y"] : []).filter(t=>t==="2y" || PRZ_K[t]);
+const przAd = t => t==="2y" ? (L==="tr" ? "2 yuvarlak pim" : L==="en" ? "2 round pins" : I60P["2y"][L]) : L==="tr" ? t+" tipi" : (L==="en" ? "Type" : I60T[L])+" "+t;
+const przImg = pz => { const T = przT(pz); return T.length ? '<div class="prz">'+T.map(t=>'<figure><img src="'+(location.protocol==="file:"?"":"/")+'foto/priz/'+(t==="2y"?"c":t.toLowerCase())+'.webp" width="480" height="240" loading="lazy" decoding="async" alt="'+esc(przAd(t)+": "+PRZ_U.sol[L])+'"><figcaption>'+esc(przAd(t))+'</figcaption></figure>').join("")+'</div>' : ""; };
+const przKr = pz => { const T = przT(pz); return T.length ? esc(uu("photo"))+' ('+esc(PRZ_U.krp[L])+'): '+T.map(t=>esc(t==="2y"?"":t+" ")+PRZ_K[t==="2y"?"C":t].map(k=>'<a href="https://commons.wikimedia.org/wiki/File:'+esc(k[2])+'" target="_blank" rel="noopener">'+esc(k[0])+', '+esc(k[1])+'</a>').join(" + ")).join(" · ") : ""; };
 function ilk60(iso){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{}).birim, a = RH.acil || {}, n = (a.numaralar||[])[0], z = Z.tz || I60TZ[iso], li = [];
   if (pb && lt(pb.metin)) li.push('<li><span>'+esc(i6("para"))+'</span><b>'+esc(i60para(pb))+'</b></li>');
   if (n && n.no) li.push('<li><span>'+esc(i6("acil"))+'</span><b><a href="tel:'+esc(String(n.no).replace(/[^0-9+]/g,""))+'">'+esc(n.no)+'</a></b>'+(i60acil(n)?'<i>'+esc(i60acil(n))+'</i>':'')+'</li>');
   if (z) { const o = i60off(z); if (o!==null) { const df = (o + new Date().getTimezoneOffset())/60, t = new Intl.DateTimeFormat(L,{timeZone:z,hour:"2-digit",minute:"2-digit"}).format(new Date());
     li.push('<li><span>'+esc(i6("saat"))+'</span><b>'+esc(t)+'</b><i>'+(df ? esc(i6("fark").replace("{d}",(df>0?"+":"−")+String(Math.abs(df)).replace(".",",")+" "+i6("h"))) : esc(i6("ayni")))+'</i></li>'); } }
-  const pz = Z.priz; if (pz && lt(pz.metin)) li.push('<li><span>'+esc(i6("priz"))+'</span><b>'+esc(i60priz(pz))+'</b></li>');
+  const pz = Z.priz; if (pz && lt(pz.metin)) li.push('<li><span>'+esc(i6("priz"))+'</span><b>'+esc(przT(pz).length && pz.v ? (pz.tip||[]).length ? przAd(pz.tip.join("/"))+" · "+pz.v : przAd(przT(pz)[0])+" · "+pz.v : i60priz(pz))+'</b>'+przImg(pz)+'</li>');
   if (li.length < 2) return "";
   return '<section class="ilk60" aria-label="'+esc(i6("t"))+'"><h2>'+esc(i6("t"))+'</h2><ul>'+li.join("")+'</ul><p class="i60k">'+
     (pb && pb.kaynak && pb.kaynak.url ? '<a href="'+esc(pb.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("para"))+': '+esc(pb.kaynak.ad||"ISO 4217")+'</a> · ' : '')+
     (a.kaynak && a.kaynak.url ? '<a href="'+esc(a.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("acil"))+': '+esc(a.kaynak.ad||a.kaynak.url)+'</a>'+(a.kontrol?' ('+esc(dmy(a.kontrol))+')':'')+' · ' : '')+
     (pz && pz.kaynak ? [].concat(pz.kaynak).filter(k=>k&&k.url).map(k=>'<a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(i6("priz"))+': '+esc(k.ad||k.url)+'</a>').join(' · ')+(pz.kontrol?' ('+esc(dmy(pz.kontrol))+')':'')+' · ' : '')+
-    (z ? '<a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">'+esc(i6("tzk"))+': IANA tz ('+esc(z)+')</a>' : '')+'</p></section>'; }
+    (z ? '<a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">'+esc(i6("tzk"))+': IANA tz ('+esc(z)+')</a>' : '')+(przT(pz).length ? (z?' · ':'')+przKr(pz) : '')+'</p></section>'; }
 function cvzBox(iso, sehir){ const f = RS.from || "";
   if (!f) return '<p class="cvz"><a href="#pasaport">'+esc(uu("pickPass"))+' '+dAr()+'</a></p>';
   if (f===iso) return "";

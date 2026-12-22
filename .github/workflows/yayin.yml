@@ -53,6 +53,8 @@ jobs:
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
           (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
           PDF_PARCA=${{ matrix.parca }}/4 NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js | tee /tmp/pdf.log
+          # Sıkıştırma (22.12): PDF iç yapısı kayıpsız sıkıştırılır (dosya başına ~45 KB). Araç kurulamaz ya da bir dosyada düşerse özgün PDF kalır.
+          python3 -m venv /tmp/pk && /tmp/pk/bin/pip -q install pikepdf==10.18.5 && /tmp/pk/bin/python kaynak/rehber/pdf-sik.py pdf || echo "::warning::PDF sıkıştırma atlandı, özgün dosyalar yayına gidiyor"
           echo "PDF: $(grep -c ' KB$' /tmp/pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with: { name: "pdf-${{ matrix.parca }}", path: pdf, if-no-files-found: error, retention-days: 1, compression-level: 0 }
@@ -95,6 +97,13 @@ jobs:
           node kaynak/seo/indexnow.js hazirla . /tmp/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with: { name: indexnow, path: /tmp/indexnow.json, retention-days: 7 }
+      # GitHub Pages site paketi üst sınırı 1 GB. Sınır aşılırsa dağıtım düşer; burada neyin büyüdüğü açık yazılsın.
+      - name: Paket boyutu
+        run: |
+          mb=$(du -sm --exclude=./.git --exclude=./.github . | cut -f1)
+          echo "Paket: $mb MB (sınır 1024 MB) · $(du -sm pdf foto harita | awk '{printf "%s %s MB  ", $2, $1}')" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$mb" -gt 1020 ]; then echo "::error::Site paketi $mb MB, GitHub Pages sınırını aşıyor"; exit 1; fi
+          if [ "$mb" -gt 850 ]; then echo "::warning::Site paketi $mb MB, 1 GB sınırına yaklaşıyor"; fi
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;
       # include-hidden-files: true onları yayına alır (.git ve .github her durumda hariç). Bu satır silinirse security.txt 404 olur.
       - uses: actions/upload-pages-artifact@v5

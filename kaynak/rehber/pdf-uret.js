@@ -7,7 +7,7 @@
 // LISTE=1: tarayıcı açmadan beklenen dosya yollarını yazar (çapraz testte bağlantı denetimi için; PDF'lerin kendisini parçalar üretir).
 // Herhangi bir PDF üretilemezse ya da çok küçükse çıkış kodu 1 olur ve yayın durur.
 const fs = require("fs"), path = require("path"), {chromium} = require("playwright");
-const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0;
+const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0, FOTO_DPI = +process.env.FOTO_DPI || 150;
 const SEH = JSON.parse(fs.readFileSync("veri/ulke-rehber/sehirler.json", "utf8")).sehirler || [];
 const isler = [];
 for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
@@ -60,19 +60,22 @@ if (process.env.LISTE) { liste.forEach(x => console.log(OUT + "/" + x.dosya)); p
       const hedef = path.join(OUT, is.dosya); fs.mkdirSync(path.dirname(hedef), {recursive: true});
       // Boyut (6.12): Chrome webp fotoğrafları PDF'e kayıpsız gömüyordu (şehir başı ~3 MB, yayın paketi 1 GB'ı aşıp Pages yüklemesi düşüyordu).
       // Aynı kökenli fotoğraflar JPEG'e çevrilir; Chrome JPEG'i olduğu gibi gömer (~5 kat küçük). Harita döşemeleri ve SVG'ler dokunulmaz.
-      await p.evaluate(async () => {
+      await p.evaluate(async dpi => {
         for (const x of document.querySelectorAll(".pg img")) {
           try {
             const u = new URL(x.currentSrc || x.src, location.href);
             if (u.origin !== location.origin || !/\.webp$/.test(u.pathname) || !x.naturalWidth) continue;
-            const c = document.createElement("canvas"); c.width = x.naturalWidth; c.height = x.naturalHeight;
-            c.getContext("2d").drawImage(x, 0, 0);
-            const j = c.toDataURL("image/jpeg", 0.82);
+            // Baskı boyutu (22.12): foto kâğıtta kapladığı alana göre FOTO_DPI'ye indirilir (küçük kutuda 480 px ≈ 300 dpi gereksizdi). Harita görselinde yazı var, küçültülmez.
+            const k = x.getBoundingClientRect(), harita = !!x.closest(".plmap");
+            const o = harita || !k.width ? 1 : Math.min(1, Math.max(k.width / x.naturalWidth, k.height / x.naturalHeight) * dpi / 96);
+            const c = document.createElement("canvas"); c.width = Math.round(x.naturalWidth * o); c.height = Math.round(x.naturalHeight * o);
+            const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(x, 0, 0, c.width, c.height);
+            const j = c.toDataURL("image/jpeg", harita ? 0.78 : 0.65);
             x.removeAttribute("srcset");
             await new Promise(r => { x.onload = r; x.onerror = r; x.src = j; });
           } catch (e) {}
         }
-      });
+      }, FOTO_DPI);
       await p.pdf({path: hedef, preferCSSPageSize: true, printBackground: true});
       const n = fs.statSync(hedef).size;
       if (n < 30000) hata.push(is.dosya + ": çok küçük (" + n + " bayt)");

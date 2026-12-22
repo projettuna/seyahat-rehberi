@@ -17,6 +17,8 @@ for (const f of DOSYA) {
   if (fazla.length) hata.push('özetli adla dosya var: app/' + fazla.join(', app/') + ' (değişikliği app/' + sabit(f) + ' içine taşıyıp bu dosyayı silin)');
 }
 if (hata.length) { hata.forEach(h => console.error('::error::' + h)); process.exit(1); }
+// Vize özeti (ülke sayfasındaki "Takip ettiğimiz N pasaportun durumu" kutusu) her yayında ve testte veri/ klasöründen yeniden gömülür; sayı ve tarih bayatlamaz (22.12.2026).
+if (!DUZELT) require('child_process').execFileSync('python3', ['kaynak/seo/vize-ozet.py', '.'], {stdio: 'inherit'});
 const yeni = {};
 for (const f of DOSYA) {
   const [ad, uz] = f.split('.'), k = 'app/' + sabit(f);

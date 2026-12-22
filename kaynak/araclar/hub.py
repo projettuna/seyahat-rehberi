@@ -6,6 +6,8 @@ from ortak import sayfa, sitemap, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'travel-tools'
 ARAC = [
+    ('daily-country', {'tr': ('Günün ülkesi', 'Her gün bir ülke, altı tahmin. Vize kuralı, priz tipi, harita ve gezilecek yer ipuçlarıyla bul, sonucunu arkadaşlarınla paylaş.'),
+                      'en': ('Country of the day', 'One country a day, six guesses. Find it with clues from visa rules, plugs, the map and places to visit, then share your result.')}),
     ('schengen-90-180', {'tr': ('Schengen 90/180 gün hesaplayıcı', 'Schengen bölgesinde vizesiz ya da kısa süreli vizeyle kalanlar için: giriş-çıkış tarihlerini gir, seçtiğin tarihte son 180 günde kaç gün kullandığını ve daha kaç gün kalabileceğini gör. Hesap, AB Schengen Sınırlar Kodu Madde 6 ve Avrupa Komisyonu kullanım kılavuzundaki örneklerle doğrulandı.'),
                          'en': ('Schengen 90/180 calculator', 'For short stays in the Schengen area: enter your entry and exit dates and see how many days you have used in the last 180 days and how many more you can stay. The calculation follows Article 6 of the Schengen Borders Code and was checked against the European Commission user manual examples.')}),
     ('visa-free-map', {'tr': ('Pasaportumla vizesiz nereye?', 'Pasaportunu seç; vizesiz, kapıda vize, e-vize ya da ön izin (ETA) gereken ülkeleri dünya haritasında ve listede gör. Veri, sitedeki pasaport sayfalarıyla aynı resmî kaynaklardan gelir; verisi olmayan ülkeler ayrıca işaretlenir.'),

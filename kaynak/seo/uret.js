@@ -482,6 +482,7 @@ write('llms.txt', [
   '',
   '## Travel tools',
   '- [All free tools](' + SITE + '/en/travel-tools/)',
+  '- [Country of the day](' + SITE + '/en/daily-country/): a daily country quiz with visa and travel clues',
   '- [Europe vignette prices](' + SITE + '/en/europe-vignettes/): nine countries, car prices, validity and official sales pages',
   '- [Airport to city centre](' + SITE + '/en/airport-to-city/): 25 European airports, times and prices',
   '- [Trip budget calculator](' + SITE + '/en/trip-budget/): public transport and museum prices in 15 European cities',

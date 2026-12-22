@@ -194,7 +194,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     for(const l of c.link){if(ULKELER&&/^\/pdf\/.*\.pdf$/.test(l)&&!ULKELER.some(i=>new RegExp('/'+i+'[-.]').test(l)))continue;const f=l.endsWith('/')?l+'index.html':l;if(!var_(decodeURIComponent(f))&&!var_(decodeURIComponent(l)+'/index.html'))ekle('G2 kirik',L,yol,'kırık iç bağlantı: '+l,P)}
     for(const g of c.gorsel)if(!var_(decodeURIComponent(g.split('?')[0])))ekle('G2 kirik',L,yol,'eksik görsel: '+g,P);
     for(const g of c.kirikGorsel)ekle('G2 kirik',L,yol,'yüklenmeyen görsel: '+g,P);
-    if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=trBul(s);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
+    if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=trBul(s,yol);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
     // U3: başka pasaportun adı "… pasaportuyla" kalıbında geçmesin
     const kalip=(UI[L]||UI.en).withPass;
     for(const i of new Set([...SABIT,...POP]))if(i!==P){const s=fmt(kalip,{c:ad(i,L)});if(ad(i,L)!==pn&&(c.yon+' '+c.metin).includes(s)){ekle('U3 pasaport-adi',L,yol,'seçili pasaport '+pn+' iken sayfada "'+s+'" yazıyor',P);break}}

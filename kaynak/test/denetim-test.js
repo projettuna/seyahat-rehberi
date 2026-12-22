@@ -20,10 +20,8 @@ const dizin=L=>fs.readdirSync(path.join(ROOT,L)).filter(d=>var_(L+'/'+d+'/index.
 const MUAF=/^(vize-giris|konsolosluk-turkiyede|ulke-.*|kunye|gizlilik|kosullar|cerez)$/;
 const hata=new Map(),ekle=(k,yer,ne)=>{const a=k+' | '+yer+' | '+ne;hata.set(a,1)};
 
-// Serbest iki yer: (1) yalnız bir dilde bulunan, konusu başlığında yazan arama açılış sayfasının kendi başlığı ("Türk vatandaşları için Yunan adaları…");
-// (2) /pasaport/ listesinin kaynak satırında hedef ülke Türkiye'nin kuralının kaynağı (T.C. Dışişleri).
-const serbest=(yol,s,ne)=>{if(/^\/..\/pasaport\/$/.test(yol)&&/^T\.C\./.test(ne)&&s.split(' · ').length>5)return true;
-  if(var_('tr'+yol.slice(3)+'index.html')&&var_('en'+yol.slice(3)+'index.html'))return false;
+// Yalnız bir dilde bulunan, konusu başlığında yazan arama açılış sayfasının kendi başlığı serbesttir ("Türk vatandaşları için Yunan adaları…").
+const serbest=(yol,s)=>{if(var_('tr'+yol.slice(3)+'index.html')&&var_('en'+yol.slice(3)+'index.html'))return false;
   const m=fs.readFileSync(path.join(ROOT,yol,'index.html'),'utf8').match(/<article class="seo">[\s\S]{0,800}?<h1[^>]*>([^<]+)<\/h1>/);return!!m&&m[1].replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").trim()===s};
 
 // ---- İş listesi: [pasaport ya da null, adres, kurallar, genişlik] ----
@@ -80,7 +78,7 @@ function anaSayfa(href){let u;try{u=new URL(href)}catch(e){return null}
       for(const f of p.frames()){const F=fn=>f.evaluate(fn).catch(()=>null);
         // Örtülü modül (Türkiye'ye özel içerik, "Yine de göster" perdesi) çerçevesi görünmüyorsa atlanır
         if(f!==p.mainFrame()){const el=await f.frameElement().catch(()=>null);if(!el||!await el.evaluate(e=>e.checkVisibility()).catch(()=>false))continue}
-        if(k.includes('A'))for(const s of ((await F(METIN))||'').split('\n')){const m=bul(s);if(m&&!serbest(yol,s.trim(),m[0])){ekle('D-A turkiye',yer,'"'+m[0].trim()+'" → '+s.trim().slice(0,150));break}}
+        if(k.includes('A'))for(const s of ((await F(METIN))||'').split('\n')){const m=bul(s,yol);if(m&&!serbest(yol,s.trim())){ekle('D-A turkiye',yer,'"'+m[0].trim()+'" → '+s.trim().slice(0,150));break}}
         if(k.includes('B'))for(const x of (await F(BAG))||[])if(/\/(sihirbaz|konsolosluk-turkiyede)(-[a-z]{2})?\/|#sihirbaz/.test(x.h)||TR_BASVURU.test(x.t))ekle('D-B pasaportsuz',yer,'"'+x.t+'" → '+x.h);
         if(k.includes('C'))for(const x of (await F(BOS))||[])ekle('D-C bos-kutu',yer,x);}
       if(k.includes('D')){const u=await p.evaluate(UYARI);if(!u)ekle('D-D gitmeyin',yer,'4 · Gitmeyin uyarısı sayfanın başında yok');else if(u.y>u.b||u.y>1000)ekle('D-D gitmeyin',yer,'uyarı '+u.y+'. pikselde, ilk bölüm '+u.b+'. pikselde: uyarı önce gelmeli')}

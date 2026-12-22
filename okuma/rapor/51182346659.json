@@ -1,0 +1,121 @@
+{
+ "tarih": "2026-12-22T22:09:52.971Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-y0mhfu",
+   "url": "https://icsa.gov.pg/travel/visa-on-arrival",
+   "neden": "HTTP 405"
+  },
+  {
+   "id": "x-1esfa1a",
+   "url": "https://palau.travel/visa-and-passport-requirements/",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://palau.travel/visa-and-passport-requirements/"
+  },
+  {
+   "id": "x-1k2hy0y",
+   "url": "https://evisa.gov.vu/visas",
+   "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://evisa.gov.vu/visas"
+  },
+  {
+   "id": "x-2y7n4g",
+   "url": "https://immigration.gov.vu/visa-exempted-countries/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-hd1z70",
+   "url": "https://rmiimmigration.org/wp-content/uploads/2026/03/voa-202403.pdf",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-qqnega",
+   "url": "https://www.gov.to/visa-and-immigration/",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-6ejjfp",
+   "url": "http://www.naurugov.nr/about-nauru/visiting-nauru/visa-requirements.aspx",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.naurugov.nr/about-nauru/visiting-nauru/visa-requirements.aspx"
+  },
+  {
+   "id": "x-sg2rfr",
+   "url": "https://immigration.gov.sb/visas/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-15un2a0",
+   "url": "https://www.immigration.gov.mw/visa/countries-whose-nationals-need-visa-when-coming-to-malawi/",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-4wxklp",
+   "url": "https://nationalsecurity.gov.tt/divisions/immigrationdivision/evisa-online/",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-a5w1vs",
+   "url": "https://gambiaembassy.eu/wp-content/uploads/2019/02/Visa-List.pdf",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-1tkzqbx",
+   "url": "https://www.evisa.gov.kh/about"
+  },
+  {
+   "id": "x-16b6z4q",
+   "url": "https://www.evisa.gov.kh/"
+  },
+  {
+   "id": "x-1aq806i",
+   "url": "https://mpmc.gov.ws/divisions/immigration/permits-2/"
+  },
+  {
+   "id": "x-18l4ui",
+   "url": "https://mpmc.gov.ws/divisions/immigration/attheborder/"
+  },
+  {
+   "id": "x-ovl3fl",
+   "url": "https://icsa.gov.pg/do-i-need-a-visa"
+  },
+  {
+   "id": "x-1bhytv",
+   "url": "https://tntairports.com/travel/before-you-fly/visa-requirements/"
+  },
+  {
+   "id": "x-1mnrmbo",
+   "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list"
+  },
+  {
+   "id": "x-q65331",
+   "url": "https://back.diplomatie.gov.tn/storage/files/P5nMb6XXgrCwfKkpTn1HGTz6gglY8yKxRzvDd2Fp.pdf"
+  },
+  {
+   "id": "x-1u7je4j",
+   "url": "https://www.gov.bm/articles/update-bermuda-immigration-and-protection-prohibition-entry-order-2025"
+  },
+  {
+   "id": "x-nheqgi",
+   "url": "https://evisa.gov.ai/Countries"
+  },
+  {
+   "id": "x-194kgr6",
+   "url": "https://www.mfa.gov.ki/wp-content/uploads/2023/09/VISA-EXEMPTION-ORDER-2023-1.pdf"
+  },
+  {
+   "id": "x-526g5x",
+   "url": "https://foreign.gov.tt/services/visas"
+  },
+  {
+   "id": "x-2hp5u",
+   "url": "https://commerce.gov.sb/short-term-visa/"
+  },
+  {
+   "id": "x-1olfvi3",
+   "url": "https://gid.gov.gm/visa/"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

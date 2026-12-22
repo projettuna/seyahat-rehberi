@@ -1,0 +1,2347 @@
+{
+ "kontrol": "2026-12-22",
+ "havalimani": [
+  {
+   "kod": "LHR",
+   "iso": "GB",
+   "rehber": "londra",
+   "sehir": {
+    "tr": "Londra",
+    "en": "London"
+   },
+   "ad": {
+    "tr": "Heathrow",
+    "en": "Heathrow"
+   },
+   "ozet": 1,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Heathrow Express",
+      "en": "Heathrow Express"
+     },
+     "sure": {
+      "tr": "15 dk (Paddington)",
+      "en": "15 min (Paddington)"
+     },
+     "fiyat": {
+      "tr": "26 £; erken alımda 10 £'dan",
+      "en": "£26; from £10 in advance"
+     },
+     "bilgi": {
+      "tr": "15 dakikada bir. En düşük fiyat en az 30 gün önce alınan biletlerde. 16 yaş altı ücretsiz.",
+      "en": "Every 15 minutes. The lowest fare is for tickets bought at least 30 days ahead. Under-16s travel free."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Elizabeth hattı",
+      "en": "Elizabeth line"
+     },
+     "sure": {
+      "tr": "45 dk'nın altında",
+      "en": "Under 45 min"
+     },
+     "fiyat": {
+      "tr": "13,90 £",
+      "en": "£13.90"
+     },
+     "bilgi": {
+      "tr": "Merkezin 1. bölgesine aktarmasız. Temassız kartla geçilir.",
+      "en": "Direct to central London (zone 1). Tap in with a contactless card."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro: Piccadilly hattı",
+      "en": "Underground: Piccadilly line"
+     },
+     "sure": {
+      "tr": "1 saatin altında",
+      "en": "Under an hour"
+     },
+     "fiyat": {
+      "tr": "5,90 £; nakit bilet 7 £",
+      "en": "£5.90; £7 paper ticket"
+     },
+     "bilgi": {
+      "tr": "10 dakikada bir. 5,90 £ temassız kart ya da Oyster ile Piccadilly Circus'a kadar olan ücrettir. En ucuz raylı seçenek.",
+      "en": "Every 10 minutes. £5.90 is the contactless or Oyster fare to Piccadilly Circus. The cheapest rail option."
+     },
+     "kaynak": [
+      0,
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Otobüs: Victoria Coach Station",
+      "en": "Coach to Victoria Coach Station"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "10 £'dan",
+      "en": "From £10"
+     },
+     "bilgi": {
+      "tr": "T4, T5 ve Merkez Otobüs İstasyonu'ndan kalkar.",
+      "en": "Leaves from T4, T5 and the Central Bus Station."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (siyah taksi)",
+      "en": "Taxi (black cab)"
+     },
+     "sure": {
+      "tr": "En az 1 saat",
+      "en": "At least an hour"
+     },
+     "fiyat": {
+      "tr": "Taksimetre",
+      "en": "Metered"
+     },
+     "bilgi": {
+      "tr": "Bütün siyah taksiler temassız kart kabul eder.",
+      "en": "All black cabs take contactless cards."
+     },
+     "kaynak": [
+      0,
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.heathrow.com/transport-and-directions/getting-to-central-london",
+    "https://www.heathrowexpress.com/ticket-fares",
+    "https://api.tfl.gov.uk/Stoppoint/940GZZLUHRC/FareTo/940GZZLUPCC",
+    "https://tfl.gov.uk/modes/taxis-and-minicabs/taxi-fares"
+   ]
+  },
+  {
+   "kod": "LGW",
+   "iso": "GB",
+   "rehber": "londra",
+   "sehir": {
+    "tr": "Londra",
+    "en": "London"
+   },
+   "ad": {
+    "tr": "Gatwick",
+    "en": "Gatwick"
+   },
+   "ozet": 0,
+   "not": {
+    "tr": "Tren istasyonu Güney Terminali'nde. Kuzey Terminali'nden ücretsiz servis var.",
+    "en": "The train station is at the South Terminal. A free shuttle runs from the North Terminal."
+   },
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Southern / Thameslink",
+      "en": "Southern / Thameslink"
+     },
+     "sure": {
+      "tr": "30–45 dk",
+      "en": "30–45 min"
+     },
+     "fiyat": {
+      "tr": "10,70 £; yoğun saatte 19,20 £",
+      "en": "£10.70; £19.20 at peak"
+     },
+     "bilgi": {
+      "tr": "London Victoria ya da London Bridge'e, temassız kartla. Yoğun saat: pazartesi–cuma 06.30–09.30.",
+      "en": "To London Victoria or London Bridge by contactless card. Peak: Monday to Friday 06:30–09:30."
+     },
+     "kaynak": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Gatwick Express",
+      "en": "Gatwick Express"
+     },
+     "sure": {
+      "tr": "30 dk (Victoria)",
+      "en": "30 min (Victoria)"
+     },
+     "fiyat": {
+      "tr": "Ayrı tarife; internetten %10 indirimli",
+      "en": "Separate fare; 10% off online"
+     },
+     "bilgi": {
+      "tr": "Victoria'ya aktarmasız ve duraksız. Yukarıdaki trenlerle varış süresi yakın, ücreti farklıdır.",
+      "en": "Non-stop to Victoria. The journey time is close to the trains above, but the fare is different."
+     },
+     "kaynak": [
+      0,
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.gatwickairport.com/transport-options/train.html",
+    "https://api.tfl.gov.uk/Stoppoint/910GGTWK/FareTo/910GVICTRIC",
+    "https://api.tfl.gov.uk/Stoppoint/910GGTWK/FareTo/910GLNDNBDC",
+    "https://www.gatwickexpress.com/"
+   ]
+  },
+  {
+   "kod": "STN",
+   "iso": "GB",
+   "rehber": "londra",
+   "sehir": {
+    "tr": "Londra",
+    "en": "London"
+   },
+   "ad": {
+    "tr": "Stansted",
+    "en": "Stansted"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Stansted Express",
+      "en": "Stansted Express"
+     },
+     "sure": {
+      "tr": "48 dk (Liverpool Street)",
+      "en": "48 min (Liverpool Street)"
+     },
+     "fiyat": {
+      "tr": "21 £; yoğun saatte 23 £; erken alımda 9,90 £'dan",
+      "en": "£21; £23 at peak; from £9.90 in advance"
+     },
+     "bilgi": {
+      "tr": "15 dakikada bir. Temassız kart geçer, Oyster geçmez.",
+      "en": "Every 15 minutes. Contactless cards work, Oyster does not."
+     },
+     "kaynak": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "National Express",
+      "en": "National Express"
+     },
+     "sure": {
+      "tr": "En hızlı 45 dk (Tottenham Hale)",
+      "en": "45 min at best (Tottenham Hale)"
+     },
+     "fiyat": {
+      "tr": "Erken alımda 7 £'dan",
+      "en": "From £7 in advance"
+     },
+     "bilgi": {
+      "tr": "A6, A8 ve A9 hatları Londra'nın farklı noktalarına gider.",
+      "en": "Lines A6, A8 and A9 serve different parts of London."
+     },
+     "kaynak": [
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.stanstedairport.com/getting-to-and-from/by-train/",
+    "https://www.stanstedexpress.com/tickets-and-fares",
+    "https://api.tfl.gov.uk/Stoppoint/910GSTANAIR/FareTo/910GLIVST",
+    "https://www.nationalexpress.com/en/destinations/london/stansted-to-london"
+   ]
+  },
+  {
+   "kod": "MAN",
+   "iso": "GB",
+   "rehber": "",
+   "sehir": {
+    "tr": "Manchester",
+    "en": "Manchester"
+   },
+   "ad": {
+    "tr": "Manchester Havalimanı",
+    "en": "Manchester Airport"
+   },
+   "ozet": 1,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Tren: Manchester Piccadilly",
+      "en": "Train to Manchester Piccadilly"
+     },
+     "sure": {
+      "tr": "Yaklaşık 20 dk",
+      "en": "About 20 min"
+     },
+     "fiyat": {
+      "tr": "Resmî sayfada tutar yok",
+      "en": "No price on the official page"
+     },
+     "bilgi": {
+      "tr": "Haftanın her günü 10 dakikada bir.",
+      "en": "Every 10 minutes, seven days a week."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metrolink tramvayı",
+      "en": "Metrolink tram"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "4,60 £",
+      "en": "£4.60"
+     },
+     "bilgi": {
+      "tr": "12 dakikada bir. Havalimanı 4. bölgede, merkez 1. bölgede; ücret dört bölgelik tek bilettir. Temassız kart geçer.",
+      "en": "Every 12 minutes. The airport is in zone 4 and the centre in zone 1, so you need the four-zone single. Contactless cards work."
+     },
+     "kaynak": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.manchesterairport.co.uk/getting-to-and-from/by-train/",
+    "https://www.manchesterairport.co.uk/getting-to-and-from/by-tram/",
+    "https://tfgm.com/tickets-and-passes/tram-peak-single-ticket-adult",
+    "https://tfgm.com/public-transport/tram/ticket-zones"
+   ]
+  },
+  {
+   "kod": "IST",
+   "iso": "TR",
+   "rehber": "istanbul",
+   "sehir": {
+    "tr": "İstanbul",
+    "en": "Istanbul"
+   },
+   "ad": {
+    "tr": "İstanbul Havalimanı",
+    "en": "Istanbul Airport"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Havaist otobüsü: Taksim",
+      "en": "Havaist bus to Taksim"
+     },
+     "sure": {
+      "tr": "Ortalama 90 dk",
+      "en": "90 min on average"
+     },
+     "fiyat": {
+      "tr": "470 TL",
+      "en": "TRY 470"
+     },
+     "bilgi": {
+      "tr": "Beşiktaş üzerinden. Sultanahmet hattı 420 TL, Kadıköy hattı 515 TL. Kredi kartı geçer.",
+      "en": "Via Beşiktaş. The Sultanahmet line costs TRY 420 and the Kadıköy line TRY 515. Bank cards accepted."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro M11: Gayrettepe",
+      "en": "Metro M11 to Gayrettepe"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "En çok 47,89 TL",
+      "en": "TRY 47.89 at most"
+     },
+     "bilgi": {
+      "tr": "Ücret mesafeye göre. Girişte en yüksek ücret kesilir, çıkışta fark kart okuyucudan geri alınır. Merkeze Gayrettepe'de M2 metrosuna geçilir.",
+      "en": "Distance-based fare. The maximum is charged on entry and the difference is refunded at the card reader on exit. Change to metro M2 at Gayrettepe for the centre."
+     },
+     "kaynak": [
+      0,
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "İETT belediye otobüsü",
+      "en": "İETT city bus"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "92,40 TL",
+      "en": "TRY 92.40"
+     },
+     "bilgi": {
+      "tr": "Havalimanından metro ve Marmaray duraklarına beş hat var.",
+      "en": "Five lines link the airport with metro and Marmaray stations."
+     },
+     "kaynak": [
+      0,
+      2
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sarı)",
+      "en": "Taxi (yellow)"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "Açılış 71,94 TL + 47,92 TL/km",
+      "en": "TRY 71.94 + TRY 47.92 per km"
+     },
+     "bilgi": {
+      "tr": "Taksimetreyle.",
+      "en": "Metered."
+     },
+     "kaynak": [
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf",
+    "https://www.hava.ist/sefer-saatleri.php",
+    "https://www.istairport.com/havalimani/havalimani-ulasim/sehir-ici/toplu-tasima-ile-ulasim",
+    "https://tuhim.ibb.gov.tr/media/27494/taksi-ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1-%C3%BCcret-tarifesi.pdf"
+   ]
+  },
+  {
+   "kod": "SAW",
+   "iso": "TR",
+   "rehber": "istanbul",
+   "sehir": {
+    "tr": "İstanbul",
+    "en": "Istanbul"
+   },
+   "ad": {
+    "tr": "Sabiha Gökçen",
+    "en": "Sabiha Gökçen"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Havabüs: Taksim",
+      "en": "Havabüs coach to Taksim"
+     },
+     "sure": {
+      "tr": "Yaklaşık 1,5 saat",
+      "en": "About 1.5 hours"
+     },
+     "fiyat": {
+      "tr": "485 TL",
+      "en": "TRY 485"
+     },
+     "bilgi": {
+      "tr": "06.30–01.30 arası 30 dakikada bir.",
+      "en": "Every 30 minutes from 06:30 to 01:30."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Havabüs: Kadıköy",
+      "en": "Havabüs coach to Kadıköy"
+     },
+     "sure": {
+      "tr": "Yaklaşık 60 dk",
+      "en": "About 60 min"
+     },
+     "fiyat": {
+      "tr": "300 TL",
+      "en": "TRY 300"
+     },
+     "bilgi": {
+      "tr": "Kadıköy iskelesine gider; oradan vapurla Avrupa yakasına geçilir.",
+      "en": "Goes to the Kadıköy pier, where ferries cross to the European side."
+     },
+     "kaynak": [
+      1
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro M4: Kadıköy",
+      "en": "Metro M4 to Kadıköy"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "46,20 TL",
+      "en": "TRY 46.20"
+     },
+     "bilgi": {
+      "tr": "İstanbulkart ile normal raylı sistem ücreti. En ucuz seçenek.",
+      "en": "The normal rail fare with an Istanbulkart. The cheapest option."
+     },
+     "kaynak": [
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "İETT E-10: Kadıköy",
+      "en": "İETT bus E-10 to Kadıköy"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "92,40 TL",
+      "en": "TRY 92.40"
+     },
+     "bilgi": {
+      "tr": "E-3 hattı 4. Levent metrosuna gider, 138,60 TL.",
+      "en": "Line E-3 goes to 4. Levent metro station for TRY 138.60."
+     },
+     "kaynak": [
+      2
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.havabus.com/yolcuservisi/taksim-sabihagokcenhavalimani.aspx",
+    "https://www.havabus.com/yolcuservisi/kadikoy-sabihagokcenhavalimani.aspx",
+    "https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf"
+   ]
+  },
+  {
+   "kod": "AYT",
+   "iso": "TR",
+   "rehber": "antalya",
+   "sehir": {
+    "tr": "Antalya",
+    "en": "Antalya"
+   },
+   "ad": {
+    "tr": "Antalya Havalimanı",
+    "en": "Antalya Airport"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "AntRay tramvayı",
+      "en": "AntRay tram"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "Resmî sayfada tutar yok",
+      "en": "No price on the official page"
+     },
+     "bilgi": {
+      "tr": "Havalimanı – Meydan – Fatih hattı şehir merkezinden ve otogardan geçer. Antalyakart ve temassız banka kartı geçer.",
+      "en": "The Airport – Meydan – Fatih line runs through the city centre and past the bus terminal. Antalyakart and contactless bank cards work."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Belediye otobüsü",
+      "en": "City bus"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "Resmî sayfada tutar yok",
+      "en": "No price on the official page"
+     },
+     "bilgi": {
+      "tr": "Otogara ve şehir merkezine gider; saatler Antalyakart uygulamasında.",
+      "en": "Runs to the bus terminal and the city centre; times are in the Antalyakart app."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "Taksimetre",
+      "en": "Metered"
+     },
+     "bilgi": {
+      "tr": "Bütün terminallerin geliş kapısı önünde. Ücret levhası durağın yanında.",
+      "en": "In front of arrivals at every terminal. A fare board stands next to the rank."
+     },
+     "kaynak": [
+      2
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.antalya-airport.aero/yolcu-ve-ziyaretciler/ulasim/otobusler-ve-toplu-tasima",
+    "https://www.antalyaulasim.com.tr/Hizmetlerimiz/Antray",
+    "https://www.antalya-airport.aero/yolcu-ve-ziyaretciler/ulasim/taksiler"
+   ]
+  },
+  {
+   "kod": "CDG",
+   "iso": "FR",
+   "rehber": "paris",
+   "sehir": {
+    "tr": "Paris",
+    "en": "Paris"
+   },
+   "ad": {
+    "tr": "Charles de Gaulle",
+    "en": "Charles de Gaulle"
+   },
+   "ozet": 0,
+   "not": {
+    "tr": "Roissybus artık çalışmıyor.",
+    "en": "The Roissybus no longer runs."
+   },
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "RER B treni",
+      "en": "RER B train"
+     },
+     "sure": {
+      "tr": "35–50 dk",
+      "en": "35–50 min"
+     },
+     "fiyat": {
+      "tr": "14 €; 1 Ocak 2027'den 14,90 €",
+      "en": "€14; €14.90 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "10–20 dakikada bir. Gare du Nord, Châtelet ve Saint-Michel'de durur. Havalimanı bileti gerekir; normal metro bileti geçmez.",
+      "en": "Every 10–20 minutes. Stops at Gare du Nord, Châtelet and Saint-Michel. You need the airport ticket; a normal metro ticket is not valid."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Otobüs 350 / 351",
+      "en": "Bus 350 / 351"
+     },
+     "sure": {
+      "tr": "60–90 dk",
+      "en": "60–90 min"
+     },
+     "fiyat": {
+      "tr": "2,05 €; 1 Ocak 2027'den 2,10 €",
+      "en": "€2.05; €2.10 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "350 Porte de la Chapelle'e, 351 Nation'a gider. Ucuz ama yavaş.",
+      "en": "The 350 goes to Porte de la Chapelle, the 351 to Nation. Cheap but slow."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Gece otobüsü N143",
+      "en": "Night bus N143"
+     },
+     "sure": {
+      "tr": "55–65 dk",
+      "en": "55–65 min"
+     },
+     "fiyat": {
+      "tr": "",
+      "en": ""
+     },
+     "bilgi": {
+      "tr": "Gece Gare du Nord ve Gare de l'Est'e.",
+      "en": "Overnight to Gare du Nord and Gare de l'Est."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sabit ücret)",
+      "en": "Taxi (flat fare)"
+     },
+     "sure": {
+      "tr": "45–60 dk",
+      "en": "45–60 min"
+     },
+     "fiyat": {
+      "tr": "56 € / 65 €",
+      "en": "€56 / €65"
+     },
+     "bilgi": {
+      "tr": "Sağ Yaka 56 €, Sol Yaka 65 €. Yalnız terminaldeki resmî duraktan bin.",
+      "en": "€56 to the Right Bank, €65 to the Left Bank. Only use the official rank at the terminal."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078",
+    "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"
+   ]
+  },
+  {
+   "kod": "ORY",
+   "iso": "FR",
+   "rehber": "paris",
+   "sehir": {
+    "tr": "Paris",
+    "en": "Paris"
+   },
+   "ad": {
+    "tr": "Orly",
+    "en": "Orly"
+   },
+   "ozet": 0,
+   "not": {
+    "tr": "Orlybus 3 Mart 2025'te kaldırıldı.",
+    "en": "The Orlybus ended on 3 March 2025."
+   },
+   "secenek": [
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro 14",
+      "en": "Metro line 14"
+     },
+     "sure": {
+      "tr": "Yaklaşık 20 dk",
+      "en": "About 20 min"
+     },
+     "fiyat": {
+      "tr": "14 €; 1 Ocak 2027'den 14,90 €",
+      "en": "€14; €14.90 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "Gare de Lyon ve Châtelet'ye aktarmasız.",
+      "en": "Direct to Gare de Lyon and Châtelet."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Orlyval + RER B",
+      "en": "Orlyval + RER B"
+     },
+     "sure": {
+      "tr": "Yaklaşık 40 dk",
+      "en": "About 40 min"
+     },
+     "fiyat": {
+      "tr": "14 €; 1 Ocak 2027'den 14,90 €",
+      "en": "€14; €14.90 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "Aynı havalimanı bileti geçer.",
+      "en": "The same airport ticket is valid."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Tramvay T7",
+      "en": "Tram T7"
+     },
+     "sure": {
+      "tr": "35–40 dk (Villejuif)",
+      "en": "35–40 min (Villejuif)"
+     },
+     "fiyat": {
+      "tr": "2,05 €; 1 Ocak 2027'den 2,10 €",
+      "en": "€2.05; €2.10 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "Villejuif-Louis Aragon'a gider; merkeze metro 7 ile ve ayrı biletle devam edilir.",
+      "en": "Goes to Villejuif-Louis Aragon; continue on metro line 7 with a separate ticket."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sabit ücret)",
+      "en": "Taxi (flat fare)"
+     },
+     "sure": {
+      "tr": "25–40 dk",
+      "en": "25–40 min"
+     },
+     "fiyat": {
+      "tr": "36 € / 45 €",
+      "en": "€36 / €45"
+     },
+     "bilgi": {
+      "tr": "Sol Yaka 36 €, Sağ Yaka 45 €.",
+      "en": "€36 to the Left Bank, €45 to the Right Bank."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://parisjetaime.com/eng/article/from-paris-orly-airport-a539",
+    "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"
+   ]
+  },
+  {
+   "kod": "AMS",
+   "iso": "NL",
+   "rehber": "amsterdam",
+   "sehir": {
+    "tr": "Amsterdam",
+    "en": "Amsterdam"
+   },
+   "ad": {
+    "tr": "Schiphol",
+    "en": "Schiphol"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Tren: Amsterdam Centraal",
+      "en": "Train to Amsterdam Centraal"
+     },
+     "sure": {
+      "tr": "17 dk",
+      "en": "17 min"
+     },
+     "fiyat": {
+      "tr": "4,90 € (2026)",
+      "en": "€4.90 (2026)"
+     },
+     "bilgi": {
+      "tr": "Saatte 8 tren. Temassız kartla girişte ve çıkışta okut. NS bilet ücretleri 1 Ocak 2027'de ortalama %4,7 artıyor.",
+      "en": "8 trains an hour. Tap in and out with a contactless card. NS fares rise by 4.7% on average on 1 January 2027."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Otobüs 397",
+      "en": "Bus 397"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "6,50 €; gidiş-dönüş 11,75 €",
+      "en": "€6.50; return €11.75"
+     },
+     "bilgi": {
+      "tr": "Gündüz 10 dakikada bir Museumplein ve Leidseplein'e. Gece saatte bir N97.",
+      "en": "Every 10 minutes by day to Museumplein and Leidseplein. At night the N97 runs hourly."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "35–55 €",
+      "en": "€35–55"
+     },
+     "bilgi": {
+      "tr": "Mesafe ve saate göre 75 €'yu bulabilir.",
+      "en": "It can reach about €75 depending on distance and time."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.iamsterdam.com/en/travel-stay/how-to-get-from-schiphol-airport-to-amsterdam",
+    "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/"
+   ]
+  },
+  {
+   "kod": "MAD",
+   "iso": "ES",
+   "rehber": "madrid",
+   "sehir": {
+    "tr": "Madrid",
+    "en": "Madrid"
+   },
+   "ad": {
+    "tr": "Barajas",
+    "en": "Barajas"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro 8",
+      "en": "Metro line 8"
+     },
+     "sure": {
+      "tr": "12–20 dk (Nuevos Ministerios)",
+      "en": "12–20 min (Nuevos Ministerios)"
+     },
+     "fiyat": {
+      "tr": "4,50–5 €",
+      "en": "€4.50–5"
+     },
+     "bilgi": {
+      "tr": "Normal bilete 3 € havalimanı eki eklenir. 1 Ocak 2027'den itibaren A bölgesi tek bileti sabit 1,50 €. Metro 06.05–02.00 arası çalışır.",
+      "en": "A €3 airport supplement is added to the normal ticket. From 1 January 2027 the zone A single is a flat €1.50. The metro runs 06:05–02:00."
+     },
+     "kaynak": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Airport Express otobüsü",
+      "en": "Airport Express bus"
+     },
+     "sure": {
+      "tr": "30–40 dk (Atocha)",
+      "en": "30–40 min (Atocha)"
+     },
+     "fiyat": {
+      "tr": "5 €",
+      "en": "€5"
+     },
+     "bilgi": {
+      "tr": "24 saat; gündüz 15–20, gece 35 dakikada bir. Gece Cibeles'e gider.",
+      "en": "24 hours; every 15–20 minutes by day, every 35 at night. At night it runs to Cibeles."
+     },
+     "kaynak": [
+      3
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Cercanías C-1 (T4'ten)",
+      "en": "Cercanías C-1 (from T4)"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "Resmî sayfada tutar yok",
+      "en": "No price on the official page"
+     },
+     "bilgi": {
+      "tr": "20 dakikada bir Chamartín'e.",
+      "en": "Every 20 minutes to Chamartín."
+     },
+     "kaynak": [
+      4
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sabit ücret)",
+      "en": "Taxi (flat fare)"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "33 €",
+      "en": "€33"
+     },
+     "bilgi": {
+      "tr": "M-30 çevre yolu içindeki merkez için.",
+      "en": "For the centre inside the M-30 ring road."
+     },
+     "kaynak": [
+      4
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.crtm.es/billetes-sencillos-diez-viajes?lang=es",
+    "https://www.comunidad.madrid/noticias/2026/12/09/comunidad-madrid-fija-150-euros-billete-sencillo-metro-zona-mantiene-descuentos-transporte-publico-2027",
+    "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html",
+    "https://www.emtmadrid.es/Aeropuerto",
+    "https://www.esmadrid.com/en/node/65572"
+   ]
+  },
+  {
+   "kod": "BCN",
+   "iso": "ES",
+   "rehber": "barselona",
+   "sehir": {
+    "tr": "Barselona",
+    "en": "Barcelona"
+   },
+   "ad": {
+    "tr": "El Prat",
+    "en": "El Prat"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Aerobús",
+      "en": "Aerobús"
+     },
+     "sure": {
+      "tr": "Yaklaşık 35 dk",
+      "en": "About 35 min"
+     },
+     "fiyat": {
+      "tr": "7,75 €; gidiş-dönüş 13,30 €",
+      "en": "€7.75; return €13.30"
+     },
+     "bilgi": {
+      "tr": "24 saat. A1 Terminal 1'den, A2 Terminal 2'den Plaça Catalunya'ya.",
+      "en": "24 hours. A1 from Terminal 1 and A2 from Terminal 2 to Plaça de Catalunya."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro L9 Sud",
+      "en": "Metro L9 Sud"
+     },
+     "sure": {
+      "tr": "Yaklaşık 32 dk (Zona Universitària)",
+      "en": "About 32 min (Zona Universitària)"
+     },
+     "fiyat": {
+      "tr": "5,90 € (2026)",
+      "en": "€5.90 (2026)"
+     },
+     "bilgi": {
+      "tr": "Havalimanı bileti gerekir; normal bilet ve T-casual geçmez. Toplu taşıma ücretleri 1 Ocak 2027'de artıyor.",
+      "en": "You need the airport ticket; the normal single and T-casual are not valid. Public transport fares rise on 1 January 2027."
+     },
+     "kaynak": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Rodalies R2 Nord (T2'den)",
+      "en": "Rodalies R2 Nord (from T2)"
+     },
+     "sure": {
+      "tr": "Yaklaşık 20 dk (Sants)",
+      "en": "About 20 min (Sants)"
+     },
+     "fiyat": {
+      "tr": "Resmî sayfada tutar yok",
+      "en": "No price on the official page"
+     },
+     "bilgi": {
+      "tr": "Yaklaşık 30 dakikada bir; Passeig de Gràcia'da da durur.",
+      "en": "About every 30 minutes; also stops at Passeig de Gràcia."
+     },
+     "kaynak": [
+      1
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "En az 21 €",
+      "en": "€21 minimum"
+     },
+     "bilgi": {
+      "tr": "Taksimetreyle; 4,60 € havalimanı eki bu tutarın içinde.",
+      "en": "Metered; the €4.60 airport supplement is included in that minimum."
+     },
+     "kaynak": [
+      5
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://thisisbarcelona.com/tickets/aerobus",
+    "https://thisisbarcelona.com/getting-to-barcelona",
+    "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport",
+    "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+    "https://www.atm.cat/w/ndp-tarifes-2027",
+    "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi"
+   ]
+  },
+  {
+   "kod": "PMI",
+   "iso": "ES",
+   "rehber": "",
+   "sehir": {
+    "tr": "Palma",
+    "en": "Palma"
+   },
+   "ad": {
+    "tr": "Palma de Mallorca",
+    "en": "Palma de Mallorca"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Otobüs A1",
+      "en": "Bus A1"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "6,75 €",
+      "en": "€6.75"
+     },
+     "bilgi": {
+      "tr": "Şehir merkezine. Araçta nakit ödeme ücretidir; en çok 10 €'luk banknot bozulur.",
+      "en": "To the city centre. This is the cash fare on board; the most they change is a €10 note."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "En az 17,65 €",
+      "en": "€17.65 minimum"
+     },
+     "bilgi": {
+      "tr": "4,65 € havalimanı eki ve ilk 7 km içinde. Sonrası km başına hafta içi gündüz 1,25 €, gece ve tatilde 1,45 €.",
+      "en": "Includes the €4.65 airport supplement and the first 7 km. After that €1.25 per km on weekdays and €1.45 at night and on holidays."
+     },
+     "kaynak": [
+      2
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.emtpalma.cat/en/fares/fares",
+    "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
+    "https://mobipalma.mobi/mobilitat/transport/taxi/usuaris-taxi/tarifas-taxi/"
+   ]
+  },
+  {
+   "kod": "FRA",
+   "iso": "DE",
+   "rehber": "",
+   "sehir": {
+    "tr": "Frankfurt",
+    "en": "Frankfurt"
+   },
+   "ad": {
+    "tr": "Frankfurt",
+    "en": "Frankfurt"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "S-Bahn S8 / S9",
+      "en": "S-Bahn S8 / S9"
+     },
+     "sure": {
+      "tr": "Yaklaşık 15 dk (Hauptbahnhof)",
+      "en": "About 15 min (Hauptbahnhof)"
+     },
+     "fiyat": {
+      "tr": "6,90 €",
+      "en": "€6.90"
+     },
+     "bilgi": {
+      "tr": "Çocuk 4,10 €. Tek ve günlük bilet ücretleri 1 Ocak 2027'de değişmiyor.",
+      "en": "Child €4.10. Single and day ticket prices stay the same on 1 January 2027."
+     },
+     "kaynak": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Günlük bilet: Airport to City",
+      "en": "Day ticket: Airport to City"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "13,50 €; 5 kişiye kadar grup 22,50 €",
+      "en": "€13.50; group of up to 5 €22.50"
+     },
+     "bilgi": {
+      "tr": "Aynı gün geri dönecek ya da şehirde de toplu taşıma kullanacaksan.",
+      "en": "Worth it if you return the same day or also use public transport in the city."
+     },
+     "kaynak": [
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.rmv.de/c/de/tickets/sortiment/tickets-im-ueberblick/einzelpersonen/einzelfahrkarte",
+    "https://frankfurt.de/english/discover-and-experience/getting-here/airport",
+    "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil",
+    "https://www.rmv.de/s/en/airport-to-city"
+   ]
+  },
+  {
+   "kod": "MUC",
+   "iso": "DE",
+   "rehber": "munih",
+   "sehir": {
+    "tr": "Münih",
+    "en": "Munich"
+   },
+   "ad": {
+    "tr": "Münih Havalimanı",
+    "en": "Munich Airport"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "S-Bahn S1 / S8",
+      "en": "S-Bahn S1 / S8"
+     },
+     "sure": {
+      "tr": "Yaklaşık 40 dk (Hauptbahnhof)",
+      "en": "About 40 min (Hauptbahnhof)"
+     },
+     "fiyat": {
+      "tr": "15,10 €",
+      "en": "€15.10"
+     },
+     "bilgi": {
+      "tr": "İki hat birlikte 10 dakikada bir; S8 gece de çalışır. 1 Ocak 2027'den itibaren M-5 bölgesi günlük bileti 18,50 €, 5 kişiye kadar grup bileti 33,90 €.",
+      "en": "The two lines together run every 10 minutes; the S8 also runs at night. From 1 January 2027 the zone M-5 day ticket is €18.50 and the group ticket for up to 5 is €33.90."
+     },
+     "kaynak": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Lufthansa Express Bus",
+      "en": "Lufthansa Express Bus"
+     },
+     "sure": {
+      "tr": "45 dk",
+      "en": "45 min"
+     },
+     "fiyat": {
+      "tr": "12,50 €; şoförden 13,50 €",
+      "en": "€12.50; €13.50 from the driver"
+     },
+     "bilgi": {
+      "tr": "20 dakikada bir merkez istasyonuna. Gidiş-dönüş 20,30 € / 21,50 €.",
+      "en": "Every 20 minutes to the main station. Return €20.30 / €21.50."
+     },
+     "kaynak": [
+      3
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "85–95 €",
+      "en": "€85–95"
+     },
+     "bilgi": {
+      "tr": "Merkez istasyonuna yaklaşık 95 €.",
+      "en": "About €95 to the main station."
+     },
+     "kaynak": [
+      4
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.munich-airport.de/public-transport-260822",
+    "https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf",
+    "https://www.mvv-muenchen.de/mvv-im-ueberblick/die-gesellschaft/presse/pressemeldung/neue-fahrpreise-im-mvv-zum-01012027/",
+    "https://www.airportbus-muenchen.de/en",
+    "https://www.muenchen.travel/pois/stadt-viertel/flughafen-muenchen"
+   ]
+  },
+  {
+   "kod": "BER",
+   "iso": "DE",
+   "rehber": "berlin",
+   "sehir": {
+    "tr": "Berlin",
+    "en": "Berlin"
+   },
+   "ad": {
+    "tr": "Berlin Brandenburg",
+    "en": "Berlin Brandenburg"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Airport Express FEX",
+      "en": "Airport Express FEX"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "5 €; 1 Ocak 2027'den 5,20 €",
+      "en": "€5; €5.20 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "30 dakikada bir Hauptbahnhof'a. ABC bölgeli tek bilet gerekir.",
+      "en": "Every 30 minutes to Hauptbahnhof. You need an ABC single ticket."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "S-Bahn S9",
+      "en": "S-Bahn S9"
+     },
+     "sure": {
+      "tr": "Yaklaşık 44 dk (Alexanderplatz)",
+      "en": "About 44 min (Alexanderplatz)"
+     },
+     "fiyat": {
+      "tr": "5 €; 1 Ocak 2027'den 5,20 €",
+      "en": "€5; €5.20 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "20 dakikada bir. Aynı ABC bileti.",
+      "en": "Every 20 minutes. Same ABC ticket."
+     },
+     "kaynak": [
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Otobüs X7 / X71",
+      "en": "Bus X7 / X71"
+     },
+     "sure": {
+      "tr": "16 dk (U Rudow)",
+      "en": "16 min (U Rudow)"
+     },
+     "fiyat": {
+      "tr": "5 €; 1 Ocak 2027'den 5,20 €",
+      "en": "€5; €5.20 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "Rudow'da U7 metrosuna geçilir; aynı bilet devam eder.",
+      "en": "Change to the U7 underground at Rudow on the same ticket."
+     },
+     "kaynak": [
+      1
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "35–45 dk",
+      "en": "35–45 min"
+     },
+     "fiyat": {
+      "tr": "55–60 €",
+      "en": "€55–60"
+     },
+     "bilgi": {
+      "tr": "Taksimetreyle, yaklaşık tutar.",
+      "en": "Metered, approximate."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.vbb.de/en/driving-information/ber-airport/all-you-need-to-know/",
+    "https://www.visitberlin.de/en/airport-transfer-berlin"
+   ]
+  },
+  {
+   "kod": "FCO",
+   "iso": "IT",
+   "rehber": "roma",
+   "sehir": {
+    "tr": "Roma",
+    "en": "Rome"
+   },
+   "ad": {
+    "tr": "Fiumicino",
+    "en": "Fiumicino"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Leonardo Express",
+      "en": "Leonardo Express"
+     },
+     "sure": {
+      "tr": "32 dk (Termini)",
+      "en": "32 min (Termini)"
+     },
+     "fiyat": {
+      "tr": "14 €",
+      "en": "€14"
+     },
+     "bilgi": {
+      "tr": "06.23–23.23 arası 30, yoğun saatte 15 dakikada bir. Duraksız.",
+      "en": "Every 30 minutes, 15 at peak times, from 06:23 to 23:23. Non-stop."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "FL1 bölgesel treni",
+      "en": "FL1 regional train"
+     },
+     "sure": {
+      "tr": "48 dk (Tiburtina)",
+      "en": "48 min (Tiburtina)"
+     },
+     "fiyat": {
+      "tr": "8 €",
+      "en": "€8"
+     },
+     "bilgi": {
+      "tr": "Trastevere ve Ostiense'de de durur; Trastevere'de kalıyorsan daha uygun.",
+      "en": "Also stops at Trastevere and Ostiense; a better choice if you stay in Trastevere."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sabit ücret)",
+      "en": "Taxi (flat fare)"
+     },
+     "sure": {
+      "tr": "Yaklaşık 30 dk",
+      "en": "About 30 min"
+     },
+     "fiyat": {
+      "tr": "48 €",
+      "en": "€48"
+     },
+     "bilgi": {
+      "tr": "Aurelian Surları içi için. Tiburtina istasyonu 55 €.",
+      "en": "For anywhere inside the Aurelian Walls. Tiburtina station €55."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://turismoroma.it/en/page/plane"
+   ]
+  },
+  {
+   "kod": "MXP",
+   "iso": "IT",
+   "rehber": "",
+   "sehir": {
+    "tr": "Milano",
+    "en": "Milan"
+   },
+   "ad": {
+    "tr": "Malpensa",
+    "en": "Malpensa"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Malpensa Express",
+      "en": "Malpensa Express"
+     },
+     "sure": {
+      "tr": "37 dk (Cadorna); 51 dk (Centrale)",
+      "en": "37 min (Cadorna); 51 min (Centrale)"
+     },
+     "fiyat": {
+      "tr": "15 €",
+      "en": "€15"
+     },
+     "bilgi": {
+      "tr": "4–13 yaş 7,50 €. Merkez istasyonuna 30 dakikada bir.",
+      "en": "Ages 4–13 €7.50. Every 30 minutes to Centrale."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sabit ücret)",
+      "en": "Taxi (flat fare)"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "114 €",
+      "en": "€114"
+     },
+     "bilgi": {
+      "tr": "Malpensa ile Milano arasında.",
+      "en": "Between Malpensa and Milan."
+     },
+     "kaynak": [
+      1
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.malpensaexpress.it/en/tickets-and-passes/",
+    "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/taxi-collegamenti-aeroportuali-e-noleggio/servizio-e-tariffe-taxi-nel-bacino-aeroportuale"
+   ]
+  },
+  {
+   "kod": "LIS",
+   "iso": "PT",
+   "rehber": "lizbon",
+   "sehir": {
+    "tr": "Lizbon",
+    "en": "Lisbon"
+   },
+   "ad": {
+    "tr": "Humberto Delgado",
+    "en": "Humberto Delgado"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro (kırmızı hat)",
+      "en": "Metro (red line)"
+     },
+     "sure": {
+      "tr": "25 dk (Rossio); 31 dk (Baixa-Chiado)",
+      "en": "25 min (Rossio); 31 min (Baixa-Chiado)"
+     },
+     "fiyat": {
+      "tr": "1,92 €; 1 Ocak 2027'den 1,99 €",
+      "en": "€1.92; €1.99 from 1 January 2027"
+     },
+     "bilgi": {
+      "tr": "Rossio için Alameda'da aktarma yapılır. Turnikede temassız kartla geçilir; herkes için ayrı kart gerekir.",
+      "en": "Change at Alameda for Rossio. Tap a contactless card at the gate; each person needs their own card."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "20–30 dk (trafiksiz)",
+      "en": "20–30 min (no traffic)"
+     },
+     "fiyat": {
+      "tr": "16–19 €",
+      "en": "€16–19"
+     },
+     "bilgi": {
+      "tr": "Şehir merkezine.",
+      "en": "To the city centre."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/",
+    "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/"
+   ]
+  },
+  {
+   "kod": "ATH",
+   "iso": "GR",
+   "rehber": "atina",
+   "sehir": {
+    "tr": "Atina",
+    "en": "Athens"
+   },
+   "ad": {
+    "tr": "Eleftherios Venizelos",
+    "en": "Eleftherios Venizelos"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro 3",
+      "en": "Metro line 3"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "9 €; gidiş-dönüş 16 €",
+      "en": "€9; return €16"
+     },
+     "bilgi": {
+      "tr": "Syntagma'ya aktarmasız. Çalışma nedeniyle pazar–perşembe 21.40'tan sonra trenler Agia Paraskevi'den; oraya X20 otobüsü gider.",
+      "en": "Direct to Syntagma. Because of works, Sunday to Thursday after 21:40 trains run from Agia Paraskevi; bus X20 connects."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Otobüs X95: Syntagma",
+      "en": "Bus X95 to Syntagma"
+     },
+     "sure": {
+      "tr": "Yaklaşık 60 dk",
+      "en": "About 60 min"
+     },
+     "fiyat": {
+      "tr": "5,50 €",
+      "en": "€5.50"
+     },
+     "bilgi": {
+      "tr": "24 saat. Pire limanına X96 gider, yaklaşık 90 dk.",
+      "en": "24 hours. The X96 goes to the port of Piraeus in about 90 minutes."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi (sabit ücret)",
+      "en": "Taxi (flat fare)"
+     },
+     "sure": {
+      "tr": "30–45 dk",
+      "en": "30–45 min"
+     },
+     "fiyat": {
+      "tr": "40 €; gece 55 €",
+      "en": "€40; €55 at night"
+     },
+     "bilgi": {
+      "tr": "Gece ücreti 00.00–05.00 arası.",
+      "en": "The night fare applies from midnight to 05:00."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi",
+    "https://www.oasa.gr/en/tickets/prices-of-products/"
+   ]
+  },
+  {
+   "kod": "DUB",
+   "iso": "IE",
+   "rehber": "dublin",
+   "sehir": {
+    "tr": "Dublin",
+    "en": "Dublin"
+   },
+   "ad": {
+    "tr": "Dublin Havalimanı",
+    "en": "Dublin Airport"
+   },
+   "ozet": 0,
+   "not": {
+    "tr": "Havalimanında tren ya da metro yok.",
+    "en": "The airport has no train or metro."
+   },
+   "secenek": [
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Dublin Express",
+      "en": "Dublin Express"
+     },
+     "sure": {
+      "tr": "En hızlı 14 dk",
+      "en": "14 min at best"
+     },
+     "fiyat": {
+      "tr": "İnternetten 9 €'dan",
+      "en": "From €9 online"
+     },
+     "bilgi": {
+      "tr": "Yaklaşık 7,5 dakikada bir.",
+      "en": "About every 7.5 minutes."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Aircoach 700",
+      "en": "Aircoach 700"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "7 €'dan",
+      "en": "From €7"
+     },
+     "bilgi": {
+      "tr": "O'Connell Street ve St Stephen's Green'e.",
+      "en": "To O'Connell Street and St Stephen's Green."
+     },
+     "kaynak": [
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Dublin Bus 16, 19, 24, 41",
+      "en": "Dublin Bus 16, 19, 24, 41"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "2,60 €",
+      "en": "€2.60"
+     },
+     "bilgi": {
+      "tr": "En ucuz seçenek. Nakit ödemede yalnız madenî para, para üstü yok; Leap kartı da geçer.",
+      "en": "The cheapest option. Cash means coins only and no change; Leap cards work too."
+     },
+     "kaynak": [
+      2
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "30–45 €",
+      "en": "€30–45"
+     },
+     "bilgi": {
+      "tr": "Taksimetreyle, yaklaşık tutar.",
+      "en": "Metered, approximate."
+     },
+     "kaynak": [
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.dublinexpress.ie/",
+    "https://www.aircoach.ie/fares/route-700-dublin-airport-dublin-city-centre",
+    "https://www.dublinbus.ie/journey-information/dublin-airport-hub",
+    "https://dublinairport.com/to-from-the-airport/by-taxi"
+   ]
+  },
+  {
+   "kod": "VIE",
+   "iso": "AT",
+   "rehber": "viyana",
+   "sehir": {
+    "tr": "Viyana",
+    "en": "Vienna"
+   },
+   "ad": {
+    "tr": "Viyana Havalimanı",
+    "en": "Vienna Airport"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "ÖBB Railjet",
+      "en": "ÖBB Railjet"
+     },
+     "sure": {
+      "tr": "15 dk (Hauptbahnhof)",
+      "en": "15 min (Hauptbahnhof)"
+     },
+     "fiyat": {
+      "tr": "5,50 € (2026)",
+      "en": "€5.50 (2026)"
+     },
+     "bilgi": {
+      "tr": "Saatte iki tren. Ücret 3,20 € şehir içi + 2,30 € havalimanı parçasıdır; şehir içi parça 1 Ocak 2027'de değişiyor (dijital 3,10 €, kâğıt 3,30 €).",
+      "en": "Two trains an hour. The fare is €3.20 for the city plus €2.30 for the airport section; the city part changes on 1 January 2027 (€3.10 digital, €3.30 paper)."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "CAT yerine otobüs: Wien Mitte",
+      "en": "CAT replacement bus to Wien Mitte"
+     },
+     "sure": {
+      "tr": "21 dk",
+      "en": "21 min"
+     },
+     "fiyat": {
+      "tr": "14,90 €",
+      "en": "€14.90"
+     },
+     "bilgi": {
+      "tr": "City Airport Train çalışma nedeniyle Ekim 2027 sonuna kadar otobüsle yapılıyor.",
+      "en": "Because of works, the City Airport Train runs as a bus until the end of October 2027."
+     },
+     "kaynak": [
+      2
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Vienna Airport Bus",
+      "en": "Vienna Airport Bus"
+     },
+     "sure": {
+      "tr": "22 dk (Schwedenplatz)",
+      "en": "22 min (Schwedenplatz)"
+     },
+     "fiyat": {
+      "tr": "11 €",
+      "en": "€11"
+     },
+     "bilgi": {
+      "tr": "Schwedenplatz'a aktarmasız.",
+      "en": "Direct to Schwedenplatz."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.wien.info/en/travel-info/frequently-asked-questions-346338",
+    "https://www.wienerlinien.at/de/tarifanpassung-2027",
+    "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/city-airport-train-343124"
+   ]
+  },
+  {
+   "kod": "ZRH",
+   "iso": "CH",
+   "rehber": "zurih",
+   "sehir": {
+    "tr": "Zürih",
+    "en": "Zurich"
+   },
+   "ad": {
+    "tr": "Zürih Havalimanı",
+    "en": "Zurich Airport"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Tren: Zürich HB",
+      "en": "Train to Zürich HB"
+     },
+     "sure": {
+      "tr": "10–15 dk",
+      "en": "10–15 min"
+     },
+     "fiyat": {
+      "tr": "7 CHF",
+      "en": "CHF 7"
+     },
+     "bilgi": {
+      "tr": "05.00–24.00 arası 5–10 dakikada bir. Günlük bilet 14 CHF; Zürich Card ile ücretsiz.",
+      "en": "Every 5–10 minutes from 05:00 to midnight. Day pass CHF 14; free with the Zürich Card."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Tramvay 10",
+      "en": "Tram 10"
+     },
+     "sure": {
+      "tr": "Yaklaşık 35 dk",
+      "en": "About 35 min"
+     },
+     "fiyat": {
+      "tr": "7 CHF",
+      "en": "CHF 7"
+     },
+     "bilgi": {
+      "tr": "Trenle aynı bilet.",
+      "en": "Same ticket as the train."
+     },
+     "kaynak": [
+      0
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "10–20 dk",
+      "en": "10–20 min"
+     },
+     "fiyat": {
+      "tr": "45–70 CHF",
+      "en": "CHF 45–70"
+     },
+     "bilgi": {
+      "tr": "Yaklaşık tutar.",
+      "en": "Approximate."
+     },
+     "kaynak": [
+      0
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://www.zuerich.com/en/inform-plan/getting-there-and-mobility-on-location/travel-to-zurich/zurich-airport-to-city-center"
+   ]
+  },
+  {
+   "kod": "CPH",
+   "iso": "DK",
+   "rehber": "kopenhag",
+   "sehir": {
+    "tr": "Kopenhag",
+    "en": "Copenhagen"
+   },
+   "ad": {
+    "tr": "Kastrup",
+    "en": "Kastrup"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "metro",
+     "ad": {
+      "tr": "Metro M2",
+      "en": "Metro M2"
+     },
+     "sure": {
+      "tr": "13 dk (Kongens Nytorv)",
+      "en": "13 min (Kongens Nytorv)"
+     },
+     "fiyat": {
+      "tr": "30 kr; 17 Ocak 2027'den yetişkine +20 kr",
+      "en": "DKK 30; adults +DKK 20 from 17 January 2027"
+     },
+     "bilgi": {
+      "tr": "Gündüz 4–6, gece 15–20 dakikada bir. 17 Ocak 2027'de yetişkin biletine 20 kr havalimanı eki geliyor.",
+      "en": "Every 4–6 minutes by day, every 15–20 at night. A DKK 20 airport surcharge is added to adult tickets on 17 January 2027."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Tren: København H",
+      "en": "Train to København H"
+     },
+     "sure": {
+      "tr": "Yaklaşık 15 dk",
+      "en": "About 15 min"
+     },
+     "fiyat": {
+      "tr": "30 kr; 17 Ocak 2027'den yetişkine +20 kr",
+      "en": "DKK 30; adults +DKK 20 from 17 January 2027"
+     },
+     "bilgi": {
+      "tr": "Terminal 3'ten merkez istasyonuna. Metroyla aynı bilet.",
+      "en": "From Terminal 3 to the central station. Same ticket as the metro."
+     },
+     "kaynak": [
+      0,
+      2
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "",
+      "en": ""
+     },
+     "fiyat": {
+      "tr": "250–400 kr",
+      "en": "DKK 250–400"
+     },
+     "bilgi": {
+      "tr": "Yaklaşık tutar.",
+      "en": "Approximate."
+     },
+     "kaynak": [
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://m.dk/en/travel-with-the-metro/tickets/",
+    "https://www.cph.dk/en/parking-transport/bus-train-metro-taxi/metro",
+    "https://www.cph.dk/en/parking-transport/bus-train-metro-taxi/train",
+    "https://www.visitcopenhagen.com/copenhagen/planning/transportation/copenhagen-airport-to-city-center-all-your-options"
+   ]
+  },
+  {
+   "kod": "OSL",
+   "iso": "NO",
+   "rehber": "oslo",
+   "sehir": {
+    "tr": "Oslo",
+    "en": "Oslo"
+   },
+   "ad": {
+    "tr": "Gardermoen",
+    "en": "Gardermoen"
+   },
+   "ozet": 0,
+   "not": null,
+   "secenek": [
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Flytoget",
+      "en": "Flytoget"
+     },
+     "sure": {
+      "tr": "19 dk",
+      "en": "19 min"
+     },
+     "fiyat": {
+      "tr": "276 kr",
+      "en": "NOK 276"
+     },
+     "bilgi": {
+      "tr": "10 dakikada bir Oslo S'ye. Çocuk, genç, öğrenci ve yaşlı bileti 138 kr.",
+      "en": "Every 10 minutes to Oslo S. Child, youth, student and senior tickets NOK 138."
+     },
+     "kaynak": [
+      0,
+      1
+     ]
+    },
+    {
+     "tur": "tren",
+     "ad": {
+      "tr": "Vy bölgesel treni",
+      "en": "Vy regional train"
+     },
+     "sure": {
+      "tr": "23 dk",
+      "en": "23 min"
+     },
+     "fiyat": {
+      "tr": "Flytoget'in yaklaşık yarısı",
+      "en": "About half the Flytoget fare"
+     },
+     "bilgi": {
+      "tr": "Saatte yaklaşık 3 tren. 4 dakika fark için yarı fiyat.",
+      "en": "About 3 trains an hour. Half the price for four extra minutes."
+     },
+     "kaynak": [
+      2,
+      3
+     ]
+    },
+    {
+     "tur": "otobus",
+     "ad": {
+      "tr": "Flybussen",
+      "en": "Flybussen"
+     },
+     "sure": {
+      "tr": "40–50 dk",
+      "en": "40–50 min"
+     },
+     "fiyat": {
+      "tr": "Resmî sayfada tutar yok",
+      "en": "No price on the official page"
+     },
+     "bilgi": {
+      "tr": "Şehir merkezine giden havalimanı otobüsü.",
+      "en": "The airport coach to the city centre."
+     },
+     "kaynak": [
+      3
+     ]
+    },
+    {
+     "tur": "taksi",
+     "ad": {
+      "tr": "Taksi",
+      "en": "Taxi"
+     },
+     "sure": {
+      "tr": "Yaklaşık 40 dk",
+      "en": "About 40 min"
+     },
+     "fiyat": {
+      "tr": "Şirkete göre değişen sabit ücret",
+      "en": "Flat fare, varies by company"
+     },
+     "bilgi": {
+      "tr": "Binmeden önce fiyatı sor ve karşılaştır.",
+      "en": "Ask for and compare prices before you get in."
+     },
+     "kaynak": [
+      3
+     ]
+    }
+   ],
+   "kaynak": [
+    "https://flytoget.no/en/",
+    "https://flytoget.no/en/tickets/?from=7600100&to=7699220",
+    "https://www.vy.no/en/train/oslo-gardermoen",
+    "https://www.visitoslo.com/en/transport/airport-transportation/"
+   ]
+  }
+ ]
+}

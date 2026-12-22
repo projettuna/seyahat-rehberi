@@ -4,8 +4,8 @@
 // Ülke sayfası: ülkesi uyan her aktif ortak sayfada en az bir kez. Kullanım: BASE=http://localhost:8765 node kaynak/test/ortak-test.js
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const BASE=process.env.BASE||'http://localhost:8765';
-const ORT=JSON.parse(fs.readFileSync(path.join(__dirname,'../rehber/ortaklar.json'),'utf8')).ortaklar.filter(o=>o.aktif);
-const ULKELER=(process.env.ULKELER||'IT,GR,FR,ES,DE').split(',');
+const ORT=JSON.parse(fs.readFileSync(path.join(__dirname,'../rehber/ortaklar.json'),'utf8')).ortaklar.filter(o=>o.aktif&&!(o.yer||{}).pasaport&&!o.yalnizYabanci); // pasaporta bağlı kutular (bölgesel Booking, SafetyWing) pasaport seçilmeden çıkmaz
+const ULKELER=(process.env.ULKELER||'IT,GR,FR,ES,DE,JP,US,EG').split(',');
 const BOL={konaklama:'kalinacak',tur:'gezi',transfer:'havalimani',arac:'havalimani',ulasim:'ulasim'};
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
 const uyar=(o,iso)=>{const u=(o.yer||{}).ulke;return !u||!u.length||u.includes('*')||u.includes(iso)};

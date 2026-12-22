@@ -6,10 +6,16 @@ from ortak import sayfa, sitemap, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'travel-tools'
 ARAC = [
+    ('daily-country', {'tr': ('Günün ülkesi', 'Her gün bir ülke, altı tahmin. Vize kuralı, priz tipi, harita ve gezilecek yer ipuçlarıyla bul, sonucunu arkadaşlarınla paylaş.'),
+                      'en': ('Country of the day', 'One country a day, six guesses. Find it with clues from visa rules, plugs, the map and places to visit, then share your result.')}),
     ('schengen-90-180', {'tr': ('Schengen 90/180 gün hesaplayıcı', 'Schengen bölgesinde vizesiz ya da kısa süreli vizeyle kalanlar için: giriş-çıkış tarihlerini gir, seçtiğin tarihte son 180 günde kaç gün kullandığını ve daha kaç gün kalabileceğini gör. Hesap, AB Schengen Sınırlar Kodu Madde 6 ve Avrupa Komisyonu kullanım kılavuzundaki örneklerle doğrulandı.'),
                          'en': ('Schengen 90/180 calculator', 'For short stays in the Schengen area: enter your entry and exit dates and see how many days you have used in the last 180 days and how many more you can stay. The calculation follows Article 6 of the Schengen Borders Code and was checked against the European Commission user manual examples.')}),
     ('visa-free-map', {'tr': ('Pasaportumla vizesiz nereye?', 'Pasaportunu seç; vizesiz, kapıda vize, e-vize ya da ön izin (ETA) gereken ülkeleri dünya haritasında ve listede gör. Veri, sitedeki pasaport sayfalarıyla aynı resmî kaynaklardan gelir; verisi olmayan ülkeler ayrıca işaretlenir.'),
                        'en': ('Visa-free map', 'Pick your passport and see on a world map and in a list where you can go visa-free, with a visa on arrival, an e-visa or a travel authorisation (ETA). The data comes from the same official sources as our passport pages; countries without data are marked separately.')}),
+    ('visa-free-together', {'tr': ('Birlikte vizesiz', 'Farklı pasaportlarla mı gezeceksiniz? Herkesin pasaportunu ekle, hepinizin vizesiz gidebileceği ülkeleri gör. Çift pasaportlular iki pasaportunu da girebilir. Sonucu bağlantı ya da görsel olarak paylaşabilirsin.'),
+                            'en': ('Visa-free together', 'Travelling with people who hold other passports? Add everyone\'s passport and see the countries you can all enter visa-free. Dual nationals can add both passports. Share the result as a link or an image.')}),
+    ('digital-arrival-cards', {'tr': ('Dijital varış kartı: resmî adresler', "Tayland, Malezya, Singapur ve diğer ülkelerin giriş formları: resmî adresi, ne zaman doldurulur, ücretsiz mi? Sahte sitelere para verme."),
+                              'en': ('Digital arrival cards', 'Entry forms for Thailand, Malaysia, Singapore and other countries: the official address, when to fill it in and whether it is free. Do not pay fake sites.')}),
     ('trip-budget', {'tr': ('Gezi bütçe hesaplayıcı', '15 Avrupa şehri için toplu taşıma bileti ve önemli müzelerin giriş ücretleriyle gezi bütçeni çıkar; konaklama ve yemek tutarını sen girersin. Fiyatlar resmî işletme sayfalarından alınır, tarih belirtilir; 2027 zamları ayrıca işaretlidir.'),
                      'en': ('Trip budget calculator', 'Estimate your trip budget for 15 European cities with public transport tickets and major museum entry fees; you enter accommodation and food. Prices come from official operator pages with a date, and 2027 increases are marked.')}),
     ('world-events', {'tr': ('Dünya etkinlik takvimi', 'Gezi tarihini gir, o günlerde dünyada hangi karnaval, festival ve spor etkinliği olduğunu gör. İlk dönem Ocak–Mart 2027. Her tarih, düzenleyenin ya da resmî turizm kurumunun sayfasına bağlıdır.'),
@@ -33,5 +39,6 @@ for l in ('tr', 'en'):
         f'<div class="arac-kutu"><h2><a href="/{l}/{s}/">{html.escape(d[l][0])}</a></h2><p>{html.escape(d[l][1])}</p><p><a href="/{l}/{s}/">{t["ac"]} →</a></p></div>' for s, d in ARAC)
     ld = [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/{s}/", "name": d[l][0]} for i, (s, d) in enumerate(ARAC)]}]
     g += f'<p><a href="/{l}/guides/">{"Gezi türüne göre rehberler: çocukla, çift olarak, az bütçeyle" if l == "tr" else "Guides by trip type: with kids, as a couple, on a budget"} →</a></p>'
+    g += f'<p><a href="/{l}/open-visa-data/">{"Açık vize verisi: CSV ve JSON olarak indir" if l == "tr" else "Open visa data: download as CSV or JSON"} →</a></p>'
     sayfa(R, l, SLUG, t, g, ld)
 sitemap(R, SLUG)

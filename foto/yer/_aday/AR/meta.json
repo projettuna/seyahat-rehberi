@@ -184,7 +184,7 @@
   ]
  },
  "san-telmo": {
-  "q": "San Telmo, Buenos Aires",
+  "q": "ara:San Telmo Buenos Aires feria",
   "c": []
  },
  "empanada": {
@@ -257,5 +257,46 @@
     "sayfa": "https://commons.wikimedia.org/wiki/File:Aconcagua_13.JPG"
    }
   ]
+ },
+ "los-glaciares": {
+  "q": "ara:Los Glaciares National Park lake mountains",
+  "c": [
+   {
+    "dosya": "Los Glaciares National Park (16112147323).jpg",
+    "sahip": "Jorge Láscar from Melbourne, Australia",
+    "lisans": "CC BY 2.0",
+    "lisans_url": "https://creativecommons.org/licenses/by/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Los_Glaciares_National_Park_(16112147323).jpg"
+   },
+   {
+    "dosya": "Los Glaciares National Park (MODIS 2016-11-26).jpg",
+    "sahip": "Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Los_Glaciares_National_Park_(MODIS_2016-11-26).jpg"
+   },
+   {
+    "dosya": "Bright blue second lake Fitz Roy Trail Parque Nacional Los Glaciares El Chalten Argentina.jpg",
+    "sahip": "amanderson2",
+    "lisans": "CC BY 2.0",
+    "lisans_url": "https://creativecommons.org/licenses/by/2.0",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:Bright_blue_second_lake_Fitz_Roy_Trail_Parque_Nacional_Los_Glaciares_El_Chalten_Argentina.jpg"
+   },
+   {
+    "dosya": "ISS064-E-23403 - View of Argentina - Cerro Cervantes (mountain) - glacial lakes of Los Glaciares National Park Reserva Natural Estricta Valle del Rio Camiseta - Perito Moreno Glacier - Cerro Dos Picos (cropped).jpg",
+    "sahip": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "sayfa": "https://commons.wikimedia.org/wiki/File:ISS064-E-23403_-_View_of_Argentina_-_Cerro_Cervantes_(mountain)_-_glacial_lakes_of_Los_Glaciares_National_Park_Reserva_Natural_Estricta_Valle_del_Rio_Camiseta_-_Perito_Moreno_Glacier_-_Cerro_Dos_Picos_(cropped).jpg"
+   }
+  ]
+ },
+ "valdes": {
+  "q": "ara:Península Valdés whale",
+  "c": []
+ },
+ "fitz-roy": {
+  "q": "ara:Fitz Roy El Chaltén",
+  "c": []
  }
 }

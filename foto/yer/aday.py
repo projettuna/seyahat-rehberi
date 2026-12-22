@@ -1,7 +1,7 @@
 # Yer fotoğrafı adayları: foto/yer/aday.json {"ISO": {"kart-kimligi": "Vikipedi maddesi|File:Tek dosya.jpg"}}
 # Her kart için maddenin en/de/fr/es/it/nl/pt baş görsellerinden özgür lisanslı en çok 4 fotoğrafı foto/yer/_aday/<ISO>/<kart>_<n>-{800,480}.webp olarak indirir,
 # künyeleri _aday/<ISO>/meta.json'a yazar. Seçim gözle yapılır; seçilenler foto/yer/ altına taşınır, _aday/ main'e BİRLEŞTİRİLMEZ.
-import json, os, re, subprocess, time, html, urllib.error, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, time, html, urllib.error, urllib.parse, urllib.request
 D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, "_aday")
 UA = {"User-Agent": "guide-photo-fetcher/1.0 (python-urllib)"}
 OK = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d.*|FAL)$", re.I)
@@ -20,7 +20,7 @@ def basgorsel(madde):
     for p in api("en.wikipedia.org", titles=madde, prop="pageimages|langlinks", piprop="name", lllimit=500):
         if p.get("pageimage"): F.append(p["pageimage"])
         dil = {x["lang"]: x["*"] for x in p.get("langlinks", [])}
-        for l in ("de", "fr", "es", "it", "nl", "pt"):
+        for l in ("de", "fr", "es"):
             if l in dil:
                 try: F += [r["pageimage"] for r in api(l + ".wikipedia.org", titles=dil[l], prop="pageimages", piprop="name") if r.get("pageimage")]
                 except Exception as e: print("api", l, madde, e)
@@ -44,6 +44,7 @@ def adaylar(q):
             C.append((0, f, i["thumburl"], {"dosya": f, "sahip": art, "lisans": lic, "lisans_url": (m.get("LicenseUrl") or {}).get("value", ""), "sayfa": i["descriptionurl"]}))
     return C
 for iso, xs in json.load(open(os.path.join(D, "aday.json"))).items():
+    if sys.argv[1:] and iso not in sys.argv[1:]: continue
     d = os.path.join(A, iso); os.makedirs(d, exist_ok=True); mp = os.path.join(d, "meta.json")
     M = json.load(open(mp)) if os.path.exists(mp) else {}
     for k, q in xs.items():
@@ -55,4 +56,5 @@ for iso, xs in json.load(open(os.path.join(D, "aday.json"))).items():
             for w in (800, 480): subprocess.run(["convert", "/tmp/_a", "-resize", f"{w}x", "-gravity", "center", "-crop", f"{w}x{w*3//4}+0+0", "+repage", "-strip", "-quality", "80", os.path.join(d, f"{k}_{len(L)}-{w}.webp")], check=True)
             L.append(v)
         M[k] = {"q": q, "c": L}; print(iso, k, len(L), flush=True)
+        json.dump(M, open(mp, "w"), ensure_ascii=False, indent=1)
     json.dump(M, open(mp, "w"), ensure_ascii=False, indent=1)

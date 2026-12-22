@@ -1,6 +1,6 @@
 {
  "CA": {
-  "cn-tower": "CN Tower",
+  "cn-tower": "ara:CN Tower Toronto",
   "rom": "Royal Ontario Museum",
   "casa-loma": "Casa Loma",
   "st-lawrence": "St. Lawrence Market",
@@ -34,7 +34,7 @@
   "capitol": "United States Capitol",
   "dogal-tarih": "National Museum of Natural History",
   "hava-uzay": "National Air and Space Museum",
-  "los-angeles": "Los Angeles",
+  "los-angeles": "ara:Los Angeles downtown skyline",
   "hollywood": "Hollywood Sign",
   "griffith": "Griffith Observatory",
   "santa-monica": "Santa Monica Pier",
@@ -70,7 +70,7 @@
   "playa": "Playa del Carmen",
   "coba": "Coba",
   "oaxaca": "Oaxaca City",
-  "santo-domingo-oax": "Church of Santo Domingo de Guzmán, Oaxaca",
+  "santo-domingo-oax": "ara:Templo de Santo Domingo Oaxaca",
   "hierve": "Hierve el Agua",
   "guadalajara": "Guadalajara",
   "cabanas": "Hospicio Cabañas",
@@ -81,7 +81,7 @@
   "pozole": "Pozole",
   "tamal": "Tamale",
   "guacamole": "Guacamole",
-  "el-rey": "El Rey (archaeological site)",
+  "el-rey": "ara:El Rey Cancún ruinas",
   "musa": "Cancún Underwater Museum",
   "sian-kaan": "Sian Ka'an Biosphere Reserve",
   "cenote": "Dos Ojos"
@@ -117,10 +117,13 @@
   "tierra": "Tierra del Fuego National Park (Argentina)",
   "colon": "Teatro Colón",
   "puerto-madero": "Puerto Madero",
-  "san-telmo": "San Telmo, Buenos Aires",
+  "san-telmo": "ara:San Telmo Buenos Aires feria",
   "empanada": "Empanada",
   "asado": "Asado",
-  "aconcagua": "Aconcagua"
+  "aconcagua": "Aconcagua",
+  "los-glaciares": "ara:Los Glaciares National Park lake mountains",
+  "valdes": "ara:Península Valdés whale",
+  "fitz-roy": "ara:Fitz Roy El Chaltén"
  },
  "CL": {
   "san-pedro": "San Pedro de Atacama",
@@ -138,14 +141,15 @@
   "medellin": "Medellín",
   "botero": "Botero Plaza",
   "metrocable": "Metrocable (Medellín)",
-  "guatape": "Guatapé",
+  "guatape": "ara:Piedra del Peñol Guatapé",
   "santa-marta": "Santa Marta",
   "tayrona": "Tayrona National Natural Park",
   "cocora": "Cocora valley",
   "salento": "Salento, Quindío",
   "arepa": "Arepa",
   "ajiaco": "Ajiaco",
-  "bandeja": "Bandeja paisa"
+  "bandeja": "Bandeja paisa",
+  "comuna13": "ara:Comuna 13 Medellín graffiti"
  },
  "PE": {
   "lima": "Lima",
@@ -163,7 +167,7 @@
   "lomo": "Lomo saltado",
   "pisagor": "Pisac",
   "pucllana": "Huaca Pucllana",
-  "barranco": "Barranco District, Lima"
+  "barranco": "ara:Puente de los Suspiros Barranco Lima"
  },
  "DO": {
   "punta-cana": "Punta Cana",
@@ -174,7 +178,9 @@
   "los-haitises": "Los Haitises National Park",
   "san-felipe-do": "Fortaleza San Felipe",
   "macao": "Playa Macao|Macao Beach",
-  "hoyo-azul": "Hoyo Azul"
+  "hoyo-azul": "ara:Hoyo Azul Cap Cana",
+  "malecon": "ara:Malecón Santo Domingo Dominicana",
+  "bandera": "ara:bandera dominicana arroz habichuelas carne"
  },
  "CU": {
   "havana": "Havana",
@@ -194,7 +200,7 @@
   "mojito": "Mojito"
  },
  "CR": {
-  "san-jose": "San José, Costa Rica",
+  "san-jose": "ara:San José Costa Rica centro ciudad",
   "teatro": "National Theatre of Costa Rica",
   "arenal": "Arenal Volcano",
   "fortuna": "La Fortuna Waterfall",
@@ -234,9 +240,9 @@
   "andros": "Andros, Bahamas",
   "conch": "Conch",
   "lucayan": "Lucayan National Park",
-  "pompey": "Pompey Museum",
-  "retreat": "Bahamas National Trust",
-  "fish-fry": "Arawak Cay"
+  "pompey": "ara:Pompey Museum Nassau",
+  "retreat": "ara:The Retreat Garden Nassau",
+  "fish-fry": "ara:Arawak Cay fish fry Nassau"
  },
  "PA": {
   "panama-city": "Panama City",
@@ -256,10 +262,10 @@
  "BB": {
   "bridgetown": "Bridgetown",
   "garrison": "Garrison Historic Area",
-  "harrisons": "Harrison's Cave",
+  "harrisons": "ara:Harrison's Cave Barbados",
   "bathsheba": "Bathsheba, Barbados",
   "carlisle": "Carlisle Bay, Barbados",
-  "st-nicholas": "St. Nicholas Abbey",
+  "st-nicholas": "ara:St Nicholas Abbey Barbados",
   "crane": "Crane Beach",
   "cou-cou": "Cou-cou",
   "hunte": "Andromeda Gardens"
@@ -329,13 +335,14 @@
  },
  "CW": {
   "willemstad": "Willemstad",
-  "handelskade": "Handelskade (Willemstad)",
+  "handelskade": "ara:Handelskade Willemstad",
   "koningin-emma": "Queen Emma Bridge",
   "klein-curacao": "Klein Curaçao",
   "christoffel": "Christoffelpark",
   "shete": "Shete Boka National Park",
   "hato": "Hato Caves",
-  "keshi": "Keshi yena"
+  "keshi": "Keshi yena",
+  "otrobanda": "ara:Otrobanda Willemstad"
  },
  "TT": {
   "port-of-spain": "Port of Spain",

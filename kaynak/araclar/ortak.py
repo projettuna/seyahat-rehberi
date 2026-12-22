@@ -14,7 +14,13 @@ def sayfa(R, l, slug, t, govde, ld_ek):
     s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">', f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">\n' + ''.join(
         f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in ('tr', 'en')) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
     url = f"https://verotrip.com/{l}/{slug}/"
-    ld = {"@context": "https://schema.org", "@graph": [
+    if t.get('tip'):  # araç değil, yazı/toplama sayfası (guides)
+        ust = t.get('ust'); yol = [(t['ana'], f"https://verotrip.com/{l}/")] + ([(ust[1], f"https://verotrip.com/{l}/{ust[0]}/")] if ust else []) + [(t['baslik'], url)]
+        ana = {"@type": t['tip'], "@id": url, "url": url, ("headline" if t['tip'] == 'Article' else "name"): t['baslik'], "description": t['desc'], "inLanguage": l, "dateModified": BUGUN,
+               "publisher": {"@type": "Organization", "name": "VeroTrip", "url": "https://verotrip.com/"}}
+        if t['tip'] == 'Article': ana["author"] = ana["publisher"]
+        ld = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a, "item": u} for i, (a, u) in enumerate(yol)]}, ana] + ld_ek}
+    else: ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t['ana'], "item": f"https://verotrip.com/{l}/"},
                                                         {"@type": "ListItem", "position": 2, "name": t['baslik'], "item": url}]},
         {"@type": "WebApplication", "@id": url, "url": url, "name": t['baslik'], "description": t['desc'], "inLanguage": l, "dateModified": BUGUN,
@@ -22,7 +28,8 @@ def sayfa(R, l, slug, t, govde, ld_ek):
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "VeroTrip", "url": "https://verotrip.com/"}}] + ld_ek}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>', s, count=1, flags=re.S)
     s = re.sub(r'window\.VT_PAGE=\{[^<]*\};', lambda m: 'window.VT_PAGE=' + json.dumps({"path": f"/{l}/{slug}/", "key": "__yok", "title": t['title']}, ensure_ascii=False) + ';', s, count=1)
-    g = f'<article class="seo arac" id="arac-{slug}"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a></nav><h1>{html.escape(t["baslik"])}</h1>{govde}</article>'
+    ust_a = f' › <a href="/{l}/{t["ust"][0]}/">{html.escape(t["ust"][1])}</a>' if t.get('ust') else ''
+    g = f'<article class="seo arac" id="arac-{slug.replace("/", "-")}"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a>{ust_a}</nav><h1>{html.escape(t["baslik"])}</h1>{govde}</article>'
     s = re.sub(r'(<div class="wrap" id="seoblok">)<article class="seo">.*?</article>', lambda m: m.group(1) + g, s, count=1, flags=re.S)
     os.makedirs(f'{R}/{l}/{slug}', exist_ok=True); open(f'{R}/{l}/{slug}/index.html', 'w', encoding='utf-8').write(s)
 

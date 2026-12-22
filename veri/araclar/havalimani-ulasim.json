@@ -14,7 +14,10 @@
     "en": "Heathrow"
    },
    "ozet": 1,
-   "not": null,
+   "not": {
+    "tr": "25–30 Aralık 2026 arasında Heathrow Express ve Elizabeth hattı çalışmıyor. Piccadilly hattı çalışıyor ama her zamankinden kalabalık olabilir.",
+    "en": "The Heathrow Express and Elizabeth line do not run from 25 to 30 December 2026. The Piccadilly line runs but may be busier than usual."
+   },
    "secenek": [
     {
      "tur": "tren",
@@ -50,15 +53,16 @@
       "en": "Under 45 min"
      },
      "fiyat": {
-      "tr": "13,90 £",
-      "en": "£13.90"
+      "tr": "14,60 £",
+      "en": "£14.60"
      },
      "bilgi": {
       "tr": "Merkezin 1. bölgesine aktarmasız. Temassız kartla geçilir.",
       "en": "Direct to central London (zone 1). Tap in with a contactless card."
      },
      "kaynak": [
-      0
+      0,
+      3
      ]
     },
     {
@@ -117,16 +121,16 @@
       "en": "At least an hour"
      },
      "fiyat": {
-      "tr": "Taksimetre",
-      "en": "Metered"
+      "tr": "70–120 £",
+      "en": "£70–120"
      },
      "bilgi": {
-      "tr": "Bütün siyah taksiler temassız kart kabul eder.",
-      "en": "All black cabs take contactless cards."
+      "tr": "Taksimetreyle; TfL tahmini. Bütün siyah taksiler temassız kart kabul eder.",
+      "en": "Metered; TfL estimate. All black cabs take contactless cards."
      },
      "kaynak": [
       0,
-      3
+      4
      ]
     }
    ],
@@ -134,7 +138,8 @@
     "https://www.heathrow.com/transport-and-directions/getting-to-central-london",
     "https://www.heathrowexpress.com/ticket-fares",
     "https://api.tfl.gov.uk/Stoppoint/940GZZLUHRC/FareTo/940GZZLUPCC",
-    "https://tfl.gov.uk/modes/taxis-and-minicabs/taxi-fares"
+    "https://api.tfl.gov.uk/Stoppoint/910GHTRWAPT/FareTo/910GPADTLL",
+    "https://content.tfl.gov.uk/taxi-and-private-hire-information.pdf"
    ]
   },
   {
@@ -397,12 +402,12 @@
       "en": ""
      },
      "fiyat": {
-      "tr": "En çok 47,89 TL",
-      "en": "TRY 47.89 at most"
+      "tr": "Gayrettepe'ye en çok 47,89 TL",
+      "en": "TRY 47.89 at most to Gayrettepe"
      },
      "bilgi": {
-      "tr": "Ücret mesafeye göre. Girişte en yüksek ücret kesilir, çıkışta fark kart okuyucudan geri alınır. Merkeze Gayrettepe'de M2 metrosuna geçilir.",
-      "en": "Distance-based fare. The maximum is charged on entry and the difference is refunded at the card reader on exit. Change to metro M2 at Gayrettepe for the centre."
+      "tr": "Ücret mesafeye göre. Girişte 73,19 TL (en yüksek ücret) kesilir, fark çıkışta kart okuyucudan geri alınır. Merkeze Gayrettepe'de M2 metrosuna geçilir.",
+      "en": "Distance-based fare. TRY 73.19 (the maximum) is charged on entry and the difference is refunded at the card reader on exit. Change to metro M2 at Gayrettepe for the centre."
      },
      "kaynak": [
       0,
@@ -1004,12 +1009,12 @@
       "en": "12–20 min (Nuevos Ministerios)"
      },
      "fiyat": {
-      "tr": "4,50–5 €",
-      "en": "€4.50–5"
+      "tr": "4,50–5 €; 1 Ocak 2027'den 4,50 €",
+      "en": "€4.50–5; €4.50 from 1 January 2027"
      },
      "bilgi": {
-      "tr": "Normal bilete 3 € havalimanı eki eklenir. 1 Ocak 2027'den itibaren A bölgesi tek bileti sabit 1,50 €. Metro 06.05–02.00 arası çalışır.",
-      "en": "A €3 airport supplement is added to the normal ticket. From 1 January 2027 the zone A single is a flat €1.50. The metro runs 06:05–02:00."
+      "tr": "Normal bilete 3 € havalimanı eki eklenir. 1 Ocak 2027'den itibaren A bölgesi tek bileti sabit 1,50 €, ekle birlikte 4,50 €. Metro 06.05–02.00 arası çalışır.",
+      "en": "A €3 airport supplement is added to the normal ticket. From 1 January 2027 the zone A single is a flat €1.50, so €4.50 with the supplement. The metro runs 06:05–02:00."
      },
      "kaynak": [
       0,
@@ -1141,12 +1146,12 @@
       "en": "About 32 min (Zona Universitària)"
      },
      "fiyat": {
-      "tr": "5,90 € (2026)",
-      "en": "€5.90 (2026)"
+      "tr": "5,90 €; 1 Ocak 2027'den 6,15 €",
+      "en": "€5.90; €6.15 from 1 January 2027"
      },
      "bilgi": {
-      "tr": "Havalimanı bileti gerekir; normal bilet ve T-casual geçmez. Toplu taşıma ücretleri 1 Ocak 2027'de artıyor.",
-      "en": "You need the airport ticket; the normal single and T-casual are not valid. Public transport fares rise on 1 January 2027."
+      "tr": "Havalimanı bileti gerekir; normal bilet ve T-casual geçmez.",
+      "en": "You need the airport ticket; the normal single and T-casual are not valid."
      },
      "kaynak": [
       2,
@@ -1458,19 +1463,19 @@
       "en": "Airport Express FEX"
      },
      "sure": {
-      "tr": "",
-      "en": ""
+      "tr": "23 dk (Hauptbahnhof)",
+      "en": "23 min (Hauptbahnhof)"
      },
      "fiyat": {
       "tr": "5 €; 1 Ocak 2027'den 5,20 €",
       "en": "€5; €5.20 from 1 January 2027"
      },
      "bilgi": {
-      "tr": "30 dakikada bir Hauptbahnhof'a. ABC bölgeli tek bilet gerekir.",
-      "en": "Every 30 minutes to Hauptbahnhof. You need an ABC single ticket."
+      "tr": "15 dakikada bir Südkreuz ve Potsdamer Platz üzerinden Hauptbahnhof'a. ABC bölgeli tek bilet gerekir.",
+      "en": "Every 15 minutes via Südkreuz and Potsdamer Platz to Hauptbahnhof. You need an ABC single ticket."
      },
      "kaynak": [
-      0
+      2
      ]
     },
     {
@@ -1542,7 +1547,8 @@
    ],
    "kaynak": [
     "https://www.vbb.de/en/driving-information/ber-airport/all-you-need-to-know/",
-    "https://www.visitberlin.de/en/airport-transfer-berlin"
+    "https://www.visitberlin.de/en/airport-transfer-berlin",
+    "https://ber.berlin-airport.de/en/getting-here/public-transport.html"
    ]
   },
   {
@@ -1611,24 +1617,25 @@
       "en": "Taxi (flat fare)"
      },
      "sure": {
-      "tr": "Yaklaşık 30 dk",
-      "en": "About 30 min"
+      "tr": "40–50 dk",
+      "en": "40–50 min"
      },
      "fiyat": {
-      "tr": "48 €",
-      "en": "€48"
+      "tr": "55 €",
+      "en": "€55"
      },
      "bilgi": {
-      "tr": "Aurelian Surları içi için. Tiburtina istasyonu 55 €.",
-      "en": "For anywhere inside the Aurelian Walls. Tiburtina station €55."
+      "tr": "Aurelian Surları içi için; bagaj ve gece ekleri dahil. Ostiense istasyonu 50 €, Tiburtina istasyonu 60 €.",
+      "en": "For anywhere inside the Aurelian Walls, supplements included. Ostiense station €50, Tiburtina station €60."
      },
      "kaynak": [
-      0
+      1
      ]
     }
    ],
    "kaynak": [
-    "https://turismoroma.it/en/page/plane"
+    "https://turismoroma.it/en/page/plane",
+    "https://romamobilita.it/muoversi-a-roma/taxi/"
    ]
   },
   {
@@ -1833,21 +1840,22 @@
       "en": "30–45 min"
      },
      "fiyat": {
-      "tr": "40 €; gece 55 €",
-      "en": "€40; €55 at night"
+      "tr": "50 €; gece 65 €",
+      "en": "€50; €65 at night"
      },
      "bilgi": {
-      "tr": "Gece ücreti 00.00–05.00 arası.",
-      "en": "The night fare applies from midnight to 05:00."
+      "tr": "Gece ücreti 00.00–05.00 arası. Taksi durağı geliş katında, 3 numaralı çıkışta.",
+      "en": "The night fare applies from midnight to 05:00. The taxi rank is on the arrivals level at Exit 3."
      },
      "kaynak": [
-      0
+      2
      ]
     }
    ],
    "kaynak": [
     "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi",
-    "https://www.oasa.gr/en/tickets/prices-of-products/"
+    "https://www.oasa.gr/en/tickets/prices-of-products/",
+    "https://www.aia.gr/en/traveller/transportation-airport/private-transportation"
    ]
   },
   {
@@ -1901,12 +1909,12 @@
       "en": ""
      },
      "fiyat": {
-      "tr": "7 €'dan",
-      "en": "From €7"
+      "tr": "8 €",
+      "en": "€8"
      },
      "bilgi": {
-      "tr": "O'Connell Street ve St Stephen's Green'e.",
-      "en": "To O'Connell Street and St Stephen's Green."
+      "tr": "O'Connell Street, Westmoreland Street ve St Stephen's Green'e. Drumcondra'ya 7 €.",
+      "en": "To O'Connell Street, Westmoreland Street and St Stephen's Green. Drumcondra is €7."
      },
      "kaynak": [
       1

@@ -1298,7 +1298,8 @@ function pathLinks(){ if (!PATHS) return; document.querySelectorAll('a[href^="#"
 // ===== Ülke sayfaları (#ulke-gr): vize, başvuru, temsilcilik, uyarı ve yolculuk bilgisi tek sayfada. Veri: ulke-ozet.js çıktısı. =====
 const ULKE = __ULKE__;
 const ULKEUI = __ULKEUI__;
-const uu = k => ((ULKEUI[L]||{})[k] ?? ULKEUI.en[k]);
+// Reklam etiketi sayfanın dilinde; Türk pasaportu seçiliyse yabancı dilde de Türkçe "Reklam" ibaresi eklenir (Ticari Reklam Yön.; Hukuk 22.12).
+const uu = k => { const v = (ULKEUI[L]||{})[k] ?? ULKEUI.en[k]; if ((k!=="adTag" && k!=="fyAd") || L==="tr") return v; try { return RS.from==="TR" ? "Reklam · "+v : v; } catch(e) { return v; } };
 const fmt = (s, o) => String(s).replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 let _dn = {};
 const cName = iso => { try { _dn[L] = _dn[L] || new Intl.DisplayNames([L], {type:"region"}); const n = _dn[L].of(iso); if (n && n !== iso) return n; } catch(e) {} const o = ULKE.ulkeler[iso]||{}; return (L==="tr" ? o.ad : (o.adl && o.adl[L]) || o.en) || o.en || o.ad || iso; };
@@ -1329,8 +1330,11 @@ const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
 const ouAd = (a, iso) => { if (!/^(getyourguide|viator)$/.test(a.id) || /^(RU|BY|UA)$/.test(iso)) return ""; try { return encodeURIComponent(new Intl.DisplayNames(["en"], {type:"region"}).of(iso)).replace(/%20/g, "+"); } catch(e) { return ""; } };
 const sKey = b => gq(b).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-");
 // Şehir sayfasında (b verilirse) önce şehir sayfası, yoksa ülke sayfası, o da yoksa genel bağlantı.
-const ouA = (a, iso, b) => { const d = a.derin; if (!d || !iso) return a; const n = b ? sKey(b) : "", c = d.c && n && d.c.s[n], s = c || (d.s||{})[iso] || ((urh(iso)||{}).derin||{})[a.id] || ouAd(a, iso); if (!s) return a;
-  const l = (d.l||[]).includes(L) ? L : "en"; return Object.assign({}, a, {url: (c ? d.c.u : d.u).replace("{s}", s).replace("{i}", iso.toLowerCase()).replace("{l}", l).replace("{n}", n)}); };
+// Booking (CJ): derin bağlantı url= parametresiyle; ülkede ülke sayfası, şehirde şehir araması (22.12).
+const bkA = (a, iso, b) => { let c = ""; try { c = new Intl.DisplayNames(["en"], {type:"region"}).of(iso) || ""; } catch(e) {} const q = b ? gq(b) : "";
+  return Object.assign({}, a, {url: a.url.replace(/([?&]url=)[^&]*/, "$1"+encodeURIComponent("https://www.booking.com/"+(q ? "searchresults.html?ss="+encodeURIComponent(q+(c && c!==q ? ", "+c : "")) : "country/"+iso.toLowerCase()+".html")))}); };
+const ouA = (a, iso, b) => { if (iso && /^booking/.test(a.id)) return bkA(a, iso, b); const d = a.derin; if (!d || !iso) return a; const n = b ? sKey(b) : "", c = d.c && n && d.c.s[n], s = c || (!(d.l||[]).includes(L) && L!==d.ly || L==="en" ? (d.en||{})[iso] : "") || (d.s||{})[iso] || ((urh(iso)||{}).derin||{})[a.id] || ouAd(a, iso); if (!s) return a;
+  const l = (d.l||[]).includes(L) ? L : "en"; return Object.assign({}, a, !c && (d.cta||{})[iso] ? {cta: d.cta[iso]} : {}, {url: (c ? d.c.u : d.u).replace("/{l}", d.ly===L ? "" : "/{l}").replace("{s}", s).replace("{i}", iso.toLowerCase()).replace("{l}", l).replace("{n}", n)}); };
 const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><p class="vt-ad-d">'+esc(fmt(uu("adD"),{a:a.ad}))+'</p><a class="vt-ad-go" href="'+esc(a.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc((a.cta||{})[L]||(a.cta||{}).en||a.ad)+'</a></aside>';
 // ===== Nereden, nereye (Tuna): pasaport + varış ülkesi seçici. Seçim yalnızca bu cihazda (localStorage "vt-rota").
 // Veri: Türk pasaportu -> tüm ülkeler (ULKE.vt), tüm pasaportlar -> Türkiye (ULKE.vg), diğer hedefler İçerik'in veri/rotalar/<dosya>.json'u (tıklanınca yüklenir).

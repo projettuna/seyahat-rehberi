@@ -26,7 +26,10 @@ def basgorsel(madde):
                 except Exception as e: print("api", l, madde, e)
     return F
 def ara(q):
-    r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", list="search", srnamespace=6, srlimit=12, srsearch=q + " filetype:bitmap"))))
+    for i in range(6):
+        r = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", list="search", srnamespace=6, srlimit=12, srsearch=q))))
+        if "query" in r: break
+        print("ara", q, str(r)[:200]); time.sleep(8 * (i + 1))
     return [x["title"][5:] for x in r["query"]["search"]]
 def adaylar(q):
     F = []
@@ -51,7 +54,7 @@ for iso, xs in json.load(open(os.path.join(D, "aday.json"))).items():
     d = os.path.join(A, iso); os.makedirs(d, exist_ok=True); mp = os.path.join(d, "meta.json")
     M = json.load(open(mp)) if os.path.exists(mp) else {}
     for k, q in xs.items():
-        if M.get(k, {}).get("q") == q: continue
+        if M.get(k, {}).get("q") == q and (M[k]["c"] or not q.startswith("ara:")): continue
         L = []
         for n, (_, f, u, v) in enumerate(adaylar(q)):
             try: open("/tmp/_a", "wb").write(get(u))

@@ -6,7 +6,7 @@
 // PDF_PARCA=i/n: işin i. parçası (1..n). Parçalar kesişmez, birlikte tam listeyi verir; PR testi ve yayın paralel koşar (22.12.2026).
 // LISTE=1: tarayıcı açmadan beklenen dosya yollarını yazar (çapraz testte bağlantı denetimi için; PDF'lerin kendisini parçalar üretir).
 // Herhangi bir PDF üretilemezse ya da çok küçükse çıkış kodu 1 olur ve yayın durur.
-const fs = require("fs"), path = require("path"), {chromium} = require("playwright");
+const fs = require("fs"), path = require("path");
 const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0;
 const SEH = JSON.parse(fs.readFileSync("veri/ulke-rehber/sehirler.json", "utf8")).sehirler || [];
 const isler = [];
@@ -24,6 +24,7 @@ const SEC = process.env.SEC ? new RegExp(process.env.SEC) : null; // SEC=desen: 
 const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.test(x.dosya)).filter((_, k) => k % PN === PI - 1);
 if (process.env.LISTE) { liste.forEach(x => console.log(OUT + "/" + x.dosya)); process.exit(0); }
 (async () => {
+  const {chromium} = require("playwright"); // LISTE=1 tarayıcısız (paket kurulmadan) çalışır
   const b = await chromium.launch(), hata = [];
   const tek = async is => {
     const c = await b.newContext({viewport: {width: 1200, height: 900}, colorScheme: "light"});

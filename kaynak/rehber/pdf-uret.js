@@ -14,7 +14,8 @@ const isler = [];
 // 9 çeviri dilinde yalnız çevirisi biten ülkeler, tek sürüm. ESKI=dosya: {ad: özet}; içeriği değişmeyen PDF yeniden üretilmez. Yeni özetler OUT/ozet.json'a yazılır. EN_COK=n: bir koşuda en çok n PDF.
 const DIL = process.env.DIL || "", SURUMLU = !!process.env.SURUMLU, EN_COK = +process.env.EN_COK || Infinity;
 const ULK = fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => f.slice(0, 2)).sort();
-const TRZ = ULK.filter(iso => !SEH.some(s => s.iso === iso) && JSON.parse(fs.readFileSync(`veri/ulke-rehber/${iso}.json`, "utf8")).zengin);
+const TRZ = ULK.filter(iso => { if (SEH.some(s => s.iso === iso)) return false; const d = JSON.parse(fs.readFileSync(`veri/ulke-rehber/${iso}.json`, "utf8"));
+  return !!d.zengin && !!((d.gezilecek || []).length || (d.zengin.bolgeler || []).length); }); // yalnız vize + güvenlik ülkesinde (ET, NG) sayfada da PDF yok
 for (const l of DIL ? [DIL] : ["tr", "en"]) {
   const cv = l === "tr" || l === "en" ? null : JSON.parse(fs.readFileSync(`veri/ulke-rehber/ceviri/${l}/index.json`, "utf8")).ulkeler;
   for (const pf of cv ? [""] : ["", "TR"]) {
@@ -58,6 +59,7 @@ const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım a
         const ms = [...document.querySelectorAll(".pg .plmap")];
         await Promise.race([Promise.all(ms.map(m => (window.plStatic ? plStatic(m) : Promise.resolve(false)).then(ok => ok || plMake(m)))), new Promise(r => setTimeout(r, 15000))]); // önce yayında üretilen sabit harita görseli (harita-uret.js)
         const im = [...document.querySelectorAll(".pg img")];
+        im.forEach(x => x.loading = "eager"); // sayfada tembel yüklenir (telefon boşuna indirmesin), PDF için hepsi gelsin
         await Promise.race([Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r); x.addEventListener("error", r); }))), new Promise(r => setTimeout(r, 15000))]);
         if (window.plFitAll) window.plFitAll();
         // Kadraj değişince yeni döşemeler iner: hepsi gelene kadar (en çok 12 sn) bekle.

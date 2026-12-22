@@ -15,10 +15,49 @@ permissions:
 # ama kayıp yoktur: son iş main'in en yeni hâlini (önceki birleştirmeler dahil) yayınlar. Arka arkaya birleştirmede canlıya çıkış = çalışan yayının
 # kalanı + bir yayın süresi. Süreyi kısaltmak için PDF üretimi iş havuzuyla çalışır (pdf-uret.js, PDF_PAR).
 concurrency: { group: pages, cancel-in-progress: false }
+# 22.12.2026: üretim paralel (haritalar → 4 parça PDF → dizin ve paket). Tek işte art arda ~32 dk sürüyordu, 464 PDF'in payı 22 dk idi.
+# Bir parça bile düşerse paketleme ve dağıtım çalışmaz, eski site yayında kalır.
 jobs:
-  yayinla:
+  # Sabit rota haritaları (6.12): PDF'lerden önce harita/<anahtar>.jpg üretilir; sayfa ve PDF önce bu görseli kullanır.
+  harita:
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # PDF üretimi ülke sayısıyla 26 dk+ sürüyor; 30 dk sınırı her yayını iptal ediyordu (11.12.2026)
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rota haritaları
+        run: |
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
+          NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/harita-uret.js | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: { name: harita, path: harita, if-no-files-found: error, retention-days: 1, compression-level: 0 }
+  # Cep rehberi PDF'leri (Tuna 5.12): şehir ve rehberli ülke PDF'leri burada üretilir, pdf/ altında yayına girer (depoya yazılmaz).
+  # Playwright /tmp'ye kurulur ki node_modules yayına girmesin. Bir PDF bile üretilemezse yayın durur (eski site yayında kalır).
+  pdf:
+    needs: harita
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        parca: [1, 2, 3, 4]
+    name: pdf ${{ matrix.parca }}/4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: harita, path: harita }
+      - name: PDF rehberleri
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
+          PDF_PARCA=${{ matrix.parca }}/4 NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js | tee /tmp/pdf.log
+          echo "PDF: $(grep -c ' KB$' /tmp/pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: { name: "pdf-${{ matrix.parca }}", path: pdf, if-no-files-found: error, retention-days: 1, compression-level: 0 }
+  yayinla:
+    needs: [harita, pdf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: Sürümü yaz
@@ -28,25 +67,31 @@ jobs:
           sed -i "s/\"__SURUM__\"/\"$s\"/" sw.js
           grep -q "\"$s\"" sw.js
           echo "SURUM=$s" >> "$GITHUB_STEP_SUMMARY"
-      # Cep rehberi PDF'leri (Tuna 5.12): şehir ve rehberli ülke PDF'leri burada üretilir, pdf/ altında yayına girer (depoya yazılmaz).
-      # Playwright /tmp'ye kurulur ki node_modules yayına girmesin. Bir PDF bile üretilemezse yayın durur (eski site yayında kalır).
-      # Sabit rota haritaları (6.12): PDF'lerden önce harita/<anahtar>.jpg üretilir; sayfa ve PDF önce bu görseli kullanır.
-      - name: Rota haritaları
+      - uses: actions/download-artifact@v8
+        with: { name: harita, path: harita }
+      - uses: actions/download-artifact@v8
+        with: { pattern: "pdf-*", path: pdf, merge-multiple: true }
+      # Parçaların birleşimi beklenen listeyle aynı olmalı; eksik PDF varsa yayın durur.
+      - name: PDF sayımı
         run: |
-          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
-          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
-          NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/harita-uret.js | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: PDF rehberleri
-        run: |
-          curl -sf -o /dev/null http://localhost:8801/ || { (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1; }
-          NODE_PATH=/tmp/pw/node_modules node kaynak/rehber/pdf-uret.js | tee pdf.log
-          echo "PDF: $(grep -c ' KB$' pdf.log) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"; rm -f pdf.log
+          LISTE=1 node kaynak/rehber/pdf-uret.js | sort > /tmp/beklenen.txt
+          find pdf -name '*.pdf' -size +29k | sort > /tmp/gelen.txt
+          diff /tmp/beklenen.txt /tmp/gelen.txt || { echo "::error::PDF listesi eksik ya da fazla"; exit 1; }
+          echo "PDF: $(wc -l < /tmp/gelen.txt) dosya, $(du -sh pdf | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
       # Google dizini (14.12.2026): ince sayfalar noindex + site haritasından çıkar; kalan sayfaların içeriği HTML'e ön çizilir.
       # Ayrıntı kaynak/seo/dizin.js başında. Bir hata olursa yayın durur (eski site yayında kalır).
       - name: Google dizini
         run: |
-          curl -sf -o /dev/null http://localhost:8801/ || { (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1; }
+          set -o pipefail
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
           NODE_PATH=/tmp/pw/node_modules node kaynak/seo/dizin.js . http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY"
+      # IndexNow (22.12.2026): canlıdaki sürüme göre içeriği değişen adresleri bul; bildirim aşağıdaki "bildir" işinde, yayın canlıya çıkınca.
+      - name: Değişen sayfalar
+        run: |
+          node kaynak/seo/indexnow.js hazirla . /tmp/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: { name: indexnow, path: /tmp/indexnow.json, retention-days: 7 }
       # v4'ten beri gizli dosyalar (.well-known/security.txt, .nojekyll) varsayılan olarak DIŞARIDA kalır;
       # include-hidden-files: true onları yayına alır (.git ve .github her durumda hariç). Bu satır silinirse security.txt 404 olur.
       - uses: actions/upload-pages-artifact@v5
@@ -64,3 +109,14 @@ jobs:
       - id: yayin
         uses: actions/deploy-pages@v5
         with: { timeout: 600000 }
+  # Bing, Yandex, Naver, Seznam ve Yep'e değişen sayfaları bildirir (kaynak/seo/indexnow.js). Bildirim düşerse yayın yine başarılı sayılır.
+  bildir:
+    needs: dagit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: indexnow, path: /tmp/indexnow }
+      - run: node kaynak/seo/indexnow.js gonder /tmp/indexnow/indexnow.json | tee -a "$GITHUB_STEP_SUMMARY"

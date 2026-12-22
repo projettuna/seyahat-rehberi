@@ -1250,6 +1250,7 @@ document.addEventListener("focusin", e=>{ if (e.target.id==="q" && SEHIRLER===nu
 // Ücretsiz araçlar (18.12): statik TR+EN sayfalar; diğer dillerde EN.
 const ARAC3 = [["schengen-90-180","pasaport",{tr:"Schengen 90/180 gün hesaplayıcı",en:"Schengen 90/180 calculator"},{tr:"Tarihlerini gir, kaç gün daha kalabileceğini gör.",en:"Enter your dates and see how many more days you can stay."}],
   ["visa-free-map","planlama",{tr:"Pasaportumla vizesiz nereye?",en:"Visa-free map"},{tr:"Pasaportunu seç, vizesiz ve kapıda vize ülkeleri haritada gör.",en:"Pick your passport and see visa-free and visa-on-arrival countries on a map."}],
+  ["visa-free-together","pasaport",{tr:"Birlikte vizesiz",en:"Visa-free together"},{tr:"Farklı pasaportlarla hepiniz vizesiz nereye gidebilirsiniz?",en:"Different passports in your group? See where you can all go visa-free."}],
   ["trip-budget","fiyat",{tr:"Gezi bütçe hesaplayıcı",en:"Trip budget calculator"},{tr:"15 Avrupa şehrinde ulaşım ve müze biletleriyle bütçeni çıkar.",en:"Estimate your budget with transport and museum tickets in 15 European cities."}],
   ["airport-to-city","ucak",{tr:"Havalimanından şehir merkezine",en:"Airport to city centre"},{tr:"25 Avrupa havalimanında tren, metro, otobüs ve taksi: süre ve fiyat.",en:"Train, metro, bus and taxi at 25 European airports: times and prices."}],
   ["world-events","hazirlik",{tr:"Dünya etkinlik takvimi",en:"World events calendar"},{tr:"Gezi tarihini gir, o günlerdeki festival ve etkinlikleri gör.",en:"Enter your travel dates and see festivals and events on those days."}],

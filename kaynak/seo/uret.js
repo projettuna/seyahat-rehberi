@@ -469,6 +469,8 @@ write('llms.txt', [
   '## Visa and entry',
   '- [Visa rules by passport](' + SITE + '/en/pasaport/): where each passport can go visa-free, with an e-visa or with a visa',
   '- [Visa-free map](' + SITE + '/en/visa-free-map/): the same data on a world map',
+  '- [Visa-free together](' + SITE + '/en/visa-free-together/): countries a group with different passports can all enter visa-free',
+  '- [Open visa data](' + SITE + '/en/open-visa-data/): CSV and JSON, CC BY 4.0, source and check date on every row',
   '- [Schengen 90/180 calculator](' + SITE + '/en/schengen-90-180/): days used and days left',
   '- [Schengen visa requirements](' + SITE + '/en/sihirbaz/): 25 countries, who needs a visa, documents and application centres',
   '- [Official travel advisories](' + SITE + '/en/tavsiye/): US, UK, German and Canadian advice per country',

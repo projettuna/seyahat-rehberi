@@ -3,7 +3,7 @@
 Kullanım: python3 kaynak/rehber/derin-baglanti.py app/vt.XXXX.js|ortaklar.json|ulkeler-ozet.json ...
 Doğrulama: 15.12.2026 (Avrupa) ve 22.12.2026 (dünya). DiscoverCars ve Tiqets adresleri ortakların kendi sitesinde 200 döndü,
 Tiqets kimlikleri tiqets.com site haritasından, Fever ülkeleri feverup.com ana sayfasından, Omio ülkeleri omio.com kıta sayfalarından.
-derin: {u: ülke şablonu, s: {ISO: parça}, l: ortağın desteklediği diller, c: {u: şehir şablonu, s: {şehir: parça}}}
+derin: {u: ülke şablonu, s: {ISO: parça}, l: ortağın desteklediği diller, c: {u: şehir şablonu, s: {şehir: parça}, o: {şehir: tek geçerli ISO}}}
 Şablonda {s} parça, {i} küçük harf ISO, {l} dil (listede yoksa en; ly dilinde ek hiç yazılmaz, en: yalnız İngilizcede farklı parça), {n} şehir adı."""
 import json, sys
 from urllib.parse import quote_plus
@@ -58,25 +58,57 @@ EX = dict(x.split("=") for x in """FR=yGQhxue AD=eCWdgXo AL=YG8T5DX AT=IIlCUEU B
 MV=RqlhvGd MY=4uVtK92 NP=Hd9VHIB OM=cq18dIr PH=t7xMMQV PK=u9vIdWW QA=EaKVGzg SA=DyBdZ3a SG=QZRdVFf TH=n4A9UFl TJ=fj5I870 TL=HYr4vmh TM=ju72WWX TW=1PhExgi UZ=ooKfeIO VN=ZCy7Fl9 AG=n9zBKzc AR=BPgiumi BB=b2vE0VB BO=oapPqOi BR=UBUJzXo BS=A5bNUU6 BZ=3jm6Gci CA=BAvPyOl CL=M193Igr CO=TJ9UJYk CR=JCCgV4P CW=JDTycsm DM=Q53RKrM DO=ajvACtd EC=k2Cddrd GD=0gVKyJA GT=GjfUIZ4 GY=JhWu4PE HN=hMQBdhJ JM=ZCkcw4O KN=MFfuV3m LC=FkP2uBg MX=7xl3dCP NI=yltuKv4 PA=RP85QNc PE=hbOJTrP PY=TCauRC0 SR=6v3SqU5 SV=Igr92W9 TT=ZWLMpxF US=76LyOpd UY=iMH11bg VC=3jAdOb0 AO=5TtpT6X BJ=POoT4J4 BW=XJvryLI CI=A1PF9gU CM=dpQ348D CV=TDcp4xn DZ=8feNjq0 EG=GEquLiQ ET=0HlAA9V GA=NUPVS0R GH=kYrezti GM=nVULNKM KE=kB4P7TN KM=iBzwphu LS=dcikjPo MA=4DltQ9R MG=MoheWzF MU=IajShpv MW=Q5zOtRq MZ=QmTv4Sc NA=RKWJFtS
 NG=7rfvYiM RW=dhEwGTu SC=RyVwuY1 SL=vLpC13P SN=qVDIVV0 ST=EMFTgHi SZ=R8liyPi TG=PtEBcxQ TN=sJ7yX8j TZ=SXRXCq8 UG=2Pl2RCj ZA=zANzyo0 ZM=jaw4kJ8 ZW=BN0p085 AU=yLQvT4D CK=0Gx5Xmz FJ=Ua8N2mx FM=VgumbM6 KI=52BLc3Q MH=TxmFnMl NZ=a7thuZ1 PG=IPKR4Mw PW=2hQlTws SB=Pwd6wcv TO=uK3DV8m TV=ytlm5IR VU=Eeylh3f WS=aHFcKVo GN=Z2vK87U GQ=4u5QQ1B GW=ppiXooi DJ=1l6PiR9 MR=7QML1tW LR=Zq5ERP9 TD=9bHPz9W CG=isNMOjl BI=vVaJp3o ER=xcqABn9 NR=6frMGPo""".split())
 
-GYG = {k: quote_plus(v) for k, v in EN.items()}
+# GetYourGuide ülke sayfaları (kendi site haritasından, 22.12.2026). Düz ad araması başka ülkenin turlarını getirdiği için kullanılmaz
+# (Georgia: ABD eyaleti, Dedeağaç: Mısır İskenderiyesi). Sayfası olmayan ülkede kutu çıkmaz.
+GYG = dict(x.split("=") for x in """AD=andorra-l169056 AE=united-arab-emirates-l169038 AF=afghanistan-l169197 AG=antigua-and-barbuda-l169059 AI=anguilla-l169058 AL=albania-l169053 AM=armenia-l169060 AO=angola-l169057 AR=argentina-l168992 AT=austria-l169004 AU=australia-l168949 AW=aruba-l169061
+AX=aland-islands-l169052 AZ=azerbaijan-l169062 BA=bosnia-and-herzegovina-l169073 BB=barbados-l169066 BE=belgium-l169005 BF=burkina-faso-l169205 BG=bulgaria-l169077 BH=bahrain-l169064 BI=burundi-l169078 BJ=benin-l169069 BL=saint-barthelemy-l169226 BM=bermuda-l169070
+BN=brunei-l169076 BO=bolivia-l169072 BQ=bonaire-l169199 BR=brazil-l169000 BS=bahamas-l169063 BT=bhutan-l169071 BW=botswana-l169074 BZ=belize-l169068 CA=canada-l168991 CD=democratic-republic-of-the-congo-l169085 CG=republic-of-the-congo-l169209 CH=switzerland-l169023
+CI=cote-d-ivoire-l169087 CK=cook-islands-l169086 CL=chile-l168993 CM=cameroon-l169080 CN=china-l169032 CO=colombia-l168994 CR=costa-rica-l168995 CS=serbia-l169172 CV=cape-verde-l169081 CW=curacao-l169198 CY=cyprus-l169006 CZ=czechia-l169019
+DD=germany-l169009 DE=germany-l169009 DJ=djibouti-l169210 DK=denmark-l169020 DM=dominica-l169090 DO=dominican-republic-l169091 DY=benin-l169069 DZ=algeria-l169054 EC=ecuador-l169092 EE=estonia-l169026 EG=egypt-l169049 ER=eritrea-l169094
+ES=spain-l169003 ET=ethiopia-l169095 FI=finland-l169007 FJ=fiji-l169098 FK=falkland-islands-l169097 FO=faroe-islands-l169096 FR=france-l169008 FX=france-l169008 GA=gabon-l169101 GB=united-kingdom-l169017 GD=grenada-l169107 GE=georgia-l169103
+GF=french-guiana-l169099 GG=guernsey-l169111 GH=ghana-l169104 GI=gibraltar-l169105 GL=greenland-l169106 GM=gambia-l169102 GN=guinea-l169213 GP=guadeloupe-l169108 GR=greece-l169010 GT=guatemala-l169110 GU=guam-l169109 GW=guinea-bissau-l169214
+GY=guyana-l169112 HK=hong-kong-l169041 HN=honduras-l169114 HR=croatia-l169088 HU=hungary-l169024 HV=burkina-faso-l169205 ID=indonesia-l169044 IE=ireland-l169016 IL=israel-l169033 IM=isle-of-man-l169117 IN=india-l169037 IQ=iraq-l169116
+IS=iceland-l169030 IT=italy-l169011 JE=jersey-l169119 JM=jamaica-l169118 JO=jordan-l169120 JP=japan-l169034 KE=kenya-l169122 KG=kyrgyz-republic-l169125 KH=cambodia-l169079 KM=comoros-l169084 KN=saint-kitts-and-nevis-l169164 KR=south-korea-l169035
+KW=kuwait-l169124 KY=cayman-islands-l169082 KZ=kazakhstan-l169121 LA=laos-l169126 LB=lebanon-l169127 LC=saint-lucia-l169165 LI=liechtenstein-l169130 LK=sri-lanka-l169048 LR=liberia-l169217 LS=lesotho-l169128 LT=lithuania-l169028 LU=luxembourg-l169012
+LV=latvia-l169027 LY=libya-l169129 MA=morocco-l169143 MC=monaco-l169140 MD=moldova-l169139 ME=montenegro-l169142 MF=saint-martin-l169166 MG=madagascar-l169133 MK=north-macedonia-l169132 ML=mali-l169218 MM=myanmar-l169145 MN=mongolia-l169141
+MO=macao-l169131 MQ=martinique-l169136 MR=mauritania-l169220 MS=montserrat-l169222 MT=malta-l169013 MU=mauritius-l169137 MV=maldives-l169135 MW=malawi-l169134 MX=mexico-l169001 MY=malaysia-l169045 MZ=mozambique-l169144 NA=namibia-l169146
+NC=new-caledonia-l169148 NE=niger-l169150 NG=nigeria-l169151 NH=vanuatu-l169192 NI=nicaragua-l169149 NL=netherlands-l169014 NO=norway-l169022 NP=nepal-l169147 NR=nauru-l169223 NZ=new-zealand-l168989 OM=oman-l169153 PA=panama-l169156
+PE=peru-l168997 PF=french-polynesia-l169100 PG=papua-new-guinea-l169157 PH=philippines-l169047 PK=pakistan-l169046 PL=poland-l169018 PM=saint-pierre-and-miquelon-l169228 PR=puerto-rico-l169159 PS=palestine-l169155 PT=portugal-l169015 PW=palau-l169154 PY=paraguay-l168996
+QA=qatar-l169160 RE=reunion-l169161 RH=zimbabwe-l169196 RO=romania-l169162 RS=serbia-l169172 RW=rwanda-l169163 SA=saudi-arabia-l169036 SB=solomon-islands-l169174 SC=seychelles-l169173 SD=sudan-l169176 SE=sweden-l169025 SG=singapore-l169042
+SI=slovenia-l169002 SJ=svalbard-and-jan-mayen-l169178 SK=slovakia-l169021 SL=sierra-leone-l169229 SM=republic-of-san-marino-l169169 SN=senegal-l169171 SO=somalia-l169175 SR=suriname-l169177 SS=south-sudan-l169235 ST=sao-tome-and-principe-l169170 SV=el-salvador-l169093 SX=sint-maarten-l169201
+SZ=eswatini-l169179 TC=turks-and-caicos-islands-l169188 TG=togo-l169183 TH=thailand-l169040 TJ=tajikistan-l169181 TL=timor-leste-l169182 TM=turkmenistan-l169187 TN=tunisia-l169186 TO=tonga-l169184 TP=timor-leste-l169182 TR=turkiye-l169039 TT=trinidad-and-tobago-l169185
+TW=taiwan-l169043 TZ=tanzania-l169051 UG=uganda-l169189 UK=united-kingdom-l169017 US=united-states-l168990 UY=uruguay-l168998 UZ=uzbekistan-l169191 VC=saint-vincent-and-the-grenadines-l169167 VD=vietnam-l169193 VE=venezuela-l168999 VG=british-virgin-islands-l169075 VI=us-virgin-islands-l169190
+VN=vietnam-l169193 VU=vanuatu-l169192 WS=samoa-l169168 XK=kosovo-l169200 YD=yemen-l169234 YE=yemen-l169234 YT=mayotte-l169138 YU=serbia-l169172 ZA=south-africa-l169050 ZM=zambia-l169195 ZW=zimbabwe-l169196""".split())
+# Viator ülke sayfaları (viator.com konum listesi ve arama sonuçları, 22.12.2026). Listede olmayan ülke İngilizce adıyla aranır.
+VIA = {k: quote_plus(x) for k, x in EN.items()}
+VIA = {k: f"searchResults/all?text={x}+tours&" for k, x in VIA.items()}
+VIA.update({k: v + "-ttd?" for k, v in (x.split("=") for x in """AD=Andorra/d21795 AE=United-Arab-Emirates/d743 AG=Antigua-and-Barbuda/d27 AL=Albania/d4471 AM=Armenia/d21802 AR=Argentina/d78 AT=Austria/d44 BA=Bosnia-and-Herzegovina/d22158 BB=Barbados/d30 BE=Belgium/d45 BG=Bulgaria/d46 BS=Bahamas/d29
+CA=Canada/d75 CH=Switzerland/d69 CL=Chile/d80 CO=Colombia/d4497 CR=Costa-Rica/d747 CW=Curacao/d725 CY=Cyprus/d47 CZ=Czech-Republic/d48 DE=Germany/d52 DK=Denmark/d49 DM=Dominica/d814 DO=Dominican-Republic/d32
+EC=Ecuador/d727 EE=Estonia/d4146 ES=Spain/d67 FI=Finland/d50 FR=France/d51 GB=United-Kingdom/d60457 GD=Grenada/d967 GE=Georgia/d21901 GR=Greece/d53 GY=Guyana/d22314 HR=Croatia/d730 HU=Hungary/d54
+IE=Ireland/d56 IS=Iceland/d55 IT=Italy/d57 JM=Jamaica/d34 JP=Japan/d16 LC=St-Lucia/d38 LI=Liechtenstein/d1004 LT=Lithuania/d58 LU=Luxembourg/d21797 LV=Latvia/d4479 MA=Morocco/d825 MC=Monaco/d948
+MD=Moldova/d21900 ME=Montenegro/d4475 MK=North-Macedonia/d21800 MT=Malta/d4141 MX=Mexico/d76 NI=Nicaragua/d4499 NL=Netherlands/d60 NO=Norway/d61 PE=Peru/d927 PL=Poland/d62 PT=Portugal/d63 RO=Romania/d64
+RS=Serbia/d21912 SE=Sweden/d68 SI=Slovenia/d734 SK=Slovakia/d66 SV=El-Salvador/d5069 TH=Thailand/d20 TR=Turkey/d70 TT=Trinidad-and-Tobago/d39 TZ=Tanzania/d5589 US=USA/d77 VA=Vatican-City/d60477 VC=St-Vincent-and-the-Grenadines/d4321
+XK=Kosovo/d26852""".split())})
+# Şehir tablolarında adı başka ülkede de geçen şehirler: bağlantı yalnız bu ülkede çıkar (Granada, Nikaragua'da İspanya bileti çıkıyordu).
+AYNI = dict(x.split("=") for x in "granada=ES cordoba=ES valencia=ES toledo=ES birmingham=GB manchester=GB york=GB victoria=CA george-town=MY perth=AU savannah=US san-antonio=US".split())
 DERIN = {
     "discovercars": {"u": "https://www.discovercars.com/{s}?a_aid=verotrip", "s": DC},
     "omio": {"u": "https://omio.sjv.io/WOMrnZ?u=https%3A%2F%2Fwww.omio.com%2F{s}", "s": OM, "c": {"u": "https://omio.sjv.io/WOMrnZ?u=https%3A%2F%2Fwww.omio.com%2F{s}", "s": OMC}, "cta": {"GR": OMF}},
     "kiwitaxi": {"u": "https://kiwitaxi.com/{l}/{s}?pap=lkjfrxzx92bxc", "s": KT, "l": ["en", "de", "fr", "es", "it", "nl"], "ly": "ru", "en": {"LK": "sri-lanka-airport-transfers"}},
     "expedia": {"u": "https://expedia.com/affiliate/{s}", "s": EX},
-    "getyourguide": {"u": "https://www.getyourguide.com/s/?q={s}&partner_id=JYHSFHC&utm_medium=online_publisher&cmp={i}", "s": GYG},
-    "viator": {"u": "https://www.viator.com/searchResults/all?text={s}+tours&pid=P00334896&mcid=42383&medium=link&campaign={i}-ulke", "s": GYG},
+    "getyourguide": {"u": "https://www.getyourguide.com/{s}/?partner_id=JYHSFHC&utm_medium=online_publisher&cmp={i}", "s": GYG},
+    "viator": {"u": "https://www.viator.com/{s}pid=P00334896&mcid=42383&medium=link&campaign={i}-ulke", "s": VIA},
     "fever": {"u": "https://fever.pxf.io/2R4yWQ?u=https%3A%2F%2Ffeverup.com%2Fen%2Fcountry%2F{s}", "s": FE,
               "c": {"u": "https://fever.pxf.io/2R4yWQ?u=https%3A%2F%2Ffeverup.com%2Fen%2F{s}", "s": FEC}},
     "tiqets": {"u": "https://www.tiqets.com/{l}/{i}-attractions-z{s}/?partner=verotrip_tuna_cokun-192316", "s": TZ, "l": ["en", "de", "es", "fr", "it", "nl", "ru", "ja", "zh"],
-               "c": {"u": "https://www.tiqets.com/{l}/{n}-attractions-c{s}/?partner=verotrip_tuna_cokun-192316", "s": TC}},
+               "c": {"u": "https://www.tiqets.com/{l}/{n}-attractions-c{s}/?partner=verotrip_tuna_cokun-192316", "s": TC, "o": AYNI}},
 }
 
 def uygula(L):
     for o in L:
         if o["id"] in DERIN: o["derin"] = DERIN[o["id"]]
         # Yalnız satış yaptıkları ülkelerde göster (boş sayfaya göndermeyelim).
-        if o["id"] in ("fever", "tiqets", "kiwitaxi", "omio", "discovercars"):
+        if o["id"] in ("fever", "tiqets", "kiwitaxi", "omio", "discovercars", "getyourguide"):
             o["yer"] = dict(o.get("yer") or {}, ulke=sorted(list(DERIN[o["id"]]["s"]) + (DC_GENEL if o["id"] == "discovercars" else [])))
 
 if __name__ == "__main__":

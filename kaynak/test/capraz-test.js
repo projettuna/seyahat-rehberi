@@ -3,6 +3,7 @@
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/capraz-test.js`
 //   BASE=https://verotrip.com (canlı site)  GORUNTU=klasör (ana sayfa ekran görüntüleri)
 //   PASAPORT=GR,DE  DILLER=tr,en  HIZLI=1 (az sayfa)  ULKELER=XK,CY (yalnız bu ülkeler)  TOHUM=1 (sabit örneklem)  ISCI=4 (paralel sekme)
+//   CAPRAZ_PARCA=i/n: turların (pasaport × dil × ekran) i. parçası; örneklem aynı kalır, parçalar birlikte tam turu verir. Tek seferlik denetimler 1. parçada.
 // Çıktı: capraz-sonuc.md / capraz-sonuc.json; capraz-bilinen.json'da olmayan ihlal varsa çıkış kodu 1.
 //
 // KURALLAR (kod → anlam):
@@ -45,6 +46,8 @@ const HIZLI=!!process.env.HIZLI;
 // ULKELER=XK,CY: PR'da yalnız değişen ülkeler (ülke + şehir sayfaları, o ülkelerin PDF'leri); tam tur gece (test.yml)
 const ULKELER=process.env.ULKELER?process.env.ULKELER.toLowerCase().split(',').filter(x=>/^[a-z]{2}$/.test(x)):null;
 const ISCI=+process.env.ISCI||4;
+const [CI,CN]=(process.env.CAPRAZ_PARCA||'1/1').split('/').map(Number);
+if(!(CN>=1&&CI>=1&&CI<=CN)){console.error('CAPRAZ_PARCA geçersiz: '+process.env.CAPRAZ_PARCA);process.exit(1)}
 const oku=f=>JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'));
 const var_=f=>fs.existsSync(path.join(ROOT,f));
 
@@ -312,20 +315,21 @@ async function fotoTuru(b,liste){
 }
 
 (async()=>{
-  const t0=Date.now();statik();
+  const t0=Date.now();if(CI===1)statik();
   const b=await chromium.launch();const kuyruk=[];let k=0;
   for(const P of PASAPORT)for(const L of DILLER)kuyruk.push([P,L,k++]);
   // Telefon turu: 390 px açık tema (Alman pasaportu) ve 360 px koyu tema (Türk pasaportu), her dilde
   if(process.env.MOBIL!=='0')for(const L of DILLER)for(const [P,w] of [['DE',390],['TR',360]])if(PASAPORT.includes(P))kuyruk.push([P,L,k++,w]);
+  if(CN>1)kuyruk.splice(0,kuyruk.length,...kuyruk.filter((_,i)=>i%CN===CI-1));
   let toplam=0;
   const tumP=[...new Set(['TR',...Object.keys(OZET)])].filter(i=>var_('bayrak/'+i.toLowerCase()+'.svg')),fk=HIZLI?rast(tumP,12,1):tumP,parca=Array.from({length:ISCI},(_,i)=>fk.filter((_,j)=>j%ISCI===i));
   // B2: modül dosyaları 404 dönerse sayfa boş kalmamalı
-  {const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await ctx.route('**/app/m/**',r=>r.fulfill({status:404,body:'yok'}));const p=await ctx.newPage();
+  if(CI===1){const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await ctx.route('**/app/m/**',r=>r.fulfill({status:404,body:'yok'}));const p=await ctx.newPage();
    const yol='/tr/'+(['kontrol','esim','tavsiye'].find(d=>var_('tr/'+d+'/index.html'))||'kontrol')+'/';
    try{await p.goto(BASE+yol,{waitUntil:'load'});await p.waitForSelector('.modfail',{timeout:8000});const t=((await p.textContent('.modfail'))||'').trim();if(t.length<10)ekle('B2 bayat-kabuk','tr',yol,'modül dosyası yokken mesaj boş','DE')}
    catch(e){ekle('B2 bayat-kabuk','tr',yol,'modül dosyası bulunamayınca içerik alanı boş kalıyor (yenileme mesajı yok)','DE')}
    toplam++;await ctx.close()}
-  if(!process.env.PASAPORT||process.env.FOTO)toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0);
+  if(CI===1&&(!process.env.PASAPORT||process.env.FOTO))toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0);
   await Promise.all(Array.from({length:ISCI},async()=>{while(kuyruk.length){const [P,L,k,mob]=kuyruk.shift();try{toplam+=await is(b,P,L,k,mob)}catch(e){ekle('G2 kirik',L,'(tur)','tur yarıda kaldı: '+String(e).slice(0,160),P)}}}));
   await b.close();
   const hepsi=[...bulgu.values()].map(x=>({...x,pas:[...x.pas].sort()})).sort((a,c)=>a.kural.localeCompare(c.kural)||a.yer.localeCompare(c.yer));
@@ -333,7 +337,7 @@ async function fotoTuru(b,liste){
   const uyari=x=>x.kural.startsWith('M3');
   const yeni=hepsi.filter(x=>!uyari(x)&&!BILINEN.some(s=>s.desen?new RegExp(s.desen).test(metin(x)):metin(x).includes(s.anahtar))),eski=hepsi.filter(x=>!yeni.includes(x));
   const grup={};for(const x of yeni)(grup[x.kural]=grup[x.kural]||[]).push(x);
-  let md='## Çapraz kontrol (pasaport × sayfa)\n\nPasaportlar: '+PASAPORT.join(', ')+' · Diller: '+DILLER.join(', ')+' · '+toplam+' sayfa · '+Math.round((Date.now()-t0)/1000)+' sn\n\n';
+  let md='## Çapraz kontrol (pasaport × sayfa)\n\nPasaportlar: '+PASAPORT.join(', ')+' · Diller: '+DILLER.join(', ')+(CN>1?' · parça '+CI+'/'+CN:'')+' · '+toplam+' sayfa · '+Math.round((Date.now()-t0)/1000)+' sn\n\n';
   md+=yeni.length?'**'+yeni.length+' ihlal**'+(eski.length?' (+'+eski.length+' bilinen)':'')+'\n\n':'Tüm kurallar geçti.'+(eski.length?' ('+eski.length+' bilinen sorun uyarı olarak duruyor.)':'')+'\n\n';
   for(const [kural,l] of Object.entries(grup)){md+='### '+kural+' ('+l.length+')\n\n';for(const x of l.slice(0,60))md+='- `'+x.yer+'` '+x.ne.replace(/\|/g,'¦')+(x.nereden?' (buraya `'+x.nereden+'` sayfasından gelinir)':'')+' _(pasaport: '+(x.pas.length>6?x.pas.slice(0,6).join(', ')+' +'+(x.pas.length-6):x.pas.join(', '))+')_\n';if(l.length>60)md+='- … +'+(l.length-60)+' benzer\n';md+='\n'}
   if(eski.length){md+='### Uyarılar (PR\'ı düşürmez: bilinen sorunlar ve yalnız doğrudan adresle açılan Türkiye\'ye özel sayfalar)\n\n';for(const x of eski.slice(0,80))md+='- `'+x.yer+'` '+x.kural+': '+x.ne+'\n'}

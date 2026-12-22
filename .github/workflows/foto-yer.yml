@@ -1,22 +1,25 @@
-# Ülke sayfası yer/semt fotoğrafları: foto/yer/liste.json değişince Commons'tan indirir, lisans bilgisini yazar, aynı dala işler.
+# Geçici (dal içi): yer fotoğrafı adaylarını ülke gruplarıyla paralel indirir. main'e bu hâliyle birleştirilmez.
 name: Yer fotograflari
 on:
   push:
-    branches: ["claude/project-thread-50ny78"]
-    paths: ["foto/yer/liste.json", "foto/yer/indir.py", "foto/yer/aday.json", ".github/workflows/foto-yer.yml"]
+    branches: ["claude/project-thread-ywhp0h"]
+    paths: ["foto/yer/aday.json", "foto/yer/aday.py", ".github/workflows/foto-yer.yml"]
 permissions:
   contents: write
 jobs:
   indir:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ulke: ["US", "CA", "MX"]
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
-      # Aday listesi varsa önce kontak sayfalarını üret (seçim gözle yapılır)
-      - run: if [ -f foto/yer/aday.json ]; then pip install -q pillow && python3 foto/yer/aday.py; fi
-      - run: python3 foto/yer/indir.py
+      - run: timeout 1500 python3 foto/yer/aday.py ${{ matrix.ulke }} || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add foto/yer/
-          git diff --cached --quiet || (git commit -m "Yer fotoğrafları (Wikimedia Commons)" && (git push || (git pull --no-rebase --no-edit -X ours && git push)))
+          git add foto/yer/_aday
+          git commit -m "Yer fotoğrafı adayları ${{ matrix.ulke }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git push && exit 0; sleep $((RANDOM % 15 + 3)); git pull --no-rebase --no-edit; done; exit 1

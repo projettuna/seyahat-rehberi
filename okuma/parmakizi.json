@@ -3289,5 +3289,55 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-22T11:44:39.299Z",
   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-7qr0vp": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T11:50:17.468Z",
+  "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.health.gov.au/diseases/yellow-fever"
+ },
+ "x-ipb27g": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T11:50:17.468Z",
+  "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.agriculture.gov.au/biosecurity-trade/policy/legislation/c"
+ },
+ "x-1qcgi1l": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-22T11:50:17.468Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bondicoastwalk.com.au/"
+ },
+ "x-183350": {
+  "hash": "54a8ca0d6450c07c9ca906231b99ae40749d3a0a647399f03720e808b7170575",
+  "tarih": "2026-12-22T11:50:17.468Z",
+  "son_okuma": "2026-12-22T11:50:17.468Z",
+  "durum": "okundu",
+  "uzunluk": 2350
+ },
+ "x-1qbwmq3": {
+  "hash": "7bb674468b26b81f725649dbb0a880523182fd52fc91bffbbdc4f74d56eb19e8",
+  "tarih": "2026-12-22T11:50:17.468Z",
+  "son_okuma": "2026-12-22T11:50:17.468Z",
+  "durum": "okundu",
+  "uzunluk": 3052
+ },
+ "x-1c6c0n6": {
+  "hash": "aa176ee5640aaf700a80cfc3d8334f679da41021758790fc91e5825a0ec66ded",
+  "tarih": "2026-12-22T11:50:17.468Z",
+  "son_okuma": "2026-12-22T11:50:17.468Z",
+  "durum": "okundu",
+  "uzunluk": 1756
+ },
+ "x-3sircu": {
+  "hash": "15e687ea97fa25928ae31d972f55aad2e21ff89d344f2b4ec1020d25caba8952",
+  "tarih": "2026-12-22T11:50:17.468Z",
+  "son_okuma": "2026-12-22T11:50:17.468Z",
+  "durum": "okundu",
+  "uzunluk": 1627
+ },
+ "x-ljcd0z": {
+  "hash": "73decd8761ca6df4c8ecfc52885da75fa4f97c1fae6c94473e1c7fbf97b64dfb",
+  "tarih": "2026-12-22T11:50:17.468Z",
+  "son_okuma": "2026-12-22T11:50:17.468Z",
+  "durum": "okundu",
+  "uzunluk": 2068
  }
 }

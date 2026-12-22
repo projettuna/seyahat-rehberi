@@ -504,3 +504,13 @@ select option,select optgroup{color:#111;background:#fff}
 /* uzun ülke adı telefonda bölünmesin (çapraz M6, 11.12.2026) */
 .chero .ctop h1.lg{font-size:clamp(24px,7vw,3.6rem)}
 @media (max-width:480px){.chero .ctop>.flag.big{align-self:flex-start;margin-top:56px}}
+
+/* Priz tipi fotoğrafları (Tuna 22.12.2026) */
+.prz{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0}
+.prz figure{margin:0;width:calc(50% - 5px);max-width:150px}
+.prz img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.prz figcaption{font-size:13px;font-weight:600;margin-top:4px;text-align:center}
+.ilk60 .prz{gap:8px;margin-top:6px}
+.ilk60 .prz figure{width:112px}
+.zcards .przk{font-size:12.5px;opacity:.8}
+.zcards.zpara>li:not(:has(img))::before{display:none!important}

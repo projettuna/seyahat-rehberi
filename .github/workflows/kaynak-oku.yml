@@ -1,0 +1,60 @@
+# Veri denetimi: resmî kaynak sayfalarının metnini istek üzerine okur (22.12.2026).
+# Ülke rehberlerinin (veri/ulke-rehber/<ISO>.json) kaynak adreslerini ve verilen ek adresleri nöbetçinin okuyucusuyla
+# (kaynak/nobetci/parmakizi.js: gerçek tarayıcı, sunucu başına tek istek) açar; sade metni "nobetci-durum" dalında
+# okuma/metin/<kimlik>.txt olarak saklar, adres → kimlik eşlemesi okuma/dizin.json. Site (main) değişmez.
+# Yalnız herkese açık sayfalar; robots.txt'ye uyulur; bot koruması/403 veren sayfa zorlanmaz, "okunamadi" kalır.
+# Nöbetçinin kendi parmak izi (kök klasör) değişmez, böylece günlük değişiklik takibi etkilenmez.
+name: Kaynak oku
+on:
+  workflow_dispatch:
+    inputs:
+      ulkeler:
+        description: "ISO kodları (boşlukla), ör. GR CY. Tüm rehberler için: hepsi"
+        required: false
+        default: ""
+      adresler:
+        description: "Ek resmî adresler (boşlukla)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+# Eşzamanlılık grubu yok: aynı anda birkaç koşu çalışabilir; kayıt adımı dalı yeniden alıp birleştirerek iter.
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Kaynakları oku
+        env:
+          ULKELER: ${{ inputs.ulkeler }}
+          ADRESLER: ${{ inputs.adresler }}
+        run: |
+          mkdir -p /tmp/yeni
+          node kaynak/nobetci/kaynak-oku-liste.js /tmp/okuma.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node kaynak/nobetci/parmakizi.js /tmp/okuma.json /tmp/yeni | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Durumu kaydet
+        env:
+          DEPO_ADRESI: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          # Başka koşular aynı dala yazabilir: her denemede dalın son halini al, bu koşunun sonucunu üstüne birleştir, it.
+          for deneme in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/durum && git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
+            mkdir -p /tmp/durum/okuma/metin /tmp/durum/okuma/rapor
+            cp /tmp/yeni/metin/*.txt /tmp/durum/okuma/metin/ 2>/dev/null || true
+            cp /tmp/yeni/rapor.json "/tmp/durum/okuma/rapor/$GITHUB_RUN_ID.json"
+            node -e 'const fs=require("fs");const birlestir=(f,y)=>{const e=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};Object.assign(e,JSON.parse(fs.readFileSync(y)));fs.writeFileSync(f,JSON.stringify(e,null,1));};birlestir("/tmp/durum/okuma/dizin.json","/tmp/okuma-dizin.json");birlestir("/tmp/durum/okuma/parmakizi.json","/tmp/yeni/parmakizi.json");'
+            cd /tmp/durum
+            git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
+            git add -A && git commit -qm "Kaynak oku $(date -u +%FT%H:%M) ($GITHUB_RUN_ID)" || exit 0
+            if git push -q origin HEAD:nobetci-durum; then exit 0; fi
+            cd /; sleep $((RANDOM % 20 + 5))
+          done
+          echo "Dal sekiz denemede itilemedi" >&2; exit 1

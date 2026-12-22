@@ -1,0 +1,53 @@
+{
+ "tarih": "2026-12-22T12:02:55.412Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-1ghueq2",
+   "url": "https://diplomatie.gouv.ml/",
+   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://diplomatie.gouv.ml/"
+  },
+  {
+   "id": "x-rst19s",
+   "url": "https://diplomatie.ma/fr",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-1o36n1r",
+   "url": "https://www.diplomatie.ma/fr/suspension-de-laevm-pour-les-ressortissants-maliens",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-jlt45l",
+   "url": "https://www.acces-maroc.ma/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-wlunvw",
+   "url": "https://www.consulat.ma/fr/autorisation-electronique-de-voyage-au-maroc-aevm",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-14ijoct",
+   "url": "https://www.consulat.ma/fr/evisa",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-43morc",
+   "url": "https://www.gouvernement.ml/",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-13rzm7h",
+   "url": "https://gzk.rks-gov.net/ActDetail.aspx?ActID=126438"
+  },
+  {
+   "id": "x-1aq0qdt",
+   "url": "https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=126438"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

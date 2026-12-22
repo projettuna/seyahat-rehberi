@@ -46,19 +46,29 @@ def tarih(s, e, l):
     if (a.year, a.month) == (b.year, b.month): return f'{a.day}–{b.day} {m[a.month-1]} {a.year}'
     return f'{a.day} {m[a.month-1]} – {b.day} {m[b.month-1]} {b.year}'
 
+# Ortak bağlantıları (22.12.2026): etkinliğin şehrinde tur (GetYourGuide) ve listenin altında otel (Expedia); hepsi "Reklam" etiketli.
+EXP = next((o['url'] for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['id'] == 'expedia' and o['aktif']), '')
+REK = {'tr': ('Reklam', 'Bu şehirde turlar', 'Etkinlik günlerinde oteller erken dolar: fiyatları karşılaştır (Expedia)', 'Reklam bağlantılarından satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
+       'en': ('Reklam · Advertisement', 'Tours in this city', 'Hotels fill up early on event days: compare prices (Expedia)', 'If you buy through the advertising links we earn a commission; your price does not change.')}
+
+def otel(l):
+    return f'<div class="arac-kutu we-r"><span class="vt-ad-tag">{REK[l][0]}</span><p><a href="{html.escape(EXP)}" target="_blank" rel="sponsored nofollow noopener">{REK[l][2]} ↗</a></p><p class="not">{REK[l][3]}</p></div>' if EXP else ''
+
 def kart(x, l):
     t, e = T[l], html.escape
     iso = x.get('iso')
     rehber = f' · <a href="/{l}/ulke-{iso.lower()}/">{t["ulke"]}</a>' if iso and os.path.isdir(f'{R}/{l}/ulke-{iso.lower()}') else ''
     k = gun(x.get('kontrol', V['kontrol']))
+    tur = (f'<p class="we-r"><span class="vt-ad-tag">{REK[l][0]}</span> <a href="https://www.getyourguide.com/s/?q={x["q"].replace(" ", "%20")}&amp;partner_id=JYHSFHC&amp;utm_medium=online_publisher&amp;cmp=events" target="_blank" rel="sponsored nofollow noopener">{REK[l][1]} (GetYourGuide) ↗</a></p>') if x.get('q') else ''
     yer = f'<span class="we-yer">{e(x["yer"][l])}</span>' if x.get('yer') else ''
     return (f'<li class="we-e" data-s="{x["s"]}" data-e="{x["e"]}"' + (f' data-b="{x["b"]}"' if x.get('b') else '') + f'><time datetime="{x["s"]}">{tarih(x["s"], x["e"], l)}</time>'
             f'<h3>{e(x["ad"][l])}</h3>{yer}<p>{e(x["not"][l])}</p>'
-            f'<p class="not"><a href="{e(x["url"])}" rel="noopener" target="_blank">{t["kaynak"]}</a> ({t["kontrol"]} {k.day}.{k.month:02d}.{k.year}){rehber}</p></li>')
+            f'<p class="not"><a href="{e(x["url"])}" rel="noopener" target="_blank">{t["kaynak"]}</a> ({t["kontrol"]} {k.day}.{k.month:02d}.{k.year}){rehber}</p>{tur}</li>')
 
 CSS2 = """<style>
 #arac-world-events{max-width:900px}
 .we-l{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+#arac-world-events .we-r a{display:inline-block;min-height:24px;font-weight:600}.we-e .we-r{font-size:14px;margin:8px 0 0}
 .we-e{padding:14px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:14px;min-width:0;overflow-wrap:break-word}
 .we-e[hidden],.we-ay[hidden]{display:none}
 .we-e time{font-weight:700;font-size:15px}
@@ -90,7 +100,7 @@ def govde(l):
     liste = '<div id="we-liste">' + ''.join(f'<section class="we-ay"><h2>{AY[l][int(a[5:])-1]} {a[:4]}</h2><ul class="we-l">' + ''.join(kart(x, l) for x in xs) + '</ul></section>' for a, xs in aylar.items()) + '</div>'
     tatil = f'<section class="we-ay" id="we-tatil"><h2>{t["tatil"]}</h2><p>{t["tatilGiris"]}</p><ul class="we-l">' + ''.join(kart(x, l) for x in ta) + '</ul></section>'
     js = JS.replace('__UI__', json.dumps({k: t[k] for k in ('say', 'bos', 'ters')}, ensure_ascii=False))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + liste + tatil + f'<h2>{t["uyariB"]}</h2><p>{t["uyari"]}</p>' + sss_html(t['sssb'], t['sss'], 'Kaynak' if l == 'tr' else 'Source') + js
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + liste + otel(l) + tatil + f'<h2>{t["uyariB"]}</h2><p>{t["uyari"]}</p>' + sss_html(t['sssb'], t['sss'], 'Kaynak' if l == 'tr' else 'Source') + js
 
 def denetle():
     for x in V['etkinlik'] + V['tatil']:

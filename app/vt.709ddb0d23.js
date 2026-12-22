@@ -286,7 +286,7 @@ function runSearch(q){
   const qs = norm(q).trim();
   if (VIZE_SOZ.test(qs)){ r.innerHTML = '<p class="none">'+esc(VIZE_IPUCU[L]||VIZE_IPUCU.en)+'</p>'; return; }
   // Şehir puanı: tam ad 3, adın ya da bir kelimesinin başı 2, içinde geçiyorsa 1 (en az 3 harf; "UK" Brüksel'i getirmesin).
-  const cSc = x => { const ns = [lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id].concat((SEHIR_ARA[x.id]||"").split("|")).filter(Boolean).map(norm);
+  const cSc = x => { const ns = [lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id].concat((SEHIR_ARA[x.id]||x.ara||"").split("|")).filter(Boolean).map(norm);
     return ns.some(n=>n===qs) ? 3 : ns.some(n=>n.startsWith(qs) || n.split(/[\s-]+/).some(p=>p.startsWith(qs))) ? 2 : (qs.length>=3 && ns.some(n=>n.includes(qs))) ? 1 : 0; };
   const shs = ((SEHIRLER||{}).sehirler||[]).filter(x=>ULKE.ulkeler[x.iso]).map(x=>({x, sc:cSc(x)})).filter(y=>y.sc).sort((a,b)=>b.sc-a.sc).slice(0,4);
   const cs0 = countryHits(q);
@@ -484,7 +484,9 @@ function age(t, e){ if (!t) return ""; const d = Math.max(0, Math.floor((Date.no
 const ulkeLink = iso => "#ulke-" + iso.toLowerCase();
 // Ortaklık kutusu: "Reklam" etiketi en üstte, açıklama, düz bağlantı; görsel yok (Ticaret + Hukuk şartı)
 // Ülkeye özel derin bağlantı (15.12.2026): ortaklar.json "derin" {u: şablon, s: {ISO: parça}}; ülke yoksa genel bağlantı.
-const ouA = (a, iso) => { const d = a.derin, s = d && d.s && iso && d.s[iso]; return s ? Object.assign({}, a, {url: d.u.replace("{s}", s).replace("{i}", iso.toLowerCase())}) : a; };
+// 22.12.2026: tabloda olmayan ülkede parça ülke JSON'undan (derin:{discovercars:"kenya"}) ya da GYG/Viator için İngilizce ülke adından gelir; yeni ülke vt.js değişikliği istemez.
+const ouAd = (a, iso) => { if (!/^(getyourguide|viator)$/.test(a.id) || /^(RU|BY|UA)$/.test(iso)) return ""; try { return encodeURIComponent(new Intl.DisplayNames(["en"], {type:"region"}).of(iso)).replace(/%20/g, "+"); } catch(e) { return ""; } };
+const ouA = (a, iso) => { const d = a.derin, s = d && d.s && iso && (d.s[iso] || ((urh(iso)||{}).derin||{})[a.id] || ouAd(a, iso)); return s ? Object.assign({}, a, {url: d.u.replace("{s}", s).replace("{i}", iso.toLowerCase())}) : a; };
 const adBox = a => '<aside class="vt-ad" aria-label="'+esc(uu("adTag"))+'"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><p class="vt-ad-d">'+esc(fmt(uu("adD"),{a:a.ad}))+'</p><a class="vt-ad-go" href="'+esc(a.url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc((a.cta||{})[L]||(a.cta||{}).en||a.ad)+'</a></aside>';
 // ===== Nereden, nereye (Tuna): pasaport + varış ülkesi seçici. Seçim yalnızca bu cihazda (localStorage "vt-rota").
 // Veri: Türk pasaportu -> tüm ülkeler (ULKE.vt), tüm pasaportlar -> Türkiye (ULKE.vg), diğer hedefler İçerik'in veri/rotalar/<dosya>.json'u (tıklanınca yüklenir).
@@ -1536,7 +1538,7 @@ const i60y = () => L !== "tr" && L !== "en";
 const i60para = pb => { const t = lt(pb.metin), m = i60y() && /\(([A-Z]{3})/.exec((pb.metin||{}).en||""); if (m) try { const n = new Intl.DisplayNames([L], {type:"currency"}).of(m[1]); if (n && n !== m[1]) return n + " (" + m[1] + ")"; } catch(e){} return t; };
 const i60acil = n => !i60y() ? lt(n.metin) : ((I60E[(n.metin||{}).en]||{})[L] || "");
 const i60priz = pz => !i60y() || !pz.v ? lt(pz.metin) : ((pz.tip||[]).length ? I60T[L] + " " + pz.tip.join("/") + " · " : pz.pim && I60P[pz.pim] ? I60P[pz.pim][L] + " · " : "") + pz.v;
-function ilk60(iso){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{}).birim, a = RH.acil || {}, n = (a.numaralar||[])[0], z = I60TZ[iso], li = [];
+function ilk60(iso){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{}).birim, a = RH.acil || {}, n = (a.numaralar||[])[0], z = Z.tz || I60TZ[iso], li = [];
   if (pb && lt(pb.metin)) li.push('<li><span>'+esc(i6("para"))+'</span><b>'+esc(i60para(pb))+'</b></li>');
   if (n && n.no) li.push('<li><span>'+esc(i6("acil"))+'</span><b><a href="tel:'+esc(String(n.no).replace(/[^0-9+]/g,""))+'">'+esc(n.no)+'</a></b>'+(i60acil(n)?'<i>'+esc(i60acil(n))+'</i>':'')+'</li>');
   if (z) { const o = i60off(z); if (o!==null) { const df = (o + new Date().getTimezoneOffset())/60, t = new Intl.DateTimeFormat(L,{timeZone:z,hour:"2-digit",minute:"2-digit"}).format(new Date());

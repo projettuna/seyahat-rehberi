@@ -48,6 +48,12 @@ function olc(){
   // security.txt (.well-known gizli klasör; Actions yayınında kaybolmamalı)
   let guvenlikTxt=0;try{guvenlikTxt=(await fetch(BASE+'/.well-known/security.txt',{cache:'no-store'})).status;}catch(e){}
   if(guvenlikTxt!==200){sorun++;console.log('SORUN: /.well-known/security.txt HTTP '+guvenlikTxt);}
+  // Google'ın gördüğü ham HTML (22.12.2026, dizin.js ön çizimi): betik çalışmadan içerik ve sayfanın dilinde kabuk olmalı
+  const HAM=[['/',400],['/en/ulke-at/',2500],['/en/ulke-at/viyana/',2500],['/en/sihirbaz-at/',500],['/en/esim/',900],['/de/tavsiye/',400],['/ar/saglik/',600],['/ja/pasaport/',400],['/en/hakkimizda/',1500]];const ham=[];
+  for(const [u,enAz] of HAM){let h='';try{h=await(await fetch(BASE+u,{cache:'no-store'})).text();}catch(e){}
+    const g=h.replace(/^[\s\S]*?<body/,'<body').replace(/<div class="foot">[\s\S]*$/,'').replace(/<(script|style)[\s\S]*?<\/\1>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,'');
+    const s=[];if(g.length<enAz)s.push(`ham HTML'de ${g.length} harf (en az ${enAz})`);if(!/^\/tr\//.test(u)&&h.includes('İçeriğe geç'))s.push('kabuk Türkçe');if(/<meta name="robots"[^>]*noindex/.test(h))s.push('noindex');
+    ham.push({u,harf:g.length,s});if(s.length){sorun+=s.length;console.log('SORUN: '+u+' '+s.join(' · '));}}
   for(const w of GEN){
     const mob=w<768;const ctx=await b.newContext({viewport:{width:w,height:mob?844:900},isMobile:mob,hasTouch:mob,serviceWorkers:'block'});
     await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0')}catch(e){}});
@@ -88,6 +94,7 @@ function olc(){
   let md=`# Canlı kontrol\n\n${rapor.tarih.slice(0,16).replace('T',' ')} UTC · ${BASE} · sw ${sw}${beklenen?` (beklenen ${beklenen})`:''} · ${sonuc.length} görünüm\n\n`+(guvenlikTxt!==200?`**/.well-known/security.txt HTTP ${guvenlikTxt}**\n\n`:'')+(swUyumsuz?`**Yayın canlıya ulaşmadı: canlı sw ${sw}, beklenen ${beklenen}.**\n\n`:'');
   const kotu=sonuc.filter(x=>x.sorunlar.length);
   md+=kotu.length?`**${sorun} sorun, ${kotu.length} görünümde.**\n\n`+kotu.map(x=>`- ${x.sayfa} @${x.genislik}px: ${x.sorunlar.slice(0,5).join(' · ')}`).join('\n')+'\n':'**Sorun yok.**\n';
+  md+=`\nHam HTML (betiksiz, Google'a giden): ${ham.map(x=>x.u+' '+x.harf+' harf'+(x.s.length?' SORUN: '+x.s.join(', '):'')).join(' · ')}\n`;
   const gecici=sonuc.flatMap(x=>(x.geciciGorsel||[]).map(g=>`${x.sayfa} @${x.genislik}px: ${g.replace(BASE,'')}`));
   const yeniden=sonuc.filter(x=>x.yenidenDenendi&&!x.sorunlar.length).map(x=>`${x.sayfa} @${x.genislik}px: ilk denemede ${x.yenidenDenendi}`);
   if(yeniden.length)md+=`\n## Yeniden denenip açılanlar (uyarı): ${yeniden.length}\n\n`+yeniden.map(g=>`- ${g}`).join('\n')+'\n';

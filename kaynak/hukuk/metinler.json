@@ -1,6 +1,9 @@
 {
  "_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
  "guncelleme": "2026-12-05",
+ "guncelleme_sayfa": {
+  "gizlilik": "2026-12-22"
+ },
  "kunye_veri": {
   "ad": "Tuna Coşkun",
   "adres": "Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye",
@@ -53,7 +56,7 @@
      "3. Yalnızca cihazınızda kalan bilgiler",
      [
       "Dil, tema ve çerez tercihiniz tarayıcınızın yerel deposunda tutulur. \"Seyahatim\" özelliğine girdiğiniz seyahatler, kontrol listesi işaretleri ve izin kayıtları yalnızca cihazınızda (IndexedDB) saklanır; sunucumuza gönderilmez. Konum izni verirseniz konumunuz cihazınızda yalnızca bulunduğunuz ülkeyi bulmak için kullanılır ve kaydedilmez. Bu bilgileri tarayıcı verilerini silerek ya da \"Seyahatim\"deki silme düğmesiyle istediğiniz an silebilirsiniz.",
-      "Ana sayfadaki pasaport ve nereden-nereye seçiminiz yalnızca tarayıcınızda (localStorage) saklanır ve bize gönderilmez. Ana sayfa konumunuzu kullanmaz; konum yalnızca Seyahatim'de, izin verirseniz, bulunduğunuz ülkeyi bulmak için cihazınızda kullanılır ve kaydedilmez. Bu bilgiyi tarayıcı verilerini silerek kaldırabilirsiniz.",
+      "Ana sayfadaki pasaport ve nereden-nereye seçiminiz yalnızca tarayıcınızda (localStorage) saklanır ve bize gönderilmez. Ana sayfa konumunuzu kullanmaz; konum yalnızca Seyahatim'de, izin verirseniz, bulunduğunuz ülkeyi bulmak için cihazınızda kullanılır ve kaydedilmez. Bu bilgiyi tarayıcı verilerini silerek kaldırabilirsiniz. Ana sayfada isterseniz yazdığınız ad ve seçtiğiniz seyahat tarihleri de yalnızca tarayıcınızda kalır. Tek istisna: \"Hata bildir\" formunu siz gönderirseniz seçili pasaport forma eklenir (4. bölüm).",
       "Rota haritası, harita görsellerini OpenStreetMap Foundation'ın (Birleşik Krallık) sunucularından yükler. Harita bölümüne geldiğinizde IP adresiniz ve tarayıcı bilginiz yalnızca bu görselleri göstermek için OSMF'ye iletilir; çerez kullanılmaz. Ayrıntılar: OSMF Gizlilik Politikası (https://osmfoundation.org/wiki/Privacy_Policy).",
       "\"Tatilimi takvime ekle\" özelliği, seçtiğiniz tarih ve hatırlatmalarla takvim dosyasını (.ics) tamamen tarayıcınızda oluşturur ve cihazınıza indirir. Bu bilgiler bize gönderilmez ve saklanmaz; dosyayı istediğiniz zaman silebilirsiniz."
      ]
@@ -71,7 +74,7 @@
      [
       "@verotrip.official Instagram hesabımızla etkileşime geçerseniz (takip, yorum, mesaj) verileriniz Meta Platforms Ireland Ltd. tarafından kendi gizlilik politikasına göre işlenir; biz yalnızca herkese açık profilinizi ve bize yazdıklarınızı görürüz.",
       "Sitede resmî kurumlara ve firmalara bağlantılar vardır. Bir bağlantıya tıkladığınızda o sitenin kendi gizlilik kuralları geçerlidir. Bir ortaklık (affiliate) bağlantısına tıklarsanız iş ortağı, yönlendirmenin bizden geldiğini kendi sitesinde tanıyabilir; ortakların izleme kodlarını izniniz olmadan kendi sitemize koymayız.",
-      "Ortaklık bağlantısına tıkladığınızda yönlendirme, bir ortaklık ağının (ör. Travelpayouts, Awin) ve iş ortağının sunucularından geçer. Bunlar, tıklamayı ve sonraki rezervasyonu kendi sitelerinde çerez, piksel ve benzeri teknolojilerle izler, komisyonu hesaplamak için kullanır ve kendi gizlilik politikalarına göre işler. Bu izleme bizim sitemizde değil, bağlantıyı açtığınızda onların sitesinde başlar; tarayıcınızın çerez ayarlarıyla sınırlayabilirsiniz.",
+      "Ortaklık bağlantısına tıkladığınızda yönlendirme, bir ortaklık ağının (ör. impact.com, CJ Affiliate, Daisycon) ve iş ortağının sunucularından geçer. Bunlar, tıklamayı ve sonraki rezervasyonu kendi sitelerinde çerez, piksel ve benzeri teknolojilerle izler, komisyonu hesaplamak için kullanır ve kendi gizlilik politikalarına göre işler. Bu izleme bizim sitemizde değil, bağlantıyı açtığınızda onların sitesinde başlar; tarayıcınızın çerez ayarlarıyla sınırlayabilirsiniz.",
       "Tur ve etkinlik bağlantılarımızdan bazıları GetYourGuide ortaklık bağlantısıdır; tıkladığınızda GetYourGuide, satışı bize atfetmek için bağlantıdaki ortak kimliğini (partner_id) kullanır. Bize kişisel verinizi iletmez.",
       "Sitede şu iş ortaklarının ortaklık bağlantıları bulunur: Expedia ve Booking.com (konaklama), Viator, GetYourGuide ve Fever (tur ve etkinlik), Tiqets (müze ve gezilecek yer biletleri), Omio (tren ve otobüs; impact.com ağı), DiscoverCars (araç kiralama), Kiwitaxi ve Uber (havalimanı transferi), SafetyWing (seyahat ve göçebe sağlık sigortası; Türk pasaportu seçiliyken gösterilmez). Bağlantıyı açtığınızda her biri kendi gizlilik politikasına göre işler."
      ]
@@ -79,7 +82,7 @@
     [
      "6. Verilerin aktarıldığı kişiler ve yurt dışına aktarım",
      [
-      "Yukarıdaki hizmet sağlayıcıların (GitHub, Google, ImprovMX, Meta) sunucuları yurt dışında, çoğunlukla ABD'dedir. Kişisel verilerinizi bunlar dışında kimseyle paylaşmayız; kanunen yetkili kamu kurumları usulüne uygun talep ederse yasal yükümlülük gereği paylaşabiliriz.",
+      "Yukarıdaki hizmet sağlayıcıların (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) sunucuları yurt dışında, çoğunlukla ABD'dedir. Kişisel verilerinizi bunlar dışında kimseyle paylaşmayız; kanunen yetkili kamu kurumları usulüne uygun talep ederse yasal yükümlülük gereği paylaşabiliriz.",
       "Türkiye için bu ülkelerle ilgili bir yeterlilik kararı bulunmaması durumunda verileriniz Türkiye'deki kadar korunmayabilir, o ülkelerin yetkili makamları verilere erişebilir ve haklarınızı orada kullanmanız zorlaşabilir. İstatistik ölçümü için yapılan aktarım, bu riskler hakkında bilgilendirildikten sonra verdiğiniz açık rızaya dayanır (KVKK md. 9/6-a). AB/AEA'dan yapılan aktarımlarda sağlayıcıların kendi aktarım güvenceleri (AB standart sözleşme maddeleri, AB-ABD Veri Gizliliği Çerçevesi gibi) uygulanır."
      ]
     ],
@@ -210,7 +213,7 @@
      "3. Information that stays on your device",
      [
       "Your language, theme and cookie choice are kept in your browser's local storage. Trips, checklist ticks and consent records you enter in \"My trips\" are stored only on your device (IndexedDB) and are not sent to our server. If you allow location, it is used on your device only to find the country you are in and is not stored. You can delete this information at any time by clearing your browser data or with the delete button in \"My trips\".",
-      "Your passport and from-to selection on the home page is stored only in your browser (localStorage) and is not sent to us. The home page does not use your location; location is used only in My trips, if you allow it, on your device to find the country you are in, and is not stored. You can remove it by clearing your browser data.",
+      "Your passport and from-to selection on the home page is stored only in your browser (localStorage) and is not sent to us. The home page does not use your location; location is used only in My trips, if you allow it, on your device to find the country you are in, and is not stored. You can remove it by clearing your browser data. The name you may enter on the home page and the travel dates you choose also stay only in your browser. The only exception: if you send the \"Report an error\" form, the selected passport is included in it (section 4).",
       "The route map loads map images from servers of the OpenStreetMap Foundation (United Kingdom). When you reach the map section, your IP address and browser information are sent to OSMF solely to display these images; no cookies are used. Details: OSMF Privacy Policy (https://osmfoundation.org/wiki/Privacy_Policy).",
       "The \"Add my trip to calendar\" feature creates the calendar file (.ics) with your chosen dates and reminders entirely in your browser and downloads it to your device. This information is not sent to us or stored; you can delete the file at any time."
      ]
@@ -228,7 +231,7 @@
      [
       "If you interact with our Instagram account @verotrip.official (follow, comment, message), your data is processed by Meta Platforms Ireland Ltd. under its own privacy policy; we only see your public profile and what you send us.",
       "The site links to official bodies and companies. When you follow a link, that site's own privacy rules apply. If you click an affiliate link, the partner may recognise on its own site that you came from us; we do not place partners' tracking code on our site without your consent.",
-      "When you click an affiliate link, the redirect passes through the servers of an affiliate network (e.g. Travelpayouts, Awin) and the partner. They track the click and any later booking on their own sites using cookies, pixels and similar technologies, use this to calculate commission, and process it under their own privacy policies. This tracking starts on their site when you open the link, not on ours; you can limit it in your browser's cookie settings.",
+      "When you click an affiliate link, the redirect passes through the servers of an affiliate network (e.g. impact.com, CJ Affiliate, Daisycon) and the partner. They track the click and any later booking on their own sites using cookies, pixels and similar technologies, use this to calculate commission, and process it under their own privacy policies. This tracking starts on their site when you open the link, not on ours; you can limit it in your browser's cookie settings.",
       "Some of our tour and activity links are GetYourGuide affiliate links; when you click, GetYourGuide uses the partner ID in the link to attribute the booking to us. It does not send us your personal data.",
       "The site contains affiliate links to these partners: Expedia and Booking.com (accommodation), Viator, GetYourGuide and Fever (tours and activities), Tiqets (museum and attraction tickets), Omio (trains and buses; impact.com network), DiscoverCars (car rental), Kiwitaxi and Uber (airport transfers), SafetyWing (travel and nomad health insurance; not shown when a Turkish passport is selected). When you open a link, each processes data under its own privacy policy."
      ]
@@ -236,7 +239,7 @@
     [
      "6. Recipients and transfers abroad",
      [
-      "The servers of the providers above (GitHub, Google, ImprovMX, Meta) are located abroad, mostly in the USA. We share your personal data with no one else, except where competent public authorities lawfully require it.",
+      "The servers of the providers above (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) are located abroad, mostly in the USA. We share your personal data with no one else, except where competent public authorities lawfully require it.",
       "Where there is no adequacy decision for these countries under Turkish law, your data may not be protected as well as in Turkey, authorities there may access it and it may be harder for you to exercise your rights there. The transfer for visit statistics relies on the explicit consent you give after being informed of these risks (KVKK Art. 9(6)(a)). For transfers from the EU/EEA, the providers' own transfer safeguards apply (such as EU standard contractual clauses or the EU-U.S. Data Privacy Framework)."
      ]
     ],
@@ -367,7 +370,7 @@
      "3. Daten, die auf Ihrem Gerät bleiben",
      [
       "Sprache, Design und Cookie-Wahl werden im lokalen Speicher Ihres Browsers abgelegt. Reisen, Checklisten-Häkchen und Einwilligungen, die Sie unter \"Meine Reisen\" eingeben, werden nur auf Ihrem Gerät (IndexedDB) gespeichert und nicht an unseren Server gesendet. Erlauben Sie den Standort, wird er auf Ihrem Gerät nur zur Bestimmung Ihres Landes verwendet und nicht gespeichert. Sie können diese Daten jederzeit durch Löschen der Browserdaten oder mit der Löschtaste unter \"Meine Reisen\" entfernen.",
-      "Ihre Pass- und Von-nach-Auswahl auf der Startseite wird nur in Ihrem Browser (localStorage) gespeichert und nicht an uns gesendet. Die Startseite verwendet Ihren Standort nicht; der Standort wird nur unter Meine Reisen mit Ihrer Erlaubnis auf Ihrem Gerät genutzt, um das Land zu bestimmen, in dem Sie sich befinden, und nicht gespeichert. Sie können sie durch Löschen der Browserdaten entfernen.",
+      "Ihre Pass- und Von-nach-Auswahl auf der Startseite wird nur in Ihrem Browser (localStorage) gespeichert und nicht an uns gesendet. Die Startseite verwendet Ihren Standort nicht; der Standort wird nur unter Meine Reisen mit Ihrer Erlaubnis auf Ihrem Gerät genutzt, um das Land zu bestimmen, in dem Sie sich befinden, und nicht gespeichert. Sie können sie durch Löschen der Browserdaten entfernen. Auch der Name, den Sie auf der Startseite eingeben können, und die gewählten Reisedaten bleiben nur in Ihrem Browser. Einzige Ausnahme: Wenn Sie das Formular \"Fehler melden\" absenden, wird der ausgewählte Pass mitgesendet (Abschnitt 4).",
       "Die Routenkarte lädt Kartenbilder von Servern der OpenStreetMap Foundation (Vereinigtes Königreich). Wenn Sie den Kartenbereich erreichen, werden Ihre IP-Adresse und Browserinformationen ausschließlich zur Anzeige dieser Bilder an die OSMF übermittelt; es werden keine Cookies verwendet. Details: Datenschutzerklärung der OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "Die Funktion \"Reise zum Kalender hinzufügen\" erstellt die Kalenderdatei (.ics) mit den gewählten Daten und Erinnerungen vollständig in Ihrem Browser und lädt sie auf Ihr Gerät herunter. Diese Angaben werden weder an uns gesendet noch gespeichert; Sie können die Datei jederzeit löschen."
      ]
@@ -385,7 +388,7 @@
      [
       "Wenn Sie mit unserem Instagram-Konto @verotrip.official interagieren (folgen, kommentieren, Nachrichten), verarbeitet Meta Platforms Ireland Ltd. Ihre Daten nach eigener Datenschutzrichtlinie; wir sehen nur Ihr öffentliches Profil und was Sie uns senden.",
       "Die Website verlinkt auf Behörden und Unternehmen. Nach dem Klick gelten die Datenschutzregeln der jeweiligen Website. Bei einem Partnerlink (Affiliate) kann der Partner auf seiner Website erkennen, dass Sie von uns kommen; Tracking-Code von Partnern binden wir ohne Ihre Einwilligung nicht auf unserer Website ein.",
-      "Wenn Sie auf einen Partnerlink klicken, läuft die Weiterleitung über die Server eines Partnernetzwerks (z. B. Travelpayouts, Awin) und des Partners. Diese erfassen den Klick und eine spätere Buchung auf ihren eigenen Websites mit Cookies, Pixeln und ähnlichen Technologien, nutzen dies zur Provisionsberechnung und verarbeiten es nach ihren eigenen Datenschutzerklärungen. Diese Erfassung beginnt auf deren Website, wenn Sie den Link öffnen, nicht auf unserer; Sie können sie in den Cookie-Einstellungen Ihres Browsers einschränken.",
+      "Wenn Sie auf einen Partnerlink klicken, läuft die Weiterleitung über die Server eines Partnernetzwerks (z. B. impact.com, CJ Affiliate, Daisycon) und des Partners. Diese erfassen den Klick und eine spätere Buchung auf ihren eigenen Websites mit Cookies, Pixeln und ähnlichen Technologien, nutzen dies zur Provisionsberechnung und verarbeiten es nach ihren eigenen Datenschutzerklärungen. Diese Erfassung beginnt auf deren Website, wenn Sie den Link öffnen, nicht auf unserer; Sie können sie in den Cookie-Einstellungen Ihres Browsers einschränken.",
       "Einige unserer Links zu Touren und Aktivitäten sind GetYourGuide-Partnerlinks; wenn Sie klicken, nutzt GetYourGuide die Partner-ID im Link, um uns die Buchung zuzuordnen. Ihre personenbezogenen Daten werden uns nicht übermittelt.",
       "Die Website enthält Partnerlinks zu folgenden Anbietern: Expedia und Booking.com (Unterkünfte), Viator, GetYourGuide und Fever (Touren und Aktivitäten), Tiqets (Tickets für Museen und Sehenswürdigkeiten), Omio (Bahn und Bus; Netzwerk impact.com), DiscoverCars (Mietwagen), Kiwitaxi und Uber (Flughafentransfers), SafetyWing (Reise- und Nomaden-Krankenversicherung; wird bei ausgewähltem türkischem Pass nicht angezeigt). Wenn Sie einen Link öffnen, verarbeitet jeder Anbieter Daten nach seiner eigenen Datenschutzerklärung."
      ]
@@ -393,7 +396,7 @@
     [
      "6. Empfänger und Übermittlungen ins Ausland",
      [
-      "Die Server der genannten Anbieter (GitHub, Google, ImprovMX, Meta) stehen im Ausland, meist in den USA. Darüber hinaus geben wir Ihre Daten an niemanden weiter, außer wenn zuständige Behörden dies rechtmäßig verlangen.",
+      "Die Server der genannten Anbieter (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) stehen im Ausland, meist in den USA. Darüber hinaus geben wir Ihre Daten an niemanden weiter, außer wenn zuständige Behörden dies rechtmäßig verlangen.",
       "Besteht für diese Länder nach türkischem Recht kein Angemessenheitsbeschluss, sind Ihre Daten dort möglicherweise weniger geschützt, Behörden können darauf zugreifen und die Ausübung Ihrer Rechte kann schwieriger sein. Die Übermittlung für die Besuchsstatistik beruht auf Ihrer ausdrücklichen Einwilligung nach Aufklärung über diese Risiken (KVKK Art. 9 Abs. 6 lit. a). Für Übermittlungen aus der EU/dem EWR gelten die Garantien der Anbieter (z. B. EU-Standardvertragsklauseln oder das EU-US Data Privacy Framework)."
      ]
     ],
@@ -524,7 +527,7 @@
      "3. Informations qui restent sur votre appareil",
      [
       "Votre langue, votre thème et votre choix de cookies sont conservés dans le stockage local du navigateur. Les voyages, cases cochées et consentements saisis dans « Mes voyages » sont stockés uniquement sur votre appareil (IndexedDB) et ne sont pas envoyés à notre serveur. Si vous autorisez la localisation, elle sert uniquement, sur votre appareil, à déterminer le pays où vous êtes et n’est pas enregistrée. Vous pouvez effacer ces informations à tout moment en supprimant les données du navigateur ou avec le bouton de suppression de « Mes voyages ».",
-      "Votre choix de passeport et de départ-arrivée sur la page d’accueil est enregistré uniquement dans votre navigateur (localStorage) et ne nous est pas envoyé. La page d’accueil n’utilise pas votre position ; la position n’est utilisée que dans Mes voyages, si vous l’autorisez, sur votre appareil pour trouver le pays où vous êtes, et n’est pas enregistrée. Vous pouvez le supprimer en effaçant les données du navigateur.",
+      "Votre choix de passeport et de départ-arrivée sur la page d’accueil est enregistré uniquement dans votre navigateur (localStorage) et ne nous est pas envoyé. La page d’accueil n’utilise pas votre position ; la position n’est utilisée que dans Mes voyages, si vous l’autorisez, sur votre appareil pour trouver le pays où vous êtes, et n’est pas enregistrée. Vous pouvez le supprimer en effaçant les données du navigateur. Le nom que vous pouvez saisir sur la page d’accueil et les dates de voyage choisies restent aussi uniquement dans votre navigateur. Seule exception : si vous envoyez le formulaire « Signaler une erreur », le passeport sélectionné y est joint (section 4).",
       "La carte d'itinéraire charge des images depuis les serveurs de l'OpenStreetMap Foundation (Royaume-Uni). Lorsque vous atteignez la section carte, votre adresse IP et les informations de votre navigateur sont transmises à l'OSMF uniquement pour afficher ces images ; aucun cookie n'est utilisé. Détails : politique de confidentialité de l'OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "La fonction « Ajouter mon voyage au calendrier » crée le fichier de calendrier (.ics) avec les dates et rappels choisis entièrement dans votre navigateur et le télécharge sur votre appareil. Ces informations ne nous sont pas envoyées et ne sont pas conservées ; vous pouvez supprimer le fichier à tout moment."
      ]
@@ -542,7 +545,7 @@
      [
       "Si vous interagissez avec notre compte Instagram @verotrip.official (abonnement, commentaire, message), vos données sont traitées par Meta Platforms Ireland Ltd. selon sa propre politique ; nous ne voyons que votre profil public et ce que vous nous envoyez.",
       "Le site renvoie vers des organismes officiels et des entreprises. En suivant un lien, les règles de confidentialité de ce site s’appliquent. Si vous cliquez sur un lien d’affiliation, le partenaire peut reconnaître sur son site que vous venez de chez nous ; nous n’intégrons pas de code de suivi de partenaires sur notre site sans votre consentement.",
-      "Lorsque vous cliquez sur un lien d’affiliation, la redirection passe par les serveurs d’un réseau d’affiliation (par ex. Travelpayouts, Awin) et du partenaire. Ceux-ci suivent le clic et toute réservation ultérieure sur leurs propres sites au moyen de cookies, pixels et technologies similaires, s’en servent pour calculer la commission et les traitent selon leurs propres politiques de confidentialité. Ce suivi commence sur leur site lorsque vous ouvrez le lien, pas sur le nôtre ; vous pouvez le limiter dans les paramètres de cookies de votre navigateur.",
+      "Lorsque vous cliquez sur un lien d’affiliation, la redirection passe par les serveurs d’un réseau d’affiliation (par ex. impact.com, CJ Affiliate, Daisycon) et du partenaire. Ceux-ci suivent le clic et toute réservation ultérieure sur leurs propres sites au moyen de cookies, pixels et technologies similaires, s’en servent pour calculer la commission et les traitent selon leurs propres politiques de confidentialité. Ce suivi commence sur leur site lorsque vous ouvrez le lien, pas sur le nôtre ; vous pouvez le limiter dans les paramètres de cookies de votre navigateur.",
       "Certains de nos liens vers des visites et activités sont des liens d’affiliation GetYourGuide ; lorsque vous cliquez, GetYourGuide utilise l’identifiant partenaire du lien pour nous attribuer la réservation. Il ne nous transmet pas vos données personnelles.",
       "Le site contient des liens d’affiliation vers ces partenaires : Expedia et Booking.com (hébergement), Viator, GetYourGuide et Fever (visites et activités), Tiqets (billets de musées et d’attractions), Omio (trains et bus ; réseau impact.com), DiscoverCars (location de voitures), Kiwitaxi et Uber (transferts aéroport), SafetyWing (assurance santé voyage et nomade ; non affichée lorsqu’un passeport turc est sélectionné). Lorsque vous ouvrez un lien, chacun traite les données selon sa propre politique de confidentialité."
      ]
@@ -550,7 +553,7 @@
     [
      "6. Destinataires et transferts hors de Turquie",
      [
-      "Les serveurs des prestataires ci-dessus (GitHub, Google, ImprovMX, Meta) se trouvent à l’étranger, surtout aux États-Unis. Nous ne partageons vos données avec personne d’autre, sauf demande légale d’une autorité compétente.",
+      "Les serveurs des prestataires ci-dessus (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) se trouvent à l’étranger, surtout aux États-Unis. Nous ne partageons vos données avec personne d’autre, sauf demande légale d’une autorité compétente.",
       "En l’absence de décision d’adéquation pour ces pays au titre du droit turc, vos données peuvent y être moins protégées, les autorités peuvent y accéder et l’exercice de vos droits peut y être plus difficile. Le transfert pour les statistiques repose sur votre consentement explicite donné après information sur ces risques (KVKK art. 9/6-a). Pour les transferts depuis l’UE/EEE, les garanties propres aux prestataires s’appliquent (clauses contractuelles types de l’UE, cadre UE–États-Unis de protection des données, etc.)."
      ]
     ],
@@ -681,7 +684,7 @@
      "3. Gegevens die op uw apparaat blijven",
      [
       "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\".",
-      "Uw paspoort- en van-naar-keuze op de startpagina wordt alleen in uw browser (localStorage) opgeslagen en niet naar ons verzonden. De startpagina gebruikt uw locatie niet; de locatie wordt alleen in Mijn reizen gebruikt, als u dat toestaat, op uw apparaat om het land te bepalen waar u bent, en wordt niet opgeslagen. U kunt dit verwijderen door uw browsergegevens te wissen.",
+      "Uw paspoort- en van-naar-keuze op de startpagina wordt alleen in uw browser (localStorage) opgeslagen en niet naar ons verzonden. De startpagina gebruikt uw locatie niet; de locatie wordt alleen in Mijn reizen gebruikt, als u dat toestaat, op uw apparaat om het land te bepalen waar u bent, en wordt niet opgeslagen. U kunt dit verwijderen door uw browsergegevens te wissen. Ook de naam die u op de startpagina kunt invullen en de gekozen reisdata blijven alleen in uw browser. Enige uitzondering: als u het formulier \"Fout melden\" verstuurt, wordt het gekozen paspoort meegestuurd (sectie 4).",
       "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer je het kaartgedeelte bereikt, worden je IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "De functie \"Reis aan agenda toevoegen\" maakt het agendabestand (.ics) met de gekozen datums en herinneringen volledig in uw browser en downloadt het naar uw apparaat. Deze gegevens worden niet naar ons verzonden of opgeslagen; u kunt het bestand op elk moment verwijderen."
      ]
@@ -699,7 +702,7 @@
      [
       "Als u reageert op ons Instagram-account @verotrip.official (volgen, reacties, berichten), verwerkt Meta Platforms Ireland Ltd. uw gegevens volgens zijn eigen beleid; wij zien alleen uw openbare profiel en wat u ons stuurt.",
       "De site linkt naar overheden en bedrijven. Na het klikken gelden de privacyregels van die site. Bij een affiliatelink kan de partner op zijn eigen site zien dat u via ons komt; trackingcode van partners plaatsen we niet zonder uw toestemming op onze site.",
-      "Als u op een affiliatelink klikt, loopt de doorverwijzing via de servers van een affiliatenetwerk (bijv. Travelpayouts, Awin) en de partner. Zij volgen de klik en een latere boeking op hun eigen sites met cookies, pixels en vergelijkbare technieken, gebruiken dit om de commissie te berekenen en verwerken het volgens hun eigen privacybeleid. Dit volgen begint op hun site wanneer u de link opent, niet op de onze; u kunt het beperken via de cookie-instellingen van uw browser.",
+      "Als u op een affiliatelink klikt, loopt de doorverwijzing via de servers van een affiliatenetwerk (bijv. impact.com, CJ Affiliate, Daisycon) en de partner. Zij volgen de klik en een latere boeking op hun eigen sites met cookies, pixels en vergelijkbare technieken, gebruiken dit om de commissie te berekenen en verwerken het volgens hun eigen privacybeleid. Dit volgen begint op hun site wanneer u de link opent, niet op de onze; u kunt het beperken via de cookie-instellingen van uw browser.",
       "Sommige van onze links naar tours en activiteiten zijn affiliatelinks van GetYourGuide; als u klikt, gebruikt GetYourGuide de partner-ID in de link om de boeking aan ons toe te rekenen. Uw persoonsgegevens worden niet aan ons doorgegeven.",
       "De site bevat affiliatelinks naar deze partners: Expedia en Booking.com (accommodatie), Viator, GetYourGuide en Fever (tours en activiteiten), Tiqets (tickets voor musea en attracties), Omio (trein en bus; netwerk impact.com), DiscoverCars (autoverhuur), Kiwitaxi en Uber (luchthaventransfers), SafetyWing (reis- en nomadenziektekostenverzekering; niet getoond als een Turks paspoort is gekozen). Als u een link opent, verwerkt elke partner gegevens volgens zijn eigen privacybeleid."
      ]
@@ -707,7 +710,7 @@
     [
      "6. Ontvangers en doorgifte naar het buitenland",
      [
-      "De servers van bovengenoemde aanbieders (GitHub, Google, ImprovMX, Meta) staan in het buitenland, meestal in de VS. Verder delen we uw gegevens met niemand, tenzij een bevoegde overheid dit wettig vereist.",
+      "De servers van bovengenoemde aanbieders (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) staan in het buitenland, meestal in de VS. Verder delen we uw gegevens met niemand, tenzij een bevoegde overheid dit wettig vereist.",
       "Als er naar Turks recht geen adequaatheidsbesluit voor deze landen is, zijn uw gegevens daar mogelijk minder beschermd, kunnen autoriteiten er toegang toe krijgen en is het uitoefenen van uw rechten er lastiger. De doorgifte voor bezoekstatistieken berust op uw uitdrukkelijke toestemming na informatie over deze risico’s (KVKK art. 9 lid 6 a). Voor doorgifte vanuit de EU/EER gelden de waarborgen van de aanbieders (zoals EU-modelcontractbepalingen of het EU-VS Data Privacy Framework)."
      ]
     ],
@@ -838,7 +841,7 @@
      "3. Información que se queda en su dispositivo",
      [
       "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes».",
-      "Su selección de pasaporte y de origen y destino en la página de inicio se guarda solo en su navegador (localStorage) y no se nos envía. La página de inicio no utiliza su ubicación; la ubicación solo se usa en Mis viajes, si lo permite, en su dispositivo para saber en qué país se encuentra, y no se guarda. Puede eliminarla borrando los datos del navegador.",
+      "Su selección de pasaporte y de origen y destino en la página de inicio se guarda solo en su navegador (localStorage) y no se nos envía. La página de inicio no utiliza su ubicación; la ubicación solo se usa en Mis viajes, si lo permite, en su dispositivo para saber en qué país se encuentra, y no se guarda. Puede eliminarla borrando los datos del navegador. El nombre que puede escribir en la página de inicio y las fechas de viaje que elija también se quedan solo en su navegador. Única excepción: si envía el formulario «Informar de un error», se incluye el pasaporte seleccionado (sección 4).",
       "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, tu dirección IP y la información de tu navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "La función «Añadir mi viaje al calendario» crea el archivo de calendario (.ics) con las fechas y recordatorios elegidos íntegramente en su navegador y lo descarga en su dispositivo. Esta información no se nos envía ni se guarda; puede eliminar el archivo en cualquier momento."
      ]
@@ -856,7 +859,7 @@
      [
       "Si interactúa con nuestra cuenta de Instagram @verotrip.official (seguir, comentar, mensajes), Meta Platforms Ireland Ltd. trata sus datos según su propia política; nosotros solo vemos su perfil público y lo que nos envía.",
       "El sitio enlaza a organismos oficiales y empresas. Al seguir un enlace se aplican las normas de privacidad de ese sitio. Si hace clic en un enlace de afiliado, el socio puede reconocer en su propio sitio que llega desde nosotros; no colocamos código de seguimiento de socios en nuestro sitio sin su consentimiento.",
-      "Al hacer clic en un enlace de afiliado, la redirección pasa por los servidores de una red de afiliación (p. ej., Travelpayouts, Awin) y del socio. Estos rastrean el clic y la reserva posterior en sus propios sitios mediante cookies, píxeles y tecnologías similares, lo usan para calcular la comisión y lo tratan según sus propias políticas de privacidad. Este seguimiento empieza en su sitio al abrir el enlace, no en el nuestro; puede limitarlo en la configuración de cookies de su navegador.",
+      "Al hacer clic en un enlace de afiliado, la redirección pasa por los servidores de una red de afiliación (p. ej., impact.com, CJ Affiliate, Daisycon) y del socio. Estos rastrean el clic y la reserva posterior en sus propios sitios mediante cookies, píxeles y tecnologías similares, lo usan para calcular la comisión y lo tratan según sus propias políticas de privacidad. Este seguimiento empieza en su sitio al abrir el enlace, no en el nuestro; puede limitarlo en la configuración de cookies de su navegador.",
       "Algunos de nuestros enlaces a tours y actividades son enlaces de afiliado de GetYourGuide; al hacer clic, GetYourGuide usa el identificador de socio del enlace para atribuirnos la reserva. No nos envía sus datos personales.",
       "El sitio contiene enlaces de afiliado a estos socios: Expedia y Booking.com (alojamiento), Viator, GetYourGuide y Fever (tours y actividades), Tiqets (entradas a museos y atracciones), Omio (trenes y autobuses; red impact.com), DiscoverCars (alquiler de coches), Kiwitaxi y Uber (traslados al aeropuerto), SafetyWing (seguro médico de viaje y para nómadas; no se muestra si se selecciona un pasaporte turco). Al abrir un enlace, cada uno trata los datos según su propia política de privacidad."
      ]
@@ -864,7 +867,7 @@
     [
      "6. Destinatarios y transferencias al extranjero",
      [
-      "Los servidores de los proveedores citados (GitHub, Google, ImprovMX, Meta) están en el extranjero, sobre todo en EE. UU. No compartimos sus datos con nadie más, salvo requerimiento legal de una autoridad competente.",
+      "Los servidores de los proveedores citados (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) están en el extranjero, sobre todo en EE. UU. No compartimos sus datos con nadie más, salvo requerimiento legal de una autoridad competente.",
       "Si no existe una decisión de adecuación para esos países según el derecho turco, sus datos pueden estar menos protegidos, las autoridades pueden acceder a ellos y ejercer sus derechos allí puede ser más difícil. La transferencia para estadísticas se basa en su consentimiento explícito tras ser informado de estos riesgos (KVKK art. 9.6.a). En las transferencias desde la UE/EEE se aplican las garantías de los proveedores (cláusulas contractuales tipo de la UE, Marco de Privacidad de Datos UE-EE. UU., etc.)."
      ]
     ],
@@ -995,7 +998,7 @@
      "3. Informazioni che restano sul suo dispositivo",
      [
       "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
-      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la tua posizione; la posizione è usata solo in I miei viaggi, se lo consenti, sul dispositivo per trovare il paese in cui ti trovi, e non viene salvata. Puoi rimuoverla cancellando i dati del browser.",
+      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la tua posizione; la posizione è usata solo in I miei viaggi, se lo consenti, sul dispositivo per trovare il paese in cui ti trovi, e non viene salvata. Puoi rimuoverla cancellando i dati del browser. Anche il nome che puoi inserire nella home page e le date di viaggio scelte restano solo nel browser. Unica eccezione: se invii il modulo «Segnala un errore», viene incluso il passaporto selezionato (sezione 4).",
       "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungi la sezione della mappa, il tuo indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "La funzione «Aggiungi il viaggio al calendario» crea il file di calendario (.ics) con le date e i promemoria scelti interamente nel tuo browser e lo scarica sul tuo dispositivo. Queste informazioni non ci vengono inviate né conservate; puoi eliminare il file in qualsiasi momento."
      ]
@@ -1013,15 +1016,15 @@
      [
       "Se interagisce con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i suoi dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il suo profilo pubblico e ciò che ci invia.",
       "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se clicca su un link di affiliazione, il partner può riconoscere sul proprio sito che arriva da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il suo consenso.",
-      "Quando fai clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. Travelpayouts, Awin) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando apri il link, non sul nostro; puoi limitarlo nelle impostazioni dei cookie del browser.",
+      "Quando fai clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. impact.com, CJ Affiliate, Daisycon) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando apri il link, non sul nostro; puoi limitarlo nelle impostazioni dei cookie del browser.",
       "Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fai clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i tuoi dati personali.",
-      "Il sito contiene link di affiliazione a questi partner: Expedia (alloggi), Viator e GetYourGuide (tour e attività), Tiqets (biglietti per musei e attrazioni), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
+      "Il sito contiene link di affiliazione a questi partner: Expedia e Booking.com (alloggi), Viator, GetYourGuide e Fever (tour e attività), Tiqets (biglietti per musei e attrazioni), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi e Uber (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
      ]
     ],
     [
      "6. Destinatari e trasferimenti all’estero",
      [
-      "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
+      "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
       "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i suoi diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che lei presta dopo essere stato informato di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."
      ]
     ],
@@ -1152,7 +1155,7 @@
      "3. Данные, которые остаются на вашем устройстве",
      [
       "Язык, тема и выбор по cookie хранятся в локальном хранилище браузера. Поездки, отметки и согласия в разделе «Мои поездки» хранятся только на вашем устройстве (IndexedDB) и не отправляются на наш сервер. Если вы разрешите геолокацию, она используется на устройстве только для определения страны и не сохраняется. Эти данные можно удалить в любой момент, очистив данные браузера или кнопкой удаления в «Мои поездки».",
-      "Ваш выбор паспорта и маршрута «откуда–куда» на главной странице хранится только в браузере (localStorage) и не передаётся нам. Главная страница не использует ваше местоположение; оно используется только в разделе «Мои поездки», если вы разрешите, на вашем устройстве, чтобы определить страну, где вы находитесь, и не сохраняется. Удалить эти данные можно, очистив данные браузера.",
+      "Ваш выбор паспорта и маршрута «откуда–куда» на главной странице хранится только в браузере (localStorage) и не передаётся нам. Главная страница не использует ваше местоположение; оно используется только в разделе «Мои поездки», если вы разрешите, на вашем устройстве, чтобы определить страну, где вы находитесь, и не сохраняется. Удалить эти данные можно, очистив данные браузера. Имя, которое вы можете указать на главной странице, и выбранные даты поездки также хранятся только в браузере. Единственное исключение: если вы отправите форму «Сообщить об ошибке», в неё добавляется выбранный паспорт (раздел 4).",
       "Карта маршрута загружает изображения с серверов OpenStreetMap Foundation (Великобритания). Когда вы доходите до раздела с картой, ваш IP-адрес и данные браузера передаются OSMF только для показа этих изображений; файлы cookie не используются. Подробнее: политика конфиденциальности OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "Функция «Добавить поездку в календарь» создаёт файл календаря (.ics) с выбранными датами и напоминаниями полностью в вашем браузере и скачивает его на ваше устройство. Эти данные не отправляются нам и не хранятся; вы можете удалить файл в любой момент."
      ]
@@ -1170,7 +1173,7 @@
      [
       "Если вы взаимодействуете с нашим аккаунтом Instagram @verotrip.official (подписка, комментарии, сообщения), ваши данные обрабатывает Meta Platforms Ireland Ltd. по своей политике; мы видим только ваш публичный профиль и то, что вы нам отправляете.",
       "На сайте есть ссылки на официальные органы и компании. После перехода действуют правила конфиденциальности того сайта. При переходе по партнёрской ссылке партнёр может распознать на своём сайте, что вы пришли от нас; код отслеживания партнёров мы не размещаем на своём сайте без вашего согласия.",
-      "Когда вы нажимаете партнёрскую ссылку, переход проходит через серверы партнёрской сети (например, Travelpayouts, Awin) и партнёра. Они отслеживают клик и последующее бронирование на своих сайтах с помощью файлов cookie, пикселей и похожих технологий, используют это для расчёта комиссии и обрабатывают по своим политикам конфиденциальности. Отслеживание начинается на их сайте при открытии ссылки, а не на нашем; его можно ограничить в настройках cookie вашего браузера.",
+      "Когда вы нажимаете партнёрскую ссылку, переход проходит через серверы партнёрской сети (например, impact.com, CJ Affiliate, Daisycon) и партнёра. Они отслеживают клик и последующее бронирование на своих сайтах с помощью файлов cookie, пикселей и похожих технологий, используют это для расчёта комиссии и обрабатывают по своим политикам конфиденциальности. Отслеживание начинается на их сайте при открытии ссылки, а не на нашем; его можно ограничить в настройках cookie вашего браузера.",
       "Некоторые наши ссылки на экскурсии и развлечения — партнёрские ссылки GetYourGuide; при переходе GetYourGuide использует партнёрский идентификатор в ссылке, чтобы засчитать бронирование нам. Ваши персональные данные нам не передаются.",
       "На сайте есть партнёрские ссылки на следующих партнёров: Expedia и Booking.com (жильё), Viator, GetYourGuide и Fever (экскурсии и развлечения), Tiqets (билеты в музеи и достопримечательности), Omio (поезда и автобусы; сеть impact.com), DiscoverCars (аренда авто), Kiwitaxi и Uber (трансферы из аэропорта), SafetyWing (медицинская страховка для путешествий и номадов; не показывается, если выбран турецкий паспорт). Когда вы открываете ссылку, каждый из них обрабатывает данные по своей политике конфиденциальности."
      ]
@@ -1178,7 +1181,7 @@
     [
      "6. Получатели и передача за рубеж",
      [
-      "Серверы указанных поставщиков (GitHub, Google, ImprovMX, Meta) находятся за рубежом, в основном в США. Больше мы ни с кем не делимся вашими данными, кроме случаев законного требования уполномоченных органов.",
+      "Серверы указанных поставщиков (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) находятся за рубежом, в основном в США. Больше мы ни с кем не делимся вашими данными, кроме случаев законного требования уполномоченных органов.",
       "Если по праву Турции для этих стран нет решения об адекватности, ваши данные там могут быть защищены хуже, местные органы могут получить к ним доступ, а реализовать свои права там может быть сложнее. Передача для статистики основана на вашем явном согласии, данном после информирования об этих рисках (KVKK ст. 9 ч. 6 п. a). Для передачи из ЕС/ЕЭЗ действуют гарантии поставщиков (стандартные договорные условия ЕС, Рамочная программа ЕС–США по защите данных и т. п.)."
      ]
     ],
@@ -1309,7 +1312,7 @@
      "3. معلومات تبقى على جهازك",
      [
       "تُحفظ لغتك والمظهر واختيارك لملفات الارتباط في التخزين المحلي للمتصفح. الرحلات والعلامات والموافقات التي تدخلها في «رحلاتي» تُحفظ على جهازك فقط (IndexedDB) ولا تُرسل إلى خادمنا. إذا سمحت بالموقع الجغرافي فيُستخدم على جهازك فقط لمعرفة البلد الذي أنت فيه ولا يُحفظ. يمكنك حذف هذه المعلومات في أي وقت بمسح بيانات المتصفح أو بزر الحذف في «رحلاتي».",
-      "يُحفظ اختيارك لجواز السفر و«من–إلى» في الصفحة الرئيسية في متصفحك فقط (localStorage) ولا يُرسل إلينا. لا تستخدم الصفحة الرئيسية موقعك الجغرافي؛ يُستخدم الموقع فقط في «رحلاتي» إذا سمحت بذلك، على جهازك، لمعرفة الدولة التي توجد فيها، ولا يُحفظ. يمكنك حذفه بمسح بيانات المتصفح.",
+      "يُحفظ اختيارك لجواز السفر و«من–إلى» في الصفحة الرئيسية في متصفحك فقط (localStorage) ولا يُرسل إلينا. لا تستخدم الصفحة الرئيسية موقعك الجغرافي؛ يُستخدم الموقع فقط في «رحلاتي» إذا سمحت بذلك، على جهازك، لمعرفة الدولة التي توجد فيها، ولا يُحفظ. يمكنك حذفه بمسح بيانات المتصفح. كما يبقى الاسم الذي قد تكتبه في الصفحة الرئيسية وتواريخ السفر التي تختارها في متصفحك فقط. الاستثناء الوحيد: إذا أرسلت نموذج «الإبلاغ عن خطأ» يُضاف إليه جواز السفر المختار (القسم 4).",
       "تحمّل خريطة المسار صور الخرائط من خوادم مؤسسة OpenStreetMap (المملكة المتحدة). عند وصولك إلى قسم الخريطة، يُرسَل عنوان IP الخاص بك ومعلومات متصفحك إلى المؤسسة فقط لعرض هذه الصور، ولا تُستخدم ملفات تعريف الارتباط. التفاصيل: سياسة الخصوصية لمؤسسة OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "تُنشئ ميزة «أضف رحلتي إلى التقويم» ملف التقويم (.ics) بالتواريخ والتذكيرات التي تختارها بالكامل داخل متصفحك وتنزّله إلى جهازك. لا تُرسل هذه المعلومات إلينا ولا تُحفظ، ويمكنك حذف الملف في أي وقت."
      ]
@@ -1327,15 +1330,15 @@
      [
       "إذا تفاعلت مع حسابنا على إنستغرام ‎@verotrip.official (متابعة، تعليق، رسالة) تعالج Meta Platforms Ireland Ltd. بياناتك وفق سياستها الخاصة، ولا نرى إلا ملفك العام وما ترسله إلينا.",
       "يحتوي الموقع على روابط لجهات رسمية وشركات. عند فتح رابط تنطبق قواعد الخصوصية لذلك الموقع. إذا نقرت على رابط شراكة (Affiliate) فقد يتعرّف الشريك في موقعه على أنك جئت من عندنا، ولا نضع شيفرات التتبع الخاصة بالشركاء في موقعنا دون موافقتك.",
-      "عند النقر على رابط تسويق بالعمولة، يمر التحويل عبر خوادم شبكة تسويق بالعمولة (مثل Travelpayouts وAwin) وخوادم الشريك. وهؤلاء يتتبعون النقرة وأي حجز لاحق على مواقعهم باستخدام ملفات تعريف الارتباط والبكسلات وتقنيات مشابهة، ويستخدمون ذلك لحساب العمولة ويعالجونه وفق سياسات الخصوصية الخاصة بهم. يبدأ هذا التتبع على موقعهم عند فتح الرابط وليس على موقعنا، ويمكنك تقييده من إعدادات ملفات تعريف الارتباط في متصفحك.",
+      "عند النقر على رابط تسويق بالعمولة، يمر التحويل عبر خوادم شبكة تسويق بالعمولة (مثل impact.com وCJ Affiliate وDaisycon) وخوادم الشريك. وهؤلاء يتتبعون النقرة وأي حجز لاحق على مواقعهم باستخدام ملفات تعريف الارتباط والبكسلات وتقنيات مشابهة، ويستخدمون ذلك لحساب العمولة ويعالجونه وفق سياسات الخصوصية الخاصة بهم. يبدأ هذا التتبع على موقعهم عند فتح الرابط وليس على موقعنا، ويمكنك تقييده من إعدادات ملفات تعريف الارتباط في متصفحك.",
       "بعض روابط الجولات والأنشطة لدينا هي روابط تسويق بالعمولة من GetYourGuide؛ عند النقر تستخدم GetYourGuide معرّف الشريك في الرابط لنسب الحجز إلينا، ولا ترسل إلينا بياناتك الشخصية.",
-      "يحتوي الموقع على روابط تسويق بالعمولة لهؤلاء الشركاء: Expedia (الإقامة)، وViator وGetYourGuide (الجولات والأنشطة)، وTiqets (تذاكر المتاحف والمعالم)، وOmio (القطارات والحافلات؛ شبكة impact.com)، وDiscoverCars (تأجير السيارات)، وKiwitaxi (النقل من المطار)، وSafetyWing (تأمين صحي للسفر وللرحّالة الرقميين؛ لا يظهر عند اختيار جواز سفر تركي). عند فتح الرابط يعالج كل منهم البيانات وفق سياسة الخصوصية الخاصة به."
+      "يحتوي الموقع على روابط تسويق بالعمولة لهؤلاء الشركاء: Expedia وBooking.com (الإقامة)، وViator، GetYourGuide وFever (الجولات والأنشطة)، وTiqets (تذاكر المتاحف والمعالم)، وOmio (القطارات والحافلات؛ شبكة impact.com)، وDiscoverCars (تأجير السيارات)، وKiwitaxi وUber (النقل من المطار)، وSafetyWing (تأمين صحي للسفر وللرحّالة الرقميين؛ لا يظهر عند اختيار جواز سفر تركي). عند فتح الرابط يعالج كل منهم البيانات وفق سياسة الخصوصية الخاصة به."
      ]
     ],
     [
      "6. الجهات المتلقية والنقل إلى الخارج",
      [
-      "تقع خوادم مقدمي الخدمات المذكورين (GitHub وGoogle وImprovMX وMeta) خارج تركيا، وغالبًا في الولايات المتحدة. لا نشارك بياناتك مع أي جهة أخرى إلا إذا طلبتها السلطات المختصة طلبًا قانونيًا.",
+      "تقع خوادم مقدمي الخدمات المذكورين (GitHub وGoogle وImprovMX وWeb3Forms وOpenStreetMap Foundation وMeta) خارج تركيا، وغالبًا في الولايات المتحدة. لا نشارك بياناتك مع أي جهة أخرى إلا إذا طلبتها السلطات المختصة طلبًا قانونيًا.",
       "في غياب قرار كفاية لهذه الدول بموجب القانون التركي، قد تكون بياناتك أقل حماية هناك، وقد تصل إليها السلطات المحلية، وقد يصعب عليك ممارسة حقوقك هناك. يستند النقل لأغراض الإحصاء إلى موافقتك الصريحة بعد إعلامك بهذه المخاطر (KVKK المادة 9/6-أ). وفي النقل من الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية تُطبَّق ضمانات مقدمي الخدمات (مثل البنود التعاقدية القياسية للاتحاد الأوروبي أو إطار خصوصية البيانات بين الاتحاد الأوروبي والولايات المتحدة)."
      ]
     ],
@@ -1466,7 +1469,7 @@
      "3. 仅保存在您设备上的信息",
      [
       "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。",
-      "您在首页选择的护照以及出发地和目的地仅保存在您的浏览器中（localStorage），不会发送给我们。首页不使用您的位置；仅在“我的行程”中经您允许后，在您的设备上用于确定您所在的国家，且不会保存。清除浏览器数据即可删除。",
+      "您在首页选择的护照以及出发地和目的地仅保存在您的浏览器中（localStorage），不会发送给我们。首页不使用您的位置；仅在“我的行程”中经您允许后，在您的设备上用于确定您所在的国家，且不会保存。清除浏览器数据即可删除。您在首页自愿填写的名字和选择的旅行日期同样仅保存在您的浏览器中。唯一的例外：如果您提交“报告错误”表单，所选护照会一并发送（第 4 节）。",
       "路线地图从 OpenStreetMap 基金会（英国）的服务器加载地图图像。当您浏览到地图部分时，您的 IP 地址和浏览器信息会发送给 OSMF，仅用于显示这些图像；不使用 Cookie。详情： https://osmfoundation.org/wiki/Privacy_Policy （OSMF 隐私政策）。",
       "“将行程添加到日历”功能会完全在您的浏览器中，根据您选择的日期和提醒生成日历文件（.ics），并下载到您的设备。这些信息不会发送给我们，也不会被保存；您可以随时删除该文件。"
      ]
@@ -1484,7 +1487,7 @@
      [
       "如果您与我们的 Instagram 账号 @verotrip.official 互动（关注、评论、私信），您的数据由 Meta Platforms Ireland Ltd. 按其自身政策处理；我们只能看到您的公开资料和您发给我们的内容。",
       "网站包含指向官方机构和企业的链接。点击后适用该网站自身的隐私规则。如果您点击联盟（affiliate）链接，合作方可在其网站上识别您来自本站；未经您同意，我们不会在本站放置合作方的跟踪代码。",
-      "当您点击联盟推广链接时，跳转会经过联盟网络（如 Travelpayouts、Awin）和合作伙伴的服务器。他们会在自己的网站上使用 Cookie、像素及类似技术追踪该点击及之后的预订，用于计算佣金，并按其各自的隐私政策处理。这种追踪在您打开链接后于对方网站上开始，而不是在我们的网站上；您可以在浏览器的 Cookie 设置中加以限制。",
+      "当您点击联盟推广链接时，跳转会经过联盟网络（如 impact.com、CJ Affiliate、Daisycon）和合作伙伴的服务器。他们会在自己的网站上使用 Cookie、像素及类似技术追踪该点击及之后的预订，用于计算佣金，并按其各自的隐私政策处理。这种追踪在您打开链接后于对方网站上开始，而不是在我们的网站上；您可以在浏览器的 Cookie 设置中加以限制。",
       "我们的部分游览和活动链接是 GetYourGuide 联盟链接；点击后，GetYourGuide 会使用链接中的合作伙伴 ID 将预订归属于我们，不会向我们发送您的个人数据。",
       "本站包含以下合作伙伴的联盟链接：Expedia 和 Booking.com（住宿）、Viator、GetYourGuide 和 Fever（游览与活动）、Tiqets（博物馆和景点门票）、Omio（火车和巴士；impact.com 网络）、DiscoverCars（租车）、Kiwitaxi 和 Uber（机场接送）、SafetyWing（旅行及数字游民医疗保险；选择土耳其护照时不显示）。打开链接后，各合作伙伴按其自身的隐私政策处理数据。"
      ]
@@ -1492,7 +1495,7 @@
     [
      "6. 数据接收方与跨境传输",
      [
-      "上述服务商（GitHub、Google、ImprovMX、Meta）的服务器位于境外，主要在美国。除主管机关依法要求外，我们不与任何其他方共享您的数据。",
+      "上述服务商（GitHub、Google、ImprovMX、Web3Forms、OpenStreetMap Foundation、Meta）的服务器位于境外，主要在美国。除主管机关依法要求外，我们不与任何其他方共享您的数据。",
       "如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到与土耳其同等的保护，当地机关可能访问这些数据，您在当地行使权利也可能更困难。用于访问统计的传输，基于您在知悉上述风险后作出的明确同意（KVKK 第 9 条第 6 款 a 项）。自欧盟/欧洲经济区的传输适用服务商自身的保障措施（如欧盟标准合同条款、欧美数据隐私框架等）。"
      ]
     ],
@@ -1623,7 +1626,7 @@
      "3. 端末内にのみ残る情報",
      [
       "言語、テーマ、Cookie の選択はブラウザのローカルストレージに保存されます。「マイトリップ」に入力した旅行、チェック、同意の記録は端末内（IndexedDB）にのみ保存され、当方のサーバーには送信されません。位置情報を許可した場合も、端末上で現在いる国を判定するためだけに使い、保存しません。これらはブラウザのデータ削除または「マイトリップ」の削除ボタンでいつでも消去できます。",
-      "トップページで選んだパスポートと出発地・目的地は、お使いのブラウザ（localStorage）にのみ保存され、当方には送信されません。トップページは位置情報を使用しません。位置情報は「マイ旅行」でのみ、許可した場合に端末上で現在いる国を調べるために使われ、保存されません。ブラウザのデータを消去すると削除できます。",
+      "トップページで選んだパスポートと出発地・目的地は、お使いのブラウザ（localStorage）にのみ保存され、当方には送信されません。トップページは位置情報を使用しません。位置情報は「マイ旅行」でのみ、許可した場合に端末上で現在いる国を調べるために使われ、保存されません。ブラウザのデータを消去すると削除できます。トップページで任意に入力した名前と選んだ旅行日も、ブラウザにのみ保存されます。唯一の例外として、「エラーを報告」フォームを送信した場合は、選択中のパスポートが含まれます（第4節）。",
       "ルートマップは、OpenStreetMap Foundation（英国）のサーバーから地図画像を読み込みます。地図セクションに到達すると、これらの画像を表示する目的に限り、IPアドレスとブラウザ情報がOSMFに送信されます。Cookieは使用しません。詳細： https://osmfoundation.org/wiki/Privacy_Policy （OSMFプライバシーポリシー）。",
       "「旅行をカレンダーに追加」機能は、選択した日付とリマインダーを含むカレンダーファイル（.ics）をすべてブラウザ内で作成し、端末にダウンロードします。この情報は当方に送信・保存されません。ファイルはいつでも削除できます。"
      ]
@@ -1641,7 +1644,7 @@
      [
       "当方の Instagram アカウント @verotrip.official をフォロー、コメント、メッセージなどで利用すると、データは Meta Platforms Ireland Ltd. が自社のポリシーに基づき取り扱います。当方が見られるのは公開プロフィールと送信いただいた内容のみです。",
       "サイトには公的機関や企業へのリンクがあります。リンク先ではそのサイトのプライバシー規則が適用されます。アフィリエイトリンクをクリックすると、提携先は自社サイト上で当方経由の訪問と認識することがあります。同意なしに提携先のトラッキングコードを当サイトに設置することはありません。",
-      "アフィリエイトリンクをクリックすると、転送はアフィリエイトネットワーク（例：Travelpayouts、Awin）と提携先のサーバーを経由します。これらは自社サイト上でクッキー、ピクセルなどの技術によりクリックとその後の予約を追跡し、手数料の計算に使い、各自のプライバシーポリシーに従って取り扱います。この追跡はリンクを開いた時点で相手のサイト上で始まり、当サイト上では行われません。ブラウザのクッキー設定で制限できます。",
+      "アフィリエイトリンクをクリックすると、転送はアフィリエイトネットワーク（例：impact.com、CJ Affiliate、Daisycon）と提携先のサーバーを経由します。これらは自社サイト上でクッキー、ピクセルなどの技術によりクリックとその後の予約を追跡し、手数料の計算に使い、各自のプライバシーポリシーに従って取り扱います。この追跡はリンクを開いた時点で相手のサイト上で始まり、当サイト上では行われません。ブラウザのクッキー設定で制限できます。",
       "ツアーやアクティビティへのリンクの一部は GetYourGuide のアフィリエイトリンクです。クリックすると、GetYourGuide はリンク内のパートナーIDを使って予約を当サイトに帰属させます。お客様の個人データが当サイトに送られることはありません。",
       "当サイトには次の提携先へのアフィリエイトリンクがあります：Expedia と Booking.com（宿泊）、Viator、GetYourGuide と Fever（ツアー・アクティビティ）、Tiqets（美術館・観光スポットのチケット）、Omio（鉄道・バス、impact.com ネットワーク）、DiscoverCars（レンタカー）、Kiwitaxi と Uber（空港送迎）、SafetyWing（旅行・ノマド向け医療保険。トルコのパスポート選択時は表示されません）。リンクを開くと、各社が自社のプライバシーポリシーに従ってデータを取り扱います。"
      ]
@@ -1649,7 +1652,7 @@
     [
      "6. 提供先と国外移転",
      [
-      "上記の事業者（GitHub、Google、ImprovMX、Meta）のサーバーは国外、主に米国にあります。権限のある公的機関から適法な要求があった場合を除き、他の誰とも共有しません。",
+      "上記の事業者（GitHub、Google、ImprovMX、Web3Forms、OpenStreetMap Foundation、Meta）のサーバーは国外、主に米国にあります。権限のある公的機関から適法な要求があった場合を除き、他の誰とも共有しません。",
       "トルコ法上これらの国について十分性認定がない場合、データがトルコと同等に保護されない、現地当局がアクセスする可能性がある、現地で権利を行使しにくいといったおそれがあります。アクセス統計のための移転は、これらのリスクの説明を受けた上でのあなたの明示的な同意に基づきます（KVKK 第 9 条第 6 項 a）。EU/EEA からの移転には各事業者の保護措置（EU 標準契約条項、EU・米国データプライバシーフレームワークなど）が適用されます。"
      ]
     ],

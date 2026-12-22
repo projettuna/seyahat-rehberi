@@ -10,30 +10,45 @@ const fs = require("fs"), path = require("path");
 const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "pdf", SINIR = +process.env.SINIR || 0, FOTO_DPI = +process.env.FOTO_DPI || 150;
 const SEH = JSON.parse(fs.readFileSync("veri/ulke-rehber/sehirler.json", "utf8")).sehirler || [];
 const isler = [];
-for (const l of ["tr", "en"]) for (const pf of ["", "TR"]) {
-  // İngilizce şehir PDF'inin TR pasaportlu sürümü 22.12'den beri üretilmez: genelden tek farkı konsolosluk kutusuydu, yayın paketi 1 GB sınırına dayandı. vt.js pdfUrl aynı kuralı uygular.
-  if (!(l === "en" && pf)) for (const s of SEH) isler.push({l, pf, url: `/${l}/ulke-${s.iso.toLowerCase()}/${s.id}/`, dosya: `${l}/${s.iso.toLowerCase()}-${s.id}${pf ? "-tr" : ""}.pdf`});
-  for (const f of fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$/.test(f)).sort()) {
-    const iso = f.slice(0, 2), d = JSON.parse(fs.readFileSync("veri/ulke-rehber/" + f, "utf8"));
-    if (!d.zengin || SEH.some(s => s.iso === iso)) continue;
-    isler.push({l, pf, url: `/${l}/ulke-${iso.toLowerCase()}/`, dosya: `${l}/${iso.toLowerCase()}${pf ? "-tr" : ""}.pdf`});
+// SURUMLU=1 (.github/workflows/pdf-dil.yml): DIL dilinin PDF'leri GitHub sürüm dosyası adlarıyla üretilir: VeroTrip-<iso>[-<şehir>][-tc]-<dil>.pdf (tc = Türk pasaportlu sürüm).
+// 9 çeviri dilinde yalnız çevirisi biten ülkeler, tek sürüm. ESKI=dosya: {ad: özet}; içeriği değişmeyen PDF yeniden üretilmez. Yeni özetler OUT/ozet.json'a yazılır. EN_COK=n: bir koşuda en çok n PDF.
+const DIL = process.env.DIL || "", SURUMLU = !!process.env.SURUMLU, EN_COK = +process.env.EN_COK || Infinity;
+const ULK = fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => f.slice(0, 2)).sort();
+const TRZ = ULK.filter(iso => !SEH.some(s => s.iso === iso) && JSON.parse(fs.readFileSync(`veri/ulke-rehber/${iso}.json`, "utf8")).zengin);
+for (const l of DIL ? [DIL] : ["tr", "en"]) {
+  const cv = l === "tr" || l === "en" ? null : JSON.parse(fs.readFileSync(`veri/ulke-rehber/ceviri/${l}/index.json`, "utf8")).ulkeler;
+  for (const pf of cv ? [""] : ["", "TR"]) {
+    const ekle = (iso, id) => { if (cv && !cv.includes(iso)) return; const i = iso.toLowerCase(), a = i + (id ? "-" + id : "");
+      isler.push({l, pf, iso, url: `/${l}/ulke-${i}/${id ? id + "/" : ""}`, dosya: SURUMLU || cv ? `VeroTrip-${a}${pf ? "-tc" : ""}-${l}.pdf` : `${l}/${a}${pf ? "-tr" : ""}.pdf`}); };
+    // İngilizce şehir PDF'inin TR pasaportlu sürümü 22.12'den beri üretilmez: genelden tek farkı konsolosluk kutusuydu, yayın paketi 1 GB sınırına dayandı. vt.js pdfUrl aynı kuralı uygular.
+    if (!(l === "en" && pf)) for (const s of SEH) ekle(s.iso, s.id);
+    for (const iso of TRZ) ekle(iso, "");
   }
 }
 const [PI, PN] = (process.env.PDF_PARCA || "1/1").split("/").map(Number);
 if (!(PN >= 1 && PI >= 1 && PI <= PN)) { console.error("HATA PDF_PARCA geçersiz: " + process.env.PDF_PARCA); process.exit(1); }
 const SEC = process.env.SEC ? new RegExp(process.env.SEC) : null; // SEC=desen: yalnız adı uyan PDF'ler (yerel deneme)
 const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.test(x.dosya)).filter((_, k) => k % PN === PI - 1);
-if (process.env.LISTE) { liste.forEach(x => console.log(OUT + "/" + x.dosya)); process.exit(0); }
+if (process.env.LISTE) { liste.forEach(x => console.log(process.env.LISTE === "2" ? x.iso + " " + x.dosya : OUT + "/" + x.dosya)); process.exit(0); }
+// İçerik özeti: PDF'e giren HTML (basım tarihi hariç), içindeki fotoğraflar, baskı stili ve OZET_SURUM. Üretim yöntemi değişir de bütün PDF'ler yenilensin istenirse OZET_SURUM artırılır.
+const OZET_SURUM = "1", sha = x => require("crypto").createHash("sha256").update(x).digest("hex").slice(0, 16), fotoOz = {}, ESKI = process.env.ESKI ? JSON.parse(fs.readFileSync(process.env.ESKI, "utf8")) : null, YENI = {};
+const STIL = ESKI && sha(fs.readFileSync("app/" + fs.readdirSync("app").find(f => /^vt\.[0-9a-z]+\.css$/.test(f)), "utf8").split("\n").filter(x => /\.pg|@page/.test(x)).join("\n"));
+const ozet = async p => { const {h, f} = await p.evaluate(() => { const g = document.querySelector(".pg"), b = dmy(new Date().toISOString().slice(0, 10)); return {h: g.outerHTML.split(b).join(""), f: [...g.querySelectorAll("img")].map(x => x.getAttribute("src") || "")}; });
+  return sha([OZET_SURUM, STIL, h, ...f.map(u => fotoOz[u] = fotoOz[u] || (u[0] === "/" && fs.existsSync("." + u) ? sha(fs.readFileSync("." + u)) : u))].join("\n")); };
+let uretilen = 0, ayni = 0, kalan = 0;
 const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım adımında playwright kurulu değil
 (async () => {
   const b = await chromium.launch(), hata = [];
   const tek = async is => {
     const c = await b.newContext({viewport: {width: 1200, height: 900}, colorScheme: "light"});
     await c.addInitScript(pf => { try { localStorage.setItem("vt-rota", JSON.stringify({from: pf, to: "", sel: pf ? 1 : 0})); localStorage.setItem("vt-theme", "light"); } catch (e) {} window.print = () => {}; }, is.pf);
+    // Sürüm dosyası koşusunda harita/ klasörü yoktur: sabit rota haritaları canlı siteden alınır (Yayin onları üretmiş olur).
+    if (process.env.HARITA) await c.route("**/harita/*.jpg", async r => { try { const y = await fetch(process.env.HARITA + new URL(r.request().url()).pathname); if (!y.ok) throw 0; await r.fulfill({contentType: "image/jpeg", body: Buffer.from(await y.arrayBuffer())}); } catch (e) { await r.fulfill({status: 404}); } });
     const p = await c.newPage(), er = []; p.on("pageerror", e => er.push(e.message));
     try {
       await p.goto(BASE + is.url, {waitUntil: "networkidle", timeout: 60000});
       await p.waitForSelector(".pg", {state: "attached", timeout: 20000});
+      let oz; if (ESKI) { oz = await ozet(p); if (ESKI[is.dosya] === oz) { ayni++; await c.close(); return; } if (uretilen >= EN_COK) { kalan++; await c.close(); return; } uretilen++; }
       // Haritalar kâğıt boyutunda kurulur ve kadraja alınır (6.12: ekran boyutunda kurulunca duraklar PDF'te kesiliyordu).
       await p.emulateMedia({media: "print"});
       // Sitedeki eski PDF düğmesinin yaptığı hazırlık: katlı bölümleri aç, rota haritalarını kur, fotoğrafları bekle.
@@ -82,6 +97,7 @@ const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım a
       const n = fs.statSync(hedef).size;
       if (n < 30000) hata.push(is.dosya + ": çok küçük (" + n + " bayt)");
       if (er.length) hata.push(is.dosya + ": sayfa hatası " + er.join("; "));
+      if (oz) { if (hata.some(h => h.startsWith(is.dosya + ":"))) fs.unlinkSync(hedef); else YENI[is.dosya] = oz; } // hatalı PDF yüklenmez, eskisi yerinde kalır
       console.log(is.dosya, Math.round(n / 1024) + " KB");
     } catch (e) { hata.push(is.dosya + ": " + e.message.split("\n")[0]); }
     await c.close();
@@ -90,6 +106,7 @@ const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım a
   const kuyruk = liste.slice();
   await Promise.all(Array.from({length: +process.env.PDF_PAR || 5}, async () => { for (let is; (is = kuyruk.shift());) await tek(is); }));
   await b.close();
+  if (ESKI) { fs.mkdirSync(OUT, {recursive: true}); fs.writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ozet: YENI, kalan})); console.log("üretilen " + Object.keys(YENI).length + ", değişmeyen " + ayni + ", sonraki koşuya kalan " + kalan); }
   console.log(liste.length + " PDF, " + hata.length + " hata");
   if (hata.length) { hata.forEach(h => console.error("HATA " + h)); process.exit(1); }
 })();

@@ -54,6 +54,7 @@ for f in sorted(glob.glob('veri/ulke-rehber/[A-Z][A-Z].json')):
         ad = {l: re.sub(r'\s*\(.*\)$', '', v) for l, v in ad.items() if v}
         of = lambda x: x.get('bolge') == b['id']
         SEH.append({"iso": iso, "id": b['id'], "ad": ad, "foto": (b.get('foto') or {}).get('d'), "rota": len([x for x in z.get('planlayici', []) if of(x)]), "semt": len([x for x in z.get('kalinacak', []) if of(x)])})
+        if b.get('ara'): SEH[-1]['ara'] = b['ara']  # 22.12.2026: arama adları (11 dil) ülke JSON'unda; vt.js SEHIR_ARA'ya satır eklemek gerekmez
         langs = [l for l in ('tr', 'en') + EK_DIL if l in ad]
         alts = [(l, '/%s/ulke-%s/%s/' % (l, iso.lower(), b['id'])) for l in langs] + ([('x-default', '/en/ulke-%s/%s/' % (iso.lower(), b['id']))] if 'en' in ad else [])
         for l in langs:

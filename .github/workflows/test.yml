@@ -1,5 +1,5 @@
 # Test ve Nöbet: sitenin işlev testi. Her yayında (main'e push), her gün 05:20 İstanbul ve elle çalışır.
-# PR: 14 paralel parça (site-test/duzen-test 7, çapraz kontrol 3, PDF 3, ek testler 1; PARCA ortam değişkeni), hedef < 4 dk. Tam tur tek işte.
+# PR: 16 paralel parça (site-test/duzen-test 7, çapraz kontrol 3, PDF 3, ek testler 1, denetim kapısı 2; PARCA ortam değişkeni), hedef < 4 dk. Tam tur tek işte.
 # 11 dil, mobil + masaüstü, açık + koyu tema, görsel düzen (360-1440 px: kesilen/üst üste binen metin); arama, sihirbaz, doğrulayıcı, Seyahatim, formlar, çerez bandı, menü, bağlantılar.
 # Başarısız olursa "İşlev testi başarısız (otomatik)" issue'su açar/günceller (GitHub e-postayla bildirir), düzelince kapatır.
 # Erişim (site kapalı, SSL, yönlendirme) BT'nin uptime.yml işidir; burada tekrarlanmaz.
@@ -48,8 +48,9 @@ jobs:
           DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
           node kaynak/test/bayat-veri-test.js; k5=$?
           node kaynak/test/arama-test.js || k5=1
+          node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
           echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
-          cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
       - uses: actions/upload-artifact@v7
         if: always()
@@ -96,7 +97,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parca: [ozellik, ek, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        parca: [ozellik, ek, denetim-1/2, denetim-2/2, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
     name: parça ${{ matrix.parca }}
     # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
     container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
@@ -164,6 +165,9 @@ jobs:
             # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
             node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
             k=$(( k4 || k6 || k7 )) ;;
+          denetim-*)
+            # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
+            DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;
           ozellik)
             node kaynak/test/site-test.js; k=$?
             cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;

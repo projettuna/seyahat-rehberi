@@ -1590,3 +1590,5 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 .top .ppchip select{width:100%;max-width:100%;min-width:0}.top .ppchip{overflow:hidden}
 @media (max-width:768px){#view input.icsd{font-size:16px}}
 .bsl{text-wrap:balance}
+/* "Reklam" etiketi kart dışındaki satırlarda bağlantıya yapışmasın */
+.zotel .vt-ad-tag{margin-inline-end:6px}.zcards .zotel .vt-ad-tag{margin-inline-end:0}

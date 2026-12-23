@@ -20,6 +20,10 @@ function denetle(ad, d) {
     if (typeof x === 'string') return;
     if (Array.isArray(x)) return x.forEach((y, i) => gez(y, yol + '[' + (y && y.id || i) + ']'));
     if (!x || typeof x !== 'object') return;
+    // Fiyat alanı bütün dillerde aynı metindir; sayı ayraçsız ve noktalı ondalıkla yazılır (13000 KRW, 7.10 €), site gösterirken dile göre biçimler (fyD).
+    if (typeof x.deger === 'string') for (const t of x.deger.match(/\d[\d.,]*\d/g) || [])
+      if (!/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(t) && (!/^\d+(\.\d+)?$/.test(t) || (/^[1-9]\d*\.\d{3}$/.test(t) && !/BHD|KWD|OMR|JOD|TND|LYD|\bDT\b/.test(x.deger))))
+        h.push([yol + '.deger', '-', 'fiyat ayraçsız yazılır (13000 KRW, 7.10 €); binlik ayracı ve virgüllü ondalık olmaz', x.deger]);
     if (typeof x.tr === 'string' && typeof x.en === 'string') {
       for (const l of ['tr', 'en']) {
         if (!x[l].trim() && (x.tr + x.en).trim()) h.push([yol, l, 'bir dil boş', '']);

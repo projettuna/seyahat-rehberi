@@ -1281,7 +1281,7 @@ const kalCards = (xs, iso) => { if (!xs.length) return "";
       (lt(x.ipucu)?'<p class="kalip"><b>'+esc(zu("ipucu"))+':</b> '+esc(lt(x.ipucu))+'</p>':'')+
       (x.seviye?'<p class="kalsvt">'+esc(zu("seviye"))+': <b>'+esc(x.seviye)+'</b></p>':'')+
       (x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="kalcta"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(bkGo(x, iso))+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗︎</a></p>':'')+
-      zmap(x)+srcA(x.kaynak, x.kontrol, fgun(x))+'</div></li>'; }).join("")+'</ul>'; };
+      zmap(x)+[x.kaynak].concat(x.kaynaklar||[]).map(k=>srcA(k, x.kontrol, fgun(x))).join("")+'</div></li>'; }).join("")+'</ul>'; };
 // Cep rehberi sayfada (AR-GE 15.12, Tuna "cep rehberi yetersiz"): PDF'teki pratik bilgiler (havalimanı ücretleri, gün gün plan, para, fiyatlar, saatler, dikkat, kelimeler) şehir sayfasında da görünür. Fiyat/ücret kaynağı 180 günden eskiyse "eskimiş" uyarısı çıkar.
 function cepWeb(c, yal){
   if (!c) return ""; if (yal) c = Object.assign({}, c, Object.fromEntries(["havalimani","ulasim","gunler","para","fiyatlar","saatler","dikkat","kelimeler"].filter(k=>!yal.includes(k)).map(k=>[k, []])));

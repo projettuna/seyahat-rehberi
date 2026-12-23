@@ -4240,7 +4240,7 @@ CA,TN,visa_free,90,,,,TN,2026-12-06
 CA,TO,visa_on_arrival,30,,,,TO,2026-12-06
 CA,TR,visa_free,90,180,,,TR,2026-12-06
 CA,TT,visa_free,,,,,TT,2026-12-06
-CA,TV,visa_on_arrival,,,,,TV,2026-12-06
+CA,TV,visa_on_arrival,30,,,,TV,2026-12-06
 CA,TW,visa_free,90,,,,TW,2026-12-06
 CA,TZ,e_visa,90,,,,TZ,2026-12-06
 CA,UA,visa_free,90,180,,,UA,2026-12-06
@@ -6322,7 +6322,7 @@ DE,MC,visa_free,,,,,MC,2026-12-06
 DE,MD,visa_free,90,180,,,MD,2026-12-06
 DE,ME,visa_free,90,,,,ME,2026-12-06
 DE,MG,visa_on_arrival,90,,,,MG,2026-12-06
-DE,MH,visa_free,,,,,MH,2026-12-06
+DE,MH,visa_free,90,180,,,MH,2026-12-06
 DE,MK,visa_free,90,180,,,MK,2026-12-06
 DE,ML,visa_required,,,,,ML,2026-12-06
 DE,MM,e_visa,28,,,,MM,2026-12-06
@@ -11326,6 +11326,7 @@ IE,MA,visa_free,,,,,MA,2026-12-06
 IE,MC,visa_free,,,,,MC,2026-12-06
 IE,MD,visa_free,90,180,,,MD,2026-12-06
 IE,ME,visa_free,90,,,,ME,2026-12-06
+IE,MH,visa_free,90,180,,,MH,2026-12-06
 IE,MK,visa_free,90,180,,,MK,2026-12-06
 IE,MM,e_visa,28,,,,MM,2026-12-06
 IE,MN,visa_free,30,,,2026-12-31,MN,2026-12-06

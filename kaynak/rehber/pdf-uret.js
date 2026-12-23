@@ -34,7 +34,8 @@ if (process.env.LISTE) { liste.forEach(x => console.log(process.env.LISTE === "2
 // İçerik özeti: PDF'e giren HTML (basım tarihi hariç), içindeki fotoğraflar, baskı stili ve OZET_SURUM. Üretim yöntemi değişir de bütün PDF'ler yenilensin istenirse OZET_SURUM artırılır.
 const OZET_SURUM = "1", sha = x => require("crypto").createHash("sha256").update(x).digest("hex").slice(0, 16), fotoOz = {}, ESKI = process.env.ESKI ? JSON.parse(fs.readFileSync(process.env.ESKI, "utf8")) : null, YENI = {};
 const STIL = ESKI && sha(fs.readFileSync("app/" + fs.readdirSync("app").find(f => /^vt\.[0-9a-z]+\.css$/.test(f)), "utf8").split("\n").filter(x => /\.pg|@page/.test(x)).join("\n"));
-const ozet = async p => { const {h, f} = await p.evaluate(() => { const g = document.querySelector(".pg"), b = dmy(new Date().toISOString().slice(0, 10)); return {h: g.outerHTML.split(b).join(""), f: [...g.querySelectorAll("img")].map(x => x.getAttribute("src") || "")}; });
+// İlk geçen bugünün tarihi kapaktaki "bu rehber … tarihinde alındı" satırıdır ve sayılmaz. İçerikteki kontrol tarihleri kalır; hepsi silinirse o gün kontrol edilen sayfa ertesi gün boş yere "değişmiş" çıkar.
+const ozet = async p => { const {h, f} = await p.evaluate(() => { const g = document.querySelector(".pg"), b = dmy(new Date().toISOString().slice(0, 10)); return {h: g.outerHTML.replace(b, ""), f: [...g.querySelectorAll("img")].map(x => x.getAttribute("src") || "")}; });
   return sha([OZET_SURUM, STIL, h, ...f.map(u => fotoOz[u] = fotoOz[u] || (u[0] === "/" && fs.existsSync("." + u) ? sha(fs.readFileSync("." + u)) : u))].join("\n")); };
 let uretilen = 0, ayni = 0, kalan = 0;
 const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım adımında playwright kurulu değil
@@ -105,7 +106,7 @@ const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım a
     await c.close();
   };
   // 15.12: 4'lü gruplar en yavaş sayfayı bekliyordu (yayın 28 dk). Artık iş havuzu: biri bitince sıradaki başlar. PDF_PAR eşzamanlı sekme (varsayılan 5).
-  const kuyruk = liste.slice();
+  const kuyruk = ESKI ? [...liste.filter(x => !ESKI[x.dosya]), ...liste.filter(x => ESKI[x.dosya])] : liste.slice(); // EN_COK sınırında önce hiç yüklenmemiş dosyalar
   await Promise.all(Array.from({length: +process.env.PDF_PAR || 5}, async () => { for (let is; (is = kuyruk.shift());) await tek(is); }));
   await b.close();
   if (ESKI) { fs.mkdirSync(OUT, {recursive: true}); fs.writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ozet: YENI, kalan})); console.log("üretilen " + Object.keys(YENI).length + ", değişmeyen " + ayni + ", sonraki koşuya kalan " + kalan); }

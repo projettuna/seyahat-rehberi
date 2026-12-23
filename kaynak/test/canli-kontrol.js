@@ -48,6 +48,13 @@ function olc(){
   // security.txt (.well-known gizli klasör; Actions yayınında kaybolmamalı)
   let guvenlikTxt=0;try{guvenlikTxt=(await fetch(BASE+'/.well-known/security.txt',{cache:'no-store'})).status;}catch(e){}
   if(guvenlikTxt!==200){sorun++;console.log('SORUN: /.well-known/security.txt HTTP '+guvenlikTxt);}
+  // Cep rehberi PDF'leri (22.12.2026): her dilde düğmelerin bağlandığı sürüm dosyalarından ikisi (ilk ve son) ve eski /pdf/ adresi açılmalı
+  const pdf=[];try{const x=await(await fetch(BASE+'/veri/ulke-rehber/pdf.json',{cache:'no-store'})).json();
+    for(const l of Object.keys(x)){const d=require('child_process').execFileSync('node',['kaynak/rehber/pdf-uret.js'],{cwd:path.join(__dirname,'..','..'),env:{...process.env,LISTE:'2',DIL:l,SURUMLU:'1'},encoding:'utf8'}).split('\n').filter(Boolean).map(s=>s.split(' ')).filter(([i])=>x[l].includes(i));
+      if(d.length)for(const k of new Set([d[0][1],d[d.length-1][1]]))pdf.push('https://github.com/projettuna/seyahat-rehberi/releases/download/cep-'+l+'/'+k);}
+    if(!pdf.length){sorun++;console.log('SORUN: canlıda hazır cep rehberi yok (pdf.json boş)');}
+    for(const u of [...pdf,BASE+'/pdf/en/gr-atina.pdf']){let s=0;for(let k=0;k<2&&s!==200&&s!==206;k++){if(k)await new Promise(r=>setTimeout(r,10000));s=await fetch(u,{headers:{range:'bytes=0-9'}}).then(r=>r.status,()=>0);}if(s!==200&&s!==206){sorun++;console.log('SORUN: cep rehberi '+u+' HTTP '+s);}}
+    console.log('Cep rehberi: '+pdf.length+' dosya denendi');}catch(e){sorun++;console.log('SORUN: cep rehberi denetimi: '+e.message.slice(0,150));}
   // Google'ın gördüğü ham HTML (22.12.2026, dizin.js ön çizimi): betik çalışmadan içerik ve sayfanın dilinde kabuk olmalı
   const HAM=[['/',400],['/en/ulke-at/',2500],['/en/ulke-at/viyana/',2500],['/en/sihirbaz-at/',500],['/en/esim/',900],['/de/tavsiye/',400],['/ar/saglik/',600],['/ja/pasaport/',400],['/en/hakkimizda/',1500],['/en/guides/rome-with-kids/',1500]];const ham=[];
   for(const [u,enAz] of HAM){let h='';try{h=await(await fetch(BASE+u,{cache:'no-store'})).text();}catch(e){}

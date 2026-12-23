@@ -1,6 +1,6 @@
 # Cep rehberi PDF'leri, 11 dil (22.12.2026): yayın canlıya çıkınca içeriği değişen PDF'leri üretip GitHub sürüm dosyalarına (cep-<dil>) yükler.
 # Site paketi büyümez (Pages sınırı 1 GB) ve yayın PDF'leri beklemez. Ayrıntı: kaynak/rehber/pdf-yukle.js, kaynak/rehber/pdf-uret.js (SURUMLU).
-# Bir koşuda dil başına en çok EN_COK PDF yüklenir (GitHub istek sınırı); kalan varsa saatlik koşu sürdürür, kalan yoksa saatlik koşu hemen biter.
+# Bir koşuda dil başına en çok EN_COK PDF yüklenir (GitHub istek sınırı); kalan varsa koşu kendini yeniden başlatır (saatlik koşu yedektir, kalan yoksa hemen biter).
 name: PDF dilleri
 on:
   workflow_run: { workflows: [Yayin], types: [completed], branches: [main] }
@@ -65,4 +65,4 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           s=$(node kaynak/rehber/pdf-yukle.js yenile) || exit 1; echo "Yayın yenilensin mi: $s"
-          if [ "$s" = evet ]; then gh workflow run yayin.yml --ref main; fi
+          case "$s" in evet) gh workflow run yayin.yml --ref main ;; devam*) gh workflow run pdf-dil.yml --ref main -f diller="${s#devam }" ;; esac

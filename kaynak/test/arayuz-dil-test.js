@@ -5,6 +5,7 @@
 // 4) Priz açıklaması (ör. "evrensel adaptör getir") üstteki kutuda sayfanın dilinde.
 // 5) Yabancı dildeki kaynağın yanında dil kodu (.kdil), sayfanın kendi dili yazılmaz.
 // 6) Acil numarası olmayan ülkede (SS) kutu bunu söyleyen cümleyi gösterir; "1 pasaportes" gibi tekil/çoğul hatası olmaz (RW).
+// 7) Arapçada hikâyenin ilk harfi süs harfi yapılmaz (harf kelimesinden kopuyordu); öbür dillerde süs harfi durur.
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/arayuz-dil-test.js`
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
@@ -38,6 +39,8 @@ for(const L of LANGS){const k=UI[L].withPass;
     const kutu=async iso=>{await s.goto(`${BASE}/${L}/ulke-${iso}/`);await s.waitForSelector('.ilk60',{state:'attached'});await s.waitForFunction(()=>document.querySelectorAll('.zimg, .srcs, .src2').length>3);return s.evaluate(()=>({i:document.querySelector('.ilk60').textContent,b:document.body.textContent}));};
     const kart=oku('veri/ulke-rehber/SS.json').pratik.kart.find(x=>x.k==='acil').v,acil=kart[L]||oku(`veri/ulke-rehber/ceviri/${L}/SS.json`)[kart.en];
     if(!(await kutu('ss')).i.includes(acil))bulgu.push(`${L}: acil numarası olmayan ülkede "${acil}" kutuda yok`);
+    await s.goto(`${BASE}/${L}/ulke-tr/`);const sus=await s.waitForSelector('.zhik .zhtx p',{state:'attached'}).then(p=>p.evaluate(e=>getComputedStyle(e,'::first-letter').float)).catch(()=>null);
+    if(sus!==(L==='ar'?'none':'left'))bulgu.push(`${L}: hikâyenin süs harfi beklenen gibi değil (${sus})`);
     const cogul=((await kutu('rw')).b.match(/(?<![\d.,])1 (pasaportes|passports|Pässe|passeports|paspoorten|passaporti)\b/)||[])[0];
     if(cogul)bulgu.push(`${L}: "${cogul}" tekil olmalı`);
     await c.close();};

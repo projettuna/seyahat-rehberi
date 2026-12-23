@@ -1579,3 +1579,6 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 /* PDF: sayfa sonunda bölünen kutunun kenarı yuvarlak ve boşluklu kalsın; acil numaralar tek parça */
 @media print{.pg .pg-box{-webkit-box-decoration-break:clone;box-decoration-break:clone}.pg .pg-box.pg-big,.pg .pg-box:has(>.pg-acil){break-inside:avoid!important}}
 .cph img[src*="/foto/fr-"]{object-position:50% 14%}
+/* Cep rehberi fiyat kutusu: uzun fiyat sol sütunu ezmesin (Budapeşte, 23.12.2026) */
+.pg-box:not(.pg-acil) table:not(.pg-tab) td.v{white-space:normal;max-width:85mm}
+.pg-box:not(.pg-acil) table:not(.pg-tab) tr:has(>td.v)>td:not(.v){min-width:55mm;hyphens:none}

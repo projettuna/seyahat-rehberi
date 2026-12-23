@@ -667,7 +667,9 @@ function openForm(t){
   // Pasaport dilden tahmin edilmez: sitede seçilen pasaport (localStorage "vt-rota") varsa o gelir, yoksa kullanıcı seçer.
   let pp = ""; try { const r = JSON.parse(localStorage.getItem("vt-rota") || "null"); if (r && r.sel && /^[A-Z]{2}$/.test(r.from||"")) pp = r.from; } catch(e) {}
   form = t ? JSON.parse(JSON.stringify(t)) : {ulke:"", vat:pp, via:[], bas:"", bit:"", ulasim:"ucak"};
-  renderForm(); $("addb").hidden = true;
+  $("addb").hidden = true;
+  if (!D) return; // veri henüz yükleniyor: form, veri gelince render() ile açılır
+  renderForm();
   $("formc").scrollIntoView({block:"start"});
 }
 function closeForm(){ $("formc").hidden = true; $("formc").innerHTML = ""; $("addb").hidden = false; form = null; editing = null; }
@@ -707,7 +709,8 @@ function render(){
   const up = trips.filter(t => daysTo(t.bit || t.bas) >= 0), past = trips.filter(t => daysTo(t.bit || t.bas) < 0);
   $("trips").innerHTML = trips.length ? up.concat(past).map((t,i) => tripCard(t, i===0)).join("") : '<p class="empty">'+esc(U("none"))+'</p>';
   $("notes").innerHTML = ugLink()+'<p>'+esc(U("m1"))+'</p><details class="ot"><summary>'+esc(U("privT"))+'</summary><div class="priv">'+(PRIV[L]||PRIV.en).map(p=>'<p>'+esc(p)+'</p>').join("")+gzLink()+'</div></details><div class="row"><button class="btn sm" id="wipe" type="button">'+esc(U("wipe"))+'</button></div>';
-  if (form) renderForm();
+  // Veri sonradan gelince ya da dil değişince form yeniden çizilir: yazılanlar önce okunur ki silinmesin.
+  if (form) { if ($("tf")) readForm(); renderForm(); $("addb").hidden = true; }
 }
 function setLang(l){ L = UI[l] ? l : "en"; render(); }
 window.onSiteLang = setLang;
@@ -748,6 +751,7 @@ window.addEventListener("vtpwa", () => renderPerm());
   render();
   [trips, consent, done] = await Promise.all([store.get("trips", []), store.get("consent", {}), store.get("done", {})]);
   await loadData();
+  if (!D && form) closeForm(); // veri alınamadı: hata yazısı kalır, düğme geri gelir
   render(); offState();
   const P = PWA(); if (P && P.check && consent.bildirim) P.check();
 })();

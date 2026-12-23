@@ -225,6 +225,17 @@ async function ozellikler(b){
     await f.click('#wipe');await bekle(200);await f.click('#dY');await bekle(500);
     const t2=await f.evaluate(()=>document.body.innerText);if(/gün kaldı/.test(t2))return '"Tüm verilerimi sil" seyahati silmedi';
   });
+  await dene('Seyahatim','Mobil','Veri geç gelirken "Seyahat ekle" çalışıyor, yazılan tarih ve ülke silinmiyor',async()=>{
+    const gec=async r=>{await new Promise(z=>setTimeout(z,1500));await r.continue().catch(()=>{});};
+    try{
+      await p.route('**/veri/seyahatim.json*',gec);await p.goto(BASE+'/tr/seyahatim/');let f=await modul(p);await f.click('#addb');
+      if(!await f.waitForSelector('#fvat',{timeout:8000}).catch(()=>null))return 'Veri gelmeden basılınca form açılmadı';
+      await p.unroute('**/veri/seyahatim.json*',gec);
+      await p.route('**/uyarilar.json*',gec);await p.goto(BASE+'/tr/seyahatim/');f=await modul(p);await f.click('#addb');
+      await f.selectOption('#fvat','TR');await f.selectOption('#fdest','DE');await f.fill('#fbas',`${new Date().getFullYear()+1}-01-10`);await bekle(2500);
+      const v=await f.evaluate(()=>[document.querySelector('#fdest')?.value,document.querySelector('#fbas')?.value]);if(v[0]!=='DE'||!v[1])return 'Uyarılar sonradan gelince form boşaldı: '+v;
+    }finally{await p.unroute('**/veri/seyahatim.json*',gec).catch(()=>{});await p.unroute('**/uyarilar.json*',gec).catch(()=>{});}
+  });
   await dene('Seyahatim','Mobil','Konum: izin metni gösteriliyor, onaydan sonra bulunduğu ülke bulunuyor (Edirne → Türkiye)',async()=>{
     await p.goto(BASE+'/tr/seyahatim/');const f=await modul(p);await f.click('#locB');await bekle(300);
     const t=await f.evaluate(()=>document.body.innerText);if(!/izin veriyorum/i.test(t))return 'İzin metni çıkmadı';

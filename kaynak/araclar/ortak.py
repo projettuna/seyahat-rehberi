@@ -1,10 +1,12 @@
 """Ücretsiz araç sayfaları için ortak kalıp (18.12.2026). Kalıp: aynı dildeki /kunye/ sayfası (baş, kabuk, altbilgi),
 hakkimizda.py ile aynı yöntem. Araç gövdesi <div class="wrap" id="seoblok"> içine yazılır; etkileşim satır içi betikle
-(CSP 'unsafe-inline' izinli, dış kaynak yok). Yalnız TR+EN. Yeni araç türü kaynak/seo/dizin.js TUR listesine eklenmeli."""
+(CSP 'unsafe-inline' izinli, dış kaynak yok). Varsayılan TR+EN; diller=D11 ile 11 dil. Yeni araç türü kaynak/seo/dizin.js TUR listesine eklenmeli."""
 import html, json, os, re, datetime
 BUGUN = datetime.date.today().isoformat()
 
-def sayfa(R, l, slug, t, govde, ld_ek):
+D11 = ('tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja')
+
+def sayfa(R, l, slug, t, govde, ld_ek, diller=('tr', 'en')):
     """t: title, desc, baslik, ana. govde: article içi HTML. ld_ek: @graph'a eklenecek nesneler."""
     s = open(f'{R}/{l}/kunye/index.html', encoding='utf-8').read()
     eT = re.search(r'<title>([^<]*)</title>', s).group(1); eD = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
@@ -12,7 +14,7 @@ def sayfa(R, l, slug, t, govde, ld_ek):
     s = re.sub(r'<link rel="alternate" hreflang="[a-zA-Z-]+" href="https://verotrip\.com/[a-z]{2}/kunye/">\n', '', s)
     s = s.replace(f'/{l}/kunye/"', f'/{l}/{slug}/"').replace(f'/{l}/kunye/</', f'/{l}/{slug}/</')
     s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">', f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">\n' + ''.join(
-        f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in ('tr', 'en')) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
+        f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in diller) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
     url = f"https://verotrip.com/{l}/{slug}/"
     if t.get('tip'):  # araç değil, yazı/toplama sayfası (guides)
         ust = t.get('ust'); yol = [(t['ana'], f"https://verotrip.com/{l}/")] + ([(ust[1], f"https://verotrip.com/{l}/{ust[0]}/")] if ust else []) + [(t['baslik'], url)]
@@ -48,11 +50,17 @@ def sss_yukle(arac, l):
     import os
     return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sss.json'), encoding='utf-8'))[arac][l]
 
-def sitemap(R, slug):
+def yerel(kodlar, tarihler):
+    """Ülke adları ve uzun tarihler 11 dilde (node Intl, uret.js ile aynı adlar): ad[dil][kod], tar[dil][iso]."""
+    import subprocess
+    js = 'const [L,K,T]=JSON.parse(require("fs").readFileSync(0));const ad={},tar={};for(const l of L){const d=new Intl.DisplayNames([l],{type:"region"}),f=new Intl.DateTimeFormat(l==="ar"?"ar-u-nu-latn-ca-gregory":l==="en"?"en-GB":l,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});ad[l]={};tar[l]={};for(const k of K)ad[l][k]=d.of(k);for(const t of T)tar[l][t]=f.format(new Date(t+"T00:00:00Z"))}console.log(JSON.stringify([ad,tar]))'
+    return json.loads(subprocess.run(['node', '-e', js], input=json.dumps([D11, sorted(kodlar), sorted(tarihler)]), capture_output=True, text=True, check=True).stdout)
+
+def sitemap(R, slug, diller=('tr', 'en')):
     sm = open(f'{R}/sitemap.xml', encoding='utf-8').read()
-    alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/"/>' for x in ('tr', 'en'))
+    alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/"/>' for x in diller)
     sm = re.sub(r'<url><loc>https://verotrip\.com/[a-z]{2}/' + re.escape(slug) + r'/</loc>.*?</url>\n', '', sm)
-    yeni = ''.join(f'<url><loc>https://verotrip.com/{l}/{slug}/</loc><lastmod>{BUGUN}</lastmod>{alt}</url>\n' for l in ('tr', 'en'))
+    yeni = ''.join(f'<url><loc>https://verotrip.com/{l}/{slug}/</loc><lastmod>{BUGUN}</lastmod>{alt}</url>\n' for l in diller)
     sm = sm.replace('<url><loc>https://verotrip.com/tr/kunye/</loc>', yeni + '<url><loc>https://verotrip.com/tr/kunye/</loc>', 1)
     open(f'{R}/sitemap.xml', 'w', encoding='utf-8').write(sm)
 

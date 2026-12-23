@@ -1,0 +1,624 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VeroTrip//Rule changes//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VeroTrip: Kural değişikliği takvimi
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:bg-avro-2026-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Bulgaristan: para birimi avro oldu
+DESCRIPTION:Bulgaristan 1 Ocak 2026'da avro bölgesine katıldı. Bulgar 
+ levası artık kullanılmıyor.\nResmî kaynak: https://www.ecb.europa.eu
+ /euro/changeover/bulgaria/html/index.en.html\nSon kontrol: 14 Aralık 202
+ 6
+URL:https://verotrip.com/tr/ne-degisti/#bg-avro-2026-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-bv-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:Türkiye: vizesiz giriş 2 Ocak 2026 tarihinde başladı (Çin)
+DESCRIPTION:Kural bu tarihten beri uygulanıyor. Süre ve istisnalar resm
+ î sayfada yazıyor.\nEtkilenen pasaportlar: Çin\nResmî kaynak: https:/
+ /www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nSon kontrol: 6 Ar
+ alık 2026
+URL:https://verotrip.com/tr/ne-degisti/#tr-2026-01-02-bv-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gb-eta-ucret-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260408
+DTEND;VALUE=DATE:20260409
+SUMMARY:Birleşik Krallık: ETA ücreti 16 sterlinden 20 sterline çıkt
+ ı
+DESCRIPTION:Vizesiz giren yolcuların çoğu bu elektronik izni almak zor
+ unda\; İngiliz ve İrlanda vatandaşları hariç. Yalnız gov.uk/eta ya 
+ da resmî uygulamadan başvur\, daha fazla ücret isteyen siteler resmî 
+ değildir.\nResmî kaynak: https://www.gov.uk/government/publications/vis
+ a-regulations-revised-table/home-office-immigration-and-nationality-fees-
+ 8-april-2026\nSon kontrol: 14 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#gb-eta-ucret-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ees-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:Schengen bölgesi: sınırda parmak izi ve yüz kaydı (EES) tam 
+ olarak başladı
+DESCRIPTION:Kısa süreli gelen AB dışı yolcuların giriş ve çıkı
+ şı artık pasaporta damga yerine dijital olarak kaydediliyor. İlk giri
+ şte parmak izi ve fotoğraf alınır\, sınırda fazladan zaman ayır.\n
+ Resmî kaynak: https://home-affairs.ec.europa.eu/news/entryexit-system-ee
+ s-fully-operational-2026-04-10_en\nSon kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#ees-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-vergi-2026-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:Japonya: çıkış vergisi 1.000 yenden 3.000 yene çıktı
+DESCRIPTION:Vergi Japonya'dan her çıkışta alınır ve genellikle bile
+ t fiyatına eklenir. 2 yaşından küçük çocuklar ödemez. 30 Haziran 
+ 2026'ya kadar kesilen belirli biletlerde eski tutar geçerlidir.\nResmî 
+ kaynak: https://www.mlit.go.jp/kankocho/content/001997101.pdf\nSon kontro
+ l: 16 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#jp-vergi-2026-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:th-30gun-2026-09@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Tayland: vizesiz kalış 30 güne indi
+DESCRIPTION:15 Eylül 2026'dan beri muafiyet listesindeki pasaportlarla t
+ urizm için en fazla 30 gün kalınıyor. İkili anlaşması olan bazı p
+ asaportların süresi farklıdır\; ülke sayfasında kendi pasaportuna b
+ ak.\nResmî kaynak: https://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa_Exempti
+ on_Scheme/PR-eng.pdf\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#th-30gun-2026-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:me-vize-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Karadağ: beş ülkenin vatandaşlarına vize zorunlu oldu
+DESCRIPTION:Geçerli Schengen\, ABD\, Birleşik Krallık\, İrlanda\, Kan
+ ada\, Avustralya\, Yeni Zelanda ya da Japonya vizesi veya bu ülkelerden 
+ oturma izni olanlar 30 güne kadar vizesiz kalabilir\; belge daha önce b
+ itiyorsa o tarihe kadar.\nEtkilenen pasaportlar: Belarus\, Rusya\, Suudi 
+ Arabistan\, Türkiye\, Çin\nResmî kaynak: https://www.gov.me/en/article
+ /montenegro-fully-aligns-its-visa-policy-with-the-european-union-citizens
+ -of-numerous-countries-can-now-apply-for-a-montenegrin-visa\nSon kontrol:
+  14 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#me-vize-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-ebola-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:Amerika Birleşik Devletleri: uçağa binmeden sağlık beyanı i
+ mzalanıyor
+DESCRIPTION:ABD'ye uçan ya da ABD'de aktarma yapan herkes\, son 21 günd
+ e Demokratik Kongo Cumhuriyeti'nde bulunmadığını beyan ediyor. Karar 
+ 17 Aralık 2026'da yenilendi.\nResmî kaynak: https://www.cdc.gov/port-he
+ alth/legal-authorities/attestation-order.html\nSon kontrol: 22 Aralık 20
+ 26
+URL:https://verotrip.com/tr/ne-degisti/#us-ebola-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-12-07-bx-me@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Türkiye: vize zorunluluğu 7 Aralık 2026 tarihinde başladı (K
+ aradağ)
+DESCRIPTION:Kural bu tarihten beri uygulanıyor. Süre ve istisnalar resm
+ î sayfada yazıyor.\nEtkilenen pasaportlar: Karadağ\nResmî kaynak: htt
+ ps://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nSon kontrol: 
+ 6 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#tr-2026-12-07-bx-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-hainan-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Çin: Hainan adasına vizesiz giriş 20 ülkeye daha açıldı
+DESCRIPTION:18 Aralık 2026'dan beri bu pasaportlarla (Niue dahil) Hainan
+  eyaletinde 30 güne kadar vizesiz kalınabilir. Çin'in geri kalanı iç
+ in bu hak geçerli değildir.\nEtkilenen pasaportlar: Bolivya\, Cook Adal
+ arı\, Guyana\, Jamaika\, Kiribati\, Laos\, Mikronezya\, Moldova\, Nauru\
+ , Nepal\, Nikaragua\, Papua Yeni Gine\, Tanzanya\, Timor-Leste\, Trinidad
+  ve Tobago\, Tunus\, Vanuatu\, Zambiya\, Ürdün\nResmî kaynak: https://
+ www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html\nSon kontr
+ ol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#cn-hainan-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-kw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Kuveyt
+ )
+DESCRIPTION:Kuveyt vatandaşları yalnız 31 Aralık 2026'ya kadar vizesi
+ z girebilir\; 1 Ocak 2027'den itibaren vize gerekir.\nEtkilenen pasaportl
+ ar: Kuveyt\nResmî kaynak: https://en.ata.gov.al/2026/12/18/albania-to-en
+ d-visa-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\nSon kontrol: 22 
+ Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#al-2026-12-31-v-kw
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-qa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Katar)
+DESCRIPTION:Katar vatandaşları yalnız turizm amacıyla 15 Nisan 2026 i
+ le 31 Aralık 2026 arasında vizesiz girebilir.\nEtkilenen pasaportlar: K
+ atar\nResmî kaynak: https://punetejashtme.gov.al/en/regjimi-i-vizave-per
+ -te-huajt/\nSon kontrol: 6 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#al-2026-12-31-v-qa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-sa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Suudi 
+ Arabistan)
+DESCRIPTION:Suudi Arabistan vatandaşları 15.04.2026–31.12.2026 arası
+ nda yalnız turizm amacıyla vizesiz girebilir.\nEtkilenen pasaportlar: S
+ uudi Arabistan\nResmî kaynak: https://punetejashtme.gov.al/en/regjimi-i-
+ vizave-per-te-huajt/\nSon kontrol: 6 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#al-2026-12-31-v-sa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2026 tarihine kadar
+DESCRIPTION:Turistik geçici muafiyet 31 Aralık 2026'ya kadar geçerli\;
+  2027 için uzatma 22 Aralık 2026 itibarıyla açıklanmadı. Kalış s
+ üresi en çok 30 gün.\nEtkilenen pasaportlar: Avustralya\, Avusturya\, 
+ Belçika\, Birleşik Krallık\, Bulgaristan\, Danimarka\, Estonya\, Finla
+ ndiya\, Fransa\, Hollanda\, Hırvatistan\, Kıbrıs\, Letonya\, Liechtens
+ tein\, Litvanya\, Lüksemburg\, Macaristan\, Malta\, Monako\, Norveç\, P
+ olonya\, Portekiz\, Romanya\, Slovakya\, Slovenya\, Yeni Zelanda\, Yunani
+ stan\, Çekya\, İrlanda\, İspanya\, İsveç\, İsviçre\, İtalya\, İz
+ landa\nResmî kaynak: https://www.immigration.gov.mn/articles/537\nSon ko
+ ntrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2026 tarihine kadar (Güne
+ y Kore)
+DESCRIPTION:Turistik geçici muafiyet 31 Aralık 2026'ya kadar geçerli\;
+  2027 için uzatma 22 Aralık 2026 itibarıyla açıklanmadı. Kalış s
+ üresi en çok 90 gün.\nEtkilenen pasaportlar: Güney Kore\nResmî kayna
+ k: https://en.consul.mn/visa/c/83\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#mn-2026-12-31-v-kr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-2026-12-31-v-in@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Malezya: vizesiz giriş 31 Aralık 2026 tarihine kadar (Hindistan
+ )
+DESCRIPTION:Vize muafiyeti 31 Aralık 2026'da bitiyor. 1 Ocak 2027'den it
+ ibaren vize yola çıkmadan malaysiavisa.imi.gov.my üzerinden alınmalı
+ . Kalış süresi en çok 30 gün.\nEtkilenen pasaportlar: Hindistan\nRes
+ mî kaynak: https://www.kln.gov.my/web/ind_mumbai/post/notice-of-visa-fac
+ ility-for-indian-nationals\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#my-2026-12-31-v-in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aw-trip-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Aruba: ED Card kalkıyor\, TRIP Aruba izni geliyor
+DESCRIPTION:Aruba'da oturmayan yolcular izni trip.aw adresinden alır. U
+ çakla gelenler 20 ABD doları sürdürülebilirlik ücreti öder\, 8 ya
+ şından küçük çocuklar ödemez. Daha önce alınan ED Card 7 Ocak 20
+ 27'ye kadar kabul edilir.\nResmî kaynak: https://www.aruba.com/us/news/a
+ ruba-introduces-trip-aruba-new-travel-authorization-system-replaces-ed-ca
+ rd\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#aw-trip-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mx-ucret-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Meksika: ziyaretçi giriş harcı 1.158 pesoya çıkıyor
+DESCRIPTION:Çalışma izni olmayan ziyaretçinin harcı 1 Ocak 2027'de 1
+ .158 Meksika pesosu oluyor. Uçakla gelenlerde bu tutar çoğunlukla bile
+ t fiyatının içindedir. Normal vize ücreti de 1.639\,80 peso oluyor.\n
+ Resmî kaynak: https://dof.gob.mx/nota_detalle_popup.php?codigo=5803759\n
+ Son kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#mx-ucret-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-adres-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Amerika Birleşik Devletleri: 30 gün ve daha uzun kalan ziyaret
+ çi adres değişikliğini bildirecek
+DESCRIPTION:8 Ocak 2027'den itibaren ESTA ile gelenler dahil\, ülkede 30
+  gün ya da daha uzun kalan yabancılar adresleri değişince 10 gün iç
+ inde USCIS'e bildirmek zorunda. A ve G vizeliler hariç.\nResmî kaynak: 
+ https://content.govdelivery.com/accounts/USDHSCIS/bulletins/435b6e7\nSon 
+ kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#us-adres-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ua-2027-01-30-v-gb@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Ukrayna: vizesiz giriş 30 Ocak 2027 tarihine kadar (Birleşik Kr
+ allık)
+DESCRIPTION:30 Ocak 2027'ye kadar vizesiz: 180 günde 90 güne kadar (Ukr
+ ayna'nın teyidi\, GOV.UK).\nEtkilenen pasaportlar: Birleşik Krallık\nR
+ esmî kaynak: https://www.gov.uk/foreign-travel-advice/ukraine/entry-requ
+ irements\nSon kontrol: 11 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#ua-2027-01-30-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-guangzhou-2027-02@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Çin: Hainan'a vizesiz gidenler Guangzhou üzerinden de girebilec
+ ek
+DESCRIPTION:Hainan'a 30 güne kadar vizesiz girebilen 81 ülkenin vatanda
+ şları giriş işlemini Guangzhou Baiyun Havalimanı'nda yapıp 24 saat 
+ içinde iç hat uçağıyla Hainan'a geçebilecek. Vizesiz hak yalnız Ha
+ inan eyaleti içindir.\nEtkilenen pasaportlar: Almanya\, Amerika Birleşi
+ k Devletleri\, Arjantin\, Arnavutluk\, Avustralya\, Avusturya\, Belarus\,
+  Belçika\, Birleşik Arap Emirlikleri\, Birleşik Krallık\, Bolivya\, B
+ osna-Hersek\, Brezilya\, Brunei\, Bulgaristan\, Cook Adaları\, Danimarka
+ \, Endonezya\, Estonya\, Filipinler\, Finlandiya\, Fransa\, Guyana\, Gün
+ ey Kore\, Hollanda\, Hırvatistan\, Jamaika\, Japonya\, Kanada\, Karadağ
+ \, Katar\, Kazakistan\, Kiribati\, Kuzey Makedonya\, Kıbrıs\, Kırgızi
+ stan\, Laos\, Letonya\, Litvanya\, Lüksemburg\, Macaristan\, Malezya\, M
+ alta\, Meksika\, Mikronezya\, Moldova\, Monako\, Nauru\, Nepal\, Nikaragu
+ a\, Norveç\, Papua Yeni Gine\, Polonya\, Portekiz\, Romanya\, Rusya\, Si
+ ngapur\, Slovakya\, Slovenya\, Sırbistan\, Tanzanya\, Tayland\, Timor-Le
+ ste\, Trinidad ve Tobago\, Tunus\, Ukrayna\, Vanuatu\, Vietnam\, Yeni Zel
+ anda\, Yunanistan\, Zambiya\, Çekya\, Ürdün\, İrlanda\, İspanya\, İ
+ sveç\, İsviçre\, İtalya\, İzlanda\, Şili\nResmî kaynak: https://ww
+ w.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html\nSon kontrol
+ : 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#cn-guangzhou-2027-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-02-v-hk@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Azerbaycan: vizesiz giriş 2 Şubat 2027 tarihine kadar (Çin Hon
+ g Kong ÖİB\, Çin Makao ÖİB)
+DESCRIPTION:Tek taraflı muafiyet 2 Şubat 2026 ile 2 Şubat 2027 arasın
+ da geçerli\; en çok 3 giriş\, her biri en çok 30 gün.\nEtkilenen pas
+ aportlar: Çin Hong Kong ÖİB\, Çin Makao ÖİB\nResmî kaynak: https:/
+ /mfa.gov.az/en/category/visa/visa-free-countries\nSon kontrol: 22 Aralık
+  2026
+URL:https://verotrip.com/tr/ne-degisti/#az-2027-02-02-v-hk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-15-v-bh@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Azerbaycan: vizesiz giriş 15 Şubat 2027 tarihine kadar
+DESCRIPTION:Tek taraflı muafiyet 15 Şubat 2026 ile 15 Şubat 2027 aras
+ ında geçerli\; en çok 3 giriş\, her biri en çok 30 gün.\nEtkilenen 
+ pasaportlar: Bahreyn\, Kuveyt\, Suudi Arabistan\, Umman\nResmî kaynak: h
+ ttps://mfa.gov.az/en/category/visa/visa-free-countries\nSon kontrol: 22 A
+ ralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-07-01-v-jp@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Azerbaycan: vizesiz giriş 1 Temmuz 2027 tarihine kadar (Güney K
+ ore\, Japonya)
+DESCRIPTION:Tek taraflı muafiyet 1 Temmuz 2026 ile 1 Temmuz 2027 arasın
+ da geçerli\; en çok 3 giriş\, her biri en çok 30 gün.\nEtkilenen pas
+ aportlar: Güney Kore\, Japonya\nResmî kaynak: https://mfa.gov.az/en/cat
+ egory/visa/visa-free-countries\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#az-2027-07-01-v-jp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kz-eta-2027-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Kazakistan: vizesiz yolculara elektronik izin (ETA) zorunlu oluyo
+ r
+DESCRIPTION:1 Temmuz 2027'den itibaren vizesiz gelen yolculardan ETA iste
+ necek\; izni olmayan sınırdan çevrilebilir. Başvuru girişten en az 7
+ 2 saat önce yapılır\, izin 180 gün geçerlidir. 16 yaşından küçü
+ kler\, 65 yaş ve üstü ile havalimanında aktarma yapanlar dahil bazı 
+ gruplar muaftır.\nResmî kaynak: https://www.gov.uk/foreign-travel-advic
+ e/kazakhstan/entry-requirements\nSon kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#kz-eta-2027-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tw-2027-07-31-v-bn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Tayvan: vizesiz giriş 31 Temmuz 2027 tarihine kadar (Brunei\, Fi
+ lipinler\, Tayland)
+DESCRIPTION:Muafiyet 31 Temmuz 2027'ye kadar geçerli. Otel rezervasyonu\
+ , dönüş bileti ve yeterli para gösterilmeli\; pasaport en az 6 ay ge
+ çerli olmalı. Kalış süresi en çok 14 gün.\nEtkilenen pasaportlar: 
+ Brunei\, Filipinler\, Tayland\nResmî kaynak: https://www.boca.gov.tw/cp-
+ 149-4486-7785a-2.html\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#tw-2027-07-31-v-bn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-08-01-v-ba@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Azerbaycan: vizesiz giriş 1 Ağustos 2027 tarihine kadar (Bosna-
+ Hersek\, Singapur)
+DESCRIPTION:Tek taraflı muafiyet 1 Ağustos 2026 ile 1 Ağustos 2027 ara
+ sında geçerli\; en çok 3 giriş\, her biri en çok 30 gün.\nEtkilenen
+  pasaportlar: Bosna-Hersek\, Singapur\nResmî kaynak: https://mfa.gov.az/
+ en/category/visa/visa-free-countries\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#az-2027-08-01-v-ba
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-10-15-v-vn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Rusya: vizesiz giriş 15 Ekim 2027 tarihine kadar (Vietnam)
+DESCRIPTION:Umuma mahsus Vietnam pasaportuyla 30 güne kadar vizesiz: ziy
+ aret\, iş ve turizm\; bilim\, kültür\, ekonomi ve spor etkinlikleri il
+ e transit için. Çalışma\, eğitim ve ikamet için vize gerekir. Geçi
+ ci düzenleme\, 15 Ekim 2026'dan 15 Ekim 2027'ye kadar geçerli.\nEtkilen
+ en pasaportlar: Vietnam\nResmî kaynak: http://en.kremlin.ru/acts/news/80
+ 977\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#ru-2027-10-15-v-vn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Belarus: vizesiz giriş 31 Aralık 2027 tarihine kadar
+DESCRIPTION:31 Aralık 2027'ye kadar vizesiz: kara ve demir yolu sınır 
+ kapılarından girişte her ziyarette 30 güne\, bir takvim yılında top
+ lam 90 güne kadar. Havalimanlarından vizesiz giriş düzeni ayrıca yü
+ rürlüktedir. Diplomatik ve hizmet pasaportlarını kapsamaz.\nEtkilenen
+  pasaportlar: Almanya\, Andorra\, Avusturya\, Belçika\, Birleşik Krall
+ ık\, Bosna-Hersek\, Bulgaristan\, Danimarka\, Estonya\, Finlandiya\, Fra
+ nsa\, Hollanda\, Hırvatistan\, Kuzey Makedonya\, Kıbrıs\, Liechtenstei
+ n\, Lüksemburg\, Macaristan\, Malta\, Monako\, Norveç\, Portekiz\, Roma
+ nya\, San Marino\, Slovakya\, Slovenya\, Vatikan\, Yunanistan\, Çekya\, 
+ İrlanda\, İspanya\, İsveç\, İsviçre\, İtalya\, İzlanda\nResmî ka
+ ynak: https://mfa.gov.by/en/visa/freemove/europe/\nSon kontrol: 22 Aralı
+ k 2026
+URL:https://verotrip.com/tr/ne-degisti/#by-2027-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-lt@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Belarus: vizesiz giriş 31 Aralık 2027 tarihine kadar (Letonya\,
+  Litvanya\, Polonya)
+DESCRIPTION:31 Aralık 2027'ye kadar vizesiz: kara ve demir yolu sınır 
+ kapılarından girişte her ziyarette 90 güne\, bir takvim yılında top
+ lam 90 güne kadar. Havalimanlarından vizesiz giriş düzeni ayrıca yü
+ rürlüktedir. Diplomatik ve hizmet pasaportlarını kapsamaz.\nEtkilenen
+  pasaportlar: Letonya\, Litvanya\, Polonya\nResmî kaynak: https://mfa.go
+ v.by/en/visa/freemove/europe/\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#by-2027-12-31-v-lt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-parmak-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Çin: kısa süreli vizede parmak izi muafiyeti bu tarihe kadar
+DESCRIPTION:Vize gerektiren yolcularda\, 180 güne kadar kalış için ya
+ pılan başvurularda parmak izi alınmıyor. Duyuru Çin'in Birleşik Kra
+ llık Büyükelçiliği'nindir\; başvuracağın temsilciliğin duyurusun
+ a da bak.\nResmî kaynak: https://gb.china-embassy.gov.cn/eng/visa/notice
+ /202612/t20261212_12078511.htm\nSon kontrol: 21 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#cn-parmak-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Dominik Cumhuriyeti: pasaport süresinde kolaylık bu tarihe kada
+ r geçerli
+DESCRIPTION:Bu pasaportları taşıyan turistlerde pasaportun yalnız kal
+ ış boyunca geçerli olması yetiyor\; genel kural 6 ay. Göçmenlik ida
+ resi sürenin 31 Aralık 2027'ye uzadığını sayfasındaki cevaplarınd
+ a yazdı\, sayfanın ana metni ise hâlâ 2026 diyor. Gitmeden kontrol et
+ .\nEtkilenen pasaportlar: Almanya\, Amerika Birleşik Devletleri\, Arjant
+ in\, Avusturya\, Belçika\, Birleşik Krallık\, Brezilya\, Bulgaristan\,
+  Danimarka\, Ekvador\, Estonya\, Finlandiya\, Fransa\, Hollanda\, Hırvat
+ istan\, Kanada\, Kolombiya\, Kıbrıs\, Letonya\, Litvanya\, Lüksemburg\
+ , Macaristan\, Malta\, Polonya\, Portekiz\, Romanya\, Slovakya\, Slovenya
+ \, Yunanistan\, Çekya\, İrlanda\, İspanya\, İsveç\, İtalya\, Şili\
+ nResmî kaynak: https://migracion.gob.do/en/dgm-announces-extension-simpl
+ ifying-entry-for-tourists-starting-december-1st/\nSon kontrol: 23 Aralık
+  2026
+URL:https://verotrip.com/tr/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Güney Kore: K-ETA muafiyeti 31 Aralık 2027 tarihine kadar
+DESCRIPTION:Vize gerekmez. K-ETA 31 Aralık 2027'ye kadar gerekmez (geçi
+ ci muafiyet). Kalış süresi en çok 90 gün.\nEtkilenen pasaportlar: Al
+ manya\, Amerika Birleşik Devletleri\, Avustralya\, Avusturya\, Belçika\
+ , Birleşik Krallık\, Danimarka\, Finlandiya\, Fransa\, Hollanda\, Japon
+ ya\, Liechtenstein\, Norveç\, Polonya\, Singapur\, Tayvan\, Yeni Zelanda
+ \, Çin Hong Kong ÖİB\, Çin Makao ÖİB\, İrlanda\, İspanya\, İsve
+ ç\, İsviçre\, İtalya\nResmî kaynak: https://www.k-eta.go.kr/portal/b
+ oard/viewboarddetail.do?bbsSn=332884\nSon kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#kr-2027-12-31-k-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-ca@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Güney Kore: K-ETA muafiyeti 31 Aralık 2027 tarihine kadar (Kana
+ da)
+DESCRIPTION:Vize gerekmez. K-ETA 31 Aralık 2027'ye kadar gerekmez (geçi
+ ci muafiyet). Kalış 6 aya kadar.\nEtkilenen pasaportlar: Kanada\nResmî
+  kaynak: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=33
+ 2884\nSon kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Rusya: vizesiz giriş 31 Aralık 2027 tarihine kadar (Çin)
+DESCRIPTION:Umuma mahsus Çin pasaportuyla 30 güne kadar vizesiz: turizm
+ \, ziyaret\, iş\, bilim\, kültür ve spor etkinlikleri ile transit içi
+ n. Geçici düzenleme\, 31 Aralık 2027'ye kadar geçerli.\nEtkilenen pas
+ aportlar: Çin\nResmî kaynak: http://en.kremlin.ru/acts/news/80315\nSon 
+ kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-03-14-v-de@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:Vietnam: vizesiz giriş 14 Mart 2028 tarihine kadar
+DESCRIPTION:Tek taraflı vize muafiyeti\, 14.03.2028'e kadar. Kalış sü
+ resi en çok 45 gün.\nEtkilenen pasaportlar: Almanya\, Birleşik Krallı
+ k\, Danimarka\, Finlandiya\, Fransa\, Güney Kore\, Japonya\, Norveç\, R
+ usya\, İspanya\, İsveç\, İtalya\nResmî kaynak: https://mofa.gov.vn/t
+ in-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html\nSo
+ n kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#vn-2028-03-14-v-de
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-08-14-v-be@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280814
+DTEND;VALUE=DATE:20280815
+SUMMARY:Vietnam: vizesiz giriş 14 Ağustos 2028 tarihine kadar
+DESCRIPTION:Tek taraflı muafiyet 14 Ağustos 2028'e kadar geçerli. Kal
+ ış süresi en çok 45 gün.\nEtkilenen pasaportlar: Belçika\, Bulgaris
+ tan\, Hollanda\, Hırvatistan\, Lüksemburg\, Macaristan\, Polonya\, Roma
+ nya\, Slovakya\, Slovenya\, Çekya\, İsviçre\nResmî kaynak: https://vi
+ etnam.travel/plan-your-trip/visa-requirements\nSon kontrol: 22 Aralık 20
+ 26
+URL:https://verotrip.com/tr/ne-degisti/#vn-2028-08-14-v-be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:br-2028-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Brezilya: vizesiz giriş 31 Aralık 2028 tarihine kadar (Çin)
+DESCRIPTION:Brezilya\, Çin vatandaşlarına kısa süreli kalışlarda v
+ ize muafiyetini 31 Aralık 2028'e kadar uzattı: turizm\, iş\, aile ziya
+ reti\, kültür\, sanat ve spor etkinlikleri ile konferans ve toplantıla
+ r için 30 güne kadar kalış.\nEtkilenen pasaportlar: Çin\nResmî kayn
+ ak: https://www.gov.br/turismo/pt-br/assuntos/noticias/extensao-da-isenca
+ o-reciproca-de-vistos-entre-brasil-e-china-nota-conjunta-mtur-mre\nSon ko
+ ntrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#br-2028-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-2028-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Çin: vizesiz giriş 31 Aralık 2028 tarihine kadar
+DESCRIPTION:Umuma mahsus pasaportlar için tek taraflı vize muafiyeti\, 
+ 31 Aralık 2028'e kadar: iş\, turizm\, akraba ve arkadaş ziyareti\, de
+ ğişim ve transit amacıyla 30 güne kadar kalış.\nEtkilenen pasaportl
+ ar: Almanya\, Andorra\, Arjantin\, Avustralya\, Avusturya\, Bahreyn\, Bel
+ çika\, Birleşik Krallık\, Brezilya\, Bulgaristan\, Danimarka\, Estonya
+ \, Finlandiya\, Fransa\, Güney Kore\, Hollanda\, Hırvatistan\, Japonya\
+ , Kanada\, Karadağ\, Kuveyt\, Kuzey Makedonya\, Kıbrıs\, Letonya\, Lie
+ chtenstein\, Lüksemburg\, Macaristan\, Malta\, Monako\, Norveç\, Peru\,
+  Polonya\, Portekiz\, Romanya\, Rusya\, Slovakya\, Slovenya\, Suudi Arabi
+ stan\, Umman\, Uruguay\, Yeni Zelanda\, Yunanistan\, İrlanda\, İspanya\
+ , İsveç\, İsviçre\, İtalya\, İzlanda\, Şili\nResmî kaynak: https:
+ //toronto.china-consulate.gov.cn/eng/zytzxx/202612/t20261202_12071291.htm
+ \nSon kontrol: 6 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#cn-2028-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

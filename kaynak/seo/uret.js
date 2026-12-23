@@ -474,6 +474,8 @@ write('llms.txt', [
   '- [Visa-free map](' + SITE + '/en/visa-free-map/): the same data on a world map',
   '- [Visa-free together](' + SITE + '/en/visa-free-together/): countries a group with different passports can all enter visa-free',
   '- [Open visa data](' + SITE + '/en/open-visa-data/): CSV and JSON, CC BY 4.0, source and check date on every row',
+  '- [Passport validity checker](' + SITE + '/en/passport-validity/): how long a passport must be valid in 202 countries, with source and check date',
+  '- [Travel rule change calendar](' + SITE + '/en/ne-degisti/): dated changes to visa, entry permit and fee rules, also as RSS and iCalendar',
   '- [Digital arrival cards](' + SITE + '/en/digital-arrival-cards/): official entry form address, timing and fee for 36 countries',
   '- [Schengen visa refusal rates](' + SITE + '/en/schengen-visa-refusal-rates/): official 2025 European Commission data by country and consulate of application',
   '- [Schengen 90/180 calculator](' + SITE + '/en/schengen-90-180/): days used and days left',

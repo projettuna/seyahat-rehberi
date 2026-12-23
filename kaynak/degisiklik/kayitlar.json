@@ -1,47 +1,758 @@
 {
- "_not": "Ne değişti sayfasının kayıtları. Her kayıt resmî kaynakla doğrulanır; teyitsiz bilgi girmez. Üretim: python3 kaynak/degisiklik/uret.py (depo kökünde). tarih = kuralın yürürlük ya da duyuru tarihi; tur: vize | ucret | para | uyari | site.",
- "son_kontrol": "2026-12-14",
+ "vize_kontrol": {
+  "al-2026-12-31-v-kw": "2026-12-22",
+  "br-2028-12-31-v-cn": "2026-12-22"
+ },
+ "_not": "Kural değişikliği takvimi (/<dil>/ne-degisti/). Her kayıt resmî kaynaktan okunur; kontrol = kaynağın okunduğu gün. tarih = yürürlük ya da bitiş günü; belirsiz = kesin gün yok (tarih yalnız sıralama için). p = '*' ya da etkilenen pasaportlar. Tarihli vize muafiyetleri buraya yazılmaz, uret.py onları veri/rotalar'dan kendisi alır.",
  "kayitlar": [
   {
-   "id": "bb-abd-uyari-2026-12",
-   "tarih": "2026-12-11",
-   "tur": "uyari",
-   "ulke": "BB",
-   "baslik": {
-    "tr": "Barbados: ABD seyahat uyarısı Seviye 2",
-    "en": "Barbados: US travel advisory at Level 2"
+   "id": "kz-eta-2027-07",
+   "tarih": "2027-07-01",
+   "tur": "izin",
+   "ulke": "KZ",
+   "p": "*",
+   "b": {
+    "tr": "vizesiz yolculara elektronik izin (ETA) zorunlu oluyor",
+    "en": "electronic travel authorisation (ETA) becomes mandatory for visa-free visitors",
+    "de": "elektronische Reisegenehmigung (ETA) wird für visumfreie Reisende Pflicht",
+    "fr": "l’autorisation de voyage électronique (ETA) devient obligatoire pour les voyageurs sans visa",
+    "nl": "elektronische reistoestemming (ETA) wordt verplicht voor visumvrije reizigers",
+    "es": "la autorización electrónica (ETA) pasa a ser obligatoria para quienes viajan sin visado",
+    "it": "l’autorizzazione elettronica (ETA) diventa obbligatoria per chi viaggia senza visto",
+    "ru": "электронное разрешение (ETA) становится обязательным для безвизовых гостей",
+    "ar": "التصريح الإلكتروني (ETA) يصبح إلزاميًا للمسافرين المعفين من التأشيرة",
+    "zh": "免签旅客须办理电子旅行许可（ETA）",
+    "ja": "ビザ免除の旅行者に電子渡航認証（ETA）が必須に"
    },
-   "metin": {
-    "tr": "ABD Dışişleri Bakanlığı Barbados için seyahat uyarısını 11 Aralık 2026'da Seviye 2'de (\"Exercise Increased Caution\", daha dikkatli olun) yayımladı. Bu bir giriş kuralı değil, ABD hükümetinin güvenlik tavsiyesidir; gitmeden önce kendi ülkenizin güncel uyarısına da bakın.",
-    "en": "On 11 December 2026 the US Department of State issued its Barbados travel advisory at Level 2 (\"Exercise Increased Caution\"). It is a safety advisory from the US government, not an entry rule; check your own government's current advice before you go."
-   },
-   "etkilenen": {
-    "tr": "Tüm yolcular (ABD hükümetinin tavsiyesi)",
-    "en": "All travellers (US government advice)"
+   "m": {
+    "tr": "1 Temmuz 2027'den itibaren vizesiz gelen yolculardan ETA istenecek; izni olmayan sınırdan çevrilebilir. Başvuru girişten en az 72 saat önce yapılır, izin 180 gün geçerlidir. 16 yaşından küçükler, 65 yaş ve üstü ile havalimanında aktarma yapanlar dahil bazı gruplar muaftır.",
+    "en": "From 1 July 2027 visa-free visitors need an ETA, and entry can be refused without one. Apply at least 72 hours before you enter; the authorisation is valid for 180 days. Some groups are exempt, including under-16s, people aged 65 and over and airport transit passengers.",
+    "de": "Ab dem 1. Juli 2027 brauchen visumfreie Reisende eine ETA; ohne sie kann die Einreise verweigert werden. Der Antrag muss mindestens 72 Stunden vor der Einreise gestellt werden, die Genehmigung gilt 180 Tage. Einige Gruppen sind befreit, darunter Kinder unter 16, Personen ab 65 und Transitreisende am Flughafen.",
+    "fr": "À partir du 1er juillet 2027, les voyageurs dispensés de visa doivent avoir une ETA ; sans elle, l’entrée peut être refusée. La demande se fait au moins 72 heures avant l’entrée ; l’autorisation est valable 180 jours. Certains groupes en sont exemptés, dont les moins de 16 ans, les personnes de 65 ans et plus et les passagers en transit à l’aéroport.",
+    "nl": "Vanaf 1 juli 2027 hebben visumvrije reizigers een ETA nodig; zonder ETA kan de toegang worden geweigerd. Vraag de ETA minstens 72 uur voor aankomst aan; ze is 180 dagen geldig. Sommige groepen zijn vrijgesteld, zoals kinderen onder 16, mensen van 65 en ouder en transitpassagiers op de luchthaven.",
+    "es": "Desde el 1 de julio de 2027 los viajeros exentos de visado necesitan una ETA; sin ella se les puede denegar la entrada. Se solicita al menos 72 horas antes de entrar y vale 180 días. Algunos grupos están exentos, como los menores de 16 años, las personas de 65 años o más y los pasajeros en tránsito en el aeropuerto.",
+    "it": "Dal 1° luglio 2027 chi viaggia senza visto deve avere l’ETA; senza, l’ingresso può essere rifiutato. La domanda va fatta almeno 72 ore prima dell’ingresso; l’autorizzazione vale 180 giorni. Alcuni gruppi sono esenti, tra cui i minori di 16 anni, chi ha 65 anni o più e i passeggeri in transito in aeroporto.",
+    "ru": "С 1 июля 2027 года безвизовым путешественникам нужно ETA; без него во въезде могут отказать. Заявление подают не позднее чем за 72 часа до въезда, разрешение действует 180 дней. Некоторые группы освобождены, в том числе дети до 16 лет, люди от 65 лет и транзитные пассажиры в аэропорту.",
+    "ar": "اعتبارًا من 1 يوليو 2027 يحتاج المسافرون المعفون من التأشيرة إلى ETA، وقد يُرفض الدخول من دونه. يُقدَّم الطلب قبل الدخول بـ72 ساعة على الأقل، والتصريح صالح 180 يومًا. تُعفى بعض الفئات، منها من هم دون 16 عامًا ومن بلغوا 65 عامًا فأكثر وركاب العبور في المطار.",
+    "zh": "自2027年7月1日起，免签旅客需持有ETA，否则可能被拒绝入境。须在入境前至少72小时申请，许可有效期180天。部分人群可豁免，包括16岁以下、65岁及以上以及机场过境旅客。",
+    "ja": "2027年7月1日から、ビザ免除の旅行者にはETAが必要で、ない場合は入国を拒否されることがあります。入国の72時間以上前に申請し、認証は180日間有効です。16歳未満、65歳以上、空港での乗り継ぎ客など、免除される人もいます。"
    },
    "kaynaklar": [
     {
-     "ad": "U.S. Department of State: Travel Advisories",
-     "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
+     "ad": "GOV.UK: Kazakhstan, entry requirements",
+     "url": "https://www.gov.uk/foreign-travel-advice/kazakhstan/entry-requirements"
+    },
+    {
+     "ad": "QazETA, official portal",
+     "url": "https://qazeta.kz/en/eta"
     }
-   ]
+   ],
+   "kontrol": "2026-12-23"
+  },
+  {
+   "id": "mx-ucret-2027-01",
+   "tarih": "2027-01-01",
+   "tur": "ucret",
+   "ulke": "MX",
+   "p": "*",
+   "b": {
+    "tr": "ziyaretçi giriş harcı 1.158 pesoya çıkıyor",
+    "en": "visitor entry fee rises to 1,158 pesos",
+    "de": "Einreisegebühr für Besucher steigt auf 1.158 Pesos",
+    "fr": "le droit d’entrée des visiteurs passe à 1 158 pesos",
+    "nl": "toegangsheffing voor bezoekers stijgt naar 1.158 peso",
+    "es": "el derecho de visitante sube a 1158 pesos",
+    "it": "la tassa d’ingresso per visitatori sale a 1.158 pesos",
+    "ru": "сбор за въезд посетителей повышается до 1158 песо",
+    "ar": "رسم دخول الزوار يرتفع إلى 1158 بيزو",
+    "zh": "访客入境费上调至1158比索",
+    "ja": "訪問者の入国料が1,158ペソに値上げ"
+   },
+   "m": {
+    "tr": "Çalışma izni olmayan ziyaretçinin harcı 1 Ocak 2027'de 1.158 Meksika pesosu oluyor. Uçakla gelenlerde bu tutar çoğunlukla bilet fiyatının içindedir. Normal vize ücreti de 1.639,80 peso oluyor.",
+    "en": "From 1 January 2027 the fee for visitors without permission to work is 1,158 Mexican pesos. For air travellers it is usually included in the ticket price. The ordinary visa fee becomes 1,639.80 pesos.",
+    "de": "Ab dem 1. Januar 2027 beträgt die Gebühr für Besucher ohne Arbeitserlaubnis 1.158 mexikanische Pesos. Bei Flugreisen ist sie meist im Ticketpreis enthalten. Die Gebühr für ein normales Visum beträgt dann 1.639,80 Pesos.",
+    "fr": "Dès le 1er janvier 2027, le droit pour les visiteurs sans permis de travail est de 1 158 pesos mexicains. En avion, il est le plus souvent inclus dans le billet. Le visa ordinaire coûte alors 1 639,80 pesos.",
+    "nl": "Vanaf 1 januari 2027 betalen bezoekers zonder werkvergunning 1.158 Mexicaanse peso. Bij vliegreizen zit dit meestal in de ticketprijs. Een gewoon visum kost dan 1.639,80 peso.",
+    "es": "Desde el 1 de enero de 2027, el derecho para visitantes sin permiso para actividades remuneradas es de 1158 pesos mexicanos. En avión suele ir incluido en el billete. El visado ordinario pasa a 1639,80 pesos.",
+    "it": "Dal 1° gennaio 2027 la tassa per i visitatori senza permesso di lavoro è di 1.158 pesos messicani. Per chi arriva in aereo è di solito inclusa nel biglietto. Il visto ordinario costa 1.639,80 pesos.",
+    "ru": "С 1 января 2027 года сбор для посетителей без права на работу составит 1158 мексиканских песо. У авиапассажиров он обычно включён в цену билета. Обычная виза будет стоить 1639,80 песо.",
+    "ar": "اعتبارًا من 1 يناير 2027 يصبح الرسم على الزوار غير المصرح لهم بالعمل 1158 بيزو مكسيكي. وعادة ما يكون مشمولًا في سعر تذكرة الطيران. ويصبح رسم التأشيرة العادية 1639.80 بيزو.",
+    "zh": "自2027年1月1日起，无工作许可的访客入境费为1158墨西哥比索。乘飞机入境者通常已包含在机票价格中。普通签证费为1639.80比索。",
+    "ja": "2027年1月1日から、就労許可のない訪問者の料金は1,158メキシコペソです。空路の場合は通常航空券に含まれます。一般ビザの手数料は1,639.80ペソになります。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Diario Oficial de la Federación: Ley Federal de Derechos 2027",
+     "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5803759"
+    }
+   ],
+   "kontrol": "2026-12-23"
+  },
+  {
+   "id": "aw-trip-2027-01",
+   "tarih": "2027-01-01",
+   "tur": "izin",
+   "ulke": "AW",
+   "p": "*",
+   "b": {
+    "tr": "ED Card kalkıyor, TRIP Aruba izni geliyor",
+    "en": "the ED Card ends and TRIP Aruba takes over",
+    "de": "die ED Card endet, TRIP Aruba ersetzt sie",
+    "fr": "l’ED Card disparaît, TRIP Aruba la remplace",
+    "nl": "de ED Card stopt, TRIP Aruba komt ervoor in de plaats",
+    "es": "la ED Card desaparece y la sustituye TRIP Aruba",
+    "it": "la ED Card viene sostituita da TRIP Aruba",
+    "ru": "карта ED Card отменяется, её заменяет TRIP Aruba",
+    "ar": "إلغاء بطاقة ED Card واستبدالها بنظام TRIP Aruba",
+    "zh": "ED Card停用，由TRIP Aruba取代",
+    "ja": "ED Cardが廃止され、TRIP Arubaに移行"
+   },
+   "m": {
+    "tr": "Aruba'da oturmayan yolcular izni trip.aw adresinden alır. Uçakla gelenler 20 ABD doları sürdürülebilirlik ücreti öder, 8 yaşından küçük çocuklar ödemez. Daha önce alınan ED Card 7 Ocak 2027'ye kadar kabul edilir.",
+    "en": "Travellers who do not live in Aruba apply at trip.aw. Air passengers pay a US$20 sustainability fee; children under 8 are exempt. ED Cards already issued are accepted until 7 January 2027.",
+    "de": "Wer nicht auf Aruba wohnt, beantragt die Genehmigung auf trip.aw. Fluggäste zahlen 20 US-Dollar Nachhaltigkeitsgebühr, Kinder unter 8 Jahren nicht. Bereits ausgestellte ED Cards gelten bis zum 7. Januar 2027.",
+    "fr": "Les voyageurs qui ne résident pas à Aruba font la demande sur trip.aw. Les passagers aériens paient 20 dollars américains de taxe de durabilité ; les moins de 8 ans en sont exemptés. Les ED Cards déjà délivrées sont acceptées jusqu’au 7 janvier 2027.",
+    "nl": "Reizigers die niet op Aruba wonen vragen de toestemming aan op trip.aw. Vliegreizigers betalen 20 Amerikaanse dollar duurzaamheidsheffing; kinderen onder 8 jaar niet. Al afgegeven ED Cards blijven geldig tot en met 7 januari 2027.",
+    "es": "Quienes no residen en Aruba la solicitan en trip.aw. Los pasajeros aéreos pagan una tasa de sostenibilidad de 20 dólares; los menores de 8 años están exentos. Las ED Card ya emitidas se aceptan hasta el 7 de enero de 2027.",
+    "it": "Chi non risiede ad Aruba fa domanda su trip.aw. Chi arriva in aereo paga 20 dollari di tassa di sostenibilità; i bambini sotto gli 8 anni sono esenti. Le ED Card già emesse sono accettate fino al 7 gennaio 2027.",
+    "ru": "Те, кто не живёт на Арубе, оформляют разрешение на trip.aw. Авиапассажиры платят 20 долларов США экологического сбора, дети до 8 лет освобождены. Уже выданные ED Card принимают до 7 января 2027 года.",
+    "ar": "يقدّم غير المقيمين في أروبا الطلب عبر trip.aw. يدفع القادمون جوًا رسم استدامة قدره 20 دولارًا أمريكيًا، ويُعفى الأطفال دون 8 سنوات. تُقبل بطاقات ED Card الصادرة سابقًا حتى 7 يناير 2027.",
+    "zh": "非阿鲁巴居民须在trip.aw申请。乘飞机入境者需付20美元可持续发展费，8岁以下儿童免付。已签发的ED Card可使用至2027年1月7日。",
+    "ja": "アルバに住んでいない旅行者はtrip.awで申請します。空路の場合は20米ドルの持続可能性料金がかかり、8歳未満は免除されます。発行済みのED Cardは2027年1月7日まで有効です。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Aruba Tourism Authority: TRIP Aruba replaces the ED Card",
+     "url": "https://www.aruba.com/us/news/aruba-introduces-trip-aruba-new-travel-authorization-system-replaces-ed-card"
+    }
+   ],
+   "kontrol": "2026-12-22"
+  },
+  {
+   "id": "us-adres-2027-01",
+   "tarih": "2027-01-08",
+   "tur": "kural",
+   "ulke": "US",
+   "p": "*",
+   "b": {
+    "tr": "30 gün ve daha uzun kalan ziyaretçi adres değişikliğini bildirecek",
+    "en": "visitors staying 30 days or more must report a change of address",
+    "de": "Besucher mit 30 Tagen Aufenthalt oder mehr müssen Adressänderungen melden",
+    "fr": "les visiteurs restant 30 jours ou plus doivent signaler un changement d’adresse",
+    "nl": "bezoekers die 30 dagen of langer blijven moeten een adreswijziging melden",
+    "es": "quienes se queden 30 días o más deben comunicar el cambio de dirección",
+    "it": "chi resta 30 giorni o più deve comunicare il cambio di indirizzo",
+    "ru": "при пребывании от 30 дней нужно сообщать о смене адреса",
+    "ar": "على من يقيم 30 يومًا أو أكثر الإبلاغ عن تغيير العنوان",
+    "zh": "停留30天及以上的访客须申报地址变更",
+    "ja": "30日以上滞在する訪問者は住所変更の届け出が必要に"
+   },
+   "m": {
+    "tr": "8 Ocak 2027'den itibaren ESTA ile gelenler dahil, ülkede 30 gün ya da daha uzun kalan yabancılar adresleri değişince 10 gün içinde USCIS'e bildirmek zorunda. A ve G vizeliler hariç.",
+    "en": "From 8 January 2027, foreign visitors staying 30 days or more, including those on an ESTA, must report a change of address to USCIS within 10 days. A and G visa holders are exempt.",
+    "de": "Ab dem 8. Januar 2027 müssen Ausländer, die 30 Tage oder länger bleiben, auch mit ESTA, eine Adressänderung binnen 10 Tagen der USCIS melden. Inhaber von A- und G-Visa sind ausgenommen.",
+    "fr": "À partir du 8 janvier 2027, les étrangers qui restent 30 jours ou plus, même avec un ESTA, doivent signaler tout changement d’adresse à l’USCIS sous 10 jours. Les titulaires de visas A et G sont exemptés.",
+    "nl": "Vanaf 8 januari 2027 moeten buitenlanders die 30 dagen of langer blijven, ook met een ESTA, een adreswijziging binnen 10 dagen melden bij USCIS. Houders van een A- of G-visum zijn vrijgesteld.",
+    "es": "Desde el 8 de enero de 2027, los extranjeros que se queden 30 días o más, también con ESTA, deben comunicar el cambio de dirección al USCIS en 10 días. Los titulares de visados A y G están exentos.",
+    "it": "Dall’8 gennaio 2027 gli stranieri che restano 30 giorni o più, anche con l’ESTA, devono comunicare il cambio di indirizzo all’USCIS entro 10 giorni. Sono esclusi i titolari di visti A e G.",
+    "ru": "С 8 января 2027 года иностранцы, которые остаются на 30 дней и дольше, в том числе по ESTA, обязаны сообщить USCIS о смене адреса в течение 10 дней. Исключение: владельцы виз A и G.",
+    "ar": "اعتبارًا من 8 يناير 2027 يجب على الأجانب الذين يقيمون 30 يومًا أو أكثر، بمن فيهم حاملو ESTA، إبلاغ USCIS بتغيير العنوان خلال 10 أيام. يُستثنى حاملو تأشيرات A وG.",
+    "zh": "自2027年1月8日起，停留30天及以上的外国人（包括持ESTA者）须在10天内向USCIS申报地址变更。A类和G类签证持有人除外。",
+    "ja": "2027年1月8日から、30日以上滞在する外国人は、ESTAで入国した人も含め、住所変更を10日以内にUSCISへ届け出る必要があります。A・Gビザの所持者は対象外です。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "USCIS: change of address policy, effective 8 January 2027",
+     "url": "https://content.govdelivery.com/accounts/USDHSCIS/bulletins/435b6e7"
+    }
+   ],
+   "kontrol": "2026-12-23"
+  },
+  {
+   "id": "do-pasaport-2027-12",
+   "tarih": "2027-12-31",
+   "tur": "pasaport",
+   "ulke": "DO",
+   "p": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "US",
+    "CA",
+    "GB",
+    "BR",
+    "CL",
+    "AR",
+    "CO",
+    "EC"
+   ],
+   "b": {
+    "tr": "pasaport süresinde kolaylık bu tarihe kadar geçerli",
+    "en": "relaxed passport validity rule runs until this date",
+    "de": "erleichterte Regel zur Passgültigkeit gilt bis zu diesem Tag",
+    "fr": "la règle assouplie sur la validité du passeport s’applique jusqu’à cette date",
+    "nl": "soepele regel voor paspoortgeldigheid geldt tot deze datum",
+    "es": "la norma flexible sobre la vigencia del pasaporte rige hasta esta fecha",
+    "it": "la regola agevolata sulla validità del passaporto vale fino a questa data",
+    "ru": "льготное правило о сроке паспорта действует до этой даты",
+    "ar": "التسهيل الخاص بصلاحية الجواز سارٍ حتى هذا التاريخ",
+    "zh": "护照有效期宽松规定执行至此日",
+    "ja": "パスポート残存期間の緩和措置はこの日まで"
+   },
+   "m": {
+    "tr": "Bu pasaportları taşıyan turistlerde pasaportun yalnız kalış boyunca geçerli olması yetiyor; genel kural 6 ay. Göçmenlik idaresi sürenin 31 Aralık 2027'ye uzadığını sayfasındaki cevaplarında yazdı, sayfanın ana metni ise hâlâ 2026 diyor. Gitmeden kontrol et.",
+    "en": "For tourists with these passports, a passport valid for the length of the stay is enough; the general rule is 6 months. The migration authority confirmed the extension to 31 December 2027 in replies on its page, while the main text there still says 2026. Check before you travel.",
+    "de": "Für Touristen mit diesen Pässen genügt ein Pass, der während des Aufenthalts gültig ist; allgemein gelten 6 Monate. Die Migrationsbehörde hat die Verlängerung bis 31. Dezember 2027 in Antworten auf ihrer Seite bestätigt, im Haupttext steht noch 2026. Prüfe das vor der Reise.",
+    "fr": "Pour les touristes munis de ces passeports, une validité couvrant le séjour suffit ; la règle générale est de 6 mois. Les services de migration ont confirmé la prolongation jusqu’au 31 décembre 2027 dans des réponses sur leur page, dont le texte principal indique encore 2026. Vérifiez avant de partir.",
+    "nl": "Voor toeristen met deze paspoorten volstaat een paspoort dat tijdens het verblijf geldig is; de algemene regel is 6 maanden. De migratiedienst bevestigde de verlenging tot 31 december 2027 in antwoorden op zijn pagina, terwijl de hoofdtekst nog 2026 vermeldt. Controleer dit voor vertrek.",
+    "es": "A los turistas con estos pasaportes les basta con que sea válido durante la estancia; la norma general es de 6 meses. La autoridad migratoria confirmó la prórroga hasta el 31 de diciembre de 2027 en respuestas en su página, cuyo texto principal aún dice 2026. Compruébalo antes de viajar.",
+    "it": "Ai turisti con questi passaporti basta la validità per la durata del soggiorno; la regola generale è di 6 mesi. L’autorità migratoria ha confermato la proroga al 31 dicembre 2027 nelle risposte sulla sua pagina, il cui testo principale riporta ancora 2026. Controlla prima di partire.",
+    "ru": "Туристам с этими паспортами достаточно, чтобы паспорт действовал на время пребывания; общее правило — 6 месяцев. Миграционная служба подтвердила продление до 31 декабря 2027 года в ответах на своей странице, но в основном тексте ещё указан 2026 год. Проверьте перед поездкой.",
+    "ar": "يكفي السياح حاملي هذه الجوازات أن يكون الجواز صالحًا طوال الإقامة، والقاعدة العامة 6 أشهر. أكدت سلطة الهجرة التمديد حتى 31 ديسمبر 2027 في ردود على صفحتها، بينما لا يزال النص الرئيسي يذكر 2026. تحقق قبل السفر.",
+    "zh": "持这些护照的游客，护照在停留期间有效即可；一般规定为6个月。移民局在其页面的回复中确认延长至2027年12月31日，但页面正文仍写2026年。出发前请核实。",
+    "ja": "これらのパスポートを持つ観光客は、滞在中有効であれば足ります。一般のルールは6か月です。移民当局は公式ページの返信で2027年12月31日までの延長を認めましたが、本文はまだ2026年のままです。出発前に確認してください。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Dirección General de Migración: DGM-01-2024, passport validity",
+     "url": "https://migracion.gob.do/en/dgm-announces-extension-simplifying-entry-for-tourists-starting-december-1st/"
+    }
+   ],
+   "kontrol": "2026-12-23"
+  },
+  {
+   "id": "cn-guangzhou-2027-02",
+   "tarih": "2027-02-01",
+   "tur": "vize",
+   "ulke": "CN",
+   "p": [
+    "AT",
+    "BE",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IS",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "MC",
+    "RU",
+    "GB",
+    "IE",
+    "CY",
+    "BG",
+    "RO",
+    "UA",
+    "RS",
+    "HR",
+    "BA",
+    "ME",
+    "MK",
+    "AL",
+    "BY",
+    "NO",
+    "MD",
+    "KR",
+    "JP",
+    "SG",
+    "MY",
+    "TH",
+    "KZ",
+    "PH",
+    "ID",
+    "BN",
+    "AE",
+    "QA",
+    "VN",
+    "KG",
+    "LA",
+    "TL",
+    "NP",
+    "JO",
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "AR",
+    "CL",
+    "TT",
+    "NI",
+    "BO",
+    "GY",
+    "JM",
+    "AU",
+    "NZ",
+    "PG",
+    "CK",
+    "FM",
+    "VU",
+    "NR",
+    "KI",
+    "TN",
+    "TZ",
+    "ZM"
+   ],
+   "b": {
+    "tr": "Hainan'a vizesiz gidenler Guangzhou üzerinden de girebilecek",
+    "en": "visa-free visitors to Hainan can also enter through Guangzhou",
+    "de": "visumfreie Reisende nach Hainan können auch über Guangzhou einreisen",
+    "fr": "les visiteurs sans visa pour Hainan pourront aussi entrer par Guangzhou",
+    "nl": "visumvrije bezoekers van Hainan kunnen ook via Guangzhou binnenkomen",
+    "es": "quienes viajan sin visado a Hainan podrán entrar también por Cantón",
+    "it": "chi va a Hainan senza visto potrà entrare anche da Guangzhou",
+    "ru": "безвизовые гости Хайнаня смогут въезжать и через Гуанчжоу",
+    "ar": "يمكن لزوار هاينان دون تأشيرة الدخول أيضًا عبر غوانزو",
+    "zh": "海南免签旅客可经广州白云机场入境",
+    "ja": "海南島のビザ免除旅行者は広州経由でも入国可能に"
+   },
+   "m": {
+    "tr": "Hainan'a 30 güne kadar vizesiz girebilen 81 ülkenin vatandaşları giriş işlemini Guangzhou Baiyun Havalimanı'nda yapıp 24 saat içinde iç hat uçağıyla Hainan'a geçebilecek. Vizesiz hak yalnız Hainan eyaleti içindir.",
+    "en": "Citizens of the 81 countries that can enter Hainan visa-free for up to 30 days may clear immigration at Guangzhou Baiyun Airport and take a domestic flight to Hainan within 24 hours. The visa-free stay covers Hainan province only.",
+    "de": "Bürger der 81 Länder, die bis zu 30 Tage visumfrei nach Hainan dürfen, können am Flughafen Guangzhou Baiyun einreisen und binnen 24 Stunden per Inlandsflug nach Hainan weiterreisen. Visumfrei ist nur die Provinz Hainan.",
+    "fr": "Les citoyens des 81 pays admis sans visa à Hainan pour 30 jours au plus pourront passer la frontière à l’aéroport de Guangzhou Baiyun et prendre un vol intérieur pour Hainan sous 24 heures. L’exemption ne vaut que pour la province de Hainan.",
+    "nl": "Burgers van de 81 landen die tot 30 dagen visumvrij naar Hainan mogen, kunnen de grens passeren op luchthaven Guangzhou Baiyun en binnen 24 uur met een binnenlandse vlucht naar Hainan reizen. De vrijstelling geldt alleen voor de provincie Hainan.",
+    "es": "Los ciudadanos de los 81 países que pueden entrar sin visado en Hainan hasta 30 días podrán pasar el control en el aeropuerto de Cantón Baiyun y volar a Hainan en 24 horas. La exención solo cubre la provincia de Hainan.",
+    "it": "I cittadini degli 81 paesi ammessi senza visto a Hainan fino a 30 giorni potranno passare la frontiera all’aeroporto di Guangzhou Baiyun e raggiungere Hainan con un volo interno entro 24 ore. L’esenzione vale solo per la provincia di Hainan.",
+    "ru": "Граждане 81 страны, которым разрешён безвизовый въезд на Хайнань до 30 дней, смогут пройти контроль в аэропорту Гуанчжоу Байюнь и в течение 24 часов вылететь внутренним рейсом на Хайнань. Безвизовый режим действует только в провинции Хайнань.",
+    "ar": "يمكن لمواطني 81 بلدًا المسموح لهم بدخول هاينان دون تأشيرة حتى 30 يومًا إنهاء إجراءات الدخول في مطار غوانزو بايون ثم السفر برحلة داخلية إلى هاينان خلال 24 ساعة. الإعفاء يشمل مقاطعة هاينان فقط.",
+    "zh": "可免签入境海南最多30天的81国公民，可在广州白云机场办理入境，并在24小时内乘国内航班前往海南。免签停留仅限海南省内。",
+    "ja": "海南島に30日までビザなしで入れる81か国の国民は、広州白雲空港で入国審査を受け、24時間以内に国内線で海南島へ移動できます。免除は海南省内のみ有効です。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "National Immigration Administration of China: Announcement No. 9 of 2026",
+     "url": "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html"
+    }
+   ],
+   "kontrol": "2026-12-23"
+  },
+  {
+   "id": "cn-hainan-2026-12",
+   "tarih": "2026-12-18",
+   "tur": "vize",
+   "ulke": "CN",
+   "p": [
+    "MD",
+    "LA",
+    "TL",
+    "NP",
+    "JO",
+    "PG",
+    "CK",
+    "FM",
+    "VU",
+    "NR",
+    "KI",
+    "TT",
+    "NI",
+    "BO",
+    "GY",
+    "JM",
+    "TN",
+    "TZ",
+    "ZM"
+   ],
+   "b": {
+    "tr": "Hainan adasına vizesiz giriş 20 ülkeye daha açıldı",
+    "en": "Hainan opens visa-free entry to 20 more countries",
+    "de": "Hainan öffnet die visumfreie Einreise für 20 weitere Länder",
+    "fr": "Hainan ouvre l’entrée sans visa à 20 pays de plus",
+    "nl": "Hainan laat burgers van nog 20 landen visumvrij toe",
+    "es": "Hainan abre la entrada sin visado a 20 países más",
+    "it": "Hainan apre l’ingresso senza visto ad altri 20 paesi",
+    "ru": "безвизовый въезд на Хайнань открыт ещё для 20 стран",
+    "ar": "هاينان تفتح الدخول دون تأشيرة لمواطني 20 بلدًا إضافيًا",
+    "zh": "海南免签入境新增20国",
+    "ja": "海南島のビザ免除に20か国を追加"
+   },
+   "m": {
+    "tr": "18 Aralık 2026'dan beri bu pasaportlarla (Niue dahil) Hainan eyaletinde 30 güne kadar vizesiz kalınabilir. Çin'in geri kalanı için bu hak geçerli değildir.",
+    "en": "Since 18 December 2026, holders of these passports (and of Niue) can stay in Hainan province visa-free for up to 30 days. This does not cover the rest of China.",
+    "de": "Seit dem 18. Dezember 2026 dürfen Inhaber dieser Pässe (auch Niue) bis zu 30 Tage visumfrei in der Provinz Hainan bleiben. Für das übrige China gilt das nicht.",
+    "fr": "Depuis le 18 décembre 2026, les titulaires de ces passeports (et de Niue) peuvent rester sans visa dans la province de Hainan jusqu’à 30 jours. Cela ne vaut pas pour le reste de la Chine.",
+    "nl": "Sinds 18 december 2026 mogen houders van deze paspoorten (en van Niue) tot 30 dagen visumvrij in de provincie Hainan blijven. Dat geldt niet voor de rest van China.",
+    "es": "Desde el 18 de diciembre de 2026, los titulares de estos pasaportes (y de Niue) pueden estar sin visado en la provincia de Hainan hasta 30 días. No vale para el resto de China.",
+    "it": "Dal 18 dicembre 2026 i titolari di questi passaporti (e di Niue) possono restare senza visto nella provincia di Hainan fino a 30 giorni. Non vale per il resto della Cina.",
+    "ru": "С 18 декабря 2026 года владельцы этих паспортов (и паспорта Ниуэ) могут находиться без визы в провинции Хайнань до 30 дней. На остальной Китай это не распространяется.",
+    "ar": "منذ 18 ديسمبر 2026 يمكن لحاملي هذه الجوازات (وكذلك نيوي) البقاء في مقاطعة هاينان دون تأشيرة حتى 30 يومًا. ولا يشمل ذلك بقية الصين.",
+    "zh": "自2026年12月18日起，持这些护照者（包括纽埃）可在海南省免签停留最多30天，不适用于中国其他地区。",
+    "ja": "2026年12月18日から、これらのパスポート（ニウエを含む）の所持者は海南省に30日までビザなしで滞在できます。中国のほかの地域には適用されません。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "National Immigration Administration of China: Announcement No. 9 of 2026",
+     "url": "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html"
+    }
+   ],
+   "kontrol": "2026-12-23"
+  },
+  {
+   "id": "cn-parmak-2027-12",
+   "tarih": "2027-12-31",
+   "tur": "vize",
+   "ulke": "CN",
+   "p": "*",
+   "b": {
+    "tr": "kısa süreli vizede parmak izi muafiyeti bu tarihe kadar",
+    "en": "fingerprint waiver for short-term visas until this date",
+    "de": "keine Fingerabdrücke für Kurzzeitvisa bis zu diesem Tag",
+    "fr": "pas d’empreintes pour les visas de court séjour jusqu’à cette date",
+    "nl": "geen vingerafdrukken voor visa voor kort verblijf tot deze datum",
+    "es": "sin huellas para visados de corta duración hasta esta fecha",
+    "it": "niente impronte per i visti di breve durata fino a questa data",
+    "ru": "без отпечатков пальцев для краткосрочных виз до этой даты",
+    "ar": "إعفاء من بصمات الأصابع للتأشيرات القصيرة حتى هذا التاريخ",
+    "zh": "短期签证免采指纹至此日",
+    "ja": "短期ビザの指紋採取免除はこの日まで"
+   },
+   "m": {
+    "tr": "Vize gerektiren yolcularda, 180 güne kadar kalış için yapılan başvurularda parmak izi alınmıyor. Duyuru Çin'in Birleşik Krallık Büyükelçiliği'nindir; başvuracağın temsilciliğin duyurusuna da bak.",
+    "en": "Travellers who need a visa do not give fingerprints when applying for stays of up to 180 days. The notice comes from the Chinese Embassy in the UK; check the notice of the mission where you apply too.",
+    "de": "Bei Visumanträgen für Aufenthalte bis 180 Tage werden keine Fingerabdrücke genommen. Der Hinweis stammt von der chinesischen Botschaft in Großbritannien; prüfe auch den Hinweis deiner Vertretung.",
+    "fr": "Les demandes de visa pour un séjour de 180 jours au plus se font sans empreintes digitales. L’avis vient de l’ambassade de Chine au Royaume-Uni ; vérifiez aussi celui du poste où vous déposez la demande.",
+    "nl": "Bij visumaanvragen voor een verblijf tot 180 dagen worden geen vingerafdrukken genomen. Het bericht komt van de Chinese ambassade in het VK; bekijk ook het bericht van de post waar je aanvraagt.",
+    "es": "En las solicitudes de visado para estancias de hasta 180 días no se toman huellas. El aviso es de la Embajada de China en el Reino Unido; consulta también el de la representación donde la presentes.",
+    "it": "Per le domande di visto fino a 180 giorni non si prendono le impronte. L’avviso è dell’ambasciata cinese nel Regno Unito; controlla anche quello della sede dove fai domanda.",
+    "ru": "При подаче на визу для пребывания до 180 дней отпечатки пальцев не снимают. Это объявление посольства Китая в Великобритании; проверьте и объявление представительства, куда вы подаёте документы.",
+    "ar": "لا تؤخذ بصمات الأصابع عند طلب تأشيرة لإقامة لا تتجاوز 180 يومًا. الإشعار صادر عن سفارة الصين في المملكة المتحدة؛ راجع أيضًا إشعار البعثة التي ستقدم إليها.",
+    "zh": "申请停留不超过180天的签证无需采集指纹。该通知来自中国驻英国大使馆，请同时查看您递交申请的使领馆通知。",
+    "ja": "180日以内の滞在のビザ申請では指紋を採取しません。これは在英中国大使館の通知です。申請先の公館の通知も確認してください。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Embassy of China in the UK: notice of 11 December 2026",
+     "url": "https://gb.china-embassy.gov.cn/eng/visa/notice/202612/t20261212_12078511.htm"
+    }
+   ],
+   "kontrol": "2026-12-21"
+  },
+  {
+   "id": "etias-2027",
+   "tarih": "2027-06-30",
+   "tur": "izin",
+   "ulke": "EU",
+   "p": "*",
+   "b": {
+    "tr": "ETIAS seyahat izni 2027'nin ikinci çeyreğinde planlanıyor",
+    "en": "ETIAS travel authorisation planned for the second quarter of 2027",
+    "de": "Reisegenehmigung ETIAS für das zweite Quartal 2027 geplant",
+    "fr": "autorisation ETIAS prévue pour le deuxième trimestre 2027",
+    "nl": "reistoestemming ETIAS gepland voor het tweede kwartaal van 2027",
+    "es": "la autorización ETIAS, prevista para el segundo trimestre de 2027",
+    "it": "autorizzazione ETIAS prevista per il secondo trimestre del 2027",
+    "ru": "разрешение ETIAS планируется на второй квартал 2027 года",
+    "ar": "تصريح ETIAS مقرر في الربع الثاني من 2027",
+    "zh": "ETIAS旅行许可计划于2027年第二季度启用",
+    "ja": "渡航認証ETIASは2027年第2四半期に開始予定"
+   },
+   "m": {
+    "tr": "Kesin gün açıklanmadı ve plan değişebilir. ETIAS, Avrupa'ya vizesiz giden AB dışı yolcular için olacak. Şu anda başvuru alınmıyor; şimdi ETIAS sattığını söyleyen siteler resmî değildir.",
+    "en": "No exact day has been announced and the plan can change. ETIAS will apply to non-EU travellers who visit Europe without a visa. No applications are open yet; sites that claim to sell it now are not official.",
+    "de": "Ein genauer Tag steht nicht fest, der Plan kann sich ändern. ETIAS gilt für Reisende von außerhalb der EU, die visumfrei nach Europa kommen. Anträge sind noch nicht möglich; Seiten, die ETIAS schon verkaufen, sind nicht amtlich.",
+    "fr": "Aucun jour précis n’est annoncé et le plan peut changer. L’ETIAS concernera les voyageurs hors UE qui viennent en Europe sans visa. Aucune demande n’est possible pour l’instant ; les sites qui le vendent déjà ne sont pas officiels.",
+    "nl": "Er is geen exacte dag bekend en het plan kan veranderen. ETIAS geldt voor reizigers van buiten de EU die zonder visum naar Europa komen. Aanvragen kan nog niet; sites die ETIAS nu al verkopen zijn niet officieel.",
+    "es": "No se ha anunciado el día exacto y el plan puede cambiar. ETIAS será para viajeros de fuera de la UE que visiten Europa sin visado. Aún no se admiten solicitudes; las webs que ya lo venden no son oficiales.",
+    "it": "Il giorno esatto non è stato annunciato e il piano può cambiare. L’ETIAS riguarderà i viaggiatori extra UE che visitano l’Europa senza visto. Le domande non sono ancora aperte; i siti che lo vendono già non sono ufficiali.",
+    "ru": "Точный день не объявлен, план может измениться. ETIAS понадобится гражданам стран вне ЕС, которые едут в Европу без визы. Заявления пока не принимают; сайты, которые уже продают ETIAS, неофициальные.",
+    "ar": "لم يُعلن يوم محدد وقد تتغير الخطة. سيُطبق ETIAS على المسافرين من خارج الاتحاد الأوروبي الذين يزورون أوروبا دون تأشيرة. لا تُقبل الطلبات حاليًا، والمواقع التي تبيعه الآن ليست رسمية.",
+    "zh": "尚未公布具体日期，计划可能变动。ETIAS适用于免签前往欧洲的非欧盟旅客。目前尚未开放申请，声称现已出售的网站并非官方。",
+    "ja": "正確な日付は未発表で、計画は変わる可能性があります。ETIASはビザなしで欧州を訪れるEU域外の旅行者が対象です。申請はまだ始まっておらず、すでに販売しているサイトは公式ではありません。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "European Commission, COM(2026) 682 final, 1 December 2026",
+     "url": "https://home-affairs.ec.europa.eu/document/download/d918b3e6-038f-4746-994a-c01d8a9ee818_en"
+    },
+    {
+     "ad": "eu-LISA: IT systems and upcoming operations",
+     "url": "https://www.eulisa.europa.eu/news-and-events/news/eu-lisa-briefs-eu-home-affairs-ministers-it-systems-and-upcoming-operational"
+    }
+   ],
+   "kontrol": "2026-12-21",
+   "belirsiz": true
+  },
+  {
+   "id": "th-ucret-2027",
+   "tarih": "2027-06-30",
+   "tur": "ucret",
+   "ulke": "TH",
+   "p": "*",
+   "b": {
+    "tr": "yabancı turistten 450 baht giriş ücreti alınacak",
+    "en": "450-baht entry fee for foreign tourists approved",
+    "de": "450 Baht Einreisegebühr für ausländische Touristen beschlossen",
+    "fr": "un droit d’entrée de 450 bahts pour les touristes étrangers est approuvé",
+    "nl": "toegangsheffing van 450 baht voor buitenlandse toeristen goedgekeurd",
+    "es": "aprobada una tasa de entrada de 450 bat para turistas extranjeros",
+    "it": "approvata una tassa d’ingresso di 450 baht per i turisti stranieri",
+    "ru": "одобрен сбор 450 бат с иностранных туристов",
+    "ar": "إقرار رسم دخول قدره 450 بات على السياح الأجانب",
+    "zh": "批准向外国游客收取450泰铢入境费",
+    "ja": "外国人観光客から450バーツの入国料を徴収へ"
+   },
+   "m": {
+    "tr": "Hükümet kararı onayladı ama başlama günü belli değil: kural Resmî Gazete'de yayımlandıktan 180 gün sonra uçakla gelenler için, bir yıl daha sonra kara ve deniz yoluyla gelenler için başlayacak. 2 yaşından küçükler ve aktarma yolcuları ödemeyecek.",
+    "en": "The Cabinet approved it but there is no start date yet: it begins 180 days after publication in the Royal Gazette for air arrivals and one year later for land and sea. Children under 2 and transit passengers will not pay.",
+    "de": "Das Kabinett hat zugestimmt, ein Starttag steht aber nicht fest: Für Flugreisende beginnt es 180 Tage nach Veröffentlichung im Gesetzblatt, für Land- und Seewege ein Jahr später. Kinder unter 2 Jahren und Transitreisende zahlen nicht.",
+    "fr": "Le gouvernement l’a approuvé, mais la date n’est pas fixée : 180 jours après publication au Journal royal pour les arrivées en avion, un an plus tard par terre et mer. Les moins de 2 ans et les passagers en transit ne paieront pas.",
+    "nl": "De regering keurde het goed, maar er is nog geen startdatum: voor vliegreizigers 180 dagen na publicatie in de staatscourant, over land en zee een jaar later. Kinderen onder 2 jaar en transitpassagiers betalen niet.",
+    "es": "El Gobierno la aprobó, pero no hay fecha: empezará 180 días después de publicarse en la Gaceta Real para llegadas en avión y un año más tarde por tierra y mar. No pagarán los menores de 2 años ni los pasajeros en tránsito.",
+    "it": "Il governo l’ha approvata ma non c’è ancora una data: partirà 180 giorni dopo la pubblicazione sulla Gazzetta reale per chi arriva in aereo e un anno dopo via terra e mare. Esenti i bambini sotto i 2 anni e i passeggeri in transito.",
+    "ru": "Правительство одобрило сбор, но даты нет: для авиапассажиров через 180 дней после публикации в Королевском вестнике, для наземных и морских границ ещё через год. Дети до 2 лет и транзитные пассажиры не платят.",
+    "ar": "وافقت الحكومة عليه لكن موعد البدء غير محدد: يبدأ للقادمين جوًا بعد 180 يومًا من النشر في الجريدة الملكية، وبرًا وبحرًا بعد ذلك بسنة. لا يدفع الأطفال دون سنتين ولا ركاب العبور.",
+    "zh": "内阁已批准，但尚无开始日期：在皇家公报公布180天后先对乘机入境者实施，陆路和海路再晚一年。2岁以下儿童和过境旅客免付。",
+    "ja": "閣議で承認されましたが、開始日は未定です。官報掲載の180日後に空路で始まり、陸路と海路はその1年後です。2歳未満と乗り継ぎ客は対象外です。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Royal Thai Government: Cabinet resolution, 15 December 2026",
+     "url": "https://www.thaigov.go.th/th/news/172309"
+    }
+   ],
+   "kontrol": "2026-12-23",
+   "belirsiz": true
+  },
+  {
+   "id": "us-ebola-2026-11",
+   "tarih": "2026-11-03",
+   "tur": "kural",
+   "ulke": "US",
+   "p": "*",
+   "b": {
+    "tr": "uçağa binmeden sağlık beyanı imzalanıyor",
+    "en": "health declaration required before boarding",
+    "de": "Gesundheitserklärung vor dem Einsteigen nötig",
+    "fr": "déclaration de santé exigée avant l’embarquement",
+    "nl": "gezondheidsverklaring verplicht voor het instappen",
+    "es": "declaración de salud obligatoria antes de embarcar",
+    "it": "dichiarazione sanitaria obbligatoria prima dell’imbarco",
+    "ru": "перед посадкой нужна декларация о здоровье",
+    "ar": "إقرار صحي إلزامي قبل الصعود إلى الطائرة",
+    "zh": "登机前须签署健康声明",
+    "ja": "搭乗前に健康申告が必要"
+   },
+   "m": {
+    "tr": "ABD'ye uçan ya da ABD'de aktarma yapan herkes, son 21 günde Demokratik Kongo Cumhuriyeti'nde bulunmadığını beyan ediyor. Karar 17 Aralık 2026'da yenilendi.",
+    "en": "Everyone flying to or connecting through the US must declare that they have not been in the Democratic Republic of the Congo in the last 21 days. The order was renewed on 17 December 2026.",
+    "de": "Alle, die in die USA fliegen oder dort umsteigen, erklären, dass sie in den letzten 21 Tagen nicht in der Demokratischen Republik Kongo waren. Die Anordnung wurde am 17. Dezember 2026 erneuert.",
+    "fr": "Toute personne prenant un vol vers les États-Unis ou y transitant déclare ne pas avoir séjourné en République démocratique du Congo dans les 21 derniers jours. La mesure a été renouvelée le 17 décembre 2026.",
+    "nl": "Iedereen die naar de VS vliegt of er overstapt, verklaart de laatste 21 dagen niet in de Democratische Republiek Congo te zijn geweest. De maatregel is op 17 december 2026 verlengd.",
+    "es": "Quien vuele a EE. UU. o haga escala allí declara que no ha estado en la República Democrática del Congo en los últimos 21 días. La orden se renovó el 17 de diciembre de 2026.",
+    "it": "Chi vola negli Stati Uniti o vi fa scalo dichiara di non essere stato nella Repubblica Democratica del Congo negli ultimi 21 giorni. L’ordine è stato rinnovato il 17 dicembre 2026.",
+    "ru": "Все, кто летит в США или через США, заявляют, что в последние 21 день не были в Демократической Республике Конго. Приказ продлён 17 декабря 2026 года.",
+    "ar": "على كل من يسافر جوًا إلى الولايات المتحدة أو عبرها أن يقر بأنه لم يكن في جمهورية الكونغو الديمقراطية خلال آخر 21 يومًا. جُدد القرار في 17 ديسمبر 2026.",
+    "zh": "所有飞往美国或在美国转机的旅客须声明过去21天内未到过刚果民主共和国。该命令已于2026年12月17日续期。",
+    "ja": "米国行き、または米国乗り継ぎの全員が、過去21日間にコンゴ民主共和国に滞在していないことを申告します。命令は2026年12月17日に更新されました。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "CDC: attestation order",
+     "url": "https://www.cdc.gov/port-health/legal-authorities/attestation-order.html"
+    }
+   ],
+   "kontrol": "2026-12-22"
+  },
+  {
+   "id": "th-30gun-2026-09",
+   "tarih": "2026-09-15",
+   "tur": "vize",
+   "ulke": "TH",
+   "p": "*",
+   "b": {
+    "tr": "vizesiz kalış 30 güne indi",
+    "en": "visa-exempt stay cut to 30 days",
+    "de": "visumfreier Aufenthalt auf 30 Tage verkürzt",
+    "fr": "séjour sans visa ramené à 30 jours",
+    "nl": "visumvrij verblijf ingekort tot 30 dagen",
+    "es": "la estancia sin visado baja a 30 días",
+    "it": "soggiorno senza visto ridotto a 30 giorni",
+    "ru": "безвизовое пребывание сокращено до 30 дней",
+    "ar": "تقليص الإقامة دون تأشيرة إلى 30 يومًا",
+    "zh": "免签停留缩短至30天",
+    "ja": "ビザなし滞在が30日に短縮"
+   },
+   "m": {
+    "tr": "15 Eylül 2026'dan beri muafiyet listesindeki pasaportlarla turizm için en fazla 30 gün kalınıyor. İkili anlaşması olan bazı pasaportların süresi farklıdır; ülke sayfasında kendi pasaportuna bak.",
+    "en": "Since 15 September 2026, passports on the exemption list can stay up to 30 days for tourism. Some passports with a bilateral agreement have a different limit; check yours on the country page.",
+    "de": "Seit dem 15. September 2026 dürfen Pässe auf der Befreiungsliste höchstens 30 Tage für Tourismus bleiben. Bei manchen Pässen mit Abkommen gilt eine andere Dauer; siehe Länderseite.",
+    "fr": "Depuis le 15 septembre 2026, les passeports de la liste d’exemption permettent 30 jours au plus pour le tourisme. Certains passeports liés par un accord ont une autre durée ; voyez la page du pays.",
+    "nl": "Sinds 15 september 2026 mogen paspoorten op de vrijstellingslijst hoogstens 30 dagen blijven voor toerisme. Voor sommige paspoorten met een verdrag geldt een andere duur; zie de landenpagina.",
+    "es": "Desde el 15 de septiembre de 2026, los pasaportes de la lista de exención permiten un máximo de 30 días por turismo. Algunos con acuerdo bilateral tienen otro límite; mira la página del país.",
+    "it": "Dal 15 settembre 2026 i passaporti della lista di esenzione permettono al massimo 30 giorni per turismo. Alcuni con accordo bilaterale hanno un limite diverso; vedi la pagina del paese.",
+    "ru": "С 15 сентября 2026 года с паспортами из списка исключений можно быть в стране для туризма не более 30 дней. У некоторых паспортов по соглашениям другой срок; смотрите страницу страны.",
+    "ar": "منذ 15 سبتمبر 2026 تسمح الجوازات المدرجة في قائمة الإعفاء بإقامة سياحية لا تتجاوز 30 يومًا. لبعض الجوازات المشمولة باتفاق ثنائي مدة مختلفة؛ راجع صفحة البلد.",
+    "zh": "自2026年9月15日起，免签名单上的护照旅游停留最多30天。部分有双边协议的护照期限不同，请查看国家页面。",
+    "ja": "2026年9月15日から、免除リストのパスポートでの観光滞在は最長30日です。二国間協定のあるパスポートは期間が異なる場合があります。国のページで確認してください。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Ministry of Foreign Affairs of Thailand: visa exemption schemes",
+     "url": "https://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa_Exemption_Scheme/PR-eng.pdf"
+    },
+    {
+     "ad": "GOV.UK: Thailand, entry requirements",
+     "url": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements"
+    }
+   ],
+   "kontrol": "2026-12-22"
+  },
+  {
+   "id": "jp-vergi-2026-07",
+   "tarih": "2026-07-01",
+   "tur": "ucret",
+   "ulke": "JP",
+   "p": "*",
+   "b": {
+    "tr": "çıkış vergisi 1.000 yenden 3.000 yene çıktı",
+    "en": "departure tax rose from 1,000 to 3,000 yen",
+    "de": "Ausreisesteuer von 1.000 auf 3.000 Yen gestiegen",
+    "fr": "la taxe de départ est passée de 1 000 à 3 000 yens",
+    "nl": "vertrekbelasting steeg van 1.000 naar 3.000 yen",
+    "es": "el impuesto de salida subió de 1000 a 3000 yenes",
+    "it": "la tassa di uscita è salita da 1.000 a 3.000 yen",
+    "ru": "налог на выезд вырос с 1000 до 3000 иен",
+    "ar": "ضريبة المغادرة ارتفعت من 1000 إلى 3000 ين",
+    "zh": "离境税由1000日元升至3000日元",
+    "ja": "国際観光旅客税が1,000円から3,000円に"
+   },
+   "m": {
+    "tr": "Vergi Japonya'dan her çıkışta alınır ve genellikle bilet fiyatına eklenir. 2 yaşından küçük çocuklar ödemez. 30 Haziran 2026'ya kadar kesilen belirli biletlerde eski tutar geçerlidir.",
+    "en": "The tax applies to each departure from Japan and is usually added to the ticket price. Children under 2 do not pay. Certain tickets issued by 30 June 2026 keep the old rate.",
+    "de": "Die Steuer fällt bei jeder Ausreise aus Japan an und ist meist im Ticketpreis enthalten. Kinder unter 2 Jahren zahlen nicht. Für bestimmte bis 30. Juni 2026 ausgestellte Tickets gilt der alte Satz.",
+    "fr": "La taxe s’applique à chaque sortie du Japon et est en général ajoutée au prix du billet. Les moins de 2 ans ne paient pas. Certains billets émis jusqu’au 30 juin 2026 gardent l’ancien tarif.",
+    "nl": "De belasting geldt bij elk vertrek uit Japan en zit meestal in de ticketprijs. Kinderen onder 2 jaar betalen niet. Voor bepaalde tickets van uiterlijk 30 juni 2026 geldt het oude tarief.",
+    "es": "El impuesto se paga en cada salida de Japón y suele añadirse al billete. Los menores de 2 años no pagan. Algunos billetes emitidos hasta el 30 de junio de 2026 mantienen la tarifa antigua.",
+    "it": "La tassa si applica a ogni uscita dal Giappone e di solito è inclusa nel biglietto. I bambini sotto i 2 anni non pagano. Per alcuni biglietti emessi entro il 30 giugno 2026 vale la vecchia tariffa.",
+    "ru": "Налог берут при каждом выезде из Японии, обычно он входит в цену билета. Дети до 2 лет не платят. Для некоторых билетов, выданных до 30 июня 2026 года, действует старая ставка.",
+    "ar": "تُفرض الضريبة عند كل مغادرة لليابان وتضاف عادة إلى سعر التذكرة. لا يدفع الأطفال دون سنتين. تبقى بعض التذاكر الصادرة حتى 30 يونيو 2026 على السعر القديم.",
+    "zh": "每次离开日本均须缴纳，通常计入票价。2岁以下儿童免付。2026年6月30日前出票的部分机票适用旧税率。",
+    "ja": "日本を出国するたびに課され、通常は航空券などの代金に含まれます。2歳未満は免除です。2026年6月30日までに発券された一定の航空券は旧税率です。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "Japan Tourism Agency: International Tourist Tax",
+     "url": "https://www.mlit.go.jp/kankocho/content/001997101.pdf"
+    }
+   ],
+   "kontrol": "2026-12-16"
+  },
+  {
+   "id": "ees-2026-04",
+   "tarih": "2026-04-10",
+   "tur": "kural",
+   "ulke": "EU",
+   "p": "*",
+   "b": {
+    "tr": "sınırda parmak izi ve yüz kaydı (EES) tam olarak başladı",
+    "en": "border fingerprint and photo registration (EES) fully in force",
+    "de": "Erfassung von Fingerabdruck und Foto an der Grenze (EES) läuft vollständig",
+    "fr": "l’enregistrement des empreintes et de la photo à la frontière (EES) est pleinement en service",
+    "nl": "registratie van vingerafdrukken en foto aan de grens (EES) volledig van kracht",
+    "es": "el registro de huellas y foto en frontera (SES) ya funciona por completo",
+    "it": "la registrazione di impronte e foto alla frontiera (EES) è pienamente operativa",
+    "ru": "регистрация отпечатков и фото на границе (EES) работает полностью",
+    "ar": "تسجيل البصمات والصورة على الحدود (EES) يعمل بالكامل",
+    "zh": "边境指纹和照片登记（EES）全面实施",
+    "ja": "国境での指紋と顔写真の登録（EES）が全面稼働"
+   },
+   "m": {
+    "tr": "Kısa süreli gelen AB dışı yolcuların giriş ve çıkışı artık pasaporta damga yerine dijital olarak kaydediliyor. İlk girişte parmak izi ve fotoğraf alınır, sınırda fazladan zaman ayır.",
+    "en": "Entries and exits of non-EU travellers on short stays are now recorded digitally instead of with passport stamps. Fingerprints and a photo are taken on your first entry, so allow extra time at the border.",
+    "de": "Ein- und Ausreisen von Kurzbesuchern von außerhalb der EU werden digital erfasst statt gestempelt. Bei der ersten Einreise werden Fingerabdrücke und ein Foto aufgenommen; plane mehr Zeit an der Grenze ein.",
+    "fr": "Les entrées et sorties des voyageurs hors UE en court séjour sont enregistrées numériquement au lieu d’un tampon. Empreintes et photo sont prises à la première entrée ; prévoyez plus de temps à la frontière.",
+    "nl": "In- en uitreizen van reizigers van buiten de EU met een kort verblijf worden digitaal vastgelegd in plaats van gestempeld. Bij de eerste inreis worden vingerafdrukken en een foto genomen; reken op extra tijd aan de grens.",
+    "es": "Las entradas y salidas de viajeros de fuera de la UE en estancias cortas se registran de forma digital en lugar de con sello. En la primera entrada se toman huellas y foto; calcula más tiempo en la frontera.",
+    "it": "Ingressi e uscite dei viaggiatori extra UE per soggiorni brevi sono registrati in digitale al posto del timbro. Al primo ingresso si prendono impronte e foto; prevedi più tempo alla frontiera.",
+    "ru": "Въезд и выезд граждан стран вне ЕС при коротких поездках теперь фиксируют в цифровой системе вместо штампа. При первом въезде берут отпечатки и фото; заложите больше времени на границе.",
+    "ar": "تُسجَّل رقميًا حركات دخول وخروج المسافرين من خارج الاتحاد الأوروبي في الإقامات القصيرة بدل ختم الجواز. تؤخذ البصمات والصورة عند أول دخول، فخصص وقتًا إضافيًا على الحدود.",
+    "zh": "非欧盟旅客短期停留的出入境现改为电子登记，不再盖章。首次入境时采集指纹和照片，请在边境预留更多时间。",
+    "ja": "短期滞在するEU域外の旅行者の出入国は、スタンプに代わり電子的に記録されます。初回入国時に指紋と写真を登録するため、国境では時間に余裕を見てください。"
+   },
+   "kaynaklar": [
+    {
+     "ad": "European Commission: Entry/Exit System fully operational",
+     "url": "https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en"
+    }
+   ],
+   "kontrol": "2026-12-23"
   },
   {
    "id": "me-vize-2026-11",
    "tarih": "2026-11-01",
    "tur": "vize",
    "ulke": "ME",
-   "baslik": {
-    "tr": "Karadağ: beş ülkenin vatandaşlarına vize zorunluluğu",
-    "en": "Montenegro: visa now required for citizens of five countries"
+   "p": [
+    "BY",
+    "CN",
+    "RU",
+    "SA",
+    "TR"
+   ],
+   "b": {
+    "tr": "beş ülkenin vatandaşlarına vize zorunlu oldu",
+    "en": "visa now required for citizens of five countries",
+    "de": "Visumpflicht für Bürger von fünf Ländern",
+    "fr": "visa désormais exigé pour les citoyens de cinq pays",
+    "nl": "visumplicht voor burgers van vijf landen",
+    "es": "visado obligatorio para ciudadanos de cinco países",
+    "it": "visto obbligatorio per i cittadini di cinque paesi",
+    "ru": "виза стала обязательной для граждан пяти стран",
+    "ar": "التأشيرة أصبحت مطلوبة من مواطني خمسة بلدان",
+    "zh": "五国公民现须办理签证",
+    "ja": "5か国の国民にビザが必須に"
    },
-   "metin": {
-    "tr": "Karadağ vize politikasını Avrupa Birliği'ninkiyle uyumlu hale getirdi. 1 Kasım 2026'dan beri Belarus, Çin, Rusya, Suudi Arabistan ve Türkiye vatandaşları Karadağ'a girmek için vize almalı. İstisna: pasaportunda geçerli Schengen vizesi ya da Avustralya, Japonya, Kanada, Yeni Zelanda, İrlanda, ABD veya Birleşik Krallık vizesi bulunanlar ve bu ülkelerden ya da bir Schengen ülkesinden oturma izni olanlar 30 güne kadar vizesiz kalabilir; vize ya da izin daha önce bitiyorsa en fazla bitiş tarihine kadar. Başvuru Karadağ temsilciliklerine ya da VFS Global başvuru merkezlerine yapılır.",
-    "en": "Montenegro has aligned its visa policy with the European Union. Since 1 November 2026, citizens of Belarus, China, Russia, Saudi Arabia and Türkiye need a visa to enter Montenegro. Exception: holders of a valid Schengen visa or a valid visa of Australia, Japan, Canada, New Zealand, Ireland, the United States or the United Kingdom in their passport, and holders of a residence permit of one of those countries or of a Schengen state, may stay up to 30 days without a visa, but not beyond the expiry of that visa or permit. Applications go to Montenegrin missions or VFS Global visa application centres."
-   },
-   "etkilenen": {
-    "tr": "Belarus, Çin, Rusya, Suudi Arabistan ve Türkiye pasaportları",
-    "en": "Passports of Belarus, China, Russia, Saudi Arabia and Türkiye"
+   "m": {
+    "tr": "Geçerli Schengen, ABD, Birleşik Krallık, İrlanda, Kanada, Avustralya, Yeni Zelanda ya da Japonya vizesi veya bu ülkelerden oturma izni olanlar 30 güne kadar vizesiz kalabilir; belge daha önce bitiyorsa o tarihe kadar.",
+    "en": "Holders of a valid visa or residence permit of a Schengen state, the US, UK, Ireland, Canada, Australia, New Zealand or Japan can stay up to 30 days without a visa, but not beyond the expiry of that document.",
+    "de": "Mit gültigem Visum oder Aufenthaltstitel eines Schengen-Staats, der USA, des Vereinigten Königreichs, Irlands, Kanadas, Australiens, Neuseelands oder Japans sind bis zu 30 Tage ohne Visum möglich, höchstens bis zum Ablauf des Dokuments.",
+    "fr": "Avec un visa ou titre de séjour valable d’un État Schengen, des États-Unis, du Royaume-Uni, d’Irlande, du Canada, d’Australie, de Nouvelle-Zélande ou du Japon, le séjour sans visa est possible 30 jours au plus, sans dépasser l’expiration du document.",
+    "nl": "Met een geldig visum of een geldige verblijfsvergunning van een Schengenland, de VS, het VK, Ierland, Canada, Australië, Nieuw-Zeeland of Japan kun je tot 30 dagen zonder visum blijven, maar niet langer dan dat document geldig is.",
+    "es": "Con un visado o permiso de residencia vigente de un Estado Schengen, EE. UU., Reino Unido, Irlanda, Canadá, Australia, Nueva Zelanda o Japón se puede estar hasta 30 días sin visado, sin superar la caducidad del documento.",
+    "it": "Con un visto o permesso di soggiorno valido di uno Stato Schengen, USA, Regno Unito, Irlanda, Canada, Australia, Nuova Zelanda o Giappone si può restare fino a 30 giorni senza visto, ma non oltre la scadenza del documento.",
+    "ru": "С действующей визой или видом на жительство страны Шенгена, США, Великобритании, Ирландии, Канады, Австралии, Новой Зеландии или Японии можно быть без визы до 30 дней, но не дольше срока этого документа.",
+    "ar": "يمكن لحاملي تأشيرة أو إقامة سارية من دولة في شنغن أو الولايات المتحدة أو المملكة المتحدة أو أيرلندا أو كندا أو أستراليا أو نيوزيلندا أو اليابان البقاء حتى 30 يومًا دون تأشيرة، على ألا يتجاوز ذلك انتهاء الوثيقة.",
+    "zh": "持申根国家、美国、英国、爱尔兰、加拿大、澳大利亚、新西兰或日本的有效签证或居留许可者，可免签停留最多30天，但不得超过该证件有效期。",
+    "ja": "シェンゲン加盟国、米国、英国、アイルランド、カナダ、オーストラリア、ニュージーランド、日本の有効なビザまたは滞在許可があれば、その期限を超えない範囲で30日までビザなしで滞在できます。"
    },
    "kaynaklar": [
     {
@@ -52,24 +763,40 @@
      "ad": "Official Gazette of Montenegro: Decree on Visa Regime (Sl. list CG 158/2026)",
      "url": "https://www.sluzbenilist.me/propisi/399550"
     }
-   ]
+   ],
+   "kontrol": "2026-12-14"
   },
   {
    "id": "gb-eta-ucret-2026-04",
    "tarih": "2026-04-08",
    "tur": "ucret",
    "ulke": "GB",
-   "baslik": {
-    "tr": "Birleşik Krallık: ETA ücreti 16 sterlinden 20 sterline çıktı",
-    "en": "United Kingdom: ETA fee rose from £16 to £20"
+   "p": "*",
+   "b": {
+    "tr": "ETA ücreti 16 sterlinden 20 sterline çıktı",
+    "en": "ETA fee rose from £16 to £20",
+    "de": "ETA-Gebühr von 16 auf 20 Pfund gestiegen",
+    "fr": "l’ETA est passée de 16 à 20 livres",
+    "nl": "ETA-tarief steeg van 16 naar 20 pond",
+    "es": "la tasa de la ETA subió de 16 a 20 libras",
+    "it": "il costo dell’ETA è salito da 16 a 20 sterline",
+    "ru": "стоимость ETA выросла с 16 до 20 фунтов",
+    "ar": "رسم ETA ارتفع من 16 إلى 20 جنيهًا إسترلينيًا",
+    "zh": "ETA费用由16英镑升至20英镑",
+    "ja": "ETAの手数料が16ポンドから20ポンドに"
    },
-   "metin": {
-    "tr": "Birleşik Krallık'a vizesiz giren yolcuların alması gereken elektronik seyahat izninin (ETA) resmî ücreti 8 Nisan 2026'da 16 sterlinden 20 sterline yükseldi. Başvuru yalnız gov.uk/eta ve resmî UK ETA uygulamasından yapılır; daha fazla ücret isteyen siteler resmî değildir.",
-    "en": "The official fee for the Electronic Travel Authorisation (ETA), needed by travellers who enter the United Kingdom without a visa, rose from £16 to £20 on 8 April 2026. Apply only on gov.uk/eta or the official UK ETA app; sites that charge more are not official."
-   },
-   "etkilenen": {
-    "tr": "Birleşik Krallık'a vizesiz giren tüm uyruklar (ör. AB ülkeleri, ABD, Kanada, Avustralya, Japonya); İngiliz ve İrlanda vatandaşları hariç",
-    "en": "All nationalities that enter the UK without a visa (e.g. EU countries, the US, Canada, Australia, Japan); British and Irish citizens are exempt"
+   "m": {
+    "tr": "Vizesiz giren yolcuların çoğu bu elektronik izni almak zorunda; İngiliz ve İrlanda vatandaşları hariç. Yalnız gov.uk/eta ya da resmî uygulamadan başvur, daha fazla ücret isteyen siteler resmî değildir.",
+    "en": "Most travellers who enter without a visa need this authorisation; British and Irish citizens do not. Apply only on gov.uk/eta or in the official app. Sites that charge more are not official.",
+    "de": "Die meisten visumfreien Reisenden brauchen diese Genehmigung, britische und irische Staatsangehörige nicht. Beantrage sie nur auf gov.uk/eta oder in der offiziellen App. Teurere Seiten sind nicht amtlich.",
+    "fr": "La plupart des voyageurs sans visa ont besoin de cette autorisation, sauf les citoyens britanniques et irlandais. Faites la demande uniquement sur gov.uk/eta ou dans l’application officielle. Les sites plus chers ne sont pas officiels.",
+    "nl": "De meeste visumvrije reizigers hebben deze toestemming nodig, Britse en Ierse burgers niet. Vraag alleen aan op gov.uk/eta of in de officiële app. Sites die meer vragen zijn niet officieel.",
+    "es": "La mayoría de quienes entran sin visado necesitan esta autorización, salvo los ciudadanos británicos e irlandeses. Solicítala solo en gov.uk/eta o en la app oficial. Las webs que cobran más no son oficiales.",
+    "it": "La maggior parte di chi entra senza visto ha bisogno di questa autorizzazione, tranne i cittadini britannici e irlandesi. Richiedila solo su gov.uk/eta o nell’app ufficiale. I siti più cari non sono ufficiali.",
+    "ru": "Это разрешение нужно большинству тех, кто едет без визы, кроме граждан Великобритании и Ирландии. Подавайте заявление только на gov.uk/eta или в официальном приложении. Сайты, где дороже, неофициальные.",
+    "ar": "يحتاج معظم المسافرين دون تأشيرة إلى هذا التصريح، باستثناء مواطني بريطانيا وأيرلندا. قدّم الطلب فقط عبر gov.uk/eta أو التطبيق الرسمي. المواقع التي تتقاضى أكثر ليست رسمية.",
+    "zh": "大多数免签入境的旅客需要此许可，英国和爱尔兰公民除外。请仅通过gov.uk/eta或官方应用申请，收费更高的网站并非官方。",
+    "ja": "ビザなしで入国する旅行者の多くに必要な認証です（英国とアイルランドの国民を除く）。申請はgov.uk/etaか公式アプリだけで行ってください。これより高いサイトは公式ではありません。"
    },
    "kaynaklar": [
     {
@@ -81,81 +808,47 @@
      "url": "https://www.gov.uk/eta"
     }
    ],
-   "ic": [
-    "etias-eta"
-   ]
+   "kontrol": "2026-12-14"
   },
   {
    "id": "bg-avro-2026-01",
    "tarih": "2026-01-01",
    "tur": "para",
    "ulke": "BG",
-   "baslik": {
-    "tr": "Bulgaristan avroya geçti",
-    "en": "Bulgaria switched to the euro"
+   "p": "*",
+   "b": {
+    "tr": "para birimi avro oldu",
+    "en": "the currency is now the euro",
+    "de": "die Währung ist jetzt der Euro",
+    "fr": "la monnaie est désormais l’euro",
+    "nl": "de munt is nu de euro",
+    "es": "la moneda es ahora el euro",
+    "it": "la moneta è ora l’euro",
+    "ru": "валюта теперь евро",
+    "ar": "العملة أصبحت اليورو",
+    "zh": "货币改为欧元",
+    "ja": "通貨がユーロに"
    },
-   "metin": {
-    "tr": "Bulgaristan 1 Ocak 2026'da avro bölgesine katıldı; ülkenin para birimi artık avro (EUR), Bulgar levası (BGN) değil.",
-    "en": "Bulgaria joined the euro area on 1 January 2026; the country's currency is now the euro (EUR), not the Bulgarian lev (BGN)."
-   },
-   "etkilenen": {
-    "tr": "Tüm yolcular",
-    "en": "All travellers"
+   "m": {
+    "tr": "Bulgaristan 1 Ocak 2026'da avro bölgesine katıldı. Bulgar levası artık kullanılmıyor.",
+    "en": "Bulgaria joined the euro area on 1 January 2026. The Bulgarian lev is no longer used.",
+    "de": "Bulgarien ist seit dem 1. Januar 2026 im Euroraum. Der bulgarische Lew wird nicht mehr verwendet.",
+    "fr": "La Bulgarie a rejoint la zone euro le 1er janvier 2026. Le lev bulgare n’est plus utilisé.",
+    "nl": "Bulgarije hoort sinds 1 januari 2026 bij de eurozone. De Bulgaarse lev wordt niet meer gebruikt.",
+    "es": "Bulgaria entró en la zona del euro el 1 de enero de 2026. La leva búlgara ya no se usa.",
+    "it": "La Bulgaria è entrata nell’area euro il 1° gennaio 2026. Il lev bulgaro non si usa più.",
+    "ru": "Болгария вошла в еврозону 1 января 2026 года. Болгарский лев больше не используется.",
+    "ar": "انضمت بلغاريا إلى منطقة اليورو في 1 يناير 2026. ولم يعد الليف البلغاري مستخدمًا.",
+    "zh": "保加利亚于2026年1月1日加入欧元区，保加利亚列弗已停用。",
+    "ja": "ブルガリアは2026年1月1日にユーロ圏に加わりました。ブルガリア・レフは使われていません。"
    },
    "kaynaklar": [
     {
      "ad": "European Central Bank: Bulgaria joins the euro area",
      "url": "https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html"
     }
-   ]
-  }
- ],
- "site": [
-  {
-   "id": "cy-schengen-2026-12",
-   "tarih": "2026-12-13",
-   "ulke": "CY",
-   "baslik": {
-    "tr": "Kıbrıs: Schengen vizesi her pasaporta yetmez",
-    "en": "Cyprus: a Schengen visa is not enough for every passport"
-   },
-   "metin": {
-    "tr": "Kıbrıs Schengen bölgesinde değil. Vize gereken yolcular çoğu durumda geçerli Schengen vizesiyle girebilir (AB Kararı 565/2014), ama bu kural Türkiye ve Azerbaycan pasaportlarına uygulanmıyor; bu yolcular Kıbrıs Cumhuriyeti'nin ulusal vizesini almalı.",
-    "en": "Cyprus is not in the Schengen area. Most visa-required travellers can enter with a valid Schengen visa (EU Decision 565/2014), but this does not apply to passports of Türkiye and Azerbaijan; these travellers need a national visa of the Republic of Cyprus."
-   },
-   "etkilenen": {
-    "tr": "Türkiye ve Azerbaycan pasaportları",
-    "en": "Passports of Türkiye and Azerbaijan"
-   },
-   "kaynaklar": [
-    {
-     "ad": "High Commission of the Republic of Cyprus in London: Visa information",
-     "url": "https://cyprusinuk.com/visa-information/"
-    }
-   ]
-  },
-  {
-   "id": "ru-evize-2026-12",
-   "tarih": "2026-12-13",
-   "ulke": "RU",
-   "baslik": {
-    "tr": "Rusya: e-vize yalnız resmî siteden",
-    "en": "Russia: e-visa only from the official site"
-   },
-   "metin": {
-    "tr": "Rusya e-vizesi yalnız resmî electronic-visa.kdmid.ru sitesinden alınır; davetiye gerekmez, başvuru gidişten en geç 4 gün önce yapılır. Vize 120 gün geçerlidir ve en fazla 30 gün kalış sağlar; giriş yalnız listelenen kapılardan yapılır.",
-    "en": "The Russian e-visa is issued only on the official electronic-visa.kdmid.ru site; no invitation is needed and you must apply at least 4 days before travel. It is valid for 120 days and allows a stay of up to 30 days; entry only through the listed border points."
-   },
-   "etkilenen": {
-    "tr": "E-vizeye uygun pasaportlar (liste resmî sitede)",
-    "en": "Passports eligible for the e-visa (listed on the official site)"
-   },
-   "kaynaklar": [
-    {
-     "ad": "Ministry of Foreign Affairs of Russia: e-visa FAQ",
-     "url": "https://electronic-visa.kdmid.ru/faq.html"
-    }
-   ]
+   ],
+   "kontrol": "2026-12-14"
   }
  ]
 }

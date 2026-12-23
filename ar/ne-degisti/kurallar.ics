@@ -1,0 +1,729 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VeroTrip//Rule changes//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VeroTrip: تقويم تغييرات قواعد السفر
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:bg-avro-2026-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:بلغاريا: العملة أصبحت اليورو
+DESCRIPTION:انضمت بلغاريا إلى منطقة اليورو في
+  1 يناير 2026. ولم يعد الليف البلغاري مستخد
+ مًا.\nالمصدر الرسمي: https://www.ecb.europa.eu/euro/change
+ over/bulgaria/html/index.en.html\nآخر تحقق: 14 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#bg-avro-2026-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-bv-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:تركيا: دخول دون تأشيرة منذ 2 يناير 2026
+  (الصين)
+DESCRIPTION:تسري القاعدة منذ هذا التاريخ. مدة 
+ الإقامة والاستثناءات مذكورة في الصفحة ا
+ لرسمية.\nالجوازات المعنية: الصين\nالمصدر 
+ الرسمي: https://www.mfa.gov.tr/visa-information-for-foreigners.en.m
+ fa\nآخر تحقق: 6 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#tr-2026-01-02-bv-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gb-eta-ucret-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260408
+DTEND;VALUE=DATE:20260409
+SUMMARY:المملكة المتحدة: رسم ETA ارتفع من 16 إل
+ ى 20 جنيهًا إسترلينيًا
+DESCRIPTION:يحتاج معظم المسافرين دون تأشيرة إ
+ لى هذا التصريح، باستثناء مواطني بريطاني
+ ا وأيرلندا. قدّم الطلب فقط عبر gov.uk/eta أو ا
+ لتطبيق الرسمي. المواقع التي تتقاضى أكثر 
+ ليست رسمية.\nالمصدر الرسمي: https://www.gov.uk/gover
+ nment/publications/visa-regulations-revised-table/home-office-immigration
+ -and-nationality-fees-8-april-2026\nآخر تحقق: 14 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#gb-eta-ucret-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ees-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:منطقة شنغن: تسجيل البصمات والصورة ع
+ لى الحدود (EES) يعمل بالكامل
+DESCRIPTION:تُسجَّل رقميًا حركات دخول وخروج ا
+ لمسافرين من خارج الاتحاد الأوروبي في ال
+ إقامات القصيرة بدل ختم الجواز. تؤخذ البص
+ مات والصورة عند أول دخول، فخصص وقتًا إضا
+ فيًا على الحدود.\nالمصدر الرسمي: https://home-af
+ fairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10
+ _en\nآخر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#ees-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-vergi-2026-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:اليابان: ضريبة المغادرة ارتفعت من 100
+ 0 إلى 3000 ين
+DESCRIPTION:تُفرض الضريبة عند كل مغادرة للياب
+ ان وتضاف عادة إلى سعر التذكرة. لا يدفع ال
+ أطفال دون سنتين. تبقى بعض التذاكر الصادر
+ ة حتى 30 يونيو 2026 على السعر القديم.\nالمصد
+ ر الرسمي: https://www.mlit.go.jp/kankocho/content/001997101.pdf\n
+ آخر تحقق: 16 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#jp-vergi-2026-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:th-30gun-2026-09@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:تايلاند: تقليص الإقامة دون تأشيرة إ
+ لى 30 يومًا
+DESCRIPTION:منذ 15 سبتمبر 2026 تسمح الجوازات الم
+ درجة في قائمة الإعفاء بإقامة سياحية لا ت
+ تجاوز 30 يومًا. لبعض الجوازات المشمولة با
+ تفاق ثنائي مدة مختلفة؛ راجع صفحة البلد.\n
+ المصدر الرسمي: https://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa_
+ Exemption_Scheme/PR-eng.pdf\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#th-30gun-2026-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:me-vize-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:الجبل الأسود: التأشيرة أصبحت مطلوبة
+  من مواطني خمسة بلدان
+DESCRIPTION:يمكن لحاملي تأشيرة أو إقامة سارية
+  من دولة في شنغن أو الولايات المتحدة أو ا
+ لمملكة المتحدة أو أيرلندا أو كندا أو أست
+ راليا أو نيوزيلندا أو اليابان البقاء حت
+ ى 30 يومًا دون تأشيرة، على ألا يتجاوز ذلك 
+ انتهاء الوثيقة.\nالجوازات المعنية: الصين
+ \, المملكة العربية السعودية\, بيلاروس\, تر
+ كيا\, روسيا\nالمصدر الرسمي: https://www.gov.me/en/art
+ icle/montenegro-fully-aligns-its-visa-policy-with-the-european-union-citi
+ zens-of-numerous-countries-can-now-apply-for-a-montenegrin-visa\nآخر 
+ تحقق: 14 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#me-vize-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-ebola-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:الولايات المتحدة: إقرار صحي إلزامي 
+ قبل الصعود إلى الطائرة
+DESCRIPTION:على كل من يسافر جوًا إلى الولايات 
+ المتحدة أو عبرها أن يقر بأنه لم يكن في جم
+ هورية الكونغو الديمقراطية خلال آخر 21 يو
+ مًا. جُدد القرار في 17 ديسمبر 2026.\nالمصدر ا
+ لرسمي: https://www.cdc.gov/port-health/legal-authorities/attestation
+ -order.html\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#us-ebola-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-12-07-bx-me@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:تركيا: التأشيرة مطلوبة منذ 7 ديسمبر 2
+ 026 (الجبل الأسود)
+DESCRIPTION:تسري القاعدة منذ هذا التاريخ. مدة 
+ الإقامة والاستثناءات مذكورة في الصفحة ا
+ لرسمية.\nالجوازات المعنية: الجبل الأسود\n
+ المصدر الرسمي: https://www.mfa.gov.tr/visa-information-for-fo
+ reigners.en.mfa\nآخر تحقق: 6 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#tr-2026-12-07-bx-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-hainan-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:الصين: هاينان تفتح الدخول دون تأشير
+ ة لمواطني 20 بلدًا إضافيًا
+DESCRIPTION:منذ 18 ديسمبر 2026 يمكن لحاملي هذه ال
+ جوازات (وكذلك نيوي) البقاء في مقاطعة هاي
+ نان دون تأشيرة حتى 30 يومًا. ولا يشمل ذلك 
+ بقية الصين.\nالجوازات المعنية: الأردن\, ب
+ ابوا غينيا الجديدة\, بوليفيا\, ترينيداد و
+ توباغو\, تنزانيا\, تونس\, تيمور - ليشتي\, جا
+ مايكا\, جزر كوك\, زامبيا\, غيانا\, فانواتو\,
+  كيريباتي\, لاوس\, مولدوفا\, ميكرونيزيا\, ن
+ اورو\, نيبال\, نيكاراغوا\nالمصدر الرسمي: ht
+ tps://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html\nآ
+ خر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#cn-hainan-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-kw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:ألبانيا: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2026 (الكويت)
+DESCRIPTION:يمكن للمواطنين الكويتيين الدخول 
+ دون تأشيرة حتى 31 ديسمبر 2026 فقط؛ وتصبح ال
+ تأشيرة مطلوبة اعتبارًا من 1 يناير 2027.\nال
+ جوازات المعنية: الكويت\nالمصدر الرسمي: htt
+ ps://en.ata.gov.al/2026/12/18/albania-to-end-visa-free-entry-for-kuwaiti-
+ citizens-from-jan-1-2027/\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#al-2026-12-31-v-kw
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-qa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:ألبانيا: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2026 (قطر)
+DESCRIPTION:يمكن للمواطنين القطريين الدخول ب
+ دون تأشيرة لغرض السياحة فقط من 15 أبريل 202
+ 6 إلى 31 ديسمبر 2026.\nالجوازات المعنية: قطر\n
+ المصدر الرسمي: https://punetejashtme.gov.al/en/regjimi-i-viza
+ ve-per-te-huajt/\nآخر تحقق: 6 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#al-2026-12-31-v-qa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-sa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:ألبانيا: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2026 (المملكة العربية السعودية)
+DESCRIPTION:يمكن للمواطنين السعوديين الدخول 
+ دون تأشيرة لأغراض السياحة فقط من 15 أبريل
+  2026 حتى 31 ديسمبر 2026.\nالجوازات المعنية: ال
+ مملكة العربية السعودية\nالمصدر الرسمي: ht
+ tps://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/\nآخر تح
+ قق: 6 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#al-2026-12-31-v-sa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:منغوليا: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2026
+DESCRIPTION:إعفاء سياحي مؤقت حتى 31 ديسمبر 2026؛ 
+ ولم يُعلن عن تمديد لعام 2027 حتى 22 ديسمبر 20
+ 26. مدة الإقامة حتى 30 يومًا.\nالجوازات الم
+ عنية: آيسلندا\, أستراليا\, أيرلندا\, إسبان
+ يا\, إستونيا\, إيطاليا\, البرتغال\, التشيك\
+ , الدانمرك\, السويد\, المملكة المتحدة\, ال
+ نرويج\, النمسا\, اليونان\, بلجيكا\, بلغاري
+ ا\, بولندا\, رومانيا\, سلوفاكيا\, سلوفينيا\
+ , سويسرا\, فرنسا\, فنلندا\, قبرص\, كرواتيا\, 
+ لاتفيا\, لوكسمبورغ\, ليتوانيا\, ليختنشتاي
+ ن\, مالطا\, موناكو\, نيوزيلندا\, هنغاريا\, ه
+ ولندا\nالمصدر الرسمي: https://www.immigration.gov.mn/art
+ icles/537\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:منغوليا: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2026 (كوريا الجنوبية)
+DESCRIPTION:إعفاء سياحي مؤقت حتى 31 ديسمبر 2026؛ 
+ ولم يُعلن عن تمديد لعام 2027 حتى 22 ديسمبر 20
+ 26. مدة الإقامة حتى 90 يومًا.\nالجوازات الم
+ عنية: كوريا الجنوبية\nالمصدر الرسمي: https:/
+ /en.consul.mn/visa/c/83\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#mn-2026-12-31-v-kr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-2026-12-31-v-in@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:ماليزيا: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2026 (الهند)
+DESCRIPTION:ينتهي الإعفاء من التأشيرة في 31 دي
+ سمبر 2026. واعتبارًا من 1 يناير 2027 يجب الحص
+ ول على التأشيرة قبل السفر عبر malaysiavisa.imi.go
+ v.my. مدة الإقامة حتى 30 يومًا.\nالجوازات ال
+ معنية: الهند\nالمصدر الرسمي: https://www.kln.gov.my
+ /web/ind_mumbai/post/notice-of-visa-facility-for-indian-nationals\nآخر
+  تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#my-2026-12-31-v-in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aw-trip-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:أروبا: إلغاء بطاقة ED Card واستبدالها ب
+ نظام TRIP Aruba
+DESCRIPTION:يقدّم غير المقيمين في أروبا الطلب
+  عبر trip.aw. يدفع القادمون جوًا رسم استدامة
+  قدره 20 دولارًا أمريكيًا، ويُعفى الأطفا
+ ل دون 8 سنوات. تُقبل بطاقات ED Card الصادرة س
+ ابقًا حتى 7 يناير 2027.\nالمصدر الرسمي: https://
+ www.aruba.com/us/news/aruba-introduces-trip-aruba-new-travel-authorizatio
+ n-system-replaces-ed-card\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#aw-trip-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mx-ucret-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:المكسيك: رسم دخول الزوار يرتفع إلى 11
+ 58 بيزو
+DESCRIPTION:اعتبارًا من 1 يناير 2027 يصبح الرسم 
+ على الزوار غير المصرح لهم بالعمل 1158 بيزو
+  مكسيكي. وعادة ما يكون مشمولًا في سعر تذك
+ رة الطيران. ويصبح رسم التأشيرة العادية 16
+ 39.80 بيزو.\nالمصدر الرسمي: https://dof.gob.mx/nota_detal
+ le_popup.php?codigo=5803759\nآخر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#mx-ucret-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-adres-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:الولايات المتحدة: على من يقيم 30 يومً
+ ا أو أكثر الإبلاغ عن تغيير العنوان
+DESCRIPTION:اعتبارًا من 8 يناير 2027 يجب على الأ
+ جانب الذين يقيمون 30 يومًا أو أكثر، بمن ف
+ يهم حاملو ESTA، إبلاغ USCIS بتغيير العنوان خ
+ لال 10 أيام. يُستثنى حاملو تأشيرات A وG.\nال
+ مصدر الرسمي: https://content.govdelivery.com/accounts/USDHSCIS/
+ bulletins/435b6e7\nآخر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#us-adres-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ua-2027-01-30-v-gb@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:أوكرانيا: دخول دون تأشيرة حتى 30 يناي
+ ر 2027 (المملكة المتحدة)
+DESCRIPTION:بدون تأشيرة حتى 30 يناير 2027: حتى 90 ي
+ ومًا خلال 180 يومًا (بتأكيد أوكرانيا، وفق 
+ GOV.UK).\nالجوازات المعنية: المملكة المتحدة\
+ nالمصدر الرسمي: https://www.gov.uk/foreign-travel-advice/ukra
+ ine/entry-requirements\nآخر تحقق: 11 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#ua-2027-01-30-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-guangzhou-2027-02@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:الصين: يمكن لزوار هاينان دون تأشيرة 
+ الدخول أيضًا عبر غوانزو
+DESCRIPTION:يمكن لمواطني 81 بلدًا المسموح لهم 
+ بدخول هاينان دون تأشيرة حتى 30 يومًا إنها
+ ء إجراءات الدخول في مطار غوانزو بايون ثم
+  السفر برحلة داخلية إلى هاينان خلال 24 سا
+ عة. الإعفاء يشمل مقاطعة هاينان فقط.\nالجو
+ ازات المعنية: آيسلندا\, أستراليا\, ألباني
+ ا\, ألمانيا\, أوكرانيا\, أيرلندا\, إسبانيا\
+ , إستونيا\, إندونيسيا\, إيطاليا\, الأرجنتي
+ ن\, الأردن\, الإمارات العربية المتحدة\, ال
+ برازيل\, البرتغال\, البوسنة والهرسك\, الت
+ شيك\, الجبل الأسود\, الدانمرك\, السويد\, ال
+ فلبين\, المكسيك\, المملكة المتحدة\, النرو
+ يج\, النمسا\, الولايات المتحدة\, اليابان\, 
+ اليونان\, بابوا غينيا الجديدة\, بروناي\, ب
+ لجيكا\, بلغاريا\, بولندا\, بوليفيا\, بيلار
+ وس\, تايلاند\, ترينيداد وتوباغو\, تشيلي\, ت
+ نزانيا\, تونس\, تيمور - ليشتي\, جامايكا\, جز
+ ر كوك\, روسيا\, رومانيا\, زامبيا\, سلوفاكيا
+ \, سلوفينيا\, سنغافورة\, سويسرا\, صربيا\, غي
+ انا\, فانواتو\, فرنسا\, فنلندا\, فيتنام\, قب
+ رص\, قطر\, قيرغيزستان\, كازاخستان\, كرواتي
+ ا\, كندا\, كوريا الجنوبية\, كيريباتي\, لاتف
+ يا\, لاوس\, لوكسمبورغ\, ليتوانيا\, مالطا\, م
+ اليزيا\, مقدونيا الشمالية\, مولدوفا\, مون
+ اكو\, ميكرونيزيا\, ناورو\, نيبال\, نيكاراغ
+ وا\, نيوزيلندا\, هنغاريا\, هولندا\nالمصدر 
+ الرسمي: https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/c
+ ontent.html\nآخر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#cn-guangzhou-2027-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-02-v-hk@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:أذربيجان: دخول دون تأشيرة حتى 2 فبرا
+ ير 2027 (منطقة ماكاو الإدارية الخاصة\, هونغ
+  كونغ الصينية (منطقة إدارية خاصة))
+DESCRIPTION:إعفاء من جانب واحد من 2 فبراير 2026 إ
+ لى 2 فبراير 2027؛ حتى 3 مرات دخول، كل منها 30 
+ يومًا كحد أقصى.\nالجوازات المعنية: منطقة 
+ ماكاو الإدارية الخاصة\, هونغ كونغ الصيني
+ ة (منطقة إدارية خاصة)\nالمصدر الرسمي: https:/
+ /mfa.gov.az/en/category/visa/visa-free-countries\nآخر تحقق: 22 د
+ يسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#az-2027-02-02-v-hk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-15-v-bh@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:أذربيجان: دخول دون تأشيرة حتى 15 فبرا
+ ير 2027
+DESCRIPTION:إعفاء من جانب واحد من 15 فبراير 2026 
+ إلى 15 فبراير 2027؛ حتى 3 مرات دخول، كل منها 
+ 30 يومًا كحد أقصى.\nالجوازات المعنية: البح
+ رين\, الكويت\, المملكة العربية السعودية\, 
+ عُمان\nالمصدر الرسمي: https://mfa.gov.az/en/category/vis
+ a/visa-free-countries\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-07-01-v-jp@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:أذربيجان: دخول دون تأشيرة حتى 1 يولي
+ و 2027 (اليابان\, كوريا الجنوبية)
+DESCRIPTION:إعفاء من جانب واحد من 1 يوليو 2026 إل
+ ى 1 يوليو 2027؛ حتى 3 مرات دخول، كل منها 30 يو
+ مًا كحد أقصى.\nالجوازات المعنية: اليابان\
+ , كوريا الجنوبية\nالمصدر الرسمي: https://mfa.gov
+ .az/en/category/visa/visa-free-countries\nآخر تحقق: 22 ديسمب
+ ر 2026
+URL:https://verotrip.com/ar/ne-degisti/#az-2027-07-01-v-jp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kz-eta-2027-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:كازاخستان: التصريح الإلكتروني (ETA) ي
+ صبح إلزاميًا للمسافرين المعفين من التأش
+ يرة
+DESCRIPTION:اعتبارًا من 1 يوليو 2027 يحتاج المسا
+ فرون المعفون من التأشيرة إلى ETA، وقد يُر
+ فض الدخول من دونه. يُقدَّم الطلب قبل الد
+ خول بـ72 ساعة على الأقل، والتصريح صالح 180 
+ يومًا. تُعفى بعض الفئات، منها من هم دون 16
+  عامًا ومن بلغوا 65 عامًا فأكثر وركاب الع
+ بور في المطار.\nالمصدر الرسمي: https://www.gov.uk/
+ foreign-travel-advice/kazakhstan/entry-requirements\nآخر تحقق: 23 
+ ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#kz-eta-2027-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tw-2027-07-31-v-bn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:تايوان: دخول دون تأشيرة حتى 31 يوليو 2
+ 027 (الفلبين\, بروناي\, تايلاند)
+DESCRIPTION:الإعفاء سارٍ حتى 31 يوليو 2027. يجب إ
+ براز حجز فندقي وتذكرة عودة ومال كافٍ، وأ
+ ن يكون الجواز صالحًا 6 أشهر على الأقل. مد
+ ة الإقامة حتى 14 يومًا.\nالجوازات المعنية:
+  الفلبين\, بروناي\, تايلاند\nالمصدر الرسم
+ ي: https://www.boca.gov.tw/cp-149-4486-7785a-2.html\nآخر تحقق: 22
+  ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#tw-2027-07-31-v-bn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-08-01-v-ba@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:أذربيجان: دخول دون تأشيرة حتى 1 أغسط
+ س 2027 (البوسنة والهرسك\, سنغافورة)
+DESCRIPTION:إعفاء من جانب واحد من 1 أغسطس 2026 إل
+ ى 1 أغسطس 2027؛ حتى 3 مرات دخول، كل منها 30 يو
+ مًا كحد أقصى.\nالجوازات المعنية: البوسنة 
+ والهرسك\, سنغافورة\nالمصدر الرسمي: https://mfa
+ .gov.az/en/category/visa/visa-free-countries\nآخر تحقق: 22 ديس
+ مبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#az-2027-08-01-v-ba
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-10-15-v-vn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:روسيا: دخول دون تأشيرة حتى 15 أكتوبر 2
+ 027 (فيتنام)
+DESCRIPTION:بدون تأشيرة لمدة تصل إلى 30 يومًا ب
+ جواز السفر الفيتنامي العادي: للزيارات ا
+ لخاصة والتجارية والسياحة والفعاليات ال
+ علمية والثقافية والاقتصادية والرياضية 
+ والعبور. لا يزال العمل والدراسة والإقام
+ ة تتطلب تأشيرة. ترتيب مؤقت سارٍ من 15 أكتو
+ بر 2026 إلى 15 أكتوبر 2027.\nالجوازات المعنية: 
+ فيتنام\nالمصدر الرسمي: http://en.kremlin.ru/acts/news/8
+ 0977\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#ru-2027-10-15-v-vn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:بيلاروس: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2027
+DESCRIPTION:بدون تأشيرة حتى 31 ديسمبر 2027: حتى 30 
+ يومًا في كل زيارة وبما لا يزيد على 90 يومً
+ ا في السنة التقويمية عند الدخول عبر المن
+ افذ الحدودية البرية والسكك الحديدية. وي
+ بقى نظام الإعفاء المنفصل عبر المطارات س
+ اريًا. لا يشمل الجوازات الدبلوماسية وجو
+ ازات الخدمة.\nالجوازات المعنية: آيسلندا\,
+  ألمانيا\, أندورا\, أيرلندا\, إسبانيا\, إست
+ ونيا\, إيطاليا\, البرتغال\, البوسنة والهر
+ سك\, التشيك\, الدانمرك\, السويد\, الفاتيكا
+ ن\, المملكة المتحدة\, النرويج\, النمسا\, ال
+ يونان\, بلجيكا\, بلغاريا\, رومانيا\, سان ما
+ رينو\, سلوفاكيا\, سلوفينيا\, سويسرا\, فرنس
+ ا\, فنلندا\, قبرص\, كرواتيا\, لوكسمبورغ\, لي
+ ختنشتاين\, مالطا\, مقدونيا الشمالية\, مون
+ اكو\, هنغاريا\, هولندا\nالمصدر الرسمي: https:
+ //mfa.gov.by/en/visa/freemove/europe/\nآخر تحقق: 22 ديسمبر 2
+ 026
+URL:https://verotrip.com/ar/ne-degisti/#by-2027-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-lt@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:بيلاروس: دخول دون تأشيرة حتى 31 ديسمب
+ ر 2027 (بولندا\, لاتفيا\, ليتوانيا)
+DESCRIPTION:بدون تأشيرة حتى 31 ديسمبر 2027: حتى 90 
+ يومًا في كل زيارة وبما لا يزيد على 90 يومً
+ ا في السنة التقويمية عند الدخول عبر المن
+ افذ الحدودية البرية والسكك الحديدية. وي
+ بقى نظام الإعفاء المنفصل عبر المطارات س
+ اريًا. لا يشمل الجوازات الدبلوماسية وجو
+ ازات الخدمة.\nالجوازات المعنية: بولندا\, 
+ لاتفيا\, ليتوانيا\nالمصدر الرسمي: https://mfa.g
+ ov.by/en/visa/freemove/europe/\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#by-2027-12-31-v-lt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-parmak-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:الصين: إعفاء من بصمات الأصابع للتأش
+ يرات القصيرة حتى هذا التاريخ
+DESCRIPTION:لا تؤخذ بصمات الأصابع عند طلب تأش
+ يرة لإقامة لا تتجاوز 180 يومًا. الإشعار صا
+ در عن سفارة الصين في المملكة المتحدة؛ را
+ جع أيضًا إشعار البعثة التي ستقدم إليها.\n
+ المصدر الرسمي: https://gb.china-embassy.gov.cn/eng/visa/notic
+ e/202612/t20261212_12078511.htm\nآخر تحقق: 21 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#cn-parmak-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:جمهورية الدومينيكان: التسهيل الخاص 
+ بصلاحية الجواز سارٍ حتى هذا التاريخ
+DESCRIPTION:يكفي السياح حاملي هذه الجوازات أن
+  يكون الجواز صالحًا طوال الإقامة، والقا
+ عدة العامة 6 أشهر. أكدت سلطة الهجرة التمد
+ يد حتى 31 ديسمبر 2027 في ردود على صفحتها، بي
+ نما لا يزال النص الرئيسي يذكر 2026. تحقق قب
+ ل السفر.\nالجوازات المعنية: ألمانيا\, أير
+ لندا\, إسبانيا\, إستونيا\, إيطاليا\, الأرج
+ نتين\, الإكوادور\, البرازيل\, البرتغال\, ا
+ لتشيك\, الدانمرك\, السويد\, المملكة المتح
+ دة\, النمسا\, الولايات المتحدة\, اليونان\, 
+ بلجيكا\, بلغاريا\, بولندا\, تشيلي\, روماني
+ ا\, سلوفاكيا\, سلوفينيا\, فرنسا\, فنلندا\, ق
+ برص\, كرواتيا\, كندا\, كولومبيا\, لاتفيا\, ل
+ وكسمبورغ\, ليتوانيا\, مالطا\, هنغاريا\, هو
+ لندا\nالمصدر الرسمي: https://migracion.gob.do/en/dgm-anno
+ unces-extension-simplifying-entry-for-tourists-starting-december-1st/\nآ
+ خر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:كوريا الجنوبية: إعفاء من K-ETA حتى 31 دي
+ سمبر 2027
+DESCRIPTION:لا تلزم تأشيرة. لا يُطلب K-ETA حتى 31 
+ ديسمبر 2027 (إعفاء مؤقت). مدة الإقامة حتى 90 
+ يومًا.\nالجوازات المعنية: أستراليا\, ألما
+ نيا\, أيرلندا\, إسبانيا\, إيطاليا\, الدانم
+ رك\, السويد\, المملكة المتحدة\, النرويج\, ا
+ لنمسا\, الولايات المتحدة\, اليابان\, بلجي
+ كا\, بولندا\, تايوان\, سنغافورة\, سويسرا\, ف
+ رنسا\, فنلندا\, ليختنشتاين\, منطقة ماكاو ا
+ لإدارية الخاصة\, نيوزيلندا\, هولندا\, هون
+ غ كونغ الصينية (منطقة إدارية خاصة)\nالمصد
+ ر الرسمي: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?
+ bbsSn=332884\nآخر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#kr-2027-12-31-k-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-ca@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:كوريا الجنوبية: إعفاء من K-ETA حتى 31 دي
+ سمبر 2027 (كندا)
+DESCRIPTION:لا تلزم تأشيرة. لا يُطلب K-ETA حتى 31 
+ ديسمبر 2027 (إعفاء مؤقت). الإقامة حتى 6 أشهر
+ .\nالجوازات المعنية: كندا\nالمصدر الرسمي: 
+ https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\nآ
+ خر تحقق: 23 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:روسيا: دخول دون تأشيرة حتى 31 ديسمبر 2
+ 027 (الصين)
+DESCRIPTION:بدون تأشيرة لمدة تصل إلى 30 يومًا ب
+ جواز السفر الصيني العادي: للسياحة والزي
+ ارات الخاصة أو التجارية والفعاليات العل
+ مية والثقافية والرياضية والعبور. ترتيب 
+ مؤقت سارٍ حتى 31 ديسمبر 2027.\nالجوازات المع
+ نية: الصين\nالمصدر الرسمي: http://en.kremlin.ru/acts/
+ news/80315\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-03-14-v-de@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:فيتنام: دخول دون تأشيرة حتى 14 مارس 202
+ 8
+DESCRIPTION:إعفاء من التأشيرة من جانب واحد حت
+ ى 14 مارس 2028. مدة الإقامة حتى 45 يومًا.\nالج
+ وازات المعنية: ألمانيا\, إسبانيا\, إيطالي
+ ا\, الدانمرك\, السويد\, المملكة المتحدة\, ا
+ لنرويج\, اليابان\, روسيا\, فرنسا\, فنلندا\, 
+ كوريا الجنوبية\nالمصدر الرسمي: https://mofa.gov.
+ vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html
+ \nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#vn-2028-03-14-v-de
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-08-14-v-be@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280814
+DTEND;VALUE=DATE:20280815
+SUMMARY:فيتنام: دخول دون تأشيرة حتى 14 أغسطس 2
+ 028
+DESCRIPTION:إعفاء من جانب واحد ساري حتى 14 أغسط
+ س 2028. مدة الإقامة حتى 45 يومًا.\nالجوازات ا
+ لمعنية: التشيك\, بلجيكا\, بلغاريا\, بولندا
+ \, رومانيا\, سلوفاكيا\, سلوفينيا\, سويسرا\, 
+ كرواتيا\, لوكسمبورغ\, هنغاريا\, هولندا\nال
+ مصدر الرسمي: https://vietnam.travel/plan-your-trip/visa-require
+ ments\nآخر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#vn-2028-08-14-v-be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:br-2028-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:البرازيل: دخول دون تأشيرة حتى 31 ديسم
+ بر 2028 (الصين)
+DESCRIPTION:مدّدت البرازيل إعفاء المواطنين ا
+ لصينيين من تأشيرة الإقامة القصيرة حتى 31 
+ ديسمبر 2028: إقامة حتى 30 يومًا للسياحة وال
+ أعمال وزيارة الأقارب والأنشطة الثقافية 
+ والفنية والرياضية والمؤتمرات والاجتماع
+ ات.\nالجوازات المعنية: الصين\nالمصدر الرس
+ مي: https://www.gov.br/turismo/pt-br/assuntos/noticias/extensao-da-isen
+ cao-reciproca-de-vistos-entre-brasil-e-china-nota-conjunta-mtur-mre\nآخ
+ ر تحقق: 22 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#br-2028-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-2028-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:الصين: دخول دون تأشيرة حتى 31 ديسمبر 2
+ 028
+DESCRIPTION:إعفاء أحادي من التأشيرة لحاملي جو
+ ازات السفر العادية حتى 31 ديسمبر 2028: إقام
+ ة حتى 30 يومًا للأعمال والسياحة وزيارة ال
+ أقارب والأصدقاء والتبادل والعبور.\nالجو
+ ازات المعنية: آيسلندا\, أستراليا\, ألماني
+ ا\, أندورا\, أورغواي\, أيرلندا\, إسبانيا\, إ
+ ستونيا\, إيطاليا\, الأرجنتين\, البحرين\, ا
+ لبرازيل\, البرتغال\, الجبل الأسود\, الدان
+ مرك\, السويد\, الكويت\, المملكة العربية ال
+ سعودية\, المملكة المتحدة\, النرويج\, النم
+ سا\, اليابان\, اليونان\, بلجيكا\, بلغاريا\, 
+ بولندا\, بيرو\, تشيلي\, روسيا\, رومانيا\, سل
+ وفاكيا\, سلوفينيا\, سويسرا\, عُمان\, فرنسا\
+ , فنلندا\, قبرص\, كرواتيا\, كندا\, كوريا الج
+ نوبية\, لاتفيا\, لوكسمبورغ\, ليختنشتاين\, 
+ مالطا\, مقدونيا الشمالية\, موناكو\, نيوزي
+ لندا\, هنغاريا\, هولندا\nالمصدر الرسمي: http
+ s://toronto.china-consulate.gov.cn/eng/zytzxx/202612/t20261202_12071291.h
+ tm\nآخر تحقق: 6 ديسمبر 2026
+URL:https://verotrip.com/ar/ne-degisti/#cn-2028-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

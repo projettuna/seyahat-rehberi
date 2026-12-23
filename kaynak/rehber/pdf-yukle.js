@@ -4,7 +4,7 @@
 //   node kaynak/rehber/pdf-yukle.js eski <dil> <dosya>   sürümde gerçekten duran dosyaların özetleri (pdf-uret.js ESKI)
 //   node kaynak/rehber/pdf-yukle.js yukle <dil> <klasör> klasördeki PDF'leri yükler; aynı adlı dosya ancak yenisi yüklendikten sonra silinir, bağlantı boşta kalmaz
 //   node kaynak/rehber/pdf-yukle.js dizin [dosya]        yayın adımı: hangi ülke hangi dilde eksiksiz yüklü → veri/ulke-rehber/pdf.json; düğme yalnız bunlara bağlanır
-//   node kaynak/rehber/pdf-yukle.js yenile               yeni tamamlanan ülke varsa ve bekleyen dosya kalmadıysa "evet" yazar (iş akışı Yayin'i yeniden başlatır)
+//   node kaynak/rehber/pdf-yukle.js yenile               yeni tamamlanan ülke varsa ve bekleyen dosya kalmadıysa "evet" (iş akışı Yayin'i yeniden başlatır), dosya kaldıysa "devam <diller>" (iş akışı kendini sürdürür)
 'use strict';
 const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
 const DIL = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'], REPO = process.env.GITHUB_REPOSITORY || 'projettuna/seyahat-rehberi';
@@ -60,7 +60,11 @@ const dolu = l => beklenen(l).length > 0;
   } else if (is === 'dizin') {
     const o = await tamamlar(); fs.writeFileSync(l || 'veri/ulke-rehber/pdf.json', JSON.stringify(o) + '\n'); console.log('Cep rehberi hazır ülke: ' + DIL.map(x => x + ' ' + o[x].length).join(', '));
   } else if (is === 'yenile') {
-    for (const x of DIL) { const s = await surum(x); if (s && (await ozetOku(await dosyalar(s))).kalan > 0) { console.log('hayir'); return; } }
+    // Kalan dosya varsa iş akışı o dillerle kendini yeniden başlatır (saatlik koşuyu GitHub geciktirebilir ya da atlayabilir). Son bir saatte hiç PDF yüklenmediyse
+    // (istek sınırı, bozuk dosya) durur; o zaman saatlik koşu dener, art arda boş koşu olmaz.
+    const k = []; let yeni = false;
+    for (const x of DIL) { const s = await surum(x), a = s ? await dosyalar(s) : []; if (!s || !((await ozetOku(a)).kalan > 0)) continue; k.push(x); if (a.some(d => /\.pdf$/.test(d.name) && Date.now() - Date.parse(d.created_at) < 36e5)) yeni = true; }
+    if (k.length) { console.log(yeni ? 'devam ' + k.join(',') : 'hayir'); return; }
     const o = await tamamlar(), y = await fetch('https://verotrip.com/veri/ulke-rehber/pdf.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     console.log(DIL.some(x => o[x].some(i => !(y[x] || []).includes(i))) ? 'evet' : 'hayir');
   } else { console.error('Kullanım için dosyanın başına bakın'); process.exit(2); }

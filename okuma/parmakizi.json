@@ -23524,8 +23524,8 @@
  },
  "x-11i3ewa": {
   "hash": "4e1d1f6a2849ef4d41a2ad4d1ea3e9c7e62e25a6fd5df45a9a16e04e72a7adc6",
-  "tarih": "2026-12-23T12:15:44.997Z",
-  "son_okuma": "2026-12-23T12:15:44.997Z",
+  "tarih": "2026-12-23T17:01:33.165Z",
+  "son_okuma": "2026-12-23T17:01:33.165Z",
   "durum": "okundu",
   "uzunluk": 223
  },
@@ -23785,7 +23785,7 @@
  },
  "x-2y7n4g": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T13:30:51.513Z",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
   "neden": "HTTP 403"
  },
  "x-hd1z70": {
@@ -26425,11 +26425,11 @@
   "neden": "çok kısa metin (46 karakter)"
  },
  "x-1xhf2ud": {
-  "hash": "a84a7a94542ce489273ef5486a43826bdc34277fe183ee5740c1cb0a702ed764",
-  "tarih": "2026-12-23T13:30:51.513Z",
-  "son_okuma": "2026-12-23T13:30:51.513Z",
+  "hash": "2b8bc5f7ffdf62329ee597d9bf932fad6bd0e7e061d74fdf9bebea09d07fd123",
+  "tarih": "2026-12-23T17:01:33.165Z",
+  "son_okuma": "2026-12-23T17:01:33.165Z",
   "durum": "okundu",
-  "uzunluk": 5957
+  "uzunluk": 5968
  },
  "x-jc8iyz": {
   "hash": "77b7dda244c0d0ab76b9bddbcbbe1b140c9090b482c4a94b443ff34f653a2ed5",
@@ -31661,7 +31661,7 @@
  },
  "x-c769pr": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T16:45:05.833Z",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
   "neden": "HTTP 404"
  },
  "x-1knkoh4": {
@@ -31911,5 +31911,61 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-23T16:45:05.833Z",
   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://evisa.gouv.ml/"
+ },
+ "x-zx4g6j": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://evisamada.gov.mg/"
+ },
+ "x-1j6oadj": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://evisamada.gov.mg/fr/"
+ },
+ "x-1xtxnpp": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://evisamada.gov.mg/en/"
+ },
+ "x-1hn0lgj": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "HTTP 404"
+ },
+ "x-183no5s": {
+  "hash": "2a20d950ff31e873345dccbf1a0e5b29abeb2f76ef6f0317d89c8d6fa20a7a9c",
+  "tarih": "2026-12-23T17:01:33.165Z",
+  "son_okuma": "2026-12-23T17:01:33.165Z",
+  "durum": "okundu",
+  "uzunluk": 695
+ },
+ "x-13sjnvj": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "HTTP 404"
+ },
+ "x-ulxmga": {
+  "hash": "5ab0925cb4cc6ea2d3fb7c4fa70de77d8d2c46df03c5748c87dc72032fafbaca",
+  "tarih": "2026-12-23T17:01:33.165Z",
+  "son_okuma": "2026-12-23T17:01:33.165Z",
+  "durum": "okundu",
+  "uzunluk": 1829
+ },
+ "x-1j3uz22": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "HTTP 405"
+ },
+ "x-1wsec2t": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:01:33.165Z",
+  "neden": "HTTP 404"
+ },
+ "x-1rq3qcr": {
+  "hash": "ca22cd4cc283a6b8cfb597a9edcfaaa6069235cc0ab8add5a0c08bf754b08ff9",
+  "tarih": "2026-12-23T17:01:33.165Z",
+  "son_okuma": "2026-12-23T17:01:33.165Z",
+  "durum": "okundu",
+  "uzunluk": 10745
  }
 }

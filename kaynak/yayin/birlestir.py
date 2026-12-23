@@ -101,7 +101,10 @@ def al(kaynak):
         else:
             kw, son = yaz_bicimi(t)
             if kw is None: kalan.append(yol + '  (JSON biçimi tanınmadı)'); continue
-            v = birles(json.loads(b) if b else YOK, json.loads(o), json.loads(t), '', c)
+            try: tabanlar = [json.loads(b) if b else YOK]
+            except ValueError:  # birden çok ortak ata: git'in birleştirdiği ata çakışma işareti taşır, gerçek atalar tek tek denenir
+                tabanlar = [json.loads(m) for a in git('merge-base', '-a', 'HEAD', kaynak).split() if (m := git('show', f'{a}:{yol}'))] or [YOK]
+            v, c = min(((birles(a, json.loads(o), json.loads(t), '', k := []), k) for a in tabanlar), key=lambda x: len(x[1]))
             metin = json.dumps(v, ensure_ascii=False, **kw) + son
         if c: kalan.append(yol + '  (iki taraf da değiştirmiş: ' + ', '.join(c[:8]) + (' …' if len(c) > 8 else '') + ')'); continue
         with open(yol, 'w', encoding='utf8', newline='') as f: f.write(metin)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """/tr|en/visa-free-together/: "Farklı pasaportlarla birlikte vizesiz nereye gidebiliriz?" (22.12.2026).
-Veri: veri/araclar/vize-harita.json (harita.py üretir, sayfa çalışırken okur). Kişi başına en çok iki pasaport; çifte vatandaşta iyi olan sayılır.
+Veri: veri/araclar/vize-harita.json ve vize-not-<dil>.json (harita.py üretir, sayfa çalışırken okur). Kişi başına en çok iki pasaport; çifte vatandaşta iyi olan sayılır.
 Paylaşım: ?g=TR,DE.IN (virgül kişi, nokta ikinci pasaport) ve tarayıcıda çizilen görsel. Hiçbir şey sunucuya gitmez.
 Kullanım: python3 kaynak/araclar/birlikte.py <depo>"""
 import html, json, sys, os
@@ -42,26 +42,29 @@ T = {
   sssb="Frequently asked questions")}
 
 JS = r"""<script>(function(){
-var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,K=[["",""],["",""]],M={},SON=null;
+var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,K=[["",""],["",""]],M={},SON=null,N=null;
 var PUAN="svoekczx",BUGUN=new Date().toISOString().slice(0,10),dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
 function ad(c){if(c==="KKTC")return LG==="tr"?"KKTC":"Northern Cyprus (TRNC)";try{return dn?dn.of(c):c}catch(e){return c}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sirala(a){return a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)})}
 function coz(p){if(M[p])return M[p];var o={};(D.p[p]||"").split(" ").forEach(function(t){if(!t)return;var b=t.split("|"),m=b[0].match(/^([A-Z]+)([a-z])$/);if(!m||(b[2]&&BUGUN>b[2])||(b[3]&&BUGUN<b[3]))return;o[m[1]]={d:m[2],s:b[1]||""}});o[p]={d:"s",s:""};return M[p]=o}
-function iyi(k,c){var r=null;k.forEach(function(p){if(!p)return;var x=coz(p)[c];if(x&&(!r||PUAN.indexOf(x.d)<PUAN.indexOf(r.d)))r=x});return r}
+function iyi(k,c){var r=null;k.forEach(function(p){if(!p)return;var x=coz(p)[c];if(x&&(!r||PUAN.indexOf(x.d)<PUAN.indexOf(r.d)))r={d:x.d,s:x.s,p:p}});return r}
+// Vize satırındaki notlar (ön kayıt, ödeme, form): sayılan pasaporta göre; aynı not birleşir, hepsi için aynıysa ad yazılmaz
+function not(c,r){if(!N)return"";var o=[],m={};r.forEach(function(x){var t=x.p!==c&&N.p[x.p]&&N.n[N.p[x.p][c]];if(!t)return;if(!m[t]){m[t]=[];o.push(t)}if(m[t].indexOf(x.p)<0)m[t].push(x.p)});
+ return o.map(function(t){return'<span class="vb-not">'+(r.every(function(x){return m[t].indexOf(x.p)>=0})?"":'<b>'+esc(m[t].map(ad).join(", "))+':</b> ')+esc(t)+'</span>'}).join("")}
 function kad(k){return k.filter(Boolean).map(ad).join(" + ")}
 function form(){var ks=sirala(Object.keys(D.p)),h="";K.forEach(function(k,i){var o=function(j){return'<option value="">'+(j?U.iki:U.sec)+'</option>'+ks.map(function(c){return'<option value="'+c+'"'+(k[j]===c?" selected":"")+'>'+esc(ad(c))+'</option>'}).join("")};
  var et=U.kisi.replace("{n}",i+1);h+='<div class="satir vb-k"><div><label for="vb-'+i+'-0">'+et+'</label><select id="vb-'+i+'-0">'+o(0)+'</select></div><div><label for="vb-'+i+'-1" class="vb-iki">'+U.iki+'</label><select id="vb-'+i+'-1">'+o(1)+'</select></div>'+(K.length>2?'<button type="button" class="sil" data-sil="'+i+'" aria-label="'+U.sil+' '+(i+1)+'">✕</button>':"")+'</div>'});
  el("vb-form").innerHTML=h;el("vb-ekle").hidden=K.length>=6}
-function yaz(c,ek){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+["",LG,"ulke-"+c.toLowerCase(),""].join("/")+'">'+esc(ad(c))+'</a>':esc(ad(c)))+(ek?' <span class="not">'+esc(ek)+'</span>':"")+'</li>'}
+function yaz(c,ek,nt){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+["",LG,"ulke-"+c.toLowerCase(),""].join("/")+'">'+esc(ad(c))+'</a>':esc(ad(c)))+(ek?' <span class="not">'+esc(ek)+'</span>':"")+nt+'</li>'}
 function hesap(){var g=K.filter(function(k){return k[0]||k[1]});var q=g.map(function(k){return k.filter(Boolean).join(".")}).join(",");try{history.replaceState(null,"",q?"?g="+q:location.pathname)}catch(e){}
  var pay=[el("vb-paylas"),el("vb-gorsel")];SON=null;
  if(g.length<2){el("vb-son").innerHTML='<p>'+U.az+'</p>';pay.forEach(function(b){b.hidden=true});return}
  var hep={};g.forEach(function(k){k.forEach(function(p){if(p)Object.keys(coz(p)).forEach(function(c){hep[c]=1})})});
  var A=[],B=[],C=[],E=[],yok=0;
  sirala(Object.keys(hep)).forEach(function(c){var r=g.map(function(k){return iyi(k,c)});if(r.some(function(x){return!x})){yok++;return}
-  var viz=[],ara=[],gun=null;r.forEach(function(x,i){if(x.d==="x"||x.d==="z")viz.push(kad(g[i])+(x.d==="z"?" ("+U.d.z+")":""));else if("sv".indexOf(x.d)<0)ara.push(kad(g[i])+": "+U.d[x.d]);var n=parseInt(x.s,10);if(x.d==="v"&&x.s!=="1y"&&n&&(!gun||n<gun.n))gun={n:n,s:x.s}});
-  if(viz.length===1)C.push(yaz(c,viz[0]));else if(viz.length)E.push(yaz(c,viz.join(", ")));else if(ara.length)B.push(yaz(c,ara.join(", ")));else A.push([c,yaz(c,gun?U.enaz+": "+gun.s+" "+U.gun:"")])});
+  var nt=not(c,r),viz=[],ara=[],gun=null;r.forEach(function(x,i){if(x.d==="x"||x.d==="z")viz.push(kad(g[i])+(x.d==="z"?" ("+U.d.z+")":""));else if("sv".indexOf(x.d)<0)ara.push(kad(g[i])+": "+U.d[x.d]);var n=parseInt(x.s,10);if(x.d==="v"&&x.s!=="1y"&&n&&(!gun||n<gun.n))gun={n:n,s:x.s}});
+  if(viz.length===1)C.push(yaz(c,viz[0],nt));else if(viz.length)E.push(yaz(c,viz.join(", "),nt));else if(ara.length)B.push(yaz(c,ara.join(", "),nt));else A.push([c,yaz(c,gun?U.enaz+": "+gun.s+" "+U.gun:"",nt)])});
  function kut(b,a,ac){return a.length?'<details'+(ac?" open":"")+'><summary>'+b+' ('+a.length+')</summary><ul>'+a.join("")+'</ul></details>':""}
  el("vb-son").innerHTML='<p>'+U.b1+'</p><p class="buyuk iyi">'+A.length+'</p>'+(A.length?"":'<p>'+U.hic+'</p>')+kut(U.g1,A.map(function(x){return x[1]}),1)+kut(U.g2,B)+kut(U.g3,C)+kut(U.g4,E)+'<p class="not">'+U.kapsam.replace("{n}",A.length+B.length+C.length+E.length).replace("{y}",yok)+' '+U.kontrol+': '+D.son_kontrol+'</p>';
  SON={n:A.length,g:g.map(kad),u:A.map(function(x){return ad(x[0])})};pay.forEach(function(b){b.hidden=false})}
@@ -83,7 +86,8 @@ el("vb-paylas").onclick=function(){var u=location.href;if(navigator.share)naviga
 fetch("/veri/araclar/vize-harita.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;var q=(location.search.match(/[?&]g=([A-Z.,]+)/)||[])[1];
  if(q)K=q.split(",").slice(0,6).map(function(k){var a=k.split(".").filter(function(p){return D.p[p]});return[a[0]||"",a[1]||""]});
  else{try{var r=JSON.parse(localStorage.getItem("vt-rota")||"null");if(r&&r.sel&&D.p[r.from])K[0][0]=r.from}catch(e){}}
- while(K.length<2)K.push(["",""]);form();hesap()}).catch(function(){el("vb-son").textContent=U.hata});
+ while(K.length<2)K.push(["",""]);form();hesap();
+ fetch("/veri/araclar/vize-not-"+LG+".json").then(function(r){return r.json()}).then(function(x){N=x;hesap()}).catch(function(){})}).catch(function(){el("vb-son").textContent=U.hata});
 })();</script>"""
 
 CSS2 = """<style>
@@ -91,7 +95,8 @@ CSS2 = """<style>
 .vb-k select{width:100%}
 .arac .vb-iki{font-weight:400}
 #vb-son ul{columns:2 240px;padding-inline-start:18px;font-size:15px}
-#vb-son li{break-inside:avoid;margin-bottom:4px}
+#vb-son li{break-inside:avoid;margin-bottom:6px}
+.vb-not{display:block;font-size:13.5px;line-height:1.4;color:var(--muted,#666);overflow-wrap:anywhere}
 #vb-son summary{cursor:pointer;font-weight:600;padding:8px 0}
 .vb-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .arac [hidden]{display:none}

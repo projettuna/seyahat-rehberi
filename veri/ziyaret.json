@@ -1,5 +1,5 @@
 {
- "aciklama": "Gezi yerlerinin yapılandırılmış bilgisi. f: [geçerli son gün, tam bilet]; k: haftalık kapalı günler (0 pazar); sp: ayın son pazarı açık; g: kapalı tarihler; x: kapalı güne rastlayıp açık olan tarihler; rez: rezervasyon zorunlu; ra: satış kaç gün önce açılır; u: resmî saat sayfası, fu: resmî fiyat sayfası; t: kontrol tarihi.",
+ "aciklama": "Gezi yerlerinin yapılandırılmış bilgisi. f: [geçerli son gün, tam bilet]; k: haftalık kapalı günler (0 pazar); sp: ayın son pazarı açık; g: kapalı tarihler; x: kapalı güne rastlayıp açık olan tarihler; rez: rezervasyon zorunlu; ra: satış kaç gün önce açılır; u: resmî saat sayfası, fu: resmî fiyat sayfası; t: kontrol tarihi. ea: AEA vatandaşı/sakini fiyatı; rd: [ilk, son] yalnız bu dönemde rezervasyon zorunlu.",
  "kontrol": "2026-12-23",
  "y": {
   "IT:kolezyum": {
@@ -145,6 +145,222 @@
    "rez": 1,
    "ra": 60,
    "u": "https://www.museosansevero.it/en/opening-hours-and-fees/",
+   "t": "2026-12-22"
+  },
+  "FR:louvre": {
+   "f": [
+    [
+     "",
+     "32 €"
+    ]
+   ],
+   "ad": "Louvre",
+   "ea": "22 €",
+   "k": [
+    2
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-05-01",
+    "2027-12-25"
+   ],
+   "rd": [
+    "2026-12-19",
+    "2027-01-04"
+   ],
+   "u": "https://www.louvre.fr/visiter/horaires-tarifs",
+   "t": "2026-12-23"
+  },
+  "FR:eyfel": {
+   "f": [
+    [
+     "",
+     "14.80–36.70 €"
+    ]
+   ],
+   "ad": "Tour Eiffel",
+   "u": "https://www.toureiffel.paris/en/preparing-your-visit/buying-your-tickets",
+   "t": "2026-12-23"
+  },
+  "ES:prado": {
+   "f": [
+    [
+     "",
+     "15 €"
+    ]
+   ],
+   "ad": "Prado",
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-05-01",
+    "2027-12-25"
+   ],
+   "u": "https://www.museodelprado.es/en/visit/opening-times-and-prices",
+   "t": "2026-12-23"
+  },
+  "ES:sagrada": {
+   "f": [
+    [
+     "",
+     "26 €"
+    ]
+   ],
+   "u": "https://sagradafamilia.org/en/prices",
+   "t": "2026-12-23"
+  },
+  "ES:parkguell": {
+   "f": [
+    [
+     "",
+     "18 €"
+    ]
+   ],
+   "u": "https://parkguell.barcelona/en/planning-your-visit/prices-and-times",
+   "t": "2026-12-23"
+  },
+  "ES:saray": {
+   "f": [
+    [
+     "",
+     "18 €"
+    ]
+   ],
+   "ad": "Palacio Real",
+   "g": [
+    "2026-12-25"
+   ],
+   "u": "https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid",
+   "t": "2026-12-22"
+  },
+  "NL:rijks": {
+   "f": [
+    [
+     "2026-12-31",
+     "25 €"
+    ],
+    [
+     "",
+     "26.50 €"
+    ]
+   ],
+   "rez": 1,
+   "u": "https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices",
+   "t": "2026-12-22"
+  },
+  "NL:annefrank": {
+   "f": [
+    [
+     "2026-12-31",
+     "16.50 €"
+    ],
+    [
+     "",
+     "17 €"
+    ]
+   ],
+   "rez": 1,
+   "g": [
+    "2027-10-11"
+   ],
+   "u": "https://www.annefrank.org/en/museum/tickets/",
+   "t": "2026-12-23"
+  },
+  "NL:vangogh": {
+   "f": [
+    [
+     "",
+     "25 €"
+    ]
+   ],
+   "u": "https://tickets.vangoghmuseum.nl/en/tickets",
+   "t": "2026-12-23"
+  },
+  "GB:tower": {
+   "f": [
+    [
+     "",
+     "£38"
+    ]
+   ],
+   "g": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "fu": "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/",
+   "u": "https://www.hrp.org.uk/tower-of-london/visit/opening-and-closing-times/",
+   "t": "2026-12-23"
+  },
+  "GB:westminster": {
+   "f": [
+    [
+     "",
+     "£32"
+    ]
+   ],
+   "u": "https://www.westminster-abbey.org/visit-us/opening-times-and-prices",
+   "t": "2026-12-23"
+  },
+  "GB:kale": {
+   "f": [
+    [
+     "",
+     "£23.50–26"
+    ]
+   ],
+   "u": "https://www.edinburghcastle.scot/visit/tickets",
+   "t": "2026-12-23"
+  },
+  "AT:khm": {
+   "f": [
+    [
+     "",
+     "22–24 €"
+    ]
+   ],
+   "u": "https://khm.at/en/visit/besucherinformation/hours-admission/",
+   "t": "2026-12-23"
+  },
+  "AT:schoenbrunn": {
+   "f": [
+    [
+     "",
+     "30–42 €"
+    ]
+   ],
+   "u": "https://schoenbrunn.at/en/tickets-and-prices",
+   "t": "2026-12-23"
+  },
+  "BE:atomium": {
+   "f": [
+    [
+     "",
+     "17 €"
+    ]
+   ],
+   "u": "https://atomium.be/tickets",
+   "t": "2026-12-23"
+  },
+  "PT:castelo": {
+   "f": [
+    [
+     "",
+     "17 €"
+    ]
+   ],
+   "u": "https://castelodesaojorge.pt/en/plan-your-visit/choose-your-ticket/",
+   "t": "2026-12-23"
+  },
+  "US:liberty": {
+   "f": [
+    [
+     "",
+     "26 $"
+    ]
+   ],
+   "u": "https://www.nps.gov/stli/planyourvisit/fees.htm",
    "t": "2026-12-22"
   }
  }

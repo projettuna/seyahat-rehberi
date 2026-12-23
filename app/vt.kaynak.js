@@ -842,7 +842,7 @@ async function gzCiz(bx){
   { const Y = (Y0||{}).y || {}, gz = (RH.gezilecek||[]).filter(x=>x && ltAd(x) && Y[iso+":"+x.id] && (!id || x.bolge===id)), kp = [], rz = [];
     if (id) gz.forEach(x=>{ const y = Y[iso+":"+x.id], ad = y.ad || ltAd(x), gs = []; if (n<=31) for (let d = b; d<=e; d = gzGun(d, 1)) if (gzKapali(y, d)) gs.push(d);
       if (gs.length){ kp.push('<li><b>'+esc(ad)+'</b> '+gs.map(d=>esc(gzKisa(d))).join(" · ")+' <span class="gzk">'+kay(y.u, u.of)+'</span></li>'); gs.forEach(d=>ev.push([d, u.ka+": "+ad])); }
-      if (y.rez){ const a = gzGun(b, -y.ra); rz.push('<li><b>'+esc(ad)+'</b> '+esc(u.rz)+'; '+esc(a>bugun ? fmt(u.ra,{d:gzF(a)}) : u.rs)+' <span class="gzk">'+kay(y.fu||y.u, u.of)+'</span></li>'); if (a>bugun) ev.push([a, u.ak+": "+ad]); } });
+      if (y.rez || (y.rd && b<=y.rd[1] && e>=y.rd[0])){ const a = y.ra ? gzGun(b, -y.ra) : ""; rz.push('<li><b>'+esc(ad)+'</b> '+esc(u.rz)+(y.rd ? ' ('+esc(gzKisa(y.rd[0])+" – "+gzKisa(y.rd[1]))+')' : '')+(y.ra ? '; '+esc(a>bugun ? fmt(u.ra,{d:gzF(a)}) : u.rs) : '')+' <span class="gzk">'+kay(y.fu||y.u, u.of)+'</span></li>'); if (a>bugun) ev.push([a, u.ak+": "+ad]); } });
     if (kp.length) ek("uyarilar", u.ka, '<ul>'+kp.join("")+'</ul>'); if (rz.length) ek("planlama", u.ak, '<ul>'+rz.join("")+'</ul>'); }
   const ad = id ? cityAd(cityOf(Z, id)) : cName(iso); gzOlay = [[b, u.gd+": "+ad, gzGun(e, 1)]].concat(ev); gzOlay.ad = ad;
   o.innerHTML = '<p class="gzt"><b>'+esc(gzF(b)+" – "+gzF(e))+'</b> · '+esc(fmt(uu("rtDays"),{n}))+'</p><ul class="gzl">'+li.join("").replace(/\u2063/g,"")+'</ul><button type="button" class="lrow gzc"><span>'+esc(u.ta2)+'</span>'+ico("arrow","arrow")+'</button>'; }
@@ -853,7 +853,7 @@ document.addEventListener("click", e=>{ if (!(e.target.closest && e.target.close
 const zyK = (x, iso) => '<p class="zchip" data-zy="'+esc(iso+":"+x.id)+'" hidden></p>';
 async function zyDol(){ const el = [...view.querySelectorAll(".zchip[data-zy]")]; if (!el.length) return; const [U0, Y0] = await Promise.all([rtGet("gezi-ozet.json"), rtGet("ziyaret.json")]); if (!U0 || !Y0) return; const u = U0[L] || U0.en, bugun = gzI(new Date());
   el.forEach(p=>{ const y = Y0.y[p.dataset.zy]; if (!p.isConnected) return; delete p.dataset.zy; if (!y) return p.remove(); const h = [], fy = (y.f||[]).filter(f=>!f[0] || f[0]>=bugun);
-    if (fy.length) h.push('<span>'+esc(u.bi)+(y.ad?' ('+esc(y.ad)+')':'')+': <b>'+esc(fyD(fy[0][1]))+'</b>'+(fy[1] ? ' · '+esc(gzF(gzGun(fy[0][0],1),{day:"numeric",month:"numeric",year:"numeric"}))+': <b>'+esc(fyD(fy[1][1]))+'</b>' : '')+'</span>');
+    if (fy.length) h.push('<span>'+esc(u.bi)+(y.ad?' ('+esc(y.ad)+')':'')+': <b>'+esc(fyD(fy[0][1]))+'</b>'+(y.ea ? ' · '+esc(u.ea)+': <b>'+esc(fyD(y.ea))+'</b>' : '')+(fy[1] ? ' · '+esc(gzF(gzGun(fy[0][0],1),{day:"numeric",month:"numeric",year:"numeric"}))+': <b>'+esc(fyD(fy[1][1]))+'</b>' : '')+'</span>');
     if ((y.k||[]).length) h.push('<span>'+esc(fmt(y.sp?u.ks:u.kh,{g:y.k.map(g=>gzF("2026-11-0"+(g+1),{weekday:"long"})).join(", ")}))+'</span>'); if (y.rez) h.push('<span>'+esc(u.rz)+'</span>');
     p.innerHTML = h.join("")+'<a href="'+esc(y.fu||y.u)+'" target="_blank" rel="noopener">'+esc(u.of)+' · '+esc(dmy(y.t))+'</a>'; p.hidden = false; }); }
 

@@ -92,15 +92,34 @@ else if (is === 'denetle') {
     for (const iso of ISO) for (const [en, c] of Object.entries(sozluk(l, iso))) { n++; const s = kabul.has(en) ? [] : sorun(l, en, c); if (s.length) { h++; if (h < 60) console.log('::error::' + l + ' ' + iso + ' ' + s.join('; ') + ' | ' + en.slice(0, 160) + ' | ' + c.slice(0, 160)); } } }
   console.log('Çeviri denetimi: ' + n + ' metin, ' + h + ' sorun'); process.exitCode = h ? 1 : 0;
 } else if (is === 'sayfa') {
-  let n = 0; for (const l of DIL) { const f = `${C}/${l}/index.json`; if (!varmi(f)) continue; const ix = oku(f);
+  const SEHIR = oku('kaynak/seo/metinler.json').sehir, duzHtml = t => t.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+  const KISA = oku('kaynak/seo/metinler.json').sehirKisa, gen = t => [...t].reduce((a, c) => a + (c.codePointAt(0) > 0x2e80 ? 2 : 1), 0);
+  let n = 0; for (const l of DIL) { const f = `${C}/${l}/index.json`; if (!varmi(f)) continue; const ix = oku(f), esAd = {}; Object.values(ix.sehir).forEach(x => esAd[x] = (esAd[x] || 0) + 1);  // aynı adlı şehirlerin (Kingston/Kingstown: zh 金斯敦) başlığına ülke eklenir
     for (const iso of ix.ulkeler) for (const b of (oku(`${V}/${iso}.json`).zengin || {}).bolgeler || []) { if (!b.sayfa) continue;
       const u = `/${l}/ulke-${iso.toLowerCase()}/`, y = u + b.id + '/', h = y.slice(1) + 'index.html'; if (varmi(h)) continue;
-      const ad = ix.sehir[iso + ':' + b.id] || b.ad_en, s = fs.readFileSync(u.slice(1) + 'index.html', 'utf8').replace(/<title>.*?<\/title>/s, () => '<title>' + ad.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · VeroTrip</title>')
+      // Başlık ve açıklama şehrin kendisini anlatır (23.12.2026; önce "Tokio · VeroTrip" + ülke açıklamasıydı). Kalıplar: kaynak/seo/metinler.json "sehir".
+      const ulke = fs.readFileSync(u.slice(1) + 'index.html', 'utf8'), ad = ix.sehir[iso + ':' + b.id] || b.ad_en, ulkeAd = duzHtml((ulke.match(/<meta name="description" content="([^":：]+?)\s*[:：]/) || [])[1] || '');
+      if (!ulkeAd) throw new Error('ülke adı okunamadı: ' + u);
+      const [uzun, acik] = SEHIR[l].map((k, i) => k.replace('{c}', !i && esAd[ad] > 1 ? ad + (/^(zh|ja)$/.test(l) ? '（' + ulkeAd + '）' : ' (' + ulkeAd + ')') : ad).replace('{u}', ulkeAd).replace('{y}', new Date().getUTCFullYear())), kac = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      const bas = gen(uzun) > 70 && gen(ad) > 14 ? KISA[l].replace('{c}', ad).replace('{y}', new Date().getUTCFullYear()) : uzun;  // Google ~60 harften sonrasını keser
+      const s = ulke.replace(/<title>.*?<\/title>/s, () => '<title>' + kac(bas) + '</title>').replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, (_, x) => x + kac(acik) + '"')
+        .replace(/(<meta property="og:title" content=")[^"]*"/, (_, x) => x + kac(bas) + '"')
         .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://verotrip.com' + y + '">').replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?/g, '')
         .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="https://verotrip.com' + y + '">').replace(/<script type="application\/ld\+json">.*?<\/script>\n?/s, '')
-        .replace(/window\.VT_PAGE=\{.*?\};/, () => 'window.VT_PAGE=' + JSON.stringify({path: y, key: `ulke-${iso.toLowerCase()}-${b.id}`, title: ad + ' · VeroTrip'}).replace(/</g, '\\u003c') + ';');
+        .replace(/window\.VT_PAGE=\{.*?\};/, () => 'window.VT_PAGE=' + JSON.stringify({path: y, key: `ulke-${iso.toLowerCase()}-${b.id}`, title: bas}).replace(/</g, '\\u003c') + ';');
       if (!s.includes(y)) throw new Error('kalıp tutmadı: ' + h);
       fs.mkdirSync(path.dirname(h), {recursive: true}); fs.writeFileSync(h, s); n++; } }
+  // Yapısal veri (23.12.2026): 11 dilde her şehir sayfası Ana sayfa › Ülke › Şehir yolunu ve WebPage kaydını taşır; adlar sayfanın kendi başlığından okunur.
+  let v = 0; for (const l of ['tr', 'en', ...DIL]) for (const d of fs.readdirSync(l).filter(x => /^ulke-[a-z]{2}$/.test(x))) {
+    const uh = fs.readFileSync(`${l}/${d}/index.html`, 'utf8'), al = (h, r) => duzHtml((h.match(r) || [])[1] || ''), ev = (uh.match(/"position":1,"name":("(?:[^"\\]|\\.)*")/) || [])[1];
+    for (const c of fs.readdirSync(`${l}/${d}`)) { const f = `${l}/${d}/${c}/index.html`; if (!varmi(f)) continue;
+      const h = fs.readFileSync(f, 'utf8'); if (h.includes('http-equiv="refresh"') || h.includes('BreadcrumbList')) continue;
+      const S = 'https://verotrip.com/', u = `${S}${l}/${d}/${c}/`, ac = al(h, /<meta name="description" content="([^"]*)"/), m = ac.match(/^(.+?)\s*[(（](.+?)[)）]\s*[:：]/), uAd = m && m[2]; if (!ev || !m) continue;
+      const o = {'@context': 'https://schema.org', '@graph': [{'@type': 'BreadcrumbList', itemListElement: [[JSON.parse(ev), `${S}${l}/`], [uAd, `${S}${l}/${d}/`], [m[1], u]].map(([name, item], i) => ({'@type': 'ListItem', position: i + 1, name, item}))},
+        {'@type': 'WebPage', '@id': u, url: u, name: al(h, /<title>([^<]*)<\/title>/), description: ac, inLanguage: l, isPartOf: {'@id': S + '#website'}, about: {'@type': 'TouristDestination', name: m[1], containedInPlace: {'@type': 'Country', name: uAd}}, dateModified: (h.match(/"dateModified": ?"([^"]+)"/) || [])[1]}]};
+      const t = '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>\n';
+      fs.writeFileSync(f, h.replace(/<script type="application\/ld\+json">.*?<\/script>\n?/s, '').replace(/<\/head>/, () => t + '</head>')); v++; } }
+  console.log('Şehir yapısal verisi: ' + v);
   console.log('Çevrilmiş şehir sayfası: ' + n);
 } else { console.error('Kullanım için dosyanın başına bakın'); process.exit(2); }
 function yaz(l, iso, d) { const t = new Set(metinler(iso, l)), o = {}; Object.keys(d).filter(k => t.has(k)).sort().forEach(k => o[k] = d[k]); fs.mkdirSync(`${C}/${l}`, {recursive: true}); fs.writeFileSync(`${C}/${l}/${iso}.json`, JSON.stringify(o, null, 0).replace(/","/g, '",\n"') + '\n'); }

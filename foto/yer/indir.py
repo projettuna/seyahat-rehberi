@@ -1,4 +1,4 @@
-#  Ülke sayfası yer/semt fotoğrafları: foto/yer/liste.json'daki Commons dosyalarını indirir (800/480 webp), sahip ve lisansı API'den yazar.
+# Ülke sayfası yer/semt fotoğrafları: foto/yer/liste.json'daki Commons dosyalarını indirir (800/480 webp), sahip ve lisansı API'den yazar.
 # Yalnız özgür lisanslar; dosya seçimi elle ve kontak sayfasında gözle kontrol edilerek yapılır.
 import json, os, re, subprocess, urllib.error, urllib.parse, urllib.request, html
 D = os.path.dirname(os.path.abspath(__file__))

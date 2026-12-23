@@ -3132,11 +3132,11 @@
   "uzunluk": 96
  },
  "x-rtioj": {
-  "hash": "c729bc25016ce25179fdb155301771d2413e2858709b9ec41ce4dfde3aff34ec",
-  "tarih": "2026-12-22T11:44:39.299Z",
-  "son_okuma": "2026-12-22T11:44:39.299Z",
+  "hash": "26ff410b4c9293e3fa1b8859378710c910b8c5e550046c4d8c2f823cabb4e578",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
   "durum": "okundu",
-  "uzunluk": 672
+  "uzunluk": 6445
  },
  "x-e6hdp1": {
   "hash": "b2d17b09dda6c680faac6414959ed1be6696ca0eb1a1cf2f7ae94c563460cb06",
@@ -35860,7 +35860,7 @@
  },
  "x-1ohafmd": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:46:11.298Z",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
  },
  "x-jrz2fg": {
@@ -40561,5 +40561,116 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-23T19:00:59.580Z",
   "neden": "HTTP 429"
+ },
+ "x-1f8xgyj": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "HTTP 403"
+ },
+ "x-jzr9sr": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "HTTP 403"
+ },
+ "x-vgwe0w": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "HTTP 403"
+ },
+ "x-1r76w3m": {
+  "hash": "74547eb96d9a275fb989d4d1889c14edbc05f1ebb548a96644951f0417cce9d8",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 4057
+ },
+ "x-6j3vo2": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "çok kısa metin (49 karakter)"
+ },
+ "x-w4sugi": {
+  "hash": "048e161dc5434d8a7115bfcff5a4a1aa48fd65ef3efbda503f05b88bf3009c3d",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 50785
+ },
+ "x-po0n1v": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "çok kısa metin (50 karakter)"
+ },
+ "x-1nm4udn": {
+  "hash": "d9547ee163e2f3cc16c7675e45d4fb5c3879c90785784793035da087ab4fbb5c",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 9781
+ },
+ "x-1fgzlkl": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "HTTP 404"
+ },
+ "x-nxhouw": {
+  "hash": "87070f96a1df04827a02c1be2ee2c22ff58a32ace39b9eb5408af591cd7e966e",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 1230
+ },
+ "x-82yixa": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.laoembassy.com.au/consular-information/visa"
+ },
+ "x-oy93av": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "çok kısa metin (84 karakter)"
+ },
+ "x-5nabp6": {
+  "hash": "4a4c09dde8c2b56703d61775c8d4e24ccdf53eff4a44be8992857c278e00ce5f",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 1944
+ },
+ "x-28ayga": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "HTTP 404"
+ },
+ "x-i2ce8l": {
+  "hash": "9981d9b2645df686707430b0eb1d36e58b1ae7b1a9b5c6ea6d0bda391ef85e10",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 2446
+ },
+ "x-19aw8ni": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "çok kısa metin (76 karakter)"
+ },
+ "x-1yzm28i": {
+  "hash": "4c2176edf3e594cbfb04cc8058ea4d19e7f58b89060e1e7fe41f05264b52eda0",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 1404
+ },
+ "x-q8ytao": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:49:57.483Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://gambia.immigration.gov.gm/"
+ },
+ "x-1pgc02z": {
+  "hash": "032cafcc3762eb1507902b2ff6b60a5c50c2ff20c5ec57ffec70296a2483d473",
+  "tarih": "2026-12-23T21:49:57.483Z",
+  "son_okuma": "2026-12-23T21:49:57.483Z",
+  "durum": "okundu",
+  "uzunluk": 5937
  }
 }

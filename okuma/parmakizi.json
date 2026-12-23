@@ -23582,8 +23582,8 @@
  },
  "x-c7ycuz": {
   "hash": "ff01fb4adda74ba72447629588699e54cb1f49645d8153d468b2c830589ea1a4",
-  "tarih": "2026-12-23T12:18:51.042Z",
-  "son_okuma": "2026-12-23T12:18:51.042Z",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
   "durum": "okundu",
   "uzunluk": 2385
  },
@@ -23627,8 +23627,8 @@
  },
  "x-onyd77": {
   "hash": "2161988e37aaab6d4c950c484eccea13692b97c5699f1bc9f90d32145691e34e",
-  "tarih": "2026-12-23T12:15:44.997Z",
-  "son_okuma": "2026-12-23T12:15:44.997Z",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
   "durum": "okundu",
   "uzunluk": 5223
  },
@@ -23830,7 +23830,7 @@
  },
  "x-15un2a0": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:52.971Z",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
   "neden": "HTTP 404"
  },
  "x-526g5x": {
@@ -29942,11 +29942,11 @@
   "uzunluk": 3919
  },
  "x-d48hlf": {
-  "hash": "3825872fae18525e818814edbee649b62060cdbe980b6050c6539142597e3ff1",
-  "tarih": "2026-12-23T02:13:44.883Z",
-  "son_okuma": "2026-12-23T02:13:44.883Z",
+  "hash": "b2d574d3d2d82746f22a90ba64a8b5205143dba9e704442238a1747e2b92df41",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
   "durum": "okundu",
-  "uzunluk": 1499
+  "uzunluk": 1988
  },
  "x-9jiovr": {
   "hash": "8808ffea0cb785c4998abc5e9ccd9868862223138d0194432c41e3316c9e9065",
@@ -30566,8 +30566,8 @@
  },
  "x-1onupim": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T12:07:44.784Z",
-  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://eservices.mhaiss.gov.na/form/FactSheetVisaRequirementstoNamibia."
  },
  "x-1pb5mbo": {
   "hash": "8410d02b1309c018006030a5300f0ee9e988f70e0427ce92d417c257c307b6d9",
@@ -30604,8 +30604,8 @@
  },
  "x-uh9wr2": {
   "hash": "ed954bc31148c26b4c497dfb84585f63b68ce093f14c25bf69ccc71f329637cf",
-  "tarih": "2026-12-23T13:30:51.513Z",
-  "son_okuma": "2026-12-23T13:30:51.513Z",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
   "durum": "okundu",
   "uzunluk": 2557
  },
@@ -31512,8 +31512,8 @@
  },
  "x-1a720d5": {
   "hash": "df56af13d4dbd7d7a08c2c407229e575b6f4c8f580d70f4f7fa84071892a2126",
-  "tarih": "2026-12-23T13:30:51.513Z",
-  "son_okuma": "2026-12-23T13:30:51.513Z",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
   "durum": "okundu",
   "uzunluk": 3800
  },
@@ -34123,8 +34123,8 @@
  },
  "x-n2w3ig": {
   "hash": "38b0ddeab712dd8e415607fcc4c44699394621e649573f1cc61db31b057ff7ad",
-  "tarih": "2026-12-23T18:40:04.002Z",
-  "son_okuma": "2026-12-23T18:40:04.002Z",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
   "durum": "okundu",
   "uzunluk": 1515
  },
@@ -34760,5 +34760,117 @@
   "son_okuma": "2026-12-23T18:45:03.361Z",
   "durum": "okundu",
   "uzunluk": 1355
+ },
+ "x-181ndlv": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.dgdi.ga/"
+ },
+ "x-5o83yn": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "HTTP 404"
+ },
+ "x-6jx213": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "HTTP 404"
+ },
+ "x-212oek": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://dgm.gouv.cd/"
+ },
+ "x-13x7qgv": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://smf.st/"
+ },
+ "x-1239r0y": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "HTTP 403"
+ },
+ "x-1ydq6d9": {
+  "hash": "6e54ff23d83699a0d8b68643ef6292422cd56e1de9f6582346a921d03f078d72",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 3357
+ },
+ "x-19yf4vm": {
+  "hash": "866612bdf3b9f002ca1806149088f6b519b0eaa863c6ef326dcab98af8080273",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 3307
+ },
+ "x-piyvlb": {
+  "hash": "495619ead719aa867fe185e6c8ea7e0e5d8779225356e498c658cf34146c7b93",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 9036
+ },
+ "x-a7a67o": {
+  "hash": "b360f8b19abcf1e2f6bc706c8ff76fccba73653f40bea7ade492a51177aa543a",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 2318
+ },
+ "x-wthpiw": {
+  "hash": "107afacfb5cf5d52e07cdc1c970899ac3b44a4725c97d97e2180a1deb426829c",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 20726
+ },
+ "x-1uibo3g": {
+  "hash": "314873a8b23968e58cbb449f9692f7c6f5f29f670d494a4d7d6fbac57a220f19",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 2223
+ },
+ "x-8z10q6": {
+  "hash": "051776c45dc32e96a37db7781c7b616ebdaca8cd1552a5726afd7591e2d6612f",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 257
+ },
+ "x-40ya8u": {
+  "hash": "af83cd4e49b31e31612436cca82aea940951ac6c3a96518c01c32980cb440b08",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 7039
+ },
+ "x-dbdl1y": {
+  "hash": "08475a01cf63ba1a659b7da6cb256ecc060ddd41728f0ae54529cf813e457791",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 2542
+ },
+ "x-m3y7ud": {
+  "hash": "df56af13d4dbd7d7a08c2c407229e575b6f4c8f580d70f4f7fa84071892a2126",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 3800
+ },
+ "x-3t96za": {
+  "hash": "3d5d163b2a7cffc82c7c96b4449033c74e4c2b9ebe6dcddd1aeb198dd7d85e37",
+  "tarih": "2026-12-23T18:45:04.208Z",
+  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "durum": "okundu",
+  "uzunluk": 4319
+ },
+ "x-12mhpdb": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:45:04.208Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://eservices.mhaiss.gov.na/visaonarrival"
  }
 }

@@ -41,7 +41,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.diller != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40   # 200 PDF ~15 dk; takılan iş (23.12: ru) sıradakileri bekletmesin, kalanı sonraki koşu sürdürür
     permissions: { contents: write }
     strategy:
       fail-fast: false

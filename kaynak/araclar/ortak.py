@@ -12,7 +12,7 @@ def sayfa(R, l, slug, t, govde, ld_ek, diller=('tr', 'en')):
     eT = re.search(r'<title>([^<]*)</title>', s).group(1); eD = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
     s = s.replace(eT, html.escape(t['title'])).replace(eD, html.escape(t['desc']))
     s = re.sub(r'<link rel="alternate" hreflang="[a-zA-Z-]+" href="https://verotrip\.com/[a-z]{2}/kunye/">\n', '', s)
-    s = s.replace(f'/{l}/kunye/"', f'/{l}/{slug}/"').replace(f'/{l}/kunye/</', f'/{l}/{slug}/</')
+    s = s.replace(f'verotrip.com/{l}/kunye/"', f'verotrip.com/{l}/{slug}/"')  # yalnız sayfanın kendi adresi; alttaki künye bağlantısı (/{l}/kunye/) kalır
     s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">', f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">\n' + ''.join(
         f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in diller) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
     url = f"https://verotrip.com/{l}/{slug}/"

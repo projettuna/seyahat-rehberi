@@ -853,6 +853,7 @@ details.srcs ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px}
 .cblock .vt-ad .vt-ad-go{font-weight:600}
 .zfacts{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0 0;padding:0;list-style:none}
 .zfacts li{background:var(--surface-2);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.zfacts:not(.stf)>li{display:inline-flex;flex-wrap:wrap;column-gap:6px}.zfacts:not(.stf)>li>b{margin-inline-end:0}
 .zfacts b{font-weight:600;margin-inline-end:4px;color:var(--muted)}
 .zroute ol{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:6px}
 .ztable{width:100%;border-collapse:collapse;font-size:14.5px}

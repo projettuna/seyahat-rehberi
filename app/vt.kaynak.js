@@ -812,7 +812,7 @@ const gzBox = (iso, id) => { const t = (ULKE.ulkeler[iso]||{}).tv; if (t && t[0]
 const gzD = x => new Date(x+"T00:00:00Z"), gzI = d => d.toISOString().slice(0,10);
 const gzGun = (x, n) => { const d = gzD(x); d.setUTCDate(d.getUTCDate()+n); return gzI(d); };
 const gzAy = (x, n) => { const d = gzD(x), g = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+n); d.setUTCDate(Math.min(g, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+1, 0)).getUTCDate())); return gzI(d); };
-const gzF = (x, o) => new Intl.DateTimeFormat(L==="ar" ? "ar-u-nu-latn-ca-gregory" : L==="en" ? "en-GB" : L, Object.assign({timeZone:"UTC"}, o || {day:"numeric", month:"long", year:"numeric"})).format(gzD(x));
+const gzF = (x, o) => new Intl.DateTimeFormat(L==="ar" ? "ar-u-nu-latn-ca-gregory" : L==="en" ? "en-GB" : L, Object.assign({timeZone:"UTC"}, o || {day:"numeric", month:"long", year:"numeric"})).format(gzD(x)).replace(/\s?г\.$/, "");
 const gzKisa = x => gzF(x, {weekday:"short", day:"numeric", month:"short"});
 // O tarihte kapalı mı: k haftalık kapalı günler, sp ayın son pazarı açık, x istisna açılış, g kapalı tarihler (veri/ziyaret.json)
 const gzKapali = (y, x) => { if ((y.g||[]).includes(x)) return true; if ((y.x||[]).includes(x)) return false; const d = gzD(x), g = d.getUTCDay(); if (!(y.k||[]).includes(g)) return false; return !(y.sp && g===0 && gzGun(x, 7).slice(5,7)!==x.slice(5,7)); };

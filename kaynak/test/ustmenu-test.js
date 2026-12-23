@@ -58,7 +58,17 @@ function bak(){
         for(const x of await p.evaluate(bak)){if(!bulgu.has(x))bulgu.set(x,[]);bulgu.get(x).push(`${u} ${P||'pasaportsuz'} @${w}${ara?' arama açık':''}`);}
         if(ara)await p.evaluate(()=>document.body.classList.remove('hsopen'));}}
     await ctx.close();}};
-  await Promise.all([1,2,3,4].map(isci));await b.close();
+  await Promise.all([1,2,3,4].map(isci));
+  // Araç sayfası: çerçeve ilk ekranda başlar (23.12.2026: başlık ekranı doldurup aracı aşağı itmişti)
+  for(const [w,h] of [[390,800],[1512,800]]){const p=await b.newPage({viewport:{width:w,height:h}});
+    await p.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0')}catch(e){}});
+    for(const s of ['vize','seyahatim','havalimani','etias-eta']){const u=`/${LANGS[0]}/${s}/`;n++;
+      await p.goto(BASE+u,{waitUntil:'load',timeout:30000}).catch(()=>null);
+      const c=await p.waitForSelector('main iframe, body iframe',{timeout:10000}).catch(()=>null),k=c&&await c.boundingBox();
+      const x=!k?'araç çerçevesi yok':k.y>h*.75?'araç ilk ekranda görünmüyor':'';
+      if(x){if(!bulgu.has(x))bulgu.set(x,[]);bulgu.get(x).push(`${u} @${w}${k?` (${Math.round(k.y)} px)`:''}`);}}
+    await p.close();}
+  await b.close();
   const l=[...bulgu].sort((a,b)=>b[1].length-a[1].length);
   console.log(`# Üst menü testi\n\n${n} görünüm · ${Math.round((Date.now()-t0)/1000)} sn · ${l.length?`**${l.length} sorun**`:'**temiz**'}\n`);
   for(const [x,y] of l.slice(0,60))console.log(`- ${x}\n  ${y.length} görünüm, ör. ${y.slice(0,3).join(', ')}`);

@@ -40,7 +40,7 @@ def yap(l):
     s = s.replace(eT, html.escape(t['title'])).replace(eD, html.escape(t['desc']))
     # hreflang: kunye'nin satırları silinip bu sayfanınkiler yazılır
     s = re.sub(r'<link rel="alternate" hreflang="[a-zA-Z-]+" href="https://verotrip\.com/[a-z]{2}/kunye/">\n', '', s)
-    s = s.replace(f'/{l}/kunye/"', f'/{l}/hakkimizda/"').replace(f'/{l}/kunye/</', f'/{l}/hakkimizda/</')
+    s = s.replace(f'verotrip.com/{l}/kunye/"', f'verotrip.com/{l}/hakkimizda/"')  # yalnız sayfanın kendi adresi; alttaki künye bağlantısı kalır
     s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/hakkimizda/">', f'<link rel="canonical" href="https://verotrip.com/{l}/hakkimizda/">\n' + ''.join(f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/hakkimizda/">\n' for x in D11) + '<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/hakkimizda/">')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t['ana'], "item": f"https://verotrip.com/{l}/"}, {"@type": "ListItem", "position": 2, "name": t['baslik'], "item": f"https://verotrip.com/{l}/hakkimizda/"}]},

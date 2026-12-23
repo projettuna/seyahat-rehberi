@@ -27,12 +27,22 @@ def cev(l, x):
     if c is None: EKSIK.setdefault(x, set()).add(l); c = x
     return c.replace('href="/en/', f'href="/{l}/').replace('verotrip.com/en/', f'verotrip.com/{l}/')
 
+def _cift(tr, en):
+    """Çevirmene Türkçesi de görünsün diye İngilizce-Türkçe çiftleri dosyaya yazar (yalnız ceviri.py cikar koşarken)."""
+    f = os.environ.get('ARAC_CIFT')
+    if not f: return
+    if isinstance(en, dict): [_cift(tr[k], en[k]) for k in en if k in tr]
+    elif isinstance(en, (list, tuple)): [_cift(a, b) for a, b in zip(tr, en)]
+    elif isinstance(en, str) and en != tr: open(f, 'a', encoding='utf-8').write(json.dumps([en, tr], ensure_ascii=False) + '\n')
+
 def iki(l, o):
     """Veri dosyalarındaki {"tr":…, "en":…} alanı: istenen dilde."""
+    if l == 'de' and 'tr' in o: _cift(o['tr'], o['en'])
     return o[l] if l in o else cev(l, o['en'])
 
 def tum(T):
     """T = {'tr':…, 'en':…} → 11 dil (9'u İngilizceden)."""
+    _cift(T['tr'], T['en'])
     return {**T, **{l: cev(l, T['en']) for l in D9}}
 
 @atexit.register
@@ -99,7 +109,7 @@ def sayfa(R, l, slug, t, govde, ld_ek, diller=D11):
     eT = re.search(r'<title>([^<]*)</title>', s).group(1); eD = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
     s = s.replace(eT, html.escape(t['title'])).replace(eD, html.escape(t['desc']))
     s = re.sub(r'<link rel="alternate" hreflang="[a-zA-Z-]+" href="https://verotrip\.com/[a-z]{2}/kunye/">\n', '', s)
-    s = s.replace(f'/{l}/kunye/"', f'/{l}/{slug}/"').replace(f'/{l}/kunye/</', f'/{l}/{slug}/</')
+    s = s.replace(f'verotrip.com/{l}/kunye/"', f'verotrip.com/{l}/{slug}/"')  # yalnız sayfanın kendi adresi; alttaki künye bağlantısı (/{l}/kunye/) kalır
     s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">', f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">\n' + ''.join(
         f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in diller) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
     url = f"https://verotrip.com/{l}/{slug}/"

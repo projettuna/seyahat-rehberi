@@ -10,7 +10,8 @@ on:
       diller: { description: "Virgüllü dil listesi (boş: hepsi)", required: false, default: "" }
 permissions: { contents: read }
 # Grupta tek koşu bekleyebilir, yeni gelen bekleyeni iptal eder. Saatlik koşu ayrı gruptadır: yalnız bakar, gerekiyorsa asıl koşuyu başlatır.
-concurrency: { group: "pdf-dil${{ github.event_name == 'schedule' && '-saatlik' || '' }}", cancel-in-progress: false }
+# İptal edilen ya da düşen yayının koşusu iş yapmaz; o da ayrı gruptadır ki sıradaki gerçek koşuyu iptal ettirmesin.
+concurrency: { group: "pdf-dil${{ github.event_name == 'schedule' && '-saatlik' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && '-bos' || '' }}", cancel-in-progress: false }
 jobs:
   saatlik:
     if: github.event_name == 'schedule'

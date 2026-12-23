@@ -642,7 +642,8 @@ async function locate(){
     $("locShow").onclick = () => { $("locT").innerHTML = tripCard(t, true, true); $("locShow").hidden = true; };
   }, () => { $("loc").innerHTML = '<p class="muted small">'+esc(U("locFail"))+'</p>'; }, {enableHighAccuracy:false, timeout:15000, maximumAge:600000});
 }
-function renderPerm(){ $("perm").innerHTML = permHtml(); }
+let permSon = null; // aynı içerik yeniden çizilmez: basılan düğme değişip tıklama kaybolmasın
+function renderPerm(){ const h = permHtml(); if (h !== permSon) { $("perm").innerHTML = h; permSon = h; } }
 
 // ---- Form ----
 function countryOptions(sel, excl){

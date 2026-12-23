@@ -29,6 +29,11 @@ jobs:
         run: |
           for i in $(seq 1 23); do
             gh workflow run uptime.yml -R "$R" --ref main || echo "::warning::Uptime başlatılamadı ($i)"
+            # Günlük kaynak okuması: 03 UTC'den (06 İstanbul) sonra bugün tam okuma başlamadıysa başlat. Zamanlayıcı saatlerce geç kalabiliyor.
+            if [ "$(date -u +%-H)" -ge 3 ]; then
+              n=$(gh api "repos/$R/actions/workflows/nobetci.yml/runs?per_page=50&created=>=$(date -u +%F)" --jq '[.workflow_runs[] | select(.display_title=="Nobetci tam okuma" and .conclusion!="cancelled")] | length' || echo hata)
+              [ "$n" = "0" ] && { gh workflow run nobetci.yml -R "$R" --ref main || echo "::warning::Nöbetçi başlatılamadı"; }
+            fi
             sleep 900
           done
       - name: Zinciri sürdür

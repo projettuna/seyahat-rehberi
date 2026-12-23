@@ -38,7 +38,7 @@ AD,EC,visa_free,,,,,EC,2026-12-06
 AD,EE,visa_free,90,180,,,schengen,2026-12-06
 AD,ES,visa_free,90,180,,,schengen,2026-12-06
 AD,FI,visa_free,90,180,,,schengen,2026-12-06
-AD,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AD,FK,visa_free,30,,,,FK,2026-12-06
 AD,FR,visa_free,90,180,,,schengen,2026-12-06
 AD,GB,electronic_authorisation,,,,,GB,2026-12-06
 AD,GD,visa_required,,,,,GD,2026-12-06
@@ -171,7 +171,7 @@ AE,EE,visa_free,90,180,,,schengen,2026-12-06
 AE,ES,visa_free,90,180,,,schengen,2026-12-06
 AE,FI,visa_free,90,180,,,schengen,2026-12-06
 AE,FJ,visa_free,120,,,,FJ,2026-12-06
-AE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AE,FK,visa_free,30,,,,FK,2026-12-06
 AE,FR,visa_free,90,180,,,schengen,2026-12-06
 AE,GB,electronic_authorisation,,,,,GB,2026-12-06
 AE,GD,visa_free,,,,,GD,2026-12-06
@@ -424,7 +424,7 @@ AG,EE,visa_free,90,180,,,schengen,2026-12-06
 AG,ES,visa_free,90,180,,,schengen,2026-12-06
 AG,FI,visa_free,90,180,,,schengen,2026-12-06
 AG,FJ,visa_free,120,,,,FJ,2026-12-06
-AG,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AG,FK,visa_free,30,,,,FK,2026-12-06
 AG,FR,visa_free,90,180,,,schengen,2026-12-06
 AG,GB,electronic_authorisation,,,,,GB,2026-12-06
 AG,GD,visa_free,,,,,GD,2026-12-06
@@ -535,7 +535,7 @@ AI,EC,visa_free,,,,,EC,2026-12-06
 AI,EE,visa_free,90,180,,,schengen,2026-12-06
 AI,ES,visa_free,90,180,,,schengen,2026-12-06
 AI,FI,visa_free,90,180,,,schengen,2026-12-06
-AI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AI,FK,visa_free,30,,,,FK,2026-12-06
 AI,FR,visa_free,90,180,,,schengen,2026-12-06
 AI,GD,visa_free,,,,,GD,2026-12-06
 AI,GI,visa_free,90,180,,,GI,2026-12-06
@@ -1010,7 +1010,7 @@ AR,EG,e_visa,,,,,EG,2026-12-06
 AR,ES,visa_free,90,180,,,schengen,2026-12-06
 AR,FI,visa_free,90,180,,,schengen,2026-12-06
 AR,FJ,visa_free,120,,,,FJ,2026-12-06
-AR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AR,FK,visa_free,30,,,,FK,2026-12-06
 AR,FR,visa_free,90,180,,,schengen,2026-12-06
 AR,GB,electronic_authorisation,,,,,GB,2026-12-06
 AR,GD,visa_free,30,,,,GD,2026-12-06
@@ -1153,7 +1153,7 @@ AT,EG,e_visa,,,,,EG,2026-12-06
 AT,ES,free_movement,,,,,schengen,2026-12-06
 AT,FI,free_movement,,,,,schengen,2026-12-06
 AT,FJ,visa_free,120,,,,FJ,2026-12-06
-AT,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AT,FK,visa_free,30,,,,FK,2026-12-06
 AT,FR,free_movement,,,,,schengen,2026-12-06
 AT,GB,electronic_authorisation,,,,,GB,2026-12-06
 AT,GD,visa_free,,,,,GD,2026-12-06
@@ -1304,7 +1304,7 @@ AU,EG,e_visa,,,,,EG,2026-12-06
 AU,ES,visa_free,90,180,,,schengen,2026-12-06
 AU,FI,visa_free,90,180,,,schengen,2026-12-06
 AU,FJ,visa_free,120,,,,FJ,2026-12-06
-AU,FK,visa_on_arrival,30,,,,FK,2026-12-06
+AU,FK,visa_free,30,,,,FK,2026-12-06
 AU,FR,visa_free,90,180,,,schengen,2026-12-06
 AU,GB,electronic_authorisation,,,,,GB,2026-12-06
 AU,GD,visa_free,,,,,GD,2026-12-06
@@ -1703,7 +1703,7 @@ BB,EE,visa_free,90,180,,,schengen,2026-12-06
 BB,ES,visa_free,90,180,,,schengen,2026-12-06
 BB,FI,visa_free,90,180,,,schengen,2026-12-06
 BB,FJ,visa_free,120,,,,FJ,2026-12-06
-BB,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BB,FK,visa_free,30,,,,FK,2026-12-06
 BB,FR,visa_free,90,180,,,schengen,2026-12-06
 BB,GB,electronic_authorisation,,,,,GB,2026-12-06
 BB,GD,visa_free,,,,,GD,2026-12-06
@@ -1963,7 +1963,7 @@ BE,EG,e_visa,,,,,EG,2026-12-06
 BE,ES,free_movement,,,,,schengen,2026-12-06
 BE,FI,free_movement,,,,,schengen,2026-12-06
 BE,FJ,visa_free,120,,,,FJ,2026-12-06
-BE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BE,FK,visa_free,30,,,,FK,2026-12-06
 BE,FR,free_movement,,,,,schengen,2026-12-06
 BE,GB,electronic_authorisation,,,,,GB,2026-12-06
 BE,GD,visa_free,,,,,GD,2026-12-06
@@ -2237,7 +2237,7 @@ BG,EG,e_visa,,,,,EG,2026-12-06
 BG,ES,free_movement,,,,,schengen,2026-12-06
 BG,FI,free_movement,,,,,schengen,2026-12-06
 BG,FJ,visa_free,120,,,,FJ,2026-12-06
-BG,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BG,FK,visa_free,30,,,,FK,2026-12-06
 BG,FR,free_movement,,,,,schengen,2026-12-06
 BG,GB,electronic_authorisation,,,,,GB,2026-12-06
 BG,GD,visa_free,,,,,GD,2026-12-06
@@ -2379,7 +2379,7 @@ BH,EC,visa_free,,,,,EC,2026-12-06
 BH,EE,visa_required,,,,,schengen,2026-12-06
 BH,ES,visa_required,,,,,schengen,2026-12-06
 BH,FI,visa_required,,,,,schengen,2026-12-06
-BH,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BH,FK,visa_free,30,,,,FK,2026-12-06
 BH,FR,visa_required,,,,,schengen,2026-12-06
 BH,GB,electronic_authorisation,,,,,GB,2026-12-06
 BH,GD,visa_required,,,,,GD,2026-12-06
@@ -2732,7 +2732,7 @@ BM,EC,visa_free,,,,,EC,2026-12-06
 BM,EE,visa_free,90,180,,,schengen,2026-12-06
 BM,ES,visa_free,90,180,,,schengen,2026-12-06
 BM,FI,visa_free,90,180,,,schengen,2026-12-06
-BM,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BM,FK,visa_free,30,,,,FK,2026-12-06
 BM,FR,visa_free,90,180,,,schengen,2026-12-06
 BM,GD,visa_free,,,,,GD,2026-12-06
 BM,GE,visa_free,365,,,,GE,2026-12-06
@@ -2817,7 +2817,7 @@ BN,EE,visa_free,90,180,,,schengen,2026-12-06
 BN,ES,visa_free,90,180,,,schengen,2026-12-06
 BN,FI,visa_free,90,180,,,schengen,2026-12-06
 BN,FJ,visa_free,120,,,,FJ,2026-12-06
-BN,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BN,FK,visa_free,30,,,,FK,2026-12-06
 BN,FR,visa_free,90,180,,,schengen,2026-12-06
 BN,GB,electronic_authorisation,,,,,GB,2026-12-06
 BN,GD,visa_free,,,,,GD,2026-12-06
@@ -3087,7 +3087,7 @@ BR,EG,e_visa,,,,,EG,2026-12-06
 BR,ES,visa_free,90,180,,,schengen,2026-12-06
 BR,FI,visa_free,90,180,,,schengen,2026-12-06
 BR,FJ,visa_free,120,,,,FJ,2026-12-06
-BR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BR,FK,visa_free,30,,,,FK,2026-12-06
 BR,FR,visa_free,90,180,,,schengen,2026-12-06
 BR,GB,electronic_authorisation,,,,,GB,2026-12-06
 BR,GD,visa_free,90,,,,GD,2026-12-06
@@ -3223,7 +3223,7 @@ BS,EE,visa_free,90,180,,,schengen,2026-12-06
 BS,ES,visa_free,90,180,,,schengen,2026-12-06
 BS,FI,visa_free,90,180,,,schengen,2026-12-06
 BS,FJ,visa_free,120,,,,FJ,2026-12-06
-BS,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BS,FK,visa_free,30,,,,FK,2026-12-06
 BS,FR,visa_free,90,180,,,schengen,2026-12-06
 BS,GB,electronic_authorisation,,,,,GB,2026-12-06
 BS,GD,visa_free,,,,,GD,2026-12-06
@@ -3474,7 +3474,7 @@ BW,EE,visa_required,,,,,schengen,2026-12-06
 BW,ES,visa_required,,,,,schengen,2026-12-06
 BW,FI,visa_required,,,,,schengen,2026-12-06
 BW,FJ,visa_free,120,,,,FJ,2026-12-06
-BW,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BW,FK,visa_free,30,,,,FK,2026-12-06
 BW,FR,visa_required,,,,,schengen,2026-12-06
 BW,GB,visa_required,,,,,GB,2026-12-06
 BW,GD,visa_free,,,,,GD,2026-12-06
@@ -3738,7 +3738,7 @@ BZ,EE,visa_required,,,,,schengen,2026-12-06
 BZ,ES,visa_required,,,,,schengen,2026-12-06
 BZ,FI,visa_required,,,,,schengen,2026-12-06
 BZ,FJ,visa_free,120,,,,FJ,2026-12-06
-BZ,FK,visa_on_arrival,30,,,,FK,2026-12-06
+BZ,FK,visa_free,30,,,,FK,2026-12-06
 BZ,FR,visa_required,,,,,schengen,2026-12-06
 BZ,GB,electronic_authorisation,,,,,GB,2026-12-06
 BZ,GD,visa_free,,,,,GD,2026-12-06
@@ -3888,7 +3888,7 @@ CA,ES,visa_free,90,180,,,schengen,2026-12-06
 CA,ET,e_visa,,,,,ET,2026-12-06
 CA,FI,visa_free,90,180,,,schengen,2026-12-06
 CA,FJ,visa_free,120,,,,FJ,2026-12-06
-CA,FK,visa_on_arrival,30,,,,FK,2026-12-06
+CA,FK,visa_free,30,,,,FK,2026-12-06
 CA,FR,visa_free,90,180,,,schengen,2026-12-06
 CA,GA,visa_required,,,,,GA,2026-12-06
 CA,GB,electronic_authorisation,,,,,GB,2026-12-06
@@ -4433,7 +4433,7 @@ CH,EG,e_visa,,,,,EG,2026-12-06
 CH,ES,free_movement,,,,,schengen,2026-12-06
 CH,FI,free_movement,,,,,schengen,2026-12-06
 CH,FJ,visa_free,120,,,,FJ,2026-12-06
-CH,FK,visa_on_arrival,30,,,,FK,2026-12-06
+CH,FK,visa_free,30,,,,FK,2026-12-06
 CH,FR,free_movement,,,,,schengen,2026-12-06
 CH,GB,electronic_authorisation,,,,,GB,2026-12-06
 CH,GD,visa_free,,,,,GD,2026-12-06
@@ -4704,7 +4704,7 @@ CL,EG,e_visa,,,,,EG,2026-12-06
 CL,ES,visa_free,90,180,,,schengen,2026-12-06
 CL,FI,visa_free,90,180,,,schengen,2026-12-06
 CL,FJ,visa_free,120,,,,FJ,2026-12-06
-CL,FK,visa_on_arrival,30,,,,FK,2026-12-06
+CL,FK,visa_free,30,,,,FK,2026-12-06
 CL,FR,visa_free,90,180,,,schengen,2026-12-06
 CL,GB,electronic_authorisation,,,,,GB,2026-12-06
 CL,GD,visa_free,,,,,GD,2026-12-06
@@ -5226,7 +5226,7 @@ CR,EC,visa_free,,,,,EC,2026-12-06
 CR,EE,visa_free,90,180,,,schengen,2026-12-06
 CR,ES,visa_free,90,180,,,schengen,2026-12-06
 CR,FI,visa_free,90,180,,,schengen,2026-12-06
-CR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+CR,FK,visa_free,30,,,,FK,2026-12-06
 CR,FR,visa_free,90,180,,,schengen,2026-12-06
 CR,GB,electronic_authorisation,,,,,GB,2026-12-06
 CR,GD,visa_free,,,,,GD,2026-12-06
@@ -5615,7 +5615,7 @@ CY,EG,e_visa,,,,,EG,2026-12-06
 CY,ES,free_movement,,,,,schengen,2026-12-06
 CY,FI,free_movement,,,,,schengen,2026-12-06
 CY,FJ,visa_free,120,,,,FJ,2026-12-06
-CY,FK,visa_on_arrival,30,,,,FK,2026-12-06
+CY,FK,visa_free,30,,,,FK,2026-12-06
 CY,FR,free_movement,,,,,schengen,2026-12-06
 CY,GB,electronic_authorisation,,,,,GB,2026-12-06
 CY,GD,visa_free,,,,,GD,2026-12-06
@@ -5764,7 +5764,7 @@ CZ,EG,e_visa,,,,,EG,2026-12-06
 CZ,ES,free_movement,,,,,schengen,2026-12-06
 CZ,FI,free_movement,,,,,schengen,2026-12-06
 CZ,FJ,visa_free,120,,,,FJ,2026-12-06
-CZ,FK,visa_on_arrival,30,,,,FK,2026-12-06
+CZ,FK,visa_free,30,,,,FK,2026-12-06
 CZ,FR,free_movement,,,,,schengen,2026-12-06
 CZ,GB,electronic_authorisation,,,,,GB,2026-12-06
 CZ,GD,visa_free,,,,,GD,2026-12-06
@@ -5930,7 +5930,7 @@ DE,ES,free_movement,,,,,schengen,2026-12-06
 DE,ET,e_visa,,,,,ET,2026-12-06
 DE,FI,free_movement,,,,,schengen,2026-12-06
 DE,FJ,visa_free,120,,,,FJ,2026-12-06
-DE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+DE,FK,visa_free,30,,,,FK,2026-12-06
 DE,FM,visa_free,90,180,,,FM,2026-12-06
 DE,FR,free_movement,,,,,schengen,2026-12-06
 DE,GA,e_visa,,,,,GA,2026-12-06
@@ -6237,7 +6237,7 @@ DK,EG,e_visa,,,,,EG,2026-12-06
 DK,ES,free_movement,,,,,schengen,2026-12-06
 DK,FI,free_movement,,,,,schengen,2026-12-06
 DK,FJ,visa_free,120,,,,FJ,2026-12-06
-DK,FK,visa_on_arrival,30,,,,FK,2026-12-06
+DK,FK,visa_free,30,,,,FK,2026-12-06
 DK,FR,free_movement,,,,,schengen,2026-12-06
 DK,GB,electronic_authorisation,,,,,GB,2026-12-06
 DK,GD,visa_free,,,,,GD,2026-12-06
@@ -6899,7 +6899,7 @@ EE,EG,e_visa,,,,,EG,2026-12-06
 EE,ES,free_movement,,,,,schengen,2026-12-06
 EE,FI,free_movement,,,,,schengen,2026-12-06
 EE,FJ,visa_free,120,,,,FJ,2026-12-06
-EE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+EE,FK,visa_free,30,,,,FK,2026-12-06
 EE,FR,free_movement,,,,,schengen,2026-12-06
 EE,GB,electronic_authorisation,,,,,GB,2026-12-06
 EE,GD,visa_free,,,,,GD,2026-12-06
@@ -7295,7 +7295,7 @@ ES,EE,free_movement,,,,,schengen,2026-12-06
 ES,EG,e_visa,,,,,EG,2026-12-06
 ES,FI,free_movement,,,,,schengen,2026-12-06
 ES,FJ,visa_free,120,,,,FJ,2026-12-06
-ES,FK,visa_on_arrival,30,,,,FK,2026-12-06
+ES,FK,visa_free,30,,,,FK,2026-12-06
 ES,FR,free_movement,,,,,schengen,2026-12-06
 ES,GB,electronic_authorisation,,,,,GB,2026-12-06
 ES,GD,visa_free,,,,,GD,2026-12-06
@@ -7570,7 +7570,7 @@ FI,EE,free_movement,,,,,schengen,2026-12-06
 FI,EG,e_visa,,,,,EG,2026-12-06
 FI,ES,free_movement,,,,,schengen,2026-12-06
 FI,FJ,visa_free,120,,,,FJ,2026-12-06
-FI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+FI,FK,visa_free,30,,,,FK,2026-12-06
 FI,FR,free_movement,,,,,schengen,2026-12-06
 FI,GB,electronic_authorisation,,,,,GB,2026-12-06
 FI,GD,visa_free,,,,,GD,2026-12-06
@@ -7899,7 +7899,7 @@ FM,EE,visa_free,90,180,,,schengen,2026-12-06
 FM,ES,visa_free,90,180,,,schengen,2026-12-06
 FM,FI,visa_free,90,180,,,schengen,2026-12-06
 FM,FJ,visa_free,120,,,,FJ,2026-12-06
-FM,FK,visa_on_arrival,30,,,,FK,2026-12-06
+FM,FK,visa_free,30,,,,FK,2026-12-06
 FM,FR,visa_free,90,180,,,schengen,2026-12-06
 FM,GB,electronic_authorisation,,,,,GB,2026-12-06
 FM,GD,visa_free,,,,,GD,2026-12-06
@@ -8034,7 +8034,7 @@ FR,EG,e_visa,,,,,EG,2026-12-06
 FR,ES,free_movement,,,,,schengen,2026-12-06
 FR,FI,free_movement,,,,,schengen,2026-12-06
 FR,FJ,visa_free,120,,,,FJ,2026-12-06
-FR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+FR,FK,visa_free,30,,,,FK,2026-12-06
 FR,GB,electronic_authorisation,,,,,GB,2026-12-06
 FR,GD,visa_free,,,,,GD,2026-12-06
 FR,GE,visa_free,365,,,,GE,2026-12-06
@@ -8321,7 +8321,7 @@ GB,ES,visa_free,90,180,,,schengen,2026-12-06
 GB,ET,e_visa,,,,,ET,2026-12-06
 GB,FI,visa_free,90,180,,,schengen,2026-12-06
 GB,FJ,visa_free,120,,,,FJ,2026-12-06
-GB,FK,visa_on_arrival,30,,,,FK,2026-12-06
+GB,FK,visa_free,30,,,,FK,2026-12-06
 GB,FM,visa_free,30,,,,FM,2026-12-06
 GB,FR,visa_free,90,180,,,schengen,2026-12-06
 GB,GA,visa_required,,,,,GA,2026-12-06
@@ -8502,7 +8502,7 @@ GD,EE,visa_free,90,180,,,schengen,2026-12-06
 GD,ES,visa_free,90,180,,,schengen,2026-12-06
 GD,FI,visa_free,90,180,,,schengen,2026-12-06
 GD,FJ,visa_free,120,,,,FJ,2026-12-06
-GD,FK,visa_on_arrival,30,,,,FK,2026-12-06
+GD,FK,visa_free,30,,,,FK,2026-12-06
 GD,FR,visa_free,90,180,,,schengen,2026-12-06
 GD,GB,electronic_authorisation,,,,,GB,2026-12-06
 GD,GE,e_visa,,,,,GE,2026-12-06
@@ -8867,7 +8867,7 @@ GI,EC,visa_free,,,,,EC,2026-12-06
 GI,EE,visa_free,90,180,,,schengen,2026-12-06
 GI,ES,visa_free,90,180,,,schengen,2026-12-06
 GI,FI,visa_free,90,180,,,schengen,2026-12-06
-GI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+GI,FK,visa_free,30,,,,FK,2026-12-06
 GI,FR,visa_free,90,180,,,schengen,2026-12-06
 GI,GE,visa_free,365,,,,GE,2026-12-06
 GI,GR,visa_free,90,180,,,schengen,2026-12-06
@@ -9320,7 +9320,7 @@ GR,EG,e_visa,,,,,EG,2026-12-06
 GR,ES,free_movement,,,,,schengen,2026-12-06
 GR,FI,free_movement,,,,,schengen,2026-12-06
 GR,FJ,visa_free,120,,,,FJ,2026-12-06
-GR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+GR,FK,visa_free,30,,,,FK,2026-12-06
 GR,FR,free_movement,,,,,schengen,2026-12-06
 GR,GB,electronic_authorisation,,,,,GB,2026-12-06
 GR,GD,visa_free,,,,,GD,2026-12-06
@@ -9462,7 +9462,7 @@ GT,EC,visa_free,,,,,EC,2026-12-06
 GT,EE,visa_free,90,180,,,schengen,2026-12-06
 GT,ES,visa_free,90,180,,,schengen,2026-12-06
 GT,FI,visa_free,90,180,,,schengen,2026-12-06
-GT,FK,visa_on_arrival,30,,,,FK,2026-12-06
+GT,FK,visa_free,30,,,,FK,2026-12-06
 GT,FR,visa_free,90,180,,,schengen,2026-12-06
 GT,GB,electronic_authorisation,,,,,GB,2026-12-06
 GT,GD,visa_required,,,,,GD,2026-12-06
@@ -9712,7 +9712,7 @@ GY,EE,visa_required,,,,,schengen,2026-12-06
 GY,ES,visa_required,,,,,schengen,2026-12-06
 GY,FI,visa_required,,,,,schengen,2026-12-06
 GY,FJ,visa_free,120,,,,FJ,2026-12-06
-GY,FK,visa_on_arrival,30,,,,FK,2026-12-06
+GY,FK,visa_free,30,,,,FK,2026-12-06
 GY,FR,visa_required,,,,,schengen,2026-12-06
 GY,GB,electronic_authorisation,,,,,GB,2026-12-06
 GY,GD,visa_free,,,,,GD,2026-12-06
@@ -10070,7 +10070,7 @@ HR,EG,e_visa,,,,,EG,2026-12-06
 HR,ES,free_movement,,,,,schengen,2026-12-06
 HR,FI,free_movement,,,,,schengen,2026-12-06
 HR,FJ,visa_free,120,,,,FJ,2026-12-06
-HR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+HR,FK,visa_free,30,,,,FK,2026-12-06
 HR,FR,free_movement,,,,,schengen,2026-12-06
 HR,GB,electronic_authorisation,,,,,GB,2026-12-06
 HR,GD,visa_free,,,,,GD,2026-12-06
@@ -10342,7 +10342,7 @@ HU,EG,e_visa,,,,,EG,2026-12-06
 HU,ES,free_movement,,,,,schengen,2026-12-06
 HU,FI,free_movement,,,,,schengen,2026-12-06
 HU,FJ,visa_free,120,,,,FJ,2026-12-06
-HU,FK,visa_on_arrival,30,,,,FK,2026-12-06
+HU,FK,visa_free,30,,,,FK,2026-12-06
 HU,FR,free_movement,,,,,schengen,2026-12-06
 HU,GB,electronic_authorisation,,,,,GB,2026-12-06
 HU,GD,visa_free,,,,,GD,2026-12-06
@@ -10628,7 +10628,7 @@ IE,EG,e_visa,,,,,EG,2026-12-06
 IE,ES,free_movement,,,,,schengen,2026-12-06
 IE,FI,free_movement,,,,,schengen,2026-12-06
 IE,FJ,visa_free,120,,,,FJ,2026-12-06
-IE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+IE,FK,visa_free,30,,,,FK,2026-12-06
 IE,FR,free_movement,,,,,schengen,2026-12-06
 IE,GB,special_case,,,,,GB,2026-12-06
 IE,GD,visa_free,,,,,GD,2026-12-06
@@ -10768,7 +10768,7 @@ IL,EE,visa_free,90,180,,,schengen,2026-12-06
 IL,ES,visa_free,90,180,,,schengen,2026-12-06
 IL,FI,visa_free,90,180,,,schengen,2026-12-06
 IL,FJ,visa_free,120,,,,FJ,2026-12-06
-IL,FK,visa_on_arrival,30,,,,FK,2026-12-06
+IL,FK,visa_free,30,,,,FK,2026-12-06
 IL,FR,visa_free,90,180,,,schengen,2026-12-06
 IL,GB,electronic_authorisation,,,,,GB,2026-12-06
 IL,GD,visa_free,,,,,GD,2026-12-06
@@ -11276,7 +11276,7 @@ IS,EG,e_visa,,,,,EG,2026-12-06
 IS,ES,free_movement,,,,,schengen,2026-12-06
 IS,FI,free_movement,,,,,schengen,2026-12-06
 IS,FJ,visa_free,120,,,,FJ,2026-12-06
-IS,FK,visa_on_arrival,30,,,,FK,2026-12-06
+IS,FK,visa_free,30,,,,FK,2026-12-06
 IS,FR,free_movement,,,,,schengen,2026-12-06
 IS,GB,electronic_authorisation,,,,,GB,2026-12-06
 IS,GD,visa_free,,,,,GD,2026-12-06
@@ -11433,7 +11433,7 @@ IT,ES,free_movement,,,,,schengen,2026-12-06
 IT,ET,e_visa,,,,,ET,2026-12-06
 IT,FI,free_movement,,,,,schengen,2026-12-06
 IT,FJ,visa_free,120,,,,FJ,2026-12-06
-IT,FK,visa_on_arrival,30,,,,FK,2026-12-06
+IT,FK,visa_free,30,,,,FK,2026-12-06
 IT,FM,visa_free,30,,,,FM,2026-12-06
 IT,FR,free_movement,,,,,schengen,2026-12-06
 IT,GB,electronic_authorisation,,,,,GB,2026-12-06
@@ -11879,7 +11879,7 @@ JP,EG,e_visa,,,,,EG,2026-12-06
 JP,ES,visa_free,90,180,,,schengen,2026-12-06
 JP,FI,visa_free,90,180,,,schengen,2026-12-06
 JP,FJ,visa_free,120,,,,FJ,2026-12-06
-JP,FK,visa_on_arrival,30,,,,FK,2026-12-06
+JP,FK,visa_free,30,,,,FK,2026-12-06
 JP,FR,visa_free,90,180,,,schengen,2026-12-06
 JP,GB,electronic_authorisation,,,,,GB,2026-12-06
 JP,GD,visa_free,,,,,GD,2026-12-06
@@ -12407,7 +12407,7 @@ KI,EE,visa_free,90,180,,,schengen,2026-12-06
 KI,ES,visa_free,90,180,,,schengen,2026-12-06
 KI,FI,visa_free,90,180,,,schengen,2026-12-06
 KI,FJ,visa_free,120,,,,FJ,2026-12-06
-KI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+KI,FK,visa_free,30,,,,FK,2026-12-06
 KI,FR,visa_free,90,180,,,schengen,2026-12-06
 KI,GB,electronic_authorisation,,,,,GB,2026-12-06
 KI,GD,visa_free,,,,,GD,2026-12-06
@@ -12654,7 +12654,7 @@ KN,EE,visa_free,90,180,,,schengen,2026-12-06
 KN,ES,visa_free,90,180,,,schengen,2026-12-06
 KN,FI,visa_free,90,180,,,schengen,2026-12-06
 KN,FJ,visa_free,120,,,,FJ,2026-12-06
-KN,FK,visa_on_arrival,30,,,,FK,2026-12-06
+KN,FK,visa_free,30,,,,FK,2026-12-06
 KN,FR,visa_free,90,180,,,schengen,2026-12-06
 KN,GB,electronic_authorisation,,,,,GB,2026-12-06
 KN,GD,visa_free,,,,,GD,2026-12-06
@@ -12804,7 +12804,6 @@ KP,IT,visa_required,,,,,schengen,2026-12-06
 KP,JM,visa_required,,,,,JM,2026-12-06
 KP,JP,visa_required,,,,,JP,2026-12-06
 KP,KE,electronic_authorisation,,,,,KE,2026-12-06
-KP,KH,visa_on_arrival,30,,,,KH,2026-12-06
 KP,KN,e_visa,,,,,KN,2026-12-06
 KP,KR,visa_required,,,,,KR,2026-12-06
 KP,KY,visa_required,,,,,KY,2026-12-06
@@ -12909,7 +12908,7 @@ KR,EG,e_visa,,,,,EG,2026-12-06
 KR,ES,visa_free,90,180,,,schengen,2026-12-06
 KR,FI,visa_free,90,180,,,schengen,2026-12-06
 KR,FJ,visa_free,120,,,,FJ,2026-12-06
-KR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+KR,FK,visa_free,30,,,,FK,2026-12-06
 KR,FR,visa_free,90,180,,,schengen,2026-12-06
 KR,GB,electronic_authorisation,,,,,GB,2026-12-06
 KR,GD,visa_free,,,,,GD,2026-12-06
@@ -13049,7 +13048,7 @@ KW,EC,visa_free,,,,,EC,2026-12-06
 KW,EE,visa_required,,,,,schengen,2026-12-06
 KW,ES,visa_required,,,,,schengen,2026-12-06
 KW,FI,visa_required,,,,,schengen,2026-12-06
-KW,FK,visa_on_arrival,30,,,,FK,2026-12-06
+KW,FK,visa_free,30,,,,FK,2026-12-06
 KW,FR,visa_required,,,,,schengen,2026-12-06
 KW,GB,electronic_authorisation,,,,,GB,2026-12-06
 KW,GD,visa_required,,,,,GD,2026-12-06
@@ -13165,7 +13164,7 @@ KY,EC,visa_free,,,,,EC,2026-12-06
 KY,EE,visa_free,90,180,,,schengen,2026-12-06
 KY,ES,visa_free,90,180,,,schengen,2026-12-06
 KY,FI,visa_free,90,180,,,schengen,2026-12-06
-KY,FK,visa_on_arrival,30,,,,FK,2026-12-06
+KY,FK,visa_free,30,,,,FK,2026-12-06
 KY,FR,visa_free,90,180,,,schengen,2026-12-06
 KY,GD,visa_free,,,,,GD,2026-12-06
 KY,GE,visa_free,365,,,,GE,2026-12-06
@@ -13628,7 +13627,7 @@ LC,EE,visa_free,90,180,,,schengen,2026-12-06
 LC,ES,visa_free,90,180,,,schengen,2026-12-06
 LC,FI,visa_free,90,180,,,schengen,2026-12-06
 LC,FJ,visa_free,120,,,,FJ,2026-12-06
-LC,FK,visa_on_arrival,30,,,,FK,2026-12-06
+LC,FK,visa_free,30,,,,FK,2026-12-06
 LC,FR,visa_free,90,180,,,schengen,2026-12-06
 LC,GB,visa_required,,,,,GB,2026-12-06
 LC,GD,visa_free,,,,,GD,2026-12-06
@@ -13763,7 +13762,7 @@ LI,EE,free_movement,,,,,schengen,2026-12-06
 LI,ES,free_movement,,,,,schengen,2026-12-06
 LI,FI,free_movement,,,,,schengen,2026-12-06
 LI,FJ,visa_free,120,,,,FJ,2026-12-06
-LI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+LI,FK,visa_free,30,,,,FK,2026-12-06
 LI,FR,free_movement,,,,,schengen,2026-12-06
 LI,GB,electronic_authorisation,,,,,GB,2026-12-06
 LI,GD,visa_free,,,,,GD,2026-12-06
@@ -14277,7 +14276,7 @@ LT,EG,e_visa,,,,,EG,2026-12-06
 LT,ES,free_movement,,,,,schengen,2026-12-06
 LT,FI,free_movement,,,,,schengen,2026-12-06
 LT,FJ,visa_free,120,,,,FJ,2026-12-06
-LT,FK,visa_on_arrival,30,,,,FK,2026-12-06
+LT,FK,visa_free,30,,,,FK,2026-12-06
 LT,FR,free_movement,,,,,schengen,2026-12-06
 LT,GB,electronic_authorisation,,,,,GB,2026-12-06
 LT,GD,visa_free,,,,,GD,2026-12-06
@@ -14429,7 +14428,7 @@ LU,EG,e_visa,,,,,EG,2026-12-06
 LU,ES,free_movement,,,,,schengen,2026-12-06
 LU,FI,free_movement,,,,,schengen,2026-12-06
 LU,FJ,visa_free,120,,,,FJ,2026-12-06
-LU,FK,visa_on_arrival,30,,,,FK,2026-12-06
+LU,FK,visa_free,30,,,,FK,2026-12-06
 LU,FR,free_movement,,,,,schengen,2026-12-06
 LU,GB,electronic_authorisation,,,,,GB,2026-12-06
 LU,GD,visa_free,,,,,GD,2026-12-06
@@ -14582,7 +14581,7 @@ LV,EG,e_visa,,,,,EG,2026-12-06
 LV,ES,free_movement,,,,,schengen,2026-12-06
 LV,FI,free_movement,,,,,schengen,2026-12-06
 LV,FJ,visa_free,120,,,,FJ,2026-12-06
-LV,FK,visa_on_arrival,30,,,,FK,2026-12-06
+LV,FK,visa_free,30,,,,FK,2026-12-06
 LV,FR,free_movement,,,,,schengen,2026-12-06
 LV,GB,electronic_authorisation,,,,,GB,2026-12-06
 LV,GD,visa_free,,,,,GD,2026-12-06
@@ -14965,7 +14964,7 @@ MC,EG,e_visa,,,,,EG,2026-12-06
 MC,ES,visa_free,90,180,,,schengen,2026-12-06
 MC,FI,visa_free,90,180,,,schengen,2026-12-06
 MC,FJ,visa_free,120,,,,FJ,2026-12-06
-MC,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MC,FK,visa_free,30,,,,FK,2026-12-06
 MC,FR,visa_free,90,180,,,schengen,2026-12-06
 MC,GB,electronic_authorisation,,,,,GB,2026-12-06
 MC,GD,visa_free,,,,,GD,2026-12-06
@@ -15475,7 +15474,7 @@ MH,EE,visa_free,90,180,,,schengen,2026-12-06
 MH,ES,visa_free,90,180,,,schengen,2026-12-06
 MH,FI,visa_free,90,180,,,schengen,2026-12-06
 MH,FJ,visa_free,120,,,,FJ,2026-12-06
-MH,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MH,FK,visa_free,30,,,,FK,2026-12-06
 MH,FR,visa_free,90,180,,,schengen,2026-12-06
 MH,GB,electronic_authorisation,,,,,GB,2026-12-06
 MH,GD,visa_required,,,,,GD,2026-12-06
@@ -16210,7 +16209,7 @@ MP,ES,visa_free,90,180,,,schengen,2026-12-06
 MP,ET,e_visa,,,,,ET,2026-12-06
 MP,FI,visa_free,90,180,,,schengen,2026-12-06
 MP,FJ,visa_free,120,,,,FJ,2026-12-06
-MP,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MP,FK,visa_free,30,,,,FK,2026-12-06
 MP,FM,visa_free,,,,,FM,2026-12-06
 MP,FR,visa_free,90,180,,,schengen,2026-12-06
 MP,GA,visa_required,,,,,GA,2026-12-06
@@ -16474,7 +16473,7 @@ MS,EC,visa_free,,,,,EC,2026-12-06
 MS,EE,visa_free,90,180,,,schengen,2026-12-06
 MS,ES,visa_free,90,180,,,schengen,2026-12-06
 MS,FI,visa_free,90,180,,,schengen,2026-12-06
-MS,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MS,FK,visa_free,30,,,,FK,2026-12-06
 MS,FR,visa_free,90,180,,,schengen,2026-12-06
 MS,GD,visa_free,,,,,GD,2026-12-06
 MS,GI,visa_free,90,180,,,GI,2026-12-06
@@ -16561,7 +16560,7 @@ MT,EG,e_visa,,,,,EG,2026-12-06
 MT,ES,free_movement,,,,,schengen,2026-12-06
 MT,FI,free_movement,,,,,schengen,2026-12-06
 MT,FJ,visa_free,120,,,,FJ,2026-12-06
-MT,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MT,FK,visa_free,30,,,,FK,2026-12-06
 MT,FR,free_movement,,,,,schengen,2026-12-06
 MT,GB,electronic_authorisation,,,,,GB,2026-12-06
 MT,GD,visa_free,,,,,GD,2026-12-06
@@ -16703,7 +16702,7 @@ MU,EE,visa_free,90,180,,,schengen,2026-12-06
 MU,ES,visa_free,90,180,,,schengen,2026-12-06
 MU,FI,visa_free,90,180,,,schengen,2026-12-06
 MU,FJ,visa_free,120,,,,FJ,2026-12-06
-MU,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MU,FK,visa_free,30,,,,FK,2026-12-06
 MU,FR,visa_free,90,180,,,schengen,2026-12-06
 MU,GB,electronic_authorisation,,,,,GB,2026-12-06
 MU,GD,visa_free,,,,,GD,2026-12-06
@@ -16833,7 +16832,7 @@ MV,EE,visa_required,,,,,schengen,2026-12-06
 MV,ES,visa_required,,,,,schengen,2026-12-06
 MV,FI,visa_required,,,,,schengen,2026-12-06
 MV,FJ,visa_free,120,,,,FJ,2026-12-06
-MV,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MV,FK,visa_free,30,,,,FK,2026-12-06
 MV,FR,visa_required,,,,,schengen,2026-12-06
 MV,GB,electronic_authorisation,,,,,GB,2026-12-06
 MV,GD,visa_free,,,,,GD,2026-12-06
@@ -17097,7 +17096,7 @@ MX,EG,e_visa,,,,,EG,2026-12-06
 MX,ES,visa_free,90,180,,,schengen,2026-12-06
 MX,FI,visa_free,90,180,,,schengen,2026-12-06
 MX,FJ,visa_free,120,,,,FJ,2026-12-06
-MX,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MX,FK,visa_free,30,,,,FK,2026-12-06
 MX,FR,visa_free,90,180,,,schengen,2026-12-06
 MX,GB,electronic_authorisation,,,,,GB,2026-12-06
 MX,GD,visa_free,,,,,GD,2026-12-06
@@ -17234,7 +17233,7 @@ MY,EG,e_visa,,,,,EG,2026-12-06
 MY,ES,visa_free,90,180,,,schengen,2026-12-06
 MY,FI,visa_free,90,180,,,schengen,2026-12-06
 MY,FJ,visa_free,120,,,,FJ,2026-12-06
-MY,FK,visa_on_arrival,30,,,,FK,2026-12-06
+MY,FK,visa_free,30,,,,FK,2026-12-06
 MY,FR,visa_free,90,180,,,schengen,2026-12-06
 MY,GB,electronic_authorisation,,,,,GB,2026-12-06
 MY,GD,visa_free,,,,,GD,2026-12-06
@@ -17856,7 +17855,7 @@ NI,EC,visa_free,,,,,EC,2026-12-06
 NI,EE,visa_free,90,180,,,schengen,2026-12-06
 NI,ES,visa_free,90,180,,,schengen,2026-12-06
 NI,FI,visa_free,90,180,,,schengen,2026-12-06
-NI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+NI,FK,visa_free,30,,,,FK,2026-12-06
 NI,FR,visa_free,90,180,,,schengen,2026-12-06
 NI,GB,visa_required,,,,,GB,2026-12-06
 NI,GD,visa_free,,,,,GD,2026-12-06
@@ -17992,7 +17991,7 @@ NL,EG,e_visa,,,,,EG,2026-12-06
 NL,ES,free_movement,,,,,schengen,2026-12-06
 NL,FI,free_movement,,,,,schengen,2026-12-06
 NL,FJ,visa_free,120,,,,FJ,2026-12-06
-NL,FK,visa_on_arrival,30,,,,FK,2026-12-06
+NL,FK,visa_free,30,,,,FK,2026-12-06
 NL,FR,free_movement,,,,,schengen,2026-12-06
 NL,GB,electronic_authorisation,,,,,GB,2026-12-06
 NL,GD,visa_free,,,,,GD,2026-12-06
@@ -18147,7 +18146,7 @@ NO,EG,e_visa,,,,,EG,2026-12-06
 NO,ES,free_movement,,,,,schengen,2026-12-06
 NO,FI,free_movement,,,,,schengen,2026-12-06
 NO,FJ,visa_free,120,,,,FJ,2026-12-06
-NO,FK,visa_on_arrival,30,,,,FK,2026-12-06
+NO,FK,visa_free,30,,,,FK,2026-12-06
 NO,FR,free_movement,,,,,schengen,2026-12-06
 NO,GB,electronic_authorisation,,,,,GB,2026-12-06
 NO,GD,visa_free,,,,,GD,2026-12-06
@@ -18412,7 +18411,7 @@ NR,EE,visa_free,90,180,,,schengen,2026-12-06
 NR,ES,visa_free,90,180,,,schengen,2026-12-06
 NR,FI,visa_free,90,180,,,schengen,2026-12-06
 NR,FJ,visa_free,120,,,,FJ,2026-12-06
-NR,FK,visa_on_arrival,30,,,,FK,2026-12-06
+NR,FK,visa_free,30,,,,FK,2026-12-06
 NR,FR,visa_free,90,180,,,schengen,2026-12-06
 NR,GB,visa_required,,,,,GB,2026-12-06
 NR,GD,visa_free,,,,,GD,2026-12-06
@@ -18543,7 +18542,7 @@ NZ,EG,e_visa,,,,,EG,2026-12-06
 NZ,ES,visa_free,90,180,,,schengen,2026-12-06
 NZ,FI,visa_free,90,180,,,schengen,2026-12-06
 NZ,FJ,visa_free,120,,,,FJ,2026-12-06
-NZ,FK,visa_on_arrival,30,,,,FK,2026-12-06
+NZ,FK,visa_free,30,,,,FK,2026-12-06
 NZ,FR,visa_free,90,180,,,schengen,2026-12-06
 NZ,GB,electronic_authorisation,,,,,GB,2026-12-06
 NZ,GD,visa_free,,,,,GD,2026-12-06
@@ -18683,7 +18682,7 @@ OM,EC,visa_free,,,,,EC,2026-12-06
 OM,EE,visa_required,,,,,schengen,2026-12-06
 OM,ES,visa_required,,,,,schengen,2026-12-06
 OM,FI,visa_required,,,,,schengen,2026-12-06
-OM,FK,visa_on_arrival,30,,,,FK,2026-12-06
+OM,FK,visa_free,30,,,,FK,2026-12-06
 OM,FR,visa_required,,,,,schengen,2026-12-06
 OM,GB,electronic_authorisation,,,,,GB,2026-12-06
 OM,GD,visa_required,,,,,GD,2026-12-06
@@ -18815,7 +18814,7 @@ PA,EC,visa_free,,,,,EC,2026-12-06
 PA,EE,visa_free,90,180,,,schengen,2026-12-06
 PA,ES,visa_free,90,180,,,schengen,2026-12-06
 PA,FI,visa_free,90,180,,,schengen,2026-12-06
-PA,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PA,FK,visa_free,30,,,,FK,2026-12-06
 PA,FR,visa_free,90,180,,,schengen,2026-12-06
 PA,GB,electronic_authorisation,,,,,GB,2026-12-06
 PA,GD,visa_required,,,,,GD,2026-12-06
@@ -18947,7 +18946,7 @@ PE,EG,e_visa,,,,,EG,2026-12-06
 PE,ES,visa_free,90,180,,,schengen,2026-12-06
 PE,FI,visa_free,90,180,,,schengen,2026-12-06
 PE,FJ,visa_free,120,,,,FJ,2026-12-06
-PE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PE,FK,visa_free,30,,,,FK,2026-12-06
 PE,FR,visa_free,90,180,,,schengen,2026-12-06
 PE,GB,electronic_authorisation,,,,,GB,2026-12-06
 PE,GD,visa_free,,,,,GD,2026-12-06
@@ -19079,7 +19078,7 @@ PG,EE,visa_required,,,,,schengen,2026-12-06
 PG,ES,visa_required,,,,,schengen,2026-12-06
 PG,FI,visa_required,,,,,schengen,2026-12-06
 PG,FJ,visa_free,120,,,,FJ,2026-12-06
-PG,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PG,FK,visa_free,30,,,,FK,2026-12-06
 PG,FR,visa_required,,,,,schengen,2026-12-06
 PG,GB,electronic_authorisation,,,,,GB,2026-12-06
 PG,GD,visa_free,,,,,GD,2026-12-06
@@ -19467,7 +19466,7 @@ PL,EG,e_visa,,,,,EG,2026-12-06
 PL,ES,free_movement,,,,,schengen,2026-12-06
 PL,FI,free_movement,,,,,schengen,2026-12-06
 PL,FJ,visa_free,120,,,,FJ,2026-12-06
-PL,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PL,FK,visa_free,30,,,,FK,2026-12-06
 PL,FR,free_movement,,,,,schengen,2026-12-06
 PL,GB,electronic_authorisation,,,,,GB,2026-12-06
 PL,GD,visa_free,,,,,GD,2026-12-06
@@ -19592,7 +19591,7 @@ PN,EC,visa_free,,,,,EC,2026-12-06
 PN,EE,visa_free,90,180,,,schengen,2026-12-06
 PN,ES,visa_free,90,180,,,schengen,2026-12-06
 PN,FI,visa_free,90,180,,,schengen,2026-12-06
-PN,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PN,FK,visa_free,30,,,,FK,2026-12-06
 PN,FR,visa_free,90,180,,,schengen,2026-12-06
 PN,GI,visa_free,90,180,,,GI,2026-12-06
 PN,GR,visa_free,90,180,,,schengen,2026-12-06
@@ -19752,7 +19751,7 @@ PT,EG,e_visa,,,,,EG,2026-12-06
 PT,ES,free_movement,,,,,schengen,2026-12-06
 PT,FI,free_movement,,,,,schengen,2026-12-06
 PT,FJ,visa_free,120,,,,FJ,2026-12-06
-PT,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PT,FK,visa_free,30,,,,FK,2026-12-06
 PT,FR,free_movement,,,,,schengen,2026-12-06
 PT,GB,electronic_authorisation,,,,,GB,2026-12-06
 PT,GD,visa_free,,,,,GD,2026-12-06
@@ -19894,7 +19893,7 @@ PW,EE,visa_free,90,180,,,schengen,2026-12-06
 PW,ES,visa_free,90,180,,,schengen,2026-12-06
 PW,FI,visa_free,90,180,,,schengen,2026-12-06
 PW,FJ,visa_free,120,,,,FJ,2026-12-06
-PW,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PW,FK,visa_free,30,,,,FK,2026-12-06
 PW,FR,visa_free,90,180,,,schengen,2026-12-06
 PW,GB,electronic_authorisation,,,,,GB,2026-12-06
 PW,GD,visa_free,,,,,GD,2026-12-06
@@ -20023,7 +20022,7 @@ PY,EG,e_visa,,,,,EG,2026-12-06
 PY,ES,visa_free,90,180,,,schengen,2026-12-06
 PY,FI,visa_free,90,180,,,schengen,2026-12-06
 PY,FJ,visa_free,120,,,,FJ,2026-12-06
-PY,FK,visa_on_arrival,30,,,,FK,2026-12-06
+PY,FK,visa_free,30,,,,FK,2026-12-06
 PY,FR,visa_free,90,180,,,schengen,2026-12-06
 PY,GB,electronic_authorisation,,,,,GB,2026-12-06
 PY,GD,visa_required,,,,,GD,2026-12-06
@@ -20154,7 +20153,7 @@ QA,EC,visa_free,,,,,EC,2026-12-06
 QA,EE,visa_required,,,,,schengen,2026-12-06
 QA,ES,visa_required,,,,,schengen,2026-12-06
 QA,FI,visa_required,,,,,schengen,2026-12-06
-QA,FK,visa_on_arrival,30,,,,FK,2026-12-06
+QA,FK,visa_free,30,,,,FK,2026-12-06
 QA,FR,visa_required,,,,,schengen,2026-12-06
 QA,GB,electronic_authorisation,,,,,GB,2026-12-06
 QA,GD,visa_required,,,,,GD,2026-12-06
@@ -20293,7 +20292,7 @@ RO,EG,e_visa,,,,,EG,2026-12-06
 RO,ES,free_movement,,,,,schengen,2026-12-06
 RO,FI,free_movement,,,,,schengen,2026-12-06
 RO,FJ,visa_free,120,,,,FJ,2026-12-06
-RO,FK,visa_on_arrival,30,,,,FK,2026-12-06
+RO,FK,visa_free,30,,,,FK,2026-12-06
 RO,FR,free_movement,,,,,schengen,2026-12-06
 RO,GB,electronic_authorisation,,,,,GB,2026-12-06
 RO,GD,visa_free,,,,,GD,2026-12-06
@@ -20836,7 +20835,7 @@ SA,EE,visa_required,,,,,schengen,2026-12-06
 SA,EG,e_visa,,,,,EG,2026-12-06
 SA,ES,visa_required,,,,,schengen,2026-12-06
 SA,FI,visa_required,,,,,schengen,2026-12-06
-SA,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SA,FK,visa_free,30,,,,FK,2026-12-06
 SA,FR,visa_required,,,,,schengen,2026-12-06
 SA,GB,electronic_authorisation,,,,,GB,2026-12-06
 SA,GD,visa_required,,,,,GD,2026-12-06
@@ -20971,7 +20970,7 @@ SB,EE,visa_free,90,180,,,schengen,2026-12-06
 SB,ES,visa_free,90,180,,,schengen,2026-12-06
 SB,FI,visa_free,90,180,,,schengen,2026-12-06
 SB,FJ,visa_free,120,,,,FJ,2026-12-06
-SB,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SB,FK,visa_free,30,,,,FK,2026-12-06
 SB,FR,visa_free,90,180,,,schengen,2026-12-06
 SB,GB,electronic_authorisation,,,,,GB,2026-12-06
 SB,GD,visa_free,,,,,GD,2026-12-06
@@ -21099,7 +21098,7 @@ SC,EE,visa_free,90,180,,,schengen,2026-12-06
 SC,ES,visa_free,90,180,,,schengen,2026-12-06
 SC,FI,visa_free,90,180,,,schengen,2026-12-06
 SC,FJ,visa_free,120,,,,FJ,2026-12-06
-SC,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SC,FK,visa_free,30,,,,FK,2026-12-06
 SC,FR,visa_free,90,180,,,schengen,2026-12-06
 SC,GB,electronic_authorisation,,,,,GB,2026-12-06
 SC,GD,visa_free,,,,,GD,2026-12-06
@@ -21357,7 +21356,7 @@ SE,EG,e_visa,,,,,EG,2026-12-06
 SE,ES,free_movement,,,,,schengen,2026-12-06
 SE,FI,free_movement,,,,,schengen,2026-12-06
 SE,FJ,visa_free,120,,,,FJ,2026-12-06
-SE,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SE,FK,visa_free,30,,,,FK,2026-12-06
 SE,FR,free_movement,,,,,schengen,2026-12-06
 SE,GB,electronic_authorisation,,,,,GB,2026-12-06
 SE,GD,visa_free,,,,,GD,2026-12-06
@@ -21508,7 +21507,7 @@ SG,EG,e_visa,,,,,EG,2026-12-06
 SG,ES,visa_free,90,180,,,schengen,2026-12-06
 SG,FI,visa_free,90,180,,,schengen,2026-12-06
 SG,FJ,visa_free,120,,,,FJ,2026-12-06
-SG,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SG,FK,visa_free,30,,,,FK,2026-12-06
 SG,FR,visa_free,90,180,,,schengen,2026-12-06
 SG,GB,electronic_authorisation,,,,,GB,2026-12-06
 SG,GD,visa_free,,,,,GD,2026-12-06
@@ -21627,7 +21626,7 @@ SH,EC,visa_free,,,,,EC,2026-12-06
 SH,EE,visa_free,90,180,,,schengen,2026-12-06
 SH,ES,visa_free,90,180,,,schengen,2026-12-06
 SH,FI,visa_free,90,180,,,schengen,2026-12-06
-SH,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SH,FK,visa_free,30,,,,FK,2026-12-06
 SH,FR,visa_free,90,180,,,schengen,2026-12-06
 SH,GI,visa_free,90,180,,,GI,2026-12-06
 SH,GR,visa_free,90,180,,,schengen,2026-12-06
@@ -21711,7 +21710,7 @@ SI,EG,e_visa,,,,,EG,2026-12-06
 SI,ES,free_movement,,,,,schengen,2026-12-06
 SI,FI,free_movement,,,,,schengen,2026-12-06
 SI,FJ,visa_free,120,,,,FJ,2026-12-06
-SI,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SI,FK,visa_free,30,,,,FK,2026-12-06
 SI,FR,free_movement,,,,,schengen,2026-12-06
 SI,GB,electronic_authorisation,,,,,GB,2026-12-06
 SI,GD,visa_free,,,,,GD,2026-12-06
@@ -21860,7 +21859,7 @@ SK,EG,e_visa,,,,,EG,2026-12-06
 SK,ES,free_movement,,,,,schengen,2026-12-06
 SK,FI,free_movement,,,,,schengen,2026-12-06
 SK,FJ,visa_free,120,,,,FJ,2026-12-06
-SK,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SK,FK,visa_free,30,,,,FK,2026-12-06
 SK,FR,free_movement,,,,,schengen,2026-12-06
 SK,GB,electronic_authorisation,,,,,GB,2026-12-06
 SK,GD,visa_free,,,,,GD,2026-12-06
@@ -22128,7 +22127,7 @@ SM,EE,visa_free,90,180,,,schengen,2026-12-06
 SM,EG,e_visa,,,,,EG,2026-12-06
 SM,ES,visa_free,90,180,,,schengen,2026-12-06
 SM,FI,visa_free,90,180,,,schengen,2026-12-06
-SM,FK,visa_on_arrival,30,,,,FK,2026-12-06
+SM,FK,visa_free,30,,,,FK,2026-12-06
 SM,FR,visa_free,90,180,,,schengen,2026-12-06
 SM,GB,electronic_authorisation,,,,,GB,2026-12-06
 SM,GD,visa_free,,,,,GD,2026-12-06
@@ -23198,7 +23197,7 @@ TC,EC,visa_free,,,,,EC,2026-12-06
 TC,EE,visa_free,90,180,,,schengen,2026-12-06
 TC,ES,visa_free,90,180,,,schengen,2026-12-06
 TC,FI,visa_free,90,180,,,schengen,2026-12-06
-TC,FK,visa_on_arrival,30,,,,FK,2026-12-06
+TC,FK,visa_free,30,,,,FK,2026-12-06
 TC,FR,visa_free,90,180,,,schengen,2026-12-06
 TC,GD,visa_free,,,,,GD,2026-12-06
 TC,GE,visa_free,365,,,,GE,2026-12-06
@@ -24139,7 +24138,7 @@ TO,EE,visa_free,90,180,,,schengen,2026-12-06
 TO,ES,visa_free,90,180,,,schengen,2026-12-06
 TO,FI,visa_free,90,180,,,schengen,2026-12-06
 TO,FJ,visa_free,120,,,,FJ,2026-12-06
-TO,FK,visa_on_arrival,30,,,,FK,2026-12-06
+TO,FK,visa_free,30,,,,FK,2026-12-06
 TO,FR,visa_free,90,180,,,schengen,2026-12-06
 TO,GB,electronic_authorisation,,,,,GB,2026-12-06
 TO,GD,visa_free,,,,,GD,2026-12-06
@@ -24593,7 +24592,7 @@ TV,EE,visa_free,90,180,,,schengen,2026-12-06
 TV,ES,visa_free,90,180,,,schengen,2026-12-06
 TV,FI,visa_free,90,180,,,schengen,2026-12-06
 TV,FJ,visa_free,120,,,,FJ,2026-12-06
-TV,FK,visa_on_arrival,30,,,,FK,2026-12-06
+TV,FK,visa_free,30,,,,FK,2026-12-06
 TV,FR,visa_free,90,180,,,schengen,2026-12-06
 TV,GB,electronic_authorisation,,,,,GB,2026-12-06
 TV,GD,visa_free,,,,,GD,2026-12-06
@@ -25210,7 +25209,7 @@ US,ES,visa_free,90,180,,,schengen,2026-12-06
 US,ET,e_visa,,,,,ET,2026-12-06
 US,FI,visa_free,90,180,,,schengen,2026-12-06
 US,FJ,visa_free,120,,,,FJ,2026-12-06
-US,FK,visa_on_arrival,30,,,,FK,2026-12-06
+US,FK,visa_free,30,,,,FK,2026-12-06
 US,FM,visa_free,,,,,FM,2026-12-06
 US,FR,visa_free,90,180,,,schengen,2026-12-06
 US,GA,visa_required,,,,,GA,2026-12-06
@@ -25396,7 +25395,7 @@ UY,EG,e_visa,,,,,EG,2026-12-06
 UY,ES,visa_free,90,180,,,schengen,2026-12-06
 UY,FI,visa_free,90,180,,,schengen,2026-12-06
 UY,FJ,visa_free,120,,,,FJ,2026-12-06
-UY,FK,visa_on_arrival,30,,,,FK,2026-12-06
+UY,FK,visa_free,30,,,,FK,2026-12-06
 UY,FR,visa_free,90,180,,,schengen,2026-12-06
 UY,GB,electronic_authorisation,,,,,GB,2026-12-06
 UY,GD,visa_free,,,,,GD,2026-12-06
@@ -25763,7 +25762,7 @@ VC,EE,visa_free,90,180,,,schengen,2026-12-06
 VC,ES,visa_free,90,180,,,schengen,2026-12-06
 VC,FI,visa_free,90,180,,,schengen,2026-12-06
 VC,FJ,visa_free,120,,,,FJ,2026-12-06
-VC,FK,visa_on_arrival,30,,,,FK,2026-12-06
+VC,FK,visa_free,30,,,,FK,2026-12-06
 VC,FR,visa_free,90,180,,,schengen,2026-12-06
 VC,GB,electronic_authorisation,,,,,GB,2026-12-06
 VC,GD,visa_free,,,,,GD,2026-12-06
@@ -26005,7 +26004,7 @@ VG,EC,visa_free,,,,,EC,2026-12-06
 VG,EE,visa_free,90,180,,,schengen,2026-12-06
 VG,ES,visa_free,90,180,,,schengen,2026-12-06
 VG,FI,visa_free,90,180,,,schengen,2026-12-06
-VG,FK,visa_on_arrival,30,,,,FK,2026-12-06
+VG,FK,visa_free,30,,,,FK,2026-12-06
 VG,FR,visa_free,90,180,,,schengen,2026-12-06
 VG,GD,visa_free,,,,,GD,2026-12-06
 VG,GE,visa_free,365,,,,GE,2026-12-06
@@ -26345,7 +26344,7 @@ WS,EE,visa_free,90,180,,,schengen,2026-12-06
 WS,ES,visa_free,90,180,,,schengen,2026-12-06
 WS,FI,visa_free,90,180,,,schengen,2026-12-06
 WS,FJ,visa_free,120,,,,FJ,2026-12-06
-WS,FK,visa_on_arrival,30,,,,FK,2026-12-06
+WS,FK,visa_free,30,,,,FK,2026-12-06
 WS,FR,visa_free,90,180,,,schengen,2026-12-06
 WS,GB,electronic_authorisation,,,,,GB,2026-12-06
 WS,GD,visa_free,,,,,GD,2026-12-06

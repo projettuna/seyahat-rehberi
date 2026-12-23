@@ -24,6 +24,10 @@ def veri():
             gb, ge = v.get('gecerli_baslangic') or '', v.get('gecerli_bitis') or ''
             s.append(k + K[v['durum']] + ('|' + (su or '') + '|' + ge + '|' + gb if (gb or ge) else ('|' + su if su else '')))
         p[d['pasaport']] = ' '.join(s); sk.append(d['son_kontrol'])
+    # Kontrol tarihi hedef dosyalarında güncellenir; pasaport dosyalarının tarihi eski kalıyordu (23.12.2026).
+    for f in glob.glob(f'{R}/veri/rotalar/*.json'):
+        d = json.load(open(f, encoding='utf-8'))
+        if isinstance(d, dict) and d.get('hedef') and d.get('son_kontrol'): sk.append(d['son_kontrol'])
     ulke = sorted(x[len(f'{R}/tr/ulke-'):-1].upper() for x in glob.glob(f'{R}/tr/ulke-??/'))
     out = {'son_kontrol': max(sk), 'p': p, 'u': ulke}
     os.makedirs(f'{R}/veri/araclar', exist_ok=True)

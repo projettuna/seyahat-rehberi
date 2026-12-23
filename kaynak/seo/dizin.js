@@ -121,7 +121,7 @@ console.log('Dizin: ' + ni + ' ince sayfa noindex, site haritasından ' + cik + 
   for (const p of kalan) { const f = dosya(p); if (!fs.existsSync(f)) continue; let h = fs.readFileSync(f, 'utf8'); const h0 = h;
     const bt = coz((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ''), m = en(bt) > 75 && (bt.match(/^(.{12,}?)\s?[:：] .+( \(\d{4}\))$/) || bt.match(/^(.+) \| VeroTrip()$/));
     if (m) { const y = m[1] + m[2]; h = h.replace(/<title>[^<]*<\/title>/, () => '<title>' + kac(y) + '</title>').replace(/(<meta property="og:title" content=")[^"]*"/, (_, x) => x + kac(y) + '"')
-      .replace(/(window\.VT_PAGE=\{[^\n]*?"title":)"(?:[^"\\]|\\.)*"/, (_, x) => x + JSON.stringify(y).replace(/</g, '\\u003c')); nb++; }
+      .replace(/(window\.VT_PAGE=\{[^\n]*?"title":\s*)"(?:[^"\\]|\\.)*"/, (_, x) => x + JSON.stringify(y).replace(/</g, '\\u003c')); nb++; }
     const ac = coz((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
     if (en(ac) > 185) { const y = kac(kis(ac)); h = h.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, (_, x) => x + y + '"'); na++; }
     if (h !== h0) fs.writeFileSync(f, h); }

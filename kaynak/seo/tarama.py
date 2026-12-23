@@ -43,6 +43,8 @@ for p in harita:
         try: json.loads(x)
         except ValueError: B['yapısal veri bozuk'].append(p)
     if re.search(r'<img(?![^>]*\balt=)[^>]*>', re.sub(r'<script[\s\S]*?</script>', '', h)): B['alt metni olmayan görsel'].append(p)
+    vt = re.search(r'window\.VT_PAGE=\{[^\n]*?"title":\s*("(?:[^"\\]|\\.)*")', h)
+    if vt and json.loads(vt[1]) != t[0] and p != '/': B['sayfa açılınca başlık değişiyor (VT_PAGE)'].append((p, json.loads(vt[1])[:60], t[0][:60]))
     H[p] = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="' + re.escape(SITE) + r'([^"]*)"', bas))
 for ad, D in (('aynı başlık', T), ('aynı açıklama', A)):
     for k, v in D.items():

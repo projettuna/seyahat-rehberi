@@ -26,7 +26,7 @@
   "BM": 72,
   "BN": 150,
   "BO": 136,
-  "BR": 152,
+  "BR": 168,
   "BS": 140,
   "BT": 132,
   "BW": 138,
@@ -40,7 +40,7 @@
   "CI": 135,
   "CL": 150,
   "CM": 130,
-  "CN": 160,
+  "CN": 174,
   "CO": 144,
   "CR": 141,
   "CU": 139,
@@ -85,14 +85,14 @@
   "ID": 144,
   "IE": 159,
   "IL": 137,
-  "IN": 160,
+  "IN": 179,
   "IQ": 128,
   "IR": 133,
   "IS": 153,
   "IT": 204,
   "JM": 141,
   "JO": 137,
-  "JP": 171,
+  "JP": 193,
   "KE": 137,
   "KG": 140,
   "KH": 138,
@@ -161,7 +161,7 @@
   "QA": 144,
   "RO": 156,
   "RS": 145,
-  "RU": 162,
+  "RU": 194,
   "RW": 132,
   "SA": 146,
   "SB": 138,
@@ -529,6 +529,20 @@
    {
     "ad": "Antigua and Barbuda Tourism Authority: Visa requirements",
     "url": "https://www.visitantiguabarbuda.com/visa-requirements"
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/antigua-and-barbuda/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "UY": [
@@ -652,6 +666,13 @@
    {
     "ad": "Government of Canada: travel advice",
     "url": "https://travel.gc.ca/destinations/tunisia"
+   },
+   {
+    "ad": "Embassy of China in Tunisia: consular notice",
+    "url": "https://tn.china-embassy.gov.cn/lsfw/lsfw/202411/t20241108_11523105.htm",
+    "pasaport": [
+     "CN"
+    ]
    }
   ],
   "SM": [
@@ -896,6 +917,7 @@
     "ad": "Republic of Mozambique: e-Visa portal",
     "url": "https://evisa.gov.mz/Home",
     "pasaport": [
+     "BR",
      "IN"
     ]
    }
@@ -1045,6 +1067,27 @@
    {
     "ad": "U.S. Department of State: tourist visa requirements",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/trinidad-and-tobago.html"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_253.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/trinidad-and-tobago/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
+   },
+   {
+    "ad": "Embassy of Trinidad and Tobago in Brasilia: visas for Brazilian citizens",
+    "url": "https://foreign.gov.tt/missions-consuls/tt-missions-abroad/diplomatic-missions/embassy-brasilia-brazil/faq-embassy-brasila-brazil/",
+    "pasaport": [
+     "BR"
+    ]
    }
   ],
   "PY": [
@@ -1073,6 +1116,20 @@
    {
     "ad": "U.S. Department of State: tourist visa requirements",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/bolivia.html"
+   },
+   {
+    "ad": "Embassy of China in Bolivia: consular notice",
+    "url": "https://bo.china-embassy.gov.cn/lsfw/zhxx/202408/t20240823_11478370.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/bolivia/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "CR": [
@@ -1089,6 +1146,13 @@
    {
     "ad": "Government of Canada: travel advice",
     "url": "https://travel.gc.ca/destinations/dominica"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/dominica/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "VC": [
@@ -1127,6 +1191,13 @@
     "url": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
     "pasaport": [
      "IN"
+    ]
+   },
+   {
+    "ad": "Embassy of China in the Philippines: consular notice",
+    "url": "https://ph.china-embassy.gov.cn/lsfw/202601/t20260122_11843596.htm",
+    "pasaport": [
+     "CN"
     ]
    }
   ],
@@ -1279,6 +1350,34 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Cuba"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_245.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Cuba: consular notice",
+    "url": "https://cu.china-embassy.gov.cn/sgtz/202405/t20240518_11306770.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/cuba/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "NI": [
@@ -1313,6 +1412,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Nicaragua"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/nicaragua/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "FJ": [
@@ -1419,6 +1525,20 @@
    {
     "ad": "Official e-visa portal of the Kyrgyz Republic",
     "url": "https://www.evisa.e-gov.kg/"
+   },
+   {
+    "ad": "Embassy of China in Kyrgyzstan: consular notice",
+    "url": "https://kg.china-embassy.gov.cn/lsqws/lsbhhxz/202501/P020250108412403655165.pdf",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "MN": [
@@ -1505,6 +1625,17 @@
     "pasaport": [
      "CN"
     ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/iran/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
+   },
+   {
+    "ad": "Embassy of Iran, New Delhi: suspension of the visa waiver for Indian ordinary passports (from 22 November 2025)",
+    "url": "https://india.mfa.gov.ir/en/newsview/778368"
    }
   ],
   "MM": [
@@ -1525,6 +1656,13 @@
    {
     "ad": "U.S. Department of State: tourist visa requirements",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/kuwait.html"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/kuwait/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "TJ": [
@@ -1579,6 +1717,13 @@
    {
     "ad": "Embassy of the Republic of Yemen, Washington: Visa",
     "url": "https://www.yemenembassy.org/visa/"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/yemen/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "KH": [
@@ -1635,6 +1780,29 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Laos"
+   },
+   {
+    "ad": "Embassy of China in Laos: consular notice",
+    "url": "https://la.china-embassy.gov.cn/lsfw/lsbgzxx/202609/t20260917_12024691.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Lao eVisa official portal: who can apply",
+    "url": "https://laoevisa.gov.la/article/who_can_apply",
+    "pasaport": [
+     "BR",
+     "CN",
+     "IN"
+    ]
    }
   ],
   "JO": [
@@ -1723,6 +1891,13 @@
    {
     "ad": "Embassy of Cabo Verde in Berlin: visas",
     "url": "https://www.embassy-capeverde.de/html/visa.html"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/cape-verde/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "TO": [
@@ -1766,6 +1941,7 @@
     "ad": "Mauritius Passport and Immigration Office: visa requirements by country (PDF, 2025)",
     "url": "https://passport.govmu.org/passport/wp-content/uploads/2021/03/Visa-Requirement-Country-2025.pdf",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP",
@@ -1826,6 +2002,7 @@
     "ad": "Embassy of Ethiopia in Washington, consular services: visa",
     "url": "https://consular.ethiopianembassy.org/service-details_visa",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP",
@@ -2101,6 +2278,34 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Madagascar"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_119.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Madagascar: consular notice",
+    "url": "https://mg.china-embassy.gov.cn/lsfw_0/zytz_149306/202610/t20261022_12045043.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/madagascar/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "DZ": [
@@ -2144,6 +2349,20 @@
     "url": "https://embbeijing.mfa.gov.dz/services-for-foreigners/entry-visa-to-algeria-1",
     "pasaport": [
      "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_091.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/algeria/information-about-the-country/",
+    "pasaport": [
+     "RU"
     ]
    }
   ],
@@ -2213,6 +2432,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Burundi"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_127.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "CM": [
@@ -2247,6 +2480,34 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Camer%C3%BAn"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_098.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Cameroon: consular notice",
+    "url": "https://cm.china-embassy.gov.cn/lqfw/fkxz/201409/t20140915_6874692.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/cameroon/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "VG": [
@@ -2295,6 +2556,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Rep%C3%BAblica+Centroafricana"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_112.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/central-african-republic/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "TD": [
@@ -2355,6 +2630,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Comoras"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_135.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/comoros/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "CG": [
@@ -2381,6 +2677,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Rep%C3%BAblica+del+Congo"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_102.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in the Republic of the Congo: consular notice",
+    "url": "https://cg.china-embassy.gov.cn/lsqw/zytz/202405/t20240516_11305265.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/congo/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "CI": [
@@ -2411,6 +2728,34 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Costa+de+Marfil"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_101.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Côte d'Ivoire: consular notice",
+    "url": "https://ci.china-embassy.gov.cn/zxyw/201407/t20140701_6921454.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/cote-d-ivoire/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "CD": [
@@ -2445,6 +2790,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Rep%C3%BAblica+Democr%C3%A1tica+del+Congo"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_103.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/democratic-republic-congo/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "DJ": [
@@ -2482,6 +2841,20 @@
     "pasaport": [
      "JP"
     ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/djibouti/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "GQ": [
@@ -2516,6 +2889,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Guinea+Ecuatorial"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_276.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "ER": [
@@ -2551,6 +2938,7 @@
     "ad": "Embassy of Eritrea in Washington: visa",
     "url": "https://us.embassyeritrea.org/?p=3560",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP",
@@ -2646,6 +3034,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Gab%C3%B3n"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_097.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/gabon/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "GM": [
@@ -2677,6 +3086,7 @@
     "ad": "Gambia Immigration Department: visa",
     "url": "https://gid.gov.gm/visa/",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP"
@@ -2711,6 +3121,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Guinea-Bissau"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_140.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/guinea-bissau/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "GN": [
@@ -2741,6 +3172,27 @@
    {
     "ad": "French Ministry for Europe and Foreign Affairs: entry requirements",
     "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/guinee/conseils-aux-voyageurs-entree-sejour"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_099.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/guinea/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "LS": [
@@ -2809,6 +3261,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Liberia"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_126.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Liberia: consular notice",
+    "url": "https://lr.china-embassy.gov.cn/flxz/202608/t20260817_12005593.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/liberia/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "LY": [
@@ -2839,6 +3312,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Libia"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_125.html",
+    "pasaport": [
+     "JP"
+    ]
    }
   ],
   "MW": [
@@ -2869,6 +3349,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Malawi"
+   },
+   {
+    "ad": "Malawi Gazette: Immigration (Amendment) Regulations, 2 January 2026, visa arrangement (PDF)",
+    "url": "https://embassymalawi.be/wp-content/uploads/2020/07/IMMIGRATION-AMENDMENT-REGULATIONS-2025_125837_260102_154611-2.pdf",
+    "pasaport": [
+     "BR",
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
+   },
+   {
+    "ad": "Government of Malawi: e-Visa portal",
+    "url": "https://www.evisa.gov.mw/",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
    }
   ],
   "ML": [
@@ -2903,6 +3404,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Mali"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/mali/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "MR": [
@@ -2942,8 +3450,23 @@
     "ad": "Mauritania Ministry of Foreign Affairs: visas",
     "url": "https://www.diplomatie.gov.mr/fr/node/50",
     "pasaport": [
+     "BR",
      "CN",
      "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_278.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/mauritania/information-about-the-country/",
+    "pasaport": [
+     "RU"
     ]
    }
   ],
@@ -2993,6 +3516,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=N%C3%ADger"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_116.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/niger/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "NG": [
@@ -3049,6 +3586,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Corea+del+Norte"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/dprk/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "PG": [
@@ -3084,6 +3628,7 @@
     "ad": "Papua New Guinea Immigration: visa on arrival",
     "url": "https://ica.gov.pg/visa-information/visa-on-arrival",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP",
@@ -3127,6 +3672,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Santo+Tom%C3%A9+y+Pr%C3%ADncipe"
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/sao-tome-and-principe/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "SL": [
@@ -3157,6 +3716,34 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Sierra+Leona"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_105.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Sierra Leone: consular notice",
+    "url": "https://sl.china-embassy.gov.cn/lsyw/lsbh/202304/t20230411_11057147.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/sierra-leone/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "SB": [
@@ -3202,6 +3789,7 @@
     "ad": "Somalia Immigration and Citizenship Agency: e-Visa launch",
     "url": "https://immigration.gov.so/news/somalia-launches-e-visa-etas-system",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP",
@@ -3237,6 +3825,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Sud%C3%A1n+del+Sur"
+   },
+   {
+    "ad": "Ministry of External Affairs of India: visa facility for Indian nationals",
+    "url": "https://www.mea.gov.in/vffin.htm",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "SD": [
@@ -3263,6 +3858,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Sud%C3%A1n"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/sudan/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "SY": [
@@ -3344,6 +3946,13 @@
    {
     "ad": "U.S. Department of State: tourist visa requirements",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/turks-and-caicos-islands.html"
+   },
+   {
+    "ad": "Turks and Caicos Islands Border Force: entry requirements",
+    "url": "https://borderforce.gov.tc/entry-requirements",
+    "pasaport": [
+     "BR"
+    ]
    }
   ],
   "VE": [
@@ -3374,6 +3983,27 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Venezuela"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Japan: entry requirements",
+    "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_260.html",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of China in Venezuela: consular notice",
+    "url": "https://ve.china-embassy.gov.cn/lsyw/fuzhuzaiguoxuzhi/202312/t20231205_11194701.htm",
+    "pasaport": [
+     "CN"
+    ]
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Russia, Consular Department: country information",
+    "url": "https://www.kdmid.ru/docs/venezuela/information-about-the-country/",
+    "pasaport": [
+     "RU"
+    ]
    }
   ],
   "NR": [
@@ -3435,6 +4065,7 @@
     "ad": "Vanuatu Immigration Services: visa exempted countries",
     "url": "https://immigration.gov.vu/visa-exempted-countries/",
     "pasaport": [
+     "BR",
      "CN",
      "IN",
      "JP",
@@ -3578,7 +4209,7 @@
   "IL": "2026-12-22",
   "IN": "2026-12-22",
   "IQ": "2026-12-22",
-  "IR": "2026-12-22",
+  "IR": "2026-12-23",
   "JM": "2026-12-06",
   "JO": "2026-12-22",
   "JP": "2026-11-29",

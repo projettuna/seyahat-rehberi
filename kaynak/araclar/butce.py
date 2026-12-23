@@ -3,6 +3,7 @@
 Sabit giderler (toplu taşıma, havalimanı yolu, müze/gezilecek yer girişleri, konaklama vergisi) 15 şehrin RESMÎ fiyatlarından gelir:
 /mnt/project-files/ar-ge/betik/fiyat-15-sehir.py (Duet 15.12 + WebFetch kontrolü 15-17.12.2026; sitedeki "Ne kadar tutar" kutusu).
 Konaklama ve yemek tutarını kullanıcı kendisi girer: otel/yemek fiyatı için doğrulanmış verimiz yok, tahmin yazmayız.
+Numbeo ortalamaları 23.12.2026'da çıkarıldı: kullanım şartları ticari sitede göstermeyi ücretli lisansa bağlıyor (numbeo.com/common/terms_of_use.jsp).
 Fiyat değişince (ör. 1.1.2027) burada ve fiyat-15-sehir.py'de birlikte güncelle. Reklam: yalnız "Reklam" etiketli düz bağlantı
 (Booking yalnız CJ bölge pasaportuna, ötekilere Expedia şehir bağlantısı, GetYourGuide önce, Viator ikinci). Kullanım: python3 kaynak/araclar/butce.py <depo>"""
 import html, json, sys, os
@@ -66,7 +67,6 @@ T = {
     rehber="{s} rehberi: gezilecek yerler, ulaşım, semtler", kaynak="Fiyat kaynakları", kontrol="Fiyatlar son kontrol",
     adTag="Reklam", adD="VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
     gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama ara: Booking.com", ex="{s} otel fiyatlarını karşılaştır: Expedia",
-    nb="Fikir vermesi için Numbeo ortalamaları (kitle kaynaklı, resmî değil; tahmini): ucuz restoran {a}, orta segment restoran kişi başı {b} (iki kişilik fiyatın yarısı), kahve {c}. Numbeo güncellemesi {d}.", nbYok="Bu şehir için yemek fiyatı verimiz yok.",
     notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", eyfel="Eyfel Kulesi zirve bileti 11 Ocak 2027'den itibaren 37,70 €.", viyana="Viyana: 24 saatlik biletin 2027 fiyatını doğrulayamadık; 2026 fiyatı kullanılıyor.", parlamento="Parlamento: AB/AEA dışı ziyaretçi tarifesi (AB/AEA vatandaşı 7.000 Ft).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
       ist="İstanbul: tek bilet kartsız tek geçiş fiyatıdır; günlük bilet Turistik İstanbulkart (1 gün). Galata Kulesi avroyla ayrı gösterilir.",
       baslangic="Dublin: Guinness ve Book of Kells için en düşük (başlangıç) fiyat alındı.", floransa="Floransa: günlük bilet yok, tek bilet × yolculuk sayısı; konaklama vergisi otel sınıfına göre 3,50–8 €, en yüksek alındı.",
@@ -90,7 +90,6 @@ T = {
     rehber="{s} guide: sights, transport, neighbourhoods", kaynak="Price sources", kontrol="Prices last checked",
     adTag="Ad", adD="VeroTrip is a partner of {a}. If you buy through this link we may earn a commission; your price does not change.",
     gyg="{s}: tours and tickets on GetYourGuide", via="{s}: tours and activities on Viator", bk="Find a place to stay in {s}: Booking.com", ex="Compare hotel prices in {s}: Expedia",
-    nb="As a rough guide, Numbeo averages (crowd-sourced, not official; estimates): inexpensive restaurant {a}, mid-range restaurant per person {b} (half the price for two), coffee {c}. Numbeo updated {d}.", nbYok="We have no food price data for this city.",
     notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", eyfel="Eiffel Tower summit ticket: €37.70 from 11 January 2027.", viyana="Vienna: we could not confirm the 2027 price of the 24-hour ticket, so the 2026 price is used.", parlamento="Parliament: non-EU/EEA visitor price (EU/EEA citizens 7,000 Ft).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",
       ist="Istanbul: the single ticket is the price without a card; the day ticket is the Tourist İstanbulkart (1 day). Galata Tower is shown separately in euros.",
       baslangic="Dublin: the lowest (from) price is used for Guinness and the Book of Kells.", floransa="Florence: no day ticket, so single tickets × rides; tourist tax depends on hotel class (€3.50–8), the highest is used.",
@@ -122,7 +121,7 @@ var q=(location.search.match(/[?&]s=([a-z]+)/)||[])[1];S.forEach(function(s,i){i
 el("bt-t").value=new Date().toISOString().slice(0,10);
 function yf(y){return y[3]!=null&&el("bt-t").value>=(y[5]||"2027-01-01")?y[3]:y[2]}
 function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=yf(y);return'<label class="bt-c"><input type="checkbox" data-i="'+i+'" checked> '+esc(y[0])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
- el("bt-tek").hidden=!!s.gun;el("bt-nb").innerHTML=s.nb?esc(t(U.nb,{a:para(s.nb[0],s.cur),b:para(s.nb[1],s.cur),c:para(s.nb[2],s.cur),d:s.nb[4]}))+' <a href="'+esc(s.nb[3])+'" rel="noopener" target="_blank">Numbeo</a>':esc(U.nbYok);hesap()}
+ el("bt-tek").hidden=!!s.gun;hesap()}
 function katman(g,n){var ks=Object.keys(g).map(Number).sort(function(a,b){return b-a}),top=0,kalan=n;while(kalan>0){var k=ks.find(function(x){return x<=kalan})||ks[ks.length-1];top+=g[k];kalan-=k}return top}
 function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.max(1,+el("bt-k").value||1),gece=Math.max(0,g-1),y27=el("bt-t").value>="2027-01-01";
  var f=function(a){return y27&&s.t27&&s.t27[a]!=null?s.t27[a]:s[a]};
@@ -172,7 +171,7 @@ def govde(l, seh, bk):
     arac = (f'<div class="arac-kutu"><div class="satir"><div><label for="bt-s">{u["sehir"]}</label><select id="bt-s"></select></div>'
             + inp('bt-g', u['gun'], ek='min="1" max="60" value="3" inputmode="numeric"') + inp('bt-k', u['kisi'], ek='min="1" max="20" value="1" inputmode="numeric"') + '</div>'
             + '<div class="satir">' + inp('bt-t', u['tarih'], 'date') + f'<div id="bt-tek"><label for="bt-r">{u["yolculuk"]}</label><input type="number" id="bt-r" min="0" max="20" value="2" inputmode="numeric"></div></div>'
-            + '<div class="satir">' + inp('bt-o', u['otel'], ek='min="0" inputmode="decimal" placeholder="0"') + inp('bt-m', u['yemek'], ek='min="0" inputmode="decimal" placeholder="0"') + '</div><p class="not" id="bt-nb"></p>'
+            + '<div class="satir">' + inp('bt-o', u['otel'], ek='min="0" inputmode="decimal" placeholder="0"') + inp('bt-m', u['yemek'], ek='min="0" inputmode="decimal" placeholder="0"') + '</div>'
             + f'<fieldset style="border:0;padding:0;margin:0 0 10px"><legend style="font-weight:600;font-size:14px">{u["yerler"]}</legend><div id="bt-y"></div></fieldset>'
             + f'<button type="button" class="ana" id="bt-h">{u["hesapla"]}</button>'
             + f'<div class="arac-sonuc" id="bt-sonuc" aria-live="polite"></div><div id="bt-link"></div>'
@@ -182,13 +181,9 @@ def govde(l, seh, bk):
           .replace('__B__', json.dumps(bk, separators=(',', ':'))).replace('__L__', json.dumps(LOC[l])).replace('__CS__', json.dumps(simge(l), ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l)))
     return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('c', l) + [t['sss'][i] for i in (0, 1, 2)], KAYNAK_AD[l]) + js
 
-# Numbeo (kitle kaynaklı, resmî değil; Duet 18.12.2026): ucuz restoran, orta segment kişi başı (2 kişilik/2, hesap), kahve, sayfa adı, para, Numbeo güncelleme
-NB = {'paris': (18, 35, 4.91, 'Paris', 'EUR', '17.12.2026'), 'londra': (20, 38.55, 4.22, 'London', 'GBP', '16.12.2026'), 'roma': (16, 35, 1.73, 'Rome', 'EUR', '16.12.2026'), 'amsterdam': (20, 40, 4.04, 'Amsterdam', 'EUR', '17.12.2026'), 'prag': (238.5, 517, 80.39, 'Prague', 'CZK', '16.12.2026'), 'viyana': (16.9, 39.95, 4.61, 'Vienna', 'EUR', '14.12.2026'), 'berlin': (15, 34.1, 3.83, 'Berlin', 'EUR', '17.12.2026'), 'lizbon': (15, 27.5, 2.76, 'Lisbon', 'EUR', '17.12.2026'), 'madrid': (16, 32.5, 3.06, 'Madrid', 'EUR', '15.12.2026'), 'barselona': (15.75, 30, 2.92, 'Barcelona', 'EUR', '14.12.2026'), 'budapeste': (4500, 10335, 1091.29, 'Budapest', 'HUF', '17.12.2026'), 'atina': (15, 31, 3.67, 'Athens', 'EUR', '14.12.2026'), 'istanbul': (600, 1450, 221.48, 'Istanbul', 'TRY', '16.12.2026'), 'dublin': (20, 45, 4.41, 'Dublin', 'EUR', '16.12.2026'), 'floransa': (20, 34.5, 2, 'Florence', 'EUR', '14.12.2026')}
 KAY = kaynaklar()
 for s in SEH:
     s['k'] = KAY[s['id']]
-    if s['id'] in NB:
-        a, b, c, ad, cur, gun = NB[s['id']]; s['nb'] = [a, b, c, f'https://www.numbeo.com/cost-of-living/in/{ad}?displayCurrency={cur}', gun]
     if s['id'] == 'amsterdam': s['k'] = s['k'] + [{'ad': 'GVB: Tarieven', 'url': 'https://www.gvb.nl/tarieven'}]
     if s['id'] == 'budapeste': s['k'] = s['k'] + [{'ad': 'Hungarian Parliament: Admission fees (1.1.2026)', 'url': 'https://parlament.jegymester.hu/docs/parlament/2021/hungarian_parliament_admission_fees_01012026.pdf'}]
     if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': "Musée d'Orsay: Tarifs", 'url': 'https://www.musee-orsay.fr/fr/visite/tarifs'}]

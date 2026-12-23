@@ -3,6 +3,7 @@
 // 2) Araç sayfaları (<article class="seo arac">) ve Hakkımızda, 11 dil × 390 ve 1280 px: içerik ortak stil dosyasıyla gizlenmez (sınıf adı
 //    çakışması), sayfa yana taşmaz, betik hatası olmaz, Japonca ve Çincede cümle sonunda Latin nokta kalmaz.
 // 3) Pasaport geçerlilik tablosu: arama kutusu süzer, silince bütün satırlar geri gelir.
+// 4) Vizesiz harita ve birlikte vizesiz: vize satırındaki not ülke listesinde görünür.
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/arac-sayfa-test.js`
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
@@ -61,6 +62,13 @@ function bak(){
       await p.fill('#pg-ara',ad);const s=await gor();
       if(!s.includes(ad)||s.length>5)ekle('pasaport tablosunda arama süzmüyor',`${yer} "${ad}" → ${s.length} satır`);
       await p.fill('#pg-ara','');if((await gor()).length!==hep.length)ekle('arama silinince tablo geri gelmiyor',yer);}
+    // 4) Vizesiz harita ve birlikte vizesiz: vize satırındaki not (ön kayıt, ödeme, form) listede görünür (ör. Seyşeller seyahat izni)
+    const nl={'visa-free-map':['?p=DE','#vh-liste','.vh-not'],'visa-free-together':['?g=DE,IN','#vb-son','.vb-not']}[u.split('/')[2]];
+    if(nl){await p.goto(BASE+u+nl[0],{waitUntil:'load',timeout:30000});
+      await p.waitForSelector(nl[1]+' '+nl[2],{state:'attached',timeout:8000}).catch(()=>{});
+      const k=await p.evaluate(([,q,s])=>{document.querySelectorAll(q+' details').forEach(d=>d.open=true);const a=[...document.querySelectorAll(q+' '+s)].filter(x=>x.offsetHeight>0).map(x=>x.innerText);return [a.length,a.some(x=>x.includes('seychelles.govtas.com')),document.documentElement.scrollWidth>document.documentElement.clientWidth+1];},nl);
+      if(k[0]<20||!k[1])ekle('vizesiz ülke listesinde vize notları yok',`${yer} (${k[0]} not)`);
+      if(k[2])ekle('vizesiz ülke listesi yana taşıyor',yer);}
     await ctx.close();}};
   await Promise.all([1,2,3,4].map(isci));await b.close();
   const l=[...bulgu].sort((x,y)=>y[1].length-x[1].length);

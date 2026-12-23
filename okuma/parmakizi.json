@@ -32678,5 +32678,94 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-23T18:14:07.541Z",
   "neden": "HTTP 404"
+ },
+ "x-1st3li5": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "çok kısa metin (20 karakter)"
+ },
+ "x-1nriu9g": {
+  "hash": "55320bf817d470b4dfe6f66ad3f697cbca44ff197dea6359e4f0a081e2e52aa1",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 979
+ },
+ "x-1i77l1n": {
+  "hash": "613bf08fd8c6d613f4b78235f58e486785ebf354c393218a149af3002b1172b3",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 1966
+ },
+ "x-qzftel": {
+  "hash": "372ea6d333d815e46ff3e898a52ca5c1319353ab203c04749ac6afb02e0047b1",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 11839
+ },
+ "x-1tmnmtd": {
+  "hash": "33820964522894a0620271760224081f4a1a2eba4905285458e392027e5f8a5a",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 5204
+ },
+ "x-1w6ycj4": {
+  "hash": "f1ae2cfdeb39a873bf1422ebe180aa7a6277be41c8c9e1723c270110cefaaec5",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 382
+ },
+ "x-vrukng": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "HTTP 404"
+ },
+ "x-1om0wwy": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "HTTP 403"
+ },
+ "x-o5a0hk": {
+  "hash": "609579f96e06c29d2d716d130b5ac9291f8441e3d29026dd937b223b145e40f6",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 92
+ },
+ "x-1i5iz0q": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.smartraveller.gov.au/destinations/africa/libya"
+ },
+ "x-1jg3wqa": {
+  "hash": "b3cacf3e1bb48c052d945cb99ead370e831e60070b2ead3fdee6b03828726ff3",
+  "tarih": "2026-12-23T18:38:52.878Z",
+  "son_okuma": "2026-12-23T18:38:52.878Z",
+  "durum": "okundu",
+  "uzunluk": 836
+ },
+ "x-13wxkgt": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "HTTP 404"
+ },
+ "x-pv09rx": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "HTTP 403"
+ },
+ "x-14vquo5": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "HTTP 403"
+ },
+ "x-1w3qcrz": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:38:52.878Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
  }
 }

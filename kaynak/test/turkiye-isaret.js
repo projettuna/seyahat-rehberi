@@ -6,7 +6,7 @@ const TR_VATANDAS=/([Tt]ürk(?!iye|istan|ei(?![\p{L}])|m[eé]n)[\p{L}]*(?:\s+[\p
 const TR_KURUM=/(T\.C\. ?[\p{L}]+|konsolosluk\.gov\.tr|(?<![\p{L}])MGM(?![\p{L}])|MeteoUyarı|TÜRSAB|(?<![\p{L}])(?:İpsala|Ipsala|Pazarkule|Hamzabeyli|Dereköy)(?![\p{L}])|[Yy]eşil (?:kart fiyat|pasaport)|idata\.com\.tr)/u;
 // "Türkiye'den başvuru" 11 dilde (evrak sihirbazının başlığı ve düğmesi)
 const TR_BASVURU=/(Türkiye['’]den (?:vize )?başvur|appl(?:y|ying|ication)[^.\n]{0,20} from T[uü]rk|aus der Türkei|depuis la T[uü]r[qk]|desde T[uü]rq?[uk]|dalla T[uü]r[ck]|vanuit T[uü]rk|из Турции|من تركيا|トルコから|从土耳其|在土耳其(?:申请|递))/u;
-const TR_MUAF=/Kuzey Kıbrıs Türk|Turkish Republic of Northern|Türkische Republik Nordzypern|Turks (?:and|ve|und) Caicos|Turkmenistan|Türkmenistan|Azerbaycan Türkçesi/;
+const TR_MUAF=/Kuzey Kıbrıs Türk|Turkish Republic of Northern|Türkische Republik Nordzypern|Turks-? (?:and|ve|und|en|e) Caicos|Islas Turcas y Caicos|Turkmenistan|Türkmenistan|Azerbaycan Türkçesi/;
 // /pasaport/ listesinin kaynak satırı bütün hedef ülkelerin bakanlıklarını sayar; Türkiye'ye giriş kuralının kaynağı (T.C. Dışişleri) orada doğrudur.
 const kaynakSatiri=(s,yol)=>/^\/..\/pasaport\/$/.test(yol||'')&&s.split(' · ').length>5;
 const bul=(s,yol)=>TR_MUAF.test(s)?null:s.match(TR_VATANDAS)||(kaynakSatiri(s,yol)?null:s.match(TR_KURUM))||s.match(TR_BASVURU);

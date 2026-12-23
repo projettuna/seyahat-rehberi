@@ -213,6 +213,9 @@ const sssOf = (iso, l) => { if (l !== 'tr' && l !== 'en') return null; try {
   const z = (JSON.parse(fs.readFileSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'), 'utf8')).zengin || {});
   const q = (z.sss || []).filter(x => x && x.kaynak && x.kaynak.url && x.soru && x.soru[l] && x.cevap && x.cevap[l]).map(x => [x.soru[l], x.cevap[l]]);
   return q.length ? q : null; } catch (e) { return null; } };
+// Rehberi (gezilecek yerleri) olmayan ülkenin başlığı "Seyahat Rehberi" demez, içeriğini söyler: vize şartları ve resmî uyarılar (denetim 22.12.2026, P0-7).
+// Depodaki sayfaları eşitleyen betik: rehber-baslik.py; denetim-test.js D-F kuralı sınar.
+const rehberVar = iso => { try { const r = JSON.parse(fs.readFileSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'), 'utf8')); return !!((r.zengin || {}).gezilecek || r.gezilecek || []).length; } catch (e) { return false; } };
 // Ülke sayfaları (/<dil>/ulke-<iso>/): içerik kabuktaki viewCountry() ile çizilir; burada yalnızca başlık, açıklama, hreflang.
 const ULKEF = P + 'rehber/kaynak/ulkeler-ozet.json';
 const ULK = fs.existsSync(ULKEF) ? JSON.parse(fs.readFileSync(ULKEF, 'utf8')) : null;
@@ -221,7 +224,7 @@ if (ULK && /viewCountry/.test(code)) for (const [iso, o] of Object.entries(ULK.u
   for (const l of LANGS) {
     let c; try { c = l === 'tr' ? (o.ad || new Intl.DisplayNames(['tr'], {type: 'region'}).of(iso)) : new Intl.DisplayNames([l], {type: 'region'}).of(iso); } catch (e) { c = o.en || o.ad; }
     const t = M.ulke[l] || M.ulke.en;
-    add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(t[0], {c, y: yil})), desc: fill((t[2] && !fs.existsSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'))) ? t[2] : t[1], {c}),
+    add({path: '/' + l + '/ulke-' + iso.toLowerCase() + '/', lang: l, key: 'ulke-' + iso.toLowerCase(), group: 'u:' + iso, title: sfx(fill(rehberVar(iso) ? t[0] : t[3] || t[0], {c, y: yil})), desc: fill((t[2] && !fs.existsSync(path.join(OUT, 'veri', 'ulke-rehber', iso + '.json'))) ? t[2] : t[1], {c}),
       crumbs: [[ui(l).ana, '/' + l + '/']], noBlock: true, dateModified: ULK.son_kontrol, faq: sssOf(iso, l),
       hero: fs.existsSync(path.join(OUT, 'foto', iso.toLowerCase() + '-800.webp')) ? '/foto/' + iso.toLowerCase() : null});
   }
@@ -306,7 +309,7 @@ if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr',
     let extra = '';
     if (l === 'tr' && r.nereye) extra += '<p>' + esc(r.nereye) + '</p>';
     if (r.resmi) extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(r.resmi.url) + '" rel="noopener">' + esc(r.resmi.ad) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>';
-    if (ULKE_ISO.has(iso)) extra += '<p><a href="/' + l + '/ulke-' + iso.toLowerCase() + '/">' + esc(fill((M.ulke[l] || M.ulke.en)[0], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, '')) + '</a></p>';
+    if (ULKE_ISO.has(iso)) extra += '<p><a href="/' + l + '/ulke-' + iso.toLowerCase() + '/">' + esc(fill((M.ulke[l] || M.ulke.en)[rehberVar(iso) ? 0 : 3], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, '')) + '</a></p>';
     add({path: '/' + l + '/sihirbaz-' + iso.toLowerCase() + '/', lang: l, key: 'sihirbaz-' + iso.toLowerCase(), group: 'sz:' + iso, title: sfx(fill(t[2], {c, y: yil})), h1: fill(t[2], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), desc: fill(t[3], {c}), extra,
       crumbs: [[ui(l).ana, '/' + l + '/'], [fill(t[0], {y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), '/' + l + '/sihirbaz/']], dateModified: SHZD.son_kontrol, basedOn: r.resmi && r.resmi.url});
   }

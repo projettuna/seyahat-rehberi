@@ -23854,9 +23854,11 @@
   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
  },
  "x-a5w1vs": {
-  "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:52.971Z",
-  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  "hash": "17c90c4cb2068257f9dbf5190f138a335f4e01f69f93cbd4725a95d168e59131",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 2940
  },
  "x-1rpqu5t": {
   "hash": "5810c900829591f1009db9a6fdc77bc16e8177181e8b2608b926b26b14b3ec17",
@@ -25443,7 +25445,7 @@
  },
  "x-czrrjg": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:12:26.980Z",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
   "neden": "HTTP 404"
  },
  "x-50ukhv": {
@@ -26352,11 +26354,11 @@
   "uzunluk": 4389
  },
  "x-1mox7rc": {
-  "hash": "750d97b8e9ec686b09c38ae5ef34efc4e6e58c36e904f1b313cd27aadf064606",
-  "tarih": "2026-12-22T22:14:47.284Z",
-  "son_okuma": "2026-12-22T22:14:47.284Z",
+  "hash": "12eab1796ce05cb9f11a2cdc6645d833b52d9a9fcf545bccd9ede981ddc8f3a7",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
   "durum": "okundu",
-  "uzunluk": 8638
+  "uzunluk": 8691
  },
  "x-1iwxocr": {
   "hash": "7809d0a63047fef5ab94cb451dc09fa8b548ecdb1357b05832d4e102e762342e",
@@ -30396,8 +30398,8 @@
  },
  "x-40tp2y": {
   "hash": "0e3c7a13d92a7903604dfa9127b72fd2f1a474b2e74379968da015ff19e89d59",
-  "tarih": "2026-12-23T12:07:44.784Z",
-  "son_okuma": "2026-12-23T12:07:44.784Z",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
   "durum": "okundu",
   "uzunluk": 4707
  },
@@ -31967,5 +31969,127 @@
   "son_okuma": "2026-12-23T17:01:33.165Z",
   "durum": "okundu",
   "uzunluk": 10745
+ },
+ "x-bhu0i": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://pacliirms.austlii.edu.au/sb/legis/sub_leg/ia2012ir2013416.pdf"
+ },
+ "x-198ktif": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://pacliirms.austlii.edu.au/sb/other/SBGovGaz/2021/129.pdf"
+ },
+ "x-16de69s": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://pacliirms.austlii.edu.au/sb/other/SBGovGaz/2020/253.pdf"
+ },
+ "x-reh55d": {
+  "hash": "f86da2d88230b5cd7e2ad585e428f98e067c396e1a42f02e1b0d4afc98d3f0eb",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 10925
+ },
+ "x-1vbqhft": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://ambamad-washington.diplomatie.gov.mg/index.php/visa/requirements"
+ },
+ "x-1k1r7le": {
+  "hash": "22c921951f195da022e61668768997d6602ca9b2bf7e69db43523bc11ec21faa",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 2551
+ },
+ "x-ftey9c": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://ambamad-newdelhi.diplomatie.gov.mg/index.php/visa/court-sejour"
+ },
+ "x-2h23lc": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "HTTP 404"
+ },
+ "x-11d9enz": {
+  "hash": "001e3e1d70fda3c265110475e8aaeb2616e67c768f421455eadb5ae9c8c66016",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 8691
+ },
+ "x-16tvg9a": {
+  "hash": "93118cc298b7bd19c9a7450ec402b122119c136c29fe870c06867b769ae93169",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 8298
+ },
+ "x-565tu5": {
+  "hash": "f019653134c578bb9fae054992c6697fa85b8bd42530ddb1150b616135d8aec5",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 1591
+ },
+ "x-1e2toje": {
+  "hash": "71028feae67b875e5acafffedb16ea8ce602d9acf42632092f95c701ee219b60",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 1844
+ },
+ "x-11a351k": {
+  "hash": "2f5bce56afb618da99fc5450b6f537fc1aa7e01f27522da2fa798fa66da888b7",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 3052
+ },
+ "x-lnu4bq": {
+  "hash": "e80e078a5dc81bf12e23d9100a4a6998c6ed338c538af5af385a328108b6ef35",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 4198
+ },
+ "x-1ku7rtx": {
+  "hash": "8ed70f49b588b7f7ad2b9954ebdb6197300146d51e464d1319686486fceeaf3f",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 8641
+ },
+ "x-ukxkyt": {
+  "hash": "be960b525341d59d6757114b2ae8d7680cf2536d4d2e43100009aba44d1fd288",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 1791
+ },
+ "x-dg4bts": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "HTTP 404"
+ },
+ "x-1mpqknt": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "HTTP 403"
+ },
+ "x-9jby8w": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T17:21:36.145Z",
+  "neden": "HTTP 404"
+ },
+ "x-panzad": {
+  "hash": "bf0bbe633d9114d730a19ea20040fdba505bb4733a4ded3263be2addc1eb8749",
+  "tarih": "2026-12-23T17:21:36.145Z",
+  "son_okuma": "2026-12-23T17:21:36.145Z",
+  "durum": "okundu",
+  "uzunluk": 4440
  }
 }

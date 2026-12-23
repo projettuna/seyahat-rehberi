@@ -82,13 +82,17 @@ VN=vietnam-l169193 VU=vanuatu-l169192 WS=samoa-l169168 XK=kosovo-l169200 YD=yeme
 # Viator ülke sayfaları (viator.com konum listesi ve arama sonuçları, 22.12.2026). Listede olmayan ülke İngilizce adıyla aranır.
 VIA = {k: quote_plus(x) for k, x in EN.items()}
 VIA = {k: f"searchResults/all?text={x}+tours&" for k, x in VIA.items()}
-VIA.update({k: v + "-ttd?" for k, v in (x.split("=") for x in """AD=Andorra/d21795 AE=United-Arab-Emirates/d743 AG=Antigua-and-Barbuda/d27 AL=Albania/d4471 AM=Armenia/d21802 AR=Argentina/d78 AT=Austria/d44 BA=Bosnia-and-Herzegovina/d22158 BB=Barbados/d30 BE=Belgium/d45 BG=Bulgaria/d46 BS=Bahamas/d29
-CA=Canada/d75 CH=Switzerland/d69 CL=Chile/d80 CO=Colombia/d4497 CR=Costa-Rica/d747 CW=Curacao/d725 CY=Cyprus/d47 CZ=Czech-Republic/d48 DE=Germany/d52 DK=Denmark/d49 DM=Dominica/d814 DO=Dominican-Republic/d32
-EC=Ecuador/d727 EE=Estonia/d4146 ES=Spain/d67 FI=Finland/d50 FR=France/d51 GB=United-Kingdom/d60457 GD=Grenada/d967 GE=Georgia/d21901 GR=Greece/d53 GY=Guyana/d22314 HR=Croatia/d730 HU=Hungary/d54
-IE=Ireland/d56 IS=Iceland/d55 IT=Italy/d57 JM=Jamaica/d34 JP=Japan/d16 LC=St-Lucia/d38 LI=Liechtenstein/d1004 LT=Lithuania/d58 LU=Luxembourg/d21797 LV=Latvia/d4479 MA=Morocco/d825 MC=Monaco/d948
-MD=Moldova/d21900 ME=Montenegro/d4475 MK=North-Macedonia/d21800 MT=Malta/d4141 MX=Mexico/d76 NI=Nicaragua/d4499 NL=Netherlands/d60 NO=Norway/d61 PE=Peru/d927 PL=Poland/d62 PT=Portugal/d63 RO=Romania/d64
-RS=Serbia/d21912 SE=Sweden/d68 SI=Slovenia/d734 SK=Slovakia/d66 SV=El-Salvador/d5069 TH=Thailand/d20 TR=Turkey/d70 TT=Trinidad-and-Tobago/d39 TZ=Tanzania/d5589 US=USA/d77 VA=Vatican-City/d60477 VC=St-Vincent-and-the-Grenadines/d4321
-XK=Kosovo/d26852""".split())})
+VIA.update({k: v + "-ttd?" for k, v in (x.split("=") for x in """AD=Andorra/d21795 AE=United-Arab-Emirates/d743 AG=Antigua-and-Barbuda/d27 AL=Albania/d4471 AM=Armenia/d21802 AR=Argentina/d78 AT=Austria/d44 AU=Australia/d22 AZ=Azerbaijan/d22315 HK=Hong-Kong-SAR/d35959 MO=Macau-SAR/d4460 BA=Bosnia-and-Herzegovina/d22158 BB=Barbados/d30 BE=Belgium/d45
+BG=Bulgaria/d46 BO=Bolivia/d5026 BR=Brazil/d79 BS=Bahamas/d29 BT=Bhutan/d21472 BW=Botswana/d780 BZ=Belize/d746 CA=Canada/d75 CH=Switzerland/d69 CI=Cote-dIvoire/d26731 CL=Chile/d80 CN=China/d13
+CO=Colombia/d4497 CR=Costa-Rica/d747 CV=Cape-Verde/d4461 CW=Curacao/d725 CY=Cyprus/d47 CZ=Czech-Republic/d48 DE=Germany/d52 DK=Denmark/d49 DM=Dominica/d814 DO=Dominican-Republic/d32 DZ=Algeria/d21801 EC=Ecuador/d727
+EE=Estonia/d4146 ES=Spain/d67 FI=Finland/d50 FJ=Fiji/d23 FR=France/d51 GB=United-Kingdom/d60457 GD=Grenada/d967 GE=Georgia/d21901 GH=Ghana/d4439 GM=Gambia/d22232 GR=Greece/d53 GT=Guatemala/d748
+GY=Guyana/d22314 HN=Honduras/d4131 HR=Croatia/d730 HU=Hungary/d54 ID=Indonesia/d15 IE=Ireland/d56 IN=India/d723 IS=Iceland/d55 IT=Italy/d57 JM=Jamaica/d34 JP=Japan/d16 KE=Kenya/d801
+KG=Kyrgyzstan/d21902 KR=South-Korea/d972 KZ=Kazakhstan/d21770 LA=Laos/d5438 LC=St-Lucia/d38 LI=Liechtenstein/d1004 LK=Sri-Lanka/d19 LT=Lithuania/d58 LU=Luxembourg/d21797 LV=Latvia/d4479 MA=Morocco/d825 MC=Monaco/d948
+MD=Moldova/d21900 ME=Montenegro/d4475 MG=Madagascar/d4733 MK=North-Macedonia/d21800 MN=Mongolia/d21767 MT=Malta/d4141 MV=Maldives/d4672 MX=Mexico/d76 MY=Malaysia/d17 MZ=Mozambique/d4830 NA=Namibia/d10 NI=Nicaragua/d4499
+NL=Netherlands/d60 NO=Norway/d61 NP=Nepal/d724 NZ=New-Zealand/d24 OM=Oman/d745 PA=Panama/d749 PE=Peru/d927 PH=Philippines/d4603 PL=Poland/d62 PT=Portugal/d63 PY=Paraguay/d21940 QA=Qatar/d4452
+RO=Romania/d64 RS=Serbia/d21912 RW=Rwanda/d21908 SA=Saudi-Arabia/d22154 SC=Seychelles/d4868 SE=Sweden/d68 SG=Singapore/d18 SI=Slovenia/d734 SK=Slovakia/d66 SN=Senegal/d4448 SR=Suriname/d22165 SV=El-Salvador/d5069
+TH=Thailand/d20 TN=Tunisia/d4393 TR=Turkey/d70 TT=Trinidad-and-Tobago/d39 TW=Taiwan/d778 TZ=Tanzania/d5589 UG=Uganda/d5575 US=USA/d77 UY=Uruguay/d4514 UZ=Uzbekistan/d21936 VA=Vatican-City/d60477 VC=St-Vincent-and-the-Grenadines/d4321
+VN=Vietnam/d21 VU=Vanuatu/d4772 WS=Samoa/d4770 XK=Kosovo/d26852 ZA=South-Africa/d11 ZM=Zambia/d779 ZW=Zimbabwe/d5308""".split())})
 # Şehir tablolarında adı başka ülkede de geçen şehirler: bağlantı yalnız bu ülkede çıkar (Granada, Nikaragua'da İspanya bileti çıkıyordu).
 AYNI = dict(x.split("=") for x in "granada=ES cordoba=ES valencia=ES toledo=ES birmingham=GB manchester=GB york=GB victoria=CA george-town=MY perth=AU savannah=US san-antonio=US".split())
 DERIN = {

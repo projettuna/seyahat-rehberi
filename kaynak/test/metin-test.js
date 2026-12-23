@@ -53,6 +53,15 @@ for (const [ad, o] of PDF_UI) for (const l of DILLER) {
   if (!o[l]) hata.push(['app/vt.kaynak.js ', ad, l, 'çeviri eksik', '']);
   else if (SEN[l] && SEN[l].test(o[l])) hata.push(['app/vt.kaynak.js ', ad, l, 'hitap rehberle aynı değil', o[l]]);
 }
+// Vize metinleri 11 dilde: "Nasıl başvurulur" kutusu ve Dışişleri'nin yabancılar için giriş metni (İngilizcesi değişen metnin çevirisi yenilenir)
+const VERI = path.join(__dirname, '../../veri'), oku = f => JSON.parse(fs.readFileSync(path.join(VERI, f), 'utf8'));
+for (const [iso, u] of Object.entries(oku('basvuru-yolu.json').ulkeler)) for (const a of ['n', 'u', 's']) if (u[a]) for (const l of DILLER)
+  if (!u[a][l]) hata.push(['basvuru-yolu ', iso + '.' + a, l, 'çeviri eksik', u[a].en]);
+const ozet = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(16); };
+const GIRIS = Object.entries(JSON.parse(VT.match(/^const ULKE = (\{.*\});?$/m)[1]).ulkeler).filter(([, u]) => u.vg && u.vg[2]);
+if (GIRIS.length < 150) hata.push(['app/vt.kaynak.js ', 'ULKE.vg', '-', 'Türkiye’ye giriş metinleri okunamadı', '']);
+for (const l of DILLER) if (l !== 'en') { const g = oku('mfa-ceviri/' + l + '.json').g || {};
+  for (const [iso, u] of GIRIS) if (!g[ozet(u.vg[2])]) hata.push(['mfa-ceviri ', iso, l, 'çeviri eksik (kaynak/vize/resmi-ceviri/yabanci)', u.vg[2]]); }
 hata.forEach(([u, yol, l, k, m]) => console.log('HATA ' + u + yol + ' [' + l + '] ' + k + (m ? ': ' + m.slice(0, 140) : '')));
 console.log('Metin testi: ' + dosya.length + ' ülke, ' + hata.length + ' hata');
 process.exit(hata.length || !dosya.length ? 1 : 0);

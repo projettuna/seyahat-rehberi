@@ -1,6 +1,9 @@
 # Dışişleri (Türk vatandaşları) resmî metin çevirileri -> <repo>/veri/mfa-ceviri/<dil>.json
 # Her çeviri, çevrildiği Türkçe metnin özetiyle (h) saklanır. Dışişleri metni değişirse özet tutmaz
 # ve site o ülkenin çevirisini göstermez (eski çeviri yeni kuralın yerine geçmesin). İçerik, 30.11.2026.
+# "g" (23.12.2026): yabancıların Türkiye'ye girişi için Bakanlığın İngilizce metninin çevirisi, İngilizce metnin
+# özetiyle. Kaynağı yabanci/<dil>.json ({İngilizce metin: çeviri}); Türkçe sayfa için tr.json yalnız "g" taşır.
+# Yalnız "g"yi yenilemek için: python3 uret.py <repo> g
 import json, sys, os
 D = os.path.dirname(os.path.abspath(__file__))
 REPO = sys.argv[1] if len(sys.argv) > 1 else "."
@@ -23,6 +26,16 @@ def h(s):  # shell.html mfaH ile aynı: UTF-16 birimleri üzerinde djb2, 32 bit
     for i in range(0, len(b), 2):
         x = ((x * 33) ^ (b[i] | (b[i+1] << 8))) & 0xFFFFFFFF
     return format(x, "x")
+def yabanci(l):
+    return {h(en): t for en, t in json.load(open(os.path.join(D, "yabanci", l + ".json"), encoding="utf-8")).items()}
+def yaz(l, j):
+    json.dump(j, open(os.path.join(REPO, "veri", "mfa-ceviri", l + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+yaz("tr", {"ui": ["Dışişleri Bakanlığının İngilizce metninin çevirisi"], "g": yabanci("tr")})
+if sys.argv[2:] == ["g"]:
+    for l in LANGS:
+        if l == "en": continue
+        j = json.load(open(os.path.join(REPO, "veri", "mfa-ceviri", l + ".json"), encoding="utf-8")); j["g"] = yabanci(l); yaz(l, j)
+    sys.exit()
 src = json.load(open("/mnt/project-files/vize/turk-vatandaslari.json", encoding="utf-8"))
 TR = {u["iso"]: u["resmi_metin"] for u in src["ulkeler"] if u.get("iso") and u.get("resmi_metin")}
 out = os.path.join(REPO, "veri", "mfa-ceviri"); os.makedirs(out, exist_ok=True)
@@ -34,5 +47,7 @@ for l in LANGS:
         for iso, t in json.load(open(p, encoding="utf-8")).items():
             if iso in TR: n[iso] = [h(TR[iso]), t]
             else: print("UYARI kaynakta yok:", l, iso)
-    json.dump({"ui": UI[l], "n": dict(sorted(n.items()))}, open(os.path.join(out, l + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    j = {"ui": UI[l], "n": dict(sorted(n.items()))}
+    if l != "en": j["g"] = yabanci(l)
+    yaz(l, j)
     print(l, len(n))

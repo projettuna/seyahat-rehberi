@@ -1613,3 +1613,5 @@ button.gzc{border:0;cursor:pointer;font:inherit;font-weight:600;text-align:start
 /* iPhone tarih/saat kutusuna kendi en az genişliğini ve content-box ölçüsünü zorlar (WebKit RenderThemeIOS), kutular taşar; appearance:none bunu kapatır */
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;box-sizing:border-box}input::-webkit-date-and-time-value{text-align:start;min-height:1.3em}
 .arac .satir>div{min-width:0}
+/* iPhone, yazısı 16 px'ten küçük kutuya dokununca sayfayı yakınlaştırır */
+@media (max-width:1023px){.top .hsearch input,#sitelang{font-size:16px!important}}

@@ -13,7 +13,9 @@ ESLE = {('ID', 'gezilecek', 'yogyakarta'): 'kraton',
         ('SK', 'yeme_yer', 'ufo-yemek'): 'ufo', ('TR', 'yeme_yer', 'kadikoy-yemek'): 'ist-kadikoy', ('ME', 'yeme_yer', 'istiridye-yemek'): 'hercegnovi',
         ('IS', 'yeme_yer', 'midbaer-yemek'): 'reykjavik', ('IT', 'yeme_yer', 'bacari'): 'venedik-merkez', ('ES', 'yeme_yer', 'barceloneta-yemek'): 'barceloneta',
         ('FR', 'yeme_yer', 'nissarde'): 'vieuxnice', ('GR', 'yeme_yer', 'dd-sahil-yemek'): 'fener',
-        ('NL', 'kalinacak', 'ams-noord'): 'noord', ('IS', 'kalinacak', 'rvk-laugardalur'): 'laugardalslaug', ('BG', 'kalinacak', 'sof-merkez'): 'serdika'}
+        ('NL', 'kalinacak', 'ams-noord'): 'noord', ('IS', 'kalinacak', 'rvk-laugardalur'): 'laugardalslaug', ('BG', 'kalinacak', 'sof-merkez'): 'serdika',
+        ('BD', 'kalinacak', 'bd-gulshan'): 'gulshan', ('BD', 'kalinacak', 'bd-kolatoli'): 'kolatoli', ('PK', 'kalinacak', 'pk-gulberg'): 'gulberg', ('PK', 'kalinacak', 'pk-karimabad'): 'baltit',
+        ('TJ', 'kalinacak', 'tj-rudaki'): 'rudaki', ('TM', 'kalinacak', 'tm-merkez'): 'askabat', ('TL', 'kalinacak', 'tl-dili'): 'dili', ('TL', 'kalinacak', 'tl-beloi'): 'atauro'}
 # Bilerek fotoğrafsız bırakılanlar (marka logosu görünüyordu, 6.12): bağlanmaz.
 HARIC = {('ID', 'sate-klathak'), ('VN', 'ca-phe-trung')}
 n = 0

@@ -1466,6 +1466,7 @@ body.navopen .top{background:var(--surface)!important}
 .modhead .crumb a{color:inherit;text-decoration:none}.modhead .crumb a:hover{text-decoration:underline}
 /* Arapça sayfada İngilizce kalan paragraf kendi yönünde dizilir (nokta ve parantez başa geçmesin). */
 html[dir=rtl] .cblock :is(p,li,td,h3,b,i,dd,summary){unicode-bidi:plaintext}
+html[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
 /* Modül sayfasının altındaki özet: kırıntı üstte zaten var. */
 body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
 /* 1024-1360 px: pasaport çipinde "değiştir" sözcüğü gizlenir, logo menüye binmez, arama ipucu kesilmez (açılır liste aynen çalışır). */

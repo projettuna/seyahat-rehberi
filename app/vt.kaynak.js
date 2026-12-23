@@ -1321,7 +1321,7 @@ function viewCity(iso, id){
   const ro = (Z.rotalar||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && lt(x.ad) && (x.adimlar||[]).some(y=>lt(y)));
   { const gp = cepWeb(CP, ["gunler"]), rh = ro.map(x=>'<div class="zroute"><h3>'+esc(lt(x.ad))+'</h3><ol>'+x.adimlar.filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+rmap(x)+srcA(x.kaynak, x.kontrol, fgun(x))+'</div>').join(""); if (gp || rh) S.push(["rotalar", zu(gp ? "gunPlan" : "rotalar"), gp.replace(/<h3>[^<]*<\/h3>/, "") + rh]); }
   const pl = (Z.planlayici||[]).filter(x=>of(x) && lt(x.ad)), pu = Z.planlayici_ulasim || {}, ul = ((pu.sehir||{})[id]||[]).filter(k=>lt(k.metin));
-  if (pl.length) S.push(["planla", zu("planla"), plSek(pl)+'<div class="plbox"><p class="pnt">'+esc(zu("plNot"))+'</p>'+(pu.koordinat?srcA(pu.koordinat, ""):'')+'</div>']);
+  if (plSek(pl)) S.push(["planla", zu("planla"), plSek(pl)+'<div class="plbox"><p class="pnt">'+esc(zu("plNot"))+'</p>'+(pu.koordinat?srcA(pu.koordinat, ""):'')+'</div>']);
   const kl = (Z.kalinacak||[]).filter(x=>of(x) && zok(x) && ltAd(x));
   if (kl.length) S.push(["kalinacak", zu("kalinacak"), kalCards(kl, iso)+(ULKE.ort||[]).filter(a=>a.kategori==="konaklama" && ((a.yer||{}).pasaport || !kl.some(x=>x.otel_url))).map(a=>adBox(ouA(a, iso, b))).join("")]);  // bölgesel Booking (10.12): yalnız uyan pasaportla
   // Şehre özel yemek yoksa ülkenin şehre bağlanmamış yemekleri gösterilir; başlıkta ülke adı yazar (23.12.2026).

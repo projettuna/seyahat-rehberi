@@ -1,0 +1,602 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VeroTrip//Rule changes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VeroTrip: Travel rule change calendar
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:bg-avro-2026-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Bulgaria: the currency is now the euro
+DESCRIPTION:Bulgaria joined the euro area on 1 January 2026. The Bulgaria
+ n lev is no longer used.\nOfficial source: https://www.ecb.europa.eu/euro
+ /changeover/bulgaria/html/index.en.html\nLast checked: 14 December 2026
+URL:https://verotrip.com/en/ne-degisti/#bg-avro-2026-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-bv-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:Türkiye: visa-free entry since 2 January 2026 (China)
+DESCRIPTION:The rule has applied since this date. The official page lists
+  the length of stay and exceptions.\nPassports affected: China\nOfficial 
+ source: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nLa
+ st checked: 6 December 2026
+URL:https://verotrip.com/en/ne-degisti/#tr-2026-01-02-bv-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gb-eta-ucret-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260408
+DTEND;VALUE=DATE:20260409
+SUMMARY:United Kingdom: ETA fee rose from £16 to £20
+DESCRIPTION:Most travellers who enter without a visa need this authorisat
+ ion\; British and Irish citizens do not. Apply only on gov.uk/eta or in t
+ he official app. Sites that charge more are not official.\nOfficial sourc
+ e: https://www.gov.uk/government/publications/visa-regulations-revised-ta
+ ble/home-office-immigration-and-nationality-fees-8-april-2026\nLast check
+ ed: 14 December 2026
+URL:https://verotrip.com/en/ne-degisti/#gb-eta-ucret-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ees-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:Schengen area: border fingerprint and photo registration (EES) fu
+ lly in force
+DESCRIPTION:Entries and exits of non-EU travellers on short stays are now
+  recorded digitally instead of with passport stamps. Fingerprints and a p
+ hoto are taken on your first entry\, so allow extra time at the border.\n
+ Official source: https://home-affairs.ec.europa.eu/news/entryexit-system-
+ ees-fully-operational-2026-04-10_en\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#ees-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-vergi-2026-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:Japan: departure tax rose from 1\,000 to 3\,000 yen
+DESCRIPTION:The tax applies to each departure from Japan and is usually a
+ dded to the ticket price. Children under 2 do not pay. Certain tickets is
+ sued by 30 June 2026 keep the old rate.\nOfficial source: https://www.mli
+ t.go.jp/kankocho/content/001997101.pdf\nLast checked: 16 December 2026
+URL:https://verotrip.com/en/ne-degisti/#jp-vergi-2026-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:th-30gun-2026-09@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Thailand: visa-exempt stay cut to 30 days
+DESCRIPTION:Since 15 September 2026\, passports on the exemption list can
+  stay up to 30 days for tourism. Some passports with a bilateral agreemen
+ t have a different limit\; check yours on the country page.\nOfficial sou
+ rce: https://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa_Exemption_Scheme/PR-en
+ g.pdf\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#th-30gun-2026-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:me-vize-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Montenegro: visa now required for citizens of five countries
+DESCRIPTION:Holders of a valid visa or residence permit of a Schengen sta
+ te\, the US\, UK\, Ireland\, Canada\, Australia\, New Zealand or Japan ca
+ n stay up to 30 days without a visa\, but not beyond the expiry of that d
+ ocument.\nPassports affected: Belarus\, China\, Russia\, Saudi Arabia\, T
+ ürkiye\nOfficial source: https://www.gov.me/en/article/montenegro-fully-
+ aligns-its-visa-policy-with-the-european-union-citizens-of-numerous-count
+ ries-can-now-apply-for-a-montenegrin-visa\nLast checked: 14 December 2026
+URL:https://verotrip.com/en/ne-degisti/#me-vize-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-ebola-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:United States: health declaration required before boarding
+DESCRIPTION:Everyone flying to or connecting through the US must declare 
+ that they have not been in the Democratic Republic of the Congo in the la
+ st 21 days. The order was renewed on 17 December 2026.\nOfficial source: 
+ https://www.cdc.gov/port-health/legal-authorities/attestation-order.html\
+ nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#us-ebola-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-12-07-bx-me@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Türkiye: visa required since 7 December 2026 (Montenegro)
+DESCRIPTION:The rule has applied since this date. The official page lists
+  the length of stay and exceptions.\nPassports affected: Montenegro\nOffi
+ cial source: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mf
+ a\nLast checked: 6 December 2026
+URL:https://verotrip.com/en/ne-degisti/#tr-2026-12-07-bx-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-hainan-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:China: Hainan opens visa-free entry to 20 more countries
+DESCRIPTION:Since 18 December 2026\, holders of these passports (and of N
+ iue) can stay in Hainan province visa-free for up to 30 days. This does n
+ ot cover the rest of China.\nPassports affected: Bolivia\, Cook Islands\,
+  Guyana\, Jamaica\, Jordan\, Kiribati\, Laos\, Micronesia\, Moldova\, Nau
+ ru\, Nepal\, Nicaragua\, Papua New Guinea\, Tanzania\, Timor-Leste\, Trin
+ idad & Tobago\, Tunisia\, Vanuatu\, Zambia\nOfficial source: https://www.
+ nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html\nLast checked:
+  23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#cn-hainan-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-kw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Albania: visa-free entry until 31 December 2026 (Kuwait)
+DESCRIPTION:Kuwaiti citizens may enter visa-free only until 31 December 2
+ 026\; a visa is required from 1 January 2027.\nPassports affected: Kuwait
+ \nOfficial source: https://en.ata.gov.al/2026/12/18/albania-to-end-visa-f
+ ree-entry-for-kuwaiti-citizens-from-jan-1-2027/\nLast checked: 22 Decembe
+ r 2026
+URL:https://verotrip.com/en/ne-degisti/#al-2026-12-31-v-kw
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-qa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Albania: visa-free entry until 31 December 2026 (Qatar)
+DESCRIPTION:Qatari citizens may enter visa-free for tourism only from 15 
+ April 2026 to 31 December 2026.\nPassports affected: Qatar\nOfficial sour
+ ce: https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/\nLast 
+ checked: 6 December 2026
+URL:https://verotrip.com/en/ne-degisti/#al-2026-12-31-v-qa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-sa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Albania: visa-free entry until 31 December 2026 (Saudi Arabia)
+DESCRIPTION:Saudi citizens may enter visa-free for tourism only from 15 A
+ pril 2026 to 31 December 2026.\nPassports affected: Saudi Arabia\nOfficia
+ l source: https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/\
+ nLast checked: 6 December 2026
+URL:https://verotrip.com/en/ne-degisti/#al-2026-12-31-v-sa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Mongolia: visa-free entry until 31 December 2026
+DESCRIPTION:Temporary tourism waiver valid until 31 December 2026\; no ex
+ tension for 2027 had been announced by 22 December 2026. Stays of up to 3
+ 0 days.\nPassports affected: Australia\, Austria\, Belgium\, Bulgaria\, C
+ roatia\, Cyprus\, Czechia\, Denmark\, Estonia\, Finland\, France\, Greece
+ \, Hungary\, Iceland\, Ireland\, Italy\, Latvia\, Liechtenstein\, Lithuan
+ ia\, Luxembourg\, Malta\, Monaco\, Netherlands\, New Zealand\, Norway\, P
+ oland\, Portugal\, Romania\, Slovakia\, Slovenia\, Spain\, Sweden\, Switz
+ erland\, United Kingdom\nOfficial source: https://www.immigration.gov.mn/
+ articles/537\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Mongolia: visa-free entry until 31 December 2026 (South Korea)
+DESCRIPTION:Temporary tourism waiver valid until 31 December 2026\; no ex
+ tension for 2027 had been announced by 22 December 2026. Stays of up to 9
+ 0 days.\nPassports affected: South Korea\nOfficial source: https://en.con
+ sul.mn/visa/c/83\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#mn-2026-12-31-v-kr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-2026-12-31-v-in@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Malaysia: visa-free entry until 31 December 2026 (India)
+DESCRIPTION:The visa exemption ends on 31 December 2026. From 1 January 2
+ 027 a visa must be obtained before travel at malaysiavisa.imi.gov.my. Sta
+ ys of up to 30 days.\nPassports affected: India\nOfficial source: https:/
+ /www.kln.gov.my/web/ind_mumbai/post/notice-of-visa-facility-for-indian-na
+ tionals\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#my-2026-12-31-v-in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aw-trip-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Aruba: the ED Card ends and TRIP Aruba takes over
+DESCRIPTION:Travellers who do not live in Aruba apply at trip.aw. Air pas
+ sengers pay a US$20 sustainability fee\; children under 8 are exempt. ED 
+ Cards already issued are accepted until 7 January 2027.\nOfficial source:
+  https://www.aruba.com/us/news/aruba-introduces-trip-aruba-new-travel-aut
+ horization-system-replaces-ed-card\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#aw-trip-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mx-ucret-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Mexico: visitor entry fee rises to 1\,158 pesos
+DESCRIPTION:From 1 January 2027 the fee for visitors without permission t
+ o work is 1\,158 Mexican pesos. For air travellers it is usually included
+  in the ticket price. The ordinary visa fee becomes 1\,639.80 pesos.\nOff
+ icial source: https://dof.gob.mx/nota_detalle_popup.php?codigo=5803759\nL
+ ast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#mx-ucret-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-adres-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:United States: visitors staying 30 days or more must report a cha
+ nge of address
+DESCRIPTION:From 8 January 2027\, foreign visitors staying 30 days or mor
+ e\, including those on an ESTA\, must report a change of address to USCIS
+  within 10 days. A and G visa holders are exempt.\nOfficial source: https
+ ://content.govdelivery.com/accounts/USDHSCIS/bulletins/435b6e7\nLast chec
+ ked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#us-adres-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ua-2027-01-30-v-gb@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Ukraine: visa-free entry until 30 January 2027 (United Kingdom)
+DESCRIPTION:Visa-free until 30 January 2027: up to 90 days within a 180-d
+ ay period (confirmed by Ukraine\, per GOV.UK).\nPassports affected: Unite
+ d Kingdom\nOfficial source: https://www.gov.uk/foreign-travel-advice/ukra
+ ine/entry-requirements\nLast checked: 11 December 2026
+URL:https://verotrip.com/en/ne-degisti/#ua-2027-01-30-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-guangzhou-2027-02@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:China: visa-free visitors to Hainan can also enter through Guangz
+ hou
+DESCRIPTION:Citizens of the 81 countries that can enter Hainan visa-free 
+ for up to 30 days may clear immigration at Guangzhou Baiyun Airport and t
+ ake a domestic flight to Hainan within 24 hours. The visa-free stay cover
+ s Hainan province only.\nPassports affected: Albania\, Argentina\, Austra
+ lia\, Austria\, Belarus\, Belgium\, Bolivia\, Bosnia & Herzegovina\, Braz
+ il\, Brunei\, Bulgaria\, Canada\, Chile\, Cook Islands\, Croatia\, Cyprus
+ \, Czechia\, Denmark\, Estonia\, Finland\, France\, Germany\, Greece\, Gu
+ yana\, Hungary\, Iceland\, Indonesia\, Ireland\, Italy\, Jamaica\, Japan\
+ , Jordan\, Kazakhstan\, Kiribati\, Kyrgyzstan\, Laos\, Latvia\, Lithuania
+ \, Luxembourg\, Malaysia\, Malta\, Mexico\, Micronesia\, Moldova\, Monaco
+ \, Montenegro\, Nauru\, Nepal\, Netherlands\, New Zealand\, Nicaragua\, N
+ orth Macedonia\, Norway\, Papua New Guinea\, Philippines\, Poland\, Portu
+ gal\, Qatar\, Romania\, Russia\, Serbia\, Singapore\, Slovakia\, Slovenia
+ \, South Korea\, Spain\, Sweden\, Switzerland\, Tanzania\, Thailand\, Tim
+ or-Leste\, Trinidad & Tobago\, Tunisia\, Ukraine\, United Arab Emirates\,
+  United Kingdom\, United States\, Vanuatu\, Vietnam\, Zambia\nOfficial so
+ urce: https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.h
+ tml\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#cn-guangzhou-2027-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-02-v-hk@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Azerbaijan: visa-free entry until 2 February 2027 (Hong Kong SAR 
+ China\, Macao SAR China)
+DESCRIPTION:Unilateral exemption valid from 2 February 2026 to 2 February
+  2027\; up to 3 entries\, each up to 30 days.\nPassports affected: Hong K
+ ong SAR China\, Macao SAR China\nOfficial source: https://mfa.gov.az/en/c
+ ategory/visa/visa-free-countries\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#az-2027-02-02-v-hk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-15-v-bh@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Azerbaijan: visa-free entry until 15 February 2027
+DESCRIPTION:Unilateral exemption valid from 15 February 2026 to 15 Februa
+ ry 2027\; up to 3 entries\, each up to 30 days.\nPassports affected: Bahr
+ ain\, Kuwait\, Oman\, Saudi Arabia\nOfficial source: https://mfa.gov.az/e
+ n/category/visa/visa-free-countries\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-07-01-v-jp@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Azerbaijan: visa-free entry until 1 July 2027 (Japan\, South Kore
+ a)
+DESCRIPTION:Unilateral exemption valid from 1 July 2026 to 1 July 2027\; 
+ up to 3 entries\, each up to 30 days.\nPassports affected: Japan\, South 
+ Korea\nOfficial source: https://mfa.gov.az/en/category/visa/visa-free-cou
+ ntries\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#az-2027-07-01-v-jp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kz-eta-2027-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Kazakhstan: electronic travel authorisation (ETA) becomes mandato
+ ry for visa-free visitors
+DESCRIPTION:From 1 July 2027 visa-free visitors need an ETA\, and entry c
+ an be refused without one. Apply at least 72 hours before you enter\; the
+  authorisation is valid for 180 days. Some groups are exempt\, including 
+ under-16s\, people aged 65 and over and airport transit passengers.\nOffi
+ cial source: https://www.gov.uk/foreign-travel-advice/kazakhstan/entry-re
+ quirements\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#kz-eta-2027-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tw-2027-07-31-v-bn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Taiwan: visa-free entry until 31 July 2027 (Brunei\, Philippines\
+ , Thailand)
+DESCRIPTION:The waiver runs until 31 July 2027. A hotel booking\, return 
+ ticket and sufficient funds must be shown\, and the passport must be vali
+ d for at least 6 months. Stays of up to 14 days.\nPassports affected: Bru
+ nei\, Philippines\, Thailand\nOfficial source: https://www.boca.gov.tw/cp
+ -149-4486-7785a-2.html\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#tw-2027-07-31-v-bn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-08-01-v-ba@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Azerbaijan: visa-free entry until 1 August 2027 (Bosnia & Herzego
+ vina\, Singapore)
+DESCRIPTION:Unilateral exemption valid from 1 August 2026 to 1 August 202
+ 7\; up to 3 entries\, each up to 30 days.\nPassports affected: Bosnia & H
+ erzegovina\, Singapore\nOfficial source: https://mfa.gov.az/en/category/v
+ isa/visa-free-countries\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#az-2027-08-01-v-ba
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-10-15-v-vn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Russia: visa-free entry until 15 October 2027 (Vietnam)
+DESCRIPTION:Visa-free for up to 30 days with an ordinary Vietnamese passp
+ ort: guest and business visits\, tourism\, scientific\, cultural\, econom
+ ic and sports events\, and transit. Work\, study and residence still need
+  a visa. Temporary arrangement\, valid from 15 October 2026 to 15 October
+  2027.\nPassports affected: Vietnam\nOfficial source: http://en.kremlin.r
+ u/acts/news/80977\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#ru-2027-10-15-v-vn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Belarus: visa-free entry until 31 December 2027
+DESCRIPTION:Visa-free until 31 December 2027: up to 30 days per visit and
+  no more than 90 days in a calendar year when entering through road and r
+ ail border crossing points. The separate visa-free regime through airport
+ s remains in effect. Diplomatic and service passports are not covered.\nP
+ assports affected: Andorra\, Austria\, Belgium\, Bosnia & Herzegovina\, B
+ ulgaria\, Croatia\, Cyprus\, Czechia\, Denmark\, Estonia\, Finland\, Fran
+ ce\, Germany\, Greece\, Hungary\, Iceland\, Ireland\, Italy\, Liechtenste
+ in\, Luxembourg\, Malta\, Monaco\, Netherlands\, North Macedonia\, Norway
+ \, Portugal\, Romania\, San Marino\, Slovakia\, Slovenia\, Spain\, Sweden
+ \, Switzerland\, United Kingdom\, Vatican City\nOfficial source: https://
+ mfa.gov.by/en/visa/freemove/europe/\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#by-2027-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-lt@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Belarus: visa-free entry until 31 December 2027 (Latvia\, Lithuan
+ ia\, Poland)
+DESCRIPTION:Visa-free until 31 December 2027: up to 90 days per visit and
+  no more than 90 days in a calendar year when entering through road and r
+ ail border crossing points. The separate visa-free regime through airport
+ s remains in effect. Diplomatic and service passports are not covered.\nP
+ assports affected: Latvia\, Lithuania\, Poland\nOfficial source: https://
+ mfa.gov.by/en/visa/freemove/europe/\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#by-2027-12-31-v-lt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-parmak-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:China: fingerprint waiver for short-term visas until this date
+DESCRIPTION:Travellers who need a visa do not give fingerprints when appl
+ ying for stays of up to 180 days. The notice comes from the Chinese Embas
+ sy in the UK\; check the notice of the mission where you apply too.\nOffi
+ cial source: https://gb.china-embassy.gov.cn/eng/visa/notice/202612/t2026
+ 1212_12078511.htm\nLast checked: 21 December 2026
+URL:https://verotrip.com/en/ne-degisti/#cn-parmak-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Dominican Republic: relaxed passport validity rule runs until thi
+ s date
+DESCRIPTION:For tourists with these passports\, a passport valid for the 
+ length of the stay is enough\; the general rule is 6 months. The migratio
+ n authority confirmed the extension to 31 December 2027 in replies on its
+  page\, while the main text there still says 2026. Check before you trave
+ l.\nPassports affected: Argentina\, Austria\, Belgium\, Brazil\, Bulgaria
+ \, Canada\, Chile\, Colombia\, Croatia\, Cyprus\, Czechia\, Denmark\, Ecu
+ ador\, Estonia\, Finland\, France\, Germany\, Greece\, Hungary\, Ireland\
+ , Italy\, Latvia\, Lithuania\, Luxembourg\, Malta\, Netherlands\, Poland\
+ , Portugal\, Romania\, Slovakia\, Slovenia\, Spain\, Sweden\, United King
+ dom\, United States\nOfficial source: https://migracion.gob.do/en/dgm-ann
+ ounces-extension-simplifying-entry-for-tourists-starting-december-1st/\nL
+ ast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:South Korea: K-ETA exemption until 31 December 2027
+DESCRIPTION:No visa needed. K-ETA is not required until 31 December 2027 
+ (temporary exemption). Stays of up to 90 days.\nPassports affected: Austr
+ alia\, Austria\, Belgium\, Denmark\, Finland\, France\, Germany\, Hong Ko
+ ng SAR China\, Ireland\, Italy\, Japan\, Liechtenstein\, Macao SAR China\
+ , Netherlands\, New Zealand\, Norway\, Poland\, Singapore\, Spain\, Swede
+ n\, Switzerland\, Taiwan\, United Kingdom\, United States\nOfficial sourc
+ e: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\n
+ Last checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#kr-2027-12-31-k-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-ca@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:South Korea: K-ETA exemption until 31 December 2027 (Canada)
+DESCRIPTION:No visa needed. K-ETA is not required until 31 December 2027 
+ (temporary exemption). Stays up to 6 months.\nPassports affected: Canada\
+ nOfficial source: https://www.k-eta.go.kr/portal/board/viewboarddetail.do
+ ?bbsSn=332884\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Russia: visa-free entry until 31 December 2027 (China)
+DESCRIPTION:Visa-free for up to 30 days with an ordinary Chinese passport
+ : tourism\, guest or business visits\, scientific\, cultural and sports e
+ vents\, and transit. Temporary arrangement\, valid until 31 December 2027
+ .\nPassports affected: China\nOfficial source: http://en.kremlin.ru/acts/
+ news/80315\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-03-14-v-de@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:Vietnam: visa-free entry until 14 March 2028
+DESCRIPTION:Unilateral visa exemption\, until 14 March 2028. Stays of up 
+ to 45 days.\nPassports affected: Denmark\, Finland\, France\, Germany\, I
+ taly\, Japan\, Norway\, Russia\, South Korea\, Spain\, Sweden\, United Ki
+ ngdom\nOfficial source: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-na
+ m-39-s-visa-exemption-list-57163-596.html\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#vn-2028-03-14-v-de
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-08-14-v-be@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280814
+DTEND;VALUE=DATE:20280815
+SUMMARY:Vietnam: visa-free entry until 14 August 2028
+DESCRIPTION:Unilateral exemption valid until 14 August 2028. Stays of up 
+ to 45 days.\nPassports affected: Belgium\, Bulgaria\, Croatia\, Czechia\,
+  Hungary\, Luxembourg\, Netherlands\, Poland\, Romania\, Slovakia\, Slove
+ nia\, Switzerland\nOfficial source: https://vietnam.travel/plan-your-trip
+ /visa-requirements\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#vn-2028-08-14-v-be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:br-2028-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Brazil: visa-free entry until 31 December 2028 (China)
+DESCRIPTION:Brazil has extended its short-stay visa exemption for Chinese
+  citizens until 31 December 2028: stays of up to 30 days for tourism\, bu
+ siness\, family visits\, cultural\, artistic and sports activities\, and 
+ conferences and meetings.\nPassports affected: China\nOfficial source: ht
+ tps://www.gov.br/turismo/pt-br/assuntos/noticias/extensao-da-isencao-reci
+ proca-de-vistos-entre-brasil-e-china-nota-conjunta-mtur-mre\nLast checked
+ : 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#br-2028-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-2028-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:China: visa-free entry until 31 December 2028
+DESCRIPTION:Unilateral visa exemption for ordinary passports until 31 Dec
+ ember 2028: stays of up to 30 days for business\, tourism\, visiting rela
+ tives and friends\, exchanges and transit.\nPassports affected: Andorra\,
+  Argentina\, Australia\, Austria\, Bahrain\, Belgium\, Brazil\, Bulgaria\
+ , Canada\, Chile\, Croatia\, Cyprus\, Denmark\, Estonia\, Finland\, Franc
+ e\, Germany\, Greece\, Hungary\, Iceland\, Ireland\, Italy\, Japan\, Kuwa
+ it\, Latvia\, Liechtenstein\, Luxembourg\, Malta\, Monaco\, Montenegro\, 
+ Netherlands\, New Zealand\, North Macedonia\, Norway\, Oman\, Peru\, Pola
+ nd\, Portugal\, Romania\, Russia\, Saudi Arabia\, Slovakia\, Slovenia\, S
+ outh Korea\, Spain\, Sweden\, Switzerland\, United Kingdom\, Uruguay\nOff
+ icial source: https://toronto.china-consulate.gov.cn/eng/zytzxx/202612/t2
+ 0261202_12071291.htm\nLast checked: 6 December 2026
+URL:https://verotrip.com/en/ne-degisti/#cn-2028-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

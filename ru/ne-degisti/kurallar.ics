@@ -1,0 +1,790 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VeroTrip//Rule changes//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VeroTrip: Календарь изменений правил
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:bg-avro-2026-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Болгария: валюта теперь евро
+DESCRIPTION:Болгария вошла в еврозону 1 январ
+ я 2026 года. Болгарский лев больше не испо
+ льзуется.\nОфициальный источник: https://www.e
+ cb.europa.eu/euro/changeover/bulgaria/html/index.en.html\nПоследн
+ яя проверка: 14 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#bg-avro-2026-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-bv-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:Турция: въезд без визы с 2 января 2026 
+ г. (Китай)
+DESCRIPTION:Правило действует с этой даты. Ср
+ ок пребывания и исключения указаны на о
+ фициальной странице.\nКаких паспортов к
+ асается: Китай\nОфициальный источник: http
+ s://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nПоследн
+ яя проверка: 6 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#tr-2026-01-02-bv-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gb-eta-ucret-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260408
+DTEND;VALUE=DATE:20260409
+SUMMARY:Великобритания: стоимость ETA выросл
+ а с 16 до 20 фунтов
+DESCRIPTION:Это разрешение нужно большинству
+  тех\, кто едет без визы\, кроме граждан В
+ еликобритании и Ирландии. Подавайте зая
+ вление только на gov.uk/eta или в официально
+ м приложении. Сайты\, где дороже\, неофиц
+ иальные.\nОфициальный источник: https://www.gov
+ .uk/government/publications/visa-regulations-revised-table/home-office-im
+ migration-and-nationality-fees-8-april-2026\nПоследняя пров
+ ерка: 14 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#gb-eta-ucret-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ees-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:Шенгенская зона: регистрация отпеч
+ атков и фото на границе (EES) работает пол
+ ностью
+DESCRIPTION:Въезд и выезд граждан стран вне Е
+ С при коротких поездках теперь фиксирую
+ т в цифровой системе вместо штампа. При 
+ первом въезде берут отпечатки и фото\; з
+ аложите больше времени на границе.\nОфиц
+ иальный источник: https://home-affairs.ec.europa.eu/news/e
+ ntryexit-system-ees-fully-operational-2026-04-10_en\nПоследняя 
+ проверка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#ees-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-vergi-2026-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:Япония: налог на выезд вырос с 1000 до 
+ 3000 иен
+DESCRIPTION:Налог берут при каждом выезде из 
+ Японии\, обычно он входит в цену билета. 
+ Дети до 2 лет не платят. Для некоторых би
+ летов\, выданных до 30 июня 2026 года\, дейст
+ вует старая ставка.\nОфициальный источн
+ ик: https://www.mlit.go.jp/kankocho/content/001997101.pdf\nПослед
+ няя проверка: 16 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#jp-vergi-2026-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:th-30gun-2026-09@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Таиланд: безвизовое пребывание сок
+ ращено до 30 дней
+DESCRIPTION:С 15 сентября 2026 года с паспортами 
+ из списка исключений можно быть в стран
+ е для туризма не более 30 дней. У некоторы
+ х паспортов по соглашениям другой срок\;
+  смотрите страницу страны.\nОфициальный 
+ источник: https://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa_Exemption
+ _Scheme/PR-eng.pdf\nПоследняя проверка: 22 декабр
+ я 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#th-30gun-2026-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:me-vize-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Черногория: виза стала обязательно
+ й для граждан пяти стран
+DESCRIPTION:С действующей визой или видом на 
+ жительство страны Шенгена\, США\, Велико
+ британии\, Ирландии\, Канады\, Австралии\,
+  Новой Зеландии или Японии можно быть бе
+ з визы до 30 дней\, но не дольше срока этог
+ о документа.\nКаких паспортов касается: 
+ Беларусь\, Китай\, Россия\, Саудовская Ар
+ авия\, Турция\nОфициальный источник: https:/
+ /www.gov.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-e
+ uropean-union-citizens-of-numerous-countries-can-now-apply-for-a-monteneg
+ rin-visa\nПоследняя проверка: 14 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#me-vize-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-ebola-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:Соединенные Штаты: перед посадкой н
+ ужна декларация о здоровье
+DESCRIPTION:Все\, кто летит в США или через США
+ \, заявляют\, что в последние 21 день не бы
+ ли в Демократической Республике Конго. 
+ Приказ продлён 17 декабря 2026 года.\nОфици
+ альный источник: https://www.cdc.gov/port-health/legal-auth
+ orities/attestation-order.html\nПоследняя проверка: 22 
+ декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#us-ebola-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-12-07-bx-me@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Турция: виза обязательна с 7 декабря
+  2026 г. (Черногория)
+DESCRIPTION:Правило действует с этой даты. Ср
+ ок пребывания и исключения указаны на о
+ фициальной странице.\nКаких паспортов к
+ асается: Черногория\nОфициальный источн
+ ик: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nПо
+ следняя проверка: 6 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#tr-2026-12-07-bx-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-hainan-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Китай: безвизовый въезд на Хайнань 
+ открыт ещё для 20 стран
+DESCRIPTION:С 18 декабря 2026 года владельцы эти
+ х паспортов (и паспорта Ниуэ) могут нахо
+ диться без визы в провинции Хайнань до 30
+  дней. На остальной Китай это не распрос
+ траняется.\nКаких паспортов касается: Бо
+ ливия\, Вануату\, Восточный Тимор\, Гайан
+ а\, Замбия\, Иордания\, Кирибати\, Лаос\, Мо
+ лдова\, Науру\, Непал\, Никарагуа\, Папуа 
+ — Новая Гвинея\, Танзания\, Тринидад и То
+ баго\, Тунис\, Федеративные Штаты Микрон
+ езии\, Ямайка\, о-ва Кука\nОфициальный ист
+ очник: https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/con
+ tent.html\nПоследняя проверка: 23 декабря 2026 г
+ .
+URL:https://verotrip.com/ru/ne-degisti/#cn-hainan-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-kw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Албания: въезд без визы до 31 декабря
+  2026 г. (Кувейт)
+DESCRIPTION:Граждане Кувейта могут въезжать 
+ без визы только до 31 декабря 2026 года вкл
+ ючительно\; с 1 января 2027 года требуется 
+ виза.\nКаких паспортов касается: Кувейт\n
+ Официальный источник: https://en.ata.gov.al/2026/12/18
+ /albania-to-end-visa-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\nП
+ оследняя проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#al-2026-12-31-v-kw
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-qa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Албания: въезд без визы до 31 декабря
+  2026 г. (Катар)
+DESCRIPTION:Граждане Катара могут въезжать б
+ ез визы только с туристической целью с 15
+  апреля 2026 года по 31 декабря 2026 года.\nКак
+ их паспортов касается: Катар\nОфициальн
+ ый источник: https://punetejashtme.gov.al/en/regjimi-i-vizave-p
+ er-te-huajt/\nПоследняя проверка: 6 декабря 2026 
+ г.
+URL:https://verotrip.com/ru/ne-degisti/#al-2026-12-31-v-qa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-sa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Албания: въезд без визы до 31 декабря
+  2026 г. (Саудовская Аравия)
+DESCRIPTION:Граждане Саудовской Аравии могут
+  въезжать без визы только с туристическ
+ ими целями с 15 апреля 2026 года по 31 декабр
+ я 2026 года.\nКаких паспортов касается: Сау
+ довская Аравия\nОфициальный источник: htt
+ ps://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/\nПослед
+ няя проверка: 6 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#al-2026-12-31-v-sa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Монголия: въезд без визы до 31 декабр
+ я 2026 г.
+DESCRIPTION:Временная безвизовая поездка для
+  туризма действует до 31 декабря 2026 года\;
+  на 22 декабря 2026 года о продлении на 2027 г
+ од не объявлено. Срок пребывания до 30 дн
+ ей.\nКаких паспортов касается: Австралия
+ \, Австрия\, Бельгия\, Болгария\, Великобр
+ итания\, Венгрия\, Греция\, Дания\, Ирланд
+ ия\, Исландия\, Испания\, Италия\, Кипр\, Ла
+ твия\, Литва\, Лихтенштейн\, Люксембург\, 
+ Мальта\, Монако\, Нидерланды\, Новая Зела
+ ндия\, Норвегия\, Польша\, Португалия\, Ру
+ мыния\, Словакия\, Словения\, Финляндия\, 
+ Франция\, Хорватия\, Чехия\, Швейцария\, Ш
+ веция\, Эстония\nОфициальный источник: htt
+ ps://www.immigration.gov.mn/articles/537\nПоследняя провер
+ ка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Монголия: въезд без визы до 31 декабр
+ я 2026 г. (Республика Корея)
+DESCRIPTION:Временная безвизовая поездка для
+  туризма действует до 31 декабря 2026 года\;
+  на 22 декабря 2026 года о продлении на 2027 г
+ од не объявлено. Срок пребывания до 90 дн
+ ей.\nКаких паспортов касается: Республик
+ а Корея\nОфициальный источник: https://en.consul
+ .mn/visa/c/83\nПоследняя проверка: 23 декабря 202
+ 6 г.
+URL:https://verotrip.com/ru/ne-degisti/#mn-2026-12-31-v-kr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-2026-12-31-v-in@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Малайзия: въезд без визы до 31 декабр
+ я 2026 г. (Индия)
+DESCRIPTION:Безвизовый режим заканчивается 31
+  декабря 2026 года. С 1 января 2027 года визу 
+ нужно получить до поездки на malaysiavisa.imi.gov
+ .my. Срок пребывания до 30 дней.\nКаких пасп
+ ортов касается: Индия\nОфициальный исто
+ чник: https://www.kln.gov.my/web/ind_mumbai/post/notice-of-visa-facil
+ ity-for-indian-nationals\nПоследняя проверка: 22 дек
+ абря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#my-2026-12-31-v-in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aw-trip-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Аруба: карта ED Card отменяется\, её зам
+ еняет TRIP Aruba
+DESCRIPTION:Те\, кто не живёт на Арубе\, оформл
+ яют разрешение на trip.aw. Авиапассажиры пл
+ атят 20 долларов США экологического сбор
+ а\, дети до 8 лет освобождены. Уже выданны
+ е ED Card принимают до 7 января 2027 года.\nОфи
+ циальный источник: https://www.aruba.com/us/news/aruba-in
+ troduces-trip-aruba-new-travel-authorization-system-replaces-ed-card\nП
+ оследняя проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#aw-trip-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mx-ucret-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Мексика: сбор за въезд посетителей 
+ повышается до 1158 песо
+DESCRIPTION:С 1 января 2027 года сбор для посети
+ телей без права на работу составит 1158 ме
+ ксиканских песо. У авиапассажиров он об
+ ычно включён в цену билета. Обычная виза
+  будет стоить 1639\,80 песо.\nОфициальный ис
+ точник: https://dof.gob.mx/nota_detalle_popup.php?codigo=5803759\n
+ Последняя проверка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#mx-ucret-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-adres-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Соединенные Штаты: при пребывании о
+ т 30 дней нужно сообщать о смене адреса
+DESCRIPTION:С 8 января 2027 года иностранцы\, кот
+ орые остаются на 30 дней и дольше\, в том ч
+ исле по ESTA\, обязаны сообщить USCIS о смене 
+ адреса в течение 10 дней. Исключение: вла
+ дельцы виз A и G.\nОфициальный источник: htt
+ ps://content.govdelivery.com/accounts/USDHSCIS/bulletins/435b6e7\nПос
+ ледняя проверка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#us-adres-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ua-2027-01-30-v-gb@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Украина: въезд без визы до 30 января 2
+ 027 г. (Великобритания)
+DESCRIPTION:Без визы до 30 января 2027 года: до 90 
+ дней в течение 180 дней (подтверждено Укр
+ аиной\, по данным GOV.UK).\nКаких паспортов к
+ асается: Великобритания\nОфициальный ис
+ точник: https://www.gov.uk/foreign-travel-advice/ukraine/entry-requ
+ irements\nПоследняя проверка: 11 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#ua-2027-01-30-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-guangzhou-2027-02@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Китай: безвизовые гости Хайнаня смо
+ гут въезжать и через Гуанчжоу
+DESCRIPTION:Граждане 81 страны\, которым разре
+ шён безвизовый въезд на Хайнань до 30 дне
+ й\, смогут пройти контроль в аэропорту Г
+ уанчжоу Байюнь и в течение 24 часов вылет
+ еть внутренним рейсом на Хайнань. Безви
+ зовый режим действует только в провинци
+ и Хайнань.\nКаких паспортов касается: Ав
+ стралия\, Австрия\, Албания\, Аргентина\, 
+ Беларусь\, Бельгия\, Болгария\, Боливия\, 
+ Босния и Герцеговина\, Бразилия\, Бруней\
+ , Вануату\, Великобритания\, Венгрия\, Вос
+ точный Тимор\, Вьетнам\, Гайана\, Германи
+ я\, Греция\, Дания\, Замбия\, Индонезия\, Ио
+ рдания\, Ирландия\, Исландия\, Испания\, И
+ талия\, Казахстан\, Канада\, Катар\, Кипр\, 
+ Киргизия\, Кирибати\, Лаос\, Латвия\, Литв
+ а\, Люксембург\, Малайзия\, Мальта\, Мекси
+ ка\, Молдова\, Монако\, Науру\, Непал\, Ниде
+ рланды\, Никарагуа\, Новая Зеландия\, Нор
+ вегия\, ОАЭ\, Папуа — Новая Гвинея\, Польш
+ а\, Португалия\, Республика Корея\, Росси
+ я\, Румыния\, Северная Македония\, Сербия\
+ , Сингапур\, Словакия\, Словения\, Соедине
+ нные Штаты\, Таиланд\, Танзания\, Тринида
+ д и Тобаго\, Тунис\, Украина\, Федеративны
+ е Штаты Микронезии\, Филиппины\, Финлянд
+ ия\, Франция\, Хорватия\, Черногория\, Чех
+ ия\, Чили\, Швейцария\, Швеция\, Эстония\, Я
+ майка\, Япония\, о-ва Кука\nОфициальный ис
+ точник: https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/c
+ ontent.html\nПоследняя проверка: 23 декабря 2026 
+ г.
+URL:https://verotrip.com/ru/ne-degisti/#cn-guangzhou-2027-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-02-v-hk@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Азербайджан: въезд без визы до 2 фев
+ раля 2027 г. (Гонконг (САР)\, Макао (САР))
+DESCRIPTION:Односторонняя отмена виз действу
+ ет с 2 февраля 2026 по 2 февраля 2027\; до 3 въе
+ здов\, каждый до 30 дней.\nКаких паспортов 
+ касается: Гонконг (САР)\, Макао (САР)\nОфиц
+ иальный источник: https://mfa.gov.az/en/category/visa/visa
+ -free-countries\nПоследняя проверка: 22 декабря 2
+ 026 г.
+URL:https://verotrip.com/ru/ne-degisti/#az-2027-02-02-v-hk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-15-v-bh@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Азербайджан: въезд без визы до 15 фев
+ раля 2027 г.
+DESCRIPTION:Односторонняя отмена виз действу
+ ет с 15 февраля 2026 по 15 февраля 2027\; до 3 въ
+ ездов\, каждый до 30 дней.\nКаких паспорто
+ в касается: Бахрейн\, Кувейт\, Оман\, Сауд
+ овская Аравия\nОфициальный источник: https
+ ://mfa.gov.az/en/category/visa/visa-free-countries\nПоследняя п
+ роверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-07-01-v-jp@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Азербайджан: въезд без визы до 1 июл
+ я 2027 г. (Республика Корея\, Япония)
+DESCRIPTION:Односторонняя отмена виз действу
+ ет с 1 июля 2026 по 1 июля 2027\; до 3 въездов\, к
+ аждый до 30 дней.\nКаких паспортов касает
+ ся: Республика Корея\, Япония\nОфициальн
+ ый источник: https://mfa.gov.az/en/category/visa/visa-free-coun
+ tries\nПоследняя проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#az-2027-07-01-v-jp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kz-eta-2027-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Казахстан: электронное разрешение (
+ ETA) становится обязательным для безвизо
+ вых гостей
+DESCRIPTION:С 1 июля 2027 года безвизовым путеше
+ ственникам нужно ETA\; без него во въезде 
+ могут отказать. Заявление подают не поз
+ днее чем за 72 часа до въезда\, разрешение
+  действует 180 дней. Некоторые группы осв
+ обождены\, в том числе дети до 16 лет\, люд
+ и от 65 лет и транзитные пассажиры в аэро
+ порту.\nОфициальный источник: https://www.gov.uk/
+ foreign-travel-advice/kazakhstan/entry-requirements\nПоследняя 
+ проверка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#kz-eta-2027-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tw-2027-07-31-v-bn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Тайвань: въезд без визы до 31 июля 2027 
+ г. (Бруней\, Таиланд\, Филиппины)
+DESCRIPTION:Безвизовый режим действует до 31 и
+ юля 2027 года. Нужны бронь отеля\, обратный
+  билет и достаточные средства\; паспорт 
+ должен действовать не менее 6 месяцев. С
+ рок пребывания до 14 дней.\nКаких паспорт
+ ов касается: Бруней\, Таиланд\, Филиппины
+ \nОфициальный источник: https://www.boca.gov.tw/cp-149
+ -4486-7785a-2.html\nПоследняя проверка: 22 декабр
+ я 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#tw-2027-07-31-v-bn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-08-01-v-ba@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Азербайджан: въезд без визы до 1 авг
+ уста 2027 г. (Босния и Герцеговина\, Сингап
+ ур)
+DESCRIPTION:Односторонняя отмена виз действу
+ ет с 1 августа 2026 по 1 августа 2027\; до 3 въе
+ здов\, каждый до 30 дней.\nКаких паспортов 
+ касается: Босния и Герцеговина\, Сингапу
+ р\nОфициальный источник: https://mfa.gov.az/en/catego
+ ry/visa/visa-free-countries\nПоследняя проверка: 22 де
+ кабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#az-2027-08-01-v-ba
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-10-15-v-vn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Россия: въезд без визы до 15 октября 2
+ 027 г. (Вьетнам)
+DESCRIPTION:Без визы до 30 дней по общеграждан
+ скому паспорту Вьетнама: гостевые и дел
+ овые поездки\, туризм\, научные\, культур
+ ные\, экономические и спортивные меропр
+ иятия\, транзит. Для работы\, учёбы и прож
+ ивания виза по-прежнему нужна. Временны
+ й порядок\, действует с 15 октября 2026 года
+  по 15 октября 2027 года.\nКаких паспортов к
+ асается: Вьетнам\nОфициальный источник: 
+ http://en.kremlin.ru/acts/news/80977\nПоследняя проверка
+ : 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#ru-2027-10-15-v-vn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Беларусь: въезд без визы до 31 декабр
+ я 2027 г.
+DESCRIPTION:Без визы до 31 декабря 2027 года: до 30
+  дней за поездку и не более 90 дней в кале
+ ндарном году при въезде через автодорож
+ ные и железнодорожные пункты пропуска. 
+ Отдельный безвизовый режим через аэроп
+ орты продолжает действовать. На диплома
+ тические и служебные паспорта не распро
+ страняется.\nКаких паспортов касается: А
+ встрия\, Андорра\, Бельгия\, Болгария\, Бо
+ сния и Герцеговина\, Ватикан\, Великобри
+ тания\, Венгрия\, Германия\, Греция\, Дани
+ я\, Ирландия\, Исландия\, Испания\, Италия\
+ , Кипр\, Лихтенштейн\, Люксембург\, Мальта
+ \, Монако\, Нидерланды\, Норвегия\, Португ
+ алия\, Румыния\, Сан-Марино\, Северная Мак
+ едония\, Словакия\, Словения\, Финляндия\,
+  Франция\, Хорватия\, Чехия\, Швейцария\, Ш
+ веция\, Эстония\nОфициальный источник: htt
+ ps://mfa.gov.by/en/visa/freemove/europe/\nПоследняя провер
+ ка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#by-2027-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-lt@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Беларусь: въезд без визы до 31 декабр
+ я 2027 г. (Латвия\, Литва\, Польша)
+DESCRIPTION:Без визы до 31 декабря 2027 года: до 90
+  дней за поездку и не более 90 дней в кале
+ ндарном году при въезде через автодорож
+ ные и железнодорожные пункты пропуска. 
+ Отдельный безвизовый режим через аэроп
+ орты продолжает действовать. На диплома
+ тические и служебные паспорта не распро
+ страняется.\nКаких паспортов касается: Л
+ атвия\, Литва\, Польша\nОфициальный источ
+ ник: https://mfa.gov.by/en/visa/freemove/europe/\nПоследняя 
+ проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#by-2027-12-31-v-lt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-parmak-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Китай: без отпечатков пальцев для к
+ раткосрочных виз до этой даты
+DESCRIPTION:При подаче на визу для пребывания
+  до 180 дней отпечатки пальцев не снимают.
+  Это объявление посольства Китая в Вели
+ кобритании\; проверьте и объявление пре
+ дставительства\, куда вы подаёте докуме
+ нты.\nОфициальный источник: https://gb.china-embass
+ y.gov.cn/eng/visa/notice/202612/t20261212_12078511.htm\nПоследня
+ я проверка: 21 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#cn-parmak-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Доминиканская Республика: льготное
+  правило о сроке паспорта действует до э
+ той даты
+DESCRIPTION:Туристам с этими паспортами дост
+ аточно\, чтобы паспорт действовал на вре
+ мя пребывания\; общее правило — 6 месяце
+ в. Миграционная служба подтвердила прод
+ ление до 31 декабря 2027 года в ответах на с
+ воей странице\, но в основном тексте ещё 
+ указан 2026 год. Проверьте перед поездкой.
+ \nКаких паспортов касается: Австрия\, Арг
+ ентина\, Бельгия\, Болгария\, Бразилия\, В
+ еликобритания\, Венгрия\, Германия\, Грец
+ ия\, Дания\, Ирландия\, Испания\, Италия\, К
+ анада\, Кипр\, Колумбия\, Латвия\, Литва\, Л
+ юксембург\, Мальта\, Нидерланды\, Польша\,
+  Португалия\, Румыния\, Словакия\, Словен
+ ия\, Соединенные Штаты\, Финляндия\, Фран
+ ция\, Хорватия\, Чехия\, Чили\, Швеция\, Экв
+ адор\, Эстония\nОфициальный источник: https
+ ://migracion.gob.do/en/dgm-announces-extension-simplifying-entry-for-tour
+ ists-starting-december-1st/\nПоследняя проверка: 23 де
+ кабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Республика Корея: освобождение от K-
+ ETA до 31 декабря 2027 г.
+DESCRIPTION:Виза не нужна. K-ETA не требуется до 
+ 31 декабря 2027 года (временное освобожден
+ ие). Срок пребывания до 90 дней.\nКаких пас
+ портов касается: Австралия\, Австрия\, Бе
+ льгия\, Великобритания\, Германия\, Гонко
+ нг (САР)\, Дания\, Ирландия\, Испания\, Итал
+ ия\, Лихтенштейн\, Макао (САР)\, Нидерланд
+ ы\, Новая Зеландия\, Норвегия\, Польша\, Си
+ нгапур\, Соединенные Штаты\, Тайвань\, Фи
+ нляндия\, Франция\, Швейцария\, Швеция\, Я
+ пония\nОфициальный источник: https://www.k-eta.go
+ .kr/portal/board/viewboarddetail.do?bbsSn=332884\nПоследняя пр
+ оверка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#kr-2027-12-31-k-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-ca@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Республика Корея: освобождение от K-
+ ETA до 31 декабря 2027 г. (Канада)
+DESCRIPTION:Виза не нужна. K-ETA не требуется до 
+ 31 декабря 2027 года (временное освобожден
+ ие). Пребывание до 6 месяцев.\nКаких паспо
+ ртов касается: Канада\nОфициальный исто
+ чник: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=3
+ 32884\nПоследняя проверка: 23 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Россия: въезд без визы до 31 декабря 2
+ 027 г. (Китай)
+DESCRIPTION:Без визы до 30 дней по общеграждан
+ скому паспорту КНР: туризм\, гостевые и д
+ еловые поездки\, научные\, культурные и с
+ портивные мероприятия\, транзит. Времен
+ ный порядок\, действует до 31 декабря 2027 г
+ ода.\nКаких паспортов касается: Китай\nОф
+ ициальный источник: http://en.kremlin.ru/acts/news/80315
+ \nПоследняя проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-03-14-v-de@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:Вьетнам: въезд без визы до 14 марта 202
+ 8 г.
+DESCRIPTION:Односторонний безвизовый режим д
+ о 14 марта 2028 года. Срок пребывания до 45 д
+ ней.\nКаких паспортов касается: Великобр
+ итания\, Германия\, Дания\, Испания\, Итал
+ ия\, Норвегия\, Республика Корея\, Россия\
+ , Финляндия\, Франция\, Швеция\, Япония\nОф
+ ициальный источник: https://mofa.gov.vn/tin-chi-tiet/chi
+ -tiet/viet-nam-39-s-visa-exemption-list-57163-596.html\nПоследня
+ я проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#vn-2028-03-14-v-de
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-08-14-v-be@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280814
+DTEND;VALUE=DATE:20280815
+SUMMARY:Вьетнам: въезд без визы до 14 августа
+  2028 г.
+DESCRIPTION:Одностороннее освобождение дейс
+ твует до 14 августа 2028 года. Срок пребыва
+ ния до 45 дней.\nКаких паспортов касается:
+  Бельгия\, Болгария\, Венгрия\, Люксембур
+ г\, Нидерланды\, Польша\, Румыния\, Словак
+ ия\, Словения\, Хорватия\, Чехия\, Швейцар
+ ия\nОфициальный источник: https://vietnam.travel/pla
+ n-your-trip/visa-requirements\nПоследняя проверка: 22 д
+ екабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#vn-2028-08-14-v-be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:br-2028-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Бразилия: въезд без визы до 31 декабр
+ я 2028 г. (Китай)
+DESCRIPTION:Бразилия продлила до 31 декабря 2028
+  года отмену виз для краткосрочных поез
+ док граждан Китая: пребывание до 30 дней 
+ с целью туризма\, деловых поездок\, посещ
+ ения родственников\, культурных\, художе
+ ственных и спортивных мероприятий\, кон
+ ференций и встреч.\nКаких паспортов каса
+ ется: Китай\nОфициальный источник: https://ww
+ w.gov.br/turismo/pt-br/assuntos/noticias/extensao-da-isencao-reciproca-de
+ -vistos-entre-brasil-e-china-nota-conjunta-mtur-mre\nПоследняя 
+ проверка: 22 декабря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#br-2028-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-2028-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Китай: въезд без визы до 31 декабря 202
+ 8 г.
+DESCRIPTION:Односторонняя отмена виз для вла
+ дельцев обычных паспортов до 31 декабря 2
+ 028 года: пребывание до 30 дней с деловыми 
+ и туристическими целями\, для посещения 
+ родственников и друзей\, обменов и транз
+ ита.\nКаких паспортов касается: Австрали
+ я\, Австрия\, Андорра\, Аргентина\, Бахрей
+ н\, Бельгия\, Болгария\, Бразилия\, Велико
+ британия\, Венгрия\, Германия\, Греция\, Д
+ ания\, Ирландия\, Исландия\, Испания\, Ита
+ лия\, Канада\, Кипр\, Кувейт\, Латвия\, Лихт
+ енштейн\, Люксембург\, Мальта\, Монако\, Н
+ идерланды\, Новая Зеландия\, Норвегия\, О
+ ман\, Перу\, Польша\, Португалия\, Республ
+ ика Корея\, Россия\, Румыния\, Саудовская 
+ Аравия\, Северная Македония\, Словакия\, 
+ Словения\, Уругвай\, Финляндия\, Франция\,
+  Хорватия\, Черногория\, Чили\, Швейцария\
+ , Швеция\, Эстония\, Япония\nОфициальный и
+ сточник: https://toronto.china-consulate.gov.cn/eng/zytzxx/202612/
+ t20261202_12071291.htm\nПоследняя проверка: 6 декаб
+ ря 2026 г.
+URL:https://verotrip.com/ru/ne-degisti/#cn-2028-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """/tr|en/visa-free-map/: "Pasaportumla vizesiz nereye gidebilirim?" haritası (18.12.2026, Tuna onayı "1,2,3 başla").
 Veri: veri/pasaport/*.json (sitenin vize verisi, resmî kaynaklı) → veri/araclar/vize-harita.json (kısa biçim). Harita: veri/ulkeler-110m.json
-(Natural Earth 1:110m, kamu malı; seyahatim modülüyle ortak). Haritada olmayan küçük ülkeler listede görünür. Veri yoksa gri + "resmî kaynağa bak".
+(Natural Earth 1:110m, kamu malı; seyahatim modülüyle ortak). Haritada olmayan küçük ülkeler listede görünür. Satırdaki not (ön kayıt, ödeme, form) listede ve ülkeye dokununca yazılır. Veri yoksa gri + "resmî kaynağa bak".
 Vize verisi değişince bu betiği yeniden koş. Kullanım: python3 kaynak/araclar/harita.py <depo>"""
-import html, json, sys, os, glob
+import html, json, sys, os, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -33,6 +33,37 @@ def veri():
     os.makedirs(f'{R}/veri/araclar', exist_ok=True)
     json.dump(out, open(f'{R}/veri/araclar/vize-harita.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return out
+
+def ozet(m):
+    """vt.kaynak.js mfaH ile aynı özet: Dışişleri metninin çevirisi kaynak metne bununla bağlıdır (veri/mfa-ceviri)."""
+    x = 5381
+    for c in m: x = ((x * 33) ^ ord(c)) & 0xffffffff
+    return format(x, 'x')
+
+HAMIL = r'Umuma mahsus pasaport hamil(ler)?i( Türk vatandaşları| vatandaşlarımız)? '
+DUZ = re.compile(HAMIL + r'vizeye tabidir\.?$', re.I); DUZ_SURE = re.compile(HAMIL + r'\d+ gün(e kadar| süreyle) vizeden muaftır\.?$', re.I)
+
+def notlar(diller):
+    """Vize satırındaki not (ön kayıt, ödeme, form, şart): veri/araclar/vize-not-<dil>.json = {n: {özet: metin}, p: {pasaport: {hedef: özet}}}.
+    Not o dilde yoksa Dışişleri çevirisi, o da yoksa İngilizcesi kullanılır; hiçbiri yoksa not yazılmaz ve uyarı basılır."""
+    eksik = 0
+    for l in diller:
+        cev = json.load(open(f'{R}/veri/mfa-ceviri/{l}.json', encoding='utf-8')); n, p = {}, {}
+        for f in sorted(glob.glob(f'{R}/veri/pasaport/*.json')):
+            d = json.load(open(f, encoding='utf-8')); q = {}
+            for k, v in sorted(d.get('hedefler', {}).items()):
+                x = v.get('not') or {}; m = x.get(l)
+                # Yalnız "vizeye tabidir" ya da "N gün vizeden muaftır" diyen not, satırın grubunu ve süresini tekrarlar
+                if (v['durum'] == 'vize' and DUZ.match(x.get('tr') or '')) or (v['durum'] == 'vizesiz' and v.get('sure') and DUZ_SURE.match(x.get('tr') or '')): continue
+                if not m and x.get('en'): m = (cev.get('g') or {}).get(ozet(x['en'])) or x['en']
+                if not m and x.get('tr'):
+                    c = (cev.get('n') or {}).get(k)
+                    if c and c[0] == ozet(x['tr']): m = c[1]
+                    else: eksik += 1; print('  ', k, x['tr'][:120])
+                if m: h = ozet(m); n[h] = m; q[k] = h
+            if q: p[d['pasaport']] = q
+        json.dump({'n': dict(sorted(n.items())), 'p': p}, open(f'{R}/veri/araclar/vize-not-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if eksik: print('UYARI: çevirisi olmayan not', eksik)
 
 T = {
 'tr': dict(baslik="Pasaportumla vizesiz nereye gidebilirim? Vize haritası", title="Vizesiz Gidilen Ülkeler Haritası: Pasaportunu Seç | VeroTrip",
@@ -71,7 +102,7 @@ T = {
   sssb="Frequently asked questions")}
 
 JS = r"""<script>(function(){
-var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null;
+var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;
 var RENK={s:"#1b7f5a",v:"#2fa36b",k:"#8cc152",o:"#f2b134",e:"#f08a3c",c:"#e8a06b",x:"#d1495b",z:"#8e7cc3"},SIRA="svkoecxz";
 var dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
 function ad(c){if(c==="KKTC")return LG==="tr"?"KKTC":"Northern Cyprus (TRNC)";try{return dn?dn.of(c):c}catch(e){return c}}
@@ -81,15 +112,16 @@ var BUGUN=new Date().toISOString().slice(0,10);
 function coz(p){var o={};(D.p[p]||"").split(" ").forEach(function(t){if(!t)return;var b=t.split("|"),m=b[0].match(/^([A-Z]+)([a-z])$/);if((b[2]&&BUGUN>b[2])||(b[3]&&BUGUN<b[3]))return;if(m)o[m[1]]={d:m[2],s:b[1]||""}});return o}
 function ciz(){var svg=el("vh-svg"),h="";Object.keys(G).forEach(function(c){var d="";G[c].forEach(function(r){var mn=1e9,mx=-1e9;for(var j=0;j<r.length;j+=2){mn=Math.min(mn,r[j]);mx=Math.max(mx,r[j])}var sar=mx-mn>1800;for(var i=0;i<r.length;i+=2){var x=r[i];if(sar&&x<0)x+=3600;d+=(i?"L":"M")+(x/10)+" "+(-r[i+1]/10)}d+="Z"});h+='<path data-c="'+c+'" d="'+d+'"><title>'+esc(ad(c))+'</title></path>'});svg.innerHTML=h;
  svg.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c)bilgi(c)})}
+function not(c){var h=N&&N.p[P]&&N.p[P][c],m=h&&N.n[h];return m?'<span class="vh-not">'+esc(m)+'</span>':""}
 function boya(){var m=P?coz(P):{};[].forEach.call(el("vh-svg").querySelectorAll("path"),function(p){var c=p.getAttribute("data-c"),x=m[c];p.style.fill=c===P?"#0b5cad":x?RENK[x.d]:"";p.classList.toggle("sec",c===sel)})}
 function bilgi(c){sel=c;boya();var m=P?coz(P):{},x=m[c],h='<b>'+esc(ad(c))+'</b>';
- if(!P)h+='<p>'+U.secin+'</p>';else if(x){h+='<p><span class="vh-n" style="background:'+RENK[x.d]+'"></span>'+U.durum[x.d]+(x.s?' · '+U.sure+': '+esc(sure(x.s)):"")+'</p>'}else if(c!==P)h+='<p>'+U.veriYok+'</p>';
+ if(!P)h+='<p>'+U.secin+'</p>';else if(x){h+='<p><span class="vh-n" style="background:'+RENK[x.d]+'"></span>'+U.durum[x.d]+(x.s?' · '+U.sure+': '+esc(sure(x.s)):"")+not(c)+'</p>'}else if(c!==P)h+='<p>'+U.veriYok+'</p>';
  if(D.u.indexOf(c)>=0)h+='<p><a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+U.rehber+' →</a></p>';el("vh-bilgi").innerHTML=h}
 function guncelle(){var m=coz(P),say={},top=0;SIRA.split("").forEach(function(k){say[k]=[]});Object.keys(m).forEach(function(c){say[m[c].d].push(c)});
  var hep=D.u.slice();Object.keys(G).forEach(function(c){if(hep.indexOf(c)<0)hep.push(c)});var yok=hep.filter(function(c){return !m[c]&&c!==P});
  el("vh-ozet").textContent=U.ozet.replace("{p}",ad(P)).replace("{v}",say.s.length+say.v.length).replace("{k}",say.k.length).replace("{e}",say.o.length+say.e.length+say.c.length).replace("{x}",say.x.length).replace("{n}",yok.length);
  var h="";SIRA.split("").forEach(function(k){var a=say[k];if(!a.length)return;a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)});
-  h+='<details'+(k==="v"||k==="s"?" open":"")+'><summary><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+' ('+a.length+')</summary><ul>'+a.map(function(c){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(m[c].s?' <span class="not">'+esc(sure(m[c].s))+'</span>':"")+'</li>'}).join("")+'</ul></details>'});
+  h+='<details'+(k==="v"||k==="s"?" open":"")+'><summary><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+' ('+a.length+')</summary><ul>'+a.map(function(c){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(m[c].s?' <span class="not">'+esc(sure(m[c].s))+'</span>':"")+not(c)+'</li>'}).join("")+'</ul></details>'});
  el("vh-liste").innerHTML=h;boya();if(sel)bilgi(sel);
  try{history.replaceState(null,"","?p="+P)}catch(e){}}
 var lg='<div class="vh-lej">'+"svkoex".split("").map(function(k){return'<span><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+'</span>'}).join("")+'<span><span class="vh-n vh-gri"></span>'+U.durum.n+'</span></div>';
@@ -100,6 +132,7 @@ Promise.all([fetch("/veri/araclar/vize-harita.json").then(function(r){return r.j
  var q=(location.search.match(/[?&]p=([A-Z]{2,4})/)||[])[1],r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}
  P=(q&&D.p[q])?q:(r&&r.sel&&D.p[r.from])?r.from:(LG==="tr"?"TR":"");
  s.value=P;if(P)guncelle();else boya();el("vh-yuk").hidden=true;
+ fetch("/veri/araclar/vize-not-"+LG+".json").then(function(r){return r.json()}).then(function(x){N=x;if(P)guncelle()}).catch(function(){});
  s.onchange=function(){P=s.value;if(P)guncelle();else{el("vh-liste").innerHTML="";el("vh-ozet").textContent="";boya()}};
 }).catch(function(){el("vh-yuk").textContent="⚠"});
 el("vh-paylas").onclick=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("vh-paylas").textContent=U.kopya})};
@@ -115,7 +148,9 @@ CSS2 = """<style>
 .vh-n{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 .vh-gri{background:#c9ced6}
 .vh-lej{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
-#vh-liste ul{columns:2 200px;padding-inline-start:18px;font-size:15px}
+#vh-liste ul{columns:2 260px;column-gap:28px;padding-inline-start:18px;font-size:15px}
+#vh-liste li{break-inside:avoid;margin:0 0 6px}
+.vh-not{display:block;font-size:13.5px;line-height:1.4;color:var(--muted,#666);overflow-wrap:anywhere}
 #vh-liste summary{cursor:pointer;font-weight:600;padding:8px 0}
 #vh-bilgi{min-height:3em}
 #vh-yuk{position:absolute;inset:0;display:grid;place-items:center}
@@ -133,7 +168,7 @@ def govde(l, d):
     js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB')).replace('__LG__', json.dumps(l))
     return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + [t['sss'][i] for i in (1, 2)], 'Kaynak' if l == 'tr' else 'Source') + js
 
-d = veri()
+d = veri(); notlar(T)
 for l in T:
     sayfa(R, l, SLUG, T[l], govde(l, d), [faq_ld(sss_yukle('b', l) + [T[l]['sss'][i] for i in (1, 2)])])
 sitemap(R, SLUG)

@@ -1592,3 +1592,19 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 .bsl{text-wrap:balance}
 /* "Reklam" etiketi kart dışındaki satırlarda bağlantıya yapışmasın */
 .zotel .vt-ad-tag{margin-inline-end:6px}.zcards .zotel .vt-ad-tag{margin-inline-end:0}
+
+/* Gezi özeti, kart bilgisi, rota sekmeleri, tek reklam kutusu (23.12.2026) */
+.tdate.gezi{margin:14px 0 6px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--surface);box-sizing:border-box;width:100%}.stintro .tdate.gezi{margin:12px 0}
+.gezi h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 4px}.gezi .gzd{margin:0 0 12px;color:var(--muted)}.gezi.dolu .gzd{display:none}.gezi .tdf{margin-bottom:8px}.gezi .tdf input{min-height:44px;box-sizing:border-box}
+@media (max-width:700px){.gezi .tdf{display:grid;grid-template-columns:1fr 1fr}.gezi .tdf label{min-width:0}.gezi .tdf input{width:100%;min-width:0}}
+.gzo:empty{display:none}.gzo{margin:14px 0 10px}.gzt{margin:0 0 10px;font-size:17px}.gzl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.gzl>li{display:flex;gap:12px;align-items:flex-start;min-width:0;padding:12px 14px;border-radius:14px;background:var(--surface-2)}.gzl>li>.i{flex:none;width:24px;height:24px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gzl>li>div{min-width:0;flex:1}
+.gzl h3{margin:0 0 4px;font-size:15px}.gzl p{margin:0 0 6px;line-height:1.45;overflow-wrap:anywhere}.gzl p:last-child{margin-bottom:0}.gzl ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;line-height:1.45}.gzk{font-size:13px;color:var(--muted)}.gzk a{color:inherit}.gzl .cvzj{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}.gzu{font-weight:600}
+button.gzc{border:0;cursor:pointer;font:inherit;font-weight:600;text-align:start}
+.zchip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:13.5px;align-items:center}.zchip[hidden]{display:none}.zchip span{background:var(--surface-2);border-radius:999px;padding:4px 10px}.zchip a{font-size:12.5px;color:var(--muted)}
+.plsek{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.plsek button{font:600 14px/1.3 var(--f-body);min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:start}.plsek button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.plsk[hidden]{display:none}
+.i60s{margin-top:10px;font-size:13px}.i60s summary{cursor:pointer;min-height:32px;display:flex;align-items:center;opacity:.8}.i60s summary::before{content:"ⓘ";margin-inline-end:6px}.ilk60 .i60s .i60k{margin-top:2px}
+.vt-adgo{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+#hgezi .anyf{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media (min-width:900px){#hgezi .anyf{grid-template-columns:1.2fr 1.2fr 1fr 1fr auto;align-items:end}}#hgezi input[type=date]{font:inherit;font-size:16px;min-height:48px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:6px 10px;background:var(--surface);color:var(--ink)}#hgezi .anyscope{grid-column:1/-1}@media (max-width:899px){#hgezi .rtc:first-child,#hgezi .rtc:nth-child(2),#hgezi .anygo{grid-column:1/-1}}
+.ilk60{width:100%;max-width:none}#hgezi .rtl{color:var(--ink)}#hgezi .anygo:disabled{opacity:1;background:var(--surface);color:var(--muted)}
+@media print{.gezi,.plsek{display:none!important}}

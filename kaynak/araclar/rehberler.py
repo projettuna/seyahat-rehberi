@@ -12,12 +12,12 @@ ORT = {o['id']: o for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', en
 e = html.escape
 T = {'tr': dict(ana='Ana sayfa', hub='Gezi türüne göre rehberler', oku='Rehberi aç', ucret='Kim ne öder?', plan='3 günlük plan', toplam='Toplam ne tutar?', bil='Gitmeden bil', kay='Kaynaklar',
                 kon='Bütün fiyat ve saatler şu tarihte kontrol edildi:', sss='Sık sorulan sorular', kk='Kaynak', et='Reklam', ac='Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.',
-                sehir='şehir rehberi', dahaca='Şehrin tamamı için', diger='Diğer rehberler', otel='Otel fiyatlarını karşılaştır (Expedia)',
+                sehir='{s} şehir rehberi', dahaca='Şehrin tamamı için', diger='Diğer rehberler', otel='Otel fiyatlarını karşılaştır (Expedia)',
                 htitle='Gezi Türüne Göre Şehir Rehberleri | VeroTrip', hdesc='Çocukla Roma, çift olarak Paris, az bütçeyle Londra: gezi türüne göre 3 günlük planlar, resmî bilet kuralları ve gerçek fiyatlar.',
                 hgiris='Aynı şehir çocukla, sevgiliyle ya da az bütçeyle bambaşka gezilir. Bu rehberler tek bir gezi türünün sorularını cevaplar: kim ne öder, hangi gün ne yapılır, neyi önceden ayırtmak gerekir.'),
      'en': dict(ana='Home', hub='Guides by trip type', oku='Open the guide', gun='Day {n}: {b}', ucret='Who pays what?', plan='The 3-day plan', toplam='What does it add up to?', bil='Know before you go', kay='Sources',
                 kon='All prices and hours were checked on', sss='Frequently asked questions', kk='Source', et=REKLAM['en'], ac='If you buy through these links we earn a commission; your price does not change.',
-                sehir='city guide', dahaca='For the whole city', diger='Other guides', otel='Compare hotel prices (Expedia)',
+                sehir='{s} city guide', dahaca='For the whole city', diger='Other guides', otel='Compare hotel prices (Expedia)',
                 htitle='City Guides by Trip Type: Family, Couple, Budget | VeroTrip', hdesc='Rome with kids, Paris for couples, London on a budget: 3-day plans by trip type, with official ticket rules and real prices.',
                 hgiris='The same city is a different trip with children, with a partner or on a tight budget. Each guide answers the questions of one kind of trip: who pays what, what to do on which day and what to book ahead.')}
 T = tum(T)
@@ -54,7 +54,7 @@ for l in D11:
         for i, (b, ps) in enumerate(m['plan'], 1): gv += f'<h3>{i}. gün: {e(b)}</h3>' if l == 'tr' else f'<h3>{t["gun"].replace("{n}", str(i)).replace("{b}", e(b))}</h3>'; gv += ''.join(f'<p>{e(p)}</p>' for p in ps)
         gv += reklam(g, l) + f'<h2>{t["toplam"]}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in m['toplam'])
         gv += f'<h2>{t["bil"]}</h2><ul>' + ''.join(f'<li>{e(p)}</li>' for p in m['bil']) + '</ul>' + sss_html(t['sss'], m['sss'], t['kk'])
-        gv += f'<p>{t["dahaca"]}: <a href="/{l}/{g["sehir"]}/">{e(m["sehirad"])} {t["sehir"]}</a>. {t["diger"]}: ' + ' · '.join(f'<a href="/{l}/guides/{h["slug"]}/">{e(h[l]["baslik"])}</a>' for h in D['rehber'] if h is not g) + '.</p>'
+        gv += f'<p>{t["dahaca"]}: <a href="/{l}/{g["sehir"]}/">{e(t["sehir"].replace("{s}", m["sehirad"]))}</a>. {t["diger"]}: ' + ' · '.join(f'<a href="/{l}/guides/{h["slug"]}/">{e(h[l]["baslik"])}</a>' for h in D['rehber'] if h is not g) + '.</p>'
         gv += f'<h2>{t["kay"]}</h2><ul class="not">' + ''.join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(a)}</a></li>' for a, u in g['kaynak']) + f'</ul><p class="not">{t["kon"]} {kon}.</p></div>'
         sayfa(R, l, 'guides/' + g['slug'], dict(title=m['title'], desc=m['desc'], baslik=m['baslik'], ana=t['ana'], tip='Article', ust=('guides', t['hub'])), gv, [faq_ld(m['sss'])])
     gv = CSS + f'<p>{e(t["hgiris"])}</p>' + ''.join(f'<div class="arac-kutu"><h2 style="margin-top:0;padding-top:0;border:0"><a href="/{l}/guides/{g["slug"]}/">{e(g[l]["baslik"])}</a></h2><p>{e(g[l]["desc"])}</p><p><a href="/{l}/guides/{g["slug"]}/">{t["oku"]} →</a></p></div>' for g in D['rehber'])

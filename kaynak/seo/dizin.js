@@ -43,7 +43,10 @@ const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'e
 // tr/en'de dizinde kalan ama 9 dilde çevirisi olmayan türler (gövde yalnız tr/en ya da 11 dilde aynı kalıp).
 // 22.12.2026: vize-yesil (Türk yeşil/gri/siyah pasaportu), basvuru ve dogrulayici (Türkiye'den Schengen başvurusu) yalnız Türkiye'de
 // oturanlar içindir; 9 dilde arama karşılığı yok.
-const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogrulayici', 'guides']);
+const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogrulayici', 'guides',
+  // 23.12.2026: 9 dile yeni çevrilen araçlar ve Hakkımızda; dizine açılma kararı SEO thread'inde (Search Console sonucuna göre).
+  'schengen-90-180', 'visa-free-map', 'visa-free-together', 'digital-arrival-cards', 'schengen-visa-refusal-rates', 'daily-country', 'trip-budget',
+  'world-events', 'airport-to-city', 'europe-vignettes', 'city-pass-calculator', 'travel-tools', 'open-visa-data', 'hakkimizda']);
 const tur = p => { const m = p.match(/^\/[a-z]{2}\/([^/]*)/); return m ? m[1].replace(/^(ulke|sihirbaz|basvuru)-[a-z]{2}$/, '$1') : null; };
 const OLCUT = {ulke: 145, sehir: 350};  // kendi metni en az bu kadar kelime (TR+EN ortalaması)
 const kapali = new Set();               // ölçütü geçmeyen rehber sayfaları (4. adım doldurur)

@@ -1,6 +1,6 @@
 # Cep rehberi PDF'leri, 11 dil (22.12.2026): yayın canlıya çıkınca içeriği değişen PDF'leri üretip GitHub sürüm dosyalarına (cep-<dil>) yükler.
 # Site paketi büyümez (Pages sınırı 1 GB) ve yayın PDF'leri beklemez. Ayrıntı: kaynak/rehber/pdf-yukle.js, kaynak/rehber/pdf-uret.js (SURUMLU).
-# Bir koşuda dil başına en çok EN_COK PDF yüklenir (GitHub istek sınırı); kalan varsa koşu kendini yeniden başlatır (saatlik koşu yedektir, kalan yoksa hemen biter).
+# Bir koşuda dil başına en çok EN_COK PDF yüklenir (GitHub istek sınırı); kalan varsa koşu kendini yeniden başlatır (saatlik koşu yedektir).
 name: PDF dilleri
 on:
   workflow_run: { workflows: [Yayin], types: [completed], branches: [main] }
@@ -9,10 +9,22 @@ on:
     inputs:
       diller: { description: "Virgüllü dil listesi (boş: hepsi)", required: false, default: "" }
 permissions: { contents: read }
-concurrency: { group: pdf-dil, cancel-in-progress: false }
+# Grupta tek koşu bekleyebilir, yeni gelen bekleyeni iptal eder. Saatlik koşu ayrı gruptadır: yalnız bakar, gerekiyorsa asıl koşuyu başlatır.
+concurrency: { group: "pdf-dil${{ github.event_name == 'schedule' && '-saatlik' || '' }}", cancel-in-progress: false }
 jobs:
+  saatlik:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          s=$(node kaynak/rehber/pdf-yukle.js saatlik) || exit 1; echo "Kalan iş: $s"
+          case "$s" in devam*) gh workflow run pdf-dil.yml --ref main -f diller="${s#devam }" ;; esac
   plan:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs: { diller: "${{ steps.p.outputs.diller }}" }
@@ -20,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
       - id: p
-        env: { GH_TOKEN: "${{ github.token }}", OLAY: "${{ github.event_name }}", DILLER: "${{ inputs.diller }}" }
+        env: { GH_TOKEN: "${{ github.token }}", DILLER: "${{ inputs.diller }}" }
         run: |
           d=$(node kaynak/rehber/pdf-yukle.js plan) || exit 1
           echo "diller=$d" | tee -a "$GITHUB_OUTPUT"

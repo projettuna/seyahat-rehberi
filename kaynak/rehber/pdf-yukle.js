@@ -1,10 +1,11 @@
 // Cep rehberi PDF'lerini GitHub sürüm dosyalarında tutar (22.12.2026): 11 dilin PDF'i Pages'in 1 GB paket sınırına sığmıyor, sürüm dosyaları ücretsiz ve sınırın dışında.
 // Her dilin bir sürümü var: etiket cep-<dil>, dosya VeroTrip-<iso>[-<şehir>][-tc]-<dil>.pdf (vt.js pdfUrl aynı adı kurar). ozet.json: {ozet: {dosya: içerik özeti}, kalan: n}.
-//   node kaynak/rehber/pdf-yukle.js plan                 (OLAY=schedule: yalnız önceki koşudan işi kalan diller) → iş akışı matrisi için JSON dil listesi
+//   node kaynak/rehber/pdf-yukle.js plan                 → iş akışı matrisi için JSON dil listesi
 //   node kaynak/rehber/pdf-yukle.js eski <dil> <dosya>   sürümde gerçekten duran dosyaların özetleri (pdf-uret.js ESKI)
 //   node kaynak/rehber/pdf-yukle.js yukle <dil> <klasör> klasördeki PDF'leri yükler; aynı adlı dosya ancak yenisi yüklendikten sonra silinir, bağlantı boşta kalmaz
 //   node kaynak/rehber/pdf-yukle.js dizin [dosya]        yayın adımı: hangi ülke hangi dilde eksiksiz yüklü → veri/ulke-rehber/pdf.json; düğme yalnız bunlara bağlanır
 //   node kaynak/rehber/pdf-yukle.js yenile               yeni tamamlanan ülke varsa ve bekleyen dosya kalmadıysa "evet" (iş akışı Yayin'i yeniden başlatır), dosya kaldıysa "devam <diller>" (iş akışı kendini sürdürür)
+//   node kaynak/rehber/pdf-yukle.js saatlik              koşu yokken işi kalan ya da eksik dosyası olan dil varsa "devam <diller>"
 'use strict';
 const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
 const DIL = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'], REPO = process.env.GITHUB_REPOSITORY || 'projettuna/seyahat-rehberi';
@@ -35,13 +36,19 @@ const koy = async (s, ad, veri, tur, eski) => {
 };
 const tamamlar = async () => { const o = {}; for (const l of DIL) { const s = await surum(l), v = new Set(s ? (await dosyalar(s)).map(d => d.name) : []), u = {};
   for (const [iso, d] of beklenen(l)) u[iso] = (u[iso] !== false) && v.has(d); o[l] = Object.keys(u).filter(i => u[i]).sort(); } return o; };
+// Önceki koşudan işi kalan ya da sürümünde dosyası eksik diller. Üretilemeyen birkaç bozuk dosya (en çok 5) koşuyu sonsuza kadar sürdürmesin diye sayılmaz.
+const bekleyenDiller = async () => { const k = []; let yeni = false;
+  for (const x of DIL.filter(dolu)) { const s = await surum(x), a = s ? await dosyalar(s) : [], v = new Set(a.map(d => d.name));
+    if (!((await ozetOku(a)).kalan > 0) && beklenen(x).filter(([, d]) => !v.has(d)).length <= 5) continue;
+    k.push(x); if (a.some(d => /\.pdf$/.test(d.name) && Date.now() - Date.parse(d.created_at) < 36e5)) yeni = true; }
+  return {k, yeni}; };
+const kosular = async (durum, olay) => (await api('/actions/workflows/pdf-dil.yml/runs?per_page=30')).workflow_runs.some(r => String(r.id) !== process.env.GITHUB_RUN_ID && durum.includes(r.status) && (!olay || olay.includes(r.event)));
 const dolu = l => beklenen(l).length > 0;
 
 (async () => {
   const [, , is, l, yer] = process.argv;
   if (is === 'plan') {
-    let d = (process.env.DILLER ? process.env.DILLER.split(',') : DIL).filter(x => DIL.includes(x) && dolu(x));
-    if (process.env.OLAY === 'schedule') { const k = []; for (const x of d) { const s = await surum(x); if (s && (await ozetOku(await dosyalar(s))).kalan > 0) k.push(x); } d = k; }
+    const d = (process.env.DILLER ? process.env.DILLER.split(',') : DIL).filter(x => DIL.includes(x) && dolu(x));
     console.log(JSON.stringify(d));
   } else if (is === 'eski') {
     const s = await surum(l), a = s ? await dosyalar(s) : [], o = (await ozetOku(a)).ozet, v = new Set(a.map(d => d.name)), e = {};
@@ -60,12 +67,14 @@ const dolu = l => beklenen(l).length > 0;
   } else if (is === 'dizin') {
     const o = await tamamlar(); fs.writeFileSync(l || 'veri/ulke-rehber/pdf.json', JSON.stringify(o) + '\n'); console.log('Cep rehberi hazır ülke: ' + DIL.map(x => x + ' ' + o[x].length).join(', '));
   } else if (is === 'yenile') {
-    // Kalan dosya varsa iş akışı o dillerle kendini yeniden başlatır (saatlik koşuyu GitHub geciktirebilir ya da atlayabilir). Son bir saatte hiç PDF yüklenmediyse
-    // (istek sınırı, bozuk dosya) durur; o zaman saatlik koşu dener, art arda boş koşu olmaz.
-    const k = []; let yeni = false;
-    for (const x of DIL) { const s = await surum(x), a = s ? await dosyalar(s) : []; if (!s || !((await ozetOku(a)).kalan > 0)) continue; k.push(x); if (a.some(d => /\.pdf$/.test(d.name) && Date.now() - Date.parse(d.created_at) < 36e5)) yeni = true; }
-    if (k.length) { console.log(yeni ? 'devam ' + k.join(',') : 'hayir'); return; }
+    // Kalan ya da eksik dosya varsa iş akışı o dillerle kendini yeniden başlatır. Son bir saatte hiç PDF yüklenmediyse (istek sınırı, bozuk dosya) durur; o zaman saatlik koşu dener.
+    // Sırada koşu varsa yenisi başlatılmaz: GitHub grupta tek bekleyen tutar, yeni koşu yayın sonrası tam koşuyu iptal ettirir (23.12: 9 dilin PDF'leri bu yüzden üretilmedi).
+    const {k, yeni} = await bekleyenDiller();
+    if (k.length) { const b = await kosular(['pending', 'queued', 'waiting', 'requested']); if (b) console.error('Sırada koşu var, o sürdürür'); console.log(yeni && !b ? 'devam ' + k.join(',') : 'hayir'); return; }
     const o = await tamamlar(), y = await fetch('https://verotrip.com/veri/ulke-rehber/pdf.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     console.log(DIL.some(x => o[x].some(i => !(y[x] || []).includes(i))) ? 'evet' : 'hayir');
+  } else if (is === 'saatlik') {
+    if (await kosular(['pending', 'queued', 'waiting', 'requested', 'in_progress'], ['workflow_run', 'workflow_dispatch'])) { console.log('hayir'); return; }
+    const {k} = await bekleyenDiller(); console.log(k.length ? 'devam ' + k.join(',') : 'hayir');
   } else { console.error('Kullanım için dosyanın başına bakın'); process.exit(2); }
 })().catch(e => { console.error('::error::' + e.message); process.exit(1); });

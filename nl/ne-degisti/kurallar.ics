@@ -20,24 +20,11 @@ URL:https://verotrip.com/nl/ne-degisti/#bg-avro-2026-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:tr-2026-01-02-be-cy@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20260102
-DTEND;VALUE=DATE:20260103
-SUMMARY:Turkije: e-visumregel sinds 2 januari 2026
-DESCRIPTION:De regel geldt sinds deze datum. Verblijfsduur en uitzonderin
- gen staan op de officiële pagina.\nBetrokken paspoorten: Cyprus\nOffici
- ële bron: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\
- nLaatst gecontroleerd: 6 december 2026
-URL:https://verotrip.com/nl/ne-degisti/#tr-2026-01-02-be-cy
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:tr-2026-01-02-bv-cn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260102
 DTEND;VALUE=DATE:20260103
-SUMMARY:Turkije: visumvrije toegang sinds 2 januari 2026
+SUMMARY:Turkije: visumvrije toegang sinds 2 januari 2026 (China)
 DESCRIPTION:De regel geldt sinds deze datum. Verblijfsduur en uitzonderin
  gen staan op de officiële pagina.\nBetrokken paspoorten: China\nOfficië
  le bron: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nL
@@ -141,7 +128,7 @@ UID:tr-2026-12-07-bx-me@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
-SUMMARY:Turkije: visumplicht sinds 7 december 2026
+SUMMARY:Turkije: visumplicht sinds 7 december 2026 (Montenegro)
 DESCRIPTION:De regel geldt sinds deze datum. Verblijfsduur en uitzonderin
  gen staan op de officiële pagina.\nBetrokken paspoorten: Montenegro\nOff
  iciële bron: https://www.mfa.gov.tr/visa-information-for-foreigners.en.m
@@ -171,12 +158,13 @@ UID:al-2026-12-31-v-kw@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Albanië: visumvrije toegang tot en met 31 december 2026
+SUMMARY:Albanië: visumvrije toegang tot en met 31 december 2026 (Koeweit
+ )
 DESCRIPTION:Koeweitse burgers mogen alleen tot en met 31 december 2026 zo
  nder visum inreizen\; vanaf 1 januari 2027 is een visum verplicht.\nBetro
  kken paspoorten: Koeweit\nOfficiële bron: https://en.ata.gov.al/2026/12/
  18/albania-to-end-visa-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\n
- Laatst gecontroleerd: 6 december 2026
+ Laatst gecontroleerd: 22 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#al-2026-12-31-v-kw
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -185,7 +173,7 @@ UID:al-2026-12-31-v-qa@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Albanië: visumvrije toegang tot en met 31 december 2026
+SUMMARY:Albanië: visumvrije toegang tot en met 31 december 2026 (Qatar)
 DESCRIPTION:Qatarese staatsburgers mogen alleen voor toerisme visumvrij b
  innenkomen van 15 april 2026 tot en met 31 december 2026.\nBetrokken pasp
  oorten: Qatar\nOfficiële bron: https://punetejashtme.gov.al/en/regjimi-i
@@ -198,33 +186,13 @@ UID:al-2026-12-31-v-sa@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Albanië: visumvrije toegang tot en met 31 december 2026
+SUMMARY:Albanië: visumvrije toegang tot en met 31 december 2026 (Saoedi-
+ Arabië)
 DESCRIPTION:Saudische burgers mogen van 15 april 2026 tot 31 december 202
  6 alleen voor toerisme zonder visum inreizen.\nBetrokken paspoorten: Saoe
  di-Arabië\nOfficiële bron: https://punetejashtme.gov.al/en/regjimi-i-vi
  zave-per-te-huajt/\nLaatst gecontroleerd: 6 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#al-2026-12-31-v-sa
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:do-pasaport-2026-12@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Dominicaanse Republiek: soepele regel voor paspoortgeldigheid gel
- dt tot deze datum
-DESCRIPTION:Voor toeristen met deze paspoorten volstaat een paspoort dat 
- tijdens het verblijf geldig is. Een verlenging voor 2027 maakt de migrati
- edienst bekend via zijn officiële kanalen.\nBetrokken paspoorten: Argent
- inië\, België\, Brazilië\, Bulgarije\, Canada\, Chili\, Colombia\, Cyp
- rus\, Denemarken\, Duitsland\, Ecuador\, Estland\, Finland\, Frankrijk\, 
- Griekenland\, Hongarije\, Ierland\, Italië\, Kroatië\, Letland\, Litouw
- en\, Luxemburg\, Malta\, Nederland\, Oostenrijk\, Polen\, Portugal\, Roem
- enië\, Slovenië\, Slowakije\, Spanje\, Tsjechië\, Verenigd Koninkrijk\
- , Verenigde Staten\, Zweden\nOfficiële bron: https://migracion.gob.do/fo
- ro/Debate/vigencia-pasaporte-2/?part=8\nLaatst gecontroleerd: 22 december
-  2026
-URL:https://verotrip.com/nl/ne-degisti/#do-pasaport-2026-12
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -234,16 +202,30 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Mongolië: visumvrije toegang tot en met 31 december 2026
 DESCRIPTION:Tijdelijke vrijstelling voor toerisme tot 31 december 2026\; 
- op 22 december 2026 was geen verlenging voor 2027 aangekondigd.\nBetrokke
- n paspoorten: Australië\, België\, Bulgarije\, Cyprus\, Denemarken\, Es
- tland\, Finland\, Frankrijk\, Griekenland\, Hongarije\, IJsland\, Ierland
- \, Italië\, Kroatië\, Letland\, Liechtenstein\, Litouwen\, Luxemburg\, 
- Malta\, Monaco\, Nederland\, Nieuw-Zeeland\, Noorwegen\, Oostenrijk\, Pol
- en\, Portugal\, Roemenië\, Slovenië\, Slowakije\, Spanje\, Tsjechië\, 
- Verenigd Koninkrijk\, Zuid-Korea\, Zweden\, Zwitserland\nOfficiële bron:
-  https://www.immigration.gov.mn/articles/537\nLaatst gecontroleerd: 22 de
- cember 2026
+ op 22 december 2026 was geen verlenging voor 2027 aangekondigd. Verblijf 
+ van maximaal 30 dagen.\nBetrokken paspoorten: Australië\, België\, Bulg
+ arije\, Cyprus\, Denemarken\, Estland\, Finland\, Frankrijk\, Griekenland
+ \, Hongarije\, IJsland\, Ierland\, Italië\, Kroatië\, Letland\, Liechte
+ nstein\, Litouwen\, Luxemburg\, Malta\, Monaco\, Nederland\, Nieuw-Zeelan
+ d\, Noorwegen\, Oostenrijk\, Polen\, Portugal\, Roemenië\, Slovenië\, S
+ lowakije\, Spanje\, Tsjechië\, Verenigd Koninkrijk\, Zweden\, Zwitserlan
+ d\nOfficiële bron: https://www.immigration.gov.mn/articles/537\nLaatst g
+ econtroleerd: 22 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Mongolië: visumvrije toegang tot en met 31 december 2026 (Zuid-K
+ orea)
+DESCRIPTION:Tijdelijke vrijstelling voor toerisme tot 31 december 2026\; 
+ op 22 december 2026 was geen verlenging voor 2027 aangekondigd. Verblijf 
+ van maximaal 90 dagen.\nBetrokken paspoorten: Zuid-Korea\nOfficiële bron
+ : https://en.consul.mn/visa/c/83\nLaatst gecontroleerd: 22 december 2026
+URL:https://verotrip.com/nl/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -251,12 +233,13 @@ UID:my-2026-12-31-v-in@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Maleisië: visumvrije toegang tot en met 31 december 2026
+SUMMARY:Maleisië: visumvrije toegang tot en met 31 december 2026 (India)
 DESCRIPTION:De visumvrijstelling eindigt op 31 december 2026. Vanaf 1 jan
  uari 2027 moet het visum vóór vertrek worden aangevraagd via malaysiavi
- sa.imi.gov.my.\nBetrokken paspoorten: India\nOfficiële bron: https://www
- .kln.gov.my/web/ind_mumbai/post/notice-of-visa-facility-for-indian-nation
- als\nLaatst gecontroleerd: 22 december 2026
+ sa.imi.gov.my. Verblijf van maximaal 30 dagen.\nBetrokken paspoorten: Ind
+ ia\nOfficiële bron: https://www.kln.gov.my/web/ind_mumbai/post/notice-of
+ -visa-facility-for-indian-nationals\nLaatst gecontroleerd: 22 december 20
+ 26
 URL:https://verotrip.com/nl/ne-degisti/#my-2026-12-31-v-in
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -309,7 +292,8 @@ UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:Oekraïne: visumvrije toegang tot en met 30 januari 2027
+SUMMARY:Oekraïne: visumvrije toegang tot en met 30 januari 2027 (Verenig
+ d Koninkrijk)
 DESCRIPTION:Visumvrij tot en met 30 januari 2027: tot 90 dagen binnen een
   periode van 180 dagen (bevestigd door Oekraïne\, volgens GOV.UK).\nBetr
  okken paspoorten: Verenigd Koninkrijk\nOfficiële bron: https://www.gov.u
@@ -352,7 +336,8 @@ UID:az-2027-02-02-v-hk@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
-SUMMARY:Azerbeidzjan: visumvrije toegang tot en met 2 februari 2027
+SUMMARY:Azerbeidzjan: visumvrije toegang tot en met 2 februari 2027 (Hong
+ kong SAR van China\, Macau SAR van China)
 DESCRIPTION:Eenzijdige vrijstelling van 2 februari 2026 tot 2 februari 20
  27\; maximaal 3 inreizen van elk hoogstens 30 dagen.\nBetrokken paspoorte
  n: Hongkong SAR van China\, Macau SAR van China\nOfficiële bron: https:/
@@ -380,7 +365,8 @@ UID:az-2027-07-01-v-jp@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
-SUMMARY:Azerbeidzjan: visumvrije toegang tot en met 1 juli 2027
+SUMMARY:Azerbeidzjan: visumvrije toegang tot en met 1 juli 2027 (Japan\, 
+ Zuid-Korea)
 DESCRIPTION:Eenzijdige vrijstelling van 1 juli 2026 tot 1 juli 2027\; max
  imaal 3 inreizen van elk hoogstens 30 dagen.\nBetrokken paspoorten: Japan
  \, Zuid-Korea\nOfficiële bron: https://mfa.gov.az/en/category/visa/visa-
@@ -395,10 +381,13 @@ DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Kazachstan: elektronische reistoestemming (ETA) wordt verplicht v
  oor visumvrije reizigers
-DESCRIPTION:Vanaf 1 juli 2027 wordt visumvrije reizigers zonder ETA de to
- egang geweigerd. Vraag de ETA minstens 72 uur voor aankomst aan\; ze is 1
- 80 dagen geldig.\nOfficiële bron: https://www.gov.uk/foreign-travel-advi
- ce/kazakhstan/entry-requirements\nLaatst gecontroleerd: 23 december 2026
+DESCRIPTION:Vanaf 1 juli 2027 hebben visumvrije reizigers een ETA nodig\;
+  zonder ETA kan de toegang worden geweigerd. Vraag de ETA minstens 72 uur
+  voor aankomst aan\; ze is 180 dagen geldig. Sommige groepen zijn vrijges
+ teld\, zoals kinderen onder 16\, mensen van 65 en ouder en transitpassagi
+ ers op de luchthaven.\nOfficiële bron: https://www.gov.uk/foreign-travel
+ -advice/kazakhstan/entry-requirements\nLaatst gecontroleerd: 23 december 
+ 2026
 URL:https://verotrip.com/nl/ne-degisti/#kz-eta-2027-07
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -407,12 +396,13 @@ UID:tw-2027-07-31-v-bn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:Taiwan: visumvrije toegang tot en met 31 juli 2027
+SUMMARY:Taiwan: visumvrije toegang tot en met 31 juli 2027 (Brunei\, Fili
+ pijnen\, Thailand)
 DESCRIPTION:De vrijstelling geldt tot en met 31 juli 2027. Toon een hotel
  boeking\, retourticket en voldoende geld\; het paspoort moet minstens 6 m
- aanden geldig zijn.\nBetrokken paspoorten: Brunei\, Filipijnen\, Thailand
- \nOfficiële bron: https://www.boca.gov.tw/cp-149-4486-7785a-2.html\nLaat
- st gecontroleerd: 22 december 2026
+ aanden geldig zijn. Verblijf van maximaal 14 dagen.\nBetrokken paspoorten
+ : Brunei\, Filipijnen\, Thailand\nOfficiële bron: https://www.boca.gov.t
+ w/cp-149-4486-7785a-2.html\nLaatst gecontroleerd: 22 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#tw-2027-07-31-v-bn
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -421,7 +411,8 @@ UID:az-2027-08-01-v-ba@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
-SUMMARY:Azerbeidzjan: visumvrije toegang tot en met 1 augustus 2027
+SUMMARY:Azerbeidzjan: visumvrije toegang tot en met 1 augustus 2027 (Bosn
+ ië en Herzegovina\, Singapore)
 DESCRIPTION:Eenzijdige vrijstelling van 1 augustus 2026 tot 1 augustus 20
  27\; maximaal 3 inreizen van elk hoogstens 30 dagen.\nBetrokken paspoorte
  n: Bosnië en Herzegovina\, Singapore\nOfficiële bron: https://mfa.gov.a
@@ -435,7 +426,7 @@ UID:ru-2027-10-15-v-vn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
-SUMMARY:Rusland: visumvrije toegang tot en met 15 oktober 2027
+SUMMARY:Rusland: visumvrije toegang tot en met 15 oktober 2027 (Vietnam)
 DESCRIPTION:Visumvrij tot 30 dagen met een gewoon Vietnamees paspoort: pr
  ivé- en zakenbezoek\, toerisme\, wetenschappelijke\, culturele\, economi
  sche en sportevenementen\, en doorreis. Voor werk\, studie en verblijf bl
@@ -472,7 +463,8 @@ UID:by-2027-12-31-v-lt@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:Belarus: visumvrije toegang tot en met 31 december 2027
+SUMMARY:Belarus: visumvrije toegang tot en met 31 december 2027 (Letland\
+ , Litouwen\, Polen)
 DESCRIPTION:Visumvrij tot en met 31 december 2027: tot 90 dagen per bezoe
  k en maximaal 90 dagen per kalenderjaar bij binnenkomst via weg- en spoor
  grensovergangen. De afzonderlijke visumvrije regeling via luchthavens bli
@@ -499,19 +491,42 @@ URL:https://verotrip.com/nl/ne-degisti/#cn-parmak-2027-12
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Dominicaanse Republiek: soepele regel voor paspoortgeldigheid gel
+ dt tot deze datum
+DESCRIPTION:Voor toeristen met deze paspoorten volstaat een paspoort dat 
+ tijdens het verblijf geldig is\; de algemene regel is 6 maanden. De migra
+ tiedienst bevestigde de verlenging tot 31 december 2027 in antwoorden op 
+ zijn pagina\, terwijl de hoofdtekst nog 2026 vermeldt. Controleer dit voo
+ r vertrek.\nBetrokken paspoorten: Argentinië\, België\, Brazilië\, Bul
+ garije\, Canada\, Chili\, Colombia\, Cyprus\, Denemarken\, Duitsland\, Ec
+ uador\, Estland\, Finland\, Frankrijk\, Griekenland\, Hongarije\, Ierland
+ \, Italië\, Kroatië\, Letland\, Litouwen\, Luxemburg\, Malta\, Nederlan
+ d\, Oostenrijk\, Polen\, Portugal\, Roemenië\, Slovenië\, Slowakije\, S
+ panje\, Tsjechië\, Verenigd Koninkrijk\, Verenigde Staten\, Zweden\nOffi
+ ciële bron: https://migracion.gob.do/en/dgm-announces-extension-simplify
+ ing-entry-for-tourists-starting-december-1st/\nLaatst gecontroleerd: 23 d
+ ecember 2026
+URL:https://verotrip.com/nl/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kr-2027-12-31-k-at@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Zuid-Korea: vrijstelling van K-ETA tot en met 31 december 2027
 DESCRIPTION:Geen visum nodig. Tot en met 31 december 2027 is geen K-ETA v
- ereist (tijdelijke vrijstelling).\nBetrokken paspoorten: Australië\, Bel
- gië\, Denemarken\, Duitsland\, Finland\, Frankrijk\, Hongkong SAR van Ch
- ina\, Italië\, Japan\, Macau SAR van China\, Nederland\, Nieuw-Zeeland\,
-  Noorwegen\, Oostenrijk\, Polen\, Singapore\, Spanje\, Taiwan\, Verenigd 
- Koninkrijk\, Verenigde Staten\, Zweden\nOfficiële bron: https://www.k-et
- a.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\nLaatst gecontroleer
- d: 22 december 2026
+ ereist (tijdelijke vrijstelling). Verblijf van maximaal 90 dagen.\nBetrok
+ ken paspoorten: Australië\, België\, Denemarken\, Duitsland\, Finland\,
+  Frankrijk\, Hongkong SAR van China\, Italië\, Japan\, Macau SAR van Chi
+ na\, Nederland\, Nieuw-Zeeland\, Noorwegen\, Oostenrijk\, Polen\, Singapo
+ re\, Spanje\, Taiwan\, Verenigd Koninkrijk\, Verenigde Staten\, Zweden\nO
+ fficiële bron: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?b
+ bsSn=332884\nLaatst gecontroleerd: 22 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#kr-2027-12-31-k-at
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -520,7 +535,8 @@ UID:kr-2027-12-31-k-ca@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:Zuid-Korea: vrijstelling van K-ETA tot en met 31 december 2027
+SUMMARY:Zuid-Korea: vrijstelling van K-ETA tot en met 31 december 2027 (C
+ anada)
 DESCRIPTION:Geen visum nodig. Tot en met 31 december 2027 is geen K-ETA v
  ereist (tijdelijke vrijstelling). Verblijf tot 6 maanden.\nBetrokken pasp
  oorten: Canada\nOfficiële bron: https://www.k-eta.go.kr/portal/board/vie
@@ -533,12 +549,12 @@ UID:ru-2027-12-31-v-cn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:Rusland: visumvrije toegang tot en met 31 december 2027
+SUMMARY:Rusland: visumvrije toegang tot en met 31 december 2027 (China)
 DESCRIPTION:Visumvrij tot 30 dagen met een gewoon Chinees paspoort: toeri
  sme\, privé- of zakenbezoek\, wetenschappelijke\, culturele en sporteven
  ementen\, en doorreis. Tijdelijke regeling\, geldig tot en met 31 decembe
- r 2027.\nBetrokken paspoorten: China\nOfficiële bron: https://www.spa.go
- v.sa/en/w2582764\nLaatst gecontroleerd: 22 december 2026
+ r 2027.\nBetrokken paspoorten: China\nOfficiële bron: http://en.kremlin.
+ ru/acts/news/80315\nLaatst gecontroleerd: 22 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#ru-2027-12-31-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -548,12 +564,12 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20280314
 DTEND;VALUE=DATE:20280315
 SUMMARY:Vietnam: visumvrije toegang tot en met 14 maart 2028
-DESCRIPTION:Eenzijdige visumvrijstelling\, tot 14 maart 2028.\nBetrokken 
- paspoorten: Denemarken\, Duitsland\, Finland\, Frankrijk\, Italië\, Japa
- n\, Noorwegen\, Rusland\, Spanje\, Verenigd Koninkrijk\, Zuid-Korea\, Zwe
- den\nOfficiële bron: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-
- 39-s-visa-exemption-list-57163-596.html\nLaatst gecontroleerd: 22 decembe
- r 2026
+DESCRIPTION:Eenzijdige visumvrijstelling\, tot 14 maart 2028. Verblijf va
+ n maximaal 45 dagen.\nBetrokken paspoorten: Denemarken\, Duitsland\, Finl
+ and\, Frankrijk\, Italië\, Japan\, Noorwegen\, Rusland\, Spanje\, Vereni
+ gd Koninkrijk\, Zuid-Korea\, Zweden\nOfficiële bron: https://mofa.gov.vn
+ /tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html\n
+ Laatst gecontroleerd: 22 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#vn-2028-03-14-v-de
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -563,12 +579,12 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20280814
 DTEND;VALUE=DATE:20280815
 SUMMARY:Vietnam: visumvrije toegang tot en met 14 augustus 2028
-DESCRIPTION:Eenzijdige vrijstelling geldig tot 14 augustus 2028.\nBetrokk
- en paspoorten: België\, Bulgarije\, Hongarije\, Kroatië\, Luxemburg\, N
- ederland\, Polen\, Roemenië\, Slovenië\, Slowakije\, Tsjechië\, Zwitse
- rland\nOfficiële bron: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-na
- m-39-s-visa-exemption-list-57163-596.html\nLaatst gecontroleerd: 22 decem
- ber 2026
+DESCRIPTION:Eenzijdige vrijstelling geldig tot 14 augustus 2028. Verblijf
+  van maximaal 45 dagen.\nBetrokken paspoorten: België\, Bulgarije\, Hong
+ arije\, Kroatië\, Luxemburg\, Nederland\, Polen\, Roemenië\, Slovenië\
+ , Slowakije\, Tsjechië\, Zwitserland\nOfficiële bron: https://vietnam.t
+ ravel/plan-your-trip/visa-requirements\nLaatst gecontroleerd: 22 december
+  2026
 URL:https://verotrip.com/nl/ne-degisti/#vn-2028-08-14-v-be
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -577,7 +593,7 @@ UID:br-cn-2028-12@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
-SUMMARY:Brazilië: visumvrije toegang tot en met 31 december 2028
+SUMMARY:Brazilië: visumvrije toegang tot en met 31 december 2028 (China)
 DESCRIPTION:Chinese burgers mogen tot 30 dagen visumvrij blijven voor toe
  risme\, zaken\, familiebezoek en evenementen. De vrijstelling zou eind 20
  26 aflopen en geldt nu tot en met 31 december 2028.\nBetrokken paspoorten

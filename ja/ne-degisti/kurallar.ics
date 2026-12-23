@@ -20,25 +20,11 @@ URL:https://verotrip.com/ja/ne-degisti/#bg-avro-2026-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:tr-2026-01-02-be-cy@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20260102
-DTEND;VALUE=DATE:20260103
-SUMMARY:トルコ：2026年1月2日から電子ビザの規則
-DESCRIPTION:このルールはこの日から適用されています。
- 滞在期間と例外は公式ページに記載されています。\n
- 対象のパスポート: キプロス\n公式情報: https://www.mfa.gov
- .tr/visa-information-for-foreigners.en.mfa\n最終確認: 2026年12月6
- 日
-URL:https://verotrip.com/ja/ne-degisti/#tr-2026-01-02-be-cy
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:tr-2026-01-02-bv-cn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260102
 DTEND;VALUE=DATE:20260103
-SUMMARY:トルコ：2026年1月2日からビザなし入国
+SUMMARY:トルコ：2026年1月2日からビザなし入国（中国）
 DESCRIPTION:このルールはこの日から適用されています。
  滞在期間と例外は公式ページに記載されています。\n
  対象のパスポート: 中国\n公式情報: https://www.mfa.gov.tr/vi
@@ -143,7 +129,8 @@ UID:tr-2026-12-07-bx-me@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
-SUMMARY:トルコ：2026年12月7日からビザが必要
+SUMMARY:トルコ：2026年12月7日からビザが必要（モンテネ
+ グロ）
 DESCRIPTION:このルールはこの日から適用されています。
  滞在期間と例外は公式ページに記載されています。\n
  対象のパスポート: モンテネグロ\n公式情報: https://www.m
@@ -176,12 +163,13 @@ UID:al-2026-12-31-v-kw@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:アルバニア：ビザなし入国は2026年12月31日まで
+SUMMARY:アルバニア：ビザなし入国は2026年12月31日まで（
+ クウェート）
 DESCRIPTION:クウェート国民がビザなしで入国できるのは2
  026年12月31日までです。2027年1月1日からはビザが必要で
  す。\n対象のパスポート: クウェート\n公式情報: https://
  en.ata.gov.al/2026/12/18/albania-to-end-visa-free-entry-for-kuwaiti-citiz
- ens-from-jan-1-2027/\n最終確認: 2026年12月6日
+ ens-from-jan-1-2027/\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#al-2026-12-31-v-kw
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -190,7 +178,8 @@ UID:al-2026-12-31-v-qa@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:アルバニア：ビザなし入国は2026年12月31日まで
+SUMMARY:アルバニア：ビザなし入国は2026年12月31日まで（
+ カタール）
 DESCRIPTION:カタール国民は、観光目的に限り、2026年4月15
  日から2026年12月31日までビザなしで入国できます。\n対
  象のパスポート: カタール\n公式情報: https://punetejashtme.
@@ -203,36 +192,14 @@ UID:al-2026-12-31-v-sa@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:アルバニア：ビザなし入国は2026年12月31日まで
+SUMMARY:アルバニア：ビザなし入国は2026年12月31日まで（
+ サウジアラビア）
 DESCRIPTION:サウジアラビア国民は2026年4月15日から2026年12
  月31日まで、観光目的に限りビザなしで入国できます
  。\n対象のパスポート: サウジアラビア\n公式情報: https
  ://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/\n最終確認: 
  2026年12月6日
 URL:https://verotrip.com/ja/ne-degisti/#al-2026-12-31-v-sa
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:do-pasaport-2026-12@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:ドミニカ共和国：パスポート残存期間の緩和措
- 置はこの日まで
-DESCRIPTION:これらのパスポートを持つ観光客は、滞在中
- 有効であれば足ります。2027年の延長が決まれば、移民
- 当局が公式チャンネルで発表します。\n対象のパスポ
- ート: アイルランド\, アメリカ合衆国\, アルゼンチン\,
-  イギリス\, イタリア\, エクアドル\, エストニア\, オラ
- ンダ\, オーストリア\, カナダ\, キプロス\, ギリシャ\, 
- クロアチア\, コロンビア\, スウェーデン\, スペイン\, 
- スロバキア\, スロベニア\, チェコ\, チリ\, デンマーク\
- , ドイツ\, ハンガリー\, フィンランド\, フランス\, ブ
- ラジル\, ブルガリア\, ベルギー\, ポルトガル\, ポーラ
- ンド\, マルタ\, ラトビア\, リトアニア\, ルクセンブル
- ク\, ルーマニア\n公式情報: https://migracion.gob.do/foro/Debate
- /vigencia-pasaporte-2/?part=8\n最終確認: 2026年12月22日
-URL:https://verotrip.com/ja/ne-degisti/#do-pasaport-2026-12
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -243,18 +210,33 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:モンゴル：ビザなし入国は2026年12月31日まで
 DESCRIPTION:観光目的の一時的な免除は2026年12月31日まで
  。2026年12月22日時点で2027年の延長は発表されていませ
- ん。\n対象のパスポート: アイスランド\, アイルランド
- \, イギリス\, イタリア\, エストニア\, オランダ\, オー
- ストラリア\, オーストリア\, キプロス\, ギリシャ\, ク
- ロアチア\, スイス\, スウェーデン\, スペイン\, スロバ
- キア\, スロベニア\, チェコ\, デンマーク\, ニュージー
- ランド\, ノルウェー\, ハンガリー\, フィンランド\, フ
- ランス\, ブルガリア\, ベルギー\, ポルトガル\, ポーラ
- ンド\, マルタ\, モナコ\, ラトビア\, リトアニア\, リヒ
- テンシュタイン\, ルクセンブルク\, ルーマニア\, 韓国\
- n公式情報: https://www.immigration.gov.mn/articles/537\n最終確認:
-  2026年12月22日
+ ん。滞在は最長30日です。\n対象のパスポート: アイス
+ ランド\, アイルランド\, イギリス\, イタリア\, エスト
+ ニア\, オランダ\, オーストラリア\, オーストリア\, キ
+ プロス\, ギリシャ\, クロアチア\, スイス\, スウェーデ
+ ン\, スペイン\, スロバキア\, スロベニア\, チェコ\, デ
+ ンマーク\, ニュージーランド\, ノルウェー\, ハンガリ
+ ー\, フィンランド\, フランス\, ブルガリア\, ベルギー\
+ , ポルトガル\, ポーランド\, マルタ\, モナコ\, ラトビ
+ ア\, リトアニア\, リヒテンシュタイン\, ルクセンブル
+ ク\, ルーマニア\n公式情報: https://www.immigration.gov.mn/artic
+ les/537\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:モンゴル：ビザなし入国は2026年12月31日まで（韓
+ 国）
+DESCRIPTION:観光目的の一時的な免除は2026年12月31日まで
+ 。2026年12月22日時点で2027年の延長は発表されていませ
+ ん。滞在は最長90日です。\n対象のパスポート: 韓国\n
+ 公式情報: https://en.consul.mn/visa/c/83\n最終確認: 2026年12月2
+ 2日
+URL:https://verotrip.com/ja/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -262,12 +244,14 @@ UID:my-2026-12-31-v-in@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:マレーシア：ビザなし入国は2026年12月31日まで
+SUMMARY:マレーシア：ビザなし入国は2026年12月31日まで（
+ インド）
 DESCRIPTION:ビザ免除は2026年12月31日で終了します。2027年1
  月1日からは渡航前にmalaysiavisa.imi.gov.myでビザを取得す
- る必要があります。\n対象のパスポート: インド\n公式
- 情報: https://www.kln.gov.my/web/ind_mumbai/post/notice-of-visa-facilit
- y-for-indian-nationals\n最終確認: 2026年12月22日
+ る必要があります。滞在は最長30日です。\n対象のパス
+ ポート: インド\n公式情報: https://www.kln.gov.my/web/ind_mumbai
+ /post/notice-of-visa-facility-for-indian-nationals\n最終確認: 2026年
+ 12月22日
 URL:https://verotrip.com/ja/ne-degisti/#my-2026-12-31-v-in
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -320,7 +304,8 @@ UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:ウクライナ：ビザなし入国は2027年1月30日まで
+SUMMARY:ウクライナ：ビザなし入国は2027年1月30日まで（
+ イギリス）
 DESCRIPTION:2027年1月30日までビザ免除：180日間に90日まで
  （ウクライナが確認、GOV.UKによる）。\n対象のパスポ
  ート: イギリス\n公式情報: https://www.gov.uk/foreign-travel-adv
@@ -369,7 +354,8 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:アゼルバイジャン：ビザなし入国は2027年2月2日
- まで
+ まで（中華人民共和国マカオ特別行政区\, 中華人民共
+ 和国香港特別行政区）
 DESCRIPTION:一方的な免除、2026年2月2日から2027年2月2日ま
  で。入国は3回まで、1回30日以内。\n対象のパスポート:
   中華人民共和国マカオ特別行政区\, 中華人民共和国香
@@ -399,7 +385,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:アゼルバイジャン：ビザなし入国は2027年7月1日
- まで
+ まで（日本\, 韓国）
 DESCRIPTION:一方的な免除、2026年7月1日から2027年7月1日ま
  で。入国は3回まで、1回30日以内。\n対象のパスポート:
   日本\, 韓国\n公式情報: https://mfa.gov.az/en/category/visa/visa-
@@ -414,10 +400,13 @@ DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:カザフスタン：ビザ免除の旅行者に電子渡航認
  証（ETA）が必須に
-DESCRIPTION:2027年7月1日から、ETAのないビザ免除旅行者は
- 入国できません。入国の72時間以上前に申請し、認証
- は180日間有効です。\n公式情報: https://www.gov.uk/foreign-tra
- vel-advice/kazakhstan/entry-requirements\n最終確認: 2026年12月23日
+DESCRIPTION:2027年7月1日から、ビザ免除の旅行者にはETAが
+ 必要で、ない場合は入国を拒否されることがあります
+ 。入国の72時間以上前に申請し、認証は180日間有効で
+ す。16歳未満、65歳以上、空港での乗り継ぎ客など、免
+ 除される人もいます。\n公式情報: https://www.gov.uk/foreign-
+ travel-advice/kazakhstan/entry-requirements\n最終確認: 2026年12月23
+ 日
 URL:https://verotrip.com/ja/ne-degisti/#kz-eta-2027-07
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -426,12 +415,14 @@ UID:tw-2027-07-31-v-bn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:台湾：ビザなし入国は2027年7月31日まで
+SUMMARY:台湾：ビザなし入国は2027年7月31日まで（タイ\, 
+ フィリピン\, ブルネイ）
 DESCRIPTION:この免除は2027年7月31日までです。ホテル予約
  、帰国便の航空券、十分な資金の提示が必要で、旅券
- の残存期間は6か月以上必要です。\n対象のパスポート:
-  タイ\, フィリピン\, ブルネイ\n公式情報: https://www.boca.
- gov.tw/cp-149-4486-7785a-2.html\n最終確認: 2026年12月22日
+ の残存期間は6か月以上必要です。滞在は最長14日です
+ 。\n対象のパスポート: タイ\, フィリピン\, ブルネイ\n
+ 公式情報: https://www.boca.gov.tw/cp-149-4486-7785a-2.html\n最終確
+ 認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#tw-2027-07-31-v-bn
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -441,7 +432,7 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:アゼルバイジャン：ビザなし入国は2027年8月1日
- まで
+ まで（シンガポール\, ボスニア・ヘルツェゴビナ）
 DESCRIPTION:一方的な免除、2026年8月1日から2027年8月1日ま
  で。入国は3回まで、1回30日以内。\n対象のパスポート:
   シンガポール\, ボスニア・ヘルツェゴビナ\n公式情報:
@@ -455,7 +446,8 @@ UID:ru-2027-10-15-v-vn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
-SUMMARY:ロシア：ビザなし入国は2027年10月15日まで
+SUMMARY:ロシア：ビザなし入国は2027年10月15日まで（ベト
+ ナム）
 DESCRIPTION:ベトナムの一般旅券で最長30日までビザ不要
  ：訪問、商用、観光、学術・文化・経済・スポーツ行
  事への参加、通過。就労、留学、居住には引き続きビ
@@ -495,7 +487,8 @@ UID:by-2027-12-31-v-lt@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:ベラルーシ：ビザなし入国は2027年12月31日まで
+SUMMARY:ベラルーシ：ビザなし入国は2027年12月31日まで（
+ ポーランド\, ラトビア\, リトアニア）
 DESCRIPTION:2027年12月31日までビザ免除：道路・鉄道の国
  境検問所から入国する場合、1回の滞在は90日まで、暦
  年で合計90日まで。空港経由の別のビザ免除制度も引
@@ -521,21 +514,47 @@ URL:https://verotrip.com/ja/ne-degisti/#cn-parmak-2027-12
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:ドミニカ共和国：パスポート残存期間の緩和措
+ 置はこの日まで
+DESCRIPTION:これらのパスポートを持つ観光客は、滞在中
+ 有効であれば足ります。一般のルールは6か月です。移
+ 民当局は公式ページの返信で2027年12月31日までの延長
+ を認めましたが、本文はまだ2026年のままです。出発前
+ に確認してください。\n対象のパスポート: アイルラン
+ ド\, アメリカ合衆国\, アルゼンチン\, イギリス\, イタ
+ リア\, エクアドル\, エストニア\, オランダ\, オースト
+ リア\, カナダ\, キプロス\, ギリシャ\, クロアチア\, コ
+ ロンビア\, スウェーデン\, スペイン\, スロバキア\, ス
+ ロベニア\, チェコ\, チリ\, デンマーク\, ドイツ\, ハン
+ ガリー\, フィンランド\, フランス\, ブラジル\, ブルガ
+ リア\, ベルギー\, ポルトガル\, ポーランド\, マルタ\, 
+ ラトビア\, リトアニア\, ルクセンブルク\, ルーマニア\
+ n公式情報: https://migracion.gob.do/en/dgm-announces-extension-simpli
+ fying-entry-for-tourists-starting-december-1st/\n最終確認: 2026年12
+ 月23日
+URL:https://verotrip.com/ja/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kr-2027-12-31-k-at@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:韓国：K-ETA免除は2027年12月31日まで
 DESCRIPTION:ビザは不要です。2027年12月31日までK-ETAは不要
- です（一時免除）。\n対象のパスポート: アメリカ合衆
- 国\, イギリス\, イタリア\, オランダ\, オーストラリア\
- , オーストリア\, シンガポール\, スウェーデン\, スペ
- イン\, デンマーク\, ドイツ\, ニュージーランド\, ノル
- ウェー\, フィンランド\, フランス\, ベルギー\, ポーラ
- ンド\, 中華人民共和国マカオ特別行政区\, 中華人民共
- 和国香港特別行政区\, 台湾\, 日本\n公式情報: https://www.
- k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\n最終確認: 2
- 026年12月22日
+ です（一時免除）。滞在は最長90日です。\n対象のパス
+ ポート: アメリカ合衆国\, イギリス\, イタリア\, オラ
+ ンダ\, オーストラリア\, オーストリア\, シンガポール\
+ , スウェーデン\, スペイン\, デンマーク\, ドイツ\, ニ
+ ュージーランド\, ノルウェー\, フィンランド\, フラン
+ ス\, ベルギー\, ポーランド\, 中華人民共和国マカオ特
+ 別行政区\, 中華人民共和国香港特別行政区\, 台湾\, 日
+ 本\n公式情報: https://www.k-eta.go.kr/portal/board/viewboarddetail.d
+ o?bbsSn=332884\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#kr-2027-12-31-k-at
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -544,7 +563,7 @@ UID:kr-2027-12-31-k-ca@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:韓国：K-ETA免除は2027年12月31日まで
+SUMMARY:韓国：K-ETA免除は2027年12月31日まで（カナダ）
 DESCRIPTION:ビザは不要です。2027年12月31日までK-ETAは不要
  です（一時免除）。滞在は6か月まで。\n対象のパスポ
  ート: カナダ\n公式情報: https://www.k-eta.go.kr/portal/board/vie
@@ -557,12 +576,13 @@ UID:ru-2027-12-31-v-cn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:ロシア：ビザなし入国は2027年12月31日まで
+SUMMARY:ロシア：ビザなし入国は2027年12月31日まで（中国
+ ）
 DESCRIPTION:中国の一般旅券で最長30日までビザ不要：観
  光、訪問、商用、学術・文化・スポーツ行事への参加
  、通過。暫定措置で、2027年12月31日まで有効。\n対象の
- パスポート: 中国\n公式情報: https://www.spa.gov.sa/en/w2582764
- \n最終確認: 2026年12月22日
+ パスポート: 中国\n公式情報: http://en.kremlin.ru/acts/news/803
+ 15\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#ru-2027-12-31-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -572,12 +592,13 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20280314
 DTEND;VALUE=DATE:20280315
 SUMMARY:ベトナム：ビザなし入国は2028年3月14日まで
-DESCRIPTION:一方的なビザ免除、2028年3月14日まで。\n対象
- のパスポート: イギリス\, イタリア\, スウェーデン\, 
- スペイン\, デンマーク\, ドイツ\, ノルウェー\, フィン
- ランド\, フランス\, ロシア\, 日本\, 韓国\n公式情報: htt
- ps://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-
- 57163-596.html\n最終確認: 2026年12月22日
+DESCRIPTION:一方的なビザ免除、2028年3月14日まで。滞在は
+ 最長45日です。\n対象のパスポート: イギリス\, イタリ
+ ア\, スウェーデン\, スペイン\, デンマーク\, ドイツ\, 
+ ノルウェー\, フィンランド\, フランス\, ロシア\, 日本\
+ , 韓国\n公式情報: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-na
+ m-39-s-visa-exemption-list-57163-596.html\n最終確認: 2026年12月22
+ 日
 URL:https://verotrip.com/ja/ne-degisti/#vn-2028-03-14-v-de
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -587,13 +608,12 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20280814
 DTEND;VALUE=DATE:20280815
 SUMMARY:ベトナム：ビザなし入国は2028年8月14日まで
-DESCRIPTION:一方的な免除は2028年8月14日まで有効です。\n
- 対象のパスポート: オランダ\, クロアチア\, スイス\, 
- スロバキア\, スロベニア\, チェコ\, ハンガリー\, ブル
- ガリア\, ベルギー\, ポーランド\, ルクセンブルク\, ル
- ーマニア\n公式情報: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/vie
- t-nam-39-s-visa-exemption-list-57163-596.html\n最終確認: 2026年12月
- 22日
+DESCRIPTION:一方的な免除は2028年8月14日まで有効です。滞
+ 在は最長45日です。\n対象のパスポート: オランダ\, ク
+ ロアチア\, スイス\, スロバキア\, スロベニア\, チェコ\
+ , ハンガリー\, ブルガリア\, ベルギー\, ポーランド\, 
+ ルクセンブルク\, ルーマニア\n公式情報: https://vietnam.tr
+ avel/plan-your-trip/visa-requirements\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#vn-2028-08-14-v-be
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -602,7 +622,8 @@ UID:br-cn-2028-12@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
-SUMMARY:ブラジル：ビザなし入国は2028年12月31日まで
+SUMMARY:ブラジル：ビザなし入国は2028年12月31日まで（中
+ 国）
 DESCRIPTION:中国国民は観光、商用、親族訪問、行事のた
  め30日までビザなしで滞在できます。2026年末に終わる
  予定でしたが、2028年12月31日まで延長されました。\n対

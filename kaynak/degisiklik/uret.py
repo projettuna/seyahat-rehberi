@@ -5,7 +5,7 @@ Depo kökünde çalıştırın: python3 kaynak/degisiklik/uret.py
 - Kendiliğinden kayıt: veri/rotalar'daki gecerli_baslangic / gecerli_bitis alanları (vize verisi değişince yeniden çalıştırmak yeter); hangi kaynağın hangi kayda ait olduğu KAY'da.
 - Takvim: /<dil>/ne-degisti/kurallar.ics (webcal aboneliği), haber akışı rss.xml. /ig/ noindex, sitemap'te yok.
 uret.js tüm siteyi yeniden ürettiğinde bu betik ondan sonra yeniden çalıştırılmalı."""
-import collections, datetime, glob, html, json, os, re, sys
+import collections, datetime, glob, html, json, os, re, subprocess, sys
 sys.path.insert(0, 'kaynak/araclar')
 from ortak import sayfa, sitemap, yerel, D11, CSS as ACSS
 SITE = 'https://verotrip.com'; SLUG = 'ne-degisti'; BUGUN = datetime.date.today().isoformat()
@@ -41,14 +41,14 @@ def patch(src, path, lang, title, desc, body, alts=None, noindex=False, ld=None)
 
 # 1) Takvim kayıtları
 # hedef -> kaynak sırası (veri/rotalar/<hedef>.json kaynaklar); (hedef, pasaport) varsa o geçerli
-KAY = {'AL': [0, 1], ('AL', 'KW'): [2], 'AZ': [0], 'BY': [0], 'CN': [1, 2], 'KR': [1], 'MN': [1], 'MY': [5], ('RU', 'CN'): [4], ('RU', 'VN'): [5], 'TR': [0], 'UA': [1], 'VN': [0, 1], 'TW': [0]}
+KAY = {'AL': [0, 1], ('AL', 'KW'): [2], 'AZ': [0], 'BY': [0], 'CN': [1, 2], 'KR': [1], 'MN': [1, 0], ('MN', 'KR'): [0], 'MY': [5], ('RU', 'CN'): [3, 2], ('RU', 'VN'): [5], 'TR': [0], 'UA': [1], 'VN': [0, 1], ('VN', '2028-08-14'): [1], 'TW': [0]}
 EN_KAY = {'https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa': 'Republic of Türkiye Ministry of Foreign Affairs: visa information for foreigners'}
 EK = {('TW', p): '2027-07-31' for p in ('BN', 'PH', 'TH')}  # bitiş günü yalnız notta yazan muafiyet
 gr = collections.OrderedDict()
 for f in sorted(glob.glob('veri/rotalar/??.json')):
     d = json.load(open(f, encoding='utf-8')); h = d['hedef']
     for p, v in sorted((d.get('pasaportlar') or {}).items()):
-        if not isinstance(v, dict) or p == 'MP': continue  # MP ayrı pasaport vermez
+        if not isinstance(v, dict) or p == 'MP' or (h, p) == ('TR', 'CY'): continue  # MP ayrı pasaport vermez; TR-CY'de o gün biten sınırda vizedir, e-vize yeni kural değil
         bit = v.get('gecerli_bitis') or EK.get((h, p)); bas = v.get('gecerli_baslangic')
         if (h, p) in EK and '2027' not in (v.get('not') or {}).get('en', ''): raise SystemExit('%s-%s notu değişmiş, EK listesine bak' % (h, p))
         if not bit and not bas: continue
@@ -56,12 +56,14 @@ for f in sorted(glob.glob('veri/rotalar/??.json')):
         if set(D11) - set(n):  # Türkiye'nin MFA notları yalnız TR+EN; başlangıç kaydında genel cümle yazılır, bitiş kaydı not olmadan girmez
             if bit: raise SystemExit('%s-%s notu 11 dilde değil' % (h, p))
             n = {l: T[l]['ayr'] for l in D11}
-        gr.setdefault((h, bit or bas, 'v' if bit and h != 'KR' else 'k' if bit else {'vizesiz': 'bv', 'evize': 'be', 'vize': 'bx'}[v['durum']], n['en'], tuple(KAY.get((h, p)) or KAY[h])), []).append((p, n, d))
+        gun = str(v.get('sure') or '')  # notta kalış süresi yoksa eklenir
+        if gun.isdigit() and not re.search(r'\b%s days' % gun, n['en']): n = {l: n[l] + ('' if l in ('zh', 'ja') else ' ') + T[l]['sure'].replace('{n}', gun) for l in D11}
+        gr.setdefault((h, bit or bas, 'v' if bit and h != 'KR' else 'k' if bit else {'vizesiz': 'bv', 'evize': 'be', 'vize': 'bx'}[v['durum']], n['en'], tuple(KAY.get((h, p)) or KAY.get((h, bit)) or KAY[h])), []).append((p, n, d))
 KY = []
 for (h, tar, kal, _, ks), g in gr.items():
     n, d = g[0][1], g[0][2]; ps = [x[0] for x in g]
     KY.append(dict(id='-'.join((h, tar, kal, ps[0])).lower(), tarih=tar, tur='vize', ulke=h, p=ps, kal=kal, m=n,
-                   kaynaklar=[dict(d['kaynaklar'][i], ad=EN_KAY.get(d['kaynaklar'][i]['url'], d['kaynaklar'][i]['ad'])) for i in ks], kontrol=d['son_kontrol']))
+                   kaynaklar=[dict(d['kaynaklar'][i], ad=EN_KAY.get(d['kaynaklar'][i]['url'], d['kaynaklar'][i]['ad'])) for i in ks], kontrol=max(d['son_kontrol'], D['vize_kontrol'].get('-'.join((h, tar, kal, ps[0])).lower(), ''))))
 KY += D['kayitlar']
 KY.sort(key=lambda k: (k['tarih'], k['ulke'], k['id']))
 if len({k['id'] for k in KY}) != len(KY): raise SystemExit('aynı kimlikli iki kayıt var')
@@ -73,7 +75,7 @@ AD, TAR = yerel(set(PAS) | {k['ulke'] for k in KY} | {p for k in KY if k['p'] !=
 son_kontrol = max(k['kontrol'] for k in KY)
 def baslik(k, l):
     t = T[l]; c = t['sch'] if k['ulke'] == 'EU' else AD[l][k['ulke']]
-    return c + ('：' if l in ('zh', 'ja') else ': ') + (t[k['kal']].replace('{d}', TAR[l][k['tarih']]) if k.get('kal') else k['b'][l])
+    return c + ('：' if l in ('zh', 'ja') else ': ') + (t[k['kal']].replace('{d}', TAR[l][k['tarih']]) + ((' (%s)' if l not in ('zh', 'ja') else '（%s）') % ', '.join(sorted(AD[l][p] for p in k['p'])) if len(k['p']) < 4 else '') if k.get('kal') else k['b'][l])
 def kayit(k, l):
     t = T[l]; ps = sorted((AD[l][p] for p in k['p'])) if k['p'] != '*' else []
     et = E(t['her']) if k['p'] == '*' else E(', '.join(ps)) if len(ps) <= 8 else '<details><summary>%s %s</summary>%s</details>' % (E(', '.join(ps[:5])), E(t['ve'].replace('{n}', str(len(ps) - 5))), E(', '.join(ps[5:])))
@@ -95,10 +97,8 @@ def kat(s):  # RFC 5545 satır katlama (75 bayt)
         o.append(b[:n].decode()); b = b[n:]
     return '\r\n '.join(o + [b.decode()])
 def kac(s): return s.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
-SIRA = {l: sorted(PAS, key=lambda c: AD[l][c]) for l in D11}
-import subprocess
 SIRA = json.loads(subprocess.run(['node', '-e', 'const [a,p]=JSON.parse(require("fs").readFileSync(0)),o={};for(const l in a)o[l]=[...p].sort((x,y)=>a[l][x].localeCompare(a[l][y],l));console.log(JSON.stringify(o))'], input=json.dumps([AD, PAS]), capture_output=True, text=True, check=True).stdout)
-JS = '''<script>(function(){var U=__U__,LG="__L__",$=function(i){return document.getElementById(i)},P=$("nd-p"),K=[].slice.call(document.querySelectorAll(".nd")),B=new Date().toISOString().slice(0,10);
+JS = '''<script>(function(){var LG="__L__",$=function(i){return document.getElementById(i)},P=$("nd-p"),K=[].slice.call(document.querySelectorAll(".nd")),B=new Date().toISOString().slice(0,10);
 var gec=$("nd-gec");K.forEach(function(k){if(!k.dataset.b&&k.dataset.t<B&&k.parentNode!==gec)gec.insertBefore(k,gec.firstChild)});
 function uy(k){return !P.value||k.dataset.p==="*"||k.dataset.p.split(" ").indexOf(P.value)>=0}
 function s(){var n=0;K.forEach(function(k){var g=uy(k);k.hidden=!g;if(g&&k.parentNode.id==="nd-yak")n++});$("nd-yok").hidden=n>0}
@@ -116,7 +116,7 @@ for l in D11:
     if bel: g += '<h2>%s</h2><div id="nd-bel">%s</div>' % (E(t['bel']), ''.join(kayit(k, l) for k in bel))
     g += '<h2>%s</h2><div id="nd-gec">%s</div>' % (E(t['gec']), ''.join(kayit(k, l) for k in gec))
     g += '<p>%s</p><p class="seo-kaynak">%s: <time datetime="%s">%s</time></p>' % (E(t['not']), E(t['son']), son_kontrol, E(TAR[l][son_kontrol]))
-    g += JS.replace('__U__', '{}').replace('var U={},', 'var ').replace('__L__', l)
+    g += JS.replace('__L__', l)
     sayfa('.', l, SLUG, {**t, 'tip': 'WebPage'}, g, [], diller=D11)
     p = path[1:] + 'index.html'; s = open(p, encoding='utf-8').read()
     s = s.replace('</head>', '<link rel="alternate" type="application/rss+xml" title="%s" href="%srss.xml">\n</head>' % (E(t['baslik']), path), 1); open(p, 'w', encoding='utf-8').write(s)

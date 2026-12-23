@@ -39,8 +39,9 @@ if(p&&h&&p===h){S.appendChild(el("p",U.kendi));return}
 if(h){var k=kural(p,h)}
 if(!h||!a||!z||!b){S.appendChild(el("p",U.eksik))}
 else{var m=enaz(k,a,z),eski=k.y10&&w&&w<ekle(a,-120,"a"),yet=b>=m;
- var no=!yet||eski,bel=!no&&k.r==="k";S.appendChild(el("p",ad(h)+": "+(no?U.no:bel?U.bak:U.ok),"buyuk "+(no?"kotu":bel?"":"iyi")));
+ var no=!yet||eski,ing=p&&p!=="GB"&&k.url.indexOf("www.gov.uk/foreign")>0&&b<ekle(a,6,"a"),bel=!no&&(k.r==="k"||ing);S.appendChild(el("p",ad(h)+": "+(no?U.no:bel?U.bak:U.ok),"buyuk "+(no?"kotu":bel?"":"iyi")));
  if(k.r!=="k")S.appendChild(el("p",U.enaz.replace("{d}",yaz(m)).replace("..",".")));if(eski)S.appendChild(el("p",U.eski));else if(k.y10&&!w)S.appendChild(el("p",U.vgir));if(no)S.appendChild(el("p",U.yen));
+ if(ing&&!no)S.appendChild(el("p",U.gbk));
  if(k.r==="b"||k.r==="z"||k.r==="k")S.appendChild(el("p",U[k.r+"k"]))}
 if(h){var q=el("p",U.kural+": "+(k.ab?U.ab:k.t));S.appendChild(q);var f=el("p","","not");f.appendChild(document.createTextNode(U.kay+": "));var y=el("a",k.url.split("/")[2].replace("www.",""));y.href=k.url;y.target="_blank";y.rel="noopener";f.appendChild(y);f.appendChild(document.createTextNode(" · "+U.kon+": "+yaz(g(k.d))));
  if(V.u.indexOf(h)>=0){f.appendChild(document.createTextNode(" · "));var s=el("a",U.ulke);s.href=["",LG,"ulke-"+h.toLowerCase(),""].join("/");f.appendChild(s)}S.appendChild(f)}
@@ -67,7 +68,7 @@ for l in D11:
     tarih = lambda i: f'<input type="date" id="pg-{i}">'
     v = {'k': {c: {**{a: b for a, b in k.items() if a in ('r', 'n', 'u', 'r2', 'n2', 'u2', 'y10', 'url', 'd')}, 't': kural(k, l) + (AYR.get(l, '; ') + t['sf'].replace('{p}', str(k['p'])) if k.get('p') else '')} for c, k in K.items()},
          'o': {i: {**o, 'k': {**o['k'], 't': kural(o['k'], l)}} for i, o in O.items()}, 'u': UL}
-    u = {k: t[k] for k in 'eksik ters ok no bak enaz yen eski vgir kendi bk zk kk kural kay kon ulke lis lisyok ab'.split()}
+    u = {k: t[k] for k in 'eksik ters ok no bak enaz yen eski vgir kendi bk zk kk kural kay kon ulke lis lisyok ab gbk'.split()}
     js = JS.replace('__V__', json.dumps(v, ensure_ascii=False, separators=(',', ':'))).replace('__U__', json.dumps(u, ensure_ascii=False, separators=(',', ':'))).replace('__L__', l)
     g = CSS + STIL + f'<p class="seo-lede">{e(t["lede"])}</p><div class="arac-kutu"><div class="pg-iki">' + alan('p', t['pas'], f'<select id="pg-p">{opt(PAS)}</select>') + alan('h', t['hed'], f'<select id="pg-h">{opt(K)}</select>') + \
         alan('a', t['gel'], tarih('a')) + alan('z', t['don'], tarih('z')) + alan('b', t['bit'], tarih('b')) + alan('w', t['ver'], tarih('w')) + f'</div><div class="arac-sonuc" id="pg-s" aria-live="polite"><p>{e(t["eksik"])}</p></div></div>'

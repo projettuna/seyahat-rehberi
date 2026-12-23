@@ -20,24 +20,11 @@ URL:https://verotrip.com/it/ne-degisti/#bg-avro-2026-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:tr-2026-01-02-be-cy@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20260102
-DTEND;VALUE=DATE:20260103
-SUMMARY:Turchia: regola sul visto elettronico dal 2 gennaio 2026
-DESCRIPTION:La regola vale da questa data. Durata ed eccezioni sono sulla
-  pagina ufficiale.\nPassaporti interessati: Cipro\nFonte ufficiale: https
- ://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nUltimo controll
- o: 6 dicembre 2026
-URL:https://verotrip.com/it/ne-degisti/#tr-2026-01-02-be-cy
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:tr-2026-01-02-bv-cn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260102
 DTEND;VALUE=DATE:20260103
-SUMMARY:Turchia: ingresso senza visto dal 2 gennaio 2026
+SUMMARY:Turchia: ingresso senza visto dal 2 gennaio 2026 (Cina)
 DESCRIPTION:La regola vale da questa data. Durata ed eccezioni sono sulla
   pagina ufficiale.\nPassaporti interessati: Cina\nFonte ufficiale: https:
  //www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nUltimo controllo
@@ -140,7 +127,7 @@ UID:tr-2026-12-07-bx-me@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
-SUMMARY:Turchia: visto obbligatorio dal 7 dicembre 2026
+SUMMARY:Turchia: visto obbligatorio dal 7 dicembre 2026 (Montenegro)
 DESCRIPTION:La regola vale da questa data. Durata ed eccezioni sono sulla
   pagina ufficiale.\nPassaporti interessati: Montenegro\nFonte ufficiale: 
  https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nUltimo con
@@ -170,12 +157,12 @@ UID:al-2026-12-31-v-kw@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Albania: ingresso senza visto fino al 31 dicembre 2026
+SUMMARY:Albania: ingresso senza visto fino al 31 dicembre 2026 (Kuwait)
 DESCRIPTION:I cittadini kuwaitiani possono entrare senza visto solo fino 
  al 31 dicembre 2026\; dal 1° gennaio 2027 è richiesto il visto.\nPassap
  orti interessati: Kuwait\nFonte ufficiale: https://en.ata.gov.al/2026/12/
  18/albania-to-end-visa-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\n
- Ultimo controllo: 6 dicembre 2026
+ Ultimo controllo: 22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#al-2026-12-31-v-kw
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -184,7 +171,7 @@ UID:al-2026-12-31-v-qa@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Albania: ingresso senza visto fino al 31 dicembre 2026
+SUMMARY:Albania: ingresso senza visto fino al 31 dicembre 2026 (Qatar)
 DESCRIPTION:I cittadini del Qatar possono entrare senza visto\, solo per 
  turismo\, dal 15 aprile 2026 al 31 dicembre 2026.\nPassaporti interessati
  : Qatar\nFonte ufficiale: https://punetejashtme.gov.al/en/regjimi-i-vizav
@@ -197,32 +184,13 @@ UID:al-2026-12-31-v-sa@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Albania: ingresso senza visto fino al 31 dicembre 2026
+SUMMARY:Albania: ingresso senza visto fino al 31 dicembre 2026 (Arabia Sa
+ udita)
 DESCRIPTION:I cittadini sauditi possono entrare senza visto\, solo per tu
  rismo\, dal 15 aprile 2026 al 31 dicembre 2026.\nPassaporti interessati: 
  Arabia Saudita\nFonte ufficiale: https://punetejashtme.gov.al/en/regjimi-
  i-vizave-per-te-huajt/\nUltimo controllo: 6 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#al-2026-12-31-v-sa
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:do-pasaport-2026-12@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Repubblica Dominicana: la regola agevolata sulla validità del pa
- ssaporto vale fino a questa data
-DESCRIPTION:Ai turisti con questi passaporti basta la validità per la du
- rata del soggiorno. L’autorità migratoria annuncerà un’eventuale pr
- oroga per il 2027 sui suoi canali ufficiali.\nPassaporti interessati: Arg
- entina\, Austria\, Belgio\, Brasile\, Bulgaria\, Canada\, Cechia\, Cile\,
-  Cipro\, Colombia\, Croazia\, Danimarca\, Ecuador\, Estonia\, Finlandia\,
-  Francia\, Germania\, Grecia\, Irlanda\, Italia\, Lettonia\, Lituania\, L
- ussemburgo\, Malta\, Paesi Bassi\, Polonia\, Portogallo\, Regno Unito\, R
- omania\, Slovacchia\, Slovenia\, Spagna\, Stati Uniti\, Svezia\, Ungheria
- \nFonte ufficiale: https://migracion.gob.do/foro/Debate/vigencia-pasaport
- e-2/?part=8\nUltimo controllo: 22 dicembre 2026
-URL:https://verotrip.com/it/ne-degisti/#do-pasaport-2026-12
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -232,15 +200,29 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Mongolia: ingresso senza visto fino al 31 dicembre 2026
 DESCRIPTION:Esenzione turistica temporanea fino al 31 dicembre 2026\; al 
- 22 dicembre 2026 non era annunciata alcuna proroga per il 2027.\nPassapor
- ti interessati: Australia\, Austria\, Belgio\, Bulgaria\, Cechia\, Cipro\
- , Corea del Sud\, Croazia\, Danimarca\, Estonia\, Finlandia\, Francia\, G
- recia\, Irlanda\, Islanda\, Italia\, Lettonia\, Liechtenstein\, Lituania\
- , Lussemburgo\, Malta\, Monaco\, Norvegia\, Nuova Zelanda\, Paesi Bassi\,
-  Polonia\, Portogallo\, Regno Unito\, Romania\, Slovacchia\, Slovenia\, S
- pagna\, Svezia\, Svizzera\, Ungheria\nFonte ufficiale: https://www.immigr
- ation.gov.mn/articles/537\nUltimo controllo: 22 dicembre 2026
+ 22 dicembre 2026 non era annunciata alcuna proroga per il 2027. Soggiorno
+  fino a 30 giorni.\nPassaporti interessati: Australia\, Austria\, Belgio\
+ , Bulgaria\, Cechia\, Cipro\, Croazia\, Danimarca\, Estonia\, Finlandia\,
+  Francia\, Grecia\, Irlanda\, Islanda\, Italia\, Lettonia\, Liechtenstein
+ \, Lituania\, Lussemburgo\, Malta\, Monaco\, Norvegia\, Nuova Zelanda\, P
+ aesi Bassi\, Polonia\, Portogallo\, Regno Unito\, Romania\, Slovacchia\, 
+ Slovenia\, Spagna\, Svezia\, Svizzera\, Ungheria\nFonte ufficiale: https:
+ //www.immigration.gov.mn/articles/537\nUltimo controllo: 22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-kr@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Mongolia: ingresso senza visto fino al 31 dicembre 2026 (Corea de
+ l Sud)
+DESCRIPTION:Esenzione turistica temporanea fino al 31 dicembre 2026\; al 
+ 22 dicembre 2026 non era annunciata alcuna proroga per il 2027. Soggiorno
+  fino a 90 giorni.\nPassaporti interessati: Corea del Sud\nFonte ufficial
+ e: https://en.consul.mn/visa/c/83\nUltimo controllo: 22 dicembre 2026
+URL:https://verotrip.com/it/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -248,12 +230,12 @@ UID:my-2026-12-31-v-in@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Malaysia: ingresso senza visto fino al 31 dicembre 2026
+SUMMARY:Malaysia: ingresso senza visto fino al 31 dicembre 2026 (India)
 DESCRIPTION:L’esenzione dal visto termina il 31 dicembre 2026. Dal 1º 
  gennaio 2027 il visto va ottenuto prima della partenza su malaysiavisa.im
- i.gov.my.\nPassaporti interessati: India\nFonte ufficiale: https://www.kl
- n.gov.my/web/ind_mumbai/post/notice-of-visa-facility-for-indian-nationals
- \nUltimo controllo: 22 dicembre 2026
+ i.gov.my. Soggiorno fino a 30 giorni.\nPassaporti interessati: India\nFon
+ te ufficiale: https://www.kln.gov.my/web/ind_mumbai/post/notice-of-visa-f
+ acility-for-indian-nationals\nUltimo controllo: 22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#my-2026-12-31-v-in
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -306,7 +288,8 @@ UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:Ucraina: ingresso senza visto fino al 30 gennaio 2027
+SUMMARY:Ucraina: ingresso senza visto fino al 30 gennaio 2027 (Regno Unit
+ o)
 DESCRIPTION:Senza visto fino al 30 gennaio 2027: fino a 90 giorni in un p
  eriodo di 180 giorni (confermato dall'Ucraina\, secondo GOV.UK).\nPassapo
  rti interessati: Regno Unito\nFonte ufficiale: https://www.gov.uk/foreign
@@ -349,7 +332,8 @@ UID:az-2027-02-02-v-hk@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
-SUMMARY:Azerbaigian: ingresso senza visto fino al 2 febbraio 2027
+SUMMARY:Azerbaigian: ingresso senza visto fino al 2 febbraio 2027 (RAS di
+  Hong Kong\, RAS di Macao)
 DESCRIPTION:Esenzione unilaterale dal 2 febbraio 2026 al 2 febbraio 2027\
  ; fino a 3 ingressi\, ciascuno di massimo 30 giorni.\nPassaporti interess
  ati: RAS di Hong Kong\, RAS di Macao\nFonte ufficiale: https://mfa.gov.az
@@ -376,7 +360,8 @@ UID:az-2027-07-01-v-jp@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
-SUMMARY:Azerbaigian: ingresso senza visto fino al 1 luglio 2027
+SUMMARY:Azerbaigian: ingresso senza visto fino al 1 luglio 2027 (Corea de
+ l Sud\, Giappone)
 DESCRIPTION:Esenzione unilaterale dal 1º luglio 2026 al 1º luglio 2027\
  ; fino a 3 ingressi\, ciascuno di massimo 30 giorni.\nPassaporti interess
  ati: Corea del Sud\, Giappone\nFonte ufficiale: https://mfa.gov.az/en/cat
@@ -391,11 +376,13 @@ DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Kazakistan: l’autorizzazione elettronica (ETA) diventa obbligat
  oria per chi viaggia senza visto
-DESCRIPTION:Dal 1° luglio 2027 chi viaggia senza visto e non ha l’ETA 
- non potrà entrare. La domanda va fatta almeno 72 ore prima dell’ingres
- so\; l’autorizzazione vale 180 giorni.\nFonte ufficiale: https://www.go
- v.uk/foreign-travel-advice/kazakhstan/entry-requirements\nUltimo controll
- o: 23 dicembre 2026
+DESCRIPTION:Dal 1° luglio 2027 chi viaggia senza visto deve avere l’ET
+ A\; senza\, l’ingresso può essere rifiutato. La domanda va fatta almen
+ o 72 ore prima dell’ingresso\; l’autorizzazione vale 180 giorni. Alcu
+ ni gruppi sono esenti\, tra cui i minori di 16 anni\, chi ha 65 anni o pi
+ ù e i passeggeri in transito in aeroporto.\nFonte ufficiale: https://www
+ .gov.uk/foreign-travel-advice/kazakhstan/entry-requirements\nUltimo contr
+ ollo: 23 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#kz-eta-2027-07
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -404,12 +391,14 @@ UID:tw-2027-07-31-v-bn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
-SUMMARY:Taiwan: ingresso senza visto fino al 31 luglio 2027
+SUMMARY:Taiwan: ingresso senza visto fino al 31 luglio 2027 (Brunei\, Fil
+ ippine\, Thailandia)
 DESCRIPTION:L’esenzione vale fino al 31 luglio 2027. Servono prenotazio
  ne alberghiera\, biglietto di ritorno e fondi sufficienti\; il passaporto
-  deve essere valido almeno 6 mesi.\nPassaporti interessati: Brunei\, Fili
- ppine\, Thailandia\nFonte ufficiale: https://www.boca.gov.tw/cp-149-4486-
- 7785a-2.html\nUltimo controllo: 22 dicembre 2026
+  deve essere valido almeno 6 mesi. Soggiorno fino a 14 giorni.\nPassaport
+ i interessati: Brunei\, Filippine\, Thailandia\nFonte ufficiale: https://
+ www.boca.gov.tw/cp-149-4486-7785a-2.html\nUltimo controllo: 22 dicembre 2
+ 026
 URL:https://verotrip.com/it/ne-degisti/#tw-2027-07-31-v-bn
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -418,7 +407,8 @@ UID:az-2027-08-01-v-ba@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
-SUMMARY:Azerbaigian: ingresso senza visto fino al 1 agosto 2027
+SUMMARY:Azerbaigian: ingresso senza visto fino al 1 agosto 2027 (Bosnia e
+ d Erzegovina\, Singapore)
 DESCRIPTION:Esenzione unilaterale dal 1º agosto 2026 al 1º agosto 2027\
  ; fino a 3 ingressi\, ciascuno di massimo 30 giorni.\nPassaporti interess
  ati: Bosnia ed Erzegovina\, Singapore\nFonte ufficiale: https://mfa.gov.a
@@ -432,7 +422,7 @@ UID:ru-2027-10-15-v-vn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
-SUMMARY:Russia: ingresso senza visto fino al 15 ottobre 2027
+SUMMARY:Russia: ingresso senza visto fino al 15 ottobre 2027 (Vietnam)
 DESCRIPTION:Senza visto fino a 30 giorni con passaporto vietnamita ordina
  rio: visite private e d’affari\, turismo\, eventi scientifici\, cultura
  li\, economici e sportivi\, e transito. Per lavoro\, studio e residenza s
@@ -468,7 +458,8 @@ UID:by-2027-12-31-v-lt@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:Bielorussia: ingresso senza visto fino al 31 dicembre 2027
+SUMMARY:Bielorussia: ingresso senza visto fino al 31 dicembre 2027 (Letto
+ nia\, Lituania\, Polonia)
 DESCRIPTION:Senza visto fino al 31 dicembre 2027: fino a 90 giorni per vi
  sita e non più di 90 giorni per anno solare entrando dai valichi di fron
  tiera stradali e ferroviari. Resta in vigore il regime separato di esenzi
@@ -495,18 +486,41 @@ URL:https://verotrip.com/it/ne-degisti/#cn-parmak-2027-12
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:do-pasaport-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Repubblica Dominicana: la regola agevolata sulla validità del pa
+ ssaporto vale fino a questa data
+DESCRIPTION:Ai turisti con questi passaporti basta la validità per la du
+ rata del soggiorno\; la regola generale è di 6 mesi. L’autorità migra
+ toria ha confermato la proroga al 31 dicembre 2027 nelle risposte sulla s
+ ua pagina\, il cui testo principale riporta ancora 2026. Controlla prima 
+ di partire.\nPassaporti interessati: Argentina\, Austria\, Belgio\, Brasi
+ le\, Bulgaria\, Canada\, Cechia\, Cile\, Cipro\, Colombia\, Croazia\, Dan
+ imarca\, Ecuador\, Estonia\, Finlandia\, Francia\, Germania\, Grecia\, Ir
+ landa\, Italia\, Lettonia\, Lituania\, Lussemburgo\, Malta\, Paesi Bassi\
+ , Polonia\, Portogallo\, Regno Unito\, Romania\, Slovacchia\, Slovenia\, 
+ Spagna\, Stati Uniti\, Svezia\, Ungheria\nFonte ufficiale: https://migrac
+ ion.gob.do/en/dgm-announces-extension-simplifying-entry-for-tourists-star
+ ting-december-1st/\nUltimo controllo: 23 dicembre 2026
+URL:https://verotrip.com/it/ne-degisti/#do-pasaport-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kr-2027-12-31-k-at@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Corea del Sud: esenzione dalla K-ETA fino al 31 dicembre 2027
 DESCRIPTION:Non serve il visto. La K-ETA non è richiesta fino al 31 dice
- mbre 2027 (esenzione temporanea).\nPassaporti interessati: Australia\, Au
- stria\, Belgio\, Danimarca\, Finlandia\, Francia\, Germania\, Giappone\, 
- Italia\, Norvegia\, Nuova Zelanda\, Paesi Bassi\, Polonia\, RAS di Hong K
- ong\, RAS di Macao\, Regno Unito\, Singapore\, Spagna\, Stati Uniti\, Sve
- zia\, Taiwan\nFonte ufficiale: https://www.k-eta.go.kr/portal/board/viewb
- oarddetail.do?bbsSn=332884\nUltimo controllo: 22 dicembre 2026
+ mbre 2027 (esenzione temporanea). Soggiorno fino a 90 giorni.\nPassaporti
+  interessati: Australia\, Austria\, Belgio\, Danimarca\, Finlandia\, Fran
+ cia\, Germania\, Giappone\, Italia\, Norvegia\, Nuova Zelanda\, Paesi Bas
+ si\, Polonia\, RAS di Hong Kong\, RAS di Macao\, Regno Unito\, Singapore\
+ , Spagna\, Stati Uniti\, Svezia\, Taiwan\nFonte ufficiale: https://www.k-
+ eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\nUltimo controllo:
+  22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#kr-2027-12-31-k-at
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -515,7 +529,8 @@ UID:kr-2027-12-31-k-ca@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:Corea del Sud: esenzione dalla K-ETA fino al 31 dicembre 2027
+SUMMARY:Corea del Sud: esenzione dalla K-ETA fino al 31 dicembre 2027 (Ca
+ nada)
 DESCRIPTION:Non serve il visto. La K-ETA non è richiesta fino al 31 dice
  mbre 2027 (esenzione temporanea). Soggiorno fino a 6 mesi.\nPassaporti in
  teressati: Canada\nFonte ufficiale: https://www.k-eta.go.kr/portal/board/
@@ -528,12 +543,12 @@ UID:ru-2027-12-31-v-cn@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
-SUMMARY:Russia: ingresso senza visto fino al 31 dicembre 2027
+SUMMARY:Russia: ingresso senza visto fino al 31 dicembre 2027 (Cina)
 DESCRIPTION:Senza visto fino a 30 giorni con passaporto cinese ordinario:
   turismo\, visite private o d’affari\, eventi scientifici\, culturali e
   sportivi\, e transito. Regime temporaneo\, valido fino al 31 dicembre 20
- 27.\nPassaporti interessati: Cina\nFonte ufficiale: https://www.spa.gov.s
- a/en/w2582764\nUltimo controllo: 22 dicembre 2026
+ 27.\nPassaporti interessati: Cina\nFonte ufficiale: http://en.kremlin.ru/
+ acts/news/80315\nUltimo controllo: 22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#ru-2027-12-31-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -543,12 +558,12 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20280314
 DTEND;VALUE=DATE:20280315
 SUMMARY:Vietnam: ingresso senza visto fino al 14 marzo 2028
-DESCRIPTION:Esenzione dal visto unilaterale\, fino al 14 marzo 2028.\nPas
- saporti interessati: Corea del Sud\, Danimarca\, Finlandia\, Francia\, Ge
- rmania\, Giappone\, Italia\, Norvegia\, Regno Unito\, Russia\, Spagna\, S
- vezia\nFonte ufficiale: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-na
- m-39-s-visa-exemption-list-57163-596.html\nUltimo controllo: 22 dicembre 
- 2026
+DESCRIPTION:Esenzione dal visto unilaterale\, fino al 14 marzo 2028. Sogg
+ iorno fino a 45 giorni.\nPassaporti interessati: Corea del Sud\, Danimarc
+ a\, Finlandia\, Francia\, Germania\, Giappone\, Italia\, Norvegia\, Regno
+  Unito\, Russia\, Spagna\, Svezia\nFonte ufficiale: https://mofa.gov.vn/t
+ in-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html\nUl
+ timo controllo: 22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#vn-2028-03-14-v-de
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -558,11 +573,11 @@ DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20280814
 DTEND;VALUE=DATE:20280815
 SUMMARY:Vietnam: ingresso senza visto fino al 14 agosto 2028
-DESCRIPTION:Esenzione unilaterale valida fino al 14 agosto 2028.\nPassapo
- rti interessati: Belgio\, Bulgaria\, Cechia\, Croazia\, Lussemburgo\, Pae
- si Bassi\, Polonia\, Romania\, Slovacchia\, Slovenia\, Svizzera\, Ungheri
- a\nFonte ufficiale: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39
- -s-visa-exemption-list-57163-596.html\nUltimo controllo: 22 dicembre 2026
+DESCRIPTION:Esenzione unilaterale valida fino al 14 agosto 2028. Soggiorn
+ o fino a 45 giorni.\nPassaporti interessati: Belgio\, Bulgaria\, Cechia\,
+  Croazia\, Lussemburgo\, Paesi Bassi\, Polonia\, Romania\, Slovacchia\, S
+ lovenia\, Svizzera\, Ungheria\nFonte ufficiale: https://vietnam.travel/pl
+ an-your-trip/visa-requirements\nUltimo controllo: 22 dicembre 2026
 URL:https://verotrip.com/it/ne-degisti/#vn-2028-08-14-v-be
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -571,7 +586,7 @@ UID:br-cn-2028-12@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
-SUMMARY:Brasile: ingresso senza visto fino al 31 dicembre 2028
+SUMMARY:Brasile: ingresso senza visto fino al 31 dicembre 2028 (Cina)
 DESCRIPTION:I cittadini cinesi possono restare senza visto fino a 30 gior
  ni per turismo\, affari\, visite familiari ed eventi. L’esenzione dovev
  a finire nel 2026 ed è prorogata fino al 31 dicembre 2028.\nPassaporti i

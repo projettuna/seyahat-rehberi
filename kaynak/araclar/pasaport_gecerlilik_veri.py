@@ -44,7 +44,10 @@ YE = 'https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals';
 OKU = {'CO': dict(r='s', o=['c', 6, 'a']), 'MX': dict(r='s', o=['v', 180, 'g']), 'BD': dict(r='k', p=2), 'AF': dict(r='k'), 'CU': dict(r='v', n=6, u='a', r2='c', n2=3, u2='a'), 'CK': dict(r='c', n=6, u='a', p=2),
        'BZ': dict(r='v', n=3, u='a', o=['v', 6, 'a']), 'NP': dict(r='v', n=6, u='a'), 'AD': SCH, 'AR': dict(r='s'), 'LS': dict(r='v', n=90, u='g', p=4)}
 # Başka resmî kaynaktan: [kural, kaynak adresi, kaynağın okunduğu gün]
-ELLE = {'DO': [dict(r='k'), 'https://migracion.gob.do/foro/Debate/vigencia-pasaporte-2/?part=8', '2026-12-22'], 'GB': [dict(r='s'), 'https://www.gov.uk/uk-border-control', '2026-12-23'], 'IE': [dict(r='s'), 'https://www.ireland.com/en-us/help-and-advice/practical-information/visas-and-passports/', '2026-12-22'],
+DGM = 'https://migracion.gob.do/en/dgm-announces-extension-simplifying-entry-for-tourists-starting-december-1st/'; CNF = 'https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202412/t20241224_11516392.htm'
+# DO: aynı DGM sayfasında genel kural 6 ay (başlangıcı yazmıyor, varış alındı); kolaylığın 31.12.2027'ye uzadığı kurumun 3, 11 ve 14.12.2026 cevaplarında (metin hâlâ 2026 diyor).
+# BB: göç idaresi "at least six (6) months" yazıyor (başlangıcı yazmıyor, varış alındı); GOV.UK ve turizm kurumu kalış süresi diyor, sıkı olan yazıldı.
+ELLE = {'DO': [dict(r='v', n=6, u='a'), DGM, '2026-12-23'], 'BB': [dict(r='v', n=6, u='a'), 'https://immigration.gov.bb/pages/visitor.aspx', '2026-12-23'], 'GB': [dict(r='s'), 'https://www.gov.uk/uk-border-control', '2026-12-23'], 'IE': [dict(r='s'), 'https://www.ireland.com/en-us/help-and-advice/practical-information/visas-and-passports/', '2026-12-22'],
         'US': [dict(r='c', n=6, u='a'), FAM, '2026-12-13'], 'MP': [dict(r='c', n=6, u='a'), FAM, '2026-12-13'], 'VA': [SCH, YE, '2026-12-13']}
 # ABD "altı ay kulübü" (9 FAM 403.9-3(B)(2)(f) tablosu): bu pasaportlarda kalış süresince geçerlilik yeter
 KULUP = 'AL AD AO AG AR AM AW AU AT BS BB BE BZ BM BO BA BR BG MM CA CL CO CR CI HR CY CZ DK DM DO EG SV EE ET FM FJ FI FR GA GE DE GR GD GT GN GY HT VA HK HU IS ID IE IN IT JM IL XK LV JP LY LI LB LU MO LT MG MY MK MT MR MV MX MC MU ME MZ MN NL NZ NP NG NO NI PW PA PK PY PE PG PL PT PH RO RU QA SA RS SM SG SK SC ZA KR SI LK KN ES VC SR LC CH TW SE TT TN TH TV UA TR GB UY AE VE ZW UZ'.split()
@@ -72,8 +75,10 @@ for c in AB:
         if {a: K[c].get(a) for a in SCH} != SCH: sys.exit(c + ': Schengen kuralından farklı, elle bak')
         K[c].update(url=YE, d='2026-12-13'); K[c].pop('g')
 MFA = 'https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa'; MD = json.load(open(f'{R}/veri/pasaport/TR.json'))['son_kontrol']
+CNV = sorted(p for p, v in json.load(open(f'{R}/veri/rotalar/CN.json'))['pasaportlar'].items() if v.get('gecerli_bitis') == '2028-12-31' or p == 'BN')  # tek taraflı vizesiz liste
 O = {'ab': dict(p=AB, h=AB + ['AD', 'MC', 'SM', 'VA'], k=dict(r='s', url=YV, d='2026-12-13')), 'abd': dict(p=KULUP, h=['US', 'MP'], k=dict(r='s', url=FAM, d='2026-12-13')),
-     'do': dict(p=[x for x in AB if x not in ('IS', 'LI', 'NO', 'CH')] + 'US CA GB BR CL AR CO EC'.split(), h=['DO'], son='2026-12-31', k=dict(r='s', url=ELLE['DO'][1], d='2026-12-22')),
+     'do': dict(p=[x for x in AB if x not in ('IS', 'LI', 'NO', 'CH')] + 'US CA GB BR CL AR CO EC'.split(), h=['DO'], son='2027-12-31', k=dict(r='s', url=DGM, d='2026-12-23')),
+     'cn': dict(p=CNV, h=['CN'], k=dict(r='s', url=CNF, d='2026-12-23')),  # vizesiz giren pasaportta kalış süresi yeter (Büyükelçilik SSS 7); vize başvurusunda 6 ay
      'tr': dict(p=['TR'], h=['HK', 'MO'], k=dict(r='v', n=6, u='a', url=MFA, d=MD))}
 json.dump({'aciklama': 'Pasaport geçerlilik kuralları; üreten kaynak/araclar/pasaport_gecerlilik_veri.py. GOV.UK içeriği Open Government Licence v3.0.', 'kontrol': BUGUN, 'k': dict(sorted(K.items())), 'o': O}, open(CIK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(K), 'ülke')

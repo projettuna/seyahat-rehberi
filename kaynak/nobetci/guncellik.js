@@ -52,6 +52,11 @@ const DA = path.join(__dirname, "../../veri/araclar");
 for (const f of ["havalimani-ulasim.json", "vinyet.json"]) if (fs.existsSync(path.join(DA, f))) gez(JSON.parse(fs.readFileSync(path.join(DA, f), "utf8")), f.replace(".json", ""), "ARAC");
 // Vize tablosu (veri/rotalar/<hedef>.json): hedefin resmî kaynak adresleri, son_kontrol ve tarihli kurallar
 const DR = path.join(__dirname, "../../veri/rotalar"), rotalar = fs.existsSync(DR) ? fs.readdirSync(DR).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(DR, f), "utf8"))) : [];
+// Pasaport sayfaları vize kaynağının yanında hedefin kendi kontrol tarihini gösterir: veri/pasaport/index.json "kontrol" haritası
+// (kaynak anahtarı → veri/rotalar/<anahtar>.json son_kontrol). --vize-kontrol-yaz haritayı yeniler; yayın paketi kurulurken her seferinde çalışır (yayin.yml), böylece eskimez.
+const PIX = path.join(__dirname, "../../veri/pasaport/index.json"), pixHam = fs.existsSync(PIX) ? fs.readFileSync(PIX, "utf8") : "", pix = pixHam ? JSON.parse(pixHam) : null, PIXSON = pixHam.endsWith("\n");
+const vizeKontrol = () => { const o = {}; for (const k of Object.keys((pix && pix.kaynaklar) || {}).sort()) { const f = path.join(DR, k + ".json"); if (fs.existsSync(f)) { const t = JSON.parse(fs.readFileSync(f, "utf8")).son_kontrol; if (t) o[k] = t; } } return o; };
+if (process.argv.includes("--vize-kontrol-yaz")) { pix.kontrol = vizeKontrol(); fs.writeFileSync(PIX, JSON.stringify(pix, null, 1) + (PIXSON ? "\n" : "")); console.log("kontrol haritası:", Object.keys(pix.kontrol).length, "hedef"); process.exit(0); }
 if (process.argv.includes("--vize-adresler")) { console.log([...new Set(rotalar.flatMap(r => adresler(r.kaynaklar)))].join(" ")); process.exit(0); }
 
 const elle = [], bulgu = [], say = {kayit: kayitlar.length, izlenen: 0, izlenemeyen: 0, okunamayan: 0};

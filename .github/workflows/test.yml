@@ -179,11 +179,11 @@ jobs:
             node kaynak/nobetci/guncellik.js --pr > guncellik.log 2>&1 || k6=1; cat guncellik.log; cat guncellik.log >> "$GITHUB_STEP_SUMMARY"
             # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
             node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
-            # Rehber çevirileri (22.12): rakam, saat, adres ve bağlantılar İngilizcesiyle aynı olmalı
-            node kaynak/rehber/ceviri.js denetle > ceviri.log 2>&1; k10=$?; cat ceviri.log; tail -1 ceviri.log >> "$GITHUB_STEP_SUMMARY"
             wait $um; k8=$?; cat ustmenu.log; cat ustmenu.log >> "$GITHUB_STEP_SUMMARY"
             # Metin kalitesi (22.12): yer tutucu, kaynağı ya da rehberin kendisini anlatan cümle, tek dilde boş metin, uzun cep notu
             node kaynak/test/metin-test.js > metin.log 2>&1; k9=$?; cat metin.log; tail -20 metin.log >> "$GITHUB_STEP_SUMMARY"
+            # Rehber çevirileri (22.12): rakam, saat, adres ve bağlantılar İngilizcesiyle aynı olmalı
+            node kaynak/rehber/ceviri.js denetle > ceviri.log 2>&1; k10=$?; cat ceviri.log; tail -1 ceviri.log >> "$GITHUB_STEP_SUMMARY"
             k=$(( k4 || k6 || k7 || k8 || k9 || k10 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler

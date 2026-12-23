@@ -1,0 +1,580 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VeroTrip//Rule changes//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VeroTrip: 旅行规定变更日历
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:bg-avro-2026-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:保加利亚：货币改为欧元
+DESCRIPTION:保加利亚于2026年1月1日加入欧元区，保加利亚
+ 列弗已停用。\n官方来源: https://www.ecb.europa.eu/euro/changeov
+ er/bulgaria/html/index.en.html\n最近核对: 2026年12月14日
+URL:https://verotrip.com/zh/ne-degisti/#bg-avro-2026-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-be-cy@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:土耳其：自2026年1月2日起适用电子签证规定
+DESCRIPTION:该规定自此日起适用。停留期限和例外情况见
+ 官方页面。\n适用护照: 塞浦路斯\n官方来源: https://www.mf
+ a.gov.tr/visa-information-for-foreigners.en.mfa\n最近核对: 2026年12
+ 月6日
+URL:https://verotrip.com/zh/ne-degisti/#tr-2026-01-02-be-cy
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-bv-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:土耳其：自2026年1月2日起免签入境
+DESCRIPTION:该规定自此日起适用。停留期限和例外情况见
+ 官方页面。\n适用护照: 中国\n官方来源: https://www.mfa.gov.
+ tr/visa-information-for-foreigners.en.mfa\n最近核对: 2026年12月6日
+URL:https://verotrip.com/zh/ne-degisti/#tr-2026-01-02-bv-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gb-eta-ucret-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260408
+DTEND;VALUE=DATE:20260409
+SUMMARY:英国：ETA费用由16英镑升至20英镑
+DESCRIPTION:大多数免签入境的旅客需要此许可，英国和爱
+ 尔兰公民除外。请仅通过gov.uk/eta或官方应用申请，收费
+ 更高的网站并非官方。\n官方来源: https://www.gov.uk/governme
+ nt/publications/visa-regulations-revised-table/home-office-immigration-an
+ d-nationality-fees-8-april-2026\n最近核对: 2026年12月14日
+URL:https://verotrip.com/zh/ne-degisti/#gb-eta-ucret-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ees-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:申根区：边境指纹和照片登记（EES）全面实施
+DESCRIPTION:非欧盟旅客短期停留的出入境现改为电子登记
+ ，不再盖章。首次入境时采集指纹和照片，请在边境预
+ 留更多时间。\n官方来源: https://home-affairs.ec.europa.eu/news/
+ entryexit-system-ees-fully-operational-2026-04-10_en\n最近核对: 2026
+ 年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#ees-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-vergi-2026-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:日本：离境税由1000日元升至3000日元
+DESCRIPTION:每次离开日本均须缴纳，通常计入票价。2岁以
+ 下儿童免付。2026年6月30日前出票的部分机票适用旧税率
+ 。\n官方来源: https://www.mlit.go.jp/kankocho/content/001997101.pdf\
+ n最近核对: 2026年12月16日
+URL:https://verotrip.com/zh/ne-degisti/#jp-vergi-2026-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:th-30gun-2026-09@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:泰国：免签停留缩短至30天
+DESCRIPTION:自2026年9月15日起，免签名单上的护照旅游停留
+ 最多30天。部分有双边协议的护照期限不同，请查看国
+ 家页面。\n官方来源: https://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa
+ _Exemption_Scheme/PR-eng.pdf\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#th-30gun-2026-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:me-vize-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:黑山：五国公民现须办理签证
+DESCRIPTION:持申根国家、美国、英国、爱尔兰、加拿大、
+ 澳大利亚、新西兰或日本的有效签证或居留许可者，可
+ 免签停留最多30天，但不得超过该证件有效期。\n适用护
+ 照: 中国\, 俄罗斯\, 土耳其\, 沙特阿拉伯\, 白俄罗斯\n官
+ 方来源: https://www.gov.me/en/article/montenegro-fully-aligns-its-visa
+ -policy-with-the-european-union-citizens-of-numerous-countries-can-now-ap
+ ply-for-a-montenegrin-visa\n最近核对: 2026年12月14日
+URL:https://verotrip.com/zh/ne-degisti/#me-vize-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-ebola-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:美国：登机前须签署健康声明
+DESCRIPTION:所有飞往美国或在美国转机的旅客须声明过去2
+ 1天内未到过刚果民主共和国。该命令已于2026年12月17日
+ 续期。\n官方来源: https://www.cdc.gov/port-health/legal-authoritie
+ s/attestation-order.html\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#us-ebola-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-12-07-bx-me@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:土耳其：自2026年12月7日起须办签证
+DESCRIPTION:该规定自此日起适用。停留期限和例外情况见
+ 官方页面。\n适用护照: 黑山\n官方来源: https://www.mfa.gov.
+ tr/visa-information-for-foreigners.en.mfa\n最近核对: 2026年12月6日
+URL:https://verotrip.com/zh/ne-degisti/#tr-2026-12-07-bx-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-hainan-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:中国：海南免签入境新增20国
+DESCRIPTION:自2026年12月18日起，持这些护照者（包括纽埃
+ ）可在海南省免签停留最多30天，不适用于中国其他地
+ 区。\n适用护照: 东帝汶\, 圭亚那\, 坦桑尼亚\, 基里巴斯
+ \, 密克罗尼西亚\, 尼加拉瓜\, 尼泊尔\, 巴布亚新几内亚\
+ , 库克群岛\, 摩尔多瓦\, 牙买加\, 特立尼达和多巴哥\, 
+ 玻利维亚\, 瑙鲁\, 瓦努阿图\, 突尼斯\, 约旦\, 老挝\, 赞
+ 比亚\n官方来源: https://www.nia.gov.cn/n794014/n1050181/n1050489/c1
+ 832135/content.html\n最近核对: 2026年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#cn-hainan-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-kw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:阿尔巴尼亚：免签入境至2026年12月31日
+DESCRIPTION:科威特公民仅可在2026年12月31日前（含当日）
+ 免签入境；自2027年1月1日起须办理签证。\n适用护照: 科
+ 威特\n官方来源: https://en.ata.gov.al/2026/12/18/albania-to-end-vis
+ a-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\n最近核对: 2026年
+ 12月6日
+URL:https://verotrip.com/zh/ne-degisti/#al-2026-12-31-v-kw
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-qa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:阿尔巴尼亚：免签入境至2026年12月31日
+DESCRIPTION:卡塔尔公民仅以旅游为目的，可在2026年4月15日
+ 至2026年12月31日期间免签入境。\n适用护照: 卡塔尔\n官
+ 方来源: https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/
+ \n最近核对: 2026年12月6日
+URL:https://verotrip.com/zh/ne-degisti/#al-2026-12-31-v-qa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-sa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:阿尔巴尼亚：免签入境至2026年12月31日
+DESCRIPTION:沙特公民可于2026年4月15日至2026年12月31日期间
+ 免签入境，仅限旅游目的。\n适用护照: 沙特阿拉伯\n官
+ 方来源: https://punetejashtme.gov.al/en/regjimi-i-vizave-per-te-huajt/
+ \n最近核对: 2026年12月6日
+URL:https://verotrip.com/zh/ne-degisti/#al-2026-12-31-v-sa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:do-pasaport-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:多米尼加共和国：护照有效期宽松规定执行至此
+ 日
+DESCRIPTION:持这些护照的游客，护照在停留期间有效即可
+ 。移民局表示，2027年如有延长，将在官方渠道公布。\n
+ 适用护照: 丹麦\, 保加利亚\, 克罗地亚\, 加拿大\, 匈牙
+ 利\, 卢森堡\, 厄瓜多尔\, 哥伦比亚\, 塞浦路斯\, 奥地利\
+ , 巴西\, 希腊\, 德国\, 意大利\, 拉脱维亚\, 捷克\, 斯洛
+ 伐克\, 斯洛文尼亚\, 智利\, 比利时\, 法国\, 波兰\, 爱尔
+ 兰\, 爱沙尼亚\, 瑞典\, 立陶宛\, 罗马尼亚\, 美国\, 芬兰\
+ , 英国\, 荷兰\, 葡萄牙\, 西班牙\, 阿根廷\, 马耳他\n官方
+ 来源: https://migracion.gob.do/foro/Debate/vigencia-pasaporte-2/?part=8
+ \n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#do-pasaport-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:蒙古：免签入境至2026年12月31日
+DESCRIPTION:旅游临时免签有效期至2026年12月31日；截至2026
+ 年12月22日尚未公布2027年延长。\n适用护照: 丹麦\, 保加
+ 利亚\, 克罗地亚\, 冰岛\, 列支敦士登\, 匈牙利\, 卢森堡\
+ , 塞浦路斯\, 奥地利\, 希腊\, 意大利\, 拉脱维亚\, 挪威\,
+  捷克\, 摩纳哥\, 斯洛伐克\, 斯洛文尼亚\, 新西兰\, 比利
+ 时\, 法国\, 波兰\, 澳大利亚\, 爱尔兰\, 爱沙尼亚\, 瑞典\
+ , 瑞士\, 立陶宛\, 罗马尼亚\, 芬兰\, 英国\, 荷兰\, 葡萄
+ 牙\, 西班牙\, 韩国\, 马耳他\n官方来源: https://www.immigrati
+ on.gov.mn/articles/537\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-2026-12-31-v-in@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:马来西亚：免签入境至2026年12月31日
+DESCRIPTION:免签于2026年12月31日结束。自2027年1月1日起，
+ 须在出行前通过malaysiavisa.imi.gov.my取得签证。\n适用护照
+ : 印度\n官方来源: https://www.kln.gov.my/web/ind_mumbai/post/notice
+ -of-visa-facility-for-indian-nationals\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#my-2026-12-31-v-in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aw-trip-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:阿鲁巴：ED Card停用，由TRIP Aruba取代
+DESCRIPTION:非阿鲁巴居民须在trip.aw申请。乘飞机入境者需
+ 付20美元可持续发展费，8岁以下儿童免付。已签发的ED C
+ ard可使用至2027年1月7日。\n官方来源: https://www.aruba.com/us
+ /news/aruba-introduces-trip-aruba-new-travel-authorization-system-replace
+ s-ed-card\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#aw-trip-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mx-ucret-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:墨西哥：访客入境费上调至1158比索
+DESCRIPTION:自2027年1月1日起，无工作许可的访客入境费为1
+ 158墨西哥比索。乘飞机入境者通常已包含在机票价格中
+ 。普通签证费为1639.80比索。\n官方来源: https://dof.gob.mx/n
+ ota_detalle_popup.php?codigo=5803759\n最近核对: 2026年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#mx-ucret-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-adres-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:美国：停留30天及以上的访客须申报地址变更
+DESCRIPTION:自2027年1月8日起，停留30天及以上的外国人（
+ 包括持ESTA者）须在10天内向USCIS申报地址变更。A类和G类
+ 签证持有人除外。\n官方来源: https://content.govdelivery.com/a
+ ccounts/USDHSCIS/bulletins/435b6e7\n最近核对: 2026年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#us-adres-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ua-2027-01-30-v-gb@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:乌克兰：免签入境至2027年1月30日
+DESCRIPTION:免签至2027年1月30日：180天内最多停留90天（乌
+ 克兰已确认，据GOV.UK）。\n适用护照: 英国\n官方来源: ht
+ tps://www.gov.uk/foreign-travel-advice/ukraine/entry-requirements\n最近
+ 核对: 2026年12月11日
+URL:https://verotrip.com/zh/ne-degisti/#ua-2027-01-30-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-guangzhou-2027-02@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:中国：海南免签旅客可经广州白云机场入境
+DESCRIPTION:可免签入境海南最多30天的81国公民，可在广州
+ 白云机场办理入境，并在24小时内乘国内航班前往海南
+ 。免签停留仅限海南省内。\n适用护照: 东帝汶\, 丹麦\, 
+ 乌克兰\, 俄罗斯\, 保加利亚\, 克罗地亚\, 冰岛\, 加拿大\
+ , 匈牙利\, 北马其顿\, 卡塔尔\, 卢森堡\, 印度尼西亚\, 
+ 吉尔吉斯斯坦\, 哈萨克斯坦\, 圭亚那\, 坦桑尼亚\, 基里
+ 巴斯\, 塞尔维亚\, 塞浦路斯\, 墨西哥\, 奥地利\, 密克罗
+ 尼西亚\, 尼加拉瓜\, 尼泊尔\, 巴布亚新几内亚\, 巴西\, 
+ 希腊\, 库克群岛\, 德国\, 意大利\, 拉脱维亚\, 挪威\, 捷
+ 克\, 摩尔多瓦\, 摩纳哥\, 文莱\, 斯洛伐克\, 斯洛文尼亚\
+ , 新加坡\, 新西兰\, 日本\, 智利\, 比利时\, 法国\, 波兰\,
+  波斯尼亚和黑塞哥维那\, 泰国\, 澳大利亚\, 爱尔兰\, 爱
+ 沙尼亚\, 牙买加\, 特立尼达和多巴哥\, 玻利维亚\, 瑙鲁\
+ , 瑞典\, 瑞士\, 瓦努阿图\, 白俄罗斯\, 突尼斯\, 立陶宛\,
+  约旦\, 罗马尼亚\, 美国\, 老挝\, 芬兰\, 英国\, 荷兰\, 菲
+ 律宾\, 葡萄牙\, 西班牙\, 赞比亚\, 越南\, 阿尔巴尼亚\, 
+ 阿拉伯联合酋长国\, 阿根廷\, 韩国\, 马来西亚\, 马耳他\
+ , 黑山\n官方来源: https://www.nia.gov.cn/n794014/n1050181/n1050489/
+ c1832135/content.html\n最近核对: 2026年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#cn-guangzhou-2027-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-02-v-hk@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:阿塞拜疆：免签入境至2027年2月2日
+DESCRIPTION:单方面免签，有效期自2026年2月2日至2027年2月2
+ 日；最多入境3次，每次最多30天。\n适用护照: 中国澳门
+ 特别行政区\, 中国香港特别行政区\n官方来源: https://mfa.
+ gov.az/en/category/visa/visa-free-countries\n最近核对: 2026年12月22
+ 日
+URL:https://verotrip.com/zh/ne-degisti/#az-2027-02-02-v-hk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-15-v-bh@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:阿塞拜疆：免签入境至2027年2月15日
+DESCRIPTION:单方面免签，有效期自2026年2月15日至2027年2月1
+ 5日；最多入境3次，每次最多30天。\n适用护照: 巴林\, 
+ 沙特阿拉伯\, 科威特\, 阿曼\n官方来源: https://mfa.gov.az/en
+ /category/visa/visa-free-countries\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-07-01-v-jp@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:阿塞拜疆：免签入境至2027年7月1日
+DESCRIPTION:单方面免签，有效期自2026年7月1日至2027年7月1
+ 日；最多入境3次，每次最多30天。\n适用护照: 日本\, 韩
+ 国\n官方来源: https://mfa.gov.az/en/category/visa/visa-free-countrie
+ s\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#az-2027-07-01-v-jp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kz-eta-2027-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:哈萨克斯坦：免签旅客须办理电子旅行许可（ETA
+ ）
+DESCRIPTION:自2027年7月1日起，没有ETA的免签旅客将被拒绝
+ 入境。须在入境前至少72小时申请，许可有效期180天。\n
+ 官方来源: https://www.gov.uk/foreign-travel-advice/kazakhstan/entry-r
+ equirements\n最近核对: 2026年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#kz-eta-2027-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tw-2027-07-31-v-bn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:台湾：免签入境至2027年7月31日
+DESCRIPTION:免签有效至2027年7月31日。须出示酒店预订、回
+ 程机票和足够资金，护照有效期至少6个月。\n适用护照:
+  文莱\, 泰国\, 菲律宾\n官方来源: https://www.boca.gov.tw/cp-14
+ 9-4486-7785a-2.html\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#tw-2027-07-31-v-bn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-08-01-v-ba@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:阿塞拜疆：免签入境至2027年8月1日
+DESCRIPTION:单方面免签，有效期自2026年8月1日至2027年8月1
+ 日；最多入境3次，每次最多30天。\n适用护照: 新加坡\, 
+ 波斯尼亚和黑塞哥维那\n官方来源: https://mfa.gov.az/en/categ
+ ory/visa/visa-free-countries\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#az-2027-08-01-v-ba
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-10-15-v-vn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:俄罗斯：免签入境至2027年10月15日
+DESCRIPTION:持越南普通护照可免签停留最多30天：探亲访
+ 友、商务、旅游、科学、文化、经济和体育活动以及过
+ 境。工作、学习和居留仍需签证。临时安排，有效期为2
+ 026年10月15日至2027年10月15日。\n适用护照: 越南\n官方来
+ 源: http://en.kremlin.ru/acts/news/80977\n最近核对: 2026年12月22
+ 日
+URL:https://verotrip.com/zh/ne-degisti/#ru-2027-10-15-v-vn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:白俄罗斯：免签入境至2027年12月31日
+DESCRIPTION:免签至2027年12月31日：经公路和铁路口岸入境
+ ，每次最多停留30天，一个日历年内累计不超过90天。经
+ 机场入境的单独免签制度仍然有效。不适用于外交和公
+ 务护照。\n适用护照: 丹麦\, 保加利亚\, 克罗地亚\, 冰岛
+ \, 列支敦士登\, 匈牙利\, 北马其顿\, 卢森堡\, 圣马力诺\
+ , 塞浦路斯\, 奥地利\, 安道尔\, 希腊\, 德国\, 意大利\, 
+ 挪威\, 捷克\, 摩纳哥\, 斯洛伐克\, 斯洛文尼亚\, 梵蒂冈\
+ , 比利时\, 法国\, 波斯尼亚和黑塞哥维那\, 爱尔兰\, 爱
+ 沙尼亚\, 瑞典\, 瑞士\, 罗马尼亚\, 芬兰\, 英国\, 荷兰\, 
+ 葡萄牙\, 西班牙\, 马耳他\n官方来源: https://mfa.gov.by/en/vi
+ sa/freemove/europe/\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#by-2027-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-lt@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:白俄罗斯：免签入境至2027年12月31日
+DESCRIPTION:免签至2027年12月31日：经公路和铁路口岸入境
+ ，每次最多停留90天，一个日历年内累计不超过90天。经
+ 机场入境的单独免签制度仍然有效。不适用于外交和公
+ 务护照。\n适用护照: 拉脱维亚\, 波兰\, 立陶宛\n官方来
+ 源: https://mfa.gov.by/en/visa/freemove/europe/\n最近核对: 2026年12
+ 月22日
+URL:https://verotrip.com/zh/ne-degisti/#by-2027-12-31-v-lt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-parmak-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:中国：短期签证免采指纹至此日
+DESCRIPTION:申请停留不超过180天的签证无需采集指纹。该
+ 通知来自中国驻英国大使馆，请同时查看您递交申请的
+ 使领馆通知。\n官方来源: https://gb.china-embassy.gov.cn/eng/vis
+ a/notice/202612/t20261212_12078511.htm\n最近核对: 2026年12月21日
+URL:https://verotrip.com/zh/ne-degisti/#cn-parmak-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:韩国：免办K-ETA至2027年12月31日
+DESCRIPTION:无需签证。2027年12月31日前无需K-ETA（临时豁免
+ ）。\n适用护照: 中国澳门特别行政区\, 中国香港特别行
+ 政区\, 丹麦\, 台湾\, 奥地利\, 德国\, 意大利\, 挪威\, 新
+ 加坡\, 新西兰\, 日本\, 比利时\, 法国\, 波兰\, 澳大利亚\
+ , 瑞典\, 美国\, 芬兰\, 英国\, 荷兰\, 西班牙\n官方来源: h
+ ttps://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\n最
+ 近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#kr-2027-12-31-k-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-ca@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:韩国：免办K-ETA至2027年12月31日
+DESCRIPTION:无需签证。2027年12月31日前无需K-ETA（临时豁免
+ ）。可停留最长6个月。\n适用护照: 加拿大\n官方来源: h
+ ttps://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\n最
+ 近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:俄罗斯：免签入境至2027年12月31日
+DESCRIPTION:持中国普通护照可免签停留最多30天：旅游、
+ 探亲访友或商务访问、科学、文化和体育活动以及过境
+ 。临时安排，有效期至2027年12月31日。\n适用护照: 中国\
+ n官方来源: https://www.spa.gov.sa/en/w2582764\n最近核对: 2026年1
+ 2月22日
+URL:https://verotrip.com/zh/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-03-14-v-de@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:越南：免签入境至2028年3月14日
+DESCRIPTION:单方面免签政策，有效期至2028年3月14日。\n适
+ 用护照: 丹麦\, 俄罗斯\, 德国\, 意大利\, 挪威\, 日本\, 
+ 法国\, 瑞典\, 芬兰\, 英国\, 西班牙\, 韩国\n官方来源: htt
+ ps://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-
+ 57163-596.html\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#vn-2028-03-14-v-de
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-08-14-v-be@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280814
+DTEND;VALUE=DATE:20280815
+SUMMARY:越南：免签入境至2028年8月14日
+DESCRIPTION:单方面免签有效期至2028年8月14日。\n适用护照:
+  保加利亚\, 克罗地亚\, 匈牙利\, 卢森堡\, 捷克\, 斯洛伐
+ 克\, 斯洛文尼亚\, 比利时\, 波兰\, 瑞士\, 罗马尼亚\, 荷
+ 兰\n官方来源: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-
+ s-visa-exemption-list-57163-596.html\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#vn-2028-08-14-v-be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:br-cn-2028-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:巴西：免签入境至2028年12月31日
+DESCRIPTION:中国公民可因旅游、商务、探亲和活动免签停
+ 留最多30天。该政策原定2026年底到期，现延长至2028年12
+ 月31日。\n适用护照: 中国\n官方来源: https://www.gov.br/turis
+ mo/pt-br/assuntos/noticias/extensao-da-isencao-reciproca-de-vistos-entre-
+ brasil-e-china-nota-conjunta-mtur-mre\n最近核对: 2026年12月20日
+URL:https://verotrip.com/zh/ne-degisti/#br-cn-2028-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-2028-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:中国：免签入境至2028年12月31日
+DESCRIPTION:对普通护照的单方面免签政策延长至2028年12月3
+ 1日：因经商、旅游、探亲访友、交流访问或过境可停留
+ 不超过30天。\n适用护照: 丹麦\, 乌拉圭\, 俄罗斯\, 保加
+ 利亚\, 克罗地亚\, 冰岛\, 列支敦士登\, 加拿大\, 匈牙利\
+ , 北马其顿\, 卢森堡\, 塞浦路斯\, 奥地利\, 安道尔\, 巴
+ 林\, 巴西\, 希腊\, 德国\, 意大利\, 拉脱维亚\, 挪威\, 摩
+ 纳哥\, 斯洛伐克\, 斯洛文尼亚\, 新西兰\, 日本\, 智利\, 
+ 比利时\, 沙特阿拉伯\, 法国\, 波兰\, 澳大利亚\, 爱尔兰\
+ , 爱沙尼亚\, 瑞典\, 瑞士\, 科威特\, 秘鲁\, 罗马尼亚\, 
+ 芬兰\, 英国\, 荷兰\, 葡萄牙\, 西班牙\, 阿曼\, 阿根廷\, 
+ 韩国\, 马耳他\, 黑山\n官方来源: https://toronto.china-consulat
+ e.gov.cn/eng/zytzxx/202612/t20261202_12071291.htm\n最近核对: 2026年1
+ 2月6日
+URL:https://verotrip.com/zh/ne-degisti/#cn-2028-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

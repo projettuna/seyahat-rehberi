@@ -1,0 +1,613 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VeroTrip//Rule changes//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VeroTrip: Kalender der Regeländerungen
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:bg-avro-2026-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Bulgarien: die Währung ist jetzt der Euro
+DESCRIPTION:Bulgarien ist seit dem 1. Januar 2026 im Euroraum. Der bulgar
+ ische Lew wird nicht mehr verwendet.\nAmtliche Quelle: https://www.ecb.eu
+ ropa.eu/euro/changeover/bulgaria/html/index.en.html\nZuletzt geprüft: 14
+ . Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#bg-avro-2026-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-be-cy@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:Türkei: E-Visum-Regel seit 2. Januar 2026
+DESCRIPTION:Die Regel gilt seit diesem Tag. Aufenthaltsdauer und Ausnahme
+ n stehen auf der amtlichen Seite.\nBetroffene Pässe: Zypern\nAmtliche Qu
+ elle: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nZule
+ tzt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#tr-2026-01-02-be-cy
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-01-02-bv-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:Türkei: visumfreie Einreise seit 2. Januar 2026
+DESCRIPTION:Die Regel gilt seit diesem Tag. Aufenthaltsdauer und Ausnahme
+ n stehen auf der amtlichen Seite.\nBetroffene Pässe: China\nAmtliche Que
+ lle: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\nZulet
+ zt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#tr-2026-01-02-bv-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gb-eta-ucret-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260408
+DTEND;VALUE=DATE:20260409
+SUMMARY:Vereinigtes Königreich: ETA-Gebühr von 16 auf 20 Pfund gestiege
+ n
+DESCRIPTION:Die meisten visumfreien Reisenden brauchen diese Genehmigung\
+ , britische und irische Staatsangehörige nicht. Beantrage sie nur auf go
+ v.uk/eta oder in der offiziellen App. Teurere Seiten sind nicht amtlich.\
+ nAmtliche Quelle: https://www.gov.uk/government/publications/visa-regulat
+ ions-revised-table/home-office-immigration-and-nationality-fees-8-april-2
+ 026\nZuletzt geprüft: 14. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#gb-eta-ucret-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ees-2026-04@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260411
+SUMMARY:Schengen-Raum: Erfassung von Fingerabdruck und Foto an der Grenze
+  (EES) läuft vollständig
+DESCRIPTION:Ein- und Ausreisen von Kurzbesuchern von außerhalb der EU we
+ rden digital erfasst statt gestempelt. Bei der ersten Einreise werden Fin
+ gerabdrücke und ein Foto aufgenommen\; plane mehr Zeit an der Grenze ein
+ .\nAmtliche Quelle: https://home-affairs.ec.europa.eu/news/entryexit-syst
+ em-ees-fully-operational-2026-04-10_en\nZuletzt geprüft: 23. Dezember 20
+ 26
+URL:https://verotrip.com/de/ne-degisti/#ees-2026-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-vergi-2026-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:Japan: Ausreisesteuer von 1.000 auf 3.000 Yen gestiegen
+DESCRIPTION:Die Steuer fällt bei jeder Ausreise aus Japan an und ist mei
+ st im Ticketpreis enthalten. Kinder unter 2 Jahren zahlen nicht. Für bes
+ timmte bis 30. Juni 2026 ausgestellte Tickets gilt der alte Satz.\nAmtlic
+ he Quelle: https://www.mlit.go.jp/kankocho/content/001997101.pdf\nZuletzt
+  geprüft: 16. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#jp-vergi-2026-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:th-30gun-2026-09@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Thailand: visumfreier Aufenthalt auf 30 Tage verkürzt
+DESCRIPTION:Seit dem 15. September 2026 dürfen Pässe auf der Befreiungs
+ liste höchstens 30 Tage für Tourismus bleiben. Bei manchen Pässen mit 
+ Abkommen gilt eine andere Dauer\; siehe Länderseite.\nAmtliche Quelle: h
+ ttps://image.mfa.go.th/mfa/0/TkZZJfspCP/Visa_Exemption_Scheme/PR-eng.pdf\
+ nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#th-30gun-2026-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:me-vize-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Montenegro: Visumpflicht für Bürger von fünf Ländern
+DESCRIPTION:Mit gültigem Visum oder Aufenthaltstitel eines Schengen-Staa
+ ts\, der USA\, des Vereinigten Königreichs\, Irlands\, Kanadas\, Austral
+ iens\, Neuseelands oder Japans sind bis zu 30 Tage ohne Visum möglich\, 
+ höchstens bis zum Ablauf des Dokuments.\nBetroffene Pässe: Belarus\, Ch
+ ina\, Russland\, Saudi-Arabien\, Türkei\nAmtliche Quelle: https://www.go
+ v.me/en/article/montenegro-fully-aligns-its-visa-policy-with-the-european
+ -union-citizens-of-numerous-countries-can-now-apply-for-a-montenegrin-vis
+ a\nZuletzt geprüft: 14. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#me-vize-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-ebola-2026-11@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:Vereinigte Staaten: Gesundheitserklärung vor dem Einsteigen nöt
+ ig
+DESCRIPTION:Alle\, die in die USA fliegen oder dort umsteigen\, erklären
+ \, dass sie in den letzten 21 Tagen nicht in der Demokratischen Republik 
+ Kongo waren. Die Anordnung wurde am 17. Dezember 2026 erneuert.\nAmtliche
+  Quelle: https://www.cdc.gov/port-health/legal-authorities/attestation-or
+ der.html\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#us-ebola-2026-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tr-2026-12-07-bx-me@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Türkei: Visumpflicht seit 7. Dezember 2026
+DESCRIPTION:Die Regel gilt seit diesem Tag. Aufenthaltsdauer und Ausnahme
+ n stehen auf der amtlichen Seite.\nBetroffene Pässe: Montenegro\nAmtlich
+ e Quelle: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa\n
+ Zuletzt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#tr-2026-12-07-bx-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-hainan-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:China: Hainan öffnet die visumfreie Einreise für 20 weitere Lä
+ nder
+DESCRIPTION:Seit dem 18. Dezember 2026 dürfen Inhaber dieser Pässe (auc
+ h Niue) bis zu 30 Tage visumfrei in der Provinz Hainan bleiben. Für das 
+ übrige China gilt das nicht.\nBetroffene Pässe: Bolivien\, Cookinseln\,
+  Guyana\, Jamaika\, Jordanien\, Kiribati\, Laos\, Mikronesien\, Nauru\, N
+ epal\, Nicaragua\, Papua-Neuguinea\, Republik Moldau\, Sambia\, Tansania\
+ , Timor-Leste\, Trinidad und Tobago\, Tunesien\, Vanuatu\nAmtliche Quelle
+ : https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html\
+ nZuletzt geprüft: 23. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#cn-hainan-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-kw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Albanien: visumfreie Einreise bis 31. Dezember 2026
+DESCRIPTION:Kuwaitische Staatsangehörige können nur bis 31. Dezember 20
+ 26 visumfrei einreisen\; ab dem 1. Januar 2027 ist ein Visum erforderlich
+ .\nBetroffene Pässe: Kuwait\nAmtliche Quelle: https://en.ata.gov.al/2026
+ /12/18/albania-to-end-visa-free-entry-for-kuwaiti-citizens-from-jan-1-202
+ 7/\nZuletzt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#al-2026-12-31-v-kw
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-qa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Albanien: visumfreie Einreise bis 31. Dezember 2026
+DESCRIPTION:Katarische Staatsangehörige dürfen nur zu touristischen Zwe
+ cken vom 15. April 2026 bis 31. Dezember 2026 visumfrei einreisen.\nBetro
+ ffene Pässe: Katar\nAmtliche Quelle: https://punetejashtme.gov.al/en/reg
+ jimi-i-vizave-per-te-huajt/\nZuletzt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#al-2026-12-31-v-qa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:al-2026-12-31-v-sa@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Albanien: visumfreie Einreise bis 31. Dezember 2026
+DESCRIPTION:Saudische Staatsangehörige dürfen vom 15. April 2026 bis 31
+ . Dezember 2026 nur zu touristischen Zwecken visumfrei einreisen.\nBetrof
+ fene Pässe: Saudi-Arabien\nAmtliche Quelle: https://punetejashtme.gov.al
+ /en/regjimi-i-vizave-per-te-huajt/\nZuletzt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#al-2026-12-31-v-sa
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:do-pasaport-2026-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Dominikanische Republik: erleichterte Regel zur Passgültigkeit g
+ ilt bis zu diesem Tag
+DESCRIPTION:Für Touristen mit diesen Pässen genügt ein Pass\, der wäh
+ rend des Aufenthalts gültig ist. Eine Verlängerung für 2027 will die M
+ igrationsbehörde auf ihren offiziellen Kanälen bekannt geben.\nBetroffe
+ ne Pässe: Argentinien\, Belgien\, Brasilien\, Bulgarien\, Chile\, Deutsc
+ hland\, Dänemark\, Ecuador\, Estland\, Finnland\, Frankreich\, Griechenl
+ and\, Irland\, Italien\, Kanada\, Kolumbien\, Kroatien\, Lettland\, Litau
+ en\, Luxemburg\, Malta\, Niederlande\, Polen\, Portugal\, Rumänien\, Sch
+ weden\, Slowakei\, Slowenien\, Spanien\, Tschechien\, Ungarn\, Vereinigte
+  Staaten\, Vereinigtes Königreich\, Zypern\, Österreich\nAmtliche Quell
+ e: https://migracion.gob.do/foro/Debate/vigencia-pasaporte-2/?part=8\nZul
+ etzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#do-pasaport-2026-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2026-12-31-v-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Mongolei: visumfreie Einreise bis 31. Dezember 2026
+DESCRIPTION:Befristete touristische Befreiung bis 31. Dezember 2026\; ein
+ e Verlängerung für 2027 war am 22. Dezember 2026 nicht angekündigt.\nB
+ etroffene Pässe: Australien\, Belgien\, Bulgarien\, Dänemark\, Estland\
+ , Finnland\, Frankreich\, Griechenland\, Irland\, Island\, Italien\, Kroa
+ tien\, Lettland\, Liechtenstein\, Litauen\, Luxemburg\, Malta\, Monaco\, 
+ Neuseeland\, Niederlande\, Norwegen\, Polen\, Portugal\, Rumänien\, Schw
+ eden\, Schweiz\, Slowakei\, Slowenien\, Spanien\, Südkorea\, Tschechien\
+ , Ungarn\, Vereinigtes Königreich\, Zypern\, Österreich\nAmtliche Quell
+ e: https://www.immigration.gov.mn/articles/537\nZuletzt geprüft: 22. Dez
+ ember 2026
+URL:https://verotrip.com/de/ne-degisti/#mn-2026-12-31-v-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-2026-12-31-v-in@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Malaysia: visumfreie Einreise bis 31. Dezember 2026
+DESCRIPTION:Die Visumbefreiung endet am 31. Dezember 2026. Ab 1. Januar 2
+ 027 muss das Visum vor der Reise über malaysiavisa.imi.gov.my beantragt 
+ werden.\nBetroffene Pässe: Indien\nAmtliche Quelle: https://www.kln.gov.
+ my/web/ind_mumbai/post/notice-of-visa-facility-for-indian-nationals\nZule
+ tzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#my-2026-12-31-v-in
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aw-trip-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Aruba: die ED Card endet\, TRIP Aruba ersetzt sie
+DESCRIPTION:Wer nicht auf Aruba wohnt\, beantragt die Genehmigung auf tri
+ p.aw. Fluggäste zahlen 20 US-Dollar Nachhaltigkeitsgebühr\, Kinder unte
+ r 8 Jahren nicht. Bereits ausgestellte ED Cards gelten bis zum 7. Januar 
+ 2027.\nAmtliche Quelle: https://www.aruba.com/us/news/aruba-introduces-tr
+ ip-aruba-new-travel-authorization-system-replaces-ed-card\nZuletzt geprü
+ ft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#aw-trip-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mx-ucret-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Mexiko: Einreisegebühr für Besucher steigt auf 1.158 Pesos
+DESCRIPTION:Ab dem 1. Januar 2027 beträgt die Gebühr für Besucher ohne
+  Arbeitserlaubnis 1.158 mexikanische Pesos. Bei Flugreisen ist sie meist 
+ im Ticketpreis enthalten. Die Gebühr für ein normales Visum beträgt da
+ nn 1.639\,80 Pesos.\nAmtliche Quelle: https://dof.gob.mx/nota_detalle_pop
+ up.php?codigo=5803759\nZuletzt geprüft: 23. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#mx-ucret-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-adres-2027-01@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Vereinigte Staaten: Besucher mit 30 Tagen Aufenthalt oder mehr m
+ üssen Adressänderungen melden
+DESCRIPTION:Ab dem 8. Januar 2027 müssen Ausländer\, die 30 Tage oder l
+ änger bleiben\, auch mit ESTA\, eine Adressänderung binnen 10 Tagen der
+  USCIS melden. Inhaber von A- und G-Visa sind ausgenommen.\nAmtliche Quel
+ le: https://content.govdelivery.com/accounts/USDHSCIS/bulletins/435b6e7\n
+ Zuletzt geprüft: 23. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#us-adres-2027-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ua-2027-01-30-v-gb@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Ukraine: visumfreie Einreise bis 30. Januar 2027
+DESCRIPTION:Visumfrei bis 30. Januar 2027: bis zu 90 Tage innerhalb von 1
+ 80 Tagen (von der Ukraine bestätigt\, laut GOV.UK).\nBetroffene Pässe: 
+ Vereinigtes Königreich\nAmtliche Quelle: https://www.gov.uk/foreign-trav
+ el-advice/ukraine/entry-requirements\nZuletzt geprüft: 11. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#ua-2027-01-30-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-guangzhou-2027-02@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:China: visumfreie Reisende nach Hainan können auch über Guangzh
+ ou einreisen
+DESCRIPTION:Bürger der 81 Länder\, die bis zu 30 Tage visumfrei nach Ha
+ inan dürfen\, können am Flughafen Guangzhou Baiyun einreisen und binnen
+  24 Stunden per Inlandsflug nach Hainan weiterreisen. Visumfrei ist nur d
+ ie Provinz Hainan.\nBetroffene Pässe: Albanien\, Argentinien\, Australie
+ n\, Belarus\, Belgien\, Bolivien\, Bosnien und Herzegowina\, Brasilien\, 
+ Brunei Darussalam\, Bulgarien\, Chile\, Cookinseln\, Deutschland\, Dänem
+ ark\, Estland\, Finnland\, Frankreich\, Griechenland\, Guyana\, Indonesie
+ n\, Irland\, Island\, Italien\, Jamaika\, Japan\, Jordanien\, Kanada\, Ka
+ sachstan\, Katar\, Kirgisistan\, Kiribati\, Kroatien\, Laos\, Lettland\, 
+ Litauen\, Luxemburg\, Malaysia\, Malta\, Mexiko\, Mikronesien\, Monaco\, 
+ Montenegro\, Nauru\, Nepal\, Neuseeland\, Nicaragua\, Niederlande\, Nordm
+ azedonien\, Norwegen\, Papua-Neuguinea\, Philippinen\, Polen\, Portugal\,
+  Republik Moldau\, Rumänien\, Russland\, Sambia\, Schweden\, Schweiz\, S
+ erbien\, Singapur\, Slowakei\, Slowenien\, Spanien\, Südkorea\, Tansania
+ \, Thailand\, Timor-Leste\, Trinidad und Tobago\, Tschechien\, Tunesien\,
+  Ukraine\, Ungarn\, Vanuatu\, Vereinigte Arabische Emirate\, Vereinigte S
+ taaten\, Vereinigtes Königreich\, Vietnam\, Zypern\, Österreich\nAmtlic
+ he Quelle: https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/cont
+ ent.html\nZuletzt geprüft: 23. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#cn-guangzhou-2027-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-02-v-hk@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Aserbaidschan: visumfreie Einreise bis 2. Februar 2027
+DESCRIPTION:Einseitige Befreiung vom 2. Februar 2026 bis 2. Februar 2027\
+ ; bis zu 3 Einreisen mit je höchstens 30 Tagen.\nBetroffene Pässe: Sond
+ erverwaltungsregion Hongkong\, Sonderverwaltungsregion Macau\nAmtliche Qu
+ elle: https://mfa.gov.az/en/category/visa/visa-free-countries\nZuletzt ge
+ prüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#az-2027-02-02-v-hk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-02-15-v-bh@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Aserbaidschan: visumfreie Einreise bis 15. Februar 2027
+DESCRIPTION:Einseitige Befreiung vom 15. Februar 2026 bis 15. Februar 202
+ 7\; bis zu 3 Einreisen mit je höchstens 30 Tagen.\nBetroffene Pässe: Ba
+ hrain\, Kuwait\, Oman\, Saudi-Arabien\nAmtliche Quelle: https://mfa.gov.a
+ z/en/category/visa/visa-free-countries\nZuletzt geprüft: 22. Dezember 20
+ 26
+URL:https://verotrip.com/de/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-07-01-v-jp@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Aserbaidschan: visumfreie Einreise bis 1. Juli 2027
+DESCRIPTION:Einseitige Befreiung vom 1. Juli 2026 bis 1. Juli 2027\; bis 
+ zu 3 Einreisen mit je höchstens 30 Tagen.\nBetroffene Pässe: Japan\, S
+ üdkorea\nAmtliche Quelle: https://mfa.gov.az/en/category/visa/visa-free-
+ countries\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#az-2027-07-01-v-jp
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kz-eta-2027-07@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Kasachstan: elektronische Reisegenehmigung (ETA) wird für visumf
+ reie Reisende Pflicht
+DESCRIPTION:Ab dem 1. Juli 2027 wird visumfreien Reisenden ohne ETA die E
+ inreise verweigert. Der Antrag muss mindestens 72 Stunden vor der Einreis
+ e gestellt werden\, die Genehmigung gilt 180 Tage.\nAmtliche Quelle: http
+ s://www.gov.uk/foreign-travel-advice/kazakhstan/entry-requirements\nZulet
+ zt geprüft: 23. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#kz-eta-2027-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tw-2027-07-31-v-bn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Taiwan: visumfreie Einreise bis 31. Juli 2027
+DESCRIPTION:Die Befreiung gilt bis 31. Juli 2027. Hotelbuchung\, Rückflu
+ gticket und ausreichende Mittel sind nachzuweisen\; der Pass muss mindest
+ ens 6 Monate gültig sein.\nBetroffene Pässe: Brunei Darussalam\, Philip
+ pinen\, Thailand\nAmtliche Quelle: https://www.boca.gov.tw/cp-149-4486-77
+ 85a-2.html\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#tw-2027-07-31-v-bn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:az-2027-08-01-v-ba@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Aserbaidschan: visumfreie Einreise bis 1. August 2027
+DESCRIPTION:Einseitige Befreiung vom 1. August 2026 bis 1. August 2027\; 
+ bis zu 3 Einreisen mit je höchstens 30 Tagen.\nBetroffene Pässe: Bosnie
+ n und Herzegowina\, Singapur\nAmtliche Quelle: https://mfa.gov.az/en/cate
+ gory/visa/visa-free-countries\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#az-2027-08-01-v-ba
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-10-15-v-vn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Russland: visumfreie Einreise bis 15. Oktober 2027
+DESCRIPTION:Mit einem gewöhnlichen vietnamesischen Reisepass bis zu 30 T
+ age visumfrei: Besuche\, Geschäftsreisen\, Tourismus\, wissenschaftliche
+ \, kulturelle\, wirtschaftliche und sportliche Veranstaltungen sowie Tran
+ sit. Für Arbeit\, Studium und Aufenthalt ist weiterhin ein Visum nötig.
+  Befristete Regelung\, gültig vom 15. Oktober 2026 bis 15. Oktober 2027.
+ \nBetroffene Pässe: Vietnam\nAmtliche Quelle: http://en.kremlin.ru/acts/
+ news/80977\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#ru-2027-10-15-v-vn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Belarus: visumfreie Einreise bis 31. Dezember 2027
+DESCRIPTION:Visumfrei bis 31. Dezember 2027: bei Einreise über Straßen-
+  und Eisenbahngrenzübergänge bis zu 30 Tage pro Besuch und höchstens 9
+ 0 Tage im Kalenderjahr. Die gesonderte visumfreie Regelung über Flughäf
+ en gilt weiter. Diplomaten- und Dienstpässe sind nicht erfasst.\nBetroff
+ ene Pässe: Andorra\, Belgien\, Bosnien und Herzegowina\, Bulgarien\, Deu
+ tschland\, Dänemark\, Estland\, Finnland\, Frankreich\, Griechenland\, I
+ rland\, Island\, Italien\, Kroatien\, Liechtenstein\, Luxemburg\, Malta\,
+  Monaco\, Niederlande\, Nordmazedonien\, Norwegen\, Portugal\, Rumänien\
+ , San Marino\, Schweden\, Schweiz\, Slowakei\, Slowenien\, Spanien\, Tsch
+ echien\, Ungarn\, Vatikanstadt\, Vereinigtes Königreich\, Zypern\, Öste
+ rreich\nAmtliche Quelle: https://mfa.gov.by/en/visa/freemove/europe/\nZul
+ etzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#by-2027-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:by-2027-12-31-v-lt@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Belarus: visumfreie Einreise bis 31. Dezember 2027
+DESCRIPTION:Visumfrei bis 31. Dezember 2027: bei Einreise über Straßen-
+  und Eisenbahngrenzübergänge bis zu 90 Tage pro Besuch und höchstens 9
+ 0 Tage im Kalenderjahr. Die gesonderte visumfreie Regelung über Flughäf
+ en gilt weiter. Diplomaten- und Dienstpässe sind nicht erfasst.\nBetroff
+ ene Pässe: Lettland\, Litauen\, Polen\nAmtliche Quelle: https://mfa.gov.
+ by/en/visa/freemove/europe/\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#by-2027-12-31-v-lt
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-parmak-2027-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:China: keine Fingerabdrücke für Kurzzeitvisa bis zu diesem Tag
+DESCRIPTION:Bei Visumanträgen für Aufenthalte bis 180 Tage werden keine
+  Fingerabdrücke genommen. Der Hinweis stammt von der chinesischen Botsch
+ aft in Großbritannien\; prüfe auch den Hinweis deiner Vertretung.\nAmtl
+ iche Quelle: https://gb.china-embassy.gov.cn/eng/visa/notice/202612/t2026
+ 1212_12078511.htm\nZuletzt geprüft: 21. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#cn-parmak-2027-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-at@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Südkorea: Befreiung von K-ETA bis 31. Dezember 2027
+DESCRIPTION:Kein Visum nötig. Bis zum 31. Dezember 2027 ist keine K-ETA 
+ erforderlich (vorübergehende Befreiung).\nBetroffene Pässe: Australien\
+ , Belgien\, Deutschland\, Dänemark\, Finnland\, Frankreich\, Italien\, J
+ apan\, Neuseeland\, Niederlande\, Norwegen\, Polen\, Schweden\, Singapur\
+ , Sonderverwaltungsregion Hongkong\, Sonderverwaltungsregion Macau\, Span
+ ien\, Taiwan\, Vereinigte Staaten\, Vereinigtes Königreich\, Österreich
+ \nAmtliche Quelle: https://www.k-eta.go.kr/portal/board/viewboarddetail.d
+ o?bbsSn=332884\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#kr-2027-12-31-k-at
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-12-31-k-ca@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Südkorea: Befreiung von K-ETA bis 31. Dezember 2027
+DESCRIPTION:Kein Visum nötig. Bis zum 31. Dezember 2027 ist keine K-ETA 
+ erforderlich (vorübergehende Befreiung). Aufenthalt bis zu 6 Monate.\nBe
+ troffene Pässe: Kanada\nAmtliche Quelle: https://www.k-eta.go.kr/portal/
+ board/viewboarddetail.do?bbsSn=332884\nZuletzt geprüft: 22. Dezember 202
+ 6
+URL:https://verotrip.com/de/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ru-2027-12-31-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Russland: visumfreie Einreise bis 31. Dezember 2027
+DESCRIPTION:Mit einem gewöhnlichen chinesischen Reisepass bis zu 30 Tage
+  visumfrei: Tourismus\, Besuche\, Geschäftsreisen\, wissenschaftliche\, 
+ kulturelle und sportliche Veranstaltungen sowie Transit. Befristete Regel
+ ung\, gültig bis 31. Dezember 2027.\nBetroffene Pässe: China\nAmtliche 
+ Quelle: https://www.spa.gov.sa/en/w2582764\nZuletzt geprüft: 22. Dezembe
+ r 2026
+URL:https://verotrip.com/de/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-03-14-v-de@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280314
+DTEND;VALUE=DATE:20280315
+SUMMARY:Vietnam: visumfreie Einreise bis 14. März 2028
+DESCRIPTION:Einseitige Visumbefreiung\, bis 14. März 2028.\nBetroffene P
+ ässe: Deutschland\, Dänemark\, Finnland\, Frankreich\, Italien\, Japan\
+ , Norwegen\, Russland\, Schweden\, Spanien\, Südkorea\, Vereinigtes Kön
+ igreich\nAmtliche Quelle: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-
+ nam-39-s-visa-exemption-list-57163-596.html\nZuletzt geprüft: 22. Dezemb
+ er 2026
+URL:https://verotrip.com/de/ne-degisti/#vn-2028-03-14-v-de
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:vn-2028-08-14-v-be@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280814
+DTEND;VALUE=DATE:20280815
+SUMMARY:Vietnam: visumfreie Einreise bis 14. August 2028
+DESCRIPTION:Einseitige Befreiung gültig bis 14. August 2028.\nBetroffene
+  Pässe: Belgien\, Bulgarien\, Kroatien\, Luxemburg\, Niederlande\, Polen
+ \, Rumänien\, Schweiz\, Slowakei\, Slowenien\, Tschechien\, Ungarn\nAmtl
+ iche Quelle: https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa
+ -exemption-list-57163-596.html\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#vn-2028-08-14-v-be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:br-cn-2028-12@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:Brasilien: visumfreie Einreise bis 31. Dezember 2028
+DESCRIPTION:Chinesische Staatsangehörige dürfen für Tourismus\, Gesch
+ äfte\, Familienbesuche und Veranstaltungen bis zu 30 Tage visumfrei blei
+ ben. Die Befreiung sollte Ende 2026 auslaufen und gilt nun bis 31. Dezemb
+ er 2028.\nBetroffene Pässe: China\nAmtliche Quelle: https://www.gov.br/t
+ urismo/pt-br/assuntos/noticias/extensao-da-isencao-reciproca-de-vistos-en
+ tre-brasil-e-china-nota-conjunta-mtur-mre\nZuletzt geprüft: 20. Dezember
+  2026
+URL:https://verotrip.com/de/ne-degisti/#br-cn-2028-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-2028-12-31-v-ad@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:China: visumfreie Einreise bis 31. Dezember 2028
+DESCRIPTION:Einseitige Visumbefreiung für gewöhnliche Reisepässe bis z
+ um 31. Dezember 2028: Aufenthalte bis zu 30 Tagen für Geschäftsreisen\,
+  Tourismus\, Besuche bei Verwandten und Freunden\, Austausch und Transit.
+ \nBetroffene Pässe: Andorra\, Argentinien\, Australien\, Bahrain\, Belgi
+ en\, Brasilien\, Bulgarien\, Chile\, Deutschland\, Dänemark\, Estland\, 
+ Finnland\, Frankreich\, Griechenland\, Irland\, Island\, Italien\, Japan\
+ , Kanada\, Kroatien\, Kuwait\, Lettland\, Liechtenstein\, Luxemburg\, Mal
+ ta\, Monaco\, Montenegro\, Neuseeland\, Niederlande\, Nordmazedonien\, No
+ rwegen\, Oman\, Peru\, Polen\, Portugal\, Rumänien\, Russland\, Saudi-Ar
+ abien\, Schweden\, Schweiz\, Slowakei\, Slowenien\, Spanien\, Südkorea\,
+  Ungarn\, Uruguay\, Vereinigtes Königreich\, Zypern\, Österreich\nAmtli
+ che Quelle: https://toronto.china-consulate.gov.cn/eng/zytzxx/202612/t202
+ 61202_12071291.htm\nZuletzt geprüft: 6. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#cn-2028-12-31-v-ad
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,8 +1,8 @@
-"""Ücretsiz araçlar sayfası /tr|en/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; araçları tanıtır.
+"""Ücretsiz araçlar sayfası /<11 dil>/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; araçları tanıtır.
 Kullanım: python3 kaynak/araclar/hub.py <depo>. Yeni araç eklenince ARAC listesine ve vt.js ARAC3'e ekle."""
 import sys, os, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, CSS
+from ortak import sayfa, sitemap, tum, iki, D11, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'travel-tools'
 ARAC = [
@@ -39,12 +39,13 @@ T = {
     'en': {'title': 'Free travel tools: Schengen 90/180, visa-free map, budget | VeroTrip', 'desc': 'Schengen 90/180 day calculator, a visa-free map for your passport, a trip budget calculator, an events calendar and airport transport. Free, no sign-up, based on official sources.',
            'baslik': 'Free travel tools', 'ana': 'Home', 'giris': 'Free tools to help you plan a trip. No sign-up; what you enter stays in your own browser. Each tool lists the official sources it uses.', 'ac': 'Open the tool'},
 }
-for l in ('tr', 'en'):
+T = tum(T); ARAC = [(s, tum(d)) for s, d in ARAC]
+for l in D11:
     t = T[l]
     g = CSS + "<style>.arac-kutu h2{margin-top:0;padding-top:0;border:0}</style>" + f'<p>{html.escape(t["giris"])}</p>' + ''.join(
         f'<div class="arac-kutu"><h2><a href="/{l}/{s}/">{html.escape(d[l][0])}</a></h2><p>{html.escape(d[l][1])}</p><p><a href="/{l}/{s}/">{t["ac"]} →</a></p></div>' for s, d in ARAC)
     ld = [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/{s}/", "name": d[l][0]} for i, (s, d) in enumerate(ARAC)]}]
-    g += f'<p><a href="/{l}/guides/">{"Gezi türüne göre rehberler: çocukla, çift olarak, az bütçeyle" if l == "tr" else "Guides by trip type: with kids, as a couple, on a budget"} →</a></p>'
-    g += f'<p><a href="/{l}/open-visa-data/">{"Açık vize verisi: CSV ve JSON olarak indir" if l == "tr" else "Open visa data: download as CSV or JSON"} →</a></p>'
+    g += f'<p><a href="/{l}/guides/">{iki(l, {'tr': 'Gezi türüne göre rehberler: çocukla, çift olarak, az bütçeyle', 'en': 'Guides by trip type: with kids, as a couple, on a budget'})} →</a></p>'
+    g += f'<p><a href="/{l}/open-visa-data/">{iki(l, {'tr': 'Açık vize verisi: CSV ve JSON olarak indir', 'en': 'Open visa data: download as CSV or JSON'})} →</a></p>'
     sayfa(R, l, SLUG, t, g, ld)
 sitemap(R, SLUG)

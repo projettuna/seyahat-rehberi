@@ -166,7 +166,7 @@
    "tum": "All countries"
   },
   "de": {
-   "t": "Türkei-Visum für Staatsangehörige von {c} ({y})",
+   "t": "Türkei-Visum für Staatsangehörige: {c} ({y})",
    "liste": "Türkei-Visumregeln nach Staatsangehörigkeit",
    "tum": "Alle Länder"
   },
@@ -345,6 +345,18 @@
    "{c}のビザ要件と公式渡航情報（{y}年）"
   ]
  },
+ "sehir": {
+  "de": ["{c} Reiseführer: Sehenswertes, Routen, Unterkunft ({y})", "{c} ({u}): Sehenswürdigkeiten, Routen auf der Karte, wo übernachten, was essen, unterwegs vor Ort und Visabestimmungen. Jede Angabe mit Quelle."],
+  "fr": ["Guide de voyage {c} : à voir, itinéraires, où loger ({y})", "{c} ({u}) : à voir, itinéraires sur carte, quel quartier pour loger, que manger, se déplacer et conditions de visa. Chaque information est sourcée."],
+  "nl": ["{c} reisgids: bezienswaardigheden, routes, overnachten ({y})", "{c} ({u}): bezienswaardigheden, routes op de kaart, in welke wijk overnachten, wat eten, vervoer ter plaatse en visumvereisten. Elk gegeven met bron."],
+  "es": ["Guía de viaje de {c}: qué ver, rutas, dónde alojarse ({y})", "{c} ({u}): qué ver, rutas en el mapa, en qué zona alojarse, qué comer, cómo moverse y requisitos de visado. Cada dato con su fuente."],
+  "it": ["{c}: guida di viaggio, cosa vedere, itinerari, dove dormire ({y})", "{c} ({u}): cosa vedere, itinerari sulla mappa, in quale zona dormire, cosa mangiare, come muoversi e requisiti per il visto. Ogni dato con la sua fonte."],
+  "ru": ["{c}: путеводитель, что посмотреть, маршруты, где жить ({y})", "{c} ({u}): достопримечательности, маршруты на карте, в каком районе жить, что попробовать, транспорт и визовые требования. Каждый факт с источником."],
+  "ar": ["{c}: دليل السفر، المعالم والمسارات وأماكن الإقامة ({y})", "{c} ({u}): أبرز المعالم، مسارات على الخريطة، أفضل مناطق الإقامة، ماذا تأكل، التنقل ومتطلبات التأشيرة. كل معلومة مع مصدرها."],
+  "zh": ["{c}旅游指南：景点、路线与住宿（{y}）", "{c}（{u}）：主要景点、地图路线、住宿区域、当地美食、市内交通与签证要求，每条信息均附来源。"],
+  "ja": ["{c}旅行ガイド：見どころ・モデルコース・宿泊エリア（{y}年）", "{c}（{u}）：見どころ、地図付きモデルコース、宿泊エリア、名物料理、市内交通、ビザ要件。すべての情報に出典付き。"]
+ },
+ "sehirKisa": {"de": "{c} Reiseführer und Routen ({y})", "fr": "Guide de voyage {c} ({y})", "nl": "{c} reisgids en routes ({y})", "es": "Guía de viaje de {c} ({y})", "it": "{c}: guida di viaggio ({y})", "ru": "{c}: путеводитель ({y})", "ar": "{c}: دليل السفر ({y})", "zh": "{c}旅游指南（{y}）", "ja": "{c}旅行ガイド（{y}年）"},
  "sihirbaz": {
   "tr": [
    "Schengen vize evrak listesi sihirbazı ({y})",
@@ -461,43 +473,15 @@
   "ulke": "{c} hakkında her şey: vize, konsolosluk, acil numara"
  },
  "bolum": {
-  "ulkeler": {
-   "tr": "Ülke ülke seyahat rehberi ({y}): vize, konsolosluk, acil numara",
-   "en": "Country travel guides ({y}): visas, embassies, emergency numbers"
-  },
-  "pasaport": {
-   "tr": "Vize rehberi {y}: vize isteyen ülkeler, başvuru yeri, resmi siteler",
-   "en": "Visa guide {y}: who needs a visa, where to apply, official sites"
-  },
-  "ucus": {
-   "tr": "Havalimanı ve uçuş rehberi: ne zaman gitmeli, grevler ({y})",
-   "en": "Airport and flight guide: when to arrive, strikes ({y})"
-  },
-  "yol": {
-   "tr": "Arabayla Avrupa ve sıla yolu {y}: vinyet, otoyol ücreti, sınır kapıları",
-   "en": "Driving through Europe {y}: vignettes, tolls, border crossings"
-  },
-  "hazirlik": {
-   "tr": "Yolculuğa hazırlık: kontrol listesi, döviz, gümrük, eSIM, aşılar ({y})",
-   "en": "Trip preparation: checklist, money, customs, eSIM, vaccines ({y})"
-  },
-  "uyarilar": {
-   "tr": "Seyahat uyarıları: resmi tavsiyeler, hava, salgın, konsolosluklar ({y})",
-   "en": "Travel warnings: official advice, weather, outbreaks, embassies ({y})"
-  },
-  "fiyat": {
-   "tr": "Araç kiralama fiyat karşılaştırma {y}: havalimanı ve şehir",
-   "en": "Compare car rental prices {y}: airports and cities",
-   "de": "Mietwagen Preisvergleich {y}: Flughafen und Stadt",
-   "fr": "Comparateur location de voiture {y} : aéroports et villes",
-   "nl": "Autohuur prijzen vergelijken {y}: luchthavens en steden",
-   "es": "Comparar precios de alquiler de coches {y}: aeropuertos y ciudades",
-   "it": "Confronta prezzi noleggio auto {y}: aeroporti e città",
-   "ru": "Сравнить цены на аренду авто {y}: аэропорты и города",
-   "ar": "مقارنة أسعار تأجير السيارات {y}: المطارات والمدن",
-   "zh": "租车价格比较 {y}：机场和城市",
-   "ja": "レンタカー料金比較 {y}：空港と市内"
-  }
+  "ulkeler": {"tr": "Ülke ülke seyahat rehberi ({y}): vize, konsolosluk, acil numara", "en": "Country travel guides ({y}): visas, embassies, emergency numbers", "de": "Reiseführer nach Ländern ({y}): Visum, Botschaften, Notruf", "fr": "Guides de voyage par pays ({y}) : visas, ambassades, urgences", "nl": "Reisgidsen per land ({y}): visum, ambassades, noodnummers", "es": "Guías de viaje por país ({y}): visados, embajadas, emergencias", "it": "Guide di viaggio per paese ({y}): visti, ambasciate, emergenze", "ru": "Путеводители по странам ({y}): визы, посольства, экстренные номера", "ar": "أدلة السفر حسب البلد ({y}): التأشيرات والسفارات وأرقام الطوارئ", "zh": "各国旅行指南（{y}）：签证、使领馆、紧急电话", "ja": "国別旅行ガイド（{y}年）：ビザ・大使館・緊急番号"},
+  "pasaport": {"tr": "Vize rehberi {y}: vize isteyen ülkeler, başvuru yeri, resmi siteler", "en": "Visa guide {y}: who needs a visa, where to apply, official sites", "de": "Visum-Ratgeber {y}: Wer braucht ein Visum, wo beantragen", "fr": "Guide des visas {y} : qui a besoin d'un visa, où le demander", "nl": "Visumgids {y}: wie heeft een visum nodig, waar aanvragen", "es": "Guía de visados {y}: quién necesita visado y dónde solicitarlo", "it": "Guida ai visti {y}: chi ha bisogno del visto e dove richiederlo", "ru": "Визы {y}: кому нужна виза и где подать заявление", "ar": "دليل التأشيرات {y}: من يحتاج إلى تأشيرة وأين يقدم الطلب", "zh": "签证指南 {y}：谁需要签证、在哪里申请", "ja": "ビザガイド {y}年：ビザが必要な人と申請先"},
+  "ucus": {"tr": "Havalimanı ve uçuş rehberi: ne zaman gitmeli, grevler ({y})", "en": "Airport and flight guide: when to arrive, strikes ({y})", "de": "Flug und Flughafen {y}: Wann da sein, Streiks, Ausfälle", "fr": "Vols et aéroports {y} : quand arriver, grèves, annulations", "nl": "Vliegen en luchthavens {y}: wanneer aanwezig zijn, stakingen", "es": "Vuelos y aeropuertos {y}: cuándo llegar, huelgas, cancelaciones", "it": "Voli e aeroporti {y}: quando arrivare, scioperi, cancellazioni", "ru": "Перелёты и аэропорты {y}: когда приезжать, забастовки, отмены", "ar": "الرحلات والمطارات {y}: متى تصل، الإضرابات والإلغاءات", "zh": "航班与机场 {y}：何时到达机场、罢工与取消", "ja": "飛行機と空港 {y}年：到着の目安、ストライキ、欠航"},
+  "yol": {"tr": "Arabayla Avrupa ve sıla yolu {y}: vinyet, otoyol ücreti, sınır kapıları", "en": "Driving through Europe {y}: vignettes, tolls, border crossings"},
+  "hazirlik": {"tr": "Yolculuğa hazırlık: kontrol listesi, döviz, gümrük, eSIM, aşılar ({y})", "en": "Trip preparation: checklist, money, customs, eSIM, vaccines ({y})", "de": "Reisevorbereitung {y}: Checkliste, Geld, Zoll, eSIM, Impfungen", "fr": "Préparer son voyage {y} : liste, argent, douane, eSIM, vaccins", "nl": "Reisvoorbereiding {y}: checklist, geld, douane, eSIM, vaccinaties", "es": "Preparar el viaje {y}: lista, dinero, aduana, eSIM, vacunas", "it": "Preparare il viaggio {y}: lista, denaro, dogana, eSIM, vaccini", "ru": "Подготовка к поездке {y}: список, деньги, таможня, eSIM, прививки", "ar": "التحضير للسفر {y}: قائمة، أموال، جمارك، eSIM، لقاحات", "zh": "行前准备 {y}：清单、货币、海关、eSIM、疫苗", "ja": "旅行準備 {y}年：チェックリスト、お金、税関、eSIM、予防接種"},
+  "uyarilar": {"tr": "Seyahat uyarıları: resmi tavsiyeler, hava, salgın, konsolosluklar ({y})", "en": "Travel warnings: official advice, weather, outbreaks, embassies ({y})"},
+  "fiyat": {"tr": "Araç kiralama fiyat karşılaştırma {y}: havalimanı ve şehir", "en": "Compare car rental prices {y}: airports and cities", "de": "Mietwagen Preisvergleich {y}: Flughafen und Stadt", "fr": "Comparateur location de voiture {y} : aéroports et villes", "nl": "Autohuur prijzen vergelijken {y}: luchthavens en steden", "es": "Comparar precios de alquiler de coches {y}: aeropuertos y ciudades", "it": "Confronta prezzi noleggio auto {y}: aeroporti e città", "ru": "Сравнить цены на аренду авто {y}: аэропорты и города", "ar": "مقارنة أسعار تأجير السيارات {y}: المطارات والمدن", "zh": "租车价格比较 {y}：机场和城市", "ja": "レンタカー料金比較 {y}：空港と市内"},
+  "sehirler": {"tr": "Şehir rehberleri ({y}): gezilecek yerler, rotalar, konaklama", "en": "City travel guides ({y}): sights, routes, where to stay", "de": "Städteführer ({y}): Sehenswertes, Routen, Unterkunft", "fr": "Guides de villes ({y}) : à voir, itinéraires, où loger", "nl": "Stedengidsen ({y}): bezienswaardigheden, routes, overnachten", "es": "Guías de ciudades ({y}): qué ver, rutas, dónde alojarse", "it": "Guide delle città ({y}): cosa vedere, itinerari, dove dormire", "ru": "Путеводители по городам ({y}): что посмотреть, маршруты, жильё", "ar": "أدلة المدن ({y}): المعالم والمسارات وأماكن الإقامة", "zh": "城市旅行指南（{y}）：景点、路线与住宿", "ja": "都市ガイド（{y}年）：見どころ・モデルコース・宿泊エリア"},
+  "rehberler": {"tr": "Ücretsiz cep rehberleri ({y}): indirilebilir PDF seyahat rehberi", "en": "Free pocket travel guides ({y}): downloadable PDF by country", "de": "Kostenlose Taschenführer ({y}): PDF-Reiseführer zum Herunterladen", "fr": "Guides de poche gratuits ({y}) : guides de voyage PDF à télécharger", "nl": "Gratis zakgidsen ({y}): reisgidsen als pdf om te downloaden", "es": "Guías de bolsillo gratis ({y}): guías de viaje en PDF", "it": "Guide tascabili gratuite ({y}): guide di viaggio in PDF", "ru": "Бесплатные карманные путеводители ({y}): скачать PDF", "ar": "أدلة جيب مجانية ({y}): أدلة سفر PDF للتنزيل", "zh": "免费口袋旅行指南（{y}）：PDF 下载", "ja": "無料ポケットガイド（{y}年）：旅行ガイドPDFをダウンロード"}
  },
  "yol_i18n": {
   "en": {

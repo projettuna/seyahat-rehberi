@@ -1384,11 +1384,13 @@
   },
   {
    "ulke": "Ruanda",
-   "durum": "vize",
+   "durum": "kapida",
    "resmi_metin": "Umuma Mahsus Pasaport hamilleri vizeye tabidir.",
    "iso": "RW",
-   "sure": null,
-   "sure_metin": null
+   "sure": {
+    "gun": 30
+   },
+   "sure_metin": "30 gün"
   },
   {
    "ulke": "Rusya Federasyonu",
@@ -1412,7 +1414,7 @@
   },
   {
    "ulke": "St. Christopher (St. Kitts) ve Nevis",
-   "durum": "vizesiz",
+   "durum": "on_izin",
    "resmi_metin": "Umuma Mahsus Pasaport hamili Türk vatandaşları 180 gün içinde 90 güne kadar ikamet süreli seyahatlerinde vizeden muaftır.",
    "iso": "KN",
    "sure": {

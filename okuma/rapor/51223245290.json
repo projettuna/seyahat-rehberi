@@ -1,0 +1,34 @@
+{
+ "tarih": "2026-12-23T01:58:13.799Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-1bv49y",
+   "url": "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/Otoyollar/UcretlerYeni.aspx",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-1b899f3",
+   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  },
+  {
+   "id": "x-hdq4wf",
+   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/18-Malkara-Canakkale.pdf",
+   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar"
+  },
+  {
+   "id": "x-hh3s7m",
+   "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/4-1915Canakkale.pdf",
+   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-14f479m",
+   "url": "https://www.1915canakkale.com/kurumsal/sikca-sorulan-sorular"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

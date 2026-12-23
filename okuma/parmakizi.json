@@ -29302,5 +29302,32 @@
   "son_okuma": "2026-12-23T01:46:49.440Z",
   "durum": "okundu",
   "uzunluk": 27065
+ },
+ "x-14f479m": {
+  "hash": "8e99778947800a83e8d894dec570cb1234ac173d9e24c7cd09399ace31eb5e99",
+  "tarih": "2026-12-23T01:58:13.799Z",
+  "son_okuma": "2026-12-23T01:58:13.799Z",
+  "durum": "okundu",
+  "uzunluk": 24022
+ },
+ "x-1bv49y": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T01:58:13.799Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-1b899f3": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T01:58:13.799Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-hdq4wf": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T01:58:13.799Z",
+  "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar"
+ },
+ "x-hh3s7m": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T01:58:13.799Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
  }
 }

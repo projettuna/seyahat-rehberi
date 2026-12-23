@@ -41,6 +41,18 @@ for (const f of fs.readdirSync(MODUL).filter(f => f.endsWith('.html'))) {
   const s = fs.readFileSync(path.join(MODUL, f), 'utf8'), m = s.replace(/\.prototype\b/g, '').match(DENEME);
   if (m) hata.push(['app/m/' + f, '', '-', 'deneme sürümü ifadesi', m[0]]);
 }
+// PDF rehberin arayüz cümleleri: 11 dilin hepsinde bulunsun, hitap rehber metniyle aynı olsun (siz / usted / voi / 您); ortak ETIAS uyarısı da her dilde
+// Testte ve yayında dosyanın adı özetlidir (kaynak/yayin/ad-hash.js): vt.kaynak.js ya da vt.<özet>.js
+const APP = path.join(__dirname, '../../app'), VT = fs.readFileSync(path.join(APP, fs.readdirSync(APP).find(f => /^vt\.(kaynak|[0-9a-f]+)\.js$/.test(f))), 'utf8'), DILLER = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'];
+const SEN = {tr: /\b(ülkenin buradaki|pasaportunu|verini)(?![\wçğıöşüzn])/, es: /\b(tu|tus|elige|consulta)\b/, it: /\b(tuo|tua|tuoi|tue|scegli|verifica|acquisti)\b/, zh: /你/, de: /\b(du|dein\w*)\b/i, fr: /\b(tu|ton|ta|tes)\b/, nl: /\b(je|jouw|jij)\b/};
+const nesne = (ad, desen) => { const m = VT.match(desen); if (!m) { hata.push(['app/vt.kaynak.js ', ad, '-', 'metin bulunamadı', '']); return []; }
+  const o = Function('return (' + m[1] + ')')(); return o.metin && o.ceza ? [[ad + '.metin', o.metin], [ad + '.ceza', o.ceza]] : [[ad, o]]; };
+const PDF_UI = [...nesne('ETIAS_H', /const ETIAS_H = (\{.*\});/), ...['pgTmsGenel', 'temsilYok', 'pgPlanD', 'pgNot'].flatMap(k => nesne(k, new RegExp('\\b' + k + ':\\s*(\\{[^{}]*\\})'))),
+  ...['adD', 'printNote'].map(k => [k, Object.fromEntries([...VT.matchAll(new RegExp('"' + k + '":"((?:[^"\\\\]|\\\\.)*)"', 'g'))].map((m, i) => [DILLER[i], m[1]]))])];
+for (const [ad, o] of PDF_UI) for (const l of DILLER) {
+  if (!o[l]) hata.push(['app/vt.kaynak.js ', ad, l, 'çeviri eksik', '']);
+  else if (SEN[l] && SEN[l].test(o[l])) hata.push(['app/vt.kaynak.js ', ad, l, 'hitap rehberle aynı değil', o[l]]);
+}
 hata.forEach(([u, yol, l, k, m]) => console.log('HATA ' + u + yol + ' [' + l + '] ' + k + (m ? ': ' + m.slice(0, 140) : '')));
 console.log('Metin testi: ' + dosya.length + ' ülke, ' + hata.length + ' hata');
 process.exit(hata.length || !dosya.length ? 1 : 0);

@@ -107,7 +107,9 @@ const {chromium} = require("playwright"); // LISTE'den sonra: yayının sayım a
     await c.close();
   };
   // 15.12: 4'lü gruplar en yavaş sayfayı bekliyordu (yayın 28 dk). Artık iş havuzu: biri bitince sıradaki başlar. PDF_PAR eşzamanlı sekme (varsayılan 5).
-  const kuyruk = ESKI ? [...liste.filter(x => !ESKI[x.dosya]), ...liste.filter(x => ESKI[x.dosya])] : liste.slice(); // EN_COK sınırında önce hiç yüklenmemiş dosyalar
+  // EN_COK sınırında sıra: ONCE'ye uyanlar (tarihe bağlı metin), hiç yüklenmemiş dosyalar, sonra en eski yüklenenler (ESKI yükleme sırasındadır; hep listenin başı yenilenip sonu eski kalmasın).
+  const sira = ESKI ? new Map(Object.keys(ESKI).map((d, i) => [d, i])) : null, once = process.env.ONCE ? new RegExp(process.env.ONCE) : null, yer = x => once && once.test(x.dosya) ? -2 : sira.has(x.dosya) ? sira.get(x.dosya) : -1;
+  const kuyruk = ESKI ? liste.slice().sort((a, b) => yer(a) - yer(b)) : liste.slice();
   await Promise.all(Array.from({length: +process.env.PDF_PAR || 5}, async () => { for (let is; (is = kuyruk.shift());) await tek(is); }));
   await b.close();
   if (ESKI) { fs.mkdirSync(OUT, {recursive: true}); fs.writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ozet: YENI, kalan})); console.log("üretilen " + Object.keys(YENI).length + ", değişmeyen " + ayni + ", sonraki koşuya kalan " + kalan); }

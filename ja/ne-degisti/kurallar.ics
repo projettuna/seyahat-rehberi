@@ -300,6 +300,21 @@ URL:https://verotrip.com/ja/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ph-2027-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:フィリピン：ビザなし入国は2027年1月15日まで（
+ 中国）
+DESCRIPTION:観光と商用が対象です。この措置は2026年1月16
+ 日から1年間有効です。その後の扱いは渡航前にご確認
+ ください。滞在は最長14日です。\n対象のパスポート: 
+ 中国\n公式情報: https://ph.china-embassy.gov.cn/lsfw/202601/t202601
+ 22_11843596.htm\n最終確認: 2026年12月22日
+URL:https://verotrip.com/ja/ne-degisti/#ph-2027-01-15-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130

@@ -749,7 +749,7 @@ const PDF_FARE = () => matchMedia("(pointer:fine)").matches;
 // Şehir ve rehberli ülke PDF'leri yayında önceden üretilir (kaynak/rehber/pdf-uret.js); düğme düz indirme bağlantısıdır, tek dokunuş.
 // Rehber çevirisi (Tuna 22.12 "kullanıcı hangi dilde görüntülüyorsa o dilde insin"): tr ve en ülke JSON'unda, öbür 9 dil veri/ulke-rehber/ceviri/<dil>/<ISO>.json
 // ({İngilizce metin: çeviri}, kaynak/rehber/ceviri.js). İngilizce metin değişince eski çeviri kendiliğinden devre dışı kalır, yerine güncel İngilizcesi görünür.
-// CVX = o dilin dizini: ulkeler (çevirisi biten), sehir (şehir adları). PDX = {dil: [ülkeler]}: cep rehberi GitHub sürüm dosyasında hazır olanlar;
+// CVX = o dilin dizini: ulkeler (çevirisi biten), sehir (şehir adları). PDX: cep rehberi GitHub sürüm dosyasında hazır olanlar (biçimi kaynak/rehber/pdf-hazir.js);
 // yayın adımı yazar (kaynak/rehber/pdf-yukle.js dizin), depoda boştur: o zaman tr/en /pdf/ altından, öbür diller çeviri dizininden varsayılır.
 let CVX = null, PDX = null;
 const cvIx = () => Promise.all([L==="tr" || L==="en" ? null : rtGet("ulke-rehber/ceviri/"+L+"/index.json"), rtGet("ulke-rehber/pdf.json")]).then(([d, p]) => { CVX = d || {}; PDX = p || {}; });
@@ -762,12 +762,14 @@ const cvGez = (o, l, al, gec, ata) => { if (Array.isArray(o)) return o.forEach(x
   Object.keys(o).forEach(k => { const v = o[k]; if (typeof v==="string") { if ((k==="ad_en" || k==="sehir_en") && v && !gec && !o[k.slice(0,-2)+l]) al(o, k.slice(0,-2)+l, v); } else cvGez(v, l, al, gec || k==="adres" || /kaynak/.test(k), k); }); };
 /*CEVIRI-GEZ-SON*/
 const PDFYER = "https://github.com/projettuna/seyahat-rehberi/releases/download/cep-"; // PDF'ler GitHub sürüm dosyasında (Pages paketi 1 GB sınırı); .github/workflows/pdf-dil.yml yükler
-const pdfSur = (l, iso) => PDX && PDX[l] ? PDX[l].includes(iso) : l!=="tr" && l!=="en" && cvVar(iso);
-const PDFDIL = iso => L==="tr" || L==="en" || pdfSur(L, iso) ? L : "en";
-const pdfUrl = (iso, id) => { const d = PDFDIL(iso), a = iso.toLowerCase()+(id?"-"+id:""), tc = RS.from==="TR" && (d==="tr" || (d==="en" && !id));
-  return pdfSur(d, iso) ? PDFYER+d+"/VeroTrip-"+a+(tc?"-tc":"")+"-"+d+".pdf" : "/pdf/"+d+"/"+a+(tc?"-tr":"")+".pdf"; };
+const pdfSur = (l, iso, id) => { if (!PDX || !PDX[l]) return l!=="tr" && l!=="en" && cvVar(iso); const e = ((PDX.eksik||{})[l]||{})[iso]; return PDX[l].includes(iso) || !!e && !e.includes(id||""); };
+const PDFDIL = (iso, id) => pdfSur(L, iso, id) || ((L==="tr" || L==="en") && !pdfSur("en", iso, id)) ? L : "en";
+// Dosyası ne bu dilde ne İngilizce yüklü olan yeni şehirde düğme çıkmaz (liste okunamadıysa /pdf/ yönlendirmesine gider).
+const pdfVar = (iso, id) => !PDX || !PDX.en || pdfSur(PDFDIL(iso, id), iso, id);
+const pdfUrl = (iso, id) => { const d = PDFDIL(iso, id), a = iso.toLowerCase()+(id?"-"+id:""), tc = RS.from==="TR" && (d==="tr" || (d==="en" && !id));
+  return pdfSur(d, iso, id) ? PDFYER+d+"/VeroTrip-"+a+(tc?"-tc":"")+"-"+d+".pdf" : "/pdf/"+d+"/"+a+(tc?"-tr":"")+".pdf"; };
 // Çevirisi hazır olmayan ülkede düğme inecek dosyanın dilini açıkça yazar.
-const pdfDn = iso => PDFDIL(iso)===L ? "" : " · "+dilAd(PDFDIL(iso));
+const pdfDn = (iso, id) => PDFDIL(iso, id)===L ? "" : " · "+dilAd(PDFDIL(iso, id));
 // Tatil hatırlatıcısı (Tuna 6.12): tarih girilir, tarayıcıda .ics dosyası üretilir; telefon takvimi 30/7/1 gün kala hatırlatır.
 // Veri cihazdan çıkmaz (Hukuk KVKK görüşü 6.12). Dosyada ticari bağlantı yok; yalnız bu rehberin adresi.
 const icsBox = (iso, id, ad) => '<details class="cics"><summary class="lrow"><span>'+esc(uu("icsB"))+'</span>'+ico("arrow","arrow")+'</summary><div class="cicsf"><label>'+esc(uu("icsT"))+' <input type="date" class="icsd"></label><button type="button" class="cicsb" data-ics="'+esc(iso+"|"+(id||"")+"|"+ad)+'">'+esc(uu("icsI"))+'</button><p class="muted">'+esc(uu("icsD"))+'</p></div></details>';
@@ -782,7 +784,8 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   const [iso, id, ad] = b.dataset.ics.split("|"), url = location.origin + location.pathname;
   const blob = new Blob([icsMake(ad, url, d)], {type:"text/calendar;charset=utf-8"}), a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "VeroTrip-"+String(ad).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").replace(/[^A-Za-z0-9]+/g,"-")+"-"+d+".ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
-const pdfA = (iso, id, ad, ek) => '<a class="lrow" href="'+pdfUrl(iso, id)+'" download="VeroTrip-'+esc(String(ad||iso).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^A-Za-z0-9]+/g, "-"))+'.pdf" data-pdfdl="'+esc(iso+(id?"|"+id:""))+'"'+(ek||"")+'>';
+// "download" yok: hazır dosya GitHub'dan zaten iner, yönlendirme sayfasında ise tarayıcı sayfanın kendisini .pdf adıyla kaydediyordu (23.12).
+const pdfA = (iso, id, ic, ek) => pdfVar(iso, id) ? '<a class="lrow" href="'+pdfUrl(iso, id)+'" data-pdfdl="'+esc(iso+(id?"|"+id:""))+'"'+(ek||"")+'>'+ic+'</a>' : "";
 const pdfBas = () => {
   const geri = () => { removeEventListener("afterprint", geri); document.body.classList.remove("pgprep"); };
   addEventListener("afterprint", geri); window.print(); };
@@ -1239,7 +1242,7 @@ function viewCity(iso, id){
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).split(/(?<=\.)\s/)[0])+'</li>');
   (RH.havalimanlari||[]).filter(a=>a && a.bolge===id && ltAd(a)).slice(0,2).forEach(a=>fc.push('<li><b>'+esc(zu("hvT"))+'</b>'+esc(ltAd(a))+(a.iata?' ('+esc(a.iata)+')':'')+'</li>'));
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+tvUst(iso)+cvzBox(iso, 1)+ilk60(iso, b.id)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")+'</a>'+icsBox(iso, id, cn)+'</div></div>';
+  h += '<div class="stintro">'+tvUst(iso)+cvzBox(iso, 1)+ilk60(iso, b.id)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, '<span>'+esc(uu("pdf")+pdfDn(iso, id))+'</span>'+ico("arrow","arrow"))+icsBox(iso, id, cn)+'</div></div>';
   const S = [];
   { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -1291,9 +1294,9 @@ function viewGuides(){
   const head = '<section class="sechead"><span class="secico">'+ico("rehber")+'</span><h1>'+esc(zu("rehberler"))+'</h1><p class="lede">'+esc(zu("rehberlerD"))+'</p></section>';
   if (SEHIRLER===null) viewCities();
   if (!SEHIRLER) return head;
-  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
+  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad) && pdfVar(x.iso, x.id)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
   return head+'<section class="grp"><ul class="zcity">'+SIRA(xs).map(x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li>'+pdfA(iso, x.id, lt(x.ad)).replace(' class="lrow"', '')+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF'+esc(pdfDn(iso))+'</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>';
+    return '<li>'+pdfA(iso, x.id, (f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF'+esc(pdfDn(iso, x.id))+'</i><span class="go">'+esc(zu("pdfAl"))+' ›</span>').replace(' class="lrow"', '')+'</li>'; }).join("")+'</ul></section>';
 }
 // Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
 function hqRun(q){
@@ -1500,7 +1503,7 @@ function viewCountry(iso){
   const spdf = (Z.bolgeler||[]).filter(b=>b && b.sayfa && ltAd(b));
   // Tasarım v2 (6.12, denetim #7): "Gitmeyin" düzeyindeki ülkede PDF, takvim ve reklam yok; rehberi olmayan ülkede boş PDF ve takvim düğmesi yok.
   const gitme = !!(o.tv && o.tv[0]===4);
-  if (!gitme && (spdf.length || RH.zengin)) S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, cityAd(b))+'<span>'+esc(cityAd(b))+': '+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")+'</a>').join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p>'+icsBox(iso, "", nm)+'</div>' : '<div class="cpdf">'+(RH.zengin && !(RH.gezilecek||[]).length && !(RH.zengin.bolgeler||[]).length ? '' : (RH.zengin ? pdfA(iso, "", nm)+'<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")+'</a>' : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu("pdfD"))+'</p>')+icsBox(iso, "", nm)+'</div>')]);
+  if (!gitme && (spdf.length || RH.zengin)) S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, '<span>'+esc(cityAd(b))+': '+esc(uu("pdf")+pdfDn(iso, b.id))+'</span>'+ico("arrow","arrow"))).join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p>'+icsBox(iso, "", nm)+'</div>' : '<div class="cpdf">'+(RH.zengin && !(RH.gezilecek||[]).length && !(RH.zengin.bolgeler||[]).length ? '' : (RH.zengin ? pdfA(iso, "", '<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")) : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu("pdfD"))+'</p>')+icsBox(iso, "", nm)+'</div>')]);
   if ((Z.bolgeler||[]).some(b=>b.sayfa && ltAd(b))){ for (let i = S.length-1; i>=0; i--) if (["bolgeler","gezi","rotalar","planla","kalinacak","yeme"].includes(S[i][0])) S.splice(i, 1);
     S.push(["sehirler", zu("sehirler"), cityCards(iso, Z)]);
     // Şehir sayfası olan ülkede hiçbir şehre bağlı olmayan yer, yemek ve rotalar ülke sayfasında kalır (yoksa hiçbir yerde görünmez).

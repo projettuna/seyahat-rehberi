@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""/tr|en/schengen-90-180/: Schengen 90/180 gün hesaplayıcı (18.12.2026, Tuna onayı "1,2,3 başla").
+"""/<11 dil>/schengen-90-180/: Schengen 90/180 gün hesaplayıcı (18.12.2026, Tuna onayı "1,2,3 başla").
 Kural kaynağı: Schengen Sınırlar Kodu, Tüzük (AB) 2016/399 md. 6(1) ve Avrupa Komisyonu kısa kalış hesaplayıcısı.
 Hesap tamamen tarayıcıda; girilen tarihler yalnız cihazda (localStorage vt-sch) tutulur, sunucuya gitmez.
 Kullanım: python3 kaynak/araclar/schengen.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'schengen-90-180' olmalı)"""
 import html, json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, tum, cev, gn_js, LOC, KAYNAK_AD, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'schengen-90-180'
 KONTROL = '2026-12-18'
@@ -23,7 +23,7 @@ T = {
   ana="Ana sayfa",
   lede="Vizesiz girenler ve kısa süreli Schengen vizesiyle gelenler, Schengen bölgesinde <b>herhangi bir 180 günlük dönemde en fazla 90 gün</b> kalabilir. Önceki giriş ve çıkış tarihlerini yaz; araç, seçtiğin tarihte kaç gün kullandığını, kaç gün kaldığını ve o tarihte girersen en geç ne zaman çıkman gerektiğini hesaplar.",
   ui=dict(gecmis="Schengen'deki kalışların", giris="Giriş", cikis="Çıkış", ekle="+ Kalış ekle", sil="Sil", kontrol="Kontrol tarihi (bugün ya da planladığın giriş günü)",
-    hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Bu tarihten itibaren kalabileceğin", gun="gün",
+    hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Bu tarihten itibaren kalabileceğin",
     pencere="Sayılan dönem: {a} – {b}", enGec="Bu tarihte girersen kesintisiz en geç {d} günü çıkmalısın ({n} gün).", yok="Bu tarihte giremezsin: 180 günlük dönemde 90 gün dolu. En erken {d} günü 1 günlük kalış için hakkın açılır.",
     asim="Dikkat: {d} günü 90 gün sınırı aşılmış görünüyor ({n} gün). Tarihleri kontrol et.", hata="Bir kalışta çıkış tarihi girişten önce.", bos="En az bir kalış gir ya da yalnız kontrol tarihiyle hesapla.",
     cihaz="Tarihler yalnız bu cihazda saklanır; hiçbir yere gönderilmez.",
@@ -41,18 +41,13 @@ T = {
      "Brezilya pasaportu için AB'nin vize muafiyeti anlaşması \"6 ayda 3 ay\" tanımını kullanır; Komisyon bu pasaportla hesaplayıcıyı önermez. Sınır Polisleri El Kitabı (2022) aynı durumu Bahamalar, Saint Kitts ve Nevis, Mauritius ve Seyşeller için de yazar.",
      'Bazı Schengen ülkelerinin, Schengen\'den önce imzaladığı ikili vize muafiyeti anlaşmaları, 90 gün dolduktan sonra <b>yalnız o ülkede</b> ek kalışa izin verebilir. Uzatma en geç 90. günün son iş gününde istenmeli ve çıkış o ülkenin dış sınırından yapılmalıdır. Komisyon\'un yayımladığı son liste 2019 tarihlidir (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52019XC0408(02)" rel="noopener" target="_blank">2019/C 130/07</a>); güncel durumu ilgili ülkenin resmî makamından teyit et.',
      "Avrupa Birliği'nin Giriş/Çıkış Sistemi (EES) 10 Nisan 2026'dan beri tüm dış sınır kapılarında giriş ve çıkışları dijital olarak kaydeder. Bu araç bilgi amaçlıdır; bağlayıcı hesap sınırdaki EES kaydına göre yapılır ve kurala uyma sorumluluğu yolcudadır."])],
-  sss=[("Schengen'de 90 gün nasıl hesaplanır?", "Kontrol ettiğin günden geriye 180 günlük dönem alınır (kontrol günü dahil) ve bu dönemde Schengen'de geçirdiğin günler sayılır. Toplam 90'ı geçmemeli. Giriş ve çıkış günleri de sayılır."),
-       ("Giriş ve çıkış günü sayılır mı?", "Evet. Resmî hesapta giriş günü de çıkış günü de kalış günü sayılır."),
-       ("90 günü doldurunca ne zaman tekrar girebilirim?", "Pencere her gün kaydığı için, 180 gün önceki kalış günlerin dönemden çıktıkça yeniden gün hakkı açılır. Aracın kontrol tarihini ileri alarak hangi tarihte kaç gün hakkın olduğunu görebilirsin."),
-       ("Bulgaristan, Romanya ve Hırvatistan sayılır mı?", "Evet. Üçü de Schengen üyesidir; buralarda geçen günler 90 güne eklenir."),
-       ("İrlanda ve Kıbrıs sayılır mı?", "Hayır. İrlanda ve Kıbrıs Schengen bölgesinde değildir; buralarda geçen günler Schengen'in 90 gününe eklenmez.")],
   sssb="Sık sorulanlar", kaynakb="Kaynaklar", kontrol_yazi="Son kontrol"),
 'en': dict(baslik="Schengen 90/180 calculator", title="Schengen 90/180 Calculator: How Many Days Do I Have Left? | VeroTrip",
   desc="Calculate how many days you have used in the Schengen Area and how long you can still stay. Enter your entry and exit dates; it applies the official 180-day rolling window. Free, no sign-up.",
   ana="Home",
   lede="Visa-exempt travellers and holders of a short-stay Schengen visa may stay in the Schengen Area for <b>no more than 90 days in any 180-day period</b>. Enter your previous entry and exit dates; the calculator shows how many days you have used on a chosen date, how many are left and, if you enter on that date, the latest day you must leave.",
   ui=dict(gecmis="Your stays in the Schengen Area", giris="Entry", cikis="Exit", ekle="+ Add stay", sil="Remove", kontrol="Control date (today or your planned entry day)",
-    hesapla="Calculate", temizle="Clear all", kullanilan="Used in the last 180 days", kalan="You can stay from this date", gun="days",
+    hesapla="Calculate", temizle="Clear all", kullanilan="Used in the last 180 days", kalan="You can stay from this date",
     pencere="Period counted: {a} – {b}", enGec="If you enter on this date you must leave by {d} at the latest ({n} days in a row).", yok="You cannot enter on this date: the 90 days in the 180-day period are used up. The earliest date you get a 1-day stay again is {d}.",
     asim="Warning: the 90-day limit appears to be exceeded on {d} ({n} days). Check your dates.", hata="In one stay the exit date is before the entry date.", bos="Enter at least one stay, or calculate with the control date only.",
     cihaz="Your dates are stored only on this device and are not sent anywhere.",
@@ -70,12 +65,9 @@ T = {
      "For Brazilian passports the EU visa waiver agreement uses a \"3 months in 6 months\" definition, and the Commission does not recommend the calculator for them. The Practical Handbook for Border Guards (2022) says the same for the Bahamas, Saint Kitts and Nevis, Mauritius and Seychelles.",
      'Some Schengen countries have bilateral visa waiver agreements, signed before Schengen, that may allow an extra stay <b>in that country only</b> after the 90 days. The extension must be requested by the last working day of the 90-day stay, and you must leave through that country\'s external border. The latest list published by the Commission dates from 2019 (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52019XC0408(02)" rel="noopener" target="_blank">2019/C 130/07</a>); confirm the current position with that country\'s official authority.',
      "Since 10 April 2026 the EU Entry/Exit System (EES) has recorded entries and exits digitally at all external border crossings. This calculator is for information only; the binding count is made from your EES record at the border, and complying with the rule is the traveller's responsibility."])],
-  sss=[("How are the 90 days in Schengen calculated?", "Take the 180-day period ending on the day you are checking (that day included) and count the days you spent in the Schengen Area in that period. The total must not exceed 90. Entry and exit days both count."),
-       ("Do entry and exit days count?", "Yes. In the official calculation both the day of entry and the day of exit count as days of stay."),
-       ("When can I return after using my 90 days?", "Because the window moves every day, days of stay older than 180 days drop out and you regain days. Move the control date forward in the calculator to see how many days you have on any date."),
-       ("Do Bulgaria, Romania and Croatia count?", "Yes. All three are Schengen members; days spent there are added to the 90 days."),
-       ("Do Ireland and Cyprus count?", "No. Ireland and Cyprus are not in the Schengen Area; days spent there are not added to the Schengen 90 days.")],
   sssb="Frequently asked questions", kaynakb="Sources", kontrol_yazi="Last checked")}
+
+T = tum(T)
 
 JS = r"""<script>(function(){
 var U=__UI__,L=__L__,K="vt-sch",el=function(i){return document.getElementById(i)};
@@ -83,6 +75,7 @@ function g(s){if(!s)return null;var p=s.split("-");return Date.UTC(+p[0],+p[1]-1
 function f(n){return new Date(n*864e5).toLocaleDateString(L,{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"})}
 function iso(n){return new Date(n*864e5).toISOString().slice(0,10)}
 function t(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
+__GN__
 var liste=el("sch-liste");
 function satir(a,b){var d=document.createElement("div");d.className="satir sch-s";
  d.innerHTML='<div><label>'+U.giris+'<input type="date" class="sch-a"></label></div><div><label>'+U.cikis+'<input type="date" class="sch-b"></label></div><button type="button" class="sil" aria-label="'+U.sil+'">✕</button>';
@@ -98,7 +91,7 @@ function hesap(){var k=oku(),out=el("sch-sonuc");try{localStorage.setItem(K,JSON
  // Kontrol günü giriş günü sayılırsa: o gün dahil kesintisiz kalış
  while(n<200){var d=c+n,s=0;for(var i=d-179;i<=d;i++)if(gun[i]||(i>=c&&i<=d))s++;if(s>90)break;n++}
  var h="";
- h+='<div class="satir"><div><div class="not">'+U.kullanilan+'</div><div class="buyuk">'+used+' '+U.gun+'</div></div><div><div class="not">'+U.kalan+'</div><div class="buyuk '+(n>0?"iyi":"kotu")+'">'+n+' '+U.gun+'</div></div></div>';
+ h+='<div class="satir"><div><div class="not">'+U.kullanilan+'</div><div class="buyuk">'+gn(used)+'</div></div><div><div class="not">'+U.kalan+'</div><div class="buyuk '+(n>0?"iyi":"kotu")+'">'+gn(n)+'</div></div></div>';
  h+='<p class="not">'+t(U.pencere,{a:f(c-179),b:f(c)})+'</p>';
  if(n>0)h+='<p><b>'+t(U.enGec,{d:f(c+n-1),n:n})+'</b></p>';
  else{var e=c;while(e<c+400){e++;var s2=0;for(var j=e-179;j<=e;j++)if(gun[j]||j===e)s2++;if(s2<=90)break}h+='<p class="kotu"><b>'+t(U.yok,{d:f(e)})+'</b></p>'}
@@ -121,11 +114,11 @@ def govde(l):
             f'<div class="arac-sonuc" id="sch-sonuc" hidden aria-live="polite"></div><p class="not">{u["cihaz"]}</p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
     kay = f'<h2>{t["kaynakb"]}</h2><ul class="seo-kaynak">' + ''.join(
-        f'<li><a href="{u_}" rel="noopener" target="_blank">{html.escape(a if l == "tr" else b)}</a></li>' for a, b, u_ in KAYNAK) + f'</ul><p class="seo-not">{t["kontrol_yazi"]}: {KONTROL}</p>'
-    js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB'))
-    return CSS + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('a', l), 'Kaynak' if l == 'tr' else 'Source') + kay + js
+        f'<li><a href="{u_}" rel="noopener" target="_blank">{html.escape(a if l == "tr" else cev(l, b))}</a></li>' for a, b, u_ in KAYNAK) + f'</ul><p class="seo-not">{t["kontrol_yazi"]}: {KONTROL}</p>'
+    js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps(LOC[l])).replace('__GN__', gn_js(l))
+    return CSS + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('a', l), KAYNAK_AD[l]) + kay + js
 
 for l in T:
     sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(sss_yukle('a', l))])
 sitemap(R, SLUG)
-print('tr/en', SLUG, '+ sitemap')
+print('11 dil', SLUG, '+ sitemap')

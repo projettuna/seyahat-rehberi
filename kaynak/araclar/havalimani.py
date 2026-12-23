@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""/tr|en/airport-to-city/: Avrupa'nın 25 büyük havalimanından şehir merkezine ulaşım (22.12.2026, Tuna isteği).
+"""/<11 dil>/airport-to-city/: Avrupa'nın 25 büyük havalimanından şehir merkezine ulaşım (22.12.2026, Tuna isteği).
 Veri: veri/araclar/havalimani-ulasim.json. Her seçeneğin süresi ve fiyatı resmî işletme, belediye ya da turizm sayfasından;
 resmî sayfada olmayan tutar "Resmî sayfada tutar yok" yazar, tahmin konmaz. Fiyat değişince JSON'u ve "kontrol" tarihini güncelle.
 "ozet": karşılaştırma tablosunda gösterilecek seçeneğin sırası. Tarihli fiyatlar ("1 Ocak 2027'den ...") günü geçince sadeleştirilir.
 Kullanım: python3 kaynak/araclar/havalimani.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'airport-to-city' olmalı)"""
 import datetime, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, tum, iki, yerel, sirala, REKLAM, D9, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'airport-to-city'
 D = json.load(open(f'{R}/veri/araclar/havalimani-ulasim.json', encoding='utf-8'))
 e = html.escape
 AY = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 KD = datetime.date.fromisoformat(D['kontrol'])
-KONTROL = {'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
+TAR = yerel([], [D['kontrol']])[1]
+KONTROL = {**{l: TAR[l][D['kontrol']] for l in D9}, 'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
 
 # Ortak bağlantıları (22.12.2026): seçeneklerin altında, "Reklam" etiketli düz bağlantı; resmî fiyatların arasına girmez.
 # Omio yalnız hizmet verdiği ülkelerde ve ülkenin tren/otobüs sayfasına; adresler kaynak/rehber/ortaklar.json'dan.
@@ -21,13 +22,13 @@ ORT = {o['id']: o for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', en
 def ortak(h, l):
     x = []
     k, o = ORT.get('kiwitaxi'), ORT.get('omio')
-    if k: x.append((k['url'], {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'}[l]))
+    if k: x.append((k['url'], iki(l, {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'})))
     if o and h['iso'] in o['yer']['ulke']:
         p = o['derin']['s'].get(h['iso'])
-        x.append((o['derin']['u'].replace('{s}', p) if p else o['url'], {'tr': 'Şehirler arası tren ve otobüs (Omio)', 'en': 'Onward trains and coaches (Omio)'}[l]))
+        x.append((o['derin']['u'].replace('{s}', p) if p else o['url'], iki(l, {'tr': 'Şehirler arası tren ve otobüs (Omio)', 'en': 'Onward trains and coaches (Omio)'})))
     if not x: return ''
-    et, ac = {'tr': ('Reklam', 'Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
-              'en': ('Reklam · Advertisement', 'If you buy through these links we earn a commission; your price does not change.')}[l]
+    et, ac = REKLAM[l], iki(l, {'tr': 'Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.',
+                                'en': 'If you buy through these links we earn a commission; your price does not change.'})
     return (f'<div class="hv-s hv-r"><span class="vt-ad-tag">{et}</span><p>' + ' · '.join(f'<a href="{e(u)}" target="_blank" rel="sponsored nofollow noopener">{e(a)} ↗</a>' for u, a in x)
             + f'</p><p class="not">{ac}</p></div>')
 
@@ -65,10 +66,15 @@ T = {
        ("Which prices change on 1 January 2027?", "The Paris airport ticket goes from €14 to €14.90, the Berlin ABC single from €5 to €5.20, the Lisbon metro by contactless card from €1.92 to €1.99 and the Barcelona airport metro ticket from €5.90 to €6.15. The Madrid airport metro becomes €4.50. Dutch trains go up by 4.7% on average. Single and day tickets in Frankfurt stay the same.",
          ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares", "https://www.comunidad.madrid/noticias/2026/12/09/comunidad-madrid-fija-150-euros-billete-sencillo-metro-zona-mantiene-descuentos-transporte-publico-2027", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
 }
+T = tum(T)
+for h in D['havalimani']:  # veri alanları 11 dilde; 9 dil İngilizceden
+    for x in (h, *h['secenek']):
+        for k in ('sehir', 'ad', 'not', 'sure', 'fiyat', 'bilgi'):
+            if x.get(k): x[k] = {l: iki(l, x[k]) for l in T}
 IKON = {'tren': '🚆', 'metro': '🚇', 'otobus': '🚌', 'taksi': '🚕'}
 STIL = """<style>
 .hv-tab{overflow-x:auto;margin:0 0 8px}.hv-tab table{width:100%;border-collapse:collapse;font-size:15px}
-.hv-tab th,.hv-tab td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+.hv-tab th,.hv-tab td{text-align:start;vertical-align:top;padding:8px 0;padding-inline-end:10px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
 .hv{scroll-margin-top:120px}.arac.seo .hv h2{margin-top:0;padding-top:0;border:0}
 .hv-s{padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.25))}
 .hv-s h3{margin:0 0 4px;font-size:17px}.hv-s p{margin:4px 0 0}
@@ -87,6 +93,7 @@ addEventListener("hashchange",hash);hash();
 def fy(x): return re.sub(r'(?<=\d) (?=(€|£|TL|kr|CHF|dk)\b|€|£)', '\u00a0', e(x))  # tutar ile birimi aynı satırda kalır
 def alan(u): return re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
 def sira(l):
+    if l in D9: return sirala(l, D['havalimani'], lambda h: h['sehir'][l] + ' ' + h['ad'][l])
     abc = {c: i for i, c in enumerate('abcçdefgğhıijklmnoöpqrsştuüvwxyz')}
     return sorted(D['havalimani'], key=lambda h: ([abc.get(c, 99) for c in h['sehir'][l].replace('İ', 'i').lower()], h['ad'][l]))
 def etiket(h, l):
@@ -122,4 +129,4 @@ for h in D['havalimani']:  # bağlantı verilen şehir rehberi gerçekten var m�
 for l in T:
     sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(T[l]['sss'])])
 sitemap(R, SLUG)
-print('tr/en', SLUG, len(D['havalimani']), 'havalimanı + sitemap')
+print('11 dil', SLUG, len(D['havalimani']), 'havalimanı + sitemap')

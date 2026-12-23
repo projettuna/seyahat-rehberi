@@ -450,7 +450,7 @@ write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', titl
 // Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
   if (YAPI.bolumler.some(x => x.id === o && !x.gizli)) continue;
-  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/' + (l === 'tr' || l === 'en' ? 'hakkimizda/' : '') : '/' + l + '/' + b.id + '/';
+  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/hakkimizda/' : '/' + l + '/' + b.id + '/';
     write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
 }
 // ---------- 4. sitemap.xml ve robots.txt ----------

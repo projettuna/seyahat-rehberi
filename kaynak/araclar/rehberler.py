@@ -58,7 +58,7 @@ for l in D11:
         gv += f'<p>{t["dahaca"]}{ik}<a href="/{l}/{g["sehir"]}/">{e(t["sehir"].replace("{s}", m["sehirad"]))}</a>{nk}{t["diger"]}{ik}' + ' · '.join(f'<a href="/{l}/guides/{h["slug"]}/">{e(h[l]["baslik"])}</a>' for h in D['rehber'] if h is not g) + nk.strip() + '</p>'
         gv += f'<h2>{t["kay"]}</h2><ul class="not">' + ''.join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(a)}</a></li>' for a, u in g['kaynak']) + f'</ul><p class="not">{t["kon"]} {kon}.</p></div>'
         sayfa(R, l, 'guides/' + g['slug'], dict(title=m['title'], desc=m['desc'], baslik=m['baslik'], ana=t['ana'], tip='Article', ust=('guides', t['hub'])), gv, [faq_ld(m['sss'])])
-    gv = CSS + f'<p>{e(t["hgiris"])}</p>' + ''.join(f'<div class="arac-kutu"><h2 style="margin-top:0;padding-top:0;border:0"><a href="/{l}/guides/{g["slug"]}/">{e(g[l]["baslik"])}</a></h2><p>{e(g[l]["desc"])}</p><p><a href="/{l}/guides/{g["slug"]}/">{t["oku"]} →</a></p></div>' for g in D['rehber'])
+    gv = CSS + f'<p>{e(t["hgiris"])}</p>' + ''.join(f'<div class="arac-kutu"><h2 style="margin-top:0;padding-top:0;border:0;font-size:clamp(16px,4.6vw,20px)"><a href="/{l}/guides/{g["slug"]}/">{e(g[l]["baslik"])}</a></h2><p>{e(g[l]["desc"])}</p><p><a href="/{l}/guides/{g["slug"]}/">{t["oku"]} →</a></p></div>' for g in D['rehber'])
     sayfa(R, l, 'guides', dict(title=t['htitle'], desc=t['hdesc'], baslik=t['hub'], ana=t['ana'], tip='CollectionPage'), gv, [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/guides/{g['slug']}/", "name": g[l]['baslik']} for i, g in enumerate(D['rehber'])]}])
 sitemap(R, 'guides')
 for g in D['rehber']: sitemap(R, 'guides/' + g['slug'])

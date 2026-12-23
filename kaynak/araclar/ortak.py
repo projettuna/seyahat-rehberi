@@ -11,6 +11,9 @@ D11 = ('tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'); D9 = D
 # Anahtar İngilizce metnin kendisidir: İngilizcesi değişen cümle o dillerde yeniden çevrilene kadar İngilizce görünür ve üreteç uyarır.
 # Eksikleri çıkarma, ekleme, denetleme: python3 kaynak/araclar/ceviri.py (başında kullanım yazar).
 _KLASOR = os.path.dirname(os.path.abspath(__file__)); _KAT = {}; EKSIK = {}; _ARAC = os.path.basename(sys.argv[0])[:-3]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from tek_kelime import tek
+
 def kat(l):
     if l not in _KAT:
         f = f'{_KLASOR}/ceviri/{l}.json'; _KAT[l] = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
@@ -130,6 +133,7 @@ def sayfa(R, l, slug, t, govde, ld_ek, diller=D11):
     s = re.sub(r'window\.VT_PAGE=\{[^<]*\};', lambda m: 'window.VT_PAGE=' + json.dumps({"path": f"/{l}/{slug}/", "key": "__yok", "title": t['title']}, ensure_ascii=False) + ';', s, count=1)
     ust_a = f' › <a href="/{l}/{t["ust"][0]}/">{html.escape(t["ust"][1])}</a>' if t.get('ust') else ''
     g = f'<article class="seo arac" id="arac-{slug.replace("/", "-")}"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a>{ust_a}</nav><h1>{html.escape(t["baslik"])}</h1>{govde}</article>'
+    g = tek(g)
     s = re.sub(r'(<div class="wrap" id="seoblok">)<article class="seo">.*?</article>', lambda m: m.group(1) + g, s, count=1, flags=re.S)
     os.makedirs(f'{R}/{l}/{slug}', exist_ok=True); open(f'{R}/{l}/{slug}/index.html', 'w', encoding='utf-8').write(s)
 

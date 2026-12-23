@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""/tr|en/trip-budget/: Gezi bütçe hesaplayıcı (18.12.2026, Tuna onayı "1,2,3 başla").
+"""/<11 dil>/trip-budget/: Gezi bütçe hesaplayıcı (18.12.2026, Tuna onayı "1,2,3 başla").
 Sabit giderler (toplu taşıma, havalimanı yolu, müze/gezilecek yer girişleri, konaklama vergisi) 15 şehrin RESMÎ fiyatlarından gelir:
 /mnt/project-files/ar-ge/betik/fiyat-15-sehir.py (Duet 15.12 + WebFetch kontrolü 15-17.12.2026; sitedeki "Ne kadar tutar" kutusu).
 Konaklama ve yemek tutarını kullanıcı kendisi girer: otel/yemek fiyatı için doğrulanmış verimiz yok, tahmin yazmayız.
@@ -8,7 +8,7 @@ Fiyat değişince (ör. 1.1.2027) burada ve fiyat-15-sehir.py'de birlikte günce
 (Booking yalnız CJ bölge pasaportuna, ötekilere Expedia şehir bağlantısı, GetYourGuide önce, Viator ikinci). Kullanım: python3 kaynak/araclar/butce.py <depo>"""
 import html, json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, tum, cev, gn_js, kalip, LOC, REKLAM, KAYNAK_AD, D9, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'trip-budget'
 KONTROL = '2026-12-22'
@@ -102,27 +102,35 @@ T = {
        ("Is a city card cheaper?", "Our city guides list official prices for cards such as Roma Pass, Lisboa Card and Prague Visitor Pass. If the places you visit add up to more than the card, it may pay off; check what the card covers on its official page.")],
   sssb="Frequently asked questions")}
 
+T = tum(T)
+for l in D9: T[l]['ui']['adTag'] = REKLAM[l]
+SIM = dict(EUR='€', GBP='£', CZK='Kč', HUF='Ft', TRY='TL')
+def simge(l):  # tutar kalıpları; TR'de hep sonda, EN'de yalnız € ve £ başta
+    return {k: '{x}\u00a0' + v if l == 'tr' or l == 'en' and v not in '€£' else kalip(l, v) for k, v in SIM.items()}
+def sehirler(l, seh):
+    return [{**{k: v for k, v in s.items() if k != 'tr'}, 'ad': s['tr'] if l == 'tr' else cev(l, s['en']), 'y': [[y[0] if l == 'tr' else cev(l, y[1]), 0, *y[2:]] for y in s['y']]} for s in seh]
+
 JS = r"""<script>(function(){
 var U=__UI__,S=__S__,B=__B__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)};
-var CS={EUR:"€",GBP:"£",CZK:"Kč",HUF:"Ft",TRY:"TL"};
-function para(x,c){var n=new Intl.NumberFormat(L,{minimumFractionDigits:(c==="CZK"||c==="HUF")?0:(x%1?2:0),maximumFractionDigits:(c==="CZK"||c==="HUF")?0:2}).format(x);return(c==="GBP"&&LG==="en")||(c==="EUR"&&LG==="en")?CS[c]+n:n+"\u00a0"+CS[c]}
+var CS=__CS__;__GN__
+function para(x,c){var n=new Intl.NumberFormat(L,{minimumFractionDigits:(c==="CZK"||c==="HUF")?0:(x%1?2:0),maximumFractionDigits:(c==="CZK"||c==="HUF")?0:2}).format(x);return CS[c].replace("{x}",n)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function t(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
-var ss=el("bt-s");ss.innerHTML=S.map(function(s,i){return'<option value="'+i+'">'+esc(s[LG])+'</option>'}).join("");
+var ss=el("bt-s");ss.innerHTML=S.map(function(s,i){return'<option value="'+i+'">'+esc(s.ad)+'</option>'}).join("");
 var q=(location.search.match(/[?&]s=([a-z]+)/)||[])[1];S.forEach(function(s,i){if(s.id===q)ss.value=i});
 el("bt-t").value=new Date().toISOString().slice(0,10);
 function yf(y){return y[3]!=null&&el("bt-t").value>=(y[5]||"2027-01-01")?y[3]:y[2]}
-function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=yf(y);return'<label class="bt-c"><input type="checkbox" data-i="'+i+'" checked> '+esc(LG==="tr"?y[0]:y[1])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
+function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=yf(y);return'<label class="bt-c"><input type="checkbox" data-i="'+i+'" checked> '+esc(y[0])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
  el("bt-tek").hidden=!!s.gun;hesap()}
 function katman(g,n){var ks=Object.keys(g).map(Number).sort(function(a,b){return b-a}),top=0,kalan=n;while(kalan>0){var k=ks.find(function(x){return x<=kalan})||ks[ks.length-1];top+=g[k];kalan-=k}return top}
 function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.max(1,+el("bt-k").value||1),gece=Math.max(0,g-1),y27=el("bt-t").value>="2027-01-01";
  var f=function(a){return y27&&s.t27&&s.t27[a]!=null?s.t27[a]:s[a]};
  var sat=[],top={};function ekle(ad,acik,x,c){c=c||s.cur;sat.push([ad,acik,x==null?null:x,c]);if(x!=null)top[c]=(top[c]||0)+x}
- if(s.gun){if(typeof s.gun==="number")ekle(U.k_ulasim,k+" × "+t(U.gunluk,{n:1})+" × "+g,k*g*f("gun"));else ekle(U.k_ulasim,k+" × "+g+" "+U.gun.toLowerCase(),k*katman(s.gun,g))}
+ if(s.gun){if(typeof s.gun==="number")ekle(U.k_ulasim,k+" × "+t(U.gunluk,{n:1})+" × "+g,k*g*f("gun"));else ekle(U.k_ulasim,k+" × "+gn(g),k*katman(s.gun,g))}
  else{var r=Math.max(0,+el("bt-r").value||0);ekle(U.k_ulasim,k+" × "+t(U.tekBilet,{n:r*g}),k*r*g*f("tek"))}
  ekle(U.k_hav,k+" × 2",f("hav")==null?null:k*2*f("hav"));
  [].forEach.call(el("bt-y").querySelectorAll("input"),function(c){var y=s.y[+c.dataset.i];if(y[2])c.parentNode.querySelector(".not").textContent=para(yf(y),y[4]||s.cur)});
- [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=yf(y);ekle(LG==="tr"?y[0]:y[1],k+" ×",k*p,y[4])});
+ [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=yf(y);ekle(y[0],k+" ×",k*p,y[4])});
  var otel=+el("bt-o").value||0,yem=+el("bt-m").value||0;
  var vg=f("vergi");if(!vg)ekle(U.k_vergi,"",null);else if(vg.kg!=null)ekle(U.k_vergi,t(U.kg,{v:para(vg.kg,s.cur)}),k*gece*vg.kg);else ekle(U.k_vergi,t(U.yuzde,{n:new Intl.NumberFormat(L).format(vg.yuzde)})+(otel?"":" · "+U.girOtel),otel?gece*otel*vg.yuzde/100:null);
  var resmi=JSON.parse(JSON.stringify(top));
@@ -134,7 +142,7 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  var n=(s.n||[]).map(function(x){return U.notlar[x]});if(s.t27||s.y.some(function(y){return y[3]!=null}))n.push(U.notlar.y27);n.push(U.notlar.hav);
  h+='<ul class="not">'+n.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';el("bt-sonuc").innerHTML=h;
  // Rehber + reklam bağlantıları
- var sad=s[LG],a='<p><a href="'+"/"+LG+'/ulke-'+s.cc.toLowerCase()+'/'+s.id+'/">'+esc(t(U.rehber,{s:sad}))+' →</a></p>';
+ var sad=s.ad,a='<p><a href="'+"/"+LG+'/ulke-'+s.cc.toLowerCase()+'/'+s.id+'/">'+esc(t(U.rehber,{s:sad}))+' →</a></p>';
  var r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}var pp=r&&r.sel?r.from:"";
  var RT=(pp==="TR"&&LG!=="tr"?"Reklam · ":"")+U.adTag,bk=B.filter(function(b){return b.p.indexOf(pp)>=0})[0];
  function ad(firma,url,metin){return'<aside class="vt-ad" aria-label="'+RT+'"><span class="vt-ad-tag">'+RT+'</span><p class="vt-ad-d">'+esc(t(U.adD,{a:firma}))+'</p><a class="vt-ad-go" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(metin)+'</a></aside>'}
@@ -169,9 +177,9 @@ def govde(l, seh, bk):
             + f'<div class="arac-sonuc" id="bt-sonuc" aria-live="polite"></div><div id="bt-link"></div>'
             + f'<h3>{u["kaynak"]}</h3><ul class="seo-kaynak" id="bt-kay"></ul><p class="seo-not">{u["kontrol"]}: {KONTROL}</p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
-    js = (JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__S__', json.dumps(seh, ensure_ascii=False, separators=(',', ':')))
-          .replace('__B__', json.dumps(bk, separators=(',', ':'))).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB')).replace('__LG__', json.dumps(l)))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('c', l) + [t['sss'][i] for i in (0, 1, 2)], 'Kaynak' if l == 'tr' else 'Source') + js
+    js = (JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__S__', json.dumps(sehirler(l, seh), ensure_ascii=False, separators=(',', ':')))
+          .replace('__B__', json.dumps(bk, separators=(',', ':'))).replace('__L__', json.dumps(LOC[l])).replace('__CS__', json.dumps(simge(l), ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l)))
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('c', l) + [t['sss'][i] for i in (0, 1, 2)], KAYNAK_AD[l]) + js
 
 KAY = kaynaklar()
 for s in SEH:
@@ -192,4 +200,4 @@ bk = [{"u": o['url'], "p": o['yer']['pasaport']} for o in json.load(open(ORT, en
 for l in T:
     sayfa(R, l, SLUG, T[l], govde(l, SEH, bk), [faq_ld(sss_yukle('c', l) + [T[l]['sss'][i] for i in (0, 1, 2)])])
 sitemap(R, SLUG)
-print('tr/en', SLUG, len(SEH), 'şehir,', len(bk), 'Booking bölgesi')
+print('11 dil', SLUG, len(SEH), 'şehir,', len(bk), 'Booking bölgesi')

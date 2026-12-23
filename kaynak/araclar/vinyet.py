@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""/tr|en/europe-vignettes/: otomobil için vinyet isteyen 9 Avrupa ülkesinin fiyatları (22.12.2026, trafik işi).
+"""/<11 dil>/europe-vignettes/: otomobil için vinyet isteyen 9 Avrupa ülkesinin fiyatları (22.12.2026, trafik işi).
 Neden: kaldırılan /<dil>/kara-yolu/<ülke>/ sayfaları Google'da "vignette" aramalarında gösterim alıyordu; yerine tek, resmî kaynaklı sayfa.
 Veri: veri/araclar/vinyet.json. urun: [en çok gün, fiyat]; süre etiketi "N gün" değilse "etiket"te yazar. Fiyat değişince JSON'u ve "kontrol"ü güncelle.
 Ayrıca tr/en eski kara-yolu/<ülke> yönlendirmelerini bu sayfanın ilgili bölümüne çevirir (vinyetli ülkeler).
 Kullanım: python3 kaynak/araclar/vinyet.py <depo>  (dizin.js TUR listesinde 'europe-vignettes' olmalı)"""
 import datetime, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, tum, iki, yerel, sirala, gun_n, sayi, kalip, D9, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'europe-vignettes'
 D = json.load(open(f'{R}/veri/araclar/vinyet.json', encoding='utf-8'))
 e = html.escape
 AY = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 KD = datetime.date.fromisoformat(D['kontrol'])
-KONTROL = {'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
+AD, TAR = yerel([u['iso'] for u in D['ulkeler']], [D['kontrol']])
+KONTROL = {**{l: TAR[l][D['kontrol']] for l in D9}, 'tr': f'{KD.day} {AY[KD.month - 1]} {KD.year}', 'en': f'{KD.day} {KD:%B} {KD.year}'}
 ESKI = {'AT': ('avusturya', 'austria'), 'BG': ('bulgaristan', 'bulgaria'), 'HU': ('macaristan', 'hungary'), 'RO': ('romanya', 'romania'), 'SI': ('slovenya', 'slovenia')}
 T = {
 'tr': dict(baslik="Avrupa'da vinyet: ülke ülke fiyatlar", title="Avrupa Vinyet Fiyatları 2027: 9 Ülke, Nereden Alınır | VeroTrip",
   desc="Avusturya, İsviçre, Slovenya, Macaristan, Çekya, Slovakya, Bulgaristan, Romanya ve Moldova'da otomobil vinyeti kaç para, kaç gün geçerli, resmî satış sayfası hangisi?",
   ana="Ana sayfa", lede="Avrupa'da dokuz ülke otomobille otoyola çıkmak için vinyet ister. Vinyet, belli bir süre için ödenen yol ücretidir. Fiyatlar 3,5 tona kadar otomobil içindir ve çoğu resmî satış sayfasından alındı. Vinyeti resmî sayfadan alırsan aracı ücreti ödemezsin.",
   hes="Kaç gün kullanacaksın?", hesn="Ülkedeki ilk ve son otoyol günün dahil gün sayısını yaz. Tabloda o süreyi kapsayan en ucuz tek vinyet görünür.", tablo="Fiyat tablosu",
-  th=("Ülke", "En kısa vinyet", "Yıllık", "Sana uygun olan"), al="Resmî satış sayfası", rehber="{u} rehberi", kaynak="Kaynak", kontrol="Son kontrol", gun="{n} gün", yil="1 yıl", yok="Tek vinyet yetmez", yilyok="Yok",
+  th=("Ülke", "En kısa vinyet", "Yıllık", "Sana uygun olan"), al="Resmî satış sayfası", rehber="{u} rehberi", kaynak="Kaynak", kontrol="Son kontrol", yil="1 yıl", yok="Tek vinyet yetmez", yilyok="Yok",
   not_="Fiyatlar 3,5 tona kadar otomobil içindir. Motosiklet, minibüs ve römork için ülkenin resmî sayfasına bak. Bazı tünel ve geçitlerde vinyetten ayrı ücret alınır.",
   sssb="Sık sorulanlar", sss=[
    ("Hangi Avrupa ülkelerinde otomobil için vinyet gerekir?", "Avusturya, Bulgaristan, Çekya, İsviçre, Macaristan, Moldova, Romanya, Slovakya ve Slovenya. Moldova'da yalnız yurt dışında kayıtlı araçlar öder.", []),
@@ -33,7 +34,7 @@ T = {
   desc="How much is a car vignette in Austria, Switzerland, Slovenia, Hungary, Czechia, Slovakia, Bulgaria, Romania and Moldova, how long is it valid and which site is official?",
   ana="Home", lede="Nine European countries require a vignette to drive a car on their motorways. A vignette is a road charge you pay for a set period. Prices are for cars up to 3.5 tonnes, and most come from the official sales pages. If you buy on the official site, you pay no agent fee.",
   hes="How many days will you use it?", hesn="Count the days from your first to your last motorway day in the country. The table shows the cheapest single vignette that covers them.", tablo="Price table",
-  th=("Country", "Shortest vignette", "Annual", "Best for your trip"), al="Official sales page", rehber="{u} guide", kaynak="Source", kontrol="Last checked", gun="{n} days", yil="1 year", yok="One vignette is not enough", yilyok="None",
+  th=("Country", "Shortest vignette", "Annual", "Best for your trip"), al="Official sales page", rehber="{u} guide", kaynak="Source", kontrol="Last checked", yil="1 year", yok="One vignette is not enough", yilyok="None",
   not_="Prices are for cars up to 3.5 tonnes. For motorcycles, vans and trailers, check the country's official page. Some tunnels and passes charge a separate toll on top of the vignette.",
   sssb="Frequently asked questions", sss=[
    ("Which European countries require a vignette for cars?", "Austria, Bulgaria, Czechia, Hungary, Moldova, Romania, Slovakia, Slovenia and Switzerland. In Moldova only cars registered abroad pay.", []),
@@ -43,25 +44,28 @@ T = {
     ["https://blog.asfinag.at/auf-der-autobahn/digitale-vignette/", "https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates", "https://www.ch.ch/en/vehicles-and-traffic/cars-and-other-vehicles/motorway-vignette/", "https://www.vlaanderen.be/vlaamse-belastingdienst/wegenvignet-vanaf-1-mei-2027"]),
    ("Can I buy an Austrian vignette online and drive on the same day?", "Yes, with a 1-day or 10-day vignette. A 2-month or annual vignette bought online starts on the 18th day at the earliest. There is no waiting period at a sales point.", ["https://blog.asfinag.at/auf-der-autobahn/digitale-vignette/"])]),
 }
+T = tum(T)
+for u in D["ulkeler"]: u["ad"].update({l: AD[l][u["iso"]] for l in D9})
 STIL = """<style>
 .vn-tab{overflow-x:auto;margin:0 0 8px}.vn-tab table{width:100%;border-collapse:collapse;font-size:15px}
-.vn-tab th,.vn-tab td{text-align:start;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
-.vn{scroll-margin-top:120px}.arac.seo .vn h2{margin-top:0;padding-top:0;border:0}.vn table{border-collapse:collapse;margin:0 0 10px}.vn td{padding:4px 24px 4px 0}
+.vn-tab th,.vn-tab td{text-align:start;vertical-align:top;padding:8px 0;padding-inline-end:10px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+.vn{scroll-margin-top:120px}.arac.seo .vn h2{margin-top:0;padding-top:0;border:0}.vn table{border-collapse:collapse;margin:0 0 10px}.vn td{padding:4px 0;padding-inline-end:24px}
 @media(max-width:560px){.vn-tab thead{display:none}.vn-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}.vn-tab td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.vn-tab td:first-child{font-weight:600}.vn-tab td[data-b]::before{content:attr(data-b);color:var(--muted,#666)}}
 </style>"""
 
 def para(x, b, l):
+    if l in D9: return kalip(l, b).replace('{x}', sayi(l, x, 0 if x == int(x) else 2))
     n = f'{x:,.2f}' if x != int(x) else f'{int(x):,}'
     if l == 'tr': n = n.replace(',', '#').replace('.', ',').replace('#', '.')
     return f'{b}{n}' if b == '€' and l == 'en' else f'{b}\u00a0{n}' if l == 'en' else f'{n}\u00a0{b}'
 
 def sure(u, g, l):
     ek = u.get('etiket', {}).get(str(g))
-    return ek[l] if ek else T[l]['yil'] if g == 365 else '1 day' if g == 1 and l == 'en' else T[l]['gun'].format(n=g)
+    return iki(l, ek) if ek else T[l]['yil'] if g == 365 else gun_n(l, g)
 
 def govde(l):
     t = T[l]; abc = {c: i for i, c in enumerate('abcçdefgğhıijklmnoöpqrsştuüvwxyz')}
-    us = sorted(D['ulkeler'], key=lambda u: [abc.get(c, 99) for c in u['ad'][l].replace('İ', 'i').lower()])
+    us = sorted(D['ulkeler'], key=lambda u: [abc.get(c, 99) for c in u['ad'][l].replace('İ', 'i').lower()]) if l not in D9 else sirala(l, D['ulkeler'], lambda u: u['ad'][l])
     ur = lambda u, x: f'{para(x[1], u["birim"], l)} ({sure(u, x[0], l)})'
     def sat(u):
         y = [x for x in u['urun'] if x[0] == 365]; k = u['iso'].lower()
@@ -70,8 +74,8 @@ def govde(l):
     def kart(u):
         k = u['iso'].lower()
         kay = ' · '.join(f'<a href="{e(x)}" rel="noopener" target="_blank">{e(re.sub(r"^https?://(www[.])?", "", x).split("/")[0])}</a>' for x in dict.fromkeys(u['kaynak']))
-        return (f'<section class="arac-kutu vn" id="{k}"><h2>{e(u["ad"][l])}</h2><p class="not">{e(u["tarife"][l])}</p><table>'
-                + ''.join(f'<tr><td>{sure(u, g, l)}</td><td><b>{para(f, u["birim"], l)}</b></td></tr>' for g, f in u['urun']) + f'</table><p>{e(u["not"][l])}</p>'
+        return (f'<section class="arac-kutu vn" id="{k}"><h2>{e(u["ad"][l])}</h2><p class="not">{e(iki(l, u["tarife"]))}</p><table>'
+                + ''.join(f'<tr><td>{sure(u, g, l)}</td><td><b>{para(f, u["birim"], l)}</b></td></tr>' for g, f in u['urun']) + f'</table><p>{e(iki(l, u["not"]))}</p>'
                 f'<p><a href="{e(u["al"])}" rel="noopener" target="_blank">{t["al"]} →</a> · <a href="/{l}/ulke-{k}/">{e(t["rehber"].format(u=u["ad"][l]))} →</a></p><p class="seo-kaynak">{t["kaynak"]}: {kay}</p></section>')
     veri = {u['iso'].lower(): [[g, ur(u, [g, f]), f] for g, f in u['urun']] for u in us}
     js = ('<script>(function(){var V=' + json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + ',i=document.getElementById("vn-gun"),Y=' + json.dumps(t['yok'], ensure_ascii=False) + ';'
@@ -85,10 +89,10 @@ for l in T:
     for u in D['ulkeler']:
         assert os.path.isdir(f'{R}/{l}/ulke-{u["iso"].lower()}') and u['kaynak'], u['iso']
     sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(T[l]['sss'])])
-    for iso, ad in ESKI.items():
+    for iso, ad in ESKI.items() if l not in D9 else ():
         p = f'{R}/{l}/kara-yolu/{ad[l == "en"]}/index.html'
         if os.path.exists(p):
             h = f'/{l}/{SLUG}/'; s = open(p, encoding='utf-8').read(); s = s.replace(f'/{l}/ulke-{iso.lower()}/', h)
             open(p, 'w', encoding='utf-8').write(s)
 sitemap(R, SLUG)
-print('tr/en', SLUG, len(D['ulkeler']), 'ülke + sitemap')
+print('11 dil', SLUG, len(D['ulkeler']), 'ülke + sitemap')

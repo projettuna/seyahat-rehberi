@@ -30,7 +30,8 @@ const [PI, PN] = (process.env.PDF_PARCA || "1/1").split("/").map(Number);
 if (!(PN >= 1 && PI >= 1 && PI <= PN)) { console.error("HATA PDF_PARCA geçersiz: " + process.env.PDF_PARCA); process.exit(1); }
 const SEC = process.env.SEC ? new RegExp(process.env.SEC) : null; // SEC=desen: yalnız adı uyan PDF'ler (yerel deneme)
 const liste = (SINIR ? isler.slice(0, SINIR) : isler).filter(x => !SEC || SEC.test(x.dosya)).filter((_, k) => k % PN === PI - 1);
-if (process.env.LISTE) { liste.forEach(x => console.log(process.env.LISTE === "2" ? x.iso + " " + x.dosya : OUT + "/" + x.dosya)); process.exit(0); }
+// process.exit değil return: exit, boruya yazılan listeyi ara sıra yarıda kesiyordu (23.12: 150 denemede 2).
+if (process.env.LISTE) { process.stdout.write(liste.map(x => (process.env.LISTE === "2" ? x.iso + " " + x.dosya : OUT + "/" + x.dosya) + "\n").join("")); return; }
 // İçerik özeti: PDF'e giren HTML (basım tarihi hariç), içindeki fotoğraflar, baskı stili ve OZET_SURUM. Üretim yöntemi değişir de bütün PDF'ler yenilensin istenirse OZET_SURUM artırılır.
 const OZET_SURUM = "1", sha = x => require("crypto").createHash("sha256").update(x).digest("hex").slice(0, 16), fotoOz = {}, ESKI = process.env.ESKI ? JSON.parse(fs.readFileSync(process.env.ESKI, "utf8")) : null, YENI = {};
 const STIL = ESKI && sha(fs.readFileSync("app/" + fs.readdirSync("app").find(f => /^vt\.[0-9a-z]+\.css$/.test(f)), "utf8").split("\n").filter(x => /\.pg|@page/.test(x)).join("\n"));

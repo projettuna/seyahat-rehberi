@@ -37,14 +37,17 @@ jobs:
     needs: harita
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs: { surum: "${{ steps.surum.outputs.surum }}" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - run: node kaynak/yayin/ad-hash.js   # ortak dosyalara özetli ad (app/vt.kaynak.js → app/vt.<özet>.js)
       - run: node kaynak/nobetci/guncellik.js --vize-kontrol-yaz   # pasaport sayfasındaki vize kontrol tarihi hedefin kendi son_kontrol'ünden
       - name: Sürümü yaz
+        id: surum
         run: |
           s="vt-$(TZ=Europe/Istanbul date +%F)-${GITHUB_SHA::7}"
+          echo "surum=$s" >> "$GITHUB_OUTPUT"
           grep -q '"__SURUM__"' sw.js || { echo "::error::sw.js'de __SURUM__ yer tutucusu yok"; exit 1; }
           sed -i "s/\"__SURUM__\"/\"$s\"/" sw.js
           grep -q "\"$s\"" sw.js
@@ -100,6 +103,17 @@ jobs:
       - id: yayin
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with: { timeout: 600000 }
+  # Canlı kontrol (23.12.2026): GITHUB_TOKEN ile başlatılan yayın (pdf-dil.yml'nin yayin-yenile işi) canli-kontrol.yml'nin workflow_run tetiğini
+  # çalıştırmaz (GitHub kuralı). Böyle yayında canlı kontrol buradan, beklenen sürümle elle başlatılır. Push ve elle başlatılan yayında workflow_run yeter.
+  canli:
+    needs: [yayinla, dagit]
+    if: github.event_name == 'workflow_dispatch' && github.triggering_actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { actions: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", SURUM: "${{ needs.yayinla.outputs.surum }}" }
+        run: gh workflow run canli-kontrol.yml --repo "$GITHUB_REPOSITORY" --ref main -f beklenen_sw="$SURUM"
   # Bing, Yandex, Naver, Seznam ve Yep'e değişen sayfaları bildirir (kaynak/seo/indexnow.js). Bildirim düşerse yayın yine başarılı sayılır.
   bildir:
     needs: dagit

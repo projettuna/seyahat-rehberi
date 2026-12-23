@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Açık vize verisi (Tuna CC BY 4.0 onayı ve Hukuk son metin onayı 30.11.2026; şartlar: ar-ge/acik-veri-uygulama-notu.md).
-Üretir: /veri/acik/visa-requirements.csv, sources.csv, visa-requirements.json ve /tr|en/open-visa-data/ sayfası.
+Üretir: /veri/acik/visa-requirements.csv, sources.csv, visa-requirements.json ve /<11 dil>/open-visa-data/ sayfası.
 Resmî metinden alıntı (not alanları) bilerek yazılmaz. Vize verisi değişince yeniden koş. Kullanım: python3 kaynak/araclar/acik_veri.py <depo>"""
 import csv, glob, html, io, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, CSS, BUGUN
+from ortak import sayfa, sitemap, CSS, BUGUN, cev, sayi, D9
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'open-visa-data'
 D = {'serbest_dolasim': 'free_movement', 'vizesiz': 'visa_free', 'kapida': 'visa_on_arrival', 'on_izin': 'electronic_authorisation', 'evize': 'e_visa',
@@ -65,15 +65,20 @@ T = {
   atif='Nasıl atıf verilir?', at='Kullandığın yerde şu bağlantıyı göster:', hata='Yanlış ya da eski bir satır görürsen resmî kaynağıyla birlikte bize yaz: iletisim@verotrip.com', lis='Lisans ve sorumluluk notu',
   ac=['pasaport (ISO 3166-1 alpha-2; KKTC ve XK ayrıca)', 'hedef ülke', 'vize durumu', 'en uzun kalış, gün', 'kalışın sayıldığı dönem, gün (ör. 90/180 için 180)', 'kuralın başladığı tarih, varsa', 'kuralın bittiği tarih, varsa', 'sources.csv içindeki kaynak', 'son kontrol tarihi']),
 'en': dict(title='Open Visa Requirements Data by Passport: CSV, JSON | VeroTrip', baslik='Open visa requirements data', ana='Home',
-  desc=f'Visa rules of {hed} destinations for {pas} passports, with the source and the date checked on every row. Free CSV and JSON under CC BY 4.0.',
+  desc='Visa rules of {hed} destinations for {pas} passports, with the source and the date checked on every row. Free CSV and JSON under CC BY 4.0.',
   lede='Anyone can download and use the visa data behind this site. Every row has the passport, destination, visa status, length of stay, source and date last checked.',
-  oz=f'{bin_(len(sat), "en")} rows, {pas} passports, {hed} destinations. Last checked: {kont}.', ind='Download', alan='Fields', eksik='What is missing?',
-  eks=f'Not every passport and country pair is covered. {cok} destinations list 100 or more passports; {az} destinations cover only a few passports so far. If we have no verified information there is no row; we do not fill gaps with guesses. The data covers ordinary (tourist) passports and short visits. Residence permits, transit visas and work rules are not included.',
+  oz='{satir} rows, {pas} passports, {hed} destinations. Last checked: {kont}.', ind='Download', alan='Fields', eksik='What is missing?',
+  eks='Not every passport and country pair is covered. {cok} destinations list 100 or more passports; {az} destinations cover only a few passports so far. If we have no verified information there is no row; we do not fill gaps with guesses. The data covers ordinary (tourist) passports and short visits. Residence permits, transit visas and work rules are not included.',
   atif='How to credit us', at='Show this link where you use the data:', hata='If you see a wrong or outdated row, write to us with the official source: iletisim@verotrip.com', lis='Licence and disclaimer',
   ac=['passport (ISO 3166-1 alpha-2, plus KKTC and XK)', 'destination', 'visa status', 'longest stay, in days', 'period the stay is counted in, in days (180 for 90/180)', 'date the rule starts, if any', 'date the rule ends, if any', 'source in sources.csv', 'date last checked'])}
+DEG = lambda l: dict(satir=bin_(len(sat), l) if l not in D9 else sayi(l, len(sat)), pas=str(pas), hed=str(hed), kont=kont, cok=str(cok), az=str(az))
+def koy(t, l):
+    for k, v in DEG(l).items(): t = {a: b.replace('{' + k + '}', v) if isinstance(b, str) else b for a, b in t.items()}
+    return t
+T = {'tr': T['tr'], **{l: koy(cev(l, T['en']), l) for l in ('en', *D9)}}
 U = 'https://verotrip.com/veri/acik/'
 for l, t in T.items():
-    g = CSS + '<style>.av-t{overflow-x:auto}.av-t table{border-collapse:collapse;font-size:15px}.av-t td{padding:6px 12px 6px 0;vertical-align:top;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.arac code{overflow-wrap:anywhere}</style>'
+    g = CSS + '<style>.av-t{overflow-x:auto}.av-t table{border-collapse:collapse;font-size:15px}.av-t td{padding:6px 0;padding-inline-end:12px;vertical-align:top;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.arac code{overflow-wrap:anywhere}</style>'
     g += f'<p class="seo-lede">{t["lede"]}</p><div class="arac-kutu"><p><b>{t["oz"]}</b></p><h2>{t["ind"]}</h2><ul>' + ''.join(f'<li><a href="/veri/acik/{a}" download>{a}</a></li>' for a in ('visa-requirements.csv', 'sources.csv', 'visa-requirements.json')) + '</ul></div>'
     g += f'<h2>{t["alan"]}</h2><div class="av-t"><table>' + ''.join(f'<tr><td><code>{a}</code></td><td>{html.escape(b)}</td></tr>' for a, b in zip(ALAN, t['ac'])) + '</table></div>'
     g += '<p><code>status</code>: ' + ', '.join(f'<code>{x}</code>' for x in D.values()) + f'</p><h2>{t["eksik"]}</h2><p>{t["eks"]}</p><p>{t["hata"]}</p>'

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""/tr/hakkimizda/ ve /en/hakkimizda/: kim olduğumuz, bilgiyi nereden aldığımız, nasıl güncel tuttuğumuz, nasıl para kazandığımız
+"""/<11 dil>/hakkimizda/: kim olduğumuz, bilgiyi nereden aldığımız, nasıl güncel tuttuğumuz, nasıl para kazandığımız
 (SEO güven sayfası, 17.12.2026; Google 9.12 güncellemesi sonrası E-E-A-T). Kalıp: aynı dildeki /kunye/ sayfası (baş, kabuk, altbilgi).
-Yalnız TR+EN (rehber gövdesi gibi). Metindeki her iddia sitenin bugünkü işleyişine dayanır; ortak/işleyiş değişirse burayı güncelle.
+TR ve EN buradadır, öbür 9 dil kaynak/araclar/ceviri/<dil>.json içinden gelir. Metindeki her iddia sitenin bugünkü işleyişine dayanır; ortak/işleyiş değişirse burayı güncelle.
 Kullanım: python3 kaynak/seo/hakkimizda.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'hakkimizda' olmalı)"""
 import html, json, os, re, sys, datetime
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'araclar'))
+from ortak import tum, D11
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 BUGUN = datetime.date.today().isoformat()
 T = {
@@ -31,14 +33,15 @@ T = {
   ("How we make money", ["The site is free, with no account and no paywall. On some hotel, tour, car rental and transport links (for example Booking.com, GetYourGuide, Viator, DiscoverCars, Omio) we may earn a commission from the partner if you book through the link. These links are always labelled \"Ad\".",
     "There are no ad links next to visa and entry information. Partners cannot change what we write, the order of results or a visa answer, and we do not publish paid content."]),
   ("Open data", ['Our country guide data is open under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; you may reuse it with attribution. For cookies and personal data see <a href="/en/gizlilik/">Privacy</a>.'])])}
+T = tum(T)
 def yap(l):
     t = T[l]; s = open(f'{R}/{l}/kunye/index.html', encoding='utf-8').read()
     eT = re.search(r'<title>([^<]*)</title>', s).group(1); eD = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
     s = s.replace(eT, html.escape(t['title'])).replace(eD, html.escape(t['desc']))
-    # hreflang: yalnız tr, en, x-default (kunye'nin 11 dil + x-default satırları önce silinir)
+    # hreflang: kunye'nin satırları silinip bu sayfanınkiler yazılır
     s = re.sub(r'<link rel="alternate" hreflang="[a-zA-Z-]+" href="https://verotrip\.com/[a-z]{2}/kunye/">\n', '', s)
     s = s.replace(f'/{l}/kunye/"', f'/{l}/hakkimizda/"').replace(f'/{l}/kunye/</', f'/{l}/hakkimizda/</')
-    s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/hakkimizda/">', f'<link rel="canonical" href="https://verotrip.com/{l}/hakkimizda/">\n' + ''.join(f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/hakkimizda/">\n' for x in ('tr', 'en')) + '<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/hakkimizda/">')
+    s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/hakkimizda/">', f'<link rel="canonical" href="https://verotrip.com/{l}/hakkimizda/">\n' + ''.join(f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/hakkimizda/">\n' for x in D11) + '<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/hakkimizda/">')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t['ana'], "item": f"https://verotrip.com/{l}/"}, {"@type": "ListItem", "position": 2, "name": t['baslik'], "item": f"https://verotrip.com/{l}/hakkimizda/"}]},
         {"@type": "AboutPage", "@id": f"https://verotrip.com/{l}/hakkimizda/", "url": f"https://verotrip.com/{l}/hakkimizda/", "name": t['baslik'], "description": t['desc'], "inLanguage": l, "dateModified": BUGUN,
@@ -51,9 +54,9 @@ def yap(l):
     os.makedirs(f'{R}/{l}/hakkimizda', exist_ok=True); open(f'{R}/{l}/hakkimizda/index.html', 'w', encoding='utf-8').write(s)
 for l in T: yap(l)
 sm = open(f'{R}/sitemap.xml', encoding='utf-8').read()
-alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/hakkimizda/"/>' for x in ('tr', 'en'))
+alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/hakkimizda/"/>' for x in D11)
 sm = re.sub(r'<url><loc>https://verotrip\.com/[a-z]{2}/hakkimizda/</loc>.*?</url>\n', '', sm)
-yeni = ''.join(f'<url><loc>https://verotrip.com/{l}/hakkimizda/</loc><lastmod>{BUGUN}</lastmod>{alt}</url>\n' for l in ('tr', 'en'))
+yeni = ''.join(f'<url><loc>https://verotrip.com/{l}/hakkimizda/</loc><lastmod>{BUGUN}</lastmod>{alt}</url>\n' for l in D11)
 sm = sm.replace('<url><loc>https://verotrip.com/tr/kunye/</loc>', yeni + '<url><loc>https://verotrip.com/tr/kunye/</loc>', 1)
 open(f'{R}/sitemap.xml', 'w', encoding='utf-8').write(sm)
-print('tr/en hakkimizda + sitemap')
+print('11 dil hakkimizda + sitemap')

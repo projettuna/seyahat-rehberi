@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""/tr|en/visa-free-together/: "Farklı pasaportlarla birlikte vizesiz nereye gidebiliriz?" (22.12.2026).
+"""/<11 dil>/visa-free-together/: "Farklı pasaportlarla birlikte vizesiz nereye gidebiliriz?" (22.12.2026).
 Veri: veri/araclar/vize-harita.json (harita.py üretir, sayfa çalışırken okur). Kişi başına en çok iki pasaport; çifte vatandaşta iyi olan sayılır.
 Paylaşım: ?g=TR,DE.IN (virgül kişi, nokta ikinci pasaport) ve tarayıcıda çizilen görsel. Hiçbir şey sunucuya gitmez.
 Kullanım: python3 kaynak/araclar/birlikte.py <depo>"""
 import html, json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import sayfa, sitemap, faq_ld, sss_html, CSS
+from ortak import sayfa, sitemap, faq_ld, sss_html, tum, gn_js, LOC, KKTC, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'visa-free-together'
 
@@ -18,7 +18,7 @@ T = {
     az="En az iki kişi için pasaport seç.", b1="Birlikte vizesiz gidebileceğiniz ülke sayısı", hic="Verimizde hepinizin vizesiz girdiği bir ülke yok. Aşağıdaki kapıda vize ve e-vize seçeneklerine bak.",
     g1="Hepiniz vizesiz girersiniz", g2="Vize için konsolosluğa gitmeden: kapıda vize, e-vize ya da elektronik izin", g3="Yalnız bir kişi önceden vize almalı", g4="Birden çok kişi önceden vize almalı",
     d=dict(k="kapıda vize", o="elektronik izin", e="e-vize", c="koşullu e-vize", x="vize", z="özel durum"), kapsam="{n} ülkede hepiniz için doğrulanmış verimiz var. {y} ülkede en az biriniz için verimiz eksik, onları saymadık.", kontrol="Veri son kontrol",
-    gun="gün", enaz="en kısa kalış", gb="ülkeye birlikte vizesiz", ga="Seninki kaç? verotrip.com/tr/visa-free-together"),
+    enaz="en kısa kalış", gb="ülkeye birlikte vizesiz", ga="Seninki kaç? verotrip.com/tr/visa-free-together"),
   bolumler=[("Nasıl hesaplıyoruz?", ["Her kişi için hedef ülkenin umuma mahsus (turistik) pasaporta uyguladığı kurala bakıyoruz. Ülke, listenin ilk bölümüne ancak herkes vizesiz ya da serbest dolaşımla giriyorsa girer. Kendi ülkeniz sizin için vizesiz sayılır.",
       "Oturum izni ve başka ülkeden alınmış vize bazı ülkelerde giriş kolaylığı sağlar. Bu araç onları hesaba katmaz. Vize kuralları değişebilir, bu yüzden bilet almadan önce ülke sayfasındaki resmî kaynağa bakın. Vizesiz olması güvenli olduğu anlamına gelmez: <a href=\"/tr/tavsiye/\">resmî seyahat uyarılarına</a> da bakın."])],
   sss=[("Çifte vatandaşım, hangi pasaportum sayılıyor?", "İkisini de ekleyebilirsin. Her ülke için sana daha kolay giriş sağlayan pasaport sayılır. Bazı ülkeler kendi vatandaşının ülkeye kendi pasaportuyla girmesini ister."),
@@ -33,7 +33,7 @@ T = {
     az="Choose passports for at least two travellers.", b1="Countries you can visit visa-free together", hic="Our data has no country that all of you can enter visa-free. See the visa on arrival and e-visa options below.",
     g1="Visa-free for all of you", g2="No consulate visit: visa on arrival, e-visa or electronic authorisation", g3="Only one of you needs a visa in advance", g4="More than one of you needs a visa in advance",
     d=dict(k="visa on arrival", o="electronic authorisation", e="e-visa", c="conditional e-visa", x="visa", z="special case"), kapsam="We have verified data for all of you in {n} countries. In {y} countries data is missing for at least one of you, so we left them out.", kontrol="Data last checked",
-    gun="days", enaz="shortest stay", gb="countries visa-free together", ga="What's yours? verotrip.com/en/visa-free-together"),
+    enaz="shortest stay", gb="countries visa-free together", ga="What's yours? verotrip.com/en/visa-free-together"),
   bolumler=[("How do we work this out?", ["For each traveller we look at the rule the destination applies to an ordinary (tourist) passport. A country makes the first list only if everyone enters visa-free or with free movement. Your own country counts as visa-free for you.",
       "A residence permit or a visa from another country makes entry easier in some places. This tool does not count them. Visa rules change, so check the official source on the country page before you book. Visa-free does not mean safe: check the <a href=\"/en/tavsiye/\">official travel advice</a> too."])],
   sss=[("I am a dual citizen. Which passport counts?", "You can add both. For each country we count the passport that gives you easier entry. Some countries require their own citizens to enter on that country's passport."),
@@ -41,10 +41,13 @@ T = {
        ("Do you store the passports I choose?", "No. The calculation runs on your phone or computer. If you share the link, the passport countries you chose appear only inside that link.")],
   sssb="Frequently asked questions")}
 
+T = tum(T)
+
 JS = r"""<script>(function(){
 var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,K=[["",""],["",""]],M={},SON=null;
 var PUAN="svoekczx",BUGUN=new Date().toISOString().slice(0,10),dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
-function ad(c){if(c==="KKTC")return LG==="tr"?"KKTC":"Northern Cyprus (TRNC)";try{return dn?dn.of(c):c}catch(e){return c}}
+function ad(c){if(c==="KKTC")return __KK__;try{return dn?dn.of(c):c}catch(e){return c}}
+__GN__
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sirala(a){return a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)})}
 function coz(p){if(M[p])return M[p];var o={};(D.p[p]||"").split(" ").forEach(function(t){if(!t)return;var b=t.split("|"),m=b[0].match(/^([A-Z]+)([a-z])$/);if(!m||(b[2]&&BUGUN>b[2])||(b[3]&&BUGUN<b[3]))return;o[m[1]]={d:m[2],s:b[1]||""}});o[p]={d:"s",s:""};return M[p]=o}
@@ -61,17 +64,17 @@ function hesap(){var g=K.filter(function(k){return k[0]||k[1]});var q=g.map(func
  var A=[],B=[],C=[],E=[],yok=0;
  sirala(Object.keys(hep)).forEach(function(c){var r=g.map(function(k){return iyi(k,c)});if(r.some(function(x){return!x})){yok++;return}
   var viz=[],ara=[],gun=null;r.forEach(function(x,i){if(x.d==="x"||x.d==="z")viz.push(kad(g[i])+(x.d==="z"?" ("+U.d.z+")":""));else if("sv".indexOf(x.d)<0)ara.push(kad(g[i])+": "+U.d[x.d]);var n=parseInt(x.s,10);if(x.d==="v"&&x.s!=="1y"&&n&&(!gun||n<gun.n))gun={n:n,s:x.s}});
-  if(viz.length===1)C.push(yaz(c,viz[0]));else if(viz.length)E.push(yaz(c,viz.join(", ")));else if(ara.length)B.push(yaz(c,ara.join(", ")));else A.push([c,yaz(c,gun?U.enaz+": "+gun.s+" "+U.gun:"")])});
+  if(viz.length===1)C.push(yaz(c,viz[0]));else if(viz.length)E.push(yaz(c,viz.join(", ")));else if(ara.length)B.push(yaz(c,ara.join(", ")));else A.push([c,yaz(c,gun?U.enaz+": "+gn(gun.s):"")])});
  function kut(b,a,ac){return a.length?'<details'+(ac?" open":"")+'><summary>'+b+' ('+a.length+')</summary><ul>'+a.join("")+'</ul></details>':""}
  el("vb-son").innerHTML='<p>'+U.b1+'</p><p class="buyuk iyi">'+A.length+'</p>'+(A.length?"":'<p>'+U.hic+'</p>')+kut(U.g1,A.map(function(x){return x[1]}),1)+kut(U.g2,B)+kut(U.g3,C)+kut(U.g4,E)+'<p class="not">'+U.kapsam.replace("{n}",A.length+B.length+C.length+E.length).replace("{y}",yok)+' '+U.kontrol+': '+D.son_kontrol+'</p>';
  SON={n:A.length,g:g.map(kad),u:A.map(function(x){return ad(x[0])})};pay.forEach(function(b){b.hidden=false})}
 function sar(x,s,mx){var o=[],l="";s.split(" ").forEach(function(w){var t=l?l+" "+w:w;if(x.measureText(t).width>mx&&l){o.push(l);l=w}else l=t});if(l)o.push(l);return o}
-function gorsel(){if(!SON)return;var c=document.createElement("canvas"),x=c.getContext("2d"),F="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";c.width=1080;c.height=1350;
- x.fillStyle="#0b3f73";x.fillRect(0,0,1080,1350);x.fillStyle="#fff";x.font="700 44px "+F;x.fillText("VeroTrip",80,110);
- x.font="600 46px "+F;var y=220;SON.g.forEach(function(s){sar(x,s,920).slice(0,2).forEach(function(l){x.fillText(l,80,y);y+=60})});
- y+=150;x.fillStyle="#ffd166";x.font="800 220px "+F;x.fillText(SON.n,72,y);y+=80;x.fillStyle="#fff";x.font="700 52px "+F;sar(x,U.gb,920).forEach(function(l){x.fillText(l,80,y);y+=64});
- x.font="400 34px "+F;x.fillStyle="#d6e6f5";y+=20;var mx=Math.floor((1230-y)/46),l=sar(x,SON.u.join(" · "),920);if(l.length>mx){l=l.slice(0,mx);l[mx-1]=l[mx-1].replace(/ ·?$/,"")+" …"}l.forEach(function(s){x.fillText(s,80,y);y+=46});
- x.fillStyle="#fff";x.font="600 32px "+F;x.fillText(U.ga,80,1290);
+function gorsel(){if(!SON)return;var c=document.createElement("canvas"),x=c.getContext("2d"),F="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";X=LG==="ar"?1000:80;c.width=1080;c.height=1350;if(X>80){x.direction="rtl";x.textAlign="right"}
+ x.fillStyle="#0b3f73";x.fillRect(0,0,1080,1350);x.fillStyle="#fff";x.font="700 44px "+F;x.fillText("VeroTrip",X,110);
+ x.font="600 46px "+F;var y=220;SON.g.forEach(function(s){sar(x,s,920).slice(0,2).forEach(function(l){x.fillText(l,X,y);y+=60})});
+ y+=150;x.fillStyle="#ffd166";x.font="800 220px "+F;x.fillText(SON.n,X>80?1008:72,y);y+=80;x.fillStyle="#fff";x.font="700 52px "+F;sar(x,U.gb,920).forEach(function(l){x.fillText(l,X,y);y+=64});
+ x.font="400 34px "+F;x.fillStyle="#d6e6f5";y+=20;var mx=Math.floor((1230-y)/46),l=sar(x,SON.u.join(" · "),920);if(l.length>mx){l=l.slice(0,mx);l[mx-1]=l[mx-1].replace(/ ·?$/,"")+" …"}l.forEach(function(s){x.fillText(s,X,y);y+=46});
+ x.fillStyle="#fff";x.font="600 32px "+F;x.fillText(U.ga,X,1290);
  c.toBlob(function(b){var f;try{f=new File([b],"verotrip.png",{type:"image/png"})}catch(e){}
   if(f&&/Mobi|Android|iPhone/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],url:location.href}).catch(function(){});return}
   var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="verotrip.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)},"image/png")}
@@ -103,9 +106,9 @@ def govde(l):
             f'<div class="arac-sonuc" id="vb-son" aria-live="polite">{u["yuk"]}</div>'
             f'<div class="vb-dug"><button type="button" class="ana" id="vb-paylas" hidden>{u["paylas"]}</button><button type="button" id="vb-gorsel" hidden>{u["gorsel"]}</button></div></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
-    js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__L__', json.dumps('tr-TR' if l == 'tr' else 'en-GB'))
+    js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__L__', json.dumps(LOC[l])).replace('__KK__', json.dumps(KKTC[l], ensure_ascii=False)).replace('__GN__', gn_js(l))
     return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], t['sss']) + js
 
 for l in T: sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(T[l]['sss'])])
 sitemap(R, SLUG)
-print('tr/en', SLUG)
+print('11 dil', SLUG)

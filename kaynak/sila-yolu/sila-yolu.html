@@ -206,7 +206,7 @@ function viewRota(){
 }
 
 function viewKapilar(){
-  let h = '<section><h2>Sınır kapıları</h2><p class="intro">Türkiye\'nin Bulgaristan ve Yunanistan kara kapıları. Anlık bekleme süresi ve "şu kapıyı kullanın" uyarıları sonraki sürümde gelecek.</p>';
+  let h = '<section><h2>Sınır kapıları</h2><p class="intro">Türkiye\'nin Bulgaristan ve Yunanistan kara kapıları.</p>';
   h += '<div class="alert"><b>EES uyarısı:</b> Bulgaristan kara kapılarında 6 Ocak 2026\'dan beri AB Giriş-Çıkış Sistemi uygulanıyor. Schengen\'e ilk girişinizde fotoğraf ve parmak iziniz alınır; sonraki girişlerde yalnızca yüz kontrolü yapılır. İlk geçişte bekleme uzayabilir. <a href="https://www.bta.bg/en/news/bulgaria/1037942-european-entry-exit-system-to-be-applied-at-bulgaria-s-land-border-checkpoints-s" target="_blank" rel="noopener">Kaynak: BTA, 05.01.2026</a></div></section>';
   h += '<div class="tablewrap"><table><thead><tr><th>Türk kapısı</th><th>Karşı kapı</th><th>Not</th></tr></thead><tbody>';
   GATES.forEach(g => { h += '<tr><td><b>'+esc(g.tr)+'</b><br><small style="color:var(--muted)">'+esc(g.il)+'</small></td><td>'+esc(g.karsi)+'<br><small style="color:var(--muted)">'+esc(g.ulke)+'</small></td><td>'+esc(g.not)+(g.kaynak?' <a href="'+g.kaynak+'" target="_blank" rel="noopener">Kaynak</a>':'')+'</td></tr>'; });

@@ -23329,13 +23329,13 @@
  },
  "x-16kci3g": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:18.359Z",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
   "neden": "HTTP 500"
  },
  "x-fda2w6": {
   "hash": "2a413212040bcc6829d55af37f2f9bcf94bf779c674ba680865e6e463669718f",
-  "tarih": "2026-12-23T12:15:44.997Z",
-  "son_okuma": "2026-12-23T12:15:44.997Z",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
   "durum": "okundu",
   "uzunluk": 6301
  },
@@ -23355,8 +23355,8 @@
  },
  "x-1a86vd3": {
   "hash": "8ab7ed99bca0d34026da593008d249fc4cde247e1d0b40c2888ae3cfade75130",
-  "tarih": "2026-12-22T22:09:18.359Z",
-  "son_okuma": "2026-12-22T22:09:18.359Z",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
   "durum": "okundu",
   "uzunluk": 2437
  },
@@ -23494,12 +23494,12 @@
  },
  "x-hx7dpf": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:03.568Z",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
   "neden": "HTTP 404"
  },
  "x-1h7b62c": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:03.568Z",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
   "neden": "HTTP 404"
  },
  "x-11smc9y": {
@@ -23510,9 +23510,9 @@
   "uzunluk": 2816
  },
  "x-atmpit": {
-  "hash": "4eea4e1d2bda0f72edd7ff2832d5576452ab75b0d526fb0b9fff25a6bf2f1d73",
-  "tarih": "2026-12-22T22:09:03.568Z",
-  "son_okuma": "2026-12-22T22:09:03.568Z",
+  "hash": "0af02f739a350bd90d2eab1912d3aeb932ac05f7c1254b76e19761152d1c4a97",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
   "durum": "okundu",
   "uzunluk": 684
  },
@@ -23523,8 +23523,8 @@
  },
  "x-61t5u5": {
   "hash": "ad39f120959e1e6758333d18de03ff508003b1140cea2692d1ec3ecdb3bd4fdb",
-  "tarih": "2026-12-22T22:09:03.568Z",
-  "son_okuma": "2026-12-22T22:09:03.568Z",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
   "durum": "okundu",
   "uzunluk": 1290
  },
@@ -23572,7 +23572,7 @@
  },
  "x-147kz4e": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:03.568Z",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
   "neden": "HTTP 403"
  },
  "x-pfdzy9": {
@@ -23855,9 +23855,11 @@
   "uzunluk": 5711
  },
  "x-4wxklp": {
-  "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:52.971Z",
-  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  "hash": "3b5415629271b55f83453ea2955cb8656cf75035c258a875d70fbbd3bf946740",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 844
  },
  "x-a5w1vs": {
   "hash": "17c90c4cb2068257f9dbf5190f138a335f4e01f69f93cbd4725a95d168e59131",
@@ -25576,9 +25578,9 @@
   "uzunluk": 2536
  },
  "x-1bld9um": {
-  "hash": "9227278bef31c3e0804cdb1955c515bea5316f04668218844472d5e71a39eabe",
-  "tarih": "2026-12-22T22:12:26.980Z",
-  "son_okuma": "2026-12-22T22:12:26.980Z",
+  "hash": "69d1558b5631fc61f8ef2415cf8256746ba5c573e61f3ec2141f9f9d7e729a1c",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
   "durum": "okundu",
   "uzunluk": 757
  },
@@ -31718,7 +31720,7 @@
  },
  "x-xe294f": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T16:45:05.833Z",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
   "neden": "Error: page.goto: net::ERR_CONNECTION_RESET at https://www.visa.gov.bd/"
  },
  "x-19ncqak": {
@@ -38319,5 +38321,120 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-23T18:50:45.285Z",
   "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-16e2vre": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "HTTP 404"
+ },
+ "x-ran3l": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "Error: apiRequestContext.get: Parse Error: Invalid header token"
+ },
+ "x-1rqnd3u": {
+  "hash": "bb9b56846ff809a2786d1910408f38a76769d277878e97bee6b38d913ef22b3e",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 34119
+ },
+ "x-v3m1y1": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "HTTP 404"
+ },
+ "x-sa56b5": {
+  "hash": "ea7ec9286f794e6aaba94af220ad327e153f673eca4e5b122d34ce8d9077c93c",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 14279
+ },
+ "x-f0tlln": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "Error: apiRequestContext.get: Parse Error: Invalid header token"
+ },
+ "x-ia3v5o": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://evisa.gov.tt/"
+ },
+ "x-195crbn": {
+  "hash": "604965a0acea049f403e1215d54ed6596786974251c1e58bc0164ed142d9ee5b",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 18860
+ },
+ "x-1uih1cy": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "HTTP 404"
+ },
+ "x-18guekg": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "engel/bot sayfası"
+ },
+ "x-s7idrv": {
+  "hash": "f37ea84bc1e00f319c1c6c37c1eb858591cf028f3a8a67b2979f87310344dafc",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 1653
+ },
+ "x-12zbg47": {
+  "hash": "72dcbc20ef23007cc63350315afebc9cf2ef2a57fe0798805e84bae18f8a9098",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 2656
+ },
+ "x-gm9h8b": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "HTTP 404"
+ },
+ "x-pa964": {
+  "hash": "5a3157e647e3d0e43340be5e60487ea193bd72a67c8b82f0a31bfce75b37ea76",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 200
+ },
+ "x-1q7s8af": {
+  "hash": "16c6d428ce29983d6d3a8765c51f3d858a56855deafdba3f4d2f3db9b5c38f58",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 8701
+ },
+ "x-r3molq": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "neden": "çok kısa metin (60 karakter)"
+ },
+ "x-iiby1o": {
+  "hash": "e0e19db4fe99ad233cc29c2e6c2e9e455906f91cc03940feb4519622bb6fa04e",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 3182
+ },
+ "x-1mwsugi": {
+  "hash": "7aed93ec334f09c6cc4610347ec92ca2d0d5cb88c93251257b35cd234c8e2fc8",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 1402
+ },
+ "x-9ezeei": {
+  "hash": "03c7e38016cf382eb29d00cedb16f48c801aec8e8658a6eb59013992ed2d48a8",
+  "tarih": "2026-12-23T18:52:09.544Z",
+  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "durum": "okundu",
+  "uzunluk": 12140
  }
 }

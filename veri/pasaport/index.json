@@ -40,7 +40,7 @@
   "CI": 135,
   "CL": 150,
   "CM": 130,
-  "CN": 142,
+  "CN": 160,
   "CO": 144,
   "CR": 141,
   "CU": 139,
@@ -85,14 +85,14 @@
   "ID": 144,
   "IE": 159,
   "IL": 137,
-  "IN": 141,
+  "IN": 160,
   "IQ": 128,
   "IR": 133,
   "IS": 153,
   "IT": 204,
   "JM": 141,
   "JO": 137,
-  "JP": 160,
+  "JP": 171,
   "KE": 137,
   "KG": 140,
   "KH": 138,
@@ -154,14 +154,14 @@
   "PK": 132,
   "PL": 158,
   "PN": 63,
-  "PS": 77,
+  "PS": 78,
   "PT": 160,
   "PW": 133,
   "PY": 141,
   "QA": 144,
   "RO": 156,
   "RS": 145,
-  "RU": 152,
+  "RU": 162,
   "RW": 132,
   "SA": 146,
   "SB": 138,
@@ -422,6 +422,13 @@
    {
     "ad": "Ministry of Foreign Affairs of Armenia: temporary visa exemption, 1 July 2026 to 1 July 2027 (30 June 2026)",
     "url": "https://www.mfa.am/filemanager/consular/visa/2025/2025-12-30-LIST-OF-COUNTRIES-TEMPORARY-VISA-EXEMPTION.pdf"
+   },
+   {
+    "ad": "Embassy of Armenia in India: visa for citizens of India",
+    "url": "https://india.mfa.am/en/visaforindians/",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "SG": [
@@ -478,6 +485,14 @@
    {
     "ad": "Embassy of Panama in the United States: Visas (countries by visa category; Executive Decrees 521 of 2018 and 196 of 2024)",
     "url": "https://embassyofpanama.org/visas-1"
+   },
+   {
+    "ad": "National Migration Service of Panama: nationalities that need a visa (PDF, October 2026)",
+    "url": "https://www.migracion.gob.pa/wp-content/uploads/2026/10/NacionalesquerequierenVisadeAcuerdoaPasaporteordinario.pdf",
+    "pasaport": [
+     "CN",
+     "RU"
+    ]
    }
   ],
   "JP": [
@@ -846,6 +861,20 @@
    {
     "ad": "U.S. Department of State: tourist visa requirements",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/belarus.html"
+   },
+   {
+    "ad": "Ministry of Foreign Affairs of Belarus: visa-free entry through airports",
+    "url": "https://mfa.gov.by/en/visa/freemove/airport/",
+    "pasaport": [
+     "JP"
+    ]
+   },
+   {
+    "ad": "Embassy of Belarus in India: visa-free entry",
+    "url": "https://india.mfa.gov.by/en/consular_issues/visas/visa_free",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "BA": [
@@ -862,6 +891,13 @@
    {
     "ad": "GOV.UK: Mozambique travel advice, entry requirements",
     "url": "https://www.gov.uk/foreign-travel-advice/mozambique/entry-requirements"
+   },
+   {
+    "ad": "Republic of Mozambique: e-Visa portal",
+    "url": "https://evisa.gov.mz/Home",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "EG": [
@@ -987,6 +1023,14 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Guyana"
+   },
+   {
+    "ad": "Guyana Ministry of Foreign Affairs: visa exemptions",
+    "url": "https://www.minfor.gov.gy/node/173",
+    "pasaport": [
+     "CN",
+     "IN"
+    ]
    }
   ],
   "TT": [
@@ -1077,6 +1121,13 @@
    {
     "ad": "Department of Foreign Affairs, Philippines (Consulate General in Guangzhou): EO 408 list",
     "url": "https://guangzhoupcg.dfa.gov.ph/images/Visa/EO408.pdf"
+   },
+   {
+    "ad": "Philippines Department of Foreign Affairs: visa-free privileges for Indian nationals",
+    "url": "https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "UZ": [
@@ -1101,12 +1152,33 @@
    {
     "ad": "Hong Kong Immigration Department: Visit visa / entry permit requirements",
     "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+   },
+   {
+    "ad": "Hong Kong Immigration Department: arrangements for mainland residents",
+    "url": "https://www.immd.gov.hk/eng/services/visas/overseas-chinese-entry-arrangement.html",
+    "pasaport": [
+     "CN"
+    ]
    }
   ],
   "TW": [
    {
     "ad": "Bureau of Consular Affairs, Taiwan: Visa-exempt entry",
     "url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html"
+   },
+   {
+    "ad": "Bureau of Consular Affairs, Taiwan: eVisa for nationals of Russia",
+    "url": "https://www.boca.gov.tw/cp-181-8051-69fbd-2.html",
+    "pasaport": [
+     "RU"
+    ]
+   },
+   {
+    "ad": "Taipei Economic and Cultural Center in India: visa",
+    "url": "https://roc-taiwan.org/in_en/post/181.html",
+    "pasaport": [
+     "IN"
+    ]
    }
   ],
   "PE": [
@@ -1273,6 +1345,14 @@
    {
     "ad": "Embassy of Botswana in Japan: Nationals who do not require a visa",
     "url": "https://www.botswanaembassy.or.jp/visa.php?La=E"
+   },
+   {
+    "ad": "Embassy of Botswana in Tokyo: visa",
+    "url": "https://www.botswanaembassy.or.jp/visa.php",
+    "pasaport": [
+     "CN",
+     "IN"
+    ]
    }
   ],
   "ZM": [
@@ -1359,6 +1439,13 @@
    {
     "ad": "Ministry of Foreign Affairs of Brunei Darussalam: Visa information",
     "url": "http://www.mfa.gov.bn/Pages/Visa-Information.aspx"
+   },
+   {
+    "ad": "Embassy of Brunei Darussalam in Beijing: consular services",
+    "url": "https://www.mfa.gov.bn/china-beijing/SitePages/consularservices.aspx",
+    "pasaport": [
+     "CN"
+    ]
    }
   ],
   "BT": [
@@ -1411,6 +1498,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Ir%C3%A1n"
+   },
+   {
+    "ad": "Consulate General of Iran in Hong Kong: visa waiver for Chinese citizens",
+    "url": "https://hongkong.mfa.gov.ir/en/generalcategoryservices/11765",
+    "pasaport": [
+     "CN"
+    ]
    }
   ],
   "MM": [
@@ -1441,6 +1535,14 @@
    {
     "ad": "Ministry of Foreign Affairs of Tajikistan: visa-free list expanded (30 April 2024)",
     "url": "https://mfa.tj/en/main/view/14951/the-list-of-countries-eligible-for-the-unilateral-visa-free-entry-system-has-been-expanded-and-the-visa-application-process-for-citizens-of-certain-countries-to-the-republic-of-tajikistan-has"
+   },
+   {
+    "ad": "Tajikistan consular service: visa system with foreign countries",
+    "url": "https://old.consular.tj/visa-system-with-foreign-countries.aspx",
+    "pasaport": [
+     "IN",
+     "RU"
+    ]
    }
   ],
   "BH": [
@@ -1659,6 +1761,16 @@
    {
     "ad": "U.S. Department of State: tourist visa requirements",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/mauritius.html"
+   },
+   {
+    "ad": "Mauritius Passport and Immigration Office: visa requirements by country (PDF, 2025)",
+    "url": "https://passport.govmu.org/passport/wp-content/uploads/2021/03/Visa-Requirement-Country-2025.pdf",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
    }
   ],
   "GH": [
@@ -1709,6 +1821,16 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Etiop%C3%ADa"
+   },
+   {
+    "ad": "Embassy of Ethiopia in Washington, consular services: visa",
+    "url": "https://consular.ethiopianembassy.org/service-details_visa",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
    }
   ],
   "AI": [
@@ -2009,6 +2131,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Argelia"
+   },
+   {
+    "ad": "Embassy of Algeria in New Delhi: entry visa",
+    "url": "https://embnewdelhi.mfa.gov.dz/en/consular-services/civil-status-1/entry-visa-to-algeria-1",
+    "pasaport": [
+     "IN"
+    ]
+   },
+   {
+    "ad": "Embassy of Algeria in Beijing: entry visa",
+    "url": "https://embbeijing.mfa.gov.dz/services-for-foreigners/entry-visa-to-algeria-1",
+    "pasaport": [
+     "CN"
+    ]
    }
   ],
   "BF": [
@@ -2339,6 +2475,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Yibuti"
+   },
+   {
+    "ad": "Embassy of Djibouti in Tokyo: visa information",
+    "url": "https://djiboutiembassy.jp/visa-info/",
+    "pasaport": [
+     "JP"
+    ]
    }
   ],
   "GQ": [
@@ -2403,6 +2546,16 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Eritrea"
+   },
+   {
+    "ad": "Embassy of Eritrea in Washington: visa",
+    "url": "https://us.embassyeritrea.org/?p=3560",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
    }
   ],
   "SZ": [
@@ -2519,6 +2672,15 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Gambia"
+   },
+   {
+    "ad": "Gambia Immigration Department: visa",
+    "url": "https://gid.gov.gm/visa/",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP"
+    ]
    }
   ],
   "GW": [
@@ -2775,6 +2937,14 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Mauritania"
+   },
+   {
+    "ad": "Mauritania Ministry of Foreign Affairs: visas",
+    "url": "https://www.diplomatie.gov.mr/fr/node/50",
+    "pasaport": [
+     "CN",
+     "IN"
+    ]
    }
   ],
   "MS": [
@@ -2909,6 +3079,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Pap%C3%BAa+Nueva+Guinea"
+   },
+   {
+    "ad": "Papua New Guinea Immigration: visa on arrival",
+    "url": "https://ica.gov.pg/visa-information/visa-on-arrival",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
+   },
+   {
+    "ad": "Papua New Guinea Immigration: visitor visa",
+    "url": "https://ica.gov.pg/visa/visit/visitor"
    }
   ],
   "ST": [
@@ -3013,6 +3197,16 @@
    {
     "ad": "German Federal Foreign Office: entry requirements (open data)",
     "url": "https://www.auswaertiges-amt.de/opendata/travelwarning/203132"
+   },
+   {
+    "ad": "Somalia Immigration and Citizenship Agency: e-Visa launch",
+    "url": "https://immigration.gov.so/news/somalia-launches-e-visa-etas-system",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
    }
   ],
   "SS": [
@@ -3129,6 +3323,13 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Turkmenist%C3%A1n"
+   },
+   {
+    "ad": "Embassy of Turkmenistan in Japan: visa application",
+    "url": "https://japan.tmembassy.gov.tm/en/consular-services/visa-application",
+    "pasaport": [
+     "JP"
+    ]
    }
   ],
   "TC": [
@@ -3229,6 +3430,20 @@
    {
     "ad": "Spanish Ministry of Foreign Affairs: travel recommendations",
     "url": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Vanuatu"
+   },
+   {
+    "ad": "Vanuatu Immigration Services: visa exempted countries",
+    "url": "https://immigration.gov.vu/visa-exempted-countries/",
+    "pasaport": [
+     "CN",
+     "IN",
+     "JP",
+     "RU"
+    ]
+   },
+   {
+    "ad": "Vanuatu Immigration Services: tourist visa",
+    "url": "https://immigration.gov.vu/tourist-visa/"
    }
   ],
   "AF": [

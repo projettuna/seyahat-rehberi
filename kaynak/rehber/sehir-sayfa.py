@@ -38,8 +38,8 @@ yeni = []  # (path, alts)
 SEH = []
 T = {'tr': ('{s} Gezi Rehberi: Gezilecek Yerler, Rotalar, Nerede Kalınır ({y})', '{s} ({c}): gezilecek yerler, haritalı rotalar, hangi semtte kalınır, ne yenir, şehir içi ulaşım ve {c} vize şartları. Her bilgi kaynaklı.'),
      'en': ('{s} Travel Guide: Sights, Routes, Where to Stay ({y})', '{s} ({c}): sights, routes on a map, which area to stay in, what to eat, getting around and {c} visa requirements. Every fact is sourced.'),
-     'de': ('{s} Reiseführer: Sehenswertes, Routen, Unterkunft ({y})', '{s} ({c}): Sehenswürdigkeiten, Routen auf der Karte, wo übernachten, was essen, unterwegs vor Ort und Visabestimmungen für {c}. Jede Angabe mit Quelle.'),
-     'fr': ('Guide de voyage {s} : à voir, itinéraires, où loger ({y})', '{s} ({c}) : à voir, itinéraires sur carte, quel quartier pour loger, que manger, se déplacer et conditions de visa pour {c}. Chaque information est sourcée.'),
+     'de': ('{s} Reiseführer: Sehenswertes, Routen, Unterkunft ({y})', '{s} ({c}): Sehenswürdigkeiten, Routen auf der Karte, wo übernachten, was essen, unterwegs vor Ort und Visabestimmungen ({c}). Jede Angabe mit Quelle.'),
+     'fr': ('Guide de voyage {s} : à voir, itinéraires, où loger ({y})', '{s} ({c}) : à voir, itinéraires sur carte, quel quartier pour loger, que manger, se déplacer et conditions de visa ({c}). Chaque information est sourcée.'),
      'es': ('Guía de viaje de {s}: qué ver, rutas, dónde alojarse ({y})', '{s} ({c}): qué ver, rutas en el mapa, en qué zona alojarse, qué comer, cómo moverse y requisitos de visado de {c}. Cada dato con su fuente.')}
 # 15.12.2026: Avrupa şehirleri de/fr/es dillerinde de üretilir (ülke sayfası gibi: arayüz o dilde, çevirisi olmayan içerik "şimdilik İngilizce" notuyla).
 # Şehir adı ad_<dil> (Wikidata etiketi; urun-site/sehir-3dil/adlar.py), yoksa İngilizce ad. vt.js cityLink aynı listeyi (C3) kullanır.

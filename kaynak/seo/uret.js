@@ -194,7 +194,7 @@ for (const l of girLangs) {
   for (const {u, sl} of girList) {
     const c = name(u), st = (U.S || {})[u.durum] || u.durum, du = u.sure && U.dur ? U.dur(u.sure) : '';
     const title = fill(G.t, {c, y: yil});
-    const desc = c + ': ' + st + (du ? ' · ' + du : '') + '. ' + (U.official || '') + ' · ' + (U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol);
+    const desc = c + ': ' + st + (du ? ' · ' + du : '') + (l === 'ja' || l === 'zh' ? '。' : '. ') + (U.official || '') + ' · ' + (U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol);
     let extra = '<p class="seo-durum"><b>' + esc(st) + '</b>' + (du ? ' · ' + esc(du) : '') + '</p>';
     extra += '<div class="seo-resmi"><div>' + esc(U.official || '') + '</div><blockquote lang="en" dir="ltr">' + esc(u.resmi_metin_en) + '</blockquote></div>';
     if (U.warn) extra += '<p class="seo-uyari">' + U.warn.replace(/<(?!\/?b>)[^>]*>/g, '') + '</p>';
@@ -448,7 +448,7 @@ write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', titl
 // Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
   if (YAPI.bolumler.some(x => x.id === o && !x.gizli)) continue;
-  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/' + (l === 'tr' || l === 'en' ? 'hakkimizda/' : '') : '/' + l + '/' + b.id + '/';
+  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/hakkimizda/' : '/' + l + '/' + b.id + '/';
     write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
 }
 // ---------- 4. sitemap.xml ve robots.txt ----------

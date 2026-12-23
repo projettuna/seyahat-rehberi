@@ -559,8 +559,12 @@ const MFA_TR = "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uyg
 const mfaH = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(16); };
 const mfaAd = () => L==="tr" ? "T.C. Dışişleri Bakanlığı" : "Ministry of Foreign Affairs of Türkiye";
 const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+\s*yıl$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)*365}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
-function pvSrc(ix, k){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
-  const a = ((ix.kaynaklar||{})[k]||[])[0]; return a ? [a.ad, a.url] : ["",""]; }
+// Kaynak satırı: cevap pasaportun kendi dışişlerinden alındıysa (hedefin listesi okunamayan ülkeler) listenin ilki değil o bakanlık yazılır.
+const DISISLERI = {GB:"www.gov.uk/foreign-travel-advice",US:"travel.state.gov",CA:"travel.gc.ca",IT:"viaggiaresicuri.it",DE:"auswaertiges-amt.de",FR:"diplomatie.gouv.fr",ES:"exteriores.gob.es"};
+// Kaynakta "pasaport" listesi varsa o kaynak yalnız o pasaportların cevabına aittir (ör. AB vize muafiyeti anlaşmaları).
+const kaynakSec = (ks, f) => (ks||[]).find(x=>(x.pasaport||[]).includes(f)) || (DISISLERI[f] && (ks||[]).find(x=>(x.url||"").includes(DISISLERI[f]))) || (ks||[]).find(x=>!x.pasaport) || (ks||[])[0];
+function pvSrc(ix, k, f){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
+  const a = kaynakSec((ix.kaynaklar||{})[k], f); return a ? [a.ad, a.url] : ["",""]; }
 const PP = {st:"", q:""};
 function viewPass(){
   const f = RS.from || "";
@@ -575,7 +579,7 @@ async function ppShow(){
   const H = pr.j.hedefler, ks = Object.keys(H).filter(k=>k!==f), c = {};
   ks.forEach(k=>{ const d = H[k].durum; c[d] = (c[d]||0)+1; });
   const easy = ks.filter(k=>["vizesiz","serbest_dolasim","on_izin","evize","kapida"].includes(H[k].durum)).length;
-  const srcs = [...new Set(ks.map(k=>H[k].kaynak))].map(k=>pvSrc(pr.ix,k)).filter(x=>x[1]);
+  const srcs = [...new Set(ks.map(k=>H[k].kaynak))].map(k=>pvSrc(pr.ix,k,f)).filter(x=>x[1]);
   const q = PP.q.toLocaleLowerCase(L), list = ks.filter(k=>(!PP.st || H[k].durum===PP.st) && (!q || cName(k).toLocaleLowerCase(L).includes(q))).sort((a,b)=>cName(a).localeCompare(cName(b), L));
   box.innerHTML = '<div class="rtcard"><div class="rthead">'+flag(f)+'<div><small>'+esc(uu("rtFrom"))+'</small><b>'+esc(cName(f))+'</b></div></div>'+
     '<p class="rtsum">'+esc(fmt(uu("rtSum2"),{n:ks.length, m:easy}))+'</p>'+
@@ -613,12 +617,12 @@ async function rtStatus0(f, t){
     const cj = L!=="en" && of.vg[2] ? await rtGet("mfa-ceviri/"+L+".json") : null, cv = cj && cj.g && cj.g[mfaH(of.vg[2])];
     return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:cv||of.vg[2]||null, txtLang:cv?L:"en", txtNot:cv?cj.ui[0]:null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
-  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
+  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak, f), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
   if (!p) return null;
-  const k = (j.kaynaklar||[])[0] || {};
+  const k = kaynakSec(j.kaynaklar, f) || {};
   return {gb:p.gecerli_baslangic, ge:p.gecerli_bitis, d:p.durum, belge:p.durum==="on_izin"?belgeAd(p.not||p):null, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
 }
 // Öne çıkan ülke rozetleri YALNIZ seçilen pasaporta göre (pasaport hiçbir şeyden tahmin edilmez, Türkçe dahil).
@@ -874,6 +878,7 @@ function urh(iso){ if (URH[iso]){ if (RS.from==="TR") return URH[iso]; const u =
 const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || "") : String(v);
 // Kalite 01.12 (ONAY şartı): rehber verisinde (havalimanı, ulaşım, gezilecek, pratik kart, tatiller) yalnız sayfanın dilindeki metin gösterilir.
 // İçerik tr ve en yazar; diğer 9 dilde çeviri gelene kadar madde hiç görünmez, İngilizcesi yerine konmaz. Düz metin yalnız tr ve en sayfasında.
+const fyD = s => { s = String(s==null?"":s); const en = ["en","zh","ja","ar"].includes(L), bin = en ? "," : (L==="fr"||L==="ru") ? "\u00a0" : ".", ond = en ? "." : ","; return s.replace(/\d[\d.,]*\d/g, t => { const m = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/.exec(t); if (!m) return t; let i = m[1].replace(/,/g, ""); if (i.length > 3) i = i.replace(/\B(?=(\d{3})+$)/g, bin); return i + (m[2] ? ond + m[2] : ""); }); }; // fiyat verisi ayraçsız tutulur (13000 KRW, 7.10 €); gösterirken dile göre biçimlenir, tarih (1.1.2027) değişmez
 const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || (L!=="tr" && v.en ? "\u2063"+v.en : "")) : (L==="tr" || L==="en" ? String(v) : ""); // 9 dilde çevirisi olmayan zengin içerik İngilizce gösterilir; \u2063 işareti bölüm notu için (csec), çizimden önce silinir
 // Ad (özel isim, Nazlı 01.12): Türkçe sayfada ad; diğer dillerde ad_<dil>, yoksa ad_en. Açıklama gibi metinler ise yalnız o dilde (lt).
 const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad); return a==null ? "" : typeof a==="object" ? (a[L] || a.en || "") : String(a); };
@@ -1087,7 +1092,7 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   let h = '<div class="pg" aria-hidden="true"><section class="pg-cover'+(kolOk?' has-kol':'')+'">'+(kolOk?kolS:ft?'<img class="pg-cbg" src="'+anaF+'" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+(()=>{ const a = bg.map(x=>ltAd(x).replace(/\s*\(.*\)$/,"")).join(" · "); return esc(a===nm || !a ? cName(iso) : a); })()+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2])+(kolC?', '+kolC:''):'')+'</div></div></section>';
   h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("bakista"))+'</h2>'+(Z.tanitim && lt(Z.tanitim.metin)?'<p class="pg-lead">'+esc(lt(Z.tanitim.metin))+'</p>':'')+
     (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
-    (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</table></div>':'')+
+    (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(fyD(x.deger))+'</td></tr>').join("")+'</table></div>':'')+
     (kr.length?'<div class="pg-box pg-red"><h3>'+esc(zu("kurallar"))+'</h3><ul>'+kr.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>';
   { const ya = (Z.yeme_adet||[]).filter(x=>x && lt(x.metin)); if (ya.length) h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("yeme"))+'</h2><div class="pg-box pg-sand"><h3>'+esc(zu("adet"))+'</h3><ul>'+ya.filter(x=>x.tur!=="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>'+(ya.some(x=>x.tur==="icecek")?'<div class="pg-box pg-blue"><h3>'+esc(zu("icecek"))+'</h3><ul>'+ya.filter(x=>x.tur==="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>'; }
   bg.forEach(b=>{ const pl = gz.filter(x=>x.bolge===b.id), ro = (Z.rotalar||[]).filter(r=>r.bolge===b.id && lt(r.ad)), kl = (Z.kalinacak||[]).filter(k=>k.bolge===b.id && ltAd(k)), ye = (Z.yeme_icme||[]).filter(x=>x.bolge===b.id && ltAd(x) && lt(x.aciklama)), yr = (Z.yeme_yer||[]).filter(x=>x.bolge===b.id && ltAd(x));
@@ -1480,7 +1485,7 @@ function viewCountry(iso){
       (ya.filter(x=>x.tur==="icecek").length?'<h3 class="zsub">'+esc(zu("icecek"))+'</h3>'+al(ya.filter(x=>x.tur==="icecek")):'')+'</div>']); }
   { const ro = (Z.rotalar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.ad) && (x.adimlar||[]).some(y=>lt(y))); if (ro.length) S.push(["rotalar", zu("rotalar"), ro.map(x=>'<div class="zroute"><h3>'+esc(lt(x.ad))+'</h3><ol>'+x.adimlar.filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+rmap(x)+srcA(x.kaynak, x.kontrol, fgun(x))+'</div>').join("")]); }
   { const kl = (Z.kalinacak||[]).filter(x=>zok(x) && ltAd(x)); if (kl.length) S.push(["kalinacak", zu("kalinacak"), '<ul class="zcards">'+kl.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3>'+(lt(x.sehir)?'<p class="ks">'+esc(lt(x.sehir))+'</p>':'')+(lt(x.kime)?'<p><b>'+esc(zu("kime"))+':</b> '+esc(lt(x.kime))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+(x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(bkGo(x, iso))+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗︎</a></p>':'')+srcA(x.kaynak, x.kontrol, fgun(x))+'</li>').join("")+'</ul>']); }
-  { const fy = (Z.fiyatlar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.kalem) && x.deger); if (fy.length) S.push(["butce", zu("butce"), '<table class="ztable"><thead><tr><th>'+esc(zu("kalem"))+'</th><th>'+esc(zu("fiyat"))+'</th></tr></thead><tbody>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+(lt(x.not)?'<br><small class="muted">'+esc(lt(x.not))+'</small>':'')+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</tbody></table>'+fy.map(x=>srcA(x.kaynak, x.kontrol, 120)).join("")]); }
+  { const fy = (Z.fiyatlar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.kalem) && x.deger); if (fy.length) S.push(["butce", zu("butce"), '<table class="ztable"><thead><tr><th>'+esc(zu("kalem"))+'</th><th>'+esc(zu("fiyat"))+'</th></tr></thead><tbody>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+(lt(x.not)?'<br><small class="muted">'+esc(lt(x.not))+'</small>':'')+'</td><td class="v">'+esc(fyD(x.deger))+'</td></tr>').join("")+'</tbody></table>'+fy.map(x=>srcA(x.kaynak, x.kontrol, 120)).join("")]); }
   // Ulaşım bölümünde birebir yazan metin planlayıcı kutusunda yinelenmez (içerik denetimi 22.12.2026)
   { const pl = (Z.planlayici||[]).filter(x=>x && lt(x.ad)), pu = Z.planlayici_ulasim || {}, ic = new Set((Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x)).map(x=>lt(x.aciklama))), yeni = k => k && lt(k.metin) && !ic.has(lt(k.metin));
     const pt = pu.sehir ? [...new Set(pl.map(x=>x.bolge))].filter(b=>pu.sehir[b]).map(b=>{ const g = (Z.bolgeler||[]).find(y=>y.id===b), ks = pu.sehir[b].filter(yeni); return !ks.length ? "" : '<p class="plc">'+esc(g ? ltAd(g).replace(/\s*\(.*\)$/,"") : b)+'</p>'+ks.map(k=>'<p>'+esc(lt(k.metin))+'</p>'+srcA(k.kaynak, k.kontrol, fgun(k))).join(""); }).join("") : ["toplu","taksi"].filter(k=>yeni(pu[k])).map(k=>'<p>'+esc(lt(pu[k].metin))+'</p>'+srcA(pu[k].kaynak, pu[k].kontrol, fgun(pu[k]))).join("");

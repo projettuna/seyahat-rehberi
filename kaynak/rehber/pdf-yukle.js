@@ -3,19 +3,23 @@
 //   node kaynak/rehber/pdf-yukle.js plan                 → iş akışı matrisi için JSON dil listesi
 //   node kaynak/rehber/pdf-yukle.js eski <dil> <dosya>   sürümde gerçekten duran dosyaların özetleri (pdf-uret.js ESKI)
 //   node kaynak/rehber/pdf-yukle.js yukle <dil> <klasör> klasördeki PDF'leri yükler; aynı adlı dosya ancak yenisi yüklendikten sonra silinir, bağlantı boşta kalmaz
-//   node kaynak/rehber/pdf-yukle.js dizin [dosya]        yayın adımı: hangi ülke hangi dilde eksiksiz yüklü → veri/ulke-rehber/pdf.json; düğme yalnız bunlara bağlanır
-//   node kaynak/rehber/pdf-yukle.js yenile               yeni tamamlanan ülke varsa ve bekleyen dosya kalmadıysa "evet" (iş akışı Yayin'i yeniden başlatır), dosya kaldıysa "devam <diller>" (iş akışı kendini sürdürür)
+//   node kaynak/rehber/pdf-yukle.js dizin [dosya]        yayın adımı: hangi ülke ve şehrin dosyası hangi dilde yüklü → veri/ulke-rehber/pdf.json (biçimi pdf-hazir.js'te); düğme yalnız bunlara bağlanır
+//   node kaynak/rehber/pdf-yukle.js yenile               yeni tamamlanan dosya varsa ve bekleyen dosya kalmadıysa "evet" (iş akışı Yayin'i yeniden başlatır), dosya kaldıysa "devam <diller>" (iş akışı kendini sürdürür)
 //   node kaynak/rehber/pdf-yukle.js saatlik              koşu yokken işi kalan ya da eksik dosyası olan dil varsa "devam <diller>"
 'use strict';
-const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
+const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process'), {sehir, hazir, dizin} = require('./pdf-hazir.js');
 const DIL = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'], REPO = process.env.GITHUB_REPOSITORY || 'projettuna/seyahat-rehberi';
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 class Sinir extends Error {}
+// GitHub istek sınırı depodaki bütün iş akışlarına ortaktır (23.12: yüklemeler sınırı bitirdi, site yayını düştü). Yükleme bu payı bırakıp durur, kalanı sonraki koşu sürdürür.
+const PAY = 400; let hak = Infinity;
+const hakAz = async () => { const {remaining, limit} = (await api('https://api.github.com/rate_limit')).resources.core; if (remaining < limit * .3) { console.error(`İstek hakkı az (${remaining}/${limit}), saatlik koşu sürdürür`); return true; } return false; };
 // GitHub isteği; saatlik/dakikalık sınıra takılırsa kısa süre bekleyip yeniden dener, uzun sürecekse Sinir atar (kalan dosyalar sonraki koşuya kalır).
 const api = async (yol, o = {}) => {
   for (let k = 0; ; k++) {
     let y; try { y = await fetch(yol.startsWith('https') ? yol : 'https://api.github.com/repos/' + REPO + yol, {...o, headers: {authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json', 'user-agent': 'pdf-yukle', ...(o.headers || {})}}); }
     catch (e) { if (k < 4) { await bekle(3000 * (k + 1)); continue; } throw e; }
+    if (y.headers.get('x-ratelimit-resource') === 'core') hak = +y.headers.get('x-ratelimit-remaining');
     if (y.ok) return y.status === 204 ? null : y.json();
     if (y.status === 404 && o.yok) return null;
     const m = await y.text();
@@ -34,8 +38,14 @@ const koy = async (s, ad, veri, tur, eski) => {
   if (eski) { await api('/releases/assets/' + eski.id, {method: 'DELETE', yok: true}); await api('/releases/assets/' + y.id, {method: 'PATCH', body: JSON.stringify({name: ad})}); }
   return y.id;
 };
-const tamamlar = async () => { const o = {}; for (const l of DIL) { const s = await surum(l), v = new Set(s ? (await dosyalar(s)).map(d => d.name) : []), u = {};
-  for (const [iso, d] of beklenen(l)) u[iso] = (u[iso] !== false) && v.has(d); o[l] = Object.keys(u).filter(i => u[i]).sort(); } return o; };
+// Yüklü dosyalar API'den değil ozet.json'un kendisinden okunur: indirme istek sınırına girmez, yayın sınır dolduğunda da çalışır.
+// ozet.json yenilenirken kısa süre bulunmayabilir, yeniden denenir. Okunamayan dilde canlıdaki liste geçerli kalır.
+const canliListe = () => fetch('https://verotrip.com/veri/ulke-rehber/pdf.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const tamamlar = async () => { const o = {}, eksik = {}; let y;
+  for (const l of DIL) { let z; for (let k = 0; k < 4 && !z; k++) { if (k) await bekle(5000 * k); z = await fetch(`https://github.com/${REPO}/releases/download/cep-${l}/ozet.json`).then(r => r.ok ? r.json() : null).catch(() => null); }
+    if (!z) { console.error('::warning::' + l + ': ozet.json okunamadı, canlıdaki liste kullanılıyor'); y = y || await canliListe(); o[l] = y[l] || []; if ((y.eksik || {})[l]) eksik[l] = y.eksik[l]; continue; }
+    const d = dizin(beklenen(l), new Set(Object.keys(z.ozet)), l); o[l] = d.tam; if (Object.keys(d.eksik).length) eksik[l] = d.eksik; }
+  return {...o, eksik}; };
 // Önceki koşudan işi kalan ya da sürümünde dosyası eksik diller. Üretilemeyen birkaç bozuk dosya (en çok 5) koşuyu sonsuza kadar sürdürmesin diye sayılmaz.
 const bekleyenDiller = async () => { const k = []; let yeni = false;
   for (const x of DIL.filter(dolu)) { const s = await surum(x), a = s ? await dosyalar(s) : [], v = new Set(a.map(d => d.name));
@@ -60,21 +70,23 @@ const dolu = l => beklenen(l).length > 0;
     for (const d of a.filter(d => d.name.startsWith('gecici-'))) { const ad = d.name.slice(7); if (v.has(ad)) await api('/releases/assets/' + d.id, {method: 'DELETE', yok: true}); else { await api('/releases/assets/' + d.id, {method: 'PATCH', body: JSON.stringify({name: ad})}); v.set(ad, d); } }
     let n = 0, dur = '', is2 = Object.keys(y.ozet); const kaydet = async () => v.set('ozet.json', {id: await koy(s, 'ozet.json', JSON.stringify({ozet: son, kalan: y.kalan + is2.length - n}), 'application/json', v.get('ozet.json'))});
     try { for (const ad of is2) { if (n % 25 === 0) await kaydet(); // sınıra takılınca özet de yazılamaz: ilerleme arada kaydedilir
+       if (hak < PAY) throw new Sinir('istek payı korunuyor, kalan hak ' + hak);
        delete son[ad]; await koy(s, ad, fs.readFileSync(path.join(yer, ad)), 'application/pdf', v.get(ad)); son[ad] = y.ozet[ad]; n++; } }
     catch (e) { if (!(e instanceof Sinir)) { dur = e.message; process.exitCode = 1; } else dur = e.message; }
     if (n || y.kalan || !v.has('ozet.json')) try { await kaydet(); } catch (e) { console.log('::warning::özet kaydedilemedi: ' + e.message); }
     console.log(`${l}: ${n} PDF yüklendi, sonraki koşuya kalan ${y.kalan + is2.length - n}` + (dur ? ' (' + dur + ')' : ''));
   } else if (is === 'dizin') {
-    const o = await tamamlar(); fs.writeFileSync(l || 'veri/ulke-rehber/pdf.json', JSON.stringify(o) + '\n'); console.log('Cep rehberi hazır ülke: ' + DIL.map(x => x + ' ' + o[x].length).join(', '));
+    const o = await tamamlar(); fs.writeFileSync(l || 'veri/ulke-rehber/pdf.json', JSON.stringify(o) + '\n'); console.log('Cep rehberi hazır ülke: ' + DIL.map(x => x + ' ' + o[x].length + (o.eksik[x] ? ' (+' + Object.keys(o.eksik[x]).length + ' eksikli)' : '')).join(', '));
   } else if (is === 'yenile') {
     // Kalan ya da eksik dosya varsa iş akışı o dillerle kendini yeniden başlatır. Son bir saatte hiç PDF yüklenmediyse (istek sınırı, bozuk dosya) durur; o zaman saatlik koşu dener.
     // Sırada koşu varsa yenisi başlatılmaz: GitHub grupta tek bekleyen tutar, yeni koşu yayın sonrası tam koşuyu iptal ettirir (23.12: 9 dilin PDF'leri bu yüzden üretilmedi).
     const {k, yeni} = await bekleyenDiller();
-    if (k.length) { const b = await kosular(['pending', 'queued', 'waiting', 'requested']); if (b) console.error('Sırada koşu var, o sürdürür'); console.log(yeni && !b ? 'devam ' + k.join(',') : 'hayir'); return; }
-    const o = await tamamlar(), y = await fetch('https://verotrip.com/veri/ulke-rehber/pdf.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    console.log(DIL.some(x => o[x].some(i => !(y[x] || []).includes(i))) ? 'evet' : 'hayir');
+    if (k.length) { if (await hakAz()) { console.log('hayir'); return; } const b = await kosular(['pending', 'queued', 'waiting', 'requested']); if (b) console.error('Sırada koşu var, o sürdürür'); console.log(yeni && !b ? 'devam ' + k.join(',') : 'hayir'); return; }
+    const o = await tamamlar(), y = await canliListe();
+    console.log(DIL.some(x => beklenen(x).some(([i, d]) => { const c = sehir(i, d, x); return hazir(o, x, i, c) && !hazir(y, x, i, c); })) ? 'evet' : 'hayir');
   } else if (is === 'saatlik') {
     if (await kosular(['pending', 'queued', 'waiting', 'requested', 'in_progress'], ['workflow_run', 'workflow_dispatch'])) { console.log('hayir'); return; }
+    if (await hakAz()) { console.log('hayir'); return; }
     const {k} = await bekleyenDiller(); console.log(k.length ? 'devam ' + k.join(',') : 'hayir');
   } else { console.error('Kullanım için dosyanın başına bakın'); process.exit(2); }
 })().catch(e => { console.error('::error::' + e.message); process.exit(1); });

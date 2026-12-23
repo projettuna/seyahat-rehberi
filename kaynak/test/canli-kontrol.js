@@ -49,8 +49,10 @@ function olc(){
   let guvenlikTxt=0;try{guvenlikTxt=(await fetch(BASE+'/.well-known/security.txt',{cache:'no-store'})).status;}catch(e){}
   if(guvenlikTxt!==200){sorun++;console.log('SORUN: /.well-known/security.txt HTTP '+guvenlikTxt);}
   // Cep rehberi PDF'leri (22.12.2026): her dilde düğmelerin bağlandığı sürüm dosyalarından ikisi (ilk ve son) ve eski /pdf/ adresi açılmalı
-  const pdf=[];try{const x=await(await fetch(BASE+'/veri/ulke-rehber/pdf.json',{cache:'no-store'})).json();
-    for(const l of Object.keys(x)){const d=require('child_process').execFileSync('node',['kaynak/rehber/pdf-uret.js'],{cwd:path.join(__dirname,'..','..'),env:{...process.env,LISTE:'2',DIL:l,SURUMLU:'1'},encoding:'utf8'}).split('\n').filter(Boolean).map(s=>s.split(' ')).filter(([i])=>x[l].includes(i));
+  const pdf=[];try{const oku=async y=>(await fetch(BASE+'/veri/ulke-rehber/'+y,{cache:'no-store'})).json(),x=await oku('pdf.json'),{sehir,hazir}=require('../rehber/pdf-hazir.js');
+    // Depo canlıdan yeni olabilir: canlıda henüz olmayan şehrin dosyası beklenmez
+    const canli=new Set((await oku('sehirler.json')).sehirler.map(s=>s.iso+':'+s.id));
+    for(const l of Object.keys(x).filter(k=>k!=='eksik')){const d=require('child_process').execFileSync('node',['kaynak/rehber/pdf-uret.js'],{cwd:path.join(__dirname,'..','..'),env:{...process.env,LISTE:'2',DIL:l,SURUMLU:'1'},encoding:'utf8'}).split('\n').filter(Boolean).map(s=>s.split(' ')).filter(([i,d])=>{const c=sehir(i,d,l);return hazir(x,l,i,c)&&(!c||canli.has(i+':'+c));});
       if(d.length)for(const k of new Set([d[0][1],d[d.length-1][1]]))pdf.push('https://github.com/projettuna/seyahat-rehberi/releases/download/cep-'+l+'/'+k);}
     if(!pdf.length){sorun++;console.log('SORUN: canlıda hazır cep rehberi yok (pdf.json boş)');}
     for(const u of [...pdf,BASE+'/pdf/en/gr-atina.pdf']){let s=0;for(let k=0;k<2&&s!==200&&s!==206;k++){if(k)await new Promise(r=>setTimeout(r,10000));s=await fetch(u,{headers:{range:'bytes=0-9'}}).then(r=>r.status,()=>0);}if(s!==200&&s!==206){sorun++;console.log('SORUN: cep rehberi '+u+' HTTP '+s);}}

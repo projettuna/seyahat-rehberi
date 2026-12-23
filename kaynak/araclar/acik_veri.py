@@ -13,6 +13,11 @@ LIS = 'https://creativecommons.org/licenses/by/4.0/'
 NOTICE = "For information only. The official source prevails; check before you travel. Status labels are VeroTrip's interpretation."
 UYARI = "Bilgi amaçlıdır. Resmî kaynak esastır; seyahatten önce kontrol edin. Durum etiketleri VeroTrip'in yorumudur."
 kay = json.load(open(f'{R}/veri/pasaport/index.json', encoding='utf-8'))['kaynaklar']
+# Kontrol tarihi hedefe göredir: kural hedef ülkenin sayfasından okunur. Pasaport dosyasının tarihi yalnız yedektir.
+KONT = {}
+for f in glob.glob(f'{R}/veri/rotalar/*.json'):
+    d = json.load(open(f, encoding='utf-8'))
+    if isinstance(d, dict) and d.get('hedef') and d.get('son_kontrol'): KONT[d['hedef']] = d['son_kontrol']
 sat, kul = [], set()
 for f in sorted(glob.glob(f'{R}/veri/pasaport/*.json')):
     d = json.load(open(f, encoding='utf-8'))
@@ -23,7 +28,7 @@ for f in sorted(glob.glob(f'{R}/veri/pasaport/*.json')):
         elif su == '1 yıl': g = 365
         elif su: g = str(su).split('/')[0]; p = str(su).split('/')[1] if '/' in str(su) else ''
         kul.add(v['kaynak'])
-        sat.append([d['pasaport'], h, D[v['durum']], g, p, v.get('gecerli_baslangic') or '', v.get('gecerli_bitis') or '', v['kaynak'], d['son_kontrol']])
+        sat.append([d['pasaport'], h, D[v['durum']], g, p, v.get('gecerli_baslangic') or '', v.get('gecerli_bitis') or '', v['kaynak'], KONT.get(h, d['son_kontrol'])])
 ALAN = ['passport', 'destination', 'status', 'max_stay_days', 'period_days', 'valid_from', 'valid_to', 'source_id', 'last_checked']
 KAY = [[k, a.get('ad_en') or a['ad'], a['url']] for k in sorted(kul) for a in kay[k]]
 os.makedirs(f'{R}/veri/acik', exist_ok=True)

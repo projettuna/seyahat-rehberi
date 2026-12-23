@@ -35,6 +35,12 @@ function denetle(ad, d) {
 }
 const dosya = fs.readdirSync(KLASOR).filter(f => /^[A-Z]{2}\.json$/.test(f)).sort();
 const hata = dosya.flatMap(f => denetle(f.slice(0, 2), JSON.parse(fs.readFileSync(path.join(KLASOR, f), 'utf8'))));
+// Araç modülleri: kendini deneme sürümü diye tanıtan ya da "sonraki sürümde" diye söz veren metin kalmasın
+const MODUL = path.join(__dirname, '../../app/m'), DENEME = /prototi?p\w*|прототип|原型|プロトタイプ|نموذج أولي|sonraki sürüm\S*|later version|späteren Version|version ultérieure/i;
+for (const f of fs.readdirSync(MODUL).filter(f => f.endsWith('.html'))) {
+  const s = fs.readFileSync(path.join(MODUL, f), 'utf8'), m = s.replace(/\.prototype\b/g, '').match(DENEME);
+  if (m) hata.push(['app/m/' + f, '', '-', 'deneme sürümü ifadesi', m[0]]);
+}
 hata.forEach(([u, yol, l, k, m]) => console.log('HATA ' + u + yol + ' [' + l + '] ' + k + (m ? ': ' + m.slice(0, 140) : '')));
 console.log('Metin testi: ' + dosya.length + ' ülke, ' + hata.length + ' hata');
 process.exit(hata.length || !dosya.length ? 1 : 0);

@@ -310,7 +310,7 @@ if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr',
     const r = SHZD.sonuclar[iso];
     let extra = '';
     if (l === 'tr' && r.nereye) extra += '<p>' + esc(r.nereye) + '</p>';
-    if (r.resmi) extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(r.resmi.url) + '" rel="noopener">' + esc(r.resmi.ad) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>';
+    if (r.resmi) extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(r.resmi.url) + '" rel="noopener">' + esc(l === 'tr' ? r.resmi.ad : new URL(r.resmi.url).hostname.replace(/^www\./, '')) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>';
     if (ULKE_ISO.has(iso)) extra += '<p><a href="/' + l + '/ulke-' + iso.toLowerCase() + '/">' + esc(fill((M.ulke[l] || M.ulke.en)[rehberVar(iso) ? 0 : 3], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, '')) + '</a></p>';
     add({path: '/' + l + '/sihirbaz-' + iso.toLowerCase() + '/', lang: l, key: 'sihirbaz-' + iso.toLowerCase(), group: 'sz:' + iso, title: sfx(fill(t[2], {c, y: yil})), h1: fill(t[2], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), desc: fill(t[3], {c}), extra,
       crumbs: [[ui(l).ana, '/' + l + '/'], [fill(t[0], {y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), '/' + l + '/sihirbaz/']], dateModified: SHZD.son_kontrol, basedOn: r.resmi && r.resmi.url});

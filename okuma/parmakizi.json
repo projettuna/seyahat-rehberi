@@ -4181,11 +4181,11 @@
   "uzunluk": 5640
  },
  "x-1jm2w72": {
-  "hash": "c3a06f03618c03405d9711442fb57e9cd8c18856abbb58611e01143c56cfe542",
-  "tarih": "2026-12-22T11:49:16.614Z",
-  "son_okuma": "2026-12-22T11:49:16.614Z",
+  "hash": "bb7a36adea0fd0a4923de00555a1beded994efb98a0b0b3388b8e2781934aaac",
+  "tarih": "2026-12-23T21:52:27.840Z",
+  "son_okuma": "2026-12-23T21:52:27.840Z",
   "durum": "okundu",
-  "uzunluk": 6787
+  "uzunluk": 6792
  },
  "x-17s2dtg": {
   "durum": "okunamadi",
@@ -39010,7 +39010,7 @@
  },
  "x-tzoumg": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:52:49.484Z",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://old.mfa.gov.ua/ua/consular-affairs/travel-advice/entering-foreign"
  },
  "x-w7ub12": {
@@ -39034,7 +39034,7 @@
  },
  "x-m5iu0f": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:52:49.484Z",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
   "neden": "HTTP 403"
  },
  "x-68eeb8": {
@@ -39044,7 +39044,7 @@
  },
  "x-f0dth8": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:52:49.484Z",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
   "neden": "HTTP 403"
  },
  "x-5qm4b5": {
@@ -41683,5 +41683,67 @@
   "son_okuma": "2026-12-23T21:52:38.146Z",
   "durum": "okundu",
   "uzunluk": 6610
+ },
+ "x-91enus": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "HTTP 403"
+ },
+ "x-1j78l3t": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "HTTP 403"
+ },
+ "x-2n7rkk": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "HTTP 403"
+ },
+ "x-12pro20": {
+  "hash": "71f83cace518fb7efdeaf3a7b0c3b662d3c4475ad087e888a428be6bf20aa177",
+  "tarih": "2026-12-23T21:52:27.840Z",
+  "son_okuma": "2026-12-23T21:52:27.840Z",
+  "durum": "okundu",
+  "uzunluk": 10058
+ },
+ "x-1jeiim7": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "çok kısa metin (20 karakter)"
+ },
+ "x-1bmd8nm": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "HTTP 403"
+ },
+ "x-6xd1wa": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "HTTP 403"
+ },
+ "x-17uhxv4": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "HTTP 403"
+ },
+ "x-7c1gks": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-1lho5ou": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-p1gvd7": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.mae.ro/node/2913"
+ },
+ "x-1hem8e2": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T21:52:27.840Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
  }
 }

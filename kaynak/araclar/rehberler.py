@@ -16,7 +16,7 @@ T = {'tr': dict(ana='Ana sayfa', hub='Gezi türüne göre rehberler', oku='Rehbe
                 htitle='Gezi Türüne Göre Şehir Rehberleri | VeroTrip', hdesc='Çocukla Roma, çift olarak Paris, az bütçeyle Londra: gezi türüne göre 3 günlük planlar, resmî bilet kuralları ve gerçek fiyatlar.',
                 hgiris='Aynı şehir çocukla, sevgiliyle ya da az bütçeyle bambaşka gezilir. Bu rehberler tek bir gezi türünün sorularını cevaplar: kim ne öder, hangi gün ne yapılır, neyi önceden ayırtmak gerekir.'),
      'en': dict(ana='Home', hub='Guides by trip type', oku='Open the guide', gun='Day {n}: {b}', ucret='Who pays what?', plan='The 3-day plan', toplam='What does it add up to?', bil='Know before you go', kay='Sources',
-                kon='All prices and hours were checked on', sss='Frequently asked questions', kk='Source', et='Reklam · Advertisement', ac='If you buy through these links we earn a commission; your price does not change.',
+                kon='All prices and hours were checked on', sss='Frequently asked questions', kk='Source', et=REKLAM['en'], ac='If you buy through these links we earn a commission; your price does not change.',
                 sehir='city guide', dahaca='For the whole city', diger='Other guides', otel='Compare hotel prices (Expedia)',
                 htitle='City Guides by Trip Type: Family, Couple, Budget | VeroTrip', hdesc='Rome with kids, Paris for couples, London on a budget: 3-day plans by trip type, with official ticket rules and real prices.',
                 hgiris='The same city is a different trip with children, with a partner or on a tight budget. Each guide answers the questions of one kind of trip: who pays what, what to do on which day and what to book ahead.')}

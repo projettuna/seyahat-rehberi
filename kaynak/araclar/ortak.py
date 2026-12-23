@@ -21,6 +21,7 @@ def cev(l, x):
     if isinstance(x, dict): return {k: cev(l, v) for k, v in x.items()}
     if isinstance(x, (list, tuple)): return type(x)(cev(l, v) for v in x)
     if not isinstance(x, str) or l == 'en' or re.match(r'https?://', x): return x
+    if x == REKLAM['en']: return REKLAM[l]
     if not re.search(r'[A-Za-z]{2}', x):  # sözcük yok: "€56 / €65" gibi tutarlar dilin yazımına çevrilir
         return re.sub(r'([€£])(\d[\d,]*(?:\.\d+)?)(?:–(\d[\d,]*(?:\.\d+)?))?', lambda m: kalip(l, m[1]).replace('{x}', '–'.join(sayi(l, float(y.replace(',', '')), len(y.split('.')[1]) if '.' in y else 0) for y in m.groups()[1:] if y)), x)
     k = kat(l); c = k.get(f'{_ARAC}::{x}', k.get(x))  # "butce::Low" gibi araca özel karşılık önce gelir

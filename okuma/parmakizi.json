@@ -23324,7 +23324,7 @@
  },
  "x-6baapf": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:18.359Z",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://evisa.sy/home-content"
  },
  "x-16kci3g": {
@@ -23419,8 +23419,8 @@
  },
  "x-1l5p3po": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-22T22:09:18.359Z",
-  "neden": "çok kısa metin (40 karakter)"
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 403"
  },
  "x-1xm4891": {
   "hash": "179fd8785a894cd3e16c0c44baab19854e149d7566fc44f179ccd695e84c4509",
@@ -25512,11 +25512,11 @@
   "neden": "HTTP 404"
  },
  "x-13obt30": {
-  "hash": "111c3e36436f64ecfbdf98d92ae1bca1982754ae90084fbc4d77614448fa3aea",
-  "tarih": "2026-12-22T22:12:26.980Z",
-  "son_okuma": "2026-12-22T22:12:26.980Z",
+  "hash": "5f8609dc48a6722d7a446b725b2103689ce9bfa1572eb84c7fae41900c4d4c02",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
   "durum": "okundu",
-  "uzunluk": 1951
+  "uzunluk": 2152
  },
  "x-digdmk": {
   "durum": "okunamadi",
@@ -30698,7 +30698,7 @@
  },
  "x-e54rx3": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:45:05.534Z",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
   "neden": "HTTP 404"
  },
  "x-hu0pjp": {
@@ -37732,5 +37732,106 @@
   "son_okuma": "2026-12-23T18:50:00.153Z",
   "durum": "okundu",
   "uzunluk": 4768
+ },
+ "x-1n7uq4n": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://evisa.sy/"
+ },
+ "x-1j4dd29": {
+  "hash": "8707c5b446ca60676fd98b29f4dd99aab47da26c0735447e1dd386f6a2a10fd3",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 1017
+ },
+ "x-pixwin": {
+  "hash": "69c7f355782132a5be10bee77fca74da830302453f313a2b33dc5ea7ab268bc4",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 2680
+ },
+ "x-1mx6439": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 404"
+ },
+ "x-eki9d1": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 404"
+ },
+ "x-1gy3cpo": {
+  "hash": "31f01435d0408511cd9abf3293a1ca6f6cfcc7b83ca0ed675b61fecdff209279",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 1795
+ },
+ "x-189bbrv": {
+  "hash": "a1b9f029e51c3e067aedc29832763cd66f2a45b2300506fff66cc0bc030524f6",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 10857
+ },
+ "x-4bh3ef": {
+  "hash": "db0d60ec1134a8716f542ef03a508dc990ae1149877736e403585130e55cc125",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 7282
+ },
+ "x-1llvnuv": {
+  "hash": "1966e3e65606abdc9d1851509716fa6c2375f382bcb3380ba72319920e33a799",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 12398
+ },
+ "x-v7c0if": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 403"
+ },
+ "x-8pwa2k": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "Error: page.goto: net::ERR_TIMED_OUT at https://iai.sbu.ac.ir/2026/en/Home/Content?id=128"
+ },
+ "x-1vjicbf": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 403"
+ },
+ "x-4ah7mw": {
+  "hash": "b103f2448f04fe6a6922a71f3a0a7bdace4b1ab259586d09ec537277fe24a586",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 2619
+ },
+ "x-gbmz4s": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+ },
+ "x-1q5dwqh": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 403"
+ },
+ "x-wnsp6u": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-23T18:48:59.802Z",
+  "neden": "HTTP 403"
+ },
+ "x-1m3i49y": {
+  "hash": "de0cbe8ba69da9789153f552c2739df9748d3d6a2cfd794211399be4ac73f172",
+  "tarih": "2026-12-23T18:48:59.802Z",
+  "son_okuma": "2026-12-23T18:48:59.802Z",
+  "durum": "okundu",
+  "uzunluk": 2114
  }
 }

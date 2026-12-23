@@ -11315,7 +11315,7 @@ ID,IS,visa_required,,,,,schengen,2026-12-06
 ID,IT,visa_required,,,,,schengen,2026-12-06
 ID,JM,visa_required,,,,,JM,2026-12-06
 ID,JO,visa_on_arrival,,,,,JO,2026-12-22
-ID,JP,visa_free,15,,,,JP,2026-11-29
+ID,JP,electronic_authorisation,15,,,,JP,2026-11-29
 ID,KE,electronic_authorisation,,,,,KE,2026-12-06
 ID,KH,visa_free,30,,,,KH,2026-12-22
 ID,KI,visa_required,,,,,KI,2026-12-23
@@ -11751,7 +11751,7 @@ IN,GM,visa_required,,,,,GM,2026-12-22
 IN,GR,visa_required,,,,,schengen,2026-12-06
 IN,GT,visa_required,,,,,GT,2026-12-22
 IN,GY,visa_required,,,,,GY,2026-12-22
-IN,HK,visa_free,14,,,,HK,2026-12-22
+IN,HK,electronic_authorisation,14,,,,HK,2026-12-22
 IN,HN,visa_required,,,,,HN,2026-12-22
 IN,HR,visa_required,,,,,schengen,2026-12-06
 IN,HT,visa_free,90,,,,HT,2026-12-22
@@ -21686,7 +21686,7 @@ QA,IR,visa_free,15,,,,IR,2026-12-23
 QA,IS,visa_required,,,,,schengen,2026-12-06
 QA,IT,visa_required,,,,,schengen,2026-12-06
 QA,JM,visa_required,,,,,JM,2026-12-06
-QA,JP,visa_free,30,,,,JP,2026-11-29
+QA,JP,electronic_authorisation,30,,,,JP,2026-11-29
 QA,KE,electronic_authorisation,,,,,KE,2026-12-06
 QA,KG,visa_free,180,,,,KG,2026-12-22
 QA,KH,visa_on_arrival,30,,,,KH,2026-12-22

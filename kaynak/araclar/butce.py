@@ -88,7 +88,7 @@ T = {
     toplam="Total", kisiBasi="Per person", resmi="Items at official prices", yok="no data", gunluk="{n}-day ticket", tekBilet="{n} single tickets", geceSayisi="{n} nights",
     yuzde="{n}% of the room price", kg="{v} per person per night", girOtel="Enter a hotel price and the tax is calculated too.",
     rehber="{s} guide: sights, transport, neighbourhoods", kaynak="Price sources", kontrol="Prices last checked",
-    adTag="Ad", adD="VeroTrip is a {a} partner. If you buy through this link we may earn a commission; your price does not change.",
+    adTag="Ad", adD="VeroTrip is a partner of {a}. If you buy through this link we may earn a commission; your price does not change.",
     gyg="{s}: tours and tickets on GetYourGuide", via="{s}: tours and activities on Viator", bk="Find a place to stay in {s}: Booking.com", ex="Compare hotel prices in {s}: Expedia",
     nb="As a rough guide, Numbeo averages (crowd-sourced, not official; estimates): inexpensive restaurant {a}, mid-range restaurant per person {b} (half the price for two), coffee {c}. Numbeo updated {d}.", nbYok="We have no food price data for this city.",
     notlar=dict(louvre="Louvre: non-EEA visitor price (EEA citizens €22).", eyfel="Eiffel Tower summit ticket: €37.70 from 11 January 2027.", viyana="Vienna: we could not confirm the 2027 price of the 24-hour ticket, so the 2026 price is used.", parlamento="Parliament: non-EU/EEA visitor price (EU/EEA citizens 7,000 Ft).", tavan="London: the contactless daily cap for zones 1–2 is used instead of a day ticket.",

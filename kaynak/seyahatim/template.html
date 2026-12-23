@@ -126,7 +126,7 @@ details.ot p{margin:6px 0 0;font-size:14px;white-space:pre-line}
 <main class="wrap" id="main">
   <div id="off" class="toast" hidden></div>
   <section class="card perm" id="perm" aria-labelledby="perm-h"></section>
-  <div class="row"><button class="btn pri" id="addb" type="button"></button></div>
+  <div class="row"><button class="btn pri" id="addb" type="button" hidden></button></div>
   <section class="card" id="formc" hidden></section>
   <div id="loc" class="loc"></div>
   <div id="trips" style="display:grid;gap:14px"></div>
@@ -704,7 +704,7 @@ async function saveForm(){
 function render(){
   document.documentElement.lang = L; document.documentElement.dir = L==="ar" ? "rtl" : "ltr";
   try { DN = new Intl.DisplayNames([L], {type:"region"}); } catch(e) { DN = null; }
-  $("eb").textContent = U("eb"); $("h1").textContent = U("h1"); $("lede").textContent = U("lede"); $("addb").textContent = U("add");
+  $("eb").textContent = U("eb"); $("h1").textContent = U("h1"); $("lede").textContent = U("lede"); $("addb").textContent = U("add"); $("addb").hidden = !!form; // düğme betik hazır olunca görünür: önceki dokunuş kaybolmasın
   renderPerm();
   if (!D) { $("trips").innerHTML = '<p class="card">'+esc(U("err"))+'</p>'; return; }
   const up = trips.filter(t => daysTo(t.bit || t.bas) >= 0), past = trips.filter(t => daysTo(t.bit || t.bas) < 0);

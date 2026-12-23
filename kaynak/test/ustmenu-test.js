@@ -60,6 +60,8 @@ function tarihBak(){
 
 (async()=>{
   const t0=Date.now(),b=await chromium.launch(),bulgu=new Map();let n=0;
+  // iOS 16.4 öncesi Safari geriye bakan düzenli ifadeyi tanımaz ve bütün betiği durdurur
+  const fs=require('fs');for(const k of ['app','app/m'])for(const d of fs.readdirSync(k))if(/\.(js|html)$/.test(d)&&/\(\?<[=!]/.test(fs.readFileSync(`${k}/${d}`,'utf8')))bulgu.set('eski iPhone betiği okuyamaz: (?<= ya da (?<!',[`${k}/${d}`]);
   const is=[];for(const L of LANGS)for(const P of PAS)for(const s of SAYFA)is.push([L,P,s]);
   const isci=async()=>{for(let j;j=is.shift();){const [L,P,s]=j;
     const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block',colorScheme:P==='TR'?'dark':'light'});

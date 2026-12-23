@@ -47,7 +47,7 @@ for l in ('en', 'tr'):
         h1 = re.search(r'<h1>([^<]*)</h1>', s); c = None
         d0 = html.unescape(meta(s, l) or '')
         if tur == 'ulke':
-            m = re.match(r'(.+?) (Travel Guide|Seyahat Rehberi)', html.unescape(baslik(s) or ''))
+            m = re.match(r'(.+?) (Travel Guide|Seyahat Rehberi|Visa Requirements|Vize Şartları)', html.unescape(baslik(s) or ''))
             if not m: continue  # Türkiye sayfasının kendine özgü başlığı var
             c = m.group(1)
             # Rehberli mi? Ülke rehber verisinde gezilecek yer var mı (açıklamadan okumak idempotent olmaz).

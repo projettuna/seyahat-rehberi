@@ -186,7 +186,9 @@ jobs:
             node kaynak/rehber/ceviri.js denetle > ceviri.log 2>&1; k10=$?; cat ceviri.log; tail -1 ceviri.log >> "$GITHUB_STEP_SUMMARY"
             # Ülke sayfası başlığı (23.12): rehberi olmayan ülke "Seyahat Rehberi" demez. Kırmızıysa: python3 kaynak/seo/rehber-baslik.py .
             python3 kaynak/seo/rehber-baslik.py . --kontrol > baslik.log 2>&1; k11=$?; cat baslik.log; cat baslik.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 )) ;;
+            # SEO taraması (23.12): yayındaki hâliyle bütün sayfalar, 11 dilin hepsi açıkmış gibi: başlık, açıklama, canonical, hreflang, yapısal veri. Ağacı değiştirir, bu yüzden sonda.
+            DIZIN_ACIK=de,fr,nl,es,it,ru,ar,zh,ja node kaynak/seo/dizin.js . > seo.log 2>&1 && python3 kaynak/seo/tarama.py . >> seo.log 2>&1; k12=$?; cat seo.log; cat seo.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

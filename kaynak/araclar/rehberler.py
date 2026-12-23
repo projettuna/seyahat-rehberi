@@ -54,7 +54,8 @@ for l in D11:
         for i, (b, ps) in enumerate(m['plan'], 1): gv += f'<h3>{i}. gün: {e(b)}</h3>' if l == 'tr' else f'<h3>{t["gun"].replace("{n}", str(i)).replace("{b}", e(b))}</h3>'; gv += ''.join(f'<p>{e(p)}</p>' for p in ps)
         gv += reklam(g, l) + f'<h2>{t["toplam"]}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in m['toplam'])
         gv += f'<h2>{t["bil"]}</h2><ul>' + ''.join(f'<li>{e(p)}</li>' for p in m['bil']) + '</ul>' + sss_html(t['sss'], m['sss'], t['kk'])
-        gv += f'<p>{t["dahaca"]}: <a href="/{l}/{g["sehir"]}/">{e(t["sehir"].replace("{s}", m["sehirad"]))}</a>. {t["diger"]}: ' + ' · '.join(f'<a href="/{l}/guides/{h["slug"]}/">{e(h[l]["baslik"])}</a>' for h in D['rehber'] if h is not g) + '.</p>'
+        nk, ik = ('。', '：') if l in ('zh', 'ja') else ('. ', ' : ' if l == 'fr' else ': ')
+        gv += f'<p>{t["dahaca"]}{ik}<a href="/{l}/{g["sehir"]}/">{e(t["sehir"].replace("{s}", m["sehirad"]))}</a>{nk}{t["diger"]}{ik}' + ' · '.join(f'<a href="/{l}/guides/{h["slug"]}/">{e(h[l]["baslik"])}</a>' for h in D['rehber'] if h is not g) + nk.strip() + '</p>'
         gv += f'<h2>{t["kay"]}</h2><ul class="not">' + ''.join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(a)}</a></li>' for a, u in g['kaynak']) + f'</ul><p class="not">{t["kon"]} {kon}.</p></div>'
         sayfa(R, l, 'guides/' + g['slug'], dict(title=m['title'], desc=m['desc'], baslik=m['baslik'], ana=t['ana'], tip='Article', ust=('guides', t['hub'])), gv, [faq_ld(m['sss'])])
     gv = CSS + f'<p>{e(t["hgiris"])}</p>' + ''.join(f'<div class="arac-kutu"><h2 style="margin-top:0;padding-top:0;border:0"><a href="/{l}/guides/{g["slug"]}/">{e(g[l]["baslik"])}</a></h2><p>{e(g[l]["desc"])}</p><p><a href="/{l}/guides/{g["slug"]}/">{t["oku"]} →</a></p></div>' for g in D['rehber'])

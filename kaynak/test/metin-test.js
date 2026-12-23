@@ -42,7 +42,8 @@ for (const f of fs.readdirSync(MODUL).filter(f => f.endsWith('.html'))) {
   if (m) hata.push(['app/m/' + f, '', '-', 'deneme sürümü ifadesi', m[0]]);
 }
 // PDF rehberin arayüz cümleleri: 11 dilin hepsinde bulunsun, hitap rehber metniyle aynı olsun (siz / usted / voi / 您); ortak ETIAS uyarısı da her dilde
-const VT = fs.readFileSync(path.join(__dirname, '../../app/vt.kaynak.js'), 'utf8'), DILLER = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'];
+// Testte ve yayında dosyanın adı özetlidir (kaynak/yayin/ad-hash.js): vt.kaynak.js ya da vt.<özet>.js
+const APP = path.join(__dirname, '../../app'), VT = fs.readFileSync(path.join(APP, fs.readdirSync(APP).find(f => /^vt\.(kaynak|[0-9a-f]+)\.js$/.test(f))), 'utf8'), DILLER = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'];
 const SEN = {tr: /\b(ülkenin buradaki|pasaportunu|verini)(?![\wçğıöşüzn])/, es: /\b(tu|tus|elige|consulta)\b/, it: /\b(tuo|tua|tuoi|tue|scegli|verifica|acquisti)\b/, zh: /你/, de: /\b(du|dein\w*)\b/i, fr: /\b(tu|ton|ta|tes)\b/, nl: /\b(je|jouw|jij)\b/};
 const nesne = (ad, desen) => { const m = VT.match(desen); if (!m) { hata.push(['app/vt.kaynak.js ', ad, '-', 'metin bulunamadı', '']); return []; }
   const o = Function('return (' + m[1] + ')')(); return o.metin && o.ceza ? [[ad + '.metin', o.metin], [ad + '.ceza', o.ceza]] : [[ad, o]]; };

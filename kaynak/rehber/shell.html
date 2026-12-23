@@ -1065,7 +1065,7 @@ function renderChrome(){
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
-  document.getElementById("foot").textContent = ui("h1")+". "+ui("footer");
+  document.getElementById("foot").textContent = ui("h1")+(L==="ja"||L==="zh"?"。":". ")+ui("footer");
   document.getElementById("footbrand").innerHTML = document.querySelector(".brand .mark").innerHTML + '<span>'+ui("brand")+'</span>';
   document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")], ["rehberler", zu("rehberler")]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
@@ -1805,7 +1805,7 @@ const kalCards = xs => { if (!xs.length) return "";
       (lt(x.ipucu)?'<p class="kalip"><b>'+esc(zu("ipucu"))+':</b> '+esc(lt(x.ipucu))+'</p>':'')+
       (x.seviye?'<p class="kalsvt">'+esc(zu("seviye"))+': <b>'+esc(x.seviye)+'</b></p>':'')+
       (x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="kalcta"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(x.otel_url)+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗</a></p>':'')+
-      zmap(x)+srcA(x.kaynak, x.kontrol)+'</div></li>'; }).join("")+'</ul>'; };
+      zmap(x)+[x.kaynak].concat(x.kaynaklar||[]).map(k=>srcA(k, x.kontrol)).join("")+'</div></li>'; }).join("")+'</ul>'; };
 function viewCity(iso, id){
   const nm = cName(iso), RH = urh(iso), Z = RH.zengin || {}, up = "#ulke-"+iso.toLowerCase();
   if (!RH.zengin) return URH[iso] ? viewCountry(iso) : '<section class="sechead"><p class="muted">…</p></section>';

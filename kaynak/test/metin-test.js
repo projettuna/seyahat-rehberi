@@ -66,6 +66,11 @@ const GIRIS = Object.entries(JSON.parse(VT.match(/^const ULKE = (\{.*\});?$/m)[1
 if (GIRIS.length < 150) hata.push(['app/vt.kaynak.js ', 'ULKE.vg', '-', 'Türkiye’ye giriş metinleri okunamadı', '']);
 for (const l of DILLER) if (l !== 'en') { const g = oku('mfa-ceviri/' + l + '.json').g || {};
   for (const [iso, u] of GIRIS) if (!g[ozet(u.vg[2])]) hata.push(['mfa-ceviri ', iso, l, 'çeviri eksik (kaynak/vize/resmi-ceviri/yabanci)', u.vg[2]]); }
+// "İlk 60 saniye" kutusu kısa acil numaraların etiketini dokuz dilde I60E sözlüğünden alır; sözlükte olmayan etiketin numarası o dillerde hiç görünmez (denetim 23.12.2026).
+const I60E_T = Function('return (' + (VT.match(/^const I60E = (\{.*?\})(?=, I60T = )/m) || [, '{}'])[1] + ')')();
+for (const f of dosya) for (const n of ((JSON.parse(fs.readFileSync(path.join(KLASOR, f), 'utf8')).acil || {}).numaralar || [])) { const en = (n.metin || {}).en || '';
+  if (/^\d{2,4}$/.test(String(n.no || '')) && DILLER.some(l => l !== 'tr' && l !== 'en' && !((I60E_T[en] || I60E_T[en.replace(/ \(.*$/, '')] || {})[l])))
+    hata.push([f.slice(0, 2) + ' ', 'acil.numaralar ' + n.no, '-', 'etiketin dokuz dildeki karşılığı app/vt.kaynak.js I60E sözlüğünde yok', en]); }
 hata.forEach(([u, yol, l, k, m]) => console.log('HATA ' + u + yol + ' [' + l + '] ' + k + (m ? ': ' + m.slice(0, 140) : '')));
 console.log('Metin testi: ' + dosya.length + ' ülke, ' + hata.length + ' hata');
 process.exit(hata.length || !dosya.length ? 1 : 0);

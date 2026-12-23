@@ -13,6 +13,7 @@
 //     sihirbaz sayfaları 11 dilde aynı kalıp → noindex. Yeni üretilen sayfa türü de TUR listesine elle eklenmedikçe
 //     noindex olur (yeni kalıp sayfa çoğaltma durur). Dizinden çıkan sayfalara giden hreflang bağlantıları
 //     site haritasından ve sayfa başlarından silinir.
+//     23.12.2026: 9 dilde rehber gövdesi çevrildi. dizin-dil.json "acik" listesine yazılan dilin (ya da ülkenin) rehberleri dizine girer; dil dil açılır.
 //  2) Ön çizim: site haritasında kalan ve <main id="view"> boş olan sayfalar tarayıcıda açılır; çizilen içerik,
 //     menü, altbilgi ve atla bağlantısı HTML'e yazılır. vt.js açılışta view.innerHTML'i baştan yazdığı için
 //     ziyaretçi aynı sayfayı görür; Google ise içeriği JavaScript beklemeden okur.
@@ -43,16 +44,27 @@ const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'e
 // tr/en'de dizinde kalan ama 9 dilde çevirisi olmayan türler (gövde yalnız tr/en ya da 11 dilde aynı kalıp).
 // 22.12.2026: vize-yesil (Türk yeşil/gri/siyah pasaportu), basvuru ve dogrulayici (Türkiye'den Schengen başvurusu) yalnız Türkiye'de
 // oturanlar içindir; 9 dilde arama karşılığı yok.
-const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogrulayici', 'guides']);
+const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogrulayici', 'guides',
+  // 23.12.2026: 9 dile yeni çevrilen araçlar ve Hakkımızda; dizine açılma kararı SEO thread'inde (Search Console sonucuna göre).
+  'schengen-90-180', 'visa-free-map', 'visa-free-together', 'digital-arrival-cards', 'schengen-visa-refusal-rates', 'daily-country', 'trip-budget',
+  'world-events', 'airport-to-city', 'europe-vignettes', 'city-pass-calculator', 'travel-tools', 'open-visa-data', 'hakkimizda']);
 const tur = p => { const m = p.match(/^\/[a-z]{2}\/([^/]*)/); return m ? m[1].replace(/^(ulke|sihirbaz|basvuru)-[a-z]{2}$/, '$1') : null; };
-const OLCUT = {ulke: 145, sehir: 350};  // kendi metni en az bu kadar kelime (TR+EN ortalaması)
+const OLCUT = {ulke: 145, sehir: 210};  // kendi metni en az bu kadar kelime (TR+EN ortalaması); şehir eşiği 23.12'de 350'den indi, çünkü gizli baskı kopyası (.pg) artık yazılmıyor ve metin iki kez sayılmıyor (elenen sayfa sayısı aynı: ~145)
 const kapali = new Set();               // ölçütü geçmeyen rehber sayfaları (4. adım doldurur)
+// 9 dilin rehberleri (23.12.2026): çevrildi, ama dizin-dil.json "acik" listesine yazılmayan dil ya da ülke noindex kalır (liste boş = hepsi kapalı).
+// Neden kademeli: 8.12.2026 spam güncellemesi; ayrıntı /mnt/project-files/seo/9-dil-acilis.md. Deneme: DIZIN_ACIK=de,nl
+const acikDil = {...JSON.parse(fs.readFileSync(path.join(__dirname, 'dizin-dil.json'), 'utf8')).acik};
+(process.env.DIZIN_ACIK || '').split(',').filter(Boolean).forEach(l => acikDil[l] = '*');
+const cevrilen = {};
+const dilAcik = (l, iso) => { const a = acikDil[l]; if (!a || a !== '*' && !a.includes(iso)) return false;
+  return (cevrilen[l] ??= new Set(JSON.parse(fs.readFileSync(path.join(R, 'veri/ulke-rehber/ceviri', l, 'index.json'), 'utf8')).ulkeler)).has(iso); };
 const ince = p => {
   if (kapali.has(p)) return true;
   const m = p.match(/^\/([a-z]{2})\//); if (!m) return false;
   const l = m[1], t = tur(p), trEn = /^(tr|en)$/.test(l);
   if (!TUR.has(t)) return true;
-  if (!trEn && YALNIZ_TR_EN.has(t)) return true;
+  const ui = (p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\//) || [])[1];
+  if (!trEn && YALNIZ_TR_EN.has(t) && !(t === 'ulke' && dilAcik(l, ui.toUpperCase()))) return true;
   const u = p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\/$/);
   return !!(u && !rehber.has(u[1]));
 };
@@ -61,6 +73,17 @@ const dosya = p => path.join(R, p.slice(1), 'index.html');
 
 // ---- 1. ince sayfalar ----
 let smPath = path.join(R, 'sitemap.xml'), sm = fs.readFileSync(smPath, 'utf8'), cik = 0, ni = 0;
+// Açık dillerin şehir sayfaları yayında üretilir (ceviri.js sayfa): site haritasına eklenir, dil eşleri (hreflang) bütün dillerde karşılıklı yazılır.
+if (Object.keys(acikDil).length) {
+  const DILLER = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'];
+  sm = sm.replace(/<url><loc>https:\/\/verotrip\.com\/en(\/ulke-([a-z]{2})\/[a-z0-9-]+\/)<\/loc><lastmod>([^<]*)<\/lastmod>.*?<\/url>\n?/g, (_, y, iso, g) => {
+    const d = DILLER.filter(l => fs.existsSync(dosya('/' + l + y)) && !ince('/' + l + y)), es = [...d.map(l => [l, l]), ['x-default', 'en']];
+    for (const l of d) { const f = dosya('/' + l + y); let h = fs.readFileSync(f, 'utf8').replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?/g, '');
+      h = h.replace(/(<link rel="canonical" href="[^"]*">\n?)/, (m) => m.trimEnd() + '\n' + es.map(([k, x]) => '<link rel="alternate" hreflang="' + k + '" href="' + SITE + '/' + x + y + '">\n').join('')); fs.writeFileSync(f, h); }
+    return d.map(l => '<url><loc>' + SITE + '/' + l + y + '</loc><lastmod>' + g + '</lastmod>' + d.map(x => '<xhtml:link rel="alternate" hreflang="' + x + '" href="' + SITE + '/' + x + y + '"/>').join('') + '</url>\n').join('');
+  });
+  sm = sm.replace(/<url><loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>.*?<\/url>\n?/g, (() => { const v = new Set(); return (u, p) => v.has(p) ? '' : (v.add(p), u); })());
+}
 sm = sm.replace(/<url><loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>.*?<\/url>\n?/g, (u, p) => ince(p) ? (cik++, '') : u);
 const ICERIK = '2026-12-22';  // ön çizim kapsamı/kalıbı ziyaretçinin gördüğü metni toptan değiştirince bu günü güncelle; küçük düzeltmede dokunma
 const veriGun = {};
@@ -89,6 +112,24 @@ for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d) && fs.statSyn
 }
 const kalan = [...sm.matchAll(/<loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>/g)].map(m => m[1]);
 console.log('Dizin: ' + ni + ' ince sayfa noindex, site haritasından ' + cik + ' adres çıktı, ' + kalan.length + ' adres kaldı');
+// ---- 1b. başlık ve açıklama boyu ----  Google'da kesilen metin: 75 birimi aşan başlıkta sayım listesi düşer ("Nassau … Travel Guide (2026)"), 185'i aşan açıklama cümle ya da
+// sözcük sonunda biter (Çince/Japonca harf 2 birim). Kaynak metin değişmez; app'in sekme başlığı (VT_PAGE.title) da aynı kalsın diye birlikte yazılır.
+{
+  const en = t => [...t].reduce((a, c) => a + (c.codePointAt(0) > 0x2e80 ? 2 : 1), 0), kac = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const coz = t => t.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const kis = t => { let k = '', w = 0; for (const c of t) { w += en(c); if (w > 180) break; k += c; }
+    const c = k.match(/^[\s\S]*[.;。；؛](?=\s|$|[^\d\s])/); if (c && en(c[0]) > 90) return c[0].replace(/[;；؛]$/, /[;]$/.test(c[0]) || /؛$/.test(c[0]) ? '.' : '。');
+    return (/[\u3040-\u9fff]$/.test(k) ? k : k.replace(/\s+\S*$/, '')).replace(/[,،、:;(\s]+$/, '') + '…'; };
+  let nb = 0, na = 0;
+  for (const p of kalan) { const f = dosya(p); if (!fs.existsSync(f)) continue; let h = fs.readFileSync(f, 'utf8'); const h0 = h;
+    const bt = coz((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ''), m = en(bt) > 75 && (bt.match(/^(.{12,}?)\s?[:：] .+( \(\d{4}\))$/) || bt.match(/^(.+) \| VeroTrip()$/));
+    if (m) { const y = m[1] + m[2]; h = h.replace(/<title>[^<]*<\/title>/, () => '<title>' + kac(y) + '</title>').replace(/(<meta property="og:title" content=")[^"]*"/, (_, x) => x + kac(y) + '"')
+      .replace(/(window\.VT_PAGE=\{[^\n]*?"title":\s*)"(?:[^"\\]|\\.)*"/, (_, x) => x + JSON.stringify(y).replace(/</g, '\\u003c')); nb++; }
+    const ac = coz((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+    if (en(ac) > 185) { const y = kac(kis(ac)); h = h.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, (_, x) => x + y + '"'); na++; }
+    if (h !== h0) fs.writeFileSync(f, h); }
+  console.log('Uzun metin: ' + nb + ' başlık, ' + na + ' açıklama kısaltıldı');
+}
 if (!BASE) process.exit(0);
 
 // ---- 2. ön çizim ----
@@ -117,7 +158,7 @@ const olc = () => {
     .filter(([ad, x]) => { const t = /^\/ulke-..\/$/.test(ad) ? 'ulke' : 'sehir'; say[t]++; return x < OLCUT[t]; }).sort((a, b) => a[1] - b[1]);
   // Yarıdan çoğu düşüyorsa sayfa kalıbı değişmiş ve ölçüm bozulmuş demektir: rehberleri topluca dizinden çıkarma, uyar.
   if (zayif.length * 2 > say.ulke + say.sehir) { console.log('::warning::Dizin ölçütü rehberlerin yarısından çoğunu eledi, uygulanmadı (dizin.js OLCUT)'); return; }
-  for (const [ad] of zayif) for (const l of ['tr', 'en']) kapali.add('/' + l + ad);
+  for (const [ad] of zayif) for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d))) kapali.add('/' + l + ad);
   sm = altSil(sm.replace(/<url><loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>.*?<\/url>\n?/g, (u, p) => kapali.has(p) ? '' : u));
   fs.writeFileSync(smPath, sm);
   for (const [ad] of zayif) for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d))) {
@@ -150,10 +191,10 @@ const modulMetni = () => {
   return h.replace(/ {2,}/g, ' ');
 };
 (async () => {
-  const b = await pw.chromium.launch(), t0 = Date.now(); let ok = 0, mod = 0, bos = [];
-  const ctx = await b.newContext({serviceWorkers: 'block', viewport: {width: 1280, height: 900}, locale: 'en-US', timezoneId: 'UTC'});
-  await ctx.route('**/*', r => { const u = r.request().url(); return u.startsWith(BASE) && !/\.(jpe?g|png|webp|woff2?)(\?|$)/.test(u) ? r.fallback() : r.abort(); });
-  const kuyruk = is.slice();
+  const t0 = Date.now(); let ok = 0, mod = 0, bos = [];
+  // Tarayıcı 5–6 bin sayfadan sonra bellekten düşüyordu (23.12.2026): her TUR sayfada yenisi açılır; düşerse kalan sayfalar sonraki tarayıcıyla çizilir.
+  const TURSAYI = 1200, tekrar = new Set();
+  let kuyruk = [], ctx; const kalanlar = [];
   const isci = async () => {
     const pg = await ctx.newPage();
     for (let p; (p = kuyruk.shift());) {
@@ -168,7 +209,8 @@ const modulMetni = () => {
         const x = await pg.evaluate(() => {
           const v = document.getElementById('view'), g = id => { const e = document.getElementById(id); return e ? e.innerHTML : ''; }, c = document.body.classList;
           const y = id => { const e = document.getElementById(id); return e ? e.textContent : ''; }, al = id => { const e = document.getElementById(id); return e ? e.getAttribute('aria-label') || '' : ''; };
-          v.querySelectorAll('script,.pcover').forEach(s => s.remove());
+          // .pg = yalnız yazdırma/PDF için gizli kopya: ikinci <h1> ve aynı metnin tekrarı olmasın (sayfa açılınca vt.js yeniden kurar)
+          v.querySelectorAll('script,.pcover,.pg').forEach(s => s.remove());
           v.querySelectorAll('.ilk60 li').forEach(li => { const b = li.querySelector('b'); if (b && /^\d{1,2}[:.]\d{2}/.test(b.textContent.trim())) li.remove(); });
           return {tur: c.contains('statik') ? 'statik' : c.contains('mod') ? 'mod' : 'view', view: v.innerHTML, harf: v.innerText.replace(/\s+/g, '').length,
             menu: g('menu'), menuAd: al('menu'), footnav: g('footnav'), footbrand: g('footbrand'), foot: g('foot'), skip: y('skip'), bsl: g('bsl'), ara: y('hqlbl'), dil: y('langlbl'), hb: al('hburger')};
@@ -194,14 +236,25 @@ const modulMetni = () => {
         koy(/(<small class="bsl" id="bsl">)(<\/small>)/, x.bsl);
         koy(/(<footer id="foot">)[^<]*(<\/footer>)/, x.foot);
         koy(/(<a class="skip" href="#view" id="skip">)[^<]*(<\/a>)/, x.skip);
+        // Araç/sihirbaz sayfalarında arama metninin (.seo) başlığı ikinci <h1> olmasın.
+        if (x.tur === 'view' && /<h1/.test(x.view)) h = h.replace(/(<article class="seo">(?:(?!<\/article>)[\s\S])*?)<h1>([\s\S]*?)<\/h1>/, '$1<h2 class="sh1">$2</h2>');
         if (p === '/') h = h.replace(/<html lang="[a-z]+" dir="ltr">/, '<html lang="en" dir="ltr">');
         fs.writeFileSync(dosya(p), h); ok++;
-      } catch (e) { bos.push(p + ' (' + e.message.split('\n')[0] + ')'); }
+      } catch (e) {
+        if (/closed|crashed/i.test(e.message) && !tekrar.has(p)) { tekrar.add(p); kalanlar.push(p); return; }
+        bos.push(p + ' (' + e.message.split('\n')[0] + ')'); }
     }
     await pg.close();
   };
-  await Promise.all(Array.from({length: +process.env.DIZIN_PAR || 6}, isci));
-  await b.close();
+  for (const tum = is.slice(); tum.length || kalanlar.length;) {
+    kuyruk = [...kalanlar.splice(0), ...tum.splice(0, TURSAYI)];
+    const b = await pw.chromium.launch();
+    ctx = await b.newContext({serviceWorkers: 'block', viewport: {width: 1280, height: 900}, locale: 'en-US', timezoneId: 'UTC'});
+    await ctx.route('**/*', r => { const u = r.request().url(); return u.startsWith(BASE) && !/\.(jpe?g|png|webp|woff2?)(\?|$)/.test(u) ? r.fallback() : r.abort(); });
+    await Promise.all(Array.from({length: +process.env.DIZIN_PAR || 6}, () => isci().catch(() => {})));
+    kalanlar.push(...kuyruk.filter(p => !tekrar.has(p) && tekrar.add(p)));
+    await b.close().catch(() => {});
+  }
   console.log('Ön çizim: ' + ok + '/' + is.length + ' sayfa (' + mod + ' modül metni), ' + Math.round((Date.now() - t0) / 1000) + ' sn' + (bos.length ? '; çizilemeyen ' + bos.length + ': ' + bos.slice(0, 10).join(', ') : ''));
   olc();
 })().catch(e => { console.error(e); process.exit(1); });

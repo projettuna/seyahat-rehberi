@@ -41,6 +41,23 @@ function bak(){
   return [...new Set(out)];
 }
 
+// Tarih ve saat kutuları (Tuna 23.12.2026, iPhone: Gidiş ve Dönüş kutuları iç içe girdi). iPhone, appearance:none verilmeyen
+// kutuya kendi en az genişliğini ve content-box ölçüsünü zorlar; Chromium'da görülmediği için burada taklit edilir.
+function tarihBak(){
+  const out=[],de=document.documentElement;document.querySelectorAll('details').forEach(d=>d.open=true);
+  const gor=e=>{const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&getComputedStyle(e).visibility!=='hidden';};
+  const k=[...document.querySelectorAll('input[type=date],input[type=time]')].filter(gor);
+  for(const e of k)if(getComputedStyle(e).appearance!=='none'){e.style.setProperty('box-sizing','content-box','important');e.style.setProperty('min-width',e.type==='date'?'145px':'95px','important');}
+  const ad=e=>e.id?'#'+e.id:'.'+e.className;
+  for(const e of k){const r=e.getBoundingClientRect();
+    if(r.right>de.clientWidth+1||r.left<-1)out.push('tarih kutusu ekrandan taşıyor: '+ad(e));
+    let u=e.parentElement;while(getComputedStyle(u).display==='inline')u=u.parentElement;const c=u.getBoundingClientRect();
+    if(r.right>c.right+1||r.left<c.left-1)out.push('tarih kutusu yerinden taşıyor: '+ad(e));
+    if(r.height<40)out.push(`tarih kutusu alçak (${Math.round(r.height)} px): ${ad(e)}`);
+    for(const f of k)if(f!==e){const q=f.getBoundingClientRect();if(Math.min(r.right,q.right)-Math.max(r.left,q.left)>1&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1)out.push('tarih kutuları üst üste: '+[ad(e),ad(f)].sort().join(' ↔ '));}}
+  return {n:k.length,out:[...new Set(out)]};
+}
+
 (async()=>{
   const t0=Date.now(),b=await chromium.launch(),bulgu=new Map();let n=0;
   const is=[];for(const L of LANGS)for(const P of PAS)for(const s of SAYFA)is.push([L,P,s]);
@@ -68,6 +85,18 @@ function bak(){
       const x=!k?'araç çerçevesi yok':k.y>h*.75?'araç ilk ekranda görünmüyor':'';
       if(x){if(!bulgu.has(x))bulgu.set(x,[]);bulgu.get(x).push(`${u} @${w}${k?` (${Math.round(k.y)} px)`:''}`);}}
     await p.close();}
+  // Tarih kutusu olan sayfalar, telefonda
+  for(const L of ['tr','ar'].filter(l=>LANGS.includes(l)))for(const w of [360,390,430]){
+    const ctx=await b.newContext({viewport:{width:w,height:800},serviceWorkers:'block'});
+    await ctx.addInitScript(()=>{try{localStorage.setItem('vt-cerez','0');localStorage.setItem('vt-rota',JSON.stringify({from:'TR',to:'',sel:1}))}catch(e){}});
+    const p=await ctx.newPage();
+    for(const s of ['/','/ulke-it/','/passport-validity/','/seyahatim/','/havalimani/',...(L==='tr'?['/ulke-it/roma/','/schengen-90-180/','/trip-budget/','/world-events/']:[])]){const u=`/${L}${s}`;n++;
+      await p.goto(BASE+u,{waitUntil:'load',timeout:30000}).catch(()=>null);
+      if(s==='/seyahatim/'){const f=await p.waitForSelector('main iframe, body iframe',{timeout:10000}).then(x=>x.contentFrame()).catch(()=>null);if(f)await f.click('#addb',{timeout:8000}).catch(()=>{});}
+      let say=0,x=[];for(let i=0;i<20&&!say;i++){await p.waitForTimeout(250);for(const f of p.frames()){const r=await f.evaluate(tarihBak).catch(()=>null);if(r){say+=r.n;x.push(...r.out);}}}
+      if(!say)x.push('beklenen tarih kutusu görünmedi');
+      for(const y of x){if(!bulgu.has(y))bulgu.set(y,[]);bulgu.get(y).push(`${u} @${w}`);}}
+    await ctx.close();}
   await b.close();
   const l=[...bulgu].sort((a,b)=>b[1].length-a[1].length);
   console.log(`# Üst menü testi\n\n${n} görünüm · ${Math.round((Date.now()-t0)/1000)} sn · ${l.length?`**${l.length} sorun**`:'**temiz**'}\n`);

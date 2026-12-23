@@ -16,7 +16,7 @@ def parca(x, l):
     a = []
     st = re.fullmatch(r'(\d+)/(\d+)', x['s'] or '')
     if l == 'en':
-        if cnt(x, 'vizesiz'): a.append(f"visa-free for {cnt(x,'vizesiz')} passports" + (f" ({st[1]} days in {st[2]})" if st else ''))
+        if cnt(x, 'vizesiz'): a.append(f"visa-free for {cnt(x,'vizesiz')} passport{'' if cnt(x,'vizesiz') == 1 else 's'}" + (f" ({st[1]} days in {st[2]})" if st else ''))
         if cnt(x, 'on_izin'): a.append(f"no visa but pre-approval (e.g. ETA) for {cnt(x,'on_izin')}")
         if cnt(x, 'evize'): a.append(f"e-visa for {cnt(x,'evize')}")
         if cnt(x, 'kapida'): a.append(f"visa on arrival for {cnt(x,'kapida')}")

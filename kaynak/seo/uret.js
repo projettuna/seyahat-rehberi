@@ -25,6 +25,8 @@ const GIR = JSON.parse(fs.readFileSync(P + 'vize/turkiyeye-giris.json', 'utf8'))
 const BAS = JSON.parse(fs.readFileSync(P + 'basvuru/ulkeler.json', 'utf8'));
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Arapça satırda "2011/833/EU" ters dizilir; metin aynı kalır, yalnız yönü yalıtılır (23.12.2026).
+const yon = (l, h) => RTL.has(l) ? h.replace(/\d+\/\d+\/EU/g, '<bdi dir="ltr">$&</bdi>') : h;
 const hash = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);
 const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k] ?? m);
 const trDate = d => d.split('-').reverse().join('.');
@@ -194,7 +196,7 @@ for (const l of girLangs) {
   for (const {u, sl} of girList) {
     const c = name(u), st = (U.S || {})[u.durum] || u.durum, du = u.sure && U.dur ? U.dur(u.sure) : '';
     const title = fill(G.t, {c, y: yil});
-    const desc = c + ': ' + st + (du ? ' · ' + du : '') + '. ' + (U.official || '') + ' · ' + (U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol);
+    const desc = c + ': ' + st + (du ? ' · ' + du : '') + (l === 'ja' || l === 'zh' ? '。' : '. ') + (U.official || '') + ' · ' + (U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol);
     let extra = '<p class="seo-durum"><b>' + esc(st) + '</b>' + (du ? ' · ' + esc(du) : '') + '</p>';
     extra += '<div class="seo-resmi"><div>' + esc(U.official || '') + '</div><blockquote lang="en" dir="ltr">' + esc(u.resmi_metin_en) + '</blockquote></div>';
     if (U.warn) extra += '<p class="seo-uyari">' + U.warn.replace(/<(?!\/?b>)[^>]*>/g, '') + '</p>';
@@ -308,7 +310,7 @@ if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr',
     const r = SHZD.sonuclar[iso];
     let extra = '';
     if (l === 'tr' && r.nereye) extra += '<p>' + esc(r.nereye) + '</p>';
-    if (r.resmi) extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(r.resmi.url) + '" rel="noopener">' + esc(r.resmi.ad) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>';
+    if (r.resmi) extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(r.resmi.url) + '" rel="noopener">' + esc(l === 'tr' ? r.resmi.ad : new URL(r.resmi.url).hostname.replace(/^www\./, '')) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(SHZD.son_kontrol) + '</p>';
     if (ULKE_ISO.has(iso)) extra += '<p><a href="/' + l + '/ulke-' + iso.toLowerCase() + '/">' + esc(fill((M.ulke[l] || M.ulke.en)[rehberVar(iso) ? 0 : 3], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, '')) + '</a></p>';
     add({path: '/' + l + '/sihirbaz-' + iso.toLowerCase() + '/', lang: l, key: 'sihirbaz-' + iso.toLowerCase(), group: 'sz:' + iso, title: sfx(fill(t[2], {c, y: yil})), h1: fill(t[2], {c, y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), desc: fill(t[3], {c}), extra,
       crumbs: [[ui(l).ana, '/' + l + '/'], [fill(t[0], {y: yil}).replace(/ ?[（(]\d{4}[)）]$/, ''), '/' + l + '/sihirbaz/']], dateModified: SHZD.son_kontrol, basedOn: r.resmi && r.resmi.url});
@@ -327,7 +329,7 @@ for (const l of LANGS) {
   for (const k of ['gizlilik', 'kosullar']) {
     const t = h[k];
     const extra = '<p class="seo-kaynak">' + esc(h.guncel) + ': ' + trDate((HK.guncelleme_sayfa||{})[k]||HK.guncelleme) + (h.ceviri_notu ? ' · ' + esc(h.ceviri_notu) : '') + '</p>' +
-      t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + esc(x).replace(/iletisim@verotrip\.com/g, '<a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a>') + '</p>').join('')).join('') +
+      t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + yon(l, esc(x)).replace(/iletisim@verotrip\.com/g, '<a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a>') + '</p>').join('')).join('') +
       '<p><a href="/' + l + '/' + (k === 'gizlilik' ? 'kosullar' : 'gizlilik') + '/">' + esc(h.nav[k === 'gizlilik' ? 'kosullar' : 'gizlilik']) + '</a> · <a href="/' + l + '/cerez/">' + esc(h.nav.cerez) + '</a> · <a href="/' + l + '/kunye/">' + esc(h.nav.kunye) + '</a></p>' +
       (k === 'gizlilik' ? '<p><button type="button" class="vt-cz-ac">' + esc((CZ[l] || CZ.en).ayarlar) + '</button></p>' : '');
     add({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: k, title: sfx(t.baslik), h1: t.baslik, desc: t.desc, lede: '', extra,
@@ -448,7 +450,7 @@ write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', titl
 // Taşınan bölümler (yapi.json'da bolum.eski): eski adres yeni bölüme yönlenir (Tasarım, menü yenilemesi 29.11.2026).
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
   if (YAPI.bolumler.some(x => x.id === o && !x.gizli)) continue;
-  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/' + (l === 'tr' || l === 'en' ? 'hakkimizda/' : '') : '/' + l + '/' + b.id + '/';
+  for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/hakkimizda/' : '/' + l + '/' + b.id + '/';
     write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
 }
 // ---------- 4. sitemap.xml ve robots.txt ----------

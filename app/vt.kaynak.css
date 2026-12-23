@@ -1614,4 +1614,4 @@ button.gzc{border:0;cursor:pointer;font:inherit;font-weight:600;text-align:start
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;box-sizing:border-box}input::-webkit-date-and-time-value{text-align:start;min-height:1.3em}
 .arac .satir>div{min-width:0}
 /* iPhone, yazısı 16 px'ten küçük kutuya dokununca sayfayı yakınlaştırır */
-@media (max-width:1023px){.top .hsearch input,#sitelang{font-size:16px!important}}
+@media (max-width:1023px),(pointer:coarse){.top .hsearch input,#sitelang,.cicsf input{font-size:16px!important}}

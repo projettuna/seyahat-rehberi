@@ -2,8 +2,8 @@
 name: Yer fotograflari
 on:
   push:
-    branches: ["claude/project-thread-50ny78"]
-    paths: ["foto/yer/liste.json", "foto/yer/indir.py", "foto/yer/aday.json", ".github/workflows/foto-yer.yml"]
+    branches: ["claude/project-thread-o7s2t1"]
+    paths: ["foto/yer/liste.json", "foto/yer/indir.py", "foto/yer/_sorgu.json", ".github/workflows/foto-yer.yml"]
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
       # Aday listesi varsa önce kontak sayfalarını üret (seçim gözle yapılır)
       - run: if [ -f foto/yer/aday.json ]; then pip install -q pillow==13.0.0 && python3 foto/yer/aday.py; fi
-      - run: python3 foto/yer/indir.py
+      - run: if [ -f foto/yer/_sorgu.json ]; then python3 foto/yer/_ara.py foto/yer/_sorgu.json; else python3 foto/yer/indir.py; fi
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"

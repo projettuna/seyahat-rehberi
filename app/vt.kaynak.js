@@ -559,8 +559,12 @@ const MFA_TR = "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uyg
 const mfaH = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(16); };
 const mfaAd = () => L==="tr" ? "T.C. Dışişleri Bakanlığı" : "Ministry of Foreign Affairs of Türkiye";
 const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+\s*yıl$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)*365}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
-function pvSrc(ix, k){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
-  const a = ((ix.kaynaklar||{})[k]||[])[0]; return a ? [a.ad, a.url] : ["",""]; }
+// Kaynak satırı: cevap pasaportun kendi dışişlerinden alındıysa (hedefin listesi okunamayan ülkeler) listenin ilki değil o bakanlık yazılır.
+const DISISLERI = {GB:"www.gov.uk/foreign-travel-advice",US:"travel.state.gov",CA:"travel.gc.ca",IT:"viaggiaresicuri.it",DE:"auswaertiges-amt.de",FR:"diplomatie.gouv.fr",ES:"exteriores.gob.es"};
+// Kaynakta "pasaport" listesi varsa o kaynak yalnız o pasaportların cevabına aittir (ör. AB vize muafiyeti anlaşmaları).
+const kaynakSec = (ks, f) => (ks||[]).find(x=>(x.pasaport||[]).includes(f)) || (DISISLERI[f] && (ks||[]).find(x=>(x.url||"").includes(DISISLERI[f]))) || (ks||[]).find(x=>!x.pasaport) || (ks||[])[0];
+function pvSrc(ix, k, f){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
+  const a = kaynakSec((ix.kaynaklar||{})[k], f); return a ? [a.ad, a.url] : ["",""]; }
 const PP = {st:"", q:""};
 function viewPass(){
   const f = RS.from || "";
@@ -575,7 +579,7 @@ async function ppShow(){
   const H = pr.j.hedefler, ks = Object.keys(H).filter(k=>k!==f), c = {};
   ks.forEach(k=>{ const d = H[k].durum; c[d] = (c[d]||0)+1; });
   const easy = ks.filter(k=>["vizesiz","serbest_dolasim","on_izin","evize","kapida"].includes(H[k].durum)).length;
-  const srcs = [...new Set(ks.map(k=>H[k].kaynak))].map(k=>pvSrc(pr.ix,k)).filter(x=>x[1]);
+  const srcs = [...new Set(ks.map(k=>H[k].kaynak))].map(k=>pvSrc(pr.ix,k,f)).filter(x=>x[1]);
   const q = PP.q.toLocaleLowerCase(L), list = ks.filter(k=>(!PP.st || H[k].durum===PP.st) && (!q || cName(k).toLocaleLowerCase(L).includes(q))).sort((a,b)=>cName(a).localeCompare(cName(b), L));
   box.innerHTML = '<div class="rtcard"><div class="rthead">'+flag(f)+'<div><small>'+esc(uu("rtFrom"))+'</small><b>'+esc(cName(f))+'</b></div></div>'+
     '<p class="rtsum">'+esc(fmt(uu("rtSum2"),{n:ks.length, m:easy}))+'</p>'+
@@ -613,12 +617,12 @@ async function rtStatus0(f, t){
     const cj = L!=="en" && of.vg[2] ? await rtGet("mfa-ceviri/"+L+".json") : null, cv = cj && cj.g && cj.g[mfaH(of.vg[2])];
     return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:cv||of.vg[2]||null, txtLang:cv?L:"en", txtNot:cv?cj.ui[0]:null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
-  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
+  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak, f), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
   if (!p) return null;
-  const k = (j.kaynaklar||[])[0] || {};
+  const k = kaynakSec(j.kaynaklar, f) || {};
   return {gb:p.gecerli_baslangic, ge:p.gecerli_bitis, d:p.durum, belge:p.durum==="on_izin"?belgeAd(p.not||p):null, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
 }
 // Öne çıkan ülke rozetleri YALNIZ seçilen pasaporta göre (pasaport hiçbir şeyden tahmin edilmez, Türkçe dahil).
@@ -749,7 +753,7 @@ const PDF_FARE = () => matchMedia("(pointer:fine)").matches;
 // Şehir ve rehberli ülke PDF'leri yayında önceden üretilir (kaynak/rehber/pdf-uret.js); düğme düz indirme bağlantısıdır, tek dokunuş.
 // Rehber çevirisi (Tuna 22.12 "kullanıcı hangi dilde görüntülüyorsa o dilde insin"): tr ve en ülke JSON'unda, öbür 9 dil veri/ulke-rehber/ceviri/<dil>/<ISO>.json
 // ({İngilizce metin: çeviri}, kaynak/rehber/ceviri.js). İngilizce metin değişince eski çeviri kendiliğinden devre dışı kalır, yerine güncel İngilizcesi görünür.
-// CVX = o dilin dizini: ulkeler (çevirisi biten), sehir (şehir adları). PDX = {dil: [ülkeler]}: cep rehberi GitHub sürüm dosyasında hazır olanlar;
+// CVX = o dilin dizini: ulkeler (çevirisi biten), sehir (şehir adları). PDX: cep rehberi GitHub sürüm dosyasında hazır olanlar (biçimi kaynak/rehber/pdf-hazir.js);
 // yayın adımı yazar (kaynak/rehber/pdf-yukle.js dizin), depoda boştur: o zaman tr/en /pdf/ altından, öbür diller çeviri dizininden varsayılır.
 let CVX = null, PDX = null;
 const cvIx = () => Promise.all([L==="tr" || L==="en" ? null : rtGet("ulke-rehber/ceviri/"+L+"/index.json"), rtGet("ulke-rehber/pdf.json")]).then(([d, p]) => { CVX = d || {}; PDX = p || {}; });
@@ -762,12 +766,14 @@ const cvGez = (o, l, al, gec, ata) => { if (Array.isArray(o)) return o.forEach(x
   Object.keys(o).forEach(k => { const v = o[k]; if (typeof v==="string") { if ((k==="ad_en" || k==="sehir_en") && v && !gec && !o[k.slice(0,-2)+l]) al(o, k.slice(0,-2)+l, v); } else cvGez(v, l, al, gec || k==="adres" || /kaynak/.test(k), k); }); };
 /*CEVIRI-GEZ-SON*/
 const PDFYER = "https://github.com/projettuna/seyahat-rehberi/releases/download/cep-"; // PDF'ler GitHub sürüm dosyasında (Pages paketi 1 GB sınırı); .github/workflows/pdf-dil.yml yükler
-const pdfSur = (l, iso) => PDX && PDX[l] ? PDX[l].includes(iso) : l!=="tr" && l!=="en" && cvVar(iso);
-const PDFDIL = iso => L==="tr" || L==="en" || pdfSur(L, iso) ? L : "en";
-const pdfUrl = (iso, id) => { const d = PDFDIL(iso), a = iso.toLowerCase()+(id?"-"+id:""), tc = RS.from==="TR" && (d==="tr" || (d==="en" && !id));
-  return pdfSur(d, iso) ? PDFYER+d+"/VeroTrip-"+a+(tc?"-tc":"")+"-"+d+".pdf" : "/pdf/"+d+"/"+a+(tc?"-tr":"")+".pdf"; };
+const pdfSur = (l, iso, id) => { if (!PDX || !PDX[l]) return l!=="tr" && l!=="en" && cvVar(iso); const e = ((PDX.eksik||{})[l]||{})[iso]; return PDX[l].includes(iso) || !!e && !e.includes(id||""); };
+const PDFDIL = (iso, id) => pdfSur(L, iso, id) || ((L==="tr" || L==="en") && !pdfSur("en", iso, id)) ? L : "en";
+// Dosyası ne bu dilde ne İngilizce yüklü olan yeni şehirde düğme çıkmaz (liste okunamadıysa /pdf/ yönlendirmesine gider).
+const pdfVar = (iso, id) => !PDX || !PDX.en || pdfSur(PDFDIL(iso, id), iso, id);
+const pdfUrl = (iso, id) => { const d = PDFDIL(iso, id), a = iso.toLowerCase()+(id?"-"+id:""), tc = RS.from==="TR" && (d==="tr" || (d==="en" && !id));
+  return pdfSur(d, iso, id) ? PDFYER+d+"/VeroTrip-"+a+(tc?"-tc":"")+"-"+d+".pdf" : "/pdf/"+d+"/"+a+(tc?"-tr":"")+".pdf"; };
 // Çevirisi hazır olmayan ülkede düğme inecek dosyanın dilini açıkça yazar.
-const pdfDn = iso => PDFDIL(iso)===L ? "" : " · "+dilAd(PDFDIL(iso));
+const pdfDn = (iso, id) => PDFDIL(iso, id)===L ? "" : " · "+dilAd(PDFDIL(iso, id));
 // Tatil hatırlatıcısı (Tuna 6.12): tarih girilir, tarayıcıda .ics dosyası üretilir; telefon takvimi 30/7/1 gün kala hatırlatır.
 // Veri cihazdan çıkmaz (Hukuk KVKK görüşü 6.12). Dosyada ticari bağlantı yok; yalnız bu rehberin adresi.
 const icsBox = (iso, id, ad) => '<details class="cics"><summary class="lrow"><span>'+esc(uu("icsB"))+'</span>'+ico("arrow","arrow")+'</summary><div class="cicsf"><label>'+esc(uu("icsT"))+' <input type="date" class="icsd"></label><button type="button" class="cicsb" data-ics="'+esc(iso+"|"+(id||"")+"|"+ad)+'">'+esc(uu("icsI"))+'</button><p class="muted">'+esc(uu("icsD"))+'</p></div></details>';
@@ -782,7 +788,8 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   const [iso, id, ad] = b.dataset.ics.split("|"), url = location.origin + location.pathname;
   const blob = new Blob([icsMake(ad, url, d)], {type:"text/calendar;charset=utf-8"}), a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "VeroTrip-"+String(ad).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").replace(/[^A-Za-z0-9]+/g,"-")+"-"+d+".ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
-const pdfA = (iso, id, ad, ek) => '<a class="lrow" href="'+pdfUrl(iso, id)+'" download="VeroTrip-'+esc(String(ad||iso).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^A-Za-z0-9]+/g, "-"))+'.pdf" data-pdfdl="'+esc(iso+(id?"|"+id:""))+'"'+(ek||"")+'>';
+// "download" yok: hazır dosya GitHub'dan zaten iner, yönlendirme sayfasında ise tarayıcı sayfanın kendisini .pdf adıyla kaydediyordu (23.12).
+const pdfA = (iso, id, ic, ek) => pdfVar(iso, id) ? '<a class="lrow" href="'+pdfUrl(iso, id)+'" data-pdfdl="'+esc(iso+(id?"|"+id:""))+'"'+(ek||"")+'>'+ic+'</a>' : "";
 const pdfBas = () => {
   const geri = () => { removeEventListener("afterprint", geri); document.body.classList.remove("pgprep"); };
   addEventListener("afterprint", geri); window.print(); };
@@ -871,6 +878,7 @@ function urh(iso){ if (URH[iso]){ if (RS.from==="TR") return URH[iso]; const u =
 const tx = v => v==null ? "" : typeof v==="object" ? (v[L] || v.en || v.tr || "") : String(v);
 // Kalite 01.12 (ONAY şartı): rehber verisinde (havalimanı, ulaşım, gezilecek, pratik kart, tatiller) yalnız sayfanın dilindeki metin gösterilir.
 // İçerik tr ve en yazar; diğer 9 dilde çeviri gelene kadar madde hiç görünmez, İngilizcesi yerine konmaz. Düz metin yalnız tr ve en sayfasında.
+const fyD = s => { s = String(s==null?"":s); const en = ["en","zh","ja","ar"].includes(L), bin = en ? "," : (L==="fr"||L==="ru") ? "\u00a0" : ".", ond = en ? "." : ","; return s.replace(/\d[\d.,]*\d/g, t => { const m = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/.exec(t); if (!m) return t; let i = m[1].replace(/,/g, ""); if (i.length > 3) i = i.replace(/\B(?=(\d{3})+$)/g, bin); return i + (m[2] ? ond + m[2] : ""); }); }; // fiyat verisi ayraçsız tutulur (13000 KRW, 7.10 €); gösterirken dile göre biçimlenir, tarih (1.1.2027) değişmez
 const lt = v => v==null ? "" : typeof v==="object" ? (v[L] || (L!=="tr" && v.en ? "\u2063"+v.en : "")) : (L==="tr" || L==="en" ? String(v) : ""); // 9 dilde çevirisi olmayan zengin içerik İngilizce gösterilir; \u2063 işareti bölüm notu için (csec), çizimden önce silinir
 // Ad (özel isim, Nazlı 01.12): Türkçe sayfada ad; diğer dillerde ad_<dil>, yoksa ad_en. Açıklama gibi metinler ise yalnız o dilde (lt).
 const ltAd = x => { const a = L==="tr" ? x.ad : (x["ad_"+L] || x.ad_en || x.ad); return a==null ? "" : typeof a==="object" ? (a[L] || a.en || "") : String(a); };
@@ -1084,7 +1092,7 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   let h = '<div class="pg" aria-hidden="true"><section class="pg-cover'+(kolOk?' has-kol':'')+'">'+(kolOk?kolS:ft?'<img class="pg-cbg" src="'+anaF+'" alt="" loading="eager">':'')+'<div class="pg-cin"><div class="pg-brand">VeroTrip</div><div class="pg-ctitle"><span class="pg-kick">'+esc(zu("cep"))+'</span><h1>'+esc(nm)+'</h1><p>'+(()=>{ const a = bg.map(x=>ltAd(x).replace(/\s*\(.*\)$/,"")).join(" · "); return esc(a===nm || !a ? cName(iso) : a); })()+'</p></div><div class="pg-cfoot">'+esc(fmt(uu("printNote"),{d:dmy(new Date().toISOString().slice(0,10))}))+(ft?'<br>'+esc(uu("photo"))+': '+esc(ft[1])+', '+esc(ft[2])+(kolC?', '+kolC:''):'')+'</div></div></section>';
   h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("bakista"))+'</h2>'+(Z.tanitim && lt(Z.tanitim.metin)?'<p class="pg-lead">'+esc(lt(Z.tanitim.metin))+'</p>':'')+
     (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
-    (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</table></div>':'')+
+    (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(fyD(x.deger))+'</td></tr>').join("")+'</table></div>':'')+
     (kr.length?'<div class="pg-box pg-red"><h3>'+esc(zu("kurallar"))+'</h3><ul>'+kr.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>';
   { const ya = (Z.yeme_adet||[]).filter(x=>x && lt(x.metin)); if (ya.length) h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("yeme"))+'</h2><div class="pg-box pg-sand"><h3>'+esc(zu("adet"))+'</h3><ul>'+ya.filter(x=>x.tur!=="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>'+(ya.some(x=>x.tur==="icecek")?'<div class="pg-box pg-blue"><h3>'+esc(zu("icecek"))+'</h3><ul>'+ya.filter(x=>x.tur==="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>'; }
   bg.forEach(b=>{ const pl = gz.filter(x=>x.bolge===b.id), ro = (Z.rotalar||[]).filter(r=>r.bolge===b.id && lt(r.ad)), kl = (Z.kalinacak||[]).filter(k=>k.bolge===b.id && ltAd(k)), ye = (Z.yeme_icme||[]).filter(x=>x.bolge===b.id && ltAd(x) && lt(x.aciklama)), yr = (Z.yeme_yer||[]).filter(x=>x.bolge===b.id && ltAd(x));
@@ -1239,7 +1247,7 @@ function viewCity(iso, id){
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).split(/(?<=\.)\s/)[0])+'</li>');
   (RH.havalimanlari||[]).filter(a=>a && a.bolge===id && ltAd(a)).slice(0,2).forEach(a=>fc.push('<li><b>'+esc(zu("hvT"))+'</b>'+esc(ltAd(a))+(a.iata?' ('+esc(a.iata)+')':'')+'</li>'));
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+tvUst(iso)+cvzBox(iso, 1)+ilk60(iso, b.id)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, cn)+'<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")+'</a>'+icsBox(iso, id, cn)+'</div></div>';
+  h += '<div class="stintro">'+tvUst(iso)+cvzBox(iso, 1)+ilk60(iso, b.id)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, '<span>'+esc(uu("pdf")+pdfDn(iso, id))+'</span>'+ico("arrow","arrow"))+icsBox(iso, id, cn)+'</div></div>';
   const S = [];
   { const hk = hikH((Z.hikaye||[]).find(x=>x && x.bolge===id)); if (hk) S.push(["hikaye", zu("hikaye"), hk]); }
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -1291,9 +1299,9 @@ function viewGuides(){
   const head = '<section class="sechead"><span class="secico">'+ico("rehber")+'</span><h1>'+esc(zu("rehberler"))+'</h1><p class="lede">'+esc(zu("rehberlerD"))+'</p></section>';
   if (SEHIRLER===null) viewCities();
   if (!SEHIRLER) return head;
-  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
+  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad) && pdfVar(x.iso, x.id)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
   return head+'<section class="grp"><ul class="zcity">'+SIRA(xs).map(x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li>'+pdfA(iso, x.id, lt(x.ad)).replace(' class="lrow"', '')+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF'+esc(pdfDn(iso))+'</i><span class="go">'+esc(zu("pdfAl"))+' ›</span></a></li>'; }).join("")+'</ul></section>';
+    return '<li>'+pdfA(iso, x.id, (f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF'+esc(pdfDn(iso, x.id))+'</i><span class="go">'+esc(zu("pdfAl"))+' ›</span>').replace(' class="lrow"', '')+'</li>'; }).join("")+'</ul></section>';
 }
 // Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
 function hqRun(q){
@@ -1477,7 +1485,7 @@ function viewCountry(iso){
       (ya.filter(x=>x.tur==="icecek").length?'<h3 class="zsub">'+esc(zu("icecek"))+'</h3>'+al(ya.filter(x=>x.tur==="icecek")):'')+'</div>']); }
   { const ro = (Z.rotalar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.ad) && (x.adimlar||[]).some(y=>lt(y))); if (ro.length) S.push(["rotalar", zu("rotalar"), ro.map(x=>'<div class="zroute"><h3>'+esc(lt(x.ad))+'</h3><ol>'+x.adimlar.filter(y=>lt(y)).map(y=>'<li>'+esc(lt(y))+'</li>').join("")+'</ol>'+rmap(x)+srcA(x.kaynak, x.kontrol, fgun(x))+'</div>').join("")]); }
   { const kl = (Z.kalinacak||[]).filter(x=>zok(x) && ltAd(x)); if (kl.length) S.push(["kalinacak", zu("kalinacak"), '<ul class="zcards">'+kl.map(x=>'<li>'+zimg(x)+'<h3>'+esc(ltAd(x))+'</h3>'+(lt(x.sehir)?'<p class="ks">'+esc(lt(x.sehir))+'</p>':'')+(lt(x.kime)?'<p><b>'+esc(zu("kime"))+':</b> '+esc(lt(x.kime))+'</p>':'')+'<p>'+esc(lt(x.aciklama))+'</p>'+zmap(x)+(x.otel_url && /^https:\/\//.test(x.otel_url)?'<p class="zotel"><span class="vt-ad-tag">'+esc(uu("adTag"))+'</span><a href="'+esc(bkGo(x, iso))+'" target="_blank" rel="sponsored nofollow noopener">'+esc(zu("otelGor"))+' ↗︎</a></p>':'')+srcA(x.kaynak, x.kontrol, fgun(x))+'</li>').join("")+'</ul>']); }
-  { const fy = (Z.fiyatlar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.kalem) && x.deger); if (fy.length) S.push(["butce", zu("butce"), '<table class="ztable"><thead><tr><th>'+esc(zu("kalem"))+'</th><th>'+esc(zu("fiyat"))+'</th></tr></thead><tbody>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+(lt(x.not)?'<br><small class="muted">'+esc(lt(x.not))+'</small>':'')+'</td><td class="v">'+esc(x.deger)+'</td></tr>').join("")+'</tbody></table>'+fy.map(x=>srcA(x.kaynak, x.kontrol, 120)).join("")]); }
+  { const fy = (Z.fiyatlar||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.kalem) && x.deger); if (fy.length) S.push(["butce", zu("butce"), '<table class="ztable"><thead><tr><th>'+esc(zu("kalem"))+'</th><th>'+esc(zu("fiyat"))+'</th></tr></thead><tbody>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+(lt(x.not)?'<br><small class="muted">'+esc(lt(x.not))+'</small>':'')+'</td><td class="v">'+esc(fyD(x.deger))+'</td></tr>').join("")+'</tbody></table>'+fy.map(x=>srcA(x.kaynak, x.kontrol, 120)).join("")]); }
   // Ulaşım bölümünde birebir yazan metin planlayıcı kutusunda yinelenmez (içerik denetimi 22.12.2026)
   { const pl = (Z.planlayici||[]).filter(x=>x && lt(x.ad)), pu = Z.planlayici_ulasim || {}, ic = new Set((Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x)).map(x=>lt(x.aciklama))), yeni = k => k && lt(k.metin) && !ic.has(lt(k.metin));
     const pt = pu.sehir ? [...new Set(pl.map(x=>x.bolge))].filter(b=>pu.sehir[b]).map(b=>{ const g = (Z.bolgeler||[]).find(y=>y.id===b), ks = pu.sehir[b].filter(yeni); return !ks.length ? "" : '<p class="plc">'+esc(g ? ltAd(g).replace(/\s*\(.*\)$/,"") : b)+'</p>'+ks.map(k=>'<p>'+esc(lt(k.metin))+'</p>'+srcA(k.kaynak, k.kontrol, fgun(k))).join(""); }).join("") : ["toplu","taksi"].filter(k=>yeni(pu[k])).map(k=>'<p>'+esc(lt(pu[k].metin))+'</p>'+srcA(pu[k].kaynak, pu[k].kontrol, fgun(pu[k]))).join("");
@@ -1500,7 +1508,7 @@ function viewCountry(iso){
   const spdf = (Z.bolgeler||[]).filter(b=>b && b.sayfa && ltAd(b));
   // Tasarım v2 (6.12, denetim #7): "Gitmeyin" düzeyindeki ülkede PDF, takvim ve reklam yok; rehberi olmayan ülkede boş PDF ve takvim düğmesi yok.
   const gitme = !!(o.tv && o.tv[0]===4);
-  if (!gitme && (spdf.length || RH.zengin)) S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, cityAd(b))+'<span>'+esc(cityAd(b))+': '+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")+'</a>').join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p>'+icsBox(iso, "", nm)+'</div>' : '<div class="cpdf">'+(RH.zengin && !(RH.gezilecek||[]).length && !(RH.zengin.bolgeler||[]).length ? '' : (RH.zengin ? pdfA(iso, "", nm)+'<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")+'</a>' : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu("pdfD"))+'</p>')+icsBox(iso, "", nm)+'</div>')]);
+  if (!gitme && (spdf.length || RH.zengin)) S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, '<span>'+esc(cityAd(b))+': '+esc(uu("pdf")+pdfDn(iso, b.id))+'</span>'+ico("arrow","arrow"))).join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p>'+icsBox(iso, "", nm)+'</div>' : '<div class="cpdf">'+(RH.zengin && !(RH.gezilecek||[]).length && !(RH.zengin.bolgeler||[]).length ? '' : (RH.zengin ? pdfA(iso, "", '<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")) : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu("pdfD"))+'</p>')+icsBox(iso, "", nm)+'</div>')]);
   if ((Z.bolgeler||[]).some(b=>b.sayfa && ltAd(b))){ for (let i = S.length-1; i>=0; i--) if (["bolgeler","gezi","rotalar","planla","kalinacak","yeme"].includes(S[i][0])) S.splice(i, 1);
     S.push(["sehirler", zu("sehirler"), cityCards(iso, Z)]);
     // Şehir sayfası olan ülkede hiçbir şehre bağlı olmayan yer, yemek ve rotalar ülke sayfasında kalır (yoksa hiçbir yerde görünmez).

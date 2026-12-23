@@ -561,7 +561,8 @@ const mfaAd = () => L==="tr" ? "T.C. Dışişleri Bakanlığı" : "Ministry of F
 const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+\s*yıl$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)*365}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? v.replace("/"," / ") : (L==="tr" ? v : null);
 // Kaynak satırı: cevap pasaportun kendi dışişlerinden alındıysa (hedefin listesi okunamayan ülkeler) listenin ilki değil o bakanlık yazılır.
 const DISISLERI = {GB:"www.gov.uk/foreign-travel-advice",US:"travel.state.gov",CA:"travel.gc.ca",IT:"viaggiaresicuri.it",DE:"auswaertiges-amt.de",FR:"diplomatie.gouv.fr",ES:"exteriores.gob.es"};
-const kaynakSec = (ks, f) => (DISISLERI[f] && (ks||[]).find(x=>(x.url||"").includes(DISISLERI[f]))) || (ks||[])[0];
+// Kaynakta "pasaport" listesi varsa o kaynak yalnız o pasaportların cevabına aittir (ör. AB vize muafiyeti anlaşmaları).
+const kaynakSec = (ks, f) => (ks||[]).find(x=>(x.pasaport||[]).includes(f)) || (DISISLERI[f] && (ks||[]).find(x=>(x.url||"").includes(DISISLERI[f]))) || (ks||[]).find(x=>!x.pasaport) || (ks||[])[0];
 function pvSrc(ix, k, f){ if (k==="turk-vatandaslari") return [mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"];
   const a = kaynakSec((ix.kaynaklar||{})[k], f); return a ? [a.ad, a.url] : ["",""]; }
 const PP = {st:"", q:""};

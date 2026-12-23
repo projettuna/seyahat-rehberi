@@ -5,7 +5,7 @@
 // Depoya yazılmaz; yalnız yayına girer. Çalıştırma: yerel sunucu açıkken  BASE=http://localhost:8801 node kaynak/rehber/harita-uret.js
 // Canlıdan alma (23.12.2026): anahtar koordinatlardan üretildiği için canlıdaki harita/<anahtar>.jpg aynı haritadır; her yayında 180 haritayı karo sunucusundan
 // yeniden çizmek yerine oradan alınır. Yeni rota çizilir. Her haritanın otuzda bir günü vardır, o gün yeniden çizilir (harita eskimesin); CANLI="" hepsini çizer.
-// Takılma sınırı: sayfa içi işlem 60 sn'de bitmezse sekme kapatılıp yenisi açılır (23.12: tek takılan sayfa yayını 30 dk bekletti).
+// Takılma sınırı: sayfa içi işlem 60 sn'de bitmezse sekme kapatılıp yenisi açılır (23.12: karo sunucusu yavaşlayınca bu adım 7,5 dk yerine 27 dk sürdü; iş sınırı 30 dk).
 // Bir harita karosuz kalırsa o görsel üretilmez (gri görsel asla yazılmaz); karosuz harita sayısı %10'u geçerse çıkış kodu 1 olur.
 const fs = require("fs"), path = require("path"), {chromium} = require("playwright");
 const BASE = process.env.BASE || "http://localhost:8801", OUT = process.env.OUT || "harita", SEC = process.env.SEC ? new RegExp(process.env.SEC) : null;

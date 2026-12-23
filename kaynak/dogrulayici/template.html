@@ -253,7 +253,7 @@ function render(res){
   }
   if (res.level!=="ok"){
     h += '<div class="tips"><b>Ödeme yapmadan önce</b><ul><li>VFS Global randevu satmadığını ve e-posta, SMS ya da telefonla ön ödeme istemediğini duyuruyor.</li><li>Polonya temsilciliği, başvurunun aracı ile değil yalnızca başvuru sahibince yapılabileceğini yazıyor.</li><li>Doğru adresi, başvuracağınız ülkenin büyükelçilik ya da konsolosluk sitesinden bulun.</li></ul></div>';
-    h += '<div class="note">Alan adı yaşı bu araçta otomatik kontrol edilmiyor. '+(res.ageLink?'<span class="src"><a href="'+res.ageLink+'" target="_blank" rel="noopener">'+esc(res.reg)+' kayıt bilgisine bakın</a></span>.':'.tr uzantılı alan adları için kayıt tarihi sorgusu sonraki sürümde gelecek.')+'</div>';
+    h += '<div class="note">Alan adı yaşı bu araçta otomatik kontrol edilmiyor. '+(res.ageLink?'<span class="src"><a href="'+res.ageLink+'" target="_blank" rel="noopener">'+esc(res.reg)+' kayıt bilgisine bakın</a></span>.':'.tr uzantılı alan adları için kayıt tarihi sorgu bağlantısı veremiyoruz.')+'</div>';
   }
   h += '</div></div>';
   out.innerHTML = h;

@@ -50,6 +50,13 @@ for (const f of fs.readdirSync(D).filter(f => /^[A-Z]{2}\.json$/.test(f))) gez(J
 // Araç sayfaları (havalimanı ulaşımı, vinyet): aynı kural; kimlik "ARAC"
 const DA = path.join(__dirname, "../../veri/araclar");
 for (const f of ["havalimani-ulasim.json", "vinyet.json"]) if (fs.existsSync(path.join(DA, f))) gez(JSON.parse(fs.readFileSync(path.join(DA, f), "utf8")), f.replace(".json", ""), "ARAC");
+// Gezi kartlarındaki bilet ve kapalı gün bilgisi (veri/ziyaret.json): bugün geçerli fiyat "fiyat", kapalı günler "saat" kaydı sayılır
+const ZF = path.join(__dirname, "../../veri/ziyaret.json");
+if (fs.existsSync(ZF)) for (const [k, y] of Object.entries(JSON.parse(fs.readFileSync(ZF, "utf8")).y)) {
+  const gunu = BUGUN.toISOString().slice(0, 10), f = (y.f || []).find(x => !x[0] || x[0] >= gunu), iso = k.slice(0, 2), ad = k.slice(3), kontrol = y.t || "";
+  if (f) { const tr = [f[1], y.ea].filter(Boolean).join(" / "); kayitlar.push({iso, yol: "ziyaret[" + ad + "].f", tur: "fiyat", tr, tutar: tutarlar(tr), url: adresler(y.fu || y.u), kontrol}); }
+  if (y.g || y.k || y.rez || y.rd) kayitlar.push({iso, yol: "ziyaret[" + ad + "].kapali", tur: "saat", tr: "kapalı günler ve rezervasyon: " + JSON.stringify({k: y.k, g: y.g, rez: y.rez, rd: y.rd}), tutar: [], url: adresler(y.u), kontrol});
+}
 // Vize tablosu (veri/rotalar/<hedef>.json): hedefin resmî kaynak adresleri, son_kontrol ve tarihli kurallar
 const DR = path.join(__dirname, "../../veri/rotalar"), rotalar = fs.existsSync(DR) ? fs.readdirSync(DR).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(DR, f), "utf8"))) : [];
 // Pasaport sayfaları vize kaynağının yanında hedefin kendi kontrol tarihini gösterir: veri/pasaport/index.json "kontrol" haritası

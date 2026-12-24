@@ -1,0 +1,122 @@
+{
+ "iso": "PL",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 140
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 140
+  },
+  "not": {
+   "tr": "Bölünmemiş ekspres yolda ve bölünmüş çok şeritli yolda 100, konut bölgesinde 20.",
+   "en": "100 on single-carriageway expressways and on multi-lane dual carriageways; 20 in residential zones."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/poland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Devletin işlettiği A2 ve A4 kesimleri 3,5 tona kadar araçlara ücretsiz. Özel işletmecili kesimlerin (A1, A2 Świecko–Konin, A4 Kraków–Katowice) ücretine işletmecinin sitesinden bakın.",
+   "en": "State-run sections of the A2 and A4 are free for vehicles up to 3.5 t. For privately run sections (A1, A2 Świecko–Konin, A4 Kraków–Katowice), check the operator's site for tolls."
+  },
+  "kaynak": {
+   "ad": "Çekya Dışişleri (Varşova)",
+   "url": "https://mzv.gov.cz/warsaw/cz/zpravy_a_udalosti/zpoplatnene_useky_dalnic_v_polsku_1.html",
+   "sayfa_tarihi": "2024-04-30"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/poland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "yeni": 0.2,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/poland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/poland/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kurtarma-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Trafik sıkışınca acil araçlar için ortada boşluk bırakmak zorunlu.",
+    "en": "When traffic queues, you must leave a corridor for emergency vehicles."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/poland/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

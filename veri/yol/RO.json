@@ -1,0 +1,137 @@
+{
+ "iso": "RO",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "E işaretli Avrupa yollarında sınır 100. 125 cc ve altı motosikletlerde (A1) sınırlar daha düşük: otoyolda 90, öteki yollarda 70.",
+   "en": "On European roads (marked E) the limit is 100. Small motorcycles (A1) have lower limits: 90 on motorways, 70 on other roads."
+  },
+  "kaynak": {
+   "ad": "Romanya Senatosu, OUG 195/2002 md. 49–50",
+   "url": "https://senat.ro/legis/PDF%5C2021%5C21L508LP.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Bütün ulusal yollarda rovinieta (vinyet) gerekir, yalnız otoyolda değil. Yabancı plakalı araç da alır.",
+   "en": "You need a rovinieta (vignette) on all national roads, not only motorways. Cars with foreign plates need one too."
+  },
+  "kaynak": {
+   "ad": "Rovinieta",
+   "url": "https://portal.etoll.ro/web/guest/rovinieta"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "vidin-calafat",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Calafat–Vidin Köprüsü (Bulgaristan'a)",
+    "en": "Calafat–Vidin bridge (to Bulgaria)"
+   },
+   "arac": {
+    "araba": 30
+   },
+   "birim": "RON",
+   "alternatif": "6,00 EUR",
+   "kaynak": {
+    "ad": "Vidin–Calafat Köprüsü",
+    "url": "https://vidincalafatbridge.bg/en/charges"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/romania/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.0,
+  "yeni": 0.0,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/romania/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Yol karlı ya da buzluysa kış lastiği zorunlu.",
+   "en": "Winter tyres are required when the road is covered with snow or ice."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/romania/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Ulusal yol, ekspres yol ve otoyolda farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight on national roads, expressways and motorways."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/romania/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

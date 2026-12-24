@@ -1,0 +1,139 @@
+{
+ "iso": "CZ",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Yerleşim yerinden geçen otoyol ve ekspres yolda sınır 80.",
+   "en": "On motorways and expressways through built-up areas the limit is 80."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/czechia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Paralı otoyolda plakaya bağlı e-vinyet gerekir. Yabancı plakalı araç da alır.",
+   "en": "Toll motorways need an e-vignette linked to your plate. Cars with foreign plates need one too."
+  },
+  "kaynak": {
+   "ad": "edalnice.gov.cz",
+   "url": "https://edalnice.gov.cz/en/price-list"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/czechia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.0,
+  "yeni": 0.0,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/czechia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–31 Mart arasında yolda kar ya da buz varsa kış lastiği zorunlu.",
+   "en": "From 1 November to 31 March, winter tyres are required when there is snow or ice."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/czechia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "vinyet",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyetsiz paralı otoyola çıkmak cezalı. Yabancı plakalı elektrikli araç ücretsizdir ama önceden bildirim ister.",
+    "en": "Using a toll motorway without a vignette is fined. Foreign-plated electric cars are free but must send a notice first."
+   },
+   "ceza": {
+    "tr": "20.000 CZK'ya kadar",
+    "en": "Up to CZK 20,000"
+   },
+   "yabanci": true,
+   "al": "https://edalnice.gov.cz/en/simple-purchase",
+   "kaynak": {
+    "ad": "edalnice.gov.cz",
+    "url": "https://edalnice.gov.cz/en/inspection-and-fines"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/czechia/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

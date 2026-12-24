@@ -1,0 +1,189 @@
+{
+ "iso": "GR",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Şehir içinde 1 Ocak 2026'dan beri yeni, daha düşük sınırlar geçerli: levhaya bakın. 125 cc ve altı motosikletlerde şehir dışı 70, otoyol 80.",
+   "en": "New, lower limits have applied in towns since 1 January 2026: follow the signs. Motorcycles up to 125 cc: 70 outside towns, 80 on motorways."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyollarda gişe var, vinyet yok. Yabancı plakalı araç da öder.",
+   "en": "Motorways have toll booths and no vignette. Cars with foreign plates pay too."
+  },
+  "kaynak": {
+   "ad": "Egnatia Odos",
+   "url": "https://egnatia.eu/oi-nees-times-dieleysis-stoys-stathmoys-diodion-tis-egnatia-odos-a-e/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "moto": 0.2,
+  "metin": {
+   "tr": "Motosiklet ve moped sürücülerinde de sınır 0,2.",
+   "en": "The limit is also 0.2 for motorcycle and moped riders."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "moto-alkol",
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette alkol sınırı otomobilden düşük: 0,2.",
+    "en": "The alcohol limit on a motorcycle is lower than in a car: 0.2."
+   },
+   "ceza": {
+    "tr": "350 € ve 30 gün ehliyet alınması",
+    "en": "€350 and the licence withdrawn for 30 days"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak yasak.",
+    "en": "Holding a phone while driving is banned."
+   },
+   "ceza": {
+    "tr": "350 € ve 30 gün ehliyet alınması",
+    "en": "€350 and the licence withdrawn for 30 days"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kirmizi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kırmızı ışıkta geçmek.",
+    "en": "Running a red light."
+   },
+   "ceza": {
+    "tr": "700 € ve 60 gün ehliyet alınması",
+    "en": "€700 and the licence withdrawn for 60 days"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kemer-kask",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kemersiz araç ya da kasksız motosiklet kullanmak.",
+    "en": "Driving without a seat belt or riding without a helmet."
+   },
+   "ceza": {
+    "tr": "350 € ve 30 gün ehliyet alınması",
+    "en": "€350 and the licence withdrawn for 30 days"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "emniyet-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Emniyet şeridini kullanmak.",
+    "en": "Using the emergency lane."
+   },
+   "ceza": {
+    "tr": "150 € ve 40 gün ehliyet alınması",
+    "en": "€150 and the licence withdrawn for 40 days"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

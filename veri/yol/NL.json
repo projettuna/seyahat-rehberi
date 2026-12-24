@@ -1,0 +1,143 @@
+{
+ "iso": "NL",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 100
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 100
+  },
+  "not": {
+   "tr": "Otoyolda 100 sınırı 06.00–19.00 arasında; 19.00–06.00 arasında birçok kesimde 120 ya da 130, levhaya bakın.",
+   "en": "The 100 limit on motorways applies from 6am to 7pm; between 7pm and 6am many stretches allow 120 or 130, so follow the signs."
+  },
+  "kaynak": {
+   "ad": "Rijksoverheid",
+   "url": "https://rijksoverheid.nl/vraag-en-antwoord/verkeersveiligheid/wat-is-de-maximumsnelheid-voor-auto-s-op-de-snelweg"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Genel otoyol ücreti ve vinyet yok. A24 Blankenburg bağlantısı ücretli ve gişesiz: internetten ödenir.",
+   "en": "There is no general motorway toll or vignette. The A24 Blankenburg link has a toll without booths: you pay online."
+  },
+  "kaynak": {
+   "ad": "e-TOL",
+   "url": "https://www.e-tol.nl/en/toll-rates"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "a24-blankenburg",
+   "tur": "serbest-akis",
+   "ad": {
+    "tr": "A24 Blankenburg bağlantısı",
+    "en": "A24 Blankenburg link"
+   },
+   "arac": {
+    "araba": 1.57,
+    "moto": 1.57
+   },
+   "birim": "EUR",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "e-TOL",
+    "url": "https://www.e-tol.nl/en/toll-rates"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a24-blankenburg-2027",
+   "tur": "serbest-akis",
+   "ad": {
+    "tr": "A24 Blankenburg bağlantısı",
+    "en": "A24 Blankenburg link"
+   },
+   "arac": {
+    "araba": 1.63,
+    "moto": 1.63
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "e-TOL",
+    "url": "https://www.e-tol.nl/en/toll-rates"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/netherlands/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "metin": {
+   "tr": "Ehliyetin ilk 5 yılında sınır 0,2.",
+   "en": "The limit is 0.2 for the first 5 years after getting a licence."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/netherlands/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "a24",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "A24 Blankenburg'da gişe yok. Ücreti geçişten önceki 7 gün ile sonraki 72 saat arasında internetten ödeyin.",
+    "en": "There are no booths on the A24 Blankenburg link. Pay online from 7 days before to 72 hours after your trip."
+   },
+   "ceza": {
+    "tr": "Ücrete ek 9 € hatırlatma bedeli",
+    "en": "A €9 reminder fee on top of the toll"
+   },
+   "yabanci": null,
+   "al": "https://www.e-tol.nl/en",
+   "kaynak": {
+    "ad": "e-TOL",
+    "url": "https://www.e-tol.nl/en/i-want-to-pay-tolls"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "iso": "BG",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 140
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 140
+  },
+  "not": {
+   "tr": "125 cc sınıfı (A1) motosiklet otoyola ve ekspres yola giremez; şehir dışında sınırı 80.",
+   "en": "Small motorcycles (A1) may not use motorways or expressways; their limit outside towns is 80."
+  },
+  "kaynak": {
+   "ad": "Trafik Yasası md. 21 (7.9.2025'ten beri)",
+   "url": "https://haskovo-rs.justice.bg/upload/130714/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%20%D0%97%D0%90%20%D0%94%D0%92%D0%98%D0%96%D0%95%D0%9D%D0%98%D0%95%D0%A2%D0%9E%20%D0%9F%D0%9E%20%D0%9F%D0%AA%D0%A2%D0%98%D0%A9%D0%90%D0%A2%D0%90.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Otoyol ve ana yollarda e-vinyet gerekir. Yabancı plakalı araç da alır. Plakayı hatasız yazın.",
+   "en": "Motorways and main roads need an e-vignette. Cars with foreign plates need one too. Type your plate correctly."
+  },
+  "kaynak": {
+   "ad": "BGTOLL",
+   "url": "https://bgtoll.bg/en/e-vignette"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "vidin-calafat",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Vidin–Calafat Köprüsü (Romanya'ya)",
+    "en": "Vidin–Calafat bridge (to Romania)"
+   },
+   "arac": {
+    "araba": 6
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Vidin–Calafat Köprüsü",
+    "url": "https://vidincalafatbridge.bg/en/charges"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.5,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "ortalama-hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız sınırı, iki nokta arasındaki ortalama hıza da uygulanır; kameradan sonra hızlanmak sizi kurtarmaz.",
+    "en": "Speed limits also apply to your average speed between two points, so speeding up after a camera does not help."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Trafik Yasası md. 21 (7.9.2025'ten beri)",
+    "url": "https://haskovo-rs.justice.bg/upload/130714/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%20%D0%97%D0%90%20%D0%94%D0%92%D0%98%D0%96%D0%95%D0%9D%D0%98%D0%95%D0%A2%D0%9E%20%D0%9F%D0%9E%20%D0%9F%D0%AA%D0%A2%D0%98%D0%A9%D0%90%D0%A2%D0%90.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "plaka-yazimi",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyette plaka yanlış yazılırsa ücret ödenmemiş sayılır.",
+    "en": "If the plate on your vignette is wrong, the fee counts as unpaid."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "BGTOLL",
+    "url": "https://bgtoll.bg/en/e-vignette"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

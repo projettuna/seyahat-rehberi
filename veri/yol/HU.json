@@ -1,0 +1,120 @@
+{
+ "iso": "HU",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Paralı yollarda e-vinyet (e-matrica) gerekir; otoyola girmeden önce alın. Yabancı plakalı araç da alır.",
+   "en": "Toll roads need an e-vignette (e-matrica); buy it before you enter. Cars with foreign plates need one too."
+  },
+  "kaynak": {
+   "ad": "Ulusal ücret hizmetleri",
+   "url": "https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.0,
+  "yeni": 0.0,
+  "metin": {
+   "tr": "Bir kadeh bile ceza getirir.",
+   "en": "Even one drink can bring a fine."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "alkol-sifir",
+   "tur": "diger",
+   "metin": {
+    "tr": "Alkol sınırı sıfır: tek kadehten sonra araç kullanmayın.",
+    "en": "The alcohol limit is zero: do not drive after even one drink."
+   },
+   "ceza": {
+    "tr": "Yüksek para cezası ve sürüş yasağı",
+    "en": "A high fine and a driving ban"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Macar polisi",
+    "url": "https://www.police.hu/hu/hirek-es-informaciok/baleset-megelozes/aktualis/ne-kockaztasson-soha-ne-uljon-volan-moge-ha-alkoholt"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "emniyet-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Emniyet şeridini yalnız acil durumda ya da arızada kullanın.",
+    "en": "Use the emergency lane only in an emergency or breakdown."
+   },
+   "ceza": {
+    "tr": "100.000 HUF",
+    "en": "HUF 100,000"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

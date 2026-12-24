@@ -1,0 +1,164 @@
+{
+ "iso": "ES",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 30,
+   "kirsal": 90,
+   "otoyol": 120
+  },
+  "moto": {
+   "sehir": 30,
+   "kirsal": 90,
+   "otoyol": 120
+  },
+  "not": {
+   "tr": "Şehir içinde her yönde tek şeritli yolda 30, iki ve daha çok şeritte 50; kaldırımla aynı düzeydeki yolda 20.",
+   "en": "In towns: 30 on roads with one lane each way, 50 with two or more, and 20 where road and pavement are level."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
+   "sayfa_tarihi": "2026-10-01"
+  }
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne ve takma aletleri",
+     "en": "Spare wheel and tools to fit it"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
+   "sayfa_tarihi": "2026-10-01"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yabancı plakalı araç uyarı üçgeni ya da kendi ülkesinin benzer donanımını taşır. Işıklı V16 uyarı lambası yalnız İspanya plakalı araçlara zorunlu.",
+   "en": "Foreign-plated cars may carry warning triangles or a similar device from their home country. The V16 warning light is required only for cars registered in Spain."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.3,
+  "metin": {
+   "tr": "Ehliyetin ilk 2 yılında sınır 0,3.",
+   "en": "The limit is 0.3 for the first 2 years after getting a licence."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
+   "sayfa_tarihi": "2026-10-01"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Yoğun karda zincir zorunlu.",
+   "en": "Snow chains are required in heavy snow."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
+   "sayfa_tarihi": "2026-10-01"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Barselona'nın düşük emisyon bölgesine (ZBE) yabancı plakalı araç önceden kayıtla girer. Hafta içi 07.00–20.00 arasında uygulanır.",
+   "en": "Foreign-plated vehicles must register before entering Barcelona's low-emission zone (ZBE). It applies on weekdays, 7am–8pm."
+  },
+  "kaynak": {
+   "ad": "Barselona Belediyesi",
+   "url": "https://ajuntament.barcelona.cat/qualitataire/en/low-emission-zone/vehicles-foreign-number-plate"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "zbe-barselona",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Yabancı plakalı aracı Barselona'ya girmeden kaydedin; araç koşulları karşılasa bile kayıt gerekir.",
+    "en": "Register a foreign-plated vehicle before you enter Barcelona; you need to do this even if the vehicle meets the standard."
+   },
+   "ceza": {
+    "tr": "200 € (kirlilik uyarısında %30 fazlası)",
+    "en": "€200 (30% more during a pollution episode)"
+   },
+   "yabanci": true,
+   "sehir": {
+    "tr": "Barselona",
+    "en": "Barcelona"
+   },
+   "al": "https://zberegistre.ambmobilitat.cat",
+   "kaynak": {
+    "ad": "Barselona Belediyesi",
+    "url": "https://ajuntament.barcelona.cat/qualitataire/en/low-emission-zone/what-barcelona-ring-roads-low-emission-zone"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kulaklik",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken kulaklık takmak yasak.",
+    "en": "Wearing headphones while driving is banned."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
+    "sayfa_tarihi": "2026-10-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "ayrilmis-serit",
+   "tur": "diger",
+   "metin": {
+    "tr": "Otobüs ve taksi şeridini kullanmak.",
+    "en": "Using a bus or taxi lane."
+   },
+   "ceza": {
+    "tr": "200 €",
+    "en": "€200"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
+    "sayfa_tarihi": "2026-10-01"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

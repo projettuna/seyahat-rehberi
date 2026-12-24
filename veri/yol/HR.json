@@ -1,0 +1,262 @@
+{
+ "iso": "HR",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyollar gişeli, vinyet yok. Yabancı plakalı araç da öder. Gişesiz elektronik sisteme geçiş için yasa çıktı; yola çıkmadan hac.hr'ye bakın.",
+   "en": "Motorways have toll booths and no vignette. Cars with foreign plates pay too. A law has been passed to move to barrier-free electronic tolls, so check hac.hr before you travel."
+  },
+  "kaynak": {
+   "ad": "Hrvatske autoceste",
+   "url": "https://www.hac.hr/en/toll/toll-rates/a1"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "a1-zagreb-split",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Zagreb–Split",
+    "en": "A1 Zagreb–Split"
+   },
+   "arac": {
+    "araba": 26.4,
+    "moto": 15.8
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Hrvatske autoceste",
+    "url": "https://www.hac.hr/en/toll/toll-rates/a1"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-zagreb-zadar",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Zagreb–Zadar (Zadar istok)",
+    "en": "A1 Zagreb–Zadar (Zadar istok)"
+   },
+   "arac": {
+    "araba": 18.2,
+    "moto": 11
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Hrvatske autoceste",
+    "url": "https://www.hac.hr/en/toll/toll-rates/a1"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-zagreb-karamatici",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Zagreb–Karamatići (Dubrovnik yönü)",
+    "en": "A1 Zagreb–Karamatići (towards Dubrovnik)"
+   },
+   "arac": {
+    "araba": 33.7,
+    "moto": 20.2
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Hrvatske autoceste",
+    "url": "https://www.hac.hr/en/toll/toll-rates/a1"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a6-zagreb-rijeka",
+   "tur": "gise",
+   "ad": {
+    "tr": "Zagreb–Rijeka (Grobnik)",
+    "en": "Zagreb–Rijeka (Grobnik)"
+   },
+   "arac": {
+    "araba": 10.1,
+    "moto": 6.1
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Hrvatske autoceste",
+    "url": "https://www.hac.hr/en/toll/toll-rates/a1"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a3-zagreb-lipovac",
+   "tur": "gise",
+   "ad": {
+    "tr": "A3 Zagreb–Lipovac (Sırbistan sınırı)",
+    "en": "A3 Zagreb–Lipovac (Serbian border)"
+   },
+   "arac": {
+    "araba": 18.6,
+    "moto": 11.2
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Hrvatske autoceste",
+    "url": "https://www.hac.hr/en/toll/toll-rates/a3"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a3-bregana",
+   "tur": "gise",
+   "ad": {
+    "tr": "A3 Bregana (Slovenya sınırı)",
+    "en": "A3 Bregana (Slovenian border)"
+   },
+   "arac": {
+    "araba": 1,
+    "moto": 0.6
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Hrvatske autoceste",
+    "url": "https://www.hac.hr/en/toll/toll-rates/bregana"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Xenon, neon ya da LED farlı araçta yedek ampul gerekmez.",
+   "en": "Cars with xenon, neon or LED lights do not need spare bulbs."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.0,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–15 Nisan arasında ana yollarda kış donanımı zorunlu: dört kış lastiği ya da en az 4 mm dişli yaz lastiği ve araçta zincir. Çivili lastik yasak.",
+   "en": "From 15 November to 15 April, winter equipment is required on major roads: four winter tyres, or summer tyres with at least 4 mm of tread plus chains in the car. Studded tyres are banned."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "kayitsiz-gecis",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Yeni yasaya göre elektronik sistemde kayıt yaptırmadan paralı yola giren, geçiş ücretine ek olarak 120 € öder. Yasa yabancı plakalı araçları ayırmıyor. Sistemin başlangıç tarihini yasada bulamadık.",
+    "en": "Under the new law, driving on a toll road without registering in the electronic system costs €120 on top of the toll. The law makes no exception for foreign plates. We found no start date for the system in the law."
+   },
+   "ceza": {
+    "tr": "120 € ve ödenmemiş ücret",
+    "en": "€120 plus the unpaid toll"
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Narodne novine 156/2025, md. 22",
+    "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2025_12_156_2346.html"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far-kis",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kış saatinde farlar gündüz de açık olmalı; motosiklette bütün yıl.",
+    "en": "During winter time, lights must be on in daylight; on motorcycles, all year."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

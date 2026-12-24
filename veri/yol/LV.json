@@ -46,6 +46,14 @@
      "en": "Fire extinguisher"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "moto": [
@@ -56,13 +64,20 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/latvia/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "autoDNA: Letonya'da zorunlu donanım 2026",
+   "url": "https://www.autodna.lv/blog/obligatais-automasinas-aprikojums-kas-janem-lidzi/"
   },
   "kontrol": "2026-12-25"
  },
@@ -79,15 +94,14 @@
  },
  "kis": {
   "metin": {
-   "tr": "1 Aralık–1 Mart arasında kış lastiği zorunlu.",
-   "en": "Winter tyres are compulsory from 1 December to 1 March."
+   "tr": "1 Aralık–1 Mart arasında en az 4 mm dişli kış lastiği zorunlu.",
+   "en": "Winter tyres with at least 4 mm of tread are compulsory from 1 December to 1 March."
   },
   "bas_ay": 12,
   "bit_ay": 3,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/latvia/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "ÖAMTC: Letonya",
+   "url": "https://www.oeamtc.at/laenderinfo/lettland/"
   },
   "kontrol": "2026-12-25"
  },
@@ -104,6 +118,25 @@
     "ad": "Your Europe (AB)",
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/latvia/index_en.htm",
     "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "jurmala",
+   "yabanci": null,
+   "tur": "cevre",
+   "metin": {
+    "tr": "Jūrmala'ya araçla giriş ücretli: günde 5 €. Bileti giriş günü 23.59'a kadar alın. Motosiklet de öder, elektrikli araç muaf.",
+    "en": "Driving into Jūrmala costs €5 a day. Buy the pass by 11.59pm on the day you enter. Motorcycles pay too; electric vehicles are exempt."
+   },
+   "sehir": {
+    "tr": "Jūrmala",
+    "en": "Jūrmala"
+   },
+   "al": "https://www.visitjurmala.lv/en/buy-an-entry-pass/",
+   "kaynak": {
+    "ad": "Visit Jūrmala",
+    "url": "https://www.visitjurmala.lv/en/buy-an-entry-pass/"
    },
    "kontrol": "2026-12-25"
   }

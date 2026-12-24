@@ -56,6 +56,14 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -66,8 +74,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Tekerlek takozu da zorunlu.",
-   "en": "A wheel chock is compulsory too."
+   "tr": "Tekerlek takozu da zorunlu. ÖAMTC ilk yardım çantasını da zorunlu sayıyor.",
+   "en": "A wheel chock is compulsory too. ÖAMTC also lists a first-aid kit as compulsory."
   }
  },
  "alkol": {
@@ -82,15 +90,14 @@
  },
  "kis": {
   "metin": {
-   "tr": "1 Aralık–1 Mart arasında kış lastiği zorunlu.",
-   "en": "Winter tyres are compulsory from 1 December to 1 March."
+   "tr": "1 Aralık–1 Mart arasında en az 3 mm dişli kış lastiği zorunlu. Hava kötüyse bu süre ekim–nisan arasına uzatılabilir.",
+   "en": "Winter tyres with at least 3 mm of tread are compulsory from 1 December to 1 March. In bad weather the period can be extended to October–April."
   },
   "bas_ay": 12,
   "bit_ay": 3,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/estonia/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "ÖAMTC: Estonya",
+   "url": "https://www.oeamtc.at/laenderinfo/estland/"
   },
   "kontrol": "2026-12-25"
  },

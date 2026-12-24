@@ -42,6 +42,14 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -78,5 +86,21 @@
    "sayfa_tarihi": "2024-09-18"
   },
   "kontrol": "2026-12-25"
- }
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Lüksemburg",
+    "url": "https://www.oeamtc.at/laenderinfo/luxemburg/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
 }

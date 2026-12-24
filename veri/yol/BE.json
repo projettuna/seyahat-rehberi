@@ -73,8 +73,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Motosiklette eldiven, uzun kollu ceket, uzun pantolon ve bileği örten bot da zorunlu.",
-   "en": "Motorcyclists must also wear gloves, a long-sleeved jacket, long trousers and boots that cover the ankles."
+   "tr": "Motosiklette eldiven, uzun kollu ceket, uzun pantolon ve bileği örten bot da zorunlu. İlk yardım çantası ve yangın söndürücü yalnız Belçika plakalı araçlarda zorunlu.",
+   "en": "Motorcyclists must also wear gloves, a long-sleeved jacket, long trousers and boots that cover the ankles. A first-aid kit and fire extinguisher are compulsory only in Belgian-registered vehicles."
   }
  },
  "alkol": {
@@ -104,8 +104,8 @@
    "id": "lez-bruksel",
    "tur": "cevre",
    "metin": {
-    "tr": "Yabancı plakalı aracı Brüksel'e girmeden kaydedin; araç uygun olsa bile kayıtsız giriş cezalı.",
-    "en": "Register a foreign-plated car before you enter Brussels; entering unregistered is fined even if the car meets the standard."
+    "tr": "Yabancı plakalı aracı Brüksel'e girmeden kaydedin; araç uygun olsa bile kayıtsız giriş cezalı. 2026'dan beri Euro 5 dizel ve Euro 2 benzinli araç da giremez; kural motosikleti de kapsar.",
+    "en": "Register a foreign-plated vehicle before you enter Brussels; entering unregistered is fined even if it meets the standard. Since 2026, Euro 5 diesel and Euro 2 petrol vehicles are banned too; the rules also cover motorcycles."
    },
    "ceza": {
     "tr": "Kayıtsız araç 150 €, koşulu karşılamayan araç 350 €",
@@ -173,6 +173,20 @@
     "ad": "Your Europe (AB)",
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/belgium/index_en.htm",
     "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Belçika",
+    "url": "https://www.oeamtc.at/laenderinfo/belgien/"
    },
    "kontrol": "2026-12-25"
   }

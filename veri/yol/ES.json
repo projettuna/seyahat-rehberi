@@ -93,8 +93,8 @@
  },
  "bolge": {
   "metin": {
-   "tr": "Barselona'nın düşük emisyon bölgesine (ZBE) yabancı plakalı araç önceden kayıtla girer. Hafta içi 07.00–20.00 arasında uygulanır.",
-   "en": "Foreign-plated vehicles must register before entering Barcelona's low-emission zone (ZBE). It applies on weekdays, 7am–8pm."
+   "tr": "Barselona'nın düşük emisyon bölgesine (ZBE) yabancı plakalı araç önceden kayıtla girer; hafta içi 07.00–20.00 arasında uygulanır. Madrid, Sevilla, Valencia ve Palma gibi başka şehirlerde de bölge var: girmeden önce belediyenin sayfasına bakın.",
+   "en": "Foreign-plated vehicles must register before entering Barcelona's low-emission zone (ZBE), which applies on weekdays from 7am to 8pm. Madrid, Seville, Valencia, Palma and other cities have zones too: check the city's page before you drive in."
   },
   "kaynak": {
    "ad": "Barselona Belediyesi",
@@ -157,6 +157,20 @@
     "ad": "Your Europe (AB)",
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
     "sayfa_tarihi": "2026-10-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: İspanya",
+    "url": "https://www.oeamtc.at/laenderinfo/spanien/"
    },
    "kontrol": "2026-12-25"
   }

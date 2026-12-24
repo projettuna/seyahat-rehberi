@@ -105,8 +105,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Araca römork takılıysa iki üçgen gerekir. Kışın araçta kar zinciri de bulunmalı.",
-   "en": "With a trailer you need two triangles. In winter you must carry snow chains too."
+   "tr": "Kışın araçta kar zinciri de bulunmalı.",
+   "en": "In winter you must carry snow chains too."
   }
  },
  "tuzak": [
@@ -139,34 +139,6 @@
    "kontrol": "2026-12-25"
   }
  ],
- "alkol": {
-  "birim": "g/l",
-  "genel": 0.2,
-  "yeni": 0.0,
-  "moto": 0.0,
-  "metin": {
-   "tr": "Motosiklet ve moped sürücüsünde, ehliyeti bir yıldan yeni olanlarda sınır sıfır.",
-   "en": "The limit is zero for motorcycle and moped riders and for anyone who has held a licence for under a year."
-  },
-  "kaynak": {
-   "ad": "ÖAMTC: Sırbistan",
-   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
-  },
-  "kontrol": "2026-12-25"
- },
- "kis": {
-  "metin": {
-   "tr": "1 Kasım–1 Nisan arasında yolda kar, sulu kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta zincir bulundurun. Çivili lastik yasak.",
-   "en": "From 1 November to 1 April, when there is snow, slush or ice on the road, all four wheels need winter tyres with at least 4 mm of tread. Carry chains in the car. Studded tyres are banned."
-  },
-  "bas_ay": 11,
-  "bit_ay": 4,
-  "kaynak": {
-   "ad": "ÖAMTC: Sırbistan",
-   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
-  },
-  "kontrol": "2026-12-25"
- },
  "gecis": [
   {
    "id": "belgrad-nis",
@@ -273,5 +245,33 @@
    },
    "kontrol": "2026-12-25"
   }
- ]
+ ],
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "yeni": 0.0,
+  "moto": 0.0,
+  "metin": {
+   "tr": "Motosiklet ve moped sürücüsünde, ehliyeti bir yıldan yeni olanlarda sınır sıfır.",
+   "en": "The limit is zero for motorcycle and moped riders and for anyone who has held a licence for under a year."
+  },
+  "kaynak": {
+   "ad": "Sırbistan Trafik Güvenliği Ajansı",
+   "url": "https://abs.gov.rs/static/uploads/20190401121731-liflet-alkohol_print_01.04.pdf"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–1 Nisan arasında yolda kar, sulu kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta zincir bulundurun. Çivili lastik yasak.",
+   "en": "From 1 November to 1 April, when there is snow, slush or ice on the road, all four wheels need winter tyres with at least 4 mm of tread. Carry chains in the car. Studded tyres are banned."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "AMSS",
+   "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

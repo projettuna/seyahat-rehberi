@@ -2150,8 +2150,8 @@ function vzCevap(mod){ const f = RS.from; if ((mod!=="vize" && mod!=="vize-giris
   return '<section class="vzcevap"><p class="eyebrow">'+flag(f)+' '+esc(cName(f))+' '+dAr()+' '+esc(cName("TR"))+'</p>'+ppNoTr(f, "TR", cName("TR"))+'<a class="lrow" href="/'+L+'/ulke-tr/#vize"><span>'+esc(cName("TR"))+' · '+esc(uu("secVisa"))+'</span>'+ico("arrow","arrow")+'</a></section>'; }
 // Denetim 6.12 (pr196 #1): ülke sayfasında giriş cevabı ülke adının hemen altında tek satır; ayrıntı "Giriş ve vize" bölümünde.
 // Künyelerde Latin ad/lisans ile Arapça metin karışınca sıra bozulmasın: her parça kendi yönünde (bdi), ayırıcı virgül dilin kendisi.
-// Başlık: tireli kısa ad (Saint-Jean, Antigua-et-Barbuda) telefonda tireden bölünmez (çapraz test M6, 24.12.2026); uzun birleşik adlar bölünebilir.
-const escB = s => esc(s).replace(/[\p{L}\d'’]+(?:-[\p{L}\d'’]+)+/gu, w => w.length<=22 ? w.replace(/-/g, "\u2011") : w);
+// Başlık: tireli kısa ad (Saint-Jean, Antigua-et-Barbuda) telefonda tireden bölünmez (çapraz test M6, 24.12.2026); metin aynı kalır, tire değiştirilmez (U1, kopyalama, arama); uzun birleşik adlar bölünebilir.
+const escB = s => esc(s).replace(/[\p{L}\d'’]+(?:-[\p{L}\d'’]+)+/gu, w => w.length<=22 ? '<span class="nw">'+w+'</span>' : w);
 const bd = s => '<bdi>'+esc(s)+'</bdi>', arV = () => L==="ar" ? "، " : ", ";
 const YUK = {tr:"Vize bilgisi yükleniyor…",en:"Loading visa information…",de:"Visainformationen werden geladen…",fr:"Chargement des informations sur le visa…",nl:"Visuminformatie wordt geladen…",es:"Cargando la información sobre visados…",it:"Caricamento delle informazioni sul visto…",ru:"Загружаем визовую информацию…",ar:"جارٍ تحميل معلومات التأشيرة…",zh:"正在加载签证信息…",ja:"ビザ情報を読み込んでいます…"};
 // Kaynak sayfasının dili, başlığın yanında (denetim 23.12: kaynak başlıkları çevrilmez). Yalnız adresten kesin anlaşılan dil yazılır; sayfanın kendi dilindeyse yazılmaz.

@@ -204,7 +204,7 @@ async function ozellikler(b){
     await p.goto(BASE+'/tr/dogrulayici/');const f=await modul(p);if(!f)return 'Modül yüklenmedi';
     const sor=async q=>{await f.fill('#q',q);await f.click('#go');await bekle(300);return f.evaluate(()=>document.body.innerText)};
     const a=await sor('https://idata.com.tr/tr');if(!/RESM[İÎ] LİSTEDE(?! YOK)/.test(a))return 'idata.com.tr resmi görünmedi';
-    const b2=await sor('ldata.com.tr');if(!/RESMİ LİSTEDE YOK/.test(b2)||!/benze/i.test(b2))return 'ldata.com.tr taklit uyarısı vermedi';
+    const b2=await sor('ldata.com.tr');if(!/RESM[İÎ] LİSTEDE YOK/.test(b2)||!/benze/i.test(b2))return 'ldata.com.tr taklit uyarısı vermedi';
     const c=await sor('vfsglobal.com.randevu-al.net');if(/RESM[İÎ] LİSTEDE(?! YOK)/.test(c.split('Kontrol edilen')[1]?.slice(0,200)||''))return 'vfsglobal.com.randevu-al.net resmi göründü (tehlikeli)';
   });
   // Vize sihirbazı

@@ -62,7 +62,7 @@ T = {
   ui=dict(sehir="Şehir", gun="Gün", kisi="Kişi", tarih="Gezi başlangıcı", otel="Konaklama, gece başına (oda)", yemek="Yemek ve içecek, kişi başı günlük", yolculuk="Günlük toplu taşıma yolculuğu (kişi başı)",
     yerler="Gezmek istediğiniz yerler (resmî giriş fiyatı)", ucretsiz="ücretsiz", hesapla="Hesapla",
     k_ulasim="Şehir içi toplu taşıma", k_hav="Havalimanı ↔ merkez (gidiş-dönüş)", k_yer="Giriş ücretleri", k_vergi="Konaklama vergisi", k_otel="Konaklama (sizin girdiğiniz)", k_yemek="Yemek ve içecek (sizin girdiğiniz)",
-    toplam="Toplam", kisiBasi="Kişi başı", resmi="Resmî fiyatlı kalemler", yok="verimiz yok", gunluk="{n} günlük bilet", tekBilet="{n} tek bilet", geceSayisi="{n} gece",
+    toplam="Toplam", kisiBasi="Kişi başı", resmi="Resmî fiyatlı kalemler", yok="verimiz yok", gunluk="{n} günlük bilet", tekBilet="{n} tek bilet", aralik="1 ile {n} arasında bir tam sayı yazın.", eksi="0 ya da daha büyük bir tutar yazın.", gecmis="Gezi başlangıcı geçmişte kalmış; tarihi kontrol edin.", geceSayisi="{n} gece",
     yuzde="oda fiyatının %{n}'i", kg="kişi/gece {v}", girOtel="Otel fiyatını girerseniz vergi de hesaplanır.",
     rehber="{s} rehberi: gezilecek yerler, ulaşım, semtler", kaynak="Fiyat kaynakları", kontrol="Fiyatlar son kontrol",
     adTag="Reklam", adD="VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
@@ -85,7 +85,7 @@ T = {
   ui=dict(sehir="City", gun="Days", kisi="Travellers", tarih="Trip start", otel="Accommodation per night (room)", yemek="Food and drink per person per day", yolculuk="Public transport rides per day (per person)",
     yerler="Places you want to visit (official admission price)", ucretsiz="free", hesapla="Calculate",
     k_ulasim="City public transport", k_hav="Airport ↔ centre (return)", k_yer="Admission tickets", k_vergi="Tourist tax", k_otel="Accommodation (your figure)", k_yemek="Food and drink (your figure)",
-    toplam="Total", kisiBasi="Per person", resmi="Items at official prices", yok="no data", gunluk="{n}-day ticket", tekBilet="{n} single tickets", geceSayisi="{n} nights",
+    toplam="Total", kisiBasi="Per person", resmi="Items at official prices", yok="no data", gunluk="{n}-day ticket", tekBilet="{n} single tickets", aralik="Enter a whole number from 1 to {n}.", eksi="Enter an amount of 0 or more.", gecmis="The trip start is in the past; check the date.", geceSayisi="{n} nights",
     yuzde="{n}% of the room price", kg="{v} per person per night", girOtel="Enter a hotel price and the tax is calculated too.",
     rehber="{s} guide: sights, transport, neighbourhoods", kaynak="Price sources", kontrol="Prices last checked",
     adTag="Ad", adD="VeroTrip is a partner of {a}. If you buy through this link we may earn a commission; your price does not change.",
@@ -124,30 +124,37 @@ function para(x,c){var n=new Intl.NumberFormat(L,{minimumFractionDigits:(c==="CZ
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function t(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
 var ss=el("bt-s");ss.innerHTML=S.map(function(s,i){return'<option value="'+i+'">'+esc(s.ad)+'</option>'}).join("");
-var q=(location.search.match(/[?&]s=([a-z]+)/)||[])[1];S.forEach(function(s,i){if(s.id===q)ss.value=i});
-el("bt-t").value=new Date().toISOString().slice(0,10);
+var QP=new URLSearchParams(location.search),BG=new Date().toISOString().slice(0,10),sy=QP.get("y"),ALAN={g:["bt-g","3"],k:["bt-k","1"],r:["bt-r","2"],o:["bt-o",""],m:["bt-m",""],t:["bt-t",BG]};
+S.forEach(function(s,i){if(s.id===QP.get("s"))ss.value=i});
+// Girilenler adreste durur: yenilemede, dil değişince ve paylaşınca kaybolmaz
+Object.keys(ALAN).forEach(function(a){var v=QP.get(a);el(ALAN[a][0]).value=v!=null&&(a==="t"?/^\d{4}-\d\d-\d\d$/:/^\d{1,7}(\.\d+)?$/).test(v)?v:ALAN[a][1]});
 function yf(y){return y[3]!=null&&el("bt-t").value>=(y[5]||"2027-01-01")?y[3]:y[2]}
-function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=yf(y);return'<label class="bt-c"><input type="checkbox" data-i="'+i+'" checked> '+esc(y[0])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
- el("bt-tek").hidden=!!s.gun;hesap()}
+function yerler(){var s=S[+ss.value];el("bt-y").innerHTML=s.y.map(function(y,i){var p=yf(y);return'<label class="bt-c"><input type="checkbox" data-i="'+i+'"'+(sy==null||sy.split(".").indexOf(String(i))>=0?" checked":"")+'> '+esc(y[0])+' <span class="not">'+(p?para(p,y[4]||s.cur):U.ucretsiz)+'</span></label>'}).join("");
+ el("bt-tek").hidden=!!s.gun;sy=null;hesap()}
 function katman(g,n){var ks=Object.keys(g).map(Number).sort(function(a,b){return b-a}),top=0,kalan=n;while(kalan>0){var k=ks.find(function(x){return x<=kalan})||ks[ks.length-1];top+=g[k];kalan-=k}return top}
-function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.max(1,+el("bt-k").value||1),gece=Math.max(0,g-1),y27=el("bt-t").value>="2027-01-01";
+// Olmayacak değer sessizce düzeltilmez: hangi kutunun neden kabul edilmediği yazılır, toplam gösterilmez
+function hatalar(){var h=[];["bt-g","bt-k","bt-r","bt-o","bt-m"].forEach(function(i){var x=el(i),v=x.value.trim(),tam=i==="bt-g"||i==="bt-k",n=+v,kotu=false;
+  if(i==="bt-r"&&el("bt-tek").hidden)kotu=false;else if(x.validity&&x.validity.badInput)kotu=true;else if(tam)kotu=!v||n%1!==0||n<1||n>+x.max;else kotu=n<0||(i==="bt-r"&&(n%1!==0||n>+x.max));
+  x.setAttribute("aria-invalid",kotu?"true":"false");if(kotu)h.push(document.querySelector('label[for="'+i+'"]').textContent+": "+(tam?t(U.aralik,{n:x.max}):U.eksi))});return h}
+function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.max(1,+el("bt-k").value||1),gece=Math.max(0,g-1),y27=el("bt-t").value>="2027-01-01",hat=hatalar();
  var f=function(a){return y27&&s.t27&&s.t27[a]!=null?s.t27[a]:s[a]};
  var sat=[],top={};function ekle(ad,acik,x,c){c=c||s.cur;sat.push([ad,acik,x==null?null:x,c]);if(x!=null)top[c]=(top[c]||0)+x}
  if(s.gun){if(typeof s.gun==="number")ekle(U.k_ulasim,k+" × "+t(U.gunluk,{n:1})+" × "+g,k*g*f("gun"));else ekle(U.k_ulasim,k+" × "+gn(g),k*katman(s.gun,g))}
  else{var r=Math.max(0,+el("bt-r").value||0);ekle(U.k_ulasim,k+" × "+t(U.tekBilet,{n:r*g}),k*r*g*f("tek"))}
- ekle(U.k_hav,k+" × 2",f("hav")==null?null:k*2*f("hav"));
+ ekle(U.k_hav,f("hav")==null?"":k*2+" × "+para(f("hav"),s.cur),f("hav")==null?null:k*2*f("hav"));
  [].forEach.call(el("bt-y").querySelectorAll("input"),function(c){var y=s.y[+c.dataset.i];if(y[2])c.parentNode.querySelector(".not").textContent=para(yf(y),y[4]||s.cur)});
- [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=yf(y);ekle(y[0],k+" ×",k*p,y[4])});
- var otel=+el("bt-o").value||0,yem=+el("bt-m").value||0;
+ [].forEach.call(el("bt-y").querySelectorAll("input:checked"),function(c){var y=s.y[+c.dataset.i],p=yf(y);ekle(y[0],p?k+" × "+para(p,y[4]||s.cur):U.ucretsiz,k*p,y[4])});
+ var otel=Math.max(0,+el("bt-o").value||0),yem=Math.max(0,+el("bt-m").value||0);
  var vg=f("vergi");if(!vg)ekle(U.k_vergi,"",null);else if(vg.kg!=null)ekle(U.k_vergi,t(U.kg,{v:para(vg.kg,s.cur)}),k*gece*vg.kg);else ekle(U.k_vergi,t(U.yuzde,{n:new Intl.NumberFormat(L).format(vg.yuzde)})+(otel?"":" · "+U.girOtel),otel?gece*otel*vg.yuzde/100:null);
  var resmi=JSON.parse(JSON.stringify(top));
- if(otel)ekle(U.k_otel,t(U.geceSayisi,{n:gece}),gece*otel);if(yem)ekle(U.k_yemek,k+" × "+g,k*g*yem);
+ if(otel)ekle(U.k_otel,gece+" × "+para(otel,s.cur),gece*otel);if(yem)ekle(U.k_yemek,k*g+" × "+para(yem,s.cur),k*g*yem);
  var fm=function(o){return Object.keys(o).map(function(c){return para(o[c],c)}).join(" + ")||"–"};
  var h='<table><tbody>'+sat.map(function(r){return'<tr><th>'+esc(r[0])+(r[1]?' <span class="not">'+esc(r[1])+'</span>':"")+'</th><td>'+(r[2]==null?'<span class="not">'+U.yok+'</span>':para(r[2],r[3]))+'</td></tr>'}).join("")+'</tbody></table>';
  h+='<p class="not">'+U.resmi+': '+fm(resmi)+'</p><div class="satir"><div><div class="not">'+U.toplam+'</div><div class="buyuk">'+fm(top)+'</div></div>';
  if(k>1){var kb={};Object.keys(top).forEach(function(c){kb[c]=top[c]/k});h+='<div><div class="not">'+U.kisiBasi+'</div><div class="buyuk">'+fm(kb)+'</div></div>'}h+='</div>';
  var n=(s.n||[]).map(function(x){return U.notlar[x]});if(s.t27||s.y.some(function(y){return y[3]!=null}))n.push(U.notlar.y27);n.push(U.notlar.hav);
- h+='<ul class="not">'+n.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';el("bt-sonuc").innerHTML=h;
+ h+='<ul class="not">'+n.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';if(el("bt-t").value&&el("bt-t").value<BG)h='<p class="kotu">'+esc(U.gecmis)+'</p>'+h;
+ el("bt-sonuc").innerHTML=hat.length?hat.map(function(x){return'<p class="kotu">'+esc(x)+'</p>'}).join(""):h;
  // Rehber + reklam bağlantıları
  var sad=s.ad,a='<p><a href="'+"/"+LG+'/ulke-'+s.cc.toLowerCase()+'/'+s.id+'/">'+esc(t(U.rehber,{s:sad}))+' →</a></p>';
  var r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}var pp=r&&r.sel?r.from:"";
@@ -159,7 +166,9 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  if(s.v)a+=ad("Viator","https://www.viator.com/"+s.v+"-ttd?pid=P00334896&mcid=42383&medium=link&campaign=butce-"+s.id,t(U.via,{s:sad}));
  el("bt-link").innerHTML=a;
  el("bt-kay").innerHTML=s.k.map(function(x){return'<li><a href="'+esc(x.url)+'" rel="noopener" target="_blank">'+esc(x.ad)+'</a></li>'}).join("");
- soru(s,f);try{history.replaceState(null,"","?s="+s.id)}catch(e){}}
+ soru(s,f);if(!hat.length)try{var ad2=["s="+s.id],kut=[].slice.call(el("bt-y").querySelectorAll("input")),sc=kut.filter(function(c){return c.checked});
+  Object.keys(ALAN).forEach(function(a){var v=el(ALAN[a][0]).value;if(v&&v!==ALAN[a][1])ad2.push(a+"="+encodeURIComponent(v))});if(sc.length<kut.length)ad2.push("y="+sc.map(function(c){return c.dataset.i}).join("."));
+  history.replaceState(null,"","?"+ad2.join("&"))}catch(e){}}
 // Seçilen şehrin soruları. Londra ve İstanbul'da tek bilet ile günlük tutar aynı türden değil (otobüs/tavan, kartsız geçiş): günlük bilet sorusu yazılmaz.
 function soru(s,f){[].forEach.call(document.querySelectorAll(".arac-sss[data-s]"),function(d){d.hidden=d.getAttribute("data-s").split(" ").indexOf(s.id)<0});
  var q=[],vg=f("vergi"),hv=f("hav"),g=f("gun");if(g&&typeof g==="object")g=g["1"];
@@ -167,11 +176,12 @@ function soru(s,f){[].forEach.call(document.querySelectorAll(".arac-sss[data-s]"
  if(hv!=null)q.push([U.sss.hs,t(U.sss.hc,{v:para(hv,s.cur)})]);
  if(g&&s.id!=="londra"&&s.id!=="istanbul")q.push([U.sss.gs,t(U.sss.gc,{g:para(g,s.cur),t:para(f("tek"),s.cur),n:Math.floor(g/f("tek")+1e-9)+1})]);
  el("bt-sss").innerHTML=q.map(function(x){return'<details class="arac-sss"><summary>'+esc(t(x[0],{s:s.ad}))+'</summary><p>'+esc(x[1])+'</p></details>'}).join("")}
-ss.onchange=yerler;["bt-g","bt-k","bt-o","bt-m","bt-r","bt-t"].forEach(function(i){el(i).oninput=hesap});el("bt-y").onchange=hesap;el("bt-h").onclick=hesap;
+ss.onchange=yerler;["bt-g","bt-k","bt-o","bt-m","bt-r","bt-t"].forEach(function(i){el(i).oninput=hesap});el("bt-y").onchange=hesap;el("bt-h").onclick=hesap;document.addEventListener("vt-pasaport",function(e){hesap()});
 yerler();
 })();</script>"""
 
 CSS2 = """<style>
+#arac-trip-budget [aria-invalid=true]{border-color:var(--danger,#b3261e)}
 #arac-trip-budget table{width:100%}
 #arac-trip-budget th .not{display:block;font-size:13px}
 .bt-c{display:block;font-weight:400!important;font-size:15px!important;padding:4px 0}

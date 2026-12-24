@@ -43,7 +43,7 @@ T = {
   desc="Londra, Paris, Roma, Barselona, İstanbul ve 20 havalimanı daha: şehir merkezine tren, metro, otobüs ve taksi süreleri, güncel bilet fiyatları ve resmî kaynaklar.",
   ana="Ana sayfa",
   lede="Avrupa'nın en yoğun havalimanlarından 25'inde şehir merkezine nasıl gidilir, ne kadar sürer, kaç para tutar? Havalimanını seçin; tren, metro, otobüs ve taksi seçeneklerini yan yana görün. Bütün süre ve fiyatlar resmî sayfalardan alındı.",
-  sec="Havalimanını seç", hepsi="Bütün havalimanları", tablo="Kısa karşılaştırma", tnot="Tabloda her havalimanı için şehir merkezine giden bir toplu taşıma seçeneği var. Diğer seçenekler aşağıdaki ayrıntıda.",
+  sec="Havalimanı seçin", hepsi="Bütün havalimanları", tablo="Kısa karşılaştırma", tnot="Tabloda her havalimanı için şehir merkezine giden bir toplu taşıma seçeneği var. Diğer seçenekler aşağıdaki ayrıntıda.",
   th=("Havalimanı", "Seçenek", "Süre", "Tek yön"), yok="Yazmıyor", rehber="{s} şehir rehberi", kaynak="Kaynak", kontrol="Son kontrol",
   not_="Fiyatlar aksi yazmadıkça bir yetişkin için tek yöndür. Süreyi yazmadığımız yerde resmî sayfa süre vermiyor. İşletmeler fiyatı değiştirebilir; yola çıkmadan önce kaynak bağlantısından bakın.",
   sssb="Sık sorulanlar",
@@ -105,7 +105,7 @@ STIL = """<style>
 .hv-s{padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.25))}
 .hv-s h3{margin:0 0 4px;font-size:17px}.hv-s p{margin:4px 0 0}
 .hv-o{display:flex;flex-wrap:wrap;gap:2px 16px}.hv-o b{font-size:17px}
-@media(max-width:560px){.hv-tab thead{display:none}.hv-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}.hv-tab td{display:block;border:0;padding:1px 0}.hv-tab td:first-child{font-weight:600}}
+@media(max-width:560px){.hv-tab thead{display:none}.hv-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}.hv-tab td{display:block;border:0;padding:1px 0}.hv-tab td:first-child{font-weight:600}.hv-tab td[data-b]{display:flex;justify-content:space-between;gap:12px}.hv-tab td[data-b]>span{text-align:end}.hv-tab td[data-b]::before{content:attr(data-b);color:var(--muted,#666)}}
 </style>"""
 JS = """<script>(function(){
 var s=document.getElementById("hv-sec"),k=[].slice.call(document.querySelectorAll(".hv")),q=[].slice.call(document.querySelectorAll(".hv-sss"));
@@ -156,7 +156,7 @@ def govde(l):
            + ''.join(f'<option value="{h["kod"].lower()}">{e(etiket(h, l))}</option>' for h in hs) + '</select></div>')
     def sat(h):
         s = h['secenek'][h['ozet']]
-        return (f'<tr><td><a href="#{h["kod"].lower()}">{e(etiket(h, l))}</a></td><td>{e(s["ad"][l])}</td><td>{e(s["sure"][l]) or t["yok"]}</td><td>{fy(s["fiyat"][l])}</td></tr>')
+        return (f'<tr><td><a href="#{h["kod"].lower()}">{e(etiket(h, l))}</a></td><td>{e(s["ad"][l])}</td><td data-b="{e(t["th"][2])}"><span>{e(s["sure"][l]) or t["yok"]}</span></td><td data-b="{e(t["th"][3])}"><span>{fy(s["fiyat"][l])}</span></td></tr>')
     tab = (f'<div id="hv-genel"><h2>{t["tablo"]}</h2><div class="hv-tab"><table><thead><tr>' + ''.join(f'<th>{x}</th>' for x in t['th']) + '</tr></thead><tbody>'
            + ''.join(map(sat, hs)) + f'</tbody></table></div><p class="not">{t["tnot"]}</p></div>')
     return (CSS + STIL + f'<p class="seo-lede">{t["lede"]}</p>' + sec + tab + ''.join(kart(h, l, t) for h in hs)

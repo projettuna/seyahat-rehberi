@@ -69,7 +69,7 @@ try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")documen
 .arac button.sil{border-color:var(--line,rgba(127,127,127,.35));padding:9px 12px}
 .arac-sonuc{margin:14px 0 0;padding:14px;border-radius:12px;background:var(--surface-2,var(--accent-soft,rgba(11,92,173,.07)))}
 .arac-sonuc .buyuk{font-size:28px;font-weight:700;line-height:1.2}
-.arac-sonuc .iyi{color:var(--ok,#17803d)}.arac-sonuc .kotu{color:var(--danger,#b3261e)}
+.arac-sonuc .iyi{color:var(--ok,#17803d)}.arac .kotu{color:var(--danger,#b3261e)}
 .arac-sss summary{cursor:pointer;font-weight:600;padding:8px 0}
 .arac .not{font-size:14px;color:var(--muted,#666)}
 </style><style>#sr-kutu .satir>div{min-width:0}#sr-kutu select{width:100%}@media(min-width:600px){.sr th:first-child{width:52%}}@media(max-width:599px){.sr th,.sr td{padding-inline:3px}.sr td{font-size:14px}:lang(ru) .sr td{font-size:13px}:lang(ru) .sr th,:lang(ru) .sr td{padding-inline:2px}}.sr{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}.sr th,.sr td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line,rgba(127,127,127,.25));vertical-align:top}.sr th{font-size:13px}.sr .s{text-align:end;white-space:nowrap}.sr th.s{white-space:normal}@media(max-width:599px){.sr th{font-size:12px;overflow-wrap:anywhere;hyphens:manual}}
@@ -95,7 +95,7 @@ function ciz(){var c=s.value;ornek(c);try{history.replaceState(null,"",c?"?c="+c
   h+='<tr class="u"><td>'+A[x[0]]+'</td><td class="s">'+f(x[1])+'</td><td class="s">'+hucre(x,1)+d+'</td></tr><tr class="alt"><td colspan="3">'+(x[5].length>1?'<details><summary>'+U.se.replace("{n}",x[5].length)+'</summary><ul>'+x[5].map(function(q){var z=r(q,1),k=q[2]+q[3];return'<li>'+sehir(q[0])+': '+(z===null?(k?U.tut:"–"):y(z))+' <span class="not">('+f(q[1])+' '+U.bs+(z!==null&&k<100?", "+U.az:"")+')</span></li>'}).join("")+'</ul></details>':'<small>'+sehir(x[5][0][0])+'</small>')+(B.indexOf(x[0])>=0?'<small><a href="'+["",LG,"basvuru-"+x[0].toLowerCase(),""].join("/")+'">'+U.nas+'</a></small>':"")+'</td></tr>'});
  son.innerHTML=h+'</tbody></table><p class="not">'+U.fark+'</p>'+(az?'<p class="not">'+U.azn+'</p>':"")}
 function sec(c){s.value=c;ciz();el("sr-kutu").scrollIntoView({block:"start"})}
-s.addEventListener("change",ciz);o.addEventListener("change",ciz);[].forEach.call(document.querySelectorAll("[data-c]"),function(b){b.addEventListener("click",function(){sec(b.getAttribute("data-c"))})});
+s.addEventListener("change",ciz);document.addEventListener("vt-pasaport",function(){ornek(s.value)});o.addEventListener("change",ciz);[].forEach.call(document.querySelectorAll("[data-c]"),function(b){b.addEventListener("click",function(){sec(b.getAttribute("data-c"))})});
 el("sr-pay").addEventListener("click",function(){var b=this,t=b.textContent,u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent=U.kop;setTimeout(function(){b.textContent=t},1800)})});
 var q=(location.search.match(/[?&]c=([A-Z]{2})\b/)||[])[1];if(q&&s.querySelector('option[value="'+q+'"]'))s.value=q;
 fetch("/veri/araclar/schengen-ret.json").then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(d){D=d;ciz()}).catch(function(){son.innerHTML="<p>"+U.hata+"</p>"})})();</script></article></div>

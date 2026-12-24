@@ -655,17 +655,30 @@ function countryOptions(sel, excl){
   const list = Object.keys(D.tv.u).concat(Object.keys(D.vt.u), Object.keys(D.vg.u), ["TR"]).filter((c,i,a) => a.indexOf(c)===i && c !== excl && (c.length===2 || c==="KKTC"));
   return '<option value="">'+esc(U("pick"))+'</option>' + list.map(c => [c, cname(c)]).sort((a,b) => a[1].localeCompare(b[1], L)).map(([c,n]) => '<option value="'+c+'"'+(c===sel?" selected":"")+'>'+esc(n)+'</option>').join("");
 }
+// Form uyarıları: vat vatandaşlık, ulke hedef, bas gidiş boş, ters, gec geçmiş, yil yarım ya da çok uzak yıl, uzun bir yıldan uzun, saat, no
+const HT = {
+tr:{"vat": "Vatandaşlığınızı seçin.", "ulke": "Gideceğiniz ülkeyi seçin.", "bas": "Gidiş tarihini yazın.", "ters": "Dönüş tarihi gidişten önce olamaz.", "gec": "Bu tarihler geçmişte kaldı.", "yil": "Bu tarihin yılı yanlış ya da eksik; kontrol edin.", "uzun": "Bu gezi bir yıldan uzun görünüyor; tarihlerin yılını kontrol edin.", "saat": "Kalkış saati eksik; tamamlayın ya da silin.", "no": "Uçuş kodunu TK1234 biçiminde yazın."},
+en:{"vat": "Choose your nationality.", "ulke": "Choose the country you are going to.", "bas": "Enter the departure date.", "ters": "The return date cannot be before departure.", "gec": "These dates are in the past.", "yil": "The year in this date is wrong or incomplete; check it.", "uzun": "This trip is longer than a year; check the year in your dates.", "saat": "The departure time is incomplete; finish it or clear it.", "no": "Enter the flight number in the form TK1234."},
+de:{"vat": "Wählen Sie Ihre Staatsangehörigkeit.", "ulke": "Wählen Sie Ihr Reiseland.", "bas": "Geben Sie das Datum der Hinreise ein.", "ters": "Die Rückreise darf nicht vor der Hinreise liegen.", "gec": "Diese Daten liegen in der Vergangenheit.", "yil": "Das Jahr in diesem Datum ist falsch oder unvollständig; prüfen Sie es.", "uzun": "Diese Reise dauert länger als ein Jahr; prüfen Sie die Jahreszahlen.", "saat": "Die Abflugzeit ist unvollständig; ergänzen oder löschen Sie sie.", "no": "Geben Sie die Flugnummer in der Form TK1234 ein."},
+fr:{"vat": "Choisissez votre nationalité.", "ulke": "Choisissez votre pays de destination.", "bas": "Indiquez la date de départ.", "ters": "Le retour ne peut pas précéder le départ.", "gec": "Ces dates sont passées.", "yil": "L’année de cette date est erronée ou incomplète ; vérifiez-la.", "uzun": "Ce voyage dure plus d’un an ; vérifiez l’année des dates.", "saat": "L’heure de départ est incomplète ; complétez-la ou effacez-la.", "no": "Indiquez le numéro de vol sous la forme TK1234."},
+nl:{"vat": "Kies uw nationaliteit.", "ulke": "Kies het land van bestemming.", "bas": "Vul de vertrekdatum in.", "ters": "De terugreis kan niet vóór het vertrek liggen.", "gec": "Deze data liggen in het verleden.", "yil": "Het jaar in deze datum is onjuist of onvolledig; controleer het.", "uzun": "Deze reis duurt langer dan een jaar; controleer het jaar in de data.", "saat": "De vertrektijd is onvolledig; vul deze aan of wis deze.", "no": "Vul het vluchtnummer in als TK1234."},
+es:{"vat": "Elija su nacionalidad.", "ulke": "Elija el país de destino.", "bas": "Indique la fecha de ida.", "ters": "La vuelta no puede ser anterior a la ida.", "gec": "Estas fechas ya han pasado.", "yil": "El año de esta fecha es incorrecto o está incompleto; revíselo.", "uzun": "Este viaje dura más de un año; revise el año de las fechas.", "saat": "La hora de salida está incompleta; complétela o bórrela.", "no": "Indique el número de vuelo con el formato TK1234."},
+it:{"vat": "Scegliete la vostra nazionalità.", "ulke": "Scegliete il paese di destinazione.", "bas": "Inserite la data di partenza.", "ters": "Il ritorno non può precedere la partenza.", "gec": "Queste date sono già passate.", "yil": "L’anno di questa data è errato o incompleto; controllatelo.", "uzun": "Questo viaggio dura più di un anno; controllate l’anno delle date.", "saat": "L’orario di partenza è incompleto; completatelo o cancellatelo.", "no": "Inserite il numero del volo nel formato TK1234."},
+ru:{"vat": "Выберите гражданство.", "ulke": "Выберите страну назначения.", "bas": "Укажите дату выезда.", "ters": "Возвращение не может быть раньше выезда.", "gec": "Эти даты уже прошли.", "yil": "Год в этой дате указан неверно или не полностью; проверьте его.", "uzun": "Поездка длится больше года; проверьте год в датах.", "saat": "Время вылета указано не полностью; допишите или удалите его.", "no": "Укажите номер рейса в формате TK1234."},
+ar:{"vat": "اختر جنسيتك.", "ulke": "اختر البلد الذي تسافر إليه.", "bas": "أدخل تاريخ الذهاب.", "ters": "لا يمكن أن تسبق العودة الذهاب.", "gec": "هذه التواريخ مضت.", "yil": "السنة في هذا التاريخ خاطئة أو غير مكتملة؛ تحقّق منها.", "uzun": "تتجاوز مدة هذه الرحلة سنة؛ تحقّق من السنة في التاريخين.", "saat": "وقت المغادرة غير مكتمل؛ أكمله أو امسحه.", "no": "أدخل رقم الرحلة بصيغة TK1234."},
+zh:{"vat": "请选择您的国籍。", "ulke": "请选择目的地国家。", "bas": "请填写出发日期。", "ters": "返回日期不能早于出发日期。", "gec": "这些日期已过。", "yil": "该日期的年份有误或不完整，请检查。", "uzun": "行程超过一年，请检查日期中的年份。", "saat": "起飞时间不完整，请补全或清除。", "no": "请按 TK1234 的格式填写航班号。"},
+ja:{"vat": "国籍を選択してください。", "ulke": "行き先の国を選択してください。", "bas": "出発日を入力してください。", "ters": "帰国日を出発日より前にはできません。", "gec": "過去の日付です。", "yil": "この日付の年が正しくないか、入力途中です。確認してください。", "uzun": "旅行期間が1年を超えています。日付の年を確認してください。", "saat": "出発時刻が入力途中です。最後まで入力するか消去してください。", "no": "便名は TK1234 の形式で入力してください。"}};
 function renderForm(){
   const f = form;
   const chip = (k, v, lab) => '<button type="button" class="chip" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(f[k]===v)+'">'+esc(lab)+'</button>';
-  $("formc").innerHTML = '<form class="trip-f" id="tf" novalidate>'+
+  $("formc").innerHTML = '<form class="trip-f" id="tf" lang="'+L+'" novalidate>'+
     '<div class="two"><div><label class="l" for="fvat">'+esc(U("nat"))+'</label><select id="fvat" required>'+countryOptions(f.vat, null).replace(/ value="KKTC"[^<]*<\/option>/, ' value="KKTC" hidden></option>')+'</select></div>'+
     '<div><label class="l" for="fdest">'+esc(U("dest"))+'</label><select id="fdest" required>'+countryOptions(f.ulke, f.vat||null)+'</select></div></div>'+
     '<div class="two"><div><label class="l" for="fbas">'+esc(U("start"))+'</label><input type="date" id="fbas" value="'+esc(f.bas||"")+'" required></div><div><label class="l" for="fbit">'+esc(U("end"))+'</label><input type="date" id="fbit" value="'+esc(f.bit||"")+'"></div></div>'+
     '<fieldset><legend>'+esc(U("how"))+'</legend><div class="chips">'+MODES.map(m => chip("ulasim", m, U(m))).join("")+'</div></fieldset>'+
     (f.ulasim==="ucak" && D.hv ? '<div class="two"><div><label class="l" for="fap">'+esc(U("fAp"))+'</label><select id="fap"><option value="">'+esc(U("pick"))+'</option>'+Object.entries(D.hv.havalimanlari).map(([k,o]) => '<option value="'+k+'"'+(f.ap===k?" selected":"")+'>'+esc(k+" · "+(o.ad[L]||o.ad.en))+'</option>').join("")+'<option value="-"'+(f.ap==="-"?" selected":"")+'>'+esc(U("other"))+'</option></select></div><div><label class="l" for="fsaat">'+esc(U("fSaat"))+'</label><input type="time" id="fsaat" value="'+esc(f.saat||"")+'"></div></div><div><label class="l" for="fno">'+esc(U("fNo"))+'</label><input id="fno" autocomplete="off" autocapitalize="characters" maxlength="8" value="'+esc(f.no||"")+'" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:44px"></div>' : '')+
     '<div><label class="l" for="fvia">'+esc(U("via"))+'</label><div class="vias">'+(f.via||[]).map(c => '<span>'+esc(cname(c))+'<button type="button" data-rm="'+c+'" aria-label="'+esc(U("del"))+' '+esc(cname(c))+'">×</button></span>').join("")+'</div><select id="fvia" style="margin-top:6px">'+countryOptions(null, null).replace(esc(U("pick")), esc(U("viaAdd")))+'</select></div>'+
-    '<div class="row"><button class="btn pri" type="submit">'+esc(U("save"))+'</button><button class="btn" type="button" id="fc">'+esc(U("cancel"))+'</button></div></form>';
+    '<p class="al risk" id="fh" role="alert" style="margin:6px 0 0" hidden></p><div class="row"><button class="btn pri" type="submit">'+esc(U("save"))+'</button><button class="btn" type="button" id="fc">'+esc(U("cancel"))+'</button></div></form>';
   $("formc").hidden = false;
 }
 function openForm(t){
@@ -678,12 +691,14 @@ function openForm(t){
   renderForm();
   $("formc").scrollIntoView({block:"start"});
 }
-function closeForm(){ $("formc").hidden = true; $("formc").innerHTML = ""; $("addb").hidden = false; form = null; editing = null; }
+// Yarım form yenilemede ve dil değişince geri gelir; öbür seyahat verileri gibi yalnız bu cihazda (IndexedDB), bir gün saklanır.
+function taslakYaz(){ if (!form || !$("tf")) return; readForm(); store.set("taslak", {f:form, id:editing, t:Date.now()}); }
+function closeForm(){ store.set("taslak", null); $("formc").hidden = true; $("formc").innerHTML = ""; $("addb").hidden = false; form = null; editing = null; }
 function readForm(){
   const v = id => $(id) ? $(id).value : "";
   form.vat = v("fvat"); form.ulke = v("fdest");
   form.bas = v("fbas"); form.bit = v("fbit");
-  if ($("fap")) { form.ap = v("fap"); form.saat = v("fsaat"); form.no = v("fno").toUpperCase().replace(/\s+/g, ""); }
+  if ($("fap")) { form.ap = v("fap"); form.saat = v("fsaat"); form.no = v("fno").toUpperCase().replace(/[\s-]+/g, ""); }
 }
 // Havalimanında olunması gereken saat (kalkış − havalimanının resmî önerisi); bildirim motoru kullanır.
 function varisSaat(f){
@@ -694,10 +709,19 @@ function varisSaat(f){
 }
 async function saveForm(){
   readForm();
-  if (!form.vat) { $("fvat").focus(); return; }
-  if (!form.ulke || form.ulke === form.vat) { $("fdest").focus(); return; }
-  if (!form.bas) { $("fbas").focus(); return; }
-  if (form.bit && form.bit < form.bas) form.bit = form.bas;
+  // Olmayacak değer sessizce düzeltilmez, nedeni yazılır.
+  const dur = (id, k) => { const h = $("fh"), x = $(id); document.querySelectorAll("#tf [aria-invalid]").forEach(y => y.removeAttribute("aria-invalid")); h.textContent = (HT[L]||HT.en)[k]; h.hidden = false; x.parentNode.append(h); x.setAttribute("aria-invalid", "true"); x.setAttribute("aria-describedby", "fh"); x.focus(); };
+  const yarim = id => !!$(id) && !!$(id).validity && $(id).validity.badInput, uzak = (+today().slice(0,4)+3) + today().slice(4), yil = x => !!x && (x < "1900" || x > uzak);
+  if (!form.vat) return dur("fvat", "vat");
+  if (!form.ulke || form.ulke === form.vat) return dur("fdest", "ulke");
+  if (yarim("fbas") || yil(form.bas)) return dur("fbas", "yil");
+  if (!form.bas) return dur("fbas", "bas");
+  if (yarim("fbit") || yil(form.bit)) return dur("fbit", "yil");
+  if (form.bit && form.bit < form.bas) return dur("fbit", "ters");
+  if ((form.bit || form.bas) < today()) return dur(form.bit ? "fbit" : "fbas", "gec");
+  if (form.bit && gunEk(form.bas, 365) < form.bit) return dur("fbit", "uzun");
+  if (form.ulasim === "ucak" && yarim("fsaat")) return dur("fsaat", "saat");
+  if (form.ulasim === "ucak" && form.no && !/^([A-Z][A-Z0-9]|[0-9][A-Z])[A-Z]?[0-9]{1,4}[A-Z]?$/.test(form.no)) return dur("fno", "no");
   const t = {id: editing || ("t" + Date.now().toString(36)), kim: kimOf(form), ulke: form.ulke, vat: form.vat, via: (form.via||[]).filter(c => c !== form.ulke), bas: form.bas, bit: form.bit || "", ulasim: form.ulasim, varis: varisSaat(form), ap: form.ulasim==="ucak" ? (form.ap||"") : "", saat: form.ulasim==="ucak" ? (form.saat||"") : "", no: form.ulasim==="ucak" ? (form.no||"") : "", olusturma: (trips.find(x=>x.id===editing)||{}).olusturma || today()};
   trips = trips.filter(x => x.id !== t.id).concat([t]).sort((a,b) => a.bas.localeCompare(b.bas));
   await store.set("trips", trips); await store.set("lang", L);
@@ -715,8 +739,8 @@ function render(){
   const up = trips.filter(t => daysTo(t.bit || t.bas) >= 0), past = trips.filter(t => daysTo(t.bit || t.bas) < 0);
   $("trips").innerHTML = trips.length ? up.concat(past).map((t,i) => tripCard(t, i===0)).join("") : '<p class="empty">'+esc(U("none"))+'</p>';
   $("notes").innerHTML = '<p>'+esc(U("m1"))+'</p><details class="ot"><summary>'+esc(U("privT"))+'</summary><div class="priv">'+(PRIV[L]||PRIV.en).map(p=>'<p>'+esc(p)+'</p>').join("")+gzLink()+'</div></details><div class="row"><button class="btn sm" id="wipe" type="button">'+esc(U("wipe"))+'</button></div>';
-  // Veri sonradan gelince ya da dil değişince form yeniden çizilir: yazılanlar önce okunur ki silinmesin.
-  if (form) { if ($("tf")) readForm(); renderForm(); $("addb").hidden = true; }
+  // Dil değişince form yeniden çizilir (yazılanlar önce okunur); yalnız veri gelince dokunulmaz ki yazarken imleç ve yarım tarih kaybolmasın.
+  if (form) { if (!$("tf") || $("tf").lang !== L) { if ($("tf")) readForm(); renderForm(); } $("addb").hidden = true; }
 }
 function setLang(l){ L = UI[l] ? l : "en"; render(); }
 window.onSiteLang = setLang;
@@ -728,19 +752,21 @@ document.addEventListener("click", async e => {
   if (b.id === "nOn") return notifOn();
   if (b.id === "inst") { const P = PWA(); if (P) { await P.install(); renderPerm(); } return; }
   if (b.id === "locB") return locate();
-  if (b.id === "wipe") { if (!(await confirmDlg(U("wipeQ"), b))) return; trips = []; consent = {}; done = {}; try { await idb.clear(); } catch(e) {} render(); toast(U("wiped")); return; }
+  if (b.id === "wipe") { if (!(await confirmDlg(U("wipeQ"), b))) return; if (form) closeForm(); trips = []; consent = {}; done = {}; try { await idb.clear(); } catch(e) {} render(); toast(U("wiped")); return; }
   if (b.dataset.off) { delete consent[b.dataset.off]; await store.set("consent", consent); renderPerm(); return; }
   if (b.dataset.edit) return openForm(trips.find(t => t.id === b.dataset.edit));
-  if (b.dataset.del) { trips = trips.filter(t => t.id !== b.dataset.del); delete done[b.dataset.del]; await store.set("trips", trips); await store.set("done", done); render(); return; }
-  if (b.dataset.k && form) { readForm(); form[b.dataset.k] = b.dataset.v; renderForm(); return; }
-  if (b.dataset.rm && form) { readForm(); form.via = form.via.filter(c => c !== b.dataset.rm); renderForm(); return; }
+  if (b.dataset.del) { const t = trips.find(x => x.id === b.dataset.del); if (!t || !(await confirmDlg(cname(t.ulke) + " · " + dfmt(t.bas) + (t.bit ? " – " + dfmt(t.bit) : ""), b))) return; if (editing === t.id) closeForm(); trips = trips.filter(t => t.id !== b.dataset.del); delete done[b.dataset.del]; await store.set("trips", trips); await store.set("done", done); render(); return; }
+  if (b.dataset.k && form) { readForm(); form[b.dataset.k] = b.dataset.v; renderForm(); taslakYaz(); return; }
+  if (b.dataset.rm && form) { readForm(); form.via = form.via.filter(c => c !== b.dataset.rm); renderForm(); taslakYaz(); return; }
 });
 document.addEventListener("change", async e => {
   const c = e.target;
+  if (form && c.closest("#tf")) { taslakYaz(); if (c.getAttribute("aria-invalid")) { c.removeAttribute("aria-invalid"); $("fh").hidden = true; } }
   if (c.id === "fvat" && form) { readForm(); if (form.ulke === form.vat) form.ulke = ""; renderForm(); const x = $("fvat"); if (x) x.focus(); return; }
-  if (c.id === "fvia" && form) { readForm(); if (c.value && !form.via.includes(c.value)) form.via.push(c.value); renderForm(); return; }
+  if (c.id === "fvia" && form) { readForm(); if (c.value && !form.via.includes(c.value)) form.via.push(c.value); renderForm(); taslakYaz(); return; }
   if (c.dataset && c.dataset.trip) { const d = done[c.dataset.trip] = done[c.dataset.trip] || {}; if (c.checked) d[c.dataset.m] = 1; else delete d[c.dataset.m]; await store.set("done", done); c.closest("li").className = c.checked ? "ok" : ""; }
 });
+document.addEventListener("input", e => { if (form && e.target.closest("#tf")) taslakYaz(); });
 document.addEventListener("submit", e => { if (e.target.id === "tf") { e.preventDefault(); saveForm(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dlg").hidden) { const n = $("dN"); if (n) n.click(); } });
 function confirmDlg(q, anchor){
@@ -755,7 +781,8 @@ window.addEventListener("vtpwa", () => renderPerm());
 
 (async () => {
   render();
-  [trips, consent, done] = await Promise.all([store.get("trips", []), store.get("consent", {}), store.get("done", {})]);
+  let tas; [trips, consent, done, tas] = await Promise.all([store.get("trips", []), store.get("consent", {}), store.get("done", {}), store.get("taslak", null)]);
+  if (tas && tas.f && !form && Date.now() - tas.t < 864e5) { form = tas.f; editing = trips.some(t => t.id === tas.id) ? tas.id : null; }
   await loadData();
   if (!D && form) closeForm(); // veri alınamadı: hata yazısı kalır, düğme geri gelir
   render(); offState();

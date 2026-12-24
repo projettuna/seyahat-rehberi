@@ -944,7 +944,7 @@ function varisBox(iso, pf){
   return '<div class="where vrs" id="varis" data-i="'+iso+pf+'"'+(bek?' hidden':'')+'><h3>'+esc((VRS_UI[L]||VRS_UI.en).t)+'</h3>'+varisIc(v)+'</div>';
 }
 // Vize notunda aynı formu anlatan cümle, kutu hemen altında dururken tekrar yazılmaz (kn: notta geçen form adı).
-const varisKirp = (x, iso) => { const k = (urh(iso).varis||{}).kn; return k && x && x.includes(k) ? x.split(/(?<=[.!?])\s+|(?<=。)/).filter(c=>!c.includes(k)).join(L==="zh"||L==="ja" ? "" : " ") : x; };
+const varisKirp = (x, iso) => { const k = (urh(iso).varis||{}).kn; return k && x && x.includes(k) ? x.replace(/([.!?])\s+/g,"$1\n").replace(/。/g,"。\n").split("\n").filter(c=>!c.includes(k)).join(L==="zh"||L==="ja" ? "" : " ") : x; };
 // Ülke sayfası (Ürün kararı 01.12.2026, "ülke seç" ana akış): sitenin merkezi. Bölüm sırası:
 // 1 Giriş ve vize · 2 Resmî uyarılar · 3 Pratik bilgiler · 4 Uçuş ve havalimanları · 5 Ülke içi ulaşım · 6 Konaklama, araç ve bilet (Reklam)
 // 7 Gezilecek yerler · 8 Ne zaman gidilir · 9 Hazırlık listesi ve PDF. Verisi olmayan bölüm hiç görünmez.

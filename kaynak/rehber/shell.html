@@ -2263,7 +2263,7 @@ if (PATHS){
   });
   window.addEventListener("popstate", ()=>show());
 }
-// ===== "Hata mı gördünüz?" (Kalite + Hukuk onaylı): sunucu ve çerez yok; mailto ile iletisim@verotrip.com'a gider. Pencere tıklanınca oluşturulur. =====
+// ===== "Hata mı gördünüz?" (Kalite + Hukuk onaylı): sunucu ve çerez yok; mailto ile hello@verotrip.com'a gider. Pencere tıklanınca oluşturulur. =====
 const REP = {
  tr:["Hata mı gördünüz?","Bu sayfada bir hata bildirin","Ne yanlış?","Doğrusunun kaynağı (bağlantı, isteğe bağlı)","E-postayı hazırla","Vazgeç","Teşekkürler. E-posta uygulamanız açıldı; gönderdiğinizde bilgiyi resmî kaynaktan kontrol edeceğiz.","Bildiriminiz hatayı düzeltmek için kullanılır. Ad, telefon gibi kişisel bilgi yazmayın. E-posta yazarsanız yalnızca size dönüş için kullanılır. Ayrıntı:","Gizlilik","Kapat"],
  en:["Spotted a mistake?","Report a mistake on this page","What is wrong?","Source for the correct information (link, optional)","Prepare the email","Cancel","Thank you. Your email app has opened; once you send it we will check the information against the official source.","Your report is used only to fix the mistake. Do not include personal details such as your name or phone number. If you write an email address, it is used only to reply to you. Details:","Privacy","Close"],
@@ -2305,11 +2305,11 @@ function openReport(){
     const w = d.querySelector("#repwhat").value.trim(); if (!w){ e.preventDefault(); return; }
     const path = location.pathname + (location.hash||""), src = d.querySelector("#repsrc").value.trim();
     const body = "Sayfa / Page: " + location.href + "\nBölüm / Section: " + (document.title||"") + "\nSon kontrol / Last checked: " + repDate() + "\nDil / Language: " + L + "\n\nNe yanlış / What is wrong:\n" + w + (src ? "\n\nKaynak / Source: " + src : "") + "\n";
-    // Tuna 5.12: bildirim site içinden gider (Web3Forms, statik site için form servisi), e-posta iletisim@verotrip.com'a gelir.
+    // Tuna 5.12: bildirim site içinden gider (Web3Forms, statik site için form servisi), e-posta hello@verotrip.com'a gelir.
     // Erişim anahtarı yalnız bu adrese bildirim göndermeye yarar (gizli değil). Gönderilemezse eski yol: e-posta uygulaması.
     e.preventDefault(); if (d.querySelector("#repbot").checked) return;
     const mail = d.querySelector("#repmail").value.trim(), sb = d.querySelector("#repsend"), konu = "[VeroTrip hata] " + path;
-    const mailto = "mailto:iletisim@verotrip.com?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(body);
+    const mailto = "mailto:hello@verotrip.com?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(body);
     const bitti = t => { d.innerHTML = '<div class="repthanks"><p>'+esc(t)+'</p><div class="repact"><button type="button" class="primary" id="repclose">'+esc(rp(9))+'</button></div></div>'; d.querySelector("#repclose").onclick = () => d.close(); };
     sb.disabled = true; sb.textContent = rp2(3);
     const fd = new FormData(); Object.entries({access_key:"b37f8dbb-e681-44c8-8eae-9ad99187eeac", subject:konu, from_name:"VeroTrip hata bildirimi", replyto: mail || undefined, email: mail || undefined,

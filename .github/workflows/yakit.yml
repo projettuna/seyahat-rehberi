@@ -25,4 +25,5 @@ jobs:
           yeni=$(t < veri/araclar/yol-yakit.json)
           canli=$(curl -fsSL -m 30 "https://verotrip.com/veri/araclar/yol-yakit.json?$GITHUB_RUN_ID" | t || echo yok)
           echo "bülten $yeni, canlı $canli" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_REF" != refs/heads/main ]; then echo "main dışında deneme koşusu, yayın başlatılmadı"; exit 0; fi
           [ "$yeni" = "$canli" ] || gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"

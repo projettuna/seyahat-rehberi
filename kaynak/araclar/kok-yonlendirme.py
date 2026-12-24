@@ -4,7 +4,7 @@ Kullanım (depo kökünde): python3 kaynak/araclar/kok-yonlendirme.py [kök]"""
 import os, sys
 K = sys.argv[1] if len(sys.argv) > 1 else '.'
 DILLER = 'tr en de fr nl es it ru ar zh ja'.split()
-ADRES = '''travel-tools trip-budget schengen-90-180 airport-to-city city-pass-calculator digital-arrival-cards europe-vignettes
+ADRES = '''travel-tools travel-map trip-budget schengen-90-180 airport-to-city city-pass-calculator digital-arrival-cards europe-vignettes
 passport-validity visa-free-map visa-free-together schengen-visa-refusal-rates greek-islands-visa-on-arrival world-events
 daily-country open-visa-data guides etias-eta ulkeler sehirler seyahatim dogrulayici kontrol esim ne-degisti'''.split()
 SAYFA = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

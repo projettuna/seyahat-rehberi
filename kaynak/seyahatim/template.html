@@ -432,10 +432,14 @@ function ppVeri(f){
   return null;
 }
 const tx = o => o ? (o[L] || o.en || o.tr || "") : "";
+const gunEk = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+// uyari-motoru.js uygun() ile aynı kural
+const uygun = (k, t) => { const son = t.bit || t.bas; if (typeof k.bitis === "string" && k.bitis < t.bas) return false; if (k.pasaport && !k.pasaport.includes(t.vat || (t.kim === "tr" ? "TR" : ""))) return false;
+  return !!k.kitle || ((t.vat || "") !== (k.ulke || [])[0] && (k.bitis ? k.tarih < son : k.tarih <= son) && k.tarih >= gunEk(new Date().toISOString().slice(0, 10), -60)); };
 function feedFor(t){
   if (!FEED || !FEED.kayitlar) return [];
   const cs = tripCountries(t);
-  return FEED.kayitlar.filter(k => (k.ulke||[]).some(u => u==="*" || cs.includes(u)) && (!k.kitle || k.kitle==="hepsi" || k.kitle===t.kim) && (!k.ulasim || k.ulasim.includes(t.ulasim)) && (!k.bitis || k.bitis >= t.bas))
+  return FEED.kayitlar.filter(k => (k.ulke||[]).some(u => u==="*" || cs.includes(u)) && (!k.kitle || k.kitle==="hepsi" || k.kitle===t.kim) && (!k.ulasim || k.ulasim.includes(t.ulasim)) && uygun(k, t))
     .sort((a,b) => (b.tarih||"").localeCompare(a.tarih||""));
 }
 const srcLine = (u, ad, chk) => '<div class="src">'+(u?'<span>'+esc(U("src"))+IKI()+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(ad || host(u))+'</a></span>':'')+(chk?'<span>'+esc(U("chk"))+IKI()+esc(dfmt(chk))+'</span>':'')+'</div>';
@@ -443,7 +447,7 @@ const go = h => '<a href="'+SITE+h+'" data-rehber="'+h+'" target="_top">'+esc(U(
 
 function secNew(t){
   const its = feedFor(t);
-  const body = its.length ? its.map(k => '<div class="al '+(k.onem==="yuksek"?"risk":"warn")+'"><b>'+esc(cname((k.ulke||[])[0]==="*"?"":k.ulke[0]))+(k.ulke&&k.ulke[0]!=="*"?" · ":"")+esc(tx(k.baslik))+'</b><p>'+esc(tx(k.metin))+'</p>'+srcLine(k.kaynak, k.kaynak_adi)+'<div class="src">'+esc(dfmt(k.tarih))+'</div>'+'</div>').join("") : '<p class="empty">'+esc(U("noNew"))+'</p>';
+  const body = its.length ? its.map(k => '<div class="al '+(k.onem==="yuksek"?"risk":"warn")+'"><b>'+esc(cname((k.ulke||[])[0]==="*"?"":k.ulke[0]))+(k.ulke&&k.ulke[0]!=="*"?" · ":"")+esc(tx(k.baslik))+'</b>'+(tx(k.metin)?'<p>'+esc(tx(k.metin))+'</p>':'')+srcLine(k.kaynak, k.kaynak_adi)+'<div class="src">'+esc(dfmt(k.tarih))+'</div>'+'</div>').join("") : '<p class="empty">'+esc(U("noNew"))+'</p>';
   return ['sNew', its.length, its.length ? (its.some(k=>k.onem==="yuksek")?"hot":"w") : "", body, its.length > 0];
 }
 function secVize(t){

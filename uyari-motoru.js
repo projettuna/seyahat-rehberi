@@ -18,6 +18,10 @@ const NT = {
 };
 const fill = (s, o) => Object.entries(o).reduce((a, [k, v]) => a.split("{" + k + "}").join(v), s);
 const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+// Kural değişikliği kayıtları (pasaport, tarih): yalnız o pasaporta ve gezi bitmeden başlayan kurala. bitis:1 = kuralın son günü; metin = eski kayıtta son geçerli gün.
+const gunEk = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const uygun = (k, t) => { const son = t.bit || t.bas; if (typeof k.bitis === "string" && k.bitis < t.bas) return false; if (k.pasaport && !k.pasaport.includes(t.vat || (t.kim === "tr" ? "TR" : ""))) return false;
+  return !!k.kitle || ((t.vat || "") !== (k.ulke || [])[0] && (k.bitis ? k.tarih < son : k.tarih <= son) && k.tarih >= gunEk(todayStr(), -60)); };
 const daysTo = s => Math.round((new Date(s + "T12:00:00") - new Date(todayStr() + "T12:00:00")) / 864e5);
 
 async function check(env){
@@ -53,7 +57,7 @@ async function check(env){
     for (const it of (feed && feed.kayitlar) || []){
       const k = t.id + ":" + it.id;
       if (seen[k]) continue;
-      const match = (it.ulke || []).some(u => u === "*" || cs.includes(u)) && (!it.kitle || it.kitle === "hepsi" || it.kitle === t.kim) && (!it.ulasim || it.ulasim.includes(t.ulasim)) && (!it.bitis || it.bitis >= t.bas);
+      const match = (it.ulke || []).some(u => u === "*" || cs.includes(u)) && (!it.kitle || it.kitle === "hepsi" || it.kitle === t.kim) && (!it.ulasim || it.ulasim.includes(t.ulasim)) && uygun(it, t);
       if (!match) continue;
       seen[k] = 1;
       if ((it.eklendi || it.tarih || "") < (t.olusturma || "")) continue;
@@ -66,5 +70,5 @@ async function check(env){
   return out;
 }
 
-G.VTMotor = {check, NT, daysTo, todayStr};
+G.VTMotor = {check, uygun, NT, daysTo, todayStr};
 })(typeof self !== "undefined" ? self : window);

@@ -47,14 +47,14 @@ const rehber = new Set(fs.readdirSync(path.join(R, 'veri/ulke-rehber')).filter(f
 // YENİ TÜR EKLEMEDEN ÖNCE: gerçek, sayfaya özgü içerik mi? 11 dilde aynı kalıbı çoğaltan tür eklenmez (8-9.12 spam güncellemesi).
 const TUR = new Set(['', 'pasaport', 'ucus', 'hazirlik', 'fiyat', 'uyarilar', 'etias-eta', 'dogrulayici', 'basvuru', 'vize', 'vize-yesil',
   'konsolosluk', 'konsolosluk-turkiyede', 'seyahatim', 'tavsiye', 'saglik', 'saglik-asi', 'kontrol', 'esim', 'hava', 'hava-grev', 'pratik',
-  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'hakkimizda', 'schengen-90-180', 'visa-free-map', 'visa-free-together', 'open-visa-data', 'digital-arrival-cards', 'passport-validity', 'schengen-visa-refusal-rates', 'daily-country', 'trip-budget', 'world-events', 'travel-tools', 'airport-to-city', 'guides', 'europe-vignettes', 'city-pass-calculator', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
+  'etkinlik', 'dil', 'cerez', 'gizlilik', 'kosullar', 'kunye', 'hakkimizda', 'schengen-90-180', 'visa-free-map', 'travel-map', 'visa-free-together', 'open-visa-data', 'digital-arrival-cards', 'passport-validity', 'schengen-visa-refusal-rates', 'daily-country', 'trip-budget', 'world-events', 'travel-tools', 'airport-to-city', 'guides', 'europe-vignettes', 'city-pass-calculator', 'sehirler', 'rehberler', 'ulkeler', 'havalimani', 'ne-degisti',
   'greek-islands-visa-on-arrival', 'griechische-inseln-visum-bei-ankunft', 'ulke', 'sihirbaz']);
 // tr/en'de dizinde kalan ama 9 dilde çevirisi olmayan türler (gövde yalnız tr/en ya da 11 dilde aynı kalıp).
 // 22.12.2026: vize-yesil (Türk yeşil/gri/siyah pasaportu), basvuru ve dogrulayici (Türkiye'den Schengen başvurusu) yalnız Türkiye'de
 // oturanlar içindir; 9 dilde arama karşılığı yok.
 const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogrulayici', 'guides']);
 // 23.12.2026: 9 dile çevrilen araçlar ve Hakkımızda: dil dizin-dil.json'da bütünüyle açılınca ("de": "*") rehberleriyle birlikte dizine girer.
-const DILLE_ACILAN = new Set(['schengen-90-180', 'visa-free-map', 'visa-free-together', 'digital-arrival-cards', 'schengen-visa-refusal-rates', 'daily-country',
+const DILLE_ACILAN = new Set(['schengen-90-180', 'visa-free-map', 'travel-map', 'visa-free-together', 'digital-arrival-cards', 'schengen-visa-refusal-rates', 'daily-country',
   'trip-budget', 'world-events', 'airport-to-city', 'europe-vignettes', 'city-pass-calculator', 'travel-tools', 'open-visa-data', 'hakkimizda']);
 // Yalnız Türkiye'den çıkanlara ya da Türkiye'deki yerlere göre hazırlanan araçlar (24.12.2026, denetim O5): başka dilden gelen ziyaretçi "sizin için
 // geçerli olmayabilir" perdesiyle karşılaşıyordu. Sayfa açık kalır, yalnız Türkçesi dizindedir. sihirbaz-xx hariç: orada her pasaportun vize durumu var.

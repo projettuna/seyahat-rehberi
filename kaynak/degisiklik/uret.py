@@ -154,4 +154,23 @@ body = CSS + '<h1>VeroTrip on Instagram</h1><p class="seo-lede">The pages behind
 src = open('en/cerez/index.html', encoding='utf-8').read()
 write('ig/index.html', patch(src, '/ig/', 'en', 'VeroTrip on Instagram: latest posts', 'Links to the VeroTrip pages behind our latest Instagram posts.', body, noindex=True))
 
+# 3) Uyarı akışı (/uyarilar.json, 24.12.2026): gezi planı uyarısı (vt.js krBak), eski Seyahatim modülü ve bildirim motoru buradan okur.
+# Yalnız başlık yazılır (dosya her ziyaretçinin önbelleğine iner); ayrıntı takvim sayfasındadır. Tarihi belirsiz ve 90 günden eski kayıt girmez.
+# pasaport yoksa herkes içindir; bitis=1 kuralın son günü demektir. "elle" kayıtlara (kitle alanı olanlar) dokunulmaz.
+SCH = 'AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH'.split()
+ESKI = (datetime.date.today() - datetime.timedelta(90)).isoformat()
+A = json.load(open('uyarilar.json', encoding='utf-8')); A['kayitlar'] = [k for k in A['kayitlar'] if 'kitle' in k]
+for k in A['kayitlar']:
+    if k['kitle'] == 'tr': k['pasaport'] = ['TR']
+for k in KY:
+    if k.get('belirsiz') or k['tarih'] < ESKI: continue
+    r = dict(id=k['id'], tarih=k['tarih'], eklendi=ek[k['id']], ulke=SCH if k['ulke'] == 'EU' else [k['ulke']], onem='orta', modul=k['tur'],
+             baslik={l: baslik(k, l).replace('Соединенн', 'Соединённ') for l in D11}, kaynak=k['kaynaklar'][0]['url'], kaynak_adi=k['kaynaklar'][0]['ad'])
+    ps = KIM.get(k['id']) or (k['p'] if k['p'] != '*' else None)
+    if ps: r['pasaport'] = ps
+    if k.get('kal') in ('v', 'k') or k['id'] in ('cn-parmak-2027-12', 'do-pasaport-2027-12'): r['bitis'] = 1
+    A['kayitlar'].append(r)
+A['guncelleme'] = max(son_kontrol, A['guncelleme'])
+open('uyarilar.json', 'w', encoding='utf-8').write(json.dumps(A, ensure_ascii=False, separators=(',', ':')).replace('{"id"', '\n{"id"') + '\n')
+
 print('ne-degisti:', len(KY), 'kayıt (', len(KY) - len(D['kayitlar']), 'vize verisinden ), 11 dil; ig:', len(IG['gonderiler']), 'gönderi')

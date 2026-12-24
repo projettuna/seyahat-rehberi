@@ -6,6 +6,8 @@ from ortak import sayfa, sitemap, tum, iki, D11, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'travel-tools'
 ARAC = [
+    ('travel-map', {'tr': ('Seyahat haritam', 'Gittiğiniz ve gideceğiniz ülkeleri işaretleyin, haritanızı görsel olarak paylaşın.'),
+                    'en': ('My travel map', 'Mark the countries you have visited and plan to visit, and share your map as an image.')}),
     ('daily-country', {'tr': ('Günün ülkesi', 'Her gün bir ülke, altı tahmin. Vize kuralı, priz tipi, harita ve gezilecek yer ipuçlarıyla bulun, sonucunuzu arkadaşlarınızla paylaşın.'),
                       'en': ('Country of the day', 'One country a day, six guesses. Find it with clues from visa rules, plugs, the map and places to visit, then share your result.')}),
     ('schengen-90-180', {'tr': ('Schengen 90/180 gün hesaplayıcı', 'Schengen bölgesinde vizesiz ya da kısa süreli vizeyle kalanlar için: giriş-çıkış tarihlerini girin, seçtiğiniz tarihte son 180 günde kaç gün kullandığınızı ve daha kaç gün kalabileceğinizi görün. Hesap, AB Schengen Sınırlar Kodu Madde 6 ve Avrupa Komisyonu kullanım kılavuzundaki örneklerle doğrulandı.'),

@@ -13,7 +13,7 @@ T = {
   desc="VeroTrip'i kim yapıyor, vize ve gezi bilgisini hangi resmî kaynaklardan alıyor, nasıl güncel tutuyor ve nasıl para kazanıyor.",
   ana="Ana sayfa", bolumler=[
   ("Biz kimiz", ["VeroTrip (verotrip.com), İstanbul'da Tuna Coşkun'un yürüttüğü bağımsız bir seyahat rehberidir. Hiçbir devlet kurumu, büyükelçilik, konsolosluk ya da vize aracı kurumuyla bağlantımız yoktur; vize başvurusu almayız, randevu satmayız.",
-    'İletişim: <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a> · adres ve diğer bilgiler <a href="/tr/kunye/">Künye</a> sayfasında.']),
+    'İletişim: <a href="mailto:hello@verotrip.com">hello@verotrip.com</a> · adres ve diğer bilgiler <a href="/tr/kunye/">Künye</a> sayfasında.']),
   ("Bilgiyi nereden alıyoruz", ["Vize ve giriş kuralları resmî kaynaklardan gelir: ülkelerin dışişleri ve göç idaresi sayfaları, Avrupa Birliği mevzuatı (EUR-Lex), büyükelçilik sayfaları. Gezilecek yerler, ulaşım ve fiyatlar için ülkelerin resmî turizm kurumlarını, ulaşım işletmecilerini ve müze/işletme sayfalarını kullanırız.",
     "Rehberdeki her bilginin yanında kaynağının bağlantısı ve son kontrol tarihi durur. Resmî kaynağını bulamadığımız bilgiyi yayımlamayız ya da açıkça \"doğrulanacak\" diye işaretleriz. Başka sitelerin puanlarını, yorumlarını ve fotoğraflarını kopyalamayız; fotoğraflar açık lisanslıdır ve sahibi yazılır."]),
   ("Nasıl güncel tutuyoruz", ["Kullandığımız resmî kaynak sayfaları her gün otomatik olarak okunur; içeriği değişen sayfa işaretlenir ve bilgi yeniden kontrol edilir. Bağlantılar düzenli olarak taranır.",
@@ -25,7 +25,7 @@ T = {
   desc="Who runs VeroTrip, which official sources our visa and travel information comes from, how we keep it up to date and how we make money.",
   ana="Home", bolumler=[
   ("Who we are", ["VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun in İstanbul. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.",
-    'Contact: <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a> · address and other details on the <a href="/en/kunye/">imprint</a> page.']),
+    'Contact: <a href="mailto:hello@verotrip.com">hello@verotrip.com</a> · address and other details on the <a href="/en/kunye/">imprint</a> page.']),
   ("Where our information comes from", ["Visa and entry rules come from official sources: foreign ministry and immigration authority pages, European Union law (EUR-Lex) and embassy pages. For sights, transport and prices we use national tourism boards, transport operators and the venues' own pages.",
     "Every fact in a guide shows a link to its source and the date we last checked it. If we cannot find an official source, we do not publish the fact or we clearly mark it as unverified. We do not copy ratings, reviews or photos from other sites; photos are openly licensed and credited."]),
   ("How we keep it up to date", ["The official source pages we use are read automatically every day; a page whose content changed is flagged and the fact is checked again. Links are scanned regularly.",
@@ -45,7 +45,7 @@ def yap(l):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t['ana'], "item": f"https://verotrip.com/{l}/"}, {"@type": "ListItem", "position": 2, "name": t['baslik'], "item": f"https://verotrip.com/{l}/hakkimizda/"}]},
         {"@type": "AboutPage", "@id": f"https://verotrip.com/{l}/hakkimizda/", "url": f"https://verotrip.com/{l}/hakkimizda/", "name": t['baslik'], "description": t['desc'], "inLanguage": l, "dateModified": BUGUN,
-         "about": {"@type": "Organization", "name": "VeroTrip", "url": "https://verotrip.com/", "email": "iletisim@verotrip.com", "founder": {"@type": "Person", "name": "Tuna Coşkun"}}}]}
+         "about": {"@type": "Organization", "name": "VeroTrip", "url": "https://verotrip.com/", "email": "hello@verotrip.com", "founder": {"@type": "Person", "name": "Tuna Coşkun"}}}]}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + '</script>', s, count=1, flags=re.S)
     s = re.sub(r'window\.VT_PAGE=\{[^<]*\};', lambda m: 'window.VT_PAGE=' + json.dumps({"path": f"/{l}/hakkimizda/", "key": "__yok", "title": t['title']}, ensure_ascii=False) + ';', s, count=1)
     govde = f'<article class="seo"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a></nav><h1>{html.escape(t["baslik"])}</h1>' + ''.join(

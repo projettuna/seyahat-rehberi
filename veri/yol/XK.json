@@ -80,6 +80,22 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -89,8 +105,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Çekme halatı da zorunlu.",
-   "en": "A tow rope is compulsory too."
+   "tr": "Yelek ve çekme halatı ANWB'nin listesinde var, ÖAMTC'ninkinde yok; ikisini de araçta bulundurun.",
+   "en": "ANWB lists the vest and a tow rope as compulsory, ÖAMTC does not; carry both."
   }
  },
  "alkol": {
@@ -104,8 +120,8 @@
  },
  "kis": {
   "metin": {
-   "tr": "15 Kasım–15 Mart arasında dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Ocak 2026'dan beri yaz lastiği ve zincir yetmiyor.",
-   "en": "From 15 November to 15 March, winter tyres with at least 4 mm of tread are compulsory on all four wheels. Since January 2026, summer tyres plus chains are no longer enough."
+   "tr": "15 Kasım–15 Mart arasında dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Ocak 2026'dan beri yaz lastiği ve zincir yetmiyor. ÖAMTC'ye göre araçta kar zinciri de bulunmalı.",
+   "en": "From 15 November to 15 March, winter tyres with at least 4 mm of tread are compulsory on all four wheels. Since January 2026, summer tyres plus chains are no longer enough. ÖAMTC says you must carry snow chains too."
   },
   "bas_ay": 11,
   "bit_ay": 3,

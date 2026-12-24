@@ -72,5 +72,71 @@
    "sayfa_tarihi": "2024-09-18"
   },
   "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "kaynak": {
+    "ad": "Lihtenştayn Karayolu Trafik Yasası (SVG) md. 38",
+    "url": "https://www.gesetze.li/konso/pdf/1978018000?version=30",
+    "sayfa_tarihi": "2025-06-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kirmizi",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Kırmızı ışıkta geçmek.",
+    "en": "Running a red light."
+   },
+   "ceza": {
+    "tr": "200 CHF",
+    "en": "CHF 200"
+   },
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/liechtenstein/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak yasak.",
+    "en": "Holding a phone while driving is banned."
+   },
+   "ceza": {
+    "tr": "80 CHF",
+    "en": "CHF 80"
+   },
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/liechtenstein/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "kis": {
+  "metin": {
+   "tr": "Kış lastiği zorunlu değil. Ama kış koşullarında yaz lastiğiyle trafiği aksatan ceza alabilir. Zincir levhası olan yolda zincir zorunlu.",
+   "en": "Winter tyres are not compulsory, but you can be fined if you hold up traffic on summer tyres in wintry conditions. Where a sign requires snow chains, you must fit them."
+  },
+  "kaynak": {
+   "ad": "ANWB: Lihtenştayn",
+   "url": "https://www.anwb.nl/vakantie/liechtenstein/reisvoorbereiding/verkeersregels"
+  },
+  "kontrol": "2026-12-25"
  }
 }

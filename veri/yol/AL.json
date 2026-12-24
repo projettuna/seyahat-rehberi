@@ -16,8 +16,8 @@
    "otoyol": 110
   },
   "not": {
-   "tr": "Yeni bazı otoyol kesimlerinde 130, levhaya bakın.",
-   "en": "Some newer motorway sections allow 130; follow the signs."
+   "tr": "Yeni bazı otoyol kesimlerinde 130, levhaya bakın. Ehliyeti iki yıldan yeni olanlarda şehir dışı 80, otoyol 90.",
+   "en": "Some newer motorway sections allow 130; follow the signs. With under two years' experience: 80 outside towns, 90 on motorways."
   },
   "kaynak": {
    "ad": "ANWB: Arnavutluk",
@@ -53,6 +53,42 @@
    "kaynak": {
     "ad": "ÖAMTC: Arnavutluk",
     "url": "https://www.oeamtc.at/laenderinfo/albanien/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "thumane-kashar",
+   "tur": "gise",
+   "ad": {
+    "tr": "Thumanë–Kashar otoyolu",
+    "en": "Thumanë–Kashar motorway"
+   },
+   "arac": {
+    "araba": 250,
+    "moto": 170
+   },
+   "birim": "ALL",
+   "kaynak": {
+    "ad": "Tolls.eu: Arnavutluk",
+    "url": "https://www.tolls.eu/albania"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "llogara",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Llogara Tüneli",
+    "en": "Llogara Tunnel"
+   },
+   "arac": {
+    "araba": 250,
+    "moto": 100
+   },
+   "birim": "ALL",
+   "kaynak": {
+    "ad": "Tolls.eu: Arnavutluk",
+    "url": "https://www.tolls.eu/albania"
    },
    "kontrol": "2026-12-25"
   }
@@ -92,6 +128,22 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -101,8 +153,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "ANWB'ye göre yedek ampul de zorunlu; xenon ya da LED farda gerekmez. Motosiklette ilk yardım çantası ve yelek de zorunlu.",
-   "en": "ANWB says spare bulbs are compulsory too, except with xenon or LED lights. Motorcycles must also carry a first-aid kit and a vest."
+   "tr": "ANWB'ye göre yedek ampul de zorunlu; xenon ya da LED farda gerekmez.",
+   "en": "ANWB says spare bulbs are compulsory too, except with xenon or LED lights."
   }
  },
  "alkol": {
@@ -113,7 +165,12 @@
    "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/albaniensicherheit-216248",
    "sayfa_tarihi": "2026-12-15"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "yeni": 0.0,
+  "metin": {
+   "tr": "Ehliyeti iki yıldan yeni olanlarda sınır sıfır.",
+   "en": "The limit is zero for anyone who has held a licence for under two years."
+  }
  },
  "kis": {
   "metin": {
@@ -141,6 +198,29 @@
     "ad": "Almanya Dışişleri Bakanlığı: Arnavutluk",
     "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/albaniensicherheit-216248",
     "sayfa_tarihi": "2026-12-15"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "yeni-surucu-gece",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Ehliyeti iki yıldan yeni olanlar 24.00–06.00 arasında tek başına araç kullanamaz; yanlarında en az üç yıllık ehliyeti olan biri bulunmalı.",
+    "en": "Anyone who has held a licence for under two years may not drive alone between midnight and 6am; someone with at least three years' experience must be with them."
+   },
+   "ceza": {
+    "tr": "5.000–15.000 ALL ve ehliyetin bir ay geri alınması",
+    "en": "ALL 5,000–15,000 and a one-month licence suspension"
+   },
+   "ceza_kaynak": {
+    "ad": "Shqiptarja",
+    "url": "https://shqiptarja.com/lajm/hyjne-ne-fuqi-ndryshimet-e-kodit-rrugor-heqje-patente-nese-kapesh-2-here-i-dehur-ne-timon-kufizime-te-reja-per-shoferet-e-rinj-gjoba-me-te-larta"
+   },
+   "kaynak": {
+    "ad": "Slovenya hükümeti: Arnavutluk'ta yeni trafik kuralları",
+    "url": "https://www.gov.si/novice/2026-08-19-poostrene-kazni-za-prometne-prekrske-v-albaniji/",
+    "sayfa_tarihi": "2026-08-19"
    },
    "kontrol": "2026-12-25"
   }

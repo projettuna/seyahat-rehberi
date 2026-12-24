@@ -17,5 +17,58 @@
    "ad": "Monako Trafik Kanunu md. 11",
    "url": "https://legimonaco.mc/code/code-route/?V=pdf&contentName=code-route+%282026-02-21%29.pdf"
   }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "kaynak": {
+   "ad": "Monako 1.320 sayılı Yasa",
+   "url": "https://journaldemonaco.gouv.mc/Journaux/2006/Journal-7781/Loi-n-1.320-du-6-novembre-2006-relative-a-l-abaissement-du-taux-legal-d-alcoolemie"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Monako",
+   "url": "https://www.oeamtc.at/laenderinfo/monaco/"
+  },
+  "kontrol": "2026-12-25"
  }
 }

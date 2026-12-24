@@ -26,8 +26,8 @@
   "tip": "karma",
   "vinyet": false,
   "metin": {
-   "tr": "Bazı otoyollarda gişe var, vinyet yok. Dublin çevresindeki M50'de gişe yok: ücret geçişten sonra ödenir. Yabancı plakalı araç da öder.",
-   "en": "Some motorways have toll booths, and there is no vignette. The M50 around Dublin has no booths: you pay after driving. Cars with foreign plates pay too."
+   "tr": "Bazı otoyollarda gişe var, vinyet yok. Dublin çevresindeki M50'de gişe yok: ücret geçişten sonra ödenir. Yabancı plakalı araç da öder. M50'de motosiklet ücretsiz.",
+   "en": "Some motorways have toll booths, and there is no vignette. The M50 around Dublin has no booths: you pay after driving. Vehicles with foreign plates pay too. Motorcycles use the M50 for free."
   },
   "kaynak": {
    "ad": "Transport Infrastructure Ireland",
@@ -44,7 +44,8 @@
     "en": "M50 (Dublin), unregistered car"
    },
    "arac": {
-    "araba": 3.8
+    "araba": 3.8,
+    "moto": 0
    },
    "birim": "EUR",
    "bas": "2026-01-01",

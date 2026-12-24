@@ -16,8 +16,8 @@
    "otoyol": 130
   },
   "not": {
-   "tr": "Şehir içinde sınır 40 ya da 50, levhaya bakın. Ehliyeti iki yıldan yeni olanlarda şehir dışı 60, ekspres yol 80, otoyol 100.",
-   "en": "In towns the limit is 40 or 50; follow the signs. With under two years' experience: 60 outside towns, 80 on expressways, 100 on motorways."
+   "tr": "Şehir içinde sınır 40 ya da 50, levhaya bakın. Ehliyeti iki yıldan yeni olanlarda ve 21 yaşından küçüklerde şehir dışı 60, ekspres yol 80, otoyol 100.",
+   "en": "In towns the limit is 40 or 50; follow the signs. With under two years' experience, or under the age of 21: 60 outside towns, 80 on expressways, 100 on motorways."
   },
   "kaynak": {
    "ad": "ÖAMTC: Kuzey Makedonya",
@@ -72,6 +72,14 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -81,8 +89,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Çekme halatı ya da çubuğu da zorunlu. Yangın söndürücü yalnız gazlı araçta gerekir. Motosiklette yelek de zorunlu.",
-   "en": "A tow rope or bar is compulsory too. Only gas-powered cars need a fire extinguisher. Motorcycles must also carry a vest."
+   "tr": "Çekme halatı ya da çubuğu da zorunlu. Yangın söndürücü yalnız gazlı araçta gerekir.",
+   "en": "A tow rope or bar is compulsory too. Only gas-powered cars need a fire extinguisher."
   }
  },
  "alkol": {
@@ -138,6 +146,80 @@
    "kaynak": {
     "ad": "ÖAMTC: Kuzey Makedonya",
     "url": "https://www.oeamtc.at/laenderinfo/nordmazedonien/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "gecis": [
+  {
+   "id": "uskup-gevgelija",
+   "tur": "gise",
+   "ad": {
+    "tr": "Üsküp–Gevgelija (Yunanistan sınırı), beş gişe",
+    "en": "Skopje–Gevgelija (Greek border), five toll stations"
+   },
+   "arac": {
+    "araba": 360,
+    "moto": 220
+   },
+   "birim": "MKD",
+   "kaynak": {
+    "ad": "Kuzey Makedonya Devlet Yolları",
+    "url": "https://roads.org.mk/en/toll-system/toll-rates/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "uskup-kumanova",
+   "tur": "gise",
+   "ad": {
+    "tr": "Üsküp–Kumanova (Sırbistan yönü), iki gişe",
+    "en": "Skopje–Kumanovo (towards Serbia), two toll stations"
+   },
+   "arac": {
+    "araba": 100,
+    "moto": 60
+   },
+   "birim": "MKD",
+   "kaynak": {
+    "ad": "Kuzey Makedonya Devlet Yolları",
+    "url": "https://roads.org.mk/en/toll-system/toll-rates/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "uskup-gostivar",
+   "tur": "gise",
+   "ad": {
+    "tr": "Üsküp–Gostivar, dört gişe",
+    "en": "Skopje–Gostivar, four toll stations"
+   },
+   "arac": {
+    "araba": 140,
+    "moto": 80
+   },
+   "birim": "MKD",
+   "kaynak": {
+    "ad": "Kuzey Makedonya Devlet Yolları",
+    "url": "https://roads.org.mk/en/toll-system/toll-rates/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "uskup-kadrifakovo",
+   "tur": "gise",
+   "ad": {
+    "tr": "Üsküp–Kadrifakovo (İştip yönü), üç gişe",
+    "en": "Skopje–Kadrifakovo (towards Štip), three toll stations"
+   },
+   "arac": {
+    "araba": 160,
+    "moto": 90
+   },
+   "birim": "MKD",
+   "kaynak": {
+    "ad": "Kuzey Makedonya Devlet Yolları",
+    "url": "https://roads.org.mk/en/toll-system/toll-rates/"
    },
    "kontrol": "2026-12-25"
   }

@@ -42,7 +42,9 @@ for n in range(0, len(L), 8):
         if bas.get(v[0]):
             q = api("commons.wikimedia.org", titles="File:" + bas[v[0]].replace("_", " "), **BILGI)
             c += [u for x in (q.get("pages") or {}).values() if "imageinfo" in x for u in [uygun(x)] if u]
-        for ct in v[1:]:
+        # "?kelimeler": gerçek kategori adları aramayla bulunur
+        kt = [y for x in v[1:] for y in ([z["title"][9:] for z in (api("commons.wikimedia.org", list="search", srnamespace=14, srlimit=5, srsearch=x[1:]).get("search") or [])] if x[0] == "?" else [x])]
+        for ct in kt:
             if len(c) < 4: c += [u for u in kategori(ct) if u["ad"] not in {y["ad"] for y in c}][:4 - len(c)]
         S[k] = [u["ad"] for u in c]; d.text((2, r * 186 + 2), "%s | %s" % (k, "wiki+" if bas.get(v[0]) else "yalniz kategori"), fill="red")
         for j, u in enumerate(c):

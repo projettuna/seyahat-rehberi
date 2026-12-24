@@ -173,6 +173,7 @@ a{color:var(--link);overflow-wrap:anywhere}
   </main>
 </div>
 <script>
+const BOS = () => /^(zh|ja)/.test(document.documentElement.lang) ? "" : " ";  // Çince ve Japoncada sayı ile birim bitişik
 const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 D.paketler = D.paketler.filter(p => !p.gizli); // gizli: kaynağı doğrulanmamış satır, Kalite onayına kadar gösterilmez
@@ -199,9 +200,9 @@ const fmt = v => L === "tr" ? nf(v, 0) + " TL" : "$" + nf(v / D.kur.USD, v / D.k
 function pk(p){
   const S = D.saglayici[p.s], t = tl(p);
   const data = p.gb ? p.gb + " GB" : U("sinirsiz");
-  const facts = [`<span class="big">${esc(data)}</span>`, `<span>${p.gun ? p.gun + " " + esc(U("gun")) : esc(U("gunyok"))}</span>`];
+  const facts = [`<span class="big">${esc(data)}</span>`, `<span>${p.gun ? p.gun + BOS() + esc(U("gun")) : esc(U("gunyok"))}</span>`];
   if (p.dk) facts.push(`<span>${p.dk} ${esc(U("dk"))} · ${p.sms} ${esc(U("sms"))}</span>`);
-  if (p.ulke) facts.push(`<span>${p.ulke} ${esc(U("ulke"))}</span>`);
+  if (p.ulke) facts.push(`<span>${p.ulke}${BOS()}${esc(U("ulke"))}</span>`);
   const yerel = (L === "tr") === (p.para === "TRY");  // kaynak para birimi gösterim para birimiyle aynı mı
   const price = p.fiyat == null ? `<b>–</b><small>${esc(U("fiyatyok"))}</small>`
     : `<b>${yerel ? esc(money(p)) : "≈ " + esc(fmt(t))}</b>` + (yerel ? "" : `<small>${esc(money(p))}</small>`) + (p.gb ? `<small>≈ ${esc(fmt(t/p.gb))}/GB</small>` : "");

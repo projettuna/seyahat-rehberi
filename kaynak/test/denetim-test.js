@@ -41,7 +41,7 @@ const TV=(()=>{const j=oku('kaynak/rehber/ulkeler-ozet.json').ulkeler;return Obj
 TV.forEach((i,k)=>{const s='ulke-'+i.toLowerCase()+'/';isle('DE','/tr/'+s,['C','D'],390);const L=DILLER[1+k%(DILLER.length-1)];if(var_(L+'/'+s+'index.html'))isle(null,'/'+L+'/'+s,['D'])});
 
 // D-F: hedef ülke Fransa seçiliyken genel sayfalar. Türk pasaportu her dilde; pasaportsuz ve ABD tr/en'de.
-const IZ_SAYFA=['','esim/','pratik/','dil/','hava/','hava-grev/','saglik/','hazirlik/','ucus/','uyarilar/','travel-tools/','hakkimizda/'];
+const IZ_SAYFA=['','esim/','pratik/','dil/','hava/','hava-grev/','saglik/','hazirlik/','ucus/','uyarilar/','travel-tools/','travel-map/','hakkimizda/'];
 for(const L of DILLER)for(const y of IZ_SAYFA)if(var_(L+'/'+y+'index.html'))for(const P of L==='tr'||L==='en'?['TR','US',null]:['TR'])isle(P,'/'+L+'/'+y,['F']);
 // Ülke adı 11 dilde; yalnız ülkenin adından ibaret satır (ülke kartı, seçici, pasaport çipi) ve "Pasaport: Türkiye → …" satırı serbesttir. Türkçe sayfadaki lira çevrimi kaynağını (TCMB) yazar.
 const IZ=/T[üu]rk(?!men|s (?:and|&))|Turqu|Turch(?!ese)|Турц|турец|تركي|土耳其|トルコ|(?<![\p{L}])(?:BTK|MGM|HGS|KVKK)(?![\p{L}])|[İI]stanbul|Estambul|Стамбул|إسطنبول|伊斯坦布尔|イスタンブール/u;

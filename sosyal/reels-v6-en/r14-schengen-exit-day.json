@@ -1,0 +1,52 @@
+[
+ {
+  "type": "hook",
+  "d": 2.6,
+  "img": "at",
+  "top": "Your Schengen exit day counts",
+  "old": "1 night",
+  "sw": 560,
+  "big": "2 days",
+  "note": "Entry day and exit day both count",
+  "q": "Do you count nights?"
+ },
+ {
+  "type": "list",
+  "d": 4.6,
+  "img": "at",
+  "label": "Counting",
+  "title": "Count days, not nights",
+  "tl": 2,
+  "items": [
+   {
+    "t": "Entry day is day 1"
+   },
+   {
+    "t": "Exit day counts as a full day"
+   },
+   {
+    "t": "In and out the same day",
+    "v": "1 day"
+   }
+  ]
+ },
+ {
+  "type": "bar",
+  "d": 4.4,
+  "img": "be",
+  "label": "The rule",
+  "what": "Max 90 days in any 180",
+  "chips": [
+   {
+    "t": "The 180 days move with every day"
+   }
+  ]
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com/schengen-90-180",
+  "text": "Check your dates before you book",
+  "fs": 76
+ }
+]

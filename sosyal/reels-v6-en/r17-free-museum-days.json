@@ -1,0 +1,67 @@
+[
+ {
+  "type": "hook",
+  "d": 2.4,
+  "img": "orsay",
+  "top": "Free museum days in Europe",
+  "big": "€0",
+  "fs": 300,
+  "note": "They come back every month",
+  "q": "Big museums, free entry. When?"
+ },
+ {
+  "type": "stat",
+  "d": 3.2,
+  "img": "orsay-saat",
+  "label": "First Sunday",
+  "num": "€0",
+  "fs": 220,
+  "what": "Musée d'Orsay, Paris",
+  "note": "Booking required",
+  "noteTop": 990
+ },
+ {
+  "type": "list",
+  "d": 4,
+  "img": "kolezyum",
+  "label": "First Sunday",
+  "title": "Rome",
+  "items": [
+   {
+    "t": "Colosseum, Forum, Palatine",
+    "note": "At the desk, first come"
+   },
+   {
+    "t": "Pantheon",
+    "note": "Free entry, queue at the entrance"
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "d": 3.6,
+  "img": "vatikan-muzeleri",
+  "label": "Last Sunday",
+  "num": "09:00–14:00",
+  "fs": 150,
+  "what": "Vatican Museums, free",
+  "note": "Last entry 12:30",
+  "noteTop": 990
+ },
+ {
+  "type": "stat",
+  "d": 3.4,
+  "img": "british-museum",
+  "label": "Every open day",
+  "num": "€0",
+  "fs": 220,
+  "what": "British Museum, London<br>Permanent collection",
+  "note": "Closed 24–26 December"
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "City guides and prices"
+ }
+]

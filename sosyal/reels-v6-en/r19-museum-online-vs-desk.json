@@ -1,0 +1,86 @@
+[
+ {
+  "type": "hook",
+  "d": 2.6,
+  "img": "orsay",
+  "top": "Musée d'Orsay, Paris",
+  "old": "€16",
+  "big": "€14",
+  "sw": 345,
+  "note": "Online €16, at the desk €14",
+  "q": "Is buying online always cheaper?"
+ },
+ {
+  "type": "list",
+  "d": 3.2,
+  "img": "accademia",
+  "pos": "right center",
+  "label": "Florence",
+  "title": "Galleria dell'Accademia",
+  "note": "The desk is cheaper",
+  "items": [
+   {
+    "t": "Online",
+    "v": "€27",
+    "note": "Museum's own website"
+   },
+   {
+    "t": "At the desk",
+    "v": "€23"
+   }
+  ]
+ },
+ {
+  "type": "list",
+  "d": 3.2,
+  "img": "khm",
+  "label": "Vienna",
+  "top": 556,
+  "tl": 2,
+  "title": "Kunsthistorisches Museum",
+  "note": "Online is cheaper",
+  "items": [
+   {
+    "t": "Online",
+    "v": "€22",
+    "note": "Museum's own website"
+   },
+   {
+    "t": "At the desk",
+    "v": "€24"
+   }
+  ]
+ },
+ {
+  "type": "list",
+  "d": 4,
+  "img": "vatikan-muzeleri",
+  "label": "From 1 January 2027",
+  "title": "Vatican Museums",
+  "note": "Online skips the ticket line",
+  "items": [
+   {
+    "t": "Online",
+    "v": "€22 + €5",
+    "note": "Museum's own website"
+   },
+   {
+    "t": "At the desk",
+    "v": "€22"
+   }
+  ]
+ },
+ {
+  "type": "solid",
+  "d": 3.6,
+  "fs": 96,
+  "top": 560,
+  "text": "Check the official site first. Sold out? Compare authorised sellers."
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "City guides and prices"
+ }
+]

@@ -1,0 +1,63 @@
+[
+ {
+  "type": "hook",
+  "d": 2.4,
+  "img": "be",
+  "top": "Schengen: the rule in 20 seconds",
+  "big": "90/180",
+  "fs": 250,
+  "q": "Can you stay 6 months in Europe?"
+ },
+ {
+  "type": "bar",
+  "d": 4.4,
+  "img": "be",
+  "label": "The rule",
+  "what": "Max 90 days in any 180-day period",
+  "chips": [
+   {
+    "t": "Count back 180 days from each day"
+   }
+  ]
+ },
+ {
+  "type": "list",
+  "d": 4,
+  "img": "de",
+  "label": "Scope",
+  "title": "29 countries count together",
+  "tl": 2,
+  "items": [
+   {
+    "t": "25 EU members + 4 non-EU"
+   },
+   {
+    "t": "Cyprus and Ireland: not Schengen"
+   }
+  ]
+ },
+ {
+  "type": "list",
+  "d": 4,
+  "img": "at",
+  "label": "Exceptions",
+  "title": "Not covered by the rule",
+  "tl": 2,
+  "items": [
+   {
+    "t": "EU residence permit or long-stay visa"
+   },
+   {
+    "t": "Short-stay visa: check the sticker",
+    "note": "It can allow fewer than 90 days"
+   }
+  ]
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com/schengen-90-180",
+  "text": "Count your days with the free calculator",
+  "fs": 76
+ }
+]

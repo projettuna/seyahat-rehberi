@@ -1,0 +1,74 @@
+[
+ {
+  "type": "hook",
+  "d": 2.4,
+  "img": "pt",
+  "top": "3 days in Lisbon: the costs you can't skip",
+  "big": "3 days",
+  "fs": 230,
+  "q": "What do 3 days in Lisbon really cost?"
+ },
+ {
+  "type": "stat",
+  "d": 3.6,
+  "img": "pt",
+  "label": "Tourist tax",
+  "num": {
+   "pre": "€",
+   "val": 4
+  },
+  "what": "Per person, per night, over 13",
+  "note": "Up to 7 nights",
+  "noteTop": 1050
+ },
+ {
+  "type": "stat",
+  "d": 4.2,
+  "img": "pt",
+  "label": "Transport",
+  "num": {
+   "pre": "€",
+   "val": 7.25,
+   "dec": 2
+  },
+  "what": "24-hour Carris/Metro, airport metro included",
+  "chips": [
+   {
+    "t": "Navegante card, once",
+    "v": "€0.50"
+   }
+  ]
+ },
+ {
+  "type": "list",
+  "d": 4.4,
+  "img": "pt",
+  "label": "Sights",
+  "title": "Three main tickets",
+  "items": [
+   {
+    "t": "Jerónimos Monastery",
+    "v": "€18"
+   },
+   {
+    "t": "Belém Tower",
+    "v": "€15"
+   },
+   {
+    "t": "São Jorge Castle",
+    "v": "€17"
+   }
+  ]
+ },
+ {
+  "type": "solid",
+  "d": 2.4,
+  "text": "Jerónimos and Belém Tower are closed on Mondays"
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "Lisbon guide and PDF"
+ }
+]

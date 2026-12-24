@@ -1,0 +1,75 @@
+[
+ {
+  "type": "hook",
+  "d": 2.4,
+  "img": "cz",
+  "top": "3 days in Prague: the fixed costs",
+  "big": "3 days",
+  "fs": 230,
+  "q": "What do 3 days in Prague really cost?"
+ },
+ {
+  "type": "stat",
+  "d": 4.2,
+  "img": "cz",
+  "label": "Transport",
+  "num": {
+   "val": 340,
+   "post": " CZK"
+  },
+  "what": "72-hour public transport ticket in the app",
+  "note": "CZK 350 on paper",
+  "chips": [
+   {
+    "t": "Airport to metro, 90 minutes",
+    "v": "46 CZK"
+   }
+  ]
+ },
+ {
+  "type": "list",
+  "d": 4.6,
+  "img": "cz",
+  "label": "Sights",
+  "title": "The big three tickets",
+  "items": [
+   {
+    "t": "Prague Castle, main circuit",
+    "v": "450 CZK"
+   },
+   {
+    "t": "Jewish Museum",
+    "v": "600 CZK",
+    "note": "Closed on Saturdays"
+   },
+   {
+    "t": "Old Town Hall and Clock",
+    "v": "350 CZK"
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "d": 3.8,
+  "img": "cz",
+  "label": "Alternative",
+  "num": {
+   "val": 3300,
+   "post": " CZK"
+  },
+  "what": "Prague Visitor Pass, 72 hours",
+  "chips": [
+   {
+    "t": "Transport plus 70+ places",
+    "note": "Free entry or a discount"
+   }
+  ]
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com/trip-budget",
+  "text": "Work out your own trip budget",
+  "fs": 84
+ }
+]

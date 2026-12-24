@@ -214,6 +214,7 @@ const modulMetni = () => {
           const y = id => { const e = document.getElementById(id); return e ? e.textContent : ''; }, al = id => { const e = document.getElementById(id); return e ? e.getAttribute('aria-label') || '' : ''; };
           // .pg = yalnız yazdırma/PDF için gizli kopya: ikinci <h1> ve aynı metnin tekrarı olmasın (sayfa açılınca vt.js yeniden kurar)
           v.querySelectorAll('script,.pcover,.pg').forEach(s => s.remove());
+          v.querySelectorAll('select.ppyers option:not([value=""])').forEach(o => o.remove());  // 200 ülkelik liste her sayfaya yazılmaz; vt.js açılışta doldurur
           v.querySelectorAll('.ilk60 li').forEach(li => { const b = li.querySelector('b'); if (b && /^\d{1,2}[:.]\d{2}/.test(b.textContent.trim())) li.remove(); });
           return {tur: c.contains('statik') ? 'statik' : c.contains('mod') ? 'mod' : 'view', view: v.innerHTML, harf: v.innerText.replace(/\s+/g, '').length,
             menu: g('menu'), menuAd: al('menu'), footnav: g('footnav'), footbrand: g('footbrand'), foot: g('foot'), skip: y('skip'), bsl: g('bsl'), ara: y('hqlbl'), dil: y('langlbl'), hb: al('hburger')};

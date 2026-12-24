@@ -69,6 +69,14 @@ jobs:
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
           (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
           NODE_PATH=/tmp/pw/node_modules node kaynak/seo/dizin.js . http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY"
+      # Ülke ve şehir sayfalarının kendi paylaşım görseli (24.12.2026): ~1.560 JPEG, ~130 MB, ~1–2 dk. Üretim düşerse yayın durmaz;
+      # görseli üretilemeyen sayfada genel VeroTrip görseli kalır. Yukarıdaki adımın Playwright'ını ve sunucusunu kullanır.
+      - name: Paylaşım görselleri
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          NODE_PATH=/tmp/pw/node_modules timeout 420 node kaynak/yayin/paylasim.js uret http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY" || true
+          node kaynak/yayin/paylasim.js yama | tee -a "$GITHUB_STEP_SUMMARY"
       # IndexNow (22.12.2026): canlıdaki sürüme göre içeriği değişen adresleri bul; bildirim aşağıdaki "bildir" işinde, yayın canlıya çıkınca.
       - name: Değişen sayfalar
         run: |

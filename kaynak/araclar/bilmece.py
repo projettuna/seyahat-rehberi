@@ -9,7 +9,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'; SLUG = 'daily-country'
 J = lambda p: json.load(open(f'{R}/{p}', encoding='utf-8'))
 G = {c: [[v / 10 for v in r] for r in rs] for c, rs in J('veri/ulkeler-110m.json').items()}  # dosyada derece x 10
 V = J('veri/araclar/vize-harita.json'); TZ = J('veri/tz.json')['pts']
-VP = ['US', 'IN', 'ZA', 'TR', 'BR']
+VP = ['US', 'IN', 'ZA', 'BR', 'JP']  # pasaport seçilmemişse gösterilen; seçiliyse yalnız o pasaport (istemcide)
 def vize(p, c):
     for b in V['p'].get(p, '').split():
         b = b.split('|'); m = re.match(r'^([A-Z]+)([a-z])$', b[0])
@@ -89,7 +89,10 @@ function ciz(){var b=bitti(),n=b?5:Math.min(5,T.length+1),h="";for(var i=0;i<n;i
 function son(){if(!bitti()||S.son===NO)return;var k=T.indexOf(C)>=0;S.oyun=(S.oyun||0)+1;if(k)S.bil=(S.bil||0)+1;S.seri=k?(S.son===NO-1?(S.seri||0)+1:1):0;S.son=NO}
 el("gb-form").addEventListener("submit",function(e){e.preventDefault();if(!D||bitti())return;var q=sd(el("gb-g").value),c;if(!q)return;Object.keys(D.m).forEach(function(k){if(sd(ad(k))===q||k==="TR"&&(q==="turkey"||q==="turkiye"))c=k});
  if(!c){el("gb-uy").textContent=U.yok;return}if(T.indexOf(c)>=0){el("gb-uy").textContent=U.var;return}el("gb-uy").textContent="";el("gb-g").value="";T.push(c);S.no=NO;S.t=T;son();yazS();ciz();if(bitti())el("gb-son").scrollIntoView({block:"start"});else el("gb-g").focus()});
+function pp(){try{return(JSON.parse(localStorage.getItem("vt-rota")||"{}").from||"").toUpperCase()}catch(e){return""}}
+function vz(t,c){var a=(t||"").split(" ");for(var i=0;i<a.length;i++){var b=a[i].split("|"),m=/^([A-Z]+)([a-z])$/.exec(b[0]);if(m&&m[1]===c&&!b.slice(2).some(function(z){return z}))return m[2]}}
 fetch("/veri/araclar/bilmece.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;C=D.sira[(NO-1)%D.sira.length];K=D.ulke[C];S=oku();if(S.no===NO&&S.t)T=S.t;
+ var P=pp();K.v=P?[]:K.v;if(P&&P!==C)fetch("/veri/araclar/vize-harita.json").then(function(r){return r.ok?r.json():{}}).then(function(h){var v=vz((h.p||{})[P],C);if(v){K.v=[[P,v]];ciz()}}).catch(function(){});
  el("gb-l").innerHTML=Object.keys(D.m).map(ad).sort(function(a,b){return a.localeCompare(b,L)}).map(function(a){return'<option value="'+esc(a)+'">'}).join("");ciz()}).catch(function(){el("gb-ip").textContent=U.hata})})();</script>'''
 for l, t in T.items():
     u = t['ui']; js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__L__', json.dumps(LOC[l])).replace('__Y__', json.dumps(yerler(l), ensure_ascii=False, separators=(',', ':')) if l in D9 else 'null').replace('__KM__', json.dumps({'ru': 'км', 'ar': 'كم'}.get(l, 'km'), ensure_ascii=False))

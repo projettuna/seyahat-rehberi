@@ -95,7 +95,10 @@ function ciz(){var b=bitti(),n=b?5:Math.min(5,T.length+1),h="";for(var i=0;i<n;i
 function son(){if(!bitti()||S.son===NO)return;var k=T.indexOf(C)>=0;S.oyun=(S.oyun||0)+1;if(k)S.bil=(S.bil||0)+1;S.seri=k?(S.son===NO-1?(S.seri||0)+1:1):0;S.son=NO}
 el("gb-form").addEventListener("submit",function(e){e.preventDefault();if(!D||bitti())return;var q=sd(el("gb-g").value),c;if(!q)return;Object.keys(D.m).forEach(function(k){if(sd(ad(k))===q||k==="TR"&&(q==="turkey"||q==="turkiye"))c=k});
  if(!c){el("gb-uy").textContent=U.yok;return}if(T.indexOf(c)>=0){el("gb-uy").textContent=U.var;return}el("gb-uy").textContent="";el("gb-g").value="";T.push(c);S.no=NO;S.t=T;son();yazS();ciz();if(bitti())el("gb-son").scrollIntoView({block:"start"});else el("gb-g").focus()});
+function pp(){try{return(JSON.parse(localStorage.getItem("vt-rota")||"{}").from||"").toUpperCase()}catch(e){return""}}
+function vz(t,c){var a=(t||"").split(" ");for(var i=0;i<a.length;i++){var b=a[i].split("|"),m=/^([A-Z]+)([a-z])$/.exec(b[0]);if(m&&m[1]===c&&!b.slice(2).some(function(z){return z}))return m[2]}}
 fetch("/veri/araclar/bilmece.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;C=D.sira[(NO-1)%D.sira.length];K=D.ulke[C];S=oku();if(S.no===NO&&S.t)T=S.t;
+ var P=pp();K.v=P?[]:K.v;if(P&&P!==C)fetch("/veri/araclar/vize-harita.json").then(function(r){return r.ok?r.json():{}}).then(function(h){var v=vz((h.p||{})[P],C);if(v){K.v=[[P,v]];ciz()}}).catch(function(){});
  el("gb-l").innerHTML=Object.keys(D.m).map(ad).sort(function(a,b){return a.localeCompare(b,L)}).map(function(a){return'<option value="'+esc(a)+'">'}).join("");ciz()}).catch(function(){el("gb-ip").textContent=U.hata})})();</script></article></div>
 <div class="wrap" id="shell"><main id="view" tabindex="-1"></main></div>
 <div class="wrap modwrap" id="modhost" hidden></div>

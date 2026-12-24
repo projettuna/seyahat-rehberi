@@ -295,20 +295,6 @@ URL:https://verotrip.com/fr/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Philippines: entrée sans visa jusqu’au 15 janvier 2027 (Chine)
-DESCRIPTION:Pour le tourisme et les affaires. Le régime\, en vigueur dep
- uis le 16 janvier 2026\, vaut un an \; vérifiez la suite avant le voyage
- . Séjour de 14 jours maximum.\nPasseports concernés: Chine\nSource offi
- cielle: https://ph.china-embassy.gov.cn/lsfw/202601/t20260122_11843596.ht
- m\nDernière vérification: 22 décembre 2026
-URL:https://verotrip.com/fr/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -379,6 +365,19 @@ DESCRIPTION:Exemption unilatérale du 15 février 2026 au 15 février 202
  .gov.az/en/category/visa/visa-free-countries\nDernière vérification: 22
   décembre 2026
 URL:https://verotrip.com/fr/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Philippines: entrée sans visa jusqu’au 30 juin 2027 (Taïwan)
+DESCRIPTION:L'exemption est valable jusqu'au 30 juin 2027. Séjour de 14 
+ jours maximum.\nPasseports concernés: Taïwan\nSource officielle: https:
+ //www.boca.gov.tw/cp-37-220-9f130-1.html\nDernière vérification: 22 dé
+ cembre 2026
+URL:https://verotrip.com/fr/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -581,6 +580,22 @@ DESCRIPTION:Sans visa jusqu’à 30 jours avec un passeport chinois ordin
  fficielle: http://en.kremlin.ru/acts/news/80315\nDernière vérification:
   22 décembre 2026
 URL:https://verotrip.com/fr/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Philippines: entrée sans visa jusqu’au 15 janvier 2028 (Chine)
+DESCRIPTION:Pour le tourisme et les affaires\, sans prolongation possible
+ . Entrée uniquement par les aéroports de Manille (NAIA) et de Mactan-Ce
+ bu. Le régime est valable jusqu'au 15 janvier 2028. Séjour de 14 jours 
+ maximum.\nPasseports concernés: Chine\nSource officielle: https://www.to
+ urism.gov.ph/dot/news/statement-of-the-department-of-tourism-on-the-exten
+ sion-of-visa-free-entry-for-chinese-nationals/\nDernière vérification: 
+ 22 décembre 2026
+URL:https://verotrip.com/fr/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

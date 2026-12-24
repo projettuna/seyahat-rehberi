@@ -287,20 +287,6 @@ URL:https://verotrip.com/de/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Philippinen: visumfreie Einreise bis 15. Januar 2027 (China)
-DESCRIPTION:Für Tourismus und Geschäftsreisen. Die Regelung gilt seit d
- em 16. Januar 2026 für ein Jahr\; prüfen Sie vor der Reise\, was danach
-  gilt. Aufenthalt bis zu 14 Tage.\nBetroffene Pässe: China\nAmtliche Que
- lle: https://ph.china-embassy.gov.cn/lsfw/202601/t20260122_11843596.htm\n
- Zuletzt geprüft: 22. Dezember 2026
-URL:https://verotrip.com/de/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -370,6 +356,18 @@ DESCRIPTION:Einseitige Befreiung vom 15. Februar 2026 bis 15. Februar 202
  z/en/category/visa/visa-free-countries\nZuletzt geprüft: 22. Dezember 20
  26
 URL:https://verotrip.com/de/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Philippinen: visumfreie Einreise bis 30. Juni 2027 (Taiwan)
+DESCRIPTION:Die Befreiung gilt bis zum 30. Juni 2027. Aufenthalt bis zu 1
+ 4 Tage.\nBetroffene Pässe: Taiwan\nAmtliche Quelle: https://www.boca.gov
+ .tw/cp-37-220-9f130-1.html\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -568,6 +566,21 @@ DESCRIPTION:Mit einem gewöhnlichen chinesischen Reisepass bis zu 30 Tage
  Quelle: http://en.kremlin.ru/acts/news/80315\nZuletzt geprüft: 22. Dezem
  ber 2026
 URL:https://verotrip.com/de/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Philippinen: visumfreie Einreise bis 15. Januar 2028 (China)
+DESCRIPTION:Für Tourismus und Geschäftsreisen\, nicht verlängerbar. Ei
+ nreise nur über die Flughäfen Manila (NAIA) und Mactan-Cebu. Die Regelu
+ ng gilt bis 15. Januar 2028. Aufenthalt bis zu 14 Tage.\nBetroffene Päss
+ e: China\nAmtliche Quelle: https://www.tourism.gov.ph/dot/news/statement-
+ of-the-department-of-tourism-on-the-extension-of-visa-free-entry-for-chin
+ ese-nationals/\nZuletzt geprüft: 22. Dezember 2026
+URL:https://verotrip.com/de/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

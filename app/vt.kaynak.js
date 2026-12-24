@@ -714,7 +714,7 @@ const MFA_TR = "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uyg
 const mfaH = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (Math.imul(x, 33) ^ s.charCodeAt(i)) >>> 0; return x.toString(16); };
 const mfaAd = () => L==="tr" ? "T.C. Dışişleri Bakanlığı" : "Ministry of Foreign Affairs of Türkiye";
 const ppGun = {tr:"her {b} günde en çok {a} gün",en:"{a} days in any {b}-day period",de:"{a} Tage innerhalb von {b} Tagen",fr:"{a} jours sur toute période de {b} jours",nl:"{a} dagen binnen elke periode van {b} dagen",es:"{a} días en cualquier periodo de {b} días",it:"{a} giorni in qualsiasi periodo di {b} giorni",ru:"{a} дней в любой период {b} дней",ar:"{a} يوماً خلال أي فترة {b} يوماً",zh:"任意{b}天内最多{a}天",ja:"{b}日間のうち最長{a}日"};  // "90 / 180" ilk kez gelene anlamsızdı (denetim Ü6, 24.12.2026)
-const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+\s*yıl$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)*365}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? fmt(ppGun[L]||ppGun.en,{a:v.split("/")[0], b:v.split("/")[1]}) : (L==="tr" ? v : null);
+const ppStay = v => !v ? null : typeof v==="object" ? (v.gun ? fmt(uu("rtDays"),{n:v.gun}) : null) : /^\d+\s*gün$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)}) : /^\d+\s*yıl$/i.test(v) ? fmt(uu("rtDays"),{n:parseInt(v,10)*365}) : /^\d+$/.test(v) ? fmt(uu("rtDays"),{n:v}) : /^\d+\/\d+$/.test(v) ? fmt(ppGun[L]||ppGun.en,{a:v.split("/")[0], b:v.split("/")[1]}) : L==="tr" ? v : (x => x && x[1] ? fmt(ppGun[L]||ppGun.en,{a:x[0], b:x[1]}) : x ? fmt(uu("rtDays"),{n:x[0]}) : null)(sureN(v));
 // Kaynak satırı: cevap pasaportun kendi dışişlerinden alındıysa (hedefin listesi okunamayan ülkeler) listenin ilki değil o bakanlık yazılır.
 const DISISLERI = {GB:"www.gov.uk/foreign-travel-advice",US:"travel.state.gov",CA:"travel.gc.ca",IT:"viaggiaresicuri.it",DE:"auswaertiges-amt.de",FR:"diplomatie.gouv.fr",ES:"exteriores.gob.es"};
 // Kaynakta "pasaport" listesi varsa o kaynak yalnız o pasaportların cevabına aittir (ör. AB vize muafiyeti anlaşmaları).
@@ -764,23 +764,36 @@ async function rtStatus(f, t){
   if (g.length) r.stay = [r.stay].concat(g).filter(Boolean).join(" · ");
   return r;
 }
+// Kalış sınırı sayı olarak [gün, dönem]: yazılmış cümleden okunmaz ("her 180 günde en çok 90 gün" 180, "Bitiş 31.12.2026" 31, Dışişleri'nin "180 günde 90 gün"ü 180 sanılıyordu, 24.12.2026).
+const sureN = v => { if (!v) return null; if (typeof v==="object") return v.gun ? [+v.gun, +v.donem||0] : null; const x = String(v).trim(), d = /^(\d+) günde (\d+) gün$/i.exec(x), m = /^(\d+)(?:\s*\/\s*(\d+)|\s*(gün|hafta|ay|yıl))?$/i.exec(x); return d ? [+d[2], +d[1]] : m ? [m[1]*({hafta:7, ay:30, "yıl":365}[(m[3]||"").toLowerCase()]||1), +m[2]||0] : null; };
+// Seyahat tarihindeki kural: gezi, kuralın bittiği günden sonra başlıyorsa sıradaki kural ("sonra"); o da yoksa kural belli değildir (yok:1), bugünkü kural söylenmez.
+const rtGun = (r, b) => { if (!r || r.same || !r.d) return r; const s = r.s;
+  if (r.ge && b>r.ge) return s && b>=s.gecerli_baslangic && !(s.gecerli_bitis && b>s.gecerli_bitis) ? {...r, d:s.durum, belge:s.durum==="on_izin"?belgeAd(s.not):null, sn:sureN(s.sure), gb:s.gecerli_baslangic, ge:s.gecerli_bitis, s:null, yeni:1} : {...r, yok:1};
+  return r.gb && b<r.gb ? {...r, yok:1} : r; };
+// Ekrandan bağımsız gezi hesabı: pasaport, hedef, giriş ve çıkış günü -> kayıt yoksa null; yoksa {r, gun, kesin, durum, sinir, donem, uyar, biter, sonra, kaynak, not}.
+// kesin:false ise o tarihte geçerli kural bilinmiyor demektir; durum null gelir, bugünkü kural r.d'dedir. uyar: süre sınıra sığıyor mu (sınır yoksa null). biter: kural gezi bitmeden sona eriyorsa o gün.
+const VIZELI = ["vize","evize","kosullu_evize"];
+async function geziVize(pf, iso, b, e){
+  const r = pf && pf!==iso ? rtGun(await rtStatus(pf, iso), b) : null; if (!r || !r.d || r.same) return null;
+  const gun = Math.round((Date.parse(e)-Date.parse(b))/864e5)+1, k = !r.yok, sn = k && !VIZELI.includes(r.d) && r.d!=="serbest" ? r.sn : null;
+  return {r, gun, kesin:k, durum:k ? r.d : null, sinir:sn ? sn[0] : null, donem:sn ? sn[1] : 0, uyar:sn ? gun<=sn[0] : null, biter:k && r.ge && r.ge<e ? r.ge : null, sonra:r.s||null, kaynak:r.src||[], not:r.txt||null}; }
 async function rtStatus0(f, t){
   if (f===t) return {same:1};
   const o = ULKE.ulkeler[t] || {}, of = ULKE.ulkeler[f] || {};
   // vt dördüncü öğe 1 (23.12.2026): ikinci resmî kaynak var; not ve kaynak pasaport/TR.json'dan gelir, Dışişleri cümlesi ülke sayfasında alıntı kalır.
-  if (f==="TR" && TRV(o) && !TRV(o)[3]) { const v = TRV(o); return {d:v[0], belge:v[0]==="on_izin"?belgeAd(v[2]):null, stay:ppStay(v[1]), txt:L==="tr"?(v[2]||null):null, src:[mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3}; }
+  if (f==="TR" && TRV(o) && !TRV(o)[3]) { const v = TRV(o); return {d:v[0], belge:v[0]==="on_izin"?belgeAd(v[2]):null, stay:ppStay(v[1]), sn:sureN(v[1]), txt:L==="tr"?(v[2]||null):null, src:[mfaAd(),"https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa"], date:ULKE.son_kontrol, e:3}; }
   if (t==="TR" && of.vg){ const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler.TR, jj = fn && await rtGet("rotalar/"+fn+".json"), pp = (jj && jj.pasaportlar && jj.pasaportlar[f]) || {};
     // Bakanlığın İngilizce metni sayfanın dilinde; metin değiştiyse (özet tutmazsa) İngilizcesi alıntı olarak kalır.
     const cj = L!=="en" && of.vg[2] ? await rtGet("mfa-ceviri/"+L+".json") : null, cv = cj && cj.g && cj.g[mfaH(of.vg[2])];
-    return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, txt:cv||of.vg[2]||null, txtLang:cv?L:"en", txtNot:cv?cj.ui[0]:null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
+    return {gb:pp.gecerli_baslangic, ge:pp.gecerli_bitis, d:of.vg[0], stay:of.vg[1]?fmt(uu("rtDays"),{n:of.vg[1]}):null, sn:sureN(of.vg[1]), s:pp.sonra, txt:cv||of.vg[2]||null, txtLang:cv?L:"en", txtNot:cv?cj.ui[0]:null, src:[mfaAd(),"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"], date:ULKE.son_kontrol, e:14}; }
   const pr = await ppGet(f), ph = pr && pr.j.hedefler[t];
-  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak, f), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
+  if (ph) return {gb:ph.gecerli_baslangic, ge:ph.gecerli_bitis, d:ph.durum, belge:ph.durum==="on_izin"?belgeAd(ph.not):null, stay:ppStay(ph.sure), sn:sureN(ph.sure), s:ph.sonra, txt:nL(ph), src:pvSrc(pr.ix, ph.kaynak, f), date:ph.k||(pr.ix.kontrol||{})[ph.kaynak]||pr.j.son_kontrol, e:ph.kaynak==="turk-vatandaslari"?3:45};
   const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[t];
   if (!fn) return null;
   const j = await rtGet("rotalar/"+fn+".json"), p = j && j.pasaportlar && j.pasaportlar[f];
   if (!p) return null;
   const k = kaynakSec(j.kaynaklar, f) || {};
-  return {gb:p.gecerli_baslangic, ge:p.gecerli_bitis, d:p.durum, belge:p.durum==="on_izin"?belgeAd(p.not||p):null, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
+  return {gb:p.gecerli_baslangic, ge:p.gecerli_bitis, sn:sureN(p.sure), s:p.sonra, d:p.durum, belge:p.durum==="on_izin"?belgeAd(p.not||p):null, stay:p.sure?(/^\d+$/.test(p.sure)?fmt(uu("rtDays"),{n:p.sure}):/^\d+\/\d+$/.test(p.sure)?p.sure.replace("/"," / "):(L==="tr"?p.sure:null)):null, txt:nL(p), note:j.not_genel?(j.not_genel[L]||null):null, src:[k.ad||"", k.url||""], date:j.son_kontrol, e:45};
 }
 // Öne çıkan ülke rozetleri YALNIZ seçilen pasaporta göre (pasaport hiçbir şeyden tahmin edilmez, Türkçe dahil).
 // Pasaport yoksa rozet yerine gizli yer tutucu; verisi olmayan rotada nötr "Bilgi yakında".
@@ -972,18 +985,19 @@ async function gzCiz(bx){
   const t = tdGet(), o = bx.querySelector(".gzo"), iso = bx.dataset.iso, id = bx.dataset.id, pf = RS.from || "", b = t.b, e = t.e, an = [L,iso,id,pf,trTur(),b,e].join("|");
   if (bx.dataset.an===an) return; bx.dataset.an = an; const no = ++gzSira; bx.classList.toggle("dolu", !!(b && e && e>=b));
   if (!b || !e || e<b){ o.innerHTML = ""; return; }
-  const [U0, Y0, PG, r] = await Promise.all([rtGet("gezi-ozet.json"), rtGet("ziyaret.json"), rtGet("araclar/pasaport-gecerlilik.json"), pf && pf!==iso ? rtStatus(pf, iso) : null]);
-  if (no!==gzSira || !bx.isConnected || !U0) return; const u = U0[L] || U0.en, RH = urh(iso), Z = RH.zengin || {}, bugun = gzI(new Date()), n = Math.round((gzD(e)-gzD(b))/864e5)+1, li = [], ev = [];
+  const [U0, Y0, PG, gv] = await Promise.all([rtGet("gezi-ozet.json"), rtGet("ziyaret.json"), rtGet("araclar/pasaport-gecerlilik.json"), geziVize(pf, iso, b, e)]);
+  if (no!==gzSira || !bx.isConnected || !U0) return; const u = U0[L] || U0.en, RH = urh(iso), Z = RH.zengin || {}, bugun = gzI(new Date()), r = gv && gv.r, n = Math.round((gzD(e)-gzD(b))/864e5)+1, li = [], ev = [];
   const ek = (ik, bas, g) => li.push('<li>'+ico(ik)+'<div><h3>'+esc(bas)+'</h3>'+g+'</div></li>'), P = x => '<p>'+x+'</p>', kay = (url, ad) => '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(ad)+'</a>';
   if (!pf) ek("pasaport", uu("secVisa"), P(ppSec("ppmetin")));
-  else if (r && r.d && !r.same){ let g = P(stPill(r.d, r.belge)), sm = /(\d+)(?:\s*\/\s*(\d+))?/.exec(String(r.stay||"").split(" · ")[0]), sch = SCH29.includes(iso);
-    if (r.d==="vize" && sch){ const ilk = gzAy(b, -6), son = gzGun(b, -15); g += P(esc(bugun>son ? fmt(u.bg,{b:gzF(son)}) : bugun>=ilk ? fmt(u.bb,{b:gzF(son)}) : fmt(u.ba,{a:gzF(ilk), b:gzF(son)}))); if (ilk>bugun) ev.push([ilk, u.vb+IK()+cName(iso)]); if (son>=bugun) ev.push([son, u.vn+IK()+cName(iso)]);
+  else if (gv){ const gk = r.src && r.src[1] ? '<p class="gzk">'+kay(r.src[1], r.src[0]||u.of)+'</p>' : ''; let g = r.yok ? '<p class="gzu">'+esc(u.yk)+'</p>'+P((r.gb && b<r.gb ? esc((GB_L[L]||GB_L.en)+" "+gzF(r.gb)) : esc((GE_L[L]||GE_L.en)+" "+gzF(r.ge)))+IK()+stPill(r.d, r.belge))+gk : P(stPill(r.d, r.belge)), sch = SCH29.includes(iso);
+    if (r.yok); else if (r.yeni) g += (r.txt ? '<p class="gzu">'+esc(r.txt)+'</p>' : '')+gk;
+    else if (r.d==="vize" && sch){ const ilk = gzAy(b, -6), son = gzGun(b, -15); g += P(esc(bugun>son ? fmt(u.bg,{b:gzF(son)}) : bugun>=ilk ? fmt(u.bb,{b:gzF(son)}) : fmt(u.ba,{a:gzF(ilk), b:gzF(son)}))); if (ilk>bugun) ev.push([ilk, u.vb+IK()+cName(iso)]); if (son>=bugun) ev.push([son, u.vn+IK()+cName(iso)]);
       g += '<p class="gzk">'+kay("https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0810-20240628", "EU Visa Code")+'</p>'; }
-    else if (["vize","evize","kosullu_evize","on_izin"].includes(r.d)) g += P(esc(u.vg));
-    if (sm && +sm[1] && !["vize","evize","kosullu_evize","serbest"].includes(r.d)){ const m = +sm[1]; g += P(esc(fmt(n<=m ? u.uy : u.uz, {n, m}))+(sm[2]==="180" && sch && n<=m ? ' '+esc(u.on) : '')); }
-    if (r.ge && r.ge<e) g += '<p class="gzu">'+esc(fmt(u.vs,{d:gzF(r.ge)}))+'</p>';
+    else if (VIZELI.concat("on_izin").includes(r.d)) g += P(esc(u.vg));
+    if (gv.sinir){ const m = gv.sinir; g += P(esc(fmt(gv.uyar ? u.uy : u.uz, {n, m}))+(gv.donem===180 && sch && gv.uyar ? ' '+esc(u.on) : '')); }
+    if (gv.biter) g += '<p class="gzu">'+esc(fmt(u.vs,{d:gzF(gv.biter)}))+'</p>'+(r.s && r.txt ? P(esc(r.txt)) : '');
     g += '<p class="gzk">'+(id ? '<a href="/'+L+'/ulke-'+iso.toLowerCase()+'/#c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</a>' : '<button type="button" class="cvzj" data-jump="c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</button>')+'</p>'; ek("pasaport", uu("secVisa"), g); }
-  { const vr = varisKay(iso, pf, r && r.d); if (vr) ek("hazirlik", (VRS_UI[L]||VRS_UI.en).t, varisIc(vr)); }
+  { const vr = varisKay(iso, pf, gv && gv.durum); if (vr) ek("hazirlik", (VRS_UI[L]||VRS_UI.en).t, varisIc(vr)); }
   { const q = PG && pf && pf!==iso ? gzPas(PG, pf, iso, b, e) : null; if (q && (q.m || q.k.ab)) ek("guven", u.pa, P(esc(q.k.nt ? q.k.nt[L]||q.k.nt.en : q.k.ab ? u.pk : fmt(u.pt,{d:gzF(q.m)})+(q.k.y10 ? ' '+u.py : '')))+(!q.k.nt && !q.k.ab && pf!=="GB" && /www\.gov\.uk\/foreign/.test(q.k.url) ? P(esc(u.gb)) : '')+(!q.k.nt ? kmlk(pf, iso) : '')+'<p class="gzk">'+kay(q.k.url, u.of)+(q.k.ab ? '' : ' · <a href="/'+L+'/passport-validity/?c='+iso+'">'+esc(u.pb)+' '+dAr()+'</a>')+'</p>'); }
   { const ik = (RH.pratik||{}).iklim, ay = []; if (ik && (ik.aylar||[]).length===12){ for (let x = b.slice(0,8)+"01"; x<=e && ay.length<3; x = gzAy(x, 1)) ay.push(x);
       const kb = (Z.bolgeler||[]).find(z=>String(z.ad_en||"").split(" (")[0]===ik.sehir), c = kb ? cityAd(kb) : String(ik.sehir||cName(iso)).replace(/ \(.*/,""), st = ay.map(x=>{ const m = ik.aylar[+x.slice(5,7)-1]; return m && m.max!=null && m.min!=null ? P('<b>'+esc(fmt(u.hv,{c, m:gzF(x,{month:"long"}), x:Math.round(m.max), y:Math.round(m.min)}))+'</b>'+(m.yagis!=null ? '<br>'+esc(fmt(u.yg,{r:Math.round(m.yagis)})) : '')) : ""; }).join("");

@@ -6,7 +6,8 @@ altındaki hedef için özet üretilmez (eksik veri sayı gibi görünmesin).
 Son kontrol tarihi hedefin kendi dosyasından (veri/rotalar/<hedef>.json son_kontrol) gelir; pasaport dosyasının tarihi başka hedeflerin tarihiyle karışıyordu.
 Yayında ve testte kaynak/yayin/ad-hash.js kendiliğinden çalıştırır, veri değişince elle koşmak gerekmez.
 Kullanım: python3 kaynak/seo/vize-ozet.py <depo>"""
-import json, glob, os, re, sys, collections
+import json, glob, os, re, sys, collections, datetime
+BUGUN = datetime.date.today().isoformat()
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 POP = ["US","GB","CA","AU","DE","FR","IN","CN","BR","JP","TR","MX"]
 SIRA = ["vizesiz","on_izin","evize","kapida","kosullu_evize","vize","serbest_dolasim","ozel"]
@@ -22,6 +23,10 @@ for f in sorted(glob.glob(f'{R}/veri/pasaport/*.json')):
     if pp in ("index", "KKTC"): continue
     j = json.load(open(f))
     for h, v in (j.get('hedefler') or {}).items():
+        # Üretildiği gün geçerli olan kural: süresi biten sayılmaz, sıradaki kural ("sonra") günü gelince geçer.
+        z = v.get('sonra')
+        if z and z['gecerli_baslangic'] <= BUGUN: v = {**v, 'gecerli_bitis': None, **z}
+        if (v.get('gecerli_bitis') or '9') < BUGUN or (v.get('gecerli_baslangic') or '') > BUGUN: continue
         d = v.get('durum')
         if d not in SIRA or h == pp: continue
         x = D[h]; x["c"][d] += 1; x["t"].append(j.get('son_kontrol') or '')

@@ -1666,6 +1666,8 @@ body:has(#modhost .modon) .wrap.modwrap{max-width:none;padding:0;position:relati
 body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px}
 
 /* Gezi dosyası (24.12.2026): ilk ekran formu */
+/* alt boşluk sahnenin boyundan büyük: bulutlar formun ve bağlantının arkasına girmez */
+.hero.hq.gdhero{padding-bottom:clamp(233px,calc(25vw + 8px),368px)!important}
 .hero.hq.gdhero .hgrid{max-width:1040px}
 .hero.hq.gdhero .lede{max-width:60ch;margin-top:10px}
 .hero.hq.gdhero .hcopy>*{animation:none}
@@ -1714,7 +1716,7 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
  .gdgo{min-height:60px;max-width:210px}.gdek,.gdh{grid-column:1/-1}.gdek span{text-align:end}
 }
 @media (max-width:899px){
- .hero.hq.gdhero{padding-top:384px!important;padding-bottom:186px!important}
+ .hero.hq.gdhero{padding-top:384px!important}
  .hero.hq.gdhero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}.hero.hq.gdhero .lede{font-size:16px;line-height:1.45}
  .hero.hq.gdhero .hello:not(:has(svg)){display:none}
  body:has(.gdhero):not(.navopen) .top .ppchip{display:none!important}
@@ -1761,5 +1763,5 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
 .gdf .gdk input::-webkit-calendar-picker-indicator{margin-inline-start:0}
 @media (max-width:899px){.gdd:has(.gdx) .gdn{padding-inline-end:0}.gdd:has(.gdx) .gds{padding-inline-end:54px}}
 @media (max-width:359px){.gdf .gdk input[type=date]{padding-inline:10px}.gdf .gdk .rtl{inset-inline:10px}}
-@media (max-width:359px){.gdf .gdk input::-webkit-calendar-picker-indicator{display:none}}
+@media (max-width:379px){.gdf .gdk input::-webkit-calendar-picker-indicator{display:none}}
 @media (min-width:900px){.hero.hq.gdhero .hgrid{max-width:1120px}.gdf{grid-template-columns:minmax(0,1fr) minmax(0,2.7fr) auto}.gdd{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}.gdgo{max-width:190px}}

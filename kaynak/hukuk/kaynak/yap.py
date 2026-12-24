@@ -139,7 +139,7 @@ TAKVIM = {
  "zh": "“将行程添加到日历”功能会完全在您的浏览器中，根据您选择的日期和提醒生成日历文件（.ics），并下载到您的设备。这些信息不会发送给我们，也不会被保存；您可以随时删除该文件。",
  "ja": "「旅行をカレンダーに追加」機能は、選択した日付とリマインダーを含むカレンダーファイル（.ics）をすべてブラウザ内で作成し、端末にダウンロードします。この情報は当方に送信・保存されません。ファイルはいつでも削除できます。"}
 out = {"_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
-       "guncelleme": "2026-12-05", "guncelleme_sayfa": {"gizlilik": "2026-12-22"}, "kunye_veri": KUNYE_VERI}
+       "guncelleme": "2026-12-05", "guncelleme_sayfa": {"gizlilik": "2026-12-22", "kosullar": "2026-12-24"}, "kunye_veri": KUNYE_VERI}
 for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", ES), ("it", IT), ("ru", RU), ("ar", AR), ("zh", ZH), ("ja", JA)]:
     d = dict(d); d["cerez_aktarim"] = AKTARIM[l]; d["kunye"] = KUNYE[l]; d["nav"] = dict(d["nav"], kunye=KUNYE[l]["nav"])
     import copy; d["gizlilik"] = copy.deepcopy(d["gizlilik"])

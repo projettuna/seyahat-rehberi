@@ -45,7 +45,7 @@ SEH = [
       y=[["Topkapı Sarayı (kombine, yabancı ziyaretçi)", "Topkapi Palace (combined, foreign visitors)", 2750, None], ["Galata Kulesi (yabancı ziyaretçi)", "Galata Tower (foreign visitors)", 30, None, "EUR"]], n=["ist"]),
  dict(id="dublin", cc="IE", tr="Dublin", en="Dublin", cur="EUR", tek=2, gun={"1": 8, "3": 18}, hav=2.60, vergi=None,
       y=[["İrlanda Ulusal Galerisi", "National Gallery of Ireland", 0, None], ["Guinness Storehouse", "Guinness Storehouse", 14, None], ["Book of Kells (Trinity College)", "Book of Kells (Trinity College)", 21.50, None]], n=["baslangic"]),
- dict(id="floransa", cc="IT", tr="Floransa", en="Florence", cur="EUR", tek=2, gun=None, hav=2, vergi={"kg": 8},
+ dict(id="floransa", cc="IT", tr="Floransa", en="Florence", cur="EUR", tek=2, gun=None, hav=2, vergi={"kg": 8, "en": 3.5},
       y=[["Uffizi Galerisi", "Uffizi Galleries", 29, 30], ["Accademia Galerisi", "Galleria dell'Accademia", 27, None], ["Bargello Müzesi", "Bargello Museum", 12, None]], n=["floransa"]),
 ]
 
@@ -75,7 +75,7 @@ T = {
       "Fiyatlar şehrin para biriminde gösterilir (Prag'da Kč, Budapeşte'de Ft, Londra'da £, İstanbul'da TL). Kur çevirisi yapmıyoruz; bankanın günlük kuru farklı olabilir."]),
     ("Neden otel ve yemek fiyatı vermiyoruz?", ["Otel ve restoran fiyatları tarihe, semte ve tercihe göre çok değişir; resmî bir kaynağı yoktur. Uydurma bir ortalama yerine kendi bulduğun fiyatı yazmanı istiyoruz. Konaklama fiyatına bakmak için şehir rehberindeki konaklama bölümünü kullanabilirsin."])],
   sss=[("Paris'te 3 gün kaça olur?", "Bu araçta Paris'i ve 3 günü seç: Navigo Jour günlük bileti, havalimanı treni ve Louvre/Eyfel giriş ücretleri resmî fiyatlarla toplanır; otel ve yemek tutarını sen eklersin."),
-       ("Fiyatlar güncel mi?", "Her fiyat resmî kaynağından okunmuştur; son kontrol tarihi sayfada yazar. 1 Ocak 2027'de değişeceği açıklanan fiyatlar (ör. Paris metro bileti, Vatikan Müzeleri, Uffizi, Viyana tek bilet, Berlin günlük bilet) gezi tarihin 2027'deyse otomatik kullanılır."),
+       ("Fiyatlar güncel mi?", "Her fiyat resmî kaynağından okunmuştur; son kontrol tarihi sayfada yazar. 1 Ocak 2027'de değişeceği açıklanan fiyatlar gezi tarihin 2027'deyse otomatik kullanılır."),
        ("Şehir kartı almak daha mı ucuz?", "Şehir rehberlerimizde Roma Pass, Lisboa Card, Prague Visitor Pass gibi kartların resmî fiyatları var. Gireceğin yerlerin toplamı kart fiyatını geçiyorsa kart avantajlı olabilir; kartın kapsadığı yerleri resmî sayfasından kontrol et.")],
   sssb="Sık sorulanlar"),
 'en': dict(baslik="Trip budget calculator: European cities", title="Trip Budget Calculator: Paris, Rome, Prague… How Much Do I Need? | VeroTrip",
@@ -98,12 +98,19 @@ T = {
       "Prices are shown in the local currency (Kč in Prague, Ft in Budapest, £ in London, TL in Istanbul). We do not convert currencies; your bank's rate on the day may differ."]),
     ("Why don't you give hotel and food prices?", ["Hotel and restaurant prices change a lot with dates, area and taste, and there is no official source for them. Instead of an invented average, we ask you to enter the price you find. To check accommodation, use the accommodation section of the city guide."])],
   sss=[("How much does 3 days in Paris cost?", "Choose Paris and 3 days here: the Navigo Jour day ticket, the airport train and Louvre/Eiffel Tower admission are added at official prices; you add your hotel and food."),
-       ("Are the prices up to date?", "Every price was read from its official source; the last-checked date is shown on the page. Prices already announced to change on 1 January 2027 (e.g. Paris metro ticket, Vatican Museums, Uffizi, Vienna single ticket, Berlin day ticket) are used automatically if your trip is in 2027."),
+       ("Are the prices up to date?", "Every price was read from its official source; the last-checked date is shown on the page. Prices already announced to change on 1 January 2027 are used automatically if your trip is in 2027."),
        ("Is a city card cheaper?", "Our city guides list official prices for cards such as Roma Pass, Lisboa Card and Prague Visitor Pass. If the places you visit add up to more than the card, it may pay off; check what the card covers on its official page.")],
   sssb="Frequently asked questions")}
 
 T = tum(T)
 for l in D9: T[l]['ui']['adTag'] = REKLAM[l]
+# Sorular seçilen şehre göre (denetim O4, 24.12.2026): Schengen vizesi soruları yalnız Schengen şehirlerinde, müze günü ve şehir kartı yalnız adı geçen şehirlerde;
+# (vergi.en = otel sınıfına göre en düşük tutar) vergi, havalimanı ve günlük bilet soruları tarayıcıda seçilen şehrin fiyatıyla yazılır (sss-secim.json).
+SEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sss-secim.json'), encoding='utf-8'))['butce']
+SCHS = ' '.join(s['id'] for s in SEH if s['cc'] not in ('GB', 'TR', 'IE'))
+def sorular(l):
+    c, t = sss_yukle('c', l), T[l]['sss']
+    return [t[0], c[0], c[1], c[4], t[1], t[2]], ['data-s="paris"', f'data-s="{SCHS}"', f'data-s="{SCHS}"', 'data-s="paris"', '', 'data-s="roma lizbon prag"']
 SIM = dict(EUR='€', GBP='£', CZK='Kč', HUF='Ft', TRY='TL')
 def simge(l):  # tutar kalıpları; TR'de hep sonda, EN'de yalnız € ve £ başta
     return {k: '{x}\u00a0' + v if l == 'tr' or l == 'en' and v not in '€£' else kalip(l, v) for k, v in SIM.items()}
@@ -152,7 +159,14 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  if(s.v)a+=ad("Viator","https://www.viator.com/"+s.v+"-ttd?pid=P00334896&mcid=42383&medium=link&campaign=butce-"+s.id,t(U.via,{s:sad}));
  el("bt-link").innerHTML=a;
  el("bt-kay").innerHTML=s.k.map(function(x){return'<li><a href="'+esc(x.url)+'" rel="noopener" target="_blank">'+esc(x.ad)+'</a></li>'}).join("");
- try{history.replaceState(null,"","?s="+s.id)}catch(e){}}
+ soru(s,f);try{history.replaceState(null,"","?s="+s.id)}catch(e){}}
+// Seçilen şehrin soruları. Londra ve İstanbul'da tek bilet ile günlük tutar aynı türden değil (otobüs/tavan, kartsız geçiş): günlük bilet sorusu yazılmaz.
+function soru(s,f){[].forEach.call(document.querySelectorAll(".arac-sss[data-s]"),function(d){d.hidden=d.getAttribute("data-s").split(" ").indexOf(s.id)<0});
+ var q=[],vg=f("vergi"),hv=f("hav"),g=f("gun");if(g&&typeof g==="object")g=g["1"];
+ if(vg)q.push([U.sss.vs,t(U.sss.vc,{v:vg.kg!=null?t(U.kg,{v:(vg.en?para(vg.en,s.cur)+" – ":"")+para(vg.kg,s.cur)}):t(U.yuzde,{n:new Intl.NumberFormat(L).format(vg.yuzde)})})]);
+ if(hv!=null)q.push([U.sss.hs,t(U.sss.hc,{v:para(hv,s.cur)})]);
+ if(g&&s.id!=="londra"&&s.id!=="istanbul")q.push([U.sss.gs,t(U.sss.gc,{g:para(g,s.cur),t:para(f("tek"),s.cur),n:Math.floor(g/f("tek")+1e-9)+1})]);
+ el("bt-sss").innerHTML=q.map(function(x){return'<details class="arac-sss"><summary>'+esc(t(x[0],{s:s.ad}))+'</summary><p>'+esc(x[1])+'</p></details>'}).join("")}
 ss.onchange=yerler;["bt-g","bt-k","bt-o","bt-m","bt-r","bt-t"].forEach(function(i){el(i).oninput=hesap});el("bt-y").onchange=hesap;el("bt-h").onclick=hesap;
 yerler();
 })();</script>"""
@@ -177,9 +191,9 @@ def govde(l, seh, bk):
             + f'<div class="arac-sonuc" id="bt-sonuc" aria-live="polite"></div><div id="bt-link"></div>'
             + f'<h3>{u["kaynak"]}</h3><ul class="seo-kaynak" id="bt-kay"></ul><p class="seo-not">{u["kontrol"]}: {KONTROL}</p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
-    js = (JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__S__', json.dumps(sehirler(l, seh), ensure_ascii=False, separators=(',', ':')))
+    js = (JS.replace('__UI__', json.dumps({**u, 'sss': {k: v[l] for k, v in SEC.items()}}, ensure_ascii=False)).replace('__S__', json.dumps(sehirler(l, seh), ensure_ascii=False, separators=(',', ':')))
           .replace('__B__', json.dumps(bk, separators=(',', ':'))).replace('__L__', json.dumps(LOC[l])).replace('__CS__', json.dumps(simge(l), ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l)))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('c', l) + [t['sss'][i] for i in (0, 1, 2)], KAYNAK_AD[l]) + js
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sorular(l)[0], KAYNAK_AD[l], sorular(l)[1]) + '<div id="bt-sss"></div>' + js
 
 KAY = kaynaklar()
 for s in SEH:
@@ -198,6 +212,6 @@ for s in SEH: k = KNM[s['cc'] + ':' + s['id']]; s['g'], s['v'] = k.get('g') or '
 bk = [{"u": o['url'], "p": o['yer']['pasaport']} for o in json.load(open(ORT, encoding='utf-8'))['ortaklar']
       if o.get('aktif') and o['id'].startswith('booking-') and o.get('yer', {}).get('pasaport')]
 for l in T:
-    sayfa(R, l, SLUG, T[l], govde(l, SEH, bk), [faq_ld(sss_yukle('c', l) + [T[l]['sss'][i] for i in (0, 1, 2)])])
+    sayfa(R, l, SLUG, T[l], govde(l, SEH, bk), [faq_ld(sorular(l)[0][:5])])
 sitemap(R, SLUG)
 print('11 dil', SLUG, len(SEH), 'şehir,', len(bk), 'Booking bölgesi')

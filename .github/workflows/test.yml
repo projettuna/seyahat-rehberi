@@ -62,6 +62,7 @@ jobs:
           node kaynak/test/ziyaretci-form-test.js || k5=1
           node kaynak/test/yilbasi-test.js || k5=1
           TAM=1 node kaynak/test/varis-test.js || k5=1
+          node kaynak/test/okunur-test.js || k5=1   # okunurluk (24.12): PR'daki örneklemin aynısı, seçim güne göre kayar
           TAM=1 node kaynak/test/tarihli-vize-test.js || k5=1
           cat test-sonuc.md duzen-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
@@ -310,7 +311,9 @@ jobs:
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;
           ozellik)
             node kaynak/test/site-test.js; k=$?
-            cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY" ;;
+            cat test-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+            # Okunurluk (Tuna 24.12): havalimanı kutusunda çift ya da anlamsız başlık yok, uzun metin dar sütuna sıkışmıyor; ülke ve şehir sayfaları, 11 dil, 1280 ve 390 px
+            node kaynak/test/okunur-test.js > okunur.log 2>&1; ko=$?; cat okunur.log; tail -40 okunur.log >> "$GITHUB_STEP_SUMMARY"; k=$(( k || ko )) ;;
           *)
             node kaynak/test/duzen-test.js > duzen.log 2>&1 & d=$!
             node kaynak/test/site-test.js; k1=$?

@@ -507,7 +507,7 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .cjump{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding-block:8px}
 .cblock{scroll-margin-top:72px}
 .pcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;margin:0;background:var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--lift)}
-.pcard>div{background:var(--surface);padding:var(--s4) var(--s5);display:grid;gap:4px;min-width:0}
+.pcard>div{background:var(--surface);padding:var(--s4) var(--s5);display:grid;gap:4px;min-width:0;align-content:start}
 .pcard dt{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
 .pcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .psrc{font-size:var(--t-xs);font-weight:500;margin-inline-start:6px}
@@ -1446,6 +1446,15 @@ body.navopen .top{background:var(--surface)!important}
 .zcepb.zc-r{border-left:4px solid #d9534f}.zcepb.zc-b{border-left:4px solid #2f7fd1}.zcepb.zc-g{border-left:4px solid #2e9e6b}.zcepb.zc-s{border-left:4px solid #e0a23a}
 .zcepl{margin:0;padding-inline-start:1.2em}.zcepg{margin:0;padding:0;list-style:none}.zcepl li,.zcepg li{margin:0 0 6px}
 .zcepb .pcard{margin:6px 0 0}
+.zcepn{margin:0}
+/* Havalimanından şehre: her seçenek kendi satırında; süre ve ücret başlığın altında, açıklama tam genişlikte (24.12.2026). */
+.zhvl{list-style:none;margin:8px 0 0;padding:0}.zhvl li{padding:14px 0;border-top:1px solid var(--line)}.zhvl li:last-child{padding-bottom:4px}
+.zhvl h4{margin:0;font-size:1rem;line-height:1.4}.zhvl p{margin:6px 0 0;max-width:75ch;line-height:1.6}
+.zhvl .zhvm{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:1.05rem;font-weight:700}.zhvm b{font-size:var(--t-xs);font-weight:600;color:var(--muted);margin-inline-end:4px}
+/* Uzun metinli bilgi kartı: başlık solda, metin sağda tam satır; telefonda alt alta. */
+.pcard.pcl{grid-template-columns:minmax(0,1fr)}.pcard.pcl>div{align-content:start}
+.pcard.pcl dd{font-weight:400;line-height:1.6;max-width:75ch}
+@media (min-width:760px){.pcard.pcl>div{grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:4px 24px}}
 @media print{.zcep{display:none}}
 /* PDF yarı boş sayfalar (15.12, Roma PDF'inde 2/3/5. sayfalar): uzun kutular ve şehir bölümünün ilk bloğu bölünebilir; satır, tablo satırı ve kutu başlığı bölünmez. Haritanın +/− düğmeleri baskıda gizli. */
 @media print{
@@ -1488,7 +1497,9 @@ html[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
 body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}body.mod #seoblok h1{font-size:18px}
 /* 1024-1360 px: pasaport çipinde "değiştir" sözcüğü gizlenir, logo menüye binmez, arama ipucu kesilmez (açılır liste aynen çalışır). */
 @media (min-width:1024px) and (max-width:1360px){.top .ppchip:has(+.pptur) :is(.pcd,.pcc){display:none!important}}
-.ilk60 li.gen{grid-column:1/-1}
+.ilk60 li.gen{grid-column:1/-1}.ilk60 li.gen[data-k="acil"]{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;align-items:baseline}.ilk60 li.gen[data-k="acil"]>span{grid-column:1/-1}
+/* PDF: seçeneğin notu dar sütunda değil, tablonun bütün genişliğinde */
+.pg-tab tr.pg-ust>td{border-bottom:0!important;padding-bottom:0;break-after:avoid}.pg-tab tr.pg-not>td{border-top:0!important;padding-top:1px}.pg-tab tr.pg-ust{break-after:avoid}
 .zbil{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;font-size:14px}
 .zbil a{font-weight:600;display:inline-flex;align-items:center;min-height:24px}
 .zsaat{font-size:13px;color:var(--muted,#666)}

@@ -69,6 +69,9 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10), tus 
 
       yer = "arama"; await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); await p.click("#gdul");
       for (const [q, h] of [["newyork","new-york"],["scotland","ulke-gb"],["capetown","cape-town"]]) { await p.fill("#q", q); await p.waitForFunction(h => [...document.querySelectorAll("#results a")].some(a => a.getAttribute("href").includes(h)), h, {timeout:8000}).catch(() => ek('"' + q + '" bulunmuyor')); }
+
+      yer = "gezi formu"; await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); await p.waitForFunction(() => window.vtHz); await p.selectOption(".gdp", "DE"); await p.fill(".gds", "Paris"); await p.waitForSelector('.gdl [role="option"]', {timeout:8000}); await p.press(".gds", "Enter");
+      const uy = async () => { await p.click(".gdgo"); return (await p.innerText("#gdh")).trim(); }, u0 = await uy(); await tarih(".gdb", "0020-07-12"); const u1 = await uy(); if (!u0 || !u1 || u0 === u1 || await p.getAttribute(".gdb", "aria-invalid") !== "true") ek("yılı yarım tarih için ayrı uyarı yok: " + u1);
     } catch (e) { ek(String(e.message).split("\n").slice(0, 3).join(" ")); } await c.close(); };
   const is = DILLER.map((L, i) => [L, i % 2 ? 1280 : 390]); await Promise.all([0,1,2].map(async () => { while (is.length) await bir(...is.shift()); }));
   await b.close(); if (s) s.close(); console.log(hata.length ? "Ziyaretçi testi: " + hata.length + " hata\n" + hata.join("\n") : "Ziyaretçi testi: " + DILLER.length + " dil temiz"); process.exit(hata.length ? 1 : 0);

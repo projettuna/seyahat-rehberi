@@ -95,7 +95,7 @@ def kayit(k, l):
     return h + '</p></section>'
 def write(rel, s):
     os.makedirs(os.path.dirname(rel), exist_ok=True)
-    open(rel, 'w', encoding='utf-8', newline='').write(s)
+    open(rel, 'w', encoding='utf-8', newline='').write(s.replace('Соединенн', 'Соединённ'))
 def kat(s):  # RFC 5545 satır katlama (75 bayt)
     o, b = [], s.encode()
     while len(b) > 73:

@@ -94,7 +94,7 @@ var AY=null;function gun(t){var p=t.split("-"),a=+p[1],g=+p[2];return LG==="zh"|
 var U={"sec": "护照", "secin": "选择您的护照", "durum": {"s": "自由通行", "v": "免签", "k": "落地签证", "o": "电子旅行许可（ETA/ESTA 等）", "e": "电子签证", "c": "附条件电子签证", "x": "需办签证", "z": "特殊情况", "n": "暂无数据"}, "sure": "停留期限", "yil": "1年", "rehber": "国家页面和官方来源", "paylas": "分享链接", "kopya": "链接已复制", "yuk": "地图加载中…", "ozet": "{p}护照：可免签或自由通行前往{v}个国家，可办落地签证{k}个，需电子签证／行前旅行许可{e}个；{x}个国家需办签证。另有{n}个国家我们尚无经核实的数据。", "liste": "国家列表", "bos": "点按地图上的国家。", "veriYok": "关于持此护照前往该国，我们尚无经核实的数据。出行前请查看该国的官方签证页面。", "kontrol": "数据最近核查日期"},L="zh",LG="zh",el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;
 var RENK={s:"#1b7f5a",v:"#2fa36b",k:"#8cc152",o:"#f2b134",e:"#f08a3c",c:"#e8a06b",x:"#d1495b",z:"#8e7cc3"},SIRA="svkoecxz";
 var dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
-function ad(c){if(c==="KKTC")return "北塞浦路斯";try{return dn?dn.of(c):c}catch(e){return c}}
+function ad(c){if(c==="KKTC")return "北塞浦路斯";try{return dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(e){return c}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sure(s){if(!s)return"";if(s==="1y")return U.yil;return gn(s)}
 var GN={"other": "{n}天"};function gn(n){var k="other";try{k=new Intl.PluralRules(L).select(+String(n).split("/").pop())}catch(e){}return(String(n).indexOf("/")<0&&GN[k]||(k==="one"||k==="two"?GN.other:GN[k])||GN.other).replace("{n}",n)}

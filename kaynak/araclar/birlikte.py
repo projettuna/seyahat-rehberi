@@ -46,7 +46,7 @@ T = tum(T)
 JS = r"""<script>(function(){
 var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,K=[["",""],["",""]],M={},SON=null,N=null;
 var PUAN="svoekczx",BUGUN=new Date().toISOString().slice(0,10),dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
-function ad(c){if(c==="KKTC")return __KK__;try{return dn?dn.of(c):c}catch(e){return c}}
+function ad(c){if(c==="KKTC")return __KK__;try{return dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(e){return c}}
 __GN__
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sirala(a){return a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)})}

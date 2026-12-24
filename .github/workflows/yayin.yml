@@ -85,6 +85,11 @@ jobs:
         with: { name: indexnow, path: /tmp/indexnow.json, retention-days: 7 }
       - name: Eski PDF adresleri   # Google dizini adımından sonra: yönlendirme sayfaları dizin ve IndexNow taramasına girmez
         run: node kaynak/rehber/pdf-yonlendir.js | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
+      # Eski HTML ~10 dk daha saklı kalır ve eski dosya adlarını ister: canlıdaki sürümün betik, stil ve modülleri bir yayın daha pakette durur.
+      - name: Önceki sürümün dosyaları
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node kaynak/yayin/onceki.js | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
       # GitHub Pages site paketi üst sınırı 1 GB. Sınır aşılırsa dağıtım düşer; burada neyin büyüdüğü açık yazılsın.
       - name: Paket boyutu
         run: |

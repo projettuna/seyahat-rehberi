@@ -23,6 +23,7 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10), tus 
       await tarih(".sch-b", gun(-20)); await p.click("#sch-hesapla"); if (!await kotu("#sch-sonuc")) ek("çıkış girişten önce, uyarı yok");
       await tarih(".sch-b", gun(-10)); await p.click("#sch-hesapla"); n = await rakam("#sch-sonuc .buyuk"); if (n !== 5) ek("5 günlük kalış yanlış: " + n);
       await p.click("#sch-temizle"); await tarih(".sch-b", gun(-10)); await p.click("#sch-hesapla"); if (!await kotu("#sch-sonuc")) ek("girişi eksik kalışa uyarı yok");
+      for (const k of [".sch-a", "#sch-c"]) { await p.click("#sch-temizle"); await tarih("#sch-c", gun(0)); await tarih(".sch-a", gun(-14)); await tarih(k, "0020-07-12"); await p.click("#sch-hesapla"); if (!await kotu("#sch-sonuc") || await p.$("#sch-sonuc .buyuk")) ek(k + " yılı yarım (0020), yine de hesaplandı"); }
 
       await git("trip-budget");
       for (const [k, m] of [["#bt-o","-50"],["#bt-g","0"],["#bt-g","2.5"],["#bt-g","999"],["#bt-k","-1"]]) { const e = await p.inputValue(k); await yaz(k, m); if (!await kotu("#bt-sonuc") || await p.$("#bt-sonuc table")) ek(k + "=" + m + " kabul edildi"); await p.fill(k, e); }

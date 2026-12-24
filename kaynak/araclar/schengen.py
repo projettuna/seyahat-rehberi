@@ -25,7 +25,7 @@ T = {
   ui=dict(gecmis="Schengen'deki kalışlarınız", giris="Giriş", cikis="Çıkış", ekle="+ Kalış ekle", sil="Sil", kontrol="Kontrol tarihi (bugün ya da planladığınız giriş günü)",
     hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Bu tarihten itibaren kalabileceğiniz",
     pencere="Sayılan dönem: {a} – {b}", enGec="Bu tarihte girerseniz kesintisiz en geç {d} günü çıkmalısınız ({n} gün).", yok="Bu tarihte giremezsiniz: 180 günlük dönemde 90 gün dolu. En erken {d} günü 1 günlük kalış için yeniden girebilirsiniz.",
-    asim="Dikkat: {d} günü 90 gün sınırı aşılmış görünüyor ({n} gün). Tarihleri kontrol edin.", hata="Bir kalışta çıkış tarihi girişten önce.", girisYok="Bir kalışta giriş tarihi eksik.", acik="Çıkış tarihi boş olan kalış, kontrol gününe kadar sürüyor sayıldı.", bos="En az bir kalış girin ya da yalnız kontrol tarihiyle hesaplayın.",
+    asim="Dikkat: {d} günü 90 gün sınırı aşılmış görünüyor ({n} gün). Tarihleri kontrol edin.", hata="Bir kalışta çıkış tarihi girişten önce.", girisYok="Bir kalışta giriş tarihi eksik.", yilHata="Bir tarihin yılı yanlış ya da eksik görünüyor; tarihleri kontrol edin.", acik="Çıkış tarihi boş olan kalış, kontrol gününe kadar sürüyor sayıldı.", bos="En az bir kalış girin ya da yalnız kontrol tarihiyle hesaplayın.",
     cihaz="Tarihler yalnız bu cihazda saklanır; hiçbir yere gönderilmez.",
     ozel="Seçtiğiniz pasaport için AB'nin vize muafiyeti anlaşmasında \"6 ayda 3 ay\" tanımı geçiyor; bu hesap yanıltıcı olabilir. Ülkenin resmî makamına danışın.",
     ikili="Bazı pasaportlar bazı Schengen ülkelerinde ikili anlaşmayla ek kalış hakkına sahip olabilir. Bu yalnız o ülkede geçerlidir, 90. günden önce başvuru gerekir; güncel durumu ilgili ülkenin resmî makamından teyit edin.", ikiliL="Komisyon listesi (son resmî liste 2019)",
@@ -49,7 +49,7 @@ T = {
   ui=dict(gecmis="Your stays in the Schengen Area", giris="Entry", cikis="Exit", ekle="+ Add stay", sil="Remove", kontrol="Control date (today or your planned entry day)",
     hesapla="Calculate", temizle="Clear all", kullanilan="Used in the last 180 days", kalan="You can stay from this date",
     pencere="Period counted: {a} – {b}", enGec="If you enter on this date you must leave by {d} at the latest ({n} days in a row).", yok="You cannot enter on this date: the 90 days in the 180-day period are used up. The earliest date you get a 1-day stay again is {d}.",
-    asim="Warning: the 90-day limit appears to be exceeded on {d} ({n} days). Check your dates.", hata="In one stay the exit date is before the entry date.", girisYok="In one stay the entry date is missing.", acik="A stay without an exit date was counted as lasting until the control date.", bos="Enter at least one stay, or calculate with the control date only.",
+    asim="Warning: the 90-day limit appears to be exceeded on {d} ({n} days). Check your dates.", hata="In one stay the exit date is before the entry date.", girisYok="In one stay the entry date is missing.", yilHata="The year in a date looks wrong or incomplete; check your dates.", acik="A stay without an exit date was counted as lasting until the control date.", bos="Enter at least one stay, or calculate with the control date only.",
     cihaz="Your dates are stored only on this device and are not sent anywhere.",
     ozel="For the passport you selected, the EU visa waiver agreement uses a \"3 months in 6 months\" definition; this calculation may be misleading. Ask the country's official authority.",
     ikili="Some passports may have an extra stay in some Schengen countries under a bilateral agreement. It applies only in that country and must be requested before day 90; confirm the current position with that country's official authority.", ikiliL="Commission list (latest official list: 2019)",
@@ -83,7 +83,10 @@ function satir(a,b){var d=document.createElement("div");d.className="satir sch-s
  d.querySelector(".sil").onclick=function(){d.remove();hesap()};liste.appendChild(d)}
 function oku(){return [].map.call(liste.querySelectorAll(".sch-s"),function(d){return [d.querySelector(".sch-a").value,d.querySelector(".sch-b").value]}).filter(function(x){return x[0]||x[1]})}
 function hesap(){var k=oku(),out=el("sch-sonuc");try{localStorage.setItem(K,JSON.stringify({k:k}))}catch(e){}
- var c=g(el("sch-c").value)||Math.floor(Date.now()/864e5),gun={},hata="",acik=false;
+ var bug=Math.floor(Date.now()/864e5),c=g(el("sch-c").value)||bug,gun={},hata="",acik=false;
+ // Yılı yarım yazılmış (0020) ya da bugünden 10 yıldan uzak tarih hesaba girmez, uyarılır (24.12.2026: "0 gün kalabilirsiniz" diyordu)
+ function uzak(n){return n!=null&&Math.abs(n-bug)>3653}
+ if(uzak(c)||k.some(function(x){return uzak(g(x[0]))||uzak(g(x[1]))})){out.innerHTML='<p class="kotu">'+U.yilHata+'</p>';out.hidden=false;return}
  // Çıkışı yazılmamış kalış kontrol gününe kadar sürüyor sayılır (24.12.2026: önce 1 gün sayılıyordu, içeride olan kişiye fazla hak gösteriyordu)
  k.forEach(function(x){var a=g(x[0]),b=g(x[1]);if(a==null){hata=hata||U.girisYok;return}if(b==null){b=Math.max(a,c);acik=acik||c>a}if(b<a){hata=U.hata;return}for(var i=a;i<=b;i++)gun[i]=1});
  if(hata){out.innerHTML='<p class="kotu">'+hata+'</p>';out.hidden=false;return}

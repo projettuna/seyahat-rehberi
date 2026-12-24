@@ -79,7 +79,15 @@ function f(n){return n.toLocaleString(__L__)}function y(x){return __YZ__.replace
 function sehir(t){t=t.toLowerCase().replace(/(^|[\s\-('.])([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/, ([A-Z][a-z])$/,function(m){return m.toUpperCase()});return LG==="tr"?t.replace(/^Istanbul$/,"İstanbul").replace(/^Izmir$/,"İzmir"):t}
 function r(x,i){var k=x[i+1]+x[i+2];return !k||k>x[i]*1.5+20?null:100*x[i+2]/k}
 function hucre(x,i){var v=r(x,i),k=x[i+1]+x[i+2];return v===null?(k?"– <small>"+U.tut+"</small>":"–"):'<b class="o">'+y(v)+"</b>"+(k<100?"<small>"+U.az+"</small>":"")}
-function ciz(){var c=s.value;try{history.replaceState(null,"",c?"?c="+c:location.pathname)}catch(e){}el("sr-pay").hidden=!c;if(!c){son.innerHTML="";return}if(!D){son.innerHTML="";return}
+// Seçilen ülkede en az 100 kararı olan varışlar karşılaştırılır; tek konsolosluk varsa konsolosluk sorusu gizlenir.
+var ES={};[].forEach.call(document.querySelectorAll("[data-r]"),function(d){ES[d.getAttribute("data-r")]=[d,d.querySelector("p").innerHTML]});
+function dol(m,v){return m.replace(/\{(\w)\}/g,function(_,k){return v[k]})}
+function ornek(c){var i;for(i in ES){ES[i][0].hidden=false;ES[i][0].querySelector("p").innerHTML=ES[i][1]}if(!c||!D)return;
+ var g=D.k[c].filter(function(x){return x[2]+x[3]>=100&&r(x,1)!==null}).sort(function(p,q){return r(q,1)-r(p,1)}),en=null;
+ if(g.length>1)ES[0][0].querySelector("p").textContent=dol(U.sec.c0,{c:A[c],x:y(r(g[0],1)),a:A[g[0][0]],y:y(r(g[g.length-1],1)),b:A[g[g.length-1][0]]});else ES[0][0].hidden=true;
+ g.forEach(function(x){var k=x[5].filter(function(q){return q[2]+q[3]>=100&&r(q,1)!==null}).sort(function(p,q){return r(q,1)-r(p,1)});if(k.length>1){var f=r(k[0],1)-r(k[k.length-1],1);if(!en||f>en.f)en={f:f,a:x[0],p:k[0],q:k[k.length-1]}}});
+ if(en)ES[1][0].querySelector("p").textContent=dol(U.sec.c1,{c:A[c],a:A[en.a],p:sehir(en.p[0]),x:y(r(en.p,1)),q:sehir(en.q[0]),y:y(r(en.q,1))});else ES[1][0].hidden=true}
+function ciz(){var c=s.value;ornek(c);try{history.replaceState(null,"",c?"?c="+c:location.pathname)}catch(e){}el("sr-pay").hidden=!c;if(!c){son.innerHTML="";return}if(!D){son.innerHTML="";return}
  var g=D.k[c].slice(),a=0,v=0,n=0;g.forEach(function(x){a+=x[1];v+=x[2];n+=x[3]});if(o.value==="r")g.sort(function(p,q){return(r(q,1)===null?-1:r(q,1))-(r(p,1)===null?-1:r(p,1))});
  var h='<h2>'+U.g.replace("{c}",A[c]).replace("{a}",f(a))+'</h2><p>'+U.r+': <b>'+(v+n?y(100*n/(v+n)):"–")+'</b></p><table class="sr"><thead><tr><th>'+U.h[0]+'</th><th class="s">'+U.h[1]+'</th><th class="s">'+U.h[2]+'</th></tr></thead><tbody>',az=false;
  g.forEach(function(x){var w=r(x,1),d="";if(x[2]+x[3]<100)az=true;var bz=w!==null&&x[5].some(function(q){return r(q,1)===null&&q[2]+q[3]>0});if(bz)d="<small>"+U.kar+"</small>";else if(x[4]!==null&&w!==null){var p=Math.round((w-x[4]/10)*10)/10;d="<small style=\"white-space:nowrap\">"+(p>0?"+":p<0?"−":"")+Math.abs(p).toFixed(1).replace(".",OD)+" "+U.pu+"</small>"}
@@ -90,6 +98,7 @@ s.addEventListener("change",ciz);o.addEventListener("change",ciz);[].forEach.cal
 el("sr-pay").addEventListener("click",function(){var b=this,t=b.textContent,u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent=U.kop;setTimeout(function(){b.textContent=t},1800)})});
 var q=(location.search.match(/[?&]c=([A-Z]{2})\b/)||[])[1];if(q&&s.querySelector('option[value="'+q+'"]'))s.value=q;
 fetch("/veri/araclar/schengen-ret.json").then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(d){D=d;ciz()}).catch(function(){son.innerHTML="<p>"+U.hata+"</p>"})})();</script>'''
+SEC = json.load(open(f'{B}/sss-secim.json', encoding='utf-8'))['ret']  # seçilen ülkenin kendi örnekleri (denetim O4)
 def anahtar(s): return s.translate(str.maketrans('ÇŞĞÜÖİÂçşğüöıâ', 'CSGUOIAcsguoia')).lower()
 for l in D11:
     t = {**T(l)}; a = AD[l]; bas = [s for s in sch if os.path.exists(f'{R}/{l}/basvuru-{s.lower()}/index.html')]
@@ -102,8 +111,8 @@ for l in D11:
     g += ''.join(f'<tr><td>{e(a[s])}</td><td class="s">{sy(l, sch[s][0])}</td><td class="s"><b class="o">{yz(l, oran(*sch[s][1:]))}</b></td></tr>' for s in reversed(ss)) + '</tbody></table>'
     g += f'<h2>{t["t2"]}</h2><p class="not">{t["n2"]}</p><table class="sr"><thead><tr><th>{t["h2"][0]}</th><th class="s">{t["h2"][1]}</th><th class="s">{t["h2"][2]}</th></tr></thead><tbody>'
     g += ''.join(f'<tr><td><button type="button" data-c="{c}">{e(a[c])}</button></td><td class="s">{sy(l, ulk[c][0])}</td><td class="s"><b class="o">{yz(l, oran(*ulk[c][1:]))}</b></td></tr>' for c in sorted(ulk, key=lambda c: -ulk[c][0]) if ulk[c][0] >= 1000) + '</tbody></table>'
-    g += sss_html(t['sb'], t['sss']) + f'<p class="not">{t["kay"]}</p>'
-    g += JS.replace('__UI__', json.dumps({**t['ui'], 'h': t['h'], 'fark': t['fark']}, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__AD__', json.dumps(a, ensure_ascii=False)).replace('__BAS__', json.dumps(bas)).replace('__L__', json.dumps(LOC[l])).replace('__OD__', json.dumps(AYRAC[l][1])).replace('__YZ__', json.dumps(YUZDE[l], ensure_ascii=False))
+    g += sss_html(t['sb'], t['sss'], ek=['data-r="0"', 'data-r="1"', '']) + f'<p class="not">{t["kay"]}</p>'
+    g += JS.replace('__UI__', json.dumps({**t['ui'], 'h': t['h'], 'fark': t['fark'], 'sec': {k: v[l] for k, v in SEC.items()}}, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__AD__', json.dumps(a, ensure_ascii=False)).replace('__BAS__', json.dumps(bas)).replace('__L__', json.dumps(LOC[l])).replace('__OD__', json.dumps(AYRAC[l][1])).replace('__YZ__', json.dumps(YUZDE[l], ensure_ascii=False))
     ld = {"@type": "Dataset", "name": t['baslik'], "description": t['desc'], "license": "https://creativecommons.org/licenses/by/4.0/", "isBasedOn": KAY, "temporalCoverage": "2025", "inLanguage": l, "creator": {"@type": "Organization", "name": "European Commission", "url": "https://home-affairs.ec.europa.eu/"},
           "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://verotrip.com/veri/araclar/schengen-ret.json"}}
     sayfa(R, l, SLUG, {**t, 'tip': 'WebPage'}, g, [faq_ld(t['sss']), ld])

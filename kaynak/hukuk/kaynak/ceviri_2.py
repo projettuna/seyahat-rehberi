@@ -56,11 +56,11 @@ IT = {
     "VeroTrip può mostrare pubblicità e link di affiliazione in alcune pagine. Acquistando tramite tali link non pagate di più; VeroTrip può ricevere una commissione. Pubblicità, contenuti sponsorizzati e link di affiliazione sono indicati con «Pubblicità» (in turco «Reklam») all’inizio del contenuto, visibile senza scorrere.",
     "Informazioni ufficiali, avvisi di sicurezza e risultati del controllo non sono in vendita e non sono influenzati da alcun rapporto commerciale. I criteri di ordinamento dei confronti sono spiegati nella pagina; le aziende paganti non vengono favorite. «Documenti verificati» significa solo che abbiamo controllato l’autorizzazione presso una fonte ufficiale; non è una garanzia di qualità."]],
    ["6. Proprietà intellettuale e fonti", [
-    "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chiedete prima un’autorizzazione scritta.",
+    "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chiedete prima un’autorizzazione scritta. Eccezione: i dati delle guide dei paesi e dei visti che pubblichiamo come dati aperti sono sotto licenza CC BY 4.0; è possibile copiarli e riutilizzarli senza autorizzazione, citando VeroTrip come fonte.",
     "Testi e dati di enti ufficiali sono usati con fonte e link; i diritti appartengono a tali enti. I dati della Commissione europea e di Eurostat sono riutilizzati con citazione della fonte secondo le regole di riutilizzo della Commissione (decisione 2011/833/UE). Le bandiere provengono dal progetto flag-icons con licenza MIT. Non usiamo loghi di enti ufficiali."]],
    ["7. Legge applicabile e contatti", [
     "Queste condizioni sono regolate dal diritto della Repubblica di Türkiye; restano salve le norme inderogabili di tutela dei consumatori del vostro paese. Possiamo aggiornarle; la data in alto indica l’ultimo aggiornamento.",
-    "Contatto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Per i dati personali veda l’informativa privacy."]]
+    "Contatto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Per i dati personali vedete l’informativa privacy."]]
   ]
  }
 }
@@ -122,7 +122,7 @@ RU = {
     "VeroTrip может показывать рекламу и партнёрские ссылки на некоторых страницах. Покупка по такой ссылке не стоит вам дороже; VeroTrip может получить комиссию. Реклама, спонсорские материалы и партнёрские ссылки помечаются словом «Реклама» (по-турецки «Reklam») в начале материала, видимом без прокрутки.",
     "Официальная информация, предупреждения о безопасности и результаты проверки не продаются и не зависят от коммерческих отношений. Критерии ранжирования в сравнениях объяснены на странице; платящие компании не поднимаются выше. Отметка «документы проверены» означает лишь, что мы проверили лицензию по официальному источнику; это не гарантия качества услуг."]],
    ["6. Интеллектуальная собственность и источники", [
-    "Название, логотип, дизайн и оригинальные тексты VeroTrip принадлежат VeroTrip. Короткие цитаты допускаются с указанием источника и ссылкой; для массового копирования, автоматического сбора или повторной публикации запросите письменное разрешение.",
+    "Название, логотип, дизайн и оригинальные тексты VeroTrip принадлежат VeroTrip. Короткие цитаты допускаются с указанием источника и ссылкой; для массового копирования, автоматического сбора или повторной публикации запросите письменное разрешение. Исключение: данные путеводителей по странам и визовые данные, которые мы публикуем как открытые, доступны по лицензии CC BY 4.0; их можно копировать и использовать без разрешения, указав VeroTrip как источник.",
     "Тексты и данные официальных органов используются с указанием источника и ссылкой; права на них принадлежат этим органам. Данные Европейской комиссии и Eurostat используются с указанием источника по правилам повторного использования Комиссии (Решение 2011/833/ЕС). Флаги взяты из проекта flag-icons по лицензии MIT. Логотипы официальных органов мы не используем."]],
    ["7. Применимое право и контакты", [
     "К этим условиям применяется право Турецкой Республики; обязательные нормы защиты потребителей вашей страны сохраняют силу. Мы можем обновлять условия; дата вверху показывает последнее обновление.",
@@ -188,7 +188,7 @@ AR = {
     "قد يعرض VeroTrip إعلانات وروابط شراكة في بعض الصفحات. الشراء عبر هذه الروابط لا يكلّفك أكثر، وقد يحصل VeroTrip على عمولة. تُعلَّم الإعلانات والمحتوى الممول وروابط الشراكة بكلمة «إعلان» (وبالتركية «Reklam») في بداية المحتوى بحيث تظهر دون تمرير.",
     "المعلومات الرسمية وتنبيهات السلامة ونتائج أداة التحقق ليست للبيع ولا تتأثر بأي علاقة تجارية. تُشرح معايير الترتيب في المقارنات على الصفحة، ولا تُرفع الشركات التي تدفع في الترتيب. عبارة «الوثائق متحقَّق منها» تعني فقط أننا تحققنا من الترخيص في مصدر رسمي، وليست ضمانًا لجودة الخدمة."]],
    ["6. الملكية الفكرية والمصادر", [
-    "اسم VeroTrip وشعاره وتصميمه ونصوصه الأصلية ملك لـ VeroTrip. يمكنك اقتباس مقتطفات قصيرة مع ذكر المصدر ورابط، واطلب إذنًا كتابيًا قبل النسخ الجماعي أو الجمع الآلي أو إعادة النشر.",
+    "اسم VeroTrip وشعاره وتصميمه ونصوصه الأصلية ملك لـ VeroTrip. يمكنك اقتباس مقتطفات قصيرة مع ذكر المصدر ورابط، واطلب إذنًا كتابيًا قبل النسخ الجماعي أو الجمع الآلي أو إعادة النشر. استثناء: بيانات أدلة الدول وبيانات التأشيرات التي ننشرها كبيانات مفتوحة متاحة بموجب رخصة CC BY 4.0، ويمكن نسخها وإعادة استخدامها دون إذن بشرط ذكر VeroTrip مصدرًا.",
     "تُستخدم نصوص الجهات الرسمية وبياناتها مع ذكر مصدرها ورابطها، وحقوقها لتلك الجهات. تُعاد استخدام بيانات المفوضية الأوروبية ويوروستات مع ذكر المصدر وفق قواعد إعادة الاستخدام لدى المفوضية (القرار 2011/833/EU). الأعلام مأخوذة من مشروع flag-icons بترخيص MIT. لا نستخدم شعارات الجهات الرسمية."]],
    ["7. القانون الواجب التطبيق والتواصل", [
     "تخضع هذه الشروط لقانون الجمهورية التركية، مع بقاء قواعد حماية المستهلك الإلزامية في بلدك سارية. قد نحدّث الشروط، ويشير التاريخ في الأعلى إلى آخر تحديث.",
@@ -254,7 +254,7 @@ ZH = {
     "VeroTrip 可能在部分页面展示广告和联盟链接。通过此类链接购买不会让您多付费用；VeroTrip 可能获得佣金。广告、赞助内容和联盟链接会在内容开头、无需滚动即可看到的位置标注“广告”（土耳其语“Reklam”）。",
     "官方信息、安全提醒和核查结果不出售，也不受任何商业关系影响。比较中的排序标准会在页面上说明；付费企业不会被排在前面。“证件已核实”仅表示我们在官方来源核对了其资质，并不保证服务质量。"]],
    ["6. 知识产权与来源", [
-    "VeroTrip 的名称、标志、设计和原创文本归 VeroTrip 所有。您可在注明来源并附链接的情况下简短引用；批量复制、自动采集或转载前请先取得书面许可。",
+    "VeroTrip 的名称、标志、设计和原创文本归 VeroTrip 所有。您可在注明来源并附链接的情况下简短引用；批量复制、自动采集或转载前请先取得书面许可。例外：我们作为开放数据发布的国家指南数据和签证数据采用 CC BY 4.0 许可，注明来源 VeroTrip 即可复制和再利用，无需事先许可。",
     "官方机构的文本和数据在注明来源并附链接的情况下使用，相关权利归各机构所有。欧盟委员会和欧盟统计局的数据依据委员会再利用规则（第 2011/833/EU 号决定）注明来源使用。国旗图标来自 flag-icons 项目（MIT 许可）。我们不使用官方机构的标志。"]],
    ["7. 适用法律与联系方式", [
     "本条款适用土耳其共和国法律；您所在国家的强制性消费者保护规定不受影响。我们可能更新本条款，顶部日期为最后更新日期。",
@@ -320,7 +320,7 @@ JA = {
     "VeroTrip は一部のページに広告やアフィリエイトリンクを表示することがあります。そのリンク経由で購入しても追加料金はかかりませんが、VeroTrip が手数料を受け取る場合があります。広告、スポンサーコンテンツ、アフィリエイトリンクには、コンテンツの冒頭、スクロールせずに見える位置に「広告」（トルコ語「Reklam」）と表示します。",
     "公式情報、安全に関する注意、チェッカーの結果は販売せず、いかなる商業関係にも左右されません。比較の並び順の基準はページで説明し、料金を払った企業を上位にすることはありません。「書類確認済み」は公式情報源で許認可を確認したことのみを意味し、サービス品質を保証するものではありません。"]],
    ["6. 知的財産と出典", [
-    "VeroTrip の名称、ロゴ、デザイン、オリジナルの文章は VeroTrip に帰属します。出典とリンクを示せば短い引用は可能です。大量の複製、自動収集、再公開の前には書面で許可を得てください。",
+    "VeroTrip の名称、ロゴ、デザイン、オリジナルの文章は VeroTrip に帰属します。出典とリンクを示せば短い引用は可能です。大量の複製、自動収集、再公開の前には書面で許可を得てください。例外：オープンデータとして公開している国別ガイドと査証のデータは CC BY 4.0 ライセンスです。出典として VeroTrip を示せば、許可なく複製・再利用できます。",
     "公的機関の文章とデータは出典とリンクを示して使用しており、その権利は各機関に帰属します。欧州委員会とユーロスタットのデータは、欧州委員会の再利用規則（決定 2011/833/EU）に従い出典を示して利用しています。国旗は flag-icons プロジェクト（MIT ライセンス）のものです。公的機関のロゴは使用しません。"]],
    ["7. 準拠法と連絡先", [
     "本規約はトルコ共和国法に準拠します。お住まいの国の強行的な消費者保護規定は影響を受けません。本規約は更新することがあり、上部の日付が最終更新日を示します。",

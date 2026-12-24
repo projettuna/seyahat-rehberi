@@ -66,7 +66,7 @@ var ALIAS = {
  QA:"katar doha", IR:"iran tahran tehran", IL:"israil", MA:"fas marakeş kazablanka", TN:"tunus",
  IN:"hindistan delhi mumbai", ID:"endonezya bali cakarta", MY:"malezya kuala lumpur", SG:"singapur", VN:"vietnam hanoi",
  MV:"maldivler maldives", LK:"sri lanka", NP:"nepal", UZ:"özbekistan semerkand taşkent", KZ:"kazakistan almatı astana",
- CA:"kanada toronto vancouver montreal", AU:"avustralya sidney sydney melbourne", MX:"meksika", BR:"brezilya rio",
+ CA:"kanada toronto vancouver montreal", AU:"avustralya sidney sydney melbourne okyanusya pasifik", NZ:"okyanusya pasifik", FJ:"okyanusya pasifik", MX:"meksika", BR:"brezilya rio",
  PT:"portekiz lizbon lisbon porto", IE:"irlanda dublin", SE:"isveç stokholm", NO:"norveç oslo", DK:"danimarka kopenhag", FI:"finlandiya helsinki",
  TR:"türkiye turkey türkei turquie turkije turquía turchia турция تركيا 土耳其 トルコ istanbul ankara antalya izmir kapadokya cappadocia"
 };

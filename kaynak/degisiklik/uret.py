@@ -71,6 +71,13 @@ if len({k['id'] for k in KY}) != len(KY): raise SystemExit('aynı kimlikli iki k
 EY = 'kaynak/degisiklik/eklendi.json'; ek = json.load(open(EY)) if os.path.exists(EY) else {}
 ek = {k['id']: ek.get(k['id'], BUGUN) for k in KY}; json.dump(ek, open(EY, 'w'), indent=0, sort_keys=True)
 PAS = [c for c in json.load(open('veri/araclar/vize-harita.json'))['p'] if len(c) == 2]
+# Yalnız bir kısım pasaportu etkileyen genel kayıtlar (denetim O4, 24.12.2026): pasaport seçilince ötekilere gösterilmez; liste vize verisinden çıkar.
+def _durum(h, *d): return {p for p, v in json.load(open('veri/rotalar/%s.json' % h, encoding='utf-8'))['pasaportlar'].items() if isinstance(v, dict) and v.get('durum') in d}
+_AB = set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH'.split())
+KIM = {'kz-eta-2027-07': sorted(_durum('KZ', 'vizesiz') - {'KZ'}), 'etias-2027': sorted(_durum('schengen', 'vizesiz') - _AB), 'gb-eta-ucret-2026-04': sorted(_durum('GB', 'on_izin')),
+       'ees-2026-04': sorted(set(PAS) - _AB), 'cn-parmak-2027-12': sorted(_durum('CN', 'vize', 'evize')), 'th-30gun-2026-09': sorted(_durum('TH', 'vizesiz'))}
+for _k, _v in KIM.items():
+    if len(_v) < 20: raise SystemExit('%s: pasaport listesi beklenenden kısa (%d)' % (_k, len(_v)))
 AD, TAR = yerel(set(PAS) | {k['ulke'] for k in KY} | {p for k in KY if k['p'] != '*' for p in k['p']}, {k['tarih'] for k in KY} | {k['kontrol'] for k in KY} | {BUGUN})
 son_kontrol = max(k['kontrol'] for k in KY)
 def baslik(k, l):
@@ -80,7 +87,7 @@ def kayit(k, l):
     t = T[l]; ps = sorted((AD[l][p] for p in k['p'])) if k['p'] != '*' else []
     et = E(t['her']) if k['p'] == '*' else E(', '.join(ps)) if len(ps) <= 8 else '<details><summary>%s %s</summary>%s</details>' % (E(', '.join(ps[:5])), E(t['ve'].replace('{n}', str(len(ps) - 5))), E(', '.join(ps[5:])))
     zam = '' if k.get('belirsiz') else '<time datetime="%s">%s</time>' % (k['tarih'], E(TAR[l][k['tarih']]))
-    h = '<section class="nd" id="%s" data-t="%s"%s data-p="%s"><p class="nd-t"><span class="nd-et">%s</span>%s</p><h3>%s</h3><p>%s</p>' % (E(k['id']), k['tarih'], ' data-b="1"' if k.get('belirsiz') else '', '*' if k['p'] == '*' else ' '.join(k['p']), E(t['tur'][k['tur']]), zam, E(baslik(k, l)), E(k['m'][l]))
+    h = '<section class="nd" id="%s" data-t="%s"%s data-p="%s"><p class="nd-t"><span class="nd-et">%s</span>%s</p><h3>%s</h3><p>%s</p>' % (E(k['id']), k['tarih'], ' data-b="1"' if k.get('belirsiz') else '', ' '.join(KIM[k['id']]) if k['id'] in KIM else '*' if k['p'] == '*' else ' '.join(k['p']), E(t['tur'][k['tur']]), zam, E(baslik(k, l)), E(k['m'][l]))
     h += ('<div><b>%s:</b> %s</div>' if '<details>' in et else '<p><b>%s:</b> %s</p>') % (E(t['etk']), et)
     h += '<p class="not">%s: %s · %s: %s' % (E(t['kay']), ' · '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(s['url']), E(s['ad'])) for s in k['kaynaklar']), E(t['kon']), E(TAR[l][k['kontrol']]))
     if k['ulke'] != 'EU' and os.path.exists('%s/ulke-%s/index.html' % (l, k['ulke'].lower())): h += ' · <a href="/%s/ulke-%s/">%s</a>' % (l, k['ulke'].lower(), E(t['ulke']))

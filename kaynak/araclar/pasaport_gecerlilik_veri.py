@@ -80,5 +80,7 @@ O = {'ab': dict(p=AB, h=AB + ['AD', 'MC', 'SM', 'VA'], k=dict(r='s', url=YV, d='
      'do': dict(p=[x for x in AB if x not in ('IS', 'LI', 'NO', 'CH')] + 'US CA GB BR CL AR CO EC'.split(), h=['DO'], son='2027-12-31', k=dict(r='s', url=DGM, d='2026-12-23')),
      'cn': dict(p=CNV, h=['CN'], k=dict(r='s', url=CNF, d='2026-12-23')),  # vizesiz giren pasaportta kalış süresi yeter (Büyükelçilik SSS 7); vize başvurusunda 6 ay
      'tr': dict(p=['TR'], h=['HK', 'MO'], k=dict(r='v', n=6, u='a', url=MFA, d=MD))}
+# Pasaporta özel kurallar (AU→NZ, IN→NP, TR→GE; denetim 24.12.2026): elle okunur, nt = on bir dilde hazır cümle
+O.update(json.load(open(f'{R}/kaynak/araclar/pasaport-istisna.json', encoding='utf-8')))
 json.dump({'aciklama': 'Pasaport geçerlilik kuralları; üreten kaynak/araclar/pasaport_gecerlilik_veri.py. GOV.UK içeriği Open Government Licence v3.0.', 'kontrol': BUGUN, 'k': dict(sorted(K.items())), 'o': O}, open(CIK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(K), 'ülke')

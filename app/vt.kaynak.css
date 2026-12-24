@@ -197,7 +197,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;overflow-x:clip}
 .kalip,.kalsvt{font-size:13px;margin:6px 0}
 .kal>li{display:flex;flex-direction:column}
   .kalbd{flex:1;display:flex;flex-direction:column}
-  .kalcta{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:auto 0 6px;padding-top:10px}
+  .kalcta{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:auto 0 6px;padding-top:10px}
   .kalcta .vt-ad-tag{align-self:flex-start}.kalcta a{display:block;text-align:center;background:#e07a1f;color:#fff;font-weight:800;border-radius:10px;padding:10px 12px;text-decoration:none;}
 .cards.tools .card{display:flex;flex-direction:column;gap:4px}.cards.tools .tico svg{width:28px;height:28px}
 @media print{.zcity,.kalcta,.sthero>img{display:none!important}}
@@ -615,6 +615,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
 .kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(45%,230px),1fr))}
 .kpi{display:grid;gap:var(--s2);align-content:start;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;color:var(--ink);transition:transform .2s}
+.kpi[hidden]{display:none}
 .kpi:hover{transform:translateY(-2px)}
 .kpi .kl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
 .kpi b{font-family:var(--f-display);font-size:1.75rem;line-height:1;letter-spacing:-.02em}
@@ -1656,4 +1657,3 @@ body.navopen .top{margin-bottom:0!important}
 .katli .kaldaha{display:flex;justify-content:center;width:100%;margin-top:12px;border:0;cursor:pointer;font-family:var(--f-body)}
 @media print{.katli .kal:not(.tum)>li:nth-child(n+2){display:revert}.katli .kaldaha{display:none}}
 .aracnot{margin:14px 0 0}
-.kalcta{row-gap:8px!important}  /* reklam etiketi ile otel düğmesi alt satıra geçince dip dibe kalıyordu */

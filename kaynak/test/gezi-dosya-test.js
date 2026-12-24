@@ -55,8 +55,21 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       await p.evaluate(g => localStorage.setItem("vt-gezi", JSON.stringify(g)), {y:[{p:"KW"},{p:"IN"}], d:[{i:"AL", b:"2027-02-08", e:"2027-02-12"},{i:"TH", b:"2027-03-01", e:"2027-03-20"},{i:"TH", b:"2027-03-20", e:"2027-04-08"}]});
       if (Date.now() < Date.parse("2027-02-08")) { await p.goto(BASE + "/" + L + "/seyahatim/"); await p.waitForSelector(".gdi ol li", {timeout:15000}); o = await oku(); if (!o.k.some(k => k.startsWith("vz|ALvize"))) ek("KW → AL Şubat 2027 vize istemiyor: " + o.k);
         const th = await p.evaluate(async () => (await (await fetch("/veri/pasaport/IN.json")).json()).hedefler.TH), sure = parseInt((th.sure && th.sure.gun) || th.sure, 10); if (th.durum === "vizesiz" && sure < 39 && !o.k.some(k => k.startsWith("as|TH"))) ek("art arda duraklarda gün sınırı aşımı görülmüyor: " + o.k); if (o.k.filter(k => k.startsWith("vr|TH")).length > 1) ek("aynı ülkenin giriş formu iki kez yazılıyor"); }
+      // Çakışan duraklar en üstte söylenir; aynı gün geçiş ve aynı ülkede günübirlik yer çakışma değildir
+      const cak = async d => { await p.evaluate(g => localStorage.setItem("vt-gezi", JSON.stringify(g)), {y:[{p:"DE"}], d}); await p.goto(BASE + "/" + L + "/seyahatim/"); await p.waitForSelector(".gdi ol li", {timeout:15000}); return (await oku()).k.map(k => k.startsWith("ck|")); };
+      let k = await cak([{i:"DE", c:"berlin", b:gun(100), e:gun(104)},{i:"IT", c:"roma", b:gun(102), e:gun(107)}]); if (!k[0] || k.filter(Boolean).length !== 1) ek("çakışan duraklar en üstte söylenmiyor");
+      if (/undefined|\{\w\}/.test((await oku()).t)) ek("çakışma satırında boş değer");
+      k = await cak([{i:"FR", c:"paris", b:gun(100), e:gun(104)},{i:"FR", b:gun(102), e:gun(102)},{i:"IT", b:gun(104), e:gun(107)}]); if (k.some(Boolean)) ek("çakışmayan duraklar çakışıyor deniyor");
+      // Bundan sonrası dile bağlı değil: tr, en ve ar (sağdan sola) yeter; DILLER ile tek dil verilirse o da koşar
+      if (DILLER.length > 3 && !["tr","en","ar"].includes(L)) return await c.close();
+      // Yarım bırakılan form yenilemede ve başka sayfadan dönünce kalır, kaydedilince kalkar
+      await p.evaluate(() => localStorage.removeItem("vt-gezi")); await p.goto(BASE + "/" + L + "/"); await p.selectOption(".gdp", "BR"); await p.click('[data-gdek="d"]'); await p.fill(".gdd:nth-child(2) .gds", adR.of("JP")); await p.waitForSelector('.gdd:nth-child(2) [role="option"]', {timeout:8000}); await p.press(".gdd:nth-child(2) .gds", "Enter"); await p.fill(".gdd:nth-child(2) .gdb", gun(50));
+      const yarim = () => p.evaluate(() => [document.querySelector(".gdp").value, document.querySelectorAll(".gdd").length, ...[...document.querySelectorAll(".gdd")].map(r => r.dataset.i + r.querySelector(".gdb").value)].join()), bek = ["BR", 2, "", "JP" + gun(50)].join();
+      await p.reload({waitUntil:"load"}); if (await yarim() !== bek) ek("yarım form yenilemede silindi: " + await yarim());
+      await p.goto(BASE + "/" + L + "/ulke-fr/", {waitUntil:"load"}); await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); if (await yarim() !== bek) ek("yarım form başka sayfadan dönünce silindi: " + await yarim());
+      await p.click('[data-gdsil="d"]'); await p.fill(".gds", adR.of("JP")); await p.waitForSelector('[role="option"]'); await p.press(".gds", "Enter"); await p.fill(".gdb", gun(50)); await p.fill(".gde", gun(55)); await Promise.all([p.waitForURL(/seyahatim/), p.click(".gdgo")]); await p.waitForSelector(".gdi ol li", {timeout:15000}); if (await p.evaluate(() => sessionStorage.getItem("vt-gezi-taslak"))) ek("kaydedilen gezinin taslağı kalkmıyor");
       // vt.js geç inerse (yavaş telefon): yayındaki gibi HTML'de hazır gelen formda doldurulanlar silinmez, basılan düğmeler boşa gitmez
-      await p.evaluate(() => localStorage.clear()); await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); const hazir = await p.evaluate(() => document.getElementById("view").innerHTML), ana = BASE + "/" + L + "/";
+      await p.goto(BASE + "/" + L + "/"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); const hazir = await p.evaluate(() => document.getElementById("view").innerHTML), ana = BASE + "/" + L + "/";
       await p.route(ana, async r => { const y = await r.fetch(), h = await y.text(); await r.fulfill({response:y, body:h.replace(/(<main id="view" tabindex="-1">)(<\/main>)/, (_, x, z) => x + hazir + z)}); });
       await p.route(/\/app\/(d\/)?vt\./, async r => { await new Promise(t => setTimeout(t, 3000)); await r.continue().catch(() => {}); });
       const doldur = async () => { await p.goto(ana, {waitUntil:"commit"}); await p.waitForSelector("#gdf"); await p.selectOption(".gdp", "PH"); await p.fill(".gds", "Paris"); await p.fill(".gdb", gun(200)); await p.fill(".gde", gun(204)); };
@@ -66,8 +79,8 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       const v = await p.evaluate(() => { const g = k => (document.querySelector(k) || {}).value; return [g(".gdp"), !!g(".gds"), document.querySelector(".gdd").dataset.i, g(".gdb"), g(".gde"), document.querySelectorAll(".gdd").length, document.querySelectorAll(".gdy").length, !!document.querySelector(".gdy .rtsel .flag:not(.any)"), document.activeElement.id].join(); });
       if (v !== ["PH", true, "FR", gun(200), gun(204), 2, 2, true, "q"].join()) ek("vt.js inince form silindi: " + v);
       await p.waitForSelector('#results a[href*="ulke-jp"]', {timeout:8000}).catch(() => ek("vt.js inmeden yazılan arama sonuç vermiyor"));
-      await doldur(); await p.click(".gdgo"); await p.waitForURL(/seyahatim/, {timeout:12000}).catch(() => ek("vt.js inmeden gönderilen form boşa gidiyor"));
+      await p.addInitScript(() => sessionStorage.removeItem("vt-gezi-taslak")); await doldur(); await p.click(".gdgo"); await p.waitForURL(/seyahatim/, {timeout:12000}).catch(() => ek("vt.js inmeden gönderilen form boşa gidiyor"));
     } catch (e) { ek(String(e.message).split("\n")[0]); } await c.close(); };
-  const is = DILLER.map((L, i) => [L, i % 2 ? 1280 : 360]); await Promise.all([0,1,2].map(async () => { while (is.length) await bir(...is.shift()); }));
+  const is = DILLER.map((L, i) => [L, i % 2 ? 1280 : 360]); await Promise.all([0,1,2,3].map(async () => { while (is.length) await bir(...is.shift()); }));
   await b.close(); if (s) s.close(); console.log(hata.length ? "Gezi dosyası: " + hata.length + " hata\n" + hata.join("\n") : "Gezi dosyası: " + DILLER.length + " dil temiz"); process.exit(hata.length ? 1 : 0);
 })();

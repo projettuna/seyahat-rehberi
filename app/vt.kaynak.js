@@ -1024,7 +1024,7 @@ const gdf = k => (GDF[L]||GDF.en)[k], GD_Y = 6, GD_D = 8, gdT = x => /^(19|2\d)\
 const gdGet = () => { try { const g = JSON.parse(localStorage.getItem("vt-gezi")||"null"); if (!g) return null;
   const y = (g.y||[]).filter(x=>x && gdUlk(x.p)).slice(0,GD_Y).map(x=>({p:x.p, s:gdT(x.s)})), d = (g.d||[]).filter(x=>x && gdUlk(x.i) && gdT(x.b) && gdT(x.e) && x.e>=x.b).slice(0,GD_D).map(x=>({i:x.i, c:/^[a-z0-9-]{2,60}$/.test(x.c||"") ? x.c : "", b:x.b, e:x.e}));
   return y.length && d.length ? {y, d, ok:(Array.isArray(g.ok)?g.ok:[]).filter(x=>typeof x==="string").slice(0,200)} : null; } catch(e) { return null; } };
-const gdSet = g => { try { g ? localStorage.setItem("vt-gezi", JSON.stringify(g)) : localStorage.removeItem("vt-gezi"); return true; } catch(e) { return false; } };
+const gdSet = g => { gdTas(null); try { g ? localStorage.setItem("vt-gezi", JSON.stringify(g)) : localStorage.removeItem("vt-gezi"); return true; } catch(e) { return false; } };
 const gdSehir = (i, c) => ((SEHIRLER||{}).sehirler||[]).find(s=>s.iso===i && s.id===c), gdSAd = s => (lt(s.ad)||(s.ad||{}).en||(s.ad||{}).tr||"").replace("\u2063","");
 const gdAd = (i, c) => { const s = c && gdSehir(i, c); return s ? gdSAd(s) : cName(i); };
 // --- İlk ekran formu ---
@@ -1054,6 +1054,11 @@ function gdKoy(o){ const f = document.getElementById("gdf"); if (!o || !f) retur
   if (o.git || o.q || ds.some(r=>!r.dataset.i && r.querySelector(".gds").value.trim())) gdHaz(()=>{ if (!f.isConnected) return; if (q.value) runSearch(q.value);
     ds.forEach(r=>{ const i = r.querySelector(".gds"); if (i===document.activeElement && !o.git){ if (!r.dataset.i) gdListe(r); } else gdCoz(r); });
     if (o.git) f.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true})); }); }
+// Yarım bırakılan form: sayfa yenilenince ya da ana sayfaya dönünce geri gelir. Yalnız bu sekmede durur (sessionStorage), gezi kaydedilince ya da silinince kalkar.
+let gdBit = 0;
+const gdTas = o => { try { if (o===undefined) return JSON.parse(sessionStorage.getItem("vt-gezi-taslak")||"null"); if (o===null) sessionStorage.removeItem("vt-gezi-taslak"); else if (!o.ilk && !gdBit) sessionStorage.setItem("vt-gezi-taslak", JSON.stringify(Object.assign(o, {ek:{y:0,d:0}, git:false, ac:false, q:"", odak:""}))); } catch(e) {} };
+const gdTasYaz = () => { const o = gdAl(); if (o) gdTas(o); };
+addEventListener("pagehide", gdTasYaz); addEventListener("visibilitychange", ()=>{ if (document.visibilityState==="hidden") gdTasYaz(); }); addEventListener("pageshow", ()=>{ gdBit = 0; });
 // Yer listesi inmişse hemen, inmemişse inince çalışır.
 const gdHaz = is => { arYukle(()=>{}); let n = 0; const b = () => { if (SEHIRLER && YERLER) is(); else if (n++<200) setTimeout(b, 100); }; b(); };
 const gdBay = x => { x.dataset.s = ""; x.parentNode.firstElementChild.outerHTML = x.value ? flag(x.value) : '<span class="flag any">'+ico("pasaport")+'</span>'; };
@@ -1089,7 +1094,7 @@ view.addEventListener("submit", e=>{ if (e.target.id!=="gdf") return; e.preventD
   const dur = (x, k) => { h.textContent = gdf(k); x.setAttribute("aria-invalid","true"); x.setAttribute("aria-describedby","gdh"); x.focus(); }, eski = gdGet(), y = [], d = [];
   for (const s of f.querySelectorAll(".gdp")){ if (!s.value) return dur(s, "e1"); y.push({p:s.value, s:gdT(s.dataset.s)}); }
   for (const r of f.querySelectorAll(".gdd")){ const [s, b, c] = [".gds",".gdb",".gde"].map(q=>r.querySelector(q)); if (!r.dataset.i) return dur(s, "e2"); if (!gdT(b.value)) return dur(b, "e3"); if (!gdT(c.value)) return dur(c, "e3"); if (c.value<b.value) return dur(c, "e4"); if (c.value<bugun) return dur(c, "e5"); d.push({i:r.dataset.i, c:r.dataset.c||"", b:b.value, e:c.value}); }
-  d.sort((a,b)=>a.b<b.b?-1:a.b>b.b?1:a.e<b.e?-1:1); if (!gdSet({y, d, ok:eski ? eski.ok : []})) return;
+  d.sort((a,b)=>a.b<b.b?-1:a.b>b.b?1:a.e<b.e?-1:1); if (!gdSet({y, d, ok:eski ? eski.ok : []})) return; gdBit = 1;
   // Ülke ve şehir sayfaları da aynı pasaport ve ilk durağın tarihiyle açılır.
   if (RS.from!==y[0].p) RS.tur = ""; RS.from = y[0].p; RS.touched = 1; rtSave(); try { localStorage.setItem("vt-tarih", JSON.stringify({b:d[0].b, e:d[0].e})); } catch(x) {} location.href = PATHS ? pathFor("seyahatim") : "#seyahatim"; });
 // --- Gezi dosyası sayfası ---
@@ -1116,6 +1121,9 @@ async function gdHesap(g, u, T){
   // Aynı iş birden çok yolcuya düşerse tek satırda birleşir.
   const ek = (key, o, kim) => { const v = is.get(key); if (v){ if (kim!=null && v.kim && !v.kim.includes(kim)) v.kim.push(kim); return; } is.set(key, Object.assign({key, kim:kim==null ? null : [kim]}, o)); };
   const src = r => r && r.src && r.src[1] ? [r.src[1], r.src[0]||uu("ptSrc")] : null;
+  // Çakışan duraklar: aynı gün varış ve ayrılış, bir de aynı ülke içinde günübirlik yer çakışma sayılmaz.
+  if (T.ckb) g.d.forEach((x, k)=>g.d.slice(k+1).forEach(z=>{ const ic = (p, q)=>p.b>=q.b && p.e<=q.e; if (z.b>=x.e || x.b>=z.e || x.i===z.i && (ic(x, z) || ic(z, x))) return;
+    ek("ck|"+[x.i,x.c,x.b,x.e,z.i,z.c,z.b,z.e].join(), {acil:1, bas:T.ckb, met:fmt(T.ckt,{a:gdAd(x.i, x.c), x:gdAra2(x.b, x.e), b:gdAd(z.i, z.c), y:gdAra2(z.b, z.e)}), gun:"", ic:[T.dz, "#ana"]}); }));
   g.y.forEach((y, yi)=>{
     const sv = []; let enc = "", encd = null, pk = null;
     g.d.forEach((d, k)=>{ const r = vz[y.p+k], c = cName(d.i), sch = SCH29.includes(d.i); if (r && r.same) return;
@@ -2279,7 +2287,7 @@ function capaGit(){ const k = /^#[cy]-[a-z0-9-]+$/.test(location.hash) && locati
 let HAZIR = view.firstElementChild && !view.querySelector(".onkap") ? location.pathname : "";
 const cizV = (h, bekle) => { if (HAZIR===location.pathname && bekle) return false; HAZIR = ""; view.classList.remove("katli"); view.innerHTML = noFb(h); return true; };
 function show(keepScroll){
-  let gated = false, eski = null;
+  let gated = false, eski = null; gdTasYaz();
   if (NAVD.first) NAVD.first = 0; else if (NAVD.pop){ NAVD.n = Math.max(0, NAVD.n-1); NAVD.pop = 0; } else if (location.pathname+location.hash!==NAVD.u) NAVD.n++; // dil ya da pasaport değişimi adım sayılmaz
   const r = NF() && !location.hash ? {nf:1} : parse(); NAVD.u = location.pathname+location.hash;
   let cur = "ana", ttl = null;
@@ -2313,7 +2321,7 @@ function show(keepScroll){
       view.innerHTML = noFb(gated ? bb("ulkeler")+(r.wiz && VOZ.h[r.wiz] ? '<section class="wzhead"><h1>'+esc(fmt(vu("t"),{c:cName(r.wiz)}))+'</h1></section>'+vozBox(r.wiz, cName(r.wiz), 1) : gateBox("sihirbaz")) : viewWizard(r.wiz)); }
     else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } if (cizV(langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)), !URH[r.ulke])) katla(); if (r.sehir) zyDol(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); { const h = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); cizV(h, r.hub!=="araclar" && !SEHIRLER); } }
-    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { eski = gdAl(); view.innerHTML = viewHome(); gdKoy(eski); setTimeout(rtShow, 0); }
+    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { eski = gdAl(); const tas = !eski || eski.ilk ? gdTas() : null; gdBit = 0; view.innerHTML = viewHome(); if (tas) try { gdKoy(tas); } catch(e) { gdTas(null); } gdKoy(eski); setTimeout(rtShow, 0); }
     if(!keepScroll){ window.scrollTo(0, eski && eski.ilk ? eski.sy : 0); if (r.ulke) capaGit(); }
   }
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });

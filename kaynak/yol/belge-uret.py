@@ -25,7 +25,6 @@ U["XK"]={
  "ehliyet":a("Fotokartlı Birleşik Krallık ehliyetiyle araç kullanılabilir.","You can use a UK photocard driving licence.",G("Kosovo"),gu("kosovo"),ehliyet=["GB"])}
 U["AL"]={
  "sigorta":a("Birleşik Krallık'tan gelen araçta yeşil kart taşımak zorunlu.","Vehicles from the UK must carry a green card.",G("Albania"),gu("albania"),kart_plaka=["GB"]),
- "sinir_sigorta":a("Arnavutluk'ta kullanılan yabancı plakalı araçlar için sınır sigortası satılır; en kısa süre 15 gün, tutar araca ve süreye göre değişir.","Border insurance is sold for vehicles with foreign plates driven in Albania; the shortest cover is 15 days and the price depends on the vehicle and period.","SIGAL (insurer): Border insurance","https://sigal.com.al/en/auto-insurance/compulsory-motor-insurance/border-insurance/",resmi=False),
  "idp":a("Birleşik Krallık ehliyetinin yanında 1968 tipi uluslararası ehliyet işe yarayabilir; 1949 tipi kabul edilmiyor.","A 1968 international driving permit may be useful alongside a UK licence; the 1949 permit is no longer accepted.",G("Albania"),gu("albania"),ehliyet=["GB"])}
 U["MK"]={
  "ruhsat":a("Kendi aracınızla girerken tescil ve mülkiyet belgeleri gerekir.","If you take your own car you must have vehicle registration and ownership documents.",G("North Macedonia"),gu("north-macedonia")),

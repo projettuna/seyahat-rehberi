@@ -99,7 +99,8 @@ def bicimle(l, s):
             if y != d: p[i] = x[:35] + json.dumps(y, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + x[-9:]
         elif 'window.VT_PAGE=' in x: p[i] = SEKME.sub(lambda m: m[1] + json.dumps(metin(l, json.loads(m[2])), ensure_ascii=False).replace('<', '\\u003c'), x)
         elif x.startswith('<meta '): p[i] = NITELIK.sub(lambda m: m[1] + metin(l, m[2]) + m[3], x)
-    return ''.join(p)
+    s = ''.join(p)
+    return s.replace('Соединенн', 'Соединённ') if l == 'ru' else s  # betik verisi ve etiketler de aynı yazımla
 
 if __name__ == '__main__':
     n = 0

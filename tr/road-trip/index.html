@@ -105,7 +105,7 @@ color-scheme:light;box-sizing:border-box;position:fixed;inset:0;width:100%;heigh
 .y-ul{display:block;margin-top:8px}.y-ul b{color:var(--i);font-weight:600}
 #yd .y-box{border-radius:14px;padding:12px 14px;margin-top:12px;background:var(--so)}#yd .y-box.ok{background:var(--oks)}#yd .y-box.ok>b{color:var(--ok)}#yd .y-box.w{background:var(--was)}#yd .y-box.w>b{color:var(--wa)}.y-box>b{display:block}.y-box .y-btn{margin-top:10px!important}
 .y-map{display:block;width:100%;height:auto;background:light-dark(#cfe6f5,#12303f);direction:ltr}.y-map>path{fill:light-dark(#f1ede4,#1d1f25);stroke:light-dark(#b9ae98,#4a4e59);stroke-width:.7}.y-map>path.ak{fill:light-dark(#e3d9c4,#30333c);stroke-width:1.6}.y-et{font:600 14px "IBM Plex Sans",sans-serif;fill:var(--i);paint-order:stroke;stroke:var(--b);stroke-width:3.5px}
-.y-adim{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding:3px}#yd .y-adim button{flex:0 1 52px;border:0;background:none;padding:6px 0;min-height:56px;font-size:14px;font-weight:600;color:var(--mu);border-radius:10px}#yd .y-adim img{display:block;margin:0 auto 4px}#yd .y-adim [aria-current]{color:var(--lk);box-shadow:inset 0 0 0 2px var(--sun)}
+.y-adim{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding:3px}#yd .y-adim button{flex:0 1 46px;border:0;background:none;padding:6px 0;min-height:56px;font-size:14px;font-weight:600;color:var(--mu);border-radius:10px}#yd .y-adim img{display:block;margin:0 auto 4px}#yd .y-adim [aria-current]{color:var(--lk);box-shadow:inset 0 0 0 2px var(--sun)}
 #yd .y-by{width:32px;height:24px;border-radius:4px;box-shadow:0 0 0 1px var(--li);object-fit:cover;max-width:none}#yd .y-mb{display:inline-block;width:20px;height:15px;border-radius:2px;box-shadow:0 0 0 1px var(--li);margin-inline-end:6px;vertical-align:-2px;object-fit:cover;max-width:none}
 .y-seritler{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-weight:600}.y-cip{display:flex;flex-wrap:wrap;gap:8px}#yd .y-cip button{min-height:44px;border-radius:999px;border:1.5px solid var(--li);background:var(--ca);padding:6px 14px}#yd .y-cip [aria-pressed=true]{background:#0b5cad;border-color:#0b5cad;color:#fff}
 .y-hiz{display:flex;justify-content:space-evenly;gap:6px;margin-top:14px;text-align:center;font-size:15px;line-height:1.25}.y-hiz>div{flex:1}.y-hiz i{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;border:9px solid #c8281e;background:#fff;color:#111;font:700 23px Manrope,sans-serif;font-variant-numeric:tabular-nums}.y-hiz .tav i{border:0;border-radius:12px;background:#0b5cad;color:#fff}
@@ -164,7 +164,7 @@ const $=i=>document.getElementById(i),yd=$("yd");document.body.appendChild(yd);
 const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const d=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m);
 const nf=(n,b)=>new Intl.NumberFormat(LG,{minimumFractionDigits:b||0,maximumFractionDigits:b||0}).format(n);
-const TRP=(n,k,b)=>nf(n,k)+" "+({EUR:"€",TRY:"TL",GBP:"£"}[b]||b);
+const TRP=(n,k,b)=>nf(n,k)+"\u00a0"+({EUR:"€",TRY:"TL",GBP:"£"}[b]||b);
 const para=(n,b)=>{b=b==="€"?"EUR":b;const k=Math.abs(n-Math.round(n))<.005&&b!=="EUR"?0:2;if(L==="tr")return TRP(n,k,b);try{return new Intl.NumberFormat(LG,{style:"currency",currency:b,minimumFractionDigits:k,maximumFractionDigits:k}).format(n)}catch(x){return nf(n,2)+" "+b}};
 const gun=t=>{try{return new Intl.DateTimeFormat(LG,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t+"T00:00:00Z"))}catch(x){return t}};
 const nrm=s=>String(s).toLocaleLowerCase(LG).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/ı/g,"i").replace(/ß/g,"ss").replace(/ø/g,"o").replace(/đ/g,"d").replace(/ł/g,"l").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[.,'’()&-]/g," ").replace(/\s+/g," ").trim();
@@ -191,11 +191,11 @@ const belge=(c,k)=>{const o=(u(c).bl&&u(c).bl[k]||[]).filter(q=>uyar(q,c)).map(q
 const sch=c=>SCH.indexOf(c)>=0;
 /* ---- şehir arama ---- */
 let SH=[];
-function sehirler(){SH=A.s.map((s,k)=>({k:k,u:A.u[s[0]],n:s[1],ad:s[3][DI]||s[4],sa:" "+nrm([s[4]].concat(s[3]).join(" ")),ua:" "+nrm(ad(A.u[s[0]]))}))}
+function sehirler(){SH=A.s.map((s,k)=>({k:k,u:A.u[s[0]],n:s[1],ad:s[3][DI]||s[4],sa:" "+nrm([s[4]].concat(s[3]).join(" ")),ua:" "+nrm(ad(A.u[s[0]])),na:[s[4]].concat(s[3]).map(nrm)}))}
 const sAd=k=>{const s=SH.find(x=>x.anahtar===k);return s?s.ad:""};
 const sBul=k=>SH.find(x=>x.anahtar===k);
 function oner(q){q=nrm(q);if(!q)return[];const w=q.split(" "),ds=SH.filter(s=>(s.sa+s.ua).indexOf(" "+q)>=0||w.every(k=>(s.sa+s.ua).indexOf(" "+k)>=0)),n=ds.filter(s=>w.some(k=>s.sa.indexOf(" "+k)>=0));
- return(n.length?n:ds).sort((x,y)=>(nrm(y.ad)===q)-(nrm(x.ad)===q)||nrm(y.ad).startsWith(q)-nrm(x.ad).startsWith(q)||x.k-y.k).slice(0,6)}
+ return(n.length?n:ds).sort((x,y)=>(y.na.indexOf(q)>=0)-(x.na.indexOf(q)>=0)||nrm(y.ad).startsWith(q)-nrm(x.ad).startsWith(q)||x.k-y.k).slice(0,6)}
 function kutu(id,al){const g=$(id),l=$(id+"-l");let sec=-1,o=[];
  const kapa=()=>{l.hidden=true;g.setAttribute("aria-expanded","false");g.removeAttribute("aria-activedescendant");sec=-1};
  const ciz=()=>{o=oner(g.value);l.innerHTML=o.length?o.map((s,i)=>`<li role="option" id="${id}-${i}" data-n="${i}" aria-selected="${i===sec}">${bay(s.u,"ym-by")}<span>${e(s.ad)}</span> <small>${e(ad(s.u))}</small></li>`).join(""):nrm(g.value).length>1?`<li class="ym-yok">${e(U.syok)}</li>`:"";l.hidden=!l.innerHTML;g.setAttribute("aria-expanded",String(!l.hidden))};
@@ -273,7 +273,7 @@ function topla(ob){const k=Object.keys(ob).filter(b=>ob[b]);if(!k.length)return 
 let HT={};
 function mh(){if(Object.keys(HT).length)return`<div class="y-box w"><p>${e(U.sayi2)}</p></div>`;const m=masraf(),t=topla(m.ob),k=Object.keys(m.ob).filter(b=>m.ob[b]),cv=t&&t.c||m.s.some(r=>Object.keys(r.ob).length>1);
  return`${t?`${m.yok.length?`<p class="y-kis">${e(U.m_kis)}</p>`:""}<p class="y-big${m.yok.length?" az":""}">${e(bh(t.t))}</p>${t.c?`<p class="y-lead">${e(k.map(b=>para(m.ob[b],b)).join(" + "))}</p>`:""}<p class="y-lead">${e(m.yok.length?d(U.m_bil,{n:nf(m.yok.length)}):U.m_tam)}${cv&&Y.kur?" "+e(d(U.m_kur,{t:gun(Y.kur.tarih)})):""}</p>`:`<div class="y-box"><b>${e(U.m_hic)}</b></div>`}
- ${m.s.map(r=>{const z=topla(r.ob);return`<div class="y-t"><span class="n">${z?e(z.t):`<span class="y-yok">${e(U.yok)}</span>`}</span><b>${e(ad(r.c))}</b><em>${e(d(S.yak?U.m_ld:U.m_lb,{l:nf(r.l,r.l<10?1:0)}))}: ${e(r.y?para(r.l*r.y.f,r.y.b):U.yok)}</em>${r.ek.map(q=>`<em>${e(q[0])}: ${e(q[1])}</em>`).join("")}</div>`}).join("")}
+ ${m.s.map(r=>{const z=topla(r.ob);return`<div class="y-t"><span class="n">${z?e(z.t):`<span class="y-yok">${e(U.yok)}</span>`}</span><b>${e(ad(r.c))}</b><em>${e(d(S.yak?U.m_ld:U.m_lb,{l:nf(r.l,r.l<9.95?1:0)}))}: ${e(r.y?para(r.l*r.y.f,r.y.b):U.yok)}</em>${r.ek.map(q=>`<em>${e(q[0])}: ${e(q[1])}</em>`).join("")}</div>`}).join("")}
  ${m.yok.length?`<div class="y-box"><b>${e(U.m_eks)}</b><p>${e(bh(m.yok.join(", ")))}.</p></div>`:""}`}
 function depo(a,b){const x=ye(a),y=ye(b),p=yo(a),q=yo(b);if(p&&q&&(!x||!y))return d(U.d_para,{a:ad(a),x:para3(p),b:ad(b),y:para3(q)});if(!x||!y)return d(U.d_yok,{u:[a,b].filter(c=>!yo(c)).map(ad).join(", ")});const f=(y-x)*50;return Math.abs(f)<1?U.d_es:d(f<0?U.d_son:U.d_once,{p:para(Math.abs(f),"EUR"),u:ad(b)})}
 /* ---- harita ---- */

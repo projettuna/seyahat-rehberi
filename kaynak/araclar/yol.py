@@ -146,7 +146,7 @@ def ulke(l, c):
         o['tz'] = [{k: v for k, v in dict(i=x['id'], s=t(x.get('sehir')), t=t(x['metin']), c=t(x.get('ceza')) if isinstance(x.get('ceza'), dict) else x.get('ceza'), al=x.get('al'), bas=x.get('bas'), bit=x.get('bit'), k=kk(l, x['kaynak'], x.get('kontrol', G))).items() if v} for x in d.get('tuzak', [])]
     if c == 'TR' and 'uc' not in o: o['uc'] = dict(tip='karma', t=K['metin'][l]['hgs'][1], k=kkm(l, 'hgs'))
     if c == 'DE' and 'uc' not in o: o['uc'] = dict(tip='yok', t=DE_UC[l], k=['BALM', 'https://www.balm.bund.de/EN/Service/FAQs/FaqsAboutHgvTolls/faqsabouthgvtolls_node.html', '2026-11-29'])
-    if c in BILINMEZ and 'uc' in o: o['uc']['b'] = 1
+    if c in BILINMEZ and 'uc' in o and o['uc']['tip'] != 'yok': o['uc']['b'] = 1
     x = B['ulkeler'].get(c)
     if x:
         def z(*ad):

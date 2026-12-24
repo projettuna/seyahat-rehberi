@@ -5,6 +5,7 @@ Veri: veri/pasaport/*.json (sitenin vize verisi, resmî kaynaklı) → veri/arac
 Vize verisi değişince bu betiği yeniden koş. Kullanım: python3 kaynak/araclar/harita.py <depo>"""
 import html, json, sys, os, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bicim import AY
 from ortak import sayfa, sitemap, faq_ld, sss_html, sss_yukle, tum, iki, gn_js, LOC, KKTC, KAYNAK_AD, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'visa-free-map'
@@ -104,6 +105,7 @@ BIRLIKTE = {'tr': "Farklı pasaportlarla mı gezeceksiniz? Birlikte vizesiz ülk
 INDIR = {'tr': "Bu veriyi indirin (CSV, JSON)", 'en': "Download this data (CSV, JSON)"}
 
 JS = r"""<script>(function(){
+var AY=__AY__;function gun(t){var p=t.split("-"),a=+p[1],g=+p[2];return LG==="zh"||LG==="ja"?p[0]+"年"+a+"月"+g+"日":AY?g+" "+AY[a-1]+" "+p[0]:p[2]+"."+p[1]+"."+p[0]}
 var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;
 var RENK={s:"#1b7f5a",v:"#2fa36b",k:"#8cc152",o:"#f2b134",e:"#f08a3c",c:"#e8a06b",x:"#d1495b",z:"#8e7cc3"},SIRA="svkoecxz";
 var dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
@@ -133,7 +135,7 @@ var lg='<div class="vh-lej">'+"svkoex".split("").map(function(k){return'<span><s
 el("vh-lejant").innerHTML=lg;
 Promise.all([fetch("/veri/araclar/vize-harita.json").then(function(r){return r.json()}),fetch("/veri/ulkeler-110m.json").then(function(r){return r.json()})]).then(function(a){D=a[0];G=a[1];
  var s=el("vh-p"),ks=Object.keys(D.p).sort(function(x,y){return ad(x).localeCompare(ad(y),L)});s.innerHTML='<option value="">'+U.secin+'</option>'+ks.map(function(c){return'<option value="'+c+'">'+esc(ad(c))+'</option>'}).join("");
- el("vh-kontrol").textContent=U.kontrol+": "+D.son_kontrol;ciz();
+ el("vh-kontrol").textContent=U.kontrol+": "+gun(D.son_kontrol);ciz();
  var q=(location.search.match(/[?&]p=([A-Z]{2,4})/)||[])[1],r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}
  P=(q&&D.p[q])?q:(r&&r.sel&&D.p[r.from])?r.from:(LG==="tr"?"TR":"");
  s.value=P;if(P)guncelle();else boya();el("vh-yuk").hidden=true;
@@ -170,7 +172,7 @@ def govde(l, d):
             f'<div id="vh-lejant"></div><div class="arac-sonuc" id="vh-bilgi" aria-live="polite">{u["bos"]}</div>'
             f'<p id="vh-ozet"></p><p><a href="/{l}/visa-free-together/">{iki(l, BIRLIKTE)} →</a></p><h2>{u["liste"]}</h2><div id="vh-liste"></div><p class="not" id="vh-kontrol"></p><p class="not"><a href="/{l}/open-visa-data/">{iki(l, INDIR)}</a></p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
-    js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps(LOC[l])).replace('__KK__', json.dumps(KKTC[l], ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l))
+    js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__AY__', json.dumps(AY[l].split() if l in AY else None, ensure_ascii=False)).replace('__L__', json.dumps(LOC[l])).replace('__KK__', json.dumps(KKTC[l], ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l))
     return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + t['sss'], KAYNAK_AD[l], SORU) + js
 
 d = veri(); notlar(T)

@@ -4,6 +4,8 @@
 //    Dil sözlüğü: anahtarlarının hepsi site dili olan, en az beş dilli ve içinde "en" ya da "tr" olan nesne. CEVIRI'de öbür dillerin yalnız adı ve yönü kalır (dil seçici).
 // 2) Kapak: ülke sayfasında fotoğraf betik inene kadar görünmüyordu; aynı <img> boş #view içine baştan yazılır, betik çizince yerini kendi kapağına bırakır.
 // 3) Yazı tipi: ilk ekranın yazı tipleri baştan istenir; metin sonradan genişleyip satır atlamaz.
+// 4) İkinci deneme: yayın değişirken dağıtım sunucusu yeni dosyaya bir süre "bulunamadı" der ve bu yanıtı saklar. Betik ya da stil yüklenmezse
+//    aynı dosya farklı adresle (?y=…) bir kez daha istenir; vt.js o da olmazsa 4 sn sonra sayfayı bir kez yeniler (yeniden denetim Y2).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIL = ['tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja'], DS = new Set(DIL);
@@ -60,6 +62,13 @@ function yaziTipleri() {
   return o;
 }
 
+// vt.js'ten sonra gelen betik onun işlevlerini kullanır; sıra bozulmasın diye ikinci istek document.write ile, ayrıştırma sırasında yazılır.
+const YENI = `this.onerror=null;var s=document.createElement('script');s.src=this.src+'?y='+Date.now();document.body.appendChild(s)`;
+const ikinci = h => h
+  .replace(/<link rel="stylesheet" href="(\/app\/(?:vt|seo)\.[0-9a-f]+\.css)">/g, `<link rel="stylesheet" href="$1" onerror="this.onerror=null;this.href+='?y='+Date.now()">`)
+  .replace(/<script src="(\/app\/(?:cerez|x)\.[0-9a-f]+\.js)"><\/script>/g, (_, u) => '<script src="' + u + '" onerror="' + YENI + '"></script>')
+  .replace(/<script src="(\/app\/(?:d\/)?vt\.[0-9a-f]+(?:\.[a-z]{2})?\.js)"><\/script>/, (m, u) => m + `<script>if(typeof frameFor==="undefined")document.write('<script src="${u}?y='+Date.now()+'" onerror="vtYok()"><\\/script>');function vtYok(){if(navigator.onLine===false)return;try{if(sessionStorage.getItem("vt-yok"))return;sessionStorage.setItem("vt-yok","1")}catch(e){return}setTimeout(function(){location.reload()},4000)}</script>`);
+
 function calis() {
   const ad = fs.readdirSync('app').filter(f => /^vt\.[0-9a-f]+\.js$/.test(f)); if (ad.length !== 1) throw new Error('app/vt.<özet>.js tek olmalı: ' + ad);
   const kod = fs.readFileSync('app/' + ad[0], 'utf8'), ozet = ad[0].split('.')[1], bag = {};
@@ -78,8 +87,10 @@ function calis() {
     if (!y.includes('as="font"')) y = y.replace('<link rel="stylesheet" href="/font/fonts.css">', m => yazi[l].map(u => '<link rel="preload" as="font" type="font/woff2" href="' + u + '" crossorigin>\n').join('') + m);
     const f = /^[a-z]{2}\/ulke-[a-z]{2}\/index\.html$/.test(p.split(path.sep).join('/')) && y.match(/<link rel="preload" as="image" href="([^"]+)" imagesrcset="([^"]+)"/);
     if (f) y = y.replace('<main id="view" tabindex="-1"></main>', () => { k++; return '<main id="view" tabindex="-1"><section class="chero has-ph onkap" aria-hidden="true"><figure class="cph"><img src="' + f[1] + '" srcset="' + f[2] + '" sizes="100vw" alt="" fetchpriority="high" decoding="async"></figure></section></main>'; });
+    y = ikinci(y);
     if (y !== h) { fs.writeFileSync(p, y); n++; }
   } })(l);
+  for (const p of ['index.html', '404.html']) if (fs.existsSync(p)) fs.writeFileSync(p, ikinci(fs.readFileSync(p, 'utf8')));
   if (!k) throw new Error('hiçbir ülke sayfasına kapak yazılmadı');
   const z = x => Math.round(require('zlib').gzipSync(x).length / 1024);
   console.log('Hız: vt.js ' + z(kod) + ' KB → dil parçası ' + z(fs.readFileSync('.' + bag.en)) + '–' + z(fs.readFileSync('.' + bag.ar)) + ' KB (gzip), ' + n + ' sayfa, ' + k + ' kapak');

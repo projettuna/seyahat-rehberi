@@ -1,6 +1,6 @@
 """Ücretsiz araçlar sayfası /<11 dil>/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; araçları tanıtır.
 Kullanım: python3 kaynak/araclar/hub.py <depo>. Yeni araç eklenince ARAC listesine ve vt.js ARAC3'e ekle."""
-import sys, os, re, html
+import sys, os, re, html, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import sayfa, sitemap, tum, iki, D11, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -16,7 +16,7 @@ ARAC = [
                             'en': ('Visa-free together', 'Travelling with people who hold other passports? Add everyone\'s passport and see the countries you can all enter visa-free. Dual nationals can add both passports. Share the result as a link or an image.')}),
     ('passport-validity', {'tr': ('Pasaport süresi yeterli mi?', "Pasaportunuzu ve gideceğiniz ülkeyi seçin, gezi tarihini ve pasaportunuzun bitişini yazın: süre yetiyor mu, en az hangi güne kadar geçerli olmalı? 202 ülkenin kuralı, resmî kaynağı ve son kontrol tarihiyle."),
                            'en': ('Passport validity checker', 'Choose your passport and destination, enter your trip and expiry dates and see whether your passport is valid for long enough. Rules for 202 countries, each with an official source and a check date.')}),
-    ('ne-degisti', {'tr': ('Kural değişikliği takvimi', "Vize, elektronik izin, giriş ücreti ve pasaport kurallarında hangi tarihte ne değişiyor? Pasaportunuza göre süz, tarihleri kendi takviminize ekleyin."),
+    ('ne-degisti', {'tr': ('Kural değişikliği takvimi', "Vize, elektronik izin, giriş ücreti ve pasaport kurallarında hangi tarihte ne değişiyor? Pasaportunuza göre süzün, tarihleri kendi takviminize ekleyin."),
                     'en': ('Travel rule change calendar', 'What changes, and when, in visa rules, electronic permits, entry fees and passport rules. Filter by passport and add the dates to your own calendar.')}),
     ('digital-arrival-cards', {'tr': ('Dijital varış kartı: resmî adresler', "Tayland, Malezya, Singapur ve diğer ülkelerin giriş formları: resmî adresi, ne zaman doldurulur, ücretsiz mi? Sahte sitelere para vermeyin."),
                               'en': ('Digital arrival cards', 'Entry forms for Thailand, Malaysia, Singapore and other countries: the official address, when to fill it in and whether it is free. Do not pay fake sites.')}),
@@ -40,7 +40,7 @@ T = {
            'baslik': 'Free travel tools', 'ana': 'Home', 'giris': 'Free tools to help you plan a trip. No sign-up; what you enter stays in your own browser. Each tool lists the official sources it uses.', 'ac': 'Open the tool'},
 }
 # Menüden ulaşılamayan yararlı sayfalar (denetim O11, 24.12.2026): adları ve açıklamaları sayfaların kendi başlığından okunur.
-# Yalnız Türkiye'ye göre hazırlananlar (eSIM, konsolosluk, kontrol listesi, pratik) burada yok; onları vt.js footEk() Türk pasaportunda gösterir.
+# Yalnız Türkiye'ye göre hazırlananlar (konsolosluk, kontrol listesi) burada yok; onları vt.js footEk() Türk pasaportunda gösterir.
 UYARI = ['seyahatim', 'tavsiye', 'hava', 'saglik']
 def uyari(l):
     satir = ''
@@ -50,13 +50,22 @@ def uyari(l):
         ust = re.findall(r'<a href="[^"]*/uyarilar/">(.*?)</a>', a)[0]
         satir += f'<p><a href="/{l}/{s}/"><b>{ad}</b></a><br>{re.sub("<[^>]+>", "", d)}</p>'
     return f'<div class="arac-kutu"><h2><a href="/{l}/uyarilar/">{ust}</a></h2>{satir}</div>'
+# Yolculuğa hazırlık kutusu: eSIM ve yolda para her pasaporta açık. Adlar ve Türkiye'siz açıklamalar vt.js'teki ULKEUI ve YB_D'den okunur.
+VT = open(f'{R}/app/vt.kaynak.js', encoding='utf-8').read()
+def sabit(ad): i = f'const {ad} = '; return json.JSONDecoder().raw_decode(VT, VT.index(i) + len(i))[0]
+UI, YB = sabit('ULKEUI'), sabit('YB_D')
+def hazirlik(l):
+    b = re.search(r'<title>(.*?)</title>', open(f'{R}/{l}/hazirlik/index.html', encoding='utf-8').read(), re.S).group(1)
+    b = re.sub(r'\s*2026年?$', '', re.split(r'\s*[:：]', b)[0])
+    satir = ''.join(f'<p><a href="/{l}/{s}/"><b>{html.escape(UI[l][k])}</b></a><br>{html.escape(YB[y][l])}</p>' for s, k, y in (('esim', 'esim', 'esim'), ('pratik', 'money', 'para-ipucu')))
+    return f'<div class="arac-kutu"><h2><a href="/{l}/hazirlik/">{b}</a></h2>{satir}</div>'
 T = tum(T); ARAC = [(s, tum(d)) for s, d in ARAC]
 for l in D11:
     t = T[l]
     g = CSS + "<style>.arac-kutu h2{margin-top:0;padding-top:0;border:0}</style>" + f'<p>{html.escape(t["giris"])}</p>' + ''.join(
         f'<div class="arac-kutu"><h2><a href="/{l}/{s}/">{html.escape(d[l][0])}</a></h2><p>{html.escape(d[l][1])}</p><p><a href="/{l}/{s}/">{t["ac"]} →</a></p></div>' for s, d in ARAC)
     ld = [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/{s}/", "name": d[l][0]} for i, (s, d) in enumerate(ARAC)]}]
-    g += uyari(l)
+    g += hazirlik(l) + uyari(l)
     g += f'<p><a href="/{l}/guides/">{iki(l, {'tr': 'Gezi türüne göre rehberler: çocukla, çift olarak, az bütçeyle', 'en': 'Guides by trip type: with kids, as a couple, on a budget'})} →</a></p>'
     g += f'<p><a href="/{l}/open-visa-data/">{iki(l, {'tr': 'Açık vize verisi: CSV ve JSON olarak indirin', 'en': 'Open visa data: download as CSV or JSON'})} →</a></p>'
     sayfa(R, l, SLUG, t, g, ld)

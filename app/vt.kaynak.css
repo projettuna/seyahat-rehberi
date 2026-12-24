@@ -615,6 +615,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
 .kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(45%,230px),1fr))}
 .kpi{display:grid;gap:var(--s2);align-content:start;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;color:var(--ink);transition:transform .2s}
+.kpi[hidden]{display:none}
 .kpi:hover{transform:translateY(-2px)}
 .kpi .kl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
 .kpi b{font-family:var(--f-display);font-size:1.75rem;line-height:1;letter-spacing:-.02em}

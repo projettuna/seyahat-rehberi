@@ -1,7 +1,8 @@
 // Cep rehberi PDF'lerini GitHub sürüm dosyalarında tutar (22.12.2026): 11 dilin PDF'i Pages'in 1 GB paket sınırına sığmıyor, sürüm dosyaları ücretsiz ve sınırın dışında.
 // Her dilin bir sürümü var: etiket cep-<dil>, dosya VeroTrip-<iso>[-<şehir>][-tc]-<dil>.pdf (vt.js pdfUrl aynı adı kurar). ozet.json: {ozet: {dosya: içerik özeti}, kalan: n}.
 //   node kaynak/rehber/pdf-yukle.js plan                 → iş akışı matrisi için JSON dil listesi
-//   node kaynak/rehber/pdf-yukle.js eski <dil> <dosya>   sürümde gerçekten duran dosyaların özetleri (pdf-uret.js ESKI)
+//   node kaynak/rehber/pdf-yukle.js eski <dil> <dosya>   sürümde gerçekten duran dosyaların özetleri, en eski yüklenen önce (pdf-uret.js ESKI)
+//   node kaynak/rehber/pdf-yukle.js hak                  yüklemeye yetecek istek hakkı yoksa yenilenmesini bekler
 //   node kaynak/rehber/pdf-yukle.js yukle <dil> <klasör> klasördeki PDF'leri yükler; aynı adlı dosya ancak yenisi yüklendikten sonra silinir, bağlantı boşta kalmaz
 //   node kaynak/rehber/pdf-yukle.js dizin [dosya]        yayın adımı: hangi ülke ve şehrin dosyası hangi dilde yüklü → veri/ulke-rehber/pdf.json (biçimi pdf-hazir.js'te); düğme yalnız bunlara bağlanır
 //   node kaynak/rehber/pdf-yukle.js yenile               canlı listede olmayan yeni dosya varsa "evet" (iş akışı Yayin'i yeniden başlatır), yoksa ve dosya kaldıysa "devam <diller>" (iş akışı kendini sürdürür)
@@ -61,8 +62,12 @@ const dolu = l => beklenen(l).length > 0;
     const d = (process.env.DILLER ? process.env.DILLER.split(',') : DIL).filter(x => DIL.includes(x) && dolu(x));
     console.log(JSON.stringify(d));
   } else if (is === 'eski') {
-    const s = await surum(l), a = s ? await dosyalar(s) : [], o = (await ozetOku(a)).ozet, v = new Set(a.map(d => d.name)), e = {};
-    Object.keys(o).filter(k => v.has(k)).forEach(k => e[k] = o[k]); fs.writeFileSync(yer, JSON.stringify(e)); console.log(l + ': sürümde ' + Object.keys(e).length + ' güncel kayıtlı PDF');
+    const s = await surum(l), a = s ? await dosyalar(s) : [], o = (await ozetOku(a)).ozet, e = {};
+    a.filter(d => o[d.name]).sort((x, y) => x.created_at < y.created_at ? -1 : 1).forEach(d => e[d.name] = o[d.name]); fs.writeFileSync(yer, JSON.stringify(e)); console.log(l + ': sürümde ' + Object.keys(e).length + ' güncel kayıtlı PDF');
+  } else if (is === 'hak') {
+    // 200 PDF ~650 istek ister. Hak yoksa üretime başlamadan yenilenmesi beklenir (23.12: hak bitince üretilen yüzlerce PDF yüklenemeden atıldı, saatlik koşu da saatlerce gelmedi).
+    for (let k = 0; k < 4; k++) { const {remaining, limit, reset} = (await api('https://api.github.com/rate_limit')).resources.core; if (remaining > PAY + 300) { console.log(`İstek hakkı ${remaining}/${limit}`); return; }
+      const dk = Math.min(62, Math.max(1, Math.ceil((reset * 1000 - Date.now()) / 6e4) + 1)); console.log(`İstek hakkı ${remaining}/${limit}, ${dk} dk bekleniyor`); await bekle(dk * 6e4); }
   } else if (is === 'yukle') {
     const s = await surum(l) || await api('/releases', {method: 'POST', body: JSON.stringify({tag_name: 'cep-' + l, target_commitish: 'main', name: 'Cep rehberleri (' + l + ')', body: 'VeroTrip cep rehberi PDF dosyaları. Otomatik yüklenir; elle silmeyin, verotrip.com indirme düğmeleri bu dosyalara bağlıdır.', make_latest: 'false'})});
     const a = await dosyalar(s), v = new Map(a.map(d => [d.name, d])), y = JSON.parse(fs.readFileSync(path.join(yer, 'ozet.json'), 'utf8')), son = (await ozetOku(a)).ozet;
@@ -84,7 +89,7 @@ const dolu = l => beklenen(l).length > 0;
     // Kalan ya da eksik dosya varsa iş akışı o dillerle kendini yeniden başlatır. Son bir saatte hiç PDF yüklenmediyse (istek sınırı, bozuk dosya) durur; o zaman saatlik koşu dener.
     // Sırada koşu varsa yenisi başlatılmaz: GitHub grupta tek bekleyen tutar, yeni koşu yayın sonrası tam koşuyu iptal ettirir (23.12: 9 dilin PDF'leri bu yüzden üretilmedi).
     const {k, yeni} = await bekleyenDiller();
-    if (k.length) { if (await hakAz()) { console.log('hayir'); return; } const b = await kosular(['pending', 'queued', 'waiting', 'requested']); if (b) console.error('Sırada koşu var, o sürdürür'); console.log(yeni && !b ? 'devam ' + k.join(',') : 'hayir'); return; }
+    if (k.length) { const b = await kosular(['pending', 'queued', 'waiting', 'requested']); if (b) console.error('Sırada koşu var, o sürdürür'); console.log(yeni && !b ? 'devam ' + k.join(',') : 'hayir'); return; }
     console.log('hayir');
   } else if (is === 'saatlik') {
     if (await kosular(['pending', 'queued', 'waiting', 'requested', 'in_progress'], ['workflow_run', 'workflow_dispatch'])) { console.log('hayir'); return; }

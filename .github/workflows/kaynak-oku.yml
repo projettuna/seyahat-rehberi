@@ -51,9 +51,8 @@ jobs:
           for deneme in 1 2 3 4 5 6 7 8; do
             rm -rf /tmp/durum && git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
             mkdir -p /tmp/durum/okuma/metin /tmp/durum/okuma/rapor
-            cp /tmp/yeni/metin/*.txt /tmp/durum/okuma/metin/ 2>/dev/null || true
             cp /tmp/yeni/rapor.json "/tmp/durum/okuma/rapor/$GITHUB_RUN_ID.json"
-            node -e 'const fs=require("fs");const birlestir=(f,y)=>{const e=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};Object.assign(e,JSON.parse(fs.readFileSync(y)));fs.writeFileSync(f,JSON.stringify(e,null,1));};birlestir("/tmp/durum/okuma/dizin.json","/tmp/okuma-dizin.json");birlestir("/tmp/durum/okuma/parmakizi.json","/tmp/yeni/parmakizi.json");'
+            node "$GITHUB_WORKSPACE/kaynak/nobetci/okuma-birlestir.js" /tmp/durum/okuma /tmp/yeni /tmp/okuma-dizin.json
             cd /tmp/durum
             git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
             git add -A && git commit -qm "Kaynak oku $(date -u +%FT%H:%M) ($GITHUB_RUN_ID)" || exit 0

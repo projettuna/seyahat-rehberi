@@ -1,23 +1,46 @@
-# Güncellik denetimi (22.12.2026, Tuna: "arka planda güncellik hep kontrol edilmeli").
-# Nöbetçinin (02:50 UTC) o gün okuduğu resmî kaynak metinlerini rehber verisindeki her fiyat/ücret/saat kaydıyla karşılaştırır:
-# kaynakta artık geçmeyen tutar, tarihi gelip geçmiş "…'den itibaren" notu, süresi dolan kontrol, aynı bilginin iki yerde
-# farklı yazılması, eksik kaynak. Vize tablosu için: hedefin resmî vize sayfalarını her gün okur, son kontrolden sonra
-# değişen sayfayı, 30 günü geçen kontrolü ve bitmiş ya da 10 gün içinde bitecek tarihli kuralı listeler. Sonuç "Güncellik: bakılacak kayıtlar" issue'sunda; temizse issue kapanır.
-# Durum "nobetci-durum" dalında guncellik/durum.json. Token harcamaz; site (main) değişmez.
+# Güncellik denetimi (22.12.2026, Tuna: "arka planda güncellik hep kontrol edilmeli"; 23.12.2026 genişletildi). Token harcamaz; site (main) değişmez.
+# Sıklık: vize sayfaları her gün; e-vize ve başvuru sayfaları haftada bir; fiyat ve saat kaynakları iki buçuk günde bir
+# (1 ve 2 Ocak'ta her gün); uyarı ve duyurular nöbetçide her gün. Elle bakılan kayıtlar ayda bir, genel bilgiler yılda iki kez listeye düşer.
+# Rehberdeki her tutar ve saat kaynağın son metninde aranır; vize sayfasında yalnız ülke adı, vize, süre ya da ücret taşıyan
+# satırın değişmesi sayılır. Otomatik okunamayan kaynaklar gizlenmez, sayısı ve listesi rapordadır.
+# Sonuç "Güncellik: bakılacak kayıtlar" issue'sunda; temizse issue kapanır. Durum "nobetci-durum" dalında guncellik/ ve okuma/.
 name: Güncellik
+run-name: Güncellik
 on:
   schedule:
-    - cron: "40 4 * * *"   # her gün 07:40 İstanbul, nöbetçi okumasından sonra
+    - cron: "40 4 * * *"   # yedek; asıl tetik nöbetçinin son adımıdır
   workflow_dispatch:
 permissions: {}
 concurrency: guncellik
 jobs:
+  # GitHub'ın zamanlayıcısı bu depoda 5-7 saat geç kalabiliyor (21-23.12.2026). Asıl tetik nöbetçidir.
+  # Zamanlayıcı sonradan gelirse ve bugünkü koşu zaten bittiyse ikinci kez okumaz.
+  bak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      gerek: ${{ steps.b.outputs.gerek }}
+    steps:
+      - id: b
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLAY: ${{ github.event_name }}
+        run: |
+          n=0
+          if [ "$OLAY" = "schedule" ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/guncellik.yml/runs?per_page=50&created=>=$(date -u +%F)" --jq '[.workflow_runs[] | select(.conclusion=="success" and .display_title=="Güncellik" and .event=="workflow_dispatch")] | length' || echo 0)
+          fi
+          [ "${n:-0}" -gt 0 ] && echo "gerek=0" >> "$GITHUB_OUTPUT" || echo "gerek=1" >> "$GITHUB_OUTPUT"
   tara:
+    needs: bak
+    if: needs.bak.outputs.gerek == '1'
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # yalnız nobetci-durum dalındaki guncellik/ klasörü
+      contents: write   # yalnız nobetci-durum dalındaki guncellik/ ve okuma/ klasörleri
       issues: write     # "Güncellik: bakılacak kayıtlar"
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -27,16 +50,27 @@ jobs:
           grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-      - name: Resmî vize sayfalarını oku
+          command -v pdftotext >/dev/null || sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Resmî sayfaları oku
         env:
           DEPO_ADRESI: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
-          BUTCE_DK: 25
+          BUTCE_DK: 45
         run: |
-          # Vize tablosunun (veri/rotalar) kaynak adresleri; robots.txt'ye uyulur, bot koruması zorlanmaz ("okunamadi" kalır)
+          # robots.txt'ye uyulur, bot koruması zorlanmaz ("okunamadi" kalır)
           git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
-          mkdir -p /tmp/vize && cp -r /tmp/durum/guncellik/vize/. /tmp/vize/ 2>/dev/null || true
-          ADRESLER="$(node kaynak/nobetci/guncellik.js --vize-adresler)" node kaynak/nobetci/kaynak-oku-liste.js /tmp/vize-liste.json | tee -a "$GITHUB_STEP_SUMMARY"
-          node kaynak/nobetci/parmakizi.js /tmp/vize-liste.json /tmp/vize | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p /tmp/vize /tmp/yeni
+          cp -r /tmp/durum/guncellik/vize/metin /tmp/durum/guncellik/vize/parmakizi.json /tmp/vize/ 2>/dev/null || true
+          node kaynak/nobetci/guncellik.js --vize-adresler /tmp/durum > /tmp/vize.txt
+          node kaynak/nobetci/guncellik.js --okunacak /tmp/durum > /tmp/okuma.txt
+          ADRES_DOSYA=/tmp/vize.txt node kaynak/nobetci/kaynak-oku-liste.js /tmp/vize-liste.json | tee -a "$GITHUB_STEP_SUMMARY"
+          ADRES_DOSYA=/tmp/okuma.txt node kaynak/nobetci/kaynak-oku-liste.js /tmp/okuma-liste.json | tee -a "$GITHUB_STEP_SUMMARY"
+          # İki okuma aynı anda; fiyat/saat okumasında açılış saatleri maskelenmez, PDF metni çıkarılır
+          node kaynak/nobetci/parmakizi.js /tmp/vize-liste.json /tmp/vize > /tmp/vize.log 2>&1 & v=$!
+          SAAT_SAKLA=1 node kaynak/nobetci/parmakizi.js /tmp/okuma-liste.json /tmp/yeni > /tmp/okuma.log 2>&1 & o=$!
+          h=0; wait $v || h=1; wait $o || h=1
+          grep -h "^değişen\|bekçi" /tmp/vize.log /tmp/okuma.log | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$h" = "0" ] || { tail -20 /tmp/vize.log /tmp/okuma.log; exit 1; }
+          node kaynak/nobetci/okuma-birlestir.js /tmp/vize /tmp/vize /tmp/vize-liste-dizin.json
       - name: Tara ve durumu kaydet
         id: t
         env:
@@ -44,16 +78,18 @@ jobs:
         run: |
           for deneme in 1 2 3 4 5 6; do
             rm -rf /tmp/durum && git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum
-            mkdir -p /tmp/durum/guncellik/vize && cp -r /tmp/vize/. /tmp/durum/guncellik/vize/
+            mkdir -p /tmp/durum/guncellik/vize && cp -r /tmp/vize/metin /tmp/vize/parmakizi.json /tmp/vize/rapor.json /tmp/durum/guncellik/vize/
+            node kaynak/nobetci/okuma-birlestir.js /tmp/durum/okuma /tmp/yeni /tmp/okuma-liste-dizin.json
             node kaynak/nobetci/guncellik.js /tmp/durum | tee ozet.txt
             cd /tmp/durum
             git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
-            git add -A guncellik && git commit -qm "Güncellik $(date -u +%F)" || { cd "$GITHUB_WORKSPACE"; break; }
+            git add -A guncellik okuma && git commit -qm "Güncellik $(date -u +%F)" || { cd "$GITHUB_WORKSPACE"; break; }
             if git push -q origin HEAD:nobetci-durum; then cd "$GITHUB_WORKSPACE"; break; fi
-            cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 20 + 5))
+            cd "$GITHUB_WORKSPACE"; [ "$deneme" = 6 ] && { echo "Dal altı denemede itilemedi" >&2; exit 1; }
+            sleep $((RANDOM % 20 + 5))
           done
           cat guncellik-sonuc.md >> "$GITHUB_STEP_SUMMARY"
-          grep -q "kaynak değişti 0, tarihi geçti 0, süresi doldu 0, olası çelişki [0-9]*, kaynak/tarih eksik 0, elle sırası 0\\." ozet.txt && echo "temiz=1" >> "$GITHUB_OUTPUT" || echo "temiz=0" >> "$GITHUB_OUTPUT"
+          grep -q "kaynak değişti 0, tarihi geçti 0, süresi doldu 0, çelişki 0, kaynak/tarih eksik 0, elle sırası 0\\." ozet.txt && echo "temiz=1" >> "$GITHUB_OUTPUT" || echo "temiz=0" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: guncellik-sonuc, path: guncellik-sonuc.json, retention-days: 30 }
       - name: Issue aç / güncelle / kapat

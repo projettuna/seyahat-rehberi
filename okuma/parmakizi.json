@@ -38474,7 +38474,7 @@
  },
  "x-uk8bkw": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:53:04.632Z",
+  "son_deneme": "2026-12-24T07:40:27.144Z",
   "neden": "HTTP 503"
  },
  "x-13za8vn": {
@@ -43763,9 +43763,11 @@
   "neden": "HTTP 403"
  },
  "x-pag170": {
-  "durum": "okunamadi",
-  "son_deneme": "2026-12-24T07:38:06.958Z",
-  "neden": "HTTP 403"
+  "hash": "4c968339bd5fb18118e2224778f3b302281d63051d217160c0f5559b8e5aaad7",
+  "tarih": "2026-12-24T07:40:27.144Z",
+  "son_okuma": "2026-12-24T07:40:27.144Z",
+  "durum": "okundu",
+  "uzunluk": 3129
  },
  "x-gzk25v": {
   "hash": "16296dd88e461daa3d36483297a11d9442808542eee0c4a6ff481ed6e46bbe0b",
@@ -43815,6 +43817,47 @@
  "x-uk1nar": {
   "durum": "okunamadi",
   "son_deneme": "2026-12-24T07:38:06.958Z",
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+ },
+ "x-1yj8zrc": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:40:27.144Z",
+  "neden": "HTTP 404"
+ },
+ "x-1s098h1": {
+  "hash": "88abeeac0ec16ec55fcee360efbf72a2faf96430d5f384d942249f64dba376e8",
+  "tarih": "2026-12-24T07:40:27.144Z",
+  "son_okuma": "2026-12-24T07:40:27.144Z",
+  "durum": "okundu",
+  "uzunluk": 9035
+ },
+ "x-mlzioc": {
+  "hash": "12d06b32ed54cba60728cdfe0e2ce24a6ef1f6cfbfc27a0327f772890d2a7ed1",
+  "tarih": "2026-12-24T07:40:27.144Z",
+  "son_okuma": "2026-12-24T07:40:27.144Z",
+  "durum": "okundu",
+  "uzunluk": 8960
+ },
+ "x-1mjjzw4": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:40:27.144Z",
+  "neden": "çok kısa metin (40 karakter)"
+ },
+ "x-byboi3": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:40:27.144Z",
+  "neden": "HTTP 403"
+ },
+ "x-17ws5om": {
+  "hash": "9659eb96086fd007d8af13d6007181ec3d6908601e7f2634c02910281545bc5c",
+  "tarih": "2026-12-24T07:40:27.144Z",
+  "son_okuma": "2026-12-24T07:40:27.144Z",
+  "durum": "okundu",
+  "uzunluk": 11598
+ },
+ "x-dx3ntq": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:40:27.144Z",
   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
  }
 }

@@ -150,7 +150,7 @@ const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
 let Q = "";
 const fold = s => String(s).toLocaleLowerCase(L).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
-function yerAd(c){ if (T[L]._yer[c]) return T[L]._yer[c]; try { return new Intl.DisplayNames([L], {type:"region"}).of(c) || c; } catch(e) { return c; } }
+function yerAd(c){ if (T[L]._yer[c]) return T[L]._yer[c]; try { return (new Intl.DisplayNames([L], {type:"region"}).of(c) || c).replace(/^Соедин.нные/,"Соединённые"); } catch(e) { return c; } }
 function yerEn(c){ if (T.en._yer[c]) return T.en._yer[c] + " " + T.tr._yer[c]; try { return new Intl.DisplayNames(["en"], {type:"region"}).of(c) + " " + new Intl.DisplayNames(["tr"], {type:"region"}).of(c); } catch(e) { return c; } }
 function notices(){
   const q = fold(Q.trim());

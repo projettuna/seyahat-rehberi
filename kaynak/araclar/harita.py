@@ -24,6 +24,9 @@ def veri():
             # Geçerlilik tarihi olan kural (ör. 31.12.2026'da biten muafiyet): sayfa tarihe göre kendisi gizler (18.12.2026).
             gb, ge = v.get('gecerli_baslangic') or '', v.get('gecerli_bitis') or ''
             s.append(k + K[v['durum']] + ('|' + (su or '') + '|' + ge + '|' + gb if (gb or ge) else ('|' + su if su else '')))
+            # Tarihi belli sıradaki kural ayrı kayıt olarak yazılır; sayfa günü gelince onu okur (24.12.2026).
+            z = v.get('sonra')
+            if z: s.append(k + K[z['durum']] + '|' + (z.get('sure') or '') + '|' + (z.get('gecerli_bitis') or '') + '|' + z['gecerli_baslangic'])
         p[d['pasaport']] = ' '.join(s); sk.append(d['son_kontrol'])
     # Kontrol tarihi hedef dosyalarında güncellenir; pasaport dosyalarının tarihi eski kalıyordu (23.12.2026).
     for f in glob.glob(f'{R}/veri/rotalar/*.json'):
@@ -109,7 +112,7 @@ var AY=__AY__;function gun(t){var p=t.split("-"),a=+p[1],g=+p[2];return LG==="zh
 var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;
 var RENK={s:"#1b7f5a",v:"#2fa36b",k:"#8cc152",o:"#f2b134",e:"#f08a3c",c:"#e8a06b",x:"#d1495b",z:"#8e7cc3"},SIRA="svkoecxz";
 var dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
-function ad(c){if(c==="KKTC")return __KK__;try{return dn?dn.of(c):c}catch(e){return c}}
+function ad(c){if(c==="KKTC")return __KK__;try{return dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(e){return c}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sure(s){if(!s)return"";if(s==="1y")return U.yil;return gn(s)}
 __GN__

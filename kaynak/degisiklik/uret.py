@@ -41,16 +41,14 @@ def patch(src, path, lang, title, desc, body, alts=None, noindex=False, ld=None)
 
 # 1) Takvim kayıtları
 # hedef -> kaynak sırası (veri/rotalar/<hedef>.json kaynaklar); (hedef, pasaport) varsa o geçerli
-KAY = {'AL': [0, 1], ('PH', 'CN'): [3], ('AL', 'KW'): [2], 'AZ': [0], 'BR': [2], 'BY': [0], 'CN': [1, 2], 'KR': [1, 3, 4], ('KR', 'CA'): [1], 'MN': [1, 0], ('MN', 'KR'): [0], 'MY': [5], ('RU', 'CN'): [3, 2], ('RU', 'VN'): [5], 'TR': [0], 'UA': [1], 'VN': [0, 1], ('VN', '2028-08-14'): [1], 'TW': [0]}
+KAY = {'AL': [0, 1], ('PH', 'CN'): [3, 4], ('PH', 'TW'): [5], ('AL', 'KW'): [2], 'AZ': [0], 'BR': [2], 'BY': [0], 'CN': [1, 2], 'KR': [1, 3, 4], ('KR', 'CA'): [1], 'MN': [1, 0], ('MN', 'KR'): [0], 'MY': [5], ('RU', 'CN'): [3, 2], ('RU', 'VN'): [5], 'TR': [0], 'UA': [1], 'VN': [0, 1], ('VN', '2028-08-14'): [1], 'TW': [0]}
 EN_KAY = {'https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa': 'Republic of Türkiye Ministry of Foreign Affairs: visa information for foreigners'}
-EK = {('TW', p): '2027-07-31' for p in ('BN', 'PH', 'TH')}  # bitiş günü yalnız notta yazan muafiyet
 gr = collections.OrderedDict()
 for f in sorted(glob.glob('veri/rotalar/??.json')):
     d = json.load(open(f, encoding='utf-8')); h = d['hedef']
     for p, v in sorted((d.get('pasaportlar') or {}).items()):
-        if not isinstance(v, dict) or p == 'MP' or (h, p) == ('TR', 'CY'): continue  # MP ayrı pasaport vermez; TR-CY'de o gün biten sınırda vizedir, e-vize yeni kural değil
-        bit = v.get('gecerli_bitis') or EK.get((h, p)); bas = v.get('gecerli_baslangic')
-        if (h, p) in EK and '2027' not in (v.get('not') or {}).get('en', ''): raise SystemExit('%s-%s notu değişmiş, EK listesine bakın' % (h, p))
+        if not isinstance(v, dict) or p == 'MP' or (h, p) in (('TR', 'CY'), ('TW', 'RU')): continue  # MP ayrı pasaport vermez; TR-CY'de o gün biten sınırda vizedir, e-vize yeni kural değil; TW-RU'da biten muafiyet değil e-vize başvuru dönemi
+        bit = v.get('gecerli_bitis'); bas = v.get('gecerli_baslangic')
         if not bit and not bas: continue
         n = v.get('not') or {}
         if set(D11) - set(n):  # Türkiye'nin MFA notları yalnız TR+EN; başlangıç kaydında genel cümle yazılır, bitiş kaydı not olmadan girmez
@@ -95,7 +93,7 @@ def kayit(k, l):
     return h + '</p></section>'
 def write(rel, s):
     os.makedirs(os.path.dirname(rel), exist_ok=True)
-    open(rel, 'w', encoding='utf-8', newline='').write(s)
+    open(rel, 'w', encoding='utf-8', newline='').write(s.replace('Соединенн', 'Соединённ'))
 def kat(s):  # RFC 5545 satır katlama (75 bayt)
     o, b = [], s.encode()
     while len(b) > 73:

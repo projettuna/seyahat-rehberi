@@ -33,6 +33,10 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       const dis = await p.evaluate(() => location.search + location.hash); if (dis) ek("gezi bilgisi adrese yazılıyor: " + dis);
       await p.click('[data-gdb="sl"]'); await p.click('[data-gdb="sl"]'); await p.waitForSelector("#gdf"); if (await p.evaluate(() => localStorage.getItem("vt-gezi"))) ek("gezi silinmedi");
       await p.click("#gdul"); await p.fill("#q", adR.of("JP")); await p.waitForSelector('#results a[href*="ulke-jp"]', {timeout:8000}).catch(() => ek("ülke araması açılmıyor"));
+      // Tarihli kural: KW → AL 1.1.2027'den sonra vize ister; aynı ülkede art arda duraklar birlikte sayılır (IN → TH 30 gün sınırı, 20 + 20 gün)
+      await p.evaluate(g => localStorage.setItem("vt-gezi", JSON.stringify(g)), {y:[{p:"KW"},{p:"IN"}], d:[{i:"AL", b:"2027-02-08", e:"2027-02-12"},{i:"TH", b:"2027-03-01", e:"2027-03-20"},{i:"TH", b:"2027-03-20", e:"2027-04-08"}]});
+      if (Date.now() < Date.parse("2027-02-08")) { await p.goto(BASE + "/" + L + "/seyahatim/"); await p.waitForSelector(".gdi ol li", {timeout:15000}); o = await oku(); if (!o.k.some(k => k.startsWith("vz|ALvize"))) ek("KW → AL Şubat 2027 vize istemiyor: " + o.k);
+        const th = await p.evaluate(async () => (await (await fetch("/veri/pasaport/IN.json")).json()).hedefler.TH), sure = parseInt((th.sure && th.sure.gun) || th.sure, 10); if (th.durum === "vizesiz" && sure < 39 && !o.k.some(k => k.startsWith("as|TH"))) ek("art arda duraklarda gün sınırı aşımı görülmüyor: " + o.k); if (o.k.filter(k => k.startsWith("vr|TH")).length > 1) ek("aynı ülkenin giriş formu iki kez yazılıyor"); }
     } catch (e) { ek(String(e.message).split("\n")[0]); } await c.close(); };
   const is = DILLER.map((L, i) => [L, i % 2 ? 1280 : 360]); await Promise.all([0,1,2].map(async () => { while (is.length) await bir(...is.shift()); }));
   await b.close(); if (s) s.close(); console.log(hata.length ? "Gezi dosyası: " + hata.length + " hata\n" + hata.join("\n") : "Gezi dosyası: " + DILLER.length + " dil temiz"); process.exit(hata.length ? 1 : 0);

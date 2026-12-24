@@ -59,6 +59,7 @@ jobs:
           node kaynak/test/metin-test.js || k5=1
           node kaynak/test/gezi-dosya-test.js || k5=1
           TAM=1 node kaynak/test/varis-test.js || k5=1
+          TAM=1 node kaynak/test/tarihli-vize-test.js || k5=1
           cat test-sonuc.md duzen-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -289,10 +290,12 @@ jobs:
             # Giriş formları (24.12): form isteyen her ülkenin sayfasında ve tarih özetinde form var, muaf pasaporta görünmez
             node kaynak/test/varis-test.js > varis.log 2>&1; k15=$?; cat varis.log; cat varis.log >> "$GITHUB_STEP_SUMMARY"
             # Gezi dosyası (24.12): ilk ekrandaki gezi formu ve iş listesi, 11 dil
-            node kaynak/test/gezi-dosya-test.js > gezi.log 2>&1; k16=$?; cat gezi.log; cat gezi.log >> "$GITHUB_STEP_SUMMARY"
+            node kaynak/test/gezi-dosya-test.js > gezi.log 2>&1; k17=$?; cat gezi.log; cat gezi.log >> "$GITHUB_STEP_SUMMARY"
+            # Tarihli vize kuralları (24.12): gezi kutusu seyahat tarihindeki kuralı söyler; bitişi ya da başlangıcı olan bütün kayıtlar değişimden önce, üstünde ve sonra
+            node kaynak/test/tarihli-vize-test.js > tarihli.log 2>&1; k16=$?; cat tarihli.log; cat tarihli.log >> "$GITHUB_STEP_SUMMARY"
             # SEO taraması (23.12): yayındaki hâliyle bütün sayfalar, 11 dilin hepsi açıkmış gibi: başlık, açıklama, canonical, hreflang, yapısal veri. Ağacı değiştirir, bu yüzden sonda.
             DIZIN_ACIK=de,fr,nl,es,it,ru,ar,zh,ja node kaynak/seo/dizin.js . > seo.log 2>&1 && python3 kaynak/seo/tarama.py . >> seo.log 2>&1; k13=$?; cat seo.log; cat seo.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 || k16 )) ;;
+            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 || k16 || k17 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

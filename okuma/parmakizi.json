@@ -23839,8 +23839,8 @@
  },
  "x-526g5x": {
   "hash": "93be579ab5d480dd2fbe653bda0da40fa8ae58117a4a62508d80fcb9c37658ec",
-  "tarih": "2026-12-23T18:45:39.233Z",
-  "son_okuma": "2026-12-23T18:45:39.233Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 900
  },
@@ -30650,8 +30650,8 @@
  },
  "x-1xmpnk6": {
   "hash": "14425d14fe574d38a77a6d00bd2873dc8bc2c199e2f93bf722ec28484feea342",
-  "tarih": "2026-12-23T13:30:51.513Z",
-  "son_okuma": "2026-12-23T13:30:51.513Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 512
  },
@@ -31856,7 +31856,7 @@
  },
  "x-197povm": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:45:33.595Z",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
   "neden": "HTTP 403"
  },
  "x-v312fu": {
@@ -34813,8 +34813,8 @@
  },
  "x-piyvlb": {
   "hash": "495619ead719aa867fe185e6c8ea7e0e5d8779225356e498c658cf34146c7b93",
-  "tarih": "2026-12-23T18:45:04.208Z",
-  "son_okuma": "2026-12-23T18:45:04.208Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 9036
  },
@@ -34822,8 +34822,10 @@
   "hash": "b360f8b19abcf1e2f6bc706c8ff76fccba73653f40bea7ade492a51177aa543a",
   "tarih": "2026-12-23T18:45:04.208Z",
   "son_okuma": "2026-12-23T18:45:04.208Z",
-  "durum": "okundu",
-  "uzunluk": 2318
+  "durum": "okunamadi",
+  "uzunluk": 2318,
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded.",
+  "son_deneme": "2026-12-24T08:00:56.559Z"
  },
  "x-wthpiw": {
   "hash": "107afacfb5cf5d52e07cdc1c970899ac3b44a4725c97d97e2180a1deb426829c",
@@ -35291,8 +35293,8 @@
  },
  "x-1c5bne4": {
   "hash": "eb24c8fd056ed47e62556cb3709cc9268e41a4d6bf496b6a9c7d0b38591bff36",
-  "tarih": "2026-12-23T18:45:33.595Z",
-  "son_okuma": "2026-12-23T18:45:33.595Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 7187
  },
@@ -35446,11 +35448,11 @@
   "uzunluk": 57051
  },
  "x-1lm904z": {
-  "hash": "ea7587d9a13fe05394c84c856e3a7c2cdc70a602606aabba5e38df5da88cb300",
-  "tarih": "2026-12-23T18:45:39.233Z",
-  "son_okuma": "2026-12-23T18:45:39.233Z",
+  "hash": "f160d01db615c936d2f7a9be8e77f3cd3208fbcd9c1bc46a1270089d126a1ab5",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
-  "uzunluk": 93
+  "uzunluk": 1330
  },
  "x-5emnlf": {
   "hash": "30ae93a5a9ea59687b063ee4110b38e034f954f5f7384b08a7c50c2d52ca9930",
@@ -35847,7 +35849,7 @@
  },
  "x-bj63ll": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T21:53:01.463Z",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
   "neden": "çok kısa metin (84 karakter)"
  },
  "x-rw23tn": {
@@ -36718,7 +36720,7 @@
  },
  "x-1cyxqrj": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:49:55.435Z",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://www.embassyofmyanmar.be/visa-exemption/"
  },
  "x-r42npo": {
@@ -36728,7 +36730,7 @@
  },
  "x-11z6ig9": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:49:55.435Z",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://www.embassyofmyanmar.be/visa-exemption-information/"
  },
  "x-c66kmz": {
@@ -36840,8 +36842,8 @@
  },
  "x-mbdt0l": {
   "hash": "a29b549bd31830ff1bc1a3378f362ce09529a540c883709ccec8f4bb7b8c2ff9",
-  "tarih": "2026-12-23T18:49:55.435Z",
-  "son_okuma": "2026-12-23T18:49:55.435Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 3621
  },
@@ -38340,8 +38342,8 @@
  },
  "x-1rqnd3u": {
   "hash": "bb9b56846ff809a2786d1910408f38a76769d277878e97bee6b38d913ef22b3e",
-  "tarih": "2026-12-23T18:52:09.544Z",
-  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 34119
  },
@@ -38352,8 +38354,8 @@
  },
  "x-sa56b5": {
   "hash": "ea7ec9286f794e6aaba94af220ad327e153f673eca4e5b122d34ce8d9077c93c",
-  "tarih": "2026-12-23T18:52:09.544Z",
-  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 14279
  },
@@ -38369,8 +38371,8 @@
  },
  "x-195crbn": {
   "hash": "604965a0acea049f403e1215d54ed6596786974251c1e58bc0164ed142d9ee5b",
-  "tarih": "2026-12-23T18:52:09.544Z",
-  "son_okuma": "2026-12-23T18:52:09.544Z",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
   "durum": "okundu",
   "uzunluk": 18860
  },
@@ -43961,5 +43963,62 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-24T08:00:43.358Z",
   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+ },
+ "x-1uc0xei": {
+  "hash": "d15b1f8dd07466f4346229b5e06bf5afa3f7d410bd6411262756a0e36a17e1d1",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
+  "durum": "okundu",
+  "uzunluk": 1619
+ },
+ "x-lpokx5": {
+  "hash": "bc5f32a64419304499b373ccf5638551427c449df8f429ebdce47b3ad8690bb5",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
+  "durum": "okundu",
+  "uzunluk": 38664
+ },
+ "x-1uzhiqa": {
+  "hash": "bb9b56846ff809a2786d1910408f38a76769d277878e97bee6b38d913ef22b3e",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
+  "durum": "okundu",
+  "uzunluk": 34119
+ },
+ "x-1c8qxm9": {
+  "hash": "1e6bde49f244fade7f21f33b8e2cb6ab58ed715d8660593cb1e96fdf0bd476ea",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
+  "durum": "okundu",
+  "uzunluk": 2892
+ },
+ "x-1ah5bxu": {
+  "hash": "1a5d7f7659a1ff16d4dd21062b56e52c56ef869198e278fda0b97a0d96977e1b",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
+  "durum": "okundu",
+  "uzunluk": 3184
+ },
+ "x-3l6bdx": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
+  "neden": "HTTP 500"
+ },
+ "x-lj263y": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
+  "neden": "HTTP 500"
+ },
+ "x-111nqr4": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:00:56.559Z",
+  "neden": "HTTP 500"
+ },
+ "x-1f52rrp": {
+  "hash": "3379d6721a45e22928842a912a9b1db4a53fb542e899d103cd32aec24a875373",
+  "tarih": "2026-12-24T08:00:56.559Z",
+  "son_okuma": "2026-12-24T08:00:56.559Z",
+  "durum": "okundu",
+  "uzunluk": 7872
  }
 }

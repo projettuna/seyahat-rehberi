@@ -27,7 +27,7 @@ STIL = '''<style>.pg-iki{display:grid;grid-template-columns:repeat(auto-fit,minm
 .gecer-tablo td:last-child,.gecer-tablo th:last-child{width:64px}.pg-ara{width:100%;box-sizing:border-box;margin:0 0 10px}</style>'''
 JS = r'''<script>(function(){var V=__V__,U=__U__,LG="__L__",$=function(i){return document.getElementById(i)},P=$("pg-p"),H=$("pg-h"),A=$("pg-a"),Z=$("pg-z"),B=$("pg-b"),W=$("pg-w"),S=$("pg-s"),dn,df;
 try{dn=new Intl.DisplayNames([LG],{type:"region"})}catch(e){}try{df=new Intl.DateTimeFormat(LG==="ar"?"ar-u-nu-latn-ca-gregory":LG==="en"?"en-GB":LG,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}catch(e){}
-function ad(c){var o=H.querySelector('option[value="'+c+'"]');return o?o.textContent:dn?dn.of(c):c}
+function ad(c){var o=H.querySelector('option[value="'+c+'"]');return o?o.textContent:dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}
 function g(x){return x?new Date(x+"T00:00:00Z"):null}function yaz(d){return df?df.format(d):d.toISOString().slice(0,10)}
 function ekle(d,n,u){var x=new Date(d);if(u==="g"){x.setUTCDate(x.getUTCDate()+n);return x}var gun=x.getUTCDate();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+n);var son=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(gun,son));return x}
 function kural(p,h){var a=A.value||new Date().toISOString().slice(0,10),r=V.k[h],i,o;for(i in V.o){o=V.o[i];if(o.h.indexOf(h)>=0&&o.p.indexOf(p)>=0&&!(o.son&&a>o.son))r=Object.assign({ab:i==="ab"},o.k)}return r}

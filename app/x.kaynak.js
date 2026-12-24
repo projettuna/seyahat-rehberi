@@ -111,7 +111,7 @@ function dn(lang){ try { return new Intl.DisplayNames([lang], {type:"region"}); 
 function cname(c, lang){
   if (c.i==="KKTC") return LBL[lang].kk;
   if (lang==="tr" && c.a && (c.i==="CY" || !/^[A-Z]{2}$/.test(c.i))) return c.a;
-  var d = dn(lang), n = d && d.of(c.i); return (n && n!==c.i) ? n : (c.e || c.a || c.i);
+  var d = dn(lang), n = d && d.of(c.i); if (n) n = n.replace(/^Соедин.нные/,"Соединённые"); return (n && n!==c.i) ? n : (c.e || c.a || c.i);
 }
 function buildNames(){ // her ülke için tüm dillerde ad dizileri (sözcük dizisi olarak)
   NAMES = U.map(function(c){

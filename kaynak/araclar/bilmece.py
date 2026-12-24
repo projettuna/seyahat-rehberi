@@ -69,7 +69,7 @@ STIL = '''<style>.gb-i{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid 
 .gb-i svg{width:150px;height:150px;fill:var(--accent,#0b5cad);display:block}#gb-t{list-style:none;padding:0;margin:0 0 12px}#gb-t li{display:flex;flex-wrap:wrap;gap:4px 10px;padding:7px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}#gb-t li b{flex:1 1 120px}
 #gb-form{display:flex;flex-wrap:wrap;gap:10px}#gb-g{flex:1 1 180px}#gb-uy{min-height:1.4em}.gb-d{display:flex;gap:22px;margin:12px 0}.gb-d b{display:block;font-size:22px}.arac [hidden]{display:none!important}</style>'''
 JS = r'''<script>(function(){"use strict";var U=__UI__,LG=__LG__,L=__L__,Y=__Y__,D,C,K,VZ=[],T=[],S,el=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var N;try{N=new Intl.DisplayNames([L],{type:"region"})}catch(e){}function ad(c){try{return N.of(c)}catch(e){return c}}
+var N;try{N=new Intl.DisplayNames([L],{type:"region"})}catch(e){}function ad(c){try{return N.of(c).replace(/^Соедин.нные/,"Соединённые")}catch(e){return c}}
 function sd(s){return s.toLocaleLowerCase(L).replace(/ı/g,"i").normalize("NFD").replace(/\p{M}/gu,"").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]/gu,"")}
 var b=new Date(),NO=Math.floor((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(2026,11,22))/864e5);if(NO<1)NO=1;
 function oku(){try{return JSON.parse(localStorage.getItem("vt-bilmece")||"{}")}catch(e){return{}}}function yazS(){try{localStorage.setItem("vt-bilmece",JSON.stringify(S))}catch(e){}}

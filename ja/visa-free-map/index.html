@@ -94,7 +94,7 @@ var AY=null;function gun(t){var p=t.split("-"),a=+p[1],g=+p[2];return LG==="zh"|
 var U={"sec": "パスポート", "secin": "パスポートを選択", "durum": {"s": "自由移動", "v": "ビザ免除", "k": "到着ビザ", "o": "電子渡航認証（ETA／ESTAなど）", "e": "電子ビザ", "c": "条件つき電子ビザ", "x": "ビザが必要", "z": "特別な扱い", "n": "まだデータなし"}, "sure": "滞在可能期間", "yil": "1年", "rehber": "国のページと公式情報源", "paylas": "リンクを共有", "kopya": "リンクをコピーしました", "yuk": "地図を読み込み中…", "ozet": "{p}のパスポート：ビザ免除または自由移動の国は{v}か国、到着ビザは{k}か国、電子ビザ／事前渡航認証は{e}か国です。ビザが必要な国は{x}か国です。{n}か国については、確認済みのデータがまだありません。", "liste": "国の一覧", "bos": "地図上の国をタップしてください。", "veriYok": "このパスポートでのこの国のデータは、まだ確認できていません。渡航前にその国の公式ビザページを確認してください。", "kontrol": "データの最終確認"},L="ja",LG="ja",el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;
 var RENK={s:"#1b7f5a",v:"#2fa36b",k:"#8cc152",o:"#f2b134",e:"#f08a3c",c:"#e8a06b",x:"#d1495b",z:"#8e7cc3"},SIRA="svkoecxz";
 var dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(e){}
-function ad(c){if(c==="KKTC")return "北キプロス";try{return dn?dn.of(c):c}catch(e){return c}}
+function ad(c){if(c==="KKTC")return "北キプロス";try{return dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(e){return c}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sure(s){if(!s)return"";if(s==="1y")return U.yil;return gn(s)}
 var GN={"other": "{n}日"};function gn(n){var k="other";try{k=new Intl.PluralRules(L).select(+String(n).split("/").pop())}catch(e){}return(String(n).indexOf("/")<0&&GN[k]||(k==="one"||k==="two"?GN.other:GN[k])||GN.other).replace("{n}",n)}

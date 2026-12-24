@@ -58,7 +58,7 @@ function olc(){
     for(const u of [...pdf,BASE+'/pdf/en/gr-atina.pdf']){let s=0;for(let k=0;k<2&&s!==200&&s!==206;k++){if(k)await new Promise(r=>setTimeout(r,10000));s=await fetch(u,{headers:{range:'bytes=0-9'}}).then(r=>r.status,()=>0);}if(s!==200&&s!==206){sorun++;console.log('SORUN: cep rehberi '+u+' HTTP '+s);}}
     console.log('Cep rehberi: '+pdf.length+' dosya denendi');}catch(e){sorun++;console.log('SORUN: cep rehberi denetimi: '+e.message.slice(0,150));}
   // Google'ın gördüğü ham HTML (22.12.2026, dizin.js ön çizimi): betik çalışmadan içerik ve sayfanın dilinde kabuk olmalı
-  const HAM=[['/',400],['/en/ulke-at/',2500],['/en/ulke-at/viyana/',2500],['/en/sihirbaz-at/',500],['/en/esim/',900],['/de/tavsiye/',400],['/ar/saglik/',600],['/ja/pasaport/',400],['/en/hakkimizda/',1500],['/en/guides/rome-with-kids/',1500]];const ham=[];
+  const HAM=[['/',400],['/en/ulke-at/',2500],['/en/ulke-at/viyana/',2500],['/en/ulke-gt/',2500],['/en/esim/',900],['/de/tavsiye/',400],['/ar/saglik/',600],['/ja/pasaport/',400],['/en/hakkimizda/',1500],['/en/guides/rome-with-kids/',1500]];const ham=[];
   for(const [u,enAz] of HAM){let h='';try{h=await(await fetch(BASE+u,{cache:'no-store'})).text();}catch(e){}
     const g=h.replace(/^[\s\S]*?<body/,'<body').replace(/<div class="foot">[\s\S]*$/,'').replace(/<(script|style)[\s\S]*?<\/\1>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,'');
     const s=[];if(g.length<enAz)s.push(`ham HTML'de ${g.length} harf (en az ${enAz})`);if(!/^\/tr\//.test(u)&&h.includes('İçeriğe geç'))s.push('kabuk Türkçe');if(/<meta name="robots"[^>]*noindex/.test(h))s.push('noindex');

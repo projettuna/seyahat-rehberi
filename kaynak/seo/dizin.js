@@ -28,6 +28,7 @@
 //     metni = aynı dildeki en çok 2 rehber sayfasında geçen 5 kelimelik dizilerin kapladığı kelime sayısı; özel ad ve rakamlar
 //     maskelenir, yani kalıp cümlede yalnız ülke adını değiştirmek "kendi metni" sayılmaz. TR ve EN ortalaması OLCUT'un altındaysa
 //     sayfa ziyaretçiye açık kalır ama noindex olur ve haritadan çıkar; metni zenginleşince sonraki yayında kendiliğinden döner.
+//     Çizilemeyen sayfa ölçülmez: noindex olmaz, haritada kalır; yayın özetinde uyarı olarak yazılır (24.12.2026).
 //     22.12 ölçümü (EN): rehbersiz ülke kalıbı 0-23, rehberli ülke ortanca 301, şehir ortanca 1.281 kelime. Sayılar yayın özetinde.
 // Kullanım: node kaynak/seo/dizin.js <kök> [taban-url]   (taban verilmezse yalnız 1. adım)
 //           DIZIN_DIL=tr,en ile ön çizim dillere sınırlanır; DIZIN_PAR eşzamanlı sekme sayısı (varsayılan 6).
@@ -143,8 +144,9 @@ const is = kalan.filter(p => fs.existsSync(dosya(p)) && (!diller.length || dille
 const olc = () => {
   if (diller.length && !(diller.includes('tr') && diller.includes('en'))) return;
   const puan = {}, say = {ulke: 0, sehir: 0};
+  const cizili = p => !BOS.test(fs.readFileSync(dosya(p), 'utf8'));  // çizilemeyen sayfada yalnız kapak durur (hizli.js); ölçülürse haksız yere noindex olur
   for (const l of ['tr', 'en']) {
-    const gecis = new Map(), sayfa = kalan.map(p => p.match(/^\/([a-z]{2})(\/ulke-([a-z]{2})\/(?:[^/]+\/)?)$/)).filter(m => m && m[1] === l && rehber.has(m[3])).map(m => {
+    const gecis = new Map(), sayfa = kalan.map(p => p.match(/^\/([a-z]{2})(\/ulke-([a-z]{2})\/(?:[^/]+\/)?)$/)).filter(m => m && m[1] === l && rehber.has(m[3]) && cizili(m[0])).map(m => {
       const h = fs.readFileSync(dosya(m[0]), 'utf8'), i = h.indexOf('<main id="view"');
       const t = h.slice(i, h.indexOf('</main>', i)).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
       const w = (t.match(/[\p{L}\p{N}]+/gu) || []).map(x => /^\p{Lu}|\d/u.test(x) ? '#' : x);
@@ -154,7 +156,7 @@ const olc = () => {
     for (const s of sayfa) {
       const c = new Uint8Array(s.w.length);
       s.dizi.forEach((d, k) => { if (gecis.get(d) <= 2 && d.split('#').length <= 3) c.fill(1, k, k + 5); });
-      if (s.w.length) (puan[s.ad] ??= []).push(c.reduce((a, x) => a + x, 0));  // çizilemeyen (boş) sayfa ölçülmez, 2. adımda raporlanır
+      (puan[s.ad] ??= []).push(c.reduce((a, x) => a + x, 0));
     }
   }
   const zayif = Object.entries(puan).map(([ad, x]) => [ad, Math.round(x.reduce((a, b) => a + b, 0) / x.length)])
@@ -174,6 +176,31 @@ const olc = () => {
 };
 
 const pw = require('playwright');
+// Sayfanın kendi sunucusundan istediği ve henüz okunup bitmemiş veri dosyalarını sayar (sayfa ve modül çerçevesi).
+// 24.12.2026: "view içinde 40 harf var" ölçütü başlık ve tarih kutusuyla doluyor, rehber verisi gelmeden sayfa kaydediliyordu
+// (canlıda 43 ülke sayfası yarım, 9 ülke noindex). Artık bütün veri okununca ve ülke/şehir rehberi yüklenince kaydedilir.
+const veriSayaci = () => {
+  const s = window.__veri = {acik: 0, son: 0, hata: 0};
+  const izle = p => { s.acik++; const bitti = () => { s.acik--; s.son = performance.now(); }; p.then(bitti, () => { s.hata++; bitti(); }); return p; };
+  const f = window.fetch, bizim = new WeakSet();
+  window.fetch = function (u) {
+    const p = f.apply(this, arguments); let kendi = false;
+    try { kendi = new URL(u && u.url || u, document.baseURI).origin === (location.origin === 'null' || location.protocol === 'about:' ? parent.location.origin : location.origin); } catch (e) {}
+    return kendi ? izle(p.then(r => { bizim.add(r); if (r.status >= 500) s.hata++; return r; })) : p;
+  };
+  for (const k of ['json', 'text']) { const e = Response.prototype[k]; Response.prototype[k] = function () { const p = e.call(this); return bizim.has(this) ? izle(p) : p; }; }
+};
+// Sayfa kaydedilmeye hazır mı? iso: rehberli ülke ya da şehir sayfasının ülkesi (vt.js'in URH'sinde verisi dolmuş olmalı).
+const hazir = iso => {
+  const c = document.body.classList, v = document.getElementById('view');
+  if (c.contains('statik')) return true;
+  const durgun = w => { const s = w.__veri; return !s || !s.acik && w.performance.now() - s.son > 100; };
+  if (!durgun(window)) return false;
+  if (c.contains('mod')) { const f = document.querySelector('#modhost iframe:not([hidden])'), d = f && f.contentDocument;
+    return !!(d && d.body && d.readyState === 'complete' && durgun(f.contentWindow) && d.body.innerText.trim().length > 40); }
+  if (iso && !(typeof URH === 'object' && URH[iso] && Object.keys(URH[iso]).length)) return false;
+  return !!v && v.innerText.trim().length > 40;
+};
 // Tarayıcıda çalışır: çerçevedeki görünen içeriği düz başlık/paragraf/liste/tablo olarak döndürür (betik, form, simge ve kapalı açılır kutular yok).
 const modulMetni = () => {
   const f = document.querySelector('#modhost iframe:not([hidden])'), d = f && f.contentDocument; if (!d || !d.body) return '';
@@ -194,7 +221,7 @@ const modulMetni = () => {
   return h.replace(/ {2,}/g, ' ');
 };
 (async () => {
-  const t0 = Date.now(); let ok = 0, mod = 0, bos = [];
+  const t0 = Date.now(), SONTUR = 2; let ok = 0, mod = 0, bos = [], tur0 = 0, ilkEksik = 0;
   // Tarayıcı 5–6 bin sayfadan sonra bellekten düşüyordu (23.12.2026): her TUR sayfada yenisi açılır; düşerse kalan sayfalar sonraki tarayıcıyla çizilir.
   const TURSAYI = 1200, tekrar = new Set();
   let kuyruk = [], ctx; const kalanlar = [];
@@ -204,10 +231,11 @@ const modulMetni = () => {
       try {
         await pg.goto(BASE + p, {waitUntil: 'load', timeout: 30000});
         // Üç tür sayfa: vt.js'in çizdiği (view dolar), modül (body.mod, çerçeve), statik (body.statik, metni zaten HTML'de).
-        await pg.waitForFunction(() => { const c = document.body.classList, v = document.getElementById('view');
-          if (c.contains('statik')) return true;
-          if (c.contains('mod')) { const f = document.querySelector('#modhost iframe:not([hidden])'), d = f && f.contentDocument; return !!(d && d.body && d.readyState === 'complete' && d.body.innerText.trim().length > 40); }
-          return v && v.innerText.trim().length > 40; }, null, {timeout: 8000}).catch(() => {});
+        const iso = ((p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\//) || [])[1] || '');
+        const doldu = await pg.waitForFunction(hazir, rehber.has(iso) ? iso.toUpperCase() : '', {timeout: tur0 ? 30000 : 10000}).then(() => true, () => false);
+        const hata = await pg.evaluate(() => { const f = document.querySelector('#modhost iframe:not([hidden])'); return [window, f && f.contentWindow].reduce((a, w) => a + (w && w.__veri ? w.__veri.hata : 0), 0); });
+        // Yarım sayfa kaydedilmez, sonraki turda yeniden denenir. Son turda yalnız yan veri eksikse eldeki içerik yazılır.
+        if (!doldu || hata && tur0 < SONTUR) { bos.push(p); continue; }
         if (await pg.evaluate(() => document.body.classList.contains('mod'))) await pg.waitForTimeout(150);
         const x = await pg.evaluate(() => {
           const v = document.getElementById('view'), g = id => { const e = document.getElementById(id); return e ? e.innerHTML : ''; }, c = document.body.classList;
@@ -246,19 +274,29 @@ const modulMetni = () => {
         fs.writeFileSync(dosya(p), h); ok++;
       } catch (e) {
         if (/closed|crashed/i.test(e.message) && !tekrar.has(p)) { tekrar.add(p); kalanlar.push(p); return; }
-        bos.push(p + ' (' + e.message.split('\n')[0] + ')'); }
+        bos.push(p); console.log('  çizim hatası ' + p + ': ' + e.message.split('\n')[0]); }
     }
     await pg.close();
   };
-  for (const tum = is.slice(); tum.length || kalanlar.length;) {
+  // tur0 = 0 ilk çizim; eksik kalan sayfalar iki tur daha, az sekmeyle ve uzun süreyle denenir.
+  for (let tum = is.slice(); ;) {
+    if (!tum.length && !kalanlar.length) {
+      if (!tur0) ilkEksik = bos.length;
+      if (!bos.length || tur0 === SONTUR) break;
+      tur0++; tum = bos; bos = []; tekrar.clear();
+    }
     kuyruk = [...kalanlar.splice(0), ...tum.splice(0, TURSAYI)];
     const b = await pw.chromium.launch();
     ctx = await b.newContext({serviceWorkers: 'block', viewport: {width: 1280, height: 900}, locale: 'en-US', timezoneId: 'UTC'});
+    await ctx.addInitScript(veriSayaci);
     await ctx.route('**/*', r => { const u = r.request().url(); return u.startsWith(BASE) && !/\.(jpe?g|png|webp|woff2?)(\?|$)/.test(u) ? r.fallback() : r.abort(); });
-    await Promise.all(Array.from({length: +process.env.DIZIN_PAR || 6}, () => isci().catch(() => {})));
+    await Promise.all(Array.from({length: tur0 ? 2 : +process.env.DIZIN_PAR || 6}, () => isci().catch(() => {})));
     kalanlar.push(...kuyruk.filter(p => !tekrar.has(p) && tekrar.add(p)));
     await b.close().catch(() => {});
   }
-  console.log('Ön çizim: ' + ok + '/' + is.length + ' sayfa (' + mod + ' modül metni), ' + Math.round((Date.now() - t0) / 1000) + ' sn' + (bos.length ? '; çizilemeyen ' + bos.length + ': ' + bos.slice(0, 10).join(', ') : ''));
+  console.log('Ön çizim: ' + ok + '/' + is.length + ' sayfa (' + mod + ' modül metni), ' + Math.round((Date.now() - t0) / 1000) + ' sn' + (ilkEksik ? '; ilk turda eksik kalan ' + ilkEksik + ' sayfa yeniden denendi' : ''));
+  if (bos.length) console.log('::warning::Ön çizim: ' + bos.length + ' sayfa üç denemede çizilemedi, haritada kalır ama HTML içeriği eksik: ' + bos.slice(0, 40).join(', '));
+  // Onda birinden çoğu çizilemiyorsa sorun tek tek sayfalarda değildir: içeriksiz site yayınlanmaz, eskisi yayında kalır.
+  if (bos.length * 10 > is.length) { console.log('::error::Ön çizim sayfaların onda birinden çoğunda başarısız, yayın durduruldu (dizin.js)'); process.exit(1); }
   olc();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -293,14 +293,14 @@ const TDU = {tr:["Ne zaman gidiyorsunuz?","Gidiş","Dönüş","Tarihlerine denk 
 const tdu = i => (TDU[L]||TDU.en)[i];
 const tdGet = () => { try { const o = JSON.parse(localStorage.getItem("vt-tarih")||"{}"); return {b:/^\d{4}-\d\d-\d\d$/.test(o.b)?o.b:"", e:/^\d{4}-\d\d-\d\d$/.test(o.e)?o.e:""}; } catch(e) { return {b:"",e:""}; } };
 const tdApply = () => { const bx = document.querySelector(".tdate"); if (!bx) return; const t = tdGet(), ib = bx.querySelector(".tdb"), ie = bx.querySelector(".tde");
-  if (ib && document.activeElement!==ib) ib.value = t.b; if (ie && document.activeElement!==ie) ie.value = t.e; if (ie) ie.min = t.b || "";
+  if (ib && document.activeElement!==ib) ib.value = t.b; if (ie && document.activeElement!==ie) ie.value = t.e; if (ie && ie.min !== (t.b || "")) ie.min = t.b || "";
   const b = t.b, e = t.e && t.e>=t.b ? t.e : t.b;
   document.querySelectorAll(".hol li[data-d]").forEach(li=>li.classList.toggle("tdin", !!b && li.dataset.d>=b && li.dataset.d<=e));
   const ms = new Set(); if (b){ let d = new Date(b+"T12:00:00"), z = new Date(e+"T12:00:00"); for (let i=0; d<=z && i<13; i++){ ms.add(d.getMonth()); d = new Date(d.getFullYear(), d.getMonth()+1, 1, 12); } }
   document.querySelectorAll(".clim [data-m]").forEach(x=>x.classList.toggle("tdin", ms.has(+x.dataset.m)));
   if (bx.classList.contains("gezi")) gzCiz(bx);
   const ic = document.querySelector(".icsd"); if (ic && b && !ic.value) ic.value = b; };
-document.addEventListener("change", e => { const x = e.target; if (!x.classList || !(x.classList.contains("tdb") || x.classList.contains("tde"))) return; const bx = x.closest(".tdate");
+document.addEventListener("change", e => { const x = e.target; if (!x.classList || !(x.classList.contains("tdb") || x.classList.contains("tde"))) return; if (x.value && +x.value.slice(0,4) < 1900) return; const bx = x.closest(".tdate");  // yıl tuş tuş yazılırken (0002…) kaydedilmez: bitiş başlangıçtan önce sayılıp alan siliniyordu (24.12.2026)
   const v = {b: bx.querySelector(".tdb").value||"", e: bx.querySelector(".tde").value||""}; if (v.b && v.e && v.e < v.b) v.e = v.b;
   try { (v.b||v.e) ? localStorage.setItem("vt-tarih", JSON.stringify(v)) : localStorage.removeItem("vt-tarih"); } catch(er) {} tdApply(); });
 try { new MutationObserver(()=>{ if (document.querySelector(".tdate")) tdApply(); }).observe(document.documentElement, {childList:true, subtree:true}); } catch(e) {}
@@ -1145,6 +1145,8 @@ async function gdCiz(){
     '<section class="gdk2" aria-label="'+esc(T.dur)+'">'+H.kart.join("")+'<div class="gdkr"><h3>'+esc(T.kdh)+'</h3><p>'+esc(H.kon ? fmt(T.kdt,{d:gzF(H.kon)}) : T.kdt.match(/^.*?[.。]/)[0])+'</p></div></section></div>'+
     '<p class="muted">'+esc(T.not)+'</p><p class="gdal noprint"><button type="button" data-gdb="mo">'+esc(T.mo)+'</button><button type="button" data-gdb="sl" data-q="'+esc(T.slq)+'">'+esc(T.sl)+'</button></p>'); pathLinks(); }
 view.addEventListener("change", e=>{ const x = e.target, g = x.dataset && (x.dataset.gdok || x.dataset.gdp) ? gdGet() : null; if (!g) return;
+  // Yıl tuş tuş yazılırken (0002, 0020, 0202) alan her rakamda "change" verir; sayfa o anda yeniden çizilirse imleç gün kısmına döner ve yıl yazılamaz (Tuna, 24.12.2026). Yıl tamamlanana kadar çizilmez.
+  if (x.dataset.gdp && x.value && +x.value.slice(0,4) < 1900) return;
   if (x.dataset.gdok) g.ok = x.checked ? g.ok.concat(x.dataset.gdok) : g.ok.filter(k=>k!==x.dataset.gdok); else g.y[+x.dataset.gdp].s = gdT(x.value);
   const s = x.dataset.gdok ? '[data-gdok="'+CSS.escape(x.dataset.gdok)+'"]' : '[data-gdp="'+x.dataset.gdp+'"]'; gdSet(g); gdCiz().then(()=>{ const n = view.querySelector(s); if (n) n.focus({preventScroll:true}); }); });
 view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-gdb]"); if (!b) return; const k = b.dataset.gdb;

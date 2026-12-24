@@ -43,7 +43,9 @@ orn.forEach(([p,c],i)=>{const v=(oku(`veri/pasaport/${p}.json`).hedefler||{})[c]
     const kutusuz=await s.evaluate(()=>Object.keys(ULKE.ulkeler).filter(c=>(ULKE.ulkeler[c].tv||[])[0]===4));
     for(let x;x=IS.shift();){const {p,c,l,v}=x,u=U[l];yer=`/${l}/ulke-${c.toLowerCase()}/ ${p} ${x.b}–${x.e} (${x.ad})`;if(kutusuz.includes(c)){atla.add(c);continue;}n++;
       await s.evaluate(([p,b,e])=>{localStorage.setItem('vt-cerez','0');localStorage.setItem('vt-rota',JSON.stringify({from:p,to:'',sel:1}));localStorage.setItem('vt-tarih',JSON.stringify({b,e}))},[p,x.b,x.e]);
-      await s.goto(BASE+`/${l}/ulke-${c.toLowerCase()}/`,{waitUntil:'domcontentloaded',timeout:30000}).catch(()=>h(yer,'sayfa açılmadı'));
+      // Sayfa açılmazsa bir kez daha denenir (24.12: 5144 denemenin birinde yerel sunucu 30 sn yanıt vermedi); ikinci kez de açılmazsa hata, ardından vize satırı ayrıca sayılmaz.
+      const ac=()=>s.goto(BASE+`/${l}/ulke-${c.toLowerCase()}/`,{waitUntil:'domcontentloaded',timeout:30000}).then(()=>1,()=>0);
+      if(!await ac()&&!await ac()){h(yer,'sayfa açılmadı (iki deneme)');continue;}
       if(!await s.waitForSelector('.gzo .gzl .st',{state:'attached',timeout:20000}).then(()=>1,()=>0)){h(yer,'gezi kutusunda vize satırı yok');continue;}
       const r=await s.evaluate(()=>{const li=document.querySelector('.gzo .gzl .st').closest('li');return {t:li.textContent,st:li.querySelector('.st').className,uy:[...li.querySelectorAll('.gzu')].map(e=>e.textContent).join(' '),bag:li.querySelectorAll('a[target=_blank]').length,tas:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
       r.t=duz(r.t);r.uy=duz(r.uy);const sigar=kac(u.uy,r.t),asar=kac(u.uz,r.t),gun=v?sayi(v.sure):0,sure=(Date.parse(x.e)-Date.parse(x.b))/864e5+1;

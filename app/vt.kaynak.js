@@ -836,6 +836,7 @@ async function gzCiz(bx){
     if (sm && +sm[1] && !["vize","evize","kosullu_evize","serbest"].includes(r.d)){ const m = +sm[1]; g += P(esc(fmt(n<=m ? u.uy : u.uz, {n, m}))+(sm[2]==="180" && sch && n<=m ? ' '+esc(u.on) : '')); }
     if (r.ge && r.ge<e) g += '<p class="gzu">'+esc(fmt(u.vs,{d:gzF(r.ge)}))+'</p>';
     g += '<p class="gzk">'+(id ? '<a href="/'+L+'/ulke-'+iso.toLowerCase()+'/#c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</a>' : '<button type="button" class="cvzj" data-jump="c-vize">'+esc(uu("secVisa"))+' '+dAr()+'</button>')+'</p>'; ek("pasaport", uu("secVisa"), g); }
+  { const vr = varisKay(iso, pf, r && r.d); if (vr) ek("hazirlik", (VRS_UI[L]||VRS_UI.en).t, varisIc(vr)); }
   { const q = PG && pf && pf!==iso ? gzPas(PG, pf, iso, b, e) : null; if (q && (q.m || q.k.ab)) ek("guven", u.pa, P(esc(q.k.ab ? u.pk : fmt(u.pt,{d:gzF(q.m)})+(q.k.y10 ? ' '+u.py : '')))+'<p class="gzk">'+kay(q.k.url, u.of)+(q.k.ab ? '' : ' · <a href="/'+L+'/passport-validity/?c='+iso+'">'+esc(u.pb)+' '+dAr()+'</a>')+'</p>'); }
   { const ik = (RH.pratik||{}).iklim, ay = []; if (ik && (ik.aylar||[]).length===12){ for (let x = b.slice(0,8)+"01"; x<=e && ay.length<3; x = gzAy(x, 1)) ay.push(x);
       const kb = (Z.bolgeler||[]).find(z=>String(z.ad_en||"").split(" (")[0]===ik.sehir), c = kb ? cityAd(kb) : String(ik.sehir||cName(iso)).replace(/ \(.*/,""), st = ay.map(x=>{ const m = ik.aylar[+x.slice(5,7)-1]; return m && m.max!=null && m.min!=null ? P('<b>'+esc(fmt(u.hv,{c, m:gzF(x,{month:"long"}), x:Math.round(m.max), y:Math.round(m.min)}))+'</b>'+(m.yagis!=null ? '<br>'+esc(fmt(u.yg,{r:Math.round(m.yagis)})) : '')) : ""; }).join("");
@@ -909,6 +910,7 @@ function ppNoTr(pf, iso, nm){
   // Veri gelene kadar "yükleniyor"; "bilgi yok" metni yalnız veri gerçekten yoksa çıkar (denetim 23.12).
   const yok = '<p class="muted">'+esc(fmt(uu("ppNoData"),{p:p, c:nm}))+'</p>'+(g?'<p class="src2"><a href="'+g+'" target="_blank" rel="noopener">'+esc(fmt(uu("ppGov"),{p:p}))+'</a></p>':'');
   setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("ppvz"); if (!el || el.dataset.i!==iso+pf || (r && r.same)) return;
+    if (r && varisKay(iso, pf, r.d)){ r.txt = varisKirp(r.txt, iso); r.note = varisKirp(r.note, iso); }
     if (!r || !r.d){ el.innerHTML = yok; const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[iso], j = fn && await rtGet("rotalar/"+fn+".json"), k = j && (j.kaynaklar||[])[0];
       if (k && k.url && el.isConnected && el.dataset.i===iso+pf && !el.querySelector(".srcd")) el.insertAdjacentHTML("beforeend", '<p class="src2 srcd">'+esc(uu("ptSrc"))+': <a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad||k.url)+'</a>'+kDil(k.url)+'</p>'); return; }
     el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d, r.belge)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?(r.txtLang && r.txtLang!==L ? '<p><span class="muted">'+esc(uu("official"))+' ('+esc(dilAd(r.txtLang))+'):</span> <q lang="'+r.txtLang+'" dir="ltr">'+esc(r.txt)+'</q></p>' : '<p>'+esc(r.txt)+'</p>'+(r.txtNot?'<p class="muted">'+esc(r.txtNot)+'</p>':'')):'')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+': <a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+kDil(r.src[1])+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':'');
@@ -916,6 +918,33 @@ function ppNoTr(pf, iso, nm){
     if (["vize","evize","kosullu_evize","kapida"].includes(r.d)){ const gw = el.parentNode && el.parentNode.querySelector(".gnotw"); if (gw){ gw.querySelectorAll("li.vzsz").forEach(x=>x.remove()); if (!gw.querySelector("li")) gw.remove(); } } }, 0);
   return '<div id="ppvz" data-i="'+iso+pf+'"><p class="muted" role="status">'+esc(YUK[L]||YUK.en)+'</p></div>';
 }
+// Dijital varış kartı (24.12.2026): her ülkenin kaydı kendi rehber dosyasındaki "varis" alanından gelir (kaynak/araclar/varis_karti.py yazar, tek kaynak varis-karti.json).
+// Ülke sayfası, tarih özeti ve cep rehberi aynı kaydı gösterir; muaf pasaportta (m), muaf vize durumunda (md) ve kendi ülkesinde (y yoksa) görünmez. Test: kaynak/test/varis-test.js
+const VRS_UI = {
+tr:{t:"Dijital giriş formu",z:"Zorunlu",i:"İsteğe bağlı ya da kâğıdı da var",u:"Ücretsiz",p:"Ücretli",g:"Resmî formu aç",n:"Bu form vize değildir."},
+en:{t:"Digital arrival form",z:"Required",i:"Optional, or paper also accepted",u:"Free",p:"Fee applies",g:"Open the official form",n:"This form is not a visa."},
+de:{t:"Digitales Einreiseformular",z:"Pflicht",i:"Freiwillig, oder auch auf Papier möglich",u:"Kostenlos",p:"Gebührenpflichtig",g:"Offizielles Formular öffnen",n:"Dieses Formular ist kein Visum."},
+fr:{t:"Formulaire d’arrivée en ligne",z:"Obligatoire",i:"Facultatif, ou version papier acceptée",u:"Gratuit",p:"Payant",g:"Ouvrir le formulaire officiel",n:"Ce formulaire n’est pas un visa."},
+nl:{t:"Digitaal aankomstformulier",z:"Verplicht",i:"Optioneel, of papier ook mogelijk",u:"Gratis",p:"Niet gratis",g:"Officieel formulier openen",n:"Dit formulier is geen visum."},
+es:{t:"Formulario digital de llegada",z:"Obligatorio",i:"Opcional, o también se admite en papel",u:"Gratis",p:"Con coste",g:"Abrir el formulario oficial",n:"Este formulario no es un visado."},
+it:{t:"Modulo digitale di arrivo",z:"Obbligatorio",i:"Facoltativo, o anche su carta",u:"Gratuito",p:"A pagamento",g:"Aprite il modulo ufficiale",n:"Questo modulo non è un visto."},
+ru:{t:"Электронная анкета прибытия",z:"Обязательно",i:"Необязательно, или можно на бумаге",u:"Бесплатно",p:"Платно",g:"Открыть официальную форму",n:"Эта анкета не является визой."},
+ar:{t:"استمارة الوصول الإلكترونية",z:"إلزامية",i:"اختيارية، أو تُقبل الورقية أيضًا",u:"مجانية",p:"برسوم",g:"افتح الاستمارة الرسمية",n:"هذه الاستمارة ليست تأشيرة."},
+zh:{t:"电子入境表",z:"必填",i:"选填，或也接受纸质表",u:"免费",p:"收费",g:"打开官方表格",n:"此表格不是签证。"},
+ja:{t:"オンライン入国フォーム",z:"必須",i:"任意、または紙も可",u:"無料",p:"有料",g:"公式フォームを開く",n:"このフォームはビザではありません。"}};
+const varisKay = (iso, pf, d) => { const v = urh(iso).varis; return !v || (pf===iso && !v.y) || (v.m||[]).includes(pf) || (d && (v.md||[]).includes(d)) ? null : v; };
+const varisTum = v => lt(v.metin)+(v.gec && new Date().toISOString().slice(0,10)<=v.gec.son ? (L==="zh"||L==="ja" ? "" : " ")+lt(v.gec.metin) : "");
+const varisIc = v => { const t = VRS_UI[L] || VRS_UI.en;
+  return '<p class="vrse"><b>'+esc(v.ad)+'</b> <span class="st '+(v.durum==="z"?"warn":"plan")+'">'+esc(t[v.durum])+'</span>'+(v.ucret ? ' <span class="st '+(v.ucret==="u"?"ok":"plan")+'">'+esc(t[v.ucret])+'</span>' : '')+'</p><p>'+esc(varisTum(v))+' '+esc(t.n)+'</p><p><a href="'+esc(v.url)+'" target="_blank" rel="noopener"><b>'+esc(t.g)+'</b></a> <span class="muted" dir="ltr">'+esc(v.url.split("/")[2])+'</span></p>'+
+    '<p class="src2">'+esc(uu("ptSrc"))+': '+(v.kaynak.length ? v.kaynak : [v.url]).map(k=>'<a href="'+esc(k)+'" target="_blank" rel="noopener">'+esc(k.split("/")[2].replace(/^www\./,""))+'</a>'+kDil(k)).join(" · ")+' · '+esc(uu("checked"))+' '+esc(dmy(v.kontrol))+'</p>'; };
+// Vize durumuna göre muafiyeti olan ülkede (ör. K-ETA) kutu, durum bilinene kadar gizli kalır.
+function varisBox(iso, pf){
+  const v = varisKay(iso, pf); if (!v) return ""; const bek = !!(v.md && pf && pf!==iso);
+  if (bek) setTimeout(async ()=>{ const r = await rtStatus(pf, iso), el = document.getElementById("varis"); if (el && el.dataset.i===iso+pf) varisKay(iso, pf, r && r.d) ? el.hidden = false : el.remove(); }, 0);
+  return '<div class="where vrs" id="varis" data-i="'+iso+pf+'"'+(bek?' hidden':'')+'><h3>'+esc((VRS_UI[L]||VRS_UI.en).t)+'</h3>'+varisIc(v)+'</div>';
+}
+// Vize notunda aynı formu anlatan cümle, kutu hemen altında dururken tekrar yazılmaz (kn: notta geçen form adı).
+const varisKirp = (x, iso) => { const k = (urh(iso).varis||{}).kn; return k && x && x.includes(k) ? x.replace(/([.!?])\s+/g,"$1\n").replace(/。/g,"。\n").split("\n").filter(c=>!c.includes(k)).join(L==="zh"||L==="ja" ? "" : " ") : x; };
 // Ülke sayfası (Ürün kararı 01.12.2026, "ülke seç" ana akış): sitenin merkezi. Bölüm sırası:
 // 1 Giriş ve vize · 2 Resmî uyarılar · 3 Pratik bilgiler · 4 Uçuş ve havalimanları · 5 Ülke içi ulaşım · 6 Konaklama, araç ve bilet (Reklam)
 // 7 Gezilecek yerler · 8 Ne zaman gidilir · 9 Hazırlık listesi ve PDF. Verisi olmayan bölüm hiç görünmez.
@@ -1157,6 +1186,7 @@ function pguide(iso, nm, ft, RH, Z, pf, o){
   h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("bakista"))+'</h2>'+(Z.tanitim && lt(Z.tanitim.metin)?'<p class="pg-lead">'+esc(lt(Z.tanitim.metin))+'</p>':'')+
     (ui.length?'<div class="pg-box pg-blue"><h3>'+esc(zu("ulasimIci"))+'</h3><ul>'+ui.slice(0,2).map(x=>'<li><b>'+esc(ltAd(x))+':</b> '+esc(lt(x.aciklama))+'</li>').join("")+'</ul></div>':'')+
     (fy.length?'<div class="pg-box pg-green"><h3>'+esc(zu("butce"))+'</h3><table>'+fy.map(x=>'<tr><td>'+esc(lt(x.kalem))+'</td><td class="v">'+esc(fyD(x.deger))+'</td></tr>').join("")+'</table></div>':'')+
+    (RH.varis?'<div class="pg-box pg-blue pg-vrs"><h3>'+esc((VRS_UI[L]||VRS_UI.en).t+": "+RH.varis.ad)+'</h3><p>'+esc([(VRS_UI[L]||VRS_UI.en)[RH.varis.durum], (VRS_UI[L]||VRS_UI.en)[RH.varis.ucret]].filter(Boolean).join(" · "))+'<br>'+esc(varisTum(RH.varis))+' '+esc((VRS_UI[L]||VRS_UI.en).n)+'<br><a href="'+esc(RH.varis.url)+'">'+esc(RH.varis.url.split("/")[2])+'</a></p></div>':'')+
     (kr.length?'<div class="pg-box pg-red"><h3>'+esc(zu("kurallar"))+'</h3><ul>'+kr.map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>';
   { const ya = (Z.yeme_adet||[]).filter(x=>x && lt(x.metin)); if (ya.length) h += '<section class="pg-page"><h2 class="pg-h">'+esc(zu("yeme"))+'</h2><div class="pg-box pg-sand"><h3>'+esc(zu("adet"))+'</h3><ul>'+ya.filter(x=>x.tur!=="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>'+(ya.some(x=>x.tur==="icecek")?'<div class="pg-box pg-blue"><h3>'+esc(zu("icecek"))+'</h3><ul>'+ya.filter(x=>x.tur==="icecek").map(x=>'<li>'+esc(lt(x.metin))+'</li>').join("")+'</ul></div>':'')+'</section>'; }
   bg.forEach(b=>{ const pl = gz.filter(x=>x.bolge===b.id), ro = (Z.rotalar||[]).filter(r=>r.bolge===b.id && lt(r.ad)), kl = (Z.kalinacak||[]).filter(k=>k.bolge===b.id && ltAd(k)), ye = (Z.yeme_icme||[]).filter(x=>x.bolge===b.id && ltAd(x) && lt(x.aciklama)), yr = (Z.yeme_yer||[]).filter(x=>x.bolge===b.id && ltAd(x));
@@ -1485,7 +1515,7 @@ function viewCountry(iso){
   else if (!trp) v += ppNoTr(pf, iso, nm);
   else if (iso==="TR") v += '<p class="muted">'+esc(uu("ppOwn"))+'</p>'; // Türkiye rehberi (6.12): Türk pasaportu kendi ülkesinde
   else if (!TRV(o)) v += ppNoTr(pf, iso, nm); // 11.12: Dışişleri listesinde olmayan hedef (SM, VA): rota verisi/resmî bağlantı
-  v += gnot(iso, pf);
+  v += varisBox(iso, pf) + gnot(iso, pf);
   if (pf && pf!==iso) v += byolBox(pf, iso);
   if (pf) v += vz;
   if (trp) v += viewPassports(o);

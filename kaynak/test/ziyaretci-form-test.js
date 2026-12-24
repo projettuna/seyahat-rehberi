@@ -32,7 +32,7 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10), tus 
       if (await kotu("#bt-sonuc")) ek("doğru değerde uyarı kaldı"); if (/×\s*(\n|$)/m.test(await p.innerText("#bt-sonuc"))) ek("yarım çarpım satırı");
       const oku = () => p.evaluate(() => ["bt-s","bt-g","bt-k","bt-o"].map(i => document.getElementById(i).value).join() + "|" + [...document.querySelectorAll("#bt-y input")].map(x => +x.checked).join("")), t0 = await p.innerText("#bt-sonuc"), v0 = await oku();
       await p.reload(); if (await oku() !== v0 || await p.innerText("#bt-sonuc") !== t0) ek("yenilemede girilenler kayboldu: " + await oku() + " ≠ " + v0);
-      const D2 = L === "en" ? "de" : "en"; await Promise.all([p.waitForURL("**/" + D2 + "/trip-budget/**"), p.evaluate(l => setSiteLang(l), D2)]); await p.waitForLoadState("load"); if (await oku() !== v0) ek("dil değişince girilenler kayboldu: " + await oku());
+      const D2 = L === "en" ? "de" : "en"; await Promise.all([p.waitForURL("**/" + D2 + "/trip-budget/**"), p.evaluate(l => { document.querySelectorAll('link[hreflang]').forEach(x => x.remove()); setSiteLang(l); }, D2)]); await p.waitForLoadState("load"); if (await oku() !== v0) ek("dil değişince girilenler kayboldu: " + await oku());
       await git("trip-budget"); await p.fill("#bt-t", gun(-40)); if (!await kotu("#bt-sonuc")) ek("geçmiş gezi tarihine uyarı yok");
 
       await git("europe-vignettes"); for (const m of ["0","-5","400"]) { await yaz("#vn-gun", m); if (await p.isHidden("#vn-hata")) ek("gün sayısı " + m + " kabul edildi"); } await yaz("#vn-gun", "12"); if (await p.isVisible("#vn-hata")) ek("12 günde uyarı kaldı");

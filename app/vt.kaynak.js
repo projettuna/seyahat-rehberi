@@ -219,7 +219,9 @@ function setSiteLang(l){
   if (!LANGS.includes(l)) return; L = l;
   try { localStorage.setItem("site-lang", l); localStorage.setItem("vize-lang", l); } catch(e) {}
   // Sayfa seçilen dilde yoksa olmayan adres yazılmaz (denetim 22.12): statik sayfa hreflang'e bakar, şehir sayfası ülke sayfasına düşer.
-  if (STATIK()){ const a = document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); location.href = a ? new URL(a.href).pathname+location.search+location.hash : "/"+l+"/"; return; }
+  if (STATIK()){ const a = document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); const git = y => { location.href = y+location.search+location.hash; }; if (a){ git(new URL(a.href).pathname); return; }
+    // Yayında dizine kapalı dillerin hreflang'i silinir (kaynak/seo/dizin.js): sayfanın o dilde olup olmadığı sunucuya sorulur (24.12.2026: araç sayfasından ana sayfaya düşüyordu).
+    const y = location.pathname.replace(/^\/[a-z]{2}\//, "/"+l+"/"), ana = () => { location.href = "/"+l+"/"; }; if (y===location.pathname) return ana(); fetch(y, {method:"HEAD"}).then(r=>r.ok ? git(y) : ana()).catch(ana); return; }
   // Betikte yalnız sayfanın dili vardır (kaynak/yayin/hizli.js): dil değişince o dilin sayfası yüklenir.
   if (PATHS){ const k = routeKey(), c = /^(ulke-([a-z]{2}))-[a-z0-9-]+$/.exec(k); location.href = pathFor(c && !(l==="tr" || l==="en" || (C3.has(c[2].toUpperCase()) && ["de","fr","es"].includes(l))) ? c[1] : NF() || !isRoute(k) ? "ana" : k) + location.hash; return; }
   renderChrome();

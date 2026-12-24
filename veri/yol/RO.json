@@ -16,8 +16,8 @@
    "otoyol": 130
   },
   "not": {
-   "tr": "E işaretli Avrupa yollarında sınır 100. 125 cc ve altı motosikletlerde (A1) sınırlar daha düşük: otoyolda 90, öteki yollarda 70.",
-   "en": "On European roads (marked E) the limit is 100. Small motorcycles (A1) have lower limits: 90 on motorways, 70 on other roads."
+   "tr": "E işaretli Avrupa yollarında sınır 100. 125 cc sınıfı (A1) motosiklette otoyolda 90, ekspres yolda 85, E yollarında 80, öteki yollarda 70. Ehliyeti bir yıldan yeni olanlarda şehir dışı sınırları 20 km/sa daha düşük.",
+   "en": "On European roads (marked E) the limit is 100. For small motorcycles (A1): 90 on motorways, 85 on expressways, 80 on E roads, 70 on other roads. With a licence held for under a year, limits outside towns are 20 km/h lower."
   },
   "kaynak": {
    "ad": "Romanya Senatosu, OUG 195/2002 md. 49–50",
@@ -28,8 +28,8 @@
   "tip": "vinyet",
   "vinyet": true,
   "metin": {
-   "tr": "Bütün ulusal yollarda rovinieta (vinyet) gerekir, yalnız otoyolda değil. Yabancı plakalı araç da alır.",
-   "en": "You need a rovinieta (vignette) on all national roads, not only motorways. Cars with foreign plates need one too."
+   "tr": "Yalnız otoyolda değil, şehir dışındaki bütün ulusal yollarda rovinieta (vinyet) gerekir. Yabancı plakalı otomobil de alır; ÖAMTC'ye göre motosiklet muaf. Giurgiu–Rusçuk Köprüsü Bulgaristan yönünde 1 Ekim 2026'dan beri ücretsiz.",
+   "en": "You need a rovinieta (vignette) on all national roads outside towns, not only motorways. Cars with foreign plates need one too; ÖAMTC says motorcycles are exempt. The Giurgiu–Ruse bridge has been free towards Bulgaria since 1 October 2026."
   },
   "kaynak": {
    "ad": "Rovinieta",
@@ -46,7 +46,8 @@
     "en": "Calafat–Vidin bridge (to Bulgaria)"
    },
    "arac": {
-    "araba": 30
+    "araba": 30,
+    "moto": 0
    },
    "birim": "RON",
    "alternatif": "6,00 EUR",
@@ -62,8 +63,16 @@
    {
     "id": "ucgen",
     "ad": {
-     "tr": "Uyarı üçgeni",
-     "en": "Warning triangle"
+     "tr": "Uyarı üçgeni (2 adet)",
+     "en": "Warning triangles (2)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
     },
     "zorunlu": true
    },
@@ -88,11 +97,14 @@
   ],
   "yabanci": null,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/romania/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "ÖAMTC: Romanya",
+   "url": "https://www.oeamtc.at/laenderinfo/rumaenien/"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Motosiklette bu malzemeler zorunlu değil. Reflektörlü yelek otomobilde önerilir.",
+   "en": "Motorcycles do not need these items. A reflective vest is recommended in cars."
+  }
  },
  "alkol": {
   "birim": "g/l",
@@ -107,8 +119,8 @@
  },
  "kis": {
   "metin": {
-   "tr": "Yol karlı ya da buzluysa kış lastiği zorunlu.",
-   "en": "Winter tyres are required when the road is covered with snow or ice."
+   "tr": "Yol karlı, sulu karlı ya da buzluysa dört tekerlekte de kış lastiği ya da M+S işaretli lastik zorunlu; belirli bir tarih yok.",
+   "en": "When there is snow, slush or ice on the road, all four wheels need winter tyres or tyres marked M+S; there are no fixed dates."
   },
   "kaynak": {
    "ad": "Your Europe (AB)",

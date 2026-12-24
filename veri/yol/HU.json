@@ -105,16 +105,48 @@
     "en": "Use the emergency lane only in an emergency or breakdown."
    },
    "ceza": {
-    "tr": "100.000 HUF",
-    "en": "HUF 100,000"
+    "tr": "156.000 HUF",
+    "en": "HUF 156,000"
    },
    "yabanci": null,
+   "kaynak": {
+    "ad": "410/2007. (XII. 29.) Korm. rendelet, 5. ek",
+    "url": "https://njt.jog.gov.hu/jogszabaly/2007-410-20-22"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Şehir dışında farlar gündüz de açık olmalı.",
+    "en": "Outside towns, lights must be on in daylight."
+   },
    "kaynak": {
     "ad": "Your Europe (AB)",
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
     "sayfa_tarihi": "2024-09-18"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "vinyet",
+   "yabanci": true,
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyetsiz ya da yanlış plakayla paralı yola çıkan ek ücret öder. Yanlışlıkla girdiyseniz 60 dakika içinde vinyet alın.",
+    "en": "Using a toll road without a vignette, or with the wrong plate on it, means a surcharge. If you entered by mistake, buy a vignette within 60 minutes."
+   },
+   "kontrol": "2026-12-25",
+   "ceza": {
+    "tr": "2026'da 27.790 HUF, 60 günden sonra 95.730 HUF; 2027'de 28.150 ve 96.970 HUF",
+    "en": "HUF 27,790 in 2026, or 95,730 after 60 days; HUF 28,150 and 96,970 in 2027"
+   },
+   "kaynak": {
+    "ad": "autopalyamatrica.hu",
+    "url": "https://www.autopalyamatrica.hu/autopalya-matrica-buntetes-potdij"
+   }
   }
  ]
 }

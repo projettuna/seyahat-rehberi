@@ -28,8 +28,8 @@
   "tip": "vinyet",
   "vinyet": true,
   "metin": {
-   "tr": "Otoyol ve ana yollarda e-vinyet gerekir. Yabancı plakalı araç da alır. Plakayı hatasız yazın.",
-   "en": "Motorways and main roads need an e-vignette. Cars with foreign plates need one too. Type your plate correctly."
+   "tr": "Otoyollarda ve şehir dışındaki ana yollarda e-vinyet gerekir. Yabancı plakalı otomobil de alır, motosiklet muaf. Plakayı hatasız yazın.",
+   "en": "Motorways and main roads outside towns need an e-vignette. Cars with foreign plates need one too; motorcycles are exempt. Type your plate correctly."
   },
   "kaynak": {
    "ad": "BGTOLL",
@@ -46,12 +46,31 @@
     "en": "Vidin–Calafat bridge (to Romania)"
    },
    "arac": {
-    "araba": 6
+    "araba": 6,
+    "moto": 0
    },
    "birim": "EUR",
    "kaynak": {
     "ad": "Vidin–Calafat Köprüsü",
     "url": "https://vidincalafatbridge.bg/en/charges"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "ruse-giurgiu",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Rusçuk–Giurgiu Köprüsü (Romanya'ya)",
+    "en": "Ruse–Giurgiu bridge (to Romania)"
+   },
+   "arac": {
+    "araba": 2,
+    "moto": 0
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "ÖAMTC: Bulgaristan",
+    "url": "https://www.oeamtc.at/laenderinfo/bulgarien/"
    },
    "kontrol": "2026-12-25"
   }
@@ -103,11 +122,14 @@
   ],
   "yabanci": null,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "Trafik Yasası md. 139",
+   "url": "https://globi.bg/zdvp/chl-139"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Bu malzemeler otomobil içindir; iki tekerlekli motosiklette aranmaz. Şehir dışında araçtan inen herkes yelek giyer.",
+   "en": "These items are for cars; two-wheeled motorcycles do not need them. Anyone who gets out of the vehicle outside a town must wear a vest."
+  }
  },
  "alkol": {
   "birim": "g/l",
@@ -145,7 +167,7 @@
    "yabanci": true,
    "kaynak": {
     "ad": "BGTOLL",
-    "url": "https://bgtoll.bg/en/e-vignette"
+    "url": "https://bgtoll.bg/en/news/up-to-date-information/electronic-vignettes-can-be-purchased-on-wwwbgtollbg-via-the-mobile-app-and-through-official-sales-channels"
    },
    "kontrol": "2026-12-25"
   },
@@ -163,6 +185,52 @@
     "sayfa_tarihi": "2024-09-18"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "sofya-cevre",
+   "yabanci": null,
+   "tur": "cevre",
+   "metin": {
+    "tr": "Sofya merkezine kışın eski araçla girmek yasak; kameralar plakayı okur.",
+    "en": "Older cars may not enter central Sofia in winter; cameras read number plates."
+   },
+   "ceza": {
+    "tr": "25–250 €",
+    "en": "€25–250"
+   },
+   "sehir": {
+    "tr": "Sofya",
+    "en": "Sofia"
+   },
+   "kaynak": {
+    "ad": "Sofya Belediyesi",
+    "url": "https://bezemisii.sofia.bg/low-emission-zones-automobiles/"
+   },
+   "kontrol": "2026-12-25"
   }
- ]
+ ],
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–1 Mart arasında kar olmasa da kış lastiği ya da en az 4 mm dişli lastik zorunlu.",
+   "en": "From 15 November to 1 March you need winter tyres, or tyres with at least 4 mm of tread, even when there is no snow."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "Trafik Yasası md. 139",
+   "url": "https://globi.bg/zdvp/chl-139"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Sofya'da 1 Aralık–28 Şubat arasında her gün düşük emisyon bölgesi uygulanır. En eski araçlar (benzinli 1996, dizel 2002 öncesi) büyük halkaya, biraz daha yenileri (benzinli 1996–1998, dizel 2002–2007) merkezdeki küçük halkaya giremez. Etiket ya da kayıt gerekmez.",
+   "en": "Sofia runs a low-emission zone every day from 1 December to 28 February. The oldest cars (petrol before 1996, diesel before 2002) may not enter the large ring; slightly newer ones (petrol 1996–1998, diesel 2002–2007) may not enter the small central ring. No sticker or registration is needed."
+  },
+  "kaynak": {
+   "ad": "Sofya Belediyesi",
+   "url": "https://bezemisii.sofia.bg/low-emission-zones-automobiles/"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

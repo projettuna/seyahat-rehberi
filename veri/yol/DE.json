@@ -18,7 +18,7 @@
   "kaynak": {
    "ad": "StVO md. 3 ve 18 / Your Europe",
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "sayfa_tarihi": "2025-07-01"
   },
   "otoyol_tavsiye": 130
  },
@@ -63,7 +63,7 @@
   "kaynak": {
    "ad": "Your Europe (AB)",
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "sayfa_tarihi": "2025-07-01"
   },
   "kontrol": "2026-12-25"
  },
@@ -78,7 +78,7 @@
   "kaynak": {
    "ad": "Your Europe (AB)",
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "sayfa_tarihi": "2025-07-01"
   },
   "kontrol": "2026-12-25"
  },
@@ -132,15 +132,23 @@
    "id": "kurtarma-seridi",
    "tur": "diger",
    "metin": {
-    "tr": "Otoyolda trafik yavaşlayınca en sol şerit ile hemen sağındaki şerit arasında polis ve ambulans için boşluk bırakmak zorunlu.",
-    "en": "When motorway traffic slows to walking pace, you must leave a corridor for emergency vehicles between the far-left lane and the lane next to it."
+    "tr": "Otoyolda ve şehir dışında tek yönde en az iki şeritli yolda trafik yürüme hızına inince, en sol şerit ile hemen sağındaki şerit arasında polis ve ambulans için boşluk bırakmak zorunlu.",
+    "en": "When traffic slows to walking pace on a motorway, or on a road outside towns with at least two lanes each way, you must leave a corridor for emergency vehicles between the far-left lane and the lane next to it."
    },
    "yabanci": null,
    "kaynak": {
     "ad": "StVO § 11",
     "url": "https://www.gesetze-im-internet.de/stvo_2013/__11.html"
    },
-   "kontrol": "2026-12-25"
+   "kontrol": "2026-12-25",
+   "ceza": {
+    "tr": "200 € ve 1 ay sürüş yasağı",
+    "en": "€200 and a 1-month driving ban"
+   },
+   "ceza_kaynak": {
+    "ad": "BKatV, no. 50",
+    "url": "https://www.gesetze-im-internet.de/bkatv_2013/anlage.html"
+   }
   },
   {
    "id": "telefon",

@@ -16,12 +16,12 @@
    "otoyol": 100
   },
   "not": {
-   "tr": "Ekspres sütunu bölünmüş yoldur. Bazı otoyollarda otomobil sınırı 140, levhaya bakın. Motosiklette otoyol sınırı 100.",
-   "en": "The expressway figure is for divided roads. Some motorways allow cars 140; follow the signs. The motorway limit for motorcycles is 100."
+   "tr": "Ekspres sütunu bölünmüş yolu gösterir. Kuzey Marmara gibi yap-işlet-devret otoyollarında otomobil sınırı 140; levhaya bakın.",
+   "en": "The expressway figure is for divided roads. On build-operate-transfer motorways such as the Northern Marmara, the car limit is 140; follow the signs."
   },
   "kaynak": {
-   "ad": "ÖAMTC: Türkiye",
-   "url": "https://www.oeamtc.at/laenderinfo/tuerkei/"
+   "ad": "KGM: hız sınırları",
+   "url": "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/Trafik/HizSinirlari.aspx"
   }
  },
  "ucret": {
@@ -50,9 +50,51 @@
     "moto": 195
    },
    "birim": "TRY",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
    "kaynak": {
     "ad": "Kuzey Marmara Otoyolu (işletmeci), 2026 revize tarife",
     "url": "https://www.kuzeymarmaraotoyolu.com/Content/files/avrupa-guncel-fiyat/avrupa-ucret-2026-2.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "o3-mahmutbey-kinali",
+   "tur": "gise",
+   "ad": {
+    "tr": "Avrupa Otoyolu (O-3), Mahmutbey–Kınalı",
+    "en": "European Motorway (O-3), Mahmutbey–Kınalı"
+   },
+   "arac": {
+    "araba": 73,
+    "moto": 33
+   },
+   "birim": "TRY",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "KGM, 2026 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "o3-mahmutbey-edirne",
+   "tur": "gise",
+   "ad": {
+    "tr": "Avrupa Otoyolu (O-3), Mahmutbey–Edirne",
+    "en": "European Motorway (O-3), Mahmutbey–Edirne"
+   },
+   "arac": {
+    "araba": 168,
+    "moto": 69
+   },
+   "birim": "TRY",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "KGM, 2026 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
    },
    "kontrol": "2026-12-25"
   }
@@ -62,8 +104,8 @@
    {
     "id": "ucgen",
     "ad": {
-     "tr": "Uyarı üçgeni",
-     "en": "Warning triangle"
+     "tr": "Uyarı üçgeni (2 adet)",
+     "en": "Warning triangles (2)"
     },
     "zorunlu": true
    },
@@ -100,18 +142,25 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "gozluk",
+    "ad": {
+     "tr": "Koruma gözlüğü (sürücü)",
+     "en": "Eye protection (rider)"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
   "kaynak": {
    "ad": "Karayolları Trafik Yönetmeliği, 1 sayılı cetvel",
-   "url": "https://www.alomaliye.com/2026/05/18/araclarda-bulundurulmasi-gereken-ekipmanlar-ve-trafik-para-cezalari/",
-   "sayfa_tarihi": "2026-05-18"
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8182&MevzuatTur=7&MevzuatTertip=5"
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "İki reflektör (üçgen) gerekir. Listede yedek ampul, pense, tornavida, el feneri ve çekme halatı, karlı havada zincir de var. ADAC ve ÖAMTC'ye göre yangın söndürücü yabancı plakalı araçta zorunlu değil.",
-   "en": "You need two reflective triangles. The list also has a spare bulb, pliers, a screwdriver, a torch and a tow rope, plus chains in snow. ADAC and ÖAMTC say the fire extinguisher is not compulsory for cars with foreign plates."
+   "tr": "Araçta ayrıca yedek ampul, pense, tornavida, el feneri ve çekme halatı, karlı havada zincir de bulunmalı. Stepne yerine lastik patlayınca yola devam ettiren bir sistem de olur. ADAC ve ÖAMTC'ye göre yangın söndürücü yabancı plakalı araçta zorunlu değil.",
+   "en": "You must also carry spare bulbs, pliers, a screwdriver, a torch and a tow rope, plus chains in snow. Instead of a spare wheel, a system that lets you drive on after a puncture is accepted. ADAC and ÖAMTC say the fire extinguisher is not compulsory for vehicles with foreign plates."
   }
  },
  "alkol": {
@@ -146,12 +195,12 @@
    "id": "hgs",
    "tur": "serbest-akis",
    "metin": {
-    "tr": "HGS etiketi ya da bakiyesi olmadan ücretli yoldan geçerseniz 15 gün içinde ödeyin, ceza yazılmaz. Borç duruyorsa yabancı plakalı araç gümrükten çıkamaz.",
-    "en": "If you use a toll road without an HGS tag or enough credit, pay within 15 days and there is no fine. A car with foreign plates cannot leave through customs while the debt is unpaid."
+    "tr": "HGS etiketi ya da yeterli bakiye olmadan ücretli yoldan geçerseniz 15 gün içinde ödeyin, ceza yazılmaz. Borç duruyorsa yabancı plakalı araç gümrükten çıkamaz.",
+    "en": "If you use a toll road without an HGS tag or enough credit, pay within 15 days and there is no fine. A vehicle with foreign plates cannot leave through customs while the debt is unpaid."
    },
    "ceza": {
-    "tr": "15 günden sonraki 30 günde geçiş ücretinin 1 katı, 45. günden sonra 4 katı",
-    "en": "One times the toll in the 30 days after the first 15, four times the toll after day 45"
+    "tr": "Geçiş ücretine ek olarak: 16–45. günlerde ücretin 1 katı, 45. günden sonra 4 katı",
+    "en": "On top of the toll: one times the toll from day 16 to day 45, four times after day 45"
    },
    "yabanci": true,
    "kaynak": {
@@ -165,12 +214,12 @@
    "id": "hiz",
    "tur": "radar",
    "metin": {
-    "tr": "Hız cezası aşıma göre artar. Şehir içinde 6, şehir dışında 11 km/s aşımdan başlar.",
+    "tr": "Hız cezası aşıma göre artar. Şehir içinde 6, şehir dışında 11 km/sa aşımdan başlar.",
     "en": "Speeding fines rise with your speed. They start at 6 km/h over in towns and 11 km/h over outside."
    },
    "ceza": {
-    "tr": "2.000–30.000 TL; büyük aşımda ehliyet 30–90 gün geri alınır",
-    "en": "2,000–30,000 TL; for large excesses the licence is withdrawn for 30–90 days"
+    "tr": "2026'da 2.000–30.000 TL; büyük aşımda ehliyet 30–90 gün geri alınır. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "2,000–30,000 TL in 2026; for large excesses the licence is withdrawn for 30–90 days. The fine is expected to rise by about 28% in 2027."
    },
    "yabanci": null,
    "kaynak": {
@@ -188,8 +237,8 @@
     "en": "Running a red light. The fine rises with each repeat within a year."
    },
    "ceza": {
-    "tr": "İlkinde 5.000 TL",
-    "en": "5,000 TL the first time"
+    "tr": "2026'da ilk seferde 5.000 TL. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "5,000 TL the first time in 2026. The fine is expected to rise by about 28% in 2027."
    },
    "yabanci": null,
    "kaynak": {
@@ -207,8 +256,8 @@
     "en": "Using a mobile phone while driving."
    },
    "ceza": {
-    "tr": "İlkinde 5.000 TL, ikincide 10.000 TL",
-    "en": "5,000 TL the first time, 10,000 TL the second"
+    "tr": "2026'da ilk seferde 5.000 TL, ikincide 10.000 TL. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "5,000 TL the first time in 2026, 10,000 TL the second. The fine is expected to rise by about 28% in 2027."
    },
    "yabanci": null,
    "kaynak": {
@@ -226,8 +275,8 @@
     "en": "Driving over the alcohol limit."
    },
    "ceza": {
-    "tr": "İlkinde 25.000 TL ve 6 ay ehliyet geri alınması",
-    "en": "25,000 TL and the licence withdrawn for 6 months the first time"
+    "tr": "2026'da ilk seferde 25.000 TL; ehliyet 6 ay geri alınır. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "25,000 TL the first time in 2026, and the licence is withdrawn for 6 months. The fine is expected to rise by about 28% in 2027."
    },
    "yabanci": null,
    "kaynak": {
@@ -245,8 +294,8 @@
     "en": "Driving without a seat belt or riding without a helmet."
    },
    "ceza": {
-    "tr": "2.500 TL",
-    "en": "2,500 TL"
+    "tr": "2026'da 2.500 TL. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "2,500 TL in 2026. The fine is expected to rise by about 28% in 2027."
    },
    "yabanci": null,
    "kaynak": {

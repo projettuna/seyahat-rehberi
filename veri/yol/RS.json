@@ -18,14 +18,18 @@
   "kaynak": {
    "ad": "Trafik Güvenliği Yasası md. 43–44",
    "url": "https://www.paragraf.rs/propisi/zakon_o_bezbednosti_saobracaja_na_putevima.html"
+  },
+  "not": {
+   "tr": "Ehliyeti bir yıldan yeni olanlarda sınırlar daha düşük.",
+   "en": "Limits are lower for anyone who has held a licence for under a year."
   }
  },
  "ucret": {
   "tip": "gise",
   "vinyet": false,
   "metin": {
-   "tr": "Otoyollar gişeli, vinyet yok. Yabancı plakalı araç da öder. Motosiklet kendi sınıfında (Ia) daha az öder. Tarife 1 Ocak 2027'de değişebilir; tutarı resmî listeden seçin.",
-   "en": "Motorways have toll booths and no vignette. Cars with foreign plates pay too. Motorcycles have their own, cheaper class (Ia). Rates may change on 1 January 2027; choose your route in the official list."
+   "tr": "Otoyollar gişeli, vinyet yok. Yabancı plakalı araç da öder. Motosiklet otomobilin yarısını öder. Ücretler 1 Ocak 2027'de yaklaşık %4 artıyor; güncel tutar resmî listede.",
+   "en": "Motorways have toll booths and no vignette. Vehicles with foreign plates pay too. Motorcycles pay half the car rate. Tolls rise by about 4% on 1 January 2027; the official list shows current rates."
   },
   "kaynak": {
    "ad": "Putevi Srbije",
@@ -36,10 +40,34 @@
  "malzeme": {
   "araba": [
    {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
     "id": "yelek",
     "ad": {
      "tr": "Reflektörlü yelek",
      "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "halat",
+    "ad": {
+     "tr": "Çekme halatı ya da çubuğu",
+     "en": "Tow rope or bar"
     },
     "zorunlu": true
    }
@@ -52,17 +80,33 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
   "kaynak": {
-   "ad": "Trafik Güvenliği Yasası",
-   "url": "https://www.mgsi.gov.rs/sites/default/files/Zakon%20o%20bezbednosti%20saobracaja%20na%20putevima.pdf"
+   "ad": "ÖAMTC: Sırbistan",
+   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Listede yalnız yasa metninde okuyabildiğimiz malzeme var.",
-   "en": "The list shows only the items we could read in the law."
+   "tr": "Araca römork takılıysa iki üçgen gerekir. Kışın araçta kar zinciri de bulunmalı.",
+   "en": "With a trailer you need two triangles. In winter you must carry snow chains too."
   }
  },
  "tuzak": [
@@ -79,6 +123,48 @@
     "url": "https://www.mgsi.gov.rs/sites/default/files/Zakon%20o%20bezbednosti%20saobracaja%20na%20putevima.pdf"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "ortalama-hiz",
+   "yabanci": null,
+   "tur": "radar",
+   "metin": {
+    "tr": "Otoyolda iki nokta arasındaki ortalama hızınız da ölçülür.",
+    "en": "On motorways your average speed between two points is measured too."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Sırbistan",
+    "url": "https://www.oeamtc.at/laenderinfo/serbien/"
+   },
+   "kontrol": "2026-12-25"
   }
- ]
+ ],
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "yeni": 0.0,
+  "moto": 0.0,
+  "metin": {
+   "tr": "Motosiklet ve moped sürücüsünde, ehliyeti bir yıldan yeni olanlarda sınır sıfır.",
+   "en": "The limit is zero for motorcycle and moped riders and for anyone who has held a licence for under a year."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Sırbistan",
+   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–1 Nisan arasında yolda kar, sulu kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta zincir bulundurun. Çivili lastik yasak.",
+   "en": "From 1 November to 1 April, when there is snow, slush or ice on the road, all four wheels need winter tyres with at least 4 mm of tread. Carry chains in the car. Studded tyres are banned."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "ÖAMTC: Sırbistan",
+   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

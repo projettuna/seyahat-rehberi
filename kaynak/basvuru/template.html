@@ -1,4 +1,4 @@
-<title>Resmi Başvuru Adresleri</title>
+<title>Resmî Başvuru Adresleri</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -92,9 +92,9 @@ a{color:var(--link);overflow-wrap:anywhere}
 
 <header class="band">
   <div class="wrap">
-    <div class="eyebrow">Resmi başvuru adresleri · ülkelerin kendi sayfalarından</div>
+    <div class="eyebrow">Resmî başvuru adresleri · ülkelerin kendi sayfalarından</div>
     <h1 id="h1">Vize başvurusu nereye yapılır?</h1>
-    <p class="lede" id="lede">Türkiye'den Schengen vizesi için 10 ülkenin resmi başvuru kanalları. Her bilgi o ülkenin kendi resmi sayfasına bağlı.</p>
+    <p class="lede" id="lede">Türkiye'den Schengen vizesi için 10 ülkenin resmî başvuru kanalları. Her bilgi o ülkenin kendi resmî sayfasına bağlı.</p>
     <nav aria-label="Ülkeler" id="nav"></nav>
   </div>
 </header>
@@ -104,6 +104,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const DATA = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const gen = w => { const v = (w.match(/[aeıioöuü]/gi)||["a"]).pop().toLowerCase(); const e = {a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v]; return w + "'" + (/[aeıioöuü]$/i.test(w) ? "n" : "") + e; };
@@ -116,18 +117,18 @@ const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(
 const telHref = t => { const d = t.replace(/[^\d+]/g,""); if (/[a-zğüşıöç]{4,}/i.test(t) || d.replace(/\D/g,"").length < 7) return null; const n = d.startsWith("+") ? d : d.startsWith("0") ? "+90"+d.slice(1) : d.length===10 ? "+90"+d : null; return n ? "tel:"+n : null; };
 const mails = arr => arr.flatMap(s => s.split(/[\s,;/]+/)).filter(s => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s));
 const webHref = w => { const s = w.replace(/\s+/g,""); if (/[^\x00-\x7f]/.test(s)) return null; if (/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) return s; if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(s)) return "https://"+s; return null; };
-const DURUM = {dogrulandi:"Resmi kaynakta adıyla geçiyor", yeniden_dogrulanmali:"Yeniden doğrulanacak"};
+const DURUM = {dogrulandi:"Resmî kaynakta adıyla geçiyor", yeniden_dogrulanmali:"Yeniden doğrulanacak"};
 
 function navHtml(cur){
   return `<a href="#liste" ${cur==="liste"?'aria-current="page"':""}>Tümü</a>` + DATA.ulkeler.map(u => `<a href="#${u.iso.toLowerCase()}" ${cur===u.iso.toLowerCase()?'aria-current="page"':""}>${esc(u.ad)}</a>`).join("");
 }
 function viewList(){
-  return `<section><h2>10 ülkenin resmi başvuru kanalları</h2><p class="intro">Ülkeye dokunun: resmi sayfa, başvurunun nereye yapıldığı, resmi alan adları ve Türkiye'deki temsilcilikleri tek sayfada.</p></section>
-  <div class="warn"><b>Randevu satan sitelere dikkat.</b> Aşağıdaki resmi adresler dışında randevu, "hızlı vize" ya da form doldurma için ücret isteyen siteler bu ülkelerin resmi kanalı değildir. Emin değilseniz adresi ${ext(VERIFIER,"Bu site resmi mi?")} aracında sorgulayın.</div>
-  <table class="tbl"><thead><tr><th>Ülke</th><th>Başvuru nereye</th><th>Resmi alan adları</th></tr></thead><tbody>
+  return `<section><h2>10 ülkenin resmî başvuru kanalları</h2><p class="intro">Ülkeye dokunun: resmî sayfa, başvurunun nereye yapıldığı, resmî alan adları ve Türkiye'deki temsilcilikleri tek sayfada.</p></section>
+  <div class="warn"><b>Randevu satan sitelere dikkat.</b> Aşağıdaki resmî adresler dışında randevu, "hızlı vize" ya da form doldurma için ücret isteyen siteler bu ülkelerin resmî kanalı değildir. Emin değilseniz adresi ${ext(VERIFIER,"Bu site resmî mi?")} aracında sorgulayın.</div>
+  <table class="tbl"><thead><tr><th>Ülke</th><th>Başvuru nereye</th><th>Resmî alan adları</th></tr></thead><tbody>
   ${DATA.ulkeler.map(u => `<tr><td><a href="#${u.iso.toLowerCase()}">${esc(u.ad)}</a></td><td>${u.araci ? esc(u.araci.ad) : "France-Visas portalı ve gösterilen vize merkezi"}</td><td class="dom">${u.alanlar.map(a=>esc(a.alan)).join(", ")}</td></tr>`).join("")}
   </tbody></table>
-  <p class="src">Son kontrol ${tarih(DATA.son_kontrol)}. Başvuru yeri özetleri bizim Türkçe özetimizdir; bağlayıcı olan, ülke sayfasında bağlantısı verilen resmi metindir.</p>`;
+  <p class="src">Son kontrol ${tarih(DATA.son_kontrol)}. Başvuru yeri özetleri bizim Türkçe özetimizdir; bağlayıcı olan, ülke sayfasında bağlantısı verilen resmî metindir.</p>`;
 }
 function mcard(m){
   const p = [];
@@ -140,17 +141,17 @@ function mcard(m){
 }
 function viewCountry(u){
   const ar = u.araci;
-  return `<section><h2>${esc(u.ad)} vizesi: resmi başvuru adresleri</h2><p class="intro">Türk vatandaşları için kısa süreli (Schengen) vize başvurusu. Son kontrol ${tarih(DATA.son_kontrol)}.</p></section>
+  return `<section><h2>${esc(u.ad)} vizesi: resmî başvuru adresleri</h2><p class="intro">Türk vatandaşları için kısa süreli (Schengen) vize başvurusu. Son kontrol ${tarih(DATA.son_kontrol)}.</p></section>
   <div class="card"><h3>Başvuru nereye yapılır?</h3>
     <p class="big">${esc(u.nereye)}</p>
-    ${ar ? `<p>Resmi aracı: <b>${esc(ar.ad)}</b>, alan adı <span class="dom">${esc(ar.alan)}</span>${ar.url ? ` (${ext(ar.url, ar.url.replace(/^https:\/\//,"").replace(/\/$/,""))})` : ""}</p>` : ""}
+    ${ar ? `<p>Resmî aracı: <b>${esc(ar.ad)}</b>, alan adı <span class="dom">${esc(ar.alan)}</span>${ar.url ? ` (${ext(ar.url, ar.url.replace(/^https:\/\//,"").replace(/\/$/,""))})` : ""}</p>` : ""}
     <p class="src">Kaynak: ${ext(u.resmi.url, u.resmi.ad)}</p>
   </div>
   ${u.ek_uyari ? `<div class="note"><p>${esc(u.ek_uyari)}</p></div>` : ""}
-  <div class="card"><h3>Resmi alan adları</h3>
-    <p class="intro">Bu ülkenin vize işlerinde kullanılan resmi adresler. Alt alan adları da kapsanır (ör. visa.vfsglobal.com). Bunların dışındaki siteler resmi kanal değildir.</p>
-    <ul class="dl">${u.alanlar.map(a => `<li><span><span class="dom"><b>${esc(a.alan)}</b></span> · ${esc(a.kurum)}</span>${a.not ? `<span class="ok">${esc(a.not)}</span>` : ""}<span class="ok">${DURUM[a.durum]||esc(a.durum)}: ${ext(a.kaynak.url, a.kaynak.ad)}</span></li>`).join("")}</ul>
-    <p class="src">Bir adresten emin değil misiniz? ${ext(VERIFIER,"Bu site resmi mi?")} aracında sorgulayın.</p>
+  <div class="card"><h3>Resmî alan adları</h3>
+    <p class="intro">Bu ülkenin vize işlerinde kullanılan resmî adresler. Alt alan adları da kapsanır (ör. visa.vfsglobal.com). Bunların dışındaki siteler resmî kanal değildir.</p>
+    <ul class="dl">${u.alanlar.map(a => `<li><span><span class="dom"><b>${esc(a.alan)}</b></span> · ${esc(a.kurum)}</span>${a.not ? `<span class="ok">${esc(a.not)}</span>` : ""}<span class="ok">${DURUM[a.durum]||esc(a.durum)}${IKI()}${ext(a.kaynak.url, a.kaynak.ad)}</span></li>`).join("")}</ul>
+    <p class="src">Bir adresten emin değil misiniz? ${ext(VERIFIER,"Bu site resmî mi?")} aracında sorgulayın.</p>
   </div>
   <div class="card"><h3>Türk vatandaşları için vize durumu</h3>
     <p>${esc(u.vize_metin)}</p>

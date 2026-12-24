@@ -15,7 +15,7 @@ def oku(f):
         a, v, n = int(r[8] or 0), int((r[9] or 0) + (r[12] or 0)), int(r[13] or 0)
         t = [t[0] + a, t[1] + v, t[2] + n]
         if a or v or n: o.setdefault((C[r[1].strip()], S[r[0]]), []).append([str(r[2]).strip(), a, v, n])
-    assert resmi and (t[0], t[2]) == (resmi[0], resmi[2]), (t, resmi)   # resmî genel toplamla aynı olmalı
+    assert resmi and (t[0], t[2]) == (resmi[0], resmi[2]), (t, resmi)   # resmi genel toplamla aynı olmalı
     return o, t
 Y, ty = oku(sys.argv[1]); E, te = oku(sys.argv[2]); k = {}
 for (c, s), g in Y.items():

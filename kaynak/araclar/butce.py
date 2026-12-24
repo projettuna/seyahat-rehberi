@@ -56,27 +56,27 @@ def kaynaklar():
 
 T = {
 'tr': dict(baslik="Gezi bütçe hesaplayıcı: Avrupa şehirleri", title="Gezi Bütçe Hesaplayıcı: Paris, Roma, Prag… Kaç Para Gerekir? | VeroTrip",
-  desc="15 Avrupa şehri için gezi bütçeni hesapla: toplu taşıma, havalimanı yolu, müze girişleri ve konaklama vergisi resmî fiyatlarla; otel ve yemek tutarını sen gir. Ücretsiz.",
+  desc="15 Avrupa şehri için gezi bütçenizi hesaplayın: toplu taşıma, havalimanı yolu, müze girişleri ve konaklama vergisi resmî fiyatlarla; otel ve yemek tutarını siz girin. Ücretsiz.",
   ana="Ana sayfa",
-  lede="Şehri, gün sayısını ve kişi sayısını seç. <b>Toplu taşıma, havalimanı yolu, müze girişleri ve konaklama vergisi</b> resmî kaynaklardaki tam yetişkin fiyatlarıyla hesaplanır. Otel ve yemek fiyatları kişiden kişiye çok değiştiği için onları sen yazarsın; uydurma ortalama vermiyoruz.",
+  lede="Şehri, gün sayısını ve kişi sayısını seçin. <b>Toplu taşıma, havalimanı yolu, müze girişleri ve konaklama vergisi</b> resmî kaynaklardaki tam yetişkin fiyatlarıyla hesaplanır. Otel ve yemek fiyatları kişiden kişiye çok değiştiği için onları siz yazarsınız; uydurma ortalama vermiyoruz.",
   ui=dict(sehir="Şehir", gun="Gün", kisi="Kişi", tarih="Gezi başlangıcı", otel="Konaklama, gece başına (oda)", yemek="Yemek ve içecek, kişi başı günlük", yolculuk="Günlük toplu taşıma yolculuğu (kişi başı)",
-    yerler="Gezmek istediğin yerler (resmî giriş fiyatı)", ucretsiz="ücretsiz", hesapla="Hesapla",
-    k_ulasim="Şehir içi toplu taşıma", k_hav="Havalimanı ↔ merkez (gidiş-dönüş)", k_yer="Giriş ücretleri", k_vergi="Konaklama vergisi", k_otel="Konaklama (senin girdiğin)", k_yemek="Yemek ve içecek (senin girdiğin)",
+    yerler="Gezmek istediğiniz yerler (resmî giriş fiyatı)", ucretsiz="ücretsiz", hesapla="Hesapla",
+    k_ulasim="Şehir içi toplu taşıma", k_hav="Havalimanı ↔ merkez (gidiş-dönüş)", k_yer="Giriş ücretleri", k_vergi="Konaklama vergisi", k_otel="Konaklama (sizin girdiğiniz)", k_yemek="Yemek ve içecek (sizin girdiğiniz)",
     toplam="Toplam", kisiBasi="Kişi başı", resmi="Resmî fiyatlı kalemler", yok="verimiz yok", gunluk="{n} günlük bilet", tekBilet="{n} tek bilet", geceSayisi="{n} gece",
-    yuzde="oda fiyatının %{n}'i", kg="kişi/gece {v}", girOtel="Otel fiyatını girersen vergi de hesaplanır.",
+    yuzde="oda fiyatının %{n}'i", kg="kişi/gece {v}", girOtel="Otel fiyatını girerseniz vergi de hesaplanır.",
     rehber="{s} rehberi: gezilecek yerler, ulaşım, semtler", kaynak="Fiyat kaynakları", kontrol="Fiyatlar son kontrol",
     adTag="Reklam", adD="VeroTrip, {a} ortağıdır. Bu bağlantıdan alışveriş yaparsanız komisyon alabiliriz; ödediğiniz fiyat değişmez.",
-    gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama ara: Booking.com", ex="{s} otel fiyatlarını karşılaştır: Expedia",
+    gyg="{s}: GetYourGuide'da tur ve biletler", via="{s}: Viator'da tur ve etkinlikler", bk="{s} için konaklama arayın: Booking.com", ex="{s} otel fiyatlarını karşılaştırın: Expedia",
     notlar=dict(louvre="Louvre: AEA dışı ziyaretçi tarifesi (AEA vatandaşı 22 €).", eyfel="Eyfel Kulesi zirve bileti 11 Ocak 2027'den itibaren 37,70 €.", viyana="Viyana: 24 saatlik biletin 2027 fiyatını doğrulayamadık; 2026 fiyatı kullanılıyor.", parlamento="Parlamento: AB/AEA dışı ziyaretçi tarifesi (AB/AEA vatandaşı 7.000 Ft).", tavan="Londra: günlük bilet yerine temassız ödemenin 1–2. bölge günlük tavanı alındı.",
       ist="İstanbul: tek bilet kartsız tek geçiş fiyatıdır; günlük bilet Turistik İstanbulkart (1 gün). Galata Kulesi avroyla ayrı gösterilir.",
       baslangic="Dublin: Guinness ve Book of Kells için en düşük (başlangıç) fiyat alındı.", floransa="Floransa: günlük bilet yok, tek bilet × yolculuk sayısı; konaklama vergisi otel sınıfına göre 3,50–8 €, en yüksek alındı.",
       y27="1 Ocak 2027'den sonraki gezilerde yeni tarife kullanılır.", hav="Havalimanı yolu: verimizdeki en ucuz resmî seçenek.")),
-  bolumler=[("Hesap nasıl yapılıyor?", ["<b>Toplu taşıma:</b> şehirde 24 saatlik ya da günlük bilet varsa gün sayısı kadar alınır (Dublin'de çok günlük bilet katmanları kullanılır); yoksa tek bilet × günlük yolculuk sayısı. <b>Havalimanı:</b> verimizdeki en ucuz resmî yolla gidiş-dönüş. <b>Giriş ücretleri:</b> seçtiğin yerlerin tam yetişkin fiyatı. <b>Konaklama vergisi:</b> şehrin resmî tarifesi (kişi başı gece ya da oda fiyatının yüzdesi).",
+  bolumler=[("Hesap nasıl yapılıyor?", ["<b>Toplu taşıma:</b> şehirde 24 saatlik ya da günlük bilet varsa gün sayısı kadar alınır (Dublin'de çok günlük bilet katmanları kullanılır); yoksa tek bilet × günlük yolculuk sayısı. <b>Havalimanı:</b> verimizdeki en ucuz resmî yolla gidiş-dönüş. <b>Giriş ücretleri:</b> seçtiğiniz yerlerin tam yetişkin fiyatı. <b>Konaklama vergisi:</b> şehrin resmî tarifesi (kişi başı gece ya da oda fiyatının yüzdesi).",
       "Fiyatlar şehrin para biriminde gösterilir (Prag'da Kč, Budapeşte'de Ft, Londra'da £, İstanbul'da TL). Kur çevirisi yapmıyoruz; bankanın günlük kuru farklı olabilir."]),
-    ("Neden otel ve yemek fiyatı vermiyoruz?", ["Otel ve restoran fiyatları tarihe, semte ve tercihe göre çok değişir; resmî bir kaynağı yoktur. Uydurma bir ortalama yerine kendi bulduğun fiyatı yazmanı istiyoruz. Konaklama fiyatına bakmak için şehir rehberindeki konaklama bölümünü kullanabilirsin."])],
-  sss=[("Paris'te 3 gün kaça olur?", "Bu araçta Paris'i ve 3 günü seç: Navigo Jour günlük bileti, havalimanı treni ve Louvre/Eyfel giriş ücretleri resmî fiyatlarla toplanır; otel ve yemek tutarını sen eklersin."),
-       ("Fiyatlar güncel mi?", "Her fiyat resmî kaynağından okunmuştur; son kontrol tarihi sayfada yazar. 1 Ocak 2027'de değişeceği açıklanan fiyatlar gezi tarihin 2027'deyse otomatik kullanılır."),
-       ("Şehir kartı almak daha mı ucuz?", "Şehir rehberlerimizde Roma Pass, Lisboa Card, Prague Visitor Pass gibi kartların resmî fiyatları var. Gireceğin yerlerin toplamı kart fiyatını geçiyorsa kart avantajlı olabilir; kartın kapsadığı yerleri resmî sayfasından kontrol et.")],
+    ("Neden otel ve yemek fiyatı vermiyoruz?", ["Otel ve restoran fiyatları tarihe, semte ve tercihe göre çok değişir; resmî bir kaynağı yoktur. Uydurma bir ortalama yerine kendi bulduğunuz fiyatı yazmanızı istiyoruz. Konaklama fiyatına bakmak için şehir rehberindeki konaklama bölümünü kullanabilirsiniz."])],
+  sss=[("Paris'te 3 gün kaça olur?", "Bu araçta Paris'i ve 3 günü seçin: Navigo Jour günlük bileti, havalimanı treni ve Louvre/Eyfel giriş ücretleri resmî fiyatlarla toplanır; otel ve yemek tutarını siz eklersiniz."),
+       ("Fiyatlar güncel mi?", "Her fiyat resmî kaynağından okunmuştur; son kontrol tarihi sayfada yazar. 1 Ocak 2027'de değişeceği açıklanan fiyatlar gezi tarihiniz 2027'deyse otomatik kullanılır."),
+       ("Şehir kartı almak daha mı ucuz?", "Şehir rehberlerimizde Roma Pass, Lisboa Card, Prague Visitor Pass gibi kartların resmî fiyatları var. Gireceğiniz yerlerin toplamı kart fiyatını geçiyorsa kart avantajlı olabilir; kartın kapsadığı yerleri resmî sayfasından kontrol edin.")],
   sssb="Sık sorulanlar"),
 'en': dict(baslik="Trip budget calculator: European cities", title="Trip Budget Calculator: Paris, Rome, Prague… How Much Do I Need? | VeroTrip",
   desc="Work out your trip budget for 15 European cities: public transport, airport transfer, museum tickets and tourist tax at official prices; you add hotel and food. Free.",
@@ -201,7 +201,7 @@ for s in SEH:
     if s['id'] == 'amsterdam': s['k'] = s['k'] + [{'ad': 'GVB: Tarieven', 'url': 'https://www.gvb.nl/tarieven'}]
     if s['id'] == 'budapeste': s['k'] = s['k'] + [{'ad': 'Hungarian Parliament: Admission fees (1.1.2026)', 'url': 'https://parlament.jegymester.hu/docs/parlament/2021/hungarian_parliament_admission_fees_01012026.pdf'}]
     if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': "Musée d'Orsay: Tarifs", 'url': 'https://www.musee-orsay.fr/fr/visite/tarifs'}]
-    if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': 'La tour Eiffel: 2027 rates (from 11.1.2027)', 'url': 'https://www.toureiffel.paris/sites/default/files/2026-10/tarifs_2027_en.pdf'}]
+    if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': 'La tour Eiffel: 2027 rates (from 11 Jan 2027)', 'url': 'https://www.toureiffel.paris/sites/default/files/2026-10/tarifs_2027_en.pdf'}]
     for y in s['y']:
         if len(y) == 4: y.append(None)
 EXP = dict(x.split('=') for x in '''paris=H2Vj38s londra=dkawwkh roma=saOSmab barselona=gon91qn amsterdam=KCEiSCM prag=bZiNT3M viyana=UU1N0tU berlin=Gl04Cf6 lizbon=DtsXgB6 madrid=ieJ2bgb budapeste=CnEQJMH atina=JFzj9lH istanbul=yZhNVlK dublin=Jj44tRE floransa=xowrwwY'''.split())  # Expedia Creator kısa adresleri, şehir şehir (22.12.2026)

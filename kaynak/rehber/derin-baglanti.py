@@ -35,8 +35,8 @@ OM = {k: v.replace("/", "%2F") for k, v in OM.items()}
 OMC = dict(x.split("=") for x in """amsterdam=trains/amsterdam andorra-la-vella=buses/andorra-la-vella barcelona=trains/barcelona belgrade=buses/belgrade berlin=trains/berlin bled=trains/bled bratislava=trains/bratislava brussels=trains/brussels bucharest=buses/bucharest budapest=trains/budapest copenhagen=trains/copenhagen dublin=trains/dublin edinburgh=trains/edinburgh florence=trains/florence helsinki=trains/helsinki lisbon=trains/lisbon ljubljana=trains/ljubljana london=trains/london madrid=trains/madrid munich=trains/munich naples=trains/naples nice=trains/nice oslo=trains/oslo paris=trains/paris prague=trains/prague riga=buses/riga rome=trains/rome sarajevo=buses/sarajevo sofia=buses/sofia stockholm=trains/stockholm tallinn=buses/tallinn thessaloniki=buses/thessaloniki venice=trains/venice vienna=trains/vienna vilnius=buses/vilnius warsaw=trains/warsaw zagreb=trains/zagreb zurich=trains/zurich luxembourg-city=trains/luxembourg""".split())
 OMC = {k: v.replace("/", "%2F") for k, v in OMC.items()}
 # Feribot sayfasına giden ülkelerde düğme metni de feribot der.
-OMF = dict(tr="Feribot seferlerini karşılaştırın", en="Compare ferry journeys", de="Fährverbindungen vergleichen", fr="Comparer les traversées en ferry", nl="Vergelijk veerboten", es="Compara trayectos en ferry",
-           it="Confronta i traghetti", ru="Сравните паромные рейсы", ar="قارن رحلات العبّارات", zh="比较渡轮班次", ja="フェリーの便を比較")
+OMF = dict(tr="Feribot seferlerini karşılaştırın", en="Compare ferry journeys", de="Fährverbindungen vergleichen", fr="Comparer les traversées en ferry", nl="Vergelijk veerboten", es="Compare trayectos en ferry",
+           it="Confrontate i traghetti", ru="Сравните паромные рейсы", ar="قارن رحلات العبّارات", zh="比较渡轮班次", ja="フェリーの便を比較")
 
 # Fever: etkinlik satılan ülkeler (feverup.com "Explore by country") ve en çok aranan şehirleri.
 FE = {k: kisa(k) for k in """US CA BR MX AR CO CL PE DO DE ES FR GB IT NL BE CH AT PT IE SE DK PL FI HU NO GR RO BG LT LU HR MT CZ LV SI MC SK EE AU NZ SG JP KR AE HK IL SA QA ID TH ZA MA""".split()}

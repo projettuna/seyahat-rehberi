@@ -83,9 +83,9 @@ function uz(a,c){var r=Math.PI/180,x=D.m[a],y=D.m[c],f=x[0]*r,g=y[0]*r,l=(y[1]-x
  var y2=Math.sin(l)*Math.cos(g),x2=Math.cos(f)*Math.sin(g)-Math.sin(f)*Math.cos(g)*Math.cos(l),y3=(Math.atan2(y2,x2)/r+360)%360;return{km:Math.round(12742*Math.asin(Math.sqrt(h))/10)*10,ok:"⬆️↗️➡️↘️⬇️↙️⬅️↖️".match(/../gu)[Math.round(y3/45)%8]}}
 function kare(c){if(c===C)return"🟩";var k=uz(c,C).km;return k<1000?"🟧":k<3000?"🟨":"⬜"}
 function bitti(){return T.indexOf(C)>=0||T.length>=6}
-function ipucu(n){var x=K,y=Y?Y[C]:x.y.map(function(a){return a[LG==="tr"?0:1]});if(n===0)return x.v.map(function(v){return"<p>"+esc(U.pas.replace("{c}",ad(v[0])))+": "+U.d[v[1]]+"</p>"}).join("");
- if(n===1)return(x.p.length?"<p>"+U.priz+": "+esc(x.p.join(" · "))+"</p>":"")+"<p>"+U.acil+": "+esc(x.a.join(", "))+"</p>";if(n===2)return'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+x.s+'"/></svg>';
- if(n===3)return"<p>"+esc(y[0])+"</p><p>"+esc(y[1])+"</p>";return"<p>"+esc(y[2])+"</p><p>"+U.harf+": "+esc(ad(C).charAt(0))+"</p>"}
+function ipucu(n){var x=K,y=Y?Y[C]:x.y.map(function(a){return a[LG==="tr"?0:1]});if(n===0)return x.v.map(function(v){return"<p>"+esc(U.pas.replace("{c}",ad(v[0])))+" : "+U.d[v[1]]+"</p>"}).join("");
+ if(n===1)return(x.p.length?"<p>"+U.priz+" : "+esc(x.p.join(" · "))+"</p>":"")+"<p>"+U.acil+" : "+esc(x.a.join(", "))+"</p>";if(n===2)return'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+x.s+'"/></svg>';
+ if(n===3)return"<p>"+esc(y[0])+"</p><p>"+esc(y[1])+"</p>";return"<p>"+esc(y[2])+"</p><p>"+U.harf+" : "+esc(ad(C).charAt(0))+"</p>"}
 function ciz(){var b=bitti(),n=b?5:Math.min(5,T.length+1),h="";for(var i=0;i<n;i++)h+='<div class="gb-i"><b>'+U.i[i]+"</b>"+ipucu(i)+"</div>";el("gb-ip").innerHTML=h;
  el("gb-t").innerHTML=T.map(function(c){var u=uz(c,C);return"<li><span>"+kare(c)+"</span><b>"+esc(ad(c))+"</b><span>"+(c===C?U.dog:u.km.toLocaleString(L)+" "+"km"+" "+u.ok)+"</span></li>"}).join("");
  el("gb-form").hidden=b;el("gb-kal").hidden=b;el("gb-kal").textContent=U.kalan.replace("{n}",6-T.length);el("gb-son").hidden=!b;
@@ -102,7 +102,7 @@ fetch("/veri/araclar/bilmece.json").then(function(r){if(!r.ok)throw 0;return r.j
 <div class="wrap repbar"><button type="button" id="repbtn" class="replink"></button></div>
 <div class="foot"><div class="wrap"><div class="fb" id="footbrand"></div><nav id="footnav" aria-label="VeroTrip"></nav><footer id="foot">Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. VeroTrip hiçbir resmi kurumla bağlantılı değildir.</footer></div></div>
 
-<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="Cookies" hidden><div class="vt-cz-in"><p><b>Cookies</b> Avec votre accord, nous utilisons les cookies Google Analytics pour comprendre l'usage du site. Aucun cookie publicitaire ; le site fonctionne de la même façon si vous refusez. <a href="/fr/cerez/">Détails</a></p><div class="vt-cz-b"><button type="button" data-cz="0">Refuser</button><button type="button" data-cz="1">Accepter</button></div></div></div><div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">Préférences cookies</button> · <a href="/fr/gizlilik/">Confidentialité</a> · <a href="/fr/kosullar/">Conditions d’utilisation</a> · <a href="/fr/kunye/">Contact et mentions légales</a></div>
+<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="Cookies" hidden><div class="vt-cz-in"><p><b>Cookies</b> Avec votre accord, nous utilisons les cookies Google Analytics pour comprendre l'usage du site. Aucun cookie publicitaire ; le site fonctionne de la même façon si vous refusez. <a href="/fr/cerez/">Détails</a></p><div class="vt-cz-b"><button type="button" data-cz="0">Refuser</button><button type="button" data-cz="1">Accepter</button></div></div></div><div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">Préférences cookies</button> · <a href="/fr/gizlilik/">Confidentialité</a> · <a href="/fr/kosullar/">Conditions d’utilisation</a> · <a href="/fr/kunye/">Contact et mentions légales</a></div>
 <script src="/app/cerez.kaynak.js"></script>
 <script src="/app/vt.kaynak.js"></script>
 <script src="/app/x.kaynak.js"></script>

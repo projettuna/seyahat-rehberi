@@ -17,11 +17,11 @@ BOLGE = {'avrupa': ('Avrupa', 'Europe'), 'asya': ('Asya ve Orta Doğu', 'Asia an
 T = {
 'tr': dict(baslik='Dünya etkinlik takvimi: Ocak–Mart 2027', title='Ocak–Mart 2027 Dünya Etkinlik Takvimi: Karnaval, Festival | VeroTrip',
   desc='Venedik, Rio ve Nice karnavalları, Sapporo Kar Festivali, Avustralya Açık, Fallas ve daha fazlası: Ocak–Mart 2027 tarihleri, her biri resmî kaynağıyla.',
-  ana='Ana sayfa', lede='Gezi tarihlerini gir, o günlerde dünyada hangi karnaval, festival ve spor etkinliği olduğunu gör. Her tarih, düzenleyenin ya da resmî turizm kurumunun sayfasından okundu; kaynağı satırın altında.',
+  ana='Ana sayfa', lede='Gezi tarihlerini girin, o günlerde dünyada hangi karnaval, festival ve spor etkinliği olduğunu görün. Her tarih, düzenleyenin ya da resmî turizm kurumunun sayfasından okundu; kaynağı satırın altında.',
   gidis='Gidiş', donus='Dönüş', bolge='Bölge', hepsi='Tüm bölgeler', temizle='Süzmeyi temizle', say='{n} etkinlik', bos='Bu tarih ve bölgede listemizde etkinlik yok.',
-  ters='Dönüş tarihi gidişten önce olamaz.', kaynak='Resmî kaynak', ulke='Ülke rehberi', kontrol='son kontrol', tatil='Yolculuğunu etkileyebilecek tatiller',
+  ters='Dönüş tarihi gidişten önce olamaz.', kaynak='Resmî kaynak', ulke='Ülke rehberi', kontrol='son kontrol', tatil='Yolculuğunuzu etkileyebilecek tatiller',
   tatilGiris='Bu günlerde ulaşım ve oteller dolabilir, resmî daireler ve bazı dükkânlar kapanabilir.', uyariB='Yola çıkmadan önce',
-  uyari='Tarih ve program değişebilir: bilet ve otel almadan önce resmî kaynağa bak. Gideceğin ülkenin vize ve güvenlik bilgisini ülke rehberinden kontrol et.',
+  uyari='Tarih ve program değişebilir: bilet ve otel almadan önce resmî kaynağa bakın. Gideceğiniz ülkenin vize ve güvenlik bilgisini ülke rehberinden kontrol edin.',
   sssb='Sık sorulanlar', sss=[
    ('2027 karnavalları ne zaman?', 'Venedik Karnavalı 23 Ocak–9 Şubat, Rio’daki ana geçitler 7–9 Şubat, Nice Karnavalı 9–28 Şubat, Köln’de Rosenmontag 8 Şubat, Basel Karnavalı 15–17 Şubat 2027.', ['https://www.carnevale.venezia.it/en/', 'https://liesa.org.br/', 'https://www.basel.com/en/carnival-in-basel/dates-carnival-basel']),
    ('Çin Yeni Yılı 2027’de hangi gün?', '6 Şubat 2027 Cumartesi. Çin’de resmî tatil 5–13 Şubat, Vietnam’da 4–10 Şubat arasında.', ['https://www.news.cn/politics/20261105/f90cd6ad4df94ab4833b141e52ccfc13/c.html']),
@@ -55,7 +55,7 @@ def tarih(s, e, l):
 
 # Ortak bağlantıları (22.12.2026): etkinliğin şehrinde tur (GetYourGuide konum sayfası; g alanı, düz ad araması başka ülkedeki adaş şehri getirebiliyor) ve listenin altında otel (Expedia); hepsi "Reklam" etiketli.
 EXP = next((o['url'] for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['id'] == 'expedia' and o['aktif']), '')
-REK = {'tr': ('Reklam', 'Bu şehirde turlar', 'Etkinlik günlerinde oteller erken dolar: fiyatları karşılaştır (Expedia)', 'Reklam bağlantılarından satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
+REK = {'tr': ('Reklam', 'Bu şehirde turlar', 'Etkinlik günlerinde oteller erken dolar: fiyatları karşılaştırın (Expedia)', 'Reklam bağlantılarından satın alırsanız komisyon kazanırız; ödediğiniz fiyat değişmez.'),
        'en': ('Advertisement', 'Tours in this city', 'Hotels fill up early on event days: compare prices (Expedia)', 'If you buy through the advertising links we earn a commission; your price does not change.')}
 REK.update({l: (REKLAM[l], *iki(l, {'en': REK['en'][1:]})) for l in D9})
 

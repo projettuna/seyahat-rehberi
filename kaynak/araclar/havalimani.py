@@ -28,12 +28,12 @@ def ortak(h, l):
         d = k['derin']; s = d['s'].get(h['iso']) if h['iso'] in k['yer']['ulke'] else None; en = d.get('en', {}).get(h['iso'])
         yol = '' if l == d.get('ly') else '/' + (l if l in d['l'] else 'en')
         if en and yol == '/en': s = en
-        x.append((d['u'].replace('/{l}', yol).replace('{s}', s) if s else k['url'], iki(l, {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'})))
+        x.append((d['u'].replace('/{l}', yol).replace('{s}', s) if s else k['url'], iki(l, {'tr': 'Kapıdan kapıya transfer ayırtın (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'})))
     if o and h['iso'] in o['yer']['ulke']:
         p = o['derin']['s'].get(h['iso'])
         x.append((o['derin']['u'].replace('{s}', p) if p else o['url'], iki(l, {'tr': 'Şehirler arası tren ve otobüs (Omio)', 'en': 'Onward trains and coaches (Omio)'})))
     if not x: return ''
-    et, ac = REKLAM[l], iki(l, {'tr': 'Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.',
+    et, ac = REKLAM[l], iki(l, {'tr': 'Bu bağlantılardan satın alırsanız komisyon kazanırız; ödediğiniz fiyat değişmez.',
                                 'en': 'If you buy through these links we earn a commission; your price does not change.'})
     return (f'<div class="hv-s hv-r"><span class="vt-ad-tag">{et}</span><p>' + ' · '.join(f'<a href="{e(u)}" target="_blank" rel="sponsored nofollow noopener">{e(a)} ↗</a>' for u, a in x)
             + f'</p><p class="not">{ac}</p></div>')
@@ -42,12 +42,12 @@ T = {
 'tr': dict(baslik="Havalimanından şehir merkezine ulaşım", title="Havalimanından Şehir Merkezine: 25 Avrupa Havalimanı, Süre ve Fiyat | VeroTrip",
   desc="Londra, Paris, Roma, Barselona, İstanbul ve 20 havalimanı daha: şehir merkezine tren, metro, otobüs ve taksi süreleri, güncel bilet fiyatları ve resmî kaynaklar.",
   ana="Ana sayfa",
-  lede="Avrupa'nın en yoğun havalimanlarından 25'inde şehir merkezine nasıl gidilir, ne kadar sürer, kaç para tutar? Havalimanını seç; tren, metro, otobüs ve taksi seçeneklerini yan yana gör. Bütün süre ve fiyatlar resmî sayfalardan alındı.",
+  lede="Avrupa'nın en yoğun havalimanlarından 25'inde şehir merkezine nasıl gidilir, ne kadar sürer, kaç para tutar? Havalimanını seçin; tren, metro, otobüs ve taksi seçeneklerini yan yana görün. Bütün süre ve fiyatlar resmî sayfalardan alındı.",
   sec="Havalimanını seç", hepsi="Bütün havalimanları", tablo="Kısa karşılaştırma", tnot="Tabloda her havalimanı için şehir merkezine giden bir toplu taşıma seçeneği var. Diğer seçenekler aşağıdaki ayrıntıda.",
   th=("Havalimanı", "Seçenek", "Süre", "Tek yön"), yok="Yazmıyor", rehber="{s} şehir rehberi", kaynak="Kaynak", kontrol="Son kontrol",
-  not_="Fiyatlar aksi yazmadıkça bir yetişkin için tek yöndür. Süreyi yazmadığımız yerde resmî sayfa süre vermiyor. İşletmeler fiyatı değiştirebilir; yola çıkmadan önce kaynak bağlantısından bak.",
+  not_="Fiyatlar aksi yazmadıkça bir yetişkin için tek yöndür. Süreyi yazmadığımız yerde resmî sayfa süre vermiyor. İşletmeler fiyatı değiştirebilir; yola çıkmadan önce kaynak bağlantısından bakın.",
   sssb="Sık sorulanlar",
-  sss=[("Bilet almak için yerel para ya da kart çıkarmam gerekir mi?", "Çoğu yerde hayır. Londra, Manchester, Amsterdam, Lizbon ve Antalya'da turnikeden ya da araçtaki okuyucudan temassız banka kartıyla geçebilirsin. Dublin'de belediye otobüsüne nakit binersen yalnız madenî para geçer, para üstü verilmez.",
+  sss=[("Bilet almak için yerel para ya da kart çıkarmam gerekir mi?", "Çoğu yerde hayır. Londra, Manchester, Amsterdam, Lizbon ve Antalya'da turnikeden ya da araçtaki okuyucudan temassız banka kartıyla geçebilirsiniz. Dublin'de belediye otobüsüne nakit binerseniz yalnız madenî para geçer, para üstü verilmez.",
          ["https://www.heathrow.com/transport-and-directions/getting-to-central-london", "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/", "https://www.dublinbus.ie/journey-information/dublin-airport-hub"]),
        ("Normal metro bileti havalimanında geçer mi?", "Her şehirde geçmez. Paris'te (CDG ve Orly metrosu, RER) ve Barselona'da (L9 Sud) ayrı havalimanı bileti, Madrid'de normal bilete ek 3 € gerekir. Kopenhag'da 17 Ocak 2027'den itibaren yetişkin biletine 20 kr eklenir.",
          ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport", "https://www.crtm.es/billetes-sencillos-diez-viajes?lang=es", "https://m.dk/en/travel-with-the-metro/tickets/"]),
@@ -88,7 +88,7 @@ CEVAP = {k: tum(v) for k, v in {
     'ucuz': {'tr': 'Yukarıda ücretini yazdığımız seçenekler içinde en ucuzu:', 'en': 'The cheapest of the options with a price listed above:'},
     'temassiz': {'tr': 'Evet, temassız banka kartı geçer.', 'en': 'Yes, contactless bank cards are accepted.'},
     'kredi': {'tr': 'Evet, bu otobüste kredi kartı geçer.', 'en': 'Yes, this bus accepts credit cards.'},
-    'gecer': {'tr': 'Evet, metroda normal ücret ödersin.', 'en': 'Yes, on the metro you pay the normal fare.'},
+    'gecer': {'tr': 'Evet, metroda normal ücret ödersiniz.', 'en': 'Yes, on the metro you pay the normal fare.'},
     'ayri': {'tr': 'Aşağıdaki yolculukta geçmez; havalimanını da kapsayan bilet ya da ek ücret gerekir.', 'en': 'Not for the journey below; you need a ticket that covers the airport or a supplement.'},
     'sabit': {'tr': 'Evet, resmî sabit ücret var.', 'en': 'Yes, there is an official flat fare.'},
     'metre': {'tr': 'Hayır, ücreti taksimetre belirler.', 'en': 'No, the meter sets the fare.'},
@@ -125,6 +125,7 @@ def sira(l):
     return sorted(D['havalimani'], key=lambda h: ([abc.get(c, 99) for c in h['sehir'][l].replace('İ', 'i').lower()], h['ad'][l]))
 def etiket(h, l):
     s, a = h['sehir'][l], h['ad'][l]
+    if l == 'ru' and a.startswith('Аэропорт') and s[:-1] in a: s = a  # "Аэропорт Вены": şehir adı tamlayan hâlde zaten geçiyor
     return f"{a if s in a or a.startswith(s) else s + ' ' + a} ({h['kod']})"
 
 def kart(h, l, t):

@@ -8,19 +8,28 @@ const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { 
 const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
 (async () => {
   const s = process.env.BASE ? null : await sunucu(), BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await chromium.launch(), hata = [];
-  const bir = async (L, w) => { const c = await b.newContext({viewport:{width:w, height:844}, serviceWorkers:"block"}), p = await c.newPage(), ek = m => hata.push(L + " " + w + ": " + m);
+  const bir = async (L, w) => { const c = await b.newContext({viewport:{width:w, height:844}, serviceWorkers:"block", locale:L}), p = await c.newPage(), ek = m => hata.push(L + " " + w + ": " + m);
     p.on("pageerror", e => ek("JS hatası " + e.message)); await p.route(/googletagmanager|google-analytics/, r => r.abort());
     try {
       await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); await p.click('[data-cz="0"]').catch(() => {});
       const adR = new Intl.DisplayNames([L], {type:"region"}), tas = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (await tas() > 0) ek("ana sayfa yana taşıyor");
+      // Tarih alanları klavyeyle, tuş tuş doldurulur (24.12.2026, Tuna: pasaport tarihinde yıl yazarken imleç başa dönüyordu; p.fill değeri tek seferde atadığı için bunu görmüyordu).
+      // Tarayıcının tarih alanı bölüm sırası (gün/ay/yıl) sayfa dilinden değil tarayıcının kendi yerel ayarından gelir: geçici bir alana yazarak bulunur.
+      let SIRA = null; const sirasi = async () => { if (SIRA) return SIRA; for (const o of [["month","day","year"], ["day","month","year"], ["year","month","day"]]) {
+        await p.evaluate(() => { const i = document.createElement("input"); i.type = "date"; i.id = "tsira"; document.body.append(i); }); await p.focus("#tsira");
+        for (const t of o) await p.keyboard.type(t==="year" ? "2030" : t==="month" ? "10" : "23"); const v = await p.inputValue("#tsira"); await p.evaluate(() => document.getElementById("tsira").remove()); if (v === "2030-10-23") return SIRA = o; }
+        ek("tarih alanının bölüm sırası bulunamadı"); return SIRA = ["month","day","year"]; };
+      const yaz = async (sel, iso) => { const sira = await sirasi(), [yy, mm, dd] = iso.split("-"); await p.focus(sel);
+        for (const t of sira) await p.keyboard.type(t==="year" ? yy : t==="month" ? mm : dd, {delay:40}); await p.waitForTimeout(300); const v = await p.inputValue(sel).catch(() => "?"); if (v !== iso) ek("klavyeyle yazılan tarih tutmuyor (" + sel + "): " + iso + " yazıldı, alan " + (v || "boş")); };
+
       const bulut = () => p.evaluate(() => { const h = document.querySelector(".gdhero"), k = h.querySelector(".gdlk"); return Math.round(h.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(h, "::after").height)); });
       if (await bulut() < 0) ek("bulut ana sayfadaki bağlantının arkasına giriyor");
       await p.click(".gdgo"); if (!(await p.innerText("#gdh")).trim()) ek("boş form uyarı vermiyor"); if (/seyahatim/.test(p.url())) ek("boş form gönderildi");
       // İki yolcu, üç durak: Schengen → Birleşik Krallık → Schengen
       await p.selectOption(".gdp", "PH"); await p.click('[data-gdek="y"]'); await p.selectOption(".gdy:nth-child(2) .gdp", "BR");
       const dur = [["Paris", 200, 203], [adR.of("GB"), 203, 206], [adR.of("IT"), 206, 212]];
-      for (let i = 0; i < dur.length; i++) { const r = ".gdd:nth-child(" + (i+1) + ") "; if (i) await p.click('[data-gdek="d"]'); await p.fill(r + ".gds", dur[i][0]); await p.waitForSelector(r + '[role="option"]', {timeout:8000}); await p.press(r + ".gds", "Enter"); await p.fill(r + ".gdb", gun(dur[i][1])); await p.fill(r + ".gde", gun(dur[i][2])); }
+      for (let i = 0; i < dur.length; i++) { const r = ".gdd:nth-child(" + (i+1) + ") "; if (i) await p.click('[data-gdek="d"]'); await p.fill(r + ".gds", dur[i][0]); await p.waitForSelector(r + '[role="option"]', {timeout:8000}); await p.press(r + ".gds", "Enter"); if (i) await p.fill(r + ".gdb", gun(dur[i][1])); else await yaz(r + ".gdb", gun(dur[i][1])); await p.fill(r + ".gde", gun(dur[i][2])); }
       const sec = await p.evaluate(() => [...document.querySelectorAll(".gdd")].map(x => x.dataset.i + ":" + x.dataset.c).join()); if (sec !== "FR:paris,GB:,IT:") ek("yanlış durak seçildi: " + sec);
       await Promise.all([p.waitForURL(/seyahatim/), p.click(".gdgo")]); await p.waitForSelector(".gdi ol li", {timeout:15000});
       const oku = () => p.evaluate(() => ({t:document.querySelector("#gdx").innerText, k:[...document.querySelectorAll("[data-gdok]")].map(x => x.dataset.gdok), kart:document.querySelectorAll(".gdc").length, acil:document.querySelectorAll(".gdr.ac").length, m:!document.getElementById("modhost").hidden}));
@@ -30,10 +39,12 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       if (o.k.filter(k => k.startsWith("vz|GB")).length !== 2) ek("Birleşik Krallık vize ve ETA satırları eksik: " + o.k);
       if (await tas() > 0) ek("gezi sayfası yana taşıyor");
       // Pasaport süresi: gezi sonrasına yetmeyen tarih "Hemen" satırı üretir; işaretlenen iş yenilemede kalır
-      await p.fill('[data-gdp="0"]', gun(215)); await p.waitForSelector('[data-gdok="py|0"]', {timeout:8000}).catch(() => ek("süresi yetmeyen pasaport uyarısı yok"));
+      await yaz('[data-gdp="0"]', gun(215)); await p.waitForSelector('[data-gdok="py|0"]', {timeout:8000}).catch(() => ek("süresi yetmeyen pasaport uyarısı yok"));
       await p.check('[data-gdok="' + sv[0] + '"]'); await p.reload(); await p.waitForSelector(".gdi ol li", {timeout:15000}); if (!await p.isChecked('[data-gdok="' + sv[0] + '"]')) ek("işaret yenilemede kayboldu");
       const dis = await p.evaluate(() => location.search + location.hash); if (dis) ek("gezi bilgisi adrese yazılıyor: " + dis);
       await p.click('[data-gdb="sl"]'); await p.click('[data-gdb="sl"]'); await p.waitForSelector("#gdf"); if (await p.evaluate(() => localStorage.getItem("vt-gezi"))) ek("gezi silinmedi");
+      // Ülke sayfasındaki gezi tarihleri de klavyeyle (bitiş alanı yıl yazılırken siliniyordu, 24.12.2026)
+      await p.goto(BASE + "/" + L + "/ulke-it/", {waitUntil:"load"}); await p.waitForSelector(".tdate .tdb", {timeout:15000}); await yaz(".tdate .tdb", gun(200)); await yaz(".tdate .tde", gun(208)); await p.goto(BASE + "/" + L + "/", {waitUntil:"load"});
       await p.click("#gdul"); await p.fill("#q", adR.of("JP")); await p.waitForSelector('#results a[href*="ulke-jp"]', {timeout:8000}).catch(() => ek("ülke araması açılmıyor"));
       // Tarihli kural: KW → AL 1.1.2027'den sonra vize ister; aynı ülkede art arda duraklar birlikte sayılır (IN → TH 30 gün sınırı, 20 + 20 gün)
       await p.evaluate(g => localStorage.setItem("vt-gezi", JSON.stringify(g)), {y:[{p:"KW"},{p:"IN"}], d:[{i:"AL", b:"2027-02-08", e:"2027-02-12"},{i:"TH", b:"2027-03-01", e:"2027-03-20"},{i:"TH", b:"2027-03-20", e:"2027-04-08"}]});

@@ -30572,8 +30572,8 @@
  },
  "x-1onupim": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:45:04.208Z",
-  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://eservices.mhaiss.gov.na/form/FactSheetVisaRequirementstoNamibia."
+  "son_deneme": "2026-12-24T08:18:17.184Z",
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
  },
  "x-1pb5mbo": {
   "hash": "8410d02b1309c018006030a5300f0ee9e988f70e0427ce92d417c257c307b6d9",
@@ -30683,8 +30683,8 @@
  },
  "x-7klfj2": {
   "hash": "741d2c8082fc93fced16fafead503827d5573ee25667c5591e7d984b5acc24db",
-  "tarih": "2026-12-23T12:15:44.997Z",
-  "son_okuma": "2026-12-23T12:15:44.997Z",
+  "tarih": "2026-12-24T08:18:17.184Z",
+  "son_okuma": "2026-12-24T08:18:17.184Z",
   "durum": "okundu",
   "uzunluk": 36308
  },
@@ -33415,7 +33415,7 @@
  },
  "x-jh10z0": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:45:33.595Z",
+  "son_deneme": "2026-12-24T08:18:17.184Z",
   "neden": "HTTP 403"
  },
  "x-rkvfb2": {
@@ -38845,8 +38845,8 @@
  },
  "x-1yk8qs7": {
   "hash": "f6509a533774cffe9ae8ec9fa826a51e9e010611188e9ad8f6bab9500cdcd2c2",
-  "tarih": "2026-12-23T18:53:38.539Z",
-  "son_okuma": "2026-12-23T18:53:38.539Z",
+  "tarih": "2026-12-24T08:18:17.184Z",
+  "son_okuma": "2026-12-24T08:18:17.184Z",
   "durum": "okundu",
   "uzunluk": 1955
  },
@@ -39189,8 +39189,8 @@
  },
  "x-r0upv": {
   "hash": "a3fdb68fe0bf4233edd9428fb8a49099c55b4f96bffedfbef5bd4b7bdced7e09",
-  "tarih": "2026-12-23T18:54:36.338Z",
-  "son_okuma": "2026-12-23T18:54:36.338Z",
+  "tarih": "2026-12-24T08:18:17.184Z",
+  "son_okuma": "2026-12-24T08:18:17.184Z",
   "durum": "okundu",
   "uzunluk": 8685
  },
@@ -41265,8 +41265,8 @@
  },
  "x-1obikht": {
   "hash": "b57f76420b85fdab07cd5f10d77a7c7248bafa9ea3cfc1562717c0bec846d3cf",
-  "tarih": "2026-12-23T21:52:32.925Z",
-  "son_okuma": "2026-12-23T21:52:32.925Z",
+  "tarih": "2026-12-24T08:18:17.184Z",
+  "son_okuma": "2026-12-24T08:18:17.184Z",
   "durum": "okundu",
   "uzunluk": 4132
  },
@@ -41598,8 +41598,8 @@
  },
  "x-5q21i6": {
   "hash": "e5d0aec3c0db9c89d5a18ab72ecf03b72bd381f861f0446317273b2376fae78e",
-  "tarih": "2026-12-23T21:52:38.146Z",
-  "son_okuma": "2026-12-23T21:52:38.146Z",
+  "tarih": "2026-12-24T08:18:17.184Z",
+  "son_okuma": "2026-12-24T08:18:17.184Z",
   "durum": "okundu",
   "uzunluk": 7085
  },
@@ -44361,5 +44361,32 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-24T08:10:45.303Z",
   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+ },
+ "x-jxky24": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:18:17.184Z",
+  "neden": "HTTP 403"
+ },
+ "x-b5tjk4": {
+  "hash": "2fcb487d019b2a7161ac9026c6327db737ec6c08ecbb016a51d7cf1cff2fe89d",
+  "tarih": "2026-12-24T08:18:17.184Z",
+  "son_okuma": "2026-12-24T08:18:17.184Z",
+  "durum": "okundu",
+  "uzunluk": 4945
+ },
+ "x-8434i3": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:18:17.184Z",
+  "neden": "HTTP 400"
+ },
+ "x-ch7ww7": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:18:17.184Z",
+  "neden": "HTTP 403"
+ },
+ "x-hu842q": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:18:17.184Z",
+  "neden": "HTTP 403"
  }
 }

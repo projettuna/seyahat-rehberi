@@ -1,0 +1,60 @@
+{
+ "tarih": "2026-12-24T15:10:36.289Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-15i5aa5",
+   "url": "https://www.watarun1.com/en",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.watarun1.com/en"
+  },
+  {
+   "id": "x-18ndd2g",
+   "url": "https://jimthompsonhouse.org/visitor-information/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://jimthompsonhouse.org/visitor-information/"
+  },
+  {
+   "id": "x-xh7hsj",
+   "url": "https://thaomahaprom.com/",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://thaomahaprom.com/"
+  },
+  {
+   "id": "x-1uo5jjv",
+   "url": "https://www.bangkok.go.th/",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-10qimpp",
+   "url": "https://www.tourismthailand.org/Articles/top-5-must-visit-temples-in-bangkok-once-in-a-lifetime",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-1kpa4y1",
+   "url": "https://www.museumthailand.com/en/museum/National-Museum-Bangkok-Phranakorn",
+   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-g1iqs8",
+   "url": "https://www.lovethailand.org/travel/en/17-Bangkok/978-Lumpini-Park.html"
+  },
+  {
+   "id": "x-1i3fz1m",
+   "url": "https://www.watbencha.com/"
+  },
+  {
+   "id": "x-1ekva0j",
+   "url": "https://www.thailandfoundation.or.th/"
+  },
+  {
+   "id": "x-1y8dt4m",
+   "url": "https://www.wattraimitr-withayaram.com/"
+  },
+  {
+   "id": "x-qf3hy2",
+   "url": "https://www.finearts.go.th/museumbangkok"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

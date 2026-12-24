@@ -45305,7 +45305,7 @@
  },
  "x-18ndd2g": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-24T14:23:16.743Z",
+  "son_deneme": "2026-12-24T15:10:36.289Z",
   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://jimthompsonhouse.org/visitor-information/"
  },
  "x-1refpsq": {
@@ -45336,7 +45336,7 @@
  },
  "x-10qimpp": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-24T14:23:16.743Z",
+  "son_deneme": "2026-12-24T15:10:36.289Z",
   "neden": "HTTP 403"
  },
  "x-1a395ak": {
@@ -45436,5 +45436,60 @@
   "son_okuma": "2026-12-24T14:34:59.542Z",
   "durum": "okundu",
   "uzunluk": 2371
+ },
+ "x-15i5aa5": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T15:10:36.289Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.watarun1.com/en"
+ },
+ "x-g1iqs8": {
+  "hash": "7d0071cdbd9dc448469f34bbb1b7b47a20ddc7dc99ecd5f1de00aea24bafd107",
+  "tarih": "2026-12-24T15:10:36.289Z",
+  "son_okuma": "2026-12-24T15:10:36.289Z",
+  "durum": "okundu",
+  "uzunluk": 11014
+ },
+ "x-1i3fz1m": {
+  "hash": "ef0080fdca3b94800b051563418f8ddd71a36dc4fe1cf2c6dd5286986071a728",
+  "tarih": "2026-12-24T15:10:36.289Z",
+  "son_okuma": "2026-12-24T15:10:36.289Z",
+  "durum": "okundu",
+  "uzunluk": 8826
+ },
+ "x-xh7hsj": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T15:10:36.289Z",
+  "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://thaomahaprom.com/"
+ },
+ "x-1ekva0j": {
+  "hash": "7ad300dd3293c0e6938c8dea85bb056a7d64082db19a41f3e24c504c04bb3ba0",
+  "tarih": "2026-12-24T15:10:36.289Z",
+  "son_okuma": "2026-12-24T15:10:36.289Z",
+  "durum": "okundu",
+  "uzunluk": 1832
+ },
+ "x-1y8dt4m": {
+  "hash": "9a82c13062595c1bf2e3efae2df156128851a326c9bcb042f5b21c24153c1b29",
+  "tarih": "2026-12-24T15:10:36.289Z",
+  "son_okuma": "2026-12-24T15:10:36.289Z",
+  "durum": "okundu",
+  "uzunluk": 2134
+ },
+ "x-qf3hy2": {
+  "hash": "f7c9644c38f8826e9776c0c2efe13a169dc854164eb0ebc6bc7b9d7f7198a615",
+  "tarih": "2026-12-24T15:10:36.289Z",
+  "son_okuma": "2026-12-24T15:10:36.289Z",
+  "durum": "okundu",
+  "uzunluk": 1455
+ },
+ "x-1uo5jjv": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T15:10:36.289Z",
+  "neden": "HTTP 403"
+ },
+ "x-1kpa4y1": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T15:10:36.289Z",
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
  }
 }

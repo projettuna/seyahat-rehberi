@@ -66,17 +66,21 @@ function fark(a,b){// satır bazlı basit fark: çıkan (-) ve gelen (+) satırl
   async function oku(k){
     const p=await ctx.newPage();let metin='',neden='';
     try{
-      const r=await p.goto(k.url,{waitUntil:'domcontentloaded',timeout:45000});
+      // Yavaş sayfaya bir kez daha, yalnız ilk yanıtı bekleyerek şans verilir
+      const r=await p.goto(k.url,{waitUntil:'domcontentloaded',timeout:45000}).catch(e=>{if(!/Timeout/.test(String(e)))throw e;return p.goto(k.url,{waitUntil:'commit',timeout:30000}).then(async r=>{await p.waitForTimeout(8000);return r;});});
       await p.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{});
       const st=r?r.status():0;
       const ct=(r&&r.headers()['content-type'])||'';
       if((SAKLA?/pdf|spreadsheet|octet-stream|zip|xml|json/:/pdf|spreadsheet|octet-stream|zip/).test(ct)&&!/xhtml/.test(ct)){const buf=await r.body();metin=ikili(buf);}
       else{
-        metin=sade(await p.evaluate(({sec,ac})=>{const root=(sec&&document.querySelector(sec))||document.querySelector('main,[role=main],#content,article')||document.body;
+        const al=tum=>p.evaluate(({sec,ac,tum})=>{const root=tum?document.body:(sec&&document.querySelector(sec))||document.querySelector('main,[role=main],#content,article')||document.body;
           // Denetimde sayfadaki kapalı açılır bölümler (akordeon, sekme) de okunur; içerik zaten sayfanın içindedir
           root.querySelectorAll('script,style,noscript,nav,footer,header,iframe'+(ac?'':',[aria-hidden=true]')).forEach(e=>e.remove());
           if(ac)root.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e);if(c.display==='none')e.style.setProperty('display','block','important');if(c.visibility==='hidden')e.style.setProperty('visibility','visible','important');if(c.overflow==='hidden'&&e.offsetHeight<2&&e.scrollHeight>10)e.style.setProperty('height','auto','important');});
-          return root.innerText||''},{sec:k.secici||null,ac:SAKLA}));
+          return root.innerText||''},{sec:k.secici||null,ac:SAKLA,tum});
+        metin=sade(await al(false));
+        // İçeriği geç gelen ya da ana bölümü boş işaretlenmiş sayfa: biraz bekleyip bütün gövde okunur
+        if(st<400&&metin.length<200){await p.waitForTimeout(6000);metin=sade(await al(true));}
         if(st>=400)neden=`HTTP ${st}`;
         else if(metin.length<200)neden=`çok kısa metin (${metin.length} karakter)`;
         else if(ENGEL.test(metin.slice(0,1500))&&metin.length<5000)neden='engel/bot sayfası';

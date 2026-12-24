@@ -1,7 +1,7 @@
 // Veri denetimi (22.12.2026): "Kaynak oku" iş akışının listesini kurar.
 // Kullanım: node kaynak-oku-liste.js <cikti.json> ; girdiler ortam değişkeninden:
 //   ULKELER  : boşlukla ISO kodları (boş = hiçbiri, "hepsi" = tüm ülke rehberleri) → veri/ulke-rehber/<ISO>.json içindeki tüm kaynak adresleri
-//   ADRESLER : boşlukla ek adresler (rehber dışı resmî sayfalar)
+//   ADRESLER : boşlukla ek adresler (rehber dışı resmî sayfalar); uzun listede ADRES_DOSYA=<dosya> (ortam değişkeni 128 KB ile sınırlı)
 // Yalnız herkese açık sayfalar okunur; robots.txt'nin "User-agent: *" kurallarına uyulur, yasak adres listeye girmez
 // (dizinde "robots" olarak işaretlenir). Reklam/ortak bağlantıları okunmaz. Kimlik: r-<ISO>-<özet> (nöbetçiyle aynı), ek adresler x-<özet>.
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
@@ -26,7 +26,7 @@ if(ist){
     gez(JSON.parse(fs.readFileSync(path.join(D,f),'utf8')),iso);
   }
 }
-for(const u of (process.env.ADRESLER||'').split(/\s+/).filter(u=>/^https?:\/\//.test(u)&&!REKLAM.test(u))){const a=u.split('#')[0];if(!kay.has(a))kay.set(a,'x-'+ozet(a));}
+for(const u of ((process.env.ADRESLER||'')+' '+(process.env.ADRES_DOSYA?fs.readFileSync(process.env.ADRES_DOSYA,'utf8'):'')).split(/\s+/).filter(u=>/^https?:\/\//.test(u)&&!REKLAM.test(u))){const a=u.split('#')[0];if(!kay.has(a))kay.set(a,'x-'+ozet(a));}
 
 // robots.txt: yalnız "User-agent: *" grubu; en uzun eşleşen kural geçerli (Allow eşitlikte kazanır)
 async function robots(origin){

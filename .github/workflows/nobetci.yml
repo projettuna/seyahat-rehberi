@@ -4,6 +4,7 @@
 # Değişen sayfaları Test ve Nöbet'in günlük turu inceler ve Veri Güncelleme kuyruğuna yazar.
 # Okunamayan sayfalar (Dışişleri WAF'ı gibi) değişti sayılmaz; onlar yerleşik tarayıcıyla okunur.
 name: Nobetci
+run-name: ${{ inputs.kanit && 'Nobetci kanıt' || 'Nobetci tam okuma' }}
 on:
   schedule:
     - cron: "50 2 * * *"
@@ -13,13 +14,36 @@ on:
         description: "Yalnız kanıt al: ekran görüntüsü ve tarih satırı alınacak adresler (boşlukla). Boşsa tam okuma yapılır."
         required: false
         default: ""
-permissions:
-  contents: write
-  issues: write
+permissions: {}
 concurrency: nobetci
 jobs:
-  parmakizi:
+  # GitHub'ın zamanlayıcısı bu depoda 5-7 saat geç kalabiliyor (21-23.12.2026). Bu yüzden Uptime zinciri 03 UTC'de başlatır.
+  # Zamanlayıcı sonradan gelirse ve bugünkü koşu zaten bittiyse ikinci kez okumaz.
+  bak:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      gerek: ${{ steps.b.outputs.gerek }}
+    steps:
+      - id: b
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLAY: ${{ github.event_name }}
+        run: |
+          n=0
+          if [ "$OLAY" = "schedule" ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nobetci.yml/runs?per_page=50&created=>=$(date -u +%F)" --jq '[.workflow_runs[] | select(.conclusion=="success" and .display_title=="Nobetci tam okuma" and .event=="workflow_dispatch")] | length' || echo 0)
+          fi
+          [ "${n:-0}" -gt 0 ] && echo "gerek=0" >> "$GITHUB_OUTPUT" || echo "gerek=1" >> "$GITHUB_OUTPUT"
+  parmakizi:
+    needs: bak
+    if: needs.bak.outputs.gerek == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # nobetci-durum dalı
+      actions: write    # okuma bitince Güncellik koşusunu başlatır
     timeout-minutes: 100   # parmakizi.js 80 dk okuma bütçesi + kayıt
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,31 +80,28 @@ jobs:
           node kaynak/nobetci/kanit.js durum $KANIT | tee -a "$GITHUB_STEP_SUMMARY"
           if [ -f /tmp/rapor-eski.json ]; then mv /tmp/rapor-eski.json durum/rapor.json; fi
       - name: Durumu kaydet
+        env:
+          DEPO_ADRESI: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         run: |
-          cd durum
-          if [ -e .git ]; then git checkout -q -B nobetci-durum; else git init -q -b nobetci-durum; fi
-          git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
-          git add -A && git commit -qm "Parmak izi $(date -u +%F)" || exit 0
-          git push -q "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:nobetci-durum
-      - name: Rehber kaynağı değiştiyse iş kaydı aç
+          # "Kaynak oku" ve "Güncellik" aynı dala yazar: her denemede dalın son hali alınır, yalnız nöbetçinin dosyaları üstüne konur
+          for deneme in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/durum
+            if ! git clone -q --depth 1 --branch nobetci-durum "$DEPO_ADRESI" /tmp/durum; then
+              git ls-remote --exit-code --heads "$DEPO_ADRESI" nobetci-durum >/dev/null && { sleep 10; continue; }
+              git init -q -b nobetci-durum /tmp/durum
+            fi
+            for d in parmakizi.json rapor.json metin kanit; do [ -e "durum/$d" ] && cp -r "durum/$d" /tmp/durum/; done
+            cd /tmp/durum
+            git config user.name "VeroTrip Nobetci"; git config user.email "nobetci@verotrip.com"
+            git add -A && git commit -qm "Parmak izi $(date -u +%F)" || exit 0
+            if git push -q "$DEPO_ADRESI" HEAD:nobetci-durum; then exit 0; fi
+            cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 20 + 5))
+          done
+          echo "Dal sekiz denemede itilemedi" >&2; exit 1
+      # Rehber kaynaklarındaki değişiklik ayrı bir issue açmaz: Güncellik, değişen sayfayı kaydın kendi tutarı ve saatiyle
+      # karşılaştırır ve yalnız gerçekten etkilenen kaydı "Güncellik: bakılacak kayıtlar" listesine yazar (23.12.2026).
+      - name: Güncellik denetimini başlat
         if: ${{ !inputs.kanit }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          node -e '
-            const r=require("./durum/rapor.json");
-            // SEO/rehber 17.12.2026: 12 günlük kayıtta (6-17.12, 302 adres) değişikliklerin neredeyse tamamı gürültüydü
-            // (rastgele "ilgili yerler" listesi, hava durumu, "Open/Closed", erişilebilirlik düğmesi). Kayıt yalnız
-            // fiyat/saat/bilet gibi olgu satırı gerçekten değiştiyse açılır; iki yönde de görünen (yer değiştiren) satır sayılmaz.
-            const OLGU=/(€|£|\$|¥|₺|CHF|Kč|zł|\bkr\b|\blei\b|\bFt\b|baht|AED|QAR|SAR|\d\s?(am|pm)\b|\d{1,2}[.:]\d{2}\s?(-|–|to)|#saat#\s?(-|–)|\b(fare|price|admission|ticket|closed|opening hours|öffnungszeiten|horaires|orari|tarif))/i;
-            const GURULTU=/^(open|closed|feedback|share|open accessibility toolbar)$|closes in \d+ minutes|opens in \d+ minutes|^today\b|^opens:|^(open|closed) now|^(from|price in eur from) [\d.,]+/i;
-            const olgu=x=>{const L=String(x.fark||"").split("\n").filter(s=>/^[-+] /.test(s)),S=new Set(L.map(s=>s.slice(2)));
-              const n=L.filter(s=>{const t=s.slice(2),k=(s[0]==="+"?"- ":"+ ")+t;return !L.includes(k)&&!GURULTU.test(t.trim())&&OLGU.test(t);});return n.length>0;};
-            const d=(r.degisen||[]).filter(x=>x.modul==="rehber"&&olgu(x));
-            if(!d.length)process.exit(0);
-            const b=["Ülke rehberlerinde kullandığımız "+d.length+" kaynak sayfası değişti. Her biri için veriyi (veri/ulke-rehber/<ülke>.json) kaynakla karşılaştır; bilgi değiştiyse metni ve kontrol tarihini güncelle, değişmediyse yalnız kontrol tarihini yenile.",""];
-            for(const x of d)b.push("### "+x.konu+"\n"+x.url+"\n```diff\n"+String(x.fark||"").slice(0,1500)+"\n```");
-            require("fs").writeFileSync("/tmp/govde.md",b.join("\n").slice(0,60000));
-          '
-          [ -f /tmp/govde.md ] || exit 0
-          gh issue create -R "$GITHUB_REPOSITORY" -t "Rehber kaynakları değişti $(date -u +%F)" -F /tmp/govde.md
+        run: gh workflow run guncellik.yml -R "$GITHUB_REPOSITORY" --ref main

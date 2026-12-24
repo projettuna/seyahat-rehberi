@@ -1,0 +1,28 @@
+// eslesme.js kurallarının testi. Çalıştırma: node kaynak/nobetci/eslesme-test.js   (hata varsa çıkış 1)
+const E = require("./eslesme.js"), G = new Date("2026-12-23T12:00:00Z"); let hata = 0, n = 0;
+const esit = (ad, a, b) => { n++; const x = JSON.stringify(a), y = JSON.stringify(b); if (x !== y) { hata++; console.log(`✗ ${ad}: ${x}, beklenen ${y}`); } };
+const kars = (tr, kaynak, g) => { const r = E.karsilastir(tr, [E.dizin(kaynak)], g || G); return [r.durum, r.eksik]; };
+esit("binlik", ["1.170", "1,170", "1 170", "5,9", "5.90", "3.000", "1.234,50"].map(E.deger), [1170, 1170, 1170, 5.9, 5.9, 3000, 1234.5]);
+esit("aralık", E.tutarlar("55–60 €, RM40 ve 150 000 rupi, NZ$ 6.25").map(E.deger), [55, 60, 40, 150000, 6.25]);
+esit("birim sözcük içinde değil", E.tutarlar("2 kronik, 5 solda"), []);
+esit("ondalık biçim", kars("Tek bilet 5,90 €", "Single ticket € 5.90"), ["eslesti", []]);
+esit("alt dize eşleşmez", kars("Tek bilet 5,90 €", "Flight 590 leaves from gate 5"), ["eksik", ["5.9"]]);
+esit("yalın küçük sayı zayıf", kars("Yetişkin 25 €", "Adult\n25\nChild\n10"), ["zayif", []]);
+esit("küçük sayı parçası değil", kars("Yetişkin 25 €", "Room 1250, 2025"), ["eksik", ["25"]]);
+esit("para birimi yanında", kars("Yetişkin 25 €", "Adult: 25,- EUR"), ["eslesti", []]);
+esit("alt satırda birim", kars("Yetişkin 25 €", "Adult\n25\n€"), ["eslesti", []]);
+esit("geçiş: kaynak eskiyi gösteriyor", kars("5,90 €; 1 Ocak 2027'den 6,15 €", "Airport ticket €5.90"), ["eslesti", []]);
+esit("geçiş: kaynak yeniyi gösteriyor", kars("5,90 €; 1 Ocak 2027'den 6,15 €", "Airport ticket €6.15"), ["eslesti", []]);
+esit("geçiş: ikisi de yok", kars("5,90 €; 1 Ocak 2027'den 6,15 €", "Airport ticket €7.00"), ["eksik", ["5.9"]]);
+esit("geçiş bitince eski tutar yetmez", kars("5,90 €; 1 Ocak 2027'den 6,15 €", "Airport ticket €5.90", new Date("2027-01-02T12:00:00Z")), ["eksik", ["6.15"]]);
+esit("tarihe kadar", E.takimlar("31 Aralık 2026'ya kadar 5 €.", G), {simdi: [5], gelecek: []});
+esit("saat 12'lik", kars("9.00–17.30 arası açık", "Open daily 9 am - 5:30 pm"), ["eslesti", []]);
+esit("saat Almanca", kars("9.00–18.00 arası açık", "Montag 9 – 18 Uhr"), ["eslesti", []]);
+esit("saat h", kars("9.30–18.00 arası açık", "de 9h30 à 18h"), ["eslesti", []]);
+esit("saat gece yarısı", kars("Metro 05.00–00.00 arası", "5:00 am until midnight"), ["eslesti", []]);
+esit("saat değişmiş", kars("9.00–17.00 arası açık", "Open 9:00-18:00"), ["eksik", ["17.00"]]);
+esit("maskeli metinde saat aranmaz", kars("9.00–17.00 arası açık, 12 €", "#saat# - #saat#, €12"), ["zayif", []]);
+esit("sıfır ücretsiz", kars("0 €", "Public transport is free"), ["zayif", []]);
+esit("sözel gün", E.karsilastir("Pazartesi kapalı.", [E.dizin("Closed on Mondays\nMonday closed\nTuesday 9-5")], G).durum, "sozel");
+esit("yürürlükteki tarih sayılmaz", E.tarihler("5 Ekim 2026'dan beri; 1 Ocak 2027'den 5 €").length, 1);
+console.log(`eslesme: ${n} kural, ${hata} hata`); process.exit(hata ? 1 : 0);

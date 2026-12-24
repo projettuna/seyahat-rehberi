@@ -28,7 +28,7 @@ let L=(q.get("l")||"en").toLowerCase();if(!T[L])L="en";const t=T[L],th=q.get("t"
 document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";if(th==="dark"||th==="light")document.documentElement.dataset.t=th;
 const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DN=null;try{DN=new Intl.DisplayNames([L],{type:"region"})}catch(x){}
-const nm=c=>{try{return DN?DN.of(c):c}catch(x){return c}};
+const nm=c=>{try{return DN?DN.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(x){return c}};
 const ok=c=>/^[A-Z]{2}$/.test(c)&&GEC(c),C=document.getElementById("c");
 const CL={vizesiz:"ok",serbest_dolasim:"ok",on_izin:"ok",evize:"wa",kosullu_evize:"wa",kapida:"wa",vize:"no"};
 const site="https://verotrip.com/"+L+"/"+(SAY.has(H)?"ulke-"+H.toLowerCase()+"/":"");

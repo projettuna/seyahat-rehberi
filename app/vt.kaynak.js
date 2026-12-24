@@ -2084,6 +2084,9 @@ const viewNF = () => '<section class="sechead nf"><h1>'+esc((NF_T[L]||NF_T.en)[0
 function capaGit(){ const k = /^#[cy]-[a-z0-9-]+$/.test(location.hash) && location.hash.slice(1); if (!k) return; let dur = 0; const bit = ()=>{ dur = 1; };
   ["wheel","touchstart","keydown","pointerdown"].forEach(o=>addEventListener(o, bit, {once:true, passive:true}));
   [0, 300, 900, 2000].forEach(ms=>setTimeout(()=>{ const el = !dur && document.getElementById(k); if (el && Math.abs(el.getBoundingClientRect().top-(parseFloat(getComputedStyle(el).scrollMarginTop)||0))>8) el.scrollIntoView({block:"start", behavior:"instant"}); }, ms)); }
+// Baştan yazılan sayfa (kaynak/seo/dizin.js) şehir ya da ülke verisi inene kadar ekranda kalır; önceden silinip saniyenin onda biri boş kalıyor, alttakiler zıplıyordu (24.12.2026, O6).
+let HAZIR = view.firstElementChild && !view.querySelector(".onkap") ? location.pathname : "";
+const cizV = (h, bekle) => { if (HAZIR===location.pathname && bekle) return false; HAZIR = ""; view.classList.remove("katli"); view.innerHTML = noFb(h); return true; };
 function show(keepScroll){
   let gated = false;
   if (NAVD.first) NAVD.first = 0; else if (NAVD.pop){ NAVD.n = Math.max(0, NAVD.n-1); NAVD.pop = 0; } else if (location.pathname+location.hash!==NAVD.u) NAVD.n++; // dil ya da pasaport değişimi adım sayılmaz
@@ -2116,8 +2119,8 @@ function show(keepScroll){
     else if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; }
       gated = !!(RS.from && RS.from!=="TR" && !GATE_OK.sihirbaz);
       view.innerHTML = noFb(gated ? bb("ulkeler")+(r.wiz && VOZ.h[r.wiz] ? '<section class="wzhead"><h1>'+esc(fmt(vu("t"),{c:cName(r.wiz)}))+'</h1></section>'+vozBox(r.wiz, cName(r.wiz), 1) : gateBox("sihirbaz")) : viewWizard(r.wiz)); }
-    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.classList.remove("katli"); view.innerHTML = noFb(langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke))); katla(); if (r.sehir) zyDol(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
-    else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = noFb(bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools())); }
+    else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } if (cizV(langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)), !URH[r.ulke])) katla(); if (r.sehir) zyDol(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
+    else if (r.hub){ cur = r.hub; ttl = zu(r.hub); { const h = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); cizV(h, r.hub!=="araclar" && !SEHIRLER); } }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
     if(!keepScroll){ window.scrollTo(0,0); if (r.ulke) capaGit(); }
   }

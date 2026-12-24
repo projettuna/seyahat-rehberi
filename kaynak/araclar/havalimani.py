@@ -24,7 +24,11 @@ ORT = {o['id']: o for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', en
 def ortak(h, l):
     x = []
     k, o = ORT.get('kiwitaxi'), ORT.get('omio')
-    if k: x.append((k['url'], iki(l, {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'})))
+    if k:  # ülkenin kendi transfer sayfası (24.12.2026); Kiwitaxi'de olmayan dilde İngilizcesi
+        d = k['derin']; s = d['s'].get(h['iso']) if h['iso'] in k['yer']['ulke'] else None; en = d.get('en', {}).get(h['iso'])
+        yol = '' if l == d.get('ly') else '/' + (l if l in d['l'] else 'en')
+        if en and yol == '/en': s = en
+        x.append((d['u'].replace('/{l}', yol).replace('{s}', s) if s else k['url'], iki(l, {'tr': 'Kapıdan kapıya transfer ayırt (Kiwitaxi)', 'en': 'Book a door-to-door transfer (Kiwitaxi)'})))
     if o and h['iso'] in o['yer']['ulke']:
         p = o['derin']['s'].get(h['iso'])
         x.append((o['derin']['u'].replace('{s}', p) if p else o['url'], iki(l, {'tr': 'Şehirler arası tren ve otobüs (Omio)', 'en': 'Onward trains and coaches (Omio)'})))

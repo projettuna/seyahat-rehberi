@@ -1,0 +1,113 @@
+{
+ "tarih": "2026-12-24T08:03:58.074Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-om808j",
+   "url": "https://old.mfa.gov.kg/contents/view/id/116",
+   "neden": "Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://old.mfa.gov.kg/contents/view/id/116"
+  },
+  {
+   "id": "x-m52wg9",
+   "url": "https://consular.tj/list.html",
+   "neden": "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://consular.tj/list.html"
+  },
+  {
+   "id": "x-1bal4td",
+   "url": "https://etalonline.by/document/?regnum=H11000105",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-rfpo7s",
+   "url": "https://consular.tj/en/pages/pravila-oformlenija-vydachi-vizy-i-jelektronnoj-vizy-respubliki-tadzhikistan-inostrannym-grazhdanam-i-licam-bez-grazhdanstva/",
+   "neden": "Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://consular.tj/en/pages/pravila-oformlenija-vydachi-vizy-i-jelektr"
+  },
+  {
+   "id": "x-1tabvy1",
+   "url": "https://www.embassyofmyanmar.be/2026/",
+   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://www.embassyofmyanmar.be/2026/"
+  },
+  {
+   "id": "x-l3djkn",
+   "url": "https://mfa.gov.kg/ru/menyu---inostrannoe/konsulskie-voprosy/vizovye-voprosy/vizovye-voprosy-5c48530238580",
+   "neden": "HTTP 502"
+  },
+  {
+   "id": "x-1v7a2co",
+   "url": "https://www.evisa.gov.tt/",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.evisa.gov.tt/"
+  },
+  {
+   "id": "x-vf6xsq",
+   "url": "https://evisa.gov.tt/",
+   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://evisa.gov.tt/"
+  },
+  {
+   "id": "x-lbx3qe",
+   "url": "https://mfa.gov.kg/ru/dks-mid-kr-ru/konsulskie-uslugi/vizovye-voprosy/voprosy-prodleniya-viz-inostrannym-grazhdanam/poryadok-podachi-dokumentov-na-prodlenie-viz-kr",
+   "neden": "HTTP 502"
+  },
+  {
+   "id": "x-19la9pn",
+   "url": "https://nationalsecurity.gov.tt/divisions/immigrationdivision/visa-information/",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-1q7y78j",
+   "url": "https://www.mebangkok.org/resumption-of-visa-exemption-for-the-russian-ordinary-passport-holders-applying-for-business-and-tourist-visas-for-30-days.html",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-qar9x9",
+   "url": "http://mfa.gov.kg/contents/view/id/410",
+   "neden": "HTTP 502"
+  },
+  {
+   "id": "x-v698ii",
+   "url": "https://evisa.gov.az/en/countries",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-101v5c7",
+   "url": "https://mfa.gov.kg/ru/menyu---inostrannoe/konsulskie-voprosy/vizovye-voprosy/eneralnoe-konsulstvo-kyrgyzskoy-respubliki-v-obedinennyh-arabskih-emiratah-v-gdubay",
+   "neden": "HTTP 502"
+  },
+  {
+   "id": "x-1qtlfw7",
+   "url": "https://presoffministry.gov.mm/en/news/23096",
+   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-l5d74z",
+   "url": "https://myanmedelhi.com/announcement-of-mutual-abolition-of-visas-between-the-government-of-the-republic-of-the-union-of-myanmar-and-the-government-of-the-republic-of-belarus-who-are-holding-valid-passports/"
+  },
+  {
+   "id": "x-1dgntk2",
+   "url": "https://mfa.tj/ru/tashkent/konsulskie-voprosy/konsulskie-uslugi/standartnaya-viza"
+  },
+  {
+   "id": "x-zt08wt",
+   "url": "https://mid.tj/index.php/ru/main/view/96/vizovyi-rezhim-s-inostrannymi-gosudarstvami"
+  },
+  {
+   "id": "x-1365549",
+   "url": "https://mfa.tj/en/korea/consular-issues/consular-services/standard-visa"
+  },
+  {
+   "id": "x-zp3u3u",
+   "url": "https://migration.gov.az/content/pdf/60ed89e2411a5_M%C9%99c%C9%99ll%C9%99%20%C4%B0ngilis.pdf"
+  },
+  {
+   "id": "x-9ylhvf",
+   "url": "https://mfa.gov.az/en/category/visa/visa-free-countries"
+  },
+  {
+   "id": "x-32s4as",
+   "url": "https://www.kln.gov.my/web/mmr_yangon/home/-/asset_publisher/VTbVGO2OGwbI/blog/visa-exemption-for-malaysian-passport-holders?inheritRedirect=false"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

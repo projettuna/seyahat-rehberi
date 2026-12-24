@@ -177,6 +177,10 @@ const BOS = () => /^(zh|ja)/.test(document.documentElement.lang) ? "" : " ";  //
 const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 D.paketler = D.paketler.filter(p => !p.gizli); // gizli: kaynağı doğrulanmamış satır, Kalite onayına kadar gösterilmez
+// Türkiye'ye özel satırlar yabancı pasaportta yalnız hedef Türkiye ise görünür (denetim O5, 24.12.2026)
+let YB = false; const ybOku = () => { try { const r = JSON.parse(localStorage.getItem("vt-rota") || "{}"); YB = !!r.from && r.from !== "TR" && r.to !== "TR"; } catch(e) {} }; ybOku();
+window.addEventListener("storage", e => { if (e.key === "vt-rota") { ybOku(); setLang(L); } });
+const LEDE_Y = {"tr": "eSIM uygulamalarının Avrupa ve çok ülkeli paketlerini fiyat, veri ve süreye göre karşılaştırın. Fiyatlar her sağlayıcının kendi sayfasından alındı.", "en": "Compare eSIM packages for Europe and for several countries by price, data and validity. Prices come from each provider's own page.", "de": "Vergleichen Sie eSIM-Pakete für Europa und für mehrere Länder nach Preis, Datenmenge und Laufzeit. Die Preise stammen von den Seiten der Anbieter.", "fr": "Comparez les forfaits eSIM pour l'Europe et pour plusieurs pays selon le prix, les données et la durée. Les prix proviennent de la page de chaque fournisseur.", "nl": "Vergelijk eSIM-bundels voor Europa en voor meerdere landen op prijs, data en looptijd. De prijzen komen van de eigen pagina van elke aanbieder.", "es": "Compare paquetes eSIM para Europa y para varios países por precio, datos y duración. Los precios proceden de la página de cada proveedor.", "it": "Confronti i pacchetti eSIM per l'Europa e per più paesi in base a prezzo, dati e durata. I prezzi provengono dalla pagina di ciascun fornitore.", "ru": "Сравните пакеты eSIM для Европы и для нескольких стран по цене, объёму данных и сроку. Цены взяты со страниц самих поставщиков.", "ar": "قارن باقات eSIM لأوروبا ولعدة بلدان حسب السعر وحجم البيانات والمدة. الأسعار مأخوذة من صفحة كل مزوّد.", "zh": "按价格、流量和有效期比较欧洲及多国 eSIM 套餐。价格均取自各服务商自己的页面。", "ja": "ヨーロッパや複数国向けの eSIM パッケージを、料金・データ量・有効期間で比較できます。料金は各社の公式ページから取得しました。"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T = D.metin;
 let L = "tr", B = "avrupa", HAT = null;
@@ -213,10 +217,11 @@ function pk(p){
 }
 const goster = p => p.b === B && (B === "tr" || HAT || D.saglayici[p.s].tur !== "op");
 function render(){
+  if (YB){ HAT = false; if (B === "tr") B = "avrupa"; }
   const hat = HAT === null ? false : HAT;  // Türk hattı dilden tahmin edilmez: seçili pasaport TR ya da düğme
   const H = HAT; HAT = hat;
-  document.getElementById("tabs").innerHTML = ["avrupa","dunya","tr"].map(b => `<button class="chip" data-b="${b}" aria-pressed="${b===B}">${esc(U(b))} <b>${D.paketler.filter(p=>p.b===b && (b==="tr" || hat || D.saglayici[p.s].tur!=="op")).length}</b></button>`).join("");
-  const hb = document.getElementById("hat"); hb.textContent = U("hat"); hb.setAttribute("aria-pressed", hat); hb.parentNode.hidden = B === "tr";
+  document.getElementById("tabs").innerHTML = (YB ? ["avrupa","dunya"] : ["avrupa","dunya","tr"]).map(b => `<button class="chip" data-b="${b}" aria-pressed="${b===B}">${esc(U(b))} <b>${D.paketler.filter(p=>p.b===b && (b==="tr" || hat || D.saglayici[p.s].tur!=="op")).length}</b></button>`).join("");
+  const hb = document.getElementById("hat"); hb.textContent = U("hat"); hb.setAttribute("aria-pressed", hat); hb.parentNode.hidden = B === "tr" || YB;
   document.getElementById("list").innerHTML = D.paketler.filter(goster).sort((a,b) => tl(a)-tl(b) || (b.gb||1e9)-(a.gb||1e9)).map(pk).join("");
   HAT = H;
   document.getElementById("engel").hidden = B !== "tr";
@@ -232,13 +237,13 @@ function setLang(l){
   L = l; try { if (!window.SITE_LANG) localStorage.setItem("vize-lang", l); } catch(e) {}
   document.documentElement.lang = l; document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
   document.getElementById("lang").value = l;
-  ["eb","h1","lede","sira","nasil","nasil_d"].forEach(k => document.getElementById(k).textContent = U(k));
+  ["eb","h1","lede","sira","nasil","nasil_d"].forEach(k => document.getElementById(k).textContent = k === "lede" && YB ? LEDE_Y[L] : U(k));
   document.getElementById("tabs").setAttribute("aria-label", U("h1"));
   const e = T[L].engel; document.getElementById("engel").innerHTML = `<b>${esc(e[0])}</b> ${esc(e[1])}`;
   document.getElementById("gh").textContent = U("gunluk");
   document.getElementById("gunluk").innerHTML = D.gunluk.map(g => { const S = D.saglayici[g.s]; return `<li class="pk"><div class="who"><b>${esc(S.ad)}</b><span>${esc(g.ad)}</span></div><div class="price"><b>${nf(g.fiyat,0)} TL</b><small>${esc(U("gunbasi"))}</small></div><div class="facts">${g.ulke ? `<span>${g.ulke} ${esc(U("ulke"))}</span>` : ""}</div><div class="meta"><span class="badge op">${esc(U("op"))}</span><a href="${S.url}" target="_blank" rel="noopener">${esc(U("open"))}</a></div></li>`; }).join("");
   const en = D.notlar.find(n => n.id === "engel");
-  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))}</p><p>${esc(U("m2"))} 1 USD = ${nf(D.kur.USD,4)} TL (<a href="${D.kur.kaynak}" target="_blank" rel="noopener">TCMB</a>, ${dt(D.kur.tarih)}).</p><p>${esc(U("src"))}${IKI()}<a href="${en.kaynak[1]}" target="_blank" rel="noopener">${esc(L==="tr" ? en.kaynak[0] : "tbmm.gov.tr")}</a>. ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p>`;
+  document.getElementById("method").innerHTML = YB ? `<p>${esc(U("m1"))} ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p>` : `<p>${esc(U("m1"))}</p><p>${esc(U("m2"))} 1 USD = ${nf(D.kur.USD,4)} TL (<a href="${D.kur.kaynak}" target="_blank" rel="noopener">TCMB</a>, ${dt(D.kur.tarih)}).</p><p>${esc(U("src"))}${IKI()}<a href="${en.kaynak[1]}" target="_blank" rel="noopener">${esc(L==="tr" ? en.kaynak[0] : "tbmm.gov.tr")}</a>. ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p>`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));

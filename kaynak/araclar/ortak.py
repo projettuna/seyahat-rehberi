@@ -102,14 +102,14 @@ def aylar(liste, diller=D9):
     """'2027-01' → dilin ay başlığı: o[dil]['2027-01']."""
     return dugum('const o={};for(const l of A[0]){const f=new Intl.DateTimeFormat(A[1][l],{month:"long",year:"numeric",timeZone:"UTC"});o[l]={};for(const a of A[2]){const s=f.format(new Date(a+"-01"));o[l][a]=s.charAt(0).toLocaleUpperCase(l)+s.slice(1)}}console.log(JSON.stringify(o))', [diller, LOC, sorted(set(liste))])
 
-# Reklam etiketi: TR ve EN sayfasında üreteçteki metin; 9 dilde kendi sözcüğü, Türkiye pasaportu seçiliyse başına "Reklam ·" gelir (vt.js uu() ile aynı kural).
-REKLAM = {'tr': 'Reklam', 'en': 'Reklam · Advertisement', 'de': 'Anzeige', 'fr': 'Publicité', 'nl': 'Advertentie', 'es': 'Publicidad', 'it': 'Pubblicità', 'ru': 'Реклама', 'ar': 'إعلان', 'zh': '广告', 'ja': '広告'}
+# Reklam etiketi: her dilde kendi sözcüğü (24.12: EN de tek dilli); TR dışındaki dillerde Türkiye pasaportu seçiliyse başına "Reklam ·" gelir (vt.js uu() ile aynı kural).
+REKLAM = {'tr': 'Reklam', 'en': 'Advertisement', 'de': 'Anzeige', 'fr': 'Publicité', 'nl': 'Advertentie', 'es': 'Publicidad', 'it': 'Pubblicità', 'ru': 'Реклама', 'ar': 'إعلان', 'zh': '广告', 'ja': '広告'}
 REKLAM_JS = '<script>(function(){try{var r=JSON.parse(localStorage.getItem("vt-rota")||"null");if(r&&r.from==="TR")[].forEach.call(document.querySelectorAll(".arac .vt-ad-tag"),function(x){if(x.textContent.indexOf("Reklam"))x.textContent="Reklam · "+x.textContent})}catch(e){}})();</script>'
 
 def sayfa(R, l, slug, t, govde, ld_ek, diller=D11):
     """t: title, desc, baslik, ana. govde: article içi HTML. ld_ek: @graph'a eklenecek nesneler."""
     if l == 'ar': govde = govde.replace('→', '←')  # sağdan sola: "devam" oku sola bakar
-    if l in D9 and 'vt-ad-tag' in govde: govde += REKLAM_JS
+    if l != 'tr' and 'vt-ad-tag' in govde: govde += REKLAM_JS
     s = open(f'{R}/{l}/kunye/index.html', encoding='utf-8').read()
     eT = re.search(r'<title>([^<]*)</title>', s).group(1); eD = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
     s = s.replace(eT, html.escape(t['title'])).replace(eD, html.escape(t['desc']))

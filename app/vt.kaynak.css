@@ -823,7 +823,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .hburger{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--surface-2);color:var(--ink);cursor:pointer;position:relative;z-index:60}
   .hburger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
   .hnav{display:none}
-  body.navopen{overflow:hidden}
+  html:has(body.navopen){overflow:hidden}/* body üstünde olunca yapışık üst çubuk ve Kapat düğmesi ekrandan çıkıyordu (24.12.2026) */
   body.navopen .vt-cz{display:none!important}
   body.navopen .top{backdrop-filter:none;-webkit-backdrop-filter:none}
   body.navopen .hnav{display:flex;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;background:var(--surface);padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
@@ -1498,7 +1498,7 @@ body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
 .kyb[aria-pressed="true"]{border-color:currentColor}
 .kybx{margin:18px 0;padding:16px 18px;border:1px solid var(--line,#c9d6df);border-radius:var(--r-m,16px);background:var(--surface,#fff)}.kybx[hidden]{display:none}
 .kybx h3{margin:0 0 6px}.kybx .kys{margin:10px 0 2px;font-weight:600}.kybx ul{list-style:none;margin:0;padding:0}
-.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
+.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
 .kybx li button{font:inherit;font-size:20px;line-height:1;width:36px;height:36px;border:0;background:transparent;color:inherit;cursor:pointer}
 .kya{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 6px}
 @media print{.kyp,.kya,.kybx li button{display:none}}
@@ -1630,6 +1630,22 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-wi
 .arac .satir>div{min-width:0}
 /* iPhone, yazısı 16 px'ten küçük kutuya dokununca sayfayı yakınlaştırır */
 @media (max-width:1023px),(pointer:coarse){.top .hsearch input,#sitelang,.cicsf input{font-size:16px!important}}
+
+/* Tasarım denetimi düzeltmeleri (24.12.2026) */
+button.gateb{border:0;cursor:pointer;font-family:var(--f-body);width:100%}  /* Ü2 */
+:where(.arac,.statik .seo) :where(p,li,td,span)>a{padding-block:4px}  /* Ü5: satır düzeni değişmeden dokunma alanı en az 24 px */
+/* küçük 10: 360 px telefonda uzun kelimeli (de, ru, nl) "nerede kalınır" tablosu kartın dışına taşıyordu */
+.kaltab table{table-layout:fixed}.kaltab td,.kaltab th{overflow-wrap:anywhere;hyphens:auto}
+/* O5: telefonda sayfa kaydırılınca üst çubuk tek satır (logo, arama, menü); pasaport satırı sayfanın başında */
+@media (max-width:719px){
+ body.kis:not(.navopen) .top :is(.ppchip,.bsl){display:none!important}
+ body.kis:not(.navopen) .top>.wrap{padding-block:4px!important}
+ body.kis:not(.navopen) .top .brand :is(.mark,.mark svg){width:36px;height:36px}
+}
+body.navopen .top{margin-bottom:0!important}
+.zcity>li[hidden]{display:none}#clst [hidden]{display:none!important}#clst .search{margin:0 0 12px}#clst .clr{margin-bottom:16px}#clmore{margin-top:16px}
+@media (max-width:719px){#clst .clr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--s3));padding-inline:var(--s3)}#clst .clr button{flex:none}}
+.i60t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px;font-size:14.5px;color:var(--muted)}.i60t b{color:var(--ink)}#view>.stprat{margin-top:16px}.i60t .cvzj{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
 /* Altbilgide sosyal hesaplar (24.12) */
 .foot nav .fsos{display:flex;gap:8px;grid-column:1/-1}
 .foot nav .fsos a{display:grid;place-items:center;place-content:center;padding:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12)}

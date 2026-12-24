@@ -112,6 +112,24 @@
     "url": "https://www.gov.uk/clean-air-zones"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "congestion-londra",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Londra merkezinde trafik ücreti (Congestion Charge) var: günde 18 £, geçişten sonra öderseniz 21 £.",
+    "en": "Central London has a Congestion Charge: £18 a day, or £21 if you pay after your trip."
+   },
+   "yabanci": null,
+   "sehir": {
+    "tr": "Londra",
+    "en": "London"
+   },
+   "kaynak": {
+    "ad": "Transport for London",
+    "url": "https://content.tfl.gov.uk/02-26-tph-notice-changes-to-the-congestion-charge-scheme.pdf"
+   },
+   "kontrol": "2026-12-25"
   }
  ]
 }

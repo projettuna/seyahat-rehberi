@@ -1,0 +1,87 @@
+{
+ "iso": "CY",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 100
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 100
+  },
+  "not": {
+   "tr": "Trafik soldan akar.",
+   "en": "Traffic drives on the left."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/cyprus/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Ücretli yol yok, vinyet de yok.",
+   "en": "There are no toll roads and no vignette."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Kıbrıs",
+   "url": "https://www.oeamtc.at/laenderinfo/zypern/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Kıbrıs",
+   "url": "https://www.oeamtc.at/laenderinfo/zypern/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "İki uyarı üçgeni gerekir.",
+   "en": "You need two warning triangles."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "moto": 0.2,
+  "metin": {
+   "tr": "Motosiklet sürücüsünde de sınır 0,2.",
+   "en": "The limit is also 0.2 for motorcycle riders."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/cyprus/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

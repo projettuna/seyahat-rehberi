@@ -62,12 +62,14 @@
  },
  "kis": {
   "metin": {
-   "tr": "Kış aylarında hava ve yol koşulları gerektiriyorsa kış lastiği zorunlu.",
-   "en": "Winter tyres are compulsory in the winter months when weather and road conditions require them."
+   "tr": "1 Kasım–31 Mart arasında hava ya da yol gerektiriyorsa kış lastiği zorunlu, yabancı plakalı araçta da.",
+   "en": "From 1 November to 31 March, winter tyres are compulsory when the weather or road requires them, foreign plates included."
   },
+  "bas_ay": 11,
+  "bit_ay": 3,
   "kaynak": {
-   "ad": "Liikenneturva",
-   "url": "https://www.liikenneturva.fi/en/road-safety/finland-by-car/"
+   "ad": "Traficom",
+   "url": "https://www.traficom.fi/en/transport/road/winter-tyres"
   },
   "kontrol": "2026-12-25"
  },

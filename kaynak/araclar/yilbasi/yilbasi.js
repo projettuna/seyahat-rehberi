@@ -1,4 +1,4 @@
-// Yılbaşı sahnesi (Tuna 24.12.2026). vt.js bunu yalnız 28 Aralık–2 Ocak arasında ve ana sayfada, sayfa açıldıktan sonra yükler.
+// Yılbaşı sahnesi (Tuna 24.12.2026). vt.js bunu yalnız yılbaşı günlerinde (başlangıç vt.js'te, bitiş 2 Ocak) ve ana sayfada, sayfa açıldıktan sonra yükler.
 // Gündüz sahnesi geceye döner; yeni yıl, ilk girdiği yerden başlayıp durak durak dünyayı dolaşır. Yıl hesaplanır, her yıl kendiliğinden çalışır.
 // Deneme: /en/?yilbasi=2026-12-31T14:59:30Z (o andan başlar). Üretici ve kurallar: kaynak/araclar/yilbasi/uret.js
 (function(){
@@ -39,7 +39,7 @@
   // Yol: ekrana sığan kadar durak; sıradaki durak ortada kalır.
   function yol(){
     const t = simdi(), i = sira(), w = kok.clientWidth, n = Math.min(D.length, w<480 ? 4 : w<760 ? 6 : 9), bas = Math.max(0, Math.min(D.length-n, i-Math.floor(n/2)));
-    const o = i>0 ? an(D[i-1]) : an(D[0])-4*86400000, f = i<D.length ? Math.max(0, Math.min(1, (t-o)/(an(D[i])-o))) : 1;
+    const o = i>0 ? an(D[i-1]) : an(D[0])-8*86400000, f = i<D.length ? Math.max(0, Math.min(1, (t-o)/(an(D[i])-o))) : 1;
     const p = i===D.length ? 1 : i===0 ? (.06+.3*f)/n : (i-bas-.5+f)/n, egri = x => 4*(x-.5)*(x-.5);
     kok.querySelector(".yb-d").innerHTML = D.slice(bas, bas+n).map((d, k)=>'<li class="'+(bas+k<i ? "ok" : bas+k===i ? "sir" : "")+'" style="--e:'+egri((k+.5)/n).toFixed(3)+'"><a href="'+esc(url(d))+'"><i></i><span>'+esc(ad(d))+'</span><time dir="ltr">'+esc(saat(d))+'</time></a></li>').join("");
     const y = kok.querySelector(".yb-y"); y.style.setProperty("--p", (p*100).toFixed(2)+"%");  kok.querySelector(".yb-r").style.setProperty("--g", (p*100).toFixed(2)+"%"); y.style.setProperty("--e", egri(p).toFixed(3)); y.style.setProperty("--a", ((p-.5)*16).toFixed(1)+"deg"); y.classList.toggle("son", i===D.length); y.classList.toggle("bas", i===0);
@@ -95,7 +95,7 @@
     const h = document.querySelector("#view > section.hero.hq"); if (!h || h.querySelector(".yb")) return;
     hero = h; no = -9; dk = -1;
     h.insertAdjacentHTML("afterbegin", '<div class="yb-gece" aria-hidden="true"><div class="yb-yildiz"></div><div class="yb-sahne"></div><div class="yb-ay"></div><canvas></canvas><div class="yb-vero"></div></div>');
-    h.insertAdjacentHTML("beforeend", '<section class="yb" aria-label="'+yz(T.yolda, {y:Y})+'"><p class="yb-u"></p><p class="yb-h"></p><p class="yb-s" role="timer"></p><div class="yb-r"><svg class="yb-c" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50-100 100 100"/></svg><svg class="yb-c yb-c2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50-100 100 100"/></svg><div class="yb-y" aria-hidden="true"><span>'+Y+'</span>'+UCAK+'</div><ol class="yb-d"></ol></div><p class="yb-l"><a href="/'+L+'/travel-map/">'+yz(T.harita, {o:Y-1})+'</a><button type="button" class="yb-b"><i aria-hidden="true"></i><span></span></button></p></section>');
+    h.insertAdjacentHTML("beforeend", '<section class="yb" aria-label="'+yz(T.yolda, {y:Y})+'"><p class="yb-u"></p><p class="yb-h"></p><p class="yb-s" role="timer"></p><div class="yb-r"><svg class="yb-c" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50-100 100 100"/></svg><svg class="yb-c yb-c2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50-100 100 100"/></svg><div class="yb-y" aria-hidden="true"><span>'+Y+'</span>'+UCAK+'</div><ol class="yb-d"></ol></div><p class="yb-l"><a href="/'+L+'/travel-map/">'+esc(T.harita)+'</a><button type="button" class="yb-b"><i aria-hidden="true"></i><span></span></button></p></section>');
     kok = h.querySelector(".yb"); cv = h.querySelector("canvas"); cx = cv.getContext("2d");
     kok.querySelector(".yb-b").addEventListener("click", ()=>{ dur = !dur; try { sessionStorage.setItem("vt-yb-dur", dur ? "1" : "0"); } catch(e) {} durum(); });
     h.classList.add("yb-on"); if (ilk && !mq.matches){ h.classList.add("yb-gir"); setTimeout(()=>h.classList.remove("yb-gir"), 2200); }

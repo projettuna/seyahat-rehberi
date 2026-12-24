@@ -105,7 +105,7 @@ function hesap(){var s=S[+ss.value],g=Math.max(1,+el("bt-g").value||1),k=Math.ma
  if(otel)ekle(U.k_otel,t(U.geceSayisi,{n:gece}),gece*otel);if(yem)ekle(U.k_yemek,k+" × "+g,k*g*yem);
  var fm=function(o){return Object.keys(o).map(function(c){return para(o[c],c)}).join(" + ")||"–"};
  var h='<table><tbody>'+sat.map(function(r){return'<tr><th>'+esc(r[0])+(r[1]?' <span class="not">'+esc(r[1])+'</span>':"")+'</th><td>'+(r[2]==null?'<span class="not">'+U.yok+'</span>':para(r[2],r[3]))+'</td></tr>'}).join("")+'</tbody></table>';
- h+='<p class="not">'+U.resmi+': '+fm(resmî)+'</p><div class="satir"><div><div class="not">'+U.toplam+'</div><div class="buyuk">'+fm(top)+'</div></div>';
+ h+='<p class="not">'+U.resmi+': '+fm(resmi)+'</p><div class="satir"><div><div class="not">'+U.toplam+'</div><div class="buyuk">'+fm(top)+'</div></div>';
  if(k>1){var kb={};Object.keys(top).forEach(function(c){kb[c]=top[c]/k});h+='<div><div class="not">'+U.kisiBasi+'</div><div class="buyuk">'+fm(kb)+'</div></div>'}h+='</div>';
  var n=(s.n||[]).map(function(x){return U.notlar[x]});if(s.t27||s.y.some(function(y){return y[3]!=null}))n.push(U.notlar.y27);n.push(U.notlar.hav);
  h+='<ul class="not">'+n.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';el("bt-sonuc").innerHTML=h;

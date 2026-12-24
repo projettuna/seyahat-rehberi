@@ -135,6 +135,7 @@ def sayfa(R, l, slug, t, govde, ld_ek, diller=D11):
     ust_a = f' › <a href="/{l}/{t["ust"][0]}/">{html.escape(t["ust"][1])}</a>' if t.get('ust') else ''
     g = f'<article class="seo arac" id="arac-{slug.replace("/", "-")}"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a>{ust_a}</nav><h1>{html.escape(t["baslik"])}</h1>{govde}</article>'
     g = tek(g)
+    if l == 'fr': g = re.sub(r'(<script(?![^>]*json)[^>]*>)(.*?)(</script>)', lambda m: m[1] + re.sub(r"\+(['\"]): (?=\1\+|<)", '+\\1\u00a0: ', m[2]) + m[3], g, flags=re.S)  # betikte birleştirilen "ad : değer"
     s = re.sub(r'(<div class="wrap" id="seoblok">)<article class="seo">.*?</article>', lambda m: m.group(1) + g, s, count=1, flags=re.S)
     os.makedirs(f'{R}/{l}/{slug}', exist_ok=True); open(f'{R}/{l}/{slug}/index.html', 'w', encoding='utf-8').write(bicimle(l, s))
 

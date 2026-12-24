@@ -1767,3 +1767,11 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
 @media (max-width:359px){.gdf .gdk input[type=date]{padding-inline:10px}.gdf .gdk .rtl{inset-inline:10px}}
 @media (max-width:379px){.gdf .gdk input::-webkit-calendar-picker-indicator{display:none}}
 @media (min-width:900px){.hero.hq.gdhero .hgrid{max-width:1120px}.gdf{grid-template-columns:minmax(0,1fr) minmax(0,2.7fr) auto}.gdd{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}.gdgo{max-width:190px}}
+
+/* Gezi uyarısı (24.12.2026): gezi sayfasında kutu, öbür sayfalarda altta küçük pencere */
+.kru{border:1px solid var(--line);border-inline-start:5px solid var(--warn);border-radius:16px;background:var(--surface);color:var(--ink);padding:14px 18px;margin:0 0 18px}
+.kru h2{margin:0 0 8px;font-size:18px;line-height:1.3}.kru ul{list-style:none;margin:0;padding:0}.kru li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;line-height:1.4}.kru li .flag{flex:none;width:24px;height:18px;margin-top:2px}.kru li span{min-width:0;overflow-wrap:anywhere}.kru p{margin:6px 0 0;font-size:14px}
+#vtkr{position:fixed;z-index:24;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 24px));max-height:60vh;overflow:auto;margin:0;box-shadow:0 10px 36px rgba(0,0,0,.24)}
+body:has(.cjump.yapis) #vtkr{bottom:76px}
+.krb{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.krb button{font:600 15px/1.2 var(--f-body);min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);cursor:pointer}.krb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (max-width:640px){#vtkr{inset-inline-end:12px}}

@@ -7,7 +7,7 @@ Katalog: kaynak/araclar/ceviri/<dil>.json = {İngilizce metin: çeviri}. Aynı �
 import json, os, re, subprocess, sys, tempfile
 from collections import Counter
 B = os.path.dirname(os.path.abspath(__file__)); D9 = ('de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja')
-URETEC = [f'{B}/{x}.py' for x in ('harita', 'birlikte', 'schengen', 'schengen_ret', 'varis_karti', 'vinyet', 'sehir-karti', 'bilmece', 'butce', 'etkinlik-takvimi', 'havalimani', 'rehberler', 'hub')] + [f'{B}/../seo/hakkimizda.py']
+URETEC = [f'{B}/{x}.py' for x in ('harita', 'gezi-harita', 'birlikte', 'schengen', 'schengen_ret', 'varis_karti', 'vinyet', 'sehir-karti', 'bilmece', 'butce', 'etkinlik-takvimi', 'havalimani', 'rehberler', 'hub')] + [f'{B}/../seo/hakkimizda.py']
 yol = lambda l: f'{B}/ceviri/{l}.json'
 oku = lambda f: json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
 

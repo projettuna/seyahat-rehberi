@@ -58,6 +58,7 @@ jobs:
           node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
           node kaynak/test/metin-test.js || k5=1
           node kaynak/test/gezi-dosya-test.js || k5=1
+          node kaynak/test/gezi-harita-test.js || k5=1
           node kaynak/test/ziyaretci-form-test.js || k5=1
           node kaynak/test/yilbasi-test.js || k5=1
           TAM=1 node kaynak/test/varis-test.js || k5=1
@@ -293,6 +294,8 @@ jobs:
             node kaynak/test/varis-test.js > varis.log 2>&1; k15=$?; cat varis.log; cat varis.log >> "$GITHUB_STEP_SUMMARY"
             # Gezi dosyası (24.12): ilk ekrandaki gezi formu ve iş listesi, 11 dil
             node kaynak/test/gezi-dosya-test.js > gezi.log 2>&1; k17=$?; cat gezi.log; cat gezi.log >> "$GITHUB_STEP_SUMMARY"
+            # Seyahat haritası ve kural uyarısı (24.12): işaretleme klavyeyle, görsel, yedek, biten gezi, geziyi etkileyen kural; 11 dil
+            node kaynak/test/gezi-harita-test.js > harita.log 2>&1; k19=$?; cat harita.log; cat harita.log >> "$GITHUB_STEP_SUMMARY"
             # Ziyaretçi (24.12): araçlara ve tarih kutularına klavyeyle, ters ve olmayacak değer; yenileme, geri tuşu, üstteki pasaport; 11 dil
             node kaynak/test/ziyaretci-form-test.js > ziyaretci.log 2>&1; k18=$?; cat ziyaretci.log; cat ziyaretci.log >> "$GITHUB_STEP_SUMMARY"
             # Yılbaşı sahnesi (24.12): takvim, sayaç, durak adları, 11 dil × 3 genişlik, hareketi azalt, durdur düğmesi, form

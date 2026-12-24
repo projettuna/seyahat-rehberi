@@ -291,7 +291,7 @@ if (ADA) for (const [l, a] of Object.entries(M.ada)) {
   let extra = '<p class="seo-durum"><b>' + esc(ADA.metin[l] || ADA.metin.en) + '</b></p>' + a.n.map(x => '<p>' + esc(x) + '</p>').join('');
   extra += '<p class="seo-kaynak">' + esc(ui(l).kaynak) + ': <a href="' + esc(ADA.kaynak) + '" rel="noopener">' + esc(((M.ada[l] || {}).kaynak_adi ? M.ada[l].kaynak_adi + (ADA.kaynak_adi.match(/, [\d.]+$/) || [''])[0] : ADA.kaynak_adi)) + '</a> · ' + esc(ui(l).kontrol) + ' ' + trDate(TRV.son_kontrol) + '</p>';
   extra += '<p><a href="' + (l === 'tr' ? '/tr/basvuru-gr/' : '/' + l + '/sihirbaz-gr/') + '">' + esc(a.v) + '</a>' + (gr ? ' · <a href="/tr/vize/' + gr.sl + '/">' + esc(gr.ad) + '</a>' : '') + '</p>';
-  extra += '<p>' + Object.entries(M.ada).filter(([k]) => k !== l).map(([k, x]) => '<a href="' + x.p + '" lang="' + k + '" hreflang="' + k + '">' + esc(fill(x.t, {y: yil})) + '</a>').join(' · ') + '</p>';  // en/de sayfalarına başka yerden bağlantı yok (Türk pasaportu konusu), birbirine bağlanır
+  extra += '<p>' + Object.entries(M.ada).filter(([k]) => k !== l && (l === 'tr' || k !== 'tr')).map(([k, x]) => '<a href="' + x.p + '" lang="' + k + '" hreflang="' + k + '">' + ({tr: 'Türkçe', en: 'English', de: 'Deutsch'})[k] + '</a>').join(' · ') + '</p>';  // en/de sayfalarına başka yerden bağlantı yok (Türk pasaportu konusu), birbirine bağlanır; metin yalnız dil adı, en/de sayfasında Türkçe bağlantı yok (denetim-test D-A)
   add({path: a.p, lang: l, key: 'vize', group: 'ada', title: sfx(fill(a.t, {y: yil})), h1: fill(a.t, {y: yil}).replace(/ \(\d{4}\)/, ''), desc: a.d, extra,
     crumbs: [[ui(l).ana, '/' + l + '/']], dateModified: TRV.son_kontrol, basedOn: ADA.kaynak, country: own, noRoute: !own, top: !own});
 }

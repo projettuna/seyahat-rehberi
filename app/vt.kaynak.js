@@ -219,7 +219,9 @@ function setSiteLang(l){
   if (!LANGS.includes(l)) return; L = l;
   try { localStorage.setItem("site-lang", l); localStorage.setItem("vize-lang", l); } catch(e) {}
   // Sayfa seçilen dilde yoksa olmayan adres yazılmaz (denetim 22.12): statik sayfa hreflang'e bakar, şehir sayfası ülke sayfasına düşer.
-  if (STATIK()){ const a = document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); location.href = a ? new URL(a.href).pathname+location.search+location.hash : "/"+l+"/"; return; }
+  if (STATIK()){ const a = document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); const git = y => { location.href = y+location.search+location.hash; }; if (a){ git(new URL(a.href).pathname); return; }
+    // Yayında dizine kapalı dillerin hreflang'i silinir (kaynak/seo/dizin.js): sayfanın o dilde olup olmadığı sunucuya sorulur (24.12.2026: araç sayfasından ana sayfaya düşüyordu).
+    const y = location.pathname.replace(/^\/[a-z]{2}\//, "/"+l+"/"), ana = () => { location.href = "/"+l+"/"; }; if (y===location.pathname) return ana(); fetch(y, {method:"HEAD"}).then(r=>r.ok ? git(y) : ana()).catch(ana); return; }
   // Betikte yalnız sayfanın dili vardır (kaynak/yayin/hizli.js): dil değişince o dilin sayfası yüklenir.
   if (PATHS){ const k = routeKey(), c = /^(ulke-([a-z]{2}))-[a-z0-9-]+$/.exec(k); location.href = pathFor(c && !(l==="tr" || l==="en" || (C3.has(c[2].toUpperCase()) && ["de","fr","es"].includes(l))) ? c[1] : NF() || !isRoute(k) ? "ana" : k) + location.hash; return; }
   renderChrome();
@@ -2456,9 +2458,10 @@ renderChrome(); show(); window.vtHz = 1;
 // ===== Seyahat haritası ve gezi uyarısı (24.12.2026) =====
 // Harita sayfası: kaynak/araclar/gezi-harita.py (/travel-map/). Kayıt yalnız bu cihazda: localStorage vt-harita {g:{ülke:"e" (elle) ya da bitiş günü}, p:{ülke:1}, x:["ülke|bitiş"]}.
 // Kayıtlı gezide bitiş günü geçen durak kendiliğinden "gidildi" olur; x bir kez işlenen durakları tutar, ziyaretçinin kaldırdığı işaret geri gelmez.
-const hrGet = () => { let h = null; try { h = JSON.parse(localStorage.getItem("vt-harita")||"null"); } catch(e) {} const n = o => o && typeof o==="object" && !Array.isArray(o) ? o : {}; h = n(h); return {g:n(h.g), p:n(h.p), x:Array.isArray(h.x) ? h.x.filter(x=>typeof x==="string") : []}; };
+const hrGet = () => { let h = null; try { h = JSON.parse(localStorage.getItem("vt-harita")||"null"); } catch(e) {} const n = o => o && typeof o==="object" && !Array.isArray(o) ? o : {}; h = n(h); return {g:n(h.g), p:n(h.p), y:n(h.y), x:Array.isArray(h.x) ? h.x.filter(x=>typeof x==="string") : []}; };
 function hrIsle(){ const g = gdGet(), b = gzI(new Date()); if (!g) return; const h = hrGet(); let d = 0;
-  g.d.forEach(x=>{ const k = x.i+"|"+x.e; if (x.e>=b || h.x.includes(k)) return; h.x.push(k); if (!h.g[x.i] || h.g[x.i]<x.e) h.g[x.i] = x.e; delete h.p[x.i]; d = 1; });
+  g.d.forEach(x=>{ const k = x.i+"|"+x.e; if (x.e>=b || h.x.includes(k)) return; h.x.push(k); if (!h.g[x.i] || h.g[x.i]<x.e) h.g[x.i] = x.e; delete h.p[x.i]; d = 1;
+    const ys = Array.isArray(h.y[x.i]) ? h.y[x.i] : []; for (let y = +(x.b||x.e).slice(0,4); y<=+x.e.slice(0,4); y++) if (!ys.includes(y)) ys.push(y); h.y[x.i] = ys; });
   if (d){ h.x = h.x.slice(-300); try { localStorage.setItem("vt-harita", JSON.stringify(h)); } catch(e) {} document.dispatchEvent(new CustomEvent("vt-harita")); } }
 // Uyarı iki yerden gelir: (1) kayıtlı gezinin vize cevabı son bakıştan beri değiştiyse, (2) kural değişikliği takvimi (/uyarilar.json), yolcuların pasaportuna ve gezi tarihine göre.
 // Gezisi ya da "gideceğim" işareti olmayan ziyaretçide hiçbir şey inmez.

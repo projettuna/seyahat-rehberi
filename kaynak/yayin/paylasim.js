@@ -18,7 +18,7 @@ function yerler() {
   const u = ulkeler(), dn = Object.fromEntries(DILLER.map(d => [d, new Intl.DisplayNames([d], {type: 'region'})])), cv = {};
   for (const d of DILLER.slice(2)) cv[d] = oku('veri/ulke-rehber/ceviri/' + d + '/index.json').sehir || {};
   const out = [];
-  const ulkeAd = (iso, o, d) => { let n; try { n = dn[d].of(iso); } catch (e) {} return n && n !== iso ? n : (d === 'tr' ? o.ad : (o.adl || {})[d] || o.en) || o.en || o.ad; };  // uygulamadaki cName ile aynı
+  const ulkeAd = (iso, o, d) => { let n; try { n = dn[d].of(iso); } catch (e) {} return n && n !== iso ? n.replace('Соединенн', 'Соединённ') : (d === 'tr' ? o.ad : (o.adl || {})[d] || o.en) || o.en || o.ad; };  // uygulamadaki cName ile aynı
   for (const [iso, o] of Object.entries(u)) { const k = iso.toLowerCase(), foto = 'foto/' + k + '-1600.webp';
     if (o.ft && fs.existsSync(foto)) out.push({yol: 'ulke-' + k, ad: Object.fromEntries(DILLER.map(d => [d, ulkeAd(iso, o, d)])), iso, foto, kunye: [o.ft[1], o.ft[2]]}); }
   const rehber = {};

@@ -1,0 +1,92 @@
+{
+ "iso": "PT",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 100,
+   "otoyol": 120
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 100,
+   "otoyol": 120
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "elektronik-otoyol",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Bazı otoyollarda gişe yok, ücret yalnız elektronik ödenir. Yabancı plakalı araçla girmeden önce Easytoll ya da Tollcard alın. Postanede sonradan ödeme yalnız Portekiz plakaları içindir.",
+    "en": "Some motorways have no booths and take electronic payment only. With foreign plates, set up Easytoll or a Tollcard before you drive on them. Paying later at a post office is only for Portuguese plates."
+   },
+   "ceza": {
+    "tr": "Ödenmeyen geçiş ücretinin 7,5 katı, en az 25 €",
+    "en": "7.5 times the unpaid toll, at least €25"
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Infraestruturas de Portugal",
+    "url": "https://www.infraestruturasdeportugal.pt/pt-pt/faq-perguntas-frequentes-0"
+   },
+   "kontrol": "2026-12-18"
+  }
+ ]
+}

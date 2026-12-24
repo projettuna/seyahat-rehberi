@@ -23494,7 +23494,7 @@
  },
  "x-hx7dpf": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:52:09.544Z",
+  "son_deneme": "2026-12-24T07:47:05.881Z",
   "neden": "HTTP 404"
  },
  "x-1h7b62c": {
@@ -23622,8 +23622,10 @@
   "hash": "0eb4ae6252e1bf5d3535b5c2b2d2466c3a85c0ac0d8a9a93af13121bb335e688",
   "tarih": "2026-12-24T07:38:46.211Z",
   "son_okuma": "2026-12-24T07:38:46.211Z",
-  "durum": "okundu",
-  "uzunluk": 2690
+  "durum": "okunamadi",
+  "uzunluk": 2690,
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded.",
+  "son_deneme": "2026-12-24T07:47:05.881Z"
  },
  "x-onyd77": {
   "hash": "2161988e37aaab6d4c950c484eccea13692b97c5699f1bc9f90d32145691e34e",
@@ -26426,8 +26428,8 @@
  },
  "x-puc6cx": {
   "hash": "df56af13d4dbd7d7a08c2c407229e575b6f4c8f580d70f4f7fa84071892a2126",
-  "tarih": "2026-12-23T18:53:04.632Z",
-  "son_okuma": "2026-12-23T18:53:04.632Z",
+  "tarih": "2026-12-24T07:47:05.881Z",
+  "son_okuma": "2026-12-24T07:47:05.881Z",
   "durum": "okundu",
   "uzunluk": 3800
  },
@@ -26533,8 +26535,8 @@
  },
  "x-1ej20v9": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:45:39.233Z",
-  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  "son_deneme": "2026-12-24T07:47:05.881Z",
+  "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://evisacuba.cu/en/inicio"
  },
  "x-wh8crg": {
   "hash": "e77d917785c93ea62e5dcd78e9bdf9ab4d11ddf07b1f4d3ffd2a9c2d7001f406",
@@ -30844,8 +30846,8 @@
  },
  "x-4fcamx": {
   "durum": "okunamadi",
-  "son_deneme": "2026-12-23T12:18:51.042Z",
-  "neden": "TimeoutError: page.goto: Timeout 45000ms exceeded."
+  "son_deneme": "2026-12-24T07:47:05.881Z",
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
  },
  "x-w5f5su": {
   "hash": "a5ace409f0a1813201c088e96339c91df8bb3ac91fc033c8c0dcbd760e9fb99d",
@@ -36175,8 +36177,8 @@
  },
  "x-1vmnyff": {
   "hash": "b3eb6bf61cb1e935ffbb3cf8f27c2d7ec98e183429c0fc09f3e1a934e2b8c092",
-  "tarih": "2026-12-24T07:38:46.211Z",
-  "son_okuma": "2026-12-24T07:38:46.211Z",
+  "tarih": "2026-12-24T07:47:05.881Z",
+  "son_okuma": "2026-12-24T07:47:05.881Z",
   "durum": "okundu",
   "uzunluk": 4827
  },
@@ -37926,11 +37928,11 @@
   "uzunluk": 36386
  },
  "x-5wxr20": {
-  "hash": "ed299eaf321b0e83eb36e84f18987ed04b07253e3507f7a8229516f403e90766",
-  "tarih": "2026-12-23T18:51:01.519Z",
-  "son_okuma": "2026-12-23T18:51:01.519Z",
+  "hash": "d6b66b0472835e3c67be8973ef0fd77fc68f086ffb50c8257ce770572c5ee54b",
+  "tarih": "2026-12-24T07:47:05.881Z",
+  "son_okuma": "2026-12-24T07:47:05.881Z",
   "durum": "okundu",
-  "uzunluk": 5930
+  "uzunluk": 5929
  },
  "x-18kftva": {
   "hash": "0fe55d97065f20b648596c6033ab6baba2966b76bbb8b9919aa946e1bf96de9d",
@@ -43780,8 +43782,10 @@
   "hash": "1ee2a0d78cf7484e7480d23f01020b54d508b589fc003efcf095bc9fb3c91074",
   "tarih": "2026-12-24T07:38:06.958Z",
   "son_okuma": "2026-12-24T07:38:06.958Z",
-  "durum": "okundu",
-  "uzunluk": 13998
+  "durum": "okunamadi",
+  "uzunluk": 13998,
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded.",
+  "son_deneme": "2026-12-24T07:47:05.881Z"
  },
  "x-1zxpoj": {
   "hash": "c40c78979486158ce8bf79e6d8082f99ea19e664abea260da96c014c945d9a83",
@@ -43859,5 +43863,22 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-24T07:40:27.144Z",
   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+ },
+ "x-cnhm4g": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:47:05.881Z",
+  "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.businesswire.com/news/home/20230714114943/es"
+ },
+ "x-odht4y": {
+  "hash": "57fcadfb7e8ce7db2e0640e0536bdf909c19bbb30bc3d65c3c4b4dd721df8f58",
+  "tarih": "2026-12-24T07:47:05.881Z",
+  "son_okuma": "2026-12-24T07:47:05.881Z",
+  "durum": "okundu",
+  "uzunluk": 5087
+ },
+ "x-19qcktp": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:47:05.881Z",
+  "neden": "HTTP 403"
  }
 }

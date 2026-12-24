@@ -1,0 +1,61 @@
+{
+ "tarih": "2026-12-24T07:47:05.881Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-hx7dpf",
+   "url": "https://mppre.gob.ve/index.php/detalle_turismo/2",
+   "neden": "HTTP 404"
+  },
+  {
+   "id": "x-cnhm4g",
+   "url": "https://www.businesswire.com/news/home/20230714114943/es",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.businesswire.com/news/home/20230714114943/es"
+  },
+  {
+   "id": "x-19qcktp",
+   "url": "https://www.untourism.int/news/implementation-of-the-online-visa-in-the-republic-of-equatorial-guinea",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-lbo5sc",
+   "url": "https://tourismsierraleone.com/faqs/",
+   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+  },
+  {
+   "id": "x-4fcamx",
+   "url": "https://evisacuba.cu/",
+   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+  },
+  {
+   "id": "x-9ivxmn",
+   "url": "https://maliembassy.us/visas/",
+   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+  },
+  {
+   "id": "x-1ej20v9",
+   "url": "https://evisacuba.cu/en/inicio",
+   "neden": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://evisacuba.cu/en/inicio"
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-1vmnyff",
+   "url": "https://www.rgb-visa.com/"
+  },
+  {
+   "id": "x-odht4y",
+   "url": "https://www.consulvenbilbao.org/tramites_viajar_venezuela.html"
+  },
+  {
+   "id": "x-puc6cx",
+   "url": "https://equatorialguinea-evisa.com/"
+  },
+  {
+   "id": "x-5wxr20",
+   "url": "https://kuwaitembassy.se/visas/"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

@@ -14,14 +14,15 @@
 .vt-cz[hidden]{display:none!important}
 .vt-cz-in{max-width:1120px;margin:0 auto;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .vt-cz p{margin:0;flex:1 1 320px;font-size:15px;line-height:1.5}
+@media (max-width:719px){.vt-cz{padding:8px 16px calc(8px + env(safe-area-inset-bottom))}.vt-cz-in{gap:8px}.vt-cz p{flex-basis:100%;font-size:14px;line-height:1.4}.vt-cz-b{width:100%}.vt-cz-b button{flex:1 1 0;padding:8px 12px;min-height:44px}}
 .vt-cz-b{display:flex;gap:8px}
 .vt-cz-b button,.vt-cz-ac{font:inherit;border-radius:999px;padding:9px 18px;border:1px solid var(--line,rgba(0,0,0,.2));background:transparent;color:inherit;cursor:pointer}
 /* KVKK/GDPR: Reddet ve Kabul et eşit görünür (yönlendirme yok) */
-.vt-cz-b button[data-cz="0"],.vt-cz-b button[data-cz="1"]{background:var(--accent,#0b5cad);border-color:var(--accent,#0b5cad);color:#fff}
+.vt-cz-b button[data-cz="0"],.vt-cz-b button[data-cz="1"]{background:#0b5cad;border-color:#0b5cad;color:#fff} /* iki görünümde de aynı mavi: koyu görünümdeki --accent beyaz yazıyla 4,03 kalıyordu (24.12.2026) */
 .vt-cz-link{padding:4px 16px 24px;text-align:center;font-size:13px;color:var(--muted,#666)}
 .vt-cz-link a{color:inherit}
 .vt-cz-link .vt-cz-ac{border:0;padding:4px 8px;font-size:13px;text-decoration:underline;color:var(--muted,#666)}
-@media (max-width:719px){body.vt-cz-acik{padding-bottom:180px}}
+@media (max-width:719px){body.vt-cz-acik{padding-bottom:130px}}
 .seo table{border-collapse:collapse;margin:8px 0 12px;min-width:240px}
 .seo caption{text-align:start;font-weight:600;padding:0 0 6px}
 .seo th,.seo td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25));text-align:start;font-weight:400}

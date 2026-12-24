@@ -42,3 +42,5 @@ console.log('Ortak dosyalar: ' + Object.values(yeni).join(', ') + ' · ' + n + '
 if (!DUZELT) require('child_process').execFileSync('node', ['kaynak/rehber/ceviri.js', 'sayfa'], {stdio: 'inherit'});
 // Aramanın gezilecek yer dizini (veri/arama/<dil>.json) da aynı veriden her yayında yeniden üretilir.
 if (!DUZELT) require('child_process').execFileSync('node', ['kaynak/arama/yer-dizin.js'], {stdio: 'inherit'});
+// Sayfa hızı: dil parçaları, ülke kapağı ve yazı tipleri (24.12.2026). En sonda koşar; yukarıda oluşan şehir sayfalarını da kapsar.
+if (!DUZELT) require('child_process').execFileSync('node', ['kaynak/yayin/hizli.js'], {stdio: 'inherit'});

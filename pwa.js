@@ -101,7 +101,7 @@
         var al = function(u){ return fetch(u).then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; }); };
         Promise.all(sayfalar.map(al)).then(function(hs){
           var js = [];
-          hs.forEach(function(h){ var m; ara.lastIndex = 0; while ((m = ara.exec(h))){ if (urls.indexOf(m[1]) < 0) urls.push(m[1]); if (/^\/app\/vt\.[0-9a-f]+\.js$/.test(m[1]) && js.indexOf(m[1]) < 0) js.push(m[1]); } });
+          hs.forEach(function(h){ var m; ara.lastIndex = 0; while ((m = ara.exec(h))){ if (urls.indexOf(m[1]) < 0) urls.push(m[1]); if (/^\/app\/(?:d\/)?vt\.[0-9a-f]+(?:\.[a-z]{2})?\.js$/.test(m[1]) && js.indexOf(m[1]) < 0) js.push(m[1]); } });
           return Promise.all(js.map(al)).then(function(ts){ ts.forEach(function(t){ (t.match(mod) || []).forEach(function(u){ if (urls.indexOf(u) < 0) urls.push(u); }); }); });
         }).then(function(){
           return navigator.serviceWorker.ready.then(function(r){ if (r.active){ r.active.postMessage({vt: "onbellek", urls: urls.map(function(u){ return location.origin + u; })}); try { localStorage.setItem(k, l + ":" + gun); } catch(e) {} } });

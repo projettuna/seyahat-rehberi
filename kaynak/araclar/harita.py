@@ -24,6 +24,9 @@ def veri():
             # Geçerlilik tarihi olan kural (ör. 31.12.2026'da biten muafiyet): sayfa tarihe göre kendisi gizler (18.12.2026).
             gb, ge = v.get('gecerli_baslangic') or '', v.get('gecerli_bitis') or ''
             s.append(k + K[v['durum']] + ('|' + (su or '') + '|' + ge + '|' + gb if (gb or ge) else ('|' + su if su else '')))
+            # Tarihi belli sıradaki kural ayrı kayıt olarak yazılır; sayfa günü gelince onu okur (24.12.2026).
+            z = v.get('sonra')
+            if z: s.append(k + K[z['durum']] + '|' + (z.get('sure') or '') + '|' + (z.get('gecerli_bitis') or '') + '|' + z['gecerli_baslangic'])
         p[d['pasaport']] = ' '.join(s); sk.append(d['son_kontrol'])
     # Kontrol tarihi hedef dosyalarında güncellenir; pasaport dosyalarının tarihi eski kalıyordu (23.12.2026).
     for f in glob.glob(f'{R}/veri/rotalar/*.json'):

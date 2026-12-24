@@ -289,20 +289,6 @@ URL:https://verotrip.com/tr/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Filipinler: vizesiz giriş 15 Ocak 2027 tarihine kadar (Çin)
-DESCRIPTION:Turizm ve iş için. Düzenleme 16 Ocak 2026'da başladı ve 
- bir yıl geçerli\; sonrasını yolculuktan önce kontrol edin. Kalış s
- üresi en çok 14 gün.\nEtkilenen pasaportlar: Çin\nResmî kaynak: http
- s://ph.china-embassy.gov.cn/lsfw/202601/t20260122_11843596.htm\nSon kontr
- ol: 22 Aralık 2026
-URL:https://verotrip.com/tr/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -372,6 +358,19 @@ DESCRIPTION:Tek taraflı muafiyet 15 Şubat 2026 ile 15 Şubat 2027 aras
  ttps://mfa.gov.az/en/category/visa/visa-free-countries\nSon kontrol: 22 A
  ralık 2026
 URL:https://verotrip.com/tr/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Filipinler: vizesiz giriş 30 Haziran 2027 tarihine kadar (Tayvan
+ )
+DESCRIPTION:Muafiyet 30 Haziran 2027'ye kadar geçerlidir. Kalış süres
+ i en çok 14 gün.\nEtkilenen pasaportlar: Tayvan\nResmî kaynak: https:/
+ /www.boca.gov.tw/cp-37-220-9f130-1.html\nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -565,6 +564,21 @@ DESCRIPTION:Umuma mahsus Çin pasaportuyla 30 güne kadar vizesiz: turizm
  aportlar: Çin\nResmî kaynak: http://en.kremlin.ru/acts/news/80315\nSon 
  kontrol: 22 Aralık 2026
 URL:https://verotrip.com/tr/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Filipinler: vizesiz giriş 15 Ocak 2028 tarihine kadar (Çin)
+DESCRIPTION:Turizm ve iş için\, uzatılamaz. Giriş yalnız Manila (NAI
+ A) ve Mactan-Cebu havalimanlarından. Düzenleme 15 Ocak 2028'e kadar ge
+ çerli. Kalış süresi en çok 14 gün.\nEtkilenen pasaportlar: Çin\nRe
+ smî kaynak: https://www.tourism.gov.ph/dot/news/statement-of-the-departm
+ ent-of-tourism-on-the-extension-of-visa-free-entry-for-chinese-nationals/
+ \nSon kontrol: 22 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

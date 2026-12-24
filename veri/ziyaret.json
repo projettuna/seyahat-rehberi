@@ -65,8 +65,12 @@
      "7 €"
     ]
    ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01"
+   ],
    "u": "https://cultura.gov.it/luogo/pantheon",
-   "t": "2026-12-15"
+   "t": "2026-12-24"
   },
   "IT:uffizi": {
    "ad": "Uffizi",
@@ -390,6 +394,206 @@
    "rez": 1,
    "ra": 7,
    "u": "https://ticket.dpm.org.cn/",
+   "t": "2026-12-24"
+  },
+  "IT:duomo-milano": {
+   "f": [
+    [
+     "",
+     "22 € / 26 €"
+    ]
+   ],
+   "u": "https://www.duomomilano.it/wp-content/uploads/2026/10/DUOMO-NOTIZIE-Ottobre-Novembre-2026.pdf",
+   "t": "2026-12-24"
+  },
+  "IT:cenacolo": {
+   "f": [
+    [
+     "2026-12-31",
+     "15 €"
+    ],
+    [
+     "",
+     "25 €"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01"
+   ],
+   "rez": 1,
+   "u": "https://cenacolovinciano.org/info/",
+   "t": "2026-12-24"
+  },
+  "IT:scala": {
+   "f": [
+    [
+     "",
+     "15 €"
+    ]
+   ],
+   "g": [
+    "2026-12-25",
+    "2026-12-26",
+    "2027-01-01",
+    "2027-03-28",
+    "2027-05-01",
+    "2027-08-15",
+    "2027-12-07",
+    "2027-12-25",
+    "2027-12-26"
+   ],
+   "u": "https://www.museoscala.org/en/visit/museum-and-theater/tickets-and-opening-times-2027.html",
+   "t": "2026-12-24"
+  },
+  "IT:brera": {
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-05-01"
+   ],
+   "rez": 1,
+   "u": "https://pinacotecabrera.org/en/visit/orari/",
+   "t": "2026-12-24"
+  },
+  "IT:sforzesco": {
+   "f": [
+    [
+     "",
+     "14 €"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-05-01"
+   ],
+   "u": "https://www.milanocastello.it/en/visita/orari-biglietti-abbonamenti-e-card",
+   "t": "2026-12-24"
+  },
+  "IT:ambrosiana": {
+   "f": [
+    [
+     "",
+     "20 €"
+    ]
+   ],
+   "k": [
+    3
+   ],
+   "g": [
+    "2026-12-25"
+   ],
+   "x": [
+    "2026-12-30",
+    "2027-01-06"
+   ],
+   "u": "https://www.ambrosiana.it/en/ambrosiana-info/info-tickets/",
+   "t": "2026-12-24"
+  },
+  "IT:novecento": {
+   "f": [
+    [
+     "",
+     "10 €"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-05-01"
+   ],
+   "u": "https://www.museodelnovecento.org/it/visita/dove-siamo-e-orari",
+   "fu": "https://www.museodelnovecento.org/it/biglietti-abbonamenti-card",
+   "t": "2026-12-24"
+  },
+  "IT:san-maurizio": {
+   "k": [
+    1
+   ],
+   "u": "https://www.yesmilano.it/en/see-and-do/venues/chiesa-di-san-maurizio-al-monastero-maggiore",
+   "t": "2026-12-24"
+  },
+  "IT:santangelo": {
+   "f": [
+    [
+     "",
+     "18 €"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01"
+   ],
+   "u": "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/",
+   "t": "2026-12-24"
+  },
+  "IT:borghese": {
+   "f": [
+    [
+     "",
+     "18 €"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25"
+   ],
+   "rez": 1,
+   "u": "https://galleriaborghese.cultura.gov.it/en/visita/info-biglietti/",
+   "t": "2026-12-24"
+  },
+  "IT:capitolini": {
+   "f": [
+    [
+     "",
+     "15 € / 20,50 €"
+    ]
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-05-01",
+    "2027-12-25"
+   ],
+   "u": "https://www.museicapitolini.org/it/orari-indirizzi/musei-capitolini",
+   "fu": "https://www.museicapitolini.org/it/biglietti-e-prenotazioni/biglietti-e-videoguide",
+   "t": "2026-12-24"
+  },
+  "IT:caracalla": {
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25"
+   ],
+   "u": "https://cultura.gov.it/luogo/terme-di-caracalla",
+   "t": "2026-12-24"
+  },
+  "IT:trevi": {
+   "f": [
+    [
+     "",
+     "2 €"
+    ]
+   ],
+   "u": "https://fontanaditrevi.roma.it/en",
    "t": "2026-12-24"
   }
  }

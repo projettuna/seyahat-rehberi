@@ -50,6 +50,7 @@ jobs:
           node kaynak/test/bayat-veri-test.js; k5=$?
           # Güncellik (Tuna 22.12): her fiyat, ücret ve saat kaydında resmî kaynak adresi ve kontrol tarihi zorunlu
           node kaynak/nobetci/guncellik.js --pr || k5=1
+          node kaynak/nobetci/eslesme-test.js || k5=1
           node kaynak/test/ustmenu-test.js || k5=1
           node kaynak/test/arama-test.js || k5=1
           node kaynak/test/arac-sayfa-test.js || k5=1
@@ -181,6 +182,7 @@ jobs:
             node kaynak/test/arama-test.js > arama.log 2>&1 || k6=1; cat arama.log; cat arama.log >> "$GITHUB_STEP_SUMMARY"
             # Güncellik (Tuna 22.12): her fiyat, ücret ve saat kaydında resmî kaynak adresi ve kontrol tarihi zorunlu
             node kaynak/nobetci/guncellik.js --pr > guncellik.log 2>&1 || k6=1; cat guncellik.log; cat guncellik.log >> "$GITHUB_STEP_SUMMARY"
+            node kaynak/nobetci/eslesme-test.js || k6=1
             # Fotoğrafsız kart sayısı (Tuna 6.12): ülke başına ve toplamda artmaz (kaynak/test/fotosuz-sinir.json)
             node kaynak/test/fotosuz-test.js > fotosuz.log 2>&1; k7=$?; cat fotosuz.log; cat fotosuz-sonuc.md >> "$GITHUB_STEP_SUMMARY"
             wait $um; k8=$?; cat ustmenu.log; cat ustmenu.log >> "$GITHUB_STEP_SUMMARY"

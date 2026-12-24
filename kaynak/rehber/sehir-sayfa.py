@@ -71,7 +71,7 @@ BOLUM = json.load(open('kaynak/seo/metinler.json', encoding='utf-8'))['bolum']
 # "Seyahatini planla" (araclar) 5.12 kaldırıldı: araçlar ülke/şehir akışına taşındı; eski adres ülkeler sayfasına yönlenir.
 for l in LANGS:
     u = '/%s/ulkeler/' % l
-    write('%s/araclar/index.html' % l, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="https://verotrip.com%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search+location.hash)</script></head><body><a href="%s">%s</a></body></html>' % (l, u, u, u, u, u))
+    write('%s/araclar/index.html' % l, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><link rel="canonical" href="https://verotrip.com%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search+location.hash)</script></head><body><a href="%s">%s</a></body></html>' % (l, u, u, u, u, u))
 for key, tk, dk in (('sehirler', 'sehirler', 'sehirlerD'), ('rehberler', 'rehberler', 'rehberlerD')):
     tt, dd = zui(tk), zui(dk)
     alts = [(l, '/%s/%s/' % (l, key)) for l in LANGS] + [('x-default', '/en/%s/' % key)]
@@ -88,7 +88,7 @@ ULKE_AD = {'almanya': 'de', 'germany': 'de', 'avusturya': 'at', 'austria': 'at',
            'italya': 'it', 'italy': 'it', 'macaristan': 'hu', 'hungary': 'hu', 'romanya': 'ro', 'romania': 'ro', 'sirbistan': 'rs', 'serbia': 'rs',
            'slovenya': 'si', 'slovenia': 'si', 'yunanistan': 'gr', 'greece': 'gr'}
 def yonlen(rel, u, l):
-    write(rel, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search)</script></head><body><a href="%s">%s</a></body></html>' % (l, SITE, u, u, u, u, u))
+    write(rel, '<!doctype html><html lang="%s"><head><meta charset="utf-8"><title>VeroTrip</title><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search)</script></head><body><a href="%s">%s</a></body></html>' % (l, SITE, u, u, u, u, u))
 emekli_n = 0
 for l in LANGS:
     for k in EMEKLI:

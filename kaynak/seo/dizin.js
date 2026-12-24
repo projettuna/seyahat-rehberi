@@ -30,6 +30,11 @@
 //     sayfa ziyaretçiye açık kalır ama noindex olur ve haritadan çıkar; metni zenginleşince sonraki yayında kendiliğinden döner.
 //     Çizilemeyen sayfa ölçülmez: noindex olmaz, haritada kalır; yayın özetinde uyarı olarak yazılır (24.12.2026).
 //     22.12 ölçümü (EN): rehbersiz ülke kalıbı 0-23, rehberli ülke ortanca 301, şehir ortanca 1.281 kelime. Sayılar yayın özetinde.
+//     24.12.2026: aynı ölçü kalıp sayfalara da uygulanır (KALIP: /tr/vize/<ülke>, basvuru-xx, sihirbaz-xx; canlıda ortanca 6, 9 ve 11-27 kelime).
+//     Aynı soruyu ülke rehberi zaten cevaplıyor; bu sayfalar ziyaretçiye açık kalır, dizinde rehber durur.
+//  5) sitemap-eski.xml (24.12.2026, geçici): eskiden haritada olup artık dizine girmeyen ya da yönlenen adresler (eski-adres.txt), değiştikleri günle.
+//     Neden: Search Console'da dizindeki 1.000 örnek sayfanın 958'i 14.12 düzeltmesinden ÖNCE okunmuştu; Google noindex'i ancak sayfayı yeniden okuyunca
+//     görür. Google'ın (J. Mueller) önerdiği yol: kaldırılan adresleri birkaç ay ayrı bir haritada göster. ESKI_SON gününden sonra yazılmaz.
 // Kullanım: node kaynak/seo/dizin.js <kök> [taban-url]   (taban verilmezse yalnız 1. adım)
 //           DIZIN_DIL=tr,en ile ön çizim dillere sınırlanır; DIZIN_PAR eşzamanlı sekme sayısı (varsayılan 6).
 'use strict';
@@ -56,6 +61,7 @@ const DILLE_ACILAN = new Set(['schengen-90-180', 'visa-free-map', 'visa-free-tog
 const YALNIZ_TR = new Set(['sihirbaz', 'konsolosluk', 'kontrol', 'basvuru', 'havalimani', 'dogrulayici', 'etkinlik']);
 const tur = p => { const m = p.match(/^\/[a-z]{2}\/([^/]*)/); return m ? m[1].replace(/^(ulke|sihirbaz|basvuru)-[a-z]{2}$/, '$1') : null; };
 const OLCUT = {ulke: 145, sehir: 210};  // kendi metni en az bu kadar kelime (TR+EN ortalaması); şehir eşiği 23.12'de 350'den indi, çünkü gizli baskı kopyası (.pg) artık yazılmıyor ve metin iki kez sayılmıyor (elenen sayfa sayısı aynı: ~145)
+const KALIP = /^\/([a-z]{2})(\/(?:vize\/(?!yunan-adalari-)[^/]+|basvuru-[a-z]{2}|sihirbaz-[a-z]{2})\/)$/;  // eşiği OLCUT.ulke; Yunan adaları kapıda vize sayfası kalıp değil
 const kapali = new Set();               // ölçütü geçmeyen rehber sayfaları (4. adım doldurur)
 // 9 dilin rehberleri (23.12.2026): çevrildi, ama dizin-dil.json "acik" listesine yazılmayan dil ya da ülke noindex kalır (liste boş = hepsi kapalı).
 // Neden kademeli: 8.12.2026 spam güncellemesi; ayrıntı /mnt/project-files/seo/9-dil-acilis.md. Deneme: DIZIN_ACIK=de,nl
@@ -138,7 +144,23 @@ console.log('Dizin: ' + ni + ' ince sayfa noindex, site haritasından ' + cik + 
     if (h !== h0) fs.writeFileSync(f, h); }
   console.log('Uzun metin: ' + nb + ' başlık, ' + na + ' açıklama kısaltıldı');
 }
-if (!BASE) process.exit(0);
+// ---- 5. sitemap-eski.xml ----
+const ESKI_SON = '2027-04-30';
+const eskiHarita = () => {
+  if (new Date().toISOString().slice(0, 10) > ESKI_SON) return;
+  const acik = new Set([...sm.matchAll(/<loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>/g)].map(m => m[1])), u = [];
+  for (const p of fs.readFileSync(path.join(__dirname, 'eski-adres.txt'), 'utf8').split('\n').filter(Boolean)) {
+    if (acik.has(p) || !fs.existsSync(dosya(p))) continue;
+    const h = fs.readFileSync(dosya(p), 'utf8'), yon = h.includes('http-equiv="refresh"');
+    if (!yon && !/<meta name="robots"[^>]*noindex/.test(h)) continue;
+    // noindex'in konduğu gün: vize-giris 14.12 (#306), 9 dilin rehber ve sihirbazı 17.12 (#336), 9 dilin öbürleri 22.12 (#370); kalıplar ve yönlendirmeler 24.12
+    const t = tur(p), g = yon || /^\/(tr|en)\//.test(p) && t !== 'vize-giris' ? '2026-12-24' : t === 'vize-giris' ? '2026-12-14' : /^(ulke|sihirbaz)$/.test(t) ? '2026-12-17' : '2026-12-22';
+    u.push('<url><loc>' + SITE + p + '</loc><lastmod>' + g + '</lastmod></url>');
+  }
+  fs.writeFileSync(path.join(R, 'sitemap-eski.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + u.join('\n') + '\n</urlset>\n');
+  console.log('Eski adres haritası: ' + u.length + ' adres (sitemap-eski.xml, ' + ESKI_SON + ' gününe kadar)');
+};
+if (!BASE) { eskiHarita(); process.exit(0); }
 
 // ---- 2. ön çizim ----
 const diller = (process.env.DIZIN_DIL || '').split(',').filter(Boolean);
@@ -147,12 +169,12 @@ const is = kalan.filter(p => fs.existsSync(dosya(p)) && (!diller.length || dille
 // ---- 3. dizine alma ölçütü ----
 const olc = () => {
   if (diller.length && !(diller.includes('tr') && diller.includes('en'))) return;
-  const puan = {}, say = {ulke: 0, sehir: 0};
+  const puan = {}, say = {ulke: 0, sehir: 0, kalip: 0};
   const cizili = p => !BOS.test(fs.readFileSync(dosya(p), 'utf8'));  // çizilemeyen sayfada yalnız kapak durur (hizli.js); ölçülürse haksız yere noindex olur
   for (const l of ['tr', 'en']) {
-    const gecis = new Map(), sayfa = kalan.map(p => p.match(/^\/([a-z]{2})(\/ulke-([a-z]{2})\/(?:[^/]+\/)?)$/)).filter(m => m && m[1] === l && rehber.has(m[3]) && cizili(m[0])).map(m => {
+    const gecis = new Map(), sayfa = kalan.map(p => p.match(/^\/([a-z]{2})(\/ulke-([a-z]{2})\/(?:[^/]+\/)?)$/) || p.match(KALIP)).filter(m => m && m[1] === l && (KALIP.test(m[0]) || rehber.has(m[3]) && cizili(m[0]))).map(m => {
       const h = fs.readFileSync(dosya(m[0]), 'utf8'), i = h.indexOf('<main id="view"');
-      const t = h.slice(i, h.indexOf('</main>', i)).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+      const t = h.slice(i, h.indexOf(KALIP.test(m[0]) ? '<footer' : '</main>', i)).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
       const w = (t.match(/[\p{L}\p{N}]+/gu) || []).map(x => /^\p{Lu}|\d/u.test(x) ? '#' : x);
       return {ad: m[2], w, dizi: w.slice(4).map((_, k) => w.slice(k, k + 5).join(' '))};
     });
@@ -164,9 +186,9 @@ const olc = () => {
     }
   }
   const zayif = Object.entries(puan).map(([ad, x]) => [ad, Math.round(x.reduce((a, b) => a + b, 0) / x.length)])
-    .filter(([ad, x]) => { const t = /^\/ulke-..\/$/.test(ad) ? 'ulke' : 'sehir'; say[t]++; return x < OLCUT[t]; }).sort((a, b) => a[1] - b[1]);
+    .filter(([ad, x]) => { const t = KALIP.test('/tr' + ad) ? 'kalip' : /^\/ulke-..\/$/.test(ad) ? 'ulke' : 'sehir'; say[t]++; return x < (OLCUT[t] || OLCUT.ulke); }).sort((a, b) => a[1] - b[1]);
   // Yarıdan çoğu düşüyorsa sayfa kalıbı değişmiş ve ölçüm bozulmuş demektir: rehberleri topluca dizinden çıkarma, uyar.
-  if (zayif.length * 2 > say.ulke + say.sehir) { console.log('::warning::Dizin ölçütü rehberlerin yarısından çoğunu eledi, uygulanmadı (dizin.js OLCUT)'); return; }
+  if (zayif.filter(([ad]) => !KALIP.test('/tr' + ad)).length * 2 > say.ulke + say.sehir) { console.log('::warning::Dizin ölçütü rehberlerin yarısından çoğunu eledi, uygulanmadı (dizin.js OLCUT)'); return; }
   for (const [ad] of zayif) for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d))) kapali.add('/' + l + ad);
   sm = altSil(sm.replace(/<url><loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc>.*?<\/url>\n?/g, (u, p) => kapali.has(p) ? '' : u));
   fs.writeFileSync(smPath, sm);
@@ -175,7 +197,7 @@ const olc = () => {
     const h = altSil(fs.readFileSync(f, 'utf8'));
     fs.writeFileSync(f, /<meta name="robots"/.test(h) ? h : noindex(h));
   }
-  console.log('Dizine alma ölçütü: ' + say.ulke + ' ülke ve ' + say.sehir + ' şehir rehberi ölçüldü, ' + zayif.length + ' tanesi kendi metni az olduğu için noindex' +
+  console.log('Dizine alma ölçütü: ' + say.ulke + ' ülke ve ' + say.sehir + ' şehir rehberi, ' + say.kalip + ' kalıp sayfa ölçüldü, ' + zayif.length + ' tanesi kendi metni az olduğu için noindex' +
     (zayif.length ? ': ' + zayif.map(z => z.join(' ')).join(', ') : '') + ' (en az ülke ' + OLCUT.ulke + ', şehir ' + OLCUT.sehir + ' kelime)');
 };
 
@@ -303,4 +325,5 @@ const modulMetni = () => {
   // Onda birinden çoğu çizilemiyorsa sorun tek tek sayfalarda değildir: içeriksiz site yayınlanmaz, eskisi yayında kalır.
   if (bos.length * 10 > is.length) { console.log('::error::Ön çizim sayfaların onda birinden çoğunda başarısız, yayın durduruldu (dizin.js)'); process.exit(1); }
   olc();
+  eskiHarita();
 })().catch(e => { console.error(e); process.exit(1); });

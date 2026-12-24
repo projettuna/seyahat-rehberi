@@ -30,12 +30,16 @@ def degis(a, b, n=1):
     assert s.count(a) == n, (s.count(a), a[:80])
     s = s.replace(a, b)
 if B in s:
-    s = s[:s.index(B)] + kod + s[s.index(S) + len(S):]
+    # Blokta elle eklenmiş kod da var (UCR, ucrK…): yalnız ilk satırdaki BILET tablosu yenilenir.
+    i = s.index(B); j = s.index('\n', i)
+    assert s[i:j].startswith(B + 'const BILET = {') and s[i:j].endswith('};'), s[i:i+40]
+    s = s[:i] + kod[:kod.index('\n')] + s[j:]
 else:
     a = 'const gq = b =>'; assert s.count(a) == 1
     s = s.replace(a, kod + '\n' + a)
 # şehir ve ülke sayfasındaki "Gezilecek yerler" kartları
-degis("""</p>'+zmap(x)+srcA(x.kaynak, x.kontrol, fgun(x))+'</li>').join("")+'</ol>'""",
+# yeni tasarımda kart kodu değişti; bilet satırı zaten bağlıysa yalnız tablo yenilenir
+if 'biletK(x, iso)' not in s: degis("""</p>'+zmap(x)+srcA(x.kaynak, x.kontrol, fgun(x))+'</li>').join("")+'</ol>'""",
       """</p>'+zmap(x)+biletK(x, iso)+srcA(x.kaynak, x.kontrol, fgun(x))+'</li>').join("")+'</ol>'""", 2)
 open(V, 'w', encoding='utf-8').write(s)
 print('ok', V, len(D), 'yer,', sum('r' in x for x in D.values()), 'resmî bilet sayfası')

@@ -138,6 +138,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-wi
 
 <script>
 "use strict";
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 // Arayüz metinleri. {n},{m},{c} yer tutucu. Seviye adları (lv) tavsiye modülüyle aynı.
 const UI = {
@@ -437,7 +438,7 @@ function feedFor(t){
   return FEED.kayitlar.filter(k => (k.ulke||[]).some(u => u==="*" || cs.includes(u)) && (!k.kitle || k.kitle==="hepsi" || k.kitle===t.kim) && (!k.ulasim || k.ulasim.includes(t.ulasim)) && (!k.bitis || k.bitis >= t.bas))
     .sort((a,b) => (b.tarih||"").localeCompare(a.tarih||""));
 }
-const srcLine = (u, ad, chk) => '<div class="src">'+(u?'<span>'+esc(U("src"))+': <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(ad || host(u))+'</a></span>':'')+(chk?'<span>'+esc(U("chk"))+': '+esc(dfmt(chk))+'</span>':'')+'</div>';
+const srcLine = (u, ad, chk) => '<div class="src">'+(u?'<span>'+esc(U("src"))+IKI()+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(ad || host(u))+'</a></span>':'')+(chk?'<span>'+esc(U("chk"))+IKI()+esc(dfmt(chk))+'</span>':'')+'</div>';
 const go = h => '<a href="'+SITE+h+'" data-rehber="'+h+'" target="_top">'+esc(U("open"))+' →</a>';
 
 function secNew(t){
@@ -452,7 +453,7 @@ function secVize(t){
     const v = D.vg.u[t.vat];
     if (t.vat === "TR") h = '<div class="al ok"><b>'+esc(U("trSelf"))+'</b></div>';
     else if (!v) h = '<div class="al"><p>'+esc(U("noVize"))+'</p>'+srcLine(D.vg.kaynak, null, D.vg.son)+'</div>';
-    else { warn = v[0] !== "vizesiz"; h = '<div class="al '+(warn?"warn":"ok")+'"><b>'+esc(cname("TR"))+': '+esc(U("vs")[v[0]]||v[0])+'</b><details class="ot"><summary>'+esc(U("offTxt"))+'</summary><p lang="en" dir="ltr">'+esc(v[1])+'</p></details>'+(v[0].indexOf("evize")>=0?'<div class="src"><a href="'+esc(D.vg.evize)+'" target="_blank" rel="noopener">evisa.gov.tr</a></div>':'')+srcLine(D.vg.kaynak, null, D.vg.son)+'</div>'; }
+    else { warn = v[0] !== "vizesiz"; h = '<div class="al '+(warn?"warn":"ok")+'"><b>'+esc(cname("TR"))+IKI()+esc(U("vs")[v[0]]||v[0])+'</b><details class="ot"><summary>'+esc(U("offTxt"))+'</summary><p lang="en" dir="ltr">'+esc(v[1])+'</p></details>'+(v[0].indexOf("evize")>=0?'<div class="src"><a href="'+esc(D.vg.evize)+'" target="_blank" rel="noopener">evisa.gov.tr</a></div>':'')+srcLine(D.vg.kaynak, null, D.vg.son)+'</div>'; }
     h += '<div class="src">'+go("#vize-giris")+'</div>';
   } else if (t.kim === "x") {
     const pv = ppVeri(t.vat), all = [t.ulke].concat(t.via||[]);
@@ -464,12 +465,12 @@ function secVize(t){
       const k = ((pv.ix.kaynaklar||{})[ph.kaynak]||[])[0] || {};
       // Koşul notu (ör. "yalnız çipli pasaport") her zaman gösterilir; dilde yoksa İngilizcesi, o da yoksa Türkçesi (lang ile).
       const n = ph.not || {}, nl = n[L] ? L : n.en ? "en" : n.tr ? "tr" : null;
-      return '<div class="al '+(w?"warn":"ok")+'"><b>'+esc(cname(c))+': '+esc(U("vs")[ph.durum]||ph.durum)+(ph.sure?' · '+esc(String(ph.sure)):'')+'</b>'+(nl?'<p'+(nl!==L?' lang="'+nl+'"':'')+'>'+esc(n[nl])+'</p>':'')+srcLine(k.url, (L !== "tr" && k.ad_en) || k.ad, pv.j.son_kontrol)+'</div>'; }).join("");
+      return '<div class="al '+(w?"warn":"ok")+'"><b>'+esc(cname(c))+IKI()+esc(U("vs")[ph.durum]||ph.durum)+(ph.sure?' · '+esc(String(ph.sure)):'')+'</b>'+(nl?'<p'+(nl!==L?' lang="'+nl+'"':'')+'>'+esc(n[nl])+'</p>':'')+srcLine(k.url, (L !== "tr" && k.ad_en) || k.ad, pv.j.son_kontrol)+'</div>'; }).join("");
   } else {
     const all = [t.ulke].concat(t.via||[]);
     h = all.map(c => { const v = D.vt.u[c]; if (!v) return '<div class="al"><b>'+esc(cname(c))+'</b><p>'+esc(U("noVize"))+'</p>'+srcLine(D.vt.kaynak, null, D.vt.son)+'</div>';
       const w = v[0] !== "vizesiz"; if (w) warn++;
-      return '<div class="al '+(w?"warn":"ok")+'"><b>'+esc(cname(c))+': '+esc(U("vs")[v[0]]||v[0])+(v[1]?' · '+esc(v[1]):'')+'</b><details class="ot"><summary>'+esc(U("offTxt"))+'</summary><p lang="tr">'+esc(v[2])+'</p></details>'+srcLine(D.vt.kaynak, null, D.vt.son)+'</div>'; }).join("");
+      return '<div class="al '+(w?"warn":"ok")+'"><b>'+esc(cname(c))+IKI()+esc(U("vs")[v[0]]||v[0])+(v[1]?' · '+esc(v[1]):'')+'</b><details class="ot"><summary>'+esc(U("offTxt"))+'</summary><p lang="tr">'+esc(v[2])+'</p></details>'+srcLine(D.vt.kaynak, null, D.vt.son)+'</div>'; }).join("");
     h += '<div class="src">'+go("#vize")+'</div>';
   }
   return ['sVize', warn ? (warn===true?1:warn) : 0, warn ? "w" : "", h, !!warn];
@@ -485,7 +486,7 @@ function secTav(t){
     const r = ["us","uk","de","ca"].filter(g => { const l = lev(g, o[g]); return l && l[1]===3; }).length;
     return '<div class="al '+(r?"risk":"")+'"><b>'+esc(cname(c))+'</b>'+(r?'<p>'+esc(U("warnN",{n:r}))+'</p>':'')+'<ul class="govs">'+rows+'</ul></div>';
   }).join("");
-  return ['sTav', red || any, red ? "hot" : any ? "w" : "", h + '<div class="src"><span>'+esc(U("chk"))+': '+esc(dfmt(D.tv.son))+'</span>'+go("#tavsiye")+'</div>', red > 0];
+  return ['sTav', red || any, red ? "hot" : any ? "w" : "", h + '<div class="src"><span>'+esc(U("chk"))+IKI()+esc(dfmt(D.tv.son))+'</span>'+go("#tavsiye")+'</div>', red > 0];
 }
 function secHava(t){
   const cs = tripCountries(t), M = D.h ? (D.h.metin[L] || D.h.metin.en) : null, K = D.h ? D.h.kaynaklar : {};
@@ -551,7 +552,7 @@ function secList(t){
   const n = vis.filter(m => dn[m.id]).length;
   const h = '<ul class="todo">'+vis.map(m => { const tt = T[m.id] || K.metin.en[m.id]; if (!tt) return ""; const on = !!dn[m.id];
     const src = m.kaynak.map(k => { const [ad,u] = K.kaynaklar[k]; return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(L==="tr"?ad:host(u))+'</a>'; }).join(" · ");
-    return '<li class="'+(on?"ok":"")+'"><input type="checkbox" id="c-'+t.id+'-'+m.id+'" data-trip="'+t.id+'" data-m="'+m.id+'"'+(on?" checked":"")+'><label for="c-'+t.id+'-'+m.id+'">'+esc(tt[0])+'<span class="tag '+m.tur+'">'+esc((K.metin[L]||K.metin.en)._ui[m.tur])+'</span></label><p>'+esc(tt[1])+'</p>'+(src?'<div class="src"><span>'+esc(U("src"))+': '+src+'</span></div>':'')+'</li>'; }).join("")+'</ul>';
+    return '<li class="'+(on?"ok":"")+'"><input type="checkbox" id="c-'+t.id+'-'+m.id+'" data-trip="'+t.id+'" data-m="'+m.id+'"'+(on?" checked":"")+'><label for="c-'+t.id+'-'+m.id+'">'+esc(tt[0])+'<span class="tag '+m.tur+'">'+esc((K.metin[L]||K.metin.en)._ui[m.tur])+'</span></label><p>'+esc(tt[1])+'</p>'+(src?'<div class="src"><span>'+esc(U("src"))+IKI()+src+'</span></div>':'')+'</li>'; }).join("")+'</ul>';
   return ['sList', vis.length - n, vis.length - n ? "" : "", h, false];
 }
 function countdown(t){
@@ -564,7 +565,7 @@ function countdown(t){
 function tripCard(t, first, temp){
   const [cc, ct] = t.id === "loc" ? ["", ""] : countdown(t);
   const dest = cname(t.ulke || "TR");
-  const meta = t.id === "loc" ? (t.vat ? U("nat") + ": " + cname(t.vat) : "") : (t.bas ? dfmt(t.bas) + (t.bit ? " – " + dfmt(t.bit) : "") : "") + " · " + U(t.ulasim) + (t.no ? " " + t.no : "") + (t.ap && t.ap !== "-" ? " · " + t.ap + (t.saat ? " " + t.saat : "") : "") + (t.via && t.via.length ? " · " + t.via.map(cname).join(", ") : "") + (t.vat && t.vat !== "TR" ? " · " + cname(t.vat) : "");
+  const meta = t.id === "loc" ? (t.vat ? U("nat") +IKI()+ cname(t.vat) : "") : (t.bas ? dfmt(t.bas) + (t.bit ? " – " + dfmt(t.bit) : "") : "") + " · " + U(t.ulasim) + (t.no ? " " + t.no : "") + (t.ap && t.ap !== "-" ? " · " + t.ap + (t.saat ? " " + t.saat : "") : "") + (t.via && t.via.length ? " · " + t.via.map(cname).join(", ") : "") + (t.vat && t.vat !== "TR" ? " · " + cname(t.vat) : "");
   const secs = [secNew(t), secUcus(t), t.vat ? secVize(t) : null, secTav(t), secHava(t), secYol(t), t.kim ? secList(t) : null].filter(Boolean);
   return '<article class="card trip" data-id="'+t.id+'"><header><h2>'+esc(dest)+'</h2>'+(ct?'<span class="cd '+cc+'">'+esc(ct)+'</span>':'')+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+
     (temp ? '' : '<div class="acts"><button class="btn sm ghost" data-edit="'+t.id+'" type="button">'+esc(U("edit"))+'</button><button class="btn sm ghost" data-del="'+t.id+'" type="button">'+esc(U("del"))+'</button></div>')+'</header>'+

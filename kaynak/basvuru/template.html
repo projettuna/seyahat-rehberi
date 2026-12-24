@@ -104,6 +104,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const DATA = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const gen = w => { const v = (w.match(/[aeıioöuü]/gi)||["a"]).pop().toLowerCase(); const e = {a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v]; return w + "'" + (/[aeıioöuü]$/i.test(w) ? "n" : "") + e; };
@@ -149,7 +150,7 @@ function viewCountry(u){
   ${u.ek_uyari ? `<div class="note"><p>${esc(u.ek_uyari)}</p></div>` : ""}
   <div class="card"><h3>Resmî alan adları</h3>
     <p class="intro">Bu ülkenin vize işlerinde kullanılan resmî adresler. Alt alan adları da kapsanır (ör. visa.vfsglobal.com). Bunların dışındaki siteler resmî kanal değildir.</p>
-    <ul class="dl">${u.alanlar.map(a => `<li><span><span class="dom"><b>${esc(a.alan)}</b></span> · ${esc(a.kurum)}</span>${a.not ? `<span class="ok">${esc(a.not)}</span>` : ""}<span class="ok">${DURUM[a.durum]||esc(a.durum)}: ${ext(a.kaynak.url, a.kaynak.ad)}</span></li>`).join("")}</ul>
+    <ul class="dl">${u.alanlar.map(a => `<li><span><span class="dom"><b>${esc(a.alan)}</b></span> · ${esc(a.kurum)}</span>${a.not ? `<span class="ok">${esc(a.not)}</span>` : ""}<span class="ok">${DURUM[a.durum]||esc(a.durum)}${IKI()}${ext(a.kaynak.url, a.kaynak.ad)}</span></li>`).join("")}</ul>
     <p class="src">Bir adresten emin değil misiniz? ${ext(VERIFIER,"Bu site resmî mi?")} aracında sorgulayın.</p>
   </div>
   <div class="card"><h3>Türk vatandaşları için vize durumu</h3>

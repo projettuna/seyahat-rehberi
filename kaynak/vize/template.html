@@ -147,6 +147,7 @@ a{color:var(--link)}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const TR = __TR__;
 const GI = __GIRIS__;
 const PT = __PT__;
@@ -180,7 +181,7 @@ const srcName = k => TX().srcN[k] || "";
 function ptTable(u){
   const t = PTM[u.iso]; if (!t) return "";
   return `<div class="pt-cap">${TX().cap}</div><table class="pt"><tbody>${PTYPES.map(k => { const v = t[k], d = k==="umuma" ? u.durum : v.durum;
-    return `<tr><th scope="row"><i class="c-${PRENK[k]}" style="width:9px;height:12px;display:inline-block;border-radius:2px;margin-inline-end:6px"></i>${esc(ptAd(k))}</th><td><span class="pill p-${d}">${TX().TL[d]}</span>${v.not?`<small>${esc(ptNot(v.not))}</small>`:""}${v.kaynak?`<small>${TX().src}: ${esc(srcName(v.kaynak))}</small>`:""}</td></tr>`; }).join("")}</tbody></table>`;
+    return `<tr><th scope="row"><i class="c-${PRENK[k]}" style="width:9px;height:12px;display:inline-block;border-radius:2px;margin-inline-end:6px"></i>${esc(ptAd(k))}</th><td><span class="pill p-${d}">${TX().TL[d]}</span>${v.not?`<small>${esc(ptNot(v.not))}</small>`:""}${v.kaynak?`<small>${TX().src}${IKI()}${esc(srcName(v.kaynak))}</small>`:""}</td></tr>`; }).join("")}</tbody></table>`;
 }
 function renderPtype(){
   document.getElementById("ptype").innerHTML = PTYPES.map(k => `<button data-k="${k}" aria-pressed="${ptype===k}"><i class="c-${PRENK[k]}"></i>${esc(ptAd(k))} <span style="color:var(--muted)">(${esc(ptRenk(k))})</span></button>`).join("");
@@ -195,7 +196,7 @@ function renderPtype(){
   n.innerHTML = `<b>${esc(X.pp(ptAd(ptype), ptRenk(ptype)))}</b><p>${esc(ptKim(ptype))}</p>
     <p><b style="display:inline">${X.sumL}</b> ${esc(X.sum(muaf, gerekli, sv))}</p>
     <p><b style="display:inline">${X.noL}</b> ${esc(X.no(c.bilgi_yok||0))}</p>
-    <p class="src">${X.srcs}: <a href="${K.mfa.url}" target="_blank" rel="noopener">${esc(tr?K.mfa.ad:X.mfaN)}</a> · ${X.cmp} <a href="${K.ab.url}" target="_blank" rel="noopener">${esc(tr?K.ab.ad:X.abN)}</a> (${esc(tr?K.ab.not:X.abNot)}) · <a href="${PT.kanun.url}" target="_blank" rel="noopener">${esc(tr?PT.kanun.ad:X.kanunN)}</a> · ${X.checked} ${dt(PT.son_kontrol)}. ${esc(tr?PT.renk_notu:X.renkN)}</p>`;
+    <p class="src">${X.srcs}${IKI()}<a href="${K.mfa.url}" target="_blank" rel="noopener">${esc(tr?K.mfa.ad:X.mfaN)}</a> · ${X.cmp} <a href="${K.ab.url}" target="_blank" rel="noopener">${esc(tr?K.ab.ad:X.abN)}</a> (${esc(tr?K.ab.not:X.abNot)}) · <a href="${PT.kanun.url}" target="_blank" rel="noopener">${esc(tr?PT.kanun.ad:X.kanunN)}</a> · ${X.checked} ${dt(PT.son_kontrol)}. ${esc(tr?PT.renk_notu:X.renkN)}</p>`;
 }
 function renderTurk(){
   const X = TX(), q = norm(document.getElementById("tq").value.trim());
@@ -217,7 +218,7 @@ function setTurk(){
   const q = document.getElementById("tq"); q.placeholder = X.q; q.setAttribute("aria-label", X.qa);
   document.getElementById("tchips").setAttribute("aria-label", X.fl);
   const g = X.gr;
-  document.getElementById("grbox").innerHTML = `<b>${esc(g.t)}</b><p>${esc(g.p)}</p><p><b style="display:inline">${esc(g.islL)}</b> ${esc(g.isl)}</p><p><b style="display:inline">${esc(g.durL)}</b> ${esc(g.dur)}</p><p class="src">${esc(g.warn)} ${X.src}: <a href="${GR_URL}" target="_blank" rel="noopener">${esc(g.srcA)}</a> · ${X.checked} ${dt(GR_CHECK)}.</p>`;
+  document.getElementById("grbox").innerHTML = `<b>${esc(g.t)}</b><p>${esc(g.p)}</p><p><b style="display:inline">${esc(g.islL)}</b> ${esc(g.isl)}</p><p><b style="display:inline">${esc(g.durL)}</b> ${esc(g.dur)}</p><p class="src">${esc(g.warn)} ${X.src}${IKI()}<a href="${GR_URL}" target="_blank" rel="noopener">${esc(g.srcA)}</a> · ${X.checked} ${dt(GR_CHECK)}.</p>`;
   const a = `<a href="${TR.kaynak}" target="_blank" rel="noopener">${tr ? esc(TR.kaynak_adi)+", " : ""}`;
   document.getElementById("tsrc").innerHTML = `${X.src}: ` + esc(X.tsrc).replace("{a}", a).replace("{/a}", "</a>").replace("{d}", dt(TR.son_kontrol)) + " " + esc(tr ? TR.genel_not.replace(/^Açıklamalar:\s*/,"") : X.gen);
   renderPtype(); renderTurk();
@@ -328,7 +329,7 @@ function setLang(l){
   document.getElementById("gwarn").innerHTML = U.warn.replace("www.evisa.gov.tr", '<a href="https://www.evisa.gov.tr" target="_blank" rel="noopener">www.evisa.gov.tr</a>');
   document.getElementById("gq").placeholder = U.q; document.getElementById("gq").setAttribute("aria-label", U.q);
   document.getElementById("gnotes").innerHTML = `<b dir="${l==="ar"?"rtl":"ltr"}" lang="${l}">${esc(U.notes)}</b>` + GI.genel_notlar_en.map(n=>`<p>${linkify(n)}</p>`).join("");
-  document.getElementById("gsrc").innerHTML = `${U.src}: <a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${dt(GI.son_kontrol)}`;
+  document.getElementById("gsrc").innerHTML = `${U.src}${IKI()}<a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${dt(GI.son_kontrol)}`;
   renderGiris();
 }
 function renderGiris(){

@@ -201,7 +201,7 @@ for s in SEH:
     if s['id'] == 'amsterdam': s['k'] = s['k'] + [{'ad': 'GVB: Tarieven', 'url': 'https://www.gvb.nl/tarieven'}]
     if s['id'] == 'budapeste': s['k'] = s['k'] + [{'ad': 'Hungarian Parliament: Admission fees (1.1.2026)', 'url': 'https://parlament.jegymester.hu/docs/parlament/2021/hungarian_parliament_admission_fees_01012026.pdf'}]
     if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': "Musée d'Orsay: Tarifs", 'url': 'https://www.musee-orsay.fr/fr/visite/tarifs'}]
-    if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': 'La tour Eiffel: 2027 rates (from 11.1.2027)', 'url': 'https://www.toureiffel.paris/sites/default/files/2026-10/tarifs_2027_en.pdf'}]
+    if s['id'] == 'paris': s['k'] = s['k'] + [{'ad': 'La tour Eiffel: 2027 rates (from 11 Jan 2027)', 'url': 'https://www.toureiffel.paris/sites/default/files/2026-10/tarifs_2027_en.pdf'}]
     for y in s['y']:
         if len(y) == 4: y.append(None)
 EXP = dict(x.split('=') for x in '''paris=H2Vj38s londra=dkawwkh roma=saOSmab barselona=gon91qn amsterdam=KCEiSCM prag=bZiNT3M viyana=UU1N0tU berlin=Gl04Cf6 lizbon=DtsXgB6 madrid=ieJ2bgb budapeste=CnEQJMH atina=JFzj9lH istanbul=yZhNVlK dublin=Jj44tRE floransa=xowrwwY'''.split())  # Expedia Creator kısa adresleri, şehir şehir (22.12.2026)

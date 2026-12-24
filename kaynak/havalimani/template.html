@@ -87,6 +87,7 @@ a{color:var(--link);overflow-wrap:anywhere}
   </main>
 </div>
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T = {
@@ -126,7 +127,7 @@ function calc(){
   const a = D.havalimanlari[AP], el = document.getElementById("out");
   if (!DEP) { el.innerHTML = ""; return; }
   const [h, m] = DEP.split(":").map(Number), t = (h*60 + m - a.onerilen_varis_dk[TYP] + 1440) % 1440;
-  el.innerHTML = `${esc(U("res"))}: <b>${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</b>`;
+  el.innerHTML = `${esc(U("res"))}${IKI()}<b>${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</b>`;
 }
 function card(){
   const a = D.havalimanlari[AP], u = a.resmi_ucus_durumu_url || {};
@@ -137,7 +138,7 @@ function card(){
    <div class="calc"><div class="f"><label>${esc(U("dep"))}<input id="dep" type="time" value="${esc(DEP)}"></label><label>${esc(U("typ"))}<select id="typ"><option value="dis"${TYP==="dis"?" selected":""}>${esc(U("dis"))} · ${esc(rng(a,"dis"))}</option><option value="ic"${TYP==="ic"?" selected":""}>${esc(U("ic"))} · ${esc(rng(a,"ic"))}</option></select></label></div><div class="res" id="out" aria-live="polite"></div><p class="sub">${esc(U("calcnote"))}</p></div>
    <ul class="links">${L2.map(([k,x]) => `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(U(k))}<small>${esc(host(x))}</small></a></li>`).join("")}${a.cagri_merkezi?`<li><a href="tel:${esc(a.cagri_merkezi.replace(/\s/g,""))}">${esc(U("call"))}<small>${esc(a.cagri_merkezi)}</small></a></li>`:""}</ul>
    ${notes.length?`<div><b>${esc(U("notes"))}</b><ul class="notes">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
-   <p class="src">${esc(U("src"))}: ${a.kaynak.map(([ad,x]) => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(L==="tr" ? ad : host(x))}</a>`).join(" · ")} · ${esc(U("chk"))} ${dt(a.son_kontrol)}</p>`;
+   <p class="src">${esc(U("src"))}${IKI()}${a.kaynak.map(([ad,x]) => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(L==="tr" ? ad : host(x))}</a>`).join(" · ")} · ${esc(U("chk"))} ${dt(a.son_kontrol)}</p>`;
   document.getElementById("dep").addEventListener("input", e => { DEP = e.target.value; calc(); });
   document.getElementById("typ").addEventListener("change", e => { TYP = e.target.value; card(); });
   calc();

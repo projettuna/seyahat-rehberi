@@ -136,6 +136,7 @@ a{color:var(--link);overflow-wrap:anywhere}
   </main>
 </div>
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 const SITE = "https://verotrip.com/";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -155,7 +156,7 @@ function yerEn(c){ if (T.en._yer[c]) return T.en._yer[c] + " " + T.tr._yer[c]; t
 function notices(){
   const q = fold(Q.trim());
   const rows = D.cdc.filter(n => !q || fold([T[L]._h[n.h], T.en._h[n.h], T.tr._h[n.h], n.bolge, ...n.yer.map(yerAd), ...n.yer.map(yerEn)].join(" ")).includes(q));
-  const li = rows.map(n => `<li class="nt"><span class="lv lv${n.lv}" title="${esc(U("lvl"))} ${n.lv}">${n.lv}</span><b>${esc(T[L]._h[n.h])}: ${esc(n.yer.map(yerAd).join(", "))}${n.bolge?` <span class="w">(${esc(n.bolge)})</span>`:""}</b><span class="w">${esc(U("lvl"))} ${n.lv}: <i>${esc(T[L]._lv[n.lv])}</i> · ${esc(U("tarih"))}: ${dt(n.t)}</span></li>`).join("");
+  const li = rows.map(n => `<li class="nt"><span class="lv lv${n.lv}" title="${esc(U("lvl"))} ${n.lv}">${n.lv}</span><b>${esc(T[L]._h[n.h])}${IKI()}${esc(n.yer.map(yerAd).join(", "))}${n.bolge?` <span class="w">(${esc(n.bolge)})</span>`:""}</b><span class="w">${esc(U("lvl"))} ${n.lv}: <i>${esc(T[L]._lv[n.lv])}</i> · ${esc(U("tarih"))}${IKI()}${dt(n.t)}</span></li>`).join("");
   return `<div class="cnt" aria-live="polite">${esc(U("say").replace("{n}", rows.length))}</div>` + (li ? `<ul class="nl">${li}</ul>` : `<div class="empty">${esc(U("bos"))}</div>`);
 }
 function render(){
@@ -165,7 +166,7 @@ function render(){
     const [t, d] = T[L][m.id];
     const src = m.kaynak.map(x => { const [ad,u] = D.kaynaklar[x]; return `<a href="${u}" target="_blank" rel="noopener">${esc(L==="tr"?ad:host(u))}</a>`; }).join(" · ");
     const go = m.rehber ? `<a href="${SITE}${m.rehber}" data-rehber="${m.rehber}" target="_top">${esc(U("open"))} →</a>` : "";
-    const meta = (src ? `<span>${esc(U("src"))}: ${src}</span>` : "") + go;
+    const meta = (src ? `<span>${esc(U("src"))}${IKI()}${src}</span>` : "") + go;
     const box = m.id === "cdc" ? `<div class="cdcbox"><p class="src" style="margin:0">${esc(U("cdcnot"))}</p><div class="search"><input id="q" type="search" autocomplete="off" placeholder="${esc(U("ara"))}" aria-label="${esc(U("ara"))}" value="${esc(Q)}"></div><div id="nots">${notices()}</div></div>` : "";
     return `<li class="it"><div class="t"><b>${esc(t)}</b><span class="tag ${m.tur}">${esc(U(m.tur))}</span></div><p>${esc(d)}</p>${meta?`<div class="src">${meta}</div>`:""}${box}</li>`;
   }).join("");
@@ -178,7 +179,7 @@ function setLang(l){
   document.getElementById("lang").value = l;
   ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U(k));
   document.getElementById("tabs").setAttribute("aria-label", U("h1"));
-  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p>`;
+  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p>`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));

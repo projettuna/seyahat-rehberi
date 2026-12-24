@@ -109,6 +109,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const UI = {
@@ -165,7 +166,7 @@ function setLang(l){
   ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U[k]);
   document.getElementById("langlbl").textContent = U.lang;
   document.getElementById("chips").setAttribute("aria-label", U.all);
-  document.getElementById("src").innerHTML = `${U.note} ${U.abroad}<br>${U.src}: <a href="${src.url}" target="_blank" rel="noopener">${esc(SRCN[l]||src.ad)}</a> · ${U.checked} ${dt(D.son_kontrol)}.`;
+  document.getElementById("src").innerHTML = `${U.note} ${U.abroad}<br>${U.src}${IKI()}<a href="${src.url}" target="_blank" rel="noopener">${esc(SRCN[l]||src.ad)}</a> · ${U.checked} ${dt(D.son_kontrol)}.`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));

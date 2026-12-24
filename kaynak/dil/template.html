@@ -115,6 +115,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const EB = D.kaynaklar.eb, AES = D.kaynaklar.aes;
@@ -201,7 +202,7 @@ const dt = s => new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medi
 const cmp = (a,b) => ad(a.iso).localeCompare(ad(b.iso), L);
 function bars(rows, key, note){
   return `<ul class="bars">${rows.map(u => { const v = u[key]; const n = note && u[note] ? ` <small title="${esc(U(u[note])||"")}">${u[note]}</small>` : "";
-    return `<li class="bar${u.iso==="TR"?" tr":""}" title="${esc(ad(u.iso))}: ${pct(v)}"><span class="n">${esc(ad(u.iso))}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v}%"></span></span><span class="v">${pct(v)}${n}</span></li>`; }).join("")}</ul>`;
+    return `<li class="bar${u.iso==="TR"?" tr":""}" title="${esc(ad(u.iso))}${IKI()}${pct(v)}"><span class="n">${esc(ad(u.iso))}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v}%"></span></span><span class="v">${pct(v)}${n}</span></li>`; }).join("")}</ul>`;
 }
 function viewEn(){
   const K = "eb_ingilizce_ana_dil_dahil";
@@ -211,10 +212,10 @@ function viewEn(){
   const note = U("enN").replace("{ief}", ie.eb_ingilizce).replace("{mtf}", mt.eb_ingilizce);
   const srcName = L==="tr" ? EB.ad : EBN;
   return `<section><h2>${esc(U("enT"))}</h2><p class="intro">${esc(U("enI"))}</p></section>
-  <div class="hero"><div class="tile"><b>${pct(EB.ab27[K])}</b><span>${esc(U("avg"))}</span></div><div class="tile"><b>${pct(top[K])}</b><span>${esc(U("top"))}: ${esc(ad(top.iso))}</span></div><div class="tile"><b>${pct(low[K])}</b><span>${esc(U("low"))}: ${esc(ad(low.iso))}</span></div></div>
+  <div class="hero"><div class="tile"><b>${pct(EB.ab27[K])}</b><span>${esc(U("avg"))}</span></div><div class="tile"><b>${pct(top[K])}</b><span>${esc(U("top"))}${IKI()}${esc(ad(top.iso))}</span></div><div class="tile"><b>${pct(low[K])}</b><span>${esc(U("low"))}${IKI()}${esc(ad(low.iso))}</span></div></div>
   ${bars(rows, K)}
   <div class="note"><p>${esc(note)}</p></div>
-  <div class="method"><p>${esc(U("src"))}: <a href="${EB.url}" target="_blank" rel="noopener">${esc(srcName)}</a>, <a href="${EB.veri}" target="_blank" rel="noopener">${esc(U("tables"))}</a> (EBs540_Vol_A.xlsx, D48).</p><p>${esc(U("ebS"))} ${esc(U("noTr"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p></div>`;
+  <div class="method"><p>${esc(U("src"))}${IKI()}<a href="${EB.url}" target="_blank" rel="noopener">${esc(srcName)}</a>, <a href="${EB.veri}" target="_blank" rel="noopener">${esc(U("tables"))}</a> (EBs540_Vol_A.xlsx, D48).</p><p>${esc(U("ebS"))} ${esc(U("noTr"))} ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p></div>`;
 }
 function viewAes(){
   const rows = D.ulkeler.filter(u => u.aes_yabanci_dil != null).sort((a,b) => b.aes_yabanci_dil - a.aes_yabanci_dil || cmp(a,b));
@@ -223,7 +224,7 @@ function viewAes(){
   return `<section><h2>${esc(U("aesT"))}</h2><p class="intro">${esc(U("aesI"))}</p></section>
   <div class="hero"><div class="tile"><b>${pct(tr.aes_yabanci_dil)}</b><span>${esc(ad("TR"))}</span></div><div class="tile"><b>${pct(AES.ab27)}</b><span>${esc(U("avg"))}</span></div></div>
   ${bars(rows, "aes_yabanci_dil", "aes_not")}
-  <div class="method"><p>${esc(U("src"))}: <a href="${AES.url}" target="_blank" rel="noopener">${esc(srcName)}</a>, ${esc(U("upd"))} ${dt(AES.guncelleme)}.</p><p>b: ${esc(U("b"))}. u: ${esc(U("u"))}. ${esc(U("miss"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p></div>`;
+  <div class="method"><p>${esc(U("src"))}${IKI()}<a href="${AES.url}" target="_blank" rel="noopener">${esc(srcName)}</a>, ${esc(U("upd"))} ${dt(AES.guncelleme)}.</p><p>b: ${esc(U("b"))}. u: ${esc(U("u"))}. ${esc(U("miss"))} ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p></div>`;
 }
 function route(){
   const k = (location.hash||"").slice(1) === "yabanci" ? "yabanci" : "ingilizce";

@@ -129,6 +129,7 @@ a{color:var(--link);overflow-wrap:anywhere}
   </main>
 </div>
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const D = __DATA__;
 const SITE = "https://verotrip.com/";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -149,7 +150,7 @@ function render(){
     const [t, d] = T[L][m.id];
     const src = m.kaynak.map(x => { const [ad,u] = D.kaynaklar[x]; return `<a href="${u}" target="_blank" rel="noopener">${esc(L==="tr"?ad:host(u))}</a>`; }).join(" · ");
     const go = m.rehber ? `<a href="${SITE}${m.rehber}" data-rehber="${m.rehber}" target="_top">${esc(U("open"))} →</a>` : "";
-    const meta = (src ? `<span>${esc(U("src"))}: ${src}</span>` : "") + go;
+    const meta = (src ? `<span>${esc(U("src"))}${IKI()}${src}</span>` : "") + go;
     return `<li class="it"><div class="t"><b>${esc(t)}</b><span class="tag ${m.tur}">${esc(U(m.tur))}</span></div><p>${esc(d)}</p>${m.id==="mgm"?LABELS():""}${meta?`<div class="src">${meta}</div>`:""}</li>`;
   }).join("");
 }
@@ -159,7 +160,7 @@ function setLang(l){
   document.getElementById("lang").value = l;
   ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U(k));
   document.getElementById("tabs").setAttribute("aria-label", U("h1"));
-  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${esc(U("chk"))}: ${dt(D.son_kontrol)}.</p>`;
+  document.getElementById("method").innerHTML = `<p>${esc(U("m1"))} ${esc(U("chk"))}${IKI()}${dt(D.son_kontrol)}.</p>`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));

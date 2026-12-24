@@ -131,6 +131,7 @@ a{color:var(--link);overflow-wrap:anywhere}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const YD = __YD__;
 const TY = __TY__;
 const nbh = s => String(s).replace(/(\p{L})-(?=\p{L})/gu, "$1\u2011");
@@ -168,7 +169,7 @@ function setYD(){
   const q = document.getElementById("yq"); q.placeholder = Y.q; q.setAttribute("aria-label", Y.qa);
   document.getElementById("ychips").setAttribute("aria-label", Y.fl);
   const U = UI[L]||UI.en, cnt = Y.cnt.replace("{u}", YD.ulke_sayisi).replace("{t}", YD.temsilcilik_sayisi);
-  document.getElementById("ysrc").innerHTML = `${U.src}: <a href="${YD.kaynak}" target="_blank" rel="noopener">${esc(Y.srcn||YD.kaynak_adi)}</a> · ${esc(cnt)} · ${U.checked} ${tarih(YD.son_kontrol)}.`;
+  document.getElementById("ysrc").innerHTML = `${U.src}${IKI()}<a href="${YD.kaynak}" target="_blank" rel="noopener">${esc(Y.srcn||YD.kaynak_adi)}</a> · ${esc(cnt)} · ${U.checked} ${tarih(YD.son_kontrol)}.`;
   renderYD();
 }
 function renderYD(){
@@ -282,7 +283,7 @@ function setLang(l){
   const q = document.getElementById("tq"); q.placeholder = U.q; q.setAttribute("aria-label", U.q);
   const sel = document.getElementById("tcity"); sel.setAttribute("aria-label", U.all);
   sel.innerHTML = `<option value="">${esc(U.all)}</option>` + CITIES.map(([c,n])=>`<option value="${esc(c)}"${c===city?" selected":""}>${esc(c)} (${n})</option>`).join("");
-  document.getElementById("tsrc").innerHTML = `${U.src}: <a href="${TY.kaynak}" target="_blank" rel="noopener">${esc(TY.kaynak_adi)}</a> · ${U.checked} ${tarih(TY.son_kontrol)}. ${esc(U.note)}`;
+  document.getElementById("tsrc").innerHTML = `${U.src}${IKI()}<a href="${TY.kaynak}" target="_blank" rel="noopener">${esc(TY.kaynak_adi)}</a> · ${U.checked} ${tarih(TY.son_kontrol)}. ${esc(U.note)}`;
   renderTY(); setYD();
 }
 function renderTY(){

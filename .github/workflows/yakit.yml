@@ -1,9 +1,10 @@
-# Yol yakıt fiyatları: AB bülteni perşembe çıkar. Yeni bülten varsa yayını başlatır; yayin.yml fiyatları yayın anında yeniler (main değişmez).
+# Yol yakıt fiyatları: AB bülteni perşembe çıkar, Türkiye fiyatı (EPDK) her gün değişebilir. Yeni bülten varsa ya da canlıdaki
+# Türkiye fiyatı 3 günden eskiyse yayını başlatır; yayin.yml fiyatları yayın anında yeniler (main değişmez).
 name: Yakıt fiyatları
 on:
   schedule:
     - cron: "20 16 * * 4"
-    - cron: "20 6 * * 5"
+    - cron: "20 6 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,9 +22,13 @@ jobs:
         run: |
           set -eo pipefail
           python3 kaynak/yol/yakit-guncelle.py | tee -a "$GITHUB_STEP_SUMMARY"   # şüpheli bültende kırmızı olur
-          t() { python3 -c "import json,sys; print(json.load(sys.stdin)['tarih'])"; }
+          t() { python3 -c "
+          import json, sys, datetime as z
+          d = json.load(sys.stdin); g = d['ulkeler'].get('TR', {}).get('tarih', '')
+          print(d['tarih'], 'TR-yeni' if g >= (z.date.today() - z.timedelta(3)).isoformat() else 'TR-eski')"; }
           yeni=$(t < veri/araclar/yol-yakit.json)
           canli=$(curl -fsSL -m 30 "https://verotrip.com/veri/araclar/yol-yakit.json?$GITHUB_RUN_ID" | t || echo yok)
           echo "bülten $yeni, canlı $canli" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$GITHUB_REF" != refs/heads/main ]; then echo "main dışında deneme koşusu, yayın başlatılmadı"; exit 0; fi
-          [ "$yeni" = "$canli" ] || gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"
+          # EPDK okunamadıysa (yeni de "TR-eski") yalnız AB bülteni karşılaştırılır; sonuçsuz yayın başlatılmaz
+          [ "$yeni" = "$canli" ] || [ "$yeni" = "${canli%TR-*}TR-eski" ] || gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"

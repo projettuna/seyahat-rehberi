@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       diller: { description: "Virgüllü dil listesi (boş: hepsi)", required: false, default: "" }
+      once: { description: "Önce yenilenecek dosyalar (düzenli ifade, ör. gb-londra)", required: false, default: "" }
 permissions: { contents: read }
 # Grupta tek koşu bekleyebilir, yeni gelen bekleyeni iptal eder. Saatlik koşu ayrı gruptadır: yalnız bakar, gerekiyorsa asıl koşuyu başlatır.
 # İptal edilen ya da düşen yayının koşusu iş yapmaz; o da ayrı gruptadır ki sıradaki gerçek koşuyu iptal ettirmesin.
@@ -41,7 +42,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.diller != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # 200 PDF ~15 dk; takılan iş (23.12: ru) sıradakileri bekletmesin, kalanı sonraki koşu sürdürür
+    timeout-minutes: 120   # istek hakkını bekleme payı dahil; takılmaya karşı sınır adımlarda
     permissions: { contents: write }
     strategy:
       fail-fast: false
@@ -52,8 +53,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
       - run: node kaynak/yayin/ad-hash.js
+      - name: İstek hakkı
+        timeout-minutes: 70
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: node kaynak/rehber/pdf-yukle.js hak
       - name: Değişen PDF'leri üret ve yükle
-        env: { GH_TOKEN: "${{ github.token }}", DIL: "${{ matrix.dil }}" }
+        timeout-minutes: 40   # 200 PDF ~15 dk; takılan iş (23.12: ru) sıradakileri bekletmesin, kalanı sonraki koşu sürdürür
+        env: { GH_TOKEN: "${{ github.token }}", DIL: "${{ matrix.dil }}", ONCE: "${{ inputs.once }}" }
         run: |
           set -o pipefail
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)

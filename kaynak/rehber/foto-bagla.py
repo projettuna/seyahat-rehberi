@@ -17,7 +17,7 @@ ESLE = {('ID', 'gezilecek', 'yogyakarta'): 'kraton',
         ('BD', 'kalinacak', 'bd-gulshan'): 'gulshan', ('BD', 'kalinacak', 'bd-kolatoli'): 'kolatoli', ('PK', 'kalinacak', 'pk-gulberg'): 'gulberg', ('PK', 'kalinacak', 'pk-karimabad'): 'baltit',
         ('TJ', 'kalinacak', 'tj-rudaki'): 'rudaki', ('TM', 'kalinacak', 'tm-merkez'): 'askabat', ('TL', 'kalinacak', 'tl-dili'): 'dili', ('TL', 'kalinacak', 'tl-beloi'): 'atauro'}
 # Bilerek fotoğrafsız bırakılanlar (marka logosu görünüyordu, 6.12): bağlanmaz.
-HARIC = {('ID', 'sate-klathak'), ('VN', 'ca-phe-trung')}
+HARIC = {('VN', 'ca-phe-trung')}
 n = 0
 for f in sorted(glob.glob('veri/ulke-rehber/[A-Z][A-Z].json')):
     iso = os.path.basename(f)[:2]; d = json.load(open(f, encoding='utf-8')); z = d.get('zengin') or {}; FK = K.get(iso, {}); deg = 0

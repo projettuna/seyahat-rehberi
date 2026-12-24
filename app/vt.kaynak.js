@@ -1766,7 +1766,10 @@ const BOLGE_AD = {eu:{tr:"Avrupa",en:"Europe",de:"Europa",fr:"Europe",nl:"Europa
   as:{tr:"Asya",en:"Asia",de:"Asien",fr:"Asie",nl:"Azië",es:"Asia",it:"Asia",ru:"Азия",ar:"آسيا",zh:"亚洲",ja:"アジア"},
   am:{tr:"Amerika",en:"Americas",de:"Amerika",fr:"Amériques",nl:"Amerika",es:"América",it:"Americhe",ru:"Америка",ar:"الأمريكتان",zh:"美洲",ja:"南北アメリカ"},
   af:{tr:"Afrika",en:"Africa",de:"Afrika",fr:"Afrique",nl:"Afrika",es:"África",it:"Africa",ru:"Африка",ar:"أفريقيا",zh:"非洲",ja:"アフリカ"},
-  oc:{tr:"Okyanusya",en:"Oceania",de:"Ozeanien",fr:"Océanie",nl:"Oceanië",es:"Oceanía",it:"Oceania",ru:"Океания",ar:"أوقيانوسيا",zh:"大洋洲",ja:"オセアニア"}};
+  oc:{tr:"Avustralya ve Pasifik",en:"Oceania",de:"Ozeanien",fr:"Océanie",nl:"Oceanië",es:"Oceanía",it:"Oceania",ru:"Океания",ar:"أوقيانوسيا",zh:"大洋洲",ja:"オセアニア"}};
+// Bölgenin adı yazılınca o bölge süzülür. Türkçede "Okyanusya" yerine "Avustralya ve Pasifik" yazılır (Tuna 24.12.2026); eski adla da bulunur.
+const BOLGE_ARA = {oc:["Okyanusya","Pasifik","Oceania"]};
+const bolgeBul = q => { const w = norm(q).trim(); return w ? Object.keys(BOLGE).find(k=>[bolgeAd(k)].concat(BOLGE_ARA[k]||[]).some(a=>norm(a)===w)) : null; };
 const bolgeAd = k => BOLGE_AD[k][L] || BOLGE_AD[k].en;
 const sehirSira = xs => { const i = x => { const k = SEHIR_ONE.indexOf(x.iso+":"+x.id); return k<0 ? 99 : k; }; return SIRA(xs).sort((a,b)=>i(a)-i(b)); };
 function cityList(xs, kart){
@@ -1779,18 +1782,19 @@ function cityList(xs, kart){
 }
 function clSuz(){
   const ul = document.getElementById("cll"); if (!ul) return;
-  const w = norm(CLF.q).trim().split(/\s+/).filter(Boolean), bs = CLF.r ? BOLGE[CLF.r].split(" ") : null; let n = 0;
+  const bb = bolgeBul(CLF.q), w = bb ? [] : norm(CLF.q).trim().split(/\s+/).filter(Boolean), bk = bb || CLF.r, bs = bk ? BOLGE[bk].split(" ") : null; let n = 0;
   [...ul.children].forEach(li=>{ const ok = (!bs || bs.includes(li.dataset.i)) && w.every(k=>li.dataset.n.split(/[\s|,]+/).some(y=>y.startsWith(k))); if (ok) n++; li.hidden = !ok || n > CLF.n; });
   const bos = !w.length && !bs, m = document.getElementById("clmore"), kal = n - Math.min(n, CLF.n);
-  document.getElementById("clh").textContent = bos && CLF.n===24 ? clu("pop") : bs ? bolgeAd(CLF.r) : zu("sehirler");
+  document.getElementById("clh").textContent = bos && CLF.n===24 ? clu("pop") : bs ? bolgeAd(bk) : zu("sehirler");
   document.getElementById("cln").textContent = bos && CLF.n===24 ? "" : n;
   document.getElementById("clyok").hidden = n > 0; m.hidden = !kal; m.innerHTML = '<span>'+esc(fmt(clu("more"),{n:Math.min(kal, 48)}))+'</span>'+ico("arrow","arrow");
-  document.querySelectorAll("[data-clr]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.clr===CLF.r ? "true" : "false"));
+  document.querySelectorAll("[data-clr]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.clr===bk ? "true" : "false"));
 }
 view.addEventListener("input", e=>{ if (e.target.id!=="clq") return; CLF.q = e.target.value; CLF.n = 24; clSuz(); });
 view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-clr],#clmore"); if (!b) return;
   if (b.id==="clmore"){ const ilk = [...document.querySelectorAll("#cll>li")].filter(x=>!x.hidden).pop(); CLF.n += 48; clSuz(); let s = ilk && ilk.nextElementSibling; while (s && s.hidden) s = s.nextElementSibling; const a = s && s.querySelector("a"); if (a) a.focus({preventScroll:true}); }
-  else { CLF.r = b.dataset.clr; CLF.n = 24; clSuz(); } });
+  else { if (bolgeBul(CLF.q)){ CLF.q = ""; document.getElementById("clq").value = ""; }  // yazılan bölge adı düğmeyi ezmesin
+    CLF.r = b.dataset.clr; CLF.n = 24; clSuz(); } });
 function viewCities(){
   const head = '<section class="sechead"><span class="secico">'+ico("pin")+'</span><h1>'+esc(zu("sehirler"))+'</h1><p class="lede">'+esc(zu("sehirlerD"))+'</p></section>';
   if (SEHIRLER===null){ SEHIRLER = undefined; shGet().then(d=>{ SEHIRLER = d || {sehirler:[]}; if (["sehirler","rehberler"].includes(parse().hub)) show(true); }); }

@@ -105,8 +105,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Araca römork takılıysa iki üçgen gerekir. Kışın araçta kar zinciri de bulunmalı.",
-   "en": "With a trailer you need two triangles. In winter you must carry snow chains too."
+   "tr": "Kışın araçta kar zinciri de bulunmalı.",
+   "en": "In winter you must carry snow chains too."
   }
  },
  "tuzak": [
@@ -252,8 +252,8 @@
   "yeni": 0.0,
   "moto": 0.0,
   "metin": {
-   "tr": "Motosiklet sürücüsünde sınır sıfır.",
-   "en": "The limit is zero for motorcycle riders."
+   "tr": "Motosiklet ve moped sürücüsünde, ehliyeti bir yıldan yeni olanlarda sınır sıfır.",
+   "en": "The limit is zero for motorcycle and moped riders and for anyone who has held a licence for under a year."
   },
   "kaynak": {
    "ad": "Sırbistan Trafik Güvenliği Ajansı",
@@ -263,8 +263,8 @@
  },
  "kis": {
   "metin": {
-   "tr": "1 Kasım–1 Nisan arasında yolda kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta kar zinciri de bulunmalı.",
-   "en": "From 1 November to 1 April, winter tyres with at least 4 mm of tread are compulsory on all four wheels when there is snow or ice on the road. Carry snow chains too."
+   "tr": "1 Kasım–1 Nisan arasında yolda kar, sulu kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta zincir bulundurun. Çivili lastik yasak.",
+   "en": "From 1 November to 1 April, when there is snow, slush or ice on the road, all four wheels need winter tyres with at least 4 mm of tread. Carry chains in the car. Studded tyres are banned."
   },
   "bas_ay": 11,
   "bit_ay": 4,

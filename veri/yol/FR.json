@@ -16,8 +16,8 @@
    "otoyol": 130
   },
   "not": {
-   "tr": "Yağmurda otoyolda 110, bölünmüş yolda 100. Tek yönde en az iki şeritli yolda 90. Deneme süresindeki sürücüye otoyolda 110.",
-   "en": "In rain: 110 on motorways, 100 on dual carriageways. 90 on roads with at least two lanes in one direction. New drivers: 110 on motorways."
+   "tr": "Yağmurda ve ehliyetin ilk 3 yılında otoyolda 110, bölünmüş yolda 100. Tek yönde en az iki şeritli yolda 90. Paris'in çoğunda 30.",
+   "en": "In rain, and for the first 3 years after getting a licence: 110 on motorways, 100 on dual carriageways. 90 on roads with at least two lanes in one direction. Most of Paris is 30."
   },
   "kaynak": {
    "ad": "service-public.gouv.fr",
@@ -29,12 +29,12 @@
   "tip": "karma",
   "vinyet": false,
   "metin": {
-   "tr": "Otoyolların çoğunda gişe var, vinyet yok. A13, A14 ve A79 gişesiz: ücret geçişten sonra ödenir.",
-   "en": "Most motorways have toll booths, and there is no vignette. The A13, A14 and A79 have no booths: you pay after driving."
+   "tr": "Otoyolların çoğunda gişe var, vinyet yok. A13, A14, A69, A79 ve A4'ün Boulay çıkışı gişesiz: ücret geçişten sonra ödenir.",
+   "en": "Most motorways have toll booths, and there is no vignette. The A13, A14, A69, A79 and the Boulay exit of the A4 have no booths: you pay after driving."
   },
   "kaynak": {
-   "ad": "Fransa Ulaştırma Bakanlığı",
-   "url": "https://www.ecologie.gouv.fr/en/peage-flux-libre"
+   "ad": "ÖAMTC: Fransa ücretli yollar",
+   "url": "https://www.oeamtc.at/laenderinfo/frankreich/maut-vignette-in-frankreich-85671882"
   },
   "kontrol": "2026-12-25"
  },
@@ -65,6 +65,22 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "eldiven",
+    "ad": {
+     "tr": "Onaylı eldiven",
+     "en": "Certified gloves"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -75,8 +91,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Yelek motosiklette de zorunlu. Motosiklet sürücüsü ve yolcusu onaylı eldiven takmak zorunda.",
-   "en": "The vest is also required on motorcycles. Motorcycle riders and passengers must wear certified gloves."
+   "tr": "Eldiven hem sürücüye hem yolcuya zorunlu.",
+   "en": "Gloves are compulsory for both rider and passenger."
   }
  },
  "alkol": {
@@ -96,15 +112,14 @@
  },
  "kis": {
   "metin": {
-   "tr": "Dağlık bölgelerde levhanın olduğu yerlerde 1 Kasım–31 Mart arasında kış lastiği ya da araçta zincir zorunlu.",
-   "en": "In mountain areas where the sign is posted, winter tyres or chains in the car are required from 1 November to 31 March."
+   "tr": "Dağlık bölgelerde levhanın olduğu yerlerde 1 Kasım–31 Mart arasında dört kış lastiği (dağ ve kar tanesi işaretli; yalnız M+S yetmez) ya da araçta zincir zorunlu.",
+   "en": "In mountain areas where the sign is posted, you need four winter tyres (with the mountain and snowflake symbol; M+S alone is not enough) or chains in the car from 1 November to 31 March."
   },
   "bas_ay": 11,
   "bit_ay": 3,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "ÖAMTC: Fransa",
+   "url": "https://www.oeamtc.at/laenderinfo/frankreich/frankreich-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81096949"
   },
   "kontrol": "2026-12-25"
  },
@@ -145,8 +160,8 @@
    "id": "flux-libre",
    "tur": "serbest-akis",
    "metin": {
-    "tr": "A13, A14 ve A79'da gişe yok. Ücreti geçişten sonraki 72 saat içinde ödeyin.",
-    "en": "The A13, A14 and A79 have no toll booths. Pay within 72 hours of driving."
+    "tr": "A13, A14, A69 ve A79'da, A4'ün Boulay çıkışında gişe yok. Ücreti geçişten sonraki 72 saat içinde ödeyin.",
+    "en": "The A13, A14, A69, A79 and the Boulay exit of the A4 have no toll booths. Pay within 72 hours of driving."
    },
    "ceza": {
     "tr": "Ücret ve 90 € (15 gün içinde öderseniz 10 €); 2 ay sonra 375 €",
@@ -172,6 +187,20 @@
     "ad": "Your Europe (AB)",
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_en.htm",
     "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Fransa",
+    "url": "https://www.oeamtc.at/laenderinfo/frankreich/frankreich-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81096949"
    },
    "kontrol": "2026-12-25"
   }

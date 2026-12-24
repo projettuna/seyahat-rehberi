@@ -14,8 +14,8 @@
    "otoyol": 100
   },
   "not": {
-   "tr": "Levha farklı bir sınır gösteriyorsa levha geçerli.",
-   "en": "Where a sign shows another limit, follow the sign."
+   "tr": "Sınırı levha belirler; otoyolda 90–110 olabilir.",
+   "en": "Signs set the limit; on motorways it can be 90–110."
   },
   "kaynak": {
    "ad": "Your Europe (AB)",
@@ -27,8 +27,8 @@
   "tip": "serbest-akis",
   "vinyet": false,
   "metin": {
-   "tr": "Yol ücretleri gişesiz alınır, plaka okunur. Yabancı plakalı araç da öder. Aracı önceden EPASS24'e kaydederseniz faturaya sicil sorgu ücreti eklenmez.",
-   "en": "Road tolls are collected without booths by reading your plate. Cars with foreign plates pay too. If you register with EPASS24 first, no owner lookup fee is added to the invoice."
+   "tr": "Yol ücretleri gişesiz alınır, plaka okunur. Yabancı plakalı otomobil de öder; ÖAMTC'ye göre motosiklet muaf. Aracı önceden EPASS24'e kaydederseniz faturaya sicil sorgu ücreti eklenmez.",
+   "en": "Road tolls are collected without booths by reading your plate. Cars with foreign plates pay too; ÖAMTC says motorcycles are exempt. If you register with EPASS24 first, no owner lookup fee is added to the invoice."
   },
   "kaynak": {
    "ad": "AutoPASS",
@@ -71,7 +71,11 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/norway/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "ÖAMTC'ye göre reflektörlü yelek yalnız Norveç plakalı araçlarda (kiralık araçlar dahil) zorunlu.",
+   "en": "ÖAMTC says the reflective vest is compulsory only in Norwegian-registered vehicles, rental cars included."
+  }
  },
  "alkol": {
   "birim": "g/l",

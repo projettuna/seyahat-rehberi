@@ -5,20 +5,21 @@
   "birim": "km/h",
   "araba": {
    "sehir": 50,
-   "kirsal": 80
+   "kirsal": 80,
+   "otoyol": 120
   },
   "moto": {
    "sehir": 50,
-   "kirsal": 80
+   "kirsal": 80,
+   "otoyol": 120
   },
   "not": {
-   "tr": "Otoyol sınırı için levhaya bakın.",
-   "en": "On motorways, follow the signs."
+   "tr": "Bazı şehir dışı yollarda 100. Ekim–mart arasında sınırlar çoğu yolda 20 km/sa düşer: levhaya bakın.",
+   "en": "100 on some roads outside towns. From October to March limits drop by about 20 km/h on most roads: follow the signs."
   },
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "ÖAMTC: Finlandiya",
+   "url": "https://www.oeamtc.at/laenderinfo/finnland/"
   }
  },
  "malzeme": {

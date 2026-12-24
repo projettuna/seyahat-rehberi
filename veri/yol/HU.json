@@ -43,6 +43,22 @@
      "en": "Warning triangle"
     },
     "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "moto": [
@@ -53,13 +69,20 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
   "kaynak": {
-   "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
-   "sayfa_tarihi": "2024-09-18"
+   "ad": "ÖAMTC: Macaristan",
+   "url": "https://www.oeamtc.at/laenderinfo/ungarn/ungarn-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81264462"
   },
   "kontrol": "2026-12-25"
  },
@@ -148,5 +171,16 @@
     "url": "https://www.autopalyamatrica.hu/autopalya-matrica-buntetes-potdij"
    }
   }
- ]
+ ],
+ "kis": {
+  "metin": {
+   "tr": "Genel bir kış lastiği zorunluluğu yok. Kışın levhayla zincir zorunlu tutulabilir; zinciri olmayan araç o yola, hatta ülkeye alınmayabilir.",
+   "en": "There is no general winter tyre rule. In winter, signs may make snow chains compulsory; without them you may be turned away from that road or even at the border."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Macaristan",
+   "url": "https://www.oeamtc.at/laenderinfo/ungarn/ungarn-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81264462"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

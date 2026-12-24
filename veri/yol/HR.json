@@ -6,29 +6,35 @@
   "araba": {
    "sehir": 50,
    "kirsal": 90,
+   "ekspres": 110,
    "otoyol": 130
   },
   "moto": {
    "sehir": 50,
    "kirsal": 90,
+   "ekspres": 110,
    "otoyol": 130
   },
   "kaynak": {
    "ad": "Your Europe (AB)",
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
+  },
+  "not": {
+   "tr": "25 yaşından küçük sürücüde şehir dışı 80, ekspres yol 100, otoyol 120.",
+   "en": "Drivers under 25: 80 outside towns, 100 on expressways, 120 on motorways."
   }
  },
  "ucret": {
   "tip": "gise",
   "vinyet": false,
   "metin": {
-   "tr": "Otoyollar gişeli, vinyet yok. Yabancı plakalı araç da öder. Gişesiz elektronik sisteme geçiş için yasa çıktı; yola çıkmadan hac.hr'ye bakın.",
-   "en": "Motorways have toll booths and no vignette. Cars with foreign plates pay too. A law has been passed to move to barrier-free electronic tolls, so check hac.hr before you travel."
+   "tr": "Otoyollar gişeli, vinyet yok. Yabancı plakalı araç da öder. 1 Mart 2027'de gişesiz sisteme geçiliyor: o tarihten sonra yola çıkmadan plakanızı ve ödeme kartınızı kaydedin.",
+   "en": "Motorways have toll booths and no vignette. Vehicles with foreign plates pay too. A barrier-free system starts on 1 March 2027: from then on, register your plate and payment card before you travel."
   },
   "kaynak": {
-   "ad": "Hrvatske autoceste",
-   "url": "https://www.hac.hr/en/toll/toll-rates/a1"
+   "ad": "HRT",
+   "url": "https://vijesti.hrt.hr/gospodarstvo/cestarina-12436630"
   },
   "kontrol": "2026-12-25"
  },
@@ -185,6 +191,14 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -208,12 +222,16 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "25 yaşından küçük sürücüde sınır sıfır.",
+   "en": "The limit is zero for drivers under 25."
+  }
  },
  "kis": {
   "metin": {
-   "tr": "15 Kasım–15 Nisan arasında ana yollarda kış donanımı zorunlu: dört kış lastiği ya da en az 4 mm dişli yaz lastiği ve araçta zincir. Çivili lastik yasak.",
-   "en": "From 15 November to 15 April, winter equipment is required on major roads: four winter tyres, or summer tyres with at least 4 mm of tread plus chains in the car. Studded tyres are banned."
+   "tr": "15 Kasım–15 Nisan arasında ana yollarda kış donanımı zorunlu: dört kış lastiği ya da en az 4 mm dişli yaz lastiği ve araçta zincir. Öteki yollarda yalnız kar ya da buz varken gerekir. Çivili lastik yasak.",
+   "en": "From 15 November to 15 April, winter equipment is required on major roads: four winter tyres, or summer tyres with at least 4 mm of tread plus chains in the car. On other roads it is required only when there is snow or ice. Studded tyres are banned."
   },
   "bas_ay": 11,
   "bit_ay": 4,
@@ -229,8 +247,8 @@
    "id": "kayitsiz-gecis",
    "tur": "serbest-akis",
    "metin": {
-    "tr": "Yeni yasaya göre elektronik sistemde kayıt yaptırmadan paralı yola giren, geçiş ücretine ek olarak 120 € öder. Yasa yabancı plakalı araçları ayırmıyor. Sistemin başlangıç tarihini yasada bulamadık.",
-    "en": "Under the new law, driving on a toll road without registering in the electronic system costs €120 on top of the toll. The law makes no exception for foreign plates. We found no start date for the system in the law."
+    "tr": "1 Mart 2027'den itibaren gişe kalkıyor. Kayıt yaptırmadan paralı yola giren, geçiş ücretine ek olarak 120 € öder. Yasa yabancı plakalı araçları ayırmıyor.",
+    "en": "Toll booths will be removed on 1 March 2027. From then on, driving on a toll road without registering costs €120 on top of the toll. The law makes no exception for foreign plates."
    },
    "ceza": {
     "tr": "120 € ve ödenmemiş ücret",
@@ -247,14 +265,13 @@
    "id": "far-kis",
    "tur": "diger",
    "metin": {
-    "tr": "Kış saatinde farlar gündüz de açık olmalı; motosiklette bütün yıl.",
-    "en": "During winter time, lights must be on in daylight; on motorcycles, all year."
+    "tr": "1 Kasım–31 Mart arasında farlar gündüz de açık olmalı; motosiklette bütün yıl.",
+    "en": "From 1 November to 31 March, lights must be on in daylight; on motorcycles, all year."
    },
    "yabanci": null,
    "kaynak": {
-    "ad": "Your Europe (AB)",
-    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
-    "sayfa_tarihi": "2024-09-18"
+    "ad": "ÖAMTC: Hırvatistan",
+    "url": "https://www.oeamtc.at/laenderinfo/kroatien/kroatien-welche-verkehrsregeln-sollte-man-unbedingt-kennen-77650904"
    },
    "kontrol": "2026-12-25"
   }

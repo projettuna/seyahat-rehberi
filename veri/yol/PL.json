@@ -29,13 +29,12 @@
   "tip": "karma",
   "vinyet": false,
   "metin": {
-   "tr": "Devletin işlettiği A2 ve A4 kesimleri 3,5 tona kadar araçlara ücretsiz. Özel işletmecili kesimlerin (A1, A2 Świecko–Konin, A4 Kraków–Katowice) ücretine işletmecinin sitesinden bakın.",
-   "en": "State-run sections of the A2 and A4 are free for vehicles up to 3.5 t. For privately run sections (A1, A2 Świecko–Konin, A4 Kraków–Katowice), check the operator's site for tolls."
+   "tr": "Otomobil ve motosiklet için yalnız özel işletmecilerin yolları ücretli: A1 Gdańsk–Toruń, A2 Świecko–Konin ve A4 Katowice–Kraków. Öteki otoyollar 3,5 tona kadar ücretsiz. A4 Katowice–Kraków'un da mart 2027 ortasında ücretsiz olması bekleniyor.",
+   "en": "Cars and motorcycles pay only on privately run sections: A1 Gdańsk–Toruń, A2 Świecko–Konin and A4 Katowice–Kraków. Other motorways are free up to 3.5 t. The A4 Katowice–Kraków is expected to become free too in mid-March 2027."
   },
   "kaynak": {
-   "ad": "Çekya Dışişleri (Varşova)",
-   "url": "https://mzv.gov.cz/warsaw/cz/zpravy_a_udalosti/zpoplatnene_useky_dalnic_v_polsku_1.html",
-   "sayfa_tarihi": "2024-04-30"
+   "ad": "ÖAMTC: Polonya",
+   "url": "https://www.oeamtc.at/laenderinfo/polen/"
   },
   "kontrol": "2026-12-25"
  },
@@ -74,7 +73,11 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/poland/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yangın söndürücü Polonya plakalı araçlarda zorunlu; ÖAMTC'ye göre yabancı plakalıda genellikle aranmaz ama önerilir.",
+   "en": "The fire extinguisher is compulsory in Polish-registered vehicles; ÖAMTC says foreign ones usually do not need it, but it is recommended."
+  }
  },
  "alkol": {
   "birim": "g/l",
@@ -117,6 +120,57 @@
     "sayfa_tarihi": "2024-09-18"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "varsova-cevre",
+   "yabanci": true,
+   "tur": "cevre",
+   "metin": {
+    "tr": "Varşova'nın çevre bölgesine koşulu karşılamayan araçla girmek cezalı.",
+    "en": "Entering Warsaw's low-emission zone with a vehicle that does not meet the standard is fined."
+   },
+   "ceza": {
+    "tr": "500 PLN",
+    "en": "PLN 500"
+   },
+   "sehir": {
+    "tr": "Varşova",
+    "en": "Warsaw"
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Polonya",
+    "url": "https://www.oeamtc.at/laenderinfo/polen/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "krakow-cevre",
+   "yabanci": true,
+   "tur": "cevre",
+   "metin": {
+    "tr": "Yabancı plakalı aracı Kraków'a ilk girişinizden önce internetten kaydedin. Koşulu karşılamayan araç 2028 sonuna kadar ücret ödeyerek girebilir: 2026'da günde 5 PLN, 2027'de 15 PLN.",
+    "en": "Register a foreign-plated vehicle online before you first enter Kraków. Vehicles that do not meet the standard can pay to enter until the end of 2028: PLN 5 a day in 2026, PLN 15 in 2027."
+   },
+   "sehir": {
+    "tr": "Kraków",
+    "en": "Kraków"
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Polonya",
+    "url": "https://www.oeamtc.at/laenderinfo/polen/"
+   },
+   "kontrol": "2026-12-25"
   }
- ]
+ ],
+ "bolge": {
+  "metin": {
+   "tr": "Varşova ve Kraków'da eski araçlara kapalı çevre bölgeleri var. Kraków'a girecek yabancı plakalı araç, koşulları karşılasa bile ilk girişten önce internetten kaydedilmeli. Varşova'da koşulları karşılayan araca kayıt gerekmez.",
+   "en": "Warsaw and Kraków have zones closed to older vehicles. A foreign-plated vehicle must be registered online before it first enters Kraków, even if it meets the standard. In Warsaw, vehicles that meet the standard need no registration."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Polonya",
+   "url": "https://www.oeamtc.at/laenderinfo/polen/"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

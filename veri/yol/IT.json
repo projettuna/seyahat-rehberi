@@ -16,8 +16,8 @@
    "otoyol": 130
   },
   "not": {
-   "tr": "Yağmur ya da karda otoyolda 110, ana şehir dışı yolda 90.",
-   "en": "In rain or snow: 110 on motorways, 90 on main roads outside towns."
+   "tr": "Yağmur ya da karda otoyolda 110, ana şehir dışı yolda 90. Ehliyetin ilk 3 yılında otoyolda 100, ana şehir dışı yolda 90.",
+   "en": "In rain or snow: 110 on motorways, 90 on main roads outside towns. For the first 3 years after getting a licence: 100 on motorways, 90 on main roads outside towns."
   },
   "kaynak": {
    "ad": "Trafik Kanunu md. 142",
@@ -28,8 +28,8 @@
   "tip": "karma",
   "vinyet": false,
   "metin": {
-   "tr": "Otoyolların çoğunda gişe var, vinyet yok. Milano çevresindeki A36, A59 ve A60'ta gişe yok: ücret geçişten sonra internetten ödenir. Yabancı plakalı araç da öder. Bu üç yolda motosiklete %30 indirim var.",
-   "en": "Most motorways have toll booths, and there is no vignette. The A36, A59 and A60 near Milan have no booths: you pay online after driving. Cars with foreign plates pay too. Motorcycles get 30% off on these three roads."
+   "tr": "Otoyolların çoğunda gişe var, vinyet yok. A33 (Asti–Cuneo) ile Milano çevresindeki A36, A59 ve A60'ta gişe yok, A21'in bir bölümünde de gişesiz geçiş var: ücret geçişten sonra internetten ödenir. Yabancı plakalı araç da öder. A36, A59 ve A60'ta motosiklete %30 indirim var.",
+   "en": "Most motorways have toll booths, and there is no vignette. The A33 (Asti–Cuneo) and the A36, A59 and A60 near Milan have no booths, and part of the A21 is booth-free too: you pay online after driving. Vehicles with foreign plates pay too. Motorcycles get 30% off on the A36, A59 and A60."
   },
   "kaynak": {
    "ad": "Pedemontana Lombarda",
@@ -64,6 +64,14 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -83,12 +91,16 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/italy/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Ehliyetin ilk 3 yılında sınır sıfır.",
+   "en": "The limit is zero for the first 3 years after getting a licence."
+  }
  },
  "kis": {
   "metin": {
-   "tr": "Levhayla gösterilen şehir dışı yollarda 15 Kasım–15 Nisan arasında kış lastiği ya da araçta zincir zorunlu. Motosiklet bu dönemde yalnız yolda kar ve buz yokken ve kar yağmıyorken gidebilir.",
-   "en": "On signposted roads outside towns, winter tyres or chains in the car are required from 15 November to 15 April. In that period motorcycles may ride only when there is no snow or ice on the road and no snowfall."
+   "tr": "Levhayla gösterilen şehir dışı yollarda 15 Kasım–15 Nisan arasında kış lastiği ya da araçta zincir zorunlu. Aosta Vadisi'nde bu dönem 15 Ekim'de başlar. Motosiklet, yolda kar ya da buz varken veya kar yağarken bu yollara çıkamaz.",
+   "en": "On signposted roads outside towns, winter tyres or chains in the car are required from 15 November to 15 April. In the Aosta Valley the period starts on 15 October. Motorcycles may not use these roads when there is snow or ice, or while it is snowing."
   },
   "bas_ay": 11,
   "bit_ay": 4,
@@ -128,8 +140,8 @@
    "id": "pedemontana",
    "tur": "serbest-akis",
    "metin": {
-    "tr": "A36, A59 ve A60'ta gişe yok. Ücreti geçişten sonraki 15 gün içinde ödeyin. Yabancı plakaya hatırlatma gelmez, borç tahsilat şirketine gider.",
-    "en": "The A36, A59 and A60 have no toll booths. Pay within 15 days of driving. Foreign plates get no reminder; the debt goes to a collection company."
+    "tr": "A33, A36, A59 ve A60'ta gişe yok. Ücreti geçişten sonraki 15 gün içinde ödeyin. Yabancı plakaya hatırlatma gelmez, borç tahsilat şirketine gider.",
+    "en": "The A33, A36, A59 and A60 have no toll booths. Pay within 15 days of driving. Foreign plates get no reminder; the debt goes to a collection company."
    },
    "ceza": {
     "tr": "Geçiş ücreti, tahsilat masrafı ve idari para cezası",
@@ -177,6 +189,34 @@
    "kaynak": {
     "ad": "YesMilano",
     "url": "https://www.yesmilano.it/en/milano-car"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Şehir dışında farlar gündüz de açık olmalı; motosiklette her yerde.",
+    "en": "Outside towns, lights must be on in daylight; on motorcycles, everywhere."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: İtalya",
+    "url": "https://www.oeamtc.at/laenderinfo/italien/italien-welche-verkehrsregeln-sollte-man-unbedingt-kennen-77446168"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kucuk-moto",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Küçük motosikletle otoyola girilmez: 150 cc altı kural olarak yasak. 120 cc ve üstü yalnız 18 yaşını doldurmuş sürücüyle girebilir.",
+    "en": "Small motorcycles may not use motorways: under 150 cc is banned as a rule. From 120 cc up, only riders aged 18 or over may enter."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: İtalya",
+    "url": "https://www.oeamtc.at/laenderinfo/italien/italien-welche-verkehrsregeln-sollte-man-unbedingt-kennen-77446168"
    },
    "kontrol": "2026-12-25"
   }

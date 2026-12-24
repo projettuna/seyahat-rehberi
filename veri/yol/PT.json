@@ -56,7 +56,11 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "ÖAMTC'ye göre reflektörlü yelek yalnız Portekiz plakalı araçlarda (kiralık araçlar dahil) zorunlu; herkese önerilir.",
+   "en": "ÖAMTC says the reflective vest is compulsory only in Portuguese-registered vehicles, rental cars included; it is recommended for everyone."
+  }
  },
  "alkol": {
   "birim": "g/l",
@@ -67,7 +71,11 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Ehliyetin ilk 3 yılında sınır 0,2.",
+   "en": "The limit is 0.2 for the first 3 years after getting a licence."
+  }
  },
  "tuzak": [
   {
@@ -87,6 +95,44 @@
     "url": "https://www.infraestruturasdeportugal.pt/pt-pt/faq-perguntas-frequentes-0"
    },
    "kontrol": "2026-12-18"
+  },
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Portekiz",
+    "url": "https://www.oeamtc.at/laenderinfo/portugal/"
+   },
+   "kontrol": "2026-12-25"
   }
- ]
+ ],
+ "ucret": {
+  "metin": {
+   "tr": "Otoyolların bir bölümü ücretli, vinyet yok. Güneydeki A22 (Algarve) ile A23, A24 ve A25 Ocak 2025'ten beri ücretsiz.",
+   "en": "Some motorways charge a toll and there is no vignette. The A22 in the Algarve and the A23, A24 and A25 have been free since January 2025."
+  },
+  "tip": "karma",
+  "vinyet": false,
+  "kaynak": {
+   "ad": "ÖAMTC: Portekiz",
+   "url": "https://www.oeamtc.at/laenderinfo/portugal/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Lizbon merkezinde hafta içi 07.00–21.00 arasında eski araçlar giremez: 1. bölgede Euro 0–2, 2. bölgede Euro 0–1. Etiket ya da kayıt gerekmez.",
+   "en": "Older vehicles may not enter central Lisbon on weekdays from 7am to 9pm: Euro 0–2 in zone 1 and Euro 0–1 in zone 2. No sticker or registration is needed."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Portekiz",
+   "url": "https://www.oeamtc.at/laenderinfo/portugal/"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

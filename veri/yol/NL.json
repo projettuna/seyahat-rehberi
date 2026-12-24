@@ -102,7 +102,11 @@
    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/netherlands/index_en.htm",
    "sayfa_tarihi": "2024-09-18"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Arıza ya da kazada aracınız geç fark edilebilecekse 30 metre gerisine üçgen koymanız zorunlu.",
+   "en": "If your stopped car could be noticed too late, you must place a triangle 30 metres behind it."
+  }
  },
  "alkol": {
   "birim": "g/l",
@@ -128,8 +132,8 @@
     "en": "There are no booths on the A24 Blankenburg link. Pay online from 7 days before to 72 hours after your trip."
    },
    "ceza": {
-    "tr": "Ücrete ek 9 € hatırlatma bedeli",
-    "en": "A €9 reminder fee on top of the toll"
+    "tr": "Ücrete ek 9 € hatırlatma bedeli; o da ödenmezse 35 € ceza",
+    "en": "A €9 reminder fee on top of the toll; if that goes unpaid, a €35 fine"
    },
    "yabanci": null,
    "al": "https://www.e-tol.nl/en",
@@ -139,5 +143,16 @@
    },
    "kontrol": "2026-12-25"
   }
- ]
+ ],
+ "bolge": {
+  "metin": {
+   "tr": "Amsterdam, Arnhem, Lahey, Utrecht ve 1 Ocak 2027'den itibaren Eindhoven'da eski dizel araçlara kapalı çevre bölgeleri var. Yabancı plakalı araç da kurala tabi. Etiket ya da kayıt gerekmez. Eindhoven'a Euro 4 ve daha eski dizel giremez.",
+   "en": "Amsterdam, Arnhem, The Hague, Utrecht and, from 1 January 2027, Eindhoven have zones closed to older diesel vehicles. Foreign plates are covered too. No sticker or registration is needed. Diesels of Euro 4 or older may not enter Eindhoven."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Hollanda",
+   "url": "https://www.oeamtc.at/laenderinfo/niederlande/"
+  },
+  "kontrol": "2026-12-25"
+ }
 }

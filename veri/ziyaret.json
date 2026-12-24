@@ -820,6 +820,229 @@
    ],
    "u": "https://flwright.org/tour/robie-house",
    "t": "2026-12-24"
+  },
+  "US:the-broad": {
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.thebroad.org/visit",
+   "t": "2026-12-24"
+  },
+  "US:lacma": {
+   "f": [
+    [
+     "",
+     "30 USD"
+    ]
+   ],
+   "k": [
+    3
+   ],
+   "g": [
+    "2026-12-25"
+   ],
+   "x": [
+    "2026-12-30"
+   ],
+   "u": "https://www.lacma.org/plan-your-visit",
+   "fu": "https://www.lacma.org/tickets",
+   "t": "2026-12-24"
+  },
+  "US:academy-muzesi": {
+   "f": [
+    [
+     "",
+     "25 USD"
+    ]
+   ],
+   "k": [
+    2
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-03-14"
+   ],
+   "u": "https://www.academymuseum.org/en/visit",
+   "t": "2026-12-24"
+  },
+  "US:getty-villa": {
+   "k": [
+    2
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-07-04",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "rez": 1,
+   "u": "https://www.getty.edu/visit/villa/",
+   "t": "2026-12-24"
+  },
+  "US:wynwood": {
+   "f": [
+    [
+     "",
+     "12 USD"
+    ]
+   ],
+   "u": "https://thewynwoodwalls.com/visit",
+   "fu": "https://thewynwoodwalls.com/tickets",
+   "t": "2026-12-24"
+  },
+  "US:pamm": {
+   "f": [
+    [
+     "",
+     "18 USD"
+    ]
+   ],
+   "u": "https://www.pamm.org/en/visit/",
+   "t": "2026-12-24"
+  },
+  "US:frost": {
+   "f": [
+    [
+     "",
+     "29.95 USD"
+    ]
+   ],
+   "u": "https://www.frostscience.org/visit/",
+   "t": "2026-12-24"
+  },
+  "US:venetian-pool": {
+   "f": [
+    [
+     "",
+     "23 USD"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-24",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-12-24",
+    "2027-12-25"
+   ],
+   "u": "https://www.coralgables.com/attractions/venetian-pool",
+   "t": "2026-12-24"
+  },
+  "US:fairchild": {
+   "f": [
+    [
+     "",
+     "24.95 USD"
+    ]
+   ],
+   "u": "https://fairchildgarden.org/hours-admission",
+   "t": "2026-12-24"
+  },
+  "US:cable-car-muze": {
+   "k": [
+    1
+   ],
+   "u": "https://www.cablecarmuseum.org/",
+   "t": "2026-12-24"
+  },
+  "US:cal-academy": {
+   "f": [
+    [
+     "",
+     "49 USD"
+    ]
+   ],
+   "u": "https://www.calacademy.org/hours-admission",
+   "t": "2026-12-24"
+  },
+  "US:de-young": {
+   "f": [
+    [
+     "",
+     "20 USD"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.famsf.org/visit/de-young",
+   "t": "2026-12-24",
+   "x": [
+    "2026-12-28"
+   ],
+   "fu": "https://www.famsf.org/visit/tickets-hours-2"
+  },
+  "US:japon-cay-bahcesi": {
+   "rez": 1,
+   "u": "https://gggp.org/japanese-tea-garden/",
+   "t": "2026-12-24"
+  },
+  "US:sfmoma": {
+   "f": [
+    [
+     "",
+     "30 USD"
+    ]
+   ],
+   "k": [
+    3
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.sfmoma.org/visit/",
+   "t": "2026-12-24"
+  },
+  "US:ferry-building": {
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.ferrybuildingmarketplace.com/visit/",
+   "t": "2026-12-24"
+  },
+  "US:exploratorium": {
+   "f": [
+    [
+     "",
+     "39.95 USD"
+    ]
+   ],
+   "k": [
+    1
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-31"
+   ],
+   "x": [
+    "2026-12-28",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-29",
+    "2027-04-05"
+   ],
+   "u": "https://www.exploratorium.edu/hours",
+   "fu": "https://www.exploratorium.edu/visit",
+   "t": "2026-12-24"
   }
  }
 }

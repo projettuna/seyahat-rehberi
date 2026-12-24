@@ -45,11 +45,8 @@ jobs:
           set +e
           node kaynak/test/site-test.js; k1=$?
           node kaynak/test/duzen-test.js; k2=$?
-          # PDF'lerin kendisini tam-pdf işi üretip sınar; çapraz kontrol yalnız sayfadaki PDF bağlantılarını beklenen listeye göre denetler (PR'daki gibi)
-          LISTE=1 node kaynak/rehber/pdf-uret.js > pdf-liste.txt || { echo "PDF listesi alınamadı"; exit 1; }
-          while read -r f; do mkdir -p "$(dirname "$f")" && : > "$f"; done < pdf-liste.txt
-          # Çapraz kontrol: pasaport × sayfa değişmezleri, tam turda 11 dilin hepsi
-          DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
+          # Çapraz kontrol (11 dil) 24.12.2026'dan beri ayrı işte, üç parçada yan yana (tam-capraz): tek işte 56 dk sürüyordu, tam tur 90 dk sınırına dayanmıştı
+          k3=0
           node kaynak/test/bayat-veri-test.js; k5=$?
           # Güncellik (Tuna 22.12): her fiyat, ücret ve saat kaydında resmî kaynak adresi ve kontrol tarihi zorunlu
           node kaynak/nobetci/guncellik.js --pr || k5=1
@@ -61,7 +58,7 @@ jobs:
           node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
           node kaynak/test/metin-test.js || k5=1
           TAM=1 node kaynak/test/varis-test.js || k5=1
-          cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
+          cat test-sonuc.md duzen-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -91,41 +88,83 @@ jobs:
           node kaynak/yayin/ad-hash.js || exit 1
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
+          set +e
           BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k=$?; tail -5 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"; exit $k
 
-  # Gece turunun sonucu: iki iş de "success" değilse issue açılır/güncellenir. İptal ya da zaman aşımı açıkça yazılır, "geçti" sayılmaz.
+  # Gece turunun çapraz kontrolü: 11 dil, sayfalar üç parçaya bölünür (CAPRAZ_PARCA). Her parçanın sonucu ayrı artefakt, rapor birleştirir.
+  tam-capraz:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Çapraz kontrol
+        env: { CAPRAZ_PARCA: "${{ matrix.i }}/3", TOHUM: "${{ github.run_id }}" }
+        run: |
+          node kaynak/yayin/ad-hash.js || exit 1
+          # PDF'lerin kendisini tam-pdf işi üretip sınar; çapraz kontrol yalnız sayfadaki PDF bağlantılarını beklenen listeye göre denetler (PR'daki gibi)
+          LISTE=1 node kaynak/rehber/pdf-uret.js > pdf-liste.txt || { echo "PDF listesi alınamadı"; exit 1; }
+          while read -r f; do mkdir -p "$(dirname "$f")" && : > "$f"; done < pdf-liste.txt
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          set +e   # adım bash -e ile koşar: kırmızı çapraz sonucu yine de özete ve artefakta yazılsın
+          DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log
+          [ -f capraz-sonuc.md ] && mv capraz-sonuc.md "capraz-sonuc-${{ matrix.i }}.md" && cat "capraz-sonuc-${{ matrix.i }}.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $k
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: "capraz-${{ matrix.i }}", path: "capraz-sonuc-*.md", retention-days: 14 }
+
+  # Gece turunun sonucu: üç iş de "success" değilse issue açılır/güncellenir. İptal ya da zaman aşımı açıkça yazılır, "geçti" sayılmaz.
   tam-rapor:
     if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    needs: [tam-tur, tam-pdf]
+    needs: [tam-tur, tam-pdf, tam-capraz]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         continue-on-error: true
         with: { name: test-sonuc }
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        continue-on-error: true
+        with: { pattern: "capraz-*", merge-multiple: true }
       - name: Issue aç / kapat
         env:
           GH_TOKEN: ${{ github.token }}
           TUR: ${{ needs.tam-tur.result }}
           PDF: ${{ needs.tam-pdf.result }}
+          CAP: ${{ needs.tam-capraz.result }}
         run: |
           t="İşlev testi başarısız (otomatik)"
           n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          echo "tam-tur: $TUR · tam-pdf: $PDF" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$TUR" = success ] && [ "$PDF" = success ]; then
-            [ -n "$n" ] && gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Tüm testler geçti (tam tur ve PDF'ler): $link"
+          echo "tam-tur: $TUR · tam-pdf: $PDF · tam-capraz: $CAP" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TUR" = success ] && [ "$PDF" = success ] && [ "$CAP" = success ]; then
+            [ -n "$n" ] && gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Tüm testler geçti (tam tur, çapraz kontrol ve PDF'ler): $link"
             exit 0
           fi
           durum() { case "$1" in success) echo "geçti";; failure) echo "**kırmızı**";; cancelled) echo "**İPTAL / ZAMAN AŞIMI: sonuç yok, geçti sayılmaz**";; *) echo "**$1: sonuç yok, geçti sayılmaz**";; esac; }
-          bas=$(printf '## Gece tam turu: BAŞARISIZ\n\n- Tam tur (site, düzen, çapraz 11 dil, ek testler): %s\n- PDF üretimi: %s\n' "$(durum "$TUR")" "$(durum "$PDF")")
+          bas=$(printf '## Gece tam turu: BAŞARISIZ\n\n- Tam tur (site, düzen, ek testler): %s\n- Çapraz kontrol (11 dil, 3 parça): %s\n- PDF üretimi: %s\n' "$(durum "$TUR")" "$(durum "$CAP")" "$(durum "$PDF")")
           if [ "$TUR" != success ] && [ "$TUR" != failure ]; then
             bas="$bas"$'\n'"Tam tur yarıda kaldı: aşağıdaki dosyalar varsa bile eksik ya da önceki adımlardan kalmadır."
           fi
           ek=""
           [ -f test-sonuc.md ] && ek="$ek"$'\n\n'"$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 30000)"
           [ -f duzen-sonuc.md ] && ek="$ek"$'\n\n'"$(head -c 12000 duzen-sonuc.md)"
-          [ -f capraz-sonuc.md ] && ek="$ek"$'\n\n'"$(sed -n '1,/^### Uyar/p' capraz-sonuc.md | head -c 15000)" || ek="$ek"$'\n\n'"Çapraz kontrol sonucu yok (koşmadı)."
+          for i in 1 2 3; do f="capraz-sonuc-$i.md"
+            [ -f "$f" ] && ek="$ek"$'\n\n'"**Çapraz parça $i/3**"$'\n\n'"$(sed -n '3,/^### Uyar/p' "$f" | head -c 12000)" || ek="$ek"$'\n\n'"Çapraz parça $i/3: sonuç yok (koşmadı ya da yarıda kaldı)."
+          done
           body=$(printf '%s%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$bas" "$ek" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
           if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$body"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"; fi
           exit 1

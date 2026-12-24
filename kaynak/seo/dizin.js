@@ -50,6 +50,9 @@ const YALNIZ_TR_EN = new Set(['ulke', 'sihirbaz', 'vize-yesil', 'basvuru', 'dogr
 // 23.12.2026: 9 dile çevrilen araçlar ve Hakkımızda: dil dizin-dil.json'da bütünüyle açılınca ("de": "*") rehberleriyle birlikte dizine girer.
 const DILLE_ACILAN = new Set(['schengen-90-180', 'visa-free-map', 'visa-free-together', 'digital-arrival-cards', 'schengen-visa-refusal-rates', 'daily-country',
   'trip-budget', 'world-events', 'airport-to-city', 'europe-vignettes', 'city-pass-calculator', 'travel-tools', 'open-visa-data', 'hakkimizda']);
+// Yalnız Türkiye'den çıkanlara ya da Türkiye'deki yerlere göre hazırlanan araçlar (24.12.2026, denetim O5): başka dilden gelen ziyaretçi "sizin için
+// geçerli olmayabilir" perdesiyle karşılaşıyordu. Sayfa açık kalır, yalnız Türkçesi dizindedir. sihirbaz-xx hariç: orada her pasaportun vize durumu var.
+const YALNIZ_TR = new Set(['sihirbaz', 'konsolosluk', 'kontrol', 'basvuru', 'havalimani', 'dogrulayici', 'etkinlik']);
 const tur = p => { const m = p.match(/^\/[a-z]{2}\/([^/]*)/); return m ? m[1].replace(/^(ulke|sihirbaz|basvuru)-[a-z]{2}$/, '$1') : null; };
 const OLCUT = {ulke: 145, sehir: 210};  // kendi metni en az bu kadar kelime (TR+EN ortalaması); şehir eşiği 23.12'de 350'den indi, çünkü gizli baskı kopyası (.pg) artık yazılmıyor ve metin iki kez sayılmıyor (elenen sayfa sayısı aynı: ~145)
 const kapali = new Set();               // ölçütü geçmeyen rehber sayfaları (4. adım doldurur)
@@ -65,6 +68,7 @@ const ince = p => {
   const m = p.match(/^\/([a-z]{2})\//); if (!m) return false;
   const l = m[1], t = tur(p), trEn = /^(tr|en)$/.test(l);
   if (!TUR.has(t)) return true;
+  if (l !== 'tr' && YALNIZ_TR.has(t) && !/\/sihirbaz-/.test(p)) return true;
   const ui = (p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\//) || [])[1];
   if (!trEn && YALNIZ_TR_EN.has(t) && !(t === 'ulke' && dilAcik(l, ui.toUpperCase()))) return true;
   if (!trEn && DILLE_ACILAN.has(t) && acikDil[l] !== '*') return true;

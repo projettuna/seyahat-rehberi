@@ -562,7 +562,7 @@ function frameFor(id){
   const pre = '<script>window.SITE_LANG='+JSON.stringify(L)+';window.addEventListener("message",function(e){if(e.data&&e.data.siteLang){window.SITE_LANG=e.data.siteLang;if(window.onSiteLang)window.onSiteLang(e.data.siteLang);}});<\/script><style>#lang,#langlbl,.modlang{display:none!important}</style>';
   const doc = h => '<!doctype html><html class="vtm" lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+h+'</body></html>';
   // Sitede modül HTML'i ayrı dosyadan, ilk açılışta yüklenir (m.src); artifact'te gömülüdür (m.html).
-  if (m.html != null) f.srcdoc = doc(m.html); else fetch(m.src).then(r=>{ if (!r.ok) throw new Error("mod " + r.status); return r.text(); }).then(h=>{ m.html = h; f.srcdoc = doc(h); try { sessionStorage.removeItem("vt-mf"); } catch(e) {} }).catch(()=>{
+  if (m.html != null) f.srcdoc = doc(m.html); else fetch(m.src).then(r=>r.ok ? r : fetch(m.src+"?y="+Date.now())).then(r=>{ if (!r.ok) throw new Error("mod " + r.status); return r.text(); }).then(h=>{ m.html = h; f.srcdoc = doc(h); try { sessionStorage.removeItem("vt-mf"); } catch(e) {} }).catch(()=>{
     // Modül dosyası bulunamadı (çoğunlukla yeni yayından sonra eski sayfa açık kalmıştır): bir kez yenile, yine olmazsa boş alan yerine açık mesaj göster.
     let once = true; try { once = sessionStorage.getItem("vt-mf") === "1"; sessionStorage.setItem("vt-mf", "1"); } catch(e) {}
     if (!once) { location.reload(); return; }
@@ -1755,7 +1755,7 @@ function viewCountry(iso){
   if (ek.para && !pk.some(x=>x.k==="para")) pk.unshift({k:"para", v:ek.para, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
   if (ek.acil && !pk.some(x=>x.k==="acil")) pk.push({k:"acil", v:ek.acil, kaynak:(ek.kaynak||[])[0] ? {ad:ek.kaynak[0][0], url:ek.kaynak[0][1]} : null, kontrol:ek.son_kontrol});
   const PK = ["para","priz","saat","acil","dil","trafik"], pkl = x => uu("pr_"+x.k) || x.k;
-  const pt = tilesH([o.eu&&trp?["#pratik", uu("money"), "planlama"]:null, trp?["#esim", uu("esim"), "planlama"]:null].filter(Boolean));
+  const pt = tilesH([o.eu?["#pratik", uu("money"), "planlama"]:null, trp||iso!=="TR"?["#esim", uu("esim"), "planlama"]:null].filter(Boolean));
   if (pk.length) S.push(["pratik", uu("secPrac"), '<dl class="pcard">'+pk.sort((a,b)=>PK.indexOf(a.k)-PK.indexOf(b.k)).map(x=>'<div><dt>'+esc(pkl(x))+'</dt><dd>'+esc(ltk(x.v) || tx(x.v))+(x.kaynak&&x.kaynak.url?' <a class="psrc" href="'+esc(x.kaynak.url)+'" target="_blank" rel="noopener" title="'+esc(x.kaynak.ad||"")+'">'+esc(uu("ptSrc"))+'</a>':'')+'</dd></div>').join("")+'</dl>'+(pt?'<div class="tiles">'+pt+'</div>':'')]);
   else if (pt) S.push(["pratik", uu("secPrac"), '<div class="tiles">'+pt+'</div>']);
   // 4) Uçuş ve havalimanları: ana havalimanları, yalnız resmî bağlantıyla. IATA ya da şehir resmî kaynakta görülmediyse yazılmaz.
@@ -2115,7 +2115,7 @@ function show(keepScroll){
     if (r.nf){ cur = ""; ttl = (NF_T[L]||NF_T.en)[0]; view.innerHTML = viewNF(); }
     else if (r.wiz !== undefined){ cur = "pasaport"; ttl = wz("t"); if (!r.wiz && WZ.pre){ WZ = {a:{}, i:0}; }
       gated = !!(RS.from && RS.from!=="TR" && !GATE_OK.sihirbaz);
-      view.innerHTML = noFb(gated ? bb("ulkeler")+(r.wiz && VOZ.h[r.wiz] ? '<section class="wzhead"><h1>'+esc(fmt(vu("t"),{c:cName(r.wiz)}))+'</h1></section>'+vozBox(r.wiz, cName(r.wiz), 1) : "")+gateBox("sihirbaz") : viewWizard(r.wiz)); }
+      view.innerHTML = noFb(gated ? bb("ulkeler")+(r.wiz && VOZ.h[r.wiz] ? '<section class="wzhead"><h1>'+esc(fmt(vu("t"),{c:cName(r.wiz)}))+'</h1></section>'+vozBox(r.wiz, cName(r.wiz), 1) : gateBox("sihirbaz")) : viewWizard(r.wiz)); }
     else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } view.classList.remove("katli"); view.innerHTML = noFb(langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke))); katla(); if (r.sehir) zyDol(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); view.innerHTML = noFb(bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools())); }
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
@@ -2129,10 +2129,10 @@ function show(keepScroll){
   document.title = own && VT.title ? VT.title : (ttl ? ttl+" · VeroTrip" : "VeroTrip · "+ui("h1"));
   footEk(); pathLinks(); renderChip();
 }
-// Altbilgide menüden ulaşılamayan yararlı sayfalar (denetim O11): uyarılar herkese; Türkiye'ye göre hazırlananlar yalnız Türk pasaportuna.
+// Altbilgide menüden ulaşılamayan yararlı sayfalar (denetim O11): uyarılar, eSIM ve yolda para herkese; Türkiye'ye göre hazırlananlar yalnız Türk pasaportuna.
 function footEk(){
   const n = document.getElementById("footnav"); if (!n) return; n.querySelectorAll(".fek").forEach(x=>x.remove());
-  const xs = [["uyarilar", sAd(DSEC.find(s=>s.id==="uyarilar"))]].concat(RS.from==="TR" ? [["kontrol","kontrol"],["esim","esim"],["pratik","para-ipucu"],["konsolosluk","tr-konsolosluk"]].filter(x=>INV[x[1]]).map(x=>[x[0], fAd(INV[x[1]])]) : []);
+  const xs = [["uyarilar", sAd(DSEC.find(s=>s.id==="uyarilar"))]].concat([["esim", uu("esim")], ["pratik", uu("money")]], RS.from==="TR" ? [["kontrol","kontrol"],["konsolosluk","tr-konsolosluk"]].filter(x=>INV[x[1]]).map(x=>[x[0], fAd(INV[x[1]])]) : []);
   const son = n.querySelector('a[href$="/hakkimizda/"]'), h = xs.map(([k, t])=>'<a class="fek" href="/'+L+'/'+k+'/">'+esc(t)+'</a>').join("");
   if (son) son.insertAdjacentHTML("beforebegin", h); else n.insertAdjacentHTML("beforeend", h);
 }

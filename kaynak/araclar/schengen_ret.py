@@ -82,7 +82,9 @@ function hucre(x,i){var v=r(x,i),k=x[i+1]+x[i+2];return v===null?(k?"– <small>
 // Seçilen ülkede en az 100 kararı olan varışlar karşılaştırılır; tek konsolosluk varsa konsolosluk sorusu gizlenir.
 var ES={};[].forEach.call(document.querySelectorAll("[data-r]"),function(d){ES[d.getAttribute("data-r")]=[d,d.querySelector("p").innerHTML]});
 function dol(m,v){return m.replace(/\{(\w)\}/g,function(_,k){return v[k]})}
-function ornek(c){var i;for(i in ES){ES[i][0].hidden=false;ES[i][0].querySelector("p").innerHTML=ES[i][1]}if(!c||!D)return;
+// Kutu boşken seçili pasaportun ülkesi örnek alınır; o ülkede Schengen konsolosluğu yoksa konsolosluk sorusu gizlenir.
+function pas(){try{var z=JSON.parse(localStorage.getItem("vt-rota")||"null");return z&&z.sel?z.from:""}catch(e){return""}}
+function ornek(c){var i;for(i in ES){ES[i][0].hidden=false;ES[i][0].querySelector("p").innerHTML=ES[i][1]}c=c||pas();if(!c||!D)return;if(!D.k[c]){ES[1][0].hidden=true;return}
  var g=D.k[c].filter(function(x){return x[2]+x[3]>=100&&r(x,1)!==null}).sort(function(p,q){return r(q,1)-r(p,1)}),en=null;
  if(g.length>1)ES[0][0].querySelector("p").textContent=dol(U.sec.c0,{c:A[c],x:y(r(g[0],1)),a:A[g[0][0]],y:y(r(g[g.length-1],1)),b:A[g[g.length-1][0]]});else ES[0][0].hidden=true;
  g.forEach(function(x){var k=x[5].filter(function(q){return q[2]+q[3]>=100&&r(q,1)!==null}).sort(function(p,q){return r(q,1)-r(p,1)});if(k.length>1){var f=r(k[0],1)-r(k[k.length-1],1);if(!en||f>en.f)en={f:f,a:x[0],p:k[0],q:k[k.length-1]}}});

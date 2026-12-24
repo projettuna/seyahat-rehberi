@@ -119,7 +119,7 @@ const OLC=()=>{
     bayrak:(q('.ctop img.flag')||{getAttribute:()=>''}).getAttribute('src')||'',
     hbg:hb?getComputedStyle(hb).backgroundImage+' '+(hb.getAttribute('style')||''):'',
     yon:[...document.querySelectorAll('.vh,.kl,.ppdir,[title]')].map(e=>(e.textContent||'')+' '+(e.title||'')).join(' ¦ '),
-    vize:vz?{rozet:((vz.querySelector('#ppvz .st, .st')||{}).innerText||'').trim(),metin:(vz.innerText||'').trim().slice(0,400),dis:[...vz.querySelectorAll('a[href^="http"]')].length}:null,
+    vize:vz?{rozet:(((vz.querySelector('#ppvz')?vz.querySelector('#ppvz .st'):vz.querySelector('.st'))||{}).innerText||'').trim(),metin:(vz.innerText||'').trim().slice(0,400),dis:[...vz.querySelectorAll('a[href^="http"]')].length}:null,
     bekleyen:document.querySelectorAll('.dwait').length,cerceve:document.querySelectorAll('iframe').length};
 };
 
@@ -137,9 +137,10 @@ const OLCM=ana=>{
     if(s.display==='inline'&&e.tagName==='A')continue; // metin içi bağlantı
     if(e.tagName==='INPUT'&&/checkbox|radio/.test(e.type)&&(e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]'))))continue;
     const r=e.getBoundingClientRect();if(r.height<28||r.width<28)o.kucuk.push(tn(e)+' '+Math.round(r.width)+'×'+Math.round(r.height))}
+  // K4 (24.12.2026): #ppvz varsa pasaportun rozeti yalnız oradan okunur (yoksa, ör. TR'de, .kvz'deki ilk rozet); eskiden '.st' yedeği #ppvz rozetsizken öteki pasaportlar tablosunun ilk rozetini alıyordu (TW yanlış alarmı).
   // M6: kelime satır sonunda bölünmüş mü? Her kelimenin aralığı (Range) iki ayrı satıra düşüyorsa bölünmüştür.
   for(const e of document.querySelectorAll('.st,.badge,.pill,.tag,.pg-tag,.zt,h1,h2,h3,h4,button,.btn,summary,dt')){if(!gor(e)||e.closest('.vh,.skip,.pg'))continue;
-    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){if(n.parentElement.closest('.vh'))continue;const t=n.textContent;const re=/[^\s・、，,。\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g;  /* Çince/Japonca/Korece harf arasında satır kırılması normal */let m;
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode()){if(n.parentElement.closest('.vh'))continue;const t=n.textContent;const re=/[^\s・、，,。：；～〜（）「」\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g;  /* Çince/Japonca/Korece harf ve tam genişlikli ayırıcı (：～ vb.) arasında satır kırılması normal */let m;
       while((m=re.exec(t))){if(m[0].length<3)continue;const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rs=[...r.getClientRects()].filter(x=>x.width>0);
         if(rs.length>1&&Math.abs(rs[rs.length-1].top-rs[0].top)>rs[0].height*.6){o.bol.push(tn(e).slice(0,50)+' → "'+m[0]+'"');break}}}}
   if(ana){const m=document.querySelector('main');if(m){const k=[];

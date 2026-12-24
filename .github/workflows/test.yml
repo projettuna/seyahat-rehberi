@@ -88,6 +88,7 @@ jobs:
           node kaynak/yayin/ad-hash.js || exit 1
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
+          set +e
           BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k=$?; tail -5 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"; exit $k
 
   # Gece turunun çapraz kontrolü: 11 dil, sayfalar üç parçaya bölünür (CAPRAZ_PARCA). Her parçanın sonucu ayrı artefakt, rapor birleştirir.
@@ -117,6 +118,7 @@ jobs:
           while read -r f; do mkdir -p "$(dirname "$f")" && : > "$f"; done < pdf-liste.txt
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
+          set +e   # adım bash -e ile koşar: kırmızı çapraz sonucu yine de özete ve artefakta yazılsın
           DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k=$?; tail -1 capraz.log
           [ -f capraz-sonuc.md ] && mv capraz-sonuc.md "capraz-sonuc-${{ matrix.i }}.md" && cat "capraz-sonuc-${{ matrix.i }}.md" >> "$GITHUB_STEP_SUMMARY"
           exit $k

@@ -26500,8 +26500,8 @@
  },
  "x-1jereue": {
   "hash": "38a622320438446d57c25e97c433439b5904e9cf200221497b6e855e224f30ff",
-  "tarih": "2026-12-23T18:45:33.595Z",
-  "son_okuma": "2026-12-23T18:45:33.595Z",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
   "durum": "okundu",
   "uzunluk": 6097
  },
@@ -30528,8 +30528,8 @@
  },
  "x-1l0p0df": {
   "hash": "710f3d5880066ea810f4eae06eef412204ce73befc51c50f967d525fe4d8cd65",
-  "tarih": "2026-12-23T12:07:44.784Z",
-  "son_okuma": "2026-12-23T12:07:44.784Z",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
   "durum": "okundu",
   "uzunluk": 4012
  },
@@ -32311,9 +32311,11 @@
   "uzunluk": 11334
  },
  "x-dap6p9": {
-  "durum": "okunamadi",
-  "son_deneme": "2026-12-23T18:53:04.632Z",
-  "neden": "çok kısa metin (123 karakter)"
+  "hash": "3b9290546cb5a5bc574948cefc9d0cdab14a5880c483e550684828bbcda2548f",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
+  "durum": "okundu",
+  "uzunluk": 462
  },
  "x-1umx04z": {
   "hash": "971c70084cb92065fef609e6f69c0d8fafbde6ee34a2e219ec93cecfbb6c8be3",
@@ -40701,8 +40703,8 @@
  },
  "x-97trnf": {
   "hash": "f12f5e744f6b1481f5899ddf8c7b3c3356b2abeeab970e11992f4c3a35ffbd1b",
-  "tarih": "2026-12-23T21:50:54.396Z",
-  "son_okuma": "2026-12-23T21:50:54.396Z",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
   "durum": "okundu",
   "uzunluk": 3152
  },
@@ -43754,5 +43756,65 @@
   "son_okuma": "2026-12-24T07:38:46.211Z",
   "durum": "okundu",
   "uzunluk": 5208
+ },
+ "x-1gtbpfs": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:38:06.958Z",
+  "neden": "HTTP 403"
+ },
+ "x-pag170": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:38:06.958Z",
+  "neden": "HTTP 403"
+ },
+ "x-gzk25v": {
+  "hash": "16296dd88e461daa3d36483297a11d9442808542eee0c4a6ff481ed6e46bbe0b",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
+  "durum": "okundu",
+  "uzunluk": 4008
+ },
+ "x-lbo5sc": {
+  "hash": "1ee2a0d78cf7484e7480d23f01020b54d508b589fc003efcf095bc9fb3c91074",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
+  "durum": "okundu",
+  "uzunluk": 13998
+ },
+ "x-1zxpoj": {
+  "hash": "c40c78979486158ce8bf79e6d8082f99ea19e664abea260da96c014c945d9a83",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
+  "durum": "okundu",
+  "uzunluk": 4960
+ },
+ "x-167kse4": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:38:06.958Z",
+  "neden": "çok kısa metin (111 karakter)"
+ },
+ "x-1514l84": {
+  "hash": "85ed5006413d33cae283afd873bfb706d5ab8152e068263f028af84f61c4333e",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
+  "durum": "okundu",
+  "uzunluk": 6612
+ },
+ "x-15hj1tm": {
+  "hash": "3b9290546cb5a5bc574948cefc9d0cdab14a5880c483e550684828bbcda2548f",
+  "tarih": "2026-12-24T07:38:06.958Z",
+  "son_okuma": "2026-12-24T07:38:06.958Z",
+  "durum": "okundu",
+  "uzunluk": 462
+ },
+ "x-1tsxxmc": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:38:06.958Z",
+  "neden": "HTTP 403"
+ },
+ "x-uk1nar": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T07:38:06.958Z",
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
  }
 }

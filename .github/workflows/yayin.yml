@@ -69,13 +69,14 @@ jobs:
           mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
           (python3 -m http.server 8801 >/dev/null 2>&1 &) ; sleep 1
           NODE_PATH=/tmp/pw/node_modules node kaynak/seo/dizin.js . http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY"
-      # Ülke ve şehir sayfalarının kendi paylaşım görseli (24.12.2026): ~1.560 JPEG, ~130 MB, ~1–2 dk. Üretim düşerse yayın durmaz;
+      # Ülke ve şehir sayfalarının kendi paylaşım görseli (24.12.2026): ~1.560 JPEG, ~100 MB, ~2–3 dk. Üretim düşerse yayın durmaz;
       # görseli üretilemeyen sayfada genel VeroTrip görseli kalır. Yukarıdaki adımın Playwright'ını ve sunucusunu kullanır.
       - name: Paylaşım görselleri
         timeout-minutes: 10
         continue-on-error: true
         run: |
-          NODE_PATH=/tmp/pw/node_modules timeout 420 node kaynak/yayin/paylasim.js uret http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY" || true
+          mkdir -p /tmp/sharp && (cd /tmp/sharp && npm i --no-save --no-package-lock sharp@0.34.5 >/dev/null) || true   # yoksa tarayıcının JPEG'i kullanılır
+          NODE_PATH=/tmp/pw/node_modules:/tmp/sharp/node_modules timeout 420 node kaynak/yayin/paylasim.js uret http://localhost:8801 | tee -a "$GITHUB_STEP_SUMMARY" || true
           node kaynak/yayin/paylasim.js yama | tee -a "$GITHUB_STEP_SUMMARY"
       # IndexNow (22.12.2026): canlıdaki sürüme göre içeriği değişen adresleri bul; bildirim aşağıdaki "bildir" işinde, yayın canlıya çıkınca.
       - name: Değişen sayfalar
@@ -85,6 +86,18 @@ jobs:
         with: { name: indexnow, path: /tmp/indexnow.json, retention-days: 7 }
       - name: Eski PDF adresleri   # Google dizini adımından sonra: yönlendirme sayfaları dizin ve IndexNow taramasına girmez
         run: node kaynak/rehber/pdf-yonlendir.js | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
+      # Fotoğraflar yalnız yayın kopyasında küçülür, depodaki özgün dosyalar değişmez (25.12.2026, kaynak/yayin/foto-kucult.js).
+      # Küçültülenler önbellekte durur; her yayında yalnız yeni fotoğraf işlenir. Adım düşerse özgün fotoğraflarla yayına devam edilir.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        continue-on-error: true
+        with:
+          path: /tmp/foto-onbellek
+          key: foto-${{ hashFiles('kaynak/yayin/foto-kucult.js', 'foto/yer/kaynak.json', 'foto/kaynak.json') }}
+          restore-keys: foto-
+      - name: Fotoğrafları küçült
+        timeout-minutes: 12
+        continue-on-error: true
+        run: NODE_PATH=/tmp/sharp/node_modules node kaynak/yayin/foto-kucult.js /tmp/foto-onbellek | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
       # Eski HTML ~10 dk daha saklı kalır ve eski dosya adlarını ister: canlıdaki sürümün betik, stil ve modülleri bir yayın daha pakette durur.
       - name: Önceki sürümün dosyaları
         timeout-minutes: 3

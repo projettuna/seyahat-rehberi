@@ -32,6 +32,7 @@ const dosya = (y, t) => HEDEF + '/' + y.yol.slice(5).replace('/', '-') + '-' + t
 const tur = (y, d) => y.ad[d] === y.ad.en ? 'en' : y.ad[d] === y.ad.tr ? 'tr' : 'x';
 
 async function uret(base) {
+  let sharp = null; try { sharp = require('sharp'); } catch (e) { console.log('::warning::sharp yok, paylaşım görselleri tarayıcının JPEG\'iyle yazılıyor (yaklaşık %30 daha büyük)'); }  // mozjpeg: aynı kalite, daha küçük dosya
   const {chromium} = require('playwright'), is = yerler().flatMap(y => [...new Set(DILLER.map(d => tur(y, d)))].map(t => ({y, t}))), toplam = is.length, b = await chromium.launch();
   fs.mkdirSync(HEDEF, {recursive: true});
   const css = '*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;display:flex;background:#14324a;color:#fff;font-family:"Manrope","IBM Plex Sans",sans-serif;overflow:hidden}' +
@@ -50,7 +51,9 @@ async function uret(base) {
           h.textContent = ad; document.body.className = ad ? '' : 'y'; let px = 64; h.style.fontSize = px + 'px'; await document.fonts.ready; while (px > 26 && (h.scrollWidth > h.clientWidth || h.offsetHeight > 230)) h.style.fontSize = (px -= 2) + 'px';
           document.querySelector('.k').textContent = kunye; f.src = foto; b.src = bayrak; await Promise.all([f.decode(), b.decode()]);
         }, {foto: '/' + y.foto, ad: t === 'x' ? '' : y.ad[t], kunye: 'Photo: ' + y.kunye.filter(Boolean).join(', '), bayrak: '/bayrak/' + y.iso.toLowerCase() + '.svg'});
-        await p.screenshot({path: dosya(y, t), type: 'jpeg', quality: 68}); n++;
+        if (sharp) fs.writeFileSync(dosya(y, t), await sharp(await p.screenshot({type: 'jpeg', quality: 95})).jpeg({quality: 68, mozjpeg: true}).toBuffer());  // ara görsel PNG olunca üretim birkaç kat uzuyor
+        else await p.screenshot({path: dosya(y, t), type: 'jpeg', quality: 68});
+        n++;
       } catch (e) { hata.push(dosya(y, t) + ': ' + e.message.split('\n')[0]); }
     } }));
   await b.close();

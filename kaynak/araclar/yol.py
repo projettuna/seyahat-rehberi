@@ -87,6 +87,12 @@ YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict
        # Sırbistan: uçtan uca güzergâh ücretleri; aynı gruptan en uzunu sayılır (sıra önemli)
        'RS/belgrad-presevo': dict(p=[[20.6, 44.65], [21.9, 43.3], [21.68, 42.35]], r=.2, g='guney', tam=410), 'RS/belgrad-dimitrovgrad': dict(p=[[20.6, 44.65], [21.95, 43.3], [22.7, 43.03]], r=.2, g='guney', tam=350),
        'RS/belgrad-nis': dict(p=[[20.6, 44.65], [21.85, 43.35]], r=.2, g='guney', tam=250), 'RS/belgrad-subotica': dict(p=[[20.3, 44.9], [19.75, 46.0]], r=.2, tam=200), 'RS/belgrad-preljina': dict(p=[[20.3, 44.65], [20.4, 43.93]], r=.15, tam=140),
+       'AL/thumane-kashar': dict(p=[[19.66, 41.47]], se=1), 'AL/llogara': dict(p=[[19.58, 40.2]], se=1),
+       # Kuzey Makedonya: Üsküp'ten başlayan güzergâh ücretleri; transit geçişte tam mesafeyi karşılamadığı için kalan gişeler bilinmiyor diye yazılır
+       'MK/uskup-gevgelija': dict(p=[[21.62, 41.9], [22.45, 41.2]], r=.15, tam=170), 'MK/uskup-kumanova': dict(p=[[21.48, 41.99], [21.7, 42.13]], r=.07, tam=45),
+       'MK/uskup-gostivar': dict(p=[[21.35, 42.0], [20.92, 41.82]], r=.12, tam=75), 'MK/uskup-kadrifakovo': dict(p=[[21.62, 41.95], [22.05, 41.8]], r=.12, tam=85),
+       'BA/a1-sarajevo-zenica': dict(p=[[18.27, 43.93], [17.95, 44.17]], r=.1), 'BA/a1-sarajevo-bradina': dict(p=[[18.25, 43.82], [17.97, 43.63]], r=.1), 'BA/a1-ljubuski-capljina': dict(p=[[17.55, 43.13], [17.68, 43.1]], r=.06),
+       'BA/a1-svilaj-odzak': dict(p=[[18.33, 45.07]], r=.06), 'BA/a1-medakovo-doboj': dict(p=[[18.03, 44.68]], r=.06), 'BA/banja-luka-gradiska': dict(p=[[17.19, 44.85], [17.25, 45.1]], r=.1), 'BA/banja-luka-doboj': dict(p=[[17.3, 44.85], [18.0, 44.77]], r=.12),
        'AL/rruga-e-kombit': dict(p=[[19.75, 41.7], [20.4, 42.08]], r=.2), 'ME/a1-smokovac-matesevo': dict(p=[[19.3, 42.47], [19.55, 42.76]], r=.12, se=1), 'IE/m50-2026': dict(p=[[-6.37, 53.38]], r=.05, se=1),
        'HR/a3-zagreb-lipovac': dict(p=[[15.98, 45.77], [19.05, 45.05]], r=.15, tam=330), 'HR/a3-bregana': dict(p=[[15.7, 45.84]]), 'HR/a1-zagreb-karamatici': dict(p=[[15.98, 45.77], [17.42, 43.05]], r=.15, g='a1'), 'HR/a1-zagreb-split': dict(p=[[15.98, 45.77], [16.55, 43.57]], r=.15, g='a1'),
        'HR/a1-zagreb-zadar': dict(p=[[15.98, 45.77], [15.4, 44.13]], r=.15, g='a1'), 'HR/a6-zagreb-rijeka': dict(p=[[15.98, 45.77], [14.5, 45.37]], r=.15), 'NL/a24-blankenburg': dict(p=[[4.23, 51.92]], r=.04), 'NL/a24-blankenburg-2027': dict(p=[[4.23, 51.92]], r=.04)}

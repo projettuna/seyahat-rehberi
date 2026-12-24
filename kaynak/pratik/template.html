@@ -132,7 +132,7 @@ const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  /
 const D = __DATA__;
 const SITE = "https://verotrip.com/";
 // Türkiye'ye özel satırlar yabancı pasaportta yalnız hedef Türkiye ise görünür (denetim O5, 24.12.2026)
-let YB = false; const ybOku = () => { try { const r = JSON.parse(localStorage.getItem("vt-rota") || "{}"); YB = !!r.from && r.from !== "TR" && r.to !== "TR"; } catch(e) {} }; ybOku();
+let YB = true; const ybOku = () => { try { const r = JSON.parse(localStorage.getItem("vt-rota") || "{}"); YB = r.to !== "TR"; } catch(e) {} }; ybOku();
 window.addEventListener("storage", e => { if (e.key === "vt-rota") { ybOku(); setLang(L); } });
 const NAKIT_Y = {"tr": "AB'ye girerken ya da AB'den çıkarken 10.000 € ve üzeri nakit beyan edilir.", "en": "When entering or leaving the EU, declare cash of €10,000 or more.", "de": "Bei Ein- oder Ausreise in die oder aus der EU ist Bargeld ab 10.000 € anzumelden.", "fr": "À l’entrée ou à la sortie de l’UE, déclarez les espèces à partir de 10 000 €.", "nl": "Bij binnenkomst in of vertrek uit de EU geeft u contant geld vanaf € 10.000 aan.", "es": "Al entrar en la UE o salir de ella hay que declarar el efectivo de 10 000 € o más.", "it": "Entrando nell’UE o uscendone va dichiarato il contante da 10.000 € in su.", "ru": "При въезде в ЕС или выезде из ЕС декларируйте наличные от 10 000 €.", "ar": "عند دخول الاتحاد الأوروبي أو مغادرته يجب التصريح بالنقد البالغ 10٬000 يورو أو أكثر.", "zh": "进出欧盟时，携带10,000欧元及以上现金须申报。", "ja": "EUへの入域・出域時は、1万ユーロ以上の現金を申告します。"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

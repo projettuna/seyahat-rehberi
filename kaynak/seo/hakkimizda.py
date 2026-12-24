@@ -12,7 +12,7 @@ T = {
 'tr': dict(baslik="Hakkımızda: kimiz, bilgiyi nereden alıyoruz", title="Hakkımızda: kimiz, bilgiyi nereden alıyoruz | VeroTrip",
   desc="VeroTrip'i kim yapıyor, vize ve gezi bilgisini hangi resmî kaynaklardan alıyor, nasıl güncel tutuyor ve nasıl para kazanıyor.",
   ana="Ana sayfa", bolumler=[
-  ("Biz kimiz", ["VeroTrip (verotrip.com), İstanbul'da Tuna Coşkun'un yürüttüğü bağımsız bir seyahat rehberidir. Hiçbir devlet kurumu, büyükelçilik, konsolosluk ya da vize aracı kurumuyla bağlantımız yoktur; vize başvurusu almayız, randevu satmayız.",
+  ("Biz kimiz", ["VeroTrip (verotrip.com), Tuna Coşkun'un yürüttüğü bağımsız bir seyahat rehberidir. Hiçbir devlet kurumu, büyükelçilik, konsolosluk ya da vize aracı kurumuyla bağlantımız yoktur; vize başvurusu almayız, randevu satmayız.",
     'İletişim: <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a> · adres ve diğer bilgiler <a href="/tr/kunye/">Künye</a> sayfasında.']),
   ("Bilgiyi nereden alıyoruz", ["Vize ve giriş kuralları resmî kaynaklardan gelir: ülkelerin dışişleri ve göç idaresi sayfaları, Avrupa Birliği mevzuatı (EUR-Lex), büyükelçilik sayfaları. Gezilecek yerler, ulaşım ve fiyatlar için ülkelerin resmî turizm kurumlarını, ulaşım işletmecilerini ve müze/işletme sayfalarını kullanırız.",
     "Rehberdeki her bilginin yanında kaynağının bağlantısı ve son kontrol tarihi durur. Resmî kaynağını bulamadığımız bilgiyi yayımlamayız ya da açıkça \"doğrulanacak\" diye işaretleriz. Başka sitelerin puanlarını, yorumlarını ve fotoğraflarını kopyalamayız; fotoğraflar açık lisanslıdır ve sahibi yazılır."]),
@@ -24,7 +24,7 @@ T = {
 'en': dict(baslik="About us: who we are and where our information comes from", title="About VeroTrip: Who We Are and Where Our Information Comes From",
   desc="Who runs VeroTrip, which official sources our visa and travel information comes from, how we keep it up to date and how we make money.",
   ana="Home", bolumler=[
-  ("Who we are", ["VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun in İstanbul. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.",
+  ("Who we are", ["VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.",
     'Contact: <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a> · address and other details on the <a href="/en/kunye/">imprint</a> page.']),
   ("Where our information comes from", ["Visa and entry rules come from official sources: foreign ministry and immigration authority pages, European Union law (EUR-Lex) and embassy pages. For sights, transport and prices we use national tourism boards, transport operators and the venues' own pages.",
     "Every fact in a guide shows a link to its source and the date we last checked it. If we cannot find an official source, we do not publish the fact or we clearly mark it as unverified. We do not copy ratings, reviews or photos from other sites; photos are openly licensed and credited."]),

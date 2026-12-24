@@ -977,7 +977,7 @@ const SECTIONS = [
     {k:"kontrol", ad:"Yolculuk türüne göre kontrol listesi", d:"Uçak, araç, otobüs ya da feribot seçin; pasaport, vize, yurt dışı çıkış harcı (1.250 TL), nakit beyanı, yeşil kart, gümrük muafiyeti gibi adımlar resmî kaynaklarıyla listelenir. Türk vatandaşları ve Türkiye'ye gelen ziyaretçiler için ayrı.", s:"live", mod:"kontrol"},
     {k:"seyahat-asi", ad:"Seyahat aşıları ve sağlık merkezleri", d:"Sağlık Bakanlığı seyahat sağlığı merkezleri, yolculuktan 4–6 hafta önce başvuru, uluslararası aşı sertifikası ve 444 77 34 danışma hattı.", s:"live", mod:"saglik", hash:"asi"},
     {k:"giris-sorun", ad:"Girişte yaşanan sorunlar", d:"Sınırda ve havalimanında sık yaşanan sorunlar ve resmi çözüm yolları.", s:"plan"},
-    {k:"esim", ad:"eSIM ve yurt dışında internet", d:"Türk operatörlerinin yurt dışı paketleri ve eSIM uygulamaları fiyatlarıyla, TL karşılığına göre sıralı; Türkiye'den erişimi engelli sağlayıcılar işaretli.", s:"live", mod:"esim"}
+    {k:"esim", ad:"eSIM ve yurt dışında internet", d:"eSIM uygulamalarının Avrupa ve çok ülkeli paketlerini fiyat, veri ve süreye göre karşılaştırın. Fiyatlar her sağlayıcının kendi sayfasından alındı.", s:"live", mod:"esim"}
   ]},
   {id:"yol", ad:"Arabayla Avrupa'da yolculuk", kisa:"Arabayla ve uçakla yolculuk: rotalar, ücretler, sınır kapıları, hava durumu ve grev uyarıları.", ozellik:[
     {k:"sila", ad:"Ülke ülke vinyet, otoyol ücreti ve hız limitleri", d:"Avrupa'nın transit ülkelerinde resmî vinyet ve otoyol ücretleri, hız limitleri, zorunlu ekipman ve haftalık yakıt fiyatları; Türkiye'ye uzanan üç rota.", s:"live", mod:"kara-yolu", hash:"rota"},
@@ -994,12 +994,12 @@ const SECTIONS = [
     {k:"havalimani", ad:"Havalimanına ne zaman gitmeli?", d:"İstanbul, Sabiha Gökçen, Ankara, İzmir ve Antalya havalimanları: resmî varış önerisi, en geç varış saati hesabı; uçuş, otopark, ulaşım ve harita bağlantıları.", s:"live", mod:"havalimani", hash:""},
     {k:"ucus", ad:"Uçuş kampanya takibi", d:"Havayollarının kampanyalarını izleyip haber verme.", s:"plan"},
     {k:"doviz", ad:"Döviz", d:"Banka mı döviz bürosu mu, kart mı nakit mi gibi kritik bilgiler; güncel kurlar ve yolculukta para kullanımı.", s:"plan"},
-    {k:"para-ipucu", ad:"Yolda para: kart mı nakit mi, banka mı döviz bürosu mu", d:"AB'de kartla öderken dönüşüm ücreti kuralı, euro ödemeleri, Türkiye'de yetkili döviz büroları, nakit beyan sınırları; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"para"},
+    {k:"para-ipucu", ad:"Yolda para: kart mı nakit mi, banka mı döviz bürosu mu", d:"AB'de kartla öderken dönüşüm ücreti kuralı, euro ödemeleri ve nakit beyan sınırı; resmî kaynaklardan.", s:"live", mod:"pratik", hash:"para"},
     {k:"otel", ad:"Güvenilir oteller", d:"Avrupa'da gezginlerin önerdiği konaklama yerleri.", s:"plan"},
     {k:"yemek", ad:"Yeme içme", d:"Rotadaki güvenilir yemek yerleri.", s:"plan"},
     {k:"turistik", ad:"Tarihi ve turistik yerler", d:"Rotadaki ve şehirlerdeki görülecek yerler.", s:"plan"},
     {k:"etkinlik", ad:"Güncel etkinlikler, şehir şehir", d:"Türkiye'de yaklaşan konser, festival, sergi ve spor etkinlikleri, şehir şehir, Türkçe ve İngilizce (Kültür ve Turizm Bakanlığı, GoTürkiye). Diğer ülkeler resmi turizm kaynakları doğrulandıkça eklenecek.", s:"live", mod:"etkinlik"},
-    {k:"ingilizce", ad:"İngilizce bilme oranı", d:"AB'nin 27 ülkesinde İngilizce konuşabilenlerin yüzdesi (Avrupa Komisyonu, Eurobarometer 2024) ve Türkiye dahil 31 ülkede yabancı dil bilenler (Eurostat 2022).", s:"live", mod:"dil", hash:"ingilizce"},
+    {k:"ingilizce", ad:"İngilizce bilme oranı", d:"AB'nin 27 ülkesinde İngilizce konuşabilenlerin yüzdesi (Avrupa Komisyonu, Eurobarometer 2024) ve 31 ülkede yabancı dil bilenler (Eurostat 2022).", s:"live", mod:"dil", hash:"ingilizce"},
     {k:"guvenli-yerler", ad:"Türkiye'de güvenilir yerler ve bölgeler", d:"İstanbul başta olmak üzere şehir ve bölgelere göre güvenilir yerler; yabancı turistler için de, birçok dilde.", s:"plan"}
   ]},
   {id:"topluluk", ad:"Topluluk", kisa:"Gezginlerin deneyim paylaştığı kanallar ve yer önerileri.", ozellik:[
@@ -1193,6 +1193,9 @@ function viewPrices(s){
 }
 // Türkiye'ye özel modül (yama 2): kapsam etiketi Türkiye'ye özel olanlar, Türk vatandaşlarına yönelik olanlar ve sihirbaz.
 const TRK = ["sohbet","uyari-turk","gumruk","tr-konsolosluk","yabanci-konsolosluk","uyari-yabanci","kapilar","yol-liste","etkinlik","guvenli-yerler","vize-giris","kontrol","esim","sila","para-ipucu"];
+// Tuna 24.12.2026: site hiçbir ülkenin sitesi gibi görünmez. Türkiye'ye özel araçlar bölüm sayfalarında, altbilgide ve ülke kutularında HİÇBİR pasaporta çıkmaz (Türk pasaportu dahil);
+// yalnız Türkiye'nin kendi ülke sayfasında ve aramadadır. Türk pasaportuna yalnız pasaportun kendi kuralı (renkli pasaport, adalarda kapıda vize) gösterilir. Test: denetim-test.js D-F.
+const PAS_KURAL = ["yesil-pasaport","yunan-adalari"];
 const trOnly = f => f.k==="sihirbaz" || f.kitle==="cikis" || TRK.includes(f.k) || ["scOut","scIn","scTr"].includes(SCOPE[f.mod+"-"+(f.hash||DEF_SUB[f.mod]||"")] || SCOPE[f.mod]);
 function viewSection(id){
   const s = DSEC.find(x=>x.id===id); if(!s) return viewHome();
@@ -1933,7 +1936,7 @@ function viewCountry(iso){
   // Temsilcilikler Türkiye'den başvuru içindir: yalnız Türk pasaportunda.
   let e = '';
   if (o.tk && trp) e += '<div class="ecol"><h3>'+esc(uu("missions"))+'</h3><ul class="mlist">'+o.tk.map(x=>'<li><a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+esc(tkAd(x))+'</a></li>').join("")+'</ul></div>';
-  if (o.yk && trp) e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
+  if (o.yk && trp && (TRV(o)||[])[0]==="vize") e += '<div class="ecol"><h3>'+esc(uu("inTr"))+'</h3><ul class="mlist">'+[...new Set(o.yk.map(x=>x[1]))].map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul><a class="lrow" href="#konsolosluk-turkiyede"><span>'+esc(uu("embassies"))+'</span>'+ico("arrow","arrow")+'</a></div>';
   if (e) v += '<div class="ecols">'+e+'</div>';
   if (trp && iso!=="TR") v += '<p class="checked">'+esc(uu("checked"))+': '+esc(dmy(ULKE.son_kontrol))+age(ULKE.son_kontrol, 14)+'</p>';
   S.push(["vize", uu("secVisa"), v]);
@@ -1958,7 +1961,7 @@ function viewCountry(iso){
   // 4) Uçuş ve havalimanları: ana havalimanları, yalnız resmî bağlantıyla. IATA ya da şehir resmî kaynakta görülmediyse yazılmaz.
   const hv = (RH.havalimanlari||[]).filter(a=>a && a.url && ltAd(a));
   let fh = hv.length ? '<ul class="alist">'+hv.map(a=>'<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener"><b>'+esc(ltAd(a))+'</b>'+(a.iata||ltYer(a)?'<small>'+esc([a.iata, ltYer(a)].filter(Boolean).join(" · "))+'</small>':'')+'</a>'+(a.kontrol?'<span class="ks">'+esc(uu("checked"))+' '+esc(dmy(a.kontrol))+'</span>':'')+'</li>').join("")+'</ul>' : '';
-  const ft2 = tilesH([iso==="TR"?["#havalimani", uu("airports"), "ucak"]:null].filter(Boolean));
+  const ft2 = tilesH(iso==="TR" ? [["#havalimani", uu("airports"), "ucak"]].concat(["etkinlik","kontrol"].filter(k=>INV[k]).map(k=>["#"+k, fAd(INV[k]), "planlama"])) : []);
   if (ft2) fh += '<div class="tiles">'+ft2+'</div>';
   S.push(["ucus", zu("oraya"), fh]);
   // 5) Ülke içi ulaşım: metro, tren, otobüs, iç hat, feribot; resmî işletmeci bağlantısıyla.
@@ -2001,7 +2004,7 @@ function viewCountry(iso){
   S.push(["zaman", uu("secWhen"), wh]);
   { const sq = (Z.sss||[]).filter(x=>x && x.kaynak && x.kaynak.url && lt(x.soru) && lt(x.cevap)); if (sq.length) S.push(["sss", zu("sss"), '<div class="zsss">'+sq.map(x=>'<details><summary>'+esc(lt(x.soru))+'</summary><p>'+esc(lt(x.cevap))+'</p>'+srcA(x.kaynak, x.kontrol)+'</details>').join("")+'</div>']); }
   // 9) Hazırlık listesi (kontrol modülü) ve yazdırılabilir rehber. PDF tarayıcıda kaydedilir; kişisel veri istenmez.
-  const pp = trp ? tilesH([["#kontrol", uu("prep"), "planlama"]]) : "";
+  const pp = "";
   const spdf = (Z.bolgeler||[]).filter(b=>b && b.sayfa && ltAd(b));
   S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, cityAd(b))+'<span>'+esc(cityAd(b))+': '+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>').join("")+'<p class="muted">'+esc(uu("pdfD"))+'</p></div>' : '<div class="cpdf">'+(RH.zengin ? pdfA(iso, "", nm)+'<span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</a>' : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu("pdfD"))+'</p></div>')]);
   if ((Z.bolgeler||[]).some(b=>b.sayfa && ltAd(b))){ for (let i = S.length-1; i>=0; i--) if (["bolgeler","gezi","rotalar","planla","kalinacak","yeme"].includes(S[i][0])) S.splice(i, 1);

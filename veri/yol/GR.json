@@ -185,5 +185,25 @@
    },
    "kontrol": "2026-12-25"
   }
+ ],
+ "gecis": [
+  {
+   "id": "ardanio",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Ardanio gişesi (Kipoi–Dedeağaç)",
+    "en": "Egnatia, Ardanio toll station (Kipoi–Alexandroupoli)"
+   },
+   "arac": {
+    "araba": 2.0,
+    "moto": 1.4
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/"
+   },
+   "kontrol": "2026-12-25"
+  }
  ]
 }

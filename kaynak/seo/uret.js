@@ -477,6 +477,7 @@ write('llms.txt', [
   '## Visa and entry',
   '- [Visa rules by passport](' + SITE + '/en/pasaport/): where each passport can go visa-free, with an e-visa or with a visa',
   '- [Visa-free map](' + SITE + '/en/visa-free-map/): the same data on a world map',
+  '- [My travel map](' + SITE + '/en/travel-map/): mark visited and planned countries, see the share of 195 countries and share the map as an image (stored in the browser only)',
   '- [Visa-free together](' + SITE + '/en/visa-free-together/): countries a group with different passports can all enter visa-free',
   '- [Open visa data](' + SITE + '/en/open-visa-data/): CSV and JSON, CC BY 4.0, source and check date on every row',
   '- [Passport validity checker](' + SITE + '/en/passport-validity/): how long a passport must be valid in 202 countries, with source and check date',

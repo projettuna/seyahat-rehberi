@@ -595,6 +595,231 @@
    ],
    "u": "https://fontanaditrevi.roma.it/en",
    "t": "2026-12-24"
+  },
+  "CN:mutianyu": {
+   "ad": "慕田峪长城",
+   "f": [
+    [
+     "",
+     "40 CNY"
+    ]
+   ],
+   "u": "https://en.mutianyugreatwall.com/pdf/one-day",
+   "t": "2026-12-24"
+  },
+  "CN:badaling": {
+   "ad": "八达岭长城",
+   "f": [
+    [
+     "2027-03-31",
+     "35 CNY"
+    ],
+    [
+     "2027-10-31",
+     "40 CNY"
+    ],
+    [
+     "",
+     "35 CNY"
+    ]
+   ],
+   "u": "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562521.html",
+   "t": "2026-12-24"
+  },
+  "CN:lama-tapinagi": {
+   "ad": "雍和宫",
+   "f": [
+    [
+     "",
+     "25 CNY"
+    ]
+   ],
+   "u": "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940048.html",
+   "t": "2026-12-24"
+  },
+  "CN:tiananmen": {
+   "ad": "天安门广场",
+   "rez": 1,
+   "ra": 7,
+   "u": "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260325_4566110.html",
+   "t": "2026-12-24"
+  },
+  "CN:beihai": {
+   "ad": "北海公园",
+   "f": [
+    [
+     "2027-03-31",
+     "5 CNY"
+    ],
+    [
+     "2027-10-31",
+     "10 CNY"
+    ],
+    [
+     "",
+     "5 CNY"
+    ]
+   ],
+   "rez": 1,
+   "u": "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html",
+   "t": "2026-12-24"
+  },
+  "CN:jingshan": {
+   "ad": "景山公园",
+   "f": [
+    [
+     "",
+     "2 CNY"
+    ]
+   ],
+   "rez": 1,
+   "u": "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938709.html",
+   "t": "2026-12-24"
+  },
+  "CN:temple-of-heaven": {
+   "ad": "天坛公园",
+   "f": [
+    [
+     "2027-03-31",
+     "28 CNY"
+    ],
+    [
+     "2027-10-31",
+     "34 CNY"
+    ],
+    [
+     "",
+     "28 CNY"
+    ]
+   ],
+   "u": "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html",
+   "t": "2026-12-24"
+  },
+  "TH:buyuk-saray": {
+   "f": [
+    [
+     "",
+     "500 THB"
+    ]
+   ],
+   "u": "https://www.royalgrandpalace.th/en/visit/practical-information",
+   "t": "2026-12-24"
+  },
+  "TH:wat-pho": {
+   "f": [
+    [
+     "",
+     "300 THB"
+    ]
+   ],
+   "u": "https://www.watpho.com/en/contact/plan",
+   "t": "2026-12-24"
+  },
+  "TH:wat-saket": {
+   "f": [
+    [
+     "",
+     "100 THB"
+    ]
+   ],
+   "u": "https://www.tourismthailand.org/Attraction/wat-saket-and-the-golden-mount",
+   "t": "2026-12-24"
+  },
+  "TH:jim-thompson": {
+   "f": [
+    [
+     "",
+     "250 THB"
+    ]
+   ],
+   "u": "https://jimthompsonhouse.org/visitor-information/",
+   "t": "2026-12-24"
+  },
+  "TH:bkk-muze": {
+   "k": [
+    1,
+    2
+   ],
+   "g": [
+    "2026-12-31"
+   ],
+   "u": "https://www.finearts.go.th/museumbangkok/view/67198",
+   "t": "2026-12-24"
+  },
+  "US:skydeck": {
+   "f": [
+    [
+     "",
+     "32 USD"
+    ]
+   ],
+   "u": "https://theskydeck.com/plan-your-visit/",
+   "t": "2026-12-24"
+  },
+  "US:360-chicago": {
+   "f": [
+    [
+     "",
+     "27 USD"
+    ]
+   ],
+   "u": "https://360chicago.com/tickets",
+   "t": "2026-12-24"
+  },
+  "US:field-museum": {
+   "f": [
+    [
+     "",
+     "30 USD"
+    ]
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.fieldmuseum.org/visit",
+   "t": "2026-12-24"
+  },
+  "US:navy-pier": {
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://navypier.com/plan-your-visit/hours-and-admission",
+   "t": "2026-12-24"
+  },
+  "US:msi-chicago": {
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.griffinmsi.org/hours",
+   "t": "2026-12-24"
+  },
+  "US:robie-house": {
+   "f": [
+    [
+     "",
+     "24 USD"
+    ]
+   ],
+   "k": [
+    2,
+    3
+   ],
+   "g": [
+    "2026-12-24",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-11-25",
+    "2027-12-24",
+    "2027-12-25"
+   ],
+   "u": "https://flwright.org/tour/robie-house",
+   "t": "2026-12-24"
   }
  }
 }

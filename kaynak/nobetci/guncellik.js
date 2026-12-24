@@ -97,7 +97,8 @@ if (VAR("--okunacak")) {   // iki buçuk günde bir okunur (yeniden deneme de); 
 }
 const dizinler = new Map(), dizinAl = f => { if (!dizinler.has(f)) { const t = fs.readFileSync(f, "utf8"); dizinler.set(f, t.length < 200 || t.startsWith("ikili dosya") ? null : E.dizin(t)); } return dizinler.get(f); };
 const kaynakDizin = r => r.url.flatMap(u => { const l = (metinler.get(ozet(u)) || []).filter(x => yasGun(x.z) <= OKUMA_OMRU).sort((a, b) => b.z.localeCompare(a.z)).map(x => ({...x, d: dizinAl(x.f)})).filter(x => x.d);
-  if (!l.length) return []; const acik = l.find(x => !x.d.maskeli); return [...new Set([l[0].d, ...(acik ? [acik.d] : [])])]; });
+  // nöbetçinin günlük metni süzülmüştür (ücret maddesi, saat satırı düşebilir): tam okuma dört günden yeniyse her zaman birlikte aranır
+  if (!l.length) return []; const acik = l.find(x => !x.d.maskeli), tam = l.find(x => x.okuma && yasGun(x.z) <= 4); return [...new Set([l[0], acik, tam].filter(Boolean).map(x => x.d))]; });
 
 const bulgu = [], say = {kayit: kayitlar.length, eslesti: 0, zayif: 0, sozel: 0, eksik: 0, okunamadi: 0, genel: genel.length};
 const ekle = (r, sinif, not, ek) => bulgu.push({iso: r.iso, yol: r.yol, sinif, not, metin: (r.tr || "").replace(/\s+/g, " ").slice(0, 120), kaynak: r.url[0] || "", ...ek});
@@ -171,7 +172,14 @@ const PAS = Object.keys(pas), ADLAR = PAS.filter(p => /^[A-Z]{2}$/.test(p)).map(
 const adRe = new RegExp("(?<!\\p{L})(?:" + ADLAR.flatMap(x => x[1]).map(a => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|") + ")(?!\\p{L})", "iu");
 const VIZE = /\bvisas?\b|\bvisum|\bvisad|\bvize|виз|تأشير|签证|ビザ|査証|비자|\bpass?port|паспорт|exempt|waiver|\be-?ta\b|\betias\b|\bfees?\b|\bnationals?\b|\bcitizens? of\b|\b\d+\s?(?:days?|months?|jours?|días?|dias|tage|giorni|gün|дн|يوم)\b/i;
 const HABER = /^\W*(?:\d{1,2}[./ -](?:\d{1,2}|\p{L}+)[./ -]20\d\d|\p{L}+ \d{1,2},? 20\d\d)\W*$|\b(?:ago|views?|visitors?|cookies?|last updated|last modified|read more|copyright)\b/iu;
-const ilgili = t => { const o = new Map(); for (const s of t.split("\n")) if (s.length < 600 && !HABER.test(s) && (VIZE.test(s) || adRe.test(s))) o.set(E.satirOz(s), s.trim()); return o; };
+// Haber sayfasında yan sütundaki başlıklar her gün değişir: orada yalnız ülke adı geçen satır, giriş/yolcu sözcüğü taşımıyorsa ya da liste öğesi değilse sayılmaz.
+// Öteki sayfalarda ülke adı geçen her satır sayılır (liste ve tablo satırları). Soru satırı hiçbir yerde kural söylemez.
+// bakildi.json: değişikliğe bakıldı, vize kuralı aynı. Yalnız karşılaştırma dayanağı yenilenir; hedefin son_kontrol tarihi (sitede görünür) değişmez.
+const BAKILDI = oku(path.join(__dirname, "bakildi.json"));
+const HABERSAYFA = /\/(?:news|haber\w*|berita|mediahub|press\w*|noticias?|actualites?|article|detail)\b|\/20\d\d\/\d{1,2}\//i;
+const YOLCU = /\b(?:citizens?|travell?ers?|tourists?|entry|permits?|border|ciudadan\w+|turistas?|ressortissants?|cidad[ãa]os?|cittadini|warga negara|bebas|staatsangehörige\w*|vatandaş\w*)\b|граждан|въезд|مواطن|دخول/iu, adHepsi = new RegExp(adRe.source, "giu");
+const listeOge = s => ((s.match(adHepsi) || []).length > 5 && (s.match(/[,;、،]/g) || []).length > 4) || s.replace(adHepsi, "").replace(/\P{L}/gu, "").length <= 25;
+const ilgili = (t, haber) => { const o = new Map(); for (const s of t.split("\n")) if (s.length < 600 && !HABER.test(s) && !/[?？؟]\s*$/.test(s) && (VIZE.test(haber ? s.replace(/\bnational\b/gi, "") : s) || (adRe.test(s) && (!haber || YOLCU.test(s) || listeOge(s))))) o.set(E.satirOz(s), s.trim()); return o; };
 say.vize = rotalar.length; say.vizeKaynak = new Set(vizeSayfa.map(x => x.url)).size; say.basvuruKaynak = new Set(basSayfa.map(x => x.url)).size; say.vizeOkunan = 0; say.basvuruOkunan = 0;
 const hedefOku = {}, sayfalar = new Map(); for (const x of [...vizeSayfa, ...basSayfa]) { const k = sayfalar.get(x.url); if (k) { k.iso.add(x.iso); if (x.tur === "vize") k.tur = "vize"; if ((x.kontrol || "") < k.kontrol) k.kontrol = x.kontrol || ""; } else sayfalar.set(x.url, {tur: x.tur, iso: new Set([x.iso]), kontrol: x.kontrol || ""}); }
 if (VD) for (const [url, x] of sayfalar) {
@@ -180,8 +188,8 @@ if (VD) for (const [url, x] of sayfalar) {
   if (!taze) { okunmaz[url] = e && e.neden || "henüz okunmadı"; if (vd[id]) vy[id] = vd[id]; continue; }
   x.tur === "vize" ? say.vizeOkunan++ : say.basvuruOkunan++;
   const t = fs.readFileSync(f, "utf8"), o = vd[id], yaz = () => { fs.mkdirSync(path.dirname(df), {recursive: true}); fs.writeFileSync(df, t); vy[id] = {t: gun}; };
-  if (!o || !fs.existsSync(df) || (o.deg && x.kontrol >= o.deg)) { yaz(); continue; }
-  const A = ilgili(fs.readFileSync(df, "utf8")), B = ilgili(t), cik = [...A].filter(([h]) => !B.has(h)).map(y => y[1]), gel = [...B].filter(([h]) => !A.has(h)).map(y => y[1]);
+  if (!o || !fs.existsSync(df) || (o.deg && [x.kontrol, (BAKILDI[url] || {}).gun || ""].some(k => k >= o.deg))) { yaz(); continue; }
+  const hb = HABERSAYFA.test(url), A = ilgili(fs.readFileSync(df, "utf8"), hb), B = ilgili(t, hb), cik = [...A].filter(([h]) => !B.has(h)).map(y => y[1]), gel = [...B].filter(([h]) => !A.has(h)).map(y => y[1]);
   if (!cik.length && !gel.length) { vy[id] = {t: o.t}; continue; }
   // sayfanın yarısından çoğu bir anda gittiyse çoğu kez yarım yüklenmiştir: ancak ertesi okumada da öyleyse bildirilir
   if (cik.length >= 8 && cik.length * 2 > A.size && !o.deg && !(o.yarim && o.yarim < gun)) { vy[id] = {t: o.t, yarim: o.yarim || gun}; say.yarim = (say.yarim || 0) + 1; continue; }
@@ -196,7 +204,8 @@ if (bas && TARIHLI.test(bas.son_kontrol || "") && gunFark(bas.son_kontrol) > SUR
 yeni["#sayfa"] = vy;
 
 // Elle sırası: listeye girdiğinden beri bakılmamış ya da son bakışı 25 günü geçmiş kayıtlar
-const bekleyen = elle.filter(r => !r.kontrol || r.kontrol < r.ilk || gunFark(r.kontrol) >= 25), kota = +process.env.GUNLUK || Math.max(30, Math.ceil(elle.length / 30));
+// Elle kaydın sırası son okunduğu güne göredir (25 gün); eskiden kaynakta bulunup kaybolan tutar zaten DEGISTI olarak hemen gelir.
+const bekleyen = elle.filter(r => !r.kontrol || gunFark(r.kontrol) >= 25), kota = +process.env.GUNLUK || Math.max(30, Math.ceil(elle.length / 30));
 bekleyen.sort((a, b) => (a.kontrol || "").localeCompare(b.kontrol || "") || (a.iso + a.yol).localeCompare(b.iso + b.yol)); say.elleBekleyen = bekleyen.length;
 for (const r of bekleyen.slice(0, kota)) ekle(r, "ELLE", (r.durum === "eksik" ? "kaynakta bulunamadı: " + r.eksik.join(", ") : "kaynak otomatik okunamıyor") + "; son kontrol " + (r.kontrol || "yok"));
 const okunamayan = {}; for (const r of elle) if (r.durum === "okunamadi") for (const u of r.url) { const o = okunamayan[u] = okunamayan[u] || {url: u, kayit: 0, neden: (denendi.get(ozet(u)) || {}).neden || "henüz okunmadı"}; o.kayit++; }

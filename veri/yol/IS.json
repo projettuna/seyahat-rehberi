@@ -1,0 +1,136 @@
+{
+ "iso": "IS",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "not": {
+   "tr": "80 toprak ve çakıl yol içindir; asfalt yolda 90. Mahalle içinde sınır 30'a iner. Otoyol yok.",
+   "en": "80 is for gravel roads; it is 90 on paved roads. Residential streets go down to 30. There are no motorways."
+  },
+  "kaynak": {
+   "ad": "island.is",
+   "url": "https://island.is/en/hradaakstur"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yurt dışından getirilen araç için girişte sabit kilometre ücreti ödenir. Otomobil: 10 güne kadar 13.900 ISK, 11–20 gün 20.850 ISK, 21–30 gün 24.325 ISK. Motosiklet: 8.300, 12.450 ve 14.525 ISK. Akureyri yakınındaki Vaðlaheiðargöng tüneli de ücretli.",
+   "en": "Vehicles brought from abroad pay a fixed kilometre fee on arrival. Cars: ISK 13,900 for up to 10 days, ISK 20,850 for 11–20 days, ISK 24,325 for 21–30 days. Motorcycles: ISK 8,300, 12,450 and 14,525. The Vaðlaheiðargöng tunnel near Akureyri is tolled too."
+  },
+  "kaynak": {
+   "ad": "island.is (kilometre ücreti)",
+   "url": "https://island.is/en/kilometer-fee-on-vehicles-temporarily-imported-to-iceland"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: İzlanda",
+   "url": "https://www.oeamtc.at/laenderinfo/island/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Motosiklette de ikisi zorunlu.",
+   "en": "Motorcycles must carry both too."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "metin": {
+   "tr": "Ceza 0,5'ten başlar ama 0,2'nin üstünde araç kullanamazsınız.",
+   "en": "Penalties start at 0.5, but you may not drive above 0.2."
+  },
+  "kaynak": {
+   "ad": "İzlanda Hükûmeti",
+   "url": "https://www.stjornarradid.is/verkefni/samgongur/vegasamgongur/umferdarlog/helstu-nymaeli-i-nyjum-umferdarlogum/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–15 Nisan arasında kış lastiği zorunlu, diş derinliği en az 3 mm. Çivili lastik yalnız bu dönemde serbest.",
+   "en": "Winter tyres with at least 3 mm of tread are compulsory from 1 November to 15 April. Studded tyres are allowed only in that period."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "ÖAMTC: İzlanda",
+   "url": "https://www.oeamtc.at/laenderinfo/island/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ÖAMTC: İzlanda",
+    "url": "https://www.oeamtc.at/laenderinfo/island/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "vadlaheidargong",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Vaðlaheiðargöng tünelinde ücret internetten, geçişten önce ya da sonraki 24 saat içinde ödenir.",
+    "en": "Pay for the Vaðlaheiðargöng tunnel online, before you drive or within 24 hours after."
+   },
+   "yabanci": null,
+   "konum": [
+    65.6931,
+    -18.0544
+   ],
+   "kaynak": {
+    "ad": "ÖAMTC: İzlanda",
+    "url": "https://www.oeamtc.at/laenderinfo/island/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

@@ -84,11 +84,15 @@ YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict
        # Avrupa Otoyolu: Tekirdağ üzerinden İpsala'ya giden Kınalı'da çıkar, Edirne'ye giden sonuna kadar kalır
        'TR/o3-mahmutbey-kinali': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.5, 40.98]], r=.15, tam=300), 'TR/o3-mahmutbey-edirne': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.0, 41.45]], r=.2, tam=300),
        'AT/a13-brenner': dict(p=[[11.47, 47.09]]), 'AT/a10-tauern': dict(p=[[13.43, 47.17]]), 'AT/a11-karawanken': dict(p=[[14.02, 46.48]]), 'AT/a9-gleinalm': dict(p=[[15.05, 47.22]]), 'AT/a9-bosruck': dict(p=[[14.33, 47.61]]), 'AT/s16-arlberg': dict(p=[[10.2, 47.13]]),
+       # Sırbistan: uçtan uca güzergâh ücretleri; aynı gruptan en uzunu sayılır (sıra önemli)
+       'RS/belgrad-presevo': dict(p=[[20.6, 44.65], [21.9, 43.3], [21.68, 42.35]], r=.2, g='guney', tam=410), 'RS/belgrad-dimitrovgrad': dict(p=[[20.6, 44.65], [21.95, 43.3], [22.7, 43.03]], r=.2, g='guney', tam=350),
+       'RS/belgrad-nis': dict(p=[[20.6, 44.65], [21.85, 43.35]], r=.2, g='guney', tam=250), 'RS/belgrad-subotica': dict(p=[[20.3, 44.9], [19.75, 46.0]], r=.2, tam=200), 'RS/belgrad-preljina': dict(p=[[20.3, 44.65], [20.4, 43.93]], r=.15, tam=140),
+       'AL/rruga-e-kombit': dict(p=[[19.75, 41.7], [20.4, 42.08]], r=.2), 'ME/a1-smokovac-matesevo': dict(p=[[19.3, 42.47], [19.55, 42.76]], r=.12, se=1), 'IE/m50-2026': dict(p=[[-6.37, 53.38]], r=.05, se=1),
        'HR/a3-zagreb-lipovac': dict(p=[[15.98, 45.77], [19.05, 45.05]], r=.15, tam=330), 'HR/a3-bregana': dict(p=[[15.7, 45.84]]), 'HR/a1-zagreb-karamatici': dict(p=[[15.98, 45.77], [17.42, 43.05]], r=.15, g='a1'), 'HR/a1-zagreb-split': dict(p=[[15.98, 45.77], [16.55, 43.57]], r=.15, g='a1'),
        'HR/a1-zagreb-zadar': dict(p=[[15.98, 45.77], [15.4, 44.13]], r=.15, g='a1'), 'HR/a6-zagreb-rijeka': dict(p=[[15.98, 45.77], [14.5, 45.37]], r=.15), 'NL/a24-blankenburg': dict(p=[[4.23, 51.92]], r=.04), 'NL/a24-blankenburg-2027': dict(p=[[4.23, 51.92]], r=.04)}
-KAPI_UC = {'vidin-calafat', 'ruse-giurgiu'}
+KAPI_UC = {'vidin-calafat', 'ruse-giurgiu', 'oresund-2026', 'oresund-2027'}
 # Gişe tutarının bir kısmı bilinmiyorsa "toplamda olmayanlar"a yazılacak ülkeler (vinyetli ülkelerin ayrı geçişleri tek tek listede olduğu için girmez)
-BILINMEZ = {'FR', 'IT', 'ES', 'PT', 'PL', 'GR', 'HR', 'RS', 'TR', 'IE', 'GB', 'NO', 'DK', 'SE', 'BA', 'ME', 'MK', 'AL', 'XK'}
+BILINMEZ = {'FR', 'IT', 'ES', 'PT', 'PL', 'GR', 'HR', 'RS', 'TR', 'IE', 'GB', 'NO', 'DK', 'SE', 'BA', 'MK', 'AL', 'XK'}
 
 K = oku('kaynak/kontrol/kontrol.json'); KG = oku('veri/ulke-rehber/GR.json')['zengin']['ulasim_ici']; KGI = {x['id']: x for x in KG if 'id' in x}
 VN = {u['iso']: u for u in oku('veri/araclar/vinyet.json')['ulkeler']}; VNK = oku('veri/araclar/vinyet.json')['kontrol']
@@ -99,7 +103,7 @@ def kontrol(l, i, **o): b, t = K['metin'][l][i]; return dict(id=i, b=b, t=e(t), 
 # 2027 vinyetleri (sitede iki kez okunan kayıtlar: vinyet.json notları ve AT.json rehberi)
 # mx: motosiklete vinyet gerekmez. m / my: motosiklet fiyatı, my y0'dan sonra. mk: motosiklet bilgisinin kaynağı (25.12.2026'da okundu)
 VIN_EK = {'HU': dict(u=[[1, 5550], [10, 6900], [30, 11170], [365, 61760]], y=VN['HU']['urun'], y0='2027-01-01', m=[[1, 2770], [10, 3450], [30, 5590], [365, 61760]], my=[[1, 2810], [10, 3490], [30, 5660], [365, 62560]], mk=['Nemzeti Mobilfizetési Zrt.', 'https://nemzetimobilfizetes.gov.hu', '2026-12-25']),
-          'AT': dict(y=[[1, 9.8], [365, 108.9]], y0='2027-01-01', m=[[1, 3.8], [10, 5.1], [61, 12.8], [365, 42.7]], mbit='2026-12-31'), 'MD': dict(dis=1),
+          'AT': dict(y=[[1, 9.8], [365, 108.9]], y0='2027-01-01', m=[[1, 3.8], [10, 5.1], [61, 12.8], [365, 42.7]], mbit='2026-12-31'), 'MD': dict(dis=1, mx=1),
           'CH': dict(m=[[365, 40]], mk=['ch.ch', 'https://www.ch.ch/en/vehicles-and-traffic/how-to-behave-in-road-traffic/motorway-vignette/', '2026-12-25']),
           'SI': dict(m=[[7, 8], [182, 32], [365, 58.7]], mk=['ADAC: Slovenia', 'https://www.adac.de/fahrzeugwelt/faq/faq-mautportal-en/faq-slovenia', '2026-12-25']),
           'BG': dict(mx=1), 'RO': dict(mx=1), 'CZ': dict(mx=1, mk=['portal.gov.cz', 'https://portal.gov.cz', '2026-12-25']), 'SK': dict(mx=1, mk=['eznamka.sk', 'https://eznamka.sk/en/evignettes/glossary', '2026-12-25'])}
@@ -125,8 +129,10 @@ def ulke(l, c):
         for g in d.get('gecis', []):
             z = dict(ad=t(g['ad']), a=g['arac'].get('araba'), m=g['arac'].get('moto'), b=g['birim'], k=kk(l, g['kaynak'], g['kontrol']), **{k: g[k] for k in ('bas', 'bit') if g.get(k)})
             y = YER.get(f"{c}/{g['id']}") or YER.get(f"{c}/{g['id']}".removesuffix('-2027')) or (dict(p=[[g['konum'][1], g['konum'][0]]]) if g.get('konum') else None)
-            if y: o.setdefault('gc', []).append({**z, **y})
-            elif g['id'] not in KAPI_UC: print('yeri bilinmeyen ücretli kesim, sayfada gösterilmiyor:', c, g['id'])
+            if y and g['id'] not in KAPI_UC: o.setdefault('gc', []).append({**z, **y, 'id': f"{c}/{g['id']}"})
+            elif g['id'] not in KAPI_UC and l == 'tr': print('yeri bilinmeyen ücretli kesim, sayfada gösterilmiyor:', c, g['id'])
+        sira = list(YER); o.get('gc', []).sort(key=lambda z: sira.index(z['id']) if z['id'] in sira else 99)
+        for z in o.get('gc', []): del z['id']
         x = d.get('malzeme')
         if x:
             o['mz'] = {k: [m['id'] for m in x[y] if m.get('zorunlu')] for k, y in (('a', 'araba'), ('m', 'moto')) if x.get(y)}; o['mz'].setdefault('a', [])
@@ -158,10 +164,8 @@ DE_UC = {l: iki(l, DE_UC) for l in D11}
 KAPI = [dict(id='ipsala', u=['TR', 'GR'], x=26.31, y=40.94, ad='İpsala – Kipoi'), dict(id='pazarkule', u=['TR', 'GR'], x=26.49, y=41.65, ad='Pazarkule – Kastanies'), dict(id='kapikule', u=['TR', 'BG'], x=26.35, y=41.72, ad='Kapıkule – Kapitan Andreevo'),
         dict(id='hamzabeyli', u=['TR', 'BG'], x=26.6, y=41.96, ad='Hamzabeyli – Lesovo'), dict(id='derekoy', u=['TR', 'BG'], x=27.42, y=41.96, ad='Dereköy – Malko Tarnovo'), dict(id='vidin', kop='vidin-calafat', u=['BG', 'RO'], x=22.95, y=43.99, ad='Vidin – Calafat'), dict(id='ruse', kop='ruse-giurgiu', u=['BG', 'RO'], x=25.96, y=43.89, ad='Ruse – Giurgiu'),
         dict(id='oresund', u=['DK', 'SE'], x=12.85, y=55.57, ad='Øresund')]
-# Giurgiu → Rusçuk yönü 1 Ekim 2026'dan beri ücretsiz (veri/yol/RO.json); Øresund: gişe fiyatı, oresundsbron.com/en/prices
+# Giurgiu → Rusçuk yönü 1 Ekim 2026'dan beri ücretsiz (veri/yol/RO.json); Øresund ücreti DK.json'daki kayıttan
 BEDAVA = {('ruse-giurgiu', 'RO')}
-ORES_AD = {'tr': 'Øresund Köprüsü (gişede)', 'en': 'Øresund Bridge (at the toll station)'}
-ORES = [dict(a=470, m=240, b='DKK', bit='2026-12-31'), dict(a=480, m=245, b='DKK', bas='2027-01-01', bit='2027-12-31')]
 IPSALA = {'tr': 'İpsala tarafı 24 saat hizmet verir; hem otomobil hem otobüs geçer.', 'en': 'The Ipsala side works 24 hours a day and handles both cars and buses.'}
 assert IPSALA['tr'] in KGI['ipsala']['aciklama']['tr'], 'İpsala kaydı değişti'
 HARC27 = {'tr': "Türkiye'den çıkarken yurt dışı çıkış harcı ödenir. Tutar 1 Ocak'ta yenilenir; güncel tutarı ödeme ekranında görün.", 'en': 'An exit fee is paid when leaving Türkiye. The amount is revised on 1 January; check the current amount on the payment screen.'}
@@ -171,7 +175,7 @@ def kapi(l):
     for q in KAPI:
         o = dict(q); o.pop('id')
         if q['id'] == 'ipsala': o['t'] = iki(l, IPSALA); o['k'] = kk(l, KGI['ipsala']['kaynak'], KGI['ipsala']['kontrol'])
-        if q['id'] == 'oresund': o['uc'] = [dict(ad=iki(l, ORES_AD), k=['Øresundsbron', 'https://www.oresundsbron.com/en/prices', '2026-12-25'], **x) for x in ORES]
+        if q['id'] == 'oresund': o['uc'] = [dict(ad=iki(l, g['ad']), a=g['arac']['araba'], m=g['arac']['moto'], b=g['birim'], bas=g['bas'], bit=g['bit'], k=kk(l, g['kaynak'], g['kontrol'])) for g in oku('veri/yol/DK.json')['gecis'] if g['id'].startswith('oresund')]
         if q.get('kop'):
             for c in ('BG', 'RO'):
                 for g in oku(f'veri/yol/{c}.json').get('gecis', []):

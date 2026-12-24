@@ -1,0 +1,140 @@
+{
+ "iso": "AD",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 60
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 60
+  },
+  "not": {
+   "tr": "60 ikincil yollar içindir; ana yollarda 90. Otoyol yok.",
+   "en": "60 is for secondary roads; it is 90 on main roads. There are no motorways."
+  },
+  "kaynak": {
+   "ad": "Andorra Trafik Kanunu",
+   "url": "https://www.mobilitat.ad/uploads/llei_12_2021_13_maig_codi_11_20210929115147_ca-ES.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yalnız Envalira tüneli ücretli. Vinyet yok.",
+   "en": "Only the Envalira tunnel is tolled. There is no vignette."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Andorra",
+   "url": "https://www.oeamtc.at/laenderinfo/andorra/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "envalira",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Envalira Tüneli",
+    "en": "Envalira Tunnel"
+   },
+   "arac": {
+    "araba": 8.1,
+    "moto": 4.8
+   },
+   "birim": "EUR",
+   "konum": [
+    42.5401,
+    1.7196
+   ],
+   "kaynak": {
+    "ad": "ÖAMTC: Andorra",
+    "url": "https://www.oeamtc.at/laenderinfo/andorra/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne ve takma aletleri",
+     "en": "Spare wheel and tools to fit it"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Andorra",
+   "url": "https://www.oeamtc.at/laenderinfo/andorra/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yelek araçtaki herkes için olmalı. Motosiklette yelek ve eldiven de zorunlu.",
+   "en": "Carry a vest for everyone in the car. Motorcycle riders must also have a vest and gloves."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "kaynak": {
+   "ad": "Almanya Dışişleri Bakanlığı: Andorra",
+   "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/andorrasicherheit-224898",
+   "sayfa_tarihi": "2026-12-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–15 Mayıs arasında kış lastiği ya da araçta zincir zorunlu. Cezası 180 €.",
+   "en": "Winter tyres, or chains in the car, are required from 1 November to 15 May. The fine is €180."
+  },
+  "bas_ay": 11,
+  "bit_ay": 5,
+  "kaynak": {
+   "ad": "Almanya Dışişleri Bakanlığı: Andorra",
+   "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/andorrasicherheit-224898",
+   "sayfa_tarihi": "2026-12-18"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

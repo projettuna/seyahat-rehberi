@@ -218,6 +218,349 @@
     "url": "https://neodos.gr/stathmoi-diodion/"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "tyria",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Tyria gişesi",
+    "en": "Egnatia, Tyria toll station"
+   },
+   "arac": {
+    "araba": 3.35,
+    "moto": 2.35
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "pamvotida",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Pamvotida gişesi",
+    "en": "Egnatia, Pamvotida toll station"
+   },
+   "arac": {
+    "araba": 1.95,
+    "moto": 1.35
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "malakasi",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Malakasi gişesi",
+    "en": "Egnatia, Malakasi toll station"
+   },
+   "arac": {
+    "araba": 2.35,
+    "moto": 1.65
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "ieropigi",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Ieropigi gişesi",
+    "en": "Egnatia, Ieropigi toll station"
+   },
+   "arac": {
+    "araba": 2.3,
+    "moto": 1.6
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "siatista",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Siatista gişesi",
+    "en": "Egnatia, Siatista toll station"
+   },
+   "arac": {
+    "araba": 2.4,
+    "moto": 1.65
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "polymylos",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Polymylos gişesi",
+    "en": "Egnatia, Polymylos toll station"
+   },
+   "arac": {
+    "araba": 2.35,
+    "moto": 1.65
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "malgara",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Malgara gişesi",
+    "en": "Egnatia, Malgara toll station"
+   },
+   "arac": {
+    "araba": 1.15,
+    "moto": 0.8
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "evzoni",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Evzoni (Kuzey Makedonya sınırı) gişesi",
+    "en": "Egnatia, Evzoni (North Macedonian border) toll station"
+   },
+   "arac": {
+    "araba": 2.95,
+    "moto": 2.05
+   },
+   "birim": "EUR",
+   "konum": [
+    41.1,
+    22.55
+   ],
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "selanik",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Selanik gişesi",
+    "en": "Egnatia, Thessaloniki toll station"
+   },
+   "arac": {
+    "araba": 0.65,
+    "moto": 0.45
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "strymoniko",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Strymoniko gişesi",
+    "en": "Egnatia, Strymoniko toll station"
+   },
+   "arac": {
+    "araba": 2.35,
+    "moto": 1.6
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "promachonas",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Promachonas (Bulgaristan sınırı) gişesi",
+    "en": "Egnatia, Promachonas (Bulgarian border) toll station"
+   },
+   "arac": {
+    "araba": 2.35,
+    "moto": 1.65
+   },
+   "birim": "EUR",
+   "konum": [
+    41.367,
+    23.367
+   ],
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "analipsi",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Analipsi gişesi",
+    "en": "Egnatia, Analipsi toll station"
+   },
+   "arac": {
+    "araba": 2.9,
+    "moto": 2.0
+   },
+   "birim": "EUR",
+   "konum": [
+    40.7208,
+    23.1733
+   ],
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "asprovalta",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Asprovalta gişesi",
+    "en": "Egnatia, Asprovalta toll station"
+   },
+   "arac": {
+    "araba": 1.4,
+    "moto": 0.95
+   },
+   "birim": "EUR",
+   "konum": [
+    40.717,
+    23.7
+   ],
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "moustheni",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Moustheni gişesi",
+    "en": "Egnatia, Moustheni toll station"
+   },
+   "arac": {
+    "araba": 2.65,
+    "moto": 1.85
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kavala",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Kavala gişesi",
+    "en": "Egnatia, Kavala toll station"
+   },
+   "arac": {
+    "araba": 2.3,
+    "moto": 1.6
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "iasmos",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Iasmos gişesi",
+    "en": "Egnatia, Iasmos toll station"
+   },
+   "arac": {
+    "araba": 2.25,
+    "moto": 1.6
+   },
+   "birim": "EUR",
+   "konum": [
+    41.133,
+    25.183
+   ],
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "mesti",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Mesti gişesi",
+    "en": "Egnatia, Mesti toll station"
+   },
+   "arac": {
+    "araba": 2.75,
+    "moto": 1.9
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-03-10"
+   },
+   "kontrol": "2026-12-25"
   }
  ]
 }

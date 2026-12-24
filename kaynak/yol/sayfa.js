@@ -112,7 +112,7 @@ const yo=c=>yk(c)||(kf(c)?{f:kf(c),b:pb(c)}:null),ye=c=>{const y=yo(c);return y&
 const lt3=(n,b)=>{if(L==="tr")return TRP(n,b==="EUR"||b==="GBP"?3:2,b);try{return new Intl.NumberFormat(LG,{style:"currency",currency:b,minimumFractionDigits:b==="EUR"||b==="GBP"?3:2,maximumFractionDigits:b==="EUR"||b==="GBP"?3:2}).format(n)}catch(x){return nf(n,3)+" "+b}};
 // yolun gerçekten geçtiği ücretli kesimler: kaydın bütün noktaları yolun yakınında olmalı; aynı gruptan yalnız ilki sayılır
 function yakin(yol,p,m){const k=Math.cos(p[1]*Math.PI/180);for(let j=1;j<yol.length;j++){const a=yol[j-1],b=yol[j],x=(b[0]-a[0])*k,y=b[1]-a[1],q=(p[0]-a[0])*k,z=p[1]-a[1],t=Math.max(0,Math.min(1,(q*x+z*y)/(x*x+y*y||1)));if(Math.hypot(q-t*x,z-t*y)<m)return true}return false}
-function gecisler(i){const x=R.ulke[i],g={},o=[];let tam=false;(u(x.i).gc||[]).forEach(q=>{if(!q.p||q.g&&g[q.g])return;if(!q.p.every(p=>yakin(x.yol,p,q.r||.09)))return;if(q.g)g[q.g]=1;o.push(q);if(q.tam&&x.km<=q.tam)tam=true});return{l:o,tam:tam}}
+function gecisler(i){const x=R.ulke[i],g={},o=[];let tam=0;(u(x.i).gc||[]).forEach(q=>{if(!q.p||q.g&&g[q.g])return;if(!q.p.every(p=>yakin(x.yol,p,q.r||.09)))return;if(q.g)g[q.g]=1;o.push(q);if(q.tam&&gec(q))tam+=q.tam});return{l:o,tam:tam>=x.km}}
 function masraf(){const ob={},yok=[],s=[];
  R.ulke.forEach((x,i)=>{const c=x.i,y=yo(c),l=lt(i),r={c:c,l:l,y:y,ek:[],ob:{}},top=(n,b)=>{b=b==="€"?"EUR":b;ob[b]=(ob[b]||0)+n;r.ob[b]=(r.ob[b]||0)+n};if(y)top(l*y.f,y.b);else yok.push(d(U.m_yakU,{u:ad(c)}));
   const v=vin(i);if(v){top(v.f,v.b);r.ek.push([d(U.m_vin,{g:nf(v.g)}),para(v.f,v.b)])}else if(v===null)yok.push(d(U.m_vinU,{u:ad(c)}));

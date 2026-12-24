@@ -1,0 +1,46 @@
+{
+ "iso": "SM",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 70
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 70
+  },
+  "not": {
+   "tr": "Genel sınır 70, levhayla 50 ya da 30. Çoğu yolda 50 levhası var.",
+   "en": "The general limit is 70, with 50 or 30 where signposted. Most roads are signposted 50."
+  },
+  "kaynak": {
+   "ad": "San Marino Trafik Kanunu",
+   "url": "https://github.com/LawCodex/sm/blob/master/testi-coordinati/altri-testi-coordinati/testo-coordinato-codice-della-strada.md"
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.0,
+  "kaynak": {
+   "ad": "San Marino Trafik Kanunu",
+   "url": "https://github.com/LawCodex/sm/blob/master/testi-coordinati/altri-testi-coordinati/testo-coordinato-codice-della-strada.md"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım 2026–31 Mart 2027 arasında kış lastiği ya da araçta zincir zorunlu. Motosiklet muaf, ama yolda kar ya da buz varken ve kar yağarken kullanılamaz.",
+   "en": "Winter tyres, or chains in the car, are required from 15 November 2026 to 31 March 2027. Motorcycles are exempt but may not be ridden when there is snow or ice on the road or while it is snowing."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "San Marino 6/2026 sayılı kararname",
+   "url": "https://www.congressodistato.sm/pub2/CongressoSM/dam/jcr:3d568f43-bf41-4d9d-8968-2a82dd165b83/Ordinanza%20CdS%20n.6-2026-fto.pdf"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

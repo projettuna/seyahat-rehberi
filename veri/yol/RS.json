@@ -166,5 +166,112 @@
    "url": "https://www.oeamtc.at/laenderinfo/serbien/"
   },
   "kontrol": "2026-12-25"
- }
+ },
+ "gecis": [
+  {
+   "id": "belgrad-nis",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Niş",
+    "en": "Belgrade–Niš"
+   },
+   "arac": {
+    "araba": 1180,
+    "moto": 590
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-presevo",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Preşevo (Kuzey Makedonya sınırı)",
+    "en": "Belgrade–Preševo (North Macedonian border)"
+   },
+   "arac": {
+    "araba": 2060,
+    "moto": 1030
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-dimitrovgrad",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Dimitrovgrad (Bulgaristan sınırı)",
+    "en": "Belgrade–Dimitrovgrad (Bulgarian border)"
+   },
+   "arac": {
+    "araba": 1800,
+    "moto": 900
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-subotica",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Subotica (Macaristan yönü)",
+    "en": "Belgrade–Subotica (towards Hungary)"
+   },
+   "arac": {
+    "araba": 850,
+    "moto": 420
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-preljina",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Preljina (Çaçak)",
+    "en": "Belgrade–Preljina (Čačak)"
+   },
+   "arac": {
+    "araba": 660,
+    "moto": 330
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
 }

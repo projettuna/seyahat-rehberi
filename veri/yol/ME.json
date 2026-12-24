@@ -1,0 +1,178 @@
+{
+ "iso": "ME",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Ehliyeti yeni olanlarda şehir dışında 70, otoyolda 100.",
+   "en": "New drivers: 70 outside towns, 100 on motorways."
+  },
+  "kaynak": {
+   "ad": "Yol Trafik Güvenliği Yasası",
+   "url": "https://asistent.me/wp-content/uploads/2026/07/Zakon-o-bezbjednosti-saobracaja-na-putevima.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yalnız A1'in Smokovac–Mateševo kesimi ve Sozina tüneli gişeli. Vinyet yok.",
+   "en": "Only the Smokovac–Mateševo section of the A1 and the Sozina tunnel have toll booths. There is no vignette."
+  },
+  "kaynak": {
+   "ad": "Monteput",
+   "url": "https://monteput.me/cjenovnik/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "sozina",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Sozina Tüneli",
+    "en": "Sozina Tunnel"
+   },
+   "arac": {
+    "araba": 2.5,
+    "moto": 1
+   },
+   "birim": "EUR",
+   "konum": [
+    42.1825,
+    19.0414
+   ],
+   "kaynak": {
+    "ad": "Monteput",
+    "url": "https://monteput.me/cjenovnik/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-smokovac-matesevo",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Smokovac–Mateševo",
+    "en": "A1 Smokovac–Mateševo"
+   },
+   "arac": {
+    "araba": 3.5,
+    "moto": 1.5
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Monteput",
+    "url": "https://monteput.me/cjenovnik/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Karadağ",
+   "url": "https://www.oeamtc.at/laenderinfo/montenegro/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Xenon ya da LED farlı araçta yedek ampul gerekmez. Motosiklette ilk yardım çantası ve yelek de zorunlu.",
+   "en": "Cars with xenon or LED lights do not need spare bulbs. Motorcycles must also carry a first-aid kit and a vest."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.3,
+  "kaynak": {
+   "ad": "Almanya Dışişleri Bakanlığı: Karadağ",
+   "url": "https://www.auswaertiges-amt.de/de/service/laender/montenegro-node/montenegrosicherheit-216330",
+   "sayfa_tarihi": "2026-12-16"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–1 Nisan arasında yolda ya da havada kış koşulları varsa kış lastiği zorunlu.",
+   "en": "From 15 November to 1 April, winter tyres are compulsory when the road or weather is wintry."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "ÖAMTC: Karadağ",
+   "url": "https://www.oeamtc.at/laenderinfo/montenegro/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Almanya Dışişleri Bakanlığı: Karadağ",
+    "url": "https://www.auswaertiges-amt.de/de/service/laender/montenegro-node/montenegrosicherheit-216330",
+    "sayfa_tarihi": "2026-12-16"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

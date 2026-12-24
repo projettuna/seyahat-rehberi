@@ -1,7 +1,7 @@
 {
  "surum": "0.1",
  "son_kontrol": "2026-11-29",
- "aciklama": "Türkiye'den vize başvurusunda kullanılan resmi kanalların alan adları. Her kayıt, alan adını adıyla anan resmi bir kaynağa bağlıdır. Bir alan adı kayıtlıysa o alan adının tüm alt alan adları (ör. visa.vfsglobal.com) da kapsanır. durum: 'dogrulandi' = resmi kaynak bu alan adını açıkça veriyor; 'yeniden_dogrulanmali' = kaynak eski ya da dolaylı.",
+ "aciklama": "Türkiye'den vize başvurusunda kullanılan resmî kanalların alan adları. Her kayıt, alan adını adıyla anan resmî bir kaynağa bağlıdır. Bir alan adı kayıtlıysa o alan adının tüm alt alan adları (ör. visa.vfsglobal.com) da kapsanır. durum: 'dogrulandi' = resmî kaynak bu alan adını açıkça veriyor; 'yeniden_dogrulanmali' = kaynak eski ya da dolaylı.",
  "kayitlar": [
   {
    "alan": "idata.com.tr",
@@ -35,7 +35,7 @@
     "Kanada"
    ],
    "durum": "dogrulandi",
-   "not": "VFS Global kendi sitesinde randevu için tek resmi sitesinin vfsglobal.com olduğunu ve randevu satmadığını yazıyor. Türkiye sayfaları visa.vfsglobal.com/tur/... altında.",
+   "not": "VFS Global kendi sitesinde randevu için tek resmî sitesinin vfsglobal.com olduğunu ve randevu satmadığını yazıyor. Türkiye sayfaları visa.vfsglobal.com/tur/... altında.",
    "kaynaklar": [
     {
      "ad": "Netherlands Worldwide, Applying for a Schengen visa in Türkiye",
@@ -71,7 +71,7 @@
     "Kanada"
    ],
    "durum": "yeniden_dogrulanmali",
-   "not": "Kanada'nın resmi sayfası başka ülkeler için bu alan adına bağlantı veriyor; Türkiye merkezleri visa.vfsglobal.com/tur/en/can altında.",
+   "not": "Kanada'nın resmî sayfası başka ülkeler için bu alan adına bağlantı veriyor; Türkiye merkezleri visa.vfsglobal.com/tur/en/can altında.",
    "kaynaklar": [
     {
      "ad": "Kanada IRCC, Find a visa application centre",
@@ -87,7 +87,7 @@
     "Polonya"
    ],
    "durum": "dogrulandi",
-   "not": "Web sitesi değil, resmi e-posta adresi alan adı (info.pltr@vfshelpline.com).",
+   "not": "Web sitesi değil, resmî e-posta adresi alan adı (info.pltr@vfshelpline.com).",
    "kaynaklar": [
     {
      "ad": "Polonya Türkiye temsilcilikleri, aracı uyarısı",
@@ -348,7 +348,7 @@
   },
   {
    "alan": "france-visas.gouv.fr",
-   "kurum": "Fransa resmi vize portalı",
+   "kurum": "Fransa resmî vize portalı",
    "tur": "resmi devlet sitesi",
    "ulkeler": [
     "Fransa"
@@ -433,7 +433,7 @@
     "Avusturya"
    ],
    "durum": "yeniden_dogrulanmali",
-   "not": "Resmi alan adı; Avusturya'nın Türkiye'deki aracı kurumu bu turda doğrulanamadı (site otomatik okumayı engelliyor).",
+   "not": "Resmî alan adı; Avusturya'nın Türkiye'deki aracı kurumu bu turda doğrulanamadı (site otomatik okumayı engelliyor).",
    "kaynaklar": [
     {
      "ad": "Avusturya İstanbul Başkonsolosluğu, Wie stelle ich einen Antrag?",
@@ -480,7 +480,7 @@
     "ABD"
    ],
    "durum": "yeniden_dogrulanmali",
-   "not": "tr.usembassy.gov ABD'nin Türkiye temsilciliği. ABD randevu sisteminin alan adı bu turda resmi sayfadan okunamadı.",
+   "not": "tr.usembassy.gov ABD'nin Türkiye temsilciliği. ABD randevu sisteminin alan adı bu turda resmî sayfadan okunamadı.",
    "kaynaklar": [
     {
      "ad": "ABD Türkiye temsilciliği, Transition to New Visa Appointment Platform",
@@ -492,7 +492,7 @@
  "resmi_kaynakca_uyarilan": [
   {
    "alan": "ispanyakonsoloslugu.com",
-   "uyari": "İspanya İstanbul Başkonsolosluğu bu sitenin başkonsolosluğun resmi sitesi olmadığını ve yanlış bilgi verdiğini duyurdu.",
+   "uyari": "İspanya İstanbul Başkonsolosluğu bu sitenin başkonsolosluğun resmî sitesi olmadığını ve yanlış bilgi verdiğini duyurdu.",
    "tarih": "2018-02-08",
    "kaynak": "https://www.exteriores.gob.es/Consulados/estambul/es/Comunicacion/Noticias/Paginas/Articulos/08022018.aspx"
   }

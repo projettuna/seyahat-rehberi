@@ -19,9 +19,9 @@ ULKE = {'tr': "Almanya, Avusturya, Belçika, Bulgaristan, Çekya, Danimarka, Est
         'en': "Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland"}
 T = {
 'tr': dict(baslik="Schengen 90/180 gün hesaplayıcı", title="Schengen 90/180 Gün Hesaplayıcı: Kaç Günüm Kaldı? | VeroTrip",
-  desc="Schengen bölgesinde kaç gün kaldığını ve kaç gün daha kalabileceğini hesaplayın. Giriş-çıkış tarihlerini girin, 180 günlük pencereyi resmî kurala göre sayar. Ücretsiz, kayıt yok.",
+  desc="Schengen bölgesinde kaç gün kaldığınızı ve kaç gün daha kalabileceğinizi hesaplayın. Giriş-çıkış tarihlerini girin, 180 günlük pencereyi resmî kurala göre sayar. Ücretsiz, kayıt yok.",
   ana="Ana sayfa",
-  lede="Vizesiz girenler ve kısa süreli Schengen vizesiyle gelenler, Schengen bölgesinde <b>herhangi bir 180 günlük dönemde en fazla 90 gün</b> kalabilir. Önceki giriş ve çıkış tarihlerini yazın; araç, seçtiğiniz tarihte kaç gün kullandığını, kaç gün kaldığını ve o tarihte girerseniz en geç ne zaman çıkmanız gerektiğini hesaplar.",
+  lede="Vizesiz girenler ve kısa süreli Schengen vizesiyle gelenler, Schengen bölgesinde <b>herhangi bir 180 günlük dönemde en fazla 90 gün</b> kalabilir. Önceki giriş ve çıkış tarihlerini yazın; araç, seçtiğiniz tarihte kaç gün kullandığınızı, kaç gününüz kaldığını ve o tarihte girerseniz en geç ne zaman çıkmanız gerektiğini hesaplar.",
   ui=dict(gecmis="Schengen'deki kalışların", giris="Giriş", cikis="Çıkış", ekle="+ Kalış ekle", sil="Sil", kontrol="Kontrol tarihi (bugün ya da planladığınız giriş günü)",
     hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Bu tarihten itibaren kalabileceğiniz",
     pencere="Sayılan dönem: {a} – {b}", enGec="Bu tarihte girerseniz kesintisiz en geç {d} günü çıkmalısınız ({n} gün).", yok="Bu tarihte giremezsiniz: 180 günlük dönemde 90 gün dolu. En erken {d} günü 1 günlük kalış için hakkın açılır.",

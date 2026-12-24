@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 0 3440 360" stroke="#152749" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#528aa4"/><stop offset="1" stop-color="#43808f"/></linearGradient>
+<linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7a98"/><stop offset="1" stop-color="#326e88"/></linearGradient>
+<linearGradient id="de" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#124eb7"/><stop offset="1" stop-color="#0c3b90"/></linearGradient>
+<radialGradient id="gu" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#787965"/><stop offset="1" stop-color="#725341"/></radialGradient>
+<g id="bulut"><path d="M0 40q0-22 26-22q6-22 34-22q26 0 34 20q30-4 34 24z" fill="#789adf"/></g>
+<g id="agac"><path d="M0 0v-18" stroke-width="3"/><circle cx="0" cy="-30" r="16" fill="#246573"/><path d="M-8-36q4-6 10-6" fill="none" stroke="#40829a" stroke-width="3"/></g>
+<g id="ev"><path d="M0 0v-34h36v34z" fill="#7895cc"/><path d="M-4-34l22-20 22 20z" fill="#6b444e"/><path d="M12 0v-14h12v14" fill="#3e3842"/><rect x="5" y="-28" width="8" height="8" fill="#ffd36b" stroke-width="2"/><rect x="23" y="-28" width="8" height="8" fill="#ffd36b" stroke-width="2"/></g>
+</defs>
+<style>.b1{animation:bulut 38s linear infinite alternate}.b2{animation:bulut 46s linear infinite alternate-reverse}.gemi{animation:sal 4s ease-in-out infinite;transform-origin:1085px 300px;transform-box:view-box}.dalga{animation:akis 9s linear infinite}.gunes{animation:parla 6s ease-in-out infinite;transform-origin:1380px 64px;transform-box:view-box}.kanat{animation:don 10s linear infinite;transform-origin:1270px 152px;transform-box:view-box}.isik{animation:yan 3s ease-in-out infinite}
+@keyframes bulut{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+@keyframes sal{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes akis{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes parla{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes don{to{transform:rotate(360deg)}}
+@keyframes yan{0%,100%{opacity:.35}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}svg:has(#dur:target) *{animation:none!important}</style><g id="dur"/>
+<g fill="none"><path d="M-1000 120h0M-5 19h0M1509 58h0M133 91h0M1597 59h0M1355 73h0M1810 22h0M287 84h0M1401 6h0M1353 49h0M2173 100h0M-577 55h0M2176 81h0M1215 64h0M2137 118h0M281 32h0M1880 32h0M-475 28h0M474 28h0M2224 61h0M1509 112h0M-798 25h0M929 54h0M450 17h0M2127 6h0M257 33h0M1286 120h0M771 14h0M395 26h0M254 43h0M144 58h0M1112 21h0M2118 48h0M1969 73h0M1182 56h0M737 81h0M2232 40h0M1436 23h0M1019 34h0M137 39h0M1734 112h0M-618 102h0M-733 41h0M-472 8h0M2427 20h0M1175 13h0M572 67h0M-526 120h0M2043 115h0M2045 118h0M1618 25h0M-964 22h0M-738 4h0M1122 21h0M1550 52h0M1365 21h0M2034 21h0M286 115h0M-593 52h0M-990 118h0M1191 120h0M-928 116h0M-353 128h0M945 80h0M-84 20h0M-281 62h0M-820 94h0M1410 85h0M714 5h0M-621 120h0M-550 81h0M2072 5h0M2038 109h0M2415 126h0M1631 43h0M-146 87h0M2035 40h0M-192 41h0M2051 62h0M209 71h0M1528 32h0M1495 43h0M-317 29h0M2390 133h0M1175 111h0M2159 18h0M1220 12h0M711 61h0M1654 124h0M658 16h0M537 15h0M1279 56h0M932 54h0M1605 35h0M1583 5h0M28 59h0M-303 87h0M1 21h0M1269 44h0M-741 95h0M1831 119h0M2130 80h0M2299 5h0M1621 68h0M1491 116h0M-873 12h0M-724 10h0M-708 4h0M1081 124h0M-339 12h0" stroke="#638bd9" stroke-width="2" opacity=".6"/><path class="isik" d="M-304 79h0M-163 47h0M2419 43h0M1318 95h0M365 42h0M-790 21h0M1778 129h0M-476 121h0M750 11h0M-277 68h0M-413 8h0M-62 75h0M913 51h0M2419 7h0M422 30h0M-986 4h0M422 9h0M-194 120h0M1674 93h0M503 108h0M2311 99h0M1277 63h0M197 41h0M710 53h0M952 86h0M1288 73h0M1508 113h0M1907 132h0M507 51h0M2293 129h0M231 8h0M179 113h0M1437 89h0M2286 97h0" stroke="#788e98" stroke-width="3.4"/></g>
+<!-- bulutlar -->
+<g stroke="none" opacity=".16"><g class="b1"><use href="#bulut" transform="translate(120 40) scale(1.5)"/><use href="#bulut" transform="translate(-620 70) scale(1.2)"/><use href="#bulut" transform="translate(620 30) scale(.9)"/></g><g class="b2"><use href="#bulut" transform="translate(980 24) scale(1.1)"/><use href="#bulut" transform="translate(1800 40) scale(1.3)"/><use href="#bulut" transform="translate(-260 30) scale(1)"/></g></g>
+<!-- arka tepe -->
+<path d="M-1000 220 Q-760 170 -520 206 T-40 196 T420 200 T880 184 T1340 196 T1800 188 T2440 200 V360 H-1000Z" fill="url(#t2)"/>
+<!-- tapınak (sütunlu) -->
+<g transform="translate(372 0)"><path d="M0 226h150v-10H0z" fill="#738ebd"/><path d="M6 216h138v-8H6z" fill="#738ebd"/><path d="M4 152h142l-71-30z" fill="#738ebd"/><path d="M60 146h30" stroke="#60738e" stroke-width="3"/><path d="M4 152h142v10H4z" fill="#6e86ab"/>
+<g fill="#7694ca"><rect x="14" y="162" width="14" height="46"/><rect x="42" y="162" width="14" height="46"/><rect x="70" y="162" width="14" height="46"/><rect x="98" y="162" width="14" height="46"/><rect x="124" y="162" width="14" height="46"/></g>
+<g stroke="#677d9b" stroke-width="2"><path d="M21 166v38M49 166v38M77 166v38M105 166v38M131 166v38"/></g></g>
+<!-- saat kulesi -->
+<g transform="translate(582 0)"><path d="M0 226v-118h44v118z" fill="#6f717d"/><path d="M0 108l22-40 22 40z" fill="#5c384d"/><path d="M22 68v-14" stroke-width="3"/><circle cx="22" cy="128" r="13" fill="#789adf"/><path d="M22 128v-8M22 128l6 4" stroke-width="2.5"/>
+<g fill="#ffcf5e"><rect x="9" y="152" width="9" height="16" rx="4"/><rect x="26" y="152" width="9" height="16" rx="4"/><rect x="9" y="180" width="9" height="16" rx="4"/><rect x="26" y="180" width="9" height="16" rx="4"/></g><path d="M16 226v-18q6-8 12 0v18" fill="#ffcf5e"/><path d="M0 144h44M0 172h44" stroke="#605c61" stroke-width="2.5"/></g>
+<!-- ağaçlar ve evler -->
+<use href="#agac" x="350" y="224"/><use href="#agac" x="545" y="222"/><use href="#agac" x="652" y="220"/><use href="#ev" x="690" y="220"/><use href="#ev" x="736" y="218"/>
+<!-- kubbeli yapı -->
+<g transform="translate(860 0)"><path d="M0 222v-60h120v60z" fill="#728cbe"/><path d="M14 162q0-50 46-50t46 50z" fill="#2968b7"/><path d="M28 150q6-26 30-30" fill="none" stroke="#4c85d3" stroke-width="4"/><path d="M60 112v-16M54 102h12" stroke-width="3"/>
+<g fill="#ffd36b" stroke-width="2"><path d="M18 222v-26q8-10 16 0v26z"/><path d="M52 222v-32q8-12 16 0v32z" fill="#3e3842"/><path d="M86 222v-26q8-10 16 0v26z"/></g><path d="M0 172h120" stroke="#627595" stroke-width="2.5"/>
+<path d="M-18 222v-96l9-16 9 16v96z" fill="#728cbe"/><path d="M120 222v-96l9-16 9 16v96z" fill="#728cbe"/></g>
+<!-- deniz feneri -->
+<g transform="translate(1130 0)"><path class="isik" d="M24 98l-90-26v30zM24 98l90-26v30z" fill="#fff3b0" stroke="none"/><path d="M6 230l6-120h24l6 120z" fill="#789adf"/><path d="M10 160l28 0 1 20H9zM8 200h32l1 20H7z" fill="#6b354e" stroke="none"/><path d="M6 230l6-120h24l6 120z" fill="none"/><rect x="8" y="88" width="32" height="22" rx="3" fill="#ffe9a0"/><path d="M4 88h40l-20-18z" fill="#6b354e"/><path d="M2 112h44" stroke-width="4"/></g>
+<!-- yel değirmeni -->
+<g transform="translate(0 0)"><path d="M1250 222l6-62h28l6 62z" fill="#789adf"/><path d="M1246 162l24-22 24 22z" fill="#1d4fb0"/><path d="M1264 222v-18q6-8 12 0v18" fill="#1d4fb0"/>
+<g class="kanat" stroke-width="2.5"><path d="M1270 152v-62M1270 152h62M1270 152v62M1270 152h-62" stroke-width="4"/><path d="M1272 96h16v48h-16zM1326 154v16h-48v-16zM1268 208h-16v-48h16zM1214 150v-16h48v16z" fill="#738ebd"/><path d="M1272 112h16M1272 128h16M1310 154v16M1294 154v16M1268 192h-16M1268 176h-16M1230 150v-16M1246 150v-16" stroke-width="2"/></g><circle cx="1270" cy="152" r="5" fill="#152749"/></g>
+<!-- yan sahneler (geniş ekran) -->
+<use href="#ev" x="-520" y="214"/><use href="#ev" x="-470" y="212"/><use href="#agac" x="-560" y="212"/><use href="#agac" x="-380" y="210"/><use href="#agac" x="-140" y="212"/>
+<use href="#ev" x="1720" y="200"/><use href="#ev" x="1766" y="200"/><use href="#agac" x="1680" y="202"/><use href="#agac" x="1840" y="204"/><use href="#agac" x="2060" y="206"/>
+<g transform="translate(-860 0)"><path d="M0 214q10-60 4-96" fill="none" stroke="#454147" stroke-width="8"/><path d="M4 118q-30-10-46 10q24-8 46-10q-10-28 14-44q-4 24-14 44q30-20 50 0q-30-6-50 0q14 20 6 46q-6-26-6-46z" fill="#246573"/></g>
+<g transform="translate(2200 0)"><path d="M0 210q10-60 4-96" fill="none" stroke="#454147" stroke-width="8"/><path d="M4 114q-30-10-46 10q24-8 46-10q-10-28 14-44q-4 24-14 44q30-20 50 0q-30-6-50 0q14 20 6 46q-6-26-6-46z" fill="#246573"/></g>
+<!-- ön tepe -->
+<path d="M-1000 250 Q-760 214 -520 240 T-40 236 T330 236 T700 222 T1060 234 T1440 216 T1900 230 T2440 220 V360 H-1000Z" fill="url(#t1)"/>
+<path d="M-700 246q60-10 120 0M180 244q60-10 120 0M820 236q50-8 100 0M1560 232q60-10 120 0" fill="none" stroke="#5f8fb7" stroke-width="4" opacity=".9"/>
+<!-- deniz -->
+<path d="M-1000 288 Q-880 264 -760 288 T-520 288 T-280 288 T-40 288 T200 288 T440 288 T680 288 T920 288 T1160 288 T1400 288 T1640 288 T1880 288 T2120 288 T2440 288 V360 H-1000Z" fill="url(#de)"/>
+<path class="dalga" d="M-1000 314 Q-880 292 -760 314 T-520 314 T-280 314 T-40 314 T200 314 T440 314 T680 314 T920 314 T1160 314 T1400 314 T1640 314 T1880 314 T2120 314 T2360 314 T2600 314 T2840 314" fill="none" stroke="#789adf" stroke-width="6" opacity=".9"/>
+<path d="M-1000 342 Q-880 322 -760 342 T-520 342 T-280 342 T-40 342 T200 342 T440 342 T680 342 T920 342 T1160 342 T1400 342 T1640 342 T1880 342 T2120 342 T2440 342 V360 H-1000Z" fill="#112b59" stroke="none"/>
+<!-- tekne -->
+<g class="gemi"><g transform="translate(1040 256)"><path d="M-6 22h104l-14 24H8z" fill="#789adf"/><path d="M2 30h88" stroke="#6b354e" stroke-width="4"/><path d="M46 22v-56" stroke-width="3"/><path d="M48 18v-50l34 46z" fill="#72735a"/><path d="M44 18v-38l-28 34z" fill="#789adf"/><path d="M46-34l14 5-14 5z" fill="#6b354e" stroke-width="2"/></g></g>
+</svg>

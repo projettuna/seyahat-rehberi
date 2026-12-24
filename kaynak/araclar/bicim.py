@@ -49,7 +49,7 @@ def para(l, s):
         a, z = s[:m.start()] + m[1], s[m.end():]
         if not _onde(m[4], l) or re.search(r'(?:[A-Z]{3}|[€£$])[ \u00a0]?$', a) or PARAONC.search(a) or re.match(r'[ \u00a0]?\d', z): return m[0]
         return m[1] + m[4] + ('' if m[4] in '£$' else m[3] or ' ') + m[2]
-    return PARASON.sub(on, s)
+    return re.sub(r'(^|[^\w$])([£$])[ \u00a0]?(?=\d)', lambda m: m[1] + m[2] + ('\u00a0' if l == 'nl' else '') if _onde(m[2], l) else m[0], PARASON.sub(on, s), flags=re.A)
 
 ISO = re.compile(r'(?<![\w/.-])(20\d\d)-(\d\d)-(\d\d)(?![\w-])')
 

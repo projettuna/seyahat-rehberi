@@ -149,7 +149,8 @@ const PARABAG = "(?:or|ou|oder|of|ile|veya|или|أو|或|[~x×\\\\/+–-])", P
 const paraOnde = (b, l) => b==="€" ? !/^(tr|de|fr|es|it|ru)$/.test(l) : b==="£" || b==="$" ? !/^(tr|de|fr|it|ru)$/.test(l) : /^(en|nl|zh)$/.test(l);
 const paraDil = (s, l) => !/[€£$]|[A-Z]{3}/.test(s) || !/\d/.test(s) || /^(https?:|\/)/.test(s) ? s : s
   .replace(PARAON, (m, o, b, a, n, i, t) => paraOnde(b, l) || a && /\d[ \u00a0]?$/.test(t.slice(0, i)+o) || PARAARD.test(t.slice(i+m.length)) ? m : o+n+(a || " ")+b)
-  .replace(PARASON, (m, o, n, a, b, i, t) => !paraOnde(b, l) || /(?:[A-Z]{3}|[€£$])[ \u00a0]?$/.test(t.slice(0, i)+o) || PARAONC.test(t.slice(0, i)+o) || /^[ \u00a0]?\d/.test(t.slice(i+m.length)) ? m : o+b+(/[£$]/.test(b) ? "" : a || " ")+n);
+  .replace(PARASON, (m, o, n, a, b, i, t) => !paraOnde(b, l) || /(?:[A-Z]{3}|[€£$])[ \u00a0]?$/.test(t.slice(0, i)+o) || PARAONC.test(t.slice(0, i)+o) || /^[ \u00a0]?\d/.test(t.slice(i+m.length)) ? m : o+b+(/[£$]/.test(b) ? "" : a || " ")+n)
+  .replace(/(^|[^\w$])([£$])[ \u00a0]?(?=\d)/g, (m, o, b) => paraOnde(b, l) ? o+b+(l==="nl" ? "\u00a0" : "") : m);
 const IK = () => L==="fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const frBos = (s, l) => l!=="fr" || /^(https?:|\/)/.test(s) ? s : s.replace(/ (?=[:;?!»](?:[\s<.,)»]|$))/g, "\u00a0").replace(/« (?=\S)/g, "«\u00a0");  // Fransızca noktalama önünde bölünmez boşluk
 const esc = s => telYon(frBos(paraDil(avroDil(tarihDil(trKay(String(s)), L), L), L), L)).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/\b(BY|NC|ND|SA)-(SA|NC|ND)\b/g, "$1\u2011$2").replace(/\bCC (BY|0)\b/g, "CC\u00a0$1").replace(/(\u2011(?:SA|NC|ND)) (\d)/g, "$1\u00a0$2");  // lisans adı (CC BY-SA) satır sonunda bölünmesin

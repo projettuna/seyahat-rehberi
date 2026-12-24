@@ -472,6 +472,21 @@
   "fiyat": "Fiyatlar",
   "ulke": "{c} hakkında her şey: vize, konsolosluk, acil numara"
  },
+ "bolumAciklama": {
+  "ucus": {
+   "tr": "Havalimanına ne zaman gitmeli, grevde AB'de tazminat hakkı, İtalya'nın resmî grev takvimi ve grev günü yapılacaklar.",
+   "en": "When to arrive at the airport, your right to compensation in the EU when airline staff strike, Italy's official strike calendar and what to do on a strike day.",
+   "de": "Wann Sie am Flughafen sein sollten, Entschädigung in der EU bei Streiks des Airline-Personals, Italiens offizieller Streikkalender und was am Streiktag zu tun ist.",
+   "fr": "Quand arriver à l'aéroport, indemnisation dans l'UE en cas de grève du personnel de la compagnie, calendrier officiel des grèves en Italie et que faire un jour de grève.",
+   "nl": "Wanneer u op de luchthaven moet zijn, compensatie in de EU bij stakingen van airlinepersoneel, de officiële stakingskalender van Italië en wat te doen op een stakingsdag.",
+   "es": "Cuándo llegar al aeropuerto, compensación en la UE si hace huelga el personal de la aerolínea, calendario oficial de huelgas de Italia y qué hacer un día de huelga.",
+   "it": "Quando arrivare in aeroporto, compensazione nell'UE per gli scioperi del personale della compagnia, calendario ufficiale degli scioperi in Italia e cosa fare nei giorni di sciopero.",
+   "ru": "Когда приезжать в аэропорт, компенсация в ЕС при забастовке персонала авиакомпании, официальный календарь забастовок Италии и что делать в день забастовки.",
+   "ar": "متى تصل إلى المطار، وحقك في التعويض داخل الاتحاد الأوروبي عند إضراب موظفي شركة الطيران، والتقويم الرسمي للإضرابات في إيطاليا، وما العمل يوم الإضراب.",
+   "zh": "何时到达机场、航空公司员工罢工时在欧盟的赔偿权利、意大利官方罢工日历，以及罢工当天该怎么办。",
+   "ja": "空港に着くべき時間、航空会社の従業員のストライキ時にEUで補償を受ける権利、イタリアの公式ストライキ日程、ストライキ当日の対処法。"
+  }
+ },
  "bolum": {
   "ulkeler": {"tr": "Ülke ülke seyahat rehberi ({y}): vize, konsolosluk, acil numara", "en": "Country travel guides ({y}): visas, embassies, emergency numbers", "de": "Reiseführer nach Ländern ({y}): Visum, Botschaften, Notruf", "fr": "Guides de voyage par pays ({y}) : visas, ambassades, urgences", "nl": "Reisgidsen per land ({y}): visum, ambassades, noodnummers", "es": "Guías de viaje por país ({y}): visados, embajadas, emergencias", "it": "Guide di viaggio per paese ({y}): visti, ambasciate, emergenze", "ru": "Путеводители по странам ({y}): визы, посольства, экстренные номера", "ar": "أدلة السفر حسب البلد ({y}): التأشيرات والسفارات وأرقام الطوارئ", "zh": "各国旅行指南（{y}）：签证、使领馆、紧急电话", "ja": "国別旅行ガイド（{y}年）：ビザ・大使館・緊急番号"},
   "pasaport": {"tr": "Vize rehberi {y}: vize isteyen ülkeler, başvuru yeri, resmi siteler", "en": "Visa guide {y}: who needs a visa, where to apply, official sites", "de": "Visum-Ratgeber {y}: Wer braucht ein Visum, wo beantragen", "fr": "Guide des visas {y} : qui a besoin d'un visa, où le demander", "nl": "Visumgids {y}: wie heeft een visum nodig, waar aanvragen", "es": "Guía de visados {y}: quién necesita visado y dónde solicitarlo", "it": "Guida ai visti {y}: chi ha bisogno del visto e dove richiederlo", "ru": "Визы {y}: кому нужна виза и где подать заявление", "ar": "دليل التأشيرات {y}: من يحتاج إلى تأشيرة وأين يقدم الطلب", "zh": "签证指南 {y}：谁需要签证、在哪里申请", "ja": "ビザガイド {y}年：ビザが必要な人と申請先"},

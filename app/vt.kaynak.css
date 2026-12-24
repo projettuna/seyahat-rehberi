@@ -1657,3 +1657,10 @@ body.navopen .top{margin-bottom:0!important}
 .katli .kaldaha{display:flex;justify-content:center;width:100%;margin-top:12px;border:0;cursor:pointer;font-family:var(--f-body)}
 @media print{.katli .kal:not(.tum)>li:nth-child(n+2){display:revert}.katli .kaldaha{display:none}}
 .aracnot{margin:14px 0 0}
+/* Araç sayfaları açılırken zıplamasın (24.12, canlı kontrol): baştan yazılan metin (.modon) dururken yerleşim çerçeveliyle aynı, çerçeve onun yerinde görünmeden yüklenir */
+body:has(#modhost .modon) main{padding-block:0;gap:0}
+body:has(#modhost .modon) .wrap.modwrap{max-width:none;padding:0;position:relative}
+#modhost .modon{min-height:70vh}
+.modwrap:has(.modon) .frame{position:absolute;inset-inline:0;top:0;visibility:hidden}
+/* Tek ülkenin Türkiye vizesi sayfası: metni HTML'de, boş görünüm için yer ayrılmaz */
+body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px}

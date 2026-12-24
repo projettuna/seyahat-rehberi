@@ -279,7 +279,7 @@ async function is(b,P,L,k,mob){
     const r=await p.evaluate(()=>{const b=document.querySelector('.vzcevap');return {kutu:!!b&&b.checkVisibility(),st:!!(b&&b.querySelector('#ppvz .st')),ust:b?Math.round(b.getBoundingClientRect().top+scrollY):9999}});
     if(!r.kutu)ekle('K7 net-cevap',L,'/'+L+'/vize-giris/','seçili pasaport için Türkiye vize cevabı kutusu yok',P);else if(r.ust>700)ekle('K7 net-cevap',L,'/'+L+'/vize-giris/','vize cevabı sayfanın üstünde değil',P);
     const ad=(ADB[L]||{}).TR;if(ad&&var_(L+'/index.html')){await p.goto(BASE+'/'+L+'/',{waitUntil:'load',timeout:30000});await p.waitForTimeout(800);
-      const q=ad.slice(0,Math.min(4,ad.length));await p.fill('#q',q).catch(()=>{});await p.waitForTimeout(700);
+      const q=ad.slice(0,Math.min(4,ad.length));await p.click('#gdul').catch(()=>{});await p.fill('#q',q).catch(()=>{});await p.waitForTimeout(700);
       const h=await p.evaluate(()=>{const a=document.querySelector('#results a[href]');return a?a.getAttribute('href'):''});
       if(!/ulke-tr\b/.test(h))ekle('K7 net-cevap',L,'/'+L+'/','aramada "'+q+'" yazınca ilk sonuç Türkiye değil ('+(h||'sonuç yok')+')',P)}}catch(e){}}
   // K6 ic-sayfa-kahraman (6.12, Tuna): künye, gizlilik, çerez, koşullar sayfalarında ana sayfa kahramanı ve uygulama görünümü çizilmez; metin üst menünün altında kalmaz.

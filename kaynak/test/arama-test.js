@@ -13,13 +13,13 @@ const yaz = (ok, ad, not) => { if (!ok) hata++; console.log((ok ? "✓ " : "✗ 
     const c = await b.newContext({viewport: {width: 1280, height: 800}, serviceWorkers: "block"});
     await c.addInitScript(f => { try { localStorage.setItem("vt-rota", JSON.stringify({from: f, to: "NL", sel: 1})); } catch(e){} }, pp);
     const p = await c.newPage(), er = []; p.on("pageerror", e => er.push(e.message));
-    await p.goto(BASE + "/tr/", {waitUntil: "networkidle"}); await p.waitForTimeout(600);
+    await p.goto(BASE + "/tr/", {waitUntil: "networkidle"}); await p.waitForTimeout(600); await p.click("#gdul");
     const iso0 = await p.evaluate(() => (document.getElementById("hbg") || {}).dataset ? document.getElementById("hbg").dataset.iso : "");
     for (const q of SORGU) {
-      await p.fill(".hero input", ""); await p.click(".hero input");
+      await p.fill("#q", ""); await p.click("#q");
       const gorulen = new Set(), trli = new Set();
       for (const ch of q) { await p.keyboard.type(ch); await p.waitForTimeout(250);
-        const r = await p.evaluate(() => ({iso: document.getElementById("hbg").dataset.iso || "", li: [...document.querySelectorAll(".hero li")].map(e => e.textContent.trim())}));
+        const r = await p.evaluate(() => ({iso: document.getElementById("hbg").dataset.iso || "", li: [...document.querySelectorAll("#results li")].map(e => e.textContent.trim())}));
         gorulen.add(r.iso); r.li.filter(t => /Türk vatandaşları|Türk temsilcilikleri|\(Türkiye'de\)|resm[iî] vize başvuru adresi/.test(t)).forEach(t => trli.add(t)); }
       const baska = [...gorulen].filter(i => i !== iso0);
       yaz(!baska.length && !trli.size, pp + " pasaportu, \"" + q + "\" yazılırken", (baska.length ? "fotoğraf " + iso0 + " → " + baska.join(",") : "") + (trli.size ? " TR'ye özel: " + [...trli].join(" | ").slice(0, 160) : ""));
@@ -37,7 +37,7 @@ const yaz = (ok, ad, not) => { if (!ok) hata++; console.log((ok ? "✓ " : "✗ 
     nl: [["visum japan", VJ], ["rome 3 dagen", ROMA]], es: [["visado japón", VJ], ["coliseo", KOL], ["EE.UU.", "/ulke-us/"]], it: [["visto giappone", VJ], ["colosseo", KOL]],
     ru: [["виза в Японию", VJ], ["колизей", KOL], ["США", "/ulke-us/", [], 1]], ar: [["تأشيرة اليابان", VJ], ["إيطاليا روما", ROMA]], zh: [["日本签证", VJ], ["意大利罗马", ROMA], ["斗兽场", KOL]], ja: [["日本 ビザ", VJ], ["イタリアローマ", ROMA], ["コロッセオ", KOL]]};
   await Promise.all(Object.entries(DIL).map(async ([l, xs]) => { const p = await b.newPage({viewport: {width: 390, height: 844}}), er = []; p.on("pageerror", e => er.push(e.message));
-    await p.goto(BASE + "/" + l + "/", {waitUntil: "load"}); await p.focus("#q"); await p.waitForTimeout(1500);
+    await p.goto(BASE + "/" + l + "/", {waitUntil: "load"}); await p.click("#gdul"); await p.focus("#q"); await p.waitForTimeout(1500);
     for (const [q, ilk, yok, cok] of xs) { await p.fill("#q", q); await p.waitForTimeout(60);
       const r = await p.evaluate(() => [...document.querySelectorAll("#results a")].map(a => a.getAttribute("href").replace(/^#(ulke-[a-z]{2})(?:-([a-z0-9-]+))?$/, (m, u, s) => "/" + u + "/" + (s ? s + "/" : "")).replace(/^#([a-z-]+)$/, "/$1/")));
       yaz(r[0] && r[0].includes(ilk) && !(yok || []).some(y => r.some(x => x.includes(y))) && !(cok && r.length > cok), l + " \"" + q + "\"", r.slice(0, 4).join(" · ") || "boş"); }

@@ -1,0 +1,39 @@
+// Gezi dosyası testi: ilk ekran formu ve /seyahatim/ iş listesi, 11 dilde (24.12.2026).
+// Yerel: node kaynak/test/gezi-dosya-test.js   Canlı: BASE=https://verotrip.com node kaynak/test/gezi-dosya-test.js
+const {chromium} = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
+const KOK = path.resolve(__dirname, "../.."), DILLER = (process.env.DILLER || "tr,en,de,fr,nl,es,it,ru,ar,zh,ja").split(",");
+const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2"};
+const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { let f = path.join(KOK, decodeURIComponent(q.url.split("?")[0])); if (f.startsWith(KOK) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
+  if (!f.startsWith(KOK) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream"}); fs.createReadStream(f).pipe(a); }).listen(0, () => r(s)); });
+const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
+(async () => {
+  const s = process.env.BASE ? null : await sunucu(), BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await chromium.launch(), hata = [];
+  const bir = async (L, w) => { const c = await b.newContext({viewport:{width:w, height:844}, serviceWorkers:"block"}), p = await c.newPage(), ek = m => hata.push(L + " " + w + ": " + m);
+    p.on("pageerror", e => ek("JS hatası " + e.message)); await p.route(/googletagmanager|google-analytics/, r => r.abort());
+    try {
+      await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); await p.click('[data-cz="0"]').catch(() => {});
+      const adR = new Intl.DisplayNames([L], {type:"region"}), tas = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (await tas() > 0) ek("ana sayfa yana taşıyor");
+      await p.click(".gdgo"); if (!(await p.innerText("#gdh")).trim()) ek("boş form uyarı vermiyor"); if (/seyahatim/.test(p.url())) ek("boş form gönderildi");
+      // İki yolcu, üç durak: Schengen → Birleşik Krallık → Schengen
+      await p.selectOption(".gdp", "PH"); await p.click('[data-gdek="y"]'); await p.selectOption(".gdy:nth-child(2) .gdp", "BR");
+      const dur = [["Paris", 200, 203], [adR.of("GB"), 203, 206], [adR.of("IT"), 206, 212]];
+      for (let i = 0; i < dur.length; i++) { const r = ".gdd:nth-child(" + (i+1) + ") "; if (i) await p.click('[data-gdek="d"]'); await p.fill(r + ".gds", dur[i][0]); await p.waitForSelector(r + '[role="option"]', {timeout:8000}); await p.press(r + ".gds", "Enter"); await p.fill(r + ".gdb", gun(dur[i][1])); await p.fill(r + ".gde", gun(dur[i][2])); }
+      const sec = await p.evaluate(() => [...document.querySelectorAll(".gdd")].map(x => x.dataset.i + ":" + x.dataset.c).join()); if (sec !== "FR:paris,GB:,IT:") ek("yanlış durak seçildi: " + sec);
+      await Promise.all([p.waitForURL(/seyahatim/), p.click(".gdgo")]); await p.waitForSelector(".gdi ol li", {timeout:15000});
+      const oku = () => p.evaluate(() => ({t:document.querySelector("#gdx").innerText, k:[...document.querySelectorAll("[data-gdok]")].map(x => x.dataset.gdok), kart:document.querySelectorAll(".gdc").length, acil:document.querySelectorAll(".gdr.ac").length, m:!document.getElementById("modhost").hidden}));
+      let o = await oku(); if (/undefined|NaN|\{\w\}|\bnull\b/.test(o.t)) ek("sayfada boş değer: " + (o.t.match(/.{0,30}(undefined|NaN|\{\w\}|null).{0,20}/) || [])[0]);
+      if (o.kart !== 3) ek("durak kartı 3 değil: " + o.kart); if (o.m) ek("eski modül kendiliğinden açık");
+      const sv = o.k.filter(k => k.startsWith("sv|")); if (sv.length !== 1 || !/IT1$/.test(sv[0])) ek("Schengen başvurusu tek satırda, en uzun kalınan ülkeye ve çok girişli olmalı: " + sv);
+      if (o.k.filter(k => k.startsWith("vz|GB")).length !== 2) ek("Birleşik Krallık vize ve ETA satırları eksik: " + o.k);
+      if (await tas() > 0) ek("gezi sayfası yana taşıyor");
+      // Pasaport süresi: gezi sonrasına yetmeyen tarih "Hemen" satırı üretir; işaretlenen iş yenilemede kalır
+      await p.fill('[data-gdp="0"]', gun(215)); await p.waitForSelector('[data-gdok="py|0"]', {timeout:8000}).catch(() => ek("süresi yetmeyen pasaport uyarısı yok"));
+      await p.check('[data-gdok="' + sv[0] + '"]'); await p.reload(); await p.waitForSelector(".gdi ol li", {timeout:15000}); if (!await p.isChecked('[data-gdok="' + sv[0] + '"]')) ek("işaret yenilemede kayboldu");
+      const dis = await p.evaluate(() => location.search + location.hash); if (dis) ek("gezi bilgisi adrese yazılıyor: " + dis);
+      await p.click('[data-gdb="sl"]'); await p.click('[data-gdb="sl"]'); await p.waitForSelector("#gdf"); if (await p.evaluate(() => localStorage.getItem("vt-gezi"))) ek("gezi silinmedi");
+      await p.click("#gdul"); await p.fill("#q", adR.of("JP")); await p.waitForSelector('#results a[href*="ulke-jp"]', {timeout:8000}).catch(() => ek("ülke araması açılmıyor"));
+    } catch (e) { ek(String(e.message).split("\n")[0]); } await c.close(); };
+  const is = DILLER.map((L, i) => [L, i % 2 ? 1280 : 360]); await Promise.all([0,1,2].map(async () => { while (is.length) await bir(...is.shift()); }));
+  await b.close(); if (s) s.close(); console.log(hata.length ? "Gezi dosyası: " + hata.length + " hata\n" + hata.join("\n") : "Gezi dosyası: " + DILLER.length + " dil temiz"); process.exit(hata.length ? 1 : 0);
+})();

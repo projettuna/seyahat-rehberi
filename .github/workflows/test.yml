@@ -35,7 +35,7 @@ jobs:
       - name: Playwright kur
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
-          npx playwright install --with-deps chromium >/dev/null
+          npx playwright install --with-deps chromium webkit >/dev/null
       - name: Test et
         id: t
         run: |
@@ -60,6 +60,7 @@ jobs:
           node kaynak/test/gezi-dosya-test.js || k5=1
           node kaynak/test/gezi-harita-test.js || k5=1
           node kaynak/test/ziyaretci-form-test.js || k5=1
+          MOTOR=webkit DILLER=tr,ar node kaynak/test/ziyaretci-form-test.js || k5=1   # aynı formlar iPhone (Safari motoru) ile
           node kaynak/test/yilbasi-test.js || k5=1
           TAM=1 node kaynak/test/varis-test.js || k5=1
           node kaynak/test/okunur-test.js || k5=1   # okunurluk (24.12): PR'daki örneklemin aynısı, seçim güne göre kayar

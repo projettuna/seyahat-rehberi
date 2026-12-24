@@ -118,6 +118,7 @@ def sayfa(R, l, slug, t, govde, ld_ek, diller=D11):
     s = s.replace(f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">', f'<link rel="canonical" href="https://verotrip.com/{l}/{slug}/">\n' + ''.join(
         f'<link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/{slug}/">\n' for x in diller) + f'<link rel="alternate" hreflang="x-default" href="https://verotrip.com/en/{slug}/">')
     url = f"https://verotrip.com/{l}/{slug}/"
+    if t.get('gorsel'): s = s.replace('marka/verotrip-paylasim.png', t['gorsel']).replace('og:image:alt" content="VeroTrip"', f'og:image:alt" content="{html.escape(t["baslik"])}"')  # 1200×630
     if t.get('tip'):  # araç değil, yazı/toplama sayfası (guides)
         ust = t.get('ust'); yol = [(t['ana'], f"https://verotrip.com/{l}/")] + ([(ust[1], f"https://verotrip.com/{l}/{ust[0]}/")] if ust else []) + [(t['baslik'], url)]
         ana = {"@type": t['tip'], "@id": url, "url": url, ("headline" if t['tip'] == 'Article' else "name"): t['baslik'], "description": t['desc'], "inLanguage": l, "dateModified": BUGUN,

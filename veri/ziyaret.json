@@ -1269,12 +1269,21 @@
    "rez": 1,
    "ra": 30,
    "u": "https://www.loc.gov/visit/",
-   "t": "2026-12-24"
+   "t": "2026-12-24",
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-12-25"
+   ]
   },
   "US:dc-hayvanat": {
    "rez": 1,
-   "u": "https://nationalzoo.si.edu/visit",
-   "t": "2026-12-24"
+   "u": "https://nationalzoo.si.edu/visit/hours",
+   "t": "2026-12-24",
+   "g": [
+    "2026-12-25",
+    "2027-12-25"
+   ]
   },
   "US:venetian-lv": {
    "f": [
@@ -1303,10 +1312,14 @@
    ],
    "g": [
     "2026-12-25",
+    "2027-01-01",
     "2027-12-25"
    ],
    "u": "https://www.vanartgallery.bc.ca/visit",
-   "t": "2026-12-24"
+   "t": "2026-12-24",
+   "x": [
+    "2026-12-29"
+   ]
   },
   "CA:vandusen": {
    "g": [
@@ -1342,7 +1355,12 @@
     1
    ],
    "u": "https://pacmusee.qc.ca/en/plan-your-visit/hours-and-rates/",
-   "t": "2026-12-24"
+   "t": "2026-12-24",
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-12-25"
+   ]
   },
   "CA:ago": {
    "f": [
@@ -1396,8 +1414,13 @@
    "k": [
     2
    ],
-   "u": "https://www.malba.org.ar/en/visita/",
-   "t": "2026-12-24"
+   "u": "https://malba.org.ar/en/visitar/",
+   "t": "2026-12-24",
+   "g": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-12-25"
+   ]
   },
   "AR:japon-bahcesi": {
    "f": [
@@ -1407,14 +1430,6 @@
     ]
    ],
    "u": "https://jardinjapones.org.ar/visitas/",
-   "t": "2026-12-24"
-  },
-  "TW:beitou": {
-   "ad": "北投溫泉博物館",
-   "k": [
-    1
-   ],
-   "u": "https://www.travel.taipei/en/attraction/details/454",
    "t": "2026-12-24"
   },
   "TW:taipei-hayvanat": {

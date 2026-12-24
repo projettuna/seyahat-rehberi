@@ -33,8 +33,8 @@
 "About VeroTrip: Who We Are and Where Our Information Comes From": "关于 VeroTrip：我们是谁、信息来源 | VeroTrip",
 "Who runs VeroTrip, which official sources our visa and travel information comes from, how we keep it up to date and how we make money.": "谁在运营 VeroTrip、签证和旅行信息来自哪些官方来源、我们如何保持更新，以及我们如何盈利。",
 "Who we are": "我们是谁",
-"VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun in İstanbul. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.": "VeroTrip（verotrip.com）是由 Tuna Coşkun 在伊斯坦布尔运营的独立旅行指南。我们与任何政府、大使馆、领事馆或签证代办机构均无关联；我们不受理签证申请，也不出售预约名额。",
-"Contact: <a href=\"mailto:iletisim@verotrip.com\">iletisim@verotrip.com</a> · address and other details on the <a href=\"/en/kunye/\">imprint</a> page.": "联系方式：<a href=\"mailto:iletisim@verotrip.com\">iletisim@verotrip.com</a> · 地址及其他详情见<a href=\"/en/kunye/\">网站信息</a>页面。",
+"VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.": "VeroTrip（verotrip.com）是由 Tuna Coşkun 运营的独立旅行指南。我们与任何政府、大使馆、领事馆或签证代办机构均无关联；我们不受理签证申请，也不出售预约名额。",
+"Contact: <a href=\"mailto:hello@verotrip.com\">hello@verotrip.com</a> · address and other details on the <a href=\"/en/kunye/\">imprint</a> page.": "联系方式：<a href=\"mailto:hello@verotrip.com\">hello@verotrip.com</a> · 地址及其他详情见<a href=\"/en/kunye/\">网站信息</a>页面。",
 "Where our information comes from": "我们的信息从哪里来",
 "Visa and entry rules come from official sources: foreign ministry and immigration authority pages, European Union law (EUR-Lex) and embassy pages. For sights, transport and prices we use national tourism boards, transport operators and the venues' own pages.": "签证和入境规定来自官方来源：外交部和移民主管部门的页面、欧盟法律（EUR-Lex）以及大使馆页面。景点、交通和价格信息则取自各国旅游局、交通运营方和场馆自己的页面。",
 "Every fact in a guide shows a link to its source and the date we last checked it. If we cannot find an official source, we do not publish the fact or we clearly mark it as unverified. We do not copy ratings, reviews or photos from other sites; photos are openly licensed and credited.": "指南中的每一条信息都附有来源链接和我们最近一次核查的日期。如果找不到官方来源，我们就不发布该信息，或明确标注为未经核实。我们不从其他网站复制评分、评论或照片；照片均为开放授权并署名。",
@@ -538,7 +538,7 @@
 "Not every passport and country pair is covered. {cok} destinations list 100 or more passports; {az} destinations cover only a few passports so far. If we have no verified information there is no row; we do not fill gaps with guesses. The data covers ordinary (tourist) passports and short visits. Residence permits, transit visas and work rules are not included.": "并非所有护照与国家的组合都有覆盖。{cok}个目的地收录了100种或以上护照；{az}个目的地目前只涵盖少数护照。没有经核实信息的就没有对应行；我们不用猜测来填补空白。数据针对普通（旅游）护照和短期访问。不包含居留许可、过境签证和工作规定。",
 "How to credit us": "如何注明出处",
 "Show this link where you use the data:": "请在使用数据的地方显示此链接：",
-"If you see a wrong or outdated row, write to us with the official source: iletisim@verotrip.com": "如果您发现某行数据有误或过时，请附上官方来源写信给我们：iletisim@verotrip.com",
+"If you see a wrong or outdated row, write to us with the official source: hello@verotrip.com": "如果您发现某行数据有误或过时，请附上官方来源写信给我们：hello@verotrip.com",
 "Licence and disclaimer": "许可协议与免责声明",
 "passport (ISO 3166-1 alpha-2, plus KKTC and XK)": "护照（ISO 3166-1 alpha-2，另加 KKTC 和 XK）",
 "destination": "目的地",
@@ -1206,5 +1206,11 @@
 "Within 72 hours before arrival by air, before you check in. Citizens of Papua New Guinea fill it in too.": "乘飞机抵达前72小时内、值机前填写。巴布亚新几内亚公民也须填写。",
 "Before boarding. All travellers, Nigerians included. Foreigners may also be asked for a landing and exit card; its official address is lecard.immigration.gov.ng.": "登机前填写。适用于所有旅客，包括尼日利亚人。外国人还可能被要求填写入境和出境卡；其官方网址为 lecard.immigration.gov.ng。",
 "Within 48 hours before departure. All arriving passengers.": "出发前48小时内填写。适用于所有抵达旅客。",
-"Within 24 hours before arrival, or on arrival. The compulsory travel insurance is separate.": "抵达前24小时内或抵达时填写。强制旅行保险需另行购买。"
+"Within 24 hours before arrival, or on arrival. The compulsory travel insurance is separate.": "抵达前24小时内或抵达时填写。强制旅行保险需另行购买。",
+"A stay without an exit date was counted as lasting until the control date.": "未填写出境日期的停留按持续到核算日期计算。",
+"Enter a whole number from 1 to {n}.": "请输入1到{n}之间的整数。",
+"Enter an amount of 0 or more.": "请输入0或更大的金额。",
+"In one stay the entry date is missing.": "有一次停留缺少入境日期。",
+"The year in a date looks wrong or incomplete; check your dates.": "某个日期的年份似乎有误或不完整，请检查日期。",
+"The trip start is in the past; check the date.": "行程开始日期已过，请检查日期。"
 }

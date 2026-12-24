@@ -8,7 +8,7 @@ DE = {
   "desc": "Welche personenbezogenen Daten VeroTrip zu welchem Zweck und auf welcher Rechtsgrundlage verarbeitet, wer sie erhält und Ihre Rechte nach dem türkischen Datenschutzgesetz (KVKK) und der DSGVO.",
   "bolumler": [
    ["Verantwortlicher", [
-    "Verantwortlicher ist Tuna Coşkun (VeroTrip, verotrip.com). Kontakt: iletisim@verotrip.com.",
+    "Verantwortlicher ist Tuna Coşkun (VeroTrip, verotrip.com). Kontakt: hello@verotrip.com.",
     "Diese Hinweise erfolgen nach Art. 10 des türkischen Datenschutzgesetzes Nr. 6698 (KVKK) und Art. 13 der Datenschutz-Grundverordnung (DSGVO)."]],
    ["Kurz gesagt", [
     "Sie brauchen kein Konto, keinen Namen und keine E-Mail-Adresse, um die Website zu nutzen. Analyse-Cookies setzen wir nur mit Ihrer Einwilligung, Werbe-Cookies gar nicht, und wir verkaufen keine Daten."]],
@@ -21,7 +21,7 @@ DE = {
    ["3. Daten, die auf Ihrem Gerät bleiben", [
     "Sprache, Design und Cookie-Wahl werden im lokalen Speicher Ihres Browsers abgelegt. Reisen, Checklisten-Häkchen und Einwilligungen, die Sie unter \"Meine Reisen\" eingeben, werden nur auf Ihrem Gerät (IndexedDB) gespeichert und nicht an unseren Server gesendet. Erlauben Sie den Standort, wird er auf Ihrem Gerät nur zur Bestimmung Ihres Landes verwendet und nicht gespeichert. Sie können diese Daten jederzeit durch Löschen der Browserdaten oder mit der Löschtaste unter \"Meine Reisen\" entfernen."]],
    ["4. Wenn Sie uns schreiben", [
-    "Schreiben Sie an iletisim@verotrip.com, verarbeiten wir Ihre E-Mail-Adresse, Ihren Namen (falls angegeben) und den Inhalt Ihrer Nachricht. Eingehende E-Mails werden über den Dienst ImprovMX an unser Postfach bei Gmail (Google) weitergeleitet.",
+    "Schreiben Sie an hello@verotrip.com, verarbeiten wir Ihre E-Mail-Adresse, Ihren Namen (falls angegeben) und den Inhalt Ihrer Nachricht. Eingehende E-Mails werden über den Dienst ImprovMX an unser Postfach bei Gmail (Google) weitergeleitet.",
     "Zweck: Beantwortung Ihrer Frage und Bearbeitung Ihres Anliegens. Rechtsgrundlage: Erforderlichkeit zur Bearbeitung Ihres Anliegens und berechtigtes Interesse (KVKK Art. 5 Abs. 2 lit. c und f, DSGVO Art. 6 Abs. 1 lit. b und f). Korrespondenz wird höchstens 2 Jahre nach Abschluss aufbewahrt und dann gelöscht; bei einem Rechtsstreit ggf. für die Dauer der Verjährungsfrist."]],
    ["5. Instagram und andere externe Dienste", [
     "Wenn Sie mit unserem Instagram-Konto @verotrip.official interagieren (folgen, kommentieren, Nachrichten), verarbeitet Meta Platforms Ireland Ltd. Ihre Daten nach eigener Datenschutzrichtlinie; wir sehen nur Ihr öffentliches Profil und was Sie uns senden.",
@@ -32,7 +32,7 @@ DE = {
    ["7. Ihre Rechte", [
     "Nach KVKK Art. 11 können Sie erfahren, ob Daten über Sie verarbeitet werden, Auskunft verlangen, den Zweck und dessen Einhaltung erfahren, die Empfänger im In- und Ausland kennen, Berichtigung unvollständiger oder falscher Daten, Löschung oder Vernichtung nach KVKK Art. 7 und die Mitteilung dieser Schritte an Empfänger verlangen, einem allein durch automatisierte Auswertung entstandenen nachteiligen Ergebnis widersprechen und Ersatz eines durch rechtswidrige Verarbeitung entstandenen Schadens verlangen.",
     "In der EU haben Sie die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch nach Art. 15-22 DSGVO sowie das Recht, Ihre Einwilligung jederzeit zu widerrufen.",
-    "Senden Sie Ihren Antrag an iletisim@verotrip.com; zur Identitätsprüfung können wir Angaben erbitten. Anträge werden kostenlos spätestens innerhalb von 30 Tagen beantwortet (KVKK Art. 13). Sind Sie mit der Antwort nicht zufrieden, können Sie sich an die türkische Datenschutzbehörde (Kişisel Verileri Koruma Kurulu) oder in der EU an die Datenschutzaufsicht Ihres Landes wenden."]],
+    "Senden Sie Ihren Antrag an hello@verotrip.com; zur Identitätsprüfung können wir Angaben erbitten. Anträge werden kostenlos spätestens innerhalb von 30 Tagen beantwortet (KVKK Art. 13). Sind Sie mit der Antwort nicht zufrieden, können Sie sich an die türkische Datenschutzbehörde (Kişisel Verileri Koruma Kurulu) oder in der EU an die Datenschutzaufsicht Ihres Landes wenden."]],
    ["8. Sicherheit, Kinder und Änderungen", [
     "Die Website wird nur über HTTPS ausgeliefert; wir betreiben keine Server-Datenbank mit personenbezogenen Daten. Die Website richtet sich nicht an Kinder, und wir erheben wissentlich keine Daten von Kindern.",
     "Wir aktualisieren diese Hinweise, wenn sich unsere Dienste ändern; das Datum oben zeigt den letzten Stand. Vor jeder neuen Verarbeitung (z. B. Benachrichtigungsdienst oder Konten) werden sie aktualisiert."]]
@@ -47,7 +47,7 @@ DE = {
    ["2. Genauigkeit und Grenzen der Informationen", [
     "Wir stellen Informationen aus amtlichen Quellen zusammen und zeigen bei jedem Eintrag Quelle und Datum der letzten Prüfung. Regeln, Gebühren und Praxis können sich jedoch ohne Vorankündigung ändern, und auch amtliche Quellen können fehlerhaft oder unvollständig sein.",
     "Die Informationen sind keine Rechts-, Migrations-, Steuer-, Zoll- oder medizinische Beratung. Prüfen Sie vor Antrag, Buchung oder Reise die verlinkte amtliche Quelle. An der Grenze und im Verfahren entscheidet stets die zuständige Behörde.",
-    "Vorbehaltlich gesetzlich nicht beschränkbarer Haftung (Vorsatz, grobe Fahrlässigkeit und gesetzliche Verbraucherrechte) haftet VeroTrip nicht für Schäden aus Entscheidungen, die auf Informationen dieser Website beruhen. Wenn Sie einen Fehler finden, schreiben Sie an iletisim@verotrip.com; wir prüfen und korrigieren ihn so schnell wie möglich."]],
+    "Vorbehaltlich gesetzlich nicht beschränkbarer Haftung (Vorsatz, grobe Fahrlässigkeit und gesetzliche Verbraucherrechte) haftet VeroTrip nicht für Schäden aus Entscheidungen, die auf Informationen dieser Website beruhen. Wenn Sie einen Fehler finden, schreiben Sie an hello@verotrip.com; wir prüfen und korrigieren ihn so schnell wie möglich."]],
    ["3. Der Prüfer \"Ist diese Website offiziell?\"", [
     "Der Prüfer vergleicht Adressen mit einer Liste, die wir aus amtlichen Quellen zusammenstellen. Eine Website, die nicht auf der Liste steht, ist nicht unbedingt gefälscht; auch bei gelisteten Websites sollten Sie die Adresse im Browser Buchstabe für Buchstabe prüfen. Geben Sie Zahlungs- und Ausweisdaten nur auf Adressen ein, die Sie über die Website der Behörde selbst erreicht haben."]],
    ["4. Externe Links", [
@@ -60,7 +60,7 @@ DE = {
     "Texte und Daten von Behörden werden mit Quelle und Link verwendet; die Rechte daran liegen bei diesen Stellen. Daten der Europäischen Kommission und von Eurostat werden nach den Weiterverwendungsregeln der Kommission (Beschluss 2011/833/EU) mit Quellenangabe genutzt. Länderflaggen stammen aus dem Projekt flag-icons (MIT-Lizenz). Wir verwenden keine Logos von Behörden."]],
    ["7. Anwendbares Recht und Kontakt", [
     "Es gilt das Recht der Republik Türkei; zwingende Verbraucherschutzvorschriften Ihres Heimatlandes bleiben unberührt. Wir können diese Bedingungen aktualisieren; das Datum oben zeigt den letzten Stand.",
-    "Kontakt: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Einzelheiten zu personenbezogenen Daten finden Sie in den Datenschutzhinweisen."]]
+    "Kontakt: Tuna Coşkun (VeroTrip) · hello@verotrip.com. Einzelheiten zu personenbezogenen Daten finden Sie in den Datenschutzhinweisen."]]
   ]
  }
 }
@@ -74,7 +74,7 @@ FR = {
   "desc": "Quelles données personnelles VeroTrip traite, pourquoi et sur quelle base juridique, qui les reçoit et vos droits selon la loi turque (KVKK) et le RGPD.",
   "bolumler": [
    ["Responsable du traitement", [
-    "Le responsable du traitement est Tuna Coşkun (VeroTrip, verotrip.com). Contact : iletisim@verotrip.com.",
+    "Le responsable du traitement est Tuna Coşkun (VeroTrip, verotrip.com). Contact : hello@verotrip.com.",
     "Cette information est fournie au titre de l’article 10 de la loi turque n° 6698 sur la protection des données personnelles (KVKK) et de l’article 13 du Règlement général sur la protection des données (RGPD)."]],
    ["En bref", [
     "Aucun compte, nom ou e-mail n’est nécessaire pour utiliser le site. Nous n’utilisons pas de cookies de mesure sans votre consentement, aucun cookie publicitaire, et nous ne vendons pas vos données."]],
@@ -87,7 +87,7 @@ FR = {
    ["3. Informations qui restent sur votre appareil", [
     "Votre langue, votre thème et votre choix de cookies sont conservés dans le stockage local du navigateur. Les voyages, cases cochées et consentements saisis dans « Mes voyages » sont stockés uniquement sur votre appareil (IndexedDB) et ne sont pas envoyés à notre serveur. Si vous autorisez la localisation, elle sert uniquement, sur votre appareil, à déterminer le pays où vous êtes et n’est pas enregistrée. Vous pouvez effacer ces informations à tout moment en supprimant les données du navigateur ou avec le bouton de suppression de « Mes voyages »."]],
    ["4. Lorsque vous nous écrivez", [
-    "Lorsque vous écrivez à iletisim@verotrip.com, nous traitons votre adresse e-mail, votre nom (si indiqué) et le contenu de votre message. Les e-mails reçus sont transférés via le service ImprovMX vers notre boîte Gmail (Google).",
+    "Lorsque vous écrivez à hello@verotrip.com, nous traitons votre adresse e-mail, votre nom (si indiqué) et le contenu de votre message. Les e-mails reçus sont transférés via le service ImprovMX vers notre boîte Gmail (Google).",
     "Finalité : répondre à votre question et traiter votre demande. Base juridique : nécessité pour traiter votre demande et intérêt légitime (KVKK art. 5/2-c et f, RGPD art. 6, par. 1, b et f). La correspondance est conservée au maximum 2 ans après la clôture de la demande puis supprimée ; en cas de litige, elle peut l’être pendant le délai de prescription applicable."]],
    ["5. Instagram et autres services externes", [
     "Si vous interagissez avec notre compte Instagram @verotrip.official (abonnement, commentaire, message), vos données sont traitées par Meta Platforms Ireland Ltd. selon sa propre politique ; nous ne voyons que votre profil public et ce que vous nous envoyez.",
@@ -98,7 +98,7 @@ FR = {
    ["7. Vos droits", [
     "Selon l’article 11 de la KVKK, vous pouvez savoir si vos données sont traitées et demander des informations, connaître la finalité et vérifier son respect, connaître les destinataires en Turquie ou à l’étranger, demander la rectification de données incomplètes ou inexactes, leur effacement ou destruction selon l’article 7, la notification de ces mesures aux destinataires, vous opposer à un résultat défavorable issu uniquement d’une analyse automatisée et demander réparation d’un dommage causé par un traitement illicite.",
     "Dans l’UE, vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition (RGPD art. 15 à 22) et du droit de retirer votre consentement à tout moment.",
-    "Adressez votre demande à iletisim@verotrip.com ; nous pouvons demander des informations pour vérifier votre identité. Les demandes sont traitées gratuitement dans un délai maximal de 30 jours (KVKK art. 13). Si notre réponse ne vous satisfait pas, vous pouvez saisir l’autorité turque de protection des données (Kişisel Verileri Koruma Kurulu) ou, dans l’UE, l’autorité de votre pays."]],
+    "Adressez votre demande à hello@verotrip.com ; nous pouvons demander des informations pour vérifier votre identité. Les demandes sont traitées gratuitement dans un délai maximal de 30 jours (KVKK art. 13). Si notre réponse ne vous satisfait pas, vous pouvez saisir l’autorité turque de protection des données (Kişisel Verileri Koruma Kurulu) ou, dans l’UE, l’autorité de votre pays."]],
    ["8. Sécurité, enfants et modifications", [
     "Le site est servi uniquement en HTTPS et nous n’exploitons aucune base de données serveur contenant des données personnelles. Le site ne s’adresse pas aux enfants et nous ne collectons pas sciemment de données les concernant.",
     "Nous mettons cette notice à jour lorsque nos services évoluent ; la date en haut indique la dernière mise à jour. Elle sera mise à jour avant tout nouveau traitement (service de notifications, comptes, etc.)."]]
@@ -113,7 +113,7 @@ FR = {
    ["2. Exactitude et limites des informations", [
     "Nous rassemblons les informations à partir de sources officielles et indiquons pour chacune la source et la date de dernière vérification. Les règles, frais et pratiques peuvent toutefois changer sans préavis, et les sources officielles elles-mêmes peuvent être erronées ou incomplètes.",
     "Les informations du site ne constituent pas un conseil juridique, migratoire, fiscal, douanier ou médical. Avant de faire une demande, de réserver ou de partir, vérifiez l’information à la source officielle indiquée. À la frontière et dans toute procédure, l’autorité compétente décide toujours.",
-    "Sous réserve des responsabilités qui ne peuvent être limitées par la loi (faute intentionnelle, faute lourde et droits légaux des consommateurs), VeroTrip ne peut être tenu responsable des dommages résultant de décisions prises sur la base des informations du site. Si vous constatez une erreur, écrivez à iletisim@verotrip.com ; nous la vérifierons et la corrigerons au plus vite."]],
+    "Sous réserve des responsabilités qui ne peuvent être limitées par la loi (faute intentionnelle, faute lourde et droits légaux des consommateurs), VeroTrip ne peut être tenu responsable des dommages résultant de décisions prises sur la base des informations du site. Si vous constatez une erreur, écrivez à hello@verotrip.com ; nous la vérifierons et la corrigerons au plus vite."]],
    ["3. Le vérificateur « Ce site est-il officiel ? »", [
     "Le vérificateur compare les adresses à une liste établie à partir de sources officielles. Un site absent de la liste n’est pas forcément faux, et pour un site de la liste, vérifiez quand même l’adresse lettre par lettre dans votre navigateur. Ne saisissez vos données de paiement et d’identité que sur des adresses atteintes depuis le site de l’organisme officiel lui-même."]],
    ["4. Liens externes", [
@@ -126,7 +126,7 @@ FR = {
     "Les textes et données d’organismes officiels sont utilisés avec leur source et un lien ; les droits appartiennent à ces organismes. Les données de la Commission européenne et d’Eurostat sont réutilisées avec mention de la source conformément aux règles de réutilisation de la Commission (décision 2011/833/UE). Les drapeaux proviennent du projet flag-icons sous licence MIT. Nous n’utilisons pas les logos d’organismes officiels."]],
    ["7. Droit applicable et contact", [
     "Ces conditions sont régies par le droit de la République de Türkiye ; les règles impératives de protection des consommateurs de votre pays restent applicables. Nous pouvons les mettre à jour ; la date en haut indique la dernière mise à jour.",
-    "Contact : Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Voir la notice de confidentialité pour les données personnelles."]]
+    "Contact : Tuna Coşkun (VeroTrip) · hello@verotrip.com. Voir la notice de confidentialité pour les données personnelles."]]
   ]
  }
 }
@@ -140,7 +140,7 @@ NL = {
   "desc": "Welke persoonsgegevens VeroTrip verwerkt, waarom en op welke grondslag, wie ze ontvangt en uw rechten volgens de Turkse privacywet (KVKK) en de AVG.",
   "bolumler": [
    ["Verantwoordelijke voor de verwerking", [
-    "Verwerkingsverantwoordelijke is Tuna Coşkun (VeroTrip, verotrip.com). Contact: iletisim@verotrip.com.",
+    "Verwerkingsverantwoordelijke is Tuna Coşkun (VeroTrip, verotrip.com). Contact: hello@verotrip.com.",
     "Deze informatie wordt gegeven op grond van art. 10 van de Turkse wet nr. 6698 op de bescherming van persoonsgegevens (KVKK) en art. 13 van de Algemene Verordening Gegevensbescherming (AVG)."]],
    ["In het kort", [
     "U hebt geen account, naam of e-mailadres nodig om de site te gebruiken. Zonder uw toestemming gebruiken we geen analytische cookies, advertentiecookies gebruiken we nooit, en we verkopen uw gegevens niet."]],
@@ -153,7 +153,7 @@ NL = {
    ["3. Gegevens die op uw apparaat blijven", [
     "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\"."]],
    ["4. Als u ons e-mailt", [
-    "Als u schrijft naar iletisim@verotrip.com, verwerken we uw e-mailadres, uw naam (indien vermeld) en de inhoud van uw bericht. Inkomende e-mail wordt via de dienst ImprovMX doorgestuurd naar onze Gmail-postbus (Google).",
+    "Als u schrijft naar hello@verotrip.com, verwerken we uw e-mailadres, uw naam (indien vermeld) en de inhoud van uw bericht. Inkomende e-mail wordt via de dienst ImprovMX doorgestuurd naar onze Gmail-postbus (Google).",
     "Doel: uw vraag beantwoorden en uw verzoek afhandelen. Grondslag: noodzaak voor de afhandeling en gerechtvaardigd belang (KVKK art. 5 lid 2 c en f, AVG art. 6 lid 1 b en f). Correspondentie wordt tot 2 jaar na afhandeling bewaard en dan gewist; bij een geschil zo nodig gedurende de verjaringstermijn."]],
    ["5. Instagram en andere externe diensten", [
     "Als u reageert op ons Instagram-account @verotrip.official (volgen, reacties, berichten), verwerkt Meta Platforms Ireland Ltd. uw gegevens volgens zijn eigen beleid; wij zien alleen uw openbare profiel en wat u ons stuurt.",
@@ -164,7 +164,7 @@ NL = {
    ["7. Uw rechten", [
     "Volgens KVKK art. 11 kunt u vragen of uw gegevens worden verwerkt en informatie opvragen, het doel en de naleving daarvan kennen, de ontvangers in binnen- en buitenland kennen, correctie van onvolledige of onjuiste gegevens, wissing of vernietiging volgens art. 7 en melding hiervan aan ontvangers vragen, bezwaar maken tegen een nadelig resultaat uitsluitend op basis van geautomatiseerde analyse en vergoeding vragen van schade door onrechtmatige verwerking.",
     "In de EU hebt u de rechten op inzage, rectificatie, wissing, beperking, overdraagbaarheid en bezwaar (AVG art. 15-22) en het recht uw toestemming altijd in te trekken.",
-    "Stuur uw verzoek naar iletisim@verotrip.com; we kunnen informatie vragen om uw identiteit te controleren. Verzoeken worden kosteloos binnen uiterlijk 30 dagen afgehandeld (KVKK art. 13). Bent u niet tevreden, dan kunt u klagen bij de Turkse toezichthouder (Kişisel Verileri Koruma Kurulu) of, in de EU, bij de toezichthouder van uw land."]],
+    "Stuur uw verzoek naar hello@verotrip.com; we kunnen informatie vragen om uw identiteit te controleren. Verzoeken worden kosteloos binnen uiterlijk 30 dagen afgehandeld (KVKK art. 13). Bent u niet tevreden, dan kunt u klagen bij de Turkse toezichthouder (Kişisel Verileri Koruma Kurulu) of, in de EU, bij de toezichthouder van uw land."]],
    ["8. Beveiliging, kinderen en wijzigingen", [
     "De site wordt alleen via HTTPS geleverd en we hebben geen serverdatabase met persoonsgegevens. De site is niet bedoeld voor kinderen en we verzamelen niet bewust gegevens van kinderen.",
     "We werken deze informatie bij als onze diensten veranderen; de datum bovenaan toont de laatste wijziging. Vóór elke nieuwe verwerking (bijv. meldingen of accounts) wordt ze bijgewerkt."]]
@@ -179,7 +179,7 @@ NL = {
    ["2. Juistheid en grenzen van de informatie", [
     "We verzamelen informatie uit officiële bronnen en tonen bij elk gegeven de bron en de datum van de laatste controle. Regels, tarieven en praktijk kunnen echter zonder aankondiging wijzigen, en ook officiële bronnen kunnen fouten bevatten of onvolledig zijn.",
     "De informatie is geen juridisch, migratie-, belasting-, douane- of medisch advies. Controleer vóór een aanvraag, boeking of reis de gelinkte officiële bron. Aan de grens en in elke procedure beslist altijd de bevoegde autoriteit.",
-    "Behoudens aansprakelijkheid die wettelijk niet kan worden beperkt (opzet, grove nalatigheid en wettelijke consumentenrechten) is VeroTrip niet aansprakelijk voor schade door beslissingen op basis van informatie op de site. Ziet u een fout, schrijf dan naar iletisim@verotrip.com; we controleren en corrigeren die zo snel mogelijk."]],
+    "Behoudens aansprakelijkheid die wettelijk niet kan worden beperkt (opzet, grove nalatigheid en wettelijke consumentenrechten) is VeroTrip niet aansprakelijk voor schade door beslissingen op basis van informatie op de site. Ziet u een fout, schrijf dan naar hello@verotrip.com; we controleren en corrigeren die zo snel mogelijk."]],
    ["3. De controle \"Is deze site officieel?\"", [
     "De controle vergelijkt adressen met een lijst die we uit officiële bronnen samenstellen. Een site die niet op de lijst staat, is niet per se nep, en controleer ook bij een site op de lijst het adres letter voor letter in uw browser. Vul betaal- en identiteitsgegevens alleen in op adressen die u via de eigen site van de officiële instantie bereikte."]],
    ["4. Externe links", [
@@ -192,7 +192,7 @@ NL = {
     "Teksten en gegevens van officiële instanties worden gebruikt met bron en link; de rechten berusten bij die instanties. Gegevens van de Europese Commissie en Eurostat worden met bronvermelding hergebruikt volgens de hergebruikregels van de Commissie (Besluit 2011/833/EU). Vlaggen komen van het project flag-icons onder de MIT-licentie. We gebruiken geen logo’s van officiële instanties."]],
    ["7. Toepasselijk recht en contact", [
     "Op deze voorwaarden is het recht van de Republiek Türkiye van toepassing; dwingende consumentenregels van uw eigen land blijven gelden. We kunnen de voorwaarden bijwerken; de datum bovenaan toont de laatste wijziging.",
-    "Contact: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Zie de privacyverklaring voor persoonsgegevens."]]
+    "Contact: Tuna Coşkun (VeroTrip) · hello@verotrip.com. Zie de privacyverklaring voor persoonsgegevens."]]
   ]
  }
 }
@@ -206,7 +206,7 @@ ES = {
   "desc": "Qué datos personales trata VeroTrip, con qué fin y base jurídica, quién los recibe y sus derechos según la ley turca (KVKK) y el RGPD.",
   "bolumler": [
    ["Responsable del tratamiento", [
-    "El responsable es Tuna Coşkun (VeroTrip, verotrip.com). Contacto: iletisim@verotrip.com.",
+    "El responsable es Tuna Coşkun (VeroTrip, verotrip.com). Contacto: hello@verotrip.com.",
     "Esta información se facilita conforme al artículo 10 de la Ley turca n.º 6698 de Protección de Datos Personales (KVKK) y al artículo 13 del Reglamento General de Protección de Datos (RGPD)."]],
    ["En resumen", [
     "No necesita cuenta, nombre ni correo para usar el sitio. No usamos cookies de medición sin su consentimiento, no usamos ninguna cookie publicitaria y no vendemos sus datos."]],
@@ -219,7 +219,7 @@ ES = {
    ["3. Información que se queda en su dispositivo", [
     "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes»."]],
    ["4. Cuando nos escribe", [
-    "Si escribe a iletisim@verotrip.com, tratamos su correo, su nombre (si lo indica) y el contenido del mensaje. Los correos se reenvían mediante el servicio ImprovMX a nuestro buzón de Gmail (Google).",
+    "Si escribe a hello@verotrip.com, tratamos su correo, su nombre (si lo indica) y el contenido del mensaje. Los correos se reenvían mediante el servicio ImprovMX a nuestro buzón de Gmail (Google).",
     "Finalidad: responder y atender su solicitud. Base jurídica: necesidad para atender su solicitud e interés legítimo (KVKK art. 5.2.c y f, RGPD art. 6.1.b y f). La correspondencia se conserva como máximo 2 años tras cerrarse la solicitud y luego se borra; si hay un litigio, puede conservarse durante el plazo de prescripción."]],
    ["5. Instagram y otros servicios externos", [
     "Si interactúa con nuestra cuenta de Instagram @verotrip.official (seguir, comentar, mensajes), Meta Platforms Ireland Ltd. trata sus datos según su propia política; nosotros solo vemos su perfil público y lo que nos envía.",
@@ -230,7 +230,7 @@ ES = {
    ["7. Sus derechos", [
     "Según el artículo 11 de la KVKK, puede saber si se tratan sus datos y pedir información, conocer la finalidad y si se respeta, conocer los destinatarios en Turquía o en el extranjero, pedir la rectificación de datos incompletos o inexactos, su supresión o destrucción según el artículo 7 y que se notifique a los destinatarios, oponerse a un resultado desfavorable derivado solo de un análisis automatizado y reclamar la indemnización de daños por tratamiento ilícito.",
     "En la UE tiene los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición (RGPD arts. 15-22) y el derecho a retirar el consentimiento en cualquier momento.",
-    "Envíe su solicitud a iletisim@verotrip.com; podemos pedir datos para verificar su identidad. Las solicitudes se atienden gratis en un máximo de 30 días (KVKK art. 13). Si no está satisfecho, puede reclamar ante la autoridad turca de protección de datos (Kişisel Verileri Koruma Kurulu) o, en la UE, ante la autoridad de su país."]],
+    "Envíe su solicitud a hello@verotrip.com; podemos pedir datos para verificar su identidad. Las solicitudes se atienden gratis en un máximo de 30 días (KVKK art. 13). Si no está satisfecho, puede reclamar ante la autoridad turca de protección de datos (Kişisel Verileri Koruma Kurulu) o, en la UE, ante la autoridad de su país."]],
    ["8. Seguridad, menores y cambios", [
     "El sitio se sirve solo por HTTPS y no tenemos ninguna base de datos de servidor con datos personales. El sitio no está dirigido a menores y no recogemos a sabiendas datos de menores.",
     "Actualizamos esta información cuando cambian nuestros servicios; la fecha de arriba indica la última actualización. Se actualizará antes de iniciar cualquier nuevo tratamiento (por ejemplo, notificaciones o cuentas)."]]
@@ -245,7 +245,7 @@ ES = {
    ["2. Exactitud y límites de la información", [
     "Recopilamos la información de fuentes oficiales y mostramos en cada dato la fuente y la fecha de la última comprobación. No obstante, las normas, tasas y prácticas pueden cambiar sin aviso y las propias fuentes oficiales pueden contener errores u omisiones.",
     "La información del sitio no es asesoramiento jurídico, migratorio, fiscal, aduanero ni médico. Antes de solicitar, reservar o viajar, compruebe la información en la fuente oficial enlazada. En la frontera y en cualquier trámite decide siempre la autoridad competente.",
-    "Salvo la responsabilidad que la ley no permite limitar (dolo, culpa grave y derechos legales de los consumidores), VeroTrip no responde de los daños derivados de decisiones tomadas con base en la información del sitio. Si ve un error, escriba a iletisim@verotrip.com y lo revisaremos y corregiremos cuanto antes."]],
+    "Salvo la responsabilidad que la ley no permite limitar (dolo, culpa grave y derechos legales de los consumidores), VeroTrip no responde de los daños derivados de decisiones tomadas con base en la información del sitio. Si ve un error, escriba a hello@verotrip.com y lo revisaremos y corregiremos cuanto antes."]],
    ["3. El comprobador «¿Es oficial este sitio?»", [
     "El comprobador compara direcciones con una lista elaborada a partir de fuentes oficiales. Un sitio que no está en la lista no es necesariamente falso y, aunque esté, compruebe la dirección letra por letra en su navegador. Introduzca datos de pago e identidad solo en direcciones a las que llegó desde la web del propio organismo oficial."]],
    ["4. Enlaces externos", [
@@ -258,7 +258,7 @@ ES = {
     "Los textos y datos de organismos oficiales se usan con su fuente y enlace; los derechos pertenecen a dichos organismos. Los datos de la Comisión Europea y Eurostat se reutilizan citando la fuente según las normas de reutilización de la Comisión (Decisión 2011/833/UE). Las banderas proceden del proyecto flag-icons con licencia MIT. No usamos logotipos de organismos oficiales."]],
    ["7. Ley aplicable y contacto", [
     "Estas condiciones se rigen por el derecho de la República de Türkiye; se mantienen las normas imperativas de protección del consumidor de su país. Podemos actualizarlas; la fecha de arriba indica la última actualización.",
-    "Contacto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Consulte la política de privacidad para los datos personales."]]
+    "Contacto: Tuna Coşkun (VeroTrip) · hello@verotrip.com. Consulte la política de privacidad para los datos personales."]]
   ]
  }
 }

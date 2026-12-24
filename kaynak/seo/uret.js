@@ -323,7 +323,7 @@ if (SHZD && M.sihirbaz) for (const l of LANGS.filter(x => (SHZD.diller || ['tr',
 for (const l of LANGS) {
   const z = CZ[l] || CZ.en;
   add({path: '/' + l + '/cerez/', lang: l, key: 'ana', group: 'cerez', title: sfx(z.sayfa_baslik), h1: z.sayfa_baslik, desc: z.sayfa[0], lede: '',
-    extra: z.sayfa.map((p, i) => '<p>' + esc(i === 1 ? hk(l).cerez_aktarim : p) + '</p>').join('') + '<p><a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a></p><p><b>' + esc(z.sorumlu) + ':</b> Tuna Coşkun (VeroTrip, verotrip.com) · <a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a></p><p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
+    extra: z.sayfa.map((p, i) => '<p>' + esc(i === 1 ? hk(l).cerez_aktarim : p) + '</p>').join('') + '<p><a href="/' + l + '/gizlilik/">' + esc(hk(l).nav.gizlilik) + '</a> · <a href="/' + l + '/kosullar/">' + esc(hk(l).nav.kosullar) + '</a></p><p><b>' + esc(z.sorumlu) + ':</b> Tuna Coşkun (VeroTrip, verotrip.com) · <a href="mailto:hello@verotrip.com">hello@verotrip.com</a></p><p><button type="button" class="vt-cz-ac">' + esc(z.ayarlar) + '</button></p>', crumbs: [[ui(l).ana, '/' + l + '/']], noRoute: true, top: true});
 }
 
 // Gizlilik ve kullanım koşulları sayfaları (her dilde; Hukuk departmanı)
@@ -332,7 +332,7 @@ for (const l of LANGS) {
   for (const k of ['gizlilik', 'kosullar']) {
     const t = h[k];
     const extra = '<p class="seo-kaynak">' + esc(h.guncel) + ': ' + trDate((HK.guncelleme_sayfa||{})[k]||HK.guncelleme) + (h.ceviri_notu ? ' · ' + esc(h.ceviri_notu) : '') + '</p>' +
-      t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + yon(l, esc(x)).replace(/iletisim@verotrip\.com/g, '<a href="mailto:iletisim@verotrip.com">iletisim@verotrip.com</a>') + '</p>').join('')).join('') +
+      t.bolumler.map(([b, ps]) => '<h2>' + esc(b) + '</h2>' + ps.map(x => '<p>' + yon(l, esc(x)).replace(/hello@verotrip\.com/g, '<a href="mailto:hello@verotrip.com">hello@verotrip.com</a>') + '</p>').join('')).join('') +
       '<p><a href="/' + l + '/' + (k === 'gizlilik' ? 'kosullar' : 'gizlilik') + '/">' + esc(h.nav[k === 'gizlilik' ? 'kosullar' : 'gizlilik']) + '</a> · <a href="/' + l + '/cerez/">' + esc(h.nav.cerez) + '</a> · <a href="/' + l + '/kunye/">' + esc(h.nav.kunye) + '</a></p>' +
       (k === 'gizlilik' ? '<p><button type="button" class="vt-cz-ac">' + esc((CZ[l] || CZ.en).ayarlar) + '</button></p>' : '');
     add({path: '/' + l + '/' + k + '/', lang: l, key: 'ana', group: k, title: sfx(t.baslik), h1: t.baslik, desc: t.desc, lede: '', extra,

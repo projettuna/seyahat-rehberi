@@ -33,8 +33,8 @@
 "About VeroTrip: Who We Are and Where Our Information Comes From": "VeroTrip: chi siamo e le fonti delle nostre informazioni",
 "Who runs VeroTrip, which official sources our visa and travel information comes from, how we keep it up to date and how we make money.": "Chi gestisce VeroTrip, da quali fonti ufficiali vengono le informazioni su visti e viaggi, come le aggiorniamo e come guadagniamo.",
 "Who we are": "Chi siamo",
-"VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun in İstanbul. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.": "VeroTrip (verotrip.com) è una guida di viaggio indipendente gestita da Tuna Coşkun a Istanbul. Non siamo affiliati ad alcun governo, ambasciata, consolato o agenzia visti; non accettiamo domande di visto e non vendiamo appuntamenti.",
-"Contact: <a href=\"mailto:iletisim@verotrip.com\">iletisim@verotrip.com</a> · address and other details on the <a href=\"/en/kunye/\">imprint</a> page.": "Contatto: <a href=\"mailto:iletisim@verotrip.com\">iletisim@verotrip.com</a> · indirizzo e altri dati nella pagina delle <a href=\"/en/kunye/\">note legali</a>.",
+"VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.": "VeroTrip (verotrip.com) è una guida di viaggio indipendente gestita da Tuna Coşkun. Non siamo affiliati ad alcun governo, ambasciata, consolato o agenzia visti; non accettiamo domande di visto e non vendiamo appuntamenti.",
+"Contact: <a href=\"mailto:hello@verotrip.com\">hello@verotrip.com</a> · address and other details on the <a href=\"/en/kunye/\">imprint</a> page.": "Contatto: <a href=\"mailto:hello@verotrip.com\">hello@verotrip.com</a> · indirizzo e altri dati nella pagina delle <a href=\"/en/kunye/\">note legali</a>.",
 "Where our information comes from": "Da dove vengono le nostre informazioni",
 "Visa and entry rules come from official sources: foreign ministry and immigration authority pages, European Union law (EUR-Lex) and embassy pages. For sights, transport and prices we use national tourism boards, transport operators and the venues' own pages.": "Le regole su visti e ingresso vengono da fonti ufficiali: pagine dei ministeri degli Esteri e delle autorità per l'immigrazione, diritto dell'Unione europea (EUR-Lex) e pagine delle ambasciate. Per luoghi da vedere, trasporti e prezzi usiamo gli enti nazionali del turismo, gli operatori dei trasporti e le pagine ufficiali dei luoghi stessi.",
 "Every fact in a guide shows a link to its source and the date we last checked it. If we cannot find an official source, we do not publish the fact or we clearly mark it as unverified. We do not copy ratings, reviews or photos from other sites; photos are openly licensed and credited.": "Ogni dato in una guida mostra il link alla fonte e la data dell'ultimo controllo. Se non troviamo una fonte ufficiale, non pubblichiamo il dato oppure lo segnaliamo chiaramente come non verificato. Non copiamo voti, recensioni o foto da altri siti; le foto hanno licenza aperta e l'autore è citato.",
@@ -538,7 +538,7 @@
 "Not every passport and country pair is covered. {cok} destinations list 100 or more passports; {az} destinations cover only a few passports so far. If we have no verified information there is no row; we do not fill gaps with guesses. The data covers ordinary (tourist) passports and short visits. Residence permits, transit visas and work rules are not included.": "Non tutte le coppie di passaporto e paese sono coperte. {cok} destinazioni elencano 100 o più passaporti; {az} destinazioni coprono per ora solo pochi passaporti. Se non abbiamo informazioni verificate non c'è la riga; non colmiamo le lacune con supposizioni. I dati riguardano passaporti ordinari (turistici) e visite brevi. Permessi di soggiorno, visti di transito e regole sul lavoro non sono inclusi.",
 "How to credit us": "Come citarci",
 "Show this link where you use the data:": "Mostrate questo link dove usate i dati:",
-"If you see a wrong or outdated row, write to us with the official source: iletisim@verotrip.com": "Se vedete una riga errata o superata, scriveteci indicando la fonte ufficiale: iletisim@verotrip.com",
+"If you see a wrong or outdated row, write to us with the official source: hello@verotrip.com": "Se vedete una riga errata o superata, scriveteci indicando la fonte ufficiale: hello@verotrip.com",
 "Licence and disclaimer": "Licenza e avvertenze",
 "passport (ISO 3166-1 alpha-2, plus KKTC and XK)": "passaporto (ISO 3166-1 alpha-2, più KKTC e XK)",
 "destination": "destinazione",
@@ -1206,5 +1206,11 @@
 "Within 72 hours before arrival by air, before you check in. Citizens of Papua New Guinea fill it in too.": "Nelle 72 ore prima dell'arrivo in aereo, prima del check-in. La compilano anche i cittadini di Papua Nuova Guinea.",
 "Before boarding. All travellers, Nigerians included. Foreigners may also be asked for a landing and exit card; its official address is lecard.immigration.gov.ng.": "Prima dell'imbarco. Tutti i viaggiatori, compresi i nigeriani. Agli stranieri può essere chiesta anche una carta di ingresso e uscita; il suo indirizzo ufficiale è lecard.immigration.gov.ng.",
 "Within 48 hours before departure. All arriving passengers.": "Nelle 48 ore prima della partenza. Tutti i passeggeri in arrivo.",
-"Within 24 hours before arrival, or on arrival. The compulsory travel insurance is separate.": "Nelle 24 ore prima dell'arrivo, o all'arrivo. L'assicurazione di viaggio obbligatoria è separata."
+"Within 24 hours before arrival, or on arrival. The compulsory travel insurance is separate.": "Nelle 24 ore prima dell'arrivo, o all'arrivo. L'assicurazione di viaggio obbligatoria è separata.",
+"A stay without an exit date was counted as lasting until the control date.": "Un soggiorno senza data di uscita è stato contato fino alla data di controllo.",
+"Enter a whole number from 1 to {n}.": "Inserite un numero intero da 1 a {n}.",
+"Enter an amount of 0 or more.": "Inserite un importo pari a 0 o superiore.",
+"In one stay the entry date is missing.": "In un soggiorno manca la data di ingresso.",
+"The year in a date looks wrong or incomplete; check your dates.": "L’anno di una data sembra errato o incompleto; controllate le date.",
+"The trip start is in the past; check the date.": "L’inizio del viaggio è nel passato; controllate la data."
 }

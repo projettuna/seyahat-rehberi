@@ -1,7 +1,7 @@
-# Seyahat Rehberi (prototip)
+# VeroTrip
 
-Türkiye'den çıkanlar, gurbetçiler ve Türkiye'ye gelenler için resmi kaynaklı seyahat rehberi.
-Her bilgi satırı resmi kaynağını ve son kontrol tarihini taşır.
+Travel guide for every passport, in 11 languages: https://verotrip.com
+Every fact links to its official source and shows the date it was last checked.
 
 - Yayındaki site (GitHub Pages, verotrip.com) üretilir, elle düzenlenmez. Depo kökünde:
   `node /mnt/project-files/rehber/kaynak/build.js && node /mnt/project-files/seo/kaynak/uret.js /mnt/project-files/rehber/seyahat-rehberi.html .`

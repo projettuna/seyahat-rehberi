@@ -33,8 +33,8 @@
 "About VeroTrip: Who We Are and Where Our Information Comes From": "VeroTripについて：運営者と情報源",
 "Who runs VeroTrip, which official sources our visa and travel information comes from, how we keep it up to date and how we make money.": "VeroTripの運営者、ビザ・旅行情報の公式情報源、最新情報の保ち方、収益の仕組みを説明します。",
 "Who we are": "運営者について",
-"VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun in İstanbul. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.": "VeroTrip（verotrip.com）は、イスタンブールのTuna Coşkunが運営する独立系の旅行ガイドです。政府、大使館、領事館、ビザ代行会社とは一切関係がありません。ビザ申請の受付や予約枠の販売は行っていません。",
-"Contact: <a href=\"mailto:iletisim@verotrip.com\">iletisim@verotrip.com</a> · address and other details on the <a href=\"/en/kunye/\">imprint</a> page.": "お問い合わせ：<a href=\"mailto:iletisim@verotrip.com\">iletisim@verotrip.com</a> · 住所などの詳細は<a href=\"/en/kunye/\">運営者情報</a>ページをご覧ください。",
+"VeroTrip (verotrip.com) is an independent travel guide run by Tuna Coşkun. We are not affiliated with any government, embassy, consulate or visa agency; we do not accept visa applications or sell appointments.": "VeroTrip（verotrip.com）は、Tuna Coşkunが運営する独立系の旅行ガイドです。政府、大使館、領事館、ビザ代行会社とは一切関係がありません。ビザ申請の受付や予約枠の販売は行っていません。",
+"Contact: <a href=\"mailto:hello@verotrip.com\">hello@verotrip.com</a> · address and other details on the <a href=\"/en/kunye/\">imprint</a> page.": "お問い合わせ：<a href=\"mailto:hello@verotrip.com\">hello@verotrip.com</a> · 住所などの詳細は<a href=\"/en/kunye/\">運営者情報</a>ページをご覧ください。",
 "Where our information comes from": "情報源について",
 "Visa and entry rules come from official sources: foreign ministry and immigration authority pages, European Union law (EUR-Lex) and embassy pages. For sights, transport and prices we use national tourism boards, transport operators and the venues' own pages.": "ビザと入国の規則は、外務省や出入国管理当局のページ、欧州連合の法令（EUR-Lex）、大使館のページなどの公式情報源に基づきます。観光名所、交通、料金については、各国の政府観光局、交通事業者、施設の公式ページを利用しています。",
 "Every fact in a guide shows a link to its source and the date we last checked it. If we cannot find an official source, we do not publish the fact or we clearly mark it as unverified. We do not copy ratings, reviews or photos from other sites; photos are openly licensed and credited.": "ガイド内のすべての情報には、情報源へのリンクと最終確認日を表示しています。公式情報源が見つからない情報は掲載しないか、未確認であることを明記します。他サイトの評価、口コミ、写真は転載しません。写真はオープンライセンスのもので、クレジットを表示しています。",
@@ -538,7 +538,7 @@
 "Not every passport and country pair is covered. {cok} destinations list 100 or more passports; {az} destinations cover only a few passports so far. If we have no verified information there is no row; we do not fill gaps with guesses. The data covers ordinary (tourist) passports and short visits. Residence permits, transit visas and work rules are not included.": "すべてのパスポートと国の組み合わせを網羅しているわけではありません。{cok}件の行き先は100以上のパスポートを掲載していますが、{az}件の行き先はまだ少数のパスポートのみです。確認済みの情報がない場合は行がありません。推測で空欄を埋めることはしません。データの対象は一般（観光）パスポートと短期訪問です。在留許可、通過ビザ、就労の規則は含まれません。",
 "How to credit us": "出典の表示方法",
 "Show this link where you use the data:": "データを使う場所にこのリンクを表示してください：",
-"If you see a wrong or outdated row, write to us with the official source: iletisim@verotrip.com": "誤りや古い行を見つけた場合は、公式情報源を添えてご連絡ください：iletisim@verotrip.com",
+"If you see a wrong or outdated row, write to us with the official source: hello@verotrip.com": "誤りや古い行を見つけた場合は、公式情報源を添えてご連絡ください：hello@verotrip.com",
 "Licence and disclaimer": "ライセンスと免責事項",
 "passport (ISO 3166-1 alpha-2, plus KKTC and XK)": "パスポート（ISO 3166-1 alpha-2、およびKKTCとXK）",
 "destination": "行き先",
@@ -1206,5 +1206,11 @@
 "Within 72 hours before arrival by air, before you check in. Citizens of Papua New Guinea fill it in too.": "空路での到着前72時間以内、チェックイン前に入力します。パプアニューギニア国民も入力します。",
 "Before boarding. All travellers, Nigerians included. Foreigners may also be asked for a landing and exit card; its official address is lecard.immigration.gov.ng.": "搭乗前に入力します。ナイジェリア国民を含むすべての旅行者が対象です。外国人は入国・出国カードも求められることがあります。公式アドレスは lecard.immigration.gov.ng です。",
 "Within 48 hours before departure. All arriving passengers.": "出発前48時間以内に入力します。到着するすべての乗客が対象です。",
-"Within 24 hours before arrival, or on arrival. The compulsory travel insurance is separate.": "到着前24時間以内、または到着時に入力します。加入が義務付けられている旅行保険は別です。"
+"Within 24 hours before arrival, or on arrival. The compulsory travel insurance is separate.": "到着前24時間以内、または到着時に入力します。加入が義務付けられている旅行保険は別です。",
+"A stay without an exit date was counted as lasting until the control date.": "出国日のない滞在は、基準日まで続くものとして数えました。",
+"Enter a whole number from 1 to {n}.": "1から{n}までの整数を入力してください。",
+"Enter an amount of 0 or more.": "0以上の金額を入力してください。",
+"In one stay the entry date is missing.": "入国日が入力されていない滞在があります。",
+"The year in a date looks wrong or incomplete; check your dates.": "年が正しくないか、入力途中の日付があります。日付を確認してください。",
+"The trip start is in the past; check the date.": "旅行の開始日が過去の日付です。日付を確認してください。"
 }

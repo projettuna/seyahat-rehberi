@@ -2,8 +2,8 @@
  "id": "/",
  "name": "VeroTrip",
  "short_name": "VeroTrip",
- "description": "Resmi kaynaklı seyahat bilgisi ve seyahatinize özel uyarılar · Official-source travel information and alerts for your trip",
- "lang": "tr",
+ "description": "Official-source travel information and alerts for your trip",
+ "lang": "en",
  "dir": "auto",
  "start_url": "/?kaynak=uygulama",
  "scope": "/",
@@ -54,9 +54,9 @@
  ],
  "shortcuts": [
   {
-   "name": "Ülkeler / Countries",
-   "short_name": "Ülkeler",
-   "url": "/tr/ulkeler/",
+   "name": "Countries",
+   "short_name": "Countries",
+   "url": "/#ulkeler",
    "icons": [
     {
      "src": "/marka/icon-192.png",
@@ -65,9 +65,9 @@
    ]
   },
   {
-   "name": "Şehirler / Cities",
-   "short_name": "Şehirler",
-   "url": "/tr/sehirler/",
+   "name": "Cities",
+   "short_name": "Cities",
+   "url": "/#sehirler",
    "icons": [
     {
      "src": "/marka/icon-192.png",
@@ -76,9 +76,9 @@
    ]
   },
   {
-   "name": "Cep rehberleri / Pocket guides",
-   "short_name": "Rehberler",
-   "url": "/tr/rehberler/",
+   "name": "Pocket guides",
+   "short_name": "Guides",
+   "url": "/#rehberler",
    "icons": [
     {
      "src": "/marka/icon-192.png",

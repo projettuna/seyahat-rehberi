@@ -123,11 +123,13 @@ let AP = KODS[0], TYP = "dis", DEP = "";
 const hm = dk => { const h = Math.floor(dk/60), m = dk%60; return (h?h+" "+U("h"):"") + (h&&m?" ":"") + (m?m+" "+U("m"):""); };
 const rng = (a, t) => { const r = (a.onerilen_varis_aralik_dk||{})[t]; return r ? (r[0]===r[1] ? hm(r[0]) : hm(r[0]) + "–" + hm(r[1])) : hm(a.onerilen_varis_dk[t]); };
 const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+// Kalkış gece yarısından hemen sonraysa varış saati önceki güne düşer; söylenmezse yolcu 24 saat geç gider.
+const ONCEKI = {"tr": "önceki gün", "en": "the day before", "de": "am Vortag", "fr": "la veille", "nl": "de dag ervoor", "es": "el día anterior", "it": "il giorno prima", "ru": "накануне", "ar": "في اليوم السابق", "zh": "前一天", "ja": "前日"};
 function calc(){
   const a = D.havalimanlari[AP], el = document.getElementById("out");
   if (!DEP) { el.innerHTML = ""; return; }
-  const [h, m] = DEP.split(":").map(Number), t = (h*60 + m - a.onerilen_varis_dk[TYP] + 1440) % 1440;
-  el.innerHTML = `${esc(U("res"))}${IKI()}<b>${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</b>`;
+  const [h, m] = DEP.split(":").map(Number), fark = h*60 + m - a.onerilen_varis_dk[TYP], t = (fark + 1440) % 1440;
+  el.innerHTML = `${esc(U("res"))}${IKI()}<b>${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</b>${fark < 0 ? ` (${esc(ONCEKI[L] || ONCEKI.en)})` : ""}`;
 }
 function card(){
   const a = D.havalimanlari[AP], u = a.resmi_ucus_durumu_url || {};

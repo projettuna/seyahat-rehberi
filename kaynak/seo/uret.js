@@ -454,7 +454,7 @@ write('404.html', page({path: '/404', lang: 'en', key: 'ana', group: '404', titl
 for (const b of YAPI.bolumler) for (const o of (b.eski || [])) {
   if (YAPI.bolumler.some(x => x.id === o && !x.gizli)) continue;
   for (const l of LANGS) { const to = o === 'guven' ? '/' + l + '/hakkimizda/' : '/' + l + '/' + b.id + '/';
-    write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
+    write(l + '/' + o + '/index.html', '<!doctype html><html lang="' + l + '"><head><meta charset="utf-8"><title>VeroTrip</title><link rel="canonical" href="' + SITE + to + '"><meta http-equiv="refresh" content="0;url=' + to + '"><script>location.replace(' + JSON.stringify(to) + '+location.search+location.hash)</script></head><body><a href="' + to + '">' + to + '</a></body></html>'); }
 }
 // ---------- 4. sitemap.xml ve robots.txt ----------
 const today = new Date().toISOString().slice(0, 10);
@@ -467,7 +467,7 @@ for (const p of [root].concat(pages.filter(x => !x.noindex))) {
 }
 sm += '</urlset>\n';
 write('sitemap.xml', sm);
-write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ' + SITE + '/sitemap.xml\nSitemap: ' + SITE + '/sitemap-eski.xml\n');  // eski: dizin.js 5. adım, 2027-04-30'da bu satırı sil
 // llms.txt: yapay zekâ asistanları için site özeti (llmstxt.org biçimi)
 write('llms.txt', [
   '# VeroTrip',

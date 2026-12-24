@@ -1656,3 +1656,4 @@ body.navopen .top{margin-bottom:0!important}
 .katli .kaldaha{display:flex;justify-content:center;width:100%;margin-top:12px;border:0;cursor:pointer;font-family:var(--f-body)}
 @media print{.katli .kal:not(.tum)>li:nth-child(n+2){display:revert}.katli .kaldaha{display:none}}
 .aracnot{margin:14px 0 0}
+.kalcta{row-gap:8px!important}  /* reklam etiketi ile otel düğmesi alt satıra geçince dip dibe kalıyordu */

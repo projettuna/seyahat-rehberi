@@ -2104,7 +2104,7 @@ function show(keepScroll){
 // Altbilgide menüden ulaşılamayan yararlı sayfalar (denetim O11): uyarılar herkese; Türkiye'ye göre hazırlananlar yalnız Türk pasaportuna.
 function footEk(){
   const n = document.getElementById("footnav"); if (!n) return; n.querySelectorAll(".fek").forEach(x=>x.remove());
-  const xs = [["uyarilar", navAd("uyarilar")]].concat(RS.from==="TR" ? [["kontrol","kontrol"],["esim","esim"],["pratik","para-ipucu"],["konsolosluk","tr-konsolosluk"]].filter(x=>INV[x[1]]).map(x=>[x[0], fAd(INV[x[1]])]) : []);
+  const xs = [["uyarilar", sAd(DSEC.find(s=>s.id==="uyarilar"))]].concat(RS.from==="TR" ? [["kontrol","kontrol"],["esim","esim"],["pratik","para-ipucu"],["konsolosluk","tr-konsolosluk"]].filter(x=>INV[x[1]]).map(x=>[x[0], fAd(INV[x[1]])]) : []);
   const son = n.querySelector('a[href$="/hakkimizda/"]'), h = xs.map(([k, t])=>'<a class="fek" href="/'+L+'/'+k+'/">'+esc(t)+'</a>').join("");
   if (son) son.insertAdjacentHTML("beforebegin", h); else n.insertAdjacentHTML("beforeend", h);
 }

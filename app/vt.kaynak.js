@@ -207,6 +207,8 @@ function renderChip(){ const c = document.getElementById("ppchip"); if (!c || ty
   else if (tc) tc.remove(); }
 document.addEventListener("change", e=>{ if (e.target.id==="ppturs"){ RS.tur = e.target.value; rtSave(); renderChip(); show(true); return; } if (e.target.id==="ppsel"){ RS.from = e.target.value; RS.touched = 1; RS.guess = 0; rtSave(); renderChip(); show(true); document.dispatchEvent(new CustomEvent("vt-pasaport", {detail:RS.from})); return; }
   if (["rtfrom","clfrom","ppfrom","anyfrom"].includes(e.target.id)) setTimeout(renderChip, 0); });
+// Kendi formunda pasaport seçtiren sayfa (Yoldayız) üstteki düğmeyi de günceller
+document.addEventListener("vt-pasaport-sec", e=>{ if (typeof RS==="undefined" || RS.from===(e.detail||"")) return; RS.from = e.detail||""; RS.touched = 1; RS.guess = 0; rtSave(); renderChip(); });
 // Kapsam etiketi (global uyum denetimi, bulgu 11): Türkiye'ye özel modüller başlıkta kimin için olduklarını söyler.
 const SCOPE = {"vize-turk":"scOut", "vize-yesil":"scOut", "basvuru":"scOut", "konsolosluk-yurtdisi":"scOut",
   "vize-giris":"scIn", "konsolosluk-turkiyede":"scIn", "etkinlik":"scTr", "havalimani":"scTr", "saglik-asi":"scTr", "kara-yolu":"scRoad"};

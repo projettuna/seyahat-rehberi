@@ -44,7 +44,11 @@ for f in oku('ne_10m_roads'):
                 j = [i for i in AD if GEN[i].intersects(x)]
                 if j: ekle(x, min(j, key=lambda i: P[i].distance(x.centroid)), t)
 # Natural Earth'te olmayan geçişler (konum: OpenStreetMap değil, ülke şehir noktaları arasında düz çizgi)
-par += [([(22.88, 43.99), (22.9486, 44.0047)], 'BG', 0), ([(22.9486, 44.0047), (23.0, 44.03)], 'RO', 0), ([(1.156, 51.095), (1.81, 50.94)], '', 3)]
+par += [([(22.88, 43.99), (22.9486, 44.0047)], 'BG', 0), ([(22.9486, 44.0047), (23.0, 44.03)], 'RO', 0), ([(1.156, 51.095), (1.81, 50.94)], '', 3),
+        ([(9.5167, 47.1337), (9.505, 47.135)], 'LI', 1), ([(9.505, 47.135), (9.49, 47.137)], 'CH', 1),
+        # Pelješac Köprüsü (2022): Dubrovnik'e Bosna-Hersek'e girmeden; Natural Earth'te eksik iki Romanya yolu (E58–E583, DN1C)
+        ([(17.52, 42.95), (17.535, 42.925), (17.55, 42.90), (17.64, 42.85), (17.71, 42.84)], 'HR', 1),
+        ([(27.59, 47.16), (27.01, 47.21), (26.91, 47.43), (26.66, 47.74)], 'RO', 1), ([(23.58, 47.65), (23.28, 47.75), (22.88, 47.79)], 'RO', 1)]
 # 2) düğümler: uçlar, kesişimler ve 3 km içinde başka yola bakan boş uçların o yoldaki izdüşümü
 L = [LineString(c) for c, _, _ in par]; TL = STRtree(L); kes = collections.defaultdict(set); ek = []
 yv = lambda p: (round(p[0], 4), round(p[1], 4))
@@ -92,8 +96,9 @@ S = []
 for f in oku('ne_10m_populated_places'):
     p = f['properties']; x, y = f['geometry']['coordinates'][:2]
     if not KUTU.contains(Point(x, y)): continue
-    i = next((AD[j] for j in T.query(Point(x, y).buffer(.02)) if P[AD[j]].distance(Point(x, y)) < .02), None)
-    if not i: continue
+    # ülke, şehrin kendi kaydından: sınır şehirleri (Basel, Yergöğü) en yakın yola göre komşuya yazılmasın. Vatikan'a araçla gidilmez, Roma yeter
+    i = 'XK' if p['ADM0_A3'] == 'KOS' else 'CY' if p['ADM0_A3'] in ('CYN', 'CYP') else p['ISO_A2']
+    if i not in P or i == 'VA': continue
     y_ = [q for q in yakin((x, y), 40) if any(e[4] < 2 and e[3] == i for e in G[q[1]])]
     if not y_: continue
     S.append([i, p, (round(x, 2), round(y, 2)), y_[0][1], y_[0][0]])
@@ -137,11 +142,15 @@ for e in sorted(E.values(), key=lambda e: (no[e[0]], no[e[1]])):
     # ara noktalar bir öncekine göre fark, 0,01 derece
     o, d = [round(v*100) for v in e[0]], []
     for p in c: q = [round(v*100) for v in p]; d += [q[0]-o[0], q[1]-o[1]]; o = q
+    # Natural Earth sınırı Basel'in doğusunda otoyolu Almanya'da gösterir; yol İsviçre'dedir
+    mx, my = (e[0][0]+e[1][0])/2, (e[0][1]+e[1][1])/2
+    if e[3] == 'DE' and 7.64 < mx < 7.67 and 47.55 < my < 47.57: e[3] = 'CH'
     sat.append([no[e[0]], no[e[1]], round(e[2], 1) if e[2] < 10 else round(e[2]), UL.index(e[3]), e[4], d])
 atla = [s for s in S if s[3] not in no]
 S = [s for s in S if s[3] in no]
 S.sort(key=lambda s: -s[1]['POP_MAX'])
 duz = {'Komatini': 'Komotini', 'Turnovo': 'Veliko Tarnovo', 'Seres': 'Serres'}
-sh = [[UL.index(i), no[n], round(d), [p.get('NAME_'+l.upper()) or p['NAME'] for l in DIL], duz.get(p['NAME'], p['NAME'])] for i, p, _, n, d in S]
+TRH = str.maketrans('șțȘȚţŢ', 'ştŞTtT')
+sh = [[UL.index(i), no[n], round(d), [(p.get('NAME_'+l.upper()) or p['NAME']).translate(TRH if l == 'tr' else {}) for l in DIL], duz.get(p['NAME'], p['NAME'])] for i, p, _, n, d in S]
 json.dump({'u': UL, 'd': [round(v*100) for n in dug for v in n], 'e': sat, 's': sh}, open(f'{R}/veri/yol/ag.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('düğüm', len(dug), 'kenar', len(sat), 'şehir', len(sh), 'ağa bağlanamayan', [s[1]['NAME'] for s in atla], collections.Counter(s[0] for s in S))

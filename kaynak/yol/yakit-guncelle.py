@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """veri/araclar/yol-yakit.json dosyasını AB Haftalık Petrol Bülteni'nden yeniler (perşembe yayımlanır).
 Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden yeniler.
+Avro karşılığı için kurları Avrupa Merkez Bankası'ndan alır.
 Öbür ülkelerin kayıtlarına dokunmaz; onlar elle okunur (gecerli_bitis geçince ekranda gösterilmez).
 Kullanım: python3 kaynak/yol/yakit-guncelle.py [--dosya bulten.xlsx]
 Şüpheli bülten (eksik ülke, eski tarih, aşırı fiyat ya da değişim) dosyayı değiştirmez, 1 ile çıkar."""
@@ -14,6 +15,8 @@ ULKE = dict(Austria="AT", Belgium="BE", Bulgaria="BG", Croatia="HR", Cyprus="CY"
             Finland="FI", France="FR", Germany="DE", Greece="GR", Hungary="HU", Ireland="IE", Italy="IT", Latvia="LV",
             Lithuania="LT", Luxembourg="LU", Malta="MT", Netherlands="NL", Poland="PL", Portugal="PT", Romania="RO",
             Slovakia="SK", Slovenia="SI", Spain="ES", Sweden="SE")
+KUR_SAYFA = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+KUR = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 AD = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -128,6 +131,24 @@ def tr_kayit(d, gun, eski):
             "kaynak": {"ad": "EPDK: Petrol Piyasası Bayi Satış Fiyatı Bülteni", "url": "https://www.epdk.gov.tr/Detay/Icerik/21-48-1008/akaryakit-fiyatlari"}}
 
 
+def kurlar(xml, eski):
+    """Avrupa Merkez Bankası günlük referans kurları (1 avro = kaç birim). Bosna-Hersek markı avroya sabit (1,95583).
+    Sırp dinarı AMB listesinde yok: elle okunan NBS orta kuru 60 gün kullanılır, sonra düşer (sayfa o tutarı ayrı yazar)."""
+    k = ET.fromstring(xml)
+    c = [x for x in k.iter() if x.tag.endswith("}Cube")]
+    tarih = next(x.get("time") for x in c if x.get("time"))
+    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK")}
+    bugun = datetime.date.today()
+    if len(r) != 10 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
+    e = eski.get("kur", {}).get("r", {})
+    for b, v in r.items():
+        if e.get(b) and abs(v / e[b] - 1) > 0.2: raise ValueError("AMB kuru aralık dışı: %s %s -> %s" % (b, e[b], v))
+    r["BAM"] = 1.95583
+    elle = {b: x for b, x in eski.get("kur", {}).get("elle", {}).items() if x["tarih"] >= (bugun - datetime.timedelta(60)).isoformat()}
+    r.update({b: x["r"] for b, x in elle.items()})
+    return {"tarih": tarih, "kaynak": {"ad": "European Central Bank: euro reference rates", "url": KUR_SAYFA}, "r": r, "elle": elle}
+
+
 def main():
     veri = open(sys.argv[2], "rb").read() if sys.argv[1:2] == ["--dosya"] else indir(bulten_adresi(indir(SAYFA).decode("utf-8", "replace")))
     eski = json.load(open(CIKTI, encoding="utf-8")) if os.path.exists(CIKTI) else {}
@@ -144,12 +165,17 @@ def main():
         u["TR"] = turkiye(eski.get("ulkeler", {}).get("TR"))
     except Exception as x:   # eldeki TR kaydı süresi dolana kadar kalır
         print("::warning::TR yakıt fiyatı okunamadı: %s" % x)
-    if tarih == eski.get("tarih") and all(eski["ulkeler"].get(i) == f for i, f in u.items()):
+    kur = eski.get("kur")
+    try:
+        kur = kurlar(indir(KUR), eski)
+    except Exception as x:   # eldeki kur kalır; sayfa kurun gününü yazar
+        print("::warning::AMB kuru okunamadı: %s" % x)
+    if kur == eski.get("kur") and tarih == eski.get("tarih") and all(eski["ulkeler"].get(i) == f for i, f in u.items()):
         print("değişiklik yok (%s)" % tarih); return
     # kendi kaynağı olan (AB dışı) kayıtlar korunur
     diger = {i: f for i, f in eski.get("ulkeler", {}).items() if i not in u}
     yeni = {"tarih": tarih, "kontrol": datetime.date.today().isoformat(), "birim": "EUR/L",
-            "kaynak": {"ad": "European Commission, Weekly Oil Bulletin", "url": SAYFA, "lisans": LISANS}, "ulkeler": {**u, **diger}}
+            "kaynak": {"ad": "European Commission, Weekly Oil Bulletin", "url": SAYFA, "lisans": LISANS}, "kur": kur, "ulkeler": {**u, **diger}}
     with open(CIKTI, "w", encoding="utf-8") as f:
         json.dump(yeni, f, ensure_ascii=False, separators=(",", ":"))
     print("yazıldı: %s, %d ülke; TR %s" % (tarih, len(yeni["ulkeler"]), {k: v for k, v in yeni["ulkeler"].get("TR", {}).items() if k != "kaynak"}))

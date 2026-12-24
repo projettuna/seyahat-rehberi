@@ -20,6 +20,6 @@ function yolBul(A,s,t,kac){
     if(e[4]>=2){o.feribot.push({km:e[2],yol:p,tren:e[4]===3,from:su&&su.i});return}
     o.km+=e[2];if(!su||su.i!==c){if(su)o.sinir.push(p[0]);su={i:c,km:0,yol:[]};o.ulke.push(su)}
     su.km+=e[2];su.yol=su.yol.concat(su.yol.length?p.slice(1):p)});
-  // sınır boyunca giden yolun komşuya girip çıkan kısa parçaları (en çok 8 km) aynı ülkeye yazılır
-  for(var i=1;i<o.ulke.length-1;i++)if(o.ulke[i].km<=8&&o.ulke[i-1].i===o.ulke[i+1].i){var a=o.ulke[i-1],b=o.ulke[i],d=o.ulke[i+1];a.km+=b.km+d.km;a.yol=a.yol.concat(b.yol.slice(1),d.yol.slice(1));o.ulke.splice(i,2);o.sinir.splice(i-1,2);i--}
+  // sınır boyunca giden yolun komşuya girip çıkan kısa parçaları (en çok 10 km) aynı ülkeye yazılır
+  for(var i=1;i<o.ulke.length-1;i++)if(o.ulke[i].km<=10&&o.ulke[i-1].i===o.ulke[i+1].i){var a=o.ulke[i-1],b=o.ulke[i],d=o.ulke[i+1];a.km+=b.km+d.km;a.yol=a.yol.concat(b.yol.slice(1),d.yol.slice(1));o.ulke.splice(i,2);o.sinir.splice(i-1,2);i--}
   return o}

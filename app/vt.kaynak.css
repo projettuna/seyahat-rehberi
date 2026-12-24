@@ -1484,7 +1484,7 @@ body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
 .kyb[aria-pressed="true"]{border-color:currentColor}
 .kybx{margin:18px 0;padding:16px 18px;border:1px solid var(--line,#c9d6df);border-radius:var(--r-m,16px);background:var(--surface,#fff)}.kybx[hidden]{display:none}
 .kybx h3{margin:0 0 6px}.kybx .kys{margin:10px 0 2px;font-weight:600}.kybx ul{list-style:none;margin:0;padding:0}
-.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
+.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
 .kybx li button{font:inherit;font-size:20px;line-height:1;width:36px;height:36px;border:0;background:transparent;color:inherit;cursor:pointer}
 .kya{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 6px}
 @media print{.kyp,.kya,.kybx li button{display:none}}
@@ -1629,3 +1629,6 @@ button.gateb{border:0;cursor:pointer;font-family:var(--f-body);width:100%}  /* Ã
  body.kis:not(.navopen) .top .brand :is(.mark,.mark svg){width:36px;height:36px}
 }
 body.navopen .top{margin-bottom:0!important}
+.zcity>li[hidden]{display:none}#clst [hidden]{display:none!important}#clst .search{margin:0 0 12px}#clst .clr{margin-bottom:16px}#clmore{margin-top:16px}
+@media (max-width:719px){#clst .clr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--s3));padding-inline:var(--s3)}#clst .clr button{flex:none}}
+.i60t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px;font-size:14.5px;color:var(--muted)}.i60t b{color:var(--ink)}#view>.stprat{margin-top:16px}.i60t .cvzj{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}

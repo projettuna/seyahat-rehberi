@@ -188,7 +188,8 @@ function setSiteLang(l){
   try { localStorage.setItem("site-lang", l); localStorage.setItem("vize-lang", l); } catch(e) {}
   // Sayfa seçilen dilde yoksa olmayan adres yazılmaz (denetim 22.12): statik sayfa hreflang'e bakar, şehir sayfası ülke sayfasına düşer.
   if (STATIK()){ const a = document.querySelector('link[rel="alternate"][hreflang="'+l+'"]'); location.href = a ? new URL(a.href).pathname : "/"+l+"/"; return; }
-  if (PATHS){ const k = routeKey(), c = /^(ulke-([a-z]{2}))-[a-z0-9-]+$/.exec(k); history.replaceState(null,"",pathFor(c && !(l==="tr" || l==="en" || (C3.has(c[2].toUpperCase()) && ["de","fr","es"].includes(l))) ? c[1] : NF() || !isRoute(k) ? "ana" : k)); }
+  // Betikte yalnız sayfanın dili vardır (kaynak/yayin/hizli.js): dil değişince o dilin sayfası yüklenir.
+  if (PATHS){ const k = routeKey(), c = /^(ulke-([a-z]{2}))-[a-z0-9-]+$/.exec(k); location.href = pathFor(c && !(l==="tr" || l==="en" || (C3.has(c[2].toUpperCase()) && ["de","fr","es"].includes(l))) ? c[1] : NF() || !isRoute(k) ? "ana" : k) + location.hash; return; }
   renderChrome();
   Object.values(frames).forEach(f=>{ try { f.contentDocument.documentElement.lang = l; f.contentWindow.postMessage({siteLang:l}, "*"); } catch(e) {} });
   show(true);
@@ -1348,7 +1349,9 @@ function viewCity(iso, id){
   const fc = (Z.ulasim_ici||[]).filter(x=>of(x) && ltAd(x) && lt(x.aciklama)).slice(0,3).map(x=>'<li><b>'+esc(ltAd(x))+'</b>'+esc(lt(x.aciklama).replace(/(\.)\s[\s\S]*$/,"$1"))+'</li>');
   (RH.havalimanlari||[]).filter(a=>a && a.bolge===id && ltAd(a)).slice(0,2).forEach(a=>fc.push('<li><b>'+esc(zu("hvT"))+'</b>'+esc(ltAd(a))+(a.iata?' ('+esc(a.iata)+')':'')+'</li>'));
   if (pk) fc.push('<li><b>'+esc(uu("pr_acil")||"112")+'</b>'+esc(ltk(pk.v))+'</li>');
-  h += '<div class="stintro">'+tvUst(iso)+cvzBox(iso, 1)+gzBox(iso, b.id)+ilk60(iso, b.id)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'<div class="cpdf">'+pdfA(iso, id, '<span>'+esc(uu("pdf")+pdfDn(iso, id))+'</span>'+ico("arrow","arrow"))+icsBox(iso, id, cn)+'</div></div>';
+  // Sıra (denetim O3, 24.12.2026): kısa tanıtım, gezilecek yerler, gün gün plan; tarih kutusu ve "ilk 60 saniye" plandan sonra, üstte yalnız tek satır özeti kalır.
+  const i60h = ilk60(iso, b.id), prat = '<div class="stintro stprat" id="c-pratik60">'+gzBox(iso, b.id)+(i60h?'<div id="c-ilk60">'+i60h+'</div>':'')+(fc.length?'<ul class="zfacts stf">'+fc.join("")+'</ul>':'')+'</div>';
+  h += '<div class="stintro">'+tvUst(iso)+cvzBox(iso, 1)+cred+(lt(b.aciklama)?'<p class="zlead">'+esc(lt(b.aciklama))+'</p>':'')+i60tek(i60h)+'<div class="cpdf">'+pdfA(iso, id, '<span>'+esc(uu("pdf")+pdfDn(iso, id))+'</span>'+ico("arrow","arrow"))+icsBox(iso, id, cn)+'</div></div>';
   const S = [];
   const CP = (Z.cep||{})[id];
   const gz = (RH.gezilecek||[]).filter(x=>of(x) && x.kaynak && x.kaynak.url && ltAd(x) && lt(x.aciklama));
@@ -1385,30 +1388,71 @@ function viewCity(iso, id){
   S.forEach(x=>{ x[2] = srcFold(x[2]); });
   h += '<nav class="jump cjump" aria-label="'+esc(cn)+'">'+S.filter(x=>x[0]!=="ulkeye").map(x=>'<button type="button" data-jump="c-'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</nav>';
   const oc = (ULKE.ulkeler||{})[iso] || {};
-  return h + S.map(x=>csec(x[0], x[1], x[2])).join("") + pguide(iso, cn, f && b.foto.sahip ? [cn, b.foto.sahip, b.foto.lisans||""] : oc.ft, Object.assign({}, RH, {gezilecek:(RH.gezilecek||[]).filter(of)}), Object.assign({}, Z, {bolgeler:[b], fiyatlar:[], ulasim_ici:(Z.ulasim_ici||[]).filter(x=>of(x) && zok(x)), yeme_icme:(Z.yeme_icme||[]).filter(x=>of(x) && zok(x))}), RS.from || "", Object.assign({}, oc, {anaFoto: f ? b.foto.d : "", kol: (RH.gezilecek||[]).filter(x=>of(x) && x.foto).concat((Z.yeme_icme||[]).filter(x=>of(x) && x.foto)).slice(0,4)}));
+  const pi = S.filter(x=>x[0]==="gezi" || x[0]==="rotalar").length;
+  return h + S.slice(0, pi).map(x=>csec(x[0], x[1], x[2])).join("") + prat + S.slice(pi).map(x=>csec(x[0], x[1], x[2])).join("") + pguide(iso, cn, f && b.foto.sahip ? [cn, b.foto.sahip, b.foto.lisans||""] : oc.ft, Object.assign({}, RH, {gezilecek:(RH.gezilecek||[]).filter(of)}), Object.assign({}, Z, {bolgeler:[b], fiyatlar:[], ulasim_ici:(Z.ulasim_ici||[]).filter(x=>of(x) && zok(x)), yeme_icme:(Z.yeme_icme||[]).filter(x=>of(x) && zok(x))}), RS.from || "", Object.assign({}, oc, {anaFoto: f ? b.foto.d : "", kol: (RH.gezilecek||[]).filter(x=>of(x) && x.foto).concat((Z.yeme_icme||[]).filter(x=>of(x) && x.foto)).slice(0,4)}));
 }
 // Şehirler sayfası: veri/ulke-rehber/sehirler.json (kaynak/rehber/sehir-sayfa.py üretir). Şehir verisi şimdilik tr ve en.
 let SEHIRLER = null;
 // Tasarım v2 (6.12, denetim #11): Şehirler ve Cep rehberleri tek ızgara; öne çıkan ülkelerin şehirleri önce, sonra ülke adına göre.
 const SIRA = xs => xs.slice().sort((a,b)=>{ const p = YAPI.populer||[], i = p.indexOf(a.iso), j = p.indexOf(b.iso); return ((i<0?99:i)-(j<0?99:j)) || cName(a.iso).localeCompare(cName(b.iso), L) || lt(a.ad).localeCompare(lt(b.ad), L); });
+// Şehir ve cep rehberi listesi (denetim O4, 24.12.2026): 434 kart alt alta yerine arama, bölge süzgeci ve 24'erli gösterim. Bütün bağlantılar sayfada durur (arama motoru ve Ctrl+F için gizli satır).
+// Bölge: BM M49; iki kıtaya yayılan ülkeler (TR, CY, GE, AM, AZ) Avrupa'da da çıkar.
+const BOLGE = {eu:"AD AL AT BA BE BG BY CH CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK TR CY GE AM AZ",
+  as:"AE AF AM AZ BD BH BN BT CN CY GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE",
+  am:"AG AI AR AW BB BL BM BO BQ BR BS BZ CA CL CO CR CU CW DM DO EC FK GD GF GL GP GT GY HN HT JM KN KY LC MF MQ MS MX NI PA PE PM PR PY SR SV SX TC TT US UY VC VE VG VI",
+  af:"AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TG TN TZ UG YT ZA ZM ZW",
+  oc:"AS AU CK FJ FM GU KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV VU WF WS"};
+const SEHIR_ONE = "FR:paris GB:londra IT:roma TR:istanbul ES:barselona AE:dubai JP:tokyo US:new-york TH:bangkok NL:amsterdam SG:singapur AT:viyana ES:madrid CZ:prag DE:berlin KR:seul GR:atina PT:lizbon HK:hong-kong HU:budapeste TR:antalya ID:bali EG:kahire US:los-angeles".split(" ");
+const CL_U = {all:{tr:"Tümü",en:"All",de:"Alle",fr:"Tout",nl:"Alle",es:"Todas",it:"Tutte",ru:"Все",ar:"الكل",zh:"全部",ja:"すべて"},
+  pop:{tr:"Popüler şehirler",en:"Popular cities",de:"Beliebte Städte",fr:"Villes populaires",nl:"Populaire steden",es:"Ciudades populares",it:"Città popolari",ru:"Популярные города",ar:"مدن رائجة",zh:"热门城市",ja:"人気の都市"},
+  more:{tr:"{n} şehir daha göster",en:"Show {n} more",de:"{n} weitere anzeigen",fr:"Afficher {n} de plus",nl:"Nog {n} tonen",es:"Mostrar {n} más",it:"Mostrane altre {n}",ru:"Показать ещё {n}",ar:"عرض {n} أخرى",zh:"再显示 {n} 个",ja:"さらに{n}件表示"}};
+const clu = k => CL_U[k][L] || CL_U[k].en, CLF = {q:"", r:"", n:24};
+const BOLGE_AD = {eu:{tr:"Avrupa",en:"Europe",de:"Europa",fr:"Europe",nl:"Europa",es:"Europa",it:"Europa",ru:"Европа",ar:"أوروبا",zh:"欧洲",ja:"ヨーロッパ"},
+  as:{tr:"Asya",en:"Asia",de:"Asien",fr:"Asie",nl:"Azië",es:"Asia",it:"Asia",ru:"Азия",ar:"آسيا",zh:"亚洲",ja:"アジア"},
+  am:{tr:"Amerika",en:"Americas",de:"Amerika",fr:"Amériques",nl:"Amerika",es:"América",it:"Americhe",ru:"Америка",ar:"الأمريكتان",zh:"美洲",ja:"南北アメリカ"},
+  af:{tr:"Afrika",en:"Africa",de:"Afrika",fr:"Afrique",nl:"Afrika",es:"África",it:"Africa",ru:"Африка",ar:"أفريقيا",zh:"非洲",ja:"アフリカ"},
+  oc:{tr:"Okyanusya",en:"Oceania",de:"Ozeanien",fr:"Océanie",nl:"Oceanië",es:"Oceanía",it:"Oceania",ru:"Океания",ar:"أوقيانوسيا",zh:"大洋洲",ja:"オセアニア"}};
+const bolgeAd = k => BOLGE_AD[k][L] || BOLGE_AD[k].en;
+const sehirSira = xs => { const i = x => { const k = SEHIR_ONE.indexOf(x.iso+":"+x.id); return k<0 ? 99 : k; }; return SIRA(xs).sort((a,b)=>i(a)-i(b)); };
+function cityList(xs, kart){
+  const bl = Object.keys(BOLGE).filter(k=>xs.some(x=>BOLGE[k].split(" ").includes(x.iso)));
+  setTimeout(clSuz, 0);
+  return '<section class="grp" id="clst"><form class="search" role="search" onsubmit="return false"><label class="vh" for="clq">'+esc(zu("hq"))+'</label>'+ico("search")+'<input id="clq" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'" value="'+esc(CLF.q)+'"></form>'+
+    '<div class="plsek clr" role="group">'+[["", clu("all")]].concat(bl.map(k=>[k, bolgeAd(k)])).map(r=>'<button type="button" data-clr="'+r[0]+'" aria-pressed="'+(CLF.r===r[0])+'">'+esc(r[1])+'</button>').join("")+'</div>'+
+    '<div class="shead"><h2 id="clh"></h2><p id="cln" aria-live="polite"></p></div><ul class="zcity" id="cll">'+sehirSira(xs).map((x,i)=>'<li data-i="'+x.iso+'" data-n="'+esc(norm([lt(x.ad), (x.ad||{}).en, (x.ad||{}).tr, x.id.replace(/-/g," "), SEHIR_ARA[x.id]||"", cName(x.iso), (ULKE.ulkeler[x.iso]||{}).en, (ULKE.ulkeler[x.iso]||{}).ad].filter(Boolean).join(" ")))+'"'+(i>=24?' hidden':'')+'>'+kart(x)+'</li>').join("")+'</ul>'+
+    '<p class="muted" id="clyok" hidden>'+esc(zu("hqYok"))+'</p><button type="button" class="lrow gateb" id="clmore" hidden></button></section>';
+}
+function clSuz(){
+  const ul = document.getElementById("cll"); if (!ul) return;
+  const w = norm(CLF.q).trim().split(/\s+/).filter(Boolean), bs = CLF.r ? BOLGE[CLF.r].split(" ") : null; let n = 0;
+  [...ul.children].forEach(li=>{ const ok = (!bs || bs.includes(li.dataset.i)) && w.every(k=>li.dataset.n.split(/[\s|,]+/).some(y=>y.startsWith(k))); if (ok) n++; li.hidden = !ok || n > CLF.n; });
+  const bos = !w.length && !bs, m = document.getElementById("clmore"), kal = n - Math.min(n, CLF.n);
+  document.getElementById("clh").textContent = bos && CLF.n===24 ? clu("pop") : bs ? bolgeAd(CLF.r) : zu("sehirler");
+  document.getElementById("cln").textContent = bos && CLF.n===24 ? "" : n;
+  document.getElementById("clyok").hidden = n > 0; m.hidden = !kal; m.innerHTML = '<span>'+esc(fmt(clu("more"),{n:Math.min(kal, 48)}))+'</span>'+ico("arrow","arrow");
+  document.querySelectorAll("[data-clr]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.clr===CLF.r ? "true" : "false"));
+}
+view.addEventListener("input", e=>{ if (e.target.id!=="clq") return; CLF.q = e.target.value; CLF.n = 24; clSuz(); });
+view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-clr],#clmore"); if (!b) return;
+  if (b.id==="clmore"){ const ilk = [...document.querySelectorAll("#cll>li")].filter(x=>!x.hidden).pop(); CLF.n += 48; clSuz(); let s = ilk && ilk.nextElementSibling; while (s && s.hidden) s = s.nextElementSibling; const a = s && s.querySelector("a"); if (a) a.focus({preventScroll:true}); }
+  else { CLF.r = b.dataset.clr; CLF.n = 24; clSuz(); } });
 function viewCities(){
   const head = '<section class="sechead"><span class="secico">'+ico("pin")+'</span><h1>'+esc(zu("sehirler"))+'</h1><p class="lede">'+esc(zu("sehirlerD"))+'</p></section>';
   if (SEHIRLER===null){ SEHIRLER = undefined; shGet().then(d=>{ SEHIRLER = d || {sehirler:[]}; if (["sehirler","rehberler"].includes(parse().hub)) show(true); }); }
   if (!SEHIRLER) return head;
   const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad));
   if (!xs.length) return head+'<section class="grp"><p class="muted">'+esc(zu("sehirYok"))+'</p><a class="lrow" href="#ulkeler"><span>'+esc(navAd("ulkeler"))+'</span>'+ico("arrow","arrow")+'</a></section>';
-  const by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
-  return head+'<section class="grp"><ul class="zcity">'+SIRA(xs).map(x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li><a href="'+cityLink(iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a></li>'; }).join("")+'</ul></section>';
+  return head+cityList(xs, x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
+    return '<a href="'+cityLink(iso, x.id)+'">'+(f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+'</i><span class="go">'+esc(zu("sehirAc"))+' ›</span></a>'; });
 }
 // Cep rehberleri (Tuna 5.12): her şehrin PDF rehberi tek listede. Kart şehir sayfasını açıp PDF'i hazırlar (data-pdfsehir, pdfNext).
 function viewGuides(){
   const head = '<section class="sechead"><span class="secico">'+ico("rehber")+'</span><h1>'+esc(zu("rehberler"))+'</h1><p class="lede">'+esc(zu("rehberlerD"))+'</p></section>';
   if (SEHIRLER===null) viewCities();
   if (!SEHIRLER) return head;
-  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad) && pdfVar(x.iso, x.id)), by = {}; xs.forEach(x=>{ (by[x.iso] = by[x.iso] || []).push(x); });
-  return head+'<section class="grp"><ul class="zcity">'+SIRA(xs).map(x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
-    return '<li>'+pdfA(iso, x.id, (f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF'+esc(pdfDn(iso, x.id))+'</i><span class="go">'+esc(zu("pdfAl"))+' ›</span>').replace(' class="lrow"', '')+'</li>'; }).join("")+'</ul></section>';
+  const xs = (SEHIRLER.sehirler||[]).filter(x=>ULKE.ulkeler[x.iso] && lt(x.ad) && pdfVar(x.iso, x.id));
+  return head+cityList(xs, x=>{ const iso = x.iso; const f = /^[a-z]{2}-[a-z0-9-]+$/.test(x.foto||"") ? fotoYer(x.foto) : "";
+    return pdfA(iso, x.id, (f?'<img src="'+f+'-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">':'')+'<b>'+esc(lt(x.ad))+'</b><i>'+esc(cName(iso))+' · PDF'+esc(pdfDn(iso, x.id))+'</i><span class="go">'+esc(zu("pdfAl"))+' ›</span>').replace(' class="lrow"', ''); });
 }
 // Üst çubuk araması (Tuna 5.12): ülke + şehir. Şehir listesi ilk odakta yüklenir.
 function hqRun(q){
@@ -1842,18 +1886,21 @@ const przImg = pz => { const T = przT(pz); return T.length ? '<div class="prz">'
 const przKr = pz => { const T = przT(pz); return T.length ? esc(uu("photo"))+' ('+esc(PRZ_U.krp[L])+'): '+T.map(t=>esc(t==="2y"?"":t+" ")+PRZ_K[t==="2y"?"C":t].map(k=>'<a href="https://commons.wikimedia.org/wiki/File:'+esc(k[2])+'" target="_blank" rel="noopener">'+bd(k[0])+arV()+bd(k[1])+'</a>').join(" + ")).join(" · ") : ""; };
 // 4. düzey (Gitmeyin) resmî uyarı ülke ve şehir sayfasının en üstünde durur (denetim 22.12.2026, P0-7).
 const tvUst = (iso, ic) => { const t = (ULKE.ulkeler[iso]||{}).tv; return t && t[0]===4 ? '<p class="tvust" role="note"><span class="st risk">4 · '+esc(uu("lvl")[4])+'</span><span>'+esc(uu("advice"))+(t[1]?' · '+esc(fmt(zu("yayinT"),{d:dmy(t[1])})):'')+'</span>'+(ic?'<button type="button" class="cvzj" data-jump="c-uyari">'+esc(uu("secWarn"))+' '+dAr()+'</button>':'')+'</p>' : ""; };
+// "İlk 60 saniye" kutusunun tek satırlık özeti: para, acil numara, priz (saat canlı kutuda).
+const i60tek = k => { const p = [...k.matchAll(/<li[^>]*data-k="(para|acil|priz)"[^>]*><span>([^<]*)<\/span>((?:<b>[\s\S]*?<\/b>(?:<i>[^<]*<\/i>)?)+)/g)].map(m=>[m[2], [...m[3].matchAll(/<b>([\s\S]*?)<\/b>/g)].map(x=>x[1].replace(/<[^>]*>/g, "")).join(" / ")]).filter(x=>x[1].length<48);
+  return p.length ? '<p class="i60t">'+p.map(x=>'<span>'+x[0]+' <b>'+x[1]+'</b></span>').join("")+'<button type="button" class="cvzj" data-jump="c-ilk60">'+esc(i6("t"))+' '+dAr()+'</button></p>' : ""; };
 function ilk60(iso, sehir){ const RH = urh(iso), Z = RH.zengin || {}, pb = (Z.para||{}).birim, a = RH.acil || {}, n = (a.numaralar||[])[0], z = I60STZ[iso+":"+sehir] || Z.tz || I60TZ[iso], li = [];
-  if (pb && lt(pb.metin)) li.push('<li><span>'+esc(i6("para"))+'</span><b>'+esc(i60para(pb))+'</b></li>');
+  if (pb && lt(pb.metin)) li.push('<li data-k="para"><span>'+esc(i6("para"))+'</span><b>'+esc(i60para(pb))+'</b></li>');
   // İlk numara bütün acil hizmetleri kapsamıyorsa (BR, PE, CL, AR…) kısa numaraların hepsi görünür; uzun yerel hatlar Acil bölümünde kalır.
   const ne = ((n||{}).metin||{}).en||"", tek = /emergenc/i.test(ne) || (/ambulance/i.test(ne) && /police/i.test(ne) && /fire/i.test(ne)),
     kn = tek ? [] : (a.numaralar||[]).filter(x=>/^\d{2,4}$/.test(String(x.no||"")) && i60acil(x)).slice(0,4), nl = kn.length > 1 ? kn : n && n.no ? [n] : [];
   // Numara yoksa pratik karttaki cümle ("Merkezî bir acil numarası yok") kutuda da görünür; sayfanın dilinde yoksa yazılmaz.
   const ak = !nl.length && ((RH.pratik||{}).kart||[]).find(x=>x && x.k==="acil" && x.v), ay = ak ? (typeof ak.v==="string" ? ak.v : ak.v[L]) || "" : "", ayk = ay && ak.kaynak && ak.kaynak.url ? ak : a;
-  if (nl.length) li.push('<li><span>'+esc(i6("acil"))+'</span>'+nl.map(x=>'<b><a href="tel:'+esc(String(x.no).replace(/[^0-9+]/g,""))+'">'+esc(x.no)+'</a></b>'+(i60acil(x)?'<i>'+esc(i60acil(x))+'</i>':'')).join("")+'</li>');
+  if (nl.length) li.push('<li data-k="acil"><span>'+esc(i6("acil"))+'</span>'+nl.map(x=>'<b><a href="tel:'+esc(String(x.no).replace(/[^0-9+]/g,""))+'">'+esc(x.no)+'</a></b>'+(i60acil(x)?'<i>'+esc(i60acil(x))+'</i>':'')).join("")+'</li>');
   else if (ay) li.push('<li><span>'+esc(i6("acil"))+'</span><b>'+esc(ay)+'</b></li>');
   if (z) { const o = i60off(z); if (o!==null) { const df = (o + new Date().getTimezoneOffset())/60, t = new Intl.DateTimeFormat(L,{timeZone:z,hour:"2-digit",minute:"2-digit"}).format(new Date());
     li.push('<li><span>'+esc(i6("saat"))+'</span><b>'+esc(t)+'</b><i>'+(df ? esc(i6("fark").replace("{d}",(df>0?"+":"−")+String(Math.abs(df)).replace(".",",")+" "+i6("h"))) : esc(i6("ayni")))+'</i></li>'); } }
-  const pz = Z.priz; if (pz && lt(pz.metin)) li.push('<li'+(przM(pz).length>110 ? ' class="gen"' : '')+'><span>'+esc(i6("priz"))+'</span><b>'+esc(przT(pz).length && pz.v ? (pz.tip||[]).length ? przAd(pz.tip.join("/"))+" · "+pz.v : przAd(przT(pz)[0])+" · "+pz.v : i60priz(pz))+'</b>'+(przM(pz) ? '<i>'+esc(przM(pz))+'</i>' : '')+przImg(pz)+'</li>');
+  const pz = Z.priz; if (pz && lt(pz.metin)) li.push('<li data-k="priz"'+(przM(pz).length>110 ? ' class="gen"' : '')+'><span>'+esc(i6("priz"))+'</span><b>'+esc(przT(pz).length && pz.v ? (pz.tip||[]).length ? przAd(pz.tip.join("/"))+" · "+pz.v : przAd(przT(pz)[0])+" · "+pz.v : i60priz(pz))+'</b>'+(przM(pz) ? '<i>'+esc(przM(pz))+'</i>' : '')+przImg(pz)+'</li>');
   if (li.length < 2) return "";
   return '<section class="ilk60" aria-label="'+esc(i6("t"))+'"><h2>'+esc(i6("t"))+'</h2><ul>'+li.join("")+'</ul><details class="i60s"><summary>'+esc(uu("ptSrc"))+'</summary><p class="i60k">'+
     (pb && pb.kaynak && pb.kaynak.url ? '<a href="'+esc(pb.kaynak.url)+'" target="_blank" rel="noopener">'+esc(i6("para"))+': '+esc(pb.kaynak.ad||"ISO 4217")+'</a>'+kDil(pb.kaynak.url)+' · ' : '')+
@@ -1898,7 +1945,7 @@ function show(keepScroll){
     cur = loc ? loc.s.id : (OLDSEC[MODULES[r.mod].bolum] || "ana");
     host.hidden = false; document.body.classList.add("mod");
     const sec = DSEC.find(s=>s.id===cur); ttl = fm ? fAd(fm) : mAd(r.mod);
-    view.innerHTML = noFb('<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="/'+L+'/travel-tools/">'+esc(zu("araclar"))+'</a>'+(sec?'<span class="crumb"><a href="#'+cur+'">'+esc(sAd(sec))+'</a></span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+(tekUlke ? '' : vzCevap(r.mod)+howTo(r.mod)));
+    view.innerHTML = noFb('<div class="modhead">'+backBtn(cur)+'<a class="back crumbl" href="/'+L+'/travel-tools/">'+esc(zu("araclar"))+'</a>'+(sec?'<span class="crumb"><a href="#'+cur+'">'+esc(sAd(sec))+'</a></span>':'')+scopeNote(r.mod, r.sub)+langNote(r.mod, r.sub)+'</div>'+(r.mod==="seyahatim" ? kyBox() : '')+(tekUlke ? '' : vzCevap(r.mod)+howTo(r.mod)));
     gated = gateOn(fm, r.mod+"-"+want0);
     if (gated){ host.hidden = true; document.body.classList.remove("mod"); view.innerHTML = noFb('<div class="backbar">'+backBtn("ana")+'</div>'+gateBox(r.mod+"-"+want0)); if(!keepScroll) window.scrollTo(0,0); }
     else if (tekUlke){ host.hidden = true; document.body.classList.remove("mod"); if(!keepScroll) topNow(); const ar = document.querySelector("#seoblok article"), li = ar && ar.querySelector('.seo-yol a[href$="/vize-giris/"]');
@@ -1926,7 +1973,14 @@ function show(keepScroll){
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
   if (sb) sb.hidden = !own || gated; document.body.classList.toggle("statik", STATIK());
   document.title = own && VT.title ? VT.title : (ttl ? ttl+" · VeroTrip" : "VeroTrip · "+ui("h1"));
-  pathLinks(); renderChip();
+  footEk(); pathLinks(); renderChip();
+}
+// Altbilgide menüden ulaşılamayan yararlı sayfalar (denetim O11): Seyahatim ve uyarılar herkese; Türkiye'ye göre hazırlananlar yalnız Türk pasaportuna.
+function footEk(){
+  const n = document.getElementById("footnav"); if (!n) return; n.querySelectorAll(".fek").forEach(x=>x.remove());
+  const xs = [["seyahatim", fAd(INV.seyahatim).split(/[:：]/)[0]], ["uyarilar", navAd("uyarilar")]].concat(RS.from==="TR" ? [["kontrol","kontrol"],["esim","esim"],["pratik","para-ipucu"],["konsolosluk","tr-konsolosluk"]].filter(x=>INV[x[1]]).map(x=>[x[0], fAd(INV[x[1]])]) : []);
+  const son = n.querySelector('a[href$="/hakkimizda/"]'), h = xs.map(([k, t])=>'<a class="fek" href="/'+L+'/'+k+'/">'+esc(t)+'</a>').join("");
+  if (son) son.insertAdjacentHTML("beforebegin", h); else n.insertAdjacentHTML("beforeend", h);
 }
 window.addEventListener("hashchange", ()=>show());
 function tClose(){ const p = document.getElementById("tpanel"), b = document.getElementById("tbtn"); if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded","false"); }

@@ -33,6 +33,8 @@
 //           DIZIN_DIL=tr,en ile ön çizim dillere sınırlanır; DIZIN_PAR eşzamanlı sekme sayısı (varsayılan 6).
 'use strict';
 const fs = require('fs'), path = require('path');
+// Çizilmemiş sayfa: #view boştur ya da içinde yalnız kaynak/yayin/hizli.js'in baştan yazdığı kapak fotoğrafı vardır (.onkap).
+const BOS = /(<main id="view" tabindex="-1">)(?:<section class="chero has-ph onkap"(?:(?!<\/section>)[\s\S])*<\/section>)?(<\/main>)/;
 const R = path.resolve(process.argv[2] || '.'), BASE = process.argv[3] || '', SITE = 'https://verotrip.com';
 const rehber = new Set(fs.readdirSync(path.join(R, 'veri/ulke-rehber')).filter(f => /^[A-Z]{2}\.json$/.test(f)).map(f => f.slice(0, 2).toLowerCase()));
 // Dizine girebilen sayfa türleri (adresin dilden sonraki ilk parçası; ulke-xx → ulke, sihirbaz-xx → sihirbaz).
@@ -93,7 +95,7 @@ const gunU = iso => veriGun[iso] ??= (() => { const f = path.join(R, 'veri/ulke-
   return [...fs.readFileSync(f, 'utf8').matchAll(/"kontrol"\s*:\s*"(?:(\d{4}-\d\d-\d\d)|(\d\d)\.(\d\d)\.(\d{4}))"/g)].map(m => m[1] || m[4] + '-' + m[3] + '-' + m[2]).filter(g => g <= bugun).sort().pop() || ''; })();
 sm = sm.replace(/<loc>https:\/\/verotrip\.com(\/[^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g, (a, p, g) => {
   const u = p.match(/^\/[a-z]{2}\/ulke-([a-z]{2})\//), f = path.join(R, p.slice(1), 'index.html');
-  const cizilir = fs.existsSync(f) && /<main id="view" tabindex="-1"><\/main>/.test(fs.readFileSync(f, 'utf8')) && !/__yok/.test(fs.readFileSync(f, 'utf8'));
+  const cizilir = fs.existsSync(f) && BOS.test(fs.readFileSync(f, 'utf8')) && !/__yok/.test(fs.readFileSync(f, 'utf8'));
   return a.replace('<lastmod>' + g, '<lastmod>' + [g, u ? gunU(u[1]) : '', cizilir ? ICERIK : ''].sort().pop());
 });
 const altSil = h => h.replace(/<(?:xhtml:)?link rel="alternate" hreflang="[^"]+" href="https:\/\/verotrip\.com(\/[^"]*)"\/?>\n?/g, (a, p) => ince(p) ? '' : a);
@@ -136,7 +138,7 @@ if (!BASE) process.exit(0);
 // ---- 2. ön çizim ----
 const diller = (process.env.DIZIN_DIL || '').split(',').filter(Boolean);
 const is = kalan.filter(p => fs.existsSync(dosya(p)) && (!diller.length || diller.includes(p.split('/')[1] || 'en')))
-  .filter(p => /<main id="view" tabindex="-1"><\/main>/.test(fs.readFileSync(dosya(p), 'utf8')));
+  .filter(p => BOS.test(fs.readFileSync(dosya(p), 'utf8')));
 // ---- 3. dizine alma ölçütü ----
 const olc = () => {
   if (diller.length && !(diller.includes('tr') && diller.includes('en'))) return;
@@ -225,7 +227,7 @@ const modulMetni = () => {
         if (x.tur === 'view' && x.harf < (/^\/(zh|ja)\//.test(p) ? 50 : 120)) { bos.push(p); continue; }
         let h = fs.readFileSync(dosya(p), 'utf8');
         const koy = (re, s) => { if (s) h = h.replace(re, (m, a, c) => a + s + c); };
-        koy(/(<main id="view" tabindex="-1">)(<\/main>)/, x.view);
+        koy(BOS, x.view);
         if (m) { h = h.replace(/<div class="wrap modwrap" id="modhost" hidden><\/div>/, () => '<div class="wrap modwrap" id="modhost"><div class="modon" data-m="' + mid + '">' + m + '</div></div>'); mod++; }
         koy(/(<nav class="hnav" aria-label=")[^"]*(" id="menu">)/, x.menuAd);
         koy(/(<nav class="hnav" aria-label="[^"]*" id="menu">)(<\/nav>)/, x.menu);

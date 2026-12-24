@@ -411,7 +411,7 @@ function page(p, opt = {}) {
   // vt.js'teki <img> ile aynı srcset/sizes'ı verir; böylece fotoğraf HTML okunurken iner ve aynı dosya yeniden kullanılır.
   if (p.hero) h += '<link rel="preload" as="image" href="' + p.hero + '-1600.webp" imagesrcset="' + p.hero + '-800.webp 800w, ' + p.hero + '-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">\n';
   h += head + '<link rel="stylesheet" href="/' + seoCss + '">\n' + (opt.noindex ? '' : ld(p) + '\n');
-  h += '<script>window.VT_PAGE=' + JSON.stringify(opt.vt || vt).replace(/</g, '\\u003c') + ';</script>\n</head>\n<body>\n';
+  h += '<script>window.VT_PAGE=' + JSON.stringify(opt.vt || vt).replace(/</g, '\\u003c') + ';</script>\n</head>\n<body' + ((opt.vt || vt).key === '__yok' ? ' class="statik"' : '') + '>\n'; // sınıf baştan verilir; betik eklerse sayfa zıplar (denetim O6)
   let blk = '';
   if (!opt.noBlock) {
     blk = '<div class="wrap" id="seoblok"><article class="seo">' + crumbHtml(p) + '<h1>' + esc(p.h1 || p.title.replace(/ \| VeroTrip$/, '')) + '</h1>' +

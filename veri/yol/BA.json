@@ -1,0 +1,143 @@
+{
+ "iso": "BA",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Trafik Güvenliği Yasası md. 44",
+   "url": "https://bihamk.ba/assets/files/1767707983-zakon-o-osnovima-bezbjednosti-saobracaja-na-putevima-u-bih-sa-izmjenama-i-dopunama.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "A1 otoyolunun bazı kesimleri ve Sırp Cumhuriyeti'ndeki iki kesim gişeli, vinyet yok. Tutar gidilen yola ve araç sınıfına bağlı.",
+   "en": "Some sections of the A1 motorway and two sections in Republika Srpska have toll booths; there is no vignette. The amount depends on distance and vehicle class."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Bosna-Hersek",
+   "url": "https://www.oeamtc.at/laenderinfo/bosnien-und-herzegowina/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne ve takma aletleri",
+     "en": "Spare wheel and tools to fit it"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Bosna-Hersek",
+   "url": "https://www.oeamtc.at/laenderinfo/bosnien-und-herzegowina/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "3–5 m çekme halatı da zorunlu. Stepne yerine lastik tamir seti olur. Xenon ya da LED farlı araçta yedek ampul gerekmez.",
+   "en": "A tow rope of 3–5 m is compulsory too. A tyre repair kit may replace the spare wheel. Cars with xenon or LED lights do not need spare bulbs."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.3,
+  "yeni": 0.0,
+  "metin": {
+   "tr": "Ehliyeti üç yıldan yeni olanlarda ve 21 yaşından küçüklerde sınır sıfır.",
+   "en": "The limit is zero for anyone who has held a licence for under three years and for drivers under 21."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Bosna-Hersek",
+   "url": "https://www.oeamtc.at/laenderinfo/bosnien-und-herzegowina/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–1 Nisan arasında kış donanımı zorunlu: dört kış lastiği ya da en az 4 mm dişli yaz lastiği ve araçta zincir. Motosiklet muaf.",
+   "en": "Winter equipment is required from 1 November to 1 April: four winter tyres, or summer tyres with at least 4 mm of tread plus chains in the car. Motorcycles are exempt."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "BIHAMK",
+   "url": "https://bihamk.ba/spi/servisne-informacije/zimska-oprema"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "BIHAMK",
+    "url": "https://bihamk.ba/spi/servisne-informacije/saobracajni-propisi"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

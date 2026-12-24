@@ -102,5 +102,55 @@
    },
    "kontrol": "2026-12-25"
   }
+ ],
+ "gecis": [
+  {
+   "id": "oresund-2026",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Øresund Köprüsü (Danimarka–İsveç)",
+    "en": "Øresund Bridge (Denmark–Sweden)"
+   },
+   "arac": {
+    "araba": 470,
+    "moto": 240
+   },
+   "birim": "DKK",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "konum": [
+    55.5706,
+    12.8494
+   ],
+   "kaynak": {
+    "ad": "Øresundsbron",
+    "url": "https://www.oresundsbron.com/en/prices"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "oresund-2027",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Øresund Köprüsü (Danimarka–İsveç)",
+    "en": "Øresund Bridge (Denmark–Sweden)"
+   },
+   "arac": {
+    "araba": 480,
+    "moto": 245
+   },
+   "birim": "DKK",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "konum": [
+    55.5706,
+    12.8494
+   ],
+   "kaynak": {
+    "ad": "Øresundsbron",
+    "url": "https://www.oresundsbron.com/en/prices"
+   },
+   "kontrol": "2026-12-25"
+  }
  ]
 }

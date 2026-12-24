@@ -139,31 +139,138 @@
    "kontrol": "2026-12-25"
   }
  ],
+ "gecis": [
+  {
+   "id": "belgrad-nis",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Niş",
+    "en": "Belgrade–Niš"
+   },
+   "arac": {
+    "araba": 1180,
+    "moto": 590
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-presevo",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Preşevo (Kuzey Makedonya sınırı)",
+    "en": "Belgrade–Preševo (North Macedonian border)"
+   },
+   "arac": {
+    "araba": 2060,
+    "moto": 1030
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-dimitrovgrad",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Dimitrovgrad (Bulgaristan sınırı)",
+    "en": "Belgrade–Dimitrovgrad (Bulgarian border)"
+   },
+   "arac": {
+    "araba": 1800,
+    "moto": 900
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-subotica",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Subotica (Macaristan yönü)",
+    "en": "Belgrade–Subotica (towards Hungary)"
+   },
+   "arac": {
+    "araba": 850,
+    "moto": 420
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "belgrad-preljina",
+   "tur": "gise",
+   "ad": {
+    "tr": "Belgrad–Preljina (Çaçak)",
+    "en": "Belgrade–Preljina (Čačak)"
+   },
+   "arac": {
+    "araba": 660,
+    "moto": 330
+   },
+   "birim": "RSD",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Putevi Srbije tarifesi",
+    "url": "https://www.putevi-srbije.rs/images/pdf/cene_putarina_eng.pdf",
+    "sayfa_tarihi": "2026-07-01"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
  "alkol": {
   "birim": "g/l",
   "genel": 0.2,
   "yeni": 0.0,
   "moto": 0.0,
   "metin": {
-   "tr": "Motosiklet ve moped sürücüsünde, ehliyeti bir yıldan yeni olanlarda sınır sıfır.",
-   "en": "The limit is zero for motorcycle and moped riders and for anyone who has held a licence for under a year."
+   "tr": "Motosiklet sürücüsünde sınır sıfır.",
+   "en": "The limit is zero for motorcycle riders."
   },
   "kaynak": {
-   "ad": "ÖAMTC: Sırbistan",
-   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
+   "ad": "Sırbistan Trafik Güvenliği Ajansı",
+   "url": "https://abs.gov.rs/static/uploads/20190401121731-liflet-alkohol_print_01.04.pdf"
   },
   "kontrol": "2026-12-25"
  },
  "kis": {
   "metin": {
-   "tr": "1 Kasım–1 Nisan arasında yolda kar, sulu kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta zincir bulundurun. Çivili lastik yasak.",
-   "en": "From 1 November to 1 April, when there is snow, slush or ice on the road, all four wheels need winter tyres with at least 4 mm of tread. Carry chains in the car. Studded tyres are banned."
+   "tr": "1 Kasım–1 Nisan arasında yolda kar ya da buz varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Araçta kar zinciri de bulunmalı.",
+   "en": "From 1 November to 1 April, winter tyres with at least 4 mm of tread are compulsory on all four wheels when there is snow or ice on the road. Carry snow chains too."
   },
   "bas_ay": 11,
   "bit_ay": 4,
   "kaynak": {
-   "ad": "ÖAMTC: Sırbistan",
-   "url": "https://www.oeamtc.at/laenderinfo/serbien/"
+   "ad": "AMSS",
+   "url": "https://www.amss.org.rs/usluge/sve-za-vozila/kazne-i-propisi/strana/obavezna-oprema-putnickih-vozila"
   },
   "kontrol": "2026-12-25"
  }

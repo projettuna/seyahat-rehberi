@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0b1e36;font-family:Manrope}
+.sc{position:absolute;inset:0;overflow:hidden;display:none}
+.ph{position:absolute;left:-40px;top:-40px;width:1160px;height:1300px;background-size:cover;background-position:center}
+.gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,54,.25) 0%,rgba(11,30,54,0) 18%,rgba(11,30,54,.1) 30%,rgba(11,30,54,.8) 42%,#0b1e36 56%)}
+.bars{position:absolute;top:36px;left:40px;right:40px;display:flex;gap:10px;z-index:9}
+.bars i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}.bars b{display:block;height:100%;background:#fff;width:0}
+.lab{position:absolute;left:64px;top:96px;font:700 40px Manrope;color:#fff;background:rgba(11,30,54,.55);padding:12px 24px;border-radius:40px}
+.big{position:absolute;left:64px;right:64px;color:#fff;font:800 150px/1 Manrope;letter-spacing:-.03em}
+.sub{position:absolute;left:64px;right:64px;color:#fff;font:700 58px/1.15 Manrope}
+.tr{position:absolute;left:64px;right:64px;color:#9fc3ee;font:600 38px/1.25 "IBM Plex Sans"}
+.chip{position:absolute;left:64px;right:64px;background:#fff;color:#0e1b2c;border-radius:28px;padding:28px 34px;font:700 46px/1.2 Manrope;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.chip small{display:block;font:600 30px "IBM Plex Sans";color:#5f6068;margin-top:6px}
+.chip em{font-style:normal;font:800 64px Manrope;color:#1b4f8c;white-space:nowrap}
+.map{position:absolute;left:64px;right:64px;height:360px;border-radius:32px;background:#eaf2fb;overflow:hidden}
+.cr{position:absolute;left:24px;bottom:16px;font:500 22px "IBM Plex Sans";color:rgba(255,255,255,.8)}
+.strike{position:absolute;height:14px;background:#ff5a4f;border-radius:7px}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;z-index:20}
+</style>
+<style>.card{position:absolute;left:64px;right:64px;background:#fff;color:#0e1b2c;border-radius:28px;padding:24px 32px;font:700 42px/1.18 Manrope;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.card small{display:block;font:600 28px "IBM Plex Sans";color:#5f6068;margin-top:4px}.card em{font-style:normal;font:800 54px Manrope;color:#1b4f8c;white-space:nowrap}
+.cell{position:absolute;width:20px;height:56px;border-radius:4px}</style></head><body>
+<div class="bars" id="bars"></div><div id="root"></div><div class="flash" id="fl"></div>
+<script>
+const LOGO=`<svg width="180" height="180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><clipPath id="u0"><circle cx="32" cy="32" r="30"/></clipPath></defs><g clip-path="url(#u0)"><rect width="64" height="64" fill="#cfe4f7"/><circle cx="22" cy="23" r="7.5" fill="#e0773a"/><rect y="36" width="64" height="28" fill="#0b5cad"/><path d="M0 46 q8 -4 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5fa3e0" stroke-width="2"/></g><path d="M18 35 L28.5 45 L47 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const D=__DATA__;const C=__CRED__;
+let acc=0;const S=D.map(s=>{const o={...s,a:acc,b:acc+s.d};acc+=s.d;return o});const T=acc;window.T=T;
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const cl=x=>Math.min(Math.max(x,0),1);
+document.getElementById('bars').innerHTML=S.map(()=>'<i><b></b></i>').join('');
+function inY(t,t0,dy=60){const e=back((t-t0)/.35);return `opacity:${cl((t-t0)/.2)};transform:translateY(${(1-e)*dy}px)`}
+function pop(t,t0){const e=back((t-t0)/.3);return `opacity:${cl((t-t0)/.15)};transform:scale(${.6+.4*e});transform-origin:left center`}
+function N(n,t,t0,dur){if(typeof n==='string')return n;const e=ease((t-t0)/dur);let v=(n.val*e);v=n.dec?v.toFixed(n.dec):Math.round(v).toLocaleString('en-US');return (n.pre||'')+v+(n.post?`<span style="font-size:.5em">${n.post}</span>`:'')}
+function bg(s,l){if(!s.img)return '';const z=(s.z0||1.06)+.08*(l/s.d);return `<div class="ph" style="background-image:url(foto/${s.img}.jpg);background-position:${s.pos||'center'};transform:scale(${z}) translateX(${-l*6}px)"></div><div class="gr"></div><div class="cr">Photo: ${C[s.img]}</div>`}
+const R={
+hook:(s,l)=>{const z=1.25-.12*ease(l/s.d);return `<div class="ph" style="background-image:url(foto/${s.img}.jpg);background-position:${s.pos||'center'};transform:scale(${z})"></div><div class="gr" style="background:linear-gradient(180deg,rgba(11,30,54,.35),rgba(11,30,54,.72) 40%,#0b1e36 63%)"></div><div class="cr">Photo: ${C[s.img]}</div>
+ ${s.q?`<div class="big" style="top:250px;font-size:${s.qfs||96}px;line-height:1.08;color:#fff">${s.q}</div><div class="tr" style="top:${s.qtrTop||480}px;font-size:46px;opacity:.85">${s.qtr}</div>`:''}
+ <div class="sub" style="top:600px;${s.q?'':inY(l,0,40)}">${s.top}</div>
+ ${s.old?`<div class="big" style="top:740px;font-size:200px;color:#c9dbf3;${pop(l,s.q?-.3:.15)}">${s.old}</div><div class="strike" style="top:835px;left:60px;width:${cl((l-.6)/.25)*(s.sw||420)}px"></div>`:''}
+ <div class="big" style="top:${s.old?1000:760}px;font-size:${s.fs||220}px;line-height:1;color:#55d2a3;${pop(l,s.old?.95:(s.q?-.3:.3))}">${N(s.big,l,s.old?.95:(s.q?-.8:.3),.8)}</div>
+ <div class="tr" style="top:${s.trTop||1380}px;font-size:44px;${inY(l,1.1)}">${s.tr}</div>`},
+stat:(s,l)=>bg(s,l)+`<div class="lab" style="${inY(l,.05,-30)}">${s.label}</div>
+ <div class="big" style="top:690px;font-size:${s.fs||190}px;${pop(l,.3)}">${N(s.num,l,.3,.9)}</div>
+ <div class="sub" style="top:900px;${inY(l,.6)}">${s.what}</div><div class="tr" style="top:${s.trTop||1050}px;${inY(l,.7)}">${s.tr}</div>
+ ${(s.chips||[]).map((c,i)=>`<div class="card" style="top:${(s.chipTop||1240)+i*170}px;${inY(l,1.4+i*.5,120)}"><div>${c.t}<small>${c.tr}</small></div>${c.v?`<em>${c.v}</em>`:''}</div>`).join('')}`,
+list:(s,l)=>bg(s,l)+`<div class="lab" style="${inY(l,.05,-30)}">${s.label}</div>
+ <div class="sub" style="top:${s.top||640}px;font-size:76px;line-height:1.05;${inY(l,.15)}">${s.title}</div><div class="tr" style="top:${(s.top||640)+(s.tl||1)*84+20}px;${inY(l,.3)}">${s.tr}</div>
+ ${s.items.map((c,i)=>`<div class="card" style="top:${(s.top||640)+(s.tl||1)*84+110+i*(s.gap||175)}px;${inY(l,.6+i*.45,120)}"><div>${c.t}<small>${c.tr}</small></div>${c.v?`<em>${c.v}</em>`:''}</div>`).join('')}`,
+bar:(s,l)=>{const f=ease((l-.5)/1.6),n=Math.round(90*f);let cells='';for(let i=0;i<36;i++){const on=i<18*f;cells+=`<div class="cell" style="left:${64+i*26.4}px;top:1060px;background:${on?'#55d2a3':'rgba(255,255,255,.18)'}"></div>`}
+ return bg(s,l)+`<div class="lab" style="${inY(l,.05,-30)}">${s.label}</div>
+ <div class="big" style="top:690px;font-size:200px;${pop(l,.3)}">${n}<span style="font-size:.45em;color:#c9dbf3"> / 180</span></div>
+ <div class="sub" style="top:900px;${inY(l,.4)}">${s.what}</div>${cells}
+ <div class="tr" style="top:1150px;${inY(l,.7)}">${s.tr}</div>
+ ${(s.chips||[]).map((c,i)=>`<div class="card" style="top:${1300+i*170}px;${inY(l,1.6+i*.5,120)}"><div>${c.t}<small>${c.tr}</small></div>${c.v?`<em>${c.v}</em>`:''}</div>`).join('')}`},
+solid:(s,l)=>`<div class="sc" style="display:block;background:${s.color||'#12a072'}"></div>
+ <div class="big" style="top:${s.top||640}px;font-size:${s.fs||112}px;line-height:1.05;${inY(l,0)}">${s.text}</div>
+ <div class="tr" style="top:${s.trTop||1120}px;color:#e3fff3;font-size:46px;${inY(l,.4)}">${s.tr}</div>`,
+end:(s,l)=>`<div class="sc" style="display:block;background:radial-gradient(120% 80% at 90% 0%,#2c5e9c 0%,#14365f 60%)"></div>
+ <div style="position:absolute;left:64px;top:520px;width:180px;height:180px;${pop(l,0)}">${LOGO}</div>
+ <div class="big" style="top:760px;font-size:${s.fs||104}px;line-height:1.05;${inY(l,.2)}">${s.url}</div>
+ <div class="sub" style="top:${s.subTop||1000}px;${inY(l,.45)}">${s.text}</div>
+ <div class="tr" style="top:${(s.subTop||1000)+150}px;${inY(l,.6)}">${s.tr}</div>
+ <div class="chip" style="top:1420px;${inY(l,1,100)}"><div>Save this for your trip<small>Kaydet, yolculukta lazım olur</small></div></div>`};
+function render(t){let i=S.findIndex(s=>t>=s.a&&t<s.b);if(i<0)i=S.length-1;const s=S[i],l=t-s.a;
+ document.querySelectorAll('#bars b').forEach((b,j)=>b.style.width=(j<i?100:j>i?0:100*l/(s.b-s.a))+'%');
+ document.getElementById('root').innerHTML=R[s.type](s,l);
+ const tr=S.map(s=>s.a).filter(a=>a>0).map(a=>t-a).filter(d=>d>=0&&d<.12)[0];
+ document.getElementById('fl').style.opacity=tr===undefined?0:(1-tr/.12)*.85;}
+</script></body></html>

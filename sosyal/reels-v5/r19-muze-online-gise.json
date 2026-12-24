@@ -1,0 +1,92 @@
+[
+ {
+  "type": "hook",
+  "d": 2.6,
+  "img": "orsay",
+  "top": "Musée d'Orsay, Paris",
+  "old": "€16",
+  "big": "€14",
+  "tr": "Online €16, at the desk €14<br>Online 16 €, gişede 14 €",
+  "q": "Is buying online always cheaper?",
+  "qtr": "Online almak hep daha mı ucuz?",
+  "sw": 345
+ },
+ {
+  "type": "list",
+  "d": 3.2,
+  "img": "accademia",
+  "label": "Florence · Floransa",
+  "title": "Galleria dell'Accademia",
+  "tr": "Desk is cheaper · Gişe daha ucuz",
+  "items": [
+   {
+    "t": "Online",
+    "tr": "Museum's own website · Müzenin sitesi",
+    "v": "€27"
+   },
+   {
+    "t": "At the desk",
+    "tr": "Gişede",
+    "v": "€23"
+   }
+  ],
+  "pos": "right center"
+ },
+ {
+  "type": "list",
+  "d": 3.2,
+  "img": "khm",
+  "label": "Vienna · Viyana",
+  "title": "Kunsthistorisches Museum",
+  "tr": "Online is cheaper · Online daha ucuz",
+  "items": [
+   {
+    "t": "Online",
+    "tr": "Museum's own website · Müzenin sitesi",
+    "v": "€22"
+   },
+   {
+    "t": "At the desk",
+    "tr": "Gişede",
+    "v": "€24"
+   }
+  ],
+  "top": 556,
+  "tl": 2
+ },
+ {
+  "type": "list",
+  "d": 4,
+  "img": "vatikan-muzeleri",
+  "label": "From 1 January 2027 · 1 Ocak 2027'den",
+  "title": "Vatican Museums",
+  "tr": "Online skips the ticket line · Bilet sırası yok",
+  "items": [
+   {
+    "t": "Online",
+    "tr": "Museum's own website · Müzenin sitesi",
+    "v": "€22 + €5"
+   },
+   {
+    "t": "At the desk",
+    "tr": "Gişede",
+    "v": "€22"
+   }
+  ]
+ },
+ {
+  "type": "solid",
+  "d": 3.6,
+  "fs": 96,
+  "top": 560,
+  "text": "Check the official site first. Sold out? Compare authorised sellers.",
+  "tr": "Önce resmî siteye bak. Bilet bittiyse yetkili satıcıları karşılaştır."
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "City guides and prices",
+  "tr": "Şehir rehberleri ve fiyatlar"
+ }
+]

@@ -1,0 +1,69 @@
+[
+ {
+  "type": "hook",
+  "d": 2.4,
+  "img": "orsay",
+  "top": "Free museum days in Europe",
+  "big": "€0",
+  "fs": 300,
+  "tr": "Avrupa'da her ay ücretsiz müze günleri",
+  "q": "Big museums, free entry. When?",
+  "qtr": "Büyük müzelere ücretsiz giriş. Ne zaman?"
+ },
+ {
+  "type": "stat",
+  "d": 3.2,
+  "img": "orsay-saat",
+  "label": "First Sunday · Ayın ilk pazarı",
+  "num": "€0",
+  "fs": 220,
+  "what": "Musée d'Orsay, Paris",
+  "tr": "Booking required · Rezervasyon zorunlu",
+  "trTop": 990
+ },
+ {
+  "type": "list",
+  "d": 4,
+  "img": "kolezyum",
+  "label": "First Sunday · Ayın ilk pazarı",
+  "title": "Rome",
+  "tr": "Roma",
+  "items": [
+   {
+    "t": "Colosseum, Forum, Palatine",
+    "tr": "At the desk, first come · Gişeden, sırayla"
+   },
+   {
+    "t": "Pantheon",
+    "tr": "Free entry · Ücretsiz giriş"
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "d": 3.6,
+  "img": "vatikan-muzeleri",
+  "label": "Last Sunday · Ayın son pazarı",
+  "num": "09:00–14:00",
+  "fs": 150,
+  "what": "Vatican Museums, free<br>Last entry 12:30",
+  "tr": "Vatikan Müzeleri ücretsiz, son giriş 12.30"
+ },
+ {
+  "type": "stat",
+  "d": 3.4,
+  "img": "british-museum",
+  "label": "Every open day · Açık olduğu her gün",
+  "num": "€0",
+  "fs": 220,
+  "what": "British Museum, London<br>Permanent collection",
+  "tr": "Kalıcı koleksiyon ücretsiz<br>Closed 24–26 December · 24–26 Aralık kapalı"
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "City guides and prices",
+  "tr": "Şehir rehberleri ve fiyatlar"
+ }
+]

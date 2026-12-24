@@ -616,7 +616,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .quote cite{display:block;margin-top:var(--s2);font-style:normal;font-size:var(--t-xs);color:var(--muted)}
 .where{background:var(--surface);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--lift);display:grid;gap:var(--s2)}
 .where[hidden]{display:none}
-.vrse{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vrse .st{white-space:normal}
+html[dir=rtl] .cblock .vrs p{unicode-bidi:isolate}.vrse{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vrse .st{white-space:normal}
 .where p{margin:0} .muted{color:var(--muted);font-size:var(--t-sm)}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:48px;padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t-sm)}
 .lrow:hover{background:var(--line)} .lrow svg{width:16px;height:16px;color:var(--muted)}

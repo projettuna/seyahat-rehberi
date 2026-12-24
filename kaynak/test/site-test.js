@@ -140,7 +140,7 @@ async function ozellikler(b){
   for(const L of LANGS){
     await dene('Arama','İçerik',`Arama (${L}): "Yunanistan" sonuç veriyor ve ilk sonuç açılıyor`,async()=>{
       const q=new Intl.DisplayNames([L],{type:'region'}).of('GR');
-      await p.goto(BASE+`/${L}/`);await p.fill('#q',q);await bekle(500);
+      await p.goto(BASE+`/${L}/`);await p.click('#gdul');await p.fill('#q',q);await bekle(500);
       const n=await p.evaluate(()=>{const f=document.querySelector('form.search');return [...f.parentElement.querySelectorAll('a[href]')].filter(a=>a.offsetParent).length});
       if(n<1)return `"${q}" için ${n} sonuç`; // Tasarım v2 (6.12): arama yalnız ülke ve şehir bulur; tek sonuç doğru
       const before=p.url();await p.press('#q','Enter');await bekle(800);

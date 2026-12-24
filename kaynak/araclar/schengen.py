@@ -22,7 +22,7 @@ T = {
   desc="Schengen bölgesinde kaç gün kaldığınızı ve kaç gün daha kalabileceğinizi hesaplayın. Giriş-çıkış tarihlerini girin, 180 günlük pencereyi resmî kurala göre sayar. Ücretsiz, kayıt yok.",
   ana="Ana sayfa",
   lede="Vizesiz girenler ve kısa süreli Schengen vizesiyle gelenler, Schengen bölgesinde <b>herhangi bir 180 günlük dönemde en fazla 90 gün</b> kalabilir. Önceki giriş ve çıkış tarihlerini yazın; araç, seçtiğiniz tarihte kaç gün kullandığınızı, kaç gününüz kaldığını ve o tarihte girerseniz en geç ne zaman çıkmanız gerektiğini hesaplar.",
-  ui=dict(gecmis="Schengen'deki kalışların", giris="Giriş", cikis="Çıkış", ekle="+ Kalış ekle", sil="Sil", kontrol="Kontrol tarihi (bugün ya da planladığınız giriş günü)",
+  ui=dict(gecmis="Schengen'deki kalışlarınız", giris="Giriş", cikis="Çıkış", ekle="+ Kalış ekle", sil="Sil", kontrol="Kontrol tarihi (bugün ya da planladığınız giriş günü)",
     hesapla="Hesapla", temizle="Hepsini temizle", kullanilan="Son 180 günde kullanılan", kalan="Bu tarihten itibaren kalabileceğiniz",
     pencere="Sayılan dönem: {a} – {b}", enGec="Bu tarihte girerseniz kesintisiz en geç {d} günü çıkmalısınız ({n} gün).", yok="Bu tarihte giremezsiniz: 180 günlük dönemde 90 gün dolu. En erken {d} günü 1 günlük kalış için hakkın açılır.",
     asim="Dikkat: {d} günü 90 gün sınırı aşılmış görünüyor ({n} gün). Tarihleri kontrol edin.", hata="Bir kalışta çıkış tarihi girişten önce.", bos="En az bir kalış girin ya da yalnız kontrol tarihiyle hesaplayın.",

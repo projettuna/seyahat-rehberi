@@ -60,6 +60,8 @@ def _ld(l, x):
 PARCA = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]*>)', re.S)
 NITELIK = re.compile(r'(<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)" content=")([^"]*)(")')
 
+SEKME = re.compile(r'(window\.VT_PAGE=\{[^\n]*?"title":\s*)("(?:[^"\\]|\\.)*")')  # açılan sayfanın sekme başlığı <title> ile aynı kalır
+
 def bicimle(l, s):
     p = PARCA.split(s)
     for i, x in enumerate(p):
@@ -68,6 +70,7 @@ def bicimle(l, s):
         elif x.startswith('<script type="application/ld+json">'):
             b = x[35:-9]; d = json.loads(b); y = _ld(l, d)
             if y != d: p[i] = x[:35] + json.dumps(y, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + x[-9:]
+        elif 'window.VT_PAGE=' in x: p[i] = SEKME.sub(lambda m: m[1] + json.dumps(metin(l, json.loads(m[2])), ensure_ascii=False).replace('<', '\\u003c'), x)
         elif x.startswith('<meta '): p[i] = NITELIK.sub(lambda m: m[1] + metin(l, m[2]) + m[3], x)
     return ''.join(p)
 

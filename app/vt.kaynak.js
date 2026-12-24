@@ -290,17 +290,19 @@ const TDU = {tr:["Ne zaman gidiyorsunuz?","Gidiş","Dönüş","Tarihlerine denk 
  ar:["متى ستسافر؟","الوصول","المغادرة","العطلات الرسمية خلال تواريخك:","لا تصادف أي عطلة رسمية مدرجة تواريخك.","تبقى تواريخك على هذا الجهاز فقط."],
  zh:["您什么时候去？","到达","离开","您的行程期间的公共假日：","所列公共假日均不在您的行程日期内。","日期只保存在本设备上。"],
  ja:["いつ行きますか？","到着","出発","旅行期間中の祝日：","掲載している祝日は旅行期間に含まれていません。","日付はこの端末にのみ保存されます。"]};
+// Tarih kutusuna elle yazarken yılın ilk rakamında tarih "0002" yılıyla geçerli sayılır ve change gelir; yıl bitene kadar beklenir. min'i yeniden yazmak da yarım yazılanı siler.
+const yarimTr = x => !!x.value && x.value < "1900";
 const tdu = i => (TDU[L]||TDU.en)[i];
 const tdGet = () => { try { const o = JSON.parse(localStorage.getItem("vt-tarih")||"{}"); return {b:/^\d{4}-\d\d-\d\d$/.test(o.b)?o.b:"", e:/^\d{4}-\d\d-\d\d$/.test(o.e)?o.e:""}; } catch(e) { return {b:"",e:""}; } };
 const tdApply = () => { const bx = document.querySelector(".tdate"); if (!bx) return; const t = tdGet(), ib = bx.querySelector(".tdb"), ie = bx.querySelector(".tde");
-  if (ib && document.activeElement!==ib) ib.value = t.b; if (ie && document.activeElement!==ie) ie.value = t.e; if (ie) ie.min = t.b || "";
+  if (ib && document.activeElement!==ib) ib.value = t.b; if (ie && document.activeElement!==ie) ie.value = t.e; if (ie && ie.min!==t.b) ie.min = t.b;
   const b = t.b, e = t.e && t.e>=t.b ? t.e : t.b;
   document.querySelectorAll(".hol li[data-d]").forEach(li=>li.classList.toggle("tdin", !!b && li.dataset.d>=b && li.dataset.d<=e));
   const ms = new Set(); if (b){ let d = new Date(b+"T12:00:00"), z = new Date(e+"T12:00:00"); for (let i=0; d<=z && i<13; i++){ ms.add(d.getMonth()); d = new Date(d.getFullYear(), d.getMonth()+1, 1, 12); } }
   document.querySelectorAll(".clim [data-m]").forEach(x=>x.classList.toggle("tdin", ms.has(+x.dataset.m)));
   if (bx.classList.contains("gezi")) gzCiz(bx);
   const ic = document.querySelector(".icsd"); if (ic && b && !ic.value) ic.value = b; };
-document.addEventListener("change", e => { const x = e.target; if (!x.classList || !(x.classList.contains("tdb") || x.classList.contains("tde"))) return; const bx = x.closest(".tdate");
+document.addEventListener("change", e => { const x = e.target; if (!x.classList || !(x.classList.contains("tdb") || x.classList.contains("tde"))) return; if (yarimTr(x)) return; const bx = x.closest(".tdate");
   const v = {b: bx.querySelector(".tdb").value||"", e: bx.querySelector(".tde").value||""}; if (v.b && v.e && v.e < v.b) v.e = v.b;
   try { (v.b||v.e) ? localStorage.setItem("vt-tarih", JSON.stringify(v)) : localStorage.removeItem("vt-tarih"); } catch(er) {} tdApply(); });
 try { new MutationObserver(()=>{ if (document.querySelector(".tdate")) tdApply(); }).observe(document.documentElement, {childList:true, subtree:true}); } catch(e) {}
@@ -308,7 +310,7 @@ function viewHome(){
   // 24.12.2026 (Tuna, A kararı): ilk ekranda gezi formu; tek ülke/şehir araması altındaki bağlantıyla açılır. Üst çubuk araması burada gizli (CSS :has(.hero.hq)).
   const kg = gdGet();
   let h = '<section class="hero hq gdhero"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy">'+helloH()+'<h1>'+esc(gdf("h"))+'</h1><p class="lede">'+esc(gdf("d"))+'</p>'+gdForm();
-  h += '<p class="gdlk">'+(kg ? '<a href="#seyahatim">'+esc(gdf("kg"))+'</a>' : '')+'<button type="button" id="gdul" aria-expanded="false" aria-controls="gdtek">'+esc(gdf("ul"))+'</button></p>';
+  h += '<p class="gdlk">'+(kg ? '<a href="#seyahatim">'+esc(gdf("kg"))+'</a>' : '')+'<button type="button" id="gdul" onclick="if(!window.vtHz){var g=document.getElementById(\'gdtek\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden);if(!g.hidden)document.getElementById(\'q\').focus()}" aria-expanded="false" aria-controls="gdtek">'+esc(gdf("ul"))+'</button></p>';
   h += '<div id="gdtek" hidden><form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div></div>';
   h += '</div></div></section>';
   h += kyBox() + viewPopular() + homeCities();
@@ -1018,7 +1020,7 @@ ru:{h:"Готовы к поездке?",d:"Укажите паспорт и ос
 ar:{h:"هل أنت مستعد للسفر؟",d:"أدخل جواز سفرك ومحطاتك، وشاهد ما ينقصك والمواعيد النهائية في صفحة واحدة.",y:"المسافر {n}، جواز السفر",s:"المحطة {n}",sp:"مدينة أو بلد",ye:"أضف مسافرًا",de:"أضف محطة",sil:"إزالة",go:"افحص رحلتي",no:"لا حاجة إلى حساب، تبقى بياناتك على جهازك.",ul:"أريد فقط الاطلاع على بلد أو مدينة",kg:"افتح رحلتك المحفوظة",e1:"اختر جواز سفر.",e2:"اختر مدينة أو بلدًا من القائمة.",e3:"أدخل تاريخي الوصول والمغادرة.",e4:"لا يمكن أن تسبق المغادرة الوصول.",e5:"هذه التواريخ مضت.",yok:"لا توجد نتائج",ht:"تعذّر تحميل البيانات. تحقّق من اتصالك وأعد تحميل الصفحة."},
 zh:{h:"准备好出发了吗？",d:"填写护照和停留地，在一页上查看缺少的材料和各项截止日期。",y:"旅客{n}，护照",s:"停留地{n}",sp:"城市或国家",ye:"添加旅客",de:"添加停留地",sil:"移除",go:"检查我的行程",no:"无需注册，信息只保存在您的设备上。",ul:"我只想查看一个国家或城市",kg:"打开已保存的行程",e1:"请选择护照。",e2:"请从列表中选择城市或国家。",e3:"请填写到达和离开日期。",e4:"离开日期不能早于到达日期。",e5:"这些日期已过。",yok:"没有结果",ht:"数据无法加载。请检查网络并刷新页面。"},
 ja:{h:"旅の準備はできましたか？",d:"パスポートと滞在地を入力すると、足りない準備と期限が1ページでわかります。",y:"旅行者{n}、パスポート",s:"滞在地{n}",sp:"都市または国",ye:"旅行者を追加",de:"滞在地を追加",sil:"削除",go:"旅行をチェックする",no:"登録は不要です。入力内容はこの端末にのみ保存されます。",ul:"国や都市を調べるだけにする",kg:"保存した旅行を開く",e1:"パスポートを選択してください。",e2:"リストから都市または国を選択してください。",e3:"到着日と出発日を入力してください。",e4:"出発日を到着日より前にはできません。",e5:"過去の日付です。",yok:"該当なし",ht:"データを読み込めませんでした。接続を確認してページを再読み込みしてください。"}};
-const gdf = k => (GDF[L]||GDF.en)[k], GD_Y = 6, GD_D = 8, gdT = x => /^\d{4}-\d\d-\d\d$/.test(x||"") && !isNaN(gzD(x)) ? x : "", gdUlk = i => typeof i==="string" && !!ULKE.ulkeler[i] && !PAS_DISI.includes(i);
+const gdf = k => (GDF[L]||GDF.en)[k], GD_Y = 6, GD_D = 8, gdT = x => /^(19|2\d)\d\d-\d\d-\d\d$/.test(x||"") && !isNaN(gzD(x)) ? x : "", gdUlk = i => typeof i==="string" && !!ULKE.ulkeler[i] && !PAS_DISI.includes(i);
 const gdGet = () => { try { const g = JSON.parse(localStorage.getItem("vt-gezi")||"null"); if (!g) return null;
   const y = (g.y||[]).filter(x=>x && gdUlk(x.p)).slice(0,GD_Y).map(x=>({p:x.p, s:gdT(x.s)})), d = (g.d||[]).filter(x=>x && gdUlk(x.i) && gdT(x.b) && gdT(x.e) && x.e>=x.b).slice(0,GD_D).map(x=>({i:x.i, c:/^[a-z0-9-]{2,60}$/.test(x.c||"") ? x.c : "", b:x.b, e:x.e}));
   return y.length && d.length ? {y, d, ok:(Array.isArray(g.ok)?g.ok:[]).filter(x=>typeof x==="string").slice(0,200)} : null; } catch(e) { return null; } };
@@ -1031,12 +1033,35 @@ const gdYol = (x, k) => '<div class="gdy"><label class="gdk"><span class="rtl"><
 let gdNo = 0;
 const gdDur = (x, k) => { const id = "gdl"+(++gdNo); return '<div class="gdd" data-i="'+esc(x.i||"")+'" data-c="'+esc(x.c||"")+'"><label class="gdk gdn"><span class="rtl"></span><input type="text" class="gds" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="'+id+'" autocomplete="off" spellcheck="false" placeholder="'+esc(gdf("sp"))+'" value="'+esc(x.i ? gdAd(x.i, x.c) : "")+'"></label><ul class="gdl" id="'+id+'" role="listbox" hidden></ul>'+
   '<label class="gdk"><span class="rtl">'+esc(tdu(1))+'</span><input type="date" class="gdb" value="'+esc(x.b||"")+'"></label><label class="gdk"><span class="rtl">'+esc(tdu(2))+'</span><input type="date" class="gde" value="'+esc(x.e||"")+'"></label>'+(k ? gdSil("d") : '')+'</div>'; };
+// Yayında ana sayfa HTML'de hazır gelir; vt.js inene kadar basılan "ekle" düğmesi sayılır, aşağıdaki gdKoy satırı açar.
+const GD_ERK = ' onclick="if(!window.vtHz)this.dataset.b=(this.dataset.b|0)+1"';
 function gdForm(){ const g = gdGet() || {y:[{p:RS.from||""}], d:[{}]}; if (g.d.some(x=>x.c) && !(SEHIRLER||{}).sehirler) setTimeout(()=>arYukle(()=>document.querySelectorAll("#gdf .gdd").forEach(r=>{ const i = r.querySelector(".gds"); if (r.dataset.c && document.activeElement!==i) i.value = gdAd(r.dataset.i, r.dataset.c); })), 0);
   setTimeout(gdSayi, 0);
-  return '<form class="gdf" id="gdf" novalidate><div class="gdys" id="gdys">'+g.y.map(gdYol).join("")+'</div><div class="gdds" id="gdds">'+g.d.map(gdDur).join("")+'</div><button type="submit" class="gdgo">'+esc(gdf("go"))+'</button><div class="gdek"><button type="button" data-gdek="y">+ '+esc(gdf("ye"))+'</button><button type="button" data-gdek="d">+ '+esc(gdf("de"))+'</button><span>'+esc(gdf("no"))+'</span></div><p class="gdh" id="gdh" role="alert"></p></form>'; }
+  return '<form class="gdf" id="gdf" novalidate onsubmit="return false"><div class="gdys" id="gdys">'+g.y.map(gdYol).join("")+'</div><div class="gdds" id="gdds">'+g.d.map(gdDur).join("")+'</div><button type="submit" class="gdgo" onclick="if(!window.vtHz&&(event.detail||document.activeElement===this))this.dataset.b=1">'+esc(gdf("go"))+'</button><div class="gdek"><button type="button" data-gdek="y"'+GD_ERK+'>+ '+esc(gdf("ye"))+'</button><button type="button" data-gdek="d"'+GD_ERK+'>+ '+esc(gdf("de"))+'</button><span>'+esc(gdf("no"))+'</span></div><p class="gdh" id="gdh" role="alert"></p></form>'; }
+// Ana sayfa yeniden çizilirken (vt.js inince, pasaport ya da dil değişince) ziyaretçinin forma yazdıkları silinmez: gdAl eski formu okur, gdKoy yenisine yazar.
+function gdAl(){ const f = document.getElementById("gdf"), q = document.getElementById("q"), t = document.getElementById("gdtek"); if (!f || !view.contains(f)) return null;
+  const deg = x => x.tagName==="SELECT" ? x.selectedIndex!==Math.max(0, [...x.options].findIndex(o=>o.defaultSelected)) : x.value!==x.defaultValue, al = (r, k) => { const x = r.querySelector(k); return deg(x) ? x.value : null; };
+  const a = document.activeElement, k = !a || !view.contains(a) ? "" : a.id==="q" || a.id==="gdul" ? "#"+a.id : a.dataset.gdek ? '[data-gdek="'+a.dataset.gdek+'"]' : ["gdp","gds","gdb","gde","gdgo"].filter(c=>a.classList.contains(c)).map(c=>"."+c)[0] || "";
+  const kac = y => { const b = f.querySelector('[data-gdek="'+y+'"]'); return b ? +b.dataset.b||0 : 0; }, ilk = !window.vtHz;
+  return {ilk, y:[...f.querySelectorAll(".gdy")].map(r=>({p:al(r,".gdp"), s:r.querySelector(".gdp").dataset.s})), d:[...f.querySelectorAll(".gdd")].map(r=>({ad:al(r,".gds"), i:r.dataset.i, c:r.dataset.c, b:al(r,".gdb"), e:al(r,".gde")})),
+    ek:{y:kac("y"), d:kac("d")}, git:ilk && !!f.querySelector(".gdgo").dataset.b, ac:!!t && !t.hidden, q:q ? q.value : "", odak:k, sira:k ? [...view.querySelectorAll(k)].indexOf(a) : 0, sec:a && a.classList.contains("gds") || a===q ? a.selectionStart : null, sy:scrollY}; }
+function gdKoy(o){ const f = document.getElementById("gdf"); if (!o || !f) return;
+  const say = (id, n, ek, yap) => { const c = document.getElementById(id); if (!o.ilk) while (c.children.length>n) c.lastElementChild.remove(); n = o.ilk ? Math.max(n, c.children.length+ek) : n; const ust = id==="gdys" ? GD_Y : GD_D; while (c.children.length<Math.min(n, ust)) c.insertAdjacentHTML("beforeend", yap({}, 1)); return [...c.children]; };
+  say("gdys", o.y.length, o.ek.y, gdYol).forEach((r,k)=>{ const v = o.y[k], x = r.querySelector(".gdp"); if (v && v.p!==null){ x.value = v.p; gdBay(x); x.dataset.s = v.s||""; } });
+  const ds = say("gdds", o.d.length, o.ek.d, gdDur); ds.forEach((r,k)=>{ const v = o.d[k]; if (!v) return; if (v.ad!==null){ r.querySelector(".gds").value = v.ad; r.dataset.i = v.i||""; r.dataset.c = v.c||""; } if (v.b!==null) r.querySelector(".gdb").value = v.b; if (v.e!==null) r.querySelector(".gde").value = v.e; });
+  gdSayi(); const q = document.getElementById("q"); if (o.ac){ document.getElementById("gdtek").hidden = false; document.getElementById("gdul").setAttribute("aria-expanded","true"); } q.value = o.q; if (o.q) runSearch(o.q);
+  const a = o.odak && view.querySelectorAll(o.odak)[o.sira]; if (a){ a.focus({preventScroll:true}); if (o.sec!==null) try { a.setSelectionRange(o.sec, o.sec); } catch(e) {} }
+  if (o.git || o.q || ds.some(r=>!r.dataset.i && r.querySelector(".gds").value.trim())) gdHaz(()=>{ if (!f.isConnected) return; if (q.value) runSearch(q.value);
+    ds.forEach(r=>{ const i = r.querySelector(".gds"); if (i===document.activeElement && !o.git){ if (!r.dataset.i) gdListe(r); } else gdCoz(r); });
+    if (o.git) f.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true})); }); }
+// Yer listesi inmişse hemen, inmemişse inince çalışır.
+const gdHaz = is => { arYukle(()=>{}); let n = 0; const b = () => { if (SEHIRLER && YERLER) is(); else if (n++<200) setTimeout(b, 100); }; b(); };
+const gdBay = x => { x.dataset.s = ""; x.parentNode.firstElementChild.outerHTML = x.value ? flag(x.value) : '<span class="flag any">'+ico("pasaport")+'</span>'; };
+// Listeden seçilmeden yazılan yer adı tam tutuyorsa o yer seçilir.
+const gdCoz = r => { const i = r.querySelector(".gds"); if (r.dataset.i || !i.value.trim() || !(SEHIRLER||{}).sehirler) return; const x = gdAra(i.value)[0]; if (x && x.ifade===2) gdSec(r, {dataset:{i:x.e.iso, c:x.e.t ? x.e.id : "", ad:x.e.t ? gdSAd(x.e.s) : cName(x.e.iso)}}); };
 // Satır eklenip çıkınca sıra adları ve "ekle" düğmeleri yenilenir.
 function gdSayi(){ const y = [...document.querySelectorAll("#gdys .gdy")], d = [...document.querySelectorAll("#gdds .gdd")], b = gzI(new Date());
-  y.forEach((r,k)=>{ r.querySelector(".rtl").textContent = y.length>1 ? fmt(gdf("y"),{n:k+1}) : uu("rtFrom"); }); d.forEach((r,k)=>{ r.querySelector(".rtl").textContent = fmt(gdf("s"),{n:k+1}); r.querySelector(".gde").min = r.querySelector(".gdb").value || b; });
+  y.forEach((r,k)=>{ r.querySelector(".rtl").textContent = y.length>1 ? fmt(gdf("y"),{n:k+1}) : uu("rtFrom"); }); d.forEach((r,k)=>{ r.querySelector(".rtl").textContent = fmt(gdf("s"),{n:k+1}); const z = r.querySelector(".gde"), m = r.querySelector(".gdb"), en = m.value && !yarimTr(m) ? m.value : b; if (z.min!==en) z.min = en; });
   const by = document.querySelector('[data-gdek="y"]'), bd2 = document.querySelector('[data-gdek="d"]'); if (by) by.hidden = y.length>=GD_Y; if (bd2) bd2.hidden = d.length>=GD_D; }
 function gdAra(q){ const ks = arK(arN(q)).flatMap(arBol); if (!ks.length) return []; let r = arAra(ks).filter(x=>x.e.t<2); if (!r.length) r = arAra(ks, 1).filter(x=>x.e.t<2);
   const uz = x => Math.min(...x.e.n.map(n=>n.length)); return r.filter(x=>gdUlk(x.e.iso)).sort((a,b)=>b.ifade-a.ifade || b.sc-a.sc || a.e.t-b.e.t || uz(a)-uz(b)).slice(0,6); }
@@ -1047,14 +1072,14 @@ function gdListe(r){ const i = r.querySelector(".gds"), l = r.querySelector(".gd
 function gdSec(r, li){ r.dataset.i = li.dataset.i; r.dataset.c = li.dataset.c; const i = r.querySelector(".gds"); i.value = li.dataset.ad; i.removeAttribute("aria-invalid"); gdKapa(r); }
 view.addEventListener("focusin", e=>{ if (e.target.classList.contains("gds")) arYukle(()=>{ const r = e.target.closest(".gdd"); if (r && document.activeElement===e.target && !r.dataset.i) gdListe(r); }); });
 view.addEventListener("focusout", e=>{ if (!e.target.classList.contains("gds")) return; const r = e.target.closest(".gdd"); setTimeout(()=>{ if (r.contains(document.activeElement) && document.activeElement===e.target) return;
-  if (!r.dataset.i && e.target.value.trim() && (SEHIRLER||{}).sehirler){ const x = gdAra(e.target.value)[0]; if (x && x.ifade===2) gdSec(r, {dataset:{i:x.e.iso, c:x.e.t ? x.e.id : "", ad:x.e.t ? gdSAd(x.e.s) : cName(x.e.iso)}}); } gdKapa(r); }, 150); });
+  gdCoz(r); gdKapa(r); }, 150); });
 view.addEventListener("input", e=>{ if (!e.target.classList.contains("gds")) return; const r = e.target.closest(".gdd"); r.dataset.i = r.dataset.c = ""; gdListe(r); });
 view.addEventListener("keydown", e=>{ if (!e.target.classList.contains("gds")) return; const r = e.target.closest(".gdd"), xs = [...r.querySelectorAll('.gdl [role="option"]')], k = xs.findIndex(x=>x.getAttribute("aria-selected")==="true");
   if (e.key==="Escape") return gdKapa(r); if (e.key==="Enter" && xs.length){ e.preventDefault(); return gdSec(r, xs[Math.max(k,0)]); }
   if ((e.key==="ArrowDown" || e.key==="ArrowUp") && xs.length){ e.preventDefault(); const n = (k+(e.key==="ArrowDown" ? 1 : k<0 ? 0 : -1)+xs.length)%xs.length; xs.forEach((x,j)=>x.setAttribute("aria-selected", j===n)); e.target.setAttribute("aria-activedescendant", xs[n].id); } });
 view.addEventListener("mousedown", e=>{ const li = e.target.closest && e.target.closest('.gdl [role="option"]'); if (li){ e.preventDefault(); gdSec(li.closest(".gdd"), li); } });
 view.addEventListener("change", e=>{ const x = e.target; if (!x.closest || !x.closest("#gdf")) return; x.removeAttribute("aria-invalid");
-  if (x.classList.contains("gdp")){ x.dataset.s = ""; x.parentNode.firstElementChild.outerHTML = x.value ? flag(x.value) : '<span class="flag any">'+ico("pasaport")+'</span>'; }
+  if (x.classList.contains("gdp"))gdBay(x);
   if (x.classList.contains("gdb")) gdSayi(); });
 view.addEventListener("click", e=>{ const t = e.target.closest ? e.target : null; if (!t) return; const ek = t.closest("[data-gdek]"), sl = t.closest("[data-gdsil]");
   if (ek){ const y = ek.dataset.gdek==="y", c = document.getElementById(y ? "gdys" : "gdds"), son = c.lastElementChild; c.insertAdjacentHTML("beforeend", y ? gdYol({}, 1) : gdDur({b:son ? son.querySelector(".gde").value : ""}, 1)); gdSayi(); c.lastElementChild.querySelector("select,input").focus(); }
@@ -1140,13 +1165,16 @@ async function gdCiz(){
   const satir = x => { const t = g.ok.includes(x.key), kim = x.kim && x.kim.length<g.y.length ? x.kim.map(i=>flag(g.y[i].p)+' '+esc(fmt(T.yn,{n:i+1})+arV()+cName(g.y[i].p))).join('<br>') : g.y.length>1 ? esc(T.her) : '';
     return '<li class="'+(t ? "tm" : "")+'"><span class="gdr '+(x.bil ? "bil" : x.acil ? "ac" : x.gun ? "gn" : "on")+'">'+esc(x.bil ? "?" : x.acil ? T.hemen : x.gun ? gzF(x.gun,{day:"numeric", month:"short", year:x.gun.slice(0,4)===H.bugun.slice(0,4) ? undefined : "numeric"}) : T.once)+'</span><div class="gdm"><h3>'+esc(x.bas)+'</h3><p>'+esc(x.met).replace(/\u2063/g,"")+'</p><p class="gzk">'+[x.kay ? '<a href="'+esc(x.kay[0])+'" target="_blank" rel="noopener">'+esc(x.kay[1])+'</a>' : '', x.ic ? '<a href="'+esc(x.ic[1])+'">'+esc(x.ic[0])+' '+dAr()+'</a>' : ''].filter(Boolean).join(" · ")+'</p></div><div class="gdkm">'+(kim ? '<span>'+kim+'</span>' : '')+'<label><input type="checkbox" data-gdok="'+esc(x.key)+'"'+(t ? ' checked' : '')+'> '+esc(T.tm)+'</label></div></li>'; };
   gdOlay = [[ilk, u.gd+IK()+bas, gzGun(son, 1)]].concat(H.li.filter(x=>!g.ok.includes(x.key)).flatMap(x=>x.ev||[]).filter(x=>x[0]>=H.bugun));
-  o.innerHTML = noFb('<header class="gdb0"><div><p>'+esc(gdAra2(ilk, son))+' · '+esc(fmt(T.yol,{n:g.y.length}))+' · '+esc(fmt(T.drk,{n:g.d.length}))+'</p><h1>'+esc(bas)+'</h1><p class="gdo" aria-live="polite">'+esc([kalan.length ? fmt(T.kal,{n:kalan.length}) : T.bit].concat(acil ? fmt(T.ac,{n:acil}) : [], H.bil ? fmt(T.bl,{n:H.bil}) : []).join(" · "))+'</p></div><div class="gdbt noprint"><button type="button" data-gdb="tk">'+esc(T.tk)+'</button><button type="button" data-gdb="pr">'+esc(T.pr)+'</button><a href="#ana">'+esc(T.dz)+'</a></div></header>'+
+  gdYaz(o, noFb('<header class="gdb0"><div><p>'+esc(gdAra2(ilk, son))+' · '+esc(fmt(T.yol,{n:g.y.length}))+' · '+esc(fmt(T.drk,{n:g.d.length}))+'</p><h1>'+esc(bas)+'</h1><p class="gdo" aria-live="polite">'+esc([kalan.length ? fmt(T.kal,{n:kalan.length}) : T.bit].concat(acil ? fmt(T.ac,{n:acil}) : [], H.bil ? fmt(T.bl,{n:H.bil}) : []).join(" · "))+'</p></div><div class="gdbt noprint"><button type="button" data-gdb="tk">'+esc(T.tk)+'</button><button type="button" data-gdb="pr">'+esc(T.pr)+'</button><a href="#ana">'+esc(T.dz)+'</a></div></header>'+
     '<div class="gdg"><section class="gdi"><h2>'+esc(T.yap)+'</h2><ol>'+H.li.map(satir).join("")+'</ol>'+(H.li.length ? '' : '<p>'+esc(T.bit)+'</p>')+'<div class="gdps">'+g.y.map((y,i)=>'<label>'+flag(y.p)+'<span>'+esc((g.y.length>1 ? fmt(T.yn,{n:i+1})+arV() : "")+cName(y.p))+'<small>'+esc(T.pbs)+'</small></span><input type="date" data-gdp="'+i+'" value="'+esc(y.s)+'"></label>').join("")+'<small class="muted">'+esc(gdf("no"))+'</small></div></section>'+
     '<section class="gdk2" aria-label="'+esc(T.dur)+'">'+H.kart.join("")+'<div class="gdkr"><h3>'+esc(T.kdh)+'</h3><p>'+esc(H.kon ? fmt(T.kdt,{d:gzF(H.kon)}) : T.kdt.match(/^.*?[.。]/)[0])+'</p></div></section></div>'+
-    '<p class="muted">'+esc(T.not)+'</p><p class="gdal noprint"><button type="button" data-gdb="mo">'+esc(T.mo)+'</button><button type="button" data-gdb="sl" data-q="'+esc(T.slq)+'">'+esc(T.sl)+'</button></p>'); pathLinks(); }
-view.addEventListener("change", e=>{ const x = e.target, g = x.dataset && (x.dataset.gdok || x.dataset.gdp) ? gdGet() : null; if (!g) return;
+    '<p class="muted">'+esc(T.not)+'</p><p class="gdal noprint"><button type="button" data-gdb="mo">'+esc(T.mo)+'</button><button type="button" data-gdb="sl" data-q="'+esc(T.slq)+'">'+esc(T.sl)+'</button></p>')); pathLinks(); }
+// Yazılmakta olan tarih kutusu ve onu saran öğeler yerinde kalır, çevresi yenilenir; kutu yeniden çizilirse imleç başa döner.
+function gdYaz(o, h){ const a = document.activeElement, s = a && a.dataset.gdp && o.contains(a) ? '[data-gdp="'+a.dataset.gdp+'"]' : "", y = document.createElement("div"); y.innerHTML = h; let n = s && y.querySelector(s); if (!n){ o.innerHTML = h; return; }
+  for (let e = a; e!==o && n!==y; e = e.parentNode, n = n.parentNode){ while (e.previousSibling) e.previousSibling.remove(); while (e.nextSibling) e.nextSibling.remove(); const on = [], ar = []; let x = n; while ((x = x.previousSibling)) on.unshift(x); x = n; while ((x = x.nextSibling)) ar.push(x); e.before(...on); e.after(...ar); } }
+view.addEventListener("change", e=>{ const x = e.target, g = x.dataset && (x.dataset.gdok || x.dataset.gdp) ? gdGet() : null; if (!g || x.dataset.gdp && yarimTr(x)) return;
   if (x.dataset.gdok) g.ok = x.checked ? g.ok.concat(x.dataset.gdok) : g.ok.filter(k=>k!==x.dataset.gdok); else g.y[+x.dataset.gdp].s = gdT(x.value);
-  const s = x.dataset.gdok ? '[data-gdok="'+CSS.escape(x.dataset.gdok)+'"]' : '[data-gdp="'+x.dataset.gdp+'"]'; gdSet(g); gdCiz().then(()=>{ const n = view.querySelector(s); if (n) n.focus({preventScroll:true}); }); });
+  const s = x.dataset.gdok ? '[data-gdok="'+CSS.escape(x.dataset.gdok)+'"]' : '[data-gdp="'+x.dataset.gdp+'"]'; gdSet(g); gdCiz().then(()=>{ const n = view.querySelector(s); if (n && n!==document.activeElement && (document.activeElement===document.body || !document.activeElement)) n.focus({preventScroll:true}); }); });
 view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-gdb]"); if (!b) return; const k = b.dataset.gdb;
   if (k==="tk" && gdOlay) gzIcs(gdOlay); if (k==="pr") window.print(); if (k==="mo"){ GDM = 1; show(true); host.scrollIntoView({behavior:"smooth"}); }
   if (k==="sl"){ if (!b.dataset.em){ b.dataset.em = 1; b.textContent = b.dataset.q; return; } gdSet(null); location.href = PATHS ? pathFor("ana") : "#ana"; } });
@@ -2251,7 +2279,7 @@ function capaGit(){ const k = /^#[cy]-[a-z0-9-]+$/.test(location.hash) && locati
 let HAZIR = view.firstElementChild && !view.querySelector(".onkap") ? location.pathname : "";
 const cizV = (h, bekle) => { if (HAZIR===location.pathname && bekle) return false; HAZIR = ""; view.classList.remove("katli"); view.innerHTML = noFb(h); return true; };
 function show(keepScroll){
-  let gated = false;
+  let gated = false, eski = null;
   if (NAVD.first) NAVD.first = 0; else if (NAVD.pop){ NAVD.n = Math.max(0, NAVD.n-1); NAVD.pop = 0; } else if (location.pathname+location.hash!==NAVD.u) NAVD.n++; // dil ya da pasaport değişimi adım sayılmaz
   const r = NF() && !location.hash ? {nf:1} : parse(); NAVD.u = location.pathname+location.hash;
   let cur = "ana", ttl = null;
@@ -2285,8 +2313,8 @@ function show(keepScroll){
       view.innerHTML = noFb(gated ? bb("ulkeler")+(r.wiz && VOZ.h[r.wiz] ? '<section class="wzhead"><h1>'+esc(fmt(vu("t"),{c:cName(r.wiz)}))+'</h1></section>'+vozBox(r.wiz, cName(r.wiz), 1) : gateBox("sihirbaz")) : viewWizard(r.wiz)); }
     else if (r.ulke){ cur = r.sehir ? "sehirler" : "ulkeler"; ttl = cName(r.ulke); if (RS.to!==r.ulke){ RS.to = r.ulke; rtSave(); } if (cizV(langLinks(r.sehir ? viewCity(r.ulke, r.sehir) : viewCountry(r.ulke)), !URH[r.ulke])) katla(); if (r.sehir) zyDol(); if (r.sehir){ const h1 = view.querySelector(".sthero h1"); if (h1) ttl = h1.textContent; pdfNext(r.sehir); } }
     else if (r.hub){ cur = r.hub; ttl = zu(r.hub); { const h = bb("ana")+(r.hub==="sehirler" ? viewCities() : r.hub==="rehberler" ? viewGuides() : viewTools()); cizV(h, r.hub!=="araclar" && !SEHIRLER); } }
-    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { view.innerHTML = viewHome(); setTimeout(rtShow, 0); }
-    if(!keepScroll){ window.scrollTo(0,0); if (r.ulke) capaGit(); }
+    else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { eski = gdAl(); view.innerHTML = viewHome(); gdKoy(eski); setTimeout(rtShow, 0); }
+    if(!keepScroll){ window.scrollTo(0, eski && eski.ilk ? eski.sy : 0); if (r.ulke) capaGit(); }
   }
   document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   { const tb = document.getElementById("tbtn"); if (tb) tb.classList.toggle("on", TOOLS.includes(cur)); }
@@ -2403,7 +2431,7 @@ function openReport(){
 }
 document.getElementById("repbtn").addEventListener("click", openReport);
 const _rc = renderChrome; renderChrome = function(){ _rc(); document.getElementById("repbtn").innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>'+esc(rp(0))+'</span>'; };
-renderChrome(); show();
+renderChrome(); show(); window.vtHz = 1;
 // Tema seçimi: otomatik (sistem) → açık → koyu. Modül çerçevelerine de uygulanır.
 const TH_IC = {auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
   light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',

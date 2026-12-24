@@ -20,8 +20,8 @@ T = {
 'tr': dict(baslik="Avrupa'da vinyet: ülke ülke fiyatlar", title="Avrupa Vinyet Fiyatları 2027: 9 Ülke, Nereden Alınır | VeroTrip",
   desc="Avusturya, İsviçre, Slovenya, Macaristan, Çekya, Slovakya, Bulgaristan, Romanya ve Moldova'da otomobil vinyeti kaç para, kaç gün geçerli, resmî satış sayfası hangisi?",
   ana="Ana sayfa", lede="Avrupa'da dokuz ülke otomobille otoyola çıkmak için vinyet ister. Vinyet, belli bir süre için ödenen yol ücretidir. Fiyatlar 3,5 tona kadar otomobil içindir ve çoğu resmî satış sayfasından alındı. Vinyeti resmî sayfadan alırsanız aracı ücreti ödemezsiniz.",
-  hes="Kaç gün kullanacaksınız?", hesn="Ülkedeki ilk ve son otoyol günün dahil gün sayısını yazın. Tabloda o süreyi kapsayan en ucuz tek vinyet görünür.", tablo="Fiyat tablosu",
-  th=("Ülke", "En kısa vinyet", "Yıllık", "Size uygun olan"), al="Resmî satış sayfası", rehber="{u} rehberi", kaynak="Kaynak", kontrol="Son kontrol", yil="1 yıl", yok="Tek vinyet yetmez", yilyok="Yok",
+  hes="Kaç gün kullanacaksınız?", hesn="Ülkedeki ilk ve son otoyol gününüz dahil gün sayısını yazın. Tabloda o süreyi kapsayan en ucuz tek vinyet görünür.", tablo="Fiyat tablosu",
+  th=("Ülke", "En kısa vinyet", "Yıllık", "Size uygun olan"), al="Resmî satış sayfası", rehber="{u} rehberi", kaynak="Kaynak", kontrol="Son kontrol", yil="1 yıl", yok="Tek vinyet yetmez", aralik="1 ile {n} arasında bir tam sayı yazın.", yilyok="Yok",
   not_="Fiyatlar 3,5 tona kadar otomobil içindir. Motosiklet, minibüs ve römork için ülkenin resmî sayfasına bakın. Bazı tünel ve geçitlerde vinyetten ayrı ücret alınır.",
   sssb="Sık sorulanlar", sss=[
    ("Hangi Avrupa ülkelerinde otomobil için vinyet gerekir?", "Avusturya, Bulgaristan, Çekya, İsviçre, Macaristan, Moldova, Romanya, Slovakya ve Slovenya. Moldova'da yalnız yurt dışında kayıtlı araçlar öder.", []),
@@ -34,7 +34,7 @@ T = {
   desc="How much is a car vignette in Austria, Switzerland, Slovenia, Hungary, Czechia, Slovakia, Bulgaria, Romania and Moldova, how long is it valid and which site is official?",
   ana="Home", lede="Nine European countries require a vignette to drive a car on their motorways. A vignette is a road charge you pay for a set period. Prices are for cars up to 3.5 tonnes, and most come from the official sales pages. If you buy on the official site, you pay no agent fee.",
   hes="How many days will you use it?", hesn="Count the days from your first to your last motorway day in the country. The table shows the cheapest single vignette that covers them.", tablo="Price table",
-  th=("Country", "Shortest vignette", "Annual", "Best for your trip"), al="Official sales page", rehber="{u} guide", kaynak="Source", kontrol="Last checked", yil="1 year", yok="One vignette is not enough", yilyok="None",
+  th=("Country", "Shortest vignette", "Annual", "Best for your trip"), al="Official sales page", rehber="{u} guide", kaynak="Source", kontrol="Last checked", yil="1 year", yok="One vignette is not enough", aralik="Enter a whole number from 1 to {n}.", yilyok="None",
   not_="Prices are for cars up to 3.5 tonnes. For motorcycles, vans and trailers, check the country's official page. Some tunnels and passes charge a separate toll on top of the vignette.",
   sssb="Frequently asked questions", sss=[
    ("Which European countries require a vignette for cars?", "Austria, Bulgaria, Czechia, Hungary, Moldova, Romania, Slovakia, Slovenia and Switzerland. In Moldova only cars registered abroad pay.", []),
@@ -47,6 +47,7 @@ T = {
 T = tum(T)
 for u in D["ulkeler"]: u["ad"].update({l: AD[l][u["iso"]] for l in D9})
 STIL = """<style>
+#vn-gun[aria-invalid=true]{border-color:var(--danger,#b3261e)}
 .vn-tab{overflow-x:auto;margin:0 0 8px}.vn-tab table{width:100%;border-collapse:collapse;font-size:15px}
 .vn-tab th,.vn-tab td{text-align:start;vertical-align:top;padding:8px 0;padding-inline-end:10px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
 .vn{scroll-margin-top:120px}.arac.seo .vn h2{margin-top:0;padding-top:0;border:0}.vn table{border-collapse:collapse;margin:0 0 10px}.vn td{padding:4px 0;padding-inline-end:24px}
@@ -79,9 +80,10 @@ def govde(l):
                 f'<p><a href="{e(u["al"])}" rel="noopener" target="_blank">{t["al"]} →</a> · <a href="/{l}/ulke-{k}/">{e(t["rehber"].format(u=u["ad"][l]))} →</a></p><p class="seo-kaynak">{t["kaynak"]}: {kay}</p></section>')
     veri = {u['iso'].lower(): [[g, ur(u, [g, f]), f] for g, f in u['urun']] for u in us}
     js = ('<script>(function(){var V=' + json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + ',i=document.getElementById("vn-gun"),Y=' + json.dumps(t['yok'], ensure_ascii=False) + ';'
-          'function c(){var n=Math.max(1,Math.min(365,parseInt(i.value,10)||7));[].forEach.call(document.querySelectorAll("[data-u]"),function(d){'
-          'var u=V[d.getAttribute("data-u")].filter(function(x){return x[0]>=n}).sort(function(a,b){return a[2]-b[2]})[0];d.textContent=u?u[1]:Y})}i.oninput=c;c()})();</script>')
-    return (CSS + STIL + f'<p class="seo-lede">{e(t["lede"])}</p><div class="arac-kutu"><label for="vn-gun">{t["hes"]}</label><input id="vn-gun" type="number" inputmode="numeric" min="1" max="365" value="7"><p class="not">{t["hesn"]}</p></div>'
+          'function c(){var v=i.value.trim(),n=+v,k=(i.validity&&i.validity.badInput)||(v!==""&&(n%1!==0||n<1||n>365)),h=document.getElementById("vn-hata");h.hidden=!k;i.setAttribute("aria-invalid",k?"true":"false");if(!v)n=7;[]'
+          '.forEach.call(document.querySelectorAll("[data-u]"),function(d){'
+          'var u=V[d.getAttribute("data-u")].filter(function(x){return x[0]>=n}).sort(function(a,b){return a[2]-b[2]})[0];d.textContent=k?"–":u?u[1]:Y})}i.oninput=c;c()})();</script>')
+    return (CSS + STIL + f'<p class="seo-lede">{e(t["lede"])}</p><div class="arac-kutu"><label for="vn-gun">{t["hes"]}</label><input id="vn-gun" type="number" inputmode="numeric" min="1" max="365" value="7"><p class="kotu" id="vn-hata" role="alert" hidden>{e(t["aralik"].replace("{n}", "365"))}</p><p class="not">{t["hesn"]}</p></div>'
             f'<h2>{t["tablo"]}</h2><div class="vn-tab"><table><thead><tr>' + ''.join(f'<th>{x}</th>' for x in t['th']) + '</tr></thead><tbody>' + ''.join(map(sat, us)) + '</tbody></table></div>'
             f'<p class="not">{t["not_"]}</p>' + ''.join(map(kart, us)) + sss_html(t['sssb'], t['sss'], t['kaynak']) + f'<p class="seo-not">{t["kontrol"]}: {KONTROL[l]}</p>' + js)
 

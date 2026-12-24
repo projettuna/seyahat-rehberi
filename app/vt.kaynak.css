@@ -1169,7 +1169,7 @@ body.statik #seoblok{padding-top:clamp(28px,4vw,48px)}
 .statik .seo p{line-height:1.7;margin:0 0 14px}
 .statik .seo p b{color:var(--head,var(--ink))}
 .statik .seo a{color:var(--link);text-underline-offset:3px}
-.statik .seo .seo-kaynak{display:inline-block;background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:13px}
+.statik .seo .seo-kaynak{display:inline-block;background:var(--surface-2);border-radius:14px;padding:4px 12px;font-size:13px}.statik .seo ul.seo-kaynak{display:block;background:none;border-radius:0;padding:0;padding-inline-start:20px;font-size:14px}
 .statik .repbar{margin-top:32px}
 :lang(ar) .statik .seo h1,:lang(ar) .statik .seo h2,:lang(zh) .statik .seo h1,:lang(ja) .statik .seo h1{letter-spacing:0}
 @media (max-width:640px){.statik .seo{border-radius:22px}.zcity{gap:12px!important}.zcity b{font-size:1rem!important;padding-inline:12px}.zcity i{padding-inline:12px}}
@@ -1485,7 +1485,7 @@ body.navopen .top{background:var(--surface)!important}
 html[dir=rtl] .cblock :is(p,li,td,h3,b,i,dd,summary){unicode-bidi:plaintext}
 html[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
 /* Modül sayfasının altındaki özet: kırıntı üstte zaten var. */
-body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
+body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}body.mod #seoblok h1{font-size:18px}
 /* 1024-1360 px: pasaport çipinde "değiştir" sözcüğü gizlenir, logo menüye binmez, arama ipucu kesilmez (açılır liste aynen çalışır). */
 @media (min-width:1024px) and (max-width:1360px){.top .ppchip:has(+.pptur) :is(.pcd,.pcc){display:none!important}}
 .ilk60 li.gen{grid-column:1/-1}
@@ -1613,7 +1613,7 @@ body:has(.hero.hq) .top .hsbtn{display:none!important}
 
 /* Gezi özeti, kart bilgisi, rota sekmeleri, tek reklam kutusu (23.12.2026) */
 .tdate.gezi{margin:14px 0 6px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--surface);box-sizing:border-box;width:100%}.stintro .tdate.gezi{margin:12px 0}
-.gezi h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 4px}.gezi .gzd{margin:0 0 12px;color:var(--muted)}.gezi.dolu .gzd{display:none}.gezi .tdf{margin-bottom:8px}.gezi .tdf input{min-height:44px;box-sizing:border-box}
+.gezi h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 4px}.gezi .gzd{margin:0 0 12px;color:var(--muted)}.gezi.dolu .gzd{display:none}.gezi .tdf{margin-bottom:8px}.tdate .tdh{margin:0 0 8px;color:var(--danger,#b3261e);font-weight:600}.gezi .tdf input{min-height:44px;box-sizing:border-box}
 @media (max-width:700px){.gezi .tdf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gezi .tdf label{min-width:0}.gezi .tdf input{width:100%;min-width:0}}
 .gzo:empty{display:none}.gzo{margin:14px 0 10px}.gzt{margin:0 0 10px;font-size:17px}.gzl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .gzl>li{display:flex;gap:12px;align-items:flex-start;min-width:0;padding:12px 14px;border-radius:14px;background:var(--surface-2)}.gzl>li>.i{flex:none;width:24px;height:24px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gzl>li>div{min-width:0;flex:1}

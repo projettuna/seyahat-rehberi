@@ -18,6 +18,7 @@ for (const f of fs.readdirSync("veri/ulke-rehber").filter(f => /^[A-Z]{2}\.json$
 }
 const CANLI = process.env.CANLI ?? "https://verotrip.com", GUN = Math.floor(Date.now() / 864e5) % 30;
 const NOT = Buffer.from("vt-harita-2"), ESKI_SINIR = +(process.env.ESKI_SINIR ?? 80);
+const BASLA = Date.now(), ESKI_DK = 10; // eskileri yenilemeye yalnız ilk 10 dk başlanır: karo sunucusu yavaşsa yayın 30 dk sınırına dayanmasın
 let eskiHak = ESKI_SINIR;
 const notla = f => { const v = fs.readFileSync(f); fs.writeFileSync(f, Buffer.concat([v.subarray(0, 2), Buffer.from([0xff, 0xfe, 0, NOT.length + 2]), NOT, v.subarray(2)])); };
 const canlidan = async (k, hedef, eskiOlur) => {
@@ -25,7 +26,7 @@ const canlidan = async (k, hedef, eskiOlur) => {
   try {
     const r = await fetch(`${CANLI}/harita/${k}.jpg`, {signal: AbortSignal.timeout(20000)}); if (!r.ok) return false;
     const v = Buffer.from(await r.arrayBuffer()); if (v.length < 5000 || v[0] !== 0xff || v[1] !== 0xd8 || v[v.length - 2] !== 0xff || v[v.length - 1] !== 0xd9) return false; // yarım ya da jpeg olmayan yanıt yazılmaz
-    if (!eskiOlur && eskiHak > 0 && !v.subarray(0, 64).includes(NOT)) { eskiHak--; return "eski"; }
+    if (!eskiOlur && eskiHak > 0 && Date.now() - BASLA < ESKI_DK * 6e4 && !v.subarray(0, 64).includes(NOT)) { eskiHak--; return "eski"; }
     fs.writeFileSync(hedef, v); return true;
   } catch (e) { return false; }
 };

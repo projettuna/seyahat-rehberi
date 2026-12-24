@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hazır HTML'de tarih, avro ve noktalamayı sayfanın dilinin biçimine çevirir (app/vt.kaynak.js tarihDil/avroDil ile aynı kural).
+"""Hazır HTML'de tarih, avro ve noktalamayı sayfanın dilinin biçimine çevirir (app/vt.kaynak.js tarihDil/avroDil/paraDil ile aynı kural).
 ortak.py sayfa() her araç sayfasında çağırır. kaynak/seo/uret.js'in ürettiği eski sayfalar için: python3 kaynak/araclar/bicim.py <depo>
 Betikler ve stiller değişmez; iki kez çalıştırmak sonucu değiştirmez."""
 import glob, json, re, sys
@@ -19,12 +19,39 @@ def tarih(l, s):
     return re.sub(r'(?<=：) (?=20\d\d年)', '', re.sub(r'(?<=\d日)\.(?=\s|$)', '。', s)) if l in ('zh', 'ja') else s
 
 def avro(l, s):
-    if l not in ('en', 'zh', 'ja', 'nl') or '€' not in s: return s
+    if l not in ('en', 'ar', 'zh', 'ja', 'nl') or '€' not in s: return s
     def f(m):
         n = m[1] if l == 'nl' else re.sub(r'\.(\d{3})(?!\d)', r',\1', re.sub(r',(\d{1,2})(?!\d)', r'.\1', m[1]))
         return '€' + n
-    s = re.sub(r'(?<![\w€.,])(\d(?:[\d.,]*\d)?(?:\s?[–-]\s?\d(?:[\d.,]*\d)?)?)[ \u00a0]?€(?!\s?\d)', f, s)
+    s = re.sub(r'(?<![\w€.,])(\d(?:[\d.,]*\d)?(?:\s?[–-]\s?\d(?:[\d.,]*\d)?)?)[ \u00a0]?€(?![\s\u00a0]?\d)', f, s, flags=re.A)
     return re.sub(r'€[ \u00a0]?(?=\d)', '€\u00a0' if l == 'nl' else '€', s)
+
+KOD = '|'.join('AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD GBP GEL GHS GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SLE SRD SSP STN SYP SZL THB TJS TMT TND TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XOF XPF YER ZAR ZMW ZWG'.split())
+_S = r'\d(?:[\d.,]*\d)?(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:,\d{1,2}(?!\d))?'
+_T = rf'({_S}(?:(?:[\s\u00a0]?[–-][\s\u00a0]?| (?:to|tot|bis|à|a|до|إلى|至|到|/) ){_S})*)'
+PARAON = re.compile(rf'(^|[^\w.,€£$-])({KOD}|[€£$])([ \u00a0]?){_T}', re.A)
+PARASON = re.compile(rf'(^|[^\w.,€£$-]){_T}([ \u00a0]?)({KOD}|[€£$])(?!\w)', re.A)
+_B = r'(?:or|ou|oder|of|ile|veya|или|أو|或|[~x×\\/+–-])'
+PARAARD = re.compile(r'(?:[ \u00a0]?(?:or|ou|oder|of|veya|или|أو|或|[~/–-])[ \u00a0]?\d|[.,]?\d|[ \u00a0]?(?:Mio|Mrd|млн|тыс|mil|bin|万|億|ألف))')
+PARAONC = re.compile(rf'\d[ \u00a0]?{_B}[ \u00a0]?$')
+
+def _onde(b, l):
+    return l not in ('tr', 'de', 'fr', 'es', 'it', 'ru') if b == '€' else l not in ('tr', 'de', 'fr', 'it', 'ru') if b in '£$' else l in ('en', 'nl', 'zh')
+
+def para(l, s):
+    """Para birimi ile tutarın sırası: en, nl, zh "MKD 40", öbür dillerde "40 MKD" (app/vt.kaynak.js paraDil ile aynı). Belirsiz yer olduğu gibi kalır."""
+    def son(m):
+        a, z = s[:m.start()] + m[1], s[m.end():]
+        if _onde(m[2], l) or m[3] and re.search(r'\d[ \u00a0]?$', a) or PARAARD.match(z): return m[0]
+        return m[1] + m[4] + (m[3] or ' ') + m[2]
+    s = PARAON.sub(son, s)
+    def on(m):
+        a, z = s[:m.start()] + m[1], s[m.end():]
+        if not _onde(m[4], l) or re.search(r'(?:[A-Z]{3}|[€£$])[ \u00a0]?$', a) or PARAONC.search(a) or re.match(r'[ \u00a0]?\d', z): return m[0]
+        return m[1] + m[4] + ('' if m[4] in '£$' else m[3] or ' ') + m[2]
+    return PARASON.sub(on, s)
+
+ISO = re.compile(r'(?<![\w/.-])(20\d\d)-(\d\d)-(\d\d)(?![\w-])')
 
 def fransizca(s):
     """İki nokta, noktalı virgül, soru ve ünlemden önce, « » içinde bölünmez boşluk. HTML varlıklarının (&amp;) noktalı virgülüne dokunmaz."""
@@ -45,7 +72,7 @@ def cince(s):
     return s
 
 def metin(l, s):
-    s = avro(l, tarih(l, s))
+    s = para(l, avro(l, tarih(l, ISO.sub(lambda m: f'{int(m[3]):02}.{m[2]}.{m[1]}', s))))
     if l == 'zh': s = cince(s)
     elif l == 'ru': s = s.replace('Соединенные', 'Соединённые').replace('Соединенных', 'Соединённых')
     elif l == 'tr': s = re.sub(r'(?<!kaya )(?<!duvar )\b([Rr])esmi\b', r'\1esmî', s)

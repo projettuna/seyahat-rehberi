@@ -63,6 +63,8 @@ const PASAPORT=process.env.PASAPORT?process.env.PASAPORT.split(','):[...new Set(
 const DILLER=(process.env.DILLER||'tr,en,de').split(',');
 const ADB={};
 const ad=(iso,L)=>{if(ADB[L]&&ADB[L][iso])return ADB[L][iso];try{const n=new Intl.DisplayNames([L],{type:'region'}).of(iso);if(n&&n!==iso)return n}catch(e){}const o=OZET[iso]||{};return(L==='tr'?o.ad:(o.adl&&o.adl[L])||o.en)||iso};
+// Rusçada ё ile е aynı harf sayılır (Intl "Соединенные", site "Соединённые" yazar; 24.12.2026 gece turunda 212 yanlış U1/U3)
+const yo=s=>String(s).replace(/ё/g,'е').replace(/Ё/g,'Е');
 const fmt=(t,o)=>String(t||'').replace(/\{(\w)\}/g,(m,k)=>o[k]??m);
 
 // ---- Bulgular ----
@@ -198,7 +200,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     if(yabanci&&!TR_SAYFA.test(yol)){const T=tur==='dogrudan'?'T2 turkiye-ozel-dogrudan':'T1 turkiye-ozel';const ozelBaslik=tur==='dogrudan'&&!ORTAK_SAYFA.has(yol.split('/')[2])?seoBaslik(yol):'';const t=c.metin.split('\n').filter(s=>!(ozelBaslik&&s.trim()===ozelBaslik));for(const s of t){const m=trBul(s,yol);if(m){ekle(T,L,yol,'"'+m[0].trim()+'" → '+s.trim().slice(0,150),P,nereden);break}}}
     // U3: başka pasaportun adı "… pasaportuyla" kalıbında geçmesin
     const kalip=(UI[L]||UI.en).withPass;
-    for(const i of new Set([...SABIT,...POP]))if(i!==P){const s=fmt(kalip,{c:ad(i,L)});if(ad(i,L)!==pn&&(c.yon+' '+c.metin).includes(s)){ekle('U3 pasaport-adi',L,yol,'seçili pasaport '+pn+' iken sayfada "'+s+'" yazıyor',P);break}}
+    for(const i of new Set([...SABIT,...POP]))if(i!==P){const s=fmt(kalip,{c:ad(i,L)});if(yo(ad(i,L))!==yo(pn)&&yo(c.yon+' '+c.metin).includes(yo(s))){ekle('U3 pasaport-adi',L,yol,'seçili pasaport '+pn+' iken sayfada "'+s+'" yazıyor',P);break}}
   }
   if(o.cip&&!o.cip.includes('/'+P.toLowerCase()+'.svg'))ekle('U3 pasaport-adi',L,yol,'pasaport çipi yanlış bayrak: '+o.cip,P);
   if(!o.cip&&tur!=='modul')ekle('U3 pasaport-adi',L,yol,'üst çubukta pasaport çipi yok',P);
@@ -207,7 +209,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
   const rozetsiz=o.kart.filter(k=>k.rozet===null||k.rozet===''),kendi=o.kart.filter(k=>k.iso===P||k.href.endsWith('/ulke-'+P.toLowerCase()+'/'));
   for(const liste of [false,true]){const rz=rozetsiz.filter(k=>k.liste===liste&&!kendi.includes(k));if(rz.length)ekle('K1 kart-rozet',L,yol,(liste?'A–Z listesinde ':'öne çıkan kartlarda ')+rz.length+' ülke rozetsiz: '+rz.slice(0,6).map(k=>k.ad).join(', ')+(rz.length>6?' …':''),P)}
   for(const k of kendi){if(k.rozet===null||k.rozet==='')ekle('K2 kendi-ulke',L,yol,'kendi ülken ('+k.ad+') '+(k.liste?'listede':'öne çıkanlarda')+' rozetsiz duruyor',P);else if(!/\bown\b/.test(k.sinif))ekle('K2 kendi-ulke',L,yol,'kendi ülken ('+k.ad+') başka bir ülke gibi "'+k.rozet+'" rozetiyle gösteriliyor',P)}
-  for(const k of o.kart)if(k.yon&&!k.yon.includes(pn))ekle('U3 pasaport-adi',L,yol,'kart yön metni seçili pasaportu ('+pn+') söylemiyor: '+k.yon,P);
+  for(const k of o.kart)if(k.yon&&!yo(k.yon).includes(yo(pn)))ekle('U3 pasaport-adi',L,yol,'kart yön metni seçili pasaportu ('+pn+') söylemiyor: '+k.yon,P);
   if(tur==='ana'){
     try{const sc=await p.evaluate(()=>{const o=document.querySelector('#ppsel option:nth-child(3)')||document.querySelector('select option');if(!o)return null;const cs=getComputedStyle(o);return [cs.color,cs.backgroundColor]});
       if(sc&&sc[0]===sc[1])ekle('M8 secici-okunur',L,yol,'pasaport seçici seçenekleri okunmuyor: yazı ve zemin '+sc[0],P)}catch(e){}
@@ -231,9 +233,9 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
       if(tt>6)ekle('M7 menu-titresim',L,yol,(mob||'masaüstü')+': yüzen bölüm menüsü 1.800 px kaydırmada '+tt+' kez yapıştı/bıraktı (döngü, sayfa titrer)',P)}catch(e){}}
     const iso=yol.match(/\/ulke-([a-z]{2})\//)[1],un=ad(iso.toUpperCase(),L);
     if(tur==='ulke'){
-      if(!o.h1.includes(un))ekle('U1 ulke-baslik',L,yol,'başlık "'+o.h1.join(' / ')+'", beklenen "'+un+'"',P);
+      if(!o.h1.map(yo).includes(yo(un)))ekle('U1 ulke-baslik',L,yol,'başlık "'+o.h1.join(' / ')+'", beklenen "'+un+'"',P);
       if(o.bayrak&&!o.bayrak.includes('/'+iso+'.svg'))ekle('U1 ulke-baslik',L,yol,'bayrak yanlış: '+o.bayrak,P);
-      if(o.ppbar&&o.ppbar!==pn)ekle('U3 pasaport-adi',L,yol,'"Pasaportum" çubuğu "'+o.ppbar+'" diyor, seçili '+pn,P);
+      if(o.ppbar&&yo(o.ppbar)!==yo(pn))ekle('U3 pasaport-adi',L,yol,'"Pasaportum" çubuğu "'+o.ppbar+'" diyor, seçili '+pn,P);
       const v=o.vize;
       if(!v)ekle('U2 ulke-vize',L,yol,'vize bölümü yok',P);
       else if(iso.toUpperCase()===P){if(v.rozet&&!/\bown\b/.test(v.rozet))0;}

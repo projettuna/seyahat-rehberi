@@ -1,0 +1,28 @@
+# Yol yakıt fiyatları: AB bülteni perşembe çıkar. Yeni bülten varsa yayını başlatır; yayin.yml fiyatları yayın anında yeniler (main değişmez).
+name: Yakıt fiyatları
+on:
+  schedule:
+    - cron: "20 16 * * 4"
+    - cron: "20 6 * * 5"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write   # yalnız yayin.yml'yi başlatmak için
+concurrency: yakit
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Bülteni oku, canlıdakiyle karşılaştır
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -eo pipefail
+          python3 kaynak/yol/yakit-guncelle.py | tee -a "$GITHUB_STEP_SUMMARY"   # şüpheli bültende kırmızı olur
+          t() { python3 -c "import json,sys; print(json.load(sys.stdin)['tarih'])"; }
+          yeni=$(t < veri/araclar/yol-yakit.json)
+          canli=$(curl -fsSL -m 30 "https://verotrip.com/veri/araclar/yol-yakit.json?$GITHUB_RUN_ID" | t || echo yok)
+          echo "bülten $yeni, canlı $canli" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$yeni" = "$canli" ] || gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"

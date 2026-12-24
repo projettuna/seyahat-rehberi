@@ -1,5 +1,5 @@
 Welcome to Wikidata
-the free knowledge base with 124,696,275 data entities that anyone can edit.
+the free knowledge base with 124,741,487 data entities that anyone can edit.
 Introduction • Project Chat • Community Portal • Developer Portal • Help
 Want to help translate? Translate the missing messages.
 About Wikidata
@@ -23,12 +23,11 @@ To use the data on other Wikimedia projects, read about other methods for integr
 Query Wikidata
 Ask questions using the SPARQL language in the Query Service and get them answered by Wikidata. Go to the help portal to learn more or start directly trying out examples.
 News
+2026-12-01: hCaptcha live for API edits on Wikidata 🎉
+Editors without skipcaptcha right will need a hCaptcha token when saving some edits. Known issues: missing Captcha error message and no way to save edit for Lexeme editing and merging, EntitySchema editing, item and property undo/restore, item merges and redirect.
+Found something else broken? Report it! Maintain a tool used by affected editors? See MediaWiki:Product Safety & Integrity/hCaptcha for help on updating your tools, gadgets and user-scripts.
 Wikidata is turning 14 years old!🎂 On 🗓️ October 29, #saat# UTC (in your timezone), join the online call for presents, birthday messages and games. 🎁 Add your own gifts to this list – More info here: Wikidata's 14th Birthday.
 2026-10-21: Wikimedia Foundation is undertaking critical maintenance work due to a PHP security release. Certain services, including tools hosted on Toolforge and Cloud VPS, are offline as a precautionary measure. For updates, see this page.
-The Wikidata Query Service Days 2026 took place between October 17 to 23.
-This online event will focus on the migration of the Wikidata Query Service from Blazegraph to QLever, and supporting the Wikidata community, tool maintainers and data reusers with adapting their queries and tools to the new endpoint.
-🎥 Missed a session? All session recordings are available on the Event page, Commons and the YouTube playlist
-🗣️ Please share this event with anyone you know who makes use of SPARQL, the Wikidata Query Service or Wikidata lists, as there is a very high chance they will be affected!
 More news... (edit [in English])
 Learn about structured data
 New to the wonderful world of data? Develop and improve your data literacy through content designed to get you up to speed and feeling comfortable with the fundamentals in no time.
@@ -37,13 +36,13 @@ Property: highest point (P610)
 custom value: Mount Everest (Q513)
 If you’re already familiar with data concepts, read about Wikidata’s data model in detail.
 Related to current events
-Zanyar Omrani (Q142862364)
-2026 Kulti coal mine disaster (Q142645458)
-Psarantonis (Q345558)
-Catherine Pollard (Q5052882)
-Jacques Peyrat (Q3159754)
-Geneviève Bujold (Q232845) (pictured)
-Richard Portnow (Q3361195)
+Clint Eastwood (Q43203) (pictured)
+Frankie Valli (Q465632)
+Chawalit Yongchaiyut (Q1068511)
+2010 TK7 (Q211832)
+Lance Henriksen (Q312077)
+Auron Deva (Q142851380)
+Raimo Riberg (Q142904002)
 Discover
 Innovative applications and contributions from the Wikidata community
 Featured WikiProject:

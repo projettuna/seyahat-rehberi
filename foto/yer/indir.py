@@ -33,7 +33,7 @@ for iso, xs in src.items():
         art = re.sub(r"^This Photo was taken by (.+?)\..*$", r"\1", art)[:80]
         raw = os.path.join(D, "_tmp"); open(raw, "wb").write(get(ii["thumburl"]))
         for w in (800, 480):
-            subprocess.run(["convert", raw, "-resize", f"{w}x", "-strip", "-quality", "80", f"{b}-{w}.webp"], check=True)
+            subprocess.run(["convert", raw, "-resize", f"{w}x", "-strip", "-quality", "65", "-define", "webp:method=6", f"{b}-{w}.webp"], check=True)
         os.remove(raw)
         out.setdefault(iso, {})[k] = {"dosya": f, "sahip": art, "lisans": lic, "lisans_url": (m.get("LicenseUrl") or {}).get("value", ""), "sayfa": ii["descriptionurl"]}
         print("ok", k, lic, art)

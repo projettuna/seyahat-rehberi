@@ -269,19 +269,6 @@ URL:https://verotrip.com/zh/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:菲律宾：免签入境至2027年1月15日（中国）
-DESCRIPTION:适用于旅游和商务。该安排自2026年1月16日起实
- 施，有效期一年；出行前请核实其后的规定。最长停留1
- 4天。\n适用护照: 中国\n官方来源: https://ph.china-embassy.gov
- .cn/lsfw/202601/t20260122_11843596.htm\n最近核对: 2026年12月22日
-URL:https://verotrip.com/zh/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -348,6 +335,18 @@ DESCRIPTION:单方面免签，有效期自2026年2月15日至2027年2月1
  沙特阿拉伯\, 科威特\, 阿曼\n官方来源: https://mfa.gov.az/en
  /category/visa/visa-free-countries\n最近核对: 2026年12月22日
 URL:https://verotrip.com/zh/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:菲律宾：免签入境至2027年6月30日（台湾）
+DESCRIPTION:免签有效期至2027年6月30日。最长停留14天。\n
+ 适用护照: 台湾\n官方来源: https://www.boca.gov.tw/cp-37-220-9f1
+ 30-1.html\n最近核对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -535,6 +534,21 @@ DESCRIPTION:持中国普通护照可免签停留最多30天：旅游、
  n官方来源: http://en.kremlin.ru/acts/news/80315\n最近核对: 2026
  年12月22日
 URL:https://verotrip.com/zh/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:菲律宾：免签入境至2028年1月15日（中国）
+DESCRIPTION:适用于旅游和商务，停留不可延期。仅限从马
+ 尼拉（NAIA）和麦克坦-宿务机场入境。该安排有效至2028
+ 年1月15日。最长停留14天。\n适用护照: 中国\n官方来源: 
+ https://www.tourism.gov.ph/dot/news/statement-of-the-department-of-touris
+ m-on-the-extension-of-visa-free-entry-for-chinese-nationals/\n最近核
+ 对: 2026年12月22日
+URL:https://verotrip.com/zh/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

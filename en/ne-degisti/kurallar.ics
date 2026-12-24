@@ -277,20 +277,6 @@ URL:https://verotrip.com/en/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Philippines: visa-free entry until 15 January 2027 (China)
-DESCRIPTION:For tourism and business. The arrangement began on 16 January
-  2026 and is valid for one year\; check what applies afterwards before tr
- avelling. Stays of up to 14 days.\nPassports affected: China\nOfficial so
- urce: https://ph.china-embassy.gov.cn/lsfw/202601/t20260122_11843596.htm\
- nLast checked: 22 December 2026
-URL:https://verotrip.com/en/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -356,6 +342,18 @@ DESCRIPTION:Unilateral exemption valid from 15 February 2026 to 15 Februa
  ain\, Kuwait\, Oman\, Saudi Arabia\nOfficial source: https://mfa.gov.az/e
  n/category/visa/visa-free-countries\nLast checked: 22 December 2026
 URL:https://verotrip.com/en/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Philippines: visa-free entry until 30 June 2027 (Taiwan)
+DESCRIPTION:The waiver runs until 30 June 2027. Stays of up to 14 days.\n
+ Passports affected: Taiwan\nOfficial source: https://www.boca.gov.tw/cp-3
+ 7-220-9f130-1.html\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -546,6 +544,21 @@ DESCRIPTION:Visa-free for up to 30 days with an ordinary Chinese passport
  .\nPassports affected: China\nOfficial source: http://en.kremlin.ru/acts/
  news/80315\nLast checked: 22 December 2026
 URL:https://verotrip.com/en/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Philippines: visa-free entry until 15 January 2028 (China)
+DESCRIPTION:For tourism and business\; the stay cannot be extended. Entry
+  only through the Manila (NAIA) and Mactan-Cebu airports. The arrangement
+  runs until 15 January 2028. Stays of up to 14 days.\nPassports affected:
+  China\nOfficial source: https://www.tourism.gov.ph/dot/news/statement-of
+ -the-department-of-tourism-on-the-extension-of-visa-free-entry-for-chines
+ e-nationals/\nLast checked: 22 December 2026
+URL:https://verotrip.com/en/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

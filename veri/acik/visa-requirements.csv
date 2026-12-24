@@ -4256,7 +4256,7 @@ BN,TO,visa_on_arrival,30,,,,TO,2026-12-22
 BN,TR,visa_free,30,,,,TR,2026-12-06
 BN,TT,visa_free,,,,,TT,2026-12-22
 BN,TV,visa_on_arrival,30,,,,TV,2026-12-23
-BN,TW,visa_free,14,,,,TW,2026-12-22
+BN,TW,visa_free,14,,,2027-07-31,TW,2026-12-22
 BN,TZ,visa_free,,,,,TZ,2026-12-22
 BN,UA,visa_free,30,,,,UA,2026-12-11
 BN,UG,e_visa,,,,,UG,2026-12-22
@@ -7379,7 +7379,7 @@ CN,OM,visa_free,14,,,,OM,2026-12-22
 CN,PA,visa_required,,,,,PA,2026-12-06
 CN,PE,visa_required,,,,,PE,2026-12-22
 CN,PG,e_visa,,,,,PG,2026-12-22
-CN,PH,visa_free,14,,,2027-01-15,PH,2026-12-22
+CN,PH,visa_free,14,,,2028-01-15,PH,2026-12-22
 CN,PK,e_visa,,,,,PK,2026-12-22
 CN,PL,visa_required,,,,,schengen,2026-12-24
 CN,PN,visa_free,14,,,,PN,2026-12-22
@@ -28218,7 +28218,7 @@ PH,TO,visa_required,,,,,TO,2026-12-22
 PH,TR,conditional_e_visa,,,,,TR,2026-12-06
 PH,TT,e_visa,,,,,TT,2026-12-22
 PH,TV,visa_on_arrival,30,,,,TV,2026-12-23
-PH,TW,visa_free,14,,,,TW,2026-12-22
+PH,TW,visa_free,14,,,2027-07-31,TW,2026-12-22
 PH,TZ,e_visa,90,,,,TZ,2026-12-22
 PH,UA,e_visa,,,,,UA,2026-12-11
 PH,UG,e_visa,,,,,UG,2026-12-22
@@ -30218,7 +30218,7 @@ RU,TO,visa_on_arrival,30,,,,TO,2026-12-22
 RU,TR,visa_free,60,,,,TR,2026-12-06
 RU,TT,visa_free,90,,,,TT,2026-12-22
 RU,TV,visa_on_arrival,30,,,,TV,2026-12-23
-RU,TW,e_visa,,,,,TW,2026-12-22
+RU,TW,e_visa,,,,2027-07-06,TW,2026-12-22
 RU,TZ,e_visa,90,,,,TZ,2026-12-22
 RU,UA,visa_required,,,,,UA,2026-12-11
 RU,UG,e_visa,,,,,UG,2026-12-22
@@ -34647,7 +34647,7 @@ TH,TO,visa_required,,,,,TO,2026-12-22
 TH,TR,visa_free,30,,,,TR,2026-12-06
 TH,TT,e_visa,,,,,TT,2026-12-22
 TH,TV,visa_on_arrival,30,,,,TV,2026-12-23
-TH,TW,visa_free,14,,,,TW,2026-12-22
+TH,TW,visa_free,14,,,2027-07-31,TW,2026-12-22
 TH,TZ,e_visa,90,,,,TZ,2026-12-22
 TH,UA,e_visa,,,,,UA,2026-12-11
 TH,UG,e_visa,,,,,UG,2026-12-22
@@ -36369,7 +36369,7 @@ TW,OM,e_visa,,,,,OM,2026-12-22
 TW,PA,visa_free,90,,,,PA,2026-12-06
 TW,PE,visa_free,90,,,,PE,2026-12-22
 TW,PG,e_visa,,,,,PG,2026-12-22
-TW,PH,visa_free,14,,,,PH,2026-12-22
+TW,PH,visa_free,14,,,2027-06-30,PH,2026-12-22
 TW,PL,visa_free,90,180,,,schengen,2026-12-06
 TW,PT,visa_free,90,180,,,schengen,2026-12-06
 TW,PW,visa_free,90,,,,PW,2026-12-23

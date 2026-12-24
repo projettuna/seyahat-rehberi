@@ -1,0 +1,111 @@
+{
+ "_not": "Seçime göre yazılan sorular (denetim O4, 24.12.2026): bütçede seçilen şehir, ret oranlarında seçilen ülke. {…} yerleri tarayıcıda sayfanın kendi verisiyle dolar.",
+ "butce": {
+  "vs": {
+   "tr": "{s} için konaklama vergisi var mı?",
+   "en": "Is there a tourist tax in {s}?",
+   "de": "Gibt es in {s} eine Übernachtungssteuer?",
+   "fr": "Y a-t-il une taxe de séjour ? ({s})",
+   "nl": "Is er toeristenbelasting in {s}?",
+   "es": "¿Hay tasa turística en {s}?",
+   "it": "C’è una tassa di soggiorno a {s}?",
+   "ru": "Есть ли туристический сбор: {s}?",
+   "ar": "هل توجد ضريبة سياحية في {s}؟",
+   "zh": "{s}收取旅游税吗？",
+   "ja": "{s}に宿泊税はありますか？"
+  },
+  "vc": {
+   "tr": "Evet. Hesapta kullandığımız resmî tarife: {v}.",
+   "en": "Yes. The official rate used in this calculation: {v}.",
+   "de": "Ja. Der hier verwendete amtliche Satz: {v}.",
+   "fr": "Oui. Tarif officiel utilisé dans ce calcul : {v}.",
+   "nl": "Ja. Het officiële tarief in deze berekening: {v}.",
+   "es": "Sí. Tarifa oficial usada en este cálculo: {v}.",
+   "it": "Sì. Tariffa ufficiale usata in questo calcolo: {v}.",
+   "ru": "Да. Официальная ставка в этом расчёте: {v}.",
+   "ar": "نعم. التعرفة الرسمية المستخدمة في هذا الحساب: {v}.",
+   "zh": "收取。本计算采用的官方标准：{v}。",
+   "ja": "あります。この計算で使っている公式の税率・税額：{v}。"
+  },
+  "hs": {
+   "tr": "Havalimanından merkeze en ucuz nasıl gidilir? ({s})",
+   "en": "What is the cheapest way from the airport to the centre of {s}?",
+   "de": "Wie kommt man in {s} am günstigsten vom Flughafen ins Zentrum?",
+   "fr": "Quel est le trajet le moins cher entre l’aéroport et le centre ? ({s})",
+   "nl": "Wat is de goedkoopste manier van de luchthaven naar het centrum van {s}?",
+   "es": "¿Cuál es la forma más barata de ir del aeropuerto al centro? ({s})",
+   "it": "Qual è il modo più economico per andare dall’aeroporto al centro? ({s})",
+   "ru": "Как дешевле всего доехать из аэропорта в центр: {s}?",
+   "ar": "ما أرخص وسيلة من المطار إلى وسط {s}؟",
+   "zh": "从机场到{s}市中心最便宜的方式是什么？",
+   "ja": "空港から{s}中心部まで最も安い行き方は？"
+  },
+  "hc": {
+   "tr": "Verimizdeki en ucuz resmî seçenek toplu taşıma: kişi başı tek yön {v}. Hat ve bilet bilgisi şehir rehberinde.",
+   "en": "The cheapest official option in our data is public transport: {v} per person one way. The line and ticket details are in the city guide.",
+   "de": "Die günstigste offizielle Möglichkeit in unseren Daten sind öffentliche Verkehrsmittel: {v} pro Person und Strecke. Linie und Ticket stehen im Stadtführer.",
+   "fr": "L’option officielle la moins chère dans nos données est le transport public : {v} par personne l’aller simple. La ligne et le billet sont décrits dans le guide de la ville.",
+   "nl": "De goedkoopste officiële optie in onze gegevens is het openbaar vervoer: {v} per persoon enkele reis. Lijn en kaartje staan in de stadsgids.",
+   "es": "La opción oficial más barata en nuestros datos es el transporte público: {v} por persona y trayecto. La línea y el billete están en la guía de la ciudad.",
+   "it": "L’opzione ufficiale più economica nei nostri dati è il trasporto pubblico: {v} a persona, sola andata. Linea e biglietto sono nella guida della città.",
+   "ru": "Самый дешёвый официальный вариант в наших данных — общественный транспорт: {v} с человека в одну сторону. Маршрут и билет описаны в путеводителе по городу.",
+   "ar": "أرخص خيار رسمي في بياناتنا هو النقل العام: {v} للشخص ذهابًا فقط. تفاصيل الخط والتذكرة في دليل المدينة.",
+   "zh": "我们数据中最便宜的官方选择是公共交通：每人单程{v}。线路和车票详情见城市指南。",
+   "ja": "当サイトのデータで最も安い公式の手段は公共交通機関です：1人片道{v}。路線と切符の詳細は都市ガイドにあります。"
+  },
+  "gs": {
+   "tr": "Günlük bilet tek biletten ucuz mu? ({s})",
+   "en": "Is a day ticket cheaper than single tickets in {s}?",
+   "de": "Ist in {s} eine Tageskarte günstiger als Einzelfahrkarten?",
+   "fr": "Le billet à la journée est-il plus avantageux que les billets à l’unité ? ({s})",
+   "nl": "Is een dagkaart in {s} goedkoper dan losse kaartjes?",
+   "es": "¿Sale más barato el billete de un día que los sencillos? ({s})",
+   "it": "Il biglietto giornaliero conviene rispetto ai singoli? ({s})",
+   "ru": "Выгоднее ли дневной билет, чем разовые: {s}?",
+   "ar": "هل التذكرة اليومية أرخص من التذاكر المفردة في {s}؟",
+   "zh": "{s}的一日票比单程票便宜吗？",
+   "ja": "{s}では1日券は1回券より安いですか？"
+  },
+  "gc": {
+   "tr": "Günlük bilet {g}, tek bilet {t}. Bir günde en az {n} yolculuk yaparsanız günlük bilet daha ucuza gelir.",
+   "en": "A day ticket costs {g} and a single ticket {t}. The day ticket is cheaper if you make at least {n} rides in a day.",
+   "de": "Die Tageskarte kostet {g}, die Einzelfahrkarte {t}. Ab {n} Fahrten am Tag ist die Tageskarte günstiger.",
+   "fr": "Le billet à la journée coûte {g} et le billet à l’unité {t}. Il est plus avantageux à partir de {n} trajets dans la journée.",
+   "nl": "Een dagkaart kost {g} en een los kaartje {t}. Vanaf {n} ritten per dag is de dagkaart goedkoper.",
+   "es": "El billete de un día cuesta {g} y el sencillo {t}. El de un día sale más barato a partir de {n} viajes al día.",
+   "it": "Il biglietto giornaliero costa {g}, quello singolo {t}. Il giornaliero conviene da {n} corse al giorno.",
+   "ru": "Дневной билет стоит {g}, разовый — {t}. Дневной выгоднее, если поездок за день не меньше {n}.",
+   "ar": "سعر التذكرة اليومية {g} والتذكرة المفردة {t}. التذكرة اليومية أرخص إذا كان عدد الرحلات في اليوم {n} على الأقل.",
+   "zh": "一日票{g}，单程票{t}。一天乘坐至少{n}次时，一日票更便宜。",
+   "ja": "1日券は{g}、1回券は{t}です。1日に{n}回以上乗る場合は1日券の方が安くなります。"
+  }
+ },
+ "ret": {
+  "c0": {
+   "tr": "{c}, 2025: en yüksek oran {x} ({a}), en düşük {y} ({b}). Yalnız en az 100 kararı olan ülkeler karşılaştırıldı.",
+   "en": "{c}, 2025: the highest rate was {x} ({a}) and the lowest {y} ({b}). Only countries with at least 100 decisions are compared.",
+   "de": "{c}, 2025: Die höchste Quote war {x} ({a}), die niedrigste {y} ({b}). Verglichen werden nur Länder mit mindestens 100 Entscheidungen.",
+   "fr": "{c}, 2025 : le taux le plus élevé est {x} ({a}) et le plus bas {y} ({b}). Seuls les pays avec au moins 100 décisions sont comparés.",
+   "nl": "{c}, 2025: het hoogste percentage was {x} ({a}) en het laagste {y} ({b}). Alleen landen met minstens 100 beslissingen zijn vergeleken.",
+   "es": "{c}, 2025: la tasa más alta fue {x} ({a}) y la más baja {y} ({b}). Solo se comparan países con al menos 100 decisiones.",
+   "it": "{c}, 2025: il tasso più alto è {x} ({a}), il più basso {y} ({b}). Sono confrontati solo i paesi con almeno 100 decisioni.",
+   "ru": "{c}, 2025: самая высокая доля отказов — {x} ({a}), самая низкая — {y} ({b}). Сравниваются только страны, где не меньше 100 решений.",
+   "ar": "{c}، 2025: أعلى نسبة {x} ({a}) وأدناها {y} ({b}). تشمل المقارنة الدول التي لديها 100 قرار على الأقل فقط.",
+   "zh": "{c}，2025年：最高为{x}（{a}），最低为{y}（{b}）。仅比较至少有100份决定的国家。",
+   "ja": "{c}、2025年：最も高いのは{x}（{a}）、最も低いのは{y}（{b}）。決定が100件以上の国だけを比べています。"
+  },
+  "c1": {
+   "tr": "Evet. {c}, {a} vizesi, 2025: {p} {x}, {q} {y}. Dosya bu farkın nedenini açıklamıyor. Hangi konsolosluğa başvuracağınızı yaşadığınız yer belirler.",
+   "en": "Yes. {c}, visas for {a}, 2025: {p} {x}, {q} {y}. The file does not explain the gap. Where you live decides which consulate you use.",
+   "de": "Ja. {c}, Visa für {a}, 2025: {p} {x}, {q} {y}. Die Datei erklärt den Unterschied nicht. Welches Konsulat zuständig ist, hängt vom Wohnort ab.",
+   "fr": "Oui. {c}, visas pour {a}, 2025 : {p} {x}, {q} {y}. Le fichier n’explique pas cet écart. Le consulat compétent dépend du lieu de résidence.",
+   "nl": "Ja. {c}, visa voor {a}, 2025: {p} {x}, {q} {y}. Het bestand verklaart het verschil niet. Welk consulaat bevoegd is, hangt af van de woonplaats.",
+   "es": "Sí. {c}, visados para {a}, 2025: {p} {x}, {q} {y}. El archivo no explica la diferencia. El consulado que corresponde depende del lugar de residencia.",
+   "it": "Sì. {c}, visti per {a}, 2025: {p} {x}, {q} {y}. Il file non spiega la differenza. Il consolato competente dipende dal luogo di residenza.",
+   "ru": "Да. {c}, визы: {a}, 2025: {p} — {x}, {q} — {y}. Файл не объясняет эту разницу. Консульство зависит от места проживания.",
+   "ar": "نعم. {c}، تأشيرات {a}، 2025: {p} {x}، {q} {y}. لا يوضح الملف سبب الفرق. القنصلية المختصة تتحدد بحسب مكان الإقامة.",
+   "zh": "是的。{c}，{a}签证，2025年：{p} {x}，{q} {y}。文件未说明差异原因。应向哪个领事馆申请取决于居住地。",
+   "ja": "はい。{c}、{a}のビザ、2025年：{p} {x}、{q} {y}。ファイルには差の理由は書かれていません。どの領事館に申請するかは居住地で決まります。"
+  }
+ }
+}

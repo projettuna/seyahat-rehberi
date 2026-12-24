@@ -98,6 +98,8 @@ T = {
   sssb="Frequently asked questions")}
 
 T = tum(T)
+# Soru yalnız ilgili pasaportta görünür (denetim O4): etias = Schengen'e vizesiz giren AB dışı, eta = Birleşik Krallık'a ön izinle giren, ab = AB dışı, svize = Schengen vizesi isteyen
+SORU = ['', 'data-k="etias"', 'data-k="eta"', 'data-k="etias"', 'data-k="ab"', 'data-k="svize"', '', '']
 BIRLIKTE = {'tr': "Farklı pasaportlarla mı gezeceksiniz? Birlikte vizesiz ülkeleri görün", 'en': "Travelling with other passports? See where you can all go visa-free"}
 INDIR = {'tr': "Bu veriyi indir (CSV, JSON)", 'en': "Download this data (CSV, JSON)"}
 
@@ -123,6 +125,8 @@ function guncelle(){var m=coz(P),say={},top=0;SIRA.split("").forEach(function(k)
  el("vh-ozet").textContent=U.ozet.replace("{p}",ad(P)).replace("{v}",say.s.length+say.v.length).replace("{k}",say.k.length).replace("{e}",say.o.length+say.e.length+say.c.length).replace("{x}",say.x.length).replace("{n}",yok.length);
  var h="";SIRA.split("").forEach(function(k){var a=say[k];if(!a.length)return;a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)});
   h+='<details'+(k==="v"||k==="s"?" open":"")+'><summary><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+' ('+a.length+')</summary><ul>'+a.map(function(c){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(m[c].s?' <span class="not">'+esc(sure(m[c].s))+'</span>':"")+not(c)+'</li>'}).join("")+'</ul></details>'});
+ var sd=(m.DE||m.FR||{}).d,gd=(m.GB||{}).d,ab=sd==="s"||"DE FR".indexOf(P)>=0,uy={etias:!ab&&(sd==="v"||sd==="o"),eta:gd==="o",ab:!ab,svize:!ab&&sd!=="v"&&sd!=="o"};
+ [].forEach.call(document.querySelectorAll(".arac-sss[data-k]"),function(d){d.hidden=!uy[d.getAttribute("data-k")]});
  el("vh-liste").innerHTML=h;boya();if(sel)bilgi(sel);
  try{history.replaceState(null,"","?p="+P)}catch(e){}}
 var lg='<div class="vh-lej">'+"svkoex".split("").map(function(k){return'<span><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+'</span>'}).join("")+'<span><span class="vh-n vh-gri"></span>'+U.durum.n+'</span></div>';
@@ -167,7 +171,7 @@ def govde(l, d):
             f'<p id="vh-ozet"></p><p><a href="/{l}/visa-free-together/">{iki(l, BIRLIKTE)} →</a></p><h2>{u["liste"]}</h2><div id="vh-liste"></div><p class="not" id="vh-kontrol"></p><p class="not"><a href="/{l}/open-visa-data/">{iki(l, INDIR)}</a></p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
     js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps(LOC[l])).replace('__KK__', json.dumps(KKTC[l], ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + t['sss'], KAYNAK_AD[l]) + js
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + t['sss'], KAYNAK_AD[l], SORU) + js
 
 d = veri(); notlar(T)
 for l in T:

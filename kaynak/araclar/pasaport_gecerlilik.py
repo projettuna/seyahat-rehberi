@@ -67,7 +67,7 @@ for l in D11:
     alan = lambda i, et, ic: f'<div><label for="pg-{i}">{e(et)}</label>{ic}</div>'
     tarih = lambda i: f'<input type="date" id="pg-{i}">'
     v = {'k': {c: {**{a: b for a, b in k.items() if a in ('r', 'n', 'u', 'r2', 'n2', 'u2', 'y10', 'url', 'd')}, 't': kural(k, l) + (AYR.get(l, '; ') + t['sf'].replace('{p}', str(k['p'])) if k.get('p') else '')} for c, k in K.items()},
-         'o': {i: {**o, 'k': {**o['k'], 't': kural(o['k'], l)}} for i, o in O.items()}, 'u': UL}
+         'o': {i: {**o, 'k': {**{a: b for a, b in o['k'].items() if a != 'nt'}, 't': o['k'].get('nt', {}).get(l) or kural(o['k'], l)}} for i, o in O.items()}, 'u': UL}
     u = {k: t[k] for k in 'eksik ters ok no bak enaz yen eski vgir kendi bk zk kk kural kay kon ulke lis lisyok ab gbk'.split()}
     js = JS.replace('__V__', json.dumps(v, ensure_ascii=False, separators=(',', ':'))).replace('__U__', json.dumps(u, ensure_ascii=False, separators=(',', ':'))).replace('__L__', l)
     g = CSS + STIL + f'<p class="seo-lede">{e(t["lede"])}</p><div class="arac-kutu"><div class="pg-iki">' + alan('p', t['pas'], f'<select id="pg-p">{opt(PAS)}</select>') + alan('h', t['hed'], f'<select id="pg-h">{opt(K)}</select>') + \

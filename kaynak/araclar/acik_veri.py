@@ -62,7 +62,7 @@ T = {
   lede='Sitemizdeki vize verisini herkes indirip kullanabilir. Her satırda pasaport, hedef, vize durumu, kalış süresi, kaynak ve son kontrol tarihi var.',
   oz=f'{bin_(len(sat), "tr")} satır, {pas} pasaport, {hed} hedef. Son kontrol: {kont}.', ind='İndir', alan='Alanlar', eksik='Neler eksik?',
   eks=f'Her pasaport ve ülke çifti dolu değil. {cok} hedefte 100 ya da daha çok pasaportun kuralı var; {az} hedefte ise şimdilik yalnız birkaç pasaportun kuralı bulunuyor. Doğrulanmış bilgimiz yoksa satır da yoktur, boşluğu tahminle doldurmuyoruz. Veri umuma mahsus (turistik) pasaport ve kısa ziyaret içindir. Oturum izni, transit vize ve çalışma kuralları dosyada yok.',
-  atif='Nasıl atıf verilir?', at='Kullandığın yerde şu bağlantıyı göster:', hata='Yanlış ya da eski bir satır görürsen resmî kaynağıyla birlikte bize yaz: iletisim@verotrip.com', lis='Lisans ve sorumluluk notu',
+  atif='Nasıl atıf verilir?', at='Kullandığınız yerde şu bağlantıyı gösterin:', hata='Yanlış ya da eski bir satır görürseniz resmî kaynağıyla birlikte bize yazın: iletisim@verotrip.com', lis='Lisans ve sorumluluk notu',
   ac=['pasaport (ISO 3166-1 alpha-2; KKTC ve XK ayrıca)', 'hedef ülke', 'vize durumu', 'en uzun kalış, gün', 'kalışın sayıldığı dönem, gün (ör. 90/180 için 180)', 'kuralın başladığı tarih, varsa', 'kuralın bittiği tarih, varsa', 'sources.csv içindeki kaynak', 'son kontrol tarihi']),
 'en': dict(title='Open Visa Requirements Data by Passport: CSV, JSON | VeroTrip', baslik='Open visa requirements data', ana='Home',
   desc='Visa rules of {hed} destinations for {pas} passports, with the source and the date checked on every row. Free CSV and JSON under CC BY 4.0.',

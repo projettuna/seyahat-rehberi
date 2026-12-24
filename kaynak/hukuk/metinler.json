@@ -685,7 +685,7 @@
      [
       "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\".",
       "Uw paspoort- en van-naar-keuze op de startpagina wordt alleen in uw browser (localStorage) opgeslagen en niet naar ons verzonden. De startpagina gebruikt uw locatie niet; de locatie wordt alleen in Mijn reizen gebruikt, als u dat toestaat, op uw apparaat om het land te bepalen waar u bent, en wordt niet opgeslagen. U kunt dit verwijderen door uw browsergegevens te wissen. Ook de naam die u op de startpagina kunt invullen en de gekozen reisdata blijven alleen in uw browser. Enige uitzondering: als u het formulier \"Fout melden\" verstuurt, wordt het gekozen paspoort meegestuurd (sectie 4).",
-      "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer je het kaartgedeelte bereikt, worden je IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer u het kaartgedeelte bereikt, worden uw IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "De functie \"Reis aan agenda toevoegen\" maakt het agendabestand (.ics) met de gekozen datums en herinneringen volledig in uw browser en downloadt het naar uw apparaat. Deze gegevens worden niet naar ons verzonden of opgeslagen; u kunt het bestand op elk moment verwijderen."
      ]
     ],
@@ -842,7 +842,7 @@
      [
       "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes».",
       "Su selección de pasaporte y de origen y destino en la página de inicio se guarda solo en su navegador (localStorage) y no se nos envía. La página de inicio no utiliza su ubicación; la ubicación solo se usa en Mis viajes, si lo permite, en su dispositivo para saber en qué país se encuentra, y no se guarda. Puede eliminarla borrando los datos del navegador. El nombre que puede escribir en la página de inicio y las fechas de viaje que elija también se quedan solo en su navegador. Única excepción: si envía el formulario «Informar de un error», se incluye el pasaporte seleccionado (sección 4).",
-      "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, tu dirección IP y la información de tu navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, su dirección IP y la información de su navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "La función «Añadir mi viaje al calendario» crea el archivo de calendario (.ics) con las fechas y recordatorios elegidos íntegramente en su navegador y lo descarga en su dispositivo. Esta información no se nos envía ni se guarda; puede eliminar el archivo en cualquier momento."
      ]
     ],
@@ -965,7 +965,7 @@
   "ceviri_notu": "Traduzione a scopo informativo. In caso di divergenza prevale il testo turco.",
   "gizlilik": {
    "baslik": "Privacy e dati personali",
-   "desc": "Quali dati personali tratta VeroTrip, per quali finalità e con quale base giuridica, chi li riceve e i suoi diritti secondo la legge turca (KVKK) e il GDPR.",
+   "desc": "Quali dati personali tratta VeroTrip, per quali finalità e con quale base giuridica, chi li riceve e i vostri diritti secondo la legge turca (KVKK) e il GDPR.",
    "bolumler": [
     [
      "Titolare del trattamento",
@@ -977,11 +977,11 @@
     [
      "In breve",
      [
-      "Per usare il sito non servono account, nome o e-mail. Non usiamo cookie di misurazione senza il suo consenso, non usiamo alcun cookie pubblicitario e non vendiamo i suoi dati."
+      "Per usare il sito non servono account, nome o e-mail. Non usiamo cookie di misurazione senza il vostro consenso, non usiamo alcun cookie pubblicitario e non vendiamo i vostri dati."
      ]
     ],
     [
-     "1. Quando visita il sito (log di hosting)",
+     "1. Quando visitate il sito (log di hosting)",
      [
       "Il sito è servito da GitHub Pages (GitHub, Inc., USA). Come per qualsiasi sito, aprendo una pagina il browser invia ai server di GitHub l’indirizzo IP, l’indirizzo richiesto, informazioni su browser e dispositivo e l’orario. GitHub conserva questi log per sicurezza e funzionamento del servizio; VeroTrip non vi ha accesso.",
       "Finalità: fornire il sito in modo sicuro e affidabile. Base giuridica: legittimo interesse (KVKK art. 5, c. 2, lett. f; GDPR art. 6, par. 1, lett. f). Raccolta: automatica, elettronica."
@@ -990,50 +990,50 @@
     [
      "2. Statistiche di visita (solo con consenso)",
      [
-      "Se sceglie «Accetta» nel banner dei cookie, viene caricato Google Analytics 4, che misura le pagine visitate, la posizione approssimativa (paese/città), il tipo di dispositivo e browser e il tempo di permanenza. I dati servono come statistiche aggregate per capire quali informazioni sono utili; non per pubblicità, profilazione o vendita. Google Analytics conserva i dati sugli eventi al massimo 14 mesi.",
-      "Base giuridica: il suo consenso esplicito (KVKK art. 5, c. 1; GDPR art. 6, par. 1, lett. a). Se sceglie «Rifiuta», Google Analytics non viene mai caricato e il sito funziona allo stesso modo. Può revocare il consenso in qualsiasi momento con il pulsante «Preferenze cookie» in ogni pagina. Dettagli nella cookie policy."
+      "Se scegliete «Accetta» nel banner dei cookie, viene caricato Google Analytics 4, che misura le pagine visitate, la posizione approssimativa (paese/città), il tipo di dispositivo e browser e il tempo di permanenza. I dati servono come statistiche aggregate per capire quali informazioni sono utili; non per pubblicità, profilazione o vendita. Google Analytics conserva i dati sugli eventi al massimo 14 mesi.",
+      "Base giuridica: il vostro consenso esplicito (KVKK art. 5, c. 1; GDPR art. 6, par. 1, lett. a). Se scegliete «Rifiuta», Google Analytics non viene mai caricato e il sito funziona allo stesso modo. Potete revocare il consenso in qualsiasi momento con il pulsante «Preferenze cookie» in ogni pagina. Dettagli nella cookie policy."
      ]
     ],
     [
-     "3. Informazioni che restano sul suo dispositivo",
+     "3. Informazioni che restano sul vostro dispositivo",
      [
-      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
-      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la tua posizione; la posizione è usata solo in I miei viaggi, se lo consenti, sul dispositivo per trovare il paese in cui ti trovi, e non viene salvata. Puoi rimuoverla cancellando i dati del browser. Anche il nome che puoi inserire nella home page e le date di viaggio scelte restano solo nel browser. Unica eccezione: se invii il modulo «Segnala un errore», viene incluso il passaporto selezionato (sezione 4).",
-      "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungi la sezione della mappa, il tuo indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
-      "La funzione «Aggiungi il viaggio al calendario» crea il file di calendario (.ics) con le date e i promemoria scelti interamente nel tuo browser e lo scarica sul tuo dispositivo. Queste informazioni non ci vengono inviate né conservate; puoi eliminare il file in qualsiasi momento."
+      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consentite la posizione, questa è usata sul dispositivo solo per individuare il paese in cui vi trovate e non viene salvata. Potete cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
+      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la vostra posizione; la posizione è usata solo in I miei viaggi, se lo consentite, sul dispositivo per trovare il paese in cui vi trovate, e non viene salvata. Potete rimuoverla cancellando i dati del browser. Anche il nome che potete inserire nella home page e le date di viaggio scelte restano solo nel browser. Unica eccezione: se inviate il modulo «Segnalate un errore», viene incluso il passaporto selezionato (sezione 4).",
+      "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungete la sezione della mappa, il vostro indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "La funzione «Aggiungete il viaggio al calendario» crea il file di calendario (.ics) con le date e i promemoria scelti interamente nel vostro browser e lo scarica sul vostro dispositivo. Queste informazioni non ci vengono inviate né conservate; potete eliminare il file in qualsiasi momento."
      ]
     ],
     [
-     "4. Quando ci scrive",
+     "4. Quando ci scrivete",
      [
-      "Se scrive a iletisim@verotrip.com trattiamo il suo indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio ImprovMX alla nostra casella Gmail (Google).",
-      "Finalità: rispondere e gestire la sua richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione.",
-      "Quando invii il modulo «Segnala un errore», il testo, il link alla fonte e l’e-mail facoltativi, nonché indirizzo e titolo della pagina, passaporto scelto e lingua sono inviati via e-mail a iletisim@verotrip.com tramite il servizio di moduli Web3Forms (web3forms.com); durante l’invio anche il tuo indirizzo IP raggiunge i server di Web3Forms. Web3Forms tratta i dati solo per consegnarli, secondo la propria informativa e su server all’estero. Finalità: correggere l’errore e, se lo desideri, risponderti. Base giuridica: esecuzione della richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). Le segnalazioni sono conservate come le e-mail (massimo 2 anni). Non inserire dati personali; il campo e-mail è facoltativo."
+      "Se scrivete a iletisim@verotrip.com trattiamo il vostro indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio ImprovMX alla nostra casella Gmail (Google).",
+      "Finalità: rispondere e gestire la vostra richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione.",
+      "Quando inviate il modulo «Segnalate un errore», il testo, il link alla fonte e l’e-mail facoltativi, nonché indirizzo e titolo della pagina, passaporto scelto e lingua sono inviati via e-mail a iletisim@verotrip.com tramite il servizio di moduli Web3Forms (web3forms.com); durante l’invio anche il vostro indirizzo IP raggiunge i server di Web3Forms. Web3Forms tratta i dati solo per consegnarli, secondo la propria informativa e su server all’estero. Finalità: correggere l’errore e, se lo desiderate, rispondervi. Base giuridica: esecuzione della richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). Le segnalazioni sono conservate come le e-mail (massimo 2 anni). Non inserite dati personali; il campo e-mail è facoltativo."
      ]
     ],
     [
      "5. Instagram e altri servizi esterni",
      [
-      "Se interagisce con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i suoi dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il suo profilo pubblico e ciò che ci invia.",
-      "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se clicca su un link di affiliazione, il partner può riconoscere sul proprio sito che arriva da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il suo consenso.",
-      "Quando fai clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. impact.com, CJ Affiliate, Daisycon) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando apri il link, non sul nostro; puoi limitarlo nelle impostazioni dei cookie del browser.",
-      "Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fai clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i tuoi dati personali.",
-      "Il sito contiene link di affiliazione a questi partner: Expedia e Booking.com (alloggi), Viator, GetYourGuide e Fever (tour e attività), Tiqets (biglietti per musei e attrazioni), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi e Uber (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
+      "Se interagite con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i vostri dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il vostro profilo pubblico e ciò che ci inviate.",
+      "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se cliccate su un link di affiliazione, il partner può riconoscere sul proprio sito che arrivate da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il vostro consenso.",
+      "Quando fate clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. impact.com, CJ Affiliate, Daisycon) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando aprite il link, non sul nostro; potete limitarlo nelle impostazioni dei cookie del browser.",
+      "Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fate clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i vostri dati personali.",
+      "Il sito contiene link di affiliazione a questi partner: Expedia e Booking.com (alloggi), Viator, GetYourGuide e Fever (tour e attività), Tiqets (biglietti per musei e attrazioni), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi e Uber (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando aprite un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
      ]
     ],
     [
      "6. Destinatari e trasferimenti all’estero",
      [
-      "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
-      "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i suoi diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che lei presta dopo essere stato informato di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."
+      "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i vostri dati con nessun altro, salvo richiesta legittima di autorità competenti.",
+      "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i vostri dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i vostri diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che prestate dopo essere stati informati di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."
      ]
     ],
     [
-     "7. I suoi diritti",
+     "7. I vostri diritti",
      [
-      "Ai sensi dell’art. 11 KVKK può sapere se i suoi dati sono trattati e chiedere informazioni, conoscere la finalità e se è rispettata, conoscere i destinatari in Turchia o all’estero, chiedere la rettifica di dati incompleti o inesatti, la cancellazione o distruzione ai sensi dell’art. 7 e la comunicazione di tali operazioni ai destinatari, opporsi a un esito sfavorevole derivante solo da analisi automatizzate e chiedere il risarcimento del danno causato da un trattamento illecito.",
+      "Ai sensi dell’art. 11 KVKK potete sapere se i vostri dati sono trattati e chiedere informazioni, conoscere la finalità e se è rispettata, conoscere i destinatari in Turchia o all’estero, chiedere la rettifica di dati incompleti o inesatti, la cancellazione o distruzione ai sensi dell’art. 7 e la comunicazione di tali operazioni ai destinatari, opporsi a un esito sfavorevole derivante solo da analisi automatizzate e chiedere il risarcimento del danno causato da un trattamento illecito.",
       "Nell’UE ha i diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione (GDPR artt. 15-22) e il diritto di revocare il consenso in qualsiasi momento.",
-      "Invii la richiesta a iletisim@verotrip.com; potremmo chiedere informazioni per verificare la sua identità. Le richieste sono evase gratuitamente entro 30 giorni (KVKK art. 13). Se non è soddisfatto, può rivolgersi all’autorità turca per la protezione dei dati (Kişisel Verileri Koruma Kurulu) o, nell’UE, all’autorità del suo paese."
+      "Inviate la richiesta a iletisim@verotrip.com; potremmo chiedere informazioni per verificare la vostra identità. Le richieste sono evase gratuitamente entro 30 giorni (KVKK art. 13). Se non siete soddisfatti, potete rivolgervi all’autorità turca per la protezione dei dati (Kişisel Verileri Koruma Kurulu) o, nell’UE, all’autorità del vostro paese."
      ]
     ],
     [
@@ -1059,14 +1059,14 @@
      "2. Accuratezza e limiti delle informazioni",
      [
       "Raccogliamo le informazioni da fonti ufficiali e indichiamo per ciascuna la fonte e la data dell’ultimo controllo. Regole, tariffe e prassi possono però cambiare senza preavviso e anche le fonti ufficiali possono essere errate o incomplete.",
-      "Le informazioni del sito non costituiscono consulenza legale, migratoria, fiscale, doganale o medica. Prima di presentare una domanda, prenotare o partire, verifichi l’informazione presso la fonte ufficiale collegata. Alla frontiera e in ogni procedura decide sempre l’autorità competente.",
-      "Salvo le responsabilità non limitabili per legge (dolo, colpa grave e diritti dei consumatori previsti dalla legge), VeroTrip non risponde dei danni derivanti da decisioni prese sulla base delle informazioni del sito. Se nota un errore, scriva a iletisim@verotrip.com: lo verificheremo e correggeremo al più presto."
+      "Le informazioni del sito non costituiscono consulenza legale, migratoria, fiscale, doganale o medica. Prima di presentare una domanda, prenotare o partire, verificate l’informazione presso la fonte ufficiale collegata. Alla frontiera e in ogni procedura decide sempre l’autorità competente.",
+      "Salvo le responsabilità non limitabili per legge (dolo, colpa grave e diritti dei consumatori previsti dalla legge), VeroTrip non risponde dei danni derivanti da decisioni prese sulla base delle informazioni del sito. Se notate un errore, scrivete a iletisim@verotrip.com: lo verificheremo e correggeremo al più presto."
      ]
     ],
     [
      "3. Il controllo «Questo sito è ufficiale?»",
      [
-      "Il controllo confronta gli indirizzi con un elenco ricavato da fonti ufficiali. Un sito non presente nell’elenco non è necessariamente falso e, anche per un sito presente, verifichi l’indirizzo lettera per lettera nel browser. Inserisca dati di pagamento e di identità solo su indirizzi raggiunti dal sito dell’ente ufficiale stesso."
+      "Il controllo confronta gli indirizzi con un elenco ricavato da fonti ufficiali. Un sito non presente nell’elenco non è necessariamente falso e, anche per un sito presente, verificate l’indirizzo lettera per lettera nel browser. Inserite dati di pagamento e di identità solo su indirizzi raggiunti dal sito dell’ente ufficiale stesso."
      ]
     ],
     [
@@ -1078,27 +1078,27 @@
     [
      "5. Pubblicità, link di affiliazione e inserzioni a pagamento",
      [
-      "VeroTrip può mostrare pubblicità e link di affiliazione in alcune pagine. Acquistando tramite tali link non paga di più; VeroTrip può ricevere una commissione. Pubblicità, contenuti sponsorizzati e link di affiliazione sono indicati con «Pubblicità» (in turco «Reklam») all’inizio del contenuto, visibile senza scorrere.",
+      "VeroTrip può mostrare pubblicità e link di affiliazione in alcune pagine. Acquistando tramite tali link non pagate di più; VeroTrip può ricevere una commissione. Pubblicità, contenuti sponsorizzati e link di affiliazione sono indicati con «Pubblicità» (in turco «Reklam») all’inizio del contenuto, visibile senza scorrere.",
       "Informazioni ufficiali, avvisi di sicurezza e risultati del controllo non sono in vendita e non sono influenzati da alcun rapporto commerciale. I criteri di ordinamento dei confronti sono spiegati nella pagina; le aziende paganti non vengono favorite. «Documenti verificati» significa solo che abbiamo controllato l’autorizzazione presso una fonte ufficiale; non è una garanzia di qualità."
      ]
     ],
     [
      "6. Proprietà intellettuale e fonti",
      [
-      "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chieda prima un’autorizzazione scritta.",
+      "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chiedete prima un’autorizzazione scritta.",
       "Testi e dati di enti ufficiali sono usati con fonte e link; i diritti appartengono a tali enti. I dati della Commissione europea e di Eurostat sono riutilizzati con citazione della fonte secondo le regole di riutilizzo della Commissione (decisione 2011/833/UE). Le bandiere provengono dal progetto flag-icons con licenza MIT. Non usiamo loghi di enti ufficiali."
      ]
     ],
     [
      "7. Legge applicabile e contatti",
      [
-      "Queste condizioni sono regolate dal diritto della Repubblica di Türkiye; restano salve le norme inderogabili di tutela dei consumatori del suo paese. Possiamo aggiornarle; la data in alto indica l’ultimo aggiornamento.",
+      "Queste condizioni sono regolate dal diritto della Repubblica di Türkiye; restano salve le norme inderogabili di tutela dei consumatori del vostro paese. Possiamo aggiornarle; la data in alto indica l’ultimo aggiornamento.",
       "Contatto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Per i dati personali veda l’informativa privacy."
      ]
     ]
    ]
   },
-  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i suoi diritti potrebbe essere più difficile. Scegliendo «Accetta» presta consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); può revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy.",
+  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i vostri dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i vostri diritti potrebbe essere più difficile. Scegliendo «Accetta» prestate consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); potete revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy.",
   "kunye": {
    "nav": "Contatti e note legali",
    "baslik": "Contatti e note legali",

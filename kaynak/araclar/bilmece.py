@@ -43,13 +43,13 @@ yeni = [c for c in ip if c not in sira]; random.Random(2027).shuffle(yeni); sira
 json.dump(sira, open(sf, 'w')); kul = [c if c in ip else next(iter(ip)) for c in sira]
 json.dump({'sira': kul, 'ulke': ip, 'm': M}, open(f'{R}/veri/araclar/bilmece.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 T = {
-'tr': dict(title='Günün Ülkesi: Günlük Ülke Bilmecesi | VeroTrip', baslik='Günün ülkesi', ana='Ana sayfa', desc='Her gün bir ülke, altı tahmin. İpuçları vize kuralı, priz tipi, ülke haritası ve gezilecek yerler. Ücretsiz, kayıt yok, sonucunu arkadaşlarınla paylaş.',
-  lede='Her gün yeni bir ülke. Altı tahmin hakkın var. Her yanlış tahminde uzaklığı, yönü ve yeni bir ipucunu görürsün.', sb='Nasıl oynanır?',
+'tr': dict(title='Günün Ülkesi: Günlük Ülke Bilmecesi | VeroTrip', baslik='Günün ülkesi', ana='Ana sayfa', desc='Her gün bir ülke, altı tahmin. İpuçları vize kuralı, priz tipi, ülke haritası ve gezilecek yerler. Ücretsiz, kayıt yok, sonucunuzu arkadaşlarınızla paylaşın.',
+  lede='Her gün yeni bir ülke. Altı tahmin hakkın var. Her yanlış tahminde uzaklığı, yönü ve yeni bir ipucunu görürsünüz.', sb='Nasıl oynanır?',
   sss=[('İpuçları nereden geliyor?', 'Sitemizdeki ülke sayfalarından. Vize kuralları, priz tipi ve acil numaralar kaynağıyla birlikte o ülkenin sayfasında yazar.'),
        ('Renkler ne demek?', 'Yeşil doğru ülke, turuncu 1.000 km\'den yakın, sarı 3.000 km\'den yakın, beyaz daha uzak demek. Uzaklık ülkelerin yaklaşık orta noktaları arasındadır.'),
-       ('Bilgilerim saklanıyor mu?', 'Skorun ve serin yalnız kendi cihazında durur. Hesap açman gerekmez.')],
+       ('Bilgilerim saklanıyor mu?', 'Skorunuz ve seriniz yalnız kendi cihazınızda durur. Hesap açman gerekmez.')],
   ui=dict(yer='Ülke yaz', tah='Tahmin et', yok='Listede böyle bir ülke yok.', var='Bu ülkeyi zaten denedin.', kalan='Kalan tahmin: {n}', i=['Vize: bu ülkeye giderken', 'Priz ve acil numara', 'Haritadaki şekli', 'Gezilecek yerlerinden ikisi', 'Bir yer daha ve ilk harfi'],
-    d=dict(s='serbest dolaşım', v='vizesiz', k='kapıda vize', o='ön izin', e='e-vize', c='koşullu e-vize', x='vize gerekli', z='özel durum'), pas='{c} pasaportu', acil='Acil numara', priz='Priz', harf='İlk harf', kazan='Bildin!', kay='Bugünkü ülke:', git='{u} sayfasına git', yarin='Yeni ülke gece yarısı gelir.', seri='Seri', oyun='Oynanan', bil='Bilinen', pay='Sonucu paylaş', kop='Kopyalandı', dog='Doğru', hata='Oyun yüklenemedi, sayfayı yenile.', ad='VeroTrip günün ülkesi')),
+    d=dict(s='serbest dolaşım', v='vizesiz', k='kapıda vize', o='ön izin', e='e-vize', c='koşullu e-vize', x='vize gerekli', z='özel durum'), pas='{c} pasaportu', acil='Acil numara', priz='Priz', harf='İlk harf', kazan='Bildin!', kay='Bugünkü ülke:', git='{u} sayfasına git', yarin='Yeni ülke gece yarısı gelir.', seri='Seri', oyun='Oynanan', bil='Bilinen', pay='Sonucu paylaş', kop='Kopyalandı', dog='Doğru', hata='Oyun yüklenemedi, sayfayı yenileyin.', ad='VeroTrip günün ülkesi')),
 'en': dict(title='Country of the Day: Daily Country Quiz | VeroTrip', baslik='Country of the day', ana='Home', desc='One country a day, six guesses. Clues come from visa rules, plug types, the map outline and places to visit. Free, no sign-up, share your result.',
   lede='A new country every day. You have six guesses. After each wrong guess you see the distance, the direction and a new clue.', sb='How to play',
   sss=[('Where do the clues come from?', 'From our country pages. Visa rules, plug types and emergency numbers are listed there with their sources.'),

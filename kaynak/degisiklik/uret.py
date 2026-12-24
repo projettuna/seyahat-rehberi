@@ -50,7 +50,7 @@ for f in sorted(glob.glob('veri/rotalar/??.json')):
     for p, v in sorted((d.get('pasaportlar') or {}).items()):
         if not isinstance(v, dict) or p == 'MP' or (h, p) == ('TR', 'CY'): continue  # MP ayrı pasaport vermez; TR-CY'de o gün biten sınırda vizedir, e-vize yeni kural değil
         bit = v.get('gecerli_bitis') or EK.get((h, p)); bas = v.get('gecerli_baslangic')
-        if (h, p) in EK and '2027' not in (v.get('not') or {}).get('en', ''): raise SystemExit('%s-%s notu değişmiş, EK listesine bak' % (h, p))
+        if (h, p) in EK and '2027' not in (v.get('not') or {}).get('en', ''): raise SystemExit('%s-%s notu değişmiş, EK listesine bakın' % (h, p))
         if not bit and not bas: continue
         n = v.get('not') or {}
         if set(D11) - set(n):  # Türkiye'nin MFA notları yalnız TR+EN; başlangıç kaydında genel cümle yazılır, bitiş kaydı not olmadan girmez

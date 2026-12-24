@@ -66,20 +66,20 @@ def notlar(diller):
     if eksik: print('UYARI: çevirisi olmayan not', eksik)
 
 T = {
-'tr': dict(baslik="Pasaportumla vizesiz nereye gidebilirim? Vize haritası", title="Vizesiz Gidilen Ülkeler Haritası: Pasaportunu Seç | VeroTrip",
-  desc="Pasaportunu seç, dünya haritası vizesiz, kapıda vize, e-vize ve vize gereken ülkelere göre boyansın. Resmî kaynaklı vize verisi, ücretsiz.",
+'tr': dict(baslik="Pasaportumla vizesiz nereye gidebilirim? Vize haritası", title="Vizesiz Gidilen Ülkeler Haritası: Pasaportunuzu Seçin | VeroTrip",
+  desc="Pasaportunuzu seçin, dünya haritası vizesiz, kapıda vize, e-vize ve vize gereken ülkelere göre boyansın. Resmî kaynaklı vize verisi, ücretsiz.",
   ana="Ana sayfa",
-  lede="Pasaportunu seç: harita, gidebileceğin ülkeleri <b>vizesiz</b>, <b>kapıda vize</b>, <b>e-vize / önceden izin</b> ve <b>vize gerekli</b> diye boyar. Bir ülkeye dokununca ayrıntısını ve o ülkenin rehber sayfasını görürsün.",
-  ui=dict(sec="Pasaport", secin="Pasaportunu seç", durum=dict(s="Serbest dolaşım", v="Vizesiz", k="Kapıda vize", o="Önceden elektronik izin (ETA/ESTA vb.)", e="E-vize", c="Koşullu e-vize", x="Vize gerekli", z="Özel durum", n="Verimiz yok"),
+  lede="Pasaportunuzu seçin: harita, gidebileceğiniz ülkeleri <b>vizesiz</b>, <b>kapıda vize</b>, <b>e-vize / önceden izin</b> ve <b>vize gerekli</b> diye boyar. Bir ülkeye dokununca ayrıntısını ve o ülkenin rehber sayfasını görürsünüz.",
+  ui=dict(sec="Pasaport", secin="Pasaportunuzu seçin", durum=dict(s="Serbest dolaşım", v="Vizesiz", k="Kapıda vize", o="Önceden elektronik izin (ETA/ESTA vb.)", e="E-vize", c="Koşullu e-vize", x="Vize gerekli", z="Özel durum", n="Verimiz yok"),
     sure="Kalış süresi", yil="1 yıl", rehber="Ülke sayfası ve resmî kaynak", paylas="Bağlantıyı paylaş", kopya="Bağlantı kopyalandı", yuk="Harita yükleniyor…",
     ozet="{p} pasaportu: {v} ülkeye vizesiz ya da serbest dolaşımla, {k} ülkeye kapıda vize, {e} ülkeye e-vize/önceden izinle gidebilir; {x} ülke vize ister. {n} ülkede henüz doğrulanmış verimiz yok.",
-    liste="Ülke listesi", bos="Haritada bir ülkeye dokun.", veriYok="Bu ülke için bu pasaportla doğrulanmış verimiz yok. Gitmeden önce ülkenin resmî vize sayfasına bak.", kontrol="Veri son kontrol"),
-  bolumler=[("Renkler ne anlama geliyor?", ["<b>Vizesiz / serbest dolaşım:</b> pasaportunla (bazen kimlik kartınla) vize almadan girersin; kalış süresi sınırlıdır. <b>Kapıda vize:</b> vizeyi varışta sınırda alırsın. <b>E-vize / önceden izin:</b> yola çıkmadan internetten başvurursun (ör. ABD ESTA, Birleşik Krallık ETA). <b>Vize gerekli:</b> konsolosluk ya da vize merkezi üzerinden önceden vize almalısın.",
-      "Gri ülkeler için bu pasaportla doğrulanmış verimiz henüz yok; boşluğu tahminle doldurmuyoruz. O ülkeye gitmeden önce ülkenin resmî vize kaynağına bak."]),
+    liste="Ülke listesi", bos="Haritada bir ülkeye dokunun.", veriYok="Bu ülke için bu pasaportla doğrulanmış verimiz yok. Gitmeden önce ülkenin resmî vize sayfasına bakın.", kontrol="Veri son kontrol"),
+  bolumler=[("Renkler ne anlama geliyor?", ["<b>Vizesiz / serbest dolaşım:</b> pasaportunuzla (bazen kimlik kartınızla) vize almadan girersiniz; kalış süresi sınırlıdır. <b>Kapıda vize:</b> vizeyi varışta sınırda alırsınız. <b>E-vize / önceden izin:</b> yola çıkmadan internetten başvurursunuz (ör. ABD ESTA, Birleşik Krallık ETA). <b>Vize gerekli:</b> konsolosluk ya da vize merkezi üzerinden önceden vize almalısınız.",
+      "Gri ülkeler için bu pasaportla doğrulanmış verimiz henüz yok; boşluğu tahminle doldurmuyoruz. O ülkeye gitmeden önce ülkenin resmî vize kaynağına bakın."]),
     ("Veri nereden geliyor?", ["Haritadaki her bilgi sitemizin vize verisinden gelir: hedef ülkelerin dışişleri ve göç idaresi sayfaları, Avrupa Birliği'nin vize tüzüğü (Tüzük (AB) 2018/1806) ve resmî duyurular. Her ülkenin kaynağı ülke sayfasında yazılıdır.",
-      "Vize kuralları değişebilir; pasaportunun geçerlilik süresi, dönüş bileti, para ve sağlık şartları gibi ek koşullar olabilir. Yola çıkmadan önce mutlaka resmî kaynaktan kontrol et."])],
-  sss=[("Kapıda vize ile e-vize arasındaki fark ne?", "Kapıda vizeyi varışta sınırda alırsın. E-vizeye ise yola çıkmadan internetten başvurup onay almalısın."),
-       ("Gri ülkeler ne demek?", "Bu pasaport ve ülke için doğrulanmış verimiz henüz yok. Tahmin yürütmüyoruz; ülkenin resmî vize sayfasına bak.")],
+      "Vize kuralları değişebilir; pasaportunuzun geçerlilik süresi, dönüş bileti, para ve sağlık şartları gibi ek koşullar olabilir. Yola çıkmadan önce mutlaka resmî kaynaktan kontrol edin."])],
+  sss=[("Kapıda vize ile e-vize arasındaki fark ne?", "Kapıda vizeyi varışta sınırda alırsınız. E-vizeye ise yola çıkmadan internetten başvurup onay almalısınız."),
+       ("Gri ülkeler ne demek?", "Bu pasaport ve ülke için doğrulanmış verimiz henüz yok. Tahmin yürütmüyoruz; ülkenin resmî vize sayfasına bakın.")],
   sssb="Sık sorulanlar"),
 'en': dict(baslik="Where can I travel visa-free with my passport? Visa map", title="Visa-Free Countries Map: Pick Your Passport | VeroTrip",
   desc="Pick your passport and the world map is coloured by visa-free, visa on arrival, e-visa and visa-required countries. Visa data from official sources, free.",
@@ -99,7 +99,7 @@ T = {
 
 T = tum(T)
 BIRLIKTE = {'tr': "Farklı pasaportlarla mı gezeceksiniz? Birlikte vizesiz ülkeleri görün", 'en': "Travelling with other passports? See where you can all go visa-free"}
-INDIR = {'tr': "Bu veriyi indir (CSV, JSON)", 'en': "Download this data (CSV, JSON)"}
+INDIR = {'tr': "Bu veriyi indirin (CSV, JSON)", 'en': "Download this data (CSV, JSON)"}
 
 JS = r"""<script>(function(){
 var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;

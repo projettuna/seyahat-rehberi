@@ -11,7 +11,7 @@ D = json.load(open(f'{R}/kaynak/araclar/rehberler.json', encoding='utf-8'))
 ORT = {o['id']: o for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['aktif']}
 e = html.escape
 T = {'tr': dict(ana='Ana sayfa', hub='Gezi türüne göre rehberler', oku='Rehberi aç', ucret='Kim ne öder?', plan='3 günlük plan', toplam='Toplam ne tutar?', bil='Gitmeden bil', kay='Kaynaklar',
-                kon='Bütün fiyat ve saatler şu tarihte kontrol edildi:', sss='Sık sorulan sorular', kk='Kaynak', et='Reklam', ac='Bu bağlantılardan satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.',
+                kon='Bütün fiyat ve saatler şu tarihte kontrol edildi:', sss='Sık sorulan sorular', kk='Kaynak', et='Reklam', ac='Bu bağlantılardan satın alırsanız komisyon kazanırız; ödediğiniz fiyat değişmez.',
                 sehir='{s} şehir rehberi', dahaca='Şehrin tamamı için', diger='Diğer rehberler', otel='Otel fiyatlarını karşılaştır (Expedia)',
                 htitle='Gezi Türüne Göre Şehir Rehberleri | VeroTrip', hdesc='Çocukla Roma, çift olarak Paris, az bütçeyle Londra: gezi türüne göre 3 günlük planlar, resmî bilet kuralları ve gerçek fiyatlar.',
                 hgiris='Aynı şehir çocukla, sevgiliyle ya da az bütçeyle bambaşka gezilir. Bu rehberler tek bir gezi türünün sorularını cevaplar: kim ne öder, hangi gün ne yapılır, neyi önceden ayırtmak gerekir.'),

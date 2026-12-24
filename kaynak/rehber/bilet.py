@@ -14,7 +14,7 @@ V, = glob.glob(f'{R}/app/vt.*.js')
 s = open(V, encoding='utf-8').read()
 B, S = '/*BILET*/', '/*BILET-SON*/'
 kod = B + 'const BILET = ' + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ''';
-const BILETL = {s:{tr:"Saatli bilet: önceden ayırt",en:"Timed ticket: book ahead",de:"Zeitticket: vorab buchen",fr:"Billet horodaté : réservez à l’avance",nl:"Ticket met tijdslot: boek vooraf",es:"Entrada con hora: reserva antes",it:"Biglietto a orario: prenota prima",ru:"Билет на время: бронируйте заранее",ar:"تذكرة بموعد محدد: احجز مسبقًا",zh:"分时门票：请提前预订",ja:"時間指定チケット：事前予約を"},
+const BILETL = {s:{tr:"Saatli bilet: önceden ayırtın",en:"Timed ticket: book ahead",de:"Zeitticket: vorab buchen",fr:"Billet horodaté : réservez à l’avance",nl:"Ticket met tijdslot: boek vooraf",es:"Entrada con hora: reserve antes",it:"Biglietto a orario: prenotate prima",ru:"Билет на время: бронируйте заранее",ar:"تذكرة بموعد محدد: احجز مسبقًا",zh:"分时门票：请提前预订",ja:"時間指定チケット：事前予約を"},
   r:{tr:"Resmî bilet sayfası",en:"Official tickets",de:"Offizielle Tickets",fr:"Billetterie officielle",nl:"Officiële tickets",es:"Entradas oficiales",it:"Biglietti ufficiali",ru:"Официальные билеты",ar:"التذاكر الرسمية",zh:"官方门票",ja:"公式チケット"},
   g:{tr:"Turlar: GetYourGuide",en:"Tours: GetYourGuide",de:"Touren: GetYourGuide",fr:"Visites : GetYourGuide",nl:"Tours: GetYourGuide",es:"Tours: GetYourGuide",it:"Tour: GetYourGuide",ru:"Экскурсии: GetYourGuide",ar:"الجولات: GetYourGuide",zh:"游览：GetYourGuide",ja:"ツアー：GetYourGuide"},
   t:{tr:"Bilet: Tiqets",en:"Tickets: Tiqets",de:"Tickets: Tiqets",fr:"Billets : Tiqets",nl:"Tickets: Tiqets",es:"Entradas: Tiqets",it:"Biglietti: Tiqets",ru:"Билеты: Tiqets",ar:"التذاكر: Tiqets",zh:"门票：Tiqets",ja:"チケット：Tiqets"}};

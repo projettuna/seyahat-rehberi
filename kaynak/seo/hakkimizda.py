@@ -5,7 +5,7 @@ TR ve EN buradadır, öbür 9 dil kaynak/araclar/ceviri/<dil>.json içinden geli
 Kullanım: python3 kaynak/seo/hakkimizda.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'hakkimizda' olmalı)"""
 import html, json, os, re, sys, datetime
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'araclar'))
-from ortak import tum, D11
+from ortak import tum, D11, bicimle
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 BUGUN = datetime.date.today().isoformat()
 T = {
@@ -51,7 +51,7 @@ def yap(l):
     govde = f'<article class="seo"><nav class="seo-yol" aria-label="breadcrumb"><a href="/{l}/">{t["ana"]}</a></nav><h1>{html.escape(t["baslik"])}</h1>' + ''.join(
         f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler']) + '</article>'
     s = re.sub(r'(<div class="wrap" id="seoblok">)<article class="seo">.*?</article>', lambda m: m.group(1) + govde, s, count=1, flags=re.S)
-    os.makedirs(f'{R}/{l}/hakkimizda', exist_ok=True); open(f'{R}/{l}/hakkimizda/index.html', 'w', encoding='utf-8').write(s)
+    os.makedirs(f'{R}/{l}/hakkimizda', exist_ok=True); open(f'{R}/{l}/hakkimizda/index.html', 'w', encoding='utf-8').write(bicimle(l, s))
 for l in T: yap(l)
 sm = open(f'{R}/sitemap.xml', encoding='utf-8').read()
 alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="https://verotrip.com/{x}/hakkimizda/"/>' for x in D11)

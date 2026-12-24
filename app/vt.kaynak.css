@@ -197,7 +197,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;overflow-x:clip}
 .kalip,.kalsvt{font-size:13px;margin:6px 0}
 .kal>li{display:flex;flex-direction:column}
   .kalbd{flex:1;display:flex;flex-direction:column}
-  .kalcta{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:auto 0 6px;padding-top:10px}
+  .kalcta{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:auto 0 6px;padding-top:10px}
   .kalcta .vt-ad-tag{align-self:flex-start}.kalcta a{display:block;text-align:center;background:#e07a1f;color:#fff;font-weight:800;border-radius:10px;padding:10px 12px;text-decoration:none;}
 .cards.tools .card{display:flex;flex-direction:column;gap:4px}.cards.tools .tico svg{width:28px;height:28px}
 @media print{.zcity,.kalcta,.sthero>img{display:none!important}}
@@ -494,6 +494,15 @@ h3{font-weight:700;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.012em}
 .ppchg::before{content:"·";color:var(--muted);text-decoration:none;display:inline-block;margin-inline-end:8px}
 .ppsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .ppsel:focus-within{outline:3px solid var(--ring);outline-offset:2px}
+/* Arama sonuçlarında konu ve araç simgesi (24.12): bayrak yerinde aynı ölçü */
+#results a.hc>svg.i,.hres a.hc>svg.i{width:24px;height:24px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;justify-self:center}
+.aroner .none{padding-bottom:4px}
+/* Yerinde pasaport seçimi (O2): yazının üstünde saydam seçim kutusu */
+.ppyer{position:relative;cursor:pointer}
+.ppyer select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.ppyer:focus-within{outline:3px solid var(--ring);outline-offset:2px;border-radius:12px}
+.ppmetin{display:inline-flex;align-items:center;gap:8px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.ppmetin svg{width:14px;height:14px;flex:none}
 .pphelp{font-size:var(--t-sm);color:var(--muted);flex-basis:100%}
 .cjump{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding-block:8px}
 .cblock{scroll-margin-top:72px}
@@ -606,6 +615,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .ctop .eyebrow{font-size:14px;font-weight:500;margin-bottom:6px}
 .kpis{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(45%,230px),1fr))}
 .kpi{display:grid;gap:var(--s2);align-content:start;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--lift);padding:var(--s5);text-decoration:none;color:var(--ink);transition:transform .2s}
+.kpi[hidden]{display:none}
 .kpi:hover{transform:translateY(-2px)}
 .kpi .kl{font-size:var(--t-xs);font-weight:600;color:var(--muted)}
 .kpi b{font-family:var(--f-display);font-size:1.75rem;line-height:1;letter-spacing:-.02em}
@@ -616,6 +626,7 @@ footer#foot{font-size:var(--t-xs);color:var(--muted);max-width:80ch;line-height:
 .quote cite{display:block;margin-top:var(--s2);font-style:normal;font-size:var(--t-xs);color:var(--muted)}
 .where{background:var(--surface);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--lift);display:grid;gap:var(--s2)}
 .where[hidden]{display:none}
+html[dir=rtl] .cblock .vrs p{unicode-bidi:isolate}.vrse{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vrse .st{white-space:normal}
 .where p{margin:0} .muted{color:var(--muted);font-size:var(--t-sm)}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:48px;padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--t-sm)}
 .lrow:hover{background:var(--line)} .lrow svg{width:16px;height:16px;color:var(--muted)}
@@ -791,6 +802,10 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 /* Araçlar (18.12): dar masaüstünde yalnız simge, marka adı kesilmesin (ru/es/tr) */
 @media (min-width:1024px) and (max-width:1279px){.hnav>a[data-s="araclar"] span{display:none}.hnav>a[data-s="araclar"] svg{display:block;width:20px;height:20px}}
 @media (min-width:1024px){html[lang="ru"] .hnav>a[data-s="araclar"]{display:none}}
+@media (min-width:1024px){.hnav>a[data-s="seyahatim"]{display:none}}
+/* "Vize ve giriş" eklenince (24.12) uzun yazılı dillerde Cep rehberleri dar masaüstünde simgeye iner */
+@media (min-width:1024px) and (max-width:1279px){html[lang="ru"] .hnav>a[data-s="rehberler"] span{display:none}html[lang="ru"] .hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
+@media (min-width:1024px){html[lang="es"] .hnav>a[data-s="rehberler"] span{display:none}html[lang="es"] .hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
 .tbtn .car{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
 .tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .tools{position:relative}
@@ -808,7 +823,7 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .hburger{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--surface-2);color:var(--ink);cursor:pointer;position:relative;z-index:60}
   .hburger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
   .hnav{display:none}
-  body.navopen{overflow:hidden}
+  html:has(body.navopen){overflow:hidden}/* body üstünde olunca yapışık üst çubuk ve Kapat düğmesi ekrandan çıkıyordu (24.12.2026) */
   body.navopen .vt-cz{display:none!important}
   body.navopen .top{backdrop-filter:none;-webkit-backdrop-filter:none}
   body.navopen .hnav{display:flex;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;background:var(--surface);padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
@@ -1483,7 +1498,7 @@ body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}
 .kyb[aria-pressed="true"]{border-color:currentColor}
 .kybx{margin:18px 0;padding:16px 18px;border:1px solid var(--line,#c9d6df);border-radius:var(--r-m,16px);background:var(--surface,#fff)}.kybx[hidden]{display:none}
 .kybx h3{margin:0 0 6px}.kybx .kys{margin:10px 0 2px;font-weight:600}.kybx ul{list-style:none;margin:0;padding:0}
-.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
+.kybx li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--line,#e3ebf0)}.kybx li span{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.kybx li a{font-size:14px;display:inline-flex;align-items:center;min-height:32px}
 .kybx li button{font:inherit;font-size:20px;line-height:1;width:36px;height:36px;border:0;background:transparent;color:inherit;cursor:pointer}
 .kya{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 6px}
 @media print{.kyp,.kya,.kybx li button{display:none}}
@@ -1615,3 +1630,37 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-wi
 .arac .satir>div{min-width:0}
 /* iPhone, yazısı 16 px'ten küçük kutuya dokununca sayfayı yakınlaştırır */
 @media (max-width:1023px),(pointer:coarse){.top .hsearch input,#sitelang,.cicsf input{font-size:16px!important}}
+
+/* Tasarım denetimi düzeltmeleri (24.12.2026) */
+button.gateb{border:0;cursor:pointer;font-family:var(--f-body);width:100%}  /* Ü2 */
+:where(.arac,.statik .seo) :where(p,li,td,span)>a{padding-block:4px}  /* Ü5: satır düzeni değişmeden dokunma alanı en az 24 px */
+/* küçük 10: 360 px telefonda uzun kelimeli (de, ru, nl) "nerede kalınır" tablosu kartın dışına taşıyordu */
+.kaltab table{table-layout:fixed}.kaltab td,.kaltab th{overflow-wrap:anywhere;hyphens:auto}
+/* O5: telefonda sayfa kaydırılınca üst çubuk tek satır (logo, arama, menü); pasaport satırı sayfanın başında */
+@media (max-width:719px){
+ body.kis:not(.navopen) .top :is(.ppchip,.bsl){display:none!important}
+ body.kis:not(.navopen) .top>.wrap{padding-block:4px!important}
+ body.kis:not(.navopen) .top .brand :is(.mark,.mark svg){width:36px;height:36px}
+}
+body.navopen .top{margin-bottom:0!important}
+.zcity>li[hidden]{display:none}#clst [hidden]{display:none!important}#clst .search{margin:0 0 12px}#clst .clr{margin-bottom:16px}#clmore{margin-top:16px}
+@media (max-width:719px){#clst .clr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--s3));padding-inline:var(--s3)}#clst .clr button{flex:none}}
+.i60t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px;font-size:14.5px;color:var(--muted)}.i60t b{color:var(--ink)}#view>.stprat{margin-top:16px}.i60t .cvzj{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+/* Altbilgide sosyal hesaplar (24.12) */
+.foot nav .fsos{display:flex;gap:8px;grid-column:1/-1}
+.foot nav .fsos a{display:grid;place-items:center;place-content:center;padding:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12)}
+.foot nav .fsos a:hover,.foot nav .fsos a:focus-visible{background:rgba(255,255,255,.24)}
+.foot nav .fsos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Telefonda "Nerede kalınır" açık gelir: ilk semt kartı görünür, gerisi düğmeyle (24.12, T2) */
+.kaldaha{display:none}
+.katli .kal:not(.tum)>li:nth-child(n+2){display:none}
+.katli .kaldaha{display:flex;justify-content:center;width:100%;margin-top:12px;border:0;cursor:pointer;font-family:var(--f-body)}
+@media print{.katli .kal:not(.tum)>li:nth-child(n+2){display:revert}.katli .kaldaha{display:none}}
+.aracnot{margin:14px 0 0}
+/* Araç sayfaları açılırken zıplamasın (24.12, canlı kontrol): baştan yazılan metin (.modon) dururken yerleşim çerçeveliyle aynı, çerçeve onun yerinde görünmeden yüklenir */
+body:has(#modhost .modon) main{padding-block:0;gap:0}
+body:has(#modhost .modon) .wrap.modwrap{max-width:none;padding:0;position:relative}
+#modhost .modon{min-height:70vh}
+.modwrap:has(.modon) .frame{position:absolute;inset-inline:0;top:0;visibility:hidden}
+/* Tek ülkenin Türkiye vizesi sayfası: metni HTML'de, boş görünüm için yer ayrılmaz */
+body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px}

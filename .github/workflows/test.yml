@@ -20,12 +20,13 @@ concurrency:
   group: "islev-testi-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, github.event_name) }}"
   cancel-in-progress: ${{ github.event_name != 'schedule' }}   # gece turu iptal edilmez
 jobs:
-  # Tam tur (main'e push, gece 05:20, elle): tek iş, 11 dil sırayla; başarısızsa issue açar.
+  # Tam tur (gece 05:20, elle): 11 dil sırayla; sonucu tam-rapor işi issue'ya yazar.
   # 7.12: push'ta tam tur yok (yaklaşık 10 dakikada bir gelen push'lar 45+ dakikalık turu hep kesiyordu); push'ta yalnız duman testi.
+  # 24.12: PDF üretimi (1.302 PDF, ~35 dk) ayrı tam-pdf işine taşındı; aynı iş içindeyken tur 75 dk sınırında iptal oluyor, çapraz kontrol hiç koşmuyordu.
   tam-tur:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -44,7 +45,9 @@ jobs:
           set +e
           node kaynak/test/site-test.js; k1=$?
           node kaynak/test/duzen-test.js; k2=$?
-          BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k4=$?; tail -1 pdf.log
+          # PDF'lerin kendisini tam-pdf işi üretip sınar; çapraz kontrol yalnız sayfadaki PDF bağlantılarını beklenen listeye göre denetler (PR'daki gibi)
+          LISTE=1 node kaynak/rehber/pdf-uret.js > pdf-liste.txt || { echo "PDF listesi alınamadı"; exit 1; }
+          while read -r f; do mkdir -p "$(dirname "$f")" && : > "$f"; done < pdf-liste.txt
           # Çapraz kontrol: pasaport × sayfa değişmezleri, tam turda 11 dilin hepsi
           DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/capraz-test.js > capraz.log 2>&1; k3=$?; tail -1 capraz.log
           node kaynak/test/bayat-veri-test.js; k5=$?
@@ -57,28 +60,75 @@ jobs:
           node kaynak/test/arayuz-dil-test.js || k5=1
           node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
           node kaynak/test/metin-test.js || k5=1
-          echo "kod=$(( k1 || k2 || k3 || k4 || k5 ))" >> "$GITHUB_OUTPUT"
+          TAM=1 node kaynak/test/varis-test.js || k5=1
           cat test-sonuc.md duzen-sonuc.md capraz-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: test-sonuc, path: "*-sonuc.*", retention-days: 14 }
+
+  # Gece turunun PDF'leri: yayındaki gibi hepsi, üç parçada yan yana; biri bile üretilemezse kırmızı.
+  tam-pdf:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - name: Playwright kur
+        run: |
+          npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: PDF üret
+        env: { PDF_PARCA: "${{ matrix.parca }}" }
+        run: |
+          node kaynak/yayin/ad-hash.js || exit 1
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          BASE=http://localhost:8765 node kaynak/rehber/pdf-uret.js > pdf.log 2>&1; k=$?; tail -5 pdf.log; tail -1 pdf.log >> "$GITHUB_STEP_SUMMARY"; exit $k
+
+  # Gece turunun sonucu: iki iş de "success" değilse issue açılır/güncellenir. İptal ya da zaman aşımı açıkça yazılır, "geçti" sayılmaz.
+  tam-rapor:
+    if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: [tam-tur, tam-pdf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        continue-on-error: true
+        with: { name: test-sonuc }
       - name: Issue aç / kapat
-        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          KOD: ${{ steps.t.outputs.kod }}
+          TUR: ${{ needs.tam-tur.result }}
+          PDF: ${{ needs.tam-pdf.result }}
         run: |
           t="İşlev testi başarısız (otomatik)"
           n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [ "$KOD" != "0" ]; then
-            body=$(printf '%s\n\n%s\n\n%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 30000)" "$(head -c 12000 duzen-sonuc.md)" "$(sed -n '1,/^### Uyar/p' capraz-sonuc.md | head -c 15000)" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
-            if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$body"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"; fi
-            exit 1
-          elif [ -n "$n" ]; then
-            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Tüm testler geçti: $link"
+          echo "tam-tur: $TUR · tam-pdf: $PDF" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TUR" = success ] && [ "$PDF" = success ]; then
+            [ -n "$n" ] && gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Tüm testler geçti (tam tur ve PDF'ler): $link"
+            exit 0
           fi
+          durum() { case "$1" in success) echo "geçti";; failure) echo "**kırmızı**";; cancelled) echo "**İPTAL / ZAMAN AŞIMI: sonuç yok, geçti sayılmaz**";; *) echo "**$1: sonuç yok, geçti sayılmaz**";; esac; }
+          bas=$(printf '## Gece tam turu: BAŞARISIZ\n\n- Tam tur (site, düzen, çapraz 11 dil, ek testler): %s\n- PDF üretimi: %s\n' "$(durum "$TUR")" "$(durum "$PDF")")
+          if [ "$TUR" != success ] && [ "$TUR" != failure ]; then
+            bas="$bas"$'\n'"Tam tur yarıda kaldı: aşağıdaki dosyalar varsa bile eksik ya da önceki adımlardan kalmadır."
+          fi
+          ek=""
+          [ -f test-sonuc.md ] && ek="$ek"$'\n\n'"$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 30000)"
+          [ -f duzen-sonuc.md ] && ek="$ek"$'\n\n'"$(head -c 12000 duzen-sonuc.md)"
+          [ -f capraz-sonuc.md ] && ek="$ek"$'\n\n'"$(sed -n '1,/^### Uyar/p' capraz-sonuc.md | head -c 15000)" || ek="$ek"$'\n\n'"Çapraz kontrol sonucu yok (koşmadı)."
+          body=$(printf '%s%s\n\nÇalıştırma: %s\nTetikleyen: %s %s' "$bas" "$ek" "$link" "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:7}")
+          if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "$body"; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"; fi
+          exit 1
 
   # Duman testi (main'e push): TR ve AR ile özellik testleri ve tarama, birkaç dakika. Tam kapsam gece turunda.
   duman:
@@ -196,9 +246,11 @@ jobs:
             node kaynak/test/arac-sayfa-test.js > arac.log 2>&1; k12=$?; cat arac.log; cat arac.log >> "$GITHUB_STEP_SUMMARY"
             # Arayüz dili (Duet 23.12): vize verisi inerken "yükleniyor", ülke adı kalıpları, Arapça künye yönü, priz açıklaması ve kaynak dili (11 dil)
             node kaynak/test/arayuz-dil-test.js > arayuz.log 2>&1; k14=$?; cat arayuz.log; cat arayuz.log >> "$GITHUB_STEP_SUMMARY"
+            # Giriş formları (24.12): form isteyen her ülkenin sayfasında ve tarih özetinde form var, muaf pasaporta görünmez
+            node kaynak/test/varis-test.js > varis.log 2>&1; k15=$?; cat varis.log; cat varis.log >> "$GITHUB_STEP_SUMMARY"
             # SEO taraması (23.12): yayındaki hâliyle bütün sayfalar, 11 dilin hepsi açıkmış gibi: başlık, açıklama, canonical, hreflang, yapısal veri. Ağacı değiştirir, bu yüzden sonda.
             DIZIN_ACIK=de,fr,nl,es,it,ru,ar,zh,ja node kaynak/seo/dizin.js . > seo.log 2>&1 && python3 kaynak/seo/tarama.py . >> seo.log 2>&1; k13=$?; cat seo.log; cat seo.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 )) ;;
+            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

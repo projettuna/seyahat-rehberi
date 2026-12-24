@@ -4,16 +4,16 @@
 (function(G){
 // Bildirim metinleri (11 dil). {c} ülke, {n} gün.
 const NT = {
-  tr:{hv:"{c}: havalimanına gitme vakti", hb:"Havalimanında olmanız gereken en geç saat: {t}.", s7:"{c}: yolculuğa {n} gün kaldı", s1:"{c}: yarın yola çıkıyorsunuz", sb:"Vize, belge, hava ve grev uyarılarını gözden geçirin.", nw:"{c}: yeni resmi değişiklik"},
+  tr:{hv:"{c}: havalimanına gitme vakti", hb:"Havalimanında olmanız gereken en geç saat: {t}.", s7:"{c}: yolculuğa {n} gün kaldı", s1:"{c}: yarın yola çıkıyorsunuz", sb:"Vize, belge, hava ve grev uyarılarını gözden geçirin.", nw:"{c}: yeni resmî değişiklik"},
   en:{hv:"{c}: time to head to the airport", hb:"Be at the airport by {t}.", s7:"{c}: {n} days to go", s1:"{c}: you leave tomorrow", sb:"Review visa, documents, weather and strike alerts.", nw:"{c}: new official change"},
   de:{hv:"{c}: Zeit, zum Flughafen zu fahren", hb:"Spätestens um {t} am Flughafen sein.", s7:"{c}: noch {n} Tage", s1:"{c}: morgen geht es los", sb:"Prüfen Sie Visum, Unterlagen, Wetter- und Streikwarnungen.", nw:"{c}: neue amtliche Änderung"},
-  fr:{hv:"{c} : il est temps de partir à l'aéroport", hb:"Soyez à l'aéroport à {t} au plus tard.", s7:"{c} : J-{n}", s1:"{c} : départ demain", sb:"Vérifiez visa, documents, alertes météo et grèves.", nw:"{c} : nouveau changement officiel"},
+  fr:{hv:"{c} : il est temps de partir à l'aéroport", hb:"Soyez à l'aéroport à {t} au plus tard.", s7:"{c} : J-{n}", s1:"{c} : départ demain", sb:"Vérifiez visa, documents, alertes météo et grèves.", nw:"{c} : nouveau changement officiel"},
   nl:{hv:"{c}: tijd om naar de luchthaven te gaan", hb:"Uiterlijk om {t} op de luchthaven zijn.", s7:"{c}: nog {n} dagen", s1:"{c}: morgen vertrekt u", sb:"Controleer visum, documenten, weer- en stakingswaarschuwingen.", nw:"{c}: nieuwe officiële wijziging"},
   es:{hv:"{c}: hora de ir al aeropuerto", hb:"Esté en el aeropuerto a las {t} como tarde.", s7:"{c}: faltan {n} días", s1:"{c}: sale mañana", sb:"Revise visado, documentos y avisos de meteorología y huelgas.", nw:"{c}: nuevo cambio oficial"},
-  it:{hv:"{c}: è ora di andare in aeroporto", hb:"Sii in aeroporto entro le {t}.", s7:"{c}: mancano {n} giorni", s1:"{c}: parti domani", sb:"Controlla visto, documenti, allerte meteo e scioperi.", nw:"{c}: nuova modifica ufficiale"},
+  it:{hv:"{c}: è ora di andare in aeroporto", hb:"Sii in aeroporto entro le {t}.", s7:"{c}: mancano {n} giorni", s1:"{c}: partite domani", sb:"Controllate visto, documenti, allerte meteo e scioperi.", nw:"{c}: nuova modifica ufficiale"},
   ru:{hv:"{c}: пора ехать в аэропорт", hb:"Будьте в аэропорту не позднее {t}.", s7:"{c}: осталось дней: {n}", s1:"{c}: отъезд завтра", sb:"Проверьте визу, документы, предупреждения о погоде и забастовках.", nw:"{c}: новое официальное изменение"},
   ar:{hv:"{c}: حان وقت التوجه إلى المطار", hb:"كن في المطار في موعد أقصاه {t}.", s7:"{c}: باقٍ {n} يوم", s1:"{c}: تسافر غدًا", sb:"راجع التأشيرة والوثائق وتحذيرات الطقس والإضرابات.", nw:"{c}: تغيير رسمي جديد"},
-  zh:{hv:"{c}：该出发去机场了", hb:"最晚 {t} 到达机场。", s7:"{c}：还有 {n} 天出发", s1:"{c}：明天出发", sb:"请查看签证、证件、天气和罢工提醒。", nw:"{c}：新的官方变更"},
+  zh:{hv:"{c}：该出发去机场了", hb:"最晚{t}到达机场。", s7:"{c}：还有{n}天出发", s1:"{c}：明天出发", sb:"请查看签证、证件、天气和罢工提醒。", nw:"{c}：新的官方变更"},
   ja:{hv:"{c}：空港へ向かう時間です", hb:"遅くとも{t}までに空港へ。", s7:"{c}：出発まであと {n} 日", s1:"{c}：明日出発", sb:"ビザ、書類、天気とストライキの情報を確認してください。", nw:"{c}：新しい公式の変更"}
 };
 const fill = (s, o) => Object.entries(o).reduce((a, [k, v]) => a.split("{" + k + "}").join(v), s);

@@ -2,7 +2,8 @@
  "_not": "Hukuk departmanı. Kaynak: hukuk/kaynak/*.py, yap.py ile üretilir; elle düzenleme. Bağlayıcı metin Türkçedir.",
  "guncelleme": "2026-12-05",
  "guncelleme_sayfa": {
-  "gizlilik": "2026-12-22"
+  "gizlilik": "2026-12-22",
+  "kosullar": "2026-12-24"
  },
  "kunye_veri": {
   "ad": "Tuna Coşkun",
@@ -143,7 +144,7 @@
     [
      "6. Fikri haklar ve kaynaklar",
      [
-      "VeroTrip adı, logosu, tasarımı ve özgün metinleri VeroTrip'e aittir. Kaynak göstererek ve bağlantı vererek kısa alıntı yapabilirsiniz; içeriğin toplu olarak kopyalanması, otomatik olarak toplanması veya yeniden yayımlanması için önce yazılı izin alın.",
+      "VeroTrip adı, logosu, tasarımı ve özgün metinleri VeroTrip'e aittir. Kaynak göstererek ve bağlantı vererek kısa alıntı yapabilirsiniz; içeriğin toplu olarak kopyalanması, otomatik olarak toplanması veya yeniden yayımlanması için önce yazılı izin alın. İstisna: açık veri olarak yayımladığımız ülke rehberi ve vize verileri CC BY 4.0 lisansına tabidir; VeroTrip'i kaynak göstererek izin almadan kopyalayabilir ve yeniden kullanabilirsiniz.",
       "Resmî kurumlardan alınan metin ve veriler, kaynağı ve bağlantısı belirtilerek kullanılır; bu içeriklerin hakları ilgili kurumlara aittir. Avrupa Komisyonu ve Eurostat verileri, Komisyonun yeniden kullanım kurallarına (2011/833/AB) göre kaynak gösterilerek kullanılır. Ülke bayrakları flag-icons projesinden MIT lisansıyla alınmıştır. Kurum logolarını kullanmayız."
      ]
     ],
@@ -300,7 +301,7 @@
     [
      "6. Intellectual property and sources",
      [
-      "The VeroTrip name, logo, design and original texts belong to VeroTrip. You may quote short extracts with attribution and a link; ask for written permission before bulk copying, automated collection or republishing of the content.",
+      "The VeroTrip name, logo, design and original texts belong to VeroTrip. You may quote short extracts with attribution and a link; ask for written permission before bulk copying, automated collection or republishing of the content. Exception: the country guide and visa data we publish as open data are under the CC BY 4.0 licence; you may copy and reuse them without asking, as long as you credit VeroTrip.",
       "Texts and data from official bodies are used with their source and a link; the rights in them belong to those bodies. European Commission and Eurostat data are reused with attribution under the Commission's reuse rules (Decision 2011/833/EU). Country flags come from the flag-icons project under the MIT licence. We do not use official bodies' logos."
      ]
     ],
@@ -457,7 +458,7 @@
     [
      "6. Geistiges Eigentum und Quellen",
      [
-      "Name, Logo, Gestaltung und eigene Texte von VeroTrip gehören VeroTrip. Kurze Zitate mit Quellenangabe und Link sind erlaubt; für massenhaftes Kopieren, automatisiertes Auslesen oder Wiederveröffentlichen holen Sie bitte vorher eine schriftliche Erlaubnis ein.",
+      "Name, Logo, Gestaltung und eigene Texte von VeroTrip gehören VeroTrip. Kurze Zitate mit Quellenangabe und Link sind erlaubt; für massenhaftes Kopieren, automatisiertes Auslesen oder Wiederveröffentlichen holen Sie bitte vorher eine schriftliche Erlaubnis ein. Ausnahme: Die Länder- und Visadaten, die wir als offene Daten veröffentlichen, stehen unter der Lizenz CC BY 4.0; Sie dürfen sie ohne Rückfrage kopieren und weiterverwenden, wenn Sie VeroTrip als Quelle nennen.",
       "Texte und Daten von Behörden werden mit Quelle und Link verwendet; die Rechte daran liegen bei diesen Stellen. Daten der Europäischen Kommission und von Eurostat werden nach den Weiterverwendungsregeln der Kommission (Beschluss 2011/833/EU) mit Quellenangabe genutzt. Länderflaggen stammen aus dem Projekt flag-icons (MIT-Lizenz). Wir verwenden keine Logos von Behörden."
      ]
     ],
@@ -614,7 +615,7 @@
     [
      "6. Propriété intellectuelle et sources",
      [
-      "Le nom, le logo, la conception et les textes originaux de VeroTrip appartiennent à VeroTrip. Vous pouvez citer de courts extraits avec la source et un lien ; demandez une autorisation écrite avant toute copie en masse, collecte automatisée ou republication.",
+      "Le nom, le logo, la conception et les textes originaux de VeroTrip appartiennent à VeroTrip. Vous pouvez citer de courts extraits avec la source et un lien ; demandez une autorisation écrite avant toute copie en masse, collecte automatisée ou republication. Exception : les données des guides pays et des visas que nous publions en données ouvertes sont sous licence CC BY 4.0 ; vous pouvez les copier et les réutiliser sans autorisation, à condition de citer VeroTrip.",
       "Les textes et données d’organismes officiels sont utilisés avec leur source et un lien ; les droits appartiennent à ces organismes. Les données de la Commission européenne et d’Eurostat sont réutilisées avec mention de la source conformément aux règles de réutilisation de la Commission (décision 2011/833/UE). Les drapeaux proviennent du projet flag-icons sous licence MIT. Nous n’utilisons pas les logos d’organismes officiels."
      ]
     ],
@@ -685,7 +686,7 @@
      [
       "Taal, thema en cookiekeuze worden in de lokale opslag van uw browser bewaard. Reizen, vinkjes en toestemmingen in \"Mijn reizen\" worden alleen op uw apparaat (IndexedDB) opgeslagen en niet naar onze server gestuurd. Staat u locatie toe, dan wordt die op uw apparaat alleen gebruikt om uw land te bepalen en niet opgeslagen. U kunt deze gegevens altijd wissen via uw browsergegevens of de wisknop in \"Mijn reizen\".",
       "Uw paspoort- en van-naar-keuze op de startpagina wordt alleen in uw browser (localStorage) opgeslagen en niet naar ons verzonden. De startpagina gebruikt uw locatie niet; de locatie wordt alleen in Mijn reizen gebruikt, als u dat toestaat, op uw apparaat om het land te bepalen waar u bent, en wordt niet opgeslagen. U kunt dit verwijderen door uw browsergegevens te wissen. Ook de naam die u op de startpagina kunt invullen en de gekozen reisdata blijven alleen in uw browser. Enige uitzondering: als u het formulier \"Fout melden\" verstuurt, wordt het gekozen paspoort meegestuurd (sectie 4).",
-      "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer je het kaartgedeelte bereikt, worden je IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "De routekaart laadt kaartafbeeldingen van servers van de OpenStreetMap Foundation (Verenigd Koninkrijk). Wanneer u het kaartgedeelte bereikt, worden uw IP-adres en browsergegevens uitsluitend naar de OSMF gestuurd om deze afbeeldingen te tonen; er worden geen cookies gebruikt. Details: privacybeleid van de OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "De functie \"Reis aan agenda toevoegen\" maakt het agendabestand (.ics) met de gekozen datums en herinneringen volledig in uw browser en downloadt het naar uw apparaat. Deze gegevens worden niet naar ons verzonden of opgeslagen; u kunt het bestand op elk moment verwijderen."
      ]
     ],
@@ -771,7 +772,7 @@
     [
      "6. Intellectueel eigendom en bronnen",
      [
-      "Naam, logo, ontwerp en eigen teksten van VeroTrip behoren toe aan VeroTrip. Korte citaten met bron en link zijn toegestaan; vraag schriftelijk toestemming voor massaal kopiëren, geautomatiseerd verzamelen of herpubliceren.",
+      "Naam, logo, ontwerp en eigen teksten van VeroTrip behoren toe aan VeroTrip. Korte citaten met bron en link zijn toegestaan; vraag schriftelijk toestemming voor massaal kopiëren, geautomatiseerd verzamelen of herpubliceren. Uitzondering: de landen- en visumgegevens die wij als open data publiceren, vallen onder de licentie CC BY 4.0; u mag ze zonder toestemming kopiëren en hergebruiken, mits u VeroTrip als bron vermeldt.",
       "Teksten en gegevens van officiële instanties worden gebruikt met bron en link; de rechten berusten bij die instanties. Gegevens van de Europese Commissie en Eurostat worden met bronvermelding hergebruikt volgens de hergebruikregels van de Commissie (Besluit 2011/833/EU). Vlaggen komen van het project flag-icons onder de MIT-licentie. We gebruiken geen logo’s van officiële instanties."
      ]
     ],
@@ -842,7 +843,7 @@
      [
       "Su idioma, tema y elección de cookies se guardan en el almacenamiento local del navegador. Los viajes, marcas y consentimientos que introduce en «Mis viajes» se guardan solo en su dispositivo (IndexedDB) y no se envían a nuestro servidor. Si permite la ubicación, se usa en su dispositivo solo para saber en qué país está y no se guarda. Puede borrar esta información en cualquier momento borrando los datos del navegador o con el botón de borrado de «Mis viajes».",
       "Su selección de pasaporte y de origen y destino en la página de inicio se guarda solo en su navegador (localStorage) y no se nos envía. La página de inicio no utiliza su ubicación; la ubicación solo se usa en Mis viajes, si lo permite, en su dispositivo para saber en qué país se encuentra, y no se guarda. Puede eliminarla borrando los datos del navegador. El nombre que puede escribir en la página de inicio y las fechas de viaje que elija también se quedan solo en su navegador. Única excepción: si envía el formulario «Informar de un error», se incluye el pasaporte seleccionado (sección 4).",
-      "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, tu dirección IP y la información de tu navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "El mapa de rutas carga imágenes desde servidores de la OpenStreetMap Foundation (Reino Unido). Al llegar a la sección del mapa, su dirección IP y la información de su navegador se envían a la OSMF únicamente para mostrar estas imágenes; no se usan cookies. Detalles: política de privacidad de la OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
       "La función «Añadir mi viaje al calendario» crea el archivo de calendario (.ics) con las fechas y recordatorios elegidos íntegramente en su navegador y lo descarga en su dispositivo. Esta información no se nos envía ni se guarda; puede eliminar el archivo en cualquier momento."
      ]
     ],
@@ -928,7 +929,7 @@
     [
      "6. Propiedad intelectual y fuentes",
      [
-      "El nombre, logotipo, diseño y textos originales de VeroTrip pertenecen a VeroTrip. Puede citar fragmentos breves indicando la fuente con enlace; pida permiso por escrito antes de copiar de forma masiva, recopilar automáticamente o republicar el contenido.",
+      "El nombre, logotipo, diseño y textos originales de VeroTrip pertenecen a VeroTrip. Puede citar fragmentos breves indicando la fuente con enlace; pida permiso por escrito antes de copiar de forma masiva, recopilar automáticamente o republicar el contenido. Excepción: los datos de las guías de países y de visados que publicamos como datos abiertos tienen licencia CC BY 4.0; puede copiarlos y reutilizarlos sin pedir permiso si cita a VeroTrip como fuente.",
       "Los textos y datos de organismos oficiales se usan con su fuente y enlace; los derechos pertenecen a dichos organismos. Los datos de la Comisión Europea y Eurostat se reutilizan citando la fuente según las normas de reutilización de la Comisión (Decisión 2011/833/UE). Las banderas proceden del proyecto flag-icons con licencia MIT. No usamos logotipos de organismos oficiales."
      ]
     ],
@@ -965,7 +966,7 @@
   "ceviri_notu": "Traduzione a scopo informativo. In caso di divergenza prevale il testo turco.",
   "gizlilik": {
    "baslik": "Privacy e dati personali",
-   "desc": "Quali dati personali tratta VeroTrip, per quali finalità e con quale base giuridica, chi li riceve e i suoi diritti secondo la legge turca (KVKK) e il GDPR.",
+   "desc": "Quali dati personali tratta VeroTrip, per quali finalità e con quale base giuridica, chi li riceve e i vostri diritti secondo la legge turca (KVKK) e il GDPR.",
    "bolumler": [
     [
      "Titolare del trattamento",
@@ -977,11 +978,11 @@
     [
      "In breve",
      [
-      "Per usare il sito non servono account, nome o e-mail. Non usiamo cookie di misurazione senza il suo consenso, non usiamo alcun cookie pubblicitario e non vendiamo i suoi dati."
+      "Per usare il sito non servono account, nome o e-mail. Non usiamo cookie di misurazione senza il vostro consenso, non usiamo alcun cookie pubblicitario e non vendiamo i vostri dati."
      ]
     ],
     [
-     "1. Quando visita il sito (log di hosting)",
+     "1. Quando visitate il sito (log di hosting)",
      [
       "Il sito è servito da GitHub Pages (GitHub, Inc., USA). Come per qualsiasi sito, aprendo una pagina il browser invia ai server di GitHub l’indirizzo IP, l’indirizzo richiesto, informazioni su browser e dispositivo e l’orario. GitHub conserva questi log per sicurezza e funzionamento del servizio; VeroTrip non vi ha accesso.",
       "Finalità: fornire il sito in modo sicuro e affidabile. Base giuridica: legittimo interesse (KVKK art. 5, c. 2, lett. f; GDPR art. 6, par. 1, lett. f). Raccolta: automatica, elettronica."
@@ -990,50 +991,50 @@
     [
      "2. Statistiche di visita (solo con consenso)",
      [
-      "Se sceglie «Accetta» nel banner dei cookie, viene caricato Google Analytics 4, che misura le pagine visitate, la posizione approssimativa (paese/città), il tipo di dispositivo e browser e il tempo di permanenza. I dati servono come statistiche aggregate per capire quali informazioni sono utili; non per pubblicità, profilazione o vendita. Google Analytics conserva i dati sugli eventi al massimo 14 mesi.",
-      "Base giuridica: il suo consenso esplicito (KVKK art. 5, c. 1; GDPR art. 6, par. 1, lett. a). Se sceglie «Rifiuta», Google Analytics non viene mai caricato e il sito funziona allo stesso modo. Può revocare il consenso in qualsiasi momento con il pulsante «Preferenze cookie» in ogni pagina. Dettagli nella cookie policy."
+      "Se scegliete «Accetta» nel banner dei cookie, viene caricato Google Analytics 4, che misura le pagine visitate, la posizione approssimativa (paese/città), il tipo di dispositivo e browser e il tempo di permanenza. I dati servono come statistiche aggregate per capire quali informazioni sono utili; non per pubblicità, profilazione o vendita. Google Analytics conserva i dati sugli eventi al massimo 14 mesi.",
+      "Base giuridica: il vostro consenso esplicito (KVKK art. 5, c. 1; GDPR art. 6, par. 1, lett. a). Se scegliete «Rifiuta», Google Analytics non viene mai caricato e il sito funziona allo stesso modo. Potete revocare il consenso in qualsiasi momento con il pulsante «Preferenze cookie» in ogni pagina. Dettagli nella cookie policy."
      ]
     ],
     [
-     "3. Informazioni che restano sul suo dispositivo",
+     "3. Informazioni che restano sul vostro dispositivo",
      [
-      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consente la posizione, questa è usata sul dispositivo solo per individuare il paese in cui si trova e non viene salvata. Può cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
-      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la tua posizione; la posizione è usata solo in I miei viaggi, se lo consenti, sul dispositivo per trovare il paese in cui ti trovi, e non viene salvata. Puoi rimuoverla cancellando i dati del browser. Anche il nome che puoi inserire nella home page e le date di viaggio scelte restano solo nel browser. Unica eccezione: se invii il modulo «Segnala un errore», viene incluso il passaporto selezionato (sezione 4).",
-      "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungi la sezione della mappa, il tuo indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
-      "La funzione «Aggiungi il viaggio al calendario» crea il file di calendario (.ics) con le date e i promemoria scelti interamente nel tuo browser e lo scarica sul tuo dispositivo. Queste informazioni non ci vengono inviate né conservate; puoi eliminare il file in qualsiasi momento."
+      "Lingua, tema e scelta sui cookie sono salvati nella memoria locale del browser. Viaggi, spunte e consensi inseriti in «I miei viaggi» sono salvati solo sul dispositivo (IndexedDB) e non inviati al nostro server. Se consentite la posizione, questa è usata sul dispositivo solo per individuare il paese in cui vi trovate e non viene salvata. Potete cancellare queste informazioni in qualsiasi momento cancellando i dati del browser o con il pulsante di cancellazione in «I miei viaggi».",
+      "La scelta del passaporto e da-a nella home page è salvata solo nel browser (localStorage) e non ci viene inviata. La home page non usa la vostra posizione; la posizione è usata solo in I miei viaggi, se lo consentite, sul dispositivo per trovare il paese in cui vi trovate, e non viene salvata. Potete rimuoverla cancellando i dati del browser. Anche il nome che potete inserire nella home page e le date di viaggio scelte restano solo nel browser. Unica eccezione: se inviate il modulo «Segnala un errore», viene incluso il passaporto selezionato (sezione 4).",
+      "La mappa del percorso carica immagini dai server della OpenStreetMap Foundation (Regno Unito). Quando raggiungete la sezione della mappa, il vostro indirizzo IP e le informazioni del browser vengono inviati alla OSMF solo per mostrare queste immagini; non vengono usati cookie. Dettagli: informativa sulla privacy della OSMF (https://osmfoundation.org/wiki/Privacy_Policy).",
+      "La funzione «Aggiungi il viaggio al calendario» crea il file di calendario (.ics) con le date e i promemoria scelti interamente nel vostro browser e lo scarica sul vostro dispositivo. Queste informazioni non ci vengono inviate né conservate; potete eliminare il file in qualsiasi momento."
      ]
     ],
     [
-     "4. Quando ci scrive",
+     "4. Quando ci scrivete",
      [
-      "Se scrive a iletisim@verotrip.com trattiamo il suo indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio ImprovMX alla nostra casella Gmail (Google).",
-      "Finalità: rispondere e gestire la sua richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione.",
-      "Quando invii il modulo «Segnala un errore», il testo, il link alla fonte e l’e-mail facoltativi, nonché indirizzo e titolo della pagina, passaporto scelto e lingua sono inviati via e-mail a iletisim@verotrip.com tramite il servizio di moduli Web3Forms (web3forms.com); durante l’invio anche il tuo indirizzo IP raggiunge i server di Web3Forms. Web3Forms tratta i dati solo per consegnarli, secondo la propria informativa e su server all’estero. Finalità: correggere l’errore e, se lo desideri, risponderti. Base giuridica: esecuzione della richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). Le segnalazioni sono conservate come le e-mail (massimo 2 anni). Non inserire dati personali; il campo e-mail è facoltativo."
+      "Se scrivete a iletisim@verotrip.com trattiamo il vostro indirizzo e-mail, il nome (se indicato) e il contenuto del messaggio. Le e-mail in arrivo sono inoltrate tramite il servizio ImprovMX alla nostra casella Gmail (Google).",
+      "Finalità: rispondere e gestire la vostra richiesta. Base giuridica: necessità per gestire la richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). La corrispondenza è conservata al massimo 2 anni dopo la chiusura della richiesta e poi cancellata; in caso di controversia può essere conservata per il periodo di prescrizione.",
+      "Quando inviate il modulo «Segnala un errore», il testo, il link alla fonte e l’e-mail facoltativi, nonché indirizzo e titolo della pagina, passaporto scelto e lingua sono inviati via e-mail a iletisim@verotrip.com tramite il servizio di moduli Web3Forms (web3forms.com); durante l’invio anche il vostro indirizzo IP raggiunge i server di Web3Forms. Web3Forms tratta i dati solo per consegnarli, secondo la propria informativa e su server all’estero. Finalità: correggere l’errore e, se lo desiderate, rispondervi. Base giuridica: esecuzione della richiesta e legittimo interesse (KVKK art. 5, c. 2, lett. c e f; GDPR art. 6, par. 1, lett. b e f). Le segnalazioni sono conservate come le e-mail (massimo 2 anni). Non inserite dati personali; il campo e-mail è facoltativo."
      ]
     ],
     [
      "5. Instagram e altri servizi esterni",
      [
-      "Se interagisce con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i suoi dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il suo profilo pubblico e ciò che ci invia.",
-      "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se clicca su un link di affiliazione, il partner può riconoscere sul proprio sito che arriva da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il suo consenso.",
-      "Quando fai clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. impact.com, CJ Affiliate, Daisycon) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando apri il link, non sul nostro; puoi limitarlo nelle impostazioni dei cookie del browser.",
-      "Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fai clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i tuoi dati personali.",
-      "Il sito contiene link di affiliazione a questi partner: Expedia e Booking.com (alloggi), Viator, GetYourGuide e Fever (tour e attività), Tiqets (biglietti per musei e attrazioni), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi e Uber (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando apri un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
+      "Se interagite con il nostro account Instagram @verotrip.official (seguire, commentare, messaggi), i vostri dati sono trattati da Meta Platforms Ireland Ltd. secondo la propria informativa; noi vediamo solo il vostro profilo pubblico e ciò che ci inviate.",
+      "Il sito contiene link a enti ufficiali e aziende. Seguendo un link si applicano le regole privacy di quel sito. Se cliccate su un link di affiliazione, il partner può riconoscere sul proprio sito che arrivate da noi; non inseriamo codici di tracciamento dei partner nel nostro sito senza il vostro consenso.",
+      "Quando fate clic su un link di affiliazione, il reindirizzamento passa per i server di una rete di affiliazione (ad es. impact.com, CJ Affiliate, Daisycon) e del partner. Questi tracciano il clic e l’eventuale prenotazione successiva sui propri siti tramite cookie, pixel e tecnologie simili, li usano per calcolare la commissione e li trattano secondo le proprie informative privacy. Il tracciamento inizia sul loro sito quando aprite il link, non sul nostro; potete limitarlo nelle impostazioni dei cookie del browser.",
+      "Alcuni dei nostri link a tour e attività sono link di affiliazione GetYourGuide; quando fate clic, GetYourGuide usa l’ID partner presente nel link per attribuirci la prenotazione. Non ci trasmette i vostri dati personali.",
+      "Il sito contiene link di affiliazione a questi partner: Expedia e Booking.com (alloggi), Viator, GetYourGuide e Fever (tour e attività), Tiqets (biglietti per musei e attrazioni), Omio (treni e autobus; rete impact.com), DiscoverCars (noleggio auto), Kiwitaxi e Uber (transfer aeroportuali), SafetyWing (assicurazione sanitaria di viaggio e per nomadi; non mostrata se è selezionato un passaporto turco). Quando aprite un link, ciascuno tratta i dati secondo la propria informativa sulla privacy."
      ]
     ],
     [
      "6. Destinatari e trasferimenti all’estero",
      [
-      "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i suoi dati con nessun altro, salvo richiesta legittima di autorità competenti.",
-      "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i suoi diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che lei presta dopo essere stato informato di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."
+      "I server dei fornitori sopra indicati (GitHub, Google, ImprovMX, Web3Forms, OpenStreetMap Foundation, Meta) si trovano all’estero, soprattutto negli USA. Non condividiamo i vostri dati con nessun altro, salvo richiesta legittima di autorità competenti.",
+      "In assenza di una decisione di adeguatezza per questi paesi secondo il diritto turco, i vostri dati potrebbero essere meno protetti, le autorità locali potrebbero accedervi e potrebbe essere più difficile esercitare i vostri diritti. Il trasferimento per le statistiche si basa sul consenso esplicito che prestate dopo essere stati informati di questi rischi (KVKK art. 9, c. 6, lett. a). Per i trasferimenti dall’UE/SEE si applicano le garanzie dei fornitori (clausole contrattuali tipo UE, Data Privacy Framework UE-USA, ecc.)."
      ]
     ],
     [
-     "7. I suoi diritti",
+     "7. I vostri diritti",
      [
-      "Ai sensi dell’art. 11 KVKK può sapere se i suoi dati sono trattati e chiedere informazioni, conoscere la finalità e se è rispettata, conoscere i destinatari in Turchia o all’estero, chiedere la rettifica di dati incompleti o inesatti, la cancellazione o distruzione ai sensi dell’art. 7 e la comunicazione di tali operazioni ai destinatari, opporsi a un esito sfavorevole derivante solo da analisi automatizzate e chiedere il risarcimento del danno causato da un trattamento illecito.",
+      "Ai sensi dell’art. 11 KVKK potete sapere se i vostri dati sono trattati e chiedere informazioni, conoscere la finalità e se è rispettata, conoscere i destinatari in Turchia o all’estero, chiedere la rettifica di dati incompleti o inesatti, la cancellazione o distruzione ai sensi dell’art. 7 e la comunicazione di tali operazioni ai destinatari, opporsi a un esito sfavorevole derivante solo da analisi automatizzate e chiedere il risarcimento del danno causato da un trattamento illecito.",
       "Nell’UE ha i diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione (GDPR artt. 15-22) e il diritto di revocare il consenso in qualsiasi momento.",
-      "Invii la richiesta a iletisim@verotrip.com; potremmo chiedere informazioni per verificare la sua identità. Le richieste sono evase gratuitamente entro 30 giorni (KVKK art. 13). Se non è soddisfatto, può rivolgersi all’autorità turca per la protezione dei dati (Kişisel Verileri Koruma Kurulu) o, nell’UE, all’autorità del suo paese."
+      "Inviate la richiesta a iletisim@verotrip.com; potremmo chiedere informazioni per verificare la vostra identità. Le richieste sono evase gratuitamente entro 30 giorni (KVKK art. 13). Se non siete soddisfatti, potete rivolgervi all’autorità turca per la protezione dei dati (Kişisel Verileri Koruma Kurulu) o, nell’UE, all’autorità del vostro paese."
      ]
     ],
     [
@@ -1059,14 +1060,14 @@
      "2. Accuratezza e limiti delle informazioni",
      [
       "Raccogliamo le informazioni da fonti ufficiali e indichiamo per ciascuna la fonte e la data dell’ultimo controllo. Regole, tariffe e prassi possono però cambiare senza preavviso e anche le fonti ufficiali possono essere errate o incomplete.",
-      "Le informazioni del sito non costituiscono consulenza legale, migratoria, fiscale, doganale o medica. Prima di presentare una domanda, prenotare o partire, verifichi l’informazione presso la fonte ufficiale collegata. Alla frontiera e in ogni procedura decide sempre l’autorità competente.",
-      "Salvo le responsabilità non limitabili per legge (dolo, colpa grave e diritti dei consumatori previsti dalla legge), VeroTrip non risponde dei danni derivanti da decisioni prese sulla base delle informazioni del sito. Se nota un errore, scriva a iletisim@verotrip.com: lo verificheremo e correggeremo al più presto."
+      "Le informazioni del sito non costituiscono consulenza legale, migratoria, fiscale, doganale o medica. Prima di presentare una domanda, prenotare o partire, verificate l’informazione presso la fonte ufficiale collegata. Alla frontiera e in ogni procedura decide sempre l’autorità competente.",
+      "Salvo le responsabilità non limitabili per legge (dolo, colpa grave e diritti dei consumatori previsti dalla legge), VeroTrip non risponde dei danni derivanti da decisioni prese sulla base delle informazioni del sito. Se notate un errore, scrivete a iletisim@verotrip.com: lo verificheremo e correggeremo al più presto."
      ]
     ],
     [
      "3. Il controllo «Questo sito è ufficiale?»",
      [
-      "Il controllo confronta gli indirizzi con un elenco ricavato da fonti ufficiali. Un sito non presente nell’elenco non è necessariamente falso e, anche per un sito presente, verifichi l’indirizzo lettera per lettera nel browser. Inserisca dati di pagamento e di identità solo su indirizzi raggiunti dal sito dell’ente ufficiale stesso."
+      "Il controllo confronta gli indirizzi con un elenco ricavato da fonti ufficiali. Un sito non presente nell’elenco non è necessariamente falso e, anche per un sito presente, verificate l’indirizzo lettera per lettera nel browser. Inserite dati di pagamento e di identità solo su indirizzi raggiunti dal sito dell’ente ufficiale stesso."
      ]
     ],
     [
@@ -1078,27 +1079,27 @@
     [
      "5. Pubblicità, link di affiliazione e inserzioni a pagamento",
      [
-      "VeroTrip può mostrare pubblicità e link di affiliazione in alcune pagine. Acquistando tramite tali link non paga di più; VeroTrip può ricevere una commissione. Pubblicità, contenuti sponsorizzati e link di affiliazione sono indicati con «Pubblicità» (in turco «Reklam») all’inizio del contenuto, visibile senza scorrere.",
+      "VeroTrip può mostrare pubblicità e link di affiliazione in alcune pagine. Acquistando tramite tali link non pagate di più; VeroTrip può ricevere una commissione. Pubblicità, contenuti sponsorizzati e link di affiliazione sono indicati con «Pubblicità» (in turco «Reklam») all’inizio del contenuto, visibile senza scorrere.",
       "Informazioni ufficiali, avvisi di sicurezza e risultati del controllo non sono in vendita e non sono influenzati da alcun rapporto commerciale. I criteri di ordinamento dei confronti sono spiegati nella pagina; le aziende paganti non vengono favorite. «Documenti verificati» significa solo che abbiamo controllato l’autorizzazione presso una fonte ufficiale; non è una garanzia di qualità."
      ]
     ],
     [
      "6. Proprietà intellettuale e fonti",
      [
-      "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chieda prima un’autorizzazione scritta.",
+      "Nome, logo, design e testi originali di VeroTrip appartengono a VeroTrip. È possibile citare brevi estratti indicando la fonte con un link; per copie massive, raccolta automatica o ripubblicazione chiedete prima un’autorizzazione scritta. Eccezione: i dati delle guide dei paesi e dei visti che pubblichiamo come dati aperti sono sotto licenza CC BY 4.0; è possibile copiarli e riutilizzarli senza autorizzazione, citando VeroTrip come fonte.",
       "Testi e dati di enti ufficiali sono usati con fonte e link; i diritti appartengono a tali enti. I dati della Commissione europea e di Eurostat sono riutilizzati con citazione della fonte secondo le regole di riutilizzo della Commissione (decisione 2011/833/UE). Le bandiere provengono dal progetto flag-icons con licenza MIT. Non usiamo loghi di enti ufficiali."
      ]
     ],
     [
      "7. Legge applicabile e contatti",
      [
-      "Queste condizioni sono regolate dal diritto della Repubblica di Türkiye; restano salve le norme inderogabili di tutela dei consumatori del suo paese. Possiamo aggiornarle; la data in alto indica l’ultimo aggiornamento.",
-      "Contatto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Per i dati personali veda l’informativa privacy."
+      "Queste condizioni sono regolate dal diritto della Repubblica di Türkiye; restano salve le norme inderogabili di tutela dei consumatori del vostro paese. Possiamo aggiornarle; la data in alto indica l’ultimo aggiornamento.",
+      "Contatto: Tuna Coşkun (VeroTrip) · iletisim@verotrip.com. Per i dati personali vedete l’informativa privacy."
      ]
     ]
    ]
   },
-  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i suoi dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i suoi diritti potrebbe essere più difficile. Scegliendo «Accetta» presta consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); può revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy.",
+  "cerez_aktarim": "I dati di Google Analytics sono trattati da Google Ireland Ltd. e Google LLC e trasferiti all’estero (anche negli USA). In assenza di una decisione di adeguatezza secondo il diritto turco, i vostri dati potrebbero essere meno protetti, le autorità potrebbero accedervi ed esercitare i vostri diritti potrebbe essere più difficile. Scegliendo «Accetta» prestate consenso esplicito a questo trattamento e trasferimento conoscendo tali rischi (KVKK art. 5, c. 1 e art. 9, c. 6, lett. a; GDPR art. 6, par. 1, lett. a); potete revocarlo in qualsiasi momento con il pulsante qui sotto. Dettagli nell’informativa privacy.",
   "kunye": {
    "nav": "Contatti e note legali",
    "baslik": "Contatti e note legali",
@@ -1242,7 +1243,7 @@
     [
      "6. Интеллектуальная собственность и источники",
      [
-      "Название, логотип, дизайн и оригинальные тексты VeroTrip принадлежат VeroTrip. Короткие цитаты допускаются с указанием источника и ссылкой; для массового копирования, автоматического сбора или повторной публикации запросите письменное разрешение.",
+      "Название, логотип, дизайн и оригинальные тексты VeroTrip принадлежат VeroTrip. Короткие цитаты допускаются с указанием источника и ссылкой; для массового копирования, автоматического сбора или повторной публикации запросите письменное разрешение. Исключение: данные путеводителей по странам и визовые данные, которые мы публикуем как открытые, доступны по лицензии CC BY 4.0; их можно копировать и использовать без разрешения, указав VeroTrip как источник.",
       "Тексты и данные официальных органов используются с указанием источника и ссылкой; права на них принадлежат этим органам. Данные Европейской комиссии и Eurostat используются с указанием источника по правилам повторного использования Комиссии (Решение 2011/833/ЕС). Флаги взяты из проекта flag-icons по лицензии MIT. Логотипы официальных органов мы не используем."
      ]
     ],
@@ -1399,7 +1400,7 @@
     [
      "6. الملكية الفكرية والمصادر",
      [
-      "اسم VeroTrip وشعاره وتصميمه ونصوصه الأصلية ملك لـ VeroTrip. يمكنك اقتباس مقتطفات قصيرة مع ذكر المصدر ورابط، واطلب إذنًا كتابيًا قبل النسخ الجماعي أو الجمع الآلي أو إعادة النشر.",
+      "اسم VeroTrip وشعاره وتصميمه ونصوصه الأصلية ملك لـ VeroTrip. يمكنك اقتباس مقتطفات قصيرة مع ذكر المصدر ورابط، واطلب إذنًا كتابيًا قبل النسخ الجماعي أو الجمع الآلي أو إعادة النشر. استثناء: بيانات أدلة الدول وبيانات التأشيرات التي ننشرها كبيانات مفتوحة متاحة بموجب رخصة CC BY 4.0، ويمكن نسخها وإعادة استخدامها دون إذن بشرط ذكر VeroTrip مصدرًا.",
       "تُستخدم نصوص الجهات الرسمية وبياناتها مع ذكر مصدرها ورابطها، وحقوقها لتلك الجهات. تُعاد استخدام بيانات المفوضية الأوروبية ويوروستات مع ذكر المصدر وفق قواعد إعادة الاستخدام لدى المفوضية (القرار 2011/833/EU). الأعلام مأخوذة من مشروع flag-icons بترخيص MIT. لا نستخدم شعارات الجهات الرسمية."
      ]
     ],
@@ -1442,7 +1443,7 @@
      "数据控制者",
      [
       "数据控制者为 Tuna Coşkun（VeroTrip，verotrip.com）。联系方式：iletisim@verotrip.com。 Cevizli Mah. Zuhal Cad. A Blok No: 46 İç Kapı No: 50, Maltepe / İstanbul, Türkiye · +90 542 538 17 17",
-      "本说明依据土耳其第 6698 号《个人数据保护法》（KVKK）第 10 条和欧盟《通用数据保护条例》（GDPR）第 13 条提供。"
+      "本说明依据土耳其第6698号《个人数据保护法》（KVKK）第10条和欧盟《通用数据保护条例》（GDPR）第13条提供。"
      ]
     ],
     [
@@ -1455,21 +1456,21 @@
      "1. 访问网站时（托管日志）",
      [
       "本网站由 GitHub Pages（GitHub, Inc.，美国）托管。与任何网站一样，打开页面时您的浏览器会向 GitHub 服务器发送您的 IP 地址、所请求的网址、浏览器和设备信息以及时间。GitHub 为安全和服务运行保存这些日志；VeroTrip 无法访问。",
-      "目的：安全、稳定地提供网站。法律依据：正当利益（KVKK 第 5 条第 2 款 f 项，GDPR 第 6 条第 1 款 f 项）。收集方式：自动、电子方式。"
+      "目的：安全、稳定地提供网站。法律依据：正当利益（KVKK 第5条第2款 f 项，GDPR 第6条第1款 f 项）。收集方式：自动、电子方式。"
      ]
     ],
     [
      "2. 访问统计（仅在您同意时）",
      [
-      "如果您在 Cookie 提示中选择“接受”，将加载 Google Analytics 4，统计您访问的页面、大致位置（国家/城市）、设备和浏览器类型以及停留时间。这些数据仅作为汇总统计，用于了解哪些信息有用；不用于广告、画像或出售。Google Analytics 最多保存事件数据 14 个月。",
-      "法律依据：您的明确同意（KVKK 第 5 条第 1 款，GDPR 第 6 条第 1 款 a 项）。如果选择“拒绝”，Google Analytics 不会加载，网站功能不受影响。您可随时通过每页的“Cookie 偏好”按钮撤回同意。详见 Cookie 政策。"
+      "如果您在 Cookie 提示中选择“接受”，将加载 Google Analytics 4，统计您访问的页面、大致位置（国家/城市）、设备和浏览器类型以及停留时间。这些数据仅作为汇总统计，用于了解哪些信息有用；不用于广告、画像或出售。Google Analytics 最多保存事件数据14个月。",
+      "法律依据：您的明确同意（KVKK 第5条第1款，GDPR 第6条第1款 a 项）。如果选择“拒绝”，Google Analytics 不会加载，网站功能不受影响。您可随时通过每页的“Cookie 偏好”按钮撤回同意。详见 Cookie 政策。"
      ]
     ],
     [
      "3. 仅保存在您设备上的信息",
      [
       "您的语言、主题和 Cookie 选择保存在浏览器本地存储中。您在“我的行程”中输入的行程、勾选项和授权记录仅保存在您的设备上（IndexedDB），不会发送到我们的服务器。如您允许定位，位置仅在设备上用于判断您所在的国家，不会保存。您可随时清除浏览器数据或使用“我的行程”中的删除按钮删除这些信息。",
-      "您在首页选择的护照以及出发地和目的地仅保存在您的浏览器中（localStorage），不会发送给我们。首页不使用您的位置；仅在“我的行程”中经您允许后，在您的设备上用于确定您所在的国家，且不会保存。清除浏览器数据即可删除。您在首页自愿填写的名字和选择的旅行日期同样仅保存在您的浏览器中。唯一的例外：如果您提交“报告错误”表单，所选护照会一并发送（第 4 节）。",
+      "您在首页选择的护照以及出发地和目的地仅保存在您的浏览器中（localStorage），不会发送给我们。首页不使用您的位置；仅在“我的行程”中经您允许后，在您的设备上用于确定您所在的国家，且不会保存。清除浏览器数据即可删除。您在首页自愿填写的名字和选择的旅行日期同样仅保存在您的浏览器中。唯一的例外：如果您提交“报告错误”表单，所选护照会一并发送（第4节）。",
       "路线地图从 OpenStreetMap 基金会（英国）的服务器加载地图图像。当您浏览到地图部分时，您的 IP 地址和浏览器信息会发送给 OSMF，仅用于显示这些图像；不使用 Cookie。详情： https://osmfoundation.org/wiki/Privacy_Policy （OSMF 隐私政策）。",
       "“将行程添加到日历”功能会完全在您的浏览器中，根据您选择的日期和提醒生成日历文件（.ics），并下载到您的设备。这些信息不会发送给我们，也不会被保存；您可以随时删除该文件。"
      ]
@@ -1478,8 +1479,8 @@
      "4. 当您给我们写信时",
      [
       "当您发送邮件至 iletisim@verotrip.com 时，我们会处理您的邮箱地址、姓名（如提供）和邮件内容。来信通过 ImprovMX 服务转发到我们在 Google Gmail 的邮箱。",
-      "目的：回复问题、处理请求。法律依据：处理您的请求所必需及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。通信在请求结束后最多保存 2 年，随后删除；如存在法律纠纷，可在相应诉讼时效期内保存。",
-      "当您提交“报告错误”表单时，您填写的文字、可选的来源链接和电子邮箱，以及页面地址、页面标题、所选护照和语言，会通过表单服务 Web3Forms（web3forms.com）以电子邮件形式发送到 iletisim@verotrip.com；发送时您的 IP 地址也会到达 Web3Forms 的服务器。Web3Forms 仅为投递而处理这些数据，适用其自身的隐私政策，服务器位于境外。目的：修正错误，并在您希望时回复您。法律依据：履行您的请求及正当利益（KVKK 第 5 条第 2 款 c、f 项，GDPR 第 6 条第 1 款 b、f 项）。报告与电子邮件保存期限相同（最长 2 年）。请勿填写个人信息；邮箱为选填项。"
+      "目的：回复问题、处理请求。法律依据：处理您的请求所必需及正当利益（KVKK 第5条第2款 c、f 项，GDPR 第6条第1款 b、f 项）。通信在请求结束后最多保存2年，随后删除；如存在法律纠纷，可在相应诉讼时效期内保存。",
+      "当您提交“报告错误”表单时，您填写的文字、可选的来源链接和电子邮箱，以及页面地址、页面标题、所选护照和语言，会通过表单服务 Web3Forms（web3forms.com）以电子邮件形式发送到 iletisim@verotrip.com；发送时您的 IP 地址也会到达 Web3Forms 的服务器。Web3Forms 仅为投递而处理这些数据，适用其自身的隐私政策，服务器位于境外。目的：修正错误，并在您希望时回复您。法律依据：履行您的请求及正当利益（KVKK 第5条第2款 c、f 项，GDPR 第6条第1款 b、f 项）。报告与电子邮件保存期限相同（最长2年）。请勿填写个人信息；邮箱为选填项。"
      ]
     ],
     [
@@ -1496,15 +1497,15 @@
      "6. 数据接收方与跨境传输",
      [
       "上述服务商（GitHub、Google、ImprovMX、Web3Forms、OpenStreetMap Foundation、Meta）的服务器位于境外，主要在美国。除主管机关依法要求外，我们不与任何其他方共享您的数据。",
-      "如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到与土耳其同等的保护，当地机关可能访问这些数据，您在当地行使权利也可能更困难。用于访问统计的传输，基于您在知悉上述风险后作出的明确同意（KVKK 第 9 条第 6 款 a 项）。自欧盟/欧洲经济区的传输适用服务商自身的保障措施（如欧盟标准合同条款、欧美数据隐私框架等）。"
+      "如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到与土耳其同等的保护，当地机关可能访问这些数据，您在当地行使权利也可能更困难。用于访问统计的传输，基于您在知悉上述风险后作出的明确同意（KVKK 第9条第6款 a 项）。自欧盟/欧洲经济区的传输适用服务商自身的保障措施（如欧盟标准合同条款、欧美数据隐私框架等）。"
      ]
     ],
     [
      "7. 您的权利",
      [
-      "依据 KVKK 第 11 条，您有权了解您的数据是否被处理并要求获取相关信息，了解处理目的及是否按目的使用，知悉境内外接收方，要求更正不完整或不准确的数据，依据第 7 条要求删除或销毁并通知接收方，对仅通过自动化分析得出的不利结果提出异议，以及就违法处理造成的损害要求赔偿。",
-      "如您在欧盟，您还享有 GDPR 第 15-22 条规定的访问、更正、删除、限制处理、数据可携和反对权，并可随时撤回同意。",
-      "请将申请发送至 iletisim@verotrip.com；我们可能要求提供信息以核实身份。申请将在最迟 30 天内免费处理（KVKK 第 13 条）。如对答复不满意，您可向土耳其个人数据保护委员会（Kişisel Verileri Koruma Kurulu）投诉，在欧盟可向所在国数据保护机构投诉。"
+      "依据 KVKK 第11条，您有权了解您的数据是否被处理并要求获取相关信息，了解处理目的及是否按目的使用，知悉境内外接收方，要求更正不完整或不准确的数据，依据第7条要求删除或销毁并通知接收方，对仅通过自动化分析得出的不利结果提出异议，以及就违法处理造成的损害要求赔偿。",
+      "如您在欧盟，您还享有 GDPR 第15-22条规定的访问、更正、删除、限制处理、数据可携和反对权，并可随时撤回同意。",
+      "请将申请发送至 iletisim@verotrip.com；我们可能要求提供信息以核实身份。申请将在最迟30天内免费处理（KVKK 第13条）。如对答复不满意，您可向土耳其个人数据保护委员会（Kişisel Verileri Koruma Kurulu）投诉，在欧盟可向所在国数据保护机构投诉。"
      ]
     ],
     [
@@ -1543,7 +1544,7 @@
     [
      "4. 外部链接",
      [
-      "被链接网站的内容、安全和服务由其所有者负责（土耳其第 5651 号法律第 4 条第 2 款）。"
+      "被链接网站的内容、安全和服务由其所有者负责（土耳其第5651号法律第4条第2款）。"
      ]
     ],
     [
@@ -1556,7 +1557,7 @@
     [
      "6. 知识产权与来源",
      [
-      "VeroTrip 的名称、标志、设计和原创文本归 VeroTrip 所有。您可在注明来源并附链接的情况下简短引用；批量复制、自动采集或转载前请先取得书面许可。",
+      "VeroTrip 的名称、标志、设计和原创文本归 VeroTrip 所有。您可在注明来源并附链接的情况下简短引用；批量复制、自动采集或转载前请先取得书面许可。例外：我们作为开放数据发布的国家指南数据和签证数据采用 CC BY 4.0 许可，注明来源 VeroTrip 即可复制和再利用，无需事先许可。",
       "官方机构的文本和数据在注明来源并附链接的情况下使用，相关权利归各机构所有。欧盟委员会和欧盟统计局的数据依据委员会再利用规则（第 2011/833/EU 号决定）注明来源使用。国旗图标来自 flag-icons 项目（MIT 许可）。我们不使用官方机构的标志。"
      ]
     ],
@@ -1569,7 +1570,7 @@
     ]
    ]
   },
-  "cerez_aktarim": "Google Analytics 的数据由 Google Ireland Ltd. 和 Google LLC 处理，并传输至境外（包括美国）。如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到同等保护，当地机关可能访问这些数据，您行使权利也可能更困难。选择“接受”即表示您在知悉上述风险的情况下明确同意该处理和传输（KVKK 第 5 条第 1 款及第 9 条第 6 款 a 项，GDPR 第 6 条第 1 款 a 项）；您可随时通过下方按钮撤回。详见隐私说明。",
+  "cerez_aktarim": "Google Analytics 的数据由 Google Ireland Ltd. 和 Google LLC 处理，并传输至境外（包括美国）。如果土耳其法律未就这些国家作出充分性认定，您的数据在当地可能得不到同等保护，当地机关可能访问这些数据，您行使权利也可能更困难。选择“接受”即表示您在知悉上述风险的情况下明确同意该处理和传输（KVKK 第5条第1款及第9条第6款 a 项，GDPR 第6条第1款 a 项）；您可随时通过下方按钮撤回。详见隐私说明。",
   "kunye": {
    "nav": "联系方式与网站信息",
    "baslik": "联系方式与网站信息",
@@ -1579,7 +1580,7 @@
    "tel": "电话",
    "eposta": "电子邮箱",
    "yer": "托管服务商",
-   "not": "依据土耳其第 5651 号法律第 3 条公布。VeroTrip 与任何官方机构无关；签证、预约和官方申请请联系主管机关，而非本站。"
+   "not": "依据土耳其第5651号法律第3条公布。VeroTrip 与任何官方机构无关；签证、预约和官方申请请联系主管机关，而非本站。"
   }
  },
  "ja": {
@@ -1713,7 +1714,7 @@
     [
      "6. 知的財産と出典",
      [
-      "VeroTrip の名称、ロゴ、デザイン、オリジナルの文章は VeroTrip に帰属します。出典とリンクを示せば短い引用は可能です。大量の複製、自動収集、再公開の前には書面で許可を得てください。",
+      "VeroTrip の名称、ロゴ、デザイン、オリジナルの文章は VeroTrip に帰属します。出典とリンクを示せば短い引用は可能です。大量の複製、自動収集、再公開の前には書面で許可を得てください。例外：オープンデータとして公開している国別ガイドと査証のデータは CC BY 4.0 ライセンスです。出典として VeroTrip を示せば、許可なく複製・再利用できます。",
       "公的機関の文章とデータは出典とリンクを示して使用しており、その権利は各機関に帰属します。欧州委員会とユーロスタットのデータは、欧州委員会の再利用規則（決定 2011/833/EU）に従い出典を示して利用しています。国旗は flag-icons プロジェクト（MIT ライセンス）のものです。公的機関のロゴは使用しません。"
      ]
     ],

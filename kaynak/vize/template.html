@@ -147,6 +147,7 @@ a{color:var(--link)}
 </div>
 
 <script>
+const IKI = () => document.documentElement.lang === "fr" ? "\u00a0: " : ": ";  // Fransızcada iki noktadan önce bölünmez boşluk
 const TR = __TR__;
 const GI = __GIRIS__;
 const PT = __PT__;
@@ -164,12 +165,12 @@ function tname(u){
   if (L === "tr") return u.ulke;
   if (u.iso === "KKTC") return KKTC[L] || KKTC.en;
   if (u.iso === "PS") return PSN[L];
-  try { const n = DN && DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  try { const n = DN && DN.of(u.iso); if (n && n !== u.iso) return n.replace("Соединенные","Соединённые"); } catch(e) {}
   return u.ulke;
 }
 const ptNot = s => { if (L === "tr") return s; const i = TU.tr.N.indexOf(s); return i >= 0 && TX().N[i] ? TX().N[i] : s; };
 const ptAd = k => L === "tr" ? PT.turler[k].ad : TX().P[k][0], ptRenk = k => L === "tr" ? PT.turler[k].renk : TX().P[k][1], ptKim = k => L === "tr" ? PT.turler[k].kim : TX().P[k][2];
-const dt = d => d.split("-").reverse().join(".");
+const dt = d => { if (L==="tr" || L==="de" || L==="ru") return d.split("-").reverse().join("."); return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L==="ar" ? "ar-u-nu-latn-ca-gregory" : L, {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d)); };
 const nbh = s => String(s).replace(/(\p{L})-(?=\p{L})/gu, "$1\u2011");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const linkify = s => esc(s).replace(/(https?:\/\/[^\s"]+[^\s".,)]|www\.[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s"]*[^\s".,)])?)/gi, m => `<a href="${m.startsWith('http')?m:'https://'+m}" target="_blank" rel="noopener">${m}</a>`);
@@ -180,7 +181,7 @@ const srcName = k => TX().srcN[k] || "";
 function ptTable(u){
   const t = PTM[u.iso]; if (!t) return "";
   return `<div class="pt-cap">${TX().cap}</div><table class="pt"><tbody>${PTYPES.map(k => { const v = t[k], d = k==="umuma" ? u.durum : v.durum;
-    return `<tr><th scope="row"><i class="c-${PRENK[k]}" style="width:9px;height:12px;display:inline-block;border-radius:2px;margin-inline-end:6px"></i>${esc(ptAd(k))}</th><td><span class="pill p-${d}">${TX().TL[d]}</span>${v.not?`<small>${esc(ptNot(v.not))}</small>`:""}${v.kaynak?`<small>${TX().src}: ${esc(srcName(v.kaynak))}</small>`:""}</td></tr>`; }).join("")}</tbody></table>`;
+    return `<tr><th scope="row"><i class="c-${PRENK[k]}" style="width:9px;height:12px;display:inline-block;border-radius:2px;margin-inline-end:6px"></i>${esc(ptAd(k))}</th><td><span class="pill p-${d}">${TX().TL[d]}</span>${v.not?`<small>${esc(ptNot(v.not))}</small>`:""}${v.kaynak?`<small>${TX().src}${IKI()}${esc(srcName(v.kaynak))}</small>`:""}</td></tr>`; }).join("")}</tbody></table>`;
 }
 function renderPtype(){
   document.getElementById("ptype").innerHTML = PTYPES.map(k => `<button data-k="${k}" aria-pressed="${ptype===k}"><i class="c-${PRENK[k]}"></i>${esc(ptAd(k))} <span style="color:var(--muted)">(${esc(ptRenk(k))})</span></button>`).join("");
@@ -195,7 +196,7 @@ function renderPtype(){
   n.innerHTML = `<b>${esc(X.pp(ptAd(ptype), ptRenk(ptype)))}</b><p>${esc(ptKim(ptype))}</p>
     <p><b style="display:inline">${X.sumL}</b> ${esc(X.sum(muaf, gerekli, sv))}</p>
     <p><b style="display:inline">${X.noL}</b> ${esc(X.no(c.bilgi_yok||0))}</p>
-    <p class="src">${X.srcs}: <a href="${K.mfa.url}" target="_blank" rel="noopener">${esc(tr?K.mfa.ad:X.mfaN)}</a> · ${X.cmp} <a href="${K.ab.url}" target="_blank" rel="noopener">${esc(tr?K.ab.ad:X.abN)}</a> (${esc(tr?K.ab.not:X.abNot)}) · <a href="${PT.kanun.url}" target="_blank" rel="noopener">${esc(tr?PT.kanun.ad:X.kanunN)}</a> · ${X.checked} ${dt(PT.son_kontrol)}. ${esc(tr?PT.renk_notu:X.renkN)}</p>`;
+    <p class="src">${X.srcs}${IKI()}<a href="${K.mfa.url}" target="_blank" rel="noopener">${esc(tr?K.mfa.ad:X.mfaN)}</a> · ${X.cmp} <a href="${K.ab.url}" target="_blank" rel="noopener">${esc(tr?K.ab.ad:X.abN)}</a> (${esc(tr?K.ab.not:X.abNot)}) · <a href="${PT.kanun.url}" target="_blank" rel="noopener">${esc(tr?PT.kanun.ad:X.kanunN)}</a> · ${X.checked} ${dt(PT.son_kontrol)}. ${esc(tr?PT.renk_notu:X.renkN)}</p>`;
 }
 function renderTurk(){
   const X = TX(), q = norm(document.getElementById("tq").value.trim());
@@ -217,7 +218,7 @@ function setTurk(){
   const q = document.getElementById("tq"); q.placeholder = X.q; q.setAttribute("aria-label", X.qa);
   document.getElementById("tchips").setAttribute("aria-label", X.fl);
   const g = X.gr;
-  document.getElementById("grbox").innerHTML = `<b>${esc(g.t)}</b><p>${esc(g.p)}</p><p><b style="display:inline">${esc(g.islL)}</b> ${esc(g.isl)}</p><p><b style="display:inline">${esc(g.durL)}</b> ${esc(g.dur)}</p><p class="src">${esc(g.warn)} ${X.src}: <a href="${GR_URL}" target="_blank" rel="noopener">${esc(g.srcA)}</a> · ${X.checked} ${dt(GR_CHECK)}.</p>`;
+  document.getElementById("grbox").innerHTML = `<b>${esc(g.t)}</b><p>${esc(g.p)}</p><p><b style="display:inline">${esc(g.islL)}</b> ${esc(g.isl)}</p><p><b style="display:inline">${esc(g.durL)}</b> ${esc(g.dur)}</p><p class="src">${esc(g.warn)} ${X.src}${IKI()}<a href="${GR_URL}" target="_blank" rel="noopener">${esc(g.srcA)}</a> · ${X.checked} ${dt(GR_CHECK)}.</p>`;
   const a = `<a href="${TR.kaynak}" target="_blank" rel="noopener">${tr ? esc(TR.kaynak_adi)+", " : ""}`;
   document.getElementById("tsrc").innerHTML = `${X.src}: ` + esc(X.tsrc).replace("{a}", a).replace("{/a}", "</a>").replace("{d}", dt(TR.son_kontrol)) + " " + esc(tr ? TR.genel_not.replace(/^Açıklamalar:\s*/,"") : X.gen);
   renderPtype(); renderTurk();
@@ -229,8 +230,8 @@ document.getElementById("tchips").addEventListener("click", e => { const b=e.tar
 /* ---------- Visiting Türkiye (çok dilli) ---------- */
 const UI = {
  tr:{h2:"Türkiye'ye gelmek için vize gerekiyor mu?", intro:"Pasaportunuzun ülkesini seçin. Bilgi, umuma mahsus (normal) pasaport içindir ve Dışişleri Bakanlığı'nın listesine dayanır.", q:"Ülke ara…", lang:"Dil",
-  warn:"<b>e-Vize yalnızca www.evisa.gov.tr adresinden alınır.</b> Benzer adlı başka siteler resmi değildir ve fazla ücret alabilir. Pasaportunuz, kalış sürenizin bitişinden en az 60 gün sonrasına kadar geçerli olmalıdır.",
-  notes:"Dışişleri Bakanlığı'nın genel notları (İngilizce aslı)", official:"Resmi metin (İngilizce, T.C. Dışişleri Bakanlığı)", empty:"Eşleşen ülke yok.", src:"Kaynak", checked:"son kontrol",
+  warn:"<b>e-Vize yalnızca www.evisa.gov.tr adresinden alınır.</b> Benzer adlı başka siteler resmî değildir ve fazla ücret alabilir. Pasaportunuz, kalış sürenizin bitişinden en az 60 gün sonrasına kadar geçerli olmalıdır.",
+  notes:"Dışişleri Bakanlığı'nın genel notları (İngilizce aslı)", official:"Resmî metin (İngilizce, T.C. Dışişleri Bakanlığı)", empty:"Eşleşen ülke yok.", src:"Kaynak", checked:"son kontrol",
   S:{vizesiz:"Vize gerekmez", evize:"e-Vize ile", kosullu_evize:"Vize gerekli; şartlı e-Vize", vize:"Konsolosluktan vize", ozel:"Koşula bağlı"},
   dur:s=>s.cok_giris?`3 ay, çok girişli e-Vize`:s.donem?`${s.donem} gün içinde ${s.gun} güne kadar`:`${s.gun} güne kadar`},
  en:{h2:"Do I need a visa for Türkiye?", intro:"Choose the country that issued your passport. This applies to ordinary passports and is based on the list of the Ministry of Foreign Affairs of Türkiye.", q:"Search country…", lang:"Language",
@@ -253,23 +254,23 @@ const UI = {
   notes:"ملاحظات عامة من وزارة الخارجية (النص الأصلي بالإنجليزية)", official:"النص الرسمي (بالإنجليزية، وزارة الخارجية التركية)", empty:"لا توجد دولة مطابقة.", src:"المصدر", checked:"آخر تحقق",
   S:{vizesiz:"لا حاجة إلى تأشيرة", evize:"تأشيرة إلكترونية", kosullu_evize:"تأشيرة مطلوبة؛ إلكترونية بشروط", vize:"تأشيرة من السفارة أو القنصلية", ozel:"حسب الشروط"},
   dur:s=>s.cok_giris?`3 أشهر، تأشيرة إلكترونية متعددة الدخول`:s.donem?`حتى ${s.gun} يومًا خلال ${s.donem} يومًا`:`حتى ${s.gun} يومًا`},
- fr:{h2:"Ai-je besoin d’un visa pour la Turquie ?", intro:"Choisissez le pays qui a délivré votre passeport. Ces informations concernent les passeports ordinaires et reposent sur la liste du ministère turc des Affaires étrangères.", q:"Rechercher un pays…", lang:"Langue",
+ fr:{h2:"Ai-je besoin d’un visa pour la Turquie ?", intro:"Choisissez le pays qui a délivré votre passeport. Ces informations concernent les passeports ordinaires et reposent sur la liste du ministère turc des Affaires étrangères.", q:"Rechercher un pays…", lang:"Langue",
   warn:"<b>Demandez l’e-Visa uniquement sur www.evisa.gov.tr.</b> Les sites qui lui ressemblent ne sont pas officiels et peuvent facturer plus cher. Votre passeport doit être valide au moins 60 jours après la fin du séjour autorisé.",
   notes:"Notes générales du ministère des Affaires étrangères (original en anglais)", official:"Texte officiel (anglais, ministère turc des Affaires étrangères)", empty:"Aucun pays correspondant.", src:"Source", checked:"dernière vérification",
-  S:{vizesiz:"Pas de visa", evize:"e-Visa", kosullu_evize:"Visa requis ; e-Visa sous conditions", vize:"Visa à l’ambassade ou au consulat", ozel:"Selon les conditions"},
+  S:{vizesiz:"Pas de visa", evize:"e-Visa", kosullu_evize:"Visa requis ; e-Visa sous conditions", vize:"Visa à l’ambassade ou au consulat", ozel:"Selon les conditions"},
   dur:s=>s.cok_giris?`3 mois, e-Visa à entrées multiples`:s.donem?`jusqu’à ${s.gun} jours sur ${s.donem} jours`:`jusqu’à ${s.gun} jours`},
- nl:{h2:"Heb ik een visum nodig voor Turkije?", intro:"Kies het land dat je paspoort heeft afgegeven. Dit geldt voor gewone paspoorten en is gebaseerd op de lijst van het Turkse ministerie van Buitenlandse Zaken.", q:"Land zoeken…", lang:"Taal",
-  warn:"<b>Vraag een e-Visum alleen aan via www.evisa.gov.tr.</b> Sites die erop lijken zijn niet officieel en kunnen meer rekenen. Je paspoort moet nog minstens 60 dagen geldig zijn na het einde van je toegestane verblijf.",
+ nl:{h2:"Heb ik een visum nodig voor Turkije?", intro:"Kies het land dat uw paspoort heeft afgegeven. Dit geldt voor gewone paspoorten en is gebaseerd op de lijst van het Turkse ministerie van Buitenlandse Zaken.", q:"Land zoeken…", lang:"Taal",
+  warn:"<b>Vraag een e-Visum alleen aan via www.evisa.gov.tr.</b> Sites die erop lijken zijn niet officieel en kunnen meer rekenen. Uw paspoort moet nog minstens 60 dagen geldig zijn na het einde van uw toegestane verblijf.",
   notes:"Algemene opmerkingen van het ministerie van Buitenlandse Zaken (Engelse tekst)", official:"Officiële tekst (Engels, Turks ministerie van Buitenlandse Zaken)", empty:"Geen land gevonden.", src:"Bron", checked:"laatst gecontroleerd",
   S:{vizesiz:"Geen visum nodig", evize:"e-Visum", kosullu_evize:"Visum nodig; e-Visum alleen onder voorwaarden", vize:"Visum via ambassade of consulaat", ozel:"Afhankelijk van voorwaarden"},
   dur:s=>s.cok_giris?`3 maanden, e-Visum voor meerdere inreizen`:s.donem?`tot ${s.gun} dagen binnen ${s.donem} dagen`:`tot ${s.gun} dagen`},
- es:{h2:"¿Necesito visado para Turquía?", intro:"Elige el país que expidió tu pasaporte. Se aplica a pasaportes ordinarios y se basa en la lista del Ministerio de Asuntos Exteriores de Turquía.", q:"Buscar país…", lang:"Idioma",
-  warn:"<b>Solicita el e-Visa solo en www.evisa.gov.tr.</b> Los sitios parecidos no son oficiales y pueden cobrar de más. Tu pasaporte debe ser válido al menos 60 días después del final de la estancia permitida.",
+ es:{h2:"¿Necesito visado para Turquía?", intro:"Elija el país que expidió su pasaporte. Se aplica a pasaportes ordinarios y se basa en la lista del Ministerio de Asuntos Exteriores de Turquía.", q:"Buscar país…", lang:"Idioma",
+  warn:"<b>Solicite el e-Visa solo en www.evisa.gov.tr.</b> Los sitios parecidos no son oficiales y pueden cobrar de más. Su pasaporte debe ser válido al menos 60 días después del final de la estancia permitida.",
   notes:"Notas generales del Ministerio de Asuntos Exteriores (original en inglés)", official:"Texto oficial (inglés, Ministerio de Asuntos Exteriores de Turquía)", empty:"Ningún país coincide.", src:"Fuente", checked:"última comprobación",
   S:{vizesiz:"Sin visado", evize:"e-Visa", kosullu_evize:"Visado necesario; e-Visa solo con condiciones", vize:"Visado en embajada o consulado", ozel:"Según condiciones"},
   dur:s=>s.cok_giris?`3 meses, e-Visa de entradas múltiples`:s.donem?`hasta ${s.gun} días en un periodo de ${s.donem} días`:`hasta ${s.gun} días`},
- it:{h2:"Mi serve il visto per la Turchia?", intro:"Scegli il paese che ha rilasciato il tuo passaporto. Vale per i passaporti ordinari e si basa sull’elenco del Ministero degli Esteri turco.", q:"Cerca un paese…", lang:"Lingua",
-  warn:"<b>Richiedi l’e-Visa solo su www.evisa.gov.tr.</b> I siti simili non sono ufficiali e possono chiedere di più. Il passaporto deve essere valido almeno 60 giorni oltre la fine del soggiorno consentito.",
+ it:{h2:"Mi serve il visto per la Turchia?", intro:"Scegliete il paese che ha rilasciato il vostro passaporto. Vale per i passaporti ordinari e si basa sull’elenco del Ministero degli Esteri turco.", q:"Cerca un paese…", lang:"Lingua",
+  warn:"<b>Richiedete l’e-Visa solo su www.evisa.gov.tr.</b> I siti simili non sono ufficiali e possono chiedere di più. Il passaporto deve essere valido almeno 60 giorni oltre la fine del soggiorno consentito.",
   notes:"Note generali del Ministero degli Esteri (originale in inglese)", official:"Testo ufficiale (inglese, Ministero degli Esteri turco)", empty:"Nessun paese corrispondente.", src:"Fonte", checked:"ultimo controllo",
   S:{vizesiz:"Visto non necessario", evize:"e-Visa", kosullu_evize:"Visto necessario; e-Visa solo a condizioni", vize:"Visto presso ambasciata o consolato", ozel:"Dipende dalle condizioni"},
   dur:s=>s.cok_giris?`3 mesi, e-Visa per ingressi multipli`:s.donem?`fino a ${s.gun} giorni in ${s.donem} giorni`:`fino a ${s.gun} giorni`},
@@ -294,14 +295,14 @@ window.onSiteLang = l => setLang(UI[l] ? l : "en");
 function cname(u){
   if (u.iso === "KKTC") return KKTC[L];
   if (u.iso === "CY" && (L === "tr" || L === "en")) return L === "tr" ? "Güney Kıbrıs Rum Yönetimi (GKRY)" : u.ulke_en;
-  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n.replace("Соединенные","Соединённые"); } catch(e) {}
   return u.ulke_en;
 }
 const BAND = {
  tr:["Vize bilgisi · Dışişleri Bakanlığı kaynaklı","Vize gerekiyor mu?","Türk pasaportuyla gidilen ülkeler ve Türkiye'ye gelen yabancılar için vize durumu. Her satırda Dışişleri Bakanlığı'nın kendi metni var.","Türk vatandaşları","Visiting Türkiye"],
  en:["Visa information · from the Turkish Foreign Ministry","Do I need a visa?","Visa rules for Turkish passport holders and for foreigners visiting Türkiye. Every line carries the Foreign Ministry's own text.","Turkish citizens","Visiting Türkiye"],
  de:["Visa-Informationen · Quelle: türkisches Außenministerium","Brauche ich ein Visum?","Visabestimmungen für türkische Pässe und für Ausländer, die in die Türkei reisen. Jede Zeile mit dem Originaltext des Außenministeriums.","Türkische Staatsbürger","Einreise in die Türkei"],
- fr:["Informations visa · source : ministère turc des Affaires étrangères","Ai-je besoin d’un visa ?","Règles de visa pour les passeports turcs et pour les étrangers qui visitent la Turquie. Chaque ligne reprend le texte du ministère.","Citoyens turcs","Visiter la Turquie"],
+ fr:["Informations visa · source : ministère turc des Affaires étrangères","Ai-je besoin d’un visa ?","Règles de visa pour les passeports turcs et pour les étrangers qui visitent la Turquie. Chaque ligne reprend le texte du ministère.","Citoyens turcs","Visiter la Turquie"],
  nl:["Visuminformatie · bron: Turks ministerie van Buitenlandse Zaken","Heb ik een visum nodig?","Visumregels voor Turkse paspoorten en voor buitenlanders die Turkije bezoeken. Elke regel met de tekst van het ministerie zelf.","Turkse burgers","Turkije bezoeken"],
  es:["Información de visados · fuente: Ministerio de Asuntos Exteriores turco","¿Necesito visado?","Normas de visado para pasaportes turcos y para extranjeros que visitan Turquía. Cada línea con el texto del propio ministerio.","Ciudadanos turcos","Visitar Turquía"],
  it:["Informazioni sui visti · fonte: Ministero degli Esteri turco","Mi serve il visto?","Regole sui visti per i passaporti turchi e per gli stranieri che visitano la Turchia. Ogni riga riporta il testo del ministero.","Cittadini turchi","Visitare la Turchia"],
@@ -328,7 +329,7 @@ function setLang(l){
   document.getElementById("gwarn").innerHTML = U.warn.replace("www.evisa.gov.tr", '<a href="https://www.evisa.gov.tr" target="_blank" rel="noopener">www.evisa.gov.tr</a>');
   document.getElementById("gq").placeholder = U.q; document.getElementById("gq").setAttribute("aria-label", U.q);
   document.getElementById("gnotes").innerHTML = `<b dir="${l==="ar"?"rtl":"ltr"}" lang="${l}">${esc(U.notes)}</b>` + GI.genel_notlar_en.map(n=>`<p>${linkify(n)}</p>`).join("");
-  document.getElementById("gsrc").innerHTML = `${U.src}: <a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${GI.son_kontrol.split("-").reverse().join(".")}`;
+  document.getElementById("gsrc").innerHTML = `${U.src}${IKI()}<a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${dt(GI.son_kontrol)}`;
   renderGiris();
 }
 function renderGiris(){

@@ -41,20 +41,20 @@ def T(l):
     return metin(l, degerler(l))
 def metin(l, V):
     if l == 'tr': return dict(title='Schengen Vizesi Ret Oranları 2025: Ülke ve Konsolosluk | VeroTrip', baslik='Schengen vizesi ret oranları (2025)', ana='Ana sayfa',
-      desc='Hangi Schengen ülkesi, hangi konsoloslukta kaç vize başvurusunu reddetti? AB Komisyonu\'nun 2025 resmî verisi, başvurduğun ülkeye ve şehre göre.',
-      lede=f'2025\'te konsolosluklara {V["mil"]} milyon Schengen vizesi başvurusu yapıldı, {V["ret"]} milyonu olumsuz sonuçlandı. Genel ret oranı {V["genel"]}. Başvuracağın ülkeyi seç, her Schengen ülkesinin oradaki oranını gör.',
-      sec='Hangi ülkeden başvuracaksın?', bos='Ülke seç', sir='Sırala', s1='Başvuru sayısına göre', s2='Ret oranına göre', pay='Bağlantıyı paylaş',
+      desc='Hangi Schengen ülkesi, hangi konsoloslukta kaç vize başvurusunu reddetti? AB Komisyonu\'nun 2025 resmî verisi, başvurduğunuz ülkeye ve şehre göre.',
+      lede=f'2025\'te konsolosluklara {V["mil"]} milyon Schengen vizesi başvurusu yapıldı, {V["ret"]} milyonu olumsuz sonuçlandı. Genel ret oranı {V["genel"]}. Başvuracağınız ülkeyi seçin, her Schengen ülkesinin oradaki oranını görün.',
+      sec='Hangi ülkeden başvuracaksınız?', bos='Ülke seç', sir='Sırala', s1='Başvuru sayısına göre', s2='Ret oranına göre', pay='Bağlantıyı paylaş',
       h=['Schengen ülkesi', 'Başvuru', 'Ret oranı', "2024'e göre"], h2=['Başvurulan ülke', 'Başvuru', 'Ret oranı'], t1='Schengen ülkelerinin dünya geneli ret oranı', t2='Başvurulan ülkeye göre ret oranı',
       fark='Oranın altındaki sayı, 2024 oranına göre kaç puan değiştiğini gösterir.', n2='En az 1.000 başvuru yapılan ülkeler. Daha küçükler yukarıdaki seçimde var. Ülke adına dokununca ayrıntısı açılır.',
-      ui=dict(g="{c}: 2025'te {a} başvuru", r='Ret oranı', az='az karar', azn='"Az karar" yazan satırlarda 100\'den az karar var. Orada birkaç dosya oranı çok değiştirir.', tut='Resmî dosyada bu satırın sayıları birbirini tutmuyor, oran göstermiyoruz.', kar='Bir konsolosluğun resmî sayıları birbirini tutmuyor, bu oranı dikkatle oku.', se='{n} konsolosluk', pu='puan', kop='Bağlantı kopyalandı', hata='Veri yüklenemedi. Sayfayı yenile.', bs='başvuru', nas='Nasıl başvurulur?'),
+      ui=dict(g="{c}: 2025'te {a} başvuru", r='Ret oranı', az='az karar', azn='"Az karar" yazan satırlarda 100\'den az karar var. Orada birkaç dosya oranı çok değiştirir.', tut='Resmî dosyada bu satırın sayıları birbirini tutmuyor, oran göstermiyoruz.', kar='Bir konsolosluğun resmî sayıları birbirini tutmuyor, bu oranı dikkatle okuyun.', se='{n} konsolosluk', pu='puan', kop='Bağlantı kopyalandı', hata='Veri yüklenemedi. Sayfayı yenileyin.', bs='başvuru', nas='Nasıl başvurulur?'),
       oku='Bu sayılar nasıl okunur?', okum=['<b>Veri vatandaşlığa göre değildir.</b> Başvurunun yapıldığı ülkeye göredir. Örneğin Londra\'daki sayılar, Birleşik Krallık\'ta oturan ve vizeye ihtiyacı olan her vatandaşlıktan kişiyi içerir.',
-        '<b>Oran senin şansını göstermez.</b> Karar senin belgelerine, seyahat amacına ve geçmişine göre verilir. Bir yerde oranın düşük olması, orada başvurunun kolay olduğu anlamına da gelmez.',
-        f'<b>Konsolosluğu orana bakarak seçemezsin.</b> <a href="{BAS}" target="_blank" rel="noopener">AB Komisyonu\'na göre</a> en uzun kalacağın ülkenin konsolosluğuna, süreler eşitse ilk gireceğin ülkenin konsolosluğuna başvurursun. Kural olarak yasal olarak oturduğun ülkede başvurursun.',
+        '<b>Oran sizin şansını göstermez.</b> Karar sizin belgelerine, seyahat amacına ve geçmişine göre verilir. Bir yerde oranın düşük olması, orada başvurunun kolay olduğu anlamına da gelmez.',
+        f'<b>Konsolosluğu orana bakarak seçemezsiniz.</b> <a href="{BAS}" target="_blank" rel="noopener">AB Komisyonu\'na göre</a> en uzun kalacağınız ülkenin konsolosluğuna, süreler eşitse ilk gireceğiniz ülkenin konsolosluğuna başvurursunuz. Kural olarak yasal olarak oturduğunuz ülkede başvurursunuz.',
         'Ret oranı, verilmeyen vizelerin karara bağlanan başvurulara (verilen, sınırlı bölge geçerli ve verilmeyen vizeler) bölünmesiyle bulunur. AB dosyasındaki yöntem de budur. Bazı başvurular geri çekildiği ya da yıl sonunda sonuçlanmadığı için başvuru sayısı karar sayısından farklıdır.',
         'Bulgaristan ve Romanya için 2024 karşılaştırması yok, çünkü o yılın tamamı aynı tabloda değil. Kıbrıs ulusal vize verdiği için, İrlanda Schengen\'de olmadığı için, Lihtenştayn kendi vizesini vermediği için burada yer almaz.'],
       sb='Sık sorulanlar', sss=[('En yüksek ret oranı hangi Schengen ülkesinde?', f'2025\'te dünya genelinde en yüksek oran {V["mt"]} için {V["mto"]}, en düşük oran {V["sk"]} için {V["sko"]}. Aynı ülkenin oranı başvurulan yere göre çok değişir.'),
-        ('Aynı ülkenin konsoloslukları arasında fark olur mu?', f'Evet. 2025\'te Almanya\'nın Ankara\'daki ret oranı {V["ank"]}, İstanbul\'daki {V["ist"]} oldu. Bu farkın nedeni dosyada yazmıyor. Konsolosluklar farklı bölgelere ve farklı başvuru türlerine bakabilir. Hangi konsolosluğa başvuracağını oturduğun yer belirler.'),
-        ('Vizem reddedilirse ne olur?', f'<a href="{BAS}" target="_blank" rel="noopener">AB Komisyonu\'na göre</a> ret nedeni ve itiraz yolu sana bildirilir. İtiraz, kararı veren ülkenin kurallarına göre yapılır. Süreyi ret yazından kontrol et.')],
+        ('Aynı ülkenin konsoloslukları arasında fark olur mu?', f'Evet. 2025\'te Almanya\'nın Ankara\'daki ret oranı {V["ank"]}, İstanbul\'daki {V["ist"]} oldu. Bu farkın nedeni dosyada yazmıyor. Konsolosluklar farklı bölgelere ve farklı başvuru türlerine bakabilir. Hangi konsolosluğa başvuracağınızı oturduğunuz yer belirler.'),
+        ('Vizem reddedilirse ne olur?', f'<a href="{BAS}" target="_blank" rel="noopener">AB Komisyonu\'na göre</a> ret nedeni ve itiraz yolu size bildirilir. İtiraz, kararı veren ülkenin kurallarına göre yapılır. Süreyi ret yazından kontrol edin.')],
       kay=f'Kaynak: <a href="{KAY}" target="_blank" rel="noopener">Avrupa Komisyonu, kısa süreli vize istatistikleri</a> (2025 ve 2024 konsolosluk dosyaları), <a href="{LIS}" target="_blank" rel="noopener">CC BY 4.0</a>. Sayıları ülkelere göre VeroTrip topladı. Son kontrol: 22 Aralık 2026. Havalimanı transit vizeleri dahil değildir.')
     return dict(title='Schengen Visa Refusal Rates 2025 by Country and Consulate | VeroTrip', baslik='Schengen visa refusal rates (2025)', ana='Home',
       desc='How many visa applications did each Schengen country refuse, and at which consulate? Official 2025 European Commission data by the country and city where you apply.',
@@ -79,7 +79,15 @@ function f(n){return n.toLocaleString(__L__)}function y(x){return __YZ__.replace
 function sehir(t){t=t.toLowerCase().replace(/(^|[\s\-('.])([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/, ([A-Z][a-z])$/,function(m){return m.toUpperCase()});return LG==="tr"?t.replace(/^Istanbul$/,"İstanbul").replace(/^Izmir$/,"İzmir"):t}
 function r(x,i){var k=x[i+1]+x[i+2];return !k||k>x[i]*1.5+20?null:100*x[i+2]/k}
 function hucre(x,i){var v=r(x,i),k=x[i+1]+x[i+2];return v===null?(k?"– <small>"+U.tut+"</small>":"–"):'<b class="o">'+y(v)+"</b>"+(k<100?"<small>"+U.az+"</small>":"")}
-function ciz(){var c=s.value;try{history.replaceState(null,"",c?"?c="+c:location.pathname)}catch(e){}el("sr-pay").hidden=!c;if(!c){son.innerHTML="";return}if(!D){son.innerHTML="";return}
+// Seçilen ülkede en az 100 kararı olan varışlar karşılaştırılır; tek konsolosluk varsa konsolosluk sorusu gizlenir.
+var ES={};[].forEach.call(document.querySelectorAll("[data-r]"),function(d){ES[d.getAttribute("data-r")]=[d,d.querySelector("p").innerHTML]});
+function dol(m,v){return m.replace(/\{(\w)\}/g,function(_,k){return v[k]})}
+function ornek(c){var i;for(i in ES){ES[i][0].hidden=false;ES[i][0].querySelector("p").innerHTML=ES[i][1]}if(!c||!D)return;
+ var g=D.k[c].filter(function(x){return x[2]+x[3]>=100&&r(x,1)!==null}).sort(function(p,q){return r(q,1)-r(p,1)}),en=null;
+ if(g.length>1)ES[0][0].querySelector("p").textContent=dol(U.sec.c0,{c:A[c],x:y(r(g[0],1)),a:A[g[0][0]],y:y(r(g[g.length-1],1)),b:A[g[g.length-1][0]]});else ES[0][0].hidden=true;
+ g.forEach(function(x){var k=x[5].filter(function(q){return q[2]+q[3]>=100&&r(q,1)!==null}).sort(function(p,q){return r(q,1)-r(p,1)});if(k.length>1){var f=r(k[0],1)-r(k[k.length-1],1);if(!en||f>en.f)en={f:f,a:x[0],p:k[0],q:k[k.length-1]}}});
+ if(en)ES[1][0].querySelector("p").textContent=dol(U.sec.c1,{c:A[c],a:A[en.a],p:sehir(en.p[0]),x:y(r(en.p,1)),q:sehir(en.q[0]),y:y(r(en.q,1))});else ES[1][0].hidden=true}
+function ciz(){var c=s.value;ornek(c);try{history.replaceState(null,"",c?"?c="+c:location.pathname)}catch(e){}el("sr-pay").hidden=!c;if(!c){son.innerHTML="";return}if(!D){son.innerHTML="";return}
  var g=D.k[c].slice(),a=0,v=0,n=0;g.forEach(function(x){a+=x[1];v+=x[2];n+=x[3]});if(o.value==="r")g.sort(function(p,q){return(r(q,1)===null?-1:r(q,1))-(r(p,1)===null?-1:r(p,1))});
  var h='<h2>'+U.g.replace("{c}",A[c]).replace("{a}",f(a))+'</h2><p>'+U.r+': <b>'+(v+n?y(100*n/(v+n)):"–")+'</b></p><table class="sr"><thead><tr><th>'+U.h[0]+'</th><th class="s">'+U.h[1]+'</th><th class="s">'+U.h[2]+'</th></tr></thead><tbody>',az=false;
  g.forEach(function(x){var w=r(x,1),d="";if(x[2]+x[3]<100)az=true;var bz=w!==null&&x[5].some(function(q){return r(q,1)===null&&q[2]+q[3]>0});if(bz)d="<small>"+U.kar+"</small>";else if(x[4]!==null&&w!==null){var p=Math.round((w-x[4]/10)*10)/10;d="<small style=\"white-space:nowrap\">"+(p>0?"+":p<0?"−":"")+Math.abs(p).toFixed(1).replace(".",OD)+" "+U.pu+"</small>"}
@@ -90,6 +98,7 @@ s.addEventListener("change",ciz);o.addEventListener("change",ciz);[].forEach.cal
 el("sr-pay").addEventListener("click",function(){var b=this,t=b.textContent,u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent=U.kop;setTimeout(function(){b.textContent=t},1800)})});
 var q=(location.search.match(/[?&]c=([A-Z]{2})\b/)||[])[1];if(q&&s.querySelector('option[value="'+q+'"]'))s.value=q;
 fetch("/veri/araclar/schengen-ret.json").then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(d){D=d;ciz()}).catch(function(){son.innerHTML="<p>"+U.hata+"</p>"})})();</script>'''
+SEC = json.load(open(f'{B}/sss-secim.json', encoding='utf-8'))['ret']  # seçilen ülkenin kendi örnekleri (denetim O4)
 def anahtar(s): return s.translate(str.maketrans('ÇŞĞÜÖİÂçşğüöıâ', 'CSGUOIAcsguoia')).lower()
 for l in D11:
     t = {**T(l)}; a = AD[l]; bas = [s for s in sch if os.path.exists(f'{R}/{l}/basvuru-{s.lower()}/index.html')]
@@ -102,8 +111,8 @@ for l in D11:
     g += ''.join(f'<tr><td>{e(a[s])}</td><td class="s">{sy(l, sch[s][0])}</td><td class="s"><b class="o">{yz(l, oran(*sch[s][1:]))}</b></td></tr>' for s in reversed(ss)) + '</tbody></table>'
     g += f'<h2>{t["t2"]}</h2><p class="not">{t["n2"]}</p><table class="sr"><thead><tr><th>{t["h2"][0]}</th><th class="s">{t["h2"][1]}</th><th class="s">{t["h2"][2]}</th></tr></thead><tbody>'
     g += ''.join(f'<tr><td><button type="button" data-c="{c}">{e(a[c])}</button></td><td class="s">{sy(l, ulk[c][0])}</td><td class="s"><b class="o">{yz(l, oran(*ulk[c][1:]))}</b></td></tr>' for c in sorted(ulk, key=lambda c: -ulk[c][0]) if ulk[c][0] >= 1000) + '</tbody></table>'
-    g += sss_html(t['sb'], t['sss']) + f'<p class="not">{t["kay"]}</p>'
-    g += JS.replace('__UI__', json.dumps({**t['ui'], 'h': t['h'], 'fark': t['fark']}, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__AD__', json.dumps(a, ensure_ascii=False)).replace('__BAS__', json.dumps(bas)).replace('__L__', json.dumps(LOC[l])).replace('__OD__', json.dumps(AYRAC[l][1])).replace('__YZ__', json.dumps(YUZDE[l], ensure_ascii=False))
+    g += sss_html(t['sb'], t['sss'], ek=['data-r="0"', 'data-r="1"', '']) + f'<p class="not">{t["kay"]}</p>'
+    g += JS.replace('__UI__', json.dumps({**t['ui'], 'h': t['h'], 'fark': t['fark'], 'sec': {k: v[l] for k, v in SEC.items()}}, ensure_ascii=False)).replace('__LG__', json.dumps(l)).replace('__AD__', json.dumps(a, ensure_ascii=False)).replace('__BAS__', json.dumps(bas)).replace('__L__', json.dumps(LOC[l])).replace('__OD__', json.dumps(AYRAC[l][1])).replace('__YZ__', json.dumps(YUZDE[l], ensure_ascii=False))
     ld = {"@type": "Dataset", "name": t['baslik'], "description": t['desc'], "license": "https://creativecommons.org/licenses/by/4.0/", "isBasedOn": KAY, "temporalCoverage": "2025", "inLanguage": l, "creator": {"@type": "Organization", "name": "European Commission", "url": "https://home-affairs.ec.europa.eu/"},
           "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://verotrip.com/veri/araclar/schengen-ret.json"}}
     sayfa(R, l, SLUG, {**t, 'tip': 'WebPage'}, g, [faq_ld(t['sss']), ld])

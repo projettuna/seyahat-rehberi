@@ -189,13 +189,15 @@ const enName = u => { try { return new Intl.DisplayNames(['en'], {type: 'region'
 const usedG = new Set();
 const girList = GIR.ulkeler.map(u => { let sl = slug(u.iso === 'KKTC' ? 'northern cyprus' : enName(u) || u.ulke_en); if (usedG.has(sl)) sl += '-' + u.iso.toLowerCase(); usedG.add(sl); return {u, sl}; });
 for (const l of girLangs) {
+  // İngilizcede "the" alan ülke adları: "Do citizens of the United Kingdom need…" (24.12.2026)
+  const EN_THE = ["Bahamas", "Central African Republic", "Comoros", "Dominican Republic", "Gambia", "Maldives", "Marshall Islands", "Netherlands", "Northern Mariana Islands", "Palestinian Territories", "Philippines", "Seychelles", "Solomon Islands", "Turkish Republic of Northern Cyprus", "United Arab Emirates", "United Kingdom", "United States"];
   const G = M.giris[l] || M.giris.en, U = VUI[l] || VUI.en;
   let dn; try { dn = new Intl.DisplayNames([l], {type: 'region'}); } catch (e) { dn = null; }
   const name = u => { if (u.iso === 'KKTC') return l === 'tr' ? 'KKTC' : u.ulke_en; try { return (dn && dn.of(u.iso)) || u.ulke_en; } catch (e) { return u.ulke_en; } };
   const items = [];
   for (const {u, sl} of girList) {
     const c = name(u), st = (U.S || {})[u.durum] || u.durum, du = u.sure && U.dur ? U.dur(u.sure) : '';
-    const title = fill(G.t, {c, y: yil});
+    const title = fill(G.t, {c: l === 'en' && EN_THE.includes(c) ? 'the ' + c : c, y: yil});
     const desc = c + ': ' + st + (du ? ' · ' + du : '') + (l === 'ja' || l === 'zh' ? '。' : '. ') + (U.official || '') + ' · ' + (U.checked || ui(l).kontrol) + ' ' + trDate(GIR.son_kontrol);
     let extra = '<p class="seo-durum"><b>' + esc(st) + '</b>' + (du ? ' · ' + esc(du) : '') + '</p>';
     extra += '<div class="seo-resmi"><div>' + esc(U.official || '') + '</div><blockquote lang="en" dir="ltr">' + esc(u.resmi_metin_en) + '</blockquote></div>';
@@ -409,7 +411,7 @@ function page(p, opt = {}) {
   // vt.js'teki <img> ile aynı srcset/sizes'ı verir; böylece fotoğraf HTML okunurken iner ve aynı dosya yeniden kullanılır.
   if (p.hero) h += '<link rel="preload" as="image" href="' + p.hero + '-1600.webp" imagesrcset="' + p.hero + '-800.webp 800w, ' + p.hero + '-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">\n';
   h += head + '<link rel="stylesheet" href="/' + seoCss + '">\n' + (opt.noindex ? '' : ld(p) + '\n');
-  h += '<script>window.VT_PAGE=' + JSON.stringify(opt.vt || vt).replace(/</g, '\\u003c') + ';</script>\n</head>\n<body>\n';
+  h += '<script>window.VT_PAGE=' + JSON.stringify(opt.vt || vt).replace(/</g, '\\u003c') + ';</script>\n</head>\n<body' + ((opt.vt || vt).key === '__yok' ? ' class="statik"' : '') + '>\n'; // sınıf baştan verilir; betik eklerse sayfa zıplar (denetim O6)
   let blk = '';
   if (!opt.noBlock) {
     blk = '<div class="wrap" id="seoblok"><article class="seo">' + crumbHtml(p) + '<h1>' + esc(p.h1 || p.title.replace(/ \| VeroTrip$/, '')) + '</h1>' +

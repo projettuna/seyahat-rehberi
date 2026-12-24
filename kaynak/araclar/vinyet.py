@@ -19,13 +19,13 @@ ESKI = {'AT': ('avusturya', 'austria'), 'BG': ('bulgaristan', 'bulgaria'), 'HU':
 T = {
 'tr': dict(baslik="Avrupa'da vinyet: ülke ülke fiyatlar", title="Avrupa Vinyet Fiyatları 2027: 9 Ülke, Nereden Alınır | VeroTrip",
   desc="Avusturya, İsviçre, Slovenya, Macaristan, Çekya, Slovakya, Bulgaristan, Romanya ve Moldova'da otomobil vinyeti kaç para, kaç gün geçerli, resmî satış sayfası hangisi?",
-  ana="Ana sayfa", lede="Avrupa'da dokuz ülke otomobille otoyola çıkmak için vinyet ister. Vinyet, belli bir süre için ödenen yol ücretidir. Fiyatlar 3,5 tona kadar otomobil içindir ve çoğu resmî satış sayfasından alındı. Vinyeti resmî sayfadan alırsan aracı ücreti ödemezsin.",
-  hes="Kaç gün kullanacaksın?", hesn="Ülkedeki ilk ve son otoyol günün dahil gün sayısını yaz. Tabloda o süreyi kapsayan en ucuz tek vinyet görünür.", tablo="Fiyat tablosu",
-  th=("Ülke", "En kısa vinyet", "Yıllık", "Sana uygun olan"), al="Resmî satış sayfası", rehber="{u} rehberi", kaynak="Kaynak", kontrol="Son kontrol", yil="1 yıl", yok="Tek vinyet yetmez", yilyok="Yok",
-  not_="Fiyatlar 3,5 tona kadar otomobil içindir. Motosiklet, minibüs ve römork için ülkenin resmî sayfasına bak. Bazı tünel ve geçitlerde vinyetten ayrı ücret alınır.",
+  ana="Ana sayfa", lede="Avrupa'da dokuz ülke otomobille otoyola çıkmak için vinyet ister. Vinyet, belli bir süre için ödenen yol ücretidir. Fiyatlar 3,5 tona kadar otomobil içindir ve çoğu resmî satış sayfasından alındı. Vinyeti resmî sayfadan alırsanız aracı ücreti ödemezsiniz.",
+  hes="Kaç gün kullanacaksınız?", hesn="Ülkedeki ilk ve son otoyol günün dahil gün sayısını yazın. Tabloda o süreyi kapsayan en ucuz tek vinyet görünür.", tablo="Fiyat tablosu",
+  th=("Ülke", "En kısa vinyet", "Yıllık", "Size uygun olan"), al="Resmî satış sayfası", rehber="{u} rehberi", kaynak="Kaynak", kontrol="Son kontrol", yil="1 yıl", yok="Tek vinyet yetmez", yilyok="Yok",
+  not_="Fiyatlar 3,5 tona kadar otomobil içindir. Motosiklet, minibüs ve römork için ülkenin resmî sayfasına bakın. Bazı tünel ve geçitlerde vinyetten ayrı ücret alınır.",
   sssb="Sık sorulanlar", sss=[
    ("Hangi Avrupa ülkelerinde otomobil için vinyet gerekir?", "Avusturya, Bulgaristan, Çekya, İsviçre, Macaristan, Moldova, Romanya, Slovakya ve Slovenya. Moldova'da yalnız yurt dışında kayıtlı araçlar öder.", []),
-   ("Almanya, İtalya ve Hırvatistan'da vinyet var mı?", "Hayır. Almanya'da otoyol ücreti yalnız 3,5 tonun üstündeki yük araçları içindir. İtalya ve Hırvatistan'da gittiğin yola göre gişede ödersin.",
+   ("Almanya, İtalya ve Hırvatistan'da vinyet var mı?", "Hayır. Almanya'da otoyol ücreti yalnız 3,5 tonun üstündeki yük araçları içindir. İtalya ve Hırvatistan'da gittiğiniz yola göre gişede ödersiniz.",
     ["https://www.balm.bund.de/EN/Service/FAQs/FaqsAboutHgvTolls/faqsabouthgvtolls_node.html", "https://www.autostrade.it/en/servizi-al-cliente/pedaggio/come-si-calcola-il-pedaggio", "https://www.hac.hr/en/toll/toll-rates/a3"]),
    ("2027'de neler değişiyor?", "Avusturya'da fiyatlar 1 Ocak 2027'de yaklaşık yüzde 2 artıyor ve cam etiketi tamamen kalkıyor. Macaristan'da yeni fiyatlar aynı gün başlıyor. İsviçre'de ücret 40 CHF olarak kalıyor. Belçika'nın Flaman bölgesi 1 Mayıs 2027'den itibaren dijital yol vinyeti planlıyor; kararname henüz onaylanmadığı için kesin değil.",
     ["https://blog.asfinag.at/auf-der-autobahn/digitale-vignette/", "https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates", "https://www.ch.ch/en/vehicles-and-traffic/cars-and-other-vehicles/motorway-vignette/", "https://www.vlaanderen.be/vlaamse-belastingdienst/wegenvignet-vanaf-1-mei-2027"]),

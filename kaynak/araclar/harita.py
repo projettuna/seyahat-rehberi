@@ -66,20 +66,20 @@ def notlar(diller):
     if eksik: print('UYARI: çevirisi olmayan not', eksik)
 
 T = {
-'tr': dict(baslik="Pasaportumla vizesiz nereye gidebilirim? Vize haritası", title="Vizesiz Gidilen Ülkeler Haritası: Pasaportunu Seç | VeroTrip",
-  desc="Pasaportunu seç, dünya haritası vizesiz, kapıda vize, e-vize ve vize gereken ülkelere göre boyansın. Resmî kaynaklı vize verisi, ücretsiz.",
+'tr': dict(baslik="Pasaportumla vizesiz nereye gidebilirim? Vize haritası", title="Vizesiz Gidilen Ülkeler Haritası: Pasaportunuzu Seçin | VeroTrip",
+  desc="Pasaportunuzu seçin, dünya haritası vizesiz, kapıda vize, e-vize ve vize gereken ülkelere göre boyansın. Resmî kaynaklı vize verisi, ücretsiz.",
   ana="Ana sayfa",
-  lede="Pasaportunu seç: harita, gidebileceğin ülkeleri <b>vizesiz</b>, <b>kapıda vize</b>, <b>e-vize / önceden izin</b> ve <b>vize gerekli</b> diye boyar. Bir ülkeye dokununca ayrıntısını ve o ülkenin rehber sayfasını görürsün.",
-  ui=dict(sec="Pasaport", secin="Pasaportunu seç", durum=dict(s="Serbest dolaşım", v="Vizesiz", k="Kapıda vize", o="Önceden elektronik izin (ETA/ESTA vb.)", e="E-vize", c="Koşullu e-vize", x="Vize gerekli", z="Özel durum", n="Verimiz yok"),
+  lede="Pasaportunuzu seçin: harita, gidebileceğiniz ülkeleri <b>vizesiz</b>, <b>kapıda vize</b>, <b>e-vize / önceden izin</b> ve <b>vize gerekli</b> diye boyar. Bir ülkeye dokununca ayrıntısını ve o ülkenin rehber sayfasını görürsünüz.",
+  ui=dict(sec="Pasaport", secin="Pasaportunuzu seçin", durum=dict(s="Serbest dolaşım", v="Vizesiz", k="Kapıda vize", o="Önceden elektronik izin (ETA/ESTA vb.)", e="E-vize", c="Koşullu e-vize", x="Vize gerekli", z="Özel durum", n="Verimiz yok"),
     sure="Kalış süresi", yil="1 yıl", rehber="Ülke sayfası ve resmî kaynak", paylas="Bağlantıyı paylaş", kopya="Bağlantı kopyalandı", yuk="Harita yükleniyor…",
     ozet="{p} pasaportu: {v} ülkeye vizesiz ya da serbest dolaşımla, {k} ülkeye kapıda vize, {e} ülkeye e-vize/önceden izinle gidebilir; {x} ülke vize ister. {n} ülkede henüz doğrulanmış verimiz yok.",
-    liste="Ülke listesi", bos="Haritada bir ülkeye dokun.", veriYok="Bu ülke için bu pasaportla doğrulanmış verimiz yok. Gitmeden önce ülkenin resmî vize sayfasına bak.", kontrol="Veri son kontrol"),
-  bolumler=[("Renkler ne anlama geliyor?", ["<b>Vizesiz / serbest dolaşım:</b> pasaportunla (bazen kimlik kartınla) vize almadan girersin; kalış süresi sınırlıdır. <b>Kapıda vize:</b> vizeyi varışta sınırda alırsın. <b>E-vize / önceden izin:</b> yola çıkmadan internetten başvurursun (ör. ABD ESTA, Birleşik Krallık ETA). <b>Vize gerekli:</b> konsolosluk ya da vize merkezi üzerinden önceden vize almalısın.",
-      "Gri ülkeler için bu pasaportla doğrulanmış verimiz henüz yok; boşluğu tahminle doldurmuyoruz. O ülkeye gitmeden önce ülkenin resmî vize kaynağına bak."]),
+    liste="Ülke listesi", bos="Haritada bir ülkeye dokunun.", veriYok="Bu ülke için bu pasaportla doğrulanmış verimiz yok. Gitmeden önce ülkenin resmî vize sayfasına bakın.", kontrol="Veri son kontrol"),
+  bolumler=[("Renkler ne anlama geliyor?", ["<b>Vizesiz / serbest dolaşım:</b> pasaportunuzla (bazen kimlik kartınızla) vize almadan girersiniz; kalış süresi sınırlıdır. <b>Kapıda vize:</b> vizeyi varışta sınırda alırsınız. <b>E-vize / önceden izin:</b> yola çıkmadan internetten başvurursunuz (ör. ABD ESTA, Birleşik Krallık ETA). <b>Vize gerekli:</b> konsolosluk ya da vize merkezi üzerinden önceden vize almalısınız.",
+      "Gri ülkeler için bu pasaportla doğrulanmış verimiz henüz yok; boşluğu tahminle doldurmuyoruz. O ülkeye gitmeden önce ülkenin resmî vize kaynağına bakın."]),
     ("Veri nereden geliyor?", ["Haritadaki her bilgi sitemizin vize verisinden gelir: hedef ülkelerin dışişleri ve göç idaresi sayfaları, Avrupa Birliği'nin vize tüzüğü (Tüzük (AB) 2018/1806) ve resmî duyurular. Her ülkenin kaynağı ülke sayfasında yazılıdır.",
-      "Vize kuralları değişebilir; pasaportunun geçerlilik süresi, dönüş bileti, para ve sağlık şartları gibi ek koşullar olabilir. Yola çıkmadan önce mutlaka resmî kaynaktan kontrol et."])],
-  sss=[("Kapıda vize ile e-vize arasındaki fark ne?", "Kapıda vizeyi varışta sınırda alırsın. E-vizeye ise yola çıkmadan internetten başvurup onay almalısın."),
-       ("Gri ülkeler ne demek?", "Bu pasaport ve ülke için doğrulanmış verimiz henüz yok. Tahmin yürütmüyoruz; ülkenin resmî vize sayfasına bak.")],
+      "Vize kuralları değişebilir; pasaportunuzun geçerlilik süresi, dönüş bileti, para ve sağlık şartları gibi ek koşullar olabilir. Yola çıkmadan önce mutlaka resmî kaynaktan kontrol edin."])],
+  sss=[("Kapıda vize ile e-vize arasındaki fark ne?", "Kapıda vizeyi varışta sınırda alırsınız. E-vizeye ise yola çıkmadan internetten başvurup onay almalısınız."),
+       ("Gri ülkeler ne demek?", "Bu pasaport ve ülke için doğrulanmış verimiz henüz yok. Tahmin yürütmüyoruz; ülkenin resmî vize sayfasına bakın.")],
   sssb="Sık sorulanlar"),
 'en': dict(baslik="Where can I travel visa-free with my passport? Visa map", title="Visa-Free Countries Map: Pick Your Passport | VeroTrip",
   desc="Pick your passport and the world map is coloured by visa-free, visa on arrival, e-visa and visa-required countries. Visa data from official sources, free.",
@@ -98,8 +98,10 @@ T = {
   sssb="Frequently asked questions")}
 
 T = tum(T)
+# Soru yalnız ilgili pasaportta görünür (denetim O4): etias = Schengen'e vizesiz giren AB dışı, eta = Birleşik Krallık'a ön izinle giren, ab = AB dışı, svize = Schengen vizesi isteyen
+SORU = ['', 'data-k="etias"', 'data-k="eta"', 'data-k="etias"', 'data-k="ab"', 'data-k="svize"', '', '']
 BIRLIKTE = {'tr': "Farklı pasaportlarla mı gezeceksiniz? Birlikte vizesiz ülkeleri görün", 'en': "Travelling with other passports? See where you can all go visa-free"}
-INDIR = {'tr': "Bu veriyi indir (CSV, JSON)", 'en': "Download this data (CSV, JSON)"}
+INDIR = {'tr': "Bu veriyi indirin (CSV, JSON)", 'en': "Download this data (CSV, JSON)"}
 
 JS = r"""<script>(function(){
 var U=__UI__,L=__L__,LG=__LG__,el=function(i){return document.getElementById(i)},D=null,G=null,P=null,sel=null,N=null;
@@ -123,6 +125,8 @@ function guncelle(){var m=coz(P),say={},top=0;SIRA.split("").forEach(function(k)
  el("vh-ozet").textContent=U.ozet.replace("{p}",ad(P)).replace("{v}",say.s.length+say.v.length).replace("{k}",say.k.length).replace("{e}",say.o.length+say.e.length+say.c.length).replace("{x}",say.x.length).replace("{n}",yok.length);
  var h="";SIRA.split("").forEach(function(k){var a=say[k];if(!a.length)return;a.sort(function(x,y){return ad(x).localeCompare(ad(y),L)});
   h+='<details'+(k==="v"||k==="s"?" open":"")+'><summary><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+' ('+a.length+')</summary><ul>'+a.map(function(c){return'<li>'+(D.u.indexOf(c)>=0?'<a href="'+"/"+LG+'/ulke-'+c.toLowerCase()+'/">'+esc(ad(c))+'</a>':esc(ad(c)))+(m[c].s?' <span class="not">'+esc(sure(m[c].s))+'</span>':"")+not(c)+'</li>'}).join("")+'</ul></details>'});
+ var sd=(m.DE||m.FR||{}).d,gd=(m.GB||{}).d,ab=sd==="s"||"DE FR".indexOf(P)>=0,uy={etias:!ab&&(sd==="v"||sd==="o"),eta:gd==="o",ab:!ab,svize:!ab&&sd!=="v"&&sd!=="o"};
+ [].forEach.call(document.querySelectorAll(".arac-sss[data-k]"),function(d){d.hidden=!uy[d.getAttribute("data-k")]});
  el("vh-liste").innerHTML=h;boya();if(sel)bilgi(sel);
  try{history.replaceState(null,"","?p="+P)}catch(e){}}
 var lg='<div class="vh-lej">'+"svkoex".split("").map(function(k){return'<span><span class="vh-n" style="background:'+RENK[k]+'"></span>'+U.durum[k]+'</span>'}).join("")+'<span><span class="vh-n vh-gri"></span>'+U.durum.n+'</span></div>';
@@ -167,7 +171,7 @@ def govde(l, d):
             f'<p id="vh-ozet"></p><p><a href="/{l}/visa-free-together/">{iki(l, BIRLIKTE)} →</a></p><h2>{u["liste"]}</h2><div id="vh-liste"></div><p class="not" id="vh-kontrol"></p><p class="not"><a href="/{l}/open-visa-data/">{iki(l, INDIR)}</a></p></div>')
     metin = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['bolumler'])
     js = JS.replace('__UI__', json.dumps(u, ensure_ascii=False)).replace('__L__', json.dumps(LOC[l])).replace('__KK__', json.dumps(KKTC[l], ensure_ascii=False)).replace('__GN__', gn_js(l)).replace('__LG__', json.dumps(l))
-    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + t['sss'], KAYNAK_AD[l]) + js
+    return CSS + CSS2 + f'<p class="seo-lede">{t["lede"]}</p>' + arac + metin + sss_html(t['sssb'], sss_yukle('b', l) + t['sss'], KAYNAK_AD[l], SORU) + js
 
 d = veri(); notlar(T)
 for l in T:

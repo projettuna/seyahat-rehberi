@@ -2615,6 +2615,6 @@ document.addEventListener("keydown", e=>{ if (e.key!=="Enter" || !e.target || (e
 // Yılbaşı sahnesi (Tuna 24.12.2026): 28 Aralık–2 Ocak arasında (ziyaretçinin takvimi; 2026'da Tuna'nın isteğiyle 24 Aralık'tan) ana sayfada, sayfa açıldıktan sonra yüklenir; öbür günler hiçbir şey inmez. Yayındaki ön çizimde (__veri) çalışmaz. Üretici: kaynak/araclar/yilbasi/uret.js
 (function(){ const v = document.getElementById("view"), m = /[?&]yilbasi=([^&]+)/.exec(location.search), s = m ? Date.parse(decodeURIComponent(m[1])) : NaN, t = isNaN(s) ? new Date() : new Date(s), a = t.getMonth(), g = t.getDate();
   if (!v || window.__veri || !(a===11 && g>(t.getFullYear()===2026 ? 23 : 27) || a===0 && g<3) || !("MutationObserver" in window)) return;
-  let o = null; const f = () => { if (!v.querySelector(":scope > section.hero.hq")) return; if (o) o.disconnect(); const y = document.createElement("script"); y.src = "/app/yilbasi.9b23dd3e92.js"; document.body.appendChild(y); };
+  let o = null; const f = () => { if (!v.querySelector(":scope > section.hero.hq")) return; if (o) o.disconnect(); const y = document.createElement("script"); y.src = "/app/yilbasi.16714cc6ee.js"; document.body.appendChild(y); };
   const b = () => { o = new MutationObserver(f); o.observe(v, {childList:true}); f(); };
   document.readyState==="complete" ? b() : addEventListener("load", () => setTimeout(b, 300)); })();

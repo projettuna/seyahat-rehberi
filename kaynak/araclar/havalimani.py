@@ -121,6 +121,7 @@ def sira(l):
     return sorted(D['havalimani'], key=lambda h: ([abc.get(c, 99) for c in h['sehir'][l].replace('İ', 'i').lower()], h['ad'][l]))
 def etiket(h, l):
     s, a = h['sehir'][l], h['ad'][l]
+    if l == 'ru' and a.startswith('Аэропорт') and s[:-1] in a: s = a  # "Аэропорт Вены": şehir adı tamlayan hâlde zaten geçiyor
     return f"{a if s in a or a.startswith(s) else s + ' ' + a} ({h['kod']})"
 
 def kart(h, l, t):

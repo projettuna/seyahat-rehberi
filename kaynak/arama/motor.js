@@ -2,7 +2,7 @@
 // API: VTSearch.search(q, lang) → [{tur:"ulke"|"vize"|"ozellik"|"sayfa", baslik, alt, href, skor, yakinda?}]
 var LANGS = ["tr","en","de","fr","nl","es","it","ru","ar","zh","ja"];
 var LBL = {
- tr:{u:"Ülke sayfası",vt:"{c} vizesi (Türk vatandaşları)",vg:"{c} vatandaşları için Türkiye vizesi",b:"{c}: resmi vize başvuru adresi",k:"Türk temsilcilikleri: {c}",y:"{c} temsilciliği (Türkiye'de)",v:"Resmi seyahat tavsiyeleri: {c}",gi:"Türkiye'ye giriş: ülkelere göre vize",d:"en fazla {n} gün",
+ tr:{u:"Ülke sayfası",vt:"{c} vizesi (Türk vatandaşları)",vg:"{c} vatandaşları için Türkiye vizesi",b:"{c}: resmî vize başvuru adresi",k:"Türk temsilcilikleri: {c}",y:"{c} temsilciliği (Türkiye'de)",v:"Resmî seyahat tavsiyeleri: {c}",gi:"Türkiye'ye giriş: ülkelere göre vize",d:"en fazla {n} gün",
   T:{vizesiz:"Vizesiz",on_izin:"Vizesiz, önceden e-kayıt",kapida:"Kapıda vize",evize:"e-Vize",vize:"Vize gerekli",ozel:"Özel durum"},G:{vizesiz:"Vizesiz",evize:"e-Vize",kosullu_evize:"Koşullu e-Vize",vize:"Vize gerekli",ozel:"Özel durum"},kk:"KKTC (Kuzey Kıbrıs Türk Cumhuriyeti)"},
  en:{u:"Country page",vt:"{c} visa for Turkish citizens",vg:"Türkiye visa for citizens of {c}",b:"{c}: official visa application address",k:"Turkish embassies and consulates: {c}",y:"{c} embassy and consulates in Türkiye",v:"Official travel advice: {c}",gi:"Visiting Türkiye: visa by nationality",d:"up to {n} days",
   T:{vizesiz:"Visa-free",on_izin:"Visa-free, online pre-registration",kapida:"Visa on arrival",evize:"e-Visa",vize:"Visa required",ozel:"Special case"},G:{vizesiz:"Visa-free",evize:"e-Visa",kosullu_evize:"e-Visa with conditions",vize:"Visa required",ozel:"Special case"},kk:"Northern Cyprus (TRNC)"},

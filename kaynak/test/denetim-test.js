@@ -5,12 +5,14 @@
 // D-C bos-kutu    Çerçevesi ya da zemini görünen ama içi boş kutu yoktur; "hidden" yazan öğe gerçekten gizlidir.
 // D-D gitmeyin    ABD tavsiyesi 4 (Gitmeyin) olan her ülkede uyarı ilk bölümden önce ve sayfanın başındadır.
 // D-E ortak-hedef Ortak bağlantısı ortağın ana sayfasına değil o ülkeye/şehre gider. Bilinen istisnalar: denetim-istisna.json (gerekçeli).
+// D-F turkiye-izi Site Türkiye merkezli görünmez (Tuna 24.12.2026): genel sayfaların içeriğinde hiçbir pasaportta (TÜRK PASAPORTU DAHİL, pasaportsuz da) ve hiçbir
+//                 dilde Türkiye'nin adı bile geçmez. Eskiden bütün kurallar yalnız yabancı pasaportla koşuyordu; Türk pasaportuyla görünen eSIM/BTK satırları bu yüzden bulunmamıştı.
 // Kullanım: depo kökünde sunucu açıkken `BASE=http://localhost:8765 node kaynak/test/denetim-test.js`; KURAL=A,C yalnız o kurallar, ISCI=4.
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
 const {bul,TR_BASVURU}=require('./turkiye-isaret.js');
 const BASE=(process.env.BASE||'http://localhost:8765').replace(/\/$/,''),ROOT=path.join(__dirname,'../..'),ISCI=+process.env.ISCI||4;
-const KURAL=(process.env.KURAL||'A,B,C,D,E').split(',');
+const KURAL=(process.env.KURAL||'A,B,C,D,E,F').split(',');
 const oku=f=>JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8')),var_=f=>fs.existsSync(path.join(ROOT,f));
 const DILLER=['tr','en','de','fr','es','it','nl','ru','ar','zh','ja'].filter(l=>var_(l+'/index.html'));
 const ISTISNA=oku('kaynak/test/denetim-istisna.json').ortakAnaSayfa;
@@ -37,6 +39,16 @@ REHBER.forEach((i,k)=>{const s=i.toLowerCase();
   const c=dizin('tr/ulke-'+s)[0];if(c)isle(['DE','IN','BR'][k%3],'/tr/ulke-'+s+'/'+c+'/',['C','E']);});
 const TV=(()=>{const j=oku('kaynak/rehber/ulkeler-ozet.json').ulkeler;return Object.keys(j).filter(i=>j[i].tv&&j[i].tv[0]===4&&var_('tr/ulke-'+i.toLowerCase()+'/index.html'))})();
 TV.forEach((i,k)=>{const s='ulke-'+i.toLowerCase()+'/';isle('DE','/tr/'+s,['C','D'],390);const L=DILLER[1+k%(DILLER.length-1)];if(var_(L+'/'+s+'index.html'))isle(null,'/'+L+'/'+s,['D'])});
+
+// D-F: hedef ülke Fransa seçiliyken genel sayfalar. Türk pasaportu her dilde; pasaportsuz ve ABD tr/en'de.
+const IZ_SAYFA=['','esim/','pratik/','dil/','hava/','hava-grev/','saglik/','hazirlik/','ucus/','uyarilar/','travel-tools/','hakkimizda/'];
+for(const L of DILLER)for(const y of IZ_SAYFA)if(var_(L+'/'+y+'index.html'))for(const P of L==='tr'||L==='en'?['TR','US',null]:['TR'])isle(P,'/'+L+'/'+y,['F']);
+// Ülke adı 11 dilde; yalnız ülkenin adından ibaret satır (ülke kartı, seçici, pasaport çipi) ve "Pasaport: Türkiye → …" satırı serbesttir. Türkçe sayfadaki lira çevrimi kaynağını (TCMB) yazar.
+const IZ=/T[üu]rk(?!men|s (?:and|&))|Turqu|Turch(?!ese)|Турц|турец|تركي|土耳其|トルコ|(?<![\p{L}])(?:BTK|MGM|HGS|KVKK)(?![\p{L}])|[İI]stanbul|Estambul|Стамбул|إسطنبول|伊斯坦布尔|イスタンブール/u;
+const IZ_SERBEST=/^(?:Türkiye|Turkey|Türkei|Turquie|Turkije|Turquía|Turchia|Турция|تركيا|土耳其|トルコ|[İI]stanbul|Estambul|Стамбул|إسطنبول|伊斯坦布尔|イスタンブール)$|[→←]/u;
+const IZ_METIN=()=>{const k=[...document.querySelectorAll('select,.ppchip,#sitelang')],e=k.map(x=>x.style.display);k.forEach(x=>x.style.display='none');document.querySelectorAll('details').forEach(d=>d.open=true);
+  const t=[document.querySelector('main'),document.querySelector('footer')].filter(Boolean).map(x=>x.innerText).join('\n')||document.body.innerText;k.forEach((x,i)=>x.style.display=e[i]);
+  return t+'\n'+[...document.querySelectorAll('meta[name=description],meta[property="og:description"],title')].map(m=>m.content||m.textContent).join('\n')};
 
 // DENETIM_PARCA=i/n: işlerin i. parçası (PR'da paralel); parçalar birlikte tam listeyi verir.
 const [CI,CN]=(process.env.DENETIM_PARCA||'1/1').split('/').map(Number);
@@ -70,15 +82,16 @@ function anaSayfa(href){let u;try{u=new URL(href)}catch(e){return null}
 (async()=>{const t0=Date.now(),b=await chromium.launch();let n=0;
   await Promise.all(Array.from({length:ISCI},async()=>{while(isler.length){const [P,yol,k,w]=isler.shift(),yer=yol+' (pasaport: '+(P||'seçilmemiş')+(w<500?', telefon':'')+')';
     const c=await b.newContext({viewport:{width:w,height:w<500?800:900},isMobile:w<500,hasTouch:w<500,serviceWorkers:'block'});
-    await c.addInitScript(P=>{try{if(P)localStorage.setItem('vt-rota',JSON.stringify({from:P,to:'',sel:1}));localStorage.setItem('vt-cerez','0')}catch(e){}},P);
+    await c.addInitScript(([P,to])=>{try{if(P)localStorage.setItem('vt-rota',JSON.stringify({from:P,to,sel:1}));localStorage.setItem('vt-cerez','0')}catch(e){}},[P,k.includes('F')?'FR':'']);
     const p=await c.newPage();await p.route(u=>!String(u).startsWith(BASE)&&!/^(data|blob|about):/.test(String(u)),r=>r.abort());
     try{await p.goto(BASE+yol,{waitUntil:'load',timeout:30000});
       await p.waitForFunction(()=>{const m=document.querySelector('main');return m&&m.innerText.trim().length>20&&!document.querySelector('.dwait')},null,{timeout:6000}).catch(()=>{});
-      await p.waitForTimeout(k.includes('A')?700:350);n++;
+      await p.waitForTimeout(k.includes('A')||k.includes('F')?700:350);n++;
       for(const f of p.frames()){const F=fn=>f.evaluate(fn).catch(()=>null);
         // Örtülü modül (Türkiye'ye özel içerik, "Yine de göster" perdesi) çerçevesi görünmüyorsa atlanır
         if(f!==p.mainFrame()){const el=await f.frameElement().catch(()=>null);if(!el||!await el.evaluate(e=>e.checkVisibility()).catch(()=>false))continue}
         if(k.includes('A'))for(const s of ((await F(METIN))||'').split('\n')){const m=bul(s,yol);if(m&&!serbest(yol,s.trim())){ekle('D-A turkiye',yer,'"'+m[0].trim()+'" → '+s.trim().slice(0,150));break}}
+        if(k.includes('F'))for(const s of new Set(((await F(IZ_METIN))||'').split('\n').map(x=>x.trim())))if(IZ.test(s)&&!IZ_SERBEST.test(s))ekle('D-F turkiye-izi',yer,s.slice(0,170));
         if(k.includes('B'))for(const x of (await F(BAG))||[])if(/\/(sihirbaz|konsolosluk-turkiyede)(-[a-z]{2})?\/|#sihirbaz/.test(x.h)||TR_BASVURU.test(x.t))ekle('D-B pasaportsuz',yer,'"'+x.t+'" → '+x.h);
         if(k.includes('C'))for(const x of (await F(BOS))||[])ekle('D-C bos-kutu',yer,x);}
       if(k.includes('D')){const u=await p.evaluate(UYARI);if(!u)ekle('D-D gitmeyin',yer,'4 · Gitmeyin uyarısı sayfanın başında yok');else if(u.y>u.b||u.y>1000)ekle('D-D gitmeyin',yer,'uyarı '+u.y+'. pikselde, ilk bölüm '+u.b+'. pikselde: uyarı önce gelmeli')}

@@ -85,7 +85,7 @@ a{color:var(--link);overflow-wrap:anywhere}
     <p class="lede">Yurt dışındaki Türk temsilcilikleri ve Türkiye'deki yabancı temsilcilikler. Liste Dışişleri Bakanlığı'nın kendi sayfalarından alındı.</p>
     <nav aria-label="Sekmeler">
       <a href="#yurtdisi" data-tab="yurtdisi">Yurt dışındaki Türk temsilcilikleri</a>
-      <a href="#turkiyede" data-tab="turkiyede" lang="en">Embassies in Türkiye</a>
+      <a href="#turkiyede" data-tab="turkiyede">Türkiye'deki yabancı temsilcilikler</a>
     </nav>
   </div>
 </header>
@@ -254,7 +254,7 @@ function mcard(m, U){
 }
 const CITIES = (() => { const c = {}; TY.ulkeler.forEach(u => u.temsilcilikler.forEach(m => c[m.s] = (c[m.s]||0)+1)); return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"tr")); })();
 const BAND = {
- tr:["Konsolosluklar · Dışişleri Bakanlığı kaynaklı","Konsolosluk ve büyükelçilikler","Yurt dışındaki Türk temsilcilikleri ve Türkiye'deki yabancı temsilcilikler. Liste Dışişleri Bakanlığı'nın kendi sayfalarından alındı.","Yurt dışındaki Türk temsilcilikleri","Embassies in Türkiye"],
+ tr:["Konsolosluklar · Dışişleri Bakanlığı kaynaklı","Konsolosluk ve büyükelçilikler","Yurt dışındaki Türk temsilcilikleri ve Türkiye'deki yabancı temsilcilikler. Liste Dışişleri Bakanlığı'nın kendi sayfalarından alındı.","Yurt dışındaki Türk temsilcilikleri","Türkiye'deki yabancı temsilcilikler"],
  en:["Consulates · from the Turkish Foreign Ministry","Consulates and embassies","Turkish missions abroad and foreign missions in Türkiye. Taken from the Turkish Foreign Ministry's own pages.","Turkish missions abroad","Embassies in Türkiye"],
  de:["Konsulate · Quelle: türkisches Außenministerium","Konsulate und Botschaften","Türkische Vertretungen im Ausland und ausländische Vertretungen in der Türkei. Aus den Seiten des türkischen Außenministeriums.","Türkische Vertretungen im Ausland","Botschaften in der Türkei"],
  fr:["Consulats · source : ministère turc des Affaires étrangères","Consulats et ambassades","Représentations turques à l’étranger et représentations étrangères en Turquie. D’après les pages du ministère turc des Affaires étrangères.","Représentations turques à l’étranger","Ambassades en Turquie"],

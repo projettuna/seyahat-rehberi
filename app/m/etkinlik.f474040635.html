@@ -151,7 +151,7 @@ function render(){
     const multi = df(s,{dateStyle:"short"}) !== df(en,{dateStyle:"short"});
     const d = started ? en : s;
     const url = "https://goturkiye.com/" + (L==="tr"?"tr/":"") + "events/" + e.u;
-    const when = multi ? `${df(s,{day:"numeric",month:"short"})} – ${df(en,{day:"numeric",month:"short",year:"numeric"})}` : `${df(s,{weekday:"short",day:"numeric",month:"short"})}, ${df(s,{hour:"2-digit",minute:"2-digit"})}`;
+    const when = multi ? `${df(s,{day:"numeric",month:"short"})} – ${df(en,{day:"numeric",month:"short",year:"numeric"})}` : `${df(s,{weekday:"short",day:"numeric",month:"short"})}` + (+df(s,{hour:"2-digit",hourCycle:"h23",numberingSystem:"latn"}).replace(/\D/g,"") < 6 ? "" : `, ${df(s,{hour:"2-digit",minute:"2-digit"})}`);  // 00:00–05:59: kaynak saati girmemiş ya da yanlış girmiş (Nancy Ajram 05:00); yalnız gün yazılır
     html += `<div class="ev"><div class="d">${started?`<span>${U.until}</span>`:""}<b>${df(d,{day:"numeric"})}</b><span>${esc(df(d,{month:"short"}))}</span></div><div><div class="t"><a href="${url}" target="_blank" rel="noopener">${esc((L!=="tr"&&e.ne?e.ne:e.n).trim())}</a></div><div class="w">${esc(e.l)}</div><div class="r">${esc(when)}</div></div></div>`;
   });
   document.getElementById("list").innerHTML = html || `<p class="empty">${U.empty}</p>`;

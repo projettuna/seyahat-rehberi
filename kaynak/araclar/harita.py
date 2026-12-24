@@ -140,7 +140,7 @@ Promise.all([fetch("/veri/araclar/vize-harita.json").then(function(r){return r.j
  var s=el("vh-p"),ks=Object.keys(D.p).sort(function(x,y){return ad(x).localeCompare(ad(y),L)});s.innerHTML='<option value="">'+U.secin+'</option>'+ks.map(function(c){return'<option value="'+c+'">'+esc(ad(c))+'</option>'}).join("");
  el("vh-kontrol").textContent=U.kontrol+": "+gun(D.son_kontrol);ciz();
  var q=(location.search.match(/[?&]p=([A-Z]{2,4})/)||[])[1],r=null;try{r=JSON.parse(localStorage.getItem("vt-rota")||"null")}catch(e){}
- P=(q&&D.p[q])?q:(r&&r.sel&&D.p[r.from])?r.from:(LG==="tr"?"TR":"");
+ P=(q&&D.p[q])?q:(r&&r.sel&&D.p[r.from])?r.from:"";
  s.value=P;if(P)guncelle();else boya();el("vh-yuk").hidden=true;
  fetch("/veri/araclar/vize-not-"+LG+".json").then(function(r){return r.json()}).then(function(x){N=x;if(P)guncelle()}).catch(function(){});
  s.onchange=function(){P=s.value;if(P)guncelle();else{el("vh-liste").innerHTML="";el("vh-ozet").textContent="";boya()}};

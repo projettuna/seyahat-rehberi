@@ -4,22 +4,25 @@
  "hiz": {
   "birim": "km/h",
   "araba": {
+   "sehir": 30,
    "kirsal": 90,
    "ekspres": 110,
    "otoyol": 130
   },
   "moto": {
+   "sehir": 30,
    "kirsal": 90,
    "ekspres": 110,
    "otoyol": 130
   },
   "not": {
-   "tr": "Şehir içinde 1 Ocak 2026'dan beri yeni, daha düşük sınırlar geçerli: levhaya bakın. 125 cc ve altı motosikletlerde şehir dışı 70, otoyol 80.",
-   "en": "New, lower limits have applied in towns since 1 January 2026: follow the signs. Motorcycles up to 125 cc: 70 outside towns, 80 on motorways."
+   "tr": "Şehir içinde genel sınır 1 Ocak 2026'dan beri 30. Orta refüjlü yolda, her yönde en az iki şeritli yolda ve en az iki şeritli tek yönlü yolda 50. 125 cc ve altı motosiklette şehir dışı 70, otoyol 80.",
+   "en": "In towns the general limit has been 30 since 1 January 2026. It is 50 on roads with a central reservation, with at least two lanes each way, or one-way with at least two lanes. Motorcycles up to 125 cc: 70 outside towns, 80 on motorways."
   },
   "kaynak": {
    "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+   "sayfa_tarihi": "2026-12-17"
   }
  },
  "ucret": {
@@ -75,9 +78,14 @@
   "yabanci": null,
   "kaynak": {
    "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+   "sayfa_tarihi": "2026-12-17"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "ÖAMTC'ye göre yangın söndürücü yalnız Yunanistan'da kayıtlı araçlarda zorunlu.",
+   "en": "ÖAMTC says the fire extinguisher is compulsory only for vehicles registered in Greece."
+  }
  },
  "alkol": {
   "birim": "g/l",
@@ -90,7 +98,8 @@
   },
   "kaynak": {
    "ad": "Your Europe (AB)",
-   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+   "sayfa_tarihi": "2026-12-17"
   },
   "kontrol": "2026-12-25"
  },
@@ -109,7 +118,8 @@
    "yabanci": null,
    "kaynak": {
     "ad": "Your Europe (AB)",
-    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+    "sayfa_tarihi": "2026-12-17"
    },
    "kontrol": "2026-12-25"
   },
@@ -127,7 +137,8 @@
    "yabanci": null,
    "kaynak": {
     "ad": "Your Europe (AB)",
-    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+    "sayfa_tarihi": "2026-12-17"
    },
    "kontrol": "2026-12-25"
   },
@@ -145,7 +156,8 @@
    "yabanci": null,
    "kaynak": {
     "ad": "Your Europe (AB)",
-    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+    "sayfa_tarihi": "2026-12-17"
    },
    "kontrol": "2026-12-25"
   },
@@ -163,7 +175,8 @@
    "yabanci": null,
    "kaynak": {
     "ad": "Your Europe (AB)",
-    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+    "sayfa_tarihi": "2026-12-17"
    },
    "kontrol": "2026-12-25"
   },
@@ -171,8 +184,8 @@
    "id": "emniyet-seridi",
    "tur": "diger",
    "metin": {
-    "tr": "Emniyet şeridini kullanmak.",
-    "en": "Using the emergency lane."
+    "tr": "Emniyet şeridinde araç kullanmak yasak.",
+    "en": "Driving in the emergency lane is banned."
    },
    "ceza": {
     "tr": "150 € ve 40 gün ehliyet alınması",
@@ -181,7 +194,8 @@
    "yabanci": null,
    "kaynak": {
     "ad": "Your Europe (AB)",
-    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm",
+    "sayfa_tarihi": "2026-12-17"
    },
    "kontrol": "2026-12-25"
   }

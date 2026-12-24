@@ -36,7 +36,7 @@ def fransizca(s):
     return ''.join(p)
 
 def cince(s):
-    """Çincede sayı ile hanzi arasında boşluk olmaz (90 天 → 90天); Latin harfli adın yanındaki sayı (A2 区, S8) olduğu gibi kalır."""
+    """Çincede sayı ile hanzi arasında boşluk olmaz (90天 → 90天); Latin harfli adın yanındaki sayı (A2 区, S8) olduğu gibi kalır."""
     if re.search('[\u3040-\u30ff]', s): return s
     H, N = '\u4e00-\u9fff', r'(?:\d(?:[\d.,–/-]*\d)?|\{\w+\})'
     for _ in 1, 2:

@@ -78,13 +78,13 @@ try{var vt=localStorage.getItem("vt-theme");if(vt==="light"||vt==="dark")documen
 function q(s){return document.querySelector(s)}function m(x){return KP.replace("{x}",x)}
 function c(){var s=0,a=q("#ck-aea").checked,k=q("#ck-kis").checked,b=-1,en=0;Y.forEach(function(y,i){var f=a&&y[1]?y[1]:k&&y[2]?y[2]:y[0];q('[data-f="'+i+'"]').textContent=m(f);if(q('[data-y="'+i+'"]').checked)s+=f});
 q("#ck-top").textContent=m(s);P.forEach(function(p,i){var d=s-p[1];q('[data-p="'+i+'"]').textContent=d===0?K[2]:(d>0?K[0]:K[1]).replace("{x}",Math.abs(d));if(d>en){en=d;b=i}});[].forEach.call(document.querySelectorAll("[data-c]"),function(x,i){x.className=i===b?"iyi":""})}
-q(".ck").addEventListener("change",c);c()})();</script></article></div>
+q(".ck").addEventListener("change",c);c()})();</script><script>(function(){try{var r=JSON.parse(localStorage.getItem("vt-rota")||"null");if(r&&r.from==="TR")[].forEach.call(document.querySelectorAll(".arac .vt-ad-tag"),function(x){if(x.textContent.indexOf("Reklam"))x.textContent="Reklam · "+x.textContent})}catch(e){}})();</script></article></div>
 <div class="wrap" id="shell"><main id="view" tabindex="-1"></main></div>
 <div class="wrap modwrap" id="modhost" hidden></div>
 <div class="wrap repbar"><button type="button" id="repbtn" class="replink"></button></div>
 <div class="foot"><div class="wrap"><div class="fb" id="footbrand"></div><nav id="footnav" aria-label="VeroTrip"></nav><footer id="foot">Her bilgi resmi bir kaynağa bağlıdır; kaynağı bulunamayan bilgi "doğrulanacak" diye işaretlenir. VeroTrip hiçbir resmi kurumla bağlantılı değildir.</footer></div></div>
 
-<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="Cookies" hidden><div class="vt-cz-in"><p><b>Cookies</b> With your permission we use Google Analytics cookies to understand how the site is used. No advertising cookies; the site works the same if you decline. <a href="/en/cerez/">Details</a></p><div class="vt-cz-b"><button type="button" data-cz="0">Decline</button><button type="button" data-cz="1">Accept</button></div></div></div><div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">Cookie preferences</button> · <a href="/en/gizlilik/">Privacy</a> · <a href="/en/kosullar/">Terms of use</a> · <a href="/en/kunye/">Contact and imprint</a></div>
+<div id="vt-cz" class="vt-cz" role="dialog" aria-live="polite" aria-label="Cookies" hidden><div class="vt-cz-in"><p><b>Cookies</b> With your permission, Google Analytics measures site use. No advertising cookies. <a href="/en/cerez/">Details</a></p><div class="vt-cz-b"><button type="button" data-cz="0">Decline</button><button type="button" data-cz="1">Accept</button></div></div></div><div class="wrap vt-cz-link"><button type="button" class="vt-cz-ac">Cookie preferences</button> · <a href="/en/gizlilik/">Privacy</a> · <a href="/en/kosullar/">Terms of use</a> · <a href="/en/kunye/">Contact and imprint</a></div>
 <script src="/app/cerez.kaynak.js"></script>
 <script src="/app/vt.kaynak.js"></script>
 <script src="/app/x.kaynak.js"></script>

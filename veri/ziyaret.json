@@ -745,6 +745,81 @@
    ],
    "u": "https://www.finearts.go.th/museumbangkok/view/67198",
    "t": "2026-12-24"
+  },
+  "US:skydeck": {
+   "f": [
+    [
+     "",
+     "32 USD"
+    ]
+   ],
+   "u": "https://theskydeck.com/plan-your-visit/",
+   "t": "2026-12-24"
+  },
+  "US:360-chicago": {
+   "f": [
+    [
+     "",
+     "27 USD"
+    ]
+   ],
+   "u": "https://360chicago.com/tickets",
+   "t": "2026-12-24"
+  },
+  "US:field-museum": {
+   "f": [
+    [
+     "",
+     "30 USD"
+    ]
+   ],
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.fieldmuseum.org/visit",
+   "t": "2026-12-24"
+  },
+  "US:navy-pier": {
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://navypier.com/plan-your-visit/hours-and-admission",
+   "t": "2026-12-24"
+  },
+  "US:msi-chicago": {
+   "g": [
+    "2026-12-25",
+    "2027-11-25",
+    "2027-12-25"
+   ],
+   "u": "https://www.griffinmsi.org/hours",
+   "t": "2026-12-24"
+  },
+  "US:robie-house": {
+   "f": [
+    [
+     "",
+     "24 USD"
+    ]
+   ],
+   "k": [
+    2,
+    3
+   ],
+   "g": [
+    "2026-12-24",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-11-25",
+    "2027-12-24",
+    "2027-12-25"
+   ],
+   "u": "https://flwright.org/tour/robie-house",
+   "t": "2026-12-24"
   }
  }
 }

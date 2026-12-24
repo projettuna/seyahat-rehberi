@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """veri/araclar/yol-yakit.json dosyasını AB Haftalık Petrol Bülteni'nden yeniler (perşembe yayımlanır).
-Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden yeniler.
+Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden yeniler.
 Öbür ülkelerin kayıtlarına dokunmaz; onlar elle okunur (gecerli_bitis geçince ekranda gösterilmez).
 Kullanım: python3 kaynak/yol/yakit-guncelle.py [--dosya bulten.xlsx]
 Şüpheli bülten (eksik ülke, eski tarih, aşırı fiyat ya da değişim) dosyayı değiştirmez, 1 ile çıkar."""
@@ -106,6 +106,28 @@ def gb_kayit(p, z, tarih, kontrol):
                        "lisans": {"ad": "Open Government Licence v3.0", "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}}}
 
 
+def turkiye(eski):
+    """EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni (halka açık web servisi): en çok satış yapan 8 firmanın günlük ortalaması, TL/litre.
+    Servis art arda isteği 429 ile çevirir; koşu başına tek istek atılır. Kayıt 7 gün yenilenmezse ekrandan düşer."""
+    gun = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date()
+    r = urllib.request.Request("https://apigateway.epdk.gov.tr/petrolBayiSatisFiyatBulten", json.dumps({"raporTarihi": gun.strftime("%d.%m.%Y")}).encode(),
+                               {"User-Agent": "Mozilla/5.0 (compatible; VeroTrip)", "Content-Type": "application/json"}, method="GET")
+    with urllib.request.urlopen(r, timeout=60) as c:
+        return tr_kayit(json.loads(c.read()), gun, eski)
+
+
+def tr_kayit(d, gun, eski):
+    f = {x["Yakıt"]: x for x in d["data"]}
+    y = {}
+    for k, ad in (("benzin95", "Kurşunsuz Benzin 95 Oktan"), ("dizel", "Motorin")):
+        x = f[ad]
+        if x["Tarih"] != gun.isoformat() or x["Ölçü Birimi"] != "Litre": raise ValueError("EPDK kaydı beklenen gibi değil: %s" % x)
+        y[k] = round(float(x["Fiyat"]), 2)
+        if not 20 <= y[k] <= 300 or eski and abs(y[k] / eski[k] - 1) > 0.3: raise ValueError("EPDK fiyatı aralık dışı: %s" % x)
+    return {**y, "birim": "TRY/L", "tarih": gun.isoformat(), "gecerli_bitis": (gun + datetime.timedelta(7)).isoformat(), "kontrol": gun.isoformat(),
+            "kaynak": {"ad": "EPDK: Petrol Piyasası Bayi Satış Fiyatı Bülteni", "url": "https://www.epdk.gov.tr/Detay/Icerik/21-48-1008/akaryakit-fiyatlari"}}
+
+
 def main():
     veri = open(sys.argv[2], "rb").read() if sys.argv[1:2] == ["--dosya"] else indir(bulten_adresi(indir(SAYFA).decode("utf-8", "replace")))
     eski = json.load(open(CIKTI, encoding="utf-8")) if os.path.exists(CIKTI) else {}
@@ -118,6 +140,10 @@ def main():
         if u["GB"]["tarih"] == eski.get("ulkeler", {}).get("GB", {}).get("tarih"): u["GB"] = eski["ulkeler"]["GB"]
     except Exception as x:   # AB verisi yine de yazılır, eldeki GB kaydı kalır
         print("::warning::GB yakıt fiyatı okunamadı: %s" % x)
+    try:
+        u["TR"] = turkiye(eski.get("ulkeler", {}).get("TR"))
+    except Exception as x:   # eldeki TR kaydı süresi dolana kadar kalır
+        print("::warning::TR yakıt fiyatı okunamadı: %s" % x)
     if tarih == eski.get("tarih") and all(eski["ulkeler"].get(i) == f for i, f in u.items()):
         print("değişiklik yok (%s)" % tarih); return
     # kendi kaynağı olan (AB dışı) kayıtlar korunur
@@ -126,7 +152,7 @@ def main():
             "kaynak": {"ad": "European Commission, Weekly Oil Bulletin", "url": SAYFA, "lisans": LISANS}, "ulkeler": {**u, **diger}}
     with open(CIKTI, "w", encoding="utf-8") as f:
         json.dump(yeni, f, ensure_ascii=False, separators=(",", ":"))
-    print("yazıldı: %s, %d ülke" % (tarih, len(yeni["ulkeler"])))
+    print("yazıldı: %s, %d ülke; TR %s" % (tarih, len(yeni["ulkeler"]), {k: v for k, v in yeni["ulkeler"].get("TR", {}).items() if k != "kaynak"}))
 
 
 if __name__ == "__main__":

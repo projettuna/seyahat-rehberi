@@ -300,21 +300,6 @@ URL:https://verotrip.com/ja/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:フィリピン：ビザなし入国は2027年1月15日まで（
- 中国）
-DESCRIPTION:観光と商用が対象です。この措置は2026年1月16
- 日から1年間有効です。その後の扱いは渡航前にご確認
- ください。滞在は最長14日です。\n対象のパスポート: 
- 中国\n公式情報: https://ph.china-embassy.gov.cn/lsfw/202601/t202601
- 22_11843596.htm\n最終確認: 2026年12月22日
-URL:https://verotrip.com/ja/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -392,6 +377,19 @@ DESCRIPTION:一方的な免除、2026年2月15日から2027年2月15日
  ーン\n公式情報: https://mfa.gov.az/en/category/visa/visa-free-count
  ries\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:フィリピン：ビザなし入国は2027年6月30日まで（
+ 台湾）
+DESCRIPTION:免除は2027年6月30日までです。滞在は最長14日
+ です。\n対象のパスポート: 台湾\n公式情報: https://www.bo
+ ca.gov.tw/cp-37-220-9f130-1.html\n最終確認: 2026年12月22日
+URL:https://verotrip.com/ja/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -600,6 +598,23 @@ DESCRIPTION:中国の一般旅券で最長30日までビザ不要：観
  パスポート: 中国\n公式情報: http://en.kremlin.ru/acts/news/803
  15\n最終確認: 2026年12月22日
 URL:https://verotrip.com/ja/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:フィリピン：ビザなし入国は2028年1月15日まで（
+ 中国）
+DESCRIPTION:観光と商用が対象で、滞在の延長はできませ
+ ん。入国はマニラ（NAIA）とマクタン・セブの両空港に
+ 限られます。この措置は2028年1月15日まで有効です。滞
+ 在は最長14日です。\n対象のパスポート: 中国\n公式情
+ 報: https://www.tourism.gov.ph/dot/news/statement-of-the-department-of-t
+ ourism-on-the-extension-of-visa-free-entry-for-chinese-nationals/\n最終
+ 確認: 2026年12月22日
+URL:https://verotrip.com/ja/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

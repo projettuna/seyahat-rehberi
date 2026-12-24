@@ -293,21 +293,6 @@ URL:https://verotrip.com/es/ne-degisti/#us-adres-2027-01
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ph-2027-01-15-v-cn@verotrip.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Filipinas: entrada sin visado hasta el 15 de enero de 2027 (China
- )
-DESCRIPTION:Para turismo y negocios. El régimen empezó el 16 de enero d
- e 2026 y vale un año\; compruebe antes del viaje qué rige después. Est
- ancia de hasta 14 días.\nPasaportes afectados: China\nFuente oficial: ht
- tps://ph.china-embassy.gov.cn/lsfw/202601/t20260122_11843596.htm\nÚltima
-  comprobación: 22 de diciembre de 2026
-URL:https://verotrip.com/es/ne-degisti/#ph-2027-01-15-v-cn
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -378,6 +363,20 @@ DESCRIPTION:Exención unilateral del 15 de febrero de 2026 al 15 de febre
  https://mfa.gov.az/en/category/visa/visa-free-countries\nÚltima comproba
  ción: 22 de diciembre de 2026
 URL:https://verotrip.com/es/ne-degisti/#az-2027-02-15-v-bh
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2027-06-30-v-tw@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Filipinas: entrada sin visado hasta el 30 de junio de 2027 (Taiw
+ án)
+DESCRIPTION:La exención es válida hasta el 30 de junio de 2027. Estanci
+ a de hasta 14 días.\nPasaportes afectados: Taiwán\nFuente oficial: http
+ s://www.boca.gov.tw/cp-37-220-9f130-1.html\nÚltima comprobación: 22 de 
+ diciembre de 2026
+URL:https://verotrip.com/es/ne-degisti/#ph-2027-06-30-v-tw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -584,6 +583,22 @@ DESCRIPTION:Sin visado hasta 30 días con pasaporte chino ordinario: turi
  kremlin.ru/acts/news/80315\nÚltima comprobación: 22 de diciembre de 202
  6
 URL:https://verotrip.com/es/ne-degisti/#ru-2027-12-31-v-cn
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ph-2028-01-15-v-cn@verotrip.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Filipinas: entrada sin visado hasta el 15 de enero de 2028 (China
+ )
+DESCRIPTION:Para turismo y negocios\, sin prórroga. Solo se puede entrar
+  por los aeropuertos de Manila (NAIA) y Mactan-Cebú. El régimen vale ha
+ sta el 15 de enero de 2028. Estancia de hasta 14 días.\nPasaportes afect
+ ados: China\nFuente oficial: https://www.tourism.gov.ph/dot/news/statemen
+ t-of-the-department-of-tourism-on-the-extension-of-visa-free-entry-for-ch
+ inese-nationals/\nÚltima comprobación: 22 de diciembre de 2026
+URL:https://verotrip.com/es/ne-degisti/#ph-2028-01-15-v-cn
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

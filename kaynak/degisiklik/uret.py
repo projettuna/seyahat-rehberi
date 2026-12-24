@@ -108,6 +108,7 @@ var gec=$("nd-gec");K.forEach(function(k){if(!k.dataset.b&&k.dataset.t<B&&k.pare
 function uy(k){return !P.value||k.dataset.p==="*"||k.dataset.p.split(" ").indexOf(P.value)>=0}
 function s(){var n=0;K.forEach(function(k){var g=uy(k);k.hidden=!g;if(g&&k.parentNode.id==="nd-yak")n++});$("nd-yok").hidden=n>0}
 P.addEventListener("change",s);try{var q=new URLSearchParams(location.search).get("p"),r=JSON.parse(localStorage.getItem("vt-rota")||"null"),p=q||(r&&r.sel?r.from:"");if(p&&P.querySelector('option[value="'+p.replace(/[^A-Z]/g,"")+'"]'))P.value=p}catch(e){}s();
+document.addEventListener("vt-pasaport",function(e){if(P.querySelector('option[value="'+e.detail+'"]')){P.value=e.detail;s()}});
 $("nd-indir").addEventListener("click",function(){var x=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VeroTrip//Rule changes//"+LG.toUpperCase(),"CALSCALE:GREGORIAN"],f=function(a){return a.replace(/[\\\\;,]/g,"\\\\$&")};
 K.forEach(function(k){if(k.hidden||k.parentNode.id!=="nd-yak")return;var d=k.dataset.t.replace(/-/g,"");x.push("BEGIN:VEVENT","UID:"+k.id+"@verotrip.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\\.\\d+/g,""),"DTSTART;VALUE=DATE:"+d,"SUMMARY:"+f(k.querySelector("h3").textContent),"URL:"+location.origin+location.pathname+"#"+k.id,"END:VEVENT")});x.push("END:VCALENDAR");
 var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([x.join("\\r\\n")+"\\r\\n"],{type:"text/calendar"}));a.download="verotrip-"+(P.value||"all").toLowerCase()+".ics";document.body.appendChild(a);a.click();a.remove()})})();</script>'''

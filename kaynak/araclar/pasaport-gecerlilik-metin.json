@@ -7,7 +7,7 @@
   "lede": "Birçok ülke pasaportun dönüşten sonra da aylarca geçerli olmasını ister. Tarihlerinizi girin, {n} ülkenin kuralıyla karşılaştıralım.",
   "pas": "Pasaportunuz",
   "hed": "Gideceğiniz ülke",
-  "sec": "Seç",
+  "sec": "Seçin",
   "gel": "Varış günü",
   "don": "Çıkış günü",
   "bit": "Pasaportun bitiş tarihi",
@@ -68,7 +68,8 @@
     "Hayır. Hesap yalnız sizin tarayıcınızda yapılır, hiçbir tarih bize gönderilmez."
    ]
   ],
-  "gbk": "Bu kural İngiliz pasaportu için yazılmış resmî sayfadan alındı. Sizin pasaportunuzda, özellikle vizeyle gidiyorsanız, 6 ay istenebilir. Gitmeden temsilcilikten teyit edin."
+  "gbk": "Bu kural İngiliz pasaportu için yazılmış resmî sayfadan alındı. Sizin pasaportunuzda, özellikle vizeyle gidiyorsanız, 6 ay istenebilir. Gitmeden temsilcilikten teyit edin.",
+  "wters": "Veriliş tarihi bitiş tarihinden önce olmalı."
  },
  "en": {
   "title": "Passport Validity Checker: 6-Month Rule by Country | VeroTrip",
@@ -139,7 +140,8 @@
     "No. The check runs in your browser only and no date is sent to us."
    ]
   ],
-  "gbk": "This rule comes from an official page written for British passports. With your passport, especially if you need a visa, 6 months may be required. Confirm with the embassy before you go."
+  "gbk": "This rule comes from an official page written for British passports. With your passport, especially if you need a visa, 6 months may be required. Confirm with the embassy before you go.",
+  "wters": "The issue date must be before the expiry date."
  },
  "de": {
   "title": "Reisepass gültig genug? 6-Monats-Regel nach Land | VeroTrip",
@@ -210,7 +212,8 @@
     "Nein. Die Prüfung läuft nur in Ihrem Browser, kein Datum wird an uns gesendet."
    ]
   ],
-  "gbk": "Diese Regel stammt von einer amtlichen Seite für britische Pässe. Für Ihren Pass können 6 Monate verlangt werden, vor allem mit Visum. Fragen Sie vor der Reise bei der Botschaft nach."
+  "gbk": "Diese Regel stammt von einer amtlichen Seite für britische Pässe. Für Ihren Pass können 6 Monate verlangt werden, vor allem mit Visum. Fragen Sie vor der Reise bei der Botschaft nach.",
+  "wters": "Das Ausstellungsdatum muss vor dem Ablaufdatum liegen."
  },
  "fr": {
   "title": "Validité du passeport : la règle des 6 mois par pays | VeroTrip",
@@ -281,7 +284,8 @@
     "Non. Le calcul se fait uniquement dans votre navigateur, aucune date ne nous est envoyée."
    ]
   ],
-  "gbk": "Cette règle vient d’une page officielle rédigée pour les passeports britanniques. Avec votre passeport, surtout si un visa est nécessaire, 6 mois peuvent être exigés. Vérifiez auprès de l’ambassade avant de partir."
+  "gbk": "Cette règle vient d’une page officielle rédigée pour les passeports britanniques. Avec votre passeport, surtout si un visa est nécessaire, 6 mois peuvent être exigés. Vérifiez auprès de l’ambassade avant de partir.",
+  "wters": "La date de délivrance doit précéder la date d’expiration."
  },
  "nl": {
   "title": "Paspoort lang genoeg geldig? 6-maandenregel per land | VeroTrip",
@@ -352,7 +356,8 @@
     "Nee. De controle draait alleen in uw browser en er wordt geen datum naar ons gestuurd."
    ]
   ],
-  "gbk": "Deze regel komt van een officiële pagina voor Britse paspoorten. Voor uw paspoort kan 6 maanden nodig zijn, zeker als u een visum nodig hebt. Vraag het voor vertrek na bij de ambassade."
+  "gbk": "Deze regel komt van een officiële pagina voor Britse paspoorten. Voor uw paspoort kan 6 maanden nodig zijn, zeker als u een visum nodig hebt. Vraag het voor vertrek na bij de ambassade.",
+  "wters": "De afgiftedatum moet vóór de vervaldatum liggen."
  },
  "es": {
   "title": "Validez del pasaporte: la regla de los 6 meses por país | VeroTrip",
@@ -423,7 +428,8 @@
     "No. La comprobación se hace solo en su navegador y no se nos envía ninguna fecha."
    ]
   ],
-  "gbk": "Esta regla viene de una página oficial escrita para pasaportes británicos. Con su pasaporte, sobre todo si necesita visado, pueden exigir 6 meses. Confírmelo con la embajada antes de viajar."
+  "gbk": "Esta regla viene de una página oficial escrita para pasaportes británicos. Con su pasaporte, sobre todo si necesita visado, pueden exigir 6 meses. Confírmelo con la embajada antes de viajar.",
+  "wters": "La fecha de expedición debe ser anterior a la de caducidad."
  },
  "it": {
   "title": "Validità del passaporto: la regola dei 6 mesi per paese | VeroTrip",
@@ -494,7 +500,8 @@
     "No. Il controllo avviene solo nel vostro browser e nessuna data ci viene inviata."
    ]
   ],
-  "gbk": "Questa regola viene da una pagina ufficiale scritta per i passaporti britannici. Con il vostro passaporto, soprattutto se serve il visto, possono essere richiesti 6 mesi. Chiedete conferma all’ambasciata prima di partire."
+  "gbk": "Questa regola viene da una pagina ufficiale scritta per i passaporti britannici. Con il vostro passaporto, soprattutto se serve il visto, possono essere richiesti 6 mesi. Chiedete conferma all’ambasciata prima di partire.",
+  "wters": "La data di rilascio deve precedere la data di scadenza."
  },
  "ru": {
   "title": "Срок действия паспорта: правило 6 месяцев по странам | VeroTrip",
@@ -565,7 +572,8 @@
     "Нет. Проверка идёт только в вашем браузере, даты нам не отправляются."
    ]
   ],
-  "gbk": "Это правило взято с официальной страницы для британских паспортов. Для вашего паспорта, особенно если нужна виза, могут потребовать 6 месяцев. Уточните в посольстве до поездки."
+  "gbk": "Это правило взято с официальной страницы для британских паспортов. Для вашего паспорта, особенно если нужна виза, могут потребовать 6 месяцев. Уточните в посольстве до поездки.",
+  "wters": "Дата выдачи должна быть раньше даты окончания срока действия."
  },
  "ar": {
   "title": "صلاحية جواز السفر: قاعدة الستة أشهر حسب البلد | VeroTrip",
@@ -636,7 +644,8 @@
     "لا. يجري التحقق في متصفحك فقط ولا يُرسل إلينا أي تاريخ."
    ]
   ],
-  "gbk": "هذه القاعدة من صفحة رسمية مكتوبة لحاملي الجواز البريطاني. قد تُطلب 6 أشهر لجوازك، خاصة إذا كنت تحتاج إلى تأشيرة. تأكد من السفارة قبل السفر."
+  "gbk": "هذه القاعدة من صفحة رسمية مكتوبة لحاملي الجواز البريطاني. قد تُطلب 6 أشهر لجوازك، خاصة إذا كنت تحتاج إلى تأشيرة. تأكد من السفارة قبل السفر.",
+  "wters": "يجب أن يسبق تاريخ الإصدار تاريخ الانتهاء."
  },
  "zh": {
   "title": "护照有效期查询：各国6个月规定 | VeroTrip",
@@ -707,7 +716,8 @@
     "不会。计算只在您的浏览器中进行，不会向我们发送任何日期。"
    ]
   ],
-  "gbk": "此规定来自为英国护照编写的官方页面。您的护照可能需要6个月有效期，尤其是需要签证时。出发前请向使领馆确认。"
+  "gbk": "此规定来自为英国护照编写的官方页面。您的护照可能需要6个月有效期，尤其是需要签证时。出发前请向使领馆确认。",
+  "wters": "签发日期必须早于到期日期。"
  },
  "ja": {
   "title": "パスポート残存期間チェック：国別の6か月ルール | VeroTrip",
@@ -778,6 +788,7 @@
     "いいえ。計算はブラウザ内だけで行い、日付が送信されることはありません。"
    ]
   ],
-  "gbk": "このルールは英国パスポート向けの公式ページによるものです。お持ちのパスポートでは、特にビザが必要な場合、6か月を求められることがあります。出発前に大使館で確認してください。"
+  "gbk": "このルールは英国パスポート向けの公式ページによるものです。お持ちのパスポートでは、特にビザが必要な場合、6か月を求められることがあります。出発前に大使館で確認してください。",
+  "wters": "発行日は有効期限より前の日付にしてください。"
  }
 }

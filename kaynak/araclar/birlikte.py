@@ -14,11 +14,11 @@ T = {
   title="Farklı Pasaportlarla Birlikte Vizesiz Ülkeler | VeroTrip",
   desc="Eşiniz, arkadaşınız ya da aileniz başka pasaport mu taşıyor? Pasaportları ekleyin, hepinizin vizesiz gidebildiği ülkeleri ve kimin nerede vize alması gerektiğini görün.",
   lede="Herkesin pasaportunu ekleyin. Hepinizin vizesiz gidebildiği ülkeleri, kalan ülkelerde de kimin vize alması gerektiğini gösterelim. İki pasaportu olan kişi için iyi olan sayılır.",
-  ui=dict(kisi="{n}. kişi", sec="Pasaport seç", iki="İkinci pasaport (varsa)", ekle="Kişi ekle", sil="Kişiyi çıkar", paylas="Bağlantıyı paylaş", kopya="Bağlantı kopyalandı", gorsel="Görsel olarak indir", yuk="Yükleniyor…", hata="Veri yüklenemedi. Sayfayı yenileyin.",
+  ui=dict(kisi="{n}. kişi", sec="Pasaport seçin", iki="İkinci pasaport (varsa)", ekle="Kişi ekle", sil="Kişiyi çıkar", paylas="Bağlantıyı paylaş", kopya="Bağlantı kopyalandı", gorsel="Görsel olarak indir", yuk="Yükleniyor…", hata="Veri yüklenemedi. Sayfayı yenileyin.",
     az="En az iki kişi için pasaport seçin.", b1="Birlikte vizesiz gidebileceğiniz ülke sayısı", hic="Verimizde hepinizin vizesiz girdiği bir ülke yok. Aşağıdaki kapıda vize ve e-vize seçeneklerine bakın.",
     g1="Hepiniz vizesiz girersiniz", g2="Vize için konsolosluğa gitmeden: kapıda vize, e-vize ya da elektronik izin", g3="Yalnız bir kişi önceden vize almalı", g4="Birden çok kişi önceden vize almalı",
     d=dict(k="kapıda vize", o="elektronik izin", e="e-vize", c="koşullu e-vize", x="vize", z="özel durum"), kapsam="{n} ülkede hepiniz için doğrulanmış verimiz var. {y} ülkede en az biriniz için verimiz eksik, onları saymadık.", kontrol="Veri son kontrol",
-    enaz="en kısa kalış", gb="ülkeye birlikte vizesiz", ga="Seninki kaç? verotrip.com/tr/visa-free-together"),
+    enaz="en kısa kalış", gb="ülkeye birlikte vizesiz", ga="Sizinki kaç? verotrip.com/tr/visa-free-together"),
   bolumler=[("Nasıl hesaplıyoruz?", ["Her kişi için hedef ülkenin umuma mahsus (turistik) pasaporta uyguladığı kurala bakıyoruz. Ülke, listenin ilk bölümüne ancak herkes vizesiz ya da serbest dolaşımla giriyorsa girer. Kendi ülkeniz sizin için vizesiz sayılır.",
       "Oturum izni ve başka ülkeden alınmış vize bazı ülkelerde giriş kolaylığı sağlar. Bu araç onları hesaba katmaz. Vize kuralları değişebilir, bu yüzden bilet almadan önce ülke sayfasındaki resmî kaynağa bakın. Vizesiz olması güvenli olduğu anlamına gelmez: <a href=\"/tr/tavsiye/\">resmî seyahat uyarılarına</a> da bakın."])],
   sss=[("Çifte vatandaşım, hangi pasaportum sayılıyor?", "İkisini de ekleyebilirsiniz. Her ülke için size daha kolay giriş sağlayan pasaport sayılır. Bazı ülkeler kendi vatandaşının ülkeye kendi pasaportuyla girmesini ister."),
@@ -83,6 +83,7 @@ function gorsel(){if(!SON)return;var c=document.createElement("canvas"),x=c.getC
   var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="verotrip.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)},"image/png")}
 el("vb-form").addEventListener("change",function(e){var m=e.target.id.match(/^vb-(\d)-(\d)$/);if(m){K[+m[1]][+m[2]]=e.target.value;hesap()}});
 el("vb-form").addEventListener("click",function(e){var b=e.target.closest("[data-sil]");if(b){K.splice(+b.getAttribute("data-sil"),1);form();hesap()}});
+document.addEventListener("vt-pasaport",function(e){if(D&&D.p[e.detail]){K[0][0]=e.detail;form();hesap()}});
 el("vb-ekle").onclick=function(){if(K.length<6){K.push(["",""]);form();el("vb-"+(K.length-1)+"-0").focus()}};
 el("vb-gorsel").onclick=gorsel;
 el("vb-paylas").onclick=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("vb-paylas").textContent=U.kopya})};

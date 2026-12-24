@@ -143,6 +143,7 @@ Promise.all([fetch("/veri/araclar/vize-harita.json").then(function(r){return r.j
  P=(q&&D.p[q])?q:(r&&r.sel&&D.p[r.from])?r.from:"";
  s.value=P;if(P)guncelle();else boya();el("vh-yuk").hidden=true;
  fetch("/veri/araclar/vize-not-"+LG+".json").then(function(r){return r.json()}).then(function(x){N=x;if(P)guncelle()}).catch(function(){});
+ document.addEventListener("vt-pasaport",function(e){if(D.p[e.detail]){s.value=e.detail;s.onchange()}});
  s.onchange=function(){P=s.value;if(P)guncelle();else{el("vh-liste").innerHTML="";el("vh-ozet").textContent="";boya()}};
 }).catch(function(){el("vh-yuk").textContent="⚠"});
 el("vh-paylas").onclick=function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("vh-paylas").textContent=U.kopya})};

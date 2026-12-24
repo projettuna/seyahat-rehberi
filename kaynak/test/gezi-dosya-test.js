@@ -14,6 +14,8 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); await p.click('[data-cz="0"]').catch(() => {});
       const adR = new Intl.DisplayNames([L], {type:"region"}), tas = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (await tas() > 0) ek("ana sayfa yana taşıyor");
+      const bulut = () => p.evaluate(() => { const h = document.querySelector(".gdhero"), k = h.querySelector(".gdlk"); return Math.round(h.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(h, "::after").height)); });
+      if (await bulut() < 0) ek("bulut ana sayfadaki bağlantının arkasına giriyor");
       await p.click(".gdgo"); if (!(await p.innerText("#gdh")).trim()) ek("boş form uyarı vermiyor"); if (/seyahatim/.test(p.url())) ek("boş form gönderildi");
       // İki yolcu, üç durak: Schengen → Birleşik Krallık → Schengen
       await p.selectOption(".gdp", "PH"); await p.click('[data-gdek="y"]'); await p.selectOption(".gdy:nth-child(2) .gdp", "BR");

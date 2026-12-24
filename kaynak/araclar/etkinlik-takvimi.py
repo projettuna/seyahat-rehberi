@@ -13,7 +13,7 @@ V = json.load(open(f'{KLASOR}/etkinlik-takvimi.json', encoding='utf-8'))
 AY = {'tr': ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
       'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
 BOLGE = {'avrupa': ('Avrupa', 'Europe'), 'asya': ('Asya ve Orta Doğu', 'Asia and the Middle East'), 'amerika': ('Amerika', 'Americas'),
-         'afrika': ('Afrika', 'Africa'), 'okyanusya': ('Okyanusya', 'Oceania')}
+         'afrika': ('Afrika', 'Africa'), 'okyanusya': ('Avustralya ve Pasifik', 'Oceania')}
 T = {
 'tr': dict(baslik='Dünya etkinlik takvimi: Ocak–Mart 2027', title='Ocak–Mart 2027 Dünya Etkinlik Takvimi: Karnaval, Festival | VeroTrip',
   desc='Venedik, Rio ve Nice karnavalları, Sapporo Kar Festivali, Avustralya Açık, Fallas ve daha fazlası: Ocak–Mart 2027 tarihleri, her biri resmî kaynağıyla.',

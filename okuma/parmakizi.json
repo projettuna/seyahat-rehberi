@@ -30516,8 +30516,8 @@
  },
  "x-qt3qoe": {
   "hash": "e9f2b6447a2f775d77b1f467c256ad6621fb670a973e6c65ae0d67e333eabf7a",
-  "tarih": "2026-12-23T18:45:33.595Z",
-  "son_okuma": "2026-12-23T18:45:33.595Z",
+  "tarih": "2026-12-24T08:10:45.303Z",
+  "son_okuma": "2026-12-24T08:10:45.303Z",
   "durum": "okundu",
   "uzunluk": 10802
  },
@@ -44310,5 +44310,56 @@
   "son_okuma": "2026-12-24T08:11:25.892Z",
   "durum": "okundu",
   "uzunluk": 2292
+ },
+ "x-1ho0f5r": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:10:45.303Z",
+  "neden": "HTTP 403"
+ },
+ "x-2h9jzc": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:10:45.303Z",
+  "neden": "HTTP 403"
+ },
+ "x-6fk5it": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:10:45.303Z",
+  "neden": "HTTP 403"
+ },
+ "x-1sjile5": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:10:45.303Z",
+  "neden": "HTTP 403"
+ },
+ "x-jxbdhn": {
+  "hash": "645c847e50e84de7c101748585853bdeaca1044a5f4d53efa2964b1897466d4c",
+  "tarih": "2026-12-24T08:10:45.303Z",
+  "son_okuma": "2026-12-24T08:10:45.303Z",
+  "durum": "okundu",
+  "uzunluk": 3715
+ },
+ "x-rohe4x": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:10:45.303Z",
+  "neden": "HTTP 404"
+ },
+ "x-5yl82f": {
+  "hash": "cf869448f68e3acc5efe85a47280d67feb9698cb792cfe1e13b2a9206aea19ec",
+  "tarih": "2026-12-24T08:10:45.303Z",
+  "son_okuma": "2026-12-24T08:10:45.303Z",
+  "durum": "okundu",
+  "uzunluk": 3738
+ },
+ "x-ki4ykc": {
+  "hash": "a4b612059123f5cccd082c519fbcc677ba91e1203ee2e91ccc2d7768ab290ef3",
+  "tarih": "2026-12-24T08:10:45.303Z",
+  "son_okuma": "2026-12-24T08:10:45.303Z",
+  "durum": "okundu",
+  "uzunluk": 15629
+ },
+ "x-tm28uu": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-24T08:10:45.303Z",
+  "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
  }
 }

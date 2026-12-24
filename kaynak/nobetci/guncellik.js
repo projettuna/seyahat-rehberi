@@ -46,7 +46,10 @@ function gez(o, yol, iso, kay, kon) {
 for (const f of fs.readdirSync(D).filter(f => /^[A-Z]{2}\.json$/.test(f))) gez(JSON.parse(fs.readFileSync(path.join(D, f), "utf8")), f.slice(0, 2), f.slice(0, 2));
 // Araç sayfaları (havalimanı ulaşımı, vinyet): aynı kural; kimlik "ARAC"
 const DA = path.join(__dirname, "../../veri/araclar");
-for (const f of ["havalimani-ulasim.json", "vinyet.json"]) if (fs.existsSync(path.join(DA, f))) gez(JSON.parse(fs.readFileSync(path.join(DA, f), "utf8")), f.replace(".json", ""), "ARAC");
+for (const f of ["havalimani-ulasim.json", "vinyet.json", "yol-belge.json"]) if (fs.existsSync(path.join(DA, f))) gez(JSON.parse(fs.readFileSync(path.join(DA, f), "utf8")), f.replace(".json", ""), "ARAC");
+// Yoldayız ülke kuralları (veri/yol/<ISO>.json): hız, ücret, malzeme, alkol, ceza; kimlik "YOL-<ISO>"
+const DY = path.join(__dirname, "../../veri/yol");
+if (fs.existsSync(DY)) for (const f of fs.readdirSync(DY).filter(f => /^[A-Z]{2}\.json$/.test(f))) gez(JSON.parse(fs.readFileSync(path.join(DY, f), "utf8")), "yol/" + f.slice(0, 2), "YOL-" + f.slice(0, 2));
 // Vinyet fiyat tablosu metin değil dizi: [gün, fiyat]
 const VF = path.join(DA, "vinyet.json");
 if (fs.existsSync(VF)) { const j = JSON.parse(fs.readFileSync(VF, "utf8")); for (const u of j.ulkeler || []) for (const [g, f] of u.urun || []) { const tr = `${String(f).replace(".", ",")} ${u.birim}`; if (tutarlar(tr).length) kayitlar.push({iso: "ARAC", yol: `vinyet.${u.iso}.urun[${g}]`, tur: "fiyat", tr, tutar: tutarlar(tr), url: adresler(u.kaynak || u.kaynaklar || u.resmi || u.url), kontrol: u.kontrol || j.kontrol || ""}); } }

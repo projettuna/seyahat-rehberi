@@ -120,7 +120,8 @@ for (const l of fs.readdirSync(R).filter(d => /^[a-z]{2}$/.test(d) && fs.statSyn
     const p = '/' + path.relative(R, path.dirname(f)).split(path.sep).join('/') + '/';
     let h = fs.readFileSync(f, 'utf8');
     const h0 = h; h = altSil(h);
-    if (!ince(p) || /<meta name="robots"/.test(h)) { if (h !== h0) fs.writeFileSync(f, h); continue; }
+    if (!ince(p) || /<meta name="robots"/.test(h) || h.includes('http-equiv="refresh"')) {  // yönlendirmeye noindex konmaz: Google hedefi değil etiketi okurdu
+      if (h !== h0) fs.writeFileSync(f, h); continue; }
     fs.writeFileSync(f, noindex(h)); ni++;
   }
 }

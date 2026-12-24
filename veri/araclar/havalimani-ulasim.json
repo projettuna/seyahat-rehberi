@@ -140,6 +140,39 @@
     "https://api.tfl.gov.uk/Stoppoint/940GZZLUHRC/FareTo/940GZZLUPCC",
     "https://api.tfl.gov.uk/Stoppoint/910GHTRWAPT/FareTo/910GPADTLL",
     "https://content.tfl.gov.uk/taxi-and-private-hire-information.pdf"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      1,
+      2
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      4
+     ]
+    }
    ]
   },
   {
@@ -213,6 +246,22 @@
     "https://api.tfl.gov.uk/Stoppoint/910GGTWK/FareTo/910GVICTRIC",
     "https://api.tfl.gov.uk/Stoppoint/910GGTWK/FareTo/910GLNDNBDC",
     "https://www.gatwickexpress.com/"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -282,6 +331,29 @@
     "https://www.stanstedexpress.com/tickets-and-fares",
     "https://api.tfl.gov.uk/Stoppoint/910GSTANAIR/FareTo/910GLIVST",
     "https://www.nationalexpress.com/en/destinations/london/stansted-to-london"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -351,6 +423,22 @@
     "https://www.manchesterairport.co.uk/getting-to-and-from/by-tram/",
     "https://tfgm.com/tickets-and-passes/tram-peak-single-ticket-adult",
     "https://tfgm.com/public-transport/tram/ticket-zones"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      1
+     ]
+    }
    ]
   },
   {
@@ -465,6 +553,29 @@
     "https://www.hava.ist/sefer-saatleri.php",
     "https://www.istairport.com/havalimani/havalimani-ulasim/sehir-ici/toplu-tasima-ile-ulasim",
     "https://tuhim.ibb.gov.tr/media/27494/taksi-ta%C5%9F%C4%B1mac%C4%B1l%C4%B1%C4%9F%C4%B1-%C3%BCcret-tarifesi.pdf"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "kredi",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      3
+     ]
+    }
    ]
   },
   {
@@ -575,6 +686,29 @@
     "https://www.havabus.com/yolcuservisi/taksim-sabihagokcenhavalimani.aspx",
     "https://www.havabus.com/yolcuservisi/kadikoy-sabihagokcenhavalimani.aspx",
     "https://tuhim.ibb.gov.tr/media/27490/2027ucretler.pdf"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "gecer",
+     "secenek": [
+      2
+     ]
+    }
    ]
   },
   {
@@ -664,6 +798,29 @@
     "https://www.antalya-airport.aero/yolcu-ve-ziyaretciler/ulasim/otobusler-ve-toplu-tasima",
     "https://www.antalyaulasim.com.tr/Hizmetlerimiz/Antray",
     "https://www.antalya-airport.aero/yolcu-ve-ziyaretciler/ulasim/taksiler"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      2
+     ]
+    }
    ]
   },
   {
@@ -778,6 +935,51 @@
    "kaynak": [
     "https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078",
     "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "ayri",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sabit",
+     "secenek": [
+      3
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    }
    ]
   },
   {
@@ -893,6 +1095,46 @@
    "kaynak": [
     "https://parisjetaime.com/eng/article/from-paris-orly-airport-a539",
     "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "ayri",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sabit",
+     "secenek": [
+      3
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1,
+      2
+     ]
+    }
    ]
   },
   {
@@ -981,6 +1223,44 @@
    "kaynak": [
     "https://www.iamsterdam.com/en/travel-stay/how-to-get-from-schiphol-airport-to-amsterdam",
     "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -1095,6 +1375,43 @@
     "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html",
     "https://www.emtmadrid.es/Aeropuerto",
     "https://www.madridcitytourism.com/en/editorial/getting-madrid-plane"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "ayri",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sabit",
+     "secenek": [
+      3
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -1211,6 +1528,43 @@
     "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
     "https://www.atm.cat/w/ndp-tarifes-2027",
     "https://taxi.amb.cat/en/usuaris/tarifes-del-taxi"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "ayri",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      3
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      1
+     ]
+    }
    ]
   },
   {
@@ -1278,6 +1632,29 @@
     "https://www.emtpalma.cat/en/fares/fares",
     "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
     "https://mobipalma.mobi/mobilitat/transport/taxi/usuaris-taxi/tarifas-taxi/"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "nakit",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      1
+     ]
+    }
    ]
   },
   {
@@ -1347,6 +1724,22 @@
     "https://frankfurt.de/english/discover-and-experience/getting-here/airport",
     "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil",
     "https://www.rmv.de/s/en/airport-to-city"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "hayir",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -1439,6 +1832,30 @@
     "https://www.mvv-muenchen.de/mvv-im-ueberblick/die-gesellschaft/presse/pressemeldung/neue-fahrpreise-im-mvv-zum-01012027/",
     "https://www.airportbus-muenchen.de/en",
     "https://www.muenchen.travel/pois/stadt-viertel/flughafen-muenchen"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -1549,6 +1966,40 @@
     "https://www.vbb.de/en/driving-information/ber-airport/all-you-need-to-know/",
     "https://www.visitberlin.de/en/airport-transfer-berlin",
     "https://ber.berlin-airport.de/en/getting-here/public-transport.html"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "ayri",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      3
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1,
+      2
+     ]
+    }
    ]
   },
   {
@@ -1637,6 +2088,29 @@
     "https://turismoroma.it/en/page/plane",
     "https://romamobilita.it/muoversi-a-roma/taxi/",
     "https://www.trenitalia.com/it/regionale/collegamenti-regionale/leonardo-express.html"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sabit",
+     "secenek": [
+      2
+     ]
+    }
    ]
   },
   {
@@ -1702,6 +2176,22 @@
    "kaynak": [
     "https://www.malpensaexpress.it/en/tickets/travel-documents/prices/",
     "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/taxi-collegamenti-aeroportuali-e-noleggio/servizio-e-tariffe-taxi-nel-bacino-aeroportuale"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sabit",
+     "secenek": [
+      1
+     ]
+    }
    ]
   },
   {
@@ -1768,6 +2258,22 @@
    "kaynak": [
     "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/",
     "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/"
+   ],
+   "sss": [
+    {
+     "soru": "kart",
+     "cevap": "temassiz",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -1857,6 +2363,37 @@
     "https://www.thisisathens.org/getting-around/airport-transportation-metro-bus-taxi",
     "https://www.oasa.gr/en/tickets/prices-of-products/",
     "https://www.aia.gr/en/traveller/transportation-airport/private-transportation"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      1
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sabit",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      1
+     ]
+    }
    ]
   },
   {
@@ -1975,6 +2512,44 @@
     "https://dublinairport.com/to-from-the-airport/by-taxi",
     "https://www.dublinexpress.ie/dublin-city/dublin-airport-to-dublin-city",
     "https://www.nationaltransport.ie/wp-content/uploads/2026/09/NTA-FARES-DETERMINATION-2026.pdf"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "nakit",
+     "cevap": "evet",
+     "secenek": [
+      2
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "metre",
+     "secenek": [
+      3
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      2
+     ]
+    }
    ]
   },
   {
@@ -2064,6 +2639,37 @@
     "https://www.wien.info/en/travel-info/frequently-asked-questions-346338",
     "https://www.wienerlinien.at/de/tarifanpassung-2027",
     "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/city-airport-train-343124"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      2
+     ]
+    },
+    {
+     "soru": "ucuz",
+     "cevap": "ucuz",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "bilet",
+     "cevap": "ayri",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    }
    ]
   },
   {
@@ -2150,6 +2756,16 @@
    ],
    "kaynak": [
     "https://www.zuerich.com/en/inform-plan/getting-there-and-mobility-on-location/travel-to-zurich/zurich-airport-to-city-center"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    }
    ]
   },
   {
@@ -2241,6 +2857,31 @@
     "https://www.cph.dk/en/parking-transport/bus-train-metro-taxi/metro",
     "https://www.cph.dk/en/parking-transport/bus-train-metro-taxi/train",
     "https://www.visitcopenhagen.com/copenhagen/planning/transportation/copenhagen-airport-to-city-center-all-your-options"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "gece",
+     "cevap": "evet",
+     "secenek": [
+      0
+     ]
+    },
+    {
+     "soru": "zam",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    }
    ]
   },
   {
@@ -2354,6 +2995,23 @@
     "https://flytoget.no/en/tickets/?from=7600100&to=7699220",
     "https://www.vy.no/en/train/oslo-gardermoen",
     "https://www.visitoslo.com/en/transport/airport-transportation/"
+   ],
+   "sss": [
+    {
+     "soru": "aktarma",
+     "cevap": "evet",
+     "secenek": [
+      0,
+      1
+     ]
+    },
+    {
+     "soru": "taksi",
+     "cevap": "sirket",
+     "secenek": [
+      3
+     ]
+    }
    ]
   }
  ]

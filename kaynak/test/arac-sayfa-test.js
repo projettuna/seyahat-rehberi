@@ -4,6 +4,7 @@
 //    çakışması), sayfa yana taşmaz, betik hatası olmaz, Japonca ve Çincede cümle sonunda Latin nokta kalmaz.
 // 3) Pasaport geçerlilik tablosu: arama kutusu süzer, silince bütün satırlar geri gelir.
 // 4) Vizesiz harita ve birlikte vizesiz: vize satırındaki not ülke listesinde görünür.
+// 5) Havalimanından merkeze: bir havalimanı seçilince yalnız onun kartı ve soruları görünür, başka havalimanının şehri ya da kaynağı geçmez (Tuna 24.12.2026).
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/arac-sayfa-test.js`
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
@@ -69,6 +70,21 @@ function bak(){
       const k=await p.evaluate(([,q,s])=>{document.querySelectorAll(q+' details').forEach(d=>d.open=true);const a=[...document.querySelectorAll(q+' '+s)].filter(x=>x.offsetHeight>0).map(x=>x.innerText);return [a.length,a.some(x=>x.includes('seychelles.govtas.com')),document.documentElement.scrollWidth>document.documentElement.clientWidth+1];},nl);
       if(k[0]<20||!k[1])ekle('vizesiz ülke listesinde vize notları yok',`${yer} (${k[0]} not)`);
       if(k[2])ekle('vizesiz ülke listesi yana taşıyor',yer);}
+    // 5) Havalimanı seçimi: açılır listeden ve #kod adresinden
+    if(u.endsWith('/airport-to-city/')){
+      const HV=JSON.parse(fs.readFileSync(path.join(KOK,'veri/araclar/havalimani-ulasim.json'),'utf8')).havalimani;
+      const gor=()=>p.evaluate(()=>{const g=q=>[...document.querySelectorAll(q)].filter(x=>x.offsetHeight>0),s=g('.hv-sss');s.forEach(x=>x.querySelectorAll('details').forEach(d=>d.open=true));
+        return {kart:g('.hv').map(x=>x.id),sss:s.map(x=>x.dataset.hv),soru:s.reduce((n,x)=>n+x.querySelectorAll('details').length,0),metin:g('.hv,.hv-sss').map(x=>x.innerText).join('\n'),
+          kaynak:s.flatMap(x=>[...x.querySelectorAll('a')].map(y=>y.getAttribute('href'))),tasma:document.documentElement.scrollWidth>document.documentElement.clientWidth+1};});
+      const ad=await p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('#hv-sec option')].map(o=>[o.value,o.textContent])));
+      const g0=await gor();if(g0.kart.length!==HV.length||g0.sss.join()!=='')ekle('havalimanı sayfası: genel görünüm bozuk',yer);
+      for(const h of HV){const k=h.kod.toLowerCase();await p.selectOption('#hv-sec',k);const g=await gor(),y=`${yer} ${h.kod}`;
+        if(g.kart.join()!==k||g.sss.join()!==k||g.soru!==h.sss.length)ekle('havalimanı seçilince başka havalimanının kartı ya da sorusu görünüyor',`${y} (${g.kart} | ${g.sss} | ${g.soru})`);
+        if(g.kaynak.some(x=>!h.kaynak.includes(x)))ekle('havalimanı sorusunda başka havalimanının kaynağı var',y);
+        for(const o of HV)if(o.kod!==h.kod&&(g.metin.includes(`(${o.kod})`)||(o.sehir.en!==h.sehir.en&&g.metin.includes(o.sehir[L]||o.sehir.en))))ekle('havalimanı seçiliyken başka havalimanının şehri geçiyor',`${y} → ${ad[o.kod.toLowerCase()]}`);
+        if(g.tasma)ekle('havalimanı seçilince sayfa yana taşıyor',y);}
+      await p.selectOption('#hv-sec','');if((await gor()).sss.join()!=='')ekle('havalimanı sayfası: genel görünüme dönülmüyor',yer);
+      await p.goto(BASE+u+'?a#ist',{waitUntil:'load',timeout:30000});if((await gor()).sss.join()!=='ist')ekle('#ist adresi İstanbul sorularını açmıyor',yer);}
     await ctx.close();}};
   await Promise.all([1,2,3,4].map(isci));await b.close();
   const l=[...bulgu].sort((x,y)=>y[1].length-x[1].length);

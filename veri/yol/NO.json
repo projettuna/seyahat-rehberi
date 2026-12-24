@@ -1,0 +1,133 @@
+{
+ "iso": "NO",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 100
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 100
+  },
+  "not": {
+   "tr": "Levha farklı bir sınır gösteriyorsa levha geçerli.",
+   "en": "Where a sign shows another limit, follow the sign."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/norway/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "serbest-akis",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yol ücretleri gişesiz alınır, plaka okunur. Yabancı plakalı araç da öder. Aracı önceden EPASS24'e kaydederseniz faturaya sicil sorgu ücreti eklenmez.",
+   "en": "Road tolls are collected without booths by reading your plate. Cars with foreign plates pay too. If you register with EPASS24 first, no owner lookup fee is added to the invoice."
+  },
+  "kaynak": {
+   "ad": "AutoPASS",
+   "url": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/norway/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/norway/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Yol tutuşu gerektiriyorsa her araçta kış lastiği ya da zincir bulunmalı. Kar ya da buz bekleniyorsa zincir araçta olmalı.",
+   "en": "Every vehicle needs winter tyres or chains whenever grip requires it. Carry chains when snow or ice is expected."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/norway/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/norway/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız cezaları Avrupa'nın en yükseklerindendir.",
+    "en": "Speeding fines are among Europe's highest."
+   },
+   "ceza": {
+    "tr": "60 km/sa ve altı yolda 5 km/sa aşım 1.250 NOK, 10 km/sa 3.350 NOK, 15 km/sa 5.950 NOK, 20 km/sa 8.650 NOK",
+    "en": "On roads up to 60 km/h: 5 km/h over NOK 1,250, 10 km/h NOK 3,350, 15 km/h NOK 5,950, 20 km/h NOK 8,650"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Lovdata",
+    "url": "https://lovdata.no/dokument/SF/forskrift/1990-06-29-492"
+   },
+   "kontrol": "2026-12-24"
+  }
+ ]
+}

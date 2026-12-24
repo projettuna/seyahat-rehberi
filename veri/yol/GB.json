@@ -1,0 +1,117 @@
+{
+ "iso": "GB",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "mph",
+  "araba": {
+   "sehir": 30,
+   "kirsal": 60,
+   "ekspres": 70,
+   "otoyol": 70
+  },
+  "moto": {
+   "sehir": 30,
+   "kirsal": 60,
+   "ekspres": 70,
+   "otoyol": 70
+  },
+  "not": {
+   "tr": "Sınırlar mil/saat: 30 mil 48, 60 mil 96, 70 mil 112 km/sa. Galler'de şehir içi sınır 20 mil (32 km/sa).",
+   "en": "Limits are in miles per hour: 30 mph is 48 km/h, 60 mph is 96 km/h, 70 mph is 112 km/h. In Wales the limit in built-up areas is 20 mph (32 km/h)."
+  },
+  "kaynak": {
+   "ad": "GOV.UK: speed limits",
+   "url": "https://www.gov.uk/speed-limits"
+  }
+ },
+ "gecis": [
+  {
+   "id": "dartford",
+   "tur": "serbest-akis",
+   "ad": {
+    "tr": "Dartford geçişi (Londra)",
+    "en": "Dartford Crossing (London)"
+   },
+   "arac": {
+    "araba": 3.5,
+    "moto": 0
+   },
+   "birim": "GBP",
+   "kaynak": {
+    "ad": "GOV.UK: Dart Charge",
+    "url": "https://www.gov.uk/pay-dartford-crossing-charge/fines-penalty-charge-notices"
+   },
+   "kontrol": "2026-12-18"
+  }
+ ],
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.8,
+  "metin": {
+   "tr": "İskoçya'da sınır 0,5.",
+   "en": "In Scotland the limit is 0.5."
+  },
+  "kaynak": {
+   "ad": "GOV.UK: drink-drive limit",
+   "url": "https://www.gov.uk/drink-drive-limit"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "dartford",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Dartford geçişinde gişe yok. Ücreti ertesi gün gece yarısına kadar internetten ödeyin. Saat 06.00–22.00 arası ücretli, motosiklete ücretsiz.",
+    "en": "The Dartford Crossing has no booths. Pay online by midnight the day after you cross. It is charged from 6am to 10pm and is free for motorcycles."
+   },
+   "ceza": {
+    "tr": "70 £ (14 gün içinde 35 £, ödenmezse 105 £)",
+    "en": "£70 (£35 within 14 days, £105 if unpaid)"
+   },
+   "yabanci": null,
+   "al": "https://www.gov.uk/pay-dartford-crossing-charge",
+   "kaynak": {
+    "ad": "GOV.UK: Dartford Crossing",
+    "url": "https://www.gov.uk/pay-dartford-crossing-charge"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "ulez-londra",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Londra'nın ultra düşük emisyon bölgesinde (ULEZ) günlük ücreti ödemeden araç kullanmak cezalı.",
+    "en": "Driving in London's Ultra Low Emission Zone without paying the daily charge is fined."
+   },
+   "ceza": {
+    "tr": "180 £ (14 gün içinde 90 £)",
+    "en": "£180 (£90 if paid within 14 days)"
+   },
+   "yabanci": null,
+   "sehir": {
+    "tr": "Londra",
+    "en": "London"
+   },
+   "kaynak": {
+    "ad": "Transport for London",
+    "url": "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/penalty-charges-for-ulez"
+   },
+   "kontrol": "2026-12-18"
+  },
+  {
+   "id": "temiz-hava",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Bath, Birmingham, Bradford, Bristol, Portsmouth, Sheffield ve Newcastle bölgesinde temiz hava bölgesi var. Emisyon şartını karşılamayan araç ücret ödeyebilir. Resmî sorgu sayfası yabancı plakaları göstermez.",
+    "en": "Bath, Birmingham, Bradford, Bristol, Portsmouth, Sheffield and the Newcastle area have clean air zones. Vehicles that miss the emission standard may have to pay. The official checker cannot look up foreign plates."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "GOV.UK: clean air zones",
+    "url": "https://www.gov.uk/clean-air-zones"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

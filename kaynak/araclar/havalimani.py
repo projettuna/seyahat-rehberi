@@ -2,6 +2,8 @@
 """/<11 dil>/airport-to-city/: Avrupa'nın 25 büyük havalimanından şehir merkezine ulaşım (22.12.2026, Tuna isteği).
 Veri: veri/araclar/havalimani-ulasim.json. Her seçeneğin süresi ve fiyatı resmî işletme, belediye ya da turizm sayfasından;
 resmî sayfada olmayan tutar "Resmî sayfada tutar yok" yazar, tahmin konmaz. Fiyat değişince JSON'u ve "kontrol" tarihini güncelle.
+"sss": havalimanı seçilince çıkan sorular (24.12.2026, Tuna: İstanbul'a bakarken Londra'yı anlatan soru çıkmaz). Cevap, o havalimanının "secenek" sırası
+verilen kayıtlarından yazılır; kaynağı olmayan soru eklenmez. Genel sorular (T'deki sss) yalnız "Bütün havalimanları" görünümünde durur.
 "ozet": karşılaştırma tablosunda gösterilecek seçeneğin sırası. Tarihli fiyatlar ("1 Ocak 2027'den ...") günü geçince sadeleştirilir.
 Kullanım: python3 kaynak/araclar/havalimani.py <depo>  (sitemap'e de ekler; dizin.js TUR listesinde 'airport-to-city' olmalı)"""
 import datetime, html, json, os, re, sys
@@ -67,6 +69,26 @@ T = {
          ["https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun", "https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/", "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares", "https://www.comunidad.madrid/noticias/2026/12/09/comunidad-madrid-fija-150-euros-billete-sencillo-metro-zona-mantiene-descuentos-transporte-publico-2027", "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/", "https://www.rmv.de/c/de/ueber-uns/presse/aktuelle-pressemitteilungen/19062026-rmv-preise-bleiben-ueber-jahreswechsel-stabil"])]),
 }
 T = tum(T)
+SORU = {k: tum(v) for k, v in {
+    'aktarma': {'tr': 'Şehre aktarma yapmadan gidebilir miyim?', 'en': 'Can I get into the city without changing?'},
+    'ucuz': {'tr': 'En ucuz seçenek hangisi?', 'en': 'Which option is cheapest?'},
+    'kart': {'tr': 'Banka kartımla ödeyebilir miyim?', 'en': 'Can I pay with my bank card?'},
+    'nakit': {'tr': 'Otobüste nakit ödeyebilir miyim?', 'en': 'Can I pay cash on the bus?'},
+    'bilet': {'tr': 'Normal şehir içi bileti havalimanında geçer mi?', 'en': 'Is a normal city ticket valid at the airport?'},
+    'taksi': {'tr': 'Taksi sabit ücretli mi?', 'en': 'Do taxis charge a flat fare?'},
+    'gece': {'tr': 'Gece de ulaşım var mı?', 'en': 'Is there transport at night?'},
+    'zam': {'tr': "Bilet ücreti Ocak 2027'de değişiyor mu?", 'en': 'Does the ticket price change in January 2027?'}}.items()}
+CEVAP = {k: tum(v) for k, v in {
+    'evet': {'tr': 'Evet.', 'en': 'Yes.'},
+    'hayir': {'tr': 'Hayır, aynı kalıyor.', 'en': 'No, it stays the same.'},
+    'ucuz': {'tr': 'Yukarıda ücretini yazdığımız seçenekler içinde en ucuzu:', 'en': 'The cheapest of the options with a price listed above:'},
+    'temassiz': {'tr': 'Evet, temassız banka kartı geçer.', 'en': 'Yes, contactless bank cards are accepted.'},
+    'kredi': {'tr': 'Evet, bu otobüste kredi kartı geçer.', 'en': 'Yes, this bus accepts credit cards.'},
+    'gecer': {'tr': 'Evet, metroda normal ücret ödersin.', 'en': 'Yes, on the metro you pay the normal fare.'},
+    'ayri': {'tr': 'Aşağıdaki yolculukta geçmez; havalimanını da kapsayan bilet ya da ek ücret gerekir.', 'en': 'Not for the journey below; you need a ticket that covers the airport or a supplement.'},
+    'sabit': {'tr': 'Evet, resmî sabit ücret var.', 'en': 'Yes, there is an official flat fare.'},
+    'metre': {'tr': 'Hayır, ücreti taksimetre belirler.', 'en': 'No, the meter sets the fare.'},
+    'sirket': {'tr': 'Ücret şirkete göre değişir.', 'en': 'The fare depends on the company.'}}.items()}
 for h in D['havalimani']:  # veri alanları 11 dilde; 9 dil İngilizceden
     for x in (h, *h['secenek']):
         for k in ('sehir', 'ad', 'not', 'sure', 'fiyat', 'bilgi'):
@@ -82,8 +104,9 @@ STIL = """<style>
 @media(max-width:560px){.hv-tab thead{display:none}.hv-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}.hv-tab td{display:block;border:0;padding:1px 0}.hv-tab td:first-child{font-weight:600}}
 </style>"""
 JS = """<script>(function(){
-var s=document.getElementById("hv-sec"),k=[].slice.call(document.querySelectorAll(".hv"));
+var s=document.getElementById("hv-sec"),k=[].slice.call(document.querySelectorAll(".hv")),q=[].slice.call(document.querySelectorAll(".hv-sss"));
 function goster(v,kay){var x=v&&document.getElementById(v);k.forEach(function(d){d.hidden=!!x&&d!==x});
+ q.forEach(function(d){d.hidden=d.getAttribute("data-hv")!==(x?v:"")});
  document.getElementById("hv-genel").hidden=!!x;s.value=x?v:"";if(x&&kay)x.scrollIntoView({block:"start"})}
 s.onchange=function(){goster(s.value,true);try{history.replaceState(null,"",s.value?"#"+s.value:location.pathname)}catch(e){}};
 function hash(){var h=location.hash.slice(1);if(/^[a-z]{3}$/.test(h))goster(h,true)}
@@ -111,6 +134,17 @@ def kart(h, l, t):
     r = f'<p><a href="/{l}/ulke-{h["iso"].lower()}/{h["rehber"]}/">{e(t["rehber"].format(s=h["sehir"][l]))} →</a></p>' if h['rehber'] else ''
     return f'<section class="arac-kutu hv" id="{h["kod"].lower()}"><h2>{e(etiket(h, l))}</h2>{n}{g}{ortak(h, l)}{r}</section>'
 
+def sorular(h, l, t):
+    """Yalnız bu havalimanının soruları: hazır cevap başlığı + ilgili seçeneğin sayfadaki süre, fiyat ve bilgisi."""
+    def satir(s):
+        o = ' · '.join(x for x in (e(s['sure'][l]), fy(s['fiyat'][l])) if x)
+        return f'<br><b>{e(s["ad"][l])}</b>' + (f' · {o}' if o else '') + f'<br>{e(s["bilgi"][l])}'
+    x = []
+    for q in h['sss']:
+        sec = [h['secenek'][i] for i in q['secenek']]
+        x.append((SORU[q['soru']][l], e(CEVAP[q['cevap']][l]) + ''.join(map(satir, sec)), [h['kaynak'][i] for i in sorted({i for s in sec for i in s['kaynak']})]))
+    return f'<div class="hv-sss" data-hv="{h["kod"].lower()}" hidden>' + sss_html(f'{t["sssb"]}: {etiket(h, l)}', x, t['kaynak']) + '</div>'
+
 def govde(l):
     t = T[l]; hs = sira(l)
     sec = (f'<div class="arac-kutu"><label for="hv-sec">{t["sec"]}</label><select id="hv-sec" style="width:100%"><option value="">{t["hepsi"]}</option>'
@@ -121,10 +155,14 @@ def govde(l):
     tab = (f'<div id="hv-genel"><h2>{t["tablo"]}</h2><div class="hv-tab"><table><thead><tr>' + ''.join(f'<th>{x}</th>' for x in t['th']) + '</tr></thead><tbody>'
            + ''.join(map(sat, hs)) + f'</tbody></table></div><p class="not">{t["tnot"]}</p></div>')
     return (CSS + STIL + f'<p class="seo-lede">{t["lede"]}</p>' + sec + tab + ''.join(kart(h, l, t) for h in hs)
-            + f'<p class="not">{t["not_"]}</p>' + sss_html(t['sssb'], t['sss'], t['kaynak']) + f'<p class="seo-not">{t["kontrol"]}: {KONTROL[l]}</p>' + JS)
+            + f'<p class="not">{t["not_"]}</p>' + '<div class="hv-sss" data-hv="">' + sss_html(t['sssb'], t['sss'], t['kaynak']) + '</div>'
+            + ''.join(sorular(h, l, t) for h in hs) + f'<p class="seo-not">{t["kontrol"]}: {KONTROL[l]}</p>' + JS)
 
 for h in D['havalimani']:  # bağlantı verilen şehir rehberi gerçekten var mı, her seçeneğin kaynağı var mı
     assert not h['rehber'] or os.path.isdir(f'{R}/tr/ulke-{h["iso"].lower()}/{h["rehber"]}'), h['kod']
+    assert h['sss'] and all(q['soru'] in SORU and q['cevap'] in CEVAP and q['secenek'] for q in h['sss']), h['kod']
+    # Ocak temizliğinde eski fiyat silinince "zam" sorusu da silinir; unutulursa üreteç durur
+    assert all(any('2027' in h['secenek'][i][a]['tr'] for i in q['secenek'] for a in ('fiyat', 'bilgi')) for q in h['sss'] if q['soru'] == 'zam'), h['kod']
     assert all(s['kaynak'] for s in h['secenek']) and set(range(len(h['kaynak']))) == {i for s in h['secenek'] for i in s['kaynak']}, h['kod']
 for l in T:
     sayfa(R, l, SLUG, T[l], govde(l), [faq_ld(T[l]['sss'])])

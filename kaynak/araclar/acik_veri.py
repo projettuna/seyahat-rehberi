@@ -62,14 +62,14 @@ T = {
   lede='Sitemizdeki vize verisini herkes indirip kullanabilir. Her satırda pasaport, hedef, vize durumu, kalış süresi, kaynak ve son kontrol tarihi var.',
   oz=f'{bin_(len(sat), "tr")} satır, {pas} pasaport, {hed} hedef. Son kontrol: {kont}.', ind='İndir', alan='Alanlar', eksik='Neler eksik?',
   eks=f'Her pasaport ve ülke çifti dolu değil. {cok} hedefte 100 ya da daha çok pasaportun kuralı var; {az} hedefte ise şimdilik yalnız birkaç pasaportun kuralı bulunuyor. Doğrulanmış bilgimiz yoksa satır da yoktur, boşluğu tahminle doldurmuyoruz. Veri umuma mahsus (turistik) pasaport ve kısa ziyaret içindir. Oturum izni, transit vize ve çalışma kuralları dosyada yok.',
-  atif='Nasıl atıf verilir?', at='Kullandığınız yerde şu bağlantıyı gösterin:', hata='Yanlış ya da eski bir satır görürseniz resmî kaynağıyla birlikte bize yazın: iletisim@verotrip.com', lis='Lisans ve sorumluluk notu',
+  atif='Nasıl atıf verilir?', at='Kullandığınız yerde şu bağlantıyı gösterin:', hata='Yanlış ya da eski bir satır görürseniz resmî kaynağıyla birlikte bize yazın: hello@verotrip.com', lis='Lisans ve sorumluluk notu',
   ac=['pasaport (ISO 3166-1 alpha-2; KKTC ve XK ayrıca)', 'hedef ülke', 'vize durumu', 'en uzun kalış, gün', 'kalışın sayıldığı dönem, gün (ör. 90/180 için 180)', 'kuralın başladığı tarih, varsa', 'kuralın bittiği tarih, varsa', 'sources.csv içindeki kaynak', 'son kontrol tarihi']),
 'en': dict(title='Open Visa Requirements Data by Passport: CSV, JSON | VeroTrip', baslik='Open visa requirements data', ana='Home',
   desc='Visa rules of {hed} destinations for {pas} passports, with the source and the date checked on every row. Free CSV and JSON under CC BY 4.0.',
   lede='Anyone can download and use the visa data behind this site. Every row has the passport, destination, visa status, length of stay, source and date last checked.',
   oz='{satir} rows, {pas} passports, {hed} destinations. Last checked: {kont}.', ind='Download', alan='Fields', eksik='What is missing?',
   eks='Not every passport and country pair is covered. {cok} destinations list 100 or more passports; {az} destinations cover only a few passports so far. If we have no verified information there is no row; we do not fill gaps with guesses. The data covers ordinary (tourist) passports and short visits. Residence permits, transit visas and work rules are not included.',
-  atif='How to credit us', at='Show this link where you use the data:', hata='If you see a wrong or outdated row, write to us with the official source: iletisim@verotrip.com', lis='Licence and disclaimer',
+  atif='How to credit us', at='Show this link where you use the data:', hata='If you see a wrong or outdated row, write to us with the official source: hello@verotrip.com', lis='Licence and disclaimer',
   ac=['passport (ISO 3166-1 alpha-2, plus KKTC and XK)', 'destination', 'visa status', 'longest stay, in days', 'period the stay is counted in, in days (180 for 90/180)', 'date the rule starts, if any', 'date the rule ends, if any', 'source in sources.csv', 'date last checked'])}
 DEG = lambda l: dict(satir=bin_(len(sat), l) if l not in D9 else sayi(l, len(sat)), pas=str(pas), hed=str(hed), kont=kont, cok=str(cok), az=str(az))
 def koy(t, l):

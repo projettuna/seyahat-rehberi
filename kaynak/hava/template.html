@@ -139,7 +139,7 @@ if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(T[l] ? l : "en");
 const U = k => T[L]._ui[k];
 const tab = () => (location.hash||"").slice(1) === "grev" ? "grev" : "hava";
-const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
 const LABELS = () => `<div class="lab" role="img" aria-label="${esc(U("lab"))}">${["s","t","k"].map(c => `<span class="${c}"><i></i>${esc(U("c"+c))}</span>`).join("")}</div>`;
 function render(){

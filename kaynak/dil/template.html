@@ -195,9 +195,9 @@ if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(UI[l] ? l : "en");
 let DN = null;
 const U = k => UI[L][k];
-const ad = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
+const ad = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n.replace("Соединенные","Соединённые"); } catch(e) {} return iso; };
 const pct = v => new Intl.NumberFormat(L, {style:"percent", maximumFractionDigits:1}).format(v/100);
-const dt = s => new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00"));
+const dt = s => new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00"));
 const cmp = (a,b) => ad(a.iso).localeCompare(ad(b.iso), L);
 function bars(rows, key, note){
   return `<ul class="bars">${rows.map(u => { const v = u[key]; const n = note && u[note] ? ` <small title="${esc(U(u[note])||"")}">${u[note]}</small>` : "";

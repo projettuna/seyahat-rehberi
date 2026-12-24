@@ -229,8 +229,8 @@ try { const s = localStorage.getItem("site-lang") || localStorage.getItem("vize-
 if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(UI[l] ? l : "en");
 const U = k => UI[L][k];
-const cname = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
-const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const cname = iso => { try { const n = DN && DN.of(iso); if (n && n !== iso) return n.replace("Соединенные","Соединённые"); } catch(e) {} return iso; };
+const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 // Her hükümetin seviyesini ortak etikete ve renge çevirir: [anahtar, şiddet 0-3, bölgesel ek]
 function lev(g, v){
   if (!v) return null;

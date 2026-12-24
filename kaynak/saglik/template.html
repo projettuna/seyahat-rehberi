@@ -146,7 +146,7 @@ if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(T[l] ? l : "en");
 const U = k => T[L]._ui[k];
 const tab = () => (location.hash||"").slice(1) === "asi" ? "asi" : "salgin";
-const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
 let Q = "";
 const fold = s => String(s).toLocaleLowerCase(L).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");

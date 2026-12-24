@@ -138,7 +138,7 @@ if (window.SITE_LANG) L = T[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(T[l] ? l : "en");
 const U = k => T[L]._ui[k];
 const tab = () => (location.hash||"").slice(1) === "yakit" ? "yakit" : "para";
-const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
 const LABELS = () => `<div class="lab" role="img" aria-label="${esc(U("lab"))}: E5, E10, E85, B7, B10, XTL, LPG, CNG"><span class="c">E5</span><span class="c">E10</span><span class="c">E85</span><span class="s">B7</span><span class="s">B10</span><span class="s">XTL</span><span class="d"><i>LPG</i></span><span class="d"><i>CNG</i></span></div>`;
 function render(){

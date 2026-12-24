@@ -133,6 +133,7 @@ window.onSiteLang = l => setLang(UI[l] ? l : "en");
 const TZ = "Europe/Istanbul";
 const LOC = {tr:"tr-TR",en:"en-GB",de:"de-DE",fr:"fr-FR",nl:"nl-NL",es:"es-ES",it:"it-IT",ru:"ru-RU",ar:"ar",zh:"zh-CN",ja:"ja-JP"};
 const df = (d, o) => new Intl.DateTimeFormat(LOC[L]||"en-GB", {timeZone:TZ, ...o}).format(d);
+const dt = d => { if (L==="tr" || L==="de" || L==="ru") return d.split("-").reverse().join("."); return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L==="ar" ? "ar-u-nu-latn-ca-gregory" : L, {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d)); };
 function render(){
   const U = UI[L], now = new Date();
   const T = D.ulkeler.find(u=>u.iso==="TR"), src = D.kaynaklar[T.kaynak];
@@ -164,7 +165,7 @@ function setLang(l){
   ["eb","h1","lede"].forEach(k => document.getElementById(k).textContent = U[k]);
   document.getElementById("langlbl").textContent = U.lang;
   document.getElementById("chips").setAttribute("aria-label", U.all);
-  document.getElementById("src").innerHTML = `${U.note} ${U.abroad}<br>${U.src}: <a href="${src.url}" target="_blank" rel="noopener">${esc(SRCN[l]||src.ad)}</a> · ${U.checked} ${D.son_kontrol.split("-").reverse().join(".")}.`;
+  document.getElementById("src").innerHTML = `${U.note} ${U.abroad}<br>${U.src}: <a href="${src.url}" target="_blank" rel="noopener">${esc(SRCN[l]||src.ad)}</a> · ${U.checked} ${dt(D.son_kontrol)}.`;
   render();
 }
 document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));

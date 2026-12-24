@@ -121,7 +121,7 @@ const KODS = Object.keys(D.havalimanlari);
 let AP = KODS[0], TYP = "dis", DEP = "";
 const hm = dk => { const h = Math.floor(dk/60), m = dk%60; return (h?h+" "+U("h"):"") + (h&&m?" ":"") + (m?m+" "+U("m"):""); };
 const rng = (a, t) => { const r = (a.onerilen_varis_aralik_dk||{})[t]; return r ? (r[0]===r[1] ? hm(r[0]) : hm(r[0]) + "–" + hm(r[1])) : hm(a.onerilen_varis_dk[t]); };
-const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 function calc(){
   const a = D.havalimanlari[AP], el = document.getElementById("out");
   if (!DEP) { el.innerHTML = ""; return; }

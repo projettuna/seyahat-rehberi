@@ -136,7 +136,7 @@ const TY = __TY__;
 const nbh = s => String(s).replace(/(\p{L})-(?=\p{L})/gu, "$1\u2011");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm = s => String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
-const tarih = d => d.split("-").reverse().join(".");
+const tarih = d => { if (L==="tr" || L==="de" || L==="ru") return d.split("-").reverse().join("."); return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L==="ar" ? "ar-u-nu-latn-ca-gregory" : L, {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d)); };
 
 /* ---------- Yurt dışındaki Türk temsilcilikleri (11 dil; İçerik 30.11.2026) ---------- */
 const YT = ["Büyükelçilik","Başkonsolosluk","Daimi Temsilcilik","Diğer"];
@@ -236,7 +236,7 @@ if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
 window.onSiteLang = l => setLang(UI[l] ? l : "en");
 function cname(u){
   if (SPECIAL[u.iso]) return SPECIAL[u.iso][L];
-  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n.replace("Соединенные","Соединённые"); } catch(e) {}
   return u.ulke_en;
 }
 const telHref = t => { const d = t.replace(/[^\d+]/g,""); if (/[a-zğüşıöç]{4,}/i.test(t) || d.replace(/\D/g,"").length < 7) return null; let n = d.startsWith("+") ? d : d.startsWith("0") ? "+90"+d.slice(1) : d.length===10 ? "+90"+d : null; return n ? "tel:"+n : null; };

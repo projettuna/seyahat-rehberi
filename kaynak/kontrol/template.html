@@ -159,7 +159,7 @@ function whoFromRota(){
 if (!st.whoSet) st.who = whoFromRota();
 const save = () => { try { localStorage.setItem("kontrol-v1", JSON.stringify(st)); } catch(e) {} };
 const GRUP = ["belge","para","arac","guven","donus"];
-const dt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const dt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return u; } };
 function visible(){
   return D.maddeler.filter(m => m.kim.includes(st.who) && (!m.ulasim || m.ulasim.includes(st.how)) &&

@@ -368,8 +368,8 @@ try { const s = localStorage.getItem("site-lang"); if (UI[s]) L = s; else { cons
 if (window.SITE_LANG) L = UI[window.SITE_LANG] ? window.SITE_LANG : "en";
 const U = (k, o) => { let s = (UI[L][k] != null ? UI[L][k] : UI.en[k]); if (o) for (const [a,b] of Object.entries(o)) s = String(s).split("{"+a+"}").join(b); return s; };
 let DN = null;
-const cname = iso => { if (iso === "KKTC") return L==="tr" ? "KKTC" : "TRNC"; try { const n = DN && DN.of(iso); if (n && n !== iso) return n; } catch(e) {} return iso; };
-const dfmt = s => { try { return new Intl.DateTimeFormat(L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
+const cname = iso => { if (iso === "KKTC") return L==="tr" ? "KKTC" : "TRNC"; try { const n = DN && DN.of(iso); if (n && n !== iso) return n.replace("Соединенные","Соединённые"); } catch(e) {} return iso; };
+const dfmt = s => { try { return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L, {dateStyle:"medium"}).format(new Date(s+"T12:00:00")); } catch(e) { return s; } };
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const daysTo = s => Math.round((new Date(s+"T12:00:00") - new Date(today()+"T12:00:00")) / 864e5);
 // Rehberin içindeyken PWA yetenekleri üst sayfadaki pwa.js'ten (window.VTPWA) gelir.

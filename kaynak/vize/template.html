@@ -164,12 +164,12 @@ function tname(u){
   if (L === "tr") return u.ulke;
   if (u.iso === "KKTC") return KKTC[L] || KKTC.en;
   if (u.iso === "PS") return PSN[L];
-  try { const n = DN && DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  try { const n = DN && DN.of(u.iso); if (n && n !== u.iso) return n.replace("Соединенные","Соединённые"); } catch(e) {}
   return u.ulke;
 }
 const ptNot = s => { if (L === "tr") return s; const i = TU.tr.N.indexOf(s); return i >= 0 && TX().N[i] ? TX().N[i] : s; };
 const ptAd = k => L === "tr" ? PT.turler[k].ad : TX().P[k][0], ptRenk = k => L === "tr" ? PT.turler[k].renk : TX().P[k][1], ptKim = k => L === "tr" ? PT.turler[k].kim : TX().P[k][2];
-const dt = d => d.split("-").reverse().join(".");
+const dt = d => { if (L==="tr" || L==="de" || L==="ru") return d.split("-").reverse().join("."); return new Intl.DateTimeFormat(L==="en" ? "en-GB" : L==="ar" ? "ar-u-nu-latn-ca-gregory" : L, {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d)); };
 const nbh = s => String(s).replace(/(\p{L})-(?=\p{L})/gu, "$1\u2011");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const linkify = s => esc(s).replace(/(https?:\/\/[^\s"]+[^\s".,)]|www\.[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s"]*[^\s".,)])?)/gi, m => `<a href="${m.startsWith('http')?m:'https://'+m}" target="_blank" rel="noopener">${m}</a>`);
@@ -294,7 +294,7 @@ window.onSiteLang = l => setLang(UI[l] ? l : "en");
 function cname(u){
   if (u.iso === "KKTC") return KKTC[L];
   if (u.iso === "CY" && (L === "tr" || L === "en")) return L === "tr" ? "Güney Kıbrıs Rum Yönetimi (GKRY)" : u.ulke_en;
-  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n; } catch(e) {}
+  try { const n = DN.of(u.iso); if (n && n !== u.iso) return n.replace("Соединенные","Соединённые"); } catch(e) {}
   return u.ulke_en;
 }
 const BAND = {
@@ -328,7 +328,7 @@ function setLang(l){
   document.getElementById("gwarn").innerHTML = U.warn.replace("www.evisa.gov.tr", '<a href="https://www.evisa.gov.tr" target="_blank" rel="noopener">www.evisa.gov.tr</a>');
   document.getElementById("gq").placeholder = U.q; document.getElementById("gq").setAttribute("aria-label", U.q);
   document.getElementById("gnotes").innerHTML = `<b dir="${l==="ar"?"rtl":"ltr"}" lang="${l}">${esc(U.notes)}</b>` + GI.genel_notlar_en.map(n=>`<p>${linkify(n)}</p>`).join("");
-  document.getElementById("gsrc").innerHTML = `${U.src}: <a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${GI.son_kontrol.split("-").reverse().join(".")}`;
+  document.getElementById("gsrc").innerHTML = `${U.src}: <a href="${GI.kaynak}" target="_blank" rel="noopener">${GI.kaynak_adi}, Visa Information For Foreigners</a> · ${U.checked} ${dt(GI.son_kontrol)}`;
   renderGiris();
 }
 function renderGiris(){

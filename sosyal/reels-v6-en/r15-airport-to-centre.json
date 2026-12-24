@@ -1,0 +1,77 @@
+[
+ {
+  "type": "hook",
+  "d": 2.6,
+  "img": "it",
+  "top": "Fiumicino airport to Rome by train",
+  "old": "€14",
+  "sw": 350,
+  "big": "€8",
+  "fs": 300,
+  "q": "Paying too much from the airport?",
+  "qfs": 92
+ },
+ {
+  "type": "stat",
+  "d": 4.6,
+  "img": "it",
+  "label": "Rome · Fiumicino",
+  "num": {
+   "pre": "€",
+   "val": 8
+  },
+  "what": "FL1 regional train",
+  "note": "Stops at Trastevere, Ostiense and Tiburtina",
+  "chips": [
+   {
+    "t": "Leonardo Express",
+    "note": "Non-stop to Termini, 32 min",
+    "v": "€14"
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "d": 4.6,
+  "img": "cz",
+  "label": "Prague · Václav Havel",
+  "num": {
+   "val": 46,
+   "post": " CZK"
+  },
+  "what": "Bus 59 or 100, then metro",
+  "note": "One 90-minute ticket in the app, 50 CZK on paper",
+  "chips": [
+   {
+    "t": "Airport Express",
+    "note": "Direct to the main station",
+    "v": "200 CZK"
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "d": 4.6,
+  "img": "fr",
+  "label": "Paris · Charles de Gaulle",
+  "num": {
+   "pre": "€",
+   "val": 14.9,
+   "dec": 2
+  },
+  "what": "RER B, airport ticket",
+  "note": "From 1 January 2027, €14 until then",
+  "chips": [
+   {
+    "t": "RoissyBus no longer runs",
+    "note": "It stopped on 1 March 2026"
+   }
+  ]
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "Airport transfers and prices in our city guides"
+ }
+]

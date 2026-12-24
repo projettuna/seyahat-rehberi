@@ -1,0 +1,65 @@
+[
+ {
+  "type": "hook",
+  "d": 2.6,
+  "img": "me",
+  "top": "New visa rules since",
+  "big": "1 Nov 2026",
+  "fs": 180,
+  "q": "Going to Montenegro?"
+ },
+ {
+  "type": "list",
+  "d": 4.8,
+  "img": "me",
+  "label": "Now need a visa",
+  "title": "No longer visa-free",
+  "top": 600,
+  "gap": 150,
+  "items": [
+   {
+    "t": "Türkiye"
+   },
+   {
+    "t": "Russia"
+   },
+   {
+    "t": "Belarus"
+   },
+   {
+    "t": "China"
+   },
+   {
+    "t": "Saudi Arabia"
+   }
+  ]
+ },
+ {
+  "type": "stat",
+  "d": 4.8,
+  "img": "me",
+  "label": "Exception",
+  "num": {
+   "val": 30,
+   "post": " days"
+  },
+  "what": "With a valid Schengen, US, UK, Irish, Canadian, Australian, Japanese or NZ visa or residence permit",
+  "chipTop": 1240,
+  "chips": [
+   {
+    "t": "Never past your visa's end date"
+   }
+  ]
+ },
+ {
+  "type": "solid",
+  "d": 2.6,
+  "text": "Check Montenegro's foreign ministry before you go"
+ },
+ {
+  "type": "end",
+  "d": 3,
+  "url": "verotrip.com",
+  "text": "Entry rules for your passport"
+ }
+]

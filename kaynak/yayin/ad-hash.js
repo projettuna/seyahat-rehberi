@@ -19,6 +19,13 @@ for (const f of DOSYA) {
 if (hata.length) { hata.forEach(h => console.error('::error::' + h)); process.exit(1); }
 // Vize özeti (ülke sayfasındaki "Takip ettiğimiz N pasaportun durumu" kutusu) her yayında ve testte veri/ klasöründen yeniden gömülür; sayı ve tarih bayatlamaz (22.12.2026).
 if (!DUZELT) require('child_process').execFileSync('python3', ['kaynak/seo/vize-ozet.py', '.'], {stdio: 'inherit'});
+// İç notlar ("_not": ortaklık ve hukuk açıklamaları) depoda kalır, ziyaretçiye giden dosyaya girmez (24.12.2026).
+if (!DUZELT) {
+  const p = 'app/' + sabit('vt.js'), once = fs.readFileSync(p, 'utf8');
+  const sonra = once.replace(/"_not"\s*:\s*"(?:[^"\\\n]|\\.)*"\s*,\s*/g, '');
+  if (sonra.includes('"_not"')) { console.error('::error::' + p + ': "_not" alanı ayıklanamadı (metin olmalı ve kaydın son alanı olmamalı)'); process.exit(1); }
+  fs.writeFileSync(p, sonra);
+}
 const yeni = {};
 for (const f of DOSYA) {
   const [ad, uz] = f.split('.'), k = 'app/' + sabit(f);

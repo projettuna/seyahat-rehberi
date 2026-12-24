@@ -81,6 +81,8 @@ PARA = dict(AL='ALL', BA='BAM', CH='CHF', CZ='CZK', DK='DKK', GB='GBP', HU='HUF'
 # Ücretli kesimlerin yeri (boylam, enlem): yol bütün noktalara yakın geçiyorsa toplama girer. g: aynı gruptan yalnız ilk uyan sayılır.
 # se=1: aynı yere ücretsiz ya da başka ücretli yoldan da gidilir; gösterilir ama toplama girmez
 YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict(p=[[11.0, 55.34]]), 'GB/dartford': dict(p=[[.26, 51.465]], r=.05), 'GR/ardanio': dict(p=[[26.2, 40.93]], tam=60), 'TR/kmo-kinali-fatih': dict(p=[[27.95, 41.09]], r=.15, se=1),
+       # Avrupa Otoyolu: Tekirdağ üzerinden İpsala'ya giden Kınalı'da çıkar, Edirne'ye giden sonuna kadar kalır
+       'TR/o3-mahmutbey-kinali': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.5, 40.98]], r=.15, tam=300), 'TR/o3-mahmutbey-edirne': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.0, 41.45]], r=.2, tam=300),
        'AT/a13-brenner': dict(p=[[11.47, 47.09]]), 'AT/a10-tauern': dict(p=[[13.43, 47.17]]), 'AT/a11-karawanken': dict(p=[[14.02, 46.48]]), 'AT/a9-gleinalm': dict(p=[[15.05, 47.22]]), 'AT/a9-bosruck': dict(p=[[14.33, 47.61]]), 'AT/s16-arlberg': dict(p=[[10.2, 47.13]]),
        'HR/a3-zagreb-lipovac': dict(p=[[15.98, 45.77], [19.05, 45.05]], r=.15, tam=330), 'HR/a3-bregana': dict(p=[[15.7, 45.84]]), 'HR/a1-zagreb-karamatici': dict(p=[[15.98, 45.77], [17.42, 43.05]], r=.15, g='a1'), 'HR/a1-zagreb-split': dict(p=[[15.98, 45.77], [16.55, 43.57]], r=.15, g='a1'),
        'HR/a1-zagreb-zadar': dict(p=[[15.98, 45.77], [15.4, 44.13]], r=.15, g='a1'), 'HR/a6-zagreb-rijeka': dict(p=[[15.98, 45.77], [14.5, 45.37]], r=.15), 'NL/a24-blankenburg': dict(p=[[4.23, 51.92]], r=.04), 'NL/a24-blankenburg-2027': dict(p=[[4.23, 51.92]], r=.04)}

@@ -108,8 +108,8 @@ function masraf(){let t=0;const ob={},yok=[],s=[],top=(n,b)=>{if(b==="€"||b===
   const g=gecisler(i);g.l.filter(q=>gec(q)&&!q.se).forEach(q=>{const n=moto()?q.m:q.a;if(n!=null){top(n,q.b);r.ek.push([q.ad,para(n,q.b)])}else yok.push(q.ad)});
   if(u(c).uc&&u(c).uc.b&&!g.tam)yok.push(d(U.m_gisU,{u:ad(c)}));s.push(r)});
  feri().forEach(f=>yok.push(f.tren?U.m_tun:U.m_fer));return{s:s,t:t,ob:ob,yok:yok}}
-function mh(){const m=masraf(),k=Object.keys(m.ob);
- return`<p class="y-big">${e(para(m.t,"EUR"))}</p>${k.map(b=>`<p><b>+ ${e(para(m.ob[b],b))}</b></p>`).join("")}<p class="y-lead">${e(m.yok.length?d(U.m_bil,{n:nf(m.yok.length)}):U.m_tam)}</p>
+function mh(){const m=masraf(),k=Object.keys(m.ob);const ilk=m.t||!k.length?para(m.t,"EUR"):para(m.ob[k[0]],k.shift());
+ return`<p class="y-big">${e(ilk)}</p>${k.map(b=>`<p><b>+ ${e(para(m.ob[b],b))}</b></p>`).join("")}<p class="y-lead">${e(m.yok.length?d(U.m_bil,{n:nf(m.yok.length)}):U.m_tam)}</p>
  ${m.s.map(r=>`<div class="y-t"><span class="n">${r.y?e(para(r.l*r.y.f,r.y.b)):`<span class="y-yok">${e(U.yok)}</span>`}</span><b>${e(ad(r.c))}</b><em>${e(d(S.yak?U.m_ld:U.m_lb,{l:nf(r.l)}))}</em>${r.ek.map(q=>`<em>${e(q[0])}: ${e(q[1])}</em>`).join("")}</div>`).join("")}
  ${m.yok.length?`<div class="y-box"><b>${e(U.m_eks)}</b><p>${e(bh(m.yok.join(", ")))}.</p></div>`:""}`}
 function depo(a,b){const p=yk(a),q=yk(b);if(p&&q&&p.b!==q.b)return d(U.d_para,{a:ad(a),x:para3(p),b:ad(b),y:para3(q)});const x=yf(a)||kf(a),y=yf(b)||kf(b);if(!x||!y)return d(U.d_yok,{u:[a,b].filter(c=>!yf(c)&&!kf(c)).map(ad).join(", ")});const f=(y-x)*50;return Math.abs(f)<1?U.d_es:d(f<0?U.d_son:U.d_once,{p:para(Math.abs(f),"EUR"),u:ad(b)})}

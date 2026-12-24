@@ -100,6 +100,22 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "eldiven",
+    "ad": {
+     "tr": "Onaylı eldiven",
+     "en": "Certified gloves"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -109,8 +125,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Yelek araçtaki herkes için olmalı. Motosiklette yelek ve eldiven de zorunlu.",
-   "en": "Carry a vest for everyone in the car. Motorcycle riders must also have a vest and gloves."
+   "tr": "Yelek araçtaki herkes için olmalı.",
+   "en": "Carry a vest for everyone in the car."
   }
  },
  "alkol": {
@@ -136,5 +152,21 @@
    "sayfa_tarihi": "2026-12-18"
   },
   "kontrol": "2026-12-25"
- }
+ },
+ "tuzak": [
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette farlar gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ANWB: Andorra",
+    "url": "https://www.anwb.nl/vakantie/andorra/reisvoorbereiding/verkeersregels"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
 }

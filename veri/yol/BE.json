@@ -108,8 +108,8 @@
     "en": "Register a foreign-plated vehicle before you enter Brussels; entering unregistered is fined even if it meets the standard. Since 2026, Euro 5 diesel and Euro 2 petrol vehicles are banned too; the rules also cover motorcycles."
    },
    "ceza": {
-    "tr": "Kayıtsız araç 150 €, koşulu karşılamayan araç 350 €",
-    "en": "Unregistered vehicle €150; vehicle that does not meet the standard €350"
+    "tr": "Kayıtsız araç 150 €. Koşulu karşılamayan araca önce uyarı gelir; üç ay sonra yinelenirse 350 €",
+    "en": "Unregistered vehicle €150. A vehicle that does not meet the standard gets a warning first, then €350 if it happens again after three months"
    },
    "yabanci": true,
    "sehir": {
@@ -121,7 +121,11 @@
     "ad": "LEZ Brussels",
     "url": "https://lez.brussels/lez/en/practical?tab=Controls"
    },
-   "kontrol": "2026-12-25"
+   "kontrol": "2026-12-25",
+   "ceza_kaynak": {
+    "ad": "Brüksel Çevre İdaresi",
+    "url": "https://environnement.brussels/citoyen/news/2026/lez-ce-qui-change-depuis-le-1er-janvier-2026"
+   }
   },
   {
    "id": "lez-anvers",

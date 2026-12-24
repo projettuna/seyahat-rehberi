@@ -139,7 +139,15 @@
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/spain/index_en.htm",
     "sayfa_tarihi": "2026-10-01"
    },
-   "kontrol": "2026-12-25"
+   "kontrol": "2026-12-25",
+   "ceza": {
+    "tr": "200 €",
+    "en": "€200"
+   },
+   "ceza_kaynak": {
+    "ad": "DGT",
+    "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/nuestros_servicios/multas/triptico-conoce-las-reglas/AF-TRIPTICO-DGT-REGLAS-TRAFICO-ESPANOL.pdf"
+   }
   },
   {
    "id": "ayrilmis-serit",

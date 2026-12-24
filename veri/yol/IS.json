@@ -60,6 +60,22 @@
      "en": "Helmet (rider and passenger)"
     },
     "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
    }
   ],
   "yabanci": null,
@@ -69,8 +85,8 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Motosiklette de ikisi zorunlu.",
-   "en": "Motorcycles must carry both too."
+   "tr": "Yelek konusunda kaynaklar ayrışıyor: ÖAMTC zorunlu, ANWB yalnız önerilir diyor. Araçta bulundurun.",
+   "en": "Sources disagree on the vest: ÖAMTC says it is compulsory, ANWB only recommends it. Keep one in the vehicle."
   }
  },
  "alkol": {
@@ -88,8 +104,8 @@
  },
  "kis": {
   "metin": {
-   "tr": "1 Kasım–15 Nisan arasında kış lastiği zorunlu, diş derinliği en az 3 mm. Çivili lastik yalnız bu dönemde serbest.",
-   "en": "Winter tyres with at least 3 mm of tread are compulsory from 1 November to 15 April. Studded tyres are allowed only in that period."
+   "tr": "1 Kasım ile nisan ortası arasında lastik dişi en az 3 mm olmalı ve kış koşullarında kış lastiği zorunlu. Çivili lastik yalnız bu dönemde serbest.",
+   "en": "From 1 November to mid-April, tyres need at least 3 mm of tread, and winter tyres are compulsory in wintry conditions. Studded tyres are allowed only in that period."
   },
   "bas_ay": 11,
   "bit_ay": 4,

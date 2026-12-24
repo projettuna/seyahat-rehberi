@@ -28,7 +28,11 @@
    "ad": "San Marino Trafik Kanunu",
    "url": "https://github.com/LawCodex/sm/blob/master/testi-coordinati/altri-testi-coordinati/testo-coordinato-codice-della-strada.md"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Ehliyeti üç yıldan yeni olanlarda ve 18 yaşından küçüklerde sınır sıfır.",
+   "en": "The limit is zero for anyone who has held a licence for under three years and for drivers under 18."
+  }
  },
  "kis": {
   "metin": {
@@ -42,5 +46,39 @@
    "url": "https://www.congressodistato.sm/pub2/CongressoSM/dam/jcr:3d568f43-bf41-4d9d-8968-2a82dd165b83/Ordinanza%20CdS%20n.6-2026-fto.pdf"
   },
   "kontrol": "2026-12-25"
- }
+ },
+ "tuzak": [
+  {
+   "id": "yerinde-odeme",
+   "yabanci": true,
+   "tur": "diger",
+   "metin": {
+    "tr": "Yabancı plakalı araçla ceza alırsanız en düşük tutarı hemen ödeyin; ödemezseniz araca el konabilir.",
+    "en": "If you are fined in a vehicle with foreign plates, pay the minimum amount at once; otherwise the vehicle can be seized."
+   },
+   "kaynak": {
+    "ad": "San Marino RTV (162/2026 sayılı kararname)",
+    "url": "https://www.sanmarinortv.sm/news/attualita-c4/san-marino-cambia-il-codice-della-strada-novita-importanti-per-bici-monopattini-e-automobilisti-stranieri-a297790/amp"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "hiz",
+   "yabanci": null,
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız sınırını 40 km/sa'ten fazla aşan sürücünün ehliyeti askıya alınır.",
+    "en": "Exceeding the limit by more than 40 km/h leads to a licence suspension."
+   },
+   "ceza": {
+    "tr": "1–4 ay ehliyet askısı",
+    "en": "Licence suspended for 1–4 months"
+   },
+   "kaynak": {
+    "ad": "San Marino RTV (162/2026 sayılı kararname)",
+    "url": "https://www.sanmarinortv.sm/news/attualita-c4/san-marino-cambia-il-codice-della-strada-novita-importanti-per-bici-monopattini-e-automobilisti-stranieri-a297790/amp"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
 }

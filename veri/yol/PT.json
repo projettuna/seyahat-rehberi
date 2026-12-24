@@ -86,15 +86,20 @@
     "en": "Some motorways have no booths and take electronic payment only. With foreign plates, set up Easytoll or a Tollcard before you drive on them. Paying later at a post office is only for Portuguese plates."
    },
    "ceza": {
-    "tr": "Ödenmeyen geçiş ücretinin 7,5 katı, en az 25 €",
-    "en": "7.5 times the unpaid toll, at least €25"
+    "tr": "Ödenmeyen geçiş ücretinin en az 5 katı ve en az 25 €",
+    "en": "At least 5 times the unpaid toll, and at least €25"
    },
    "yabanci": true,
    "kaynak": {
     "ad": "Infraestruturas de Portugal",
     "url": "https://www.infraestruturasdeportugal.pt/pt-pt/faq-perguntas-frequentes-0"
    },
-   "kontrol": "2026-12-18"
+   "kontrol": "2026-12-25",
+   "ceza_kaynak": {
+    "ad": "Portekiz Resmî Gazetesi, 27/2023 sayılı Yasa",
+    "url": "https://files.diariodarepublica.pt/1s/2023/07/12800/0000500007.pdf",
+    "sayfa_tarihi": "2023-07-04"
+   }
   },
   {
    "id": "moto-far",

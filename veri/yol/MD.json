@@ -13,8 +13,8 @@
    "kirsal": 90
   },
   "not": {
-   "tr": "110 yalnız ekspres yol levhası olan yollarda. Motosiklette şehir dışı sınırı her yerde 90. Yağmur, sis, kar ya da buzda 20 düşürün.",
-   "en": "110 applies only on roads with the expressway sign. Motorcycles: 90 everywhere outside towns. Go 20 slower in rain, fog, snow or ice."
+   "tr": "110 yalnız ekspres yol levhası olan yollarda. Motosiklette şehir dışı sınırı her yerde 90. Ehliyeti bir yıldan yeni olanlarda en çok 70. Yağmur, sis, kar ya da buzda 20 düşürün.",
+   "en": "110 applies only on roads with the expressway sign. Motorcycles: 90 everywhere outside towns. With under one year's experience: 70 at most. Go 20 slower in rain, fog, snow or ice."
   },
   "kaynak": {
    "ad": "Trafik Yönetmeliği md. 47",
@@ -75,6 +75,38 @@
     "ad": {
      "tr": "Kask (sürücü ve yolcu)",
      "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
     },
     "zorunlu": true
    }
@@ -141,6 +173,44 @@
    "kaynak": {
     "ad": "Trafik Yönetmeliği md. 34",
     "url": "https://ucauto.md/regulamentul-circulatiei-rutiere/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "hiz",
+   "yabanci": null,
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız cezası aşım 10 km/sa'yi geçince başlar ve aşımla büyür.",
+    "en": "Speeding fines start at more than 10 km/h over the limit and rise with your speed."
+   },
+   "ceza": {
+    "tr": "10–20 km/sa aşımda 600–900 MDL, 20–40'ta 900–1.200 MDL, 40–60'ta 1.500–1.800 MDL",
+    "en": "10–20 km/h over MDL 600–900, 20–40 km/h MDL 900–1,200, 40–60 km/h MDL 1,500–1,800"
+   },
+   "kaynak": {
+    "ad": "Mubi: Moldova trafik cezaları",
+    "url": "https://mubi.pl/poradniki/mandaty-w-moldawii/",
+    "sayfa_tarihi": "2026-11-25"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak yasak.",
+    "en": "Holding a phone while driving is banned."
+   },
+   "ceza": {
+    "tr": "450–600 MDL",
+    "en": "MDL 450–600"
+   },
+   "kaynak": {
+    "ad": "Mubi: Moldova trafik cezaları",
+    "url": "https://mubi.pl/poradniki/mandaty-w-moldawii/",
+    "sayfa_tarihi": "2026-11-25"
    },
    "kontrol": "2026-12-25"
   }

@@ -56,7 +56,7 @@ def tarih(s, e, l):
 # Ortak bağlantıları (22.12.2026): etkinliğin şehrinde tur (GetYourGuide konum sayfası; g alanı, düz ad araması başka ülkedeki adaş şehri getirebiliyor) ve listenin altında otel (Expedia); hepsi "Reklam" etiketli.
 EXP = next((o['url'] for o in json.load(open(f'{R}/kaynak/rehber/ortaklar.json', encoding='utf-8'))['ortaklar'] if o['id'] == 'expedia' and o['aktif']), '')
 REK = {'tr': ('Reklam', 'Bu şehirde turlar', 'Etkinlik günlerinde oteller erken dolar: fiyatları karşılaştır (Expedia)', 'Reklam bağlantılarından satın alırsan komisyon kazanırız; ödediğin fiyat değişmez.'),
-       'en': ('Reklam · Advertisement', 'Tours in this city', 'Hotels fill up early on event days: compare prices (Expedia)', 'If you buy through the advertising links we earn a commission; your price does not change.')}
+       'en': ('Advertisement', 'Tours in this city', 'Hotels fill up early on event days: compare prices (Expedia)', 'If you buy through the advertising links we earn a commission; your price does not change.')}
 REK.update({l: (REKLAM[l], *iki(l, {'en': REK['en'][1:]})) for l in D9})
 
 def otel(l):

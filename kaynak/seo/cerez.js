@@ -32,7 +32,7 @@
   try { new MutationObserver(loc).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]}); } catch(e){}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loc); else setTimeout(loc, 0);
   var v = get();
-  if (v === "1") ga(); else if (v !== "0") open();
+  if (v === "1") ga(); else if (v !== "0") { loc(); open(); }
   document.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-cz],.vt-cz-ac"); if (!b) return;
     if (b.classList.contains("vt-cz-ac")) { open(); return; }

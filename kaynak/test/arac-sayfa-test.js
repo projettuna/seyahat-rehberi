@@ -5,6 +5,8 @@
 // 3) Pasaport geçerlilik tablosu: arama kutusu süzer, silince bütün satırlar geri gelir.
 // 4) Vizesiz harita ve birlikte vizesiz: vize satırındaki not ülke listesinde görünür.
 // 5) Havalimanından merkeze: bir havalimanı seçilince yalnız onun kartı ve soruları görünür, başka havalimanının şehri ya da kaynağı geçmez (Tuna 24.12.2026).
+// 6) Dil öneki olmayan kısa adres (verotrip.com/trip-budget, videolarda yazıyor): İngilizce ve Türkçesi olan her araç sayfasında var; tarayıcının
+//    dilinde, tanınmayan dilde İngilizce açılır, sorgu ve # korunur.
 // Kullanım: depo kökünde `python3 -m http.server 8765` açıkken `node kaynak/test/arac-sayfa-test.js`
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
@@ -86,7 +88,16 @@ function bak(){
       await p.selectOption('#hv-sec','');if((await gor()).sss.join()!=='')ekle('havalimanı sayfası: genel görünüme dönülmüyor',yer);
       await p.goto(BASE+u+'?a#ist',{waitUntil:'load',timeout:30000});if((await gor()).sss.join()!=='ist')ekle('#ist adresi İstanbul sorularını açmıyor',yer);}
     await ctx.close();}};
-  await Promise.all([1,2,3,4].map(isci));await b.close();
+  await Promise.all([1,2,3,4].map(isci));
+  // 6) Kısa adresler
+  const kisa=arac.filter(([L,u])=>L==='en'&&u.split('/').length===4&&!u.endsWith('/hakkimizda/')).map(([,u])=>u.split('/')[2]);
+  for(const [dil,L] of [['tr-TR','tr'],['de-DE','de'],['sv-SE','en']]){const ctx=await b.newContext({locale:dil,serviceWorkers:'block'}),p=await ctx.newPage();
+    for(const a of kisa){if(!fs.existsSync(path.join(KOK,a,'index.html'))){if(L==='en')ekle('kısa adresi yok (kaynak/araclar/kok-yonlendirme.py)','/'+a);continue;}
+      const h=fs.existsSync(path.join(KOK,L,a,'index.html'))?L:'en';
+      await p.goto(`${BASE}/${a}/?q=1#x`,{waitUntil:'commit'}).catch(()=>{});
+      await p.waitForURL(u=>u.pathname===`/${h}/${a}/`&&u.search==='?q=1'&&u.hash==='#x',{timeout:15000,waitUntil:'commit'}).catch(()=>ekle('kısa adres yanlış yere gidiyor',`/${a} (${dil}) → ${p.url()}`));}
+    await ctx.close();}
+  await b.close();
   const l=[...bulgu].sort((x,y)=>y[1].length-x[1].length);
   console.log(`# Araç sayfaları testi\n\n${sayfa} sayfanın bağlantısı, ${arac.length} araç sayfası, ${n} görünüm · ${Math.round((Date.now()-t0)/1000)} sn · ${l.length?`**${l.length} sorun**`:'**temiz**'}\n`);
   for(const [x,y] of l.slice(0,60))console.log(`- ${x}\n  ${y.length} yer, ör. ${y.slice(0,4).join(', ')}`);

@@ -61,7 +61,7 @@ legend,label.l{font-weight:600;padding:0;margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{cursor:pointer;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);min-height:40px}
 .chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
-select,input[type=date]{width:100%;max-width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:44px}
+select,input[type=date],input[type=time]{width:100%;max-width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:420px){.two{grid-template-columns:1fr}}
 .vias{display:flex;flex-wrap:wrap;gap:6px}
@@ -117,6 +117,7 @@ details.ot p{margin:6px 0 0;font-size:14px;white-space:pre-line}
 .toast{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px}
 .loc{display:grid;gap:8px}
 [dir="rtl"] .sec>summary::after{transform:rotate(45deg) scaleX(-1)}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;box-sizing:border-box}input::-webkit-date-and-time-value{text-align:start;min-height:1.3em}
 </style>
 
 <header class="band"><div class="wrap">

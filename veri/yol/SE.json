@@ -1,0 +1,106 @@
+{
+ "iso": "SE",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 70,
+   "otoyol": 110
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 70,
+   "otoyol": 110
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/sweden/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/sweden/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/sweden/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Aralık–31 Mart arasında yolda kış koşulları varsa kış lastiği zorunlu.",
+   "en": "Winter tyres are compulsory from 1 December to 31 March when there are wintry conditions on the road."
+  },
+  "bas_ay": 12,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/sweden/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/sweden/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "trafik-vergisi",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Stockholm ve Göteborg'da gündüz trafik vergisi alınır, gişe yoktur. Yabancı plakalı araca faturayı EPASS24 yollar. Motosiklet muaf.",
+    "en": "Stockholm and Gothenburg charge a daytime congestion tax, with no booths. EPASS24 sends the invoice to cars with foreign plates. Motorcycles are exempt."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Transportstyrelsen",
+    "url": "https://www.transportstyrelsen.se/en/road/vehicles/taxes-and-fees/road-tolls/congestion-taxes-in-stockholm-and-gothenburg/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

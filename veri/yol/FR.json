@@ -1,0 +1,179 @@
+{
+ "iso": "FR",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Yağmurda otoyolda 110, bölünmüş yolda 100. Tek yönde en az iki şeritli yolda 90. Deneme süresindeki sürücüye otoyolda 110.",
+   "en": "In rain: 110 on motorways, 100 on dual carriageways. 90 on roads with at least two lanes in one direction. New drivers: 110 on motorways."
+  },
+  "kaynak": {
+   "ad": "service-public.gouv.fr",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F19460?lang=en",
+   "sayfa_tarihi": "2025-12-29"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyolların çoğunda gişe var, vinyet yok. A13, A14 ve A79 gişesiz: ücret geçişten sonra ödenir.",
+   "en": "Most motorways have toll booths, and there is no vignette. The A13, A14 and A79 have no booths: you pay after driving."
+  },
+  "kaynak": {
+   "ad": "Fransa Ulaştırma Bakanlığı",
+   "url": "https://www.ecologie.gouv.fr/en/peage-flux-libre"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yelek motosiklette de zorunlu. Motosiklet sürücüsü ve yolcusu onaylı eldiven takmak zorunda.",
+   "en": "The vest is also required on motorcycles. Motorcycle riders and passengers must wear certified gloves."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "metin": {
+   "tr": "Ehliyeti 3 yıldan yeni olanlarda sınır 0,2 (bazı eğitimlerde 2 yıl).",
+   "en": "The limit is 0.2 for the first 3 years after getting a licence (2 years after some training)."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Dağlık bölgelerde levhanın olduğu yerlerde 1 Kasım–31 Mart arasında kış lastiği ya da araçta zincir zorunlu.",
+   "en": "In mountain areas where the sign is posted, winter tyres or chains in the car are required from 1 November to 31 March."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Düşük emisyon bölgelerine (ZFE) girmek için Crit'Air etiketi gerekir. Yabancı plakalı araç ve motosiklet de etiket alır. Paris'te kısıtlama hafta içi 08.00–20.00.",
+   "en": "You need a Crit'Air sticker to enter low-emission zones (ZFE). Foreign-plated vehicles and motorcycles need one too. In Paris the restriction runs Monday to Friday, 8am–8pm."
+  },
+  "kaynak": {
+   "ad": "service-public.gouv.fr",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33371?lang=en",
+   "sayfa_tarihi": "2026-12-04"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "critair",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Crit'Air etiketi olmadan düşük emisyon bölgesine girmek cezalı. Yabancı plakalı araç etiketi yalnız internetten alır; yalnız resmî siteyi kullanın.",
+    "en": "Entering a low-emission zone without a Crit'Air sticker is fined. Foreign-plated vehicles can apply only online; use only the official site."
+   },
+   "ceza": {
+    "tr": "68 € (en çok 450 €)",
+    "en": "€68 (up to €450)"
+   },
+   "yabanci": true,
+   "al": "https://www.certificat-air.gouv.fr/",
+   "kaynak": {
+    "ad": "service-public.gouv.fr",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33371?lang=en",
+    "sayfa_tarihi": "2026-12-04"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "flux-libre",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "A13, A14 ve A79'da gişe yok. Ücreti geçişten sonraki 72 saat içinde ödeyin.",
+    "en": "The A13, A14 and A79 have no toll booths. Pay within 72 hours of driving."
+   },
+   "ceza": {
+    "tr": "Ücret ve 90 € (15 gün içinde öderseniz 10 €); 2 ay sonra 375 €",
+    "en": "The toll plus €90 (€10 if you pay within 15 days); €375 after 2 months"
+   },
+   "yabanci": null,
+   "al": "https://www.peage-flux-libre.gouv.fr",
+   "kaynak": {
+    "ad": "Fransa Ulaştırma Bakanlığı",
+    "url": "https://www.ecologie.gouv.fr/en/peage-flux-libre"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kulaklik",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç ve motosiklet kullanırken kulaklık takmak yasak.",
+    "en": "Wearing earphones while driving or riding is banned."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/france/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

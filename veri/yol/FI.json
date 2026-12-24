@@ -1,0 +1,105 @@
+{
+ "iso": "FI",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "not": {
+   "tr": "Otoyol sınırı için levhaya bakın.",
+   "en": "On motorways, follow the signs."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Kış aylarında hava ve yol koşulları gerektiriyorsa kış lastiği zorunlu.",
+   "en": "Winter tyres are compulsory in the winter months when weather and road conditions require them."
+  },
+  "kaynak": {
+   "ad": "Liikenneturva",
+   "url": "https://www.liikenneturva.fi/en/road-safety/finland-by-car/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "geyik",
+   "tur": "diger",
+   "metin": {
+    "tr": "Geyik çarpması sık görülür, en çok eylül–kasım arasında gün doğumu ve batımı çevresinde. Hayvana çarparsanız 112'yi arayın.",
+    "en": "Collisions with elk are fairly common, mostly around dawn and dusk from September to November. Call 112 if you hit an animal."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Liikenneturva",
+    "url": "https://www.liikenneturva.fi/en/road-safety/finland-by-car/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

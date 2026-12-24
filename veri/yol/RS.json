@@ -1,0 +1,84 @@
+{
+ "iso": "RS",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Trafik Güvenliği Yasası md. 43–44",
+   "url": "https://www.paragraf.rs/propisi/zakon_o_bezbednosti_saobracaja_na_putevima.html"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyollar gişeli, vinyet yok. Yabancı plakalı araç da öder. Motosiklet kendi sınıfında (Ia) daha az öder. Tarife 1 Ocak 2027'de değişebilir; tutarı resmî listeden seçin.",
+   "en": "Motorways have toll booths and no vignette. Cars with foreign plates pay too. Motorcycles have their own, cheaper class (Ia). Rates may change on 1 January 2027; choose your route in the official list."
+  },
+  "kaynak": {
+   "ad": "Putevi Srbije",
+   "url": "https://www.putevi-srbije.rs/index.php/en/kategorizacija-vozila-cenovnik-putarine-2"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Trafik Güvenliği Yasası",
+   "url": "https://www.mgsi.gov.rs/sites/default/files/Zakon%20o%20bezbednosti%20saobracaja%20na%20putevima.pdf"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Listede yalnız yasa metninde okuyabildiğimiz malzeme var.",
+   "en": "The list shows only the items we could read in the law."
+  }
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kısa far ya da gündüz farı gündüz de açık olmalı.",
+    "en": "Dipped headlights or daytime running lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Trafik Güvenliği Yasası md. 77",
+    "url": "https://www.mgsi.gov.rs/sites/default/files/Zakon%20o%20bezbednosti%20saobracaja%20na%20putevima.pdf"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

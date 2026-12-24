@@ -6,6 +6,8 @@ from ortak import sayfa, sitemap, tum, iki, D11, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'travel-tools'
 ARAC = [
+    ('road-trip', {'tr': ('Yoldayız', 'Arabayla yurt dışına çıkarken belgeler, hız sınırları, yol ücreti, yakıt ve acil numaralar. İnternetsiz de açılır.'),
+                   'en': ('On the road', 'Documents, speed limits, tolls, fuel and emergency numbers for driving abroad. Works offline too.')}),
     ('travel-map', {'tr': ('Seyahat haritam', 'Gittiğiniz ve gideceğiniz ülkeleri işaretleyin, haritanızı görsel olarak paylaşın.'),
                     'en': ('My travel map', 'Mark the countries you have visited and plan to visit, and share your map as an image.')}),
     ('daily-country', {'tr': ('Günün ülkesi', 'Her gün bir ülke, altı tahmin. Vize kuralı, priz tipi, harita ve gezilecek yer ipuçlarıyla bulun, sonucunuzu arkadaşlarınızla paylaşın.'),

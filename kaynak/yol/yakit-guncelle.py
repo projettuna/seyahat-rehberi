@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""veri/araclar/yol-yakit.json dosyasını AB Haftalık Petrol Bülteni'nden yeniler (perşembe yayımlanır).
+Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden yeniler.
+Öbür ülkelerin kayıtlarına dokunmaz; onlar elle okunur (gecerli_bitis geçince ekranda gösterilmez).
+Kullanım: python3 kaynak/yol/yakit-guncelle.py [--dosya bulten.xlsx]
+Şüpheli bülten (eksik ülke, eski tarih, aşırı fiyat ya da değişim) dosyayı değiştirmez, 1 ile çıkar."""
+import datetime, html, io, json, os, re, sys, urllib.request, zipfile
+import xml.etree.ElementTree as ET
+
+SAYFA = "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+LISANS = {"ad": "CC BY 4.0", "url": "https://commission.europa.eu/legal-notice_en"}
+CIKTI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../veri/araclar/yol-yakit.json")
+ULKE = dict(Austria="AT", Belgium="BE", Bulgaria="BG", Croatia="HR", Cyprus="CY", Czechia="CZ", Denmark="DK", Estonia="EE",
+            Finland="FI", France="FR", Germany="DE", Greece="GR", Hungary="HU", Ireland="IE", Italy="IT", Latvia="LV",
+            Lithuania="LT", Luxembourg="LU", Malta="MT", Netherlands="NL", Poland="PL", Portugal="PT", Romania="RO",
+            Slovakia="SK", Slovenia="SI", Spain="ES", Sweden="SE")
+AD = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def indir(u):
+    r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; VeroTrip)"})
+    with urllib.request.urlopen(r, timeout=60) as c:
+        return c.read()
+
+
+def bulten_adresi(sayfa):
+    for h in re.findall(r'href="([^"]+\.xlsx[^"]*)"', sayfa):
+        h = html.unescape(h)
+        if re.search(r"prices(%20|_| )with(%20|_| )taxes", h, re.I):
+            return h if h.startswith("http") else "https://energy.ec.europa.eu" + h
+    raise SystemExit("HATA: vergili fiyat dosyası sayfada bulunamadı")
+
+
+def satirlar(veri):
+    z = zipfile.ZipFile(io.BytesIO(veri))
+    ortak = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        ortak = ["".join(t.text or "" for t in si.iter(AD + "t")) for si in ET.fromstring(z.read("xl/sharedStrings.xml"))]
+    ilk = sorted(n for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml$", n))[0]
+    for r in ET.fromstring(z.read(ilk)).iter(AD + "row"):
+        s = {}
+        for c in r.iter(AD + "c"):
+            v = c.find(AD + "v")
+            if c.get("t") == "inlineStr":
+                d = "".join(t.text or "" for t in c.iter(AD + "t"))
+            elif v is None or v.text is None:
+                continue
+            else:
+                d = ortak[int(v.text)] if c.get("t") == "s" else v.text
+            s[re.match(r"[A-Z]+", c.get("r")).group()] = d.strip()
+        yield s
+
+
+def coz(veri):
+    t = list(satirlar(veri))
+    bas = next(s for s in t if any("95" in v and "super" in v.lower() for v in s.values()))
+    sutun = lambda *k: next(h for h, v in bas.items() if all(x in v.lower() for x in k))
+    kol = {"benzin95": sutun("super", "95"), "dizel": sutun("automotive"), "lpg": sutun("lpg")}
+    alt = t[t.index(bas) + 1]
+    if any(alt[h].replace(" ", "") != "1000l" for h in kol.values()):
+        raise SystemExit("HATA: birim 1000 l değil: %s" % alt)
+    d = alt["A"]
+    tarih = d[:10] if "-" in d else (datetime.date(1899, 12, 30) + datetime.timedelta(int(float(d)))).isoformat()
+    u = {}
+    for s in t:
+        iso = ULKE.get(s.get("A", ""))
+        if iso:
+            u[iso] = {k: round(float(s[h]) / 1000, 3) for k, h in kol.items() if s.get(h)}
+    return tarih, u
+
+
+def denetle(tarih, u, eski):
+    h = []
+    if len(u) != 27: h.append("27 ülke yerine %d" % len(u))
+    bugun = datetime.date.today()
+    if not (bugun - datetime.timedelta(35)).isoformat() <= tarih <= bugun.isoformat(): h.append("bülten tarihi " + tarih)
+    if tarih < eski.get("tarih", ""): h.append("bülten eldekinden eski")
+    for iso, f in u.items():
+        for k in ("benzin95", "dizel"):
+            if k not in f: h.append("%s %s yok" % (iso, k))
+        for k, v in f.items():
+            e = eski.get("ulkeler", {}).get(iso, {}).get(k)
+            if not (0.3 if k == "lpg" else 0.8) <= v <= 3.5: h.append("%s %s %s" % (iso, k, v))
+            elif e and abs(v / e - 1) > 0.3: h.append("%s %s %s -> %s" % (iso, k, e, v))
+    return h
+
+
+def krallik():
+    """GOV.UK haftalık pompa fiyatı (peni/litre) → GBP/L. Lisans: Open Government Licence v3.0."""
+    d = json.loads(indir("https://www.gov.uk/api/content/government/statistics/weekly-road-fuel-prices"))
+    u = next(a["url"] for a in d["details"]["attachments"] if "CSV" in a["title"] and "2018" in a["title"])
+    t = [x.split(",") for x in indir(u).decode("utf-8-sig").splitlines() if x.strip()]
+    b = [x.lower() for x in t[0]]
+    if "ulsp" not in b[1] or "ulsd" not in b[2] or "pump" not in b[1] + b[2]:
+        raise ValueError("GOV.UK sütunları değişmiş: %s" % t[0][:3])
+    son = [x for x in t if re.match(r"\d\d/\d\d/\d{4}$", x[0]) and x[1] and x[2]][-1]
+    g, a, y = son[0].split("/")
+    p, z = round(float(son[1]) / 100, 3), round(float(son[2]) / 100, 3)
+    if not (0.8 <= p <= 3 and 0.8 <= z <= 3): raise ValueError("GOV.UK fiyatı aralık dışı: %s" % son[:3])
+    return gb_kayit(p, z, "%s-%s-%s" % (y, a, g), datetime.date.today().isoformat())
+
+
+def gb_kayit(p, z, tarih, kontrol):
+    return {"benzin95": p, "dizel": z, "birim": "GBP/L", "tarih": tarih, "kontrol": kontrol,
+            "kaynak": {"ad": "GOV.UK: Weekly road fuel prices", "url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
+                       "lisans": {"ad": "Open Government Licence v3.0", "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}}}
+
+
+def main():
+    veri = open(sys.argv[2], "rb").read() if sys.argv[1:2] == ["--dosya"] else indir(bulten_adresi(indir(SAYFA).decode("utf-8", "replace")))
+    eski = json.load(open(CIKTI, encoding="utf-8")) if os.path.exists(CIKTI) else {}
+    tarih, u = coz(veri)
+    h = denetle(tarih, u, eski)
+    if h:
+        raise SystemExit("HATA, dosya değişmedi: " + "; ".join(h))
+    try:
+        u["GB"] = krallik()
+        if u["GB"]["tarih"] == eski.get("ulkeler", {}).get("GB", {}).get("tarih"): u["GB"] = eski["ulkeler"]["GB"]
+    except Exception as x:   # AB verisi yine de yazılır, eldeki GB kaydı kalır
+        print("::warning::GB yakıt fiyatı okunamadı: %s" % x)
+    if tarih == eski.get("tarih") and all(eski["ulkeler"].get(i) == f for i, f in u.items()):
+        print("değişiklik yok (%s)" % tarih); return
+    # kendi kaynağı olan (AB dışı) kayıtlar korunur
+    diger = {i: f for i, f in eski.get("ulkeler", {}).items() if i not in u}
+    yeni = {"tarih": tarih, "kontrol": datetime.date.today().isoformat(), "birim": "EUR/L",
+            "kaynak": {"ad": "European Commission, Weekly Oil Bulletin", "url": SAYFA, "lisans": LISANS}, "ulkeler": {**u, **diger}}
+    with open(CIKTI, "w", encoding="utf-8") as f:
+        json.dump(yeni, f, ensure_ascii=False, separators=(",", ":"))
+    print("yazıldı: %s, %d ülke" % (tarih, len(yeni["ulkeler"])))
+
+
+if __name__ == "__main__":
+    main()

@@ -881,8 +881,8 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 @media (min-width:1024px) and (max-width:1279px){.hnav>a[data-s="rehberler"] span{display:none}.hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
 /* Ana sayfada formun hemen altında Yoldayız düğmesi */
 .gdyol{margin:14px 0 0;display:flex;justify-content:center}
-.gdyol a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font:500 15px/1.3 var(--f-body);text-align:start}
-.gdyol a:hover{background:rgba(255,255,255,.24)}
+.gdyol a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px;border-radius:999px;background:color-mix(in srgb,var(--head) 12%,transparent);border:1px solid color-mix(in srgb,var(--head) 45%,transparent);color:var(--head);text-decoration:none;font:500 15px/1.3 var(--f-body);text-align:start}
+.gdyol a:hover{background:color-mix(in srgb,var(--head) 20%,transparent)}
 .gdyol a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .gdyol svg{flex:none;width:24px;height:24px}.gdyol .arrow{width:18px;height:18px}[dir="rtl"] .gdyol .arrow{transform:scaleX(-1)}
 .gdyol b{margin-inline-end:6px}

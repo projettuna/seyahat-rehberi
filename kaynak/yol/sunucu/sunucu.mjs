@@ -84,12 +84,13 @@ export function kapiUyar(yazilan, kapi, sokak) { if (!kapi) return false; const 
 const kodu = t => (String(t || "").match(/(?:^|\D)(\d{5})(?!\d)/) || [])[1] || "";
 // Geocode listesinden adresin yeri. d 2: kapı, 1: yalnız sokak ya da kavşağı. Aynı ad ve numara birbirinden 1 km'den uzak iki yerde varsa hangisi olduğu bilinemez: cok
 // sec: öneriden seçilen satırın yeri; mahallesi tutan öne geçer, yalnız aynı posta kodundaki, posta kodu yoksa aynı belediyedeki sokak alınır. sec yoksa sokak seçilen yerde (s.x, s.y, ad) olmalıdır: Türkiye'de posta kodunun ilçesi, başka ülkede belediyenin adı ya da en çok 10 km uzaklık
+// Uzun caddenin posta kodu "3105, 3106" gibi birden çok olabilir; biri tutması yeter
 export function adresSec(l, s, ad, sec) {
   const p = duz(sec).replace(/ /g, ""), o = [], adIlce = Object.values(ILCE).some(z => duz(z) === duz(ad));
   for (const x of l) {
-    const a = x.address || {}, k = x.position && x.position.coordinates, tr = a.countryCodeIso2 === "TR", il = tr && ILCE[a.postalCode] || "", yl = [a.municipality, a.municipalitySubdivision, a.neighborhood, a.countrySecondarySubdivision, il].filter(Boolean); if (!k || !Number.isFinite(k[0]) || !Number.isFinite(k[1]) || !a.street) continue;
+    const a = x.address || {}, k = x.position && x.position.coordinates, tr = a.countryCodeIso2 === "TR", pks = String(a.postalCode || "").split(/\s*,\s*/).filter(Boolean), ils = tr ? pks.map(z => ILCE[z]).filter(Boolean) : [], il = ils.find(z => duz(z) === duz(ad) || sec && (" " + duz(sec) + " ").includes(" " + duz(z) + " ")) || ils[0] || "", yl = [a.municipality, a.municipalitySubdivision, a.neighborhood, a.countrySecondarySubdivision, il].filter(Boolean); if (!k || !Number.isFinite(k[0]) || !Number.isFinite(k[1]) || !a.street) continue;
     const u = s.x === null ? 0 : km(k[0], k[1], s.x, s.y); if (u > CAP / 1000 + 1) continue;
-    if (sec) { const pk = duz(a.postalCode).replace(/ /g, ""); if (!(/\d{3}/.test(sec) && pk ? p.includes(pk) : yl.some(z => (" " + duz(sec) + " ").includes(" " + duz(z) + " ")))) continue; }
+    if (sec) { const pk = pks.map(z => duz(z).replace(/ /g, "")); if (!(/\d{3}/.test(sec) && pk.length ? pk.some(z => p.includes(z)) : yl.some(z => (" " + duz(sec) + " ").includes(" " + duz(z) + " ")))) continue; }
     else if (tr && il && adIlce ? duz(il) !== duz(ad) : u > 10 && !yl.some(z => duz(z) === duz(ad))) continue;
     const st = a.street.split(" & "), z = st.find(z => sokakUyar(s.m, z, [...yl, a.countrySubdivision, ad, a.postalCode, sec].join(" "))); if (z) o.push({k, u, st: z, a, il: il || a.municipalitySubdivision && a.municipality === a.countrySubdivision && a.municipalitySubdivision || a.municipality || "", d: st.length === 1 && kapiUyar(s.m, a.houseNumber, z) ? 2 : 1, kv: st.length > 1});
   }

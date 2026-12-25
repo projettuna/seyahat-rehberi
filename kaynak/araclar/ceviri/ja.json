@@ -2326,5 +2326,19 @@
 "We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.": "距離は、公開されているNatural Earthの道路地図で、島とモナコはOpenStreetMapとOverture Mapsのデータで測ったおおよその値です。道案内ではありません。海上の距離は走行距離にも燃料にも含みません。",
 "Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. We cannot show a route to the Azores or Madeira because we found no car ferry to them. Not every detail exists for every country; where we have no record it says so, and we never guess.": "ヨーロッパとトルコの約98,000の都市・町・村で、カーフェリーで行ける島も含みます。アイスランド、フェロー諸島、マン島、チャンネル諸島は対象外です。アゾレス諸島とマデイラ島へはカーフェリーが見つからなかったため、ルートを表示できません。すべての国にすべての情報があるわけではありません。情報がない場合はその旨を表示し、推測は書きません。",
 "How is the distance calculated if there is a ferry?": "フェリーを使う場合、距離はどう計算しますか？",
-"The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "合計は道路の距離だけです。海上の距離は別に表示し、公開地図のフェリー航路に沿って測ります。実際の船の航路とは少し違うことがあります。運航日、料金、車の条件の情報はないため、運航会社に確認してください。"
+"The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "合計は道路の距離だけです。海上の距離は別に表示し、公開地図のフェリー航路に沿って測ります。実際の船の航路とは少し違うことがあります。運航日、料金、車の条件の情報はないため、運航会社に確認してください。",
+"Map images come from OpenStreetMap.": "地図画像は OpenStreetMap から提供されます。",
+"Enlarge the map": "地図を拡大表示",
+"Make the map smaller": "地図を縮小表示",
+"Offline drawing. Streets appear when you have internet.": "オフラインの略図です。インターネットにつながると道路が表示されます。",
+"Show the street map": "道路地図を表示",
+"The map images come from OpenStreetMap. If you open the map, the area you look at and your IP address go there; this can reveal roughly where you are.": "地図画像は OpenStreetMap から提供されます。地図を開くと、表示中の地域と IP アドレスが送信され、おおよその居場所が分かる可能性があります。",
+"Back to the route overview": "ルートの概要に戻る",
+"Country by country": "国ごとの案内",
+"Speed limits, charges, rules and border": "制限速度、料金、規則、国境",
+"See who is driving and who is on a break": "だれが運転中で、だれが休憩中かを確認",
+"Speed limit details": "制限速度の詳細",
+"{k} m from the road": "道路から {k} m",
+"{k} km from the road": "道路から {k} km",
+"Distances are in a straight line.": "距離は直線距離です。"
 }

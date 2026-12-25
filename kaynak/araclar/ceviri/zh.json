@@ -2325,5 +2325,19 @@
 "We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.": "里程根据Natural Earth开放道路地图测算，岛屿和摩纳哥根据OpenStreetMap和Overture Maps数据测算，为近似值，不是导航路线。海上里程不计入公里数和油耗。",
 "Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. We cannot show a route to the Azores or Madeira because we found no car ferry to them. Not every detail exists for every country; where we have no record it says so, and we never guess.": "欧洲和土耳其，约98,000个城市、城镇和村庄，包括可乘汽车渡轮到达的岛屿。不包括冰岛、法罗群岛、马恩岛和海峡群岛。我们没有找到前往亚速尔群岛和马德拉的汽车渡轮，因此无法显示路线。并非每个国家的每项信息都有；没有资料的地方我们会注明，绝不猜测。",
 "How is the distance calculated if there is a ferry?": "路线中有渡轮时，里程怎么计算？",
-"The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "总公里数只包括公路。海上里程单独列出，沿开放地图上的渡轮航线测算；船只的实际航程可能略有不同。我们没有开航日期、票价和车辆规定，请向船公司查询。"
+"The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "总公里数只包括公路。海上里程单独列出，沿开放地图上的渡轮航线测算；船只的实际航程可能略有不同。我们没有开航日期、票价和车辆规定，请向船公司查询。",
+"Map images come from OpenStreetMap.": "地图图像来自 OpenStreetMap。",
+"Enlarge the map": "放大地图",
+"Make the map smaller": "缩小地图",
+"Offline drawing. Streets appear when you have internet.": "离线示意图。有网络时会显示街道。",
+"Show the street map": "显示街道地图",
+"The map images come from OpenStreetMap. If you open the map, the area you look at and your IP address go there; this can reveal roughly where you are.": "地图图像来自 OpenStreetMap。打开地图后，您查看的区域和您的 IP 地址会发送到那里，这可能会透露您的大致位置。",
+"Back to the route overview": "返回路线概览",
+"Country by country": "逐国查看",
+"Speed limits, charges, rules and border": "限速、收费、规定和边境",
+"See who is driving and who is on a break": "查看谁在开车、谁在休息",
+"Speed limit details": "限速详情",
+"{k} m from the road": "距道路 {k} 米",
+"{k} km from the road": "距道路 {k} 公里",
+"Distances are in a straight line.": "距离均为直线距离。"
 }

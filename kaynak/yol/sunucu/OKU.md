@@ -28,7 +28,7 @@ Adres boşken grup sekmesi, bekleme kutusu ve gizlilik bölümü görünmez, sun
 - **Hemen kapatmak:** aynı iş akışı `sokak: kapat` ile başlatılır (ya da anahtar my.tomtom.com'da silinir). Sayfa "şu an çalışmıyor" der, mesafe yerin merkezinden hesaplanır.
 - **Tamamen kaldırmak:** ayrıca `"sokak": false` yapılır; `yap.py`, `gizlilik-yaz.py`, `yol.py`, `bicim.py` koşulur ve yayımlanır.
 
-Eşleşme kuralı (`sokakUyar`, `kapiUyar`, `adresSec`): yol türü ve adın her sözcüğü tutmalı, yazım hatası kabul edilmez; tutmazsa yer verilmez, mesafe ilçe merkezinden kalır. TomTom sokaklarda ilçeyi yazmadığı için ilçe posta kodundan bulunur: `posta.json`, PTT listesinden `posta-uret.py` ile üretilir. Aynı ad ve numara iki yerdeyse ziyaretçiye söylenir. 25.12.2026'da kural yazılırken hiç kullanılmamış 200 Türkiye adresinde: yalnız yazınca 134'ünde, listeden seçince 151'inde doğru kapı (250 m içinde).
+Eşleşme kuralı (`sokakUyar`, `kapiUyar`, `adresSec`): yol türü ve adın her sözcüğü tutmalı, yazım hatası kabul edilmez; tutmazsa yer verilmez, mesafe ilçe merkezinden kalır. TomTom sokaklarda ilçeyi yazmadığı için ilçe posta kodundan bulunur: `posta.json`, PTT listesinden `posta-uret.py` ile üretilir. Aynı ad ve numara iki yerdeyse ziyaretçiye söylenir. 25.12.2026'da kural yazılırken hiç kullanılmamış 300 Türkiye adresinde: yalnız yazınca 198'inde, listeden seçince 220'sinde doğru kapı (250 m içinde).
 
 Son kullanıcı koşulları `../sokak_metin.py` KOSUL listesindedir (tomtom.com/en_gb/thirdpartyproductterms, 2026.12). TomTom'a kullanım izni 25.12.2026'da soruldu; olumsuz cevap gelirse kapatılır (Tuna, 25.12.2026).
 

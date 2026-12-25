@@ -5,7 +5,8 @@
   function get(){ try { return localStorage.getItem(K); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(K, v); } catch(e){} }
   function ga(){
-    if (window.__vtga) return; window.__vtga = 1;
+    if (window.__vtga || window.vtAnaliz0) return; // vtAnaliz0: konum gösterilen sayfada analiz yüklenmez
+    window.__vtga = 1;
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
     gtag("consent", "default", {analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied"});
     gtag("js", new Date()); gtag("config", ID);

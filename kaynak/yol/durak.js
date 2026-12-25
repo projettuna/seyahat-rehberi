@@ -16,7 +16,7 @@ const dkAl=x=>("caches"in window?caches.open("vt-yol").then(k=>k.match(x)).catch
 const dkAyni=l=>l.every(q=>q[1].g===l[1][1].g||/liste\.json$/.test(q[0]));
 const dkAn=r=>r.kenar.map(q=>q[0]+(q[1]?"":"-")).join();
 function durakYukle(){if(!R||!R.kenar)return;const r=R,an=dkAn(r);if(DKh===1&&DKm===an||DK&&DK.an===an)return;DK=null;DKh=1;DKm=an;DS.n=8;DS.bas=0;
- const ds=durakDosya(r);Promise.all(ds.map(x=>dkAl(x).then(j=>[x,j]))).then(l=>l.length<2||dkAyni(l)?l:Promise.all(ds.map(x=>fetch(x,{cache:"no-cache"}).then(q=>{if(!q.ok)throw 0;return q.json()}).then(j=>[x,j]))).catch(()=>l)).then(l=>{if(DKm!==an)return;DK=dkKur(r,l,an);DKh=2;dkTaze();if(yd.open&&(acil||S.t!=="r"))hKur()}).catch(()=>{if(DKm!==an)return;DKh=0;DKm=null;dkTaze(1)})}
+ const ds=durakDosya(r);Promise.all(ds.map(x=>dkAl(x).then(j=>[x,j]))).then(l=>l.length<2||dkAyni(l)?l:Promise.all(ds.map(x=>fetch(x,{cache:"no-cache"}).then(q=>{if(!q.ok)throw 0;return q.json()}).then(j=>[x,j]))).catch(()=>l)).then(l=>{if(DKm!==an)return;DK=dkKur(r,l,an);DKh=2;dkTaze();if(yd.open&&(acil||S.t!=="r"))hKur();if(TRF)trTur()}).catch(()=>{if(DKm!==an)return;DKh=0;DKm=null;dkTaze(1)})}
 const dkTaze=h=>{if(R&&(acil===2||!acil&&S.t==="r")){const y=$("y-kay").scrollTop;if(h){const n=$("yr-ic");if(n)n.innerHTML=`<div class="y-box w"><p>${e(U.r_yuky)}</p></div>`;return}ciz();$("y-kay").scrollTop=y}};
 const mt=(a,b)=>{const k=Math.cos((a[1]+b[1])/2*Math.PI/180);return Math.hypot((a[0]-b[0])*k,a[1]-b[1])*111.2};
 const dkKes=(g,G,p)=>{let m=1e9,o=0;const k=Math.cos(p[1]*Math.PI/180);for(let i=1;i<g.length;i++){const a=g[i-1],b=g[i],x=(b[0]-a[0])*k,y=b[1]-a[1],u=(p[0]-a[0])*k,v=p[1]-a[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),h=Math.hypot(u-t*x,v-t*y);if(h<m){m=h;o=G[i-1]+t*(G[i]-G[i-1])}}return o};

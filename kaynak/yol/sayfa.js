@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const VR=__L__==="ar"?"، ":["ja","zh"].includes(__L__)?"、":", ";// sayılan şeylerin arası
-const SRV=__SRV__,UYR=SRV&&__UYR__,SOK=SRV&&__SOK__,U=__UI__,L=__L__,LG=__LG__,KK=__KK__,DI=__DI__,C=__SOZ__,SCH="AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH MC SM VA".split(" ");
+const SRV=__SRV__,UYR=SRV&&__UYR__,SOK=SRV&&__SOK__,TRF=SRV&&__TRF__,U=__UI__,L=__L__,LG=__LG__,KK=__KK__,DI=__DI__,C=__SOZ__,SCH="AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH MC SM VA".split(" ");
 let A,H,V,Y,P=null,R=null;
 const $=i=>document.getElementById(i),yd=$("yd");document.body.appendChild(yd);
 const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -227,7 +227,7 @@ const E={
 o(){const q=liste().l,n=q.filter(okMi).length,v=R.ulke.slice(1,-1).map(x=>x.i).filter((c,i,a)=>a.indexOf(c)===i&&c!==R.a.u&&c!==R.b.u);
  return harita(S.i)+`<div class="y-p"><p class="y-oz">${e(d(U.ozet,{k:yuv(R.km*olcek()),n:nf(R.ulke.length)}))}${feri().some(f=>f.tren)?" "+e(U.tunv):""}${gemi().length?" "+e(U.ferv):""}</p>${ferK()}
  <div class="y-seritler">${R.ulke.map((x,i)=>`<button type="button" data-i="${i}">${bay(x.i,"y-mb")}${e(ad(x.i))}</button>`).join("")}</div>
- <div id="y-clo">${clOzet()}</div>
+ <div id="y-clo">${clOzet()}</div>${TRF?trKutu():""}
  <nav id="y-tb">${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}</nav>
  <dl class="y-adr"><dt>${e(U.nrd)}</dt><dd>${skAdrY("a",R.a)}</dd>${skNot("a",R.a)}<dt>${e(U.nry)}</dt><dd>${skAdrY("b",R.b)}</dd>${skNot("b",R.b)}</dl>${skKredi()}${gmap()}
  ${v.length||S.kac.length?`<details${S.kac.length?" open":""}><summary>${e(U.kac)}</summary><div class="y-cip">${S.kac.map(c=>`<button type="button" data-kac="${c}" aria-pressed="true">${e(ad(c))} ×</button>`).join("")}${v.map(c=>`<button type="button" data-kac="${c}" aria-pressed="false">${e(ad(c))}</button>`).join("")}</div><p class="y-lead" id="y-kacm" role="status"></p></details>`:""}
@@ -276,8 +276,9 @@ function sinir(i){const a=R.ulke[i].i,b=R.ulke[i+1].i,ic=sch(a)&&sch(b),k=R.kapi
  if(ic)g+=sr(e(U.s_ic),"",e(U.s_ic2));
  else{g+=S.pas?kt(vize(b)):`<div class="y-box w"><b>${e(U.s_pas)}</b><p>${e(U.s_pas2)}</p></div>`;g+=sr(e(U.s_el),"",e(U.s_el2)+(S.otur?" "+e(U.s_el3):""));
   const z=S.pas&&vz(S.pas,"DE")||{};if(sch(b)&&S.pas&&!sch(S.pas)&&!S.otur&&z.d!=="s")g+=sr(e(U.s_ees),"",e(U.s_ees2))}
- const bk=SRV&&!ic?bekleme(i):"",sirada=bk&&G.sira&&G.sira.y===b&&bk.indexOf('data-g="gec"')>0;return`<h3>${e(d(U.s_bas,{u:ad(b)}))}</h3>${bk}${g}<div class="y-t"><b>${e(U.d_kisa)}</b><em>${e(depo(a,b))}</em></div>${sirada?"":`<button type="button" class="y-btn go" data-i="${i+1}">${e(d(U.s_gec,{u:ad(b)}))}</button>`}`}
+ const bk=SRV&&!ic?bekleme(i):"",sirada=bk&&G.sira&&G.sira.y===b&&bk.indexOf('data-g="gec"')>0;return`<h3>${e(d(U.s_bas,{u:ad(b)}))}</h3>${TRF?trKapiK(i):""}${bk}${g}<div class="y-t"><b>${e(U.d_kisa)}</b><em>${e(depo(a,b))}</em></div>${sirada?"":`<button type="button" class="y-btn go" data-i="${i+1}">${e(d(U.s_gec,{u:ad(b)}))}</button>`}`}
 __DURAK__
+__TRAFIK__
 /* ---- internetsiz kayıt: sayfa, betikleri, yazı tipleri ve veriler ayrı bir önbellekte (sw.js "vt-yol" adını silmez) ---- */
 const netKutu=()=>hazir===2?`<b>${e(U.n_ok)}</b><p>${e(U.n_ok2)}</p><details><summary>${e(U.n_iph)}</summary><p>${e(U.n_iph2)}</p></details>`:hazir===1?`<b>${e(U.n_bek)}</b>`:`<b>${e(U.n_yok)}</b><p>${e(U.n_yok2)}</p><button type="button" class="y-btn" data-a="kaydet">${e(U.n_btn)}</button>`;
 function netYaz(){const n=$("y-net");if(n){n.innerHTML=netKutu();n.className="y-box"+(hazir===2?" ok":"")}}

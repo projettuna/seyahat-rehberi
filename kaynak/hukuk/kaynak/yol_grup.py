@@ -128,4 +128,4 @@ def uygula(l, d):
         bas, eski, yeni, *p = SM.HUKUK[l]; b[-1][0] = bas; b[-1][1][4:4] = p; degis(4, eski, yeni)
         x = "Cloudflare、" if l in ("zh", "ja") else "Cloudflare وGoogle" if l == "ar" else "Cloudflare, "; degis(7, x, {"ar": "Cloudflare وTomTom وGoogle"}.get(l, x + ("TomTom、" if l in ("zh", "ja") else "TomTom, ")))
         # şarjda boş yer sorgusu: kaynak/yol/canli_metin.py HUKUK
-        b[-1][0], yeni2, p2 = BM.HUKUK[l]; degis(4, yeni, yeni2); b[-1][1][4+len(p):4+len(p)] = [p2]
+        b[-1][0], yeni2, p2 = BM.HUKUK[l]; degis(4, yeni, yeni2); b[-1][1][4+len(p):4+len(p)] = [p2]; degis(len(b)-1, *BM.IKI[l])

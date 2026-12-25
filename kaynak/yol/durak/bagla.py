@@ -254,6 +254,12 @@ if __name__ == '__main__':
             c = cizgi(e); c = np.concatenate([np.linspace(a, b, 2+int(np.abs(b-a).max()/.3)) for a, b in zip(c[:-1], c[1:])])
             for x, y in c: kare |= {(math.floor(y+a), math.floor(x+b)) for a in (-.2, 0, .2) for b in (-.3, 0, .3)}
     for a0, a1, b0, b1 in ADALAR: kare |= {(a, b) for a in range(a0, a1) for b in range(b0, b1)}
+    # ada.json'un kara yollarının geçtiği kareler (kutuların dışında kalanlar: Lastovo, Île d'Yeu, Andøya, Polonya'nın güneydoğusu)
+    X = json.load(open(f'{R}/veri/yol/ada.json', encoding='utf-8')); XD = A['d'] + X['d']
+    for e in X['e']:
+        if e[4] < 2:
+            c = np.array([XD[2*e[0]:2*e[0]+2]] + [v for v in np.reshape(e[5], (-1, 2)).tolist()]); c = np.vstack([np.cumsum(c, 0), [XD[2*e[1]:2*e[1]+2]]])/100
+            for x, y in np.concatenate([np.linspace(a, b, 2+int(np.abs(b-a).max()/.3)) for a, b in zip(c[:-1], c[1:])]): kare |= {(math.floor(y+a), math.floor(x+b)) for a in (-.1, 0, .1) for b in (-.1, 0, .1)}
     DU = []; say = collections.Counter()
     for l in open(f'{K}/osm.jsonl', encoding='utf-8'):
         o = json.loads(l)

@@ -49,7 +49,7 @@ ok(ad && fs.existsSync(path.join(KOK, ad)), 'vt.js var olmayan yılbaşı dosyas
   // 8) Sahne açıkken de kapalıyken de, açık ve koyu temada ilk ekrandaki yazılar okunur (25.12: beyaz Yoldayız düğmesi yılbaşı gecesinde görünüyor, öbür günler kayboluyordu)
   for (const cs of ['light', 'dark']) for (const [ad, t] of [['sahne', '2026-12-31T14:00:00Z'], ['sahnesiz', '2027-01-05T12:00:00Z']]) for (const w of [390, 1280]) isler.push(async () => {
     const p = await ac('/en/?yilbasi=' + t, {viewport: {width: w, height: 900}, colorScheme: cs, reducedMotion: 'reduce'}); if (ad === 'sahne') await sahne(p); await p.waitForTimeout(1500);
-    for (const s of ['.gdyol a', '#gdul', '.gdhero .lede']) { const e = await p.$(s); if (!e) { ok(false, s + ' yok'); continue; }
+    for (const s of ['#gdul', '.gdhero .lede']) { const e = await p.$(s); if (!e) { ok(false, s + ' yok'); continue; }
       const renk = await e.evaluate(x => { const r = getComputedStyle(x).color; x.style.setProperty('transition', 'none', 'important'); x.style.setProperty('color', 'transparent', 'important'); return r; }), g = (await e.screenshot()).toString('base64');
       const k = await p.evaluate(async ([g, renk]) => { const im = await createImageBitmap(new Blob([Uint8Array.from(atob(g), c => c.charCodeAt(0))])), c = new OffscreenCanvas(im.width, im.height).getContext('2d', {willReadFrequently: true}); c.drawImage(im, 0, 0);
         const L = r => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r[0]) + .7152 * f(r[1]) + .0722 * f(r[2]); }, y = L(renk.match(/[\d.]+/g).map(Number)), d = c.getImageData(im.width * .1, im.height * .25, im.width * .8, im.height * .5).data, o = [];

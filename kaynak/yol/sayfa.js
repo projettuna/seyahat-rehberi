@@ -228,7 +228,7 @@ o(){const q=liste().l,n=q.filter(okMi).length,v=R.ulke.slice(1,-1).map(x=>x.i).f
  return harita(S.i)+`<div class="y-p"><p class="y-oz">${e(d(U.ozet,{k:yuv(R.km*olcek()),n:nf(R.ulke.length)}))}${feri().some(f=>f.tren)?" "+e(U.tunv):""}${gemi().length?" "+e(U.ferv):""}</p>${ferK()}
  <div class="y-seritler">${R.ulke.map((x,i)=>`<button type="button" data-i="${i}">${bay(x.i,"y-mb")}${e(ad(x.i))}</button>`).join("")}</div>
  <div id="y-clo">${clOzet()}</div>
- <nav id="y-tb">${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}</nav>
+ <nav id="y-tb">${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}</nav>
  <dl class="y-adr"><dt>${e(U.nrd)}</dt><dd>${skAdrY("a",R.a)}</dd>${skNot("a",R.a)}<dt>${e(U.nry)}</dt><dd>${skAdrY("b",R.b)}</dd>${skNot("b",R.b)}</dl>${skKredi()}${gmap()}
  ${v.length||S.kac.length?`<details${S.kac.length?" open":""}><summary>${e(U.kac)}</summary><div class="y-cip">${S.kac.map(c=>`<button type="button" data-kac="${c}" aria-pressed="true">${e(ad(c))} ×</button>`).join("")}${v.map(c=>`<button type="button" data-kac="${c}" aria-pressed="false">${e(ad(c))}</button>`).join("")}</div><p class="y-lead" id="y-kacm" role="status"></p></details>`:""}
  <div class="y-box ${hazir===2?"ok":""}" id="y-net">${netKutu()}</div></div>`},
@@ -341,7 +341,7 @@ const tarihBak=()=>{const t=$("ym-tar"),ok=tarihOk(t.value);t.setAttribute("aria
 $("ym-tar").onchange=function(){if(tarihOk(this.value)){S.tarih=this.value;sakla();tarihBak()}};$("ym-tar").addEventListener("blur",tarihBak);
 document.addEventListener("vt-pasaport",x=>{if(x.detail&&V&&V.pl.indexOf(x.detail)>=0){S.pas=x.detail;form();sakla()}});
 $("ym").addEventListener("submit",x=>{x.preventDefault();if(!A)return;const bk=["a","b"].map(k=>skBek[k]&&skBek[k].p).filter(Boolean);if(bk.length){$("ym-git").disabled=true;$("ym-yuk").textContent=U.s_ara;$("ym-yuk").hidden=false;Promise.race([Promise.all(bk),new Promise(t=>setTimeout(t,8000))]).then(()=>{$("ym-git").disabled=false;$("ym-yuk").hidden=true;skBek.a=skBek.b=null;if(sBul(S.a)&&sBul(S.b))$("ym").requestSubmit()});return}for(const k of["a","b"])if(!sBul(S[k])){$("ym-"+k).setAttribute("aria-invalid","true");durum(U.sehsec);$("ym-"+k).focus();return}if(S.a===S.b){durum(U.aynis);return}if(!tarihBak()){$("ym-tar").focus();return}S.tarih=$("ym-tar").value;
- const git=()=>{S.i=0;S.t="o";S.km=0;S.git=1;if(!rotaKur()){S.kac=[];if(!rotaKur()){durum(yolYok());return}}durum("");ac();kaydet()};
+ const git=()=>{S.i=0;S.t="o";S.km=0;S.git=1;if(!rotaKur()){S.kac=[];if(!rotaKur()){durum(yolYok());return}}durum("");if(SRV&&gIste){S.t="g";gIste=0;gForms()}ac();kaydet()};
  // sokak önerisi açıksa önce adres bulunur (en çok 8 saniye); beklerken yol değişirse eski istek ekranı açmaz
  if(!skIzin){git();return}const dg=$("ym-git"),k=[S.a,S.b].join();dg.disabled=true;$("ym-yuk").textContent=U.s_ara;$("ym-yuk").hidden=false;Promise.race([skAdres(),new Promise(t=>setTimeout(t,8000))]).then(()=>{dg.disabled=false;$("ym-yuk").hidden=true;if([S.a,S.b].join()===k)git()})});
 $("ym-devam").querySelector("button").onclick=()=>{S.t="o";ac()};

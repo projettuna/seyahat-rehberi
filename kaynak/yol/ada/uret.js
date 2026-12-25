@@ -56,7 +56,7 @@ const uclar = {}; for (const h of Z.hat) for (const c of h.c) uclar[c] = 1;
 for (const c in uclar) { const p = Z.uc[c].map(v => v * 100), l = (LM[c] || []).filter(n => Y[n]); if (!l.length && Z.dogrudan.includes(c)) { const en = enYakin(p); bag("c" + c, p, en[1]); } }
 const EB = A.e.length;
 // 3) ham yollar ve feribotlar
-const E = A.e.slice(E0).map(e => { const p = [[A.d[2 * e[0]], A.d[2 * e[0] + 1]]]; for (let i = 0; i < e[5].length; i += 2) { const b = p[p.length - 1]; p.push([b[0] + e[5][i], b[1] + e[5][i + 1]]); } p.push([A.d[2 * e[1]], A.d[2 * e[1] + 1]]); return {a:e[0], b:e[1], km:e[2], u:e[3], t:e[4], p}; });
+const E = A.e.slice(E0).map(e => { const p = [[A.d[2 * e[0]], A.d[2 * e[0] + 1]]]; for (let i = 0; i < e[5].length; i += 2) { const b = p[p.length - 1]; p.push([b[0] + e[5][i], b[1] + e[5][i + 1]]); } p.push([A.d[2 * e[1]], A.d[2 * e[1] + 1]]); return {a:e[0], b:e[1], km:e[2], u:e[3], t:e[4], p, as:e[6] && e[6][0] < E0 ? e[6] : 0}; });
 // z: hızı bilinen yolun (Azor, Madeira) maliyeti, saatte 95 km'lik yolun kilometresi cinsinden; rota yavaş dağ yolunu kısa diye seçmesin
 for (const [a, b, km, u, t, p, hiz] of yol) { const x = dg(a, Y[a]), y = dg(b, Y[b]); if (x !== y) E.push({a:x, b:y, km, u:U.indexOf(u), t, p, z:hiz && km * 95 / hiz}); }
 ELLE.forEach(([u, p], i) => E.push({a:dg("b" + i, p[0]), b:no["e" + i], km:p.slice(1).reduce((t, q, j) => t + kmh(p[j], q), 0) * 1.15, u:U.indexOf(u), t:1, p}));
@@ -67,17 +67,21 @@ for (const h of Z.hat) { if (HATYOK(h)) continue; if (TIP5.test(h.ad || "")) h.t
   for (let i = 1; i < h.c.length; i++) { const a = nokta(h.c[i - 1]), b = nokta(h.c[i]), s0 = h.at[i - 1] * T, s1 = h.at[i] * T; if (a === b) continue; E.push({a, b, km:s1 - s0, u:0, t:h.t, ad:h.ad, p:[Z.uc[h.c[i - 1]].map(v => v * 100), ...g.filter((q, j) => L[j] > s0 + .01 && L[j] < s1 - .01), Z.uc[h.c[i]].map(v => v * 100)]}); } }
 // ülkesi bulunamayan iskele bağı: yakınındaki yolun ülkesi; 30 km içinde kapsadığımız ülke yoksa (İzlanda, Faroe) atılır
 for (let i = E.length; i--;) if (E[i].t < 2 && E[i].u < 1) { const e = enYakin(E[i].p[0]); if (e[0] < 30) E[i].u = U.indexOf(e[1]); else E.splice(i, 1); }
+// as: [ag.json kenarı, başı, sonu 0-1] → çıktıda kenarın 7. öğesi (rota.js, bagla): yolun gerçek çizgisi, durakları ve yol çalışmaları asıl kenara göre kayıtlıdır
 // 4) iki komşulu ara düğümleri erit, feribotun çıkmaz deniz uçlarını at, çizgiyi sadeleştir
 const G = new Map(), ek = (x, e) => { G.has(x) || G.set(x, new Set()); G.get(x).add(e); }, sil = e => { G.get(e.a).delete(e); G.get(e.b).delete(e); }; E.forEach(e => { ek(e.a, e); ek(e.b, e); });
 for (let d = true; d;) { d = false; for (const [x, g] of G) if (x >= N0 && g.size === 1) { const e = [...g][0]; if (e.t >= 2) { sil(e); d = true; } } }
 for (const x of [...G.keys()]) { if (x < N0) continue; const g = [...G.get(x)]; if (g.length !== 2) continue; const [e, f] = g; if (e.u !== f.u || e.t !== f.t) continue; const a = e.a === x ? e.b : e.a, b = f.a === x ? f.b : f.a; if (a === b || a === x || b === x) continue;
-  const m = {a, b, km:e.km + f.km, u:e.u, t:e.t, ad:e.ad, z:e.z && f.z && e.z + f.z, p:(e.b === x ? e.p : [...e.p].reverse()).concat((f.a === x ? f.p : [...f.p].reverse()).slice(1))}; sil(e); sil(f); ek(a, m); ek(b, m); G.delete(x); }
+  let m = {a, b, km:e.km + f.km, u:e.u, t:e.t, ad:e.ad, z:e.z && f.z && e.z + f.z, p:(e.b === x ? e.p : [...e.p].reverse()).concat((f.a === x ? f.p : [...f.p].reverse()).slice(1))};
+  // aynı asıl kenarın iki parçası birleşince bağ sürer; parça hep asıl kenarın yönünde yazılır
+  if (e.as && f.as && e.as[0] === f.as[0]) { if (e.b === x && f.a === x) m.as = [e.as[0], e.as[1], f.as[2]]; else if (e.a === x && f.b === x) m = {...m, a:b, b:a, p:m.p.reverse(), as:[e.as[0], f.as[1], e.as[2]]}; }
+  sil(e); sil(f); ek(a, m); ek(b, m); G.delete(x); }
 const dp = (p, e) => { if (p.length < 3) return p; const a = p[0], b = p[p.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let m = 0, x = 0; for (let i = 1; i < p.length - 1; i++) { const d = L ? Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / L : Math.hypot(p[i][0] - a[0], p[i][1] - a[1]); if (d > m) { m = d; x = i; } } return m > e ? [...dp(p.slice(0, x + 1), e).slice(0, -1), ...dp(p.slice(x), e)] : [a, b]; };
 const kn = new Set(); G.forEach(g => g.forEach(e => kn.add(e)));
 // aynı iki düğüm arasında en kısa (hızı biliniyorsa en hızlı) kenar yeter
 const ik = new Map(); for (const e of kn) { const k = Math.min(e.a, e.b) + "|" + Math.max(e.a, e.b) + "|" + (e.t >= 2); if (e.a !== e.b && (!ik.has(k) || (e.z && ik.get(k).z ? ik.get(k).z > e.z : ik.get(k).km > e.km))) ik.set(k, e); }
 const yn = new Map(), d = [], yuv = v => Math.round(v * 10) / 10, sira = x => { if (x < N0) return x; if (!yn.has(x)) { yn.set(x, N0 + d.length / 2); d.push(yuv(A.d[2 * x]), yuv(A.d[2 * x + 1])); } return yn.get(x); };
-const sirali = [...ik.values()].sort((x, y) => x.u - y.u || x.a - y.a), cik = sirali.map(e => { const p = dp(e.p, e.t >= 2 ? 2 : .5).map(q => q.map(yuv)), f = []; let o = p[0]; for (const q of p.slice(1, -1)) { f.push(yuv(q[0] - o[0]), yuv(q[1] - o[1])); o = q; } return [sira(e.a), sira(e.b), +e.km.toFixed(e.z ? 2 : e.km < 10 ? 1 : 0) || (e.z ? .01 : .1), e.u, e.t, f]; });
+const sirali = [...ik.values()].sort((x, y) => x.u - y.u || x.a - y.a), cik = sirali.map(e => { const p = dp(e.p, e.t >= 2 ? 2 : .5).map(q => q.map(yuv)), f = []; let o = p[0]; for (const q of p.slice(1, -1)) { f.push(yuv(q[0] - o[0]), yuv(q[1] - o[1])); o = q; } return [sira(e.a), sira(e.b), +e.km.toFixed(e.z ? 2 : e.km < 10 ? 1 : 0) || (e.z ? .01 : .1), e.u, e.t, f, ...(e.as && e.t < 2 ? [[e.as[0], +e.as[1].toFixed(5), +e.as[2].toFixed(5)]] : [])]; });
 // adaların, Monako'nun ve Kıbrıs'ın 11 dilde adları (adlar.json; Wikidata, CC0). Konum ana yerleşimindir, adı adadan başkaysa ayraç içinde yazılır
 const s = JSON.parse(fs.readFileSync(path.join(__dirname, "adlar.json"))).map(([u, x, y, yer, , ad, k]) => [U.indexOf(u), Math.round(x * 1000) / 10, Math.round(y * 1000) / 10, ad.map(a => yer ? a + " (" + yer + ")" : a), k]);
 const bk = BAKIM.map(([ad, b, s]) => { const j = sirali.findIndex(e => e.t >= 2 && e.ad === ad); if (j < 0) throw new Error("bakımdaki hat yok " + ad); return [j, b, s]; });

@@ -6,14 +6,14 @@ const skSec={a:null,b:null},skYer={};
 // ekranda görünen sokak: öneriden seçildiyse seçilen ad, değilse yazılan
 const skSecili=al=>{const s=skSec[al];return skIzin&&s&&s.y===S[al]&&s.t===S[al+"s"]?s:null},sokAd=al=>{const s=skSecili(al);return s?s.ad:S[al+"s"]};
 // seçilen öneri başka ilçede olabilir: ekranda ve Google bağlantısında kendi mahallesi ve posta koduyla yazılır
-const skAdr=(al,s)=>{const x=skSecili(al);return x?[x.ad,x.a,de_?de_.of(s.u):s.u].filter(Boolean).join(", "):adr(s,S[al+"s"])},skAdrY=(al,s)=>{const x=skSecili(al);return x?e([x.ad,x.a,ad(s.u)].filter(Boolean).join(AV)):adrY(s,S[al+"s"])};
+const skAdr=(al,s)=>{const x=skSecili(al);return x?[x.ad,x.a,s.u==="KKTC"?"Northern Cyprus":de_?de_.of(s.u):s.u].filter(Boolean).join(", "):adr(s,S[al+"s"])},skAdrY=(al,s)=>{const x=skSecili(al);return x?e([x.ad,x.a,ad(s.u)].filter(Boolean).join(AV)):adrY(s,S[al+"s"])};
 const skMer=s=>{const m=String(s.anahtar).match(/@(-?\d+),(-?\d+)/);return m?[m[1]/100,m[2]/100]:[A.d[2*s.n]/100,A.d[2*s.n+1]/100]};
 const skAnah=(al,s)=>s.anahtar+"\n"+sokAd(al)+"\n"+((skSecili(al)||{}).a||""),skBul=(al,s)=>skIzin&&s&&sokAd(al)?skYer[skAnah(al,s)]:null;
 const skUygun=q=>skIzin&&skHata<3&&navigator.onLine!==false&&q.length>=3&&/\p{L}{2}/u.test(q);
 const skIste=(is,q,s,ek)=>{const m=s&&skMer(s);return api(is,{q:q,l:L,...(m?{x:m[0],y:m[1],u:s.u}:{}),...ek}).then(r=>{if(r.s===200){skHata=0;return r.g}if(r.s===404||r.s===429)skHata=3;else skHata++;skDur();throw 0})};
 function skDur(){const y=$("ym-skh");if(y)y.textContent=skIzin&&skHata>=3?U.s_dur:""}
 // iki kutunun adresini bulur; hiçbir şey bulunamazsa mesafe eskisi gibi yerin merkezinden hesaplanır
-function skAdres(){return Promise.all(["a","b"].map(al=>{const s=sBul(S[al]);if(!s)return 0;const q=sokAd(al),k=skAnah(al,s);if(k in skYer||!skUygun(q))return 0;
+function skAdres(){return Promise.all(["a","b"].map(al=>{const s=sBul(S[al]);if(!s||s.u==="KKTC")return 0;const q=sokAd(al),k=skAnah(al,s);if(k in skYer||!skUygun(q))return 0;
  const x=skSecili(al);return skIste("adres",q,x?null:s,x?{sec:x.a}:{ad:s.en}).then(g=>{skYer[k]=typeof g.x==="number"&&typeof g.y==="number"?skDugum(s,g):{yok:1,cok:g.cok};return 1},()=>0)})).then(l=>l.some(Boolean))}
 // adresi yol ağına bağlar. Merkezden adrese karayolu kuş uçuşunun çok üstündeyse (boğazın ya da körfezin karşı kıyısı) ağ bu adres için fazla kabadır: merkez kalır
 function skDugum(s,g){const m=skMer(s),ku=Math.hypot((g.x-m[0])*Math.cos(g.y*Math.PI/180),g.y-m[1])*111.2,o={ad:String(g.ad||""),t:g.t?1:0,n:-1};if(ku>60)return{yok:1};const n=bagla(A,g.x*100,g.y*100,s.u,null);if(n<0)return{yok:1};if(n===s.n){o.n=n;return o}const r=yolBul(A,s.n,n,[]);if(!r||r.feribot.length||r.km>ku*2.5+3)return{yok:1};o.n=n;return o}
@@ -34,8 +34,10 @@ const skUnut=al=>{S[al+"q"]=S[al+"h"]=S[al+"n"]=""};
 const skKur=(al,x,no)=>({y:S[al],t:S[al+"s"],b:x.b,no:no,ad:x.b+(no?" "+no:""),a:x.a,u:x.u});
 const skYaz=x=>[x.ad,x.a,x.u].filter(Boolean).join(AV);
 const skNo=(v,x)=>{if(x.t)return"";const b=x.b.match(/\d+/g)||[],l=[...v.matchAll(/(?:^|[\s,])(\d{1,4}\p{L}?(?:[/-]\d+\p{L}?)?)(?=$|[\s,])/gu)].map(m=>m[1]).filter(n=>b.indexOf(n.match(/\d+/)[0])<0);return l.length?l[l.length-1]:""};
-// adresin ilçesi ya da şehri kendi listemizden bulunur: önce adı tutan, yoksa 8 km içindeki en büyük, o da yoksa en yakın yer
-function skYeri(g){const i=nrm(g.i||""),uz=p=>{const m=p.s?skMer(p.s):[p.z[1]/100,p.z[2]/100];return Math.hypot((m[0]-g.x)*Math.cos(g.y*Math.PI/180),m[1]-g.y)*111.2},l=(P&&P.length?P:SH.map(s=>({u:s.u,s:s,ara:nrm(s.ad),b:12}))).filter(p=>p.u===g.u).map(p=>({p:p,d:uz(p)})).filter(x=>x.d<60).sort((x,y)=>x.d-y.d);
+// adresin ilçesi ya da şehri kendi listemizden bulunur: önce adı tutan, yoksa 8 km içindeki en büyük, o da yoksa en yakın yer.
+// Kıbrıs: TomTom iki yakayı ayırmaz; en yakın yer alınır, öbür yakadaki yer de 5 km içinde uzaksa hangi yaka olduğu bilinemez, yer verilmez
+function skYeri(g){const i=nrm(g.i||""),uz=p=>{const m=p.s?skMer(p.s):[p.z[1]/100,p.z[2]/100];return Math.hypot((m[0]-g.x)*Math.cos(g.y*Math.PI/180),m[1]-g.y)*111.2},l=(P&&P.length?P:SH.map(s=>({u:s.u,s:s,ara:nrm(s.ad),b:12}))).filter(p=>p.u===g.u||g.u==="CY"&&p.u==="KKTC").map(p=>({p:p,d:uz(p)})).filter(x=>x.d<60).sort((x,y)=>x.d-y.d);
+ if(g.u==="CY"&&l.length){const n=l[0],o=l.find(x=>x.p.u!==n.p.u);return o&&o.d-n.d<5?null:n.p.s||sBul(yerAnah(n.p))||null}
  for(const x of l.filter(x=>x.p.ara===i).concat(l.filter(x=>x.d<8).sort((x,y)=>y.p.b-x.p.b||x.d-y.d),l).slice(0,8)){const s=x.p.s||sBul(yerAnah(x.p));if(s)return s}return null}
 // listeden sokak seçildi: yeri sorulur, kutunun yeri (S.a, S.b) bulunan ilçe olur
 function skTut(al,x,g){const v=g.value,no=skNo(v,x),y=skSorgu(v),oz=skOz(x),n=skBek[al]={};S[al]="";S[al+"s"]=y.q.slice(0,120);const ad=x.b+(no?" "+no:"");g.value=skYaz({ad:ad,a:x.a,u:x.u});durum("");

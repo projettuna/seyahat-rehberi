@@ -10,6 +10,8 @@ const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { 
   let f = path.join(KOK, u); if (f.startsWith(KOK) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); if (!f.startsWith(KOK) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); }
   a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"}); fs.createReadStream(f).pipe(a); }).listen(0, () => r(s)); });
 const gun = (t, n) => { const z = new Date(t + "T00:00:00Z"); z.setUTCDate(z.getUTCDate() + n); return z.toISOString().slice(0, 10); }, BUGUN = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+// kasaba yolu "kare:sıra" gerçekten var mı (veri/yol/yan)
+const KS = {}, kasaba = a => { const [k, i] = a.split(":"); if (!(k in KS)) { const e = JSON.parse(fs.readFileSync(path.join(KOK, "veri/yol/yan/" + k + ".json"), "utf8")).e; let n = 0; for (let q = 0; q < e.length; q += 6 + 2 * e[q + 5]) n++; KS[k] = n; } return +i >= 0 && +i < KS[k]; };
 (async () => {
   // 0) Depodaki dosyalar: sayfanın beklediği ülkeler (anahtarlıların dosyası depoda durmaz, yayında yazılır), ağla aynı kenar sayısı, geçerli kayıtlar
   const ANAHTARLI = ["AT", "LV", "SE"]; const cl = oku("veri/yol/v-tr.json").cl, var_ = fs.readdirSync(path.join(KOK, D)).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5)).sort(); if (cl.join() !== [...new Set([...var_, ...ANAHTARLI])].sort().join() || cl.length < 9) hata.push("ülke listesi dosyalarla uyuşmuyor: " + cl + " / " + var_);
@@ -17,7 +19,7 @@ const gun = (t, n) => { const z = new Date(t + "T00:00:00Z"); z.setUTCDate(z.get
   const S = /^20\d\d-\d\d-\d\d$/, Z = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/;
   for (const c of var_) { const j = oku(D + c + ".json"), ek = m => hata.push(D + c + ".json: " + m); if (j.n !== N) ek("yol ağı değişmiş, calisma-guncelle.py yeniden koşulmalı"); if (!/^20.*Z$/.test(j.t) || !j.k[0] || !/^https:/.test(j.k[1]) || !j.l.length) ek("başlık eksik");
     j.l.forEach((x, i) => { if (x.length !== 7 || ![1, 2, 3].includes(x[2]) || !x[3].length || !(x[4][0] > 27 && x[4][0] < 72 && x[4][1] > -19 && x[4][1] < 46) || !x[5].length || x[5].length % 3 || /[<>]|:\/\//.test(x[0] + x[1])) ek("bozuk kayıt " + i);
-      for (let k = 0; k < x[5].length; k += 3) if (!(x[5][k] >= 0 && x[5][k] < N) || AG.u[AG.e[x[5][k]][3]] === undefined || !(x[5][k + 1] >= 0 && x[5][k + 2] <= 1000)) ek("kenar yanlış " + i);
+      for (let k = 0; k < x[5].length; k += 3) if ((typeof x[5][k] === "string" ? j.g !== AG.kr.g || !kasaba(x[5][k]) : !(x[5][k] >= 0 && x[5][k] < N) || AG.u[AG.e[x[5][k]][3]] === undefined) || !(x[5][k + 1] >= 0 && x[5][k + 2] <= 1000)) ek("kenar yanlış " + i);
       x[3].forEach(s => { if (s.length === 5 ? !(S.test(s[0]) && S.test(s[1]) && /^[1-7]+$/.test(s[4])) : !(s.length === 2 && Z.test(s[0]) && (s[1] === "" || Z.test(s[1]) && s[1] >= s[0]))) ek("süre bozuk " + i + " " + s); }); }); }
   // 1) Rota: Rotterdam – Hamburg; kayıtlar rotanın gerçek kenarlarına konur
   const F = new Function(fs.readFileSync(path.join(KOK, "kaynak/yol/rota.js"), "utf8") + ";return{yolBul,agHazir,adaEkle,karoEkle}")(), G = F.agHazir(F.adaEkle(oku("veri/yol/ag.json"), oku("veri/yol/ada.json"))), bul = k => AG.s.find(s => s[4] === k), a = bul("Rotterdam"), b = bul("Hamburg"), yolda = {}; F.karoEkle(G, oku("veri/yol/yan/ana.json"));

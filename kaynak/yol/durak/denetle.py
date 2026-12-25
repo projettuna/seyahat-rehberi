@@ -3,7 +3,7 @@
 Kullanım: python3 kaynak/yol/durak/denetle.py <eski liste.json> <yeni liste.json>"""
 import json, sys
 E, Y = (json.load(open(f, encoding='utf-8')) for f in sys.argv[1:3]); kotu = []
-sayi = lambda L: {**{f'OSM {k}': v for k, v in L['say'].items()}, **{f'Overture {k}': v for k, v in L['osay'].items()}, 'EPDK': L.get('esay', 0), **{f'resmî şarj {k}': v for k, v in L['rsay'].items()}, 'durak karesi': len(L['d']), 'yol karesi': len(L['y']), 'ek kare': len(L['o'])}
+sayi = lambda L: {**{f'OSM {k}': v for k, v in L['say'].items()}, **{f'Overture {k}': v for k, v in L['osay'].items()}, 'EPDK': L.get('esay', 0), **{f'resmî şarj {k}': v for k, v in L['rsay'].items()}, 'durak karesi': len(L['d']), 'yol karesi': len(L['y']), 'ek kare': len(L['o']), 'kasaba yolu karesi': len(L.get('n', []))}
 e, y = sayi(E), sayi(Y)
 for k, v in e.items():
     n = y.get(k, 0); print(f'{k}: {v} → {n}')

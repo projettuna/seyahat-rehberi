@@ -13,10 +13,10 @@ function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)re
   // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
   var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
 // karoEkle: bir derecelik karenin kasaba ve köy yollarını (veri/yol/yan, kaynak/yol/yan) ağa ekler; agHazir'dan sonra. Karolar ortak düğümlerini koordinattan tanır (A.ky).
-// K.d düğümler (0,0001 derece, öncekine göre), K.e [a, b, km×100, ülke, maliyet×100, ara nokta sayısı, dx, dy (0,001 derece)…], K.b [düğüm, ana ağ kenarı, kenardaki yeri (on binde)], K.y [x, y, düğüm, düğüme uzaklık×100]: yer.json'daki yerin gerçek yola bağlandığı nokta; x -9999 ise y ağdaki şehrin sırası
-function karoEkle(A,K){var i,j,n=[],x=0,y=0,g,a,b,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kn=(A.kn||0)+1;
+// K.ad karenin adı (A.kz[kenar] = [ad, karedeki sırası]: durak ve yol çalışması dosyaları bununla bulur), K.d düğümler (0,0001 derece, öncekine göre), K.e [a, b, km×100, ülke, maliyet×100, ara nokta sayısı, dx, dy (0,001 derece)…], K.b [düğüm, ana ağ kenarı, kenardaki yeri (on binde)], K.y [x, y, düğüm, düğüme uzaklık×100]: yer.json'daki yerin gerçek yola bağlandığı nokta; x -9999 ise y ağdaki şehrin sırası
+function karoEkle(A,K){var i,j,n=[],x=0,y=0,g,a,b,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kz=A.kz||{};A.kn=(A.kn||0)+1;
   for(i=0;i<K.d.length;i+=2){x+=K.d[i];y+=K.d[i+1];a=x+","+y;if(ky[a]===undefined){ky[a]=A.d.push(x/100,y/100)/2-1;A.k.push([])}n.push(ky[a])}
-  for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],1,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)}
+  b=0;for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];A.kz[ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],1,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)]=[K.ad,b++]}
   for(i=0;i<K.b.length;i+=3)bolKenar(A,K.b[i+1],K.b[i+2]/1e4,n[K.b[i]],ken);
   for(i=0;i<K.y.length;i+=4)yr[K.y[i]+","+K.y[i+1]]=[n[K.y[i+2]],K.y[i+3]/100];return A}
 // bolKenar: ana ağın j kenarını t noktasında m düğümünden geçirir; kenarın kendisi kalır, iki yanındaki en yakın bölünme noktalarına parçaları eklenir (7. öğe: asıl kenar ve aralığı, bagla ile aynı)

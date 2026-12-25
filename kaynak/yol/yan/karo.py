@@ -64,7 +64,7 @@ def yaz(en,bag,YN,K,yid,yd,dam,cik,TOL=.004,ad=None):
     os.makedirs(cik,exist_ok=True); top=0
     for t,k in KR.items():
         d=np.round(pn[list(k['n'])]*1e4).astype(int); dd=np.vstack([d[:1],np.diff(d,axis=0)]).ravel().tolist()
-        s=json.dumps(dict(g=dam,d=dd,e=[x for e in k['e'] for x in e],b=[x for b in k['b'] for x in b],y=[x for y in k['y'] for x in y]),separators=(',',':'),ensure_ascii=False); top+=len(s); open(f'{cik}/{ad or "%d_%d"%t}.json','w').write(s)
+        s=json.dumps(dict(g=dam,ad=ad or '%d_%d'%t,d=dd,e=[x for e in k['e'] for x in e],b=[x for b in k['b'] for x in b],y=[x for y in k['y'] for x in y]),separators=(',',':'),ensure_ascii=False); top+=len(s); open(f'{cik}/{ad or "%d_%d"%t}.json','w').write(s)
     print('karo',len(KR),'bayt',top,'kenar',sum(len(k['e']) for k in KR.values()),'bağ',sum(len(k['b']) for k in KR.values())); return KR
 def yanahtar(Y,i,ns):  # yer.json yeri: [x*100, y*100]; şehir: [-9999, sıra]
     y=Y[i]; return (-9999,int(i)) if i<ns else (round(y[2]*100),round(y[3]*100))

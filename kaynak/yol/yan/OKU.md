@@ -16,8 +16,19 @@ Kare inmezse sayfa yolu yalnız ana ağdan hesaplar.
 - `yer.json`, `ada.json` ya da `ag.json` değişince yeniden üretilir: kareler yerleri koordinatından tanır, koordinatı değişen yer eski usulle en yakın yola bağlanır.
 
 ## Üretme
-`bash kaynak/yol/yan/hepsi.sh`, sonra `python3 kaynak/araclar/yol.py .`. Gerekenler: numpy, scipy, shapely, pyarrow, node, g++. Overture sürümü `indir.py` içindedir (`S`).
+`bash kaynak/yol/yan/hepsi.sh`, sonra durak bağı (aşağıda), sonra `python3 kaynak/araclar/yol.py .`. Gerekenler: numpy, scipy, shapely, pyarrow, node, g++. Overture sürümü `indir.py` içindedir (`S`).
 Yılda bir iki kez ya da yeni otoyol açılınca yeniden koşulur. `sehir.json`: ag.json'daki şehirlerin gerçek yeri (GeoNames, CC BY 4.0; ana ağda en yakın kaba düğüme bağlıydılar).
+
+## Durak bağı (`veri/yol/yan` her değiştiğinde zorunlu)
+Yakıt, şarj, otopark ve dinlenme yerleri, haritadaki gerçek çizgi, canlı trafik ve yol çalışmaları kasaba yollarında `veri/yol/durak/n-<kare>.json` dosyalarından okunur. Dosyalar karenin kenar sırasına bağlıdır; `yan` değişip bunlar değişmezse duraklar yanlış yolda görünür.
+```
+K=/tmp/yol-durak; mkdir -p $K
+python3 kaynak/yol/durak/osm-cek.py $K            # ~50 dk, 97 GB okur, diske inmez; osm.jsonl varsa yeniden gerekmez
+python3 kaynak/yol/durak/yol-cek.py . $K --yan    # ~8 dk, yan çevresindeki yollar
+python3 kaynak/yol/durak/bagla.py . $K --yan      # ~12 dk
+python3 kaynak/yol/calisma-guncelle.py            # yol çalışmaları (ağ gerekir; yayında kendiliğinden koşar)
+```
+`d-`, `y-`, `o-` dosyalarına dokunmaz; `ag.json`'da kenar sırası değişmediyse onlar geçerli kalır. Aylık iş (`yol-durak.yml`) hepsini birlikte üretir. Biçim: `bagla.py` başında ve `durak.js` `dkKur`'da.
 
 ## Denetim
 - `node kaynak/test/yol-mesafe-test.js`: bilinen yollar (`yol-mesafe.json`), dosya bütünlüğü, sayfada ve internetsiz deneme.
@@ -28,6 +39,5 @@ Yılda bir iki kez ya da yeni otoyol açılınca yeniden koşulur. `sehir.json`:
 - Fiyort ve ırmak feribotlarının çoğu veride yok (ör. Moss–Horten, Glückstadt–Wischhafen; denetimde görüldü): sayfa oralarda feribotsuz kara yolunu verir; yol doğrudur ama uzundur.
 - Süreleri birbirine çok yakın iki yolda TomTom ile farklı yol seçilebilir.
 - Yolun geniş dolandığı yerlerde yakın çevrenin karesi dışında kalan yol görülmez (ör. Oryahovo–Oboga 328 km, doğrusu 264).
-- Yol çalışması listesi yalnız ana ağ yollarını izler.
 - Kışın kapanan dağ geçitleri açık sayılır (ör. Plöcken/Monte Croce, Mauthen–Domegge 87 km; kapalıyken 125).
 - Süresi yakın iki yoldan hızlısı seçilir: İzmir–Edirne İstanbul üzerinden 714 km çıkar, Çanakkale üzerinden 555 km yalnız ~10 dakika uzundur. Kısa yolu kayıran maliyet 340 yolda denendi (25.12.2026), TomTom'a yaklaştırmadı, eklenmedi.

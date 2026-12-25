@@ -61,7 +61,7 @@ const duz = s => String(s || "").replace(/İ/g, "i").toLowerCase().normalize("NF
 const TUR = new Set("cadde caddesi cad cd sokak sokagi sok sk bulvar bulvari blv bulv mahalle mahallesi mah mh no street st road rd avenue ave av lane ln drive dr square sq rue boulevard bd bld place pl chemin ch via viale piazza corso calle c avenida avda plaza paseo rua praca yolu ulica ul ulitsa utca ut strada str strasse bulevardul bulevard odos leoforos de di du des del della la le les der den dem am an im und the of".split(" "));
 const kok = t => t.replace(/(strasse|str|straat|gatan|vagen|vej|gade|gata|weg|platz)$/, "");
 // Yolun türü iki yazımda da belliyse aynı olmalı: "Elazığ Caddesi" yazana "Elazığ Bulvarı" verilmez
-const TIP = Object.fromEntries(Object.entries({cad: "cadde caddesi cad cd", sok: "sokak sokagi sok sk", blv: "bulvar bulvari blv bulv boulevard bd bulevardul bulevard", st: "street", rd: "road rd", ave: "avenue ave av avenida avda", ln: "lane ln", dr: "drive", sq: "square sq", rue: "rue", pl: "place", via: "via", viale: "viale", pz: "piazza", corso: "corso", calle: "calle", plaza: "plaza", paseo: "paseo"}).flatMap(([k, l]) => l.split(" ").map(t => [t, k])));
+const TIP = Object.fromEntries(Object.entries({cad: "cadde caddesi cad cd", sok: "sokak sokagi sok sk", yol: "yolu", blv: "bulvar bulvari blv bulv boulevard bd bulevardul bulevard", st: "street", rd: "road rd", ave: "avenue ave av avenida avda", ln: "lane ln", dr: "drive", sq: "square sq", rue: "rue", pl: "place", via: "via", viale: "viale", pz: "piazza", corso: "corso", calle: "calle", plaza: "plaza", paseo: "paseo"}).flatMap(([k, l]) => l.split(" ").map(t => [t, k])));
 const tipler = s => new Set(duz(s).split(" ").map(t => TIP[t]).filter(Boolean));
 // PTT listesinden posta kodunun ilçesi ("Merkez" ilçesi ilin adıyla anılır); TomTom sokaklarda ilçeyi yazmaz
 const ILCE = {}; for (const k in POSTA) { const [c, i] = k.split("|"); POSTA[k].split(" ").forEach(p => { ILCE[p] = c === "Merkez" ? i : c; }); }
@@ -83,7 +83,7 @@ export function sokakUyar(yazilan, sokak, yerler) {
 export function kapiUyar(yazilan, kapi, sokak) { if (!kapi) return false; const k = (duz(kapi).match(/^\d+/) || [""])[0], n = String(yazilan).match(/\d+/g) || []; (String(sokak || "").match(/\d+/g) || []).forEach(z => { const i = n.indexOf(z); if (i >= 0) n.splice(i, 1); }); return n.includes(k); }
 const kodu = t => (String(t || "").match(/(?:^|\D)(\d{5})(?!\d)/) || [])[1] || "";
 // Geocode listesinden adresin yeri. d 2: kapı, 1: yalnız sokak ya da kavşağı. Aynı ad ve numara birbirinden 1 km'den uzak iki yerde varsa hangisi olduğu bilinemez: cok
-// sec: öneriden seçilen satırın yeri; yalnız aynı posta kodundaki, posta kodu yoksa aynı belediyedeki sokak alınır. sec yoksa sokak seçilen yerde (s.x, s.y, ad) olmalıdır: Türkiye'de posta kodunun ilçesi, başka ülkede belediyenin adı ya da en çok 10 km uzaklık
+// sec: öneriden seçilen satırın yeri; mahallesi tutan öne geçer, yalnız aynı posta kodundaki, posta kodu yoksa aynı belediyedeki sokak alınır. sec yoksa sokak seçilen yerde (s.x, s.y, ad) olmalıdır: Türkiye'de posta kodunun ilçesi, başka ülkede belediyenin adı ya da en çok 10 km uzaklık
 export function adresSec(l, s, ad, sec) {
   const p = duz(sec).replace(/ /g, ""), o = [], adIlce = Object.values(ILCE).some(z => duz(z) === duz(ad));
   for (const x of l) {
@@ -93,14 +93,16 @@ export function adresSec(l, s, ad, sec) {
     else if (tr && il && adIlce ? duz(il) !== duz(ad) : u > 10 && !yl.some(z => duz(z) === duz(ad))) continue;
     const st = a.street.split(" & "), z = st.find(z => sokakUyar(s.m, z, [...yl, a.countrySubdivision, ad, a.postalCode, sec].join(" "))); if (z) o.push({k, u, st: z, a, il: il || a.municipalitySubdivision && a.municipality === a.countrySubdivision && a.municipalitySubdivision || a.municipality || "", d: st.length === 1 && kapiUyar(s.m, a.houseNumber, z) ? 2 : 1, kv: st.length > 1});
   }
-  const d = Math.max(0, ...o.map(x => x.d)), e = o.filter(x => x.d === d), q = d === 2 ? e : e.filter(x => !x.kv).concat(e.filter(x => x.kv)); if (!d) return null;
+  const d = Math.max(0, ...o.map(x => x.d)), e = o.filter(x => x.d === d), mh = x => sec && x.a.neighborhood && (" " + duz(sec) + " ").includes(" " + duz(x.a.neighborhood) + " ") ? 0 : 1, q = (d === 2 ? e : e.filter(x => !x.kv).concat(e.filter(x => x.kv))).sort((x, y) => mh(x) - mh(y)); if (!d) return null;
   return {...q[0], cok: q.some(x => km(x.k[0], x.k[1], q[0].k[0], q[0].k[1]) > (d === 2 ? 1 : 3)), hepsi: q};
 }
+// "300" yazana 300A, 300B, 300/6 ayrı ayrı sıralanmaz, tek satırda yazdığı numara çıkar; birebir aynı numara varsa o kalır
+const noSade = (b, hn, sk, m) => { if (!hn || !kapiUyar(m, hn, sk) || (duz(m).match(/\d[\p{L}\d]*/gu) || []).includes(duz(hn).replace(/ .*/, "")) && !/[/ -]/.test(hn)) return b; const i = b.lastIndexOf(hn); return i < 0 ? b : b.slice(0, i) + hn.match(/^\d+/)[0] + b.slice(i + hn.length); };
 // Seçilecek satır: b sokak ve kapı, a mahalle, ilçe, posta kodu ve şehir, u ülke. ad: yazıda geçen yer; o yerdekiler öne alınır
-export function oneriSec(l, ad) {
+export function oneriSec(l, ad, m) {
   const o = l.filter(x => (x.type === "street" || x.type === "address") && typeof x.title === "string").map((x, i) => {
-    const p = x.title.split(", "), b = p.pop(), e = x.address || {}, al = (Array.isArray(x.subtitles) ? x.subtitles : []).filter(z => typeof z === "string" && z), u = al.length > 1 ? al.pop() : "", yer = al.join(", ").split(", "), il = ILCE[kodu(yer.join(" "))] || "";
-    const a = [...p, e.municipalitySubdivision, il, ...yer].filter(z => typeof z === "string" && z).filter((z, n, h) => h.findIndex(w => duz(w) === duz(z)) === n);
+    const p = x.title.split(", "), e = x.address || {}, b = noSade(p.pop(), e.houseNumber, e.street, m), al = (Array.isArray(x.subtitles) ? x.subtitles : []).filter(z => typeof z === "string" && z), u = al.length > 1 ? al.pop() : "", yer = al.join(", ").split(", "), il = ILCE[kodu(yer.join(" "))] || "";
+    const a = [...p, e.municipalitySubdivision || il, ...yer].filter(z => typeof z === "string" && z).filter((z, n, h) => h.findIndex(w => duz(w) === duz(z)) === n);
     return {i, y: ad && [e.municipality, ...a].some(z => (" " + duz(z || "") + " ").includes(" " + duz(ad) + " ")) ? 0 : 1, b: b.slice(0, 120), a: a.join(", ").slice(0, 160), u: u.slice(0, 60), t: x.type === "address" ? 1 : 0}; });
   return o.sort((x, y) => x.y - y.y || x.i - y.i).filter((x, i, h) => h.findIndex(z => z.b === x.b && z.a === x.a) === i).slice(0, 6).map(({b, a, u, t}) => ({b, a, u, t}));
 }
@@ -109,7 +111,7 @@ const IS = {
   // Yazarken öneri: yalnız sokak ve adres. Yazıda bir yer adı geçiyorsa x, y, u, ad o yerindir ve 40 km çevresinde aranır; geçmiyorsa haritamızdaki bütün ülkelerde
   async sokak(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q); await kota(env, istek, "sokak"); const g = {type: "point", coordinates: [s.x, s.y]};
     const l = await tomtom(env, "suggest", "3", s.l, {query: s.m, maxResults: 10, ...(s.x === null ? {} : {preferences: {geometry: g}}), filters: {types: ["street", "address"], countryCodesIso2: s.u ? [s.u] : ULKE, ...(s.x === null ? {} : {geometry: {type: "circle", center: g.coordinates, radiusInMeters: CAP}})}});
-    return {o: oneriSec(l, ad)}; },
+    return {o: oneriSec(l, ad, s.m)}; },
   // Adresin yeri: t 1 kapı, 0 yalnız sokak; u ülke, i ilçe ya da belediye. Tutmazsa boş, aynı ad birden çok yerdeyse cok döner. İlk sorguda kapı çıkmazsa yer adı olmadan bir kez daha sorulur (yer adı bazen sokak adını bastırır)
   async adres(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q), sec = typeof q.sec === "string" ? q.sec.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 160) : ""; if (s.x === null && !sec) throw new Red(400, "yer"); await kota(env, istek, "adres");
     const sor = m => tomtom(env, "geocode?" + new URLSearchParams({query: m, countryCodesIso2: s.u || ULKE.join(","), maxResults: "10", ...(s.x === null ? {} : {position: s.x.toFixed(2) + "," + s.y.toFixed(2), radiusInMeters: String(CAP)})}), "2", s.l);

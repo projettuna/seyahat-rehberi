@@ -206,13 +206,21 @@ def se():
     soru = '<REQUEST><LOGIN authenticationkey="%s"/><QUERY objecttype="Situation" namespace="Road.TrafficInfo" schemaversion="1.6" limit="50000"><FILTER><ELEMENTMATCH><EQ name="Deviation.MessageType" value="Vägarbete"/></ELEMENTMATCH></FILTER></QUERY></REQUEST>' % re.sub(r"[^A-Za-z0-9-]", "", anahtar("YOL_SE_KEY"))
     o = []
     for d in json.loads(al("https://api.trafikinfo.trafikverket.se/v2/data.json", {"Content-Type": "text/xml"}, soru.encode(), "se.json"))["RESPONSE"]["RESULT"][0]["Situation"]:
-        D = [x for x in d["Deviation"] if not x.get("Suspended")]; h = [int(q[1]) for x in D for q in [re.fullmatch(r"Hastighet: (\d+) ?km/h", x.get("TemporaryLimit") or "")] if q]
+        D = [x for x in d["Deviation"] if not x.get("Suspended")]; sinir = [x.get("TemporaryLimit") or "" for x in D]; e = {}
+        if h := [int(q[1]) for v in sinir if (q := re.fullmatch(r"Hastighet: (\d+) ?km/h", v))]: e["h"] = min(h)  # "Rekommenderad hastighet" öneridir, sınır diye yazılmaz
+        if g := [float(q[1].replace(",", ".")) for v in sinir if (q := re.fullmatch(r"fordonsbredd ([\d.,]+) ?m", v))]: e["g"] = min(g)
         for x in D:
-            k = x["MessageCodeValue"]; c = ((x.get("Geometry") or {}).get("Line") or {}).get("WGS84") or ""; no = x.get("RoadNumber") or ""; iki = x["AffectedDirectionValue"] == "BothDirections"
-            if d.get("Deleted") or k in ("speedRestrictionInOperation", "followDiversionSigns", "noOvertaking", "weightRestrictionInOperation") or not no or not c.startswith("LINESTRING"): continue  # numarasız kayıt belediye sokağıdır, çizgisi de yoktur
-            l = x.get("LocationDescriptor") or ""; q = re.search(r"från (.+?) till (.+?)(?:,| (?:i )?båda riktningarna| i riktning| i [^ ]+(?: [^ ]+)? län|$)", l); temiz = lambda v: re.sub(r"^(?:Trafikplats|Cirkulationsplats|Tpl) | \(\d+\w?\)", "", v).strip()
-            s = [[yerel(p["StartOfPeriod"], "SE")[:10], yerel(p["EndOfPeriod"], "SE")[:10], u["Start"], u["End"], "1234567"] for p in x.get("Schedule") or [] for u in p.get("RecurringTimePeriodOfDay") or []] or [[yerel(x["StartTime"], "SE"), yerel(x.get("EndTime"), "SE")]]
-            o.append((re.sub(r"^Väg ", "", no), f"{temiz(q[1])} - {temiz(q[2])}" if q else "", (2 if iki else 3) if k == "roadClosed" else 1, s, [tuple(map(float, reversed(p.split()[:2]))) for p in c[c.index("(") + 1:c.rindex(")")].split(",")], {"h": min(h)} if h else {}))
+            k = x["MessageCodeValue"]; c = ((x.get("Geometry") or {}).get("Line") or {}).get("WGS84") or ""; no = x.get("RoadNumber") or ""; l = x.get("LocationDescriptor") or ""; m = x.get("Message") or ""
+            if d.get("Deleted") or k in ("speedRestrictionInOperation", "followDiversionSigns", "noOvertaking", "weightRestrictionInOperation") or not no or not c.startswith("LINESTRING"): continue  # numarasız kayıt belediye sokağıdır, çoğunun çizgisi yoktur
+            if k == "roadClosed" and x.get("TemporaryLimit"): continue  # yalnız geniş ya da ağır araca kapalı; yol açıktır (25.12.2026: E45 ve 46 numaralı yol böyle geliyordu)
+            if re.search(r"(?i)\bav-?(?:/| och )-?på-?fart|\b(?:av|på)farte?n?\b", l + " " + m) and re.search(r"(?i)avstäng|stäng", m): continue  # kapalı olan yalnız rampadır
+            q = re.search(r"från (.+?) till (.+?)(?:,| (?:i )?båda riktningarna| i riktning| i [^ ]+(?: [^ ]+)? [Ll]än|$)", l); temiz = lambda v: re.sub(r"^(?:Trafikplats|Cirkulationsplats|Tpl) | \(\d+\w?\)", "", v).strip()
+            a, b = yerel(x["StartTime"], "SE"), yerel(x.get("EndTime"), "SE"); gunler = "12345" if re.search(r"(?i)vardag|måndag ?(?:-|–|till) ?fredag", m) else "1234567"
+            s = [[yerel(p["StartOfPeriod"], "SE")[:10], yerel(p["EndOfPeriod"], "SE")[:10], u["Start"], u["End"], "1234567"] for p in x.get("Schedule") or [] for u in p.get("RecurringTimePeriodOfDay") or []]
+            if not s and k == "roadClosed" and b and (u := re.search(r"(\d\d)[.:](\d\d) ?(?:-|–|och|till) ?(\d\d)[.:](\d\d)", m)): s = [[a[:10], b[:10], f"{u[1]}:{u[2]}", f"{u[3]}:{u[4]}", gunler]]  # "Vägen avstängd mellan 07:00-16:00"
+            yon = re.search(r"i riktning mot (.+?)(?:\.| i [^ ]+(?: [^ ]+)? [Ll]än|$)", l)
+            o.append((re.sub(r"^Väg ", "", no), f"{temiz(q[1])} - {temiz(q[2])}" if q else "", (2 if x["AffectedDirectionValue"] == "BothDirections" else 3) if k == "roadClosed" else 1, s or [[a, b]],
+                      [tuple(map(float, reversed(p.split()[:2]))) for p in c[c.index("(") + 1:c.rindex(")")].split(",")], {**e, **({"y": "→ " + yon[1]} if yon else {})}))
     return o
 
 

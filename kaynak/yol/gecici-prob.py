@@ -16,16 +16,17 @@ for d in (json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] 
     for x in d['Deviation']:
         if not x.get('Suspended') and x.get('RoadNumber') and x.get('LocationDescriptor'): S[re.sub('^Väg ', '', x['RoadNumber'])].add((x['StartTime'][:16], x['MessageCodeValue'], x['LocationDescriptor'][:110], (x.get('Message') or '').replace('\n', ' ')[:130]))
 L = oku('SE')
-for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation']:
-    D = [x for x in d['Deviation'] if not x.get('Suspended')]
-    if any(x['MessageCodeValue'] == 'roadClosed' and x.get('RoadNumber') in ('Väg 46', 'E45', 'Väg 73') for x in D):
-        print('DURUM'); [print('  ', x['MessageCodeValue'], x['AffectedDirectionValue'], x.get('RoadNumber'), x['StartTime'][:16], x.get('EndTime', '')[:16], x.get('LocationDescriptor'), '|', x.get('Message'), '|', x.get('TemporaryLimit'), '|', str((x.get('Geometry') or {}).get('Line', {}).get('WGS84'))[:260], len(str((x.get('Geometry') or {}).get('Line')))) for x in D]
-C = collections.Counter()
-for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation']:
-    D = [x for x in d['Deviation'] if not x.get('Suspended')]
-    for x in D:
-        if x['MessageCodeValue'] == 'roadClosed' and x.get('RoadNumber'):
-            C[bool(x.get('LocationDescriptor')), bool(x.get('Message'))] += 1
-            print('KAPALI', x['RoadNumber'], x['AffectedDirectionValue'], x.get('LocationDescriptor'), '|', (x.get('Message') or '').replace('\n', ' ')[:200], '|', sorted(y['MessageCodeValue'] for y in D if y is not x))
-print(C)
-print('gelecek', sum(x['StartTime'][:10] > '2026-12-25' for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] for x in d['Deviation'] if not x.get('Suspended')), sum(x['StartTime'][:10] > '2026-12-25' for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] for x in d['Deviation'] if x.get('Suspended')))
+for q in L: print('SE', q[0], '|', q[1], '|', q[2], q[3][:2], q[4], q[6], len(q[5]) // 3, '\n    ', [y for y in S[q[0]] if y[0][:10] == q[3][0][0][:10]][:2])
+import urllib.request, urllib.error, gzip, time
+def ist(yol, k, veri=None):
+    try:
+        with urllib.request.urlopen(urllib.request.Request('https://www.transportdata.gov.lv' + yol, data=veri, headers={'x-api-key': k, 'Content-Type': 'application/json', 'User-Agent': 'roadworks-fetch/1.0'}), timeout=120) as c: return c.status, c.headers.get('content-type'), c.read()
+    except urllib.error.HTTPError as e: return e.code, '', e.read()
+for a in ('SARJ_YER', 'SARJ_DURUM', 'TESLA_YER', 'TESLA_DURUM'):
+    k = os.environ.get(f'YOL_LV_{a}_KEY', '').strip(); print('LV', a, 'var' if k else 'YOK', len(k))
+    if not k: continue
+    t = ist('/api/v1/metadata/file/info', k); print('  bilgi', t[0], t[2][:600]); f = (json.loads(t[2]).get('files') or [{'file_id': 1}]) if t[0] == 200 else []
+    for q in f[:3]:
+        for tur in ('xml', None):
+            t = ist('/api/v1/get/file/download-file', k, json.dumps({'file_id': str(q['file_id']), **({'format': tur} if tur else {})}).encode()); print('  dosya', q, tur, t[0], t[1], len(t[2]), t[2][:260])
+            if t[0] == 200: x = t[2].decode('utf-8', 'replace'); print('   sayım', {n: len(re.findall(r'<(?:\w+:)?%s[ >]' % n, x)) + len(re.findall('"%s"' % n, x)) for n in ('energyInfrastructureSite', 'energyInfrastructureStation', 'refillPoint', 'refillPointStatus', 'energyInfrastructureSiteStatus', 'status', 'energyRate')}, re.findall(r'publicationTime>([^<]+)', x)[:1]); break

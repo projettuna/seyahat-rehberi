@@ -105,6 +105,9 @@ YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict
        # Sırbistan: uçtan uca güzergâh ücretleri; aynı gruptan en uzunu sayılır (sıra önemli)
        'RS/belgrad-presevo': dict(p=[[20.6, 44.65], [21.9, 43.3], [21.68, 42.35]], r=.2, g='guney', tam=410), 'RS/belgrad-dimitrovgrad': dict(p=[[20.6, 44.65], [21.95, 43.3], [22.7, 43.03]], r=.2, g='guney', tam=350),
        'RS/belgrad-nis': dict(p=[[20.6, 44.65], [21.85, 43.35]], r=.2, g='guney', tam=250), 'RS/belgrad-subotica': dict(p=[[20.3, 44.9], [19.75, 46.0]], r=.2, tam=200), 'RS/belgrad-preljina': dict(p=[[20.3, 44.65], [20.4, 43.93]], r=.15, tam=140),
+       # Faroe deniz altı tünelleri: noktalar deniz altındaki kısımda. Strendur–Runavík arası Streymoy'a inmeden iki kolu kullanır, bu yüzden ana tünelden sonra bakılır
+       'FO/vagatunnilin': dict(p=[[-7.099, 62.1]], r=.01), 'FO/nordoyatunnilin': dict(p=[[-6.631, 62.207]], r=.01), 'FO/eysturoyartunnilin': dict(p=[[-6.784, 62.075]], r=.01, g='eysturoy'),
+       'FO/eysturoyartunnilin-strendur': dict(p=[[-6.762, 62.105], [-6.741, 62.101]], r=.005, g='eysturoy'), 'FO/sandoyartunnilin': dict(p=[[-6.817, 61.923]], r=.01), 'IS/vadlaheidargong': dict(p=[[-17.985, 65.712]], r=.012),
        'AL/thumane-kashar': dict(p=[[19.66, 41.47]], se=1), 'AL/llogara': dict(p=[[19.58, 40.2]], se=1),
        # Kuzey Makedonya: Üsküp'ten başlayan güzergâh ücretleri; transit geçişte tam mesafeyi karşılamadığı için kalan gişeler bilinmiyor diye yazılır
        'MK/uskup-gevgelija': dict(p=[[21.62, 41.9], [22.45, 41.2]], r=.15, tam=170), 'MK/uskup-kumanova': dict(p=[[21.48, 41.99], [21.7, 42.13]], r=.07, tam=45),

@@ -24,12 +24,13 @@ def hiz(r):  # km/sa: sınıf, varsa hız sınırının %90'ı; toprak yolda en 
     return min(v, 14) if any(z['value'] in ('unpaved', 'gravel', 'dirt') for z in r['road_surface'] or []) else v
 def kapali(r):  # herkese her zaman kapalı yol (özel, yasak)
     return any(a['access_type'] == 'denied' and not a.get('when') and not a.get('between') for a in r['access_restrictions'] or [])
+insaat = lambda r, p, q: any('is_under_construction' in z['values'] and max(p, (z.get('between') or (0, 1))[0]) < min(q, (z.get('between') or (0, 1))[1]) - 1e-9 for z in r['road_flags'] or [])  # henüz açılmamış yol (örnek: São Miguel'deki Variante às Capelas)
 no, NX, K = {}, [], []  # düğüm sırası, yeri, kenarlar (a, b, km, sınıf, çizgi)
-for r in oku('theme=transportation/type=segment', ['class', 'subtype', 'connectors', 'access_restrictions', 'speed_limits', 'road_surface', 'geometry']):
+for r in oku('theme=transportation/type=segment', ['class', 'subtype', 'connectors', 'access_restrictions', 'speed_limits', 'road_surface', 'road_flags', 'geometry']):
     if r['subtype'] != 'road' or r['class'] not in YOL or kapali(r): continue
     g = shapely.from_wkb(r['geometry']); k = r['connectors']; v = hiz(r)
     for p, q in zip(k, k[1:]):
-        if q['at'] <= p['at']: continue
+        if q['at'] <= p['at'] or insaat(r, p['at'], q['at']): continue
         l = substring(g, p['at'], q['at'], normalized=True); c = [t[:2] for t in l.coords]; u = []
         for z, t in ((p, c[0]), (q, c[-1])):
             if z['connector_id'] not in no: no[z['connector_id']] = len(NX); NX.append(t)

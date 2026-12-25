@@ -5,7 +5,7 @@ DE  Autobahn GmbH, verkehr.autobahn.de (yalnız otoyol; yazılı kullanım şart
 ES  DGT, nap.dgt.es (Katalonya ve Bask Bölgesi yok; sayfasında "Licence and Free of charge" yazar, aynı karar)
 FR  Bison Futé / DIR, tipi.bison-fute.gouv.fr (Licence Ouverte 2.0; ücretli otoyollar yok)   NL  NDW, opendata.ndw.nu (CC0)
 LU  CITA, cita.lu (CC0)   FI  Fintraffic, tie.digitraffic.fi (CC BY 4.0)
-Hesap isteyenler (anahtar GitHub gizli değerinde; anahtar yoksa ülke atlanır, yayın durmaz):
+Hesap isteyenler (anahtar GitHub gizli değerinde; dosyaları depoda durmaz, yayın sırasında yazılır. Anahtar yoksa ya da kaynak okunamazsa sitedeki son liste kalır):
 AT  ASFINAG, content.asfinag.at (CC BY 4.0 + ek şartlar: kaynak yazılır, sınır ve yasak metni değiştirilemez, bu yüzden hız sınırı yazılmaz; yalnız otoyol ve hızlı yol)   YOL_AT_ADRES
 SE  Trafikverket, api.trafikinfo.trafikverket.se (CC0; "Suspended" = etkin değil, alınmaz)   YOL_SE_KEY
 LV  Latvijas Valsts ceļi, transportdata.gov.lv (CC0; yol numarası vermez)   YOL_LV_CALISMA_KEY, YOL_LV_KAPANIS_KEY (sıraları önemsiz, ikisi de okunur)
@@ -32,11 +32,11 @@ ANAHTAR = {"AT": ["YOL_AT_ADRES"], "SE": ["YOL_SE_KEY"], "LV": ["YOL_LV_CALISMA_
 anahtar = lambda ad: os.environ.get(ad, "").strip()
 
 
-def al(u, bas_=None, veri=None, ad=None):  # ad: anahtar taşıyan adreslerde saklanacak dosyanın adı
+def al(u, bas_=None, veri=None, ad=None, dene=6):  # ad: anahtar taşıyan adreslerde saklanacak dosyanın adı
     y = HAM and f"{HAM}/{ad or re.sub(r'[^A-Za-z0-9]+', '_', u)[-90:]}"
     if y and os.path.exists(y): return open(y, "rb").read()
     bas = time.time()
-    for i in range(6):
+    for i in range(dene):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, data=veri, headers={"User-Agent": "Mozilla/5.0 (compatible; data-check/1.0)", "Accept-Encoding": "gzip", **(bas_ or {})}), timeout=90) as c: b = c.read()
             if b[:2] == b"\x1f\x8b": b = gzip.decompress(b)
@@ -44,7 +44,7 @@ def al(u, bas_=None, veri=None, ad=None):  # ad: anahtar taşıyan adreslerde sa
             if y: open(y, "wb").write(b)
             return b
         except Exception:
-            if i == 5 or time.time() - bas > 100: raise  # adımın süresi 6 dakika
+            if i == dene - 1 or time.time() - bas > 100: raise  # adımın süresi 6 dakika
             time.sleep(3 + 5 * i)
 
 
@@ -287,6 +287,15 @@ def agda(n, iso):  # kesimin üstünde olduğu kenarlar [sıra, baş, son, …] 
     return [z for no, f in sorted(k.items()) for z in (no, round(f[0] * 1000), round(f[-1] * 1000))]
 
 
+def canlidan(iso):  # anahtarlı ülkenin depoda dosyası yok: "eski dosya" sitede duran son listedir
+    y = f"{H}/{iso}.json"
+    if os.path.exists(y) or not os.environ.get("GITHUB_ACTIONS"): return
+    try:
+        b = al(f"https://verotrip.com/veri/yol/calisma/{iso}.json?{int(time.time())}", dene=2); j = json.loads(b)
+        if j["n"] == KENAR and j["l"]: os.makedirs(H, exist_ok=True); open(y, "wb").write(b)
+    except Exception as e: print(f"Yol çalışması {iso}: sitede eski liste yok ({type(e).__name__} {str(e)[:60]})")
+
+
 def yenile(iso):
     ham = OKU[iso](); bugun = SIMDI.strftime("%Y-%m-%d"); son = (SIMDI + Z.timedelta(UFUK)).strftime("%Y-%m-%d"); o = {}; at = {"süresi dolmuş": 0, "yol ağı dışında": 0}
     for yol, yer, tur, s, n, e in ham:
@@ -314,6 +323,7 @@ if __name__ == "__main__":
     if HAM: os.makedirs(HAM, exist_ok=True)
     KENAR = len(json.load(open(KOK + "/veri/yol/ag.json", encoding="utf-8"))["e"]); ag(); assert AG, "yol ağı okunamadı"; hata = 0
     for iso in IST or list(OKU):
+        if iso in ANAHTAR: canlidan(iso)
         if not all(map(anahtar, ANAHTAR.get(iso, []))): print(f"Yol çalışması {iso}: anahtar yok, atlandı"); continue
         try: yenile(iso)
         except Exception as e: hata = 1; print(f"::warning::yol çalışması {iso} yenilenemedi, eski dosya kaldı: {type(e).__name__} {str(e)[:200]}")

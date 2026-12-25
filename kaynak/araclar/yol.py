@@ -226,7 +226,7 @@ for l in D11:
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
              dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, sol=['GB', 'IE', 'MT', 'CY']),
-             cl=sorted(f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py)
+             cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE anahtarlıdır, dosyaları yayında yazılır
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
 

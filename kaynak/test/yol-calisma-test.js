@@ -11,8 +11,8 @@ const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { 
   a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"}); fs.createReadStream(f).pipe(a); }).listen(0, () => r(s)); });
 const gun = (t, n) => { const z = new Date(t + "T00:00:00Z"); z.setUTCDate(z.getUTCDate() + n); return z.toISOString().slice(0, 10); }, BUGUN = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 (async () => {
-  // 0) Depodaki dosyalar: sayfanın beklediği ülkeler, ağla aynı kenar sayısı, geçerli kayıtlar
-  const cl = oku("veri/yol/v-tr.json").cl, var_ = fs.readdirSync(path.join(KOK, D)).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5)).sort(); if (cl.join() !== var_.join() || cl.length < 6) hata.push("ülke listesi dosyalarla uyuşmuyor: " + cl + " / " + var_);
+  // 0) Depodaki dosyalar: sayfanın beklediği ülkeler (anahtarlıların dosyası depoda durmaz, yayında yazılır), ağla aynı kenar sayısı, geçerli kayıtlar
+  const ANAHTARLI = ["AT", "LV", "SE"]; const cl = oku("veri/yol/v-tr.json").cl, var_ = fs.readdirSync(path.join(KOK, D)).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5)).sort(); if (cl.join() !== [...new Set([...var_, ...ANAHTARLI])].sort().join() || cl.length < 9) hata.push("ülke listesi dosyalarla uyuşmuyor: " + cl + " / " + var_);
   if (!fs.existsSync(path.join(KOK, D + "KAYNAK.txt"))) hata.push("KAYNAK.txt yok");
   const S = /^20\d\d-\d\d-\d\d$/, Z = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/;
   for (const c of var_) { const j = oku(D + c + ".json"), ek = m => hata.push(D + c + ".json: " + m); if (j.n !== N) ek("yol ağı değişmiş, calisma-guncelle.py yeniden koşulmalı"); if (!/^20.*Z$/.test(j.t) || !j.k[0] || !/^https:/.test(j.k[1]) || !j.l.length) ek("başlık eksik");

@@ -23,6 +23,19 @@
    "sayfa_tarihi": "2026-10-01"
   }
  },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Vinyet yok. Adı AP ile başlayan bazı otoyollarda ve Madrid çevresindeki R yollarında gişe var; motosiklet de öder. Nakit, banka kartı ya da VIA-T cihazıyla ödenir.",
+   "en": "There is no vignette. Some motorways with AP numbers and the R roads around Madrid have tolls; motorcycles pay too. Pay in cash, by card or with a VIA-T device."
+  },
+  "kaynak": {
+   "ad": "İspanya hükûmeti: ücretler ve vinyetler",
+   "url": "https://administracion.gob.es/pag_Home/en/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/vehiculos/normas-trafico-viales/peajes-vinetas.html"
+  },
+  "kontrol": "2026-12-25"
+ },
  "malzeme": {
   "araba": [
    {

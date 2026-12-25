@@ -23,6 +23,19 @@
    "sayfa_tarihi": "2024-09-18"
   }
  },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yol ücreti yok. Vinyet yalnız 12 ton ve üstü yük araçları içindir.",
+   "en": "There are no road tolls. The vignette is only for goods vehicles of 12 tonnes or more."
+  },
+  "kaynak": {
+   "ad": "Guichet.lu",
+   "url": "https://guichet.public.lu/en/entreprises/import-export/transit/transit-ue/e-vignette-poids-lourds.html"
+  },
+  "kontrol": "2026-12-25"
+ },
  "malzeme": {
   "araba": [
    {

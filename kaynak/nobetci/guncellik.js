@@ -9,7 +9,7 @@
 //   eksik (kaynak okundu ama tutar ya da saat içinde yok), okunamadi (kaynak otomatik okunamıyor). Son ikisi elle bakılır ve raporda ayrı sayılır.
 // Günlük taramanın bulduğu sınıflar:
 //   DEGISTI  : daha önce kaynakta bulunan tutar/saat artık yok, izlenen satırlar değişmiş ya da vize sayfasında ilgili satır değişmiş
-//   TARIH    : metinde ya da vize kuralında tarih geçti / 10 gün içinde geçecek
+//   TARIH    : metinde ya da vize kuralında tarih geçti / 10 gün içinde geçecek; geçiş tarifesinin, elle okunan yakıt fiyatının ya da kurun süresi bitti
 //   SURE     : elle bakılan kayıt 45, kaynağıyla otomatik izlenen kayıt 180, genel bilgi (acil numara, priz…) 180 günü aştı
 //   CELISKI  : aynı bilgi iki yerde farklı (yeni görülen; vize hücresinde her zaman)
 //   KAYNAK   : kaynak adresi ya da kontrol tarihi yok
@@ -21,7 +21,7 @@ const D = path.join(__dirname, "../../veri/ulke-rehber"), BUGUN = process.env.BU
 const SURE = {elle: +process.env.SURE_ELLE || 45, oto: +process.env.SURE_OTO || 180, genel: +process.env.SURE_GENEL || 180, vize: +process.env.SURE_VIZE || 30, basvuru: 90};
 const OKUMA_OMRU = 14;   // kaynağın son başarılı okuması bundan eskiyse "okunamadı" sayılır
 const SAAT = /\b(?:[01]?\d|2[0-3])[:.][0-5]\d\s?(?:–|-|to|ile|bis|à)\s?(?:[01]?\d|2[0-3])[:.][0-5]\d\b|\b(?:opening hours|open daily|closed on|açılış saat|kapalı)\b/i;
-const ALAN = ["metin", "aciklama", "not", "cevap", "deger", "giris", "fiyat", "ucret", "saat"];
+const ALAN = ["metin", "aciklama", "not", "cevap", "deger", "giris", "fiyat", "ucret", "saat", "ceza"];
 const ozet = u => (parseInt(crypto.createHash("sha1").update(u).digest("hex").slice(0, 8), 16) >>> 0).toString(36);
 const adresler = k => [].concat(k || []).map(x => typeof x === "string" ? x : x && x.url).filter(u => u && /^https?:/.test(u)).map(u => u.split("#")[0]);
 const {tutarlar, tarihler} = E, gunFark = t => Math.floor((BUGUN - Date.parse(t)) / 864e5), TARIHLI = /^20\d\d-\d\d-\d\d$/;
@@ -33,6 +33,9 @@ function gez(o, yol, iso, kay, kon) {
   if (!o || typeof o !== "object") return;
   const sirali = Array.isArray(o.kaynak) && o.kaynak.length && o.kaynak.every(Number.isInteger);   // üst listedeki sıra numaraları (havalimanı aracı)
   const k = sirali ? o.kaynak.map(i => [].concat(kay || [])[i]) : o.kaynak !== undefined ? o.kaynak : o.kaynaklar !== undefined ? o.kaynaklar : kay, t = o.kontrol || kon;
+  // Kendi kaynağı ve kontrol günü olan kural cümlesi (yol-belge.json: ruhsat, sigorta, ehliyet, vekâlet…) ve kaynaklı telefon numarası (yol yardım)
+  if (typeof o.tr === "string" && o.kaynak !== undefined) kayitlar.push({iso, yol, tur: "kural", tr: o.tr, tutar: tutarlar(o.tr), url: adresler(k), kontrol: t || ""});
+  if (typeof o.no === "string" && o.kaynak !== undefined && /^[+\d][\d ()-]{2,}$/.test(o.no)) kayitlar.push({iso, yol: yol + "[" + o.no + "]", tur: "numara", tr: o.no, tutar: [], url: adresler(k), kontrol: t || ""});
   for (const a of ALAN) {
     const v = o[a], nesne = v && typeof v === "object" && !Array.isArray(v);
     const tr = nesne ? (v.tr || v.en || "") : typeof v === "string" ? v : "", en = nesne ? (v.en || "") : "";
@@ -50,6 +53,18 @@ for (const f of ["havalimani-ulasim.json", "vinyet.json", "yol-belge.json"]) if 
 // Yoldayız ülke kuralları (veri/yol/<ISO>.json): hız, ücret, malzeme, alkol, ceza; kimlik "YOL-<ISO>"
 const DY = path.join(__dirname, "../../veri/yol");
 if (fs.existsSync(DY)) for (const f of fs.readdirSync(DY).filter(f => /^[A-Z]{2}\.json$/.test(f))) gez(JSON.parse(fs.readFileSync(path.join(DY, f), "utf8")), "yol/" + f.slice(0, 2), "YOL-" + f.slice(0, 2));
+// Köprü, tünel ve gişe tutarları metin değil sayıdır (gecis[].arac). Süresi (bit) biten ya da 10 gün içinde bitecek, devamı girilmemiş tarife TARIH olur.
+const tarife = [], gunIso = n => new Date(BUGUN.getTime() + n * 864e5).toISOString().slice(0, 10), kok = g => String(g.id).replace(/-20\d\d$/, "");
+if (fs.existsSync(DY)) for (const f of fs.readdirSync(DY).filter(f => /^[A-Z]{2}\.json$/.test(f))) { const iso = f.slice(0, 2), L = JSON.parse(fs.readFileSync(path.join(DY, f), "utf8")).gecis || [];
+  for (const g of L) { const tr = [g.arac.araba, g.arac.moto].filter(x => x).map(x => String(x).replace(".", ",") + " " + g.birim).join(" / "), r = {iso: "YOL-" + iso, yol: `yol/${iso}.gecis[${g.id}].arac`, tur: "fiyat", tr, tutar: tutarlar(tr), url: adresler(g.kaynak), kontrol: g.kontrol || ""};
+    const devam = g.bit && L.some(x => x !== g && kok(x) === kok(g) && (x.bas || "") > g.bit); if (g.bit && g.bit < gunIso(0) && devam) continue;
+    if (tr) kayitlar.push(r); if (g.bit && g.bit <= gunIso(10) && !devam) tarife.push([r, `geçiş tarifesi ${g.bit} günü ${g.bit < gunIso(0) ? "bitti, sayfada tutar görünmüyor" : "bitiyor"}; yeni tarifeyi resmî kaynaktan gir`]); } }
+// Yakıt: AB, GB ve TR fiyatını yayın kendisi yeniler (yakit-guncelle.py); öbürleri (Sırbistan: her cuma yeni tavan fiyat) ve elle girilen kur elle okunur
+const YF = path.join(DA, "yol-yakit.json");
+if (fs.existsSync(YF)) { const j = JSON.parse(fs.readFileSync(YF, "utf8"));
+  for (const [iso, y] of Object.entries(j.ulkeler)) if (y.gecerli_bitis && !["GB", "TR"].includes(iso)) { const r = {iso: "ARAC", yol: "yol-yakit." + iso, tur: "fiyat", tr: `${y.benzin95} / ${y.dizel} ${y.birim}`, tutar: [], url: adresler(y.kaynak), kontrol: y.kontrol || ""};
+    if (y.gecerli_bitis < gunIso(0)) tarife.push([r, `yakıt fiyatının süresi ${y.gecerli_bitis} günü bitti, sayfada görünmüyor; yeni duyuruyu oku`]); }
+  for (const [b, x] of Object.entries((j.kur || {}).elle || {})) if (gunFark(x.tarih) > 45) tarife.push([{iso: "ARAC", yol: "yol-yakit.kur." + b, tr: String(x.r), url: adresler(x.kaynak), kontrol: x.tarih}, `elle girilen kur ${gunFark(x.tarih)} günlük; 60 günde sayfadan düşer`]); }
 // Vinyet fiyat tablosu metin değil dizi: [gün, fiyat]
 const VF = path.join(DA, "vinyet.json");
 if (fs.existsSync(VF)) { const j = JSON.parse(fs.readFileSync(VF, "utf8")); for (const u of j.ulkeler || []) for (const [g, f] of u.urun || []) { const tr = `${String(f).replace(".", ",")} ${u.birim}`; if (tutarlar(tr).length) kayitlar.push({iso: "ARAC", yol: `vinyet.${u.iso}.urun[${g}]`, tur: "fiyat", tr, tutar: tutarlar(tr), url: adresler(u.kaynak || u.kaynaklar || u.resmi || u.url), kontrol: u.kontrol || j.kontrol || ""}); } }
@@ -119,11 +134,14 @@ if (PR) {
 
 // ——— Günlük tarama ———
 const dp = DURUM && path.join(DURUM, "guncellik/durum.json"), durum = dp ? oku(dp) : {}, gun = BUGUN.toISOString().slice(0, 10), yeni = {}, etiket = {}, elle = [];
+for (const [r, not] of tarife) ekle(r, "TARIH", not);
+const rakam = x => String(x).replace(/\D/g, "");
 for (const r of kayitlar) {
   const anahtar = r.iso + " " + r.yol, oz = ozet(r.tr), once = durum[anahtar], d = once && once.oz === oz ? once : null, yas = TARIHLI.test(r.kontrol) ? gunFark(r.kontrol) : null;
   const gecen = tarihler(r.tr).filter(t => t <= BUGUN && r.kontrol && t > new Date(r.kontrol + "T23:59:59Z"));
   if (gecen.length) ekle(r, "TARIH", "metindeki tarih geçti: " + gecen.map(t => t.toISOString().slice(0, 10)).join(", ") + " (eski değeri çıkar, yenisini kaynaktan teyit et)");
-  const kd = kaynakDizin(r), s = kd.length ? E.karsilastir(r.tr, kd, BUGUN) : {durum: "okunamadi", eksik: [], kanit: []};
+  const kd = kaynakDizin(r), s = !kd.length ? {durum: "okunamadi", eksik: [], kanit: []}
+    : r.tur === "numara" ? (kd.some(x => x.satir.some(z => rakam(z).includes(rakam(r.tr)))) ? {durum: "eslesti", eksik: [], kanit: []} : {durum: "eksik", eksik: [r.tr], kanit: []}) : E.karsilastir(r.tr, kd, BUGUN, r.tur === "kural");
   let y = {oz, d: s.durum};
   if (["eslesti", "zayif", "sozel"].includes(s.durum)) {
     y.g = gun; const izle = s.durum !== "eslesti" && d && d.k && d.k.length ? d.k : null;
@@ -138,8 +156,8 @@ for (const r of kayitlar) {
   yeni[anahtar] = y; say[s.durum]++; if (s.gecis) say.gecis = (say.gecis || 0) + 1;
   const sinir = s.durum === "eksik" || s.durum === "okunamadi" ? SURE.elle : SURE.oto;
   if (yas !== null && yas > sinir) ekle(r, "SURE", `${yas} gün önce kontrol edildi (${r.kontrol}); sınır ${sinir} gün`);
-  // çelişki: tutarın hemen önündeki iki kelime etiket sayılır
-  if (r.tur === "fiyat") for (const m of r.tr.matchAll(ETIKET)) { const e = r.iso + "|" + m[1].trim().toLowerCase() + "|" + m[3]; (etiket[e] = etiket[e] || new Map()).set(E.deger(m[2]), r); }
+  // çelişki: tutarın hemen önündeki iki kelime etiket sayılır; ceza tutarları suça göre değişir, karşılaştırılmaz
+  if (r.tur === "fiyat" && !r.yol.endsWith(".ceza")) for (const m of r.tr.matchAll(ETIKET)) { const e = r.iso + "|" + m[1].trim().toLowerCase() + "|" + m[3]; (etiket[e] = etiket[e] || new Map()).set(E.deger(m[2]), r); }
 }
 for (const r of genel) if (TARIHLI.test(r.kontrol) && gunFark(r.kontrol) > SURE.genel) ekle(r, "SURE", `genel bilgi ${gunFark(r.kontrol)} gün önce kontrol edildi (${r.kontrol}); sınır ${SURE.genel} gün`);
 // Etiket benzerliği sezgiseldir (çoğu farklı bilet türü): her çift yalnız ilk görüldüğü üç gün listelenir

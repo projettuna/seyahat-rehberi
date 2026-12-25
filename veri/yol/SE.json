@@ -23,6 +23,23 @@
    "en": "Signs set the limit: usually 60–100 outside towns and 90–120 on motorways."
   }
  },
+ "ucret": {
+  "tip": "serbest-akis",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yolların çoğu ücretsiz. Üç köprüde plaka okunur, fatura sonra gelir: Motala 5 SEK, Sundsvall 9 SEK, Stockholm'deki Skurubron 4 SEK. Øresund Köprüsü ayrıca ücretli.",
+   "en": "Most roads are free. Three bridges read your plate and bill you later: Motala SEK 5, Sundsvall SEK 9 and Skurubron in Stockholm SEK 4. The Øresund Bridge has its own toll."
+  },
+  "moto": {
+   "tr": "Motala, Sundsvall ve Skurubron köprülerinde motosiklet ödemez. Øresund Köprüsü'nde öder.",
+   "en": "Motorcycles do not pay on the Motala, Sundsvall and Skurubron bridges. They do pay on the Øresund Bridge."
+  },
+  "kaynak": {
+   "ad": "Transportstyrelsen",
+   "url": "https://www.transportstyrelsen.se/en/road/vehicles/taxes-and-fees/road-tolls/infrastructure-charges"
+  },
+  "kontrol": "2026-12-25"
+ },
  "malzeme": {
   "araba": [
    {

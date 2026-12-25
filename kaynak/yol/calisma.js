@@ -7,7 +7,7 @@ const clDosya=r=>r?r.ulke.map(x=>x.i).filter((c,i,a)=>a.indexOf(c)===i&&clVar(c)
 function clYukle(){clDosya(R).forEach(x=>{const c=x.slice(CY.length,-5);if(CL[c]&&Date.now()-CL[c].al<36e5)return;const kb=()=>"caches"in window?caches.open("vt-yol"):Promise.reject();
  fetch(x,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;const y=r.clone();kb().then(k=>k.match(x).then(m=>m?k.put(x,y):0)).catch(()=>0);return r.json()}).catch(()=>kb().then(k=>k.match(x)).then(r=>r.json()))
  .then(j=>{j.al=Date.now();CL[c]=j}).catch(()=>{if(!CL[c])CL[c]=0}).then(clTaze)})}
-const clTaze=()=>{if(!R||acil||!yd.open)return;const n=$("y-cl");if(n&&S.t==="y")n.innerHTML=clIc(S.i);const o=$("y-clo");if(o&&S.t==="h")o.innerHTML=clOzet()};
+const clTaze=()=>{if(!R||acil||!yd.open)return;const n=$("y-cl");if(n&&S.t==="y")n.innerHTML=clIc(S.i);const o=$("y-clo");if(o&&S.t==="o")o.innerHTML=clOzet()};
 const gunE=(t,n)=>{const z=new Date(t+"T00:00:00Z");z.setUTCDate(z.getUTCDate()+n);return z.toISOString().slice(0,10)};
 // yola çıkış günü ve sonraki üç gün
 const clGun=()=>[S.tarih,gunE(S.tarih,3)];

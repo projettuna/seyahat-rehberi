@@ -820,12 +820,10 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 .hnav>a[aria-current="page"],.hnav .tbtn.on{background:var(--accent-soft);color:var(--link);font-weight:600}
 .hnav>a svg{display:none}
 @media (min-width:1024px) and (max-width:1279px){.hnav>a{padding:8px 8px;font-size:14px}.hnav{gap:0}.top .wrap{gap:6px}}
-/* Araçlar (18.12): dar masaüstünde yalnız simge, marka adı kesilmesin (ru/es/tr) */
-@media (min-width:1024px) and (max-width:1279px){.hnav>a[data-s="araclar"] span{display:none}.hnav>a[data-s="araclar"] svg{display:block;width:20px;height:20px}}
-@media (min-width:1024px){html[lang="ru"] .hnav>a[data-s="araclar"]{display:none}}
-@media (min-width:1024px){.hnav>a[data-s="seyahatim"]{display:none}}
-/* "Vize ve giriş" eklenince (24.12) uzun yazılı dillerde Cep rehberleri dar masaüstünde simgeye iner */
-@media (min-width:1024px){html[lang="es"] .hnav>a[data-s="rehberler"] span{display:none}html[lang="es"] .hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
+/* Geniş ekran menüsü beş başlık (25.12): ana iş logodan açılan ilk ekranda, Cep rehberleri ana sayfa kartında ve altbilgide */
+@media (min-width:1024px){.hnav>a:is([data-s="gezi"],[data-s="rehberler"]){display:none}}
+/* İspanyolcada beş yazı dar masaüstünde çubuğa sığmıyor: Araçlar simgeye iner (adı title ve aria-label'da) */
+@media (min-width:1024px) and (max-width:1279px){html[lang="es"] .hnav>a[data-s="araclar"] span{display:none}html[lang="es"] .hnav>a[data-s="araclar"] svg{display:block;width:20px;height:20px}}
 .tbtn .car{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
 .tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .tools{position:relative}
@@ -854,15 +852,15 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .tpanel a{font-size:16px;white-space:normal}
   body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 }
-/* Telefon menüsü (Tuna 25.12.2026): Yoldayız ayrı satır, altı kutu, sonra dokununca açılan başlıklar; kapalıyken tek ekran */
+/* Telefon menüsü (Tuna 25.12.2026): Gezimi kontrol et ayrı satır, altı kutu, sonra dokununca açılan başlıklar; kapalıyken tek ekran */
 #mtum{display:none}
 @media (max-width:1023px){
   .hnav>*{flex:none}
   body.navopen .hnav{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px}
   .hnav>a{border-radius:14px;font-size:16px;line-height:1.25;gap:10px;padding:10px 14px;min-height:56px;background:rgba(255,255,255,.09);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
   .hnav>a svg{flex:none}
-  .hnav>a[data-s="road-trip"]{grid-column:1/-1;min-height:64px;margin-bottom:6px;font:700 20px/1.2 var(--f-display)}
-  .hnav>a[data-s="road-trip"] svg{width:28px;height:28px}
+  .hnav>a[data-s="gezi"]{grid-column:1/-1;min-height:64px;margin-bottom:6px;font:700 20px/1.2 var(--f-display)}
+  .hnav>a[data-s="gezi"] svg{width:28px;height:28px}
   body.navopen .mfoot{grid-column:1/-1;margin-top:4px!important;padding-block:12px!important}
   body.navopen #mtum{display:block;grid-column:1/-1;margin-top:8px}
   #mtum details{border-bottom:1px solid rgba(255,255,255,.18)}
@@ -876,16 +874,20 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   #mtum .mdz{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 0;padding-inline:4px}
 }
 @media (min-width:640px) and (max-width:1023px){body.navopen .hnav{grid-template-columns:repeat(3,1fr)}}
-/* Yoldayız eklenince uzun pasaport adıyla sığmayan diller: son sıradaki öğeler simgeye iner (adı title ve aria-label'da) */
-@media (min-width:1024px){html:is([lang="it"],[lang="de"]) .hnav>a[data-s="araclar"] span,html[lang="ru"] .hnav>a[data-s="rehberler"] span{display:none}html:is([lang="it"],[lang="de"]) .hnav>a[data-s="araclar"] svg,html[lang="ru"] .hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
-@media (min-width:1024px) and (max-width:1279px){.hnav>a[data-s="rehberler"] span{display:none}.hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
-/* Ana sayfada formun hemen altında Yoldayız düğmesi */
-.gdyol{margin:14px 0 0;display:flex;justify-content:center}
-.gdyol a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px;border-radius:999px;background:color-mix(in srgb,var(--head) 12%,transparent);border:1px solid color-mix(in srgb,var(--head) 45%,transparent);color:var(--head);text-decoration:none;font:500 15px/1.3 var(--f-body);text-align:start}
-.gdyol a:hover{background:color-mix(in srgb,var(--head) 20%,transparent)}
-.gdyol a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
-.gdyol svg{flex:none;width:24px;height:24px}.gdyol .arrow{width:18px;height:18px}[dir="rtl"] .gdyol .arrow{transform:scaleX(-1)}
-.gdyol b{margin-inline-end:6px}
+/* Ana sayfa (25.12.2026): şehir düğmeleri ve yolda üç kart */
+.hsec{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hsec a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
+.hsec a.t{background:var(--navy);color:#fff}.hsec a:hover{text-decoration:underline}
+.hkart{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hkart li{margin:0;padding:0}
+.hkart a{display:flex;align-items:flex-start;gap:14px;height:100%;padding:20px;border-radius:24px;background:var(--surface);color:var(--ink)!important;text-decoration:none!important;box-shadow:var(--lift)}
+.hkart svg{flex:none;width:28px;height:28px;color:var(--link)}
+.hkart a>span{min-width:0;overflow-wrap:break-word}.hkart b{display:block;margin-bottom:4px;font:800 19px/1.25 var(--f-display)}.hkart span span{font-size:15px;line-height:1.45;color:var(--muted)}
+.hkart a:hover b{text-decoration:underline}
+:is(.hsec,.hkart) a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+@media (max-width:760px){.hkart{grid-template-columns:1fr;gap:10px}.hkart a{padding:16px}}
+@media (min-width:641px){body:has(.gdhero) .dests .dest:nth-child(n+7){display:none}}
+body:has(.gdhero):not(.navopen) .top .ppchip.none{display:none!important}
 /* Yoldayız bölümü ve konu başlıklı araç listesi: ana sayfa, araçlar sayfası */
 .yolb{display:flex;align-items:center;gap:16px;padding:22px 20px;border-radius:24px;background:#14314a;color:#fff!important;text-decoration:none!important;box-shadow:var(--lift)}
 .yolb .yoli{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#e0773a;color:#14202b}
@@ -1258,8 +1260,8 @@ body.statik #seoblok{padding-top:clamp(28px,4vw,48px)}
 body.navopen .hnav{background:var(--navy)!important}
 body.navopen .hnav>a,body.navopen .hnav .tbtn{border-radius:16px!important;color:#fff!important}
 body.navopen .hnav>a:hover{background:rgba(255,255,255,.1)!important}
-body.navopen .hnav>a[data-s="road-trip"]:not([aria-current]){background:#e0773a!important;color:#14202b!important}
-body.navopen #menu>a[data-s="road-trip"]:not([aria-current]) :is(span,svg){color:#14202b!important}
+body.navopen #menu>a[data-s="gezi"]{background:#e0773a!important;color:#14202b!important}
+body.navopen #menu>a[data-s="gezi"] :is(span,svg){color:#14202b!important}
 body.navopen .hnav>a[aria-current]{background:#fff!important;color:var(--navy)!important}
 body.navopen .hnav #mfoot,body.navopen .hnav .mfoot{color:#fff}
 /* Şehir başlığı: ülke sayfasıyla aynı geniş fotoğraf, ad alt kısımda */
@@ -1613,7 +1615,7 @@ body.mod #seoblok .crumbs,body.mod #seoblok nav{display:none}body.mod #seoblok h
 .top .brand .bsl{display:none}
 .top .hnav{gap:0}
 .top .hnav>a{padding:8px 7px;font-size:14.5px}
-@media (max-width:1279px){.top .hnav>a{padding-inline:6px}.top .hnav>a[data-s="rehberler"],.top .hnav>a[data-s="araclar"]{padding-inline:10px}}
+@media (max-width:1279px){.top .hnav>a{padding-inline:6px}.top .hnav>a[data-s="araclar"]{padding-inline:10px}}
 .top .pptur{width:44px;padding:0;justify-content:center;font-size:0;gap:0}
 .top .pptur>:not(.pp):not(select){display:none!important}
 /* Arama kutusunun yazısı kesik kalıyordu: büyüteç düğmesi */
@@ -1799,8 +1801,7 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
 }
 @media (max-width:899px){
  .hero.hq.gdhero{padding-top:384px!important}
- .hero.hq.gdhero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}.hero.hq.gdhero .lede{font-size:16px;line-height:1.45}
- .hero.hq.gdhero .hello:not(:has(svg)){display:none}
+ .hero.hq.gdhero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}.hero.hq.gdhero h1:is(:lang(zh),:lang(ja)){word-break:keep-all}.hero.hq.gdhero .lede{font-size:16px;line-height:1.45}
  body:has(.gdhero):not(.navopen) .top .ppchip{display:none!important}
 }
 @media (max-width:359px){.gdf{padding:12px}.gdk{padding-inline:10px}.gdf .gdk input[type=date]{font-size:15px}}

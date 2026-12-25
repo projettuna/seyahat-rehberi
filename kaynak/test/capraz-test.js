@@ -8,6 +8,7 @@
 //
 // KURALLAR (kod → anlam):
 //  K1 kart-rozet     Pasaport seçiliyken her ülke kartında/satırında görünür bir durum rozeti vardır (veri yoksa "henüz doğrulanmadı").
+//                     Ana sayfada geniş ekranda gizli duran 7. ve sonraki kartlar sayılmaz (25.12); telefonda hepsi görünür ve sınanır.
 //  K2 kendi-ulke     Seçili pasaportun ülkesi listede rozetsiz çıkmaz; "kendi ülkeniz" diye işaretlidir.
 //  K3 turkiye-hedef  Yabancı pasaportta Türkiye de öne çıkan hedefler arasındadır.
 //  K4 rozet-tutarli  Ana sayfa kartındaki durum, ülke sayfasındaki durumla aynıdır.
@@ -107,7 +108,7 @@ const OLC=()=>{
     if(t)return;if(e.matches('a,button')&&(e.querySelector('img,svg,input')||e.getAttribute('aria-label')||e.title))return;
     if(e.matches('dd')&&e.querySelector('a,img'))return;
     bos.push('boş <'+e.tagName.toLowerCase()+(e.id?' id="'+e.id+'"':'')+' class="'+(typeof e.className==='string'?e.className:'')+'">'+(e.getAttribute('href')?' → '+e.getAttribute('href'):''))});
-  const kart=[...document.querySelectorAll('.dests a.dest, #clist li a')].map(a=>{const p=a.querySelector('[data-dp]');return{href:a.getAttribute('href')||'',ad:((a.querySelector('b,span:not(.st):not(.vh):not(.dimg)')||{}).innerText||'').trim(),liste:!!a.closest('#clist'),iso:p?p.dataset.dp:'',rozet:p&&gorunur(p)?[...p.childNodes].filter(n=>!(n.classList&&n.classList.contains('vh'))).map(n=>n.textContent).join('').trim():null,sinif:p?p.className:'',yon:p?((p.querySelector('.vh')||{}).textContent||''):''}});
+  const kart=[...document.querySelectorAll('.dests a.dest, #clist li a')].filter(a=>!a.matches('.dest')||gorunur(a)).map(a=>{const p=a.querySelector('[data-dp]');return{href:a.getAttribute('href')||'',ad:((a.querySelector('b,span:not(.st):not(.vh):not(.dimg)')||{}).innerText||'').trim(),liste:!!a.closest('#clist'),iso:p?p.dataset.dp:'',rozet:p&&gorunur(p)?[...p.childNodes].filter(n=>!(n.classList&&n.classList.contains('vh'))).map(n=>n.textContent).join('').trim():null,sinif:p?p.className:'',yon:p?((p.querySelector('.vh')||{}).textContent||''):''}});
   const link=[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>h&&h[0]==='/'&&h[1]!=='/').map(h=>h.split('#')[0].split('?')[0]))];
   const gorsel=[...new Set([...document.querySelectorAll('img[src]')].map(i=>i.getAttribute('src')).filter(s=>s&&s[0]==='/'))];
   const kirikGorsel=[...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')&&gorunur(i)).map(i=>i.getAttribute('src'));

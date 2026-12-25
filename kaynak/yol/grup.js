@@ -93,7 +93,7 @@ const gBekle=()=>(G.uye||[]).filter(x=>!x.o).length;
 function gYaz(){const l=$("y-gl"),m=$("y-gm");const h=$("y-gh"),k=$("y-gk");if(l)l.innerHTML=gListe();if(h&&!hTam){h.innerHTML=gHar();hKur()}if(k&&!k.contains(document.activeElement)){const y=gKon();if(k.outerHTML!==y)k.outerHTML=y}if(m&&m.textContent!==gMsj)m.textContent=gMsj;const t=yd.querySelector('#y-tb [data-t="g"] small');if(t)t.textContent=gSat();gForms()}
 // ilk ekrandaki satır: bekleyen istek, gruptakiler ya da kısa açıklama
 // formun üstündeki satır: yol seçiliyse grup ekranını açar, değilse önce yolu ister (gIste)
-let gIste=0;const gForms=()=>{const n=$("ym-gs");if(n&&!gIste)n.textContent=gSat()};
+let gIste=0;const gForms=()=>{const n=$("ym-gs");const x=gSat();if(n&&!gIste)n.textContent=x===U.o_g2?"":x};
 function gAc(){gIste=1;if(sBul(S.a)&&sBul(S.b)&&S.a!==S.b){$("ym").requestSubmit();return}$("ym-gs").textContent=U.g_ilk;$(sBul(S.a)?"ym-b":"ym-a").focus()}
 const gSat=()=>{const u=(G.uye||[]).filter(x=>x.o);return gBekle()?U.g_kabul+" ("+nf(gBekle())+")":G.g&&u.length>1?u.map(x=>iz(x.a||U.g_okun)).join(VR):U.o_g2}
 function gCiz(){if(S.t==="g"&&!acil&&yd.open){const y=$("y-gay"),a=y&&y.open,f=document.activeElement&&document.activeElement.dataset,o=f&&f.g,k=f&&f.k,ad=$("y-gad");if(ad&&gMesgul===0&&!G.ad)G.ad=ad.value;ciz();if(a&&$("y-gay"))$("y-gay").open=true;if(o){const b=yd.querySelector(`[data-g="${o}"]${k?`[data-k="${k}"]`:""}`);if(b)b.focus({preventScroll:true})}}else gYaz()}

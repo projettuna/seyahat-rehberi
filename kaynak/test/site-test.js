@@ -189,18 +189,17 @@ async function ozellikler(b){
     await p.setViewportSize(vp);
     return kotu.length?kotu.join('\n'):true;
   });
-  await dene('Menü','Tasarım','Telefon menüsü kapalı başlıklarla tek ekrana sığıyor ve her özellik içinde (başlığa, sonra ada dokununca açılıyor); Yoldayız menünün en üstünde, ana sayfanın ilk ekranında ve kendi bölümünde; araç listesi kısa ve eksiksiz',async()=>{
+  await dene('Menü','Tasarım','Telefon menüsü kapalı başlıklarla tek ekrana sığıyor ve her özellik içinde (başlığa, sonra ada dokununca açılıyor); menünün ilk satırı ana iş (Gezimi kontrol et); ana sayfanın ilk ekranında tek iş, altında iki bölüm',async()=>{
     const kotu=[];const vp=p.viewportSize();await p.setViewportSize({width:390,height:844});
     for(const l of ALL){
       await p.goto(BASE+'/'+l+'/');
-      const y=await p.evaluate(()=>{const a=document.querySelector('.gdyol a');return a?Math.round(a.getBoundingClientRect().bottom+scrollY):9999;});
-      if(y>844)kotu.push(`${l}: Yoldayız düğmesi ilk ekranda değil (${y} px)`);
-      const al=await p.evaluate(()=>{const s=document.getElementById('harac'),v=new Set([...s.querySelectorAll('.agr a')].filter(a=>a.offsetHeight>=44).map(a=>a.pathname.split('/')[2]));
-        return {boy:Math.round(s.getBoundingClientRect().height),yok:ARAC3.map(a=>a[0]).filter(k=>k!=='road-trip'&&!v.has(k)),cift:v.has('road-trip'),yol:!!document.querySelector('#hyol h2')};});
-      if(al.boy>1300||al.yok.length||al.cift||!al.yol)kotu.push(`${l}: ana sayfa araç listesi ${al.boy} px, eksik: ${al.yok.join(', ')||'yok'}${al.cift?' · Yoldayız listede yineleniyor':''}${al.yol?'':' · Yoldayız bölümü yok'}`);
+      // 25.12 (Tuna, "Hepsini uygula"): ilk ekranda yalnız form ve tek bağlantı; altında iki bölüm; Yoldayız, cep rehberleri ve araçlar kart olarak durur
+      const al=await p.evaluate(()=>{const g=e=>e&&e.offsetHeight>=44&&getComputedStyle(e).visibility!=='hidden',yol=[...document.querySelectorAll('#hyol .hkart a')].filter(g).map(a=>a.pathname.split('/')[2]),b=document.querySelector('.gdgo').getBoundingClientRect();
+        return {dugme:Math.round(b.bottom+scrollY),ek:[...document.querySelectorAll('.gdhero :is(a,button)')].filter(e=>e.offsetHeight&&!e.closest('.gdf,#gdtek,.hcap,.yb')).length,bant:document.querySelectorAll('#view>.bandev').length,yok:['road-trip','rehberler','travel-tools'].filter(k=>!yol.includes(k)),sehir:document.querySelectorAll('#hcity a').length,h1:document.querySelectorAll('#view h1').length};});
+      if(al.dugme>720||al.ek!==1||al.bant!==2||al.yok.length||al.sehir<9||al.h1!==1)kotu.push(`${l}: ana sayfa ${JSON.stringify(al)}`);
       await p.click('#hburger');
       const mn=await p.evaluate(()=>{const e=document.getElementById('menu');return {boy:e.scrollHeight,ilk:e.querySelector('a').dataset.s};});
-      if(mn.boy>846||mn.ilk!=='road-trip')kotu.push(`${l}: kapalı menü ${mn.boy} px, ilk satır ${mn.ilk}`);
+      if(mn.boy>846||mn.ilk!=='gezi')kotu.push(`${l}: kapalı menü ${mn.boy} px, ilk satır ${mn.ilk}`);
       for(let i=0;i<await p.locator('#mtum details').count();i++){const d=p.locator('#mtum details').nth(i);await d.locator('summary').click();if(!await d.locator('a').first().isVisible())kotu.push(`${l}: menüde ${i+1}. başlık açılmıyor`);}
       await p.evaluate(()=>document.querySelectorAll('#mtum details').forEach(d=>{d.removeAttribute('name');d.open=true}));
       const x=await p.evaluate(()=>{const m=new Set([...document.querySelectorAll('#menu a')].filter(a=>a.offsetWidth).map(a=>a.pathname.split('/')[2]));

@@ -1,5 +1,5 @@
 {
-"_not": "Yoldayız servis araması: araç markası sayılan adlar, OpenStreetMap yazımları ve markanın ülke seçtiren resmî sitesi (yalnız açılıp bakılanlar, 25.12.2026). Zincir servisler (Bosch, Norauto, Euromaster) marka değildir.",
+"_not": "Yoldayız servis araması: araç markası sayılan adlar, OpenStreetMap yazımları ve markanın ülke seçtiren resmî sitesi (yalnız açılıp bakılanlar, 25.12.2026). Zincir servisler (Bosch, Norauto, Euromaster) marka değildir. ul: markanın o ülkedeki kendi servis ya da bayi arama sayfası; servis listesi açık veride bulunmayan markalar için (sayfa açılıp başlığı okunur).",
 "kontrol": "2026-12-25",
 "yazim": {
 "vw": "Volkswagen",
@@ -52,7 +52,10 @@
 "Chevrolet": {},
 "Chrysler": {},
 "Citroën": {
-"url": "https://www.citroen.com"
+"url": "https://www.citroen.com",
+"ul": {
+"TR": "https://www.citroen.com.tr/faydali-linkler/bayi-bul.html"
+}
 },
 "Cupra": {},
 "Dacia": {},
@@ -63,17 +66,32 @@
 "Ducati": {},
 "Ferrari": {},
 "Fiat": {
-"url": "https://www.fiat.com"
+"url": "https://www.fiat.com",
+"ul": {
+"TR": "https://www.fiat.com.tr/araclar/en-yakin-fiat"
+}
 },
-"Ford": {},
+"Ford": {
+"ul": {
+"TR": "https://www.ford.com.tr/ford-bayileri"
+}
+},
 "GasGas": {},
 "Geely": {},
 "Genesis": {},
 "Harley-Davidson": {},
 "Hero": {},
-"Honda": {},
+"Honda": {
+"ul": {
+"TR": "https://www.honda.com.tr/otomobil/bayiler-ve-servisler"
+}
+},
 "Husqvarna": {},
-"Hyundai": {},
+"Hyundai": {
+"ul": {
+"TR": "https://www.hyundai.com/tr/tr/yetkili-saticilar-ve-servisler.html"
+}
+},
 "Indian": {},
 "Ineos": {},
 "Infiniti": {},
@@ -87,7 +105,11 @@
 "Kawasaki": {
 "url": "https://www.kawasaki.eu"
 },
-"Kia": {},
+"Kia": {
+"ul": {
+"TR": "https://www.kia.com/tr/satis-merkezi/yetkili-servis-satici.html"
+}
+},
 "KTM": {
 "url": "https://www.ktm.com"
 },
@@ -115,7 +137,11 @@
 "Opel": {
 "url": "https://www.opel.com"
 },
-"Peugeot": {},
+"Peugeot": {
+"ul": {
+"TR": "https://www.peugeot.com.tr/hizli-erisim/bayi-arama.html"
+}
+},
 "Piaggio": {},
 "Polestar": {},
 "Porsche": {},
@@ -137,7 +163,11 @@
 },
 "SYM": {},
 "Tesla": {},
-"Togg": {},
+"Togg": {
+"ul": {
+"TR": "https://www.togg.com.tr/service-points"
+}
+},
 "Toyota": {
 "url": "https://www.toyota-europe.com"
 },

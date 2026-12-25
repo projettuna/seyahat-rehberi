@@ -1,11 +1,14 @@
 VeroTrip official roadworks and closures: sources and licences
 Every file is filtered to the roads in our route network, shortened and merged by VeroTrip; the original publishers do not endorse the result. Retrieval time: field "t" of each file.
 
+AT.json: Source: ASFINAG, https://contentportal.asfinag.at, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (motorways and expressways only; changes: slip road and hard shoulder works left out, fragments of one work merged, texts shortened, speed limits not shown)
 DE.json: Autobahn GmbH des Bundes, https://verkehr.autobahn.de (motorways only)
 ES.json: Dirección General de Tráfico (DGT), National Access Point, https://nap.dgt.es (without Catalonia and the Basque Country)
 FI.json: Source: Fintraffic / digitraffic.fi, license CC 4.0 BY, https://creativecommons.org/licenses/by/4.0/
 FR.json: Bison Futé, Directions interdépartementales des routes, Licence Ouverte 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/ (without toll motorways)
 LU.json: CITA, Administration des ponts et chaussées, CC0 1.0, https://data.public.lu
+LV.json: VSIA Latvijas Valsts ceļi, CC0 1.0, https://transportdata.gov.lv
 NL.json: NDW, CC0 1.0, https://opendata.ndw.nu
+SE.json: Trafikverket, CC0 1.0, https://data.trafikverket.se
 
 Publisher and want something changed or removed: hello@verotrip.com

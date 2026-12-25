@@ -28,7 +28,7 @@ site = lambda r: re.sub(r'[-_/.]', ' ', re.sub(r'^https?://(www\.)?', '', sade(r
 SPAM = re.compile(r'\+?\d[\d ()/-]{7,}\d|\b7\s*/\s*24\b|\b24\s*/\s*7\b|\b7\s*/\s*48\b')
 def temiz(ad, u):
     """Görünen ad: içindeki telefon numarası ve işaret kalabalığı gider; "HİZmetlerİ" gibi bozuk büyük harfler düzelir"""
-    a = SPAM.sub(' ', ad); a = re.sub(r'[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F®™✅⭐]', '', a); a = re.split(r'\s[|•]\s', a)[0]; a = re.sub(r'\s+', ' ', a).strip(' -–|,;:/*"\'')
+    a = SPAM.sub(' ', ad); a = re.sub(r'[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F®™✅⭐]', '', a); a = re.split(r'\s[|•]\s|/{2,}', a)[0] or a.replace('/', ' '); a = re.sub(r'\s+', ' ', a).strip(' -–|,;:/*"\'')
     if u == 'TR':
         d = lambda w: w[:1] + w[1:].replace('İ', 'i').replace('I', 'ı').lower()
         a = ' '.join(d(w) if re.search(r'[a-zçğıöşü][A-ZÇĞİÖŞÜ]', w) and not re.fullmatch(r'(?:Mc|Mac)?[A-Z][a-zçğıöşü]+(?:[A-Z][a-zçğıöşü]+)+', w) or re.search(r'[A-ZÇĞİÖŞÜ]{2,}[a-zçğıöşü]+[A-ZÇĞİÖŞÜ]|İ[a-z]+İ|^[A-ZÇĞİÖŞÜ]{2,}[a-zçğıöşü]{2,}$', w) else w for w in a.split(' '))

@@ -9,7 +9,7 @@
 
 Her ekim ve nisanda kaynaklar yeniden okunur: `gun` (o kış kapandığı görülen gün), aylar ve Silvretta'nın açılış yılı güncellenir, `GUN` (gecit.py) değiştirilir.
 
-`../yan` yeniden üretilince ağa yeni geçit girebilir: `python3 kaynak/yol/gecit/tara.py mevsim.json` mevsimlik kapalı olup listede bulunmayanları yazar (25.12.2026'da kalan dört kayıt listedeki geçitlerin uç parçaları ve yazın kapalı görünen bir yoldur).
+`../yan` yeniden üretilince ağa yeni geçit girebilir: `python3 kaynak/yol/gecit/tara.py mevsim.json` mevsimlik kapalı olup listede bulunmayanları yazar (25.12.2026'da kalan beş kayıt listedeki geçitlerin uç parçaları ve yazın kapalı görünen bir yoldur).
 
 Tünelli yollar kapalı sayılmaz: Gotthard, San Bernardino, Büyük Sankt Bernhard, Lærdal. Testte örnekleri vardır.
 Eksik: Norveç'in il yolları için resmî liste okunamadı (vegvesen.no buluttan açılmıyor), OSM'den gelenler "kapanabilir" diye yazılır.

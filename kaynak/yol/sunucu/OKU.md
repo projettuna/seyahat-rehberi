@@ -28,4 +28,4 @@ Adres boşken grup sekmesi, bekleme kutusu ve gizlilik bölümü görünmez, sun
 
 ## Silme
 
-15 dakikada bir temizlik: grup son günden sonra 12:00 UTC'de, paylaşılan yer süresi dolunca, ağ özeti 24 saatte, günlük sayı ve sayaçlar 48 saatte, ölçümler 365 günde silinir. D1 yedekleri (Time Travel) ücretsiz planda 7, ücretli planda 30 gündür; plan değişirse gizlilik metni de değişir.
+15 dakikada bir temizlik: grup son günün ertesi 09:30 UTC'de, paylaşılan yer süresi dolunca, ağ özeti 24 saatte, günlük sayı ve sayaçlar 48 saatte, ölçümler 365 günde silinir. D1 yedekleri (Time Travel) ücretsiz planda 7, ücretli planda 30 gündür; plan değişirse gizlilik metni de değişir.

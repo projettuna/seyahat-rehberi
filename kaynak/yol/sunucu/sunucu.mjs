@@ -9,8 +9,8 @@ const ozet = async s => b64(new Uint8Array(await crypto.subtle.digest("SHA-256",
 class Red extends Error { constructor(kod, ad) { super(ad); this.kod = kod; } }
 const metin = (x, en, ust, ad) => { if (typeof x !== "string" || x.length < en || x.length > ust || !/^[\w-]+$/.test(x)) throw new Red(400, ad); return x; };
 const gunYaz = t => new Date(t).toISOString().slice(0, 10);
-// Gezinin son günü (UTC) bittikten 12 saat sonra silinir: saat dilimi ne olursa olsun son gün bitmeden silinmez, UTC+11 ve batısında en geç 24 saat sonra silinmiş olur
-const bitis = son => { if (typeof son !== "string" || !/^\d{4}-\d\d-\d\d$/.test(son)) throw new Red(400, "son"); const t = Date.parse(son + "T00:00:00Z"); if (!(t >= Date.now() - 2 * GUN && t <= Date.now() + 61 * GUN) || gunYaz(t) !== son) throw new Red(400, "son"); return t + GUN + 12 * 36e5; };
+// Gezinin son günü (UTC) bittikten 9,5 saat sonra silinir: UTC+14'te bile yerel gün bittikten sonra 24 saat dolmadan silinmiş olur (temizlik 15 dakikada bir). UTC-9 ve doğusunda son gün bitmeden silinmez; yollar Avrupa ve Türkiye'dedir
+const bitis = son => { if (typeof son !== "string" || !/^\d{4}-\d\d-\d\d$/.test(son)) throw new Red(400, "son"); const t = Date.parse(son + "T00:00:00Z"); if (!(t >= Date.now() - 2 * GUN && t <= Date.now() + 61 * GUN) || gunYaz(t) !== son) throw new Red(400, "son"); return t + GUN + 9.5 * 36e5; };
 
 async function ag(env, istek) {
   const gun = gunYaz(Date.now());

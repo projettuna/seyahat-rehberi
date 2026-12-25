@@ -3,7 +3,7 @@
    Kayıt: localStorage vt-yol-grup = {g,u,t,k: grup, kur, son, ad, d: durum, uye: son bilinen liste, dav: açılan davet, sira: süren ölçüm, kuy: gönderilecek ölçümler} */
 const DUR=["y","m","s","v"],KPI=__KAPI__,EEA=AB.concat("NO","IS","LI","CH"),GK="vt-yol-grup";
 let G=oku(GK);if(!G||typeof G!=="object"||Array.isArray(G))G={};if(!Array.isArray(G.kuy))G.kuy=[];
-let SB=null,SBh=0,gMsj="",gMesgul=0,gEmin="",gNet=1,gZ=0,kMsj=null,kSec={},kKuy="",tikSay=0;
+let SB=null,SBh=0,sbIst=0,gMsj="",gMesgul=0,gEmin="",gNet=1,gZ=0,kMsj=null,kSec={},kKuy="",tikSay=0;
 const gSakla=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(x){kayitYok=1}};
 const b64=u=>btoa(String.fromCharCode.apply(null,u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),unb=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 const TE=new TextEncoder(),ozt=s=>crypto.subtle.digest("SHA-256",TE.encode(s)),anah=k=>ozt("vt-grup-sifre|"+k).then(h=>crypto.subtle.importKey("raw",h,"AES-GCM",false,["encrypt","decrypt"])),kanit=k=>ozt("vt-grup-katil|"+k).then(h=>b64(new Uint8Array(h)));
@@ -87,7 +87,7 @@ function gYaz(){const l=$("y-gl"),m=$("y-gm");const h=$("y-gh"),k=$("y-gk");if(l
 function gCiz(){if(S.t==="g"&&!acil&&yd.open){const y=$("y-gay"),a=y&&y.open,f=document.activeElement&&document.activeElement.dataset,o=f&&f.g,k=f&&f.k,ad=$("y-gad");if(ad&&gMesgul===0&&!G.ad)G.ad=ad.value;ciz();if(a&&$("y-gay"))$("y-gay").open=true;if(o){const b=yd.querySelector(`[data-g="${o}"]${k?`[data-k="${k}"]`:""}`);if(b)b.focus({preventScroll:true})}}else gYaz()}
 function gTik(q){const a=q.g,ist=(is,g)=>gIs(()=>api(is,Object.assign(kim(),g)).then(r=>{if(r.s!==200&&r.s!==404)gMsj=hataYaz(r.s);return tazele()}));
  if(a!=="cik"&&a!=="sil")gEmin="";
- if(a==="kur")gKur();else if(a==="katil")katil();else if(a==="davk"){delete G.dav;gMsj="";gSakla();ciz()}else if(a==="durum")durumYap(q.k);else if(a==="paylas")paylas();else if(a==="konac"){if(!navigator.geolocation)kH=U.kvyok;else{kH="";G.kon=Date.now()+q.k*36e5;gSakla();konAl()}gCiz()}else if(a==="konk"){konBit().then(gCiz);gCiz()}else if(a==="kabul")ist("kabul",{kim:q.k});else if(a==="ret"||a==="cikar")ist("cikar",{kim:q.k});
+ if(a==="kur")gKur();else if(a==="katil")katil();else if(a==="davk"){delete G.dav;gMsj="";gSakla();ciz()}else if(a==="durum")durumYap(q.k);else if(a==="paylas")paylas();else if(a==="sure"){sbIst=1;const v=$("y-kv");v.tabIndex=-1;v.focus({preventScroll:true});kYaz();sbAl()}else if(a==="konac"){if(!navigator.geolocation)kH=U.kvyok;else{kH="";G.kon=Date.now()+q.k*36e5;gSakla();konAl()}gCiz()}else if(a==="konk"){konBit().then(gCiz);gCiz()}else if(a==="kabul")ist("kabul",{kim:q.k});else if(a==="ret"||a==="cikar")ist("cikar",{kim:q.k});
  else if(a==="tarih"){const t=$("y-gtar"),ok=t.value>=yerelGun()&&t.value<=gunEk(60);t.setAttribute("aria-invalid",String(!ok));$("y-gtarh").textContent=ok?"":U.g_sonh;if(ok){const s=t.value;gIs(()=>api("tarih",Object.assign(kim(),{son:s})).then(r=>{if(r.s===200){G.son=s;gMsj=U.g_kayd;gSakla()}else gMsj=hataYaz(r.s)}))}}
  else if(a==="cik"||a==="sil"){if(G.onay&&gEmin!==a){gEmin=a;gCiz();return}gIs(()=>api(a,kim()).then(r=>{if(r.s===200||r.s===404)gBirak();else gMsj=hataYaz(r.s)}))}
  else if(a==="gir")sirayaGir(+q.k);else if(a==="gec")gecti(+q.k);else if(a==="vaz"){delete G.sira;gSakla();ciz()}else if(a==="kuyruk"){kKuy=q.k;ciz()}}
@@ -96,7 +96,8 @@ const kapilar=i=>{const a=R.ulke[i].i,b=R.ulke[i+1].i,p=R.sinir[i],u=k=>Math.hyp
 // kuyruk ayrımı yalnız sınırın bir yanı AB, AEA ya da İsviçre ise sorulur
 const kuyV=i=>EEA.indexOf(R.ulke[i].i)>=0||EEA.indexOf(R.ulke[i+1].i)>=0,kuyS=i=>!kuyV(i)?"diger":kKuy||(EEA.indexOf(S.pas)>=0?"ab":"diger");
 const kapiS=i=>{const l=kapilar(i),s=kSec[R.ulke[i].i+R.ulke[i+1].i];return l.indexOf(s)>=0?s:l[0]};
-function kDeger(k,y,s){const v=SB&&SB.k[[k,y,s,S.arac].join("|")];if(!SB||Date.now()-SB.a>9e5)return`<p>${e(SBh||navigator.onLine===false?U.k_net:U.k_yuk)}</p>`;if(!v)return`<p>${e(U.k_hic)}</p>`;return v.dk?`<p class="y-kd">${e(d(U.k_sure,{d:sureY(v.dk)}))}</p><p>${e(d(U.k_kac,{n:nf(v.n),z:once(v.z)}))}</p>`:`<p>${e(d(U.k_az,{n:nf(v.n)}))}</p>`}
+// süreler yalnız kişi düğmeye basınca alınır: özelliği kullanmayanın sunucuya hiç isteği gitmez
+function kDeger(k,y,s){if(!sbIst)return gDug("sure",U.k_gos);const v=SB&&SB.k[[k,y,s,S.arac].join("|")];if(!SB||Date.now()-SB.a>9e5)return`<p>${e(SBh||navigator.onLine===false?U.k_net:U.k_yuk)}</p>`;if(!v)return`<p>${e(U.k_hic)}</p>`;return v.dk?`<p class="y-kd">${e(d(U.k_sure,{d:sureY(v.dk)}))}</p><p>${e(d(U.k_kac,{n:nf(v.n),z:once(v.z)}))}</p>`:`<p>${e(d(U.k_az,{n:nf(v.n)}))}</p>`}
 function bekleme(i){const l=kapilar(i);if(!l.length)return"";const q=G.sira,b=R.ulke[i+1].i;
  if(q&&KPI[q.k]&&l.indexOf(q.k)>=0&&q.y===b)return`<div class="y-box w" id="y-kb"><b>${e(U.k_bas+IKI+KPI[q.k][4])}</b><p class="y-kd" id="y-ks">${e(d(U.k_sira,{d:sureY(Math.max(0,Math.floor((Date.now()-q.t)/6e4)))}))}</p><p>${e(d(U.k_bas2,{t:saat(q.t)}))}</p>${gDug("gec",d(U.s_gec,{u:ad(b)}),"go",`data-k="${i}"`)}${gDug("vaz",U.k_vaz)}</div>`;
  const k=kapiS(i),s=kuyS(i);
@@ -111,13 +112,13 @@ let olcM=0;
 function olcGonder(){if(olcM)return Promise.resolve();G.kuy=G.kuy.filter(x=>x&&Date.now()-x.t<864e5);const x=G.kuy[0];if(!x){gSakla();return Promise.resolve()}olcM=1;return api("olcum",{n:x.n,k:x.k,y:x.y,s:x.s,a:x.a,dk:x.dk,once:Math.max(0,Math.floor((Date.now()-x.t)/6e4))}).then(r=>{olcM=0;if(!r.s||r.s>=500)return;G.kuy=G.kuy.filter(y=>y.n!==x.n);gSakla();const k=$("y-kn");if(k&&kMsj)k.outerHTML=kNot();return olcGonder()})}
 function sbAl(){return api("sinir").then(r=>{if(r.s===200&&r.g&&r.g.k){SB={k:r.g.k,a:Date.now()};SBh=0}else SBh=1;kYaz()})}
 function kYaz(){const v=$("y-kv"),s=$("y-ks");if(v){const p=v.dataset.k.split("|"),h=kDeger(p[0],p[1],p[2]);if(v.innerHTML!==h)v.innerHTML=h}if(s&&G.sira)s.textContent=d(U.k_sira,{d:sureY(Math.max(0,Math.floor((Date.now()-G.sira.t)/6e4)))});
- const y=$("ym-sinir");if(y&&SB){const l=Object.keys(SB.k).filter(a=>SB.k[a].dk&&KPI[a.split("|")[0]]);y.hidden=!l.length;$("ym-sl").innerHTML=l.map(a=>{const p=a.split("|"),x=SB.k[a];return`<li><b>${e(KPI[p[0]][4])}</b> <span>${e(d(U.k_yon,{u:ad(p[1])})+VR+(p[2]==="ab"?U.k_ab:U.k_dig)+VR+(p[3]==="m"?U.mot:U.oto))}</span><strong>${e(sureY(x.dk))}</strong><small>${e(d(U.k_kac,{n:nf(x.n),z:once(x.z)}))}</small></li>`}).join("")}}
+ const y=$("ym-sinir"),yb=$("ym-sb");if(y&&yb){y.hidden=false;yb.hidden=!!sbIst;$("ym-sd").textContent=!sbIst?"":!SB?(SBh||navigator.onLine===false?U.k_net:U.k_yuk):Object.keys(SB.k).some(a=>SB.k[a].dk&&KPI[a.split("|")[0]])?"":U.k_bos}if(y&&SB){const l=Object.keys(SB.k).filter(a=>SB.k[a].dk&&KPI[a.split("|")[0]]);$("ym-sl").innerHTML=l.map(a=>{const p=a.split("|"),x=SB.k[a];return`<li><b>${e(KPI[p[0]][4])}</b> <span>${e(d(U.k_yon,{u:ad(p[1])})+VR+(p[2]==="ab"?U.k_ab:U.k_dig)+VR+(p[3]==="m"?U.mot:U.oto))}</span><strong>${e(sureY(x.dk))}</strong><small>${e(d(U.k_kac,{n:nf(x.n),z:once(x.z)}))}</small></li>`}).join("")}}
 yd.addEventListener("change",x=>{if(x.target.id==="y-kk"){kSec[x.target.dataset.c]=x.target.value;ciz();$("y-kk").focus({preventScroll:true})}});
 yd.addEventListener("input",x=>{if(x.target.id==="y-gad")G.ad=x.target.value;if(x.target.id==="y-g18")g18=x.target.checked});
 // ekran açıkken: grup sekmesinde 30 saniyede, öbür sekmelerde 2 dakikada bir; ekran kapalıyken hiç istek yok
 function grupTur(hep){if(!SRV||document.hidden)return;if(yd.open){kYaz();if(S.t==="g")gYaz()}if(navigator.onLine===false){gNet=0;gYaz();return}tikSay++;if(G.kuy.length)olcGonder();konTur();if(!yd.open&&!hep)return;
- if(hep||tikSay%4===0){sbAl();if(UYR)uyAl()}if(G.g&&!gMesgul&&(hep||S.t==="g"||tikSay%4===0))tazele().then(c=>{if(c)gCiz();else gYaz()})}
-function grupBasla(){if(!SRV)return;const a=davetAl();setInterval(grupTur,30000);document.addEventListener("visibilitychange",()=>grupTur(1));window.addEventListener("online",()=>grupTur(1));window.addEventListener("offline",()=>{gNet=0;gYaz()});
+ if(hep||tikSay%4===0){if(sbIst)sbAl();if(UYR)uyAl()}if(G.g&&!gMesgul&&(hep||S.t==="g"||tikSay%4===0))tazele().then(c=>{if(c)gCiz();else gYaz()})}
+function grupBasla(){if(!SRV)return;$("ym-sb").addEventListener("click",()=>{sbIst=1;const v=$("ym-sd");v.focus({preventScroll:true});kYaz();sbAl()});kYaz();const a=davetAl();setInterval(grupTur,30000);document.addEventListener("visibilitychange",()=>grupTur(1));window.addEventListener("online",()=>grupTur(1));window.addEventListener("offline",()=>{gNet=0;gYaz()});
  // sayfa açıkken yeni bir davet bağlantısına basılırsa
  window.addEventListener("hashchange",()=>{if(/^#g=/.test(location.hash)){window.vtDavet=location.hash;history.replaceState(history.state,"",location.pathname+location.search);if(davetAl()){form();ac();grupTur(1)}}});grupTur(1);return a}
 /* haritaya eklenenler: grup sekmesinde numaralı arkadaşlar, iki sekmede de yol uyarıları. Üst üste gelen numaralar yana kaydırılır */

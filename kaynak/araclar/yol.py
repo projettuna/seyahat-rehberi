@@ -243,7 +243,7 @@ for i, l in enumerate(D11):
 <div><label for="ym-tar">{e(f["tar"])}</label><input type="date" id="ym-tar" aria-describedby="ym-tarh"><p id="ym-tarh" class="kotu" role="alert"></p></div>
 <details><summary>{e(f["fazla"])}</summary><div><label for="ym-pl">{e(f["pl"])}</label><select id="ym-pl"></select></div><div><label for="ym-eh">{e(f["eh"])}</label><select id="ym-eh"></select></div><label id="ym-ok" class="ym-kt"><input type="checkbox" id="ym-otur"> {e(f["otur"])}</label></details>
 <button type="submit" id="ym-git" class="ana" disabled>{e(f["git"])}</button><p id="ym-durum" class="kotu" role="alert"></p><p id="ym-yuk" class="not" role="status">{e(f["yuk"])}</p><noscript><p class="kotu">{e(f["betik"])}</p></noscript><p class="not">{e(f["giz"])}</p></form>
-<section id="ym-sinir" hidden><h2>{e(t["liste"]["b"])}</h2><p>{e(t["liste"]["t"])}</p><ul id="ym-sl"></ul></section>
+<section id="ym-sinir" hidden><h2>{e(t["liste"]["b"])}</h2><p>{e(t["liste"]["t"])}</p><button type="button" id="ym-sb" class="ana">{e(t["u"]["k_gos"])}</button><p id="ym-sd" role="status" tabindex="-1"></p><ul id="ym-sl"></ul></section>
 {sss_html(t["sssb"], t["sss"], KAYNAK_AD[l])}
 <dialog id="yd" aria-labelledby="y-bas"><div id="y-kay"><header class="y-top"><button type="button" class="y-x" data-a="cik" aria-label="{e(t["u"]["geri"])}">×</button><div><strong id="y-bas" class="y-h1"></strong><small id="y-alt"></small></div><button type="button" id="y-acil" data-a="acil">{e(t["u"]["acil"])}</button></header><div id="y-m"></div><nav class="y-tabs"><div id="y-tb"></div></nav></div></dialog>
 <script>{b}</script>'''

@@ -301,9 +301,11 @@ function ac(){R=rotaKur();if(!R)return false;skTaze();durakYukle();clYukle();if(
 // kayıtlı yol yeniden açılınca sokak bellekte yoktur: ekran merkezden hesapla açılır, adres bulununca bir kez düzeltilir (ülke sırası değişiyorsa ilk ekrana dönmeden dokunulmaz)
 function skTaze(){if(!skIzin)return;const k=yolKim();skGeri().then(skAdres).then(c=>{if(!c||!R||yolKim()!==k)return;const y=rotaKur();if(!y||S.i&&y.ulke.map(x=>x.i).join()!==R.ulke.map(x=>x.i).join())return;R=y;if(S.i>=R.ulke.length)S.i=0;durakYukle();clYukle();if(yd.open&&!acil)ciz()})}
 const acikMi=()=>!!(history.state&&history.state.vtYol);
-function kapat(){if(yd.open){hTam=0;yd.close()}}
+// "close" olayı geç gelir: imleç hemen taşınır, o arada kutuya dokunanın imleci sonradan alınmaz
+let kpOdak=0;const gitOdak=()=>$("ym-git").focus({preventScroll:true});
+function kapat(){if(yd.open){hTam=0;kpOdak=1;yd.close();gitOdak()}}
 // geri tuşu ekranı kapatır, yenileyince aynı yerde açılır (adrese # eklenmez: site bilmediği #adresleri yönlendirir)
-yd.addEventListener("close",()=>{if(acikMi())history.back();devam();$("ym-git").focus({preventScroll:true})});
+yd.addEventListener("close",()=>{if(acikMi())history.back();devam();if(!kpOdak)gitOdak();kpOdak=0});
 window.addEventListener("popstate",()=>{if(!acikMi()){if(yd.open&&(hTam||acil||S.t!=="o")){history.pushState({vtYol:1},"");if(hTam)hKucult();else if(acil){acil=0;ciz();ust()}else ozet()}else kapat()}else if(!yd.open&&A)ac()});
 function devam(){const a=sBul(S.a),b=sBul(S.b),k=$("ym-devam");k.hidden=!(a&&b&&S.git);if(a&&b)k.querySelector("button").textContent=d(U.devam,{a:a.ad,b:b.ad})}
 function nerede(){const y=$("y-nere");if(!navigator.geolocation){y.textContent=U.kvyok;return}y.textContent=U.ariyor;navigator.geolocation.getCurrentPosition(p=>{const q=[p.coords.longitude,p.coords.latitude],z=ulkeBul(q),su=R.ulke[S.i].i;let c=z.c;if(c&&c!==su&&z.y.indexOf(su)>=0){z.y=z.y.filter(k=>k!==su).concat(c);c=su}else if(c&&!R.ulke.some(k=>k.i===c)){const k=z.y.find(k=>R.ulke.some(x=>x.i===k));if(k){z.y=z.y.filter(x=>x!==k).concat(c);c=k}}const yz=z.y.length?d(U.nersin,{u:ad(c),v:ad(z.y[z.y.length-1])}):"";yer={p:q,t:p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)};const i=R.ulke.findIndex((x,j)=>x.i===c&&j>=S.i),j=i<0?R.ulke.findIndex(x=>x.i===c):i;if(j>=0){S.i=j;ciz();ust();$("y-nere").textContent=yz||d(U.neroku,{u:ad(c)})}else{ciz();$("y-nere").textContent=c?yz||d(U.nerdis,{u:ad(c)}):U.neryok}},()=>{$("y-nere").textContent=U.kvhata},{enableHighAccuracy:true,timeout:15000})}

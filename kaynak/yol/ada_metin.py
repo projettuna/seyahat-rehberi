@@ -1,12 +1,12 @@
 """Yoldayız: adalar ve feribot metinleri (tr, en; dokuz dil kaynak/araclar/ceviri/). yol.py okur."""
 U = {'tr': dict(
     ryok="Bu iki yer arasında kara yolu ya da araba alan feribot bulamadık.",
-    ferv="Bu sayı yalnız kara yoludur; deniz yolu aşağıda ayrı yazar.",
-    f_km="{a} – {b}: denizde yaklaşık {k} km",
-    f_km0="Denizde yaklaşık {k} km",
+    ferv="Bu sayı yalnız kara yoludur; feribot yolu aşağıda ayrı yazar.",
+    f_km="{a} – {b}: feribotla yaklaşık {k} km",
+    f_km0="Feribotla yaklaşık {k} km",
     f_bel="Bu hattın araba aldığını doğrulayamadık.",
     f_cok="Bu yolda {n} feribot var; aralarındaki bekleme süresini hesaba katın.",
-    f_not="Deniz mesafesini açık haritadaki feribot hattından ölçtük, toplam kilometreye katmadık. Hattın bu tarihte çalışıp çalışmadığını, fiyatını ve aracınızı alıp almadığını şirkete sorun. Bazı hatlar yalnız yazın çalışır, bazılarında araç yeri azdır.",
+    f_not="Feribotla gidilen mesafeyi açık haritadaki hattan ölçtük, toplam kilometreye katmadık. Hattın bu tarihte çalışıp çalışmadığını, fiyatını ve aracınızı alıp almadığını şirkete sorun. Bazı hatlar yalnız yazın çalışır, bazılarında araç yeri azdır.",
     f_ada="Capri gibi bazı adalar yılın bir bölümünde dışarıdan gelen araçları almaz. Kuralı adanın belediyesinden öğrenin.",
     y_kk="Kıbrıs’ın kuzeyi ile güneyi arasında araçla geçilen kapılar var, ama bu yolu henüz hesaplamıyoruz.",
     r_ada="Adalarda ve Monako’da yola yakın yerleri gösteririz; yolun hangi tarafında olduklarını bilmiyoruz.",
@@ -18,15 +18,15 @@ U = {'tr': dict(
     f_bk="Bu hattın gemisi {t} tarihinden başlayarak yaklaşık altı hafta bakımda; bu sürede araba taşıyan sefer bulamadık.",
     at_uc="Azor Adaları ve Madeira’da paralı yol yok.",
     at_yak="Azor Adaları ve Madeira’nın kendi tavan fiyatı var, adadaki fiyat farklıdır.",
-    m_n1="Mesafeyi Natural Earth açık yol haritasından, adalarda ve Monako’da OpenStreetMap ile Overture Maps verisinden ölçtük. Yaklaşıktır, yol tarifi değildir. Deniz yolu kilometreye ve yakıta katılmaz."),
+    m_n1="Mesafeyi OpenStreetMap ile Overture Maps verisinden ve Natural Earth açık yol haritasından ölçtük. Yaklaşıktır, yol tarifi değildir. Feribot yolu kilometreye ve yakıta katılmaz."),
      'en': dict(
     ryok="We could not find a road or a car ferry between these two places.",
-    ferv="This is the road distance only; the sea crossing is listed separately below.",
-    f_km="{a} – {b}: about {k} km by sea",
-    f_km0="About {k} km by sea",
+    ferv="This is the road distance only; the ferry crossing is listed separately below.",
+    f_km="{a} – {b}: about {k} km by ferry",
+    f_km0="About {k} km by ferry",
     f_bel="We could not confirm that this line takes cars.",
     f_cok="This route has {n} ferries; allow for the waiting time between them.",
-    f_not="We measured the sea distance along the ferry line on the open map and did not add it to the total kilometres. Ask the company whether the line runs on your date, what it costs and whether it takes your vehicle. Some lines run only in summer and some have little room for vehicles.",
+    f_not="We measured the ferry distance along the line on the open map and did not add it to the total kilometres. Ask the company whether the line runs on your date, what it costs and whether it takes your vehicle. Some lines run only in summer and some have little room for vehicles.",
     f_ada="Some islands, such as Capri, do not admit visitors’ vehicles for part of the year. Check the rule with the island’s municipality.",
     y_kk="There are vehicle crossings between the north and the south of Cyprus, but we do not calculate this route yet.",
     r_ada="On the islands and in Monaco we show places close to the road; we do not know which side of the road they are on.",
@@ -38,9 +38,9 @@ U = {'tr': dict(
     f_bk="The ship on this line is in maintenance for about six weeks from {t}; we found no car crossing during that time.",
     at_uc="There are no toll roads in the Azores or Madeira.",
     at_yak="The Azores and Madeira set their own price caps, so prices on the islands differ.",
-    m_n1="We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.")}
+    m_n1="We measured the distance on OpenStreetMap and Overture Maps data and on the open Natural Earth road map. It is approximate and not a route description. The ferry crossing is not counted in the kilometres or the fuel.")}
 # "Hangi ülkeler var?" sorusunun cevabı ve feribot sorusu
 ULKE = {'tr': "Avrupa ve Türkiye: yaklaşık 99 bin şehir, ilçe, kasaba ve köy. Araba feribotuyla gidilen adalar da var. Azor Adaları ve Madeira’da ada içindeki yolları gösteririz; dışarıdan oraya araba feribotu bulamadık. Her ülkede her bilgi yok; kaydımız olmayan yerde henüz yok yazar, tahmin yazmayız.",
         'en': "Europe and Türkiye: about 99,000 cities, towns and villages, including islands you can reach by car ferry. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess."}
-SSS = {'tr': ("Yolda feribot varsa mesafe nasıl hesaplanıyor?", "Toplam kilometre yalnız kara yoludur. Deniz yolunu ayrı yazarız ve açık haritadaki feribot hattından ölçeriz; geminin gerçek yolu biraz farklı olabilir. Sefer günü, fiyat ve araç kuralı kaydımız yok, hattı işleten şirkete sorun."),
-       'en': ("How is the distance calculated if there is a ferry?", "The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.")}
+SSS = {'tr': ("Yolda feribot varsa mesafe nasıl hesaplanıyor?", "Toplam kilometre yalnız kara yoludur. Feribot yolunu ayrı yazarız ve açık haritadaki feribot hattından ölçeriz; geminin gerçek yolu biraz farklı olabilir. Sefer günü, fiyat ve araç kuralı kaydımız yok, hattı işleten şirkete sorun."),
+       'en': ("How is the distance calculated if there is a ferry?", "The total is the road distance only. We list the ferry crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.")}

@@ -57,7 +57,8 @@ function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if
 const YAN="/veri/yol/yan/",krH={};
 const krYer=k=>{const m=String(k).match(/@(-?[\d.]+),(-?[\d.]+)/);if(m)return[m[1]/100,m[2]/100];const i=SH.findIndex(x=>x.anahtar===k),s=i<0?null:A.s[i];if(s)return[A.d[2*s[1]]/100,A.d[2*s[1]+1]/100];const y=i<0?null:A.as[i-A.s.length];return y?[y[1]/100,y[2]/100]:null};
 function karoDosya(){if(!A.kr)return[];const a=krYer(S.a),b=krYer(S.b),s={},ek=(x,y)=>[-.25,.25].forEach(v=>[-.35,.35].forEach(w=>{const k=Math.floor(y+v)+"_"+Math.floor(x+w);if(A.kr.l.indexOf(" "+k+" ")>=0)s[YAN+k+".json"]=1}));if(!a||!b)return[];const u=Math.hypot((a[0]-b[0])*Math.cos(a[1]*Math.PI/180),a[1]-b[1])*111.2,n=u<150?Math.ceil(u/20):1;if(u>90)s[YAN+"ana.json"]=1;for(let i=0;i<=n;i++)ek(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n);return Object.keys(s)}
-function karoYukle(){const l=karoDosya().filter(x=>krH[x]!==2);if(!l.length)return null;return Promise.race([Promise.all(l.map(x=>dkAl(x).then(j=>j.g===A.kr.g?j:fetch(x,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})).then(j=>{if(j.g===A.kr.g&&krH[x]!==2){krH[x]=2;karoEkle(A,j)}}).catch(()=>0))),new Promise(t=>setTimeout(t,8000))])}
+/* dosyalar iniş sırasıyla değil, liste sırasıyla eklenir: eşit uzunluktaki iki yoldan internetsizken de aynısı seçilsin */
+function karoYukle(){const l=karoDosya().filter(x=>krH[x]!==2);if(!l.length)return null;const g=[];let gec=0;const koy=()=>l.forEach((x,i)=>{if(g[i]&&krH[x]!==2){krH[x]=2;karoEkle(A,g[i])}g[i]=0});return Promise.race([Promise.all(l.map((x,i)=>dkAl(x).then(j=>j.g===A.kr.g?j:fetch(x,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})).then(j=>{if(j.g===A.kr.g){g[i]=j;if(gec)koy()}}).catch(()=>0))).then(koy),new Promise(t=>setTimeout(()=>{gec=1;koy();t()},8000))])}
 const AV=L==="ar"?"، ":", ";
 const tamAd=s=>[s.ad,s.il&&nrm(s.il)!==nrm(s.ad)?s.il:"",ad(s.u)].filter(Boolean).join(AV);
 function oner(q){q=nrm(q);if(!q)return[];const w=q.split(" "),ds=SH.filter(s=>(s.sa+s.ua).indexOf(" "+q)>=0||w.every(k=>(s.sa+s.ua).indexOf(" "+k)>=0)),n=ds.filter(s=>w.some(k=>s.sa.indexOf(" "+k)>=0));
@@ -219,7 +220,7 @@ function iskele(p){let m=12,o="";const k=Math.cos(p[1]*Math.PI/180);if(Math.abs(
  (P||[]).forEach(x=>{if(x.z)bak(x.z[1]/100,x.z[2]/100,x.b*.5,()=>x.z[0])});SH.forEach(s=>{const q=A.as&&s.k>=A.s.length&&s.k<1e6?A.as[s.k-A.s.length]:null,z=q?[q[1],q[2]]:[A.d[2*A.s[s.k][1]],A.d[2*A.s[s.k][1]+1]];bak(z[0]/100,z[1]/100,6,()=>s.ad.replace(/ \(.*/,""))});return o}
 // kısa yolda 10 km'ye yuvarlamak yanıltır (Napoli–Capri: karada 2 km)
 const yuv=k=>nf(k<30?Math.max(1,Math.round(k)):Math.round(k/10)*10);
-const denK=k=>nf(k<9.95?Math.max(1,Math.round(k)):k<100?Math.round(k):Math.round(k/10)*10);
+const denK=k=>k<.95?nf(Math.max(.1,k),1):nf(k<9.95?Math.max(1,Math.round(k)):k<100?Math.round(k):Math.round(k/10)*10);
 function ferIc(){const l=gemi();if(R.fi!==P){R.fi=P;l.forEach(f=>{f.a=iskele(f.yol[0]);f.b=iskele(f.yol[f.yol.length-1])})}
  return`<b>${e(U.s_fer)}</b><ul class="y-fer">${l.map(f=>`<li>${e(f.a&&f.b&&f.a!==f.b?d(U.f_km,{a:f.a,b:f.b,k:denK(f.km)}):d(U.f_km0,{k:denK(f.km)}))}${f.bel?`. <strong>${e(U.f_bel)}</strong>`:""}${f.mev?`. <strong>${e(U.f_mev+(+S.tarih.slice(5,7)<6||+S.tarih.slice(5,7)>9?" "+U.f_mevd:""))}</strong>`:""}${f.sz?`. <strong>${e(d(f.sz[1]?U.f_sz:U.f_sz0,{a:gun(f.sz[0]),b:gun(f.sz[1]||f.sz[0])})+(sezonDisi(f.sz,S.tarih)?" "+U.f_mevd:""))}</strong>`:""}${f.bk&&S.tarih>=f.bk[0]&&S.tarih<=f.bk[1]?`. <strong>${e(d(U.f_bk,{t:gun(f.bk[0])}))}</strong>`:""}</li>`).join("")}</ul>${l.length>1?`<p>${e(d(U.f_cok,{n:nf(l.length)}))}</p>`:""}<p>${e(U.f_not)}${l.some(f=>f.from===f.to&&f.ek)?" "+e(U.f_ada):""}</p>`}
 const ferK=()=>{if(!gemi().length)return"";if(!P)yerYukle();return`<div class="y-box" id="y-fer">${ferIc()}</div>`};
@@ -294,12 +295,12 @@ __TRAFIK__
 const netKutu=()=>hazir===2?`<b>${e(U.n_ok)}</b><p>${e(U.n_ok2)}</p><details><summary>${e(U.n_iph)}</summary><p>${e(U.n_iph2)}</p></details>`:hazir===1?`<b>${e(U.n_bek)}</b>`:`<b>${e(U.n_yok)}</b><p>${e(U.n_yok2)}</p><button type="button" class="y-btn" data-a="kaydet">${e(U.n_btn)}</button>`;
 function netYaz(){const n=$("y-net");if(n){n.innerHTML=netKutu();n.className="y-box"+(hazir===2?" ok":"")}}
 function kaydet(){if(!("caches"in window)||!("serviceWorker"in navigator)){hazir=0;netYaz();return Promise.resolve()}if(hazir===1)return Promise.resolve();hazir=1;netYaz();
- const s={},DD=durakDosya(R||rotaKur()).concat(karoDosya());[location.pathname].concat(DOSYA,YERD,DD,clDosya(R||rotaKur()),Object.keys(V.u).map(c=>"/bayrak/"+c.toLowerCase()+".svg")).forEach(x=>s[x]=1);
+ const s={},DD=durakDosya(R||rotaKur()).concat(karoDosya()),DN=durakYan(DD);[location.pathname].concat(DOSYA,YERD,DD,DN,clDosya(R||rotaKur()),Object.keys(V.u).map(c=>"/bayrak/"+c.toLowerCase()+".svg")).forEach(x=>s[x]=1);
  document.querySelectorAll("script[src],link[rel=stylesheet],link[rel=icon],link[rel=manifest]").forEach(x=>{const h=x.src||x.href;if(h.indexOf(location.origin)===0)s[h.slice(location.origin.length)]=1});
  try{performance.getEntriesByType("resource").forEach(x=>{if(x.name.indexOf(location.origin+"/")===0&&!/\/(uyarilar\.json|pdf\/|sw\.js)/.test(x.name))s[x.name.slice(location.origin.length)]=1})}catch(x){}
  const zor=[location.pathname].concat(DOSYA,DD);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>0);
  return navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(()=>navigator.serviceWorker.ready).then(()=>caches.open("vt-yol")).then(k=>Promise.all(Object.keys(s).map(x=>fetch(x,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return k.put(x,r)}).catch(()=>k.match(x).then(m=>{if(!m&&zor.indexOf(x)>=0)throw 1})))))
-  .then(()=>caches.open("vt-yol")).then(k=>k.keys().then(l=>Promise.all(l.map(q=>{const y=new URL(q.url).pathname;return(y.indexOf(DY)===0||y.indexOf(YAN)===0)&&DD.indexOf(y)<0||y.indexOf(CY)===0&&!s[y]?k.delete(q):0}))))
+  .then(()=>caches.open("vt-yol")).then(k=>k.keys().then(l=>Promise.all(l.map(q=>{const y=new URL(q.url).pathname;return(y.indexOf(DY)===0||y.indexOf(YAN)===0)&&DD.indexOf(y)<0&&DN.indexOf(y)<0||y.indexOf(CY)===0&&!s[y]?k.delete(q):0}))))
   .then(()=>{hazir=2;try{localStorage.setItem("vt-yol-net",yerelGun())}catch(x){}netYaz()}).catch(()=>{hazir=0;netYaz()})}
 function netBak(){if(!("caches"in window))return Promise.resolve();return caches.open("vt-yol").then(k=>Promise.all([location.pathname].concat(DOSYA,S.git?durakDosya(rotaKur()).concat(karoDosya()):[]).map(x=>k.match(x)))).then(r=>{hazir=r.every(Boolean)?2:0}).catch(()=>{hazir=0})}
 /* ---- çerçeve ---- */

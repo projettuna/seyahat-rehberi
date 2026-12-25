@@ -1266,6 +1266,7 @@ body.navopen .hnav #mfoot,body.navopen .hnav .mfoot{color:#fff}
 .sthero{min-height:clamp(300px,32vw,440px)!important;display:flex;flex-direction:column;justify-content:flex-end}
 .sthero .stin{position:relative;z-index:1;padding-bottom:clamp(18px,2.4vw,32px)}
 .sthero .stin h1{font-size:clamp(2.4rem,5vw,3.8rem)!important;letter-spacing:-.025em}
+@media (max-width:640px){.sthero .stin h1.lg{font-size:clamp(24px,8vw,2.4rem)!important}.sthero .stin h1.xl{font-size:clamp(20px,6.2vw,2.4rem)!important}}
 .sthero .stin{width:100%;max-width:var(--w);margin-inline:auto!important;padding-inline:var(--gut);box-sizing:border-box;text-align:start}
 body.navopen .hnav>a[aria-current] svg{color:var(--navy)!important}
 /* PDF cep rehberi: sitenin tasarım diliyle (6.12, Tuna: "indirilen pdfleri de yeni şablona uygun hale getir").

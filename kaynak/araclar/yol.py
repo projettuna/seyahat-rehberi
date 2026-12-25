@@ -72,13 +72,14 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", "Europe and Türkiye: about 90,000 cities, towns and villages. Not every detail exists for every country; where we have no record it says so, and we never guess."),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, harita_metin as HM
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
 for l in ('tr', 'en'):
-    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['sss'].append(DM.SSS[l])
+    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['u'].update(HM.U[l]); T[l]['sss'].append(DM.SSS[l])
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
+for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
 T = tum(T)
 
 # Kaza cümlesi, ülkenin dilinde. Çevirileri biz yazdık (ana dili konuşanla teyit edilmedi: devir notunda açık madde).
@@ -232,7 +233,7 @@ for l in D11:
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
-JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read())
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__HARITA__', open(Y + 'harita.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read())
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):
@@ -246,10 +247,10 @@ for i, l in enumerate(D11):
 <div><span class="ym-et" id="ym-ar">{e(f["arac"])}</span><div class="ym-iki" role="group" aria-labelledby="ym-ar"><button type="button" data-arac="a" aria-pressed="true">{e(f["oto"])}</button><button type="button" data-arac="m" aria-pressed="false">{e(f["mot"])}</button></div></div>
 <div><label for="ym-tar">{e(f["tar"])}</label><input type="date" id="ym-tar" aria-describedby="ym-tarh"><p id="ym-tarh" class="kotu" role="alert"></p></div>
 <details><summary>{e(f["fazla"])}</summary><div><label for="ym-pl">{e(f["pl"])}</label><select id="ym-pl"></select></div><div><label for="ym-eh">{e(f["eh"])}</label><select id="ym-eh"></select></div><label id="ym-ok" class="ym-kt"><input type="checkbox" id="ym-otur"> {e(f["otur"])}</label></details>
-<button type="submit" id="ym-git" class="ana" disabled>{e(f["git"])}</button><p id="ym-durum" class="kotu" role="alert"></p><p id="ym-yuk" class="not" role="status">{e(f["yuk"])}</p><noscript><p class="kotu">{e(f["betik"])}</p></noscript><p class="not">{e(f["giz"])}</p></form>
+<button type="submit" id="ym-git" class="ana" disabled>{e(f["git"])}</button><p id="ym-durum" class="kotu" role="alert"></p><p id="ym-yuk" class="not" role="status">{e(f["yuk"])}</p><noscript><p class="kotu">{e(f["betik"])}</p></noscript><p class="not">{e(f["giz"])} {e(f["hrt"])}</p></form>
 <section id="ym-sinir" hidden><h2>{e(t["liste"]["b"])}</h2><p>{e(t["liste"]["t"])}</p><button type="button" id="ym-sb" class="ana">{e(t["u"]["k_gos"])}</button><p id="ym-sd" role="status" tabindex="-1"></p><ul id="ym-sl"></ul></section>
 {sss_html(t["sssb"], t["sss"], KAYNAK_AD[l])}
-<dialog id="yd" aria-labelledby="y-bas"><div id="y-kay"><header class="y-top"><button type="button" class="y-x" data-a="cik" aria-label="{e(t["u"]["geri"])}">×</button><div><strong id="y-bas" class="y-h1"></strong><small id="y-alt"></small></div><button type="button" id="y-acil" data-a="acil">{e(t["u"]["acil"])}</button></header><div id="y-m"></div><nav class="y-tabs"><div id="y-tb"></div></nav></div></dialog>
+<dialog id="yd" aria-labelledby="y-bas"><div id="y-kay"><header class="y-top"><button type="button" class="y-x" id="y-geri" data-a="cik" aria-label="{e(t["u"]["geri"])}">×</button><div><strong id="y-bas" class="y-h1"></strong><small id="y-alt"></small></div><button type="button" id="y-acil" data-a="acil">{e(t["u"]["acil"])}</button></header><div id="y-m"></div></div></dialog>
 <script>{b}</script>'''
     sayfa(R, l, SLUG, t, govde, [faq_ld(t['sss'])])
     if SRV:  # CSP: sunucu adresi yalnız bu sayfada açılır, sitenin geri kalanı ona istek gönderemez. Konum görünen bu sayfada Google Analytics hiç yüklenmez

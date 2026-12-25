@@ -2315,5 +2315,19 @@
 "Most charging stations in Germany, France and the Netherlands come from official lists, retrieved on {t} and shortened: Bundesnetzagentur.de (CC BY 4.0), transport.data.gouv.fr (Licence Ouverte 2.0) and NDW. The lists do not show whether a station is free or working.": "德国、法国和荷兰的大多数充电站来自官方名单（获取日期 {t}，有删减）：Bundesnetzagentur.de（CC BY 4.0）、transport.data.gouv.fr（Licence Ouverte 2.0）和 NDW。名单不显示充电站当前是否空闲或可用。",
 "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information. Border waiting times appear once we have enough reports from our users.": "不是。它显示您途经的国家和大致距离，不提供逐街导航。部分国家会列出官方公布的道路施工和封闭信息；不提供实时路况。用户的测量数据足够时，会显示边境等待时间。",
 "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information.": "不是。它显示您途经的国家和大致距离，不提供逐街导航。部分国家会列出官方公布的道路施工和封闭信息；不提供实时路况。",
-"They come from the open map made by OpenStreetMap volunteers and from the open data of Overture Maps, and for some countries from official charging station lists; the Stops screen shows the date of each copy. We work out which side of the road a stop is on from the real road lines. Prices, opening hours and free spaces can change, and some places may be missing from the map.": "来自 OpenStreetMap 志愿者制作的开放地图和 Overture Maps 的开放数据，部分国家还使用官方充电站名单；停靠点页面会显示每份副本的日期。停靠点位于道路哪一侧，由我们根据真实道路线条自行计算。价格、营业时间和空位可能会变化，地图上也可能缺少某些地点。"
+"They come from the open map made by OpenStreetMap volunteers and from the open data of Overture Maps, and for some countries from official charging station lists; the Stops screen shows the date of each copy. We work out which side of the road a stop is on from the real road lines. Prices, opening hours and free spaces can change, and some places may be missing from the map.": "来自 OpenStreetMap 志愿者制作的开放地图和 Overture Maps 的开放数据，部分国家还使用官方充电站名单；停靠点页面会显示每份副本的日期。停靠点位于道路哪一侧，由我们根据真实道路线条自行计算。价格、营业时间和空位可能会变化，地图上也可能缺少某些地点。",
+"Map images come from OpenStreetMap.": "地图图像来自 OpenStreetMap。",
+"Enlarge the map": "放大地图",
+"Make the map smaller": "缩小地图",
+"Offline drawing. Streets appear when you have internet.": "离线示意图。有网络时会显示街道。",
+"Show the street map": "显示街道地图",
+"The map images come from OpenStreetMap. If you open the map, the area you look at and your IP address go there; this can reveal roughly where you are.": "地图图像来自 OpenStreetMap。打开地图后，您查看的区域和您的 IP 地址会发送到那里，这可能会透露您的大致位置。",
+"Back to the route overview": "返回路线概览",
+"Country by country": "逐国查看",
+"Speed limits, charges, rules and border": "限速、收费、规定和边境",
+"See who is driving and who is on a break": "查看谁在开车、谁在休息",
+"Speed limit details": "限速详情",
+"{k} m from the road": "距道路 {k} 米",
+"{k} km from the road": "距道路 {k} 公里",
+"Distances are in a straight line.": "距离均为直线距离。"
 }

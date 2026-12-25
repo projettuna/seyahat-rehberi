@@ -1,0 +1,228 @@
+{
+ "iso": "AL",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 40,
+   "kirsal": 80,
+   "ekspres": 90,
+   "otoyol": 110
+  },
+  "moto": {
+   "sehir": 40,
+   "kirsal": 80,
+   "ekspres": 90,
+   "otoyol": 110
+  },
+  "not": {
+   "tr": "Yeni bazı otoyol kesimlerinde 130, levhaya bakın. Ehliyeti iki yıldan yeni olanlarda şehir dışı 80, otoyol 90.",
+   "en": "Some newer motorway sections allow 130; follow the signs. With under two years' experience: 80 outside towns, 90 on motorways."
+  },
+  "kaynak": {
+   "ad": "ANWB: Arnavutluk",
+   "url": "https://www.anwb.nl/vakantie/albanie/reisvoorbereiding/verkeersregels"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "A1 (Rruga e Kombit) üzerindeki Kalimash tüneli, Thumanë–Kashar yolu ve Llogara tüneli ücretli. Vinyet yok.",
+   "en": "The Kalimash tunnel on the A1 (Rruga e Kombit), the Thumanë–Kashar road and the Llogara tunnel are tolled. There is no vignette."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Arnavutluk",
+   "url": "https://www.oeamtc.at/laenderinfo/albanien/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "rruga-e-kombit",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Milot–Morinë (Kosova sınırı), Kalimash tüneli dahil",
+    "en": "A1 Milot–Morinë (Kosovo border), including the Kalimash tunnel"
+   },
+   "arac": {
+    "araba": 5,
+    "moto": 2.5
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "ÖAMTC: Arnavutluk",
+    "url": "https://www.oeamtc.at/laenderinfo/albanien/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "thumane-kashar",
+   "tur": "gise",
+   "ad": {
+    "tr": "Thumanë–Kashar otoyolu",
+    "en": "Thumanë–Kashar motorway"
+   },
+   "arac": {
+    "araba": 250,
+    "moto": 170
+   },
+   "birim": "ALL",
+   "kaynak": {
+    "ad": "Tolls.eu: Arnavutluk",
+    "url": "https://www.tolls.eu/albania"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "llogara",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Llogara Tüneli",
+    "en": "Llogara Tunnel"
+   },
+   "arac": {
+    "araba": 250,
+    "moto": 100
+   },
+   "birim": "ALL",
+   "kaynak": {
+    "ad": "Tolls.eu: Arnavutluk",
+    "url": "https://www.tolls.eu/albania"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Arnavutluk",
+   "url": "https://www.oeamtc.at/laenderinfo/albanien/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "ANWB'ye göre yedek ampul de zorunlu; xenon ya da LED farda gerekmez.",
+   "en": "ANWB says spare bulbs are compulsory too, except with xenon or LED lights."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.1,
+  "kaynak": {
+   "ad": "Almanya Dışişleri Bakanlığı: Arnavutluk",
+   "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/albaniensicherheit-216248",
+   "sayfa_tarihi": "2026-12-15"
+  },
+  "kontrol": "2026-12-25",
+  "yeni": 0.0,
+  "metin": {
+   "tr": "Ehliyeti iki yıldan yeni olanlarda sınır sıfır.",
+   "en": "The limit is zero for anyone who has held a licence for under two years."
+  }
+ },
+ "kis": {
+  "metin": {
+   "tr": "Kış lastiği zorunlu değil ama 1 Kasım–30 Nisan arasında araçta kar zinciri bulunmalı.",
+   "en": "Winter tyres are not compulsory, but you must carry snow chains from 1 November to 30 April."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "ÖAMTC: Arnavutluk",
+   "url": "https://www.oeamtc.at/laenderinfo/albanien/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "yesil-kart",
+   "tur": "diger",
+   "metin": {
+    "tr": "Arnavutluk'u kapsayan yeşil kart (uluslararası trafik sigortası) zorunlu ve sınırda bakılır.",
+    "en": "A green card (international motor insurance) that covers Albania is compulsory and is checked at the border."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Almanya Dışişleri Bakanlığı: Arnavutluk",
+    "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/albaniensicherheit-216248",
+    "sayfa_tarihi": "2026-12-15"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "yeni-surucu-gece",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Ehliyeti iki yıldan yeni olanlar 24.00–06.00 arasında tek başına araç kullanamaz; yanlarında en az üç yıllık ehliyeti olan biri bulunmalı.",
+    "en": "Anyone who has held a licence for under two years may not drive alone between midnight and 6am; someone with at least three years' experience must be with them."
+   },
+   "ceza": {
+    "tr": "5.000–15.000 ALL ve ehliyetin bir ay geri alınması",
+    "en": "ALL 5,000–15,000 and a one-month licence suspension"
+   },
+   "ceza_kaynak": {
+    "ad": "Shqiptarja",
+    "url": "https://shqiptarja.com/lajm/hyjne-ne-fuqi-ndryshimet-e-kodit-rrugor-heqje-patente-nese-kapesh-2-here-i-dehur-ne-timon-kufizime-te-reja-per-shoferet-e-rinj-gjoba-me-te-larta"
+   },
+   "kaynak": {
+    "ad": "Slovenya hükümeti: Arnavutluk'ta yeni trafik kuralları",
+    "url": "https://www.gov.si/novice/2026-08-19-poostrene-kazni-za-prometne-prekrske-v-albaniji/",
+    "sayfa_tarihi": "2026-08-19"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

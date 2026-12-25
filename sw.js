@@ -4,12 +4,13 @@
 const SURUM = "__SURUM__";
 const CORE = ["/", "/uyari-motoru.js", "/site.webmanifest", "/pwa.js", "/marka/icon-192.png", "/marka/icon-512.png", "/marka/bildirim-rozet-96.png", "/veri/seyahatim.json", "/uyarilar.json"];
 const FONT = "vt-font";
+const YOL = "vt-yol"; // Yoldayız (/road-trip/): kullanıcının yola çıkmadan kaydettiği sayfa ve veriler; yeni sürümde silinmez
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SURUM).then(c => Promise.all(CORE.map(u => c.add(new Request(u, {cache: "reload"})).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM && k !== FONT).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM && k !== FONT && k !== YOL).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // Ağ öncelikli; ağ 5 sn içinde yanıt vermezse ya da hata verirse önbellek.
@@ -27,7 +28,7 @@ function networkFirst(req, fallback){
 }
 function staleWhileRevalidate(req, cacheName){
   return caches.open(cacheName).then(c => c.match(req).then(hit => {
-    const net = fetch(req).then(r => { if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone()); return r; }).catch(() => hit);
+    const net = fetch(req).then(r => { if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone()); return r; }).catch(() => hit || caches.match(req).then(r => r || Response.error()));
     return hit || net;
   }));
 }

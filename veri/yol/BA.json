@@ -1,0 +1,295 @@
+{
+ "iso": "BA",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Trafik Güvenliği Yasası md. 44",
+   "url": "https://bihamk.ba/assets/files/1767707983-zakon-o-osnovima-bezbjednosti-saobracaja-na-putevima-u-bih-sa-izmjenama-i-dopunama.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "A1 otoyolunun bazı kesimleri ve Sırp Cumhuriyeti'ndeki iki kesim gişeli, vinyet yok. Tutar gidilen yola ve araç sınıfına bağlı.",
+   "en": "Some sections of the A1 motorway and two sections in Republika Srpska have toll booths; there is no vignette. The amount depends on distance and vehicle class."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Bosna-Hersek",
+   "url": "https://www.oeamtc.at/laenderinfo/bosnien-und-herzegowina/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne ve takma aletleri",
+     "en": "Spare wheel and tools to fit it"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Bosna-Hersek",
+   "url": "https://www.oeamtc.at/laenderinfo/bosnien-und-herzegowina/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "3–5 m çekme halatı da zorunlu. Stepne yerine lastik tamir seti olur. Xenon ya da LED farlı araçta yedek ampul gerekmez.",
+   "en": "A tow rope of 3–5 m is compulsory too. A tyre repair kit may replace the spare wheel. Cars with xenon or LED lights do not need spare bulbs."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.3,
+  "yeni": 0.0,
+  "metin": {
+   "tr": "Ehliyeti üç yıldan yeni olanlarda ve 21 yaşından küçüklerde sınır sıfır.",
+   "en": "The limit is zero for anyone who has held a licence for under three years and for drivers under 21."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Bosna-Hersek",
+   "url": "https://www.oeamtc.at/laenderinfo/bosnien-und-herzegowina/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–1 Nisan arasında kış donanımı zorunlu: dört kış lastiği ya da en az 4 mm dişli yaz lastiği ve araçta zincir. Motosiklet muaf.",
+   "en": "Winter equipment is required from 1 November to 1 April: four winter tyres, or summer tyres with at least 4 mm of tread plus chains in the car. Motorcycles are exempt."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "BIHAMK",
+   "url": "https://bihamk.ba/spi/servisne-informacije/zimska-oprema"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "BIHAMK",
+    "url": "https://bihamk.ba/spi/servisne-informacije/saobracajni-propisi"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak ve emniyet kemeri takmamak cezalı. Tutarlar Mayıs 2026'da arttı.",
+    "en": "Holding a phone while driving and not wearing a seat belt are fined. The amounts rose in May 2026."
+   },
+   "ceza": {
+    "tr": "200–400 BAM",
+    "en": "BAM 200–400"
+   },
+   "kaynak": {
+    "ad": "Bosna-Hersek Resmî Gazetesi 35/26 (Saraybosna Kantonu İçişleri)",
+    "url": "https://mup.ks.gov.ba/sites/mup.ks.gov.ba/files/2026-05/Zakon%20o%20izmjenama%20i%20dopunama%20zakona%20o%20osnovama%20sigurnosti%20saobra%C4%87aja%20na%20putevima%20u%20BiH.pdf",
+    "sayfa_tarihi": "2026-05-19"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "gecis": [
+  {
+   "id": "a1-sarajevo-zenica",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Sarajevo sjever–Zenica sjever",
+    "en": "A1 Sarajevo sjever–Zenica sjever"
+   },
+   "arac": {
+    "araba": 8
+   },
+   "birim": "BAM",
+   "bas": "2026-11-01",
+   "kaynak": {
+    "ad": "Paragraf: A1 geçiş ücretleri",
+    "url": "https://www.paragraf.ba/dnevne-vijesti/03112026/03112026-vijest2.html",
+    "sayfa_tarihi": "2026-11-03"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-sarajevo-bradina",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Sarajevo zapad–Bradina",
+    "en": "A1 Sarajevo zapad–Bradina"
+   },
+   "arac": {
+    "araba": 4
+   },
+   "birim": "BAM",
+   "bas": "2026-11-01",
+   "kaynak": {
+    "ad": "Paragraf: A1 geçiş ücretleri",
+    "url": "https://www.paragraf.ba/dnevne-vijesti/03112026/03112026-vijest2.html",
+    "sayfa_tarihi": "2026-11-03"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-ljubuski-capljina",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Ljubuški–Čapljina",
+    "en": "A1 Ljubuški–Čapljina"
+   },
+   "arac": {
+    "araba": 2.5
+   },
+   "birim": "BAM",
+   "bas": "2026-11-01",
+   "kaynak": {
+    "ad": "Paragraf: A1 geçiş ücretleri",
+    "url": "https://www.paragraf.ba/dnevne-vijesti/03112026/03112026-vijest2.html",
+    "sayfa_tarihi": "2026-11-03"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-svilaj-odzak",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Svilaj–Odžak",
+    "en": "A1 Svilaj–Odžak"
+   },
+   "arac": {
+    "araba": 1.3
+   },
+   "birim": "BAM",
+   "bas": "2026-11-01",
+   "kaynak": {
+    "ad": "Paragraf: A1 geçiş ücretleri",
+    "url": "https://www.paragraf.ba/dnevne-vijesti/03112026/03112026-vijest2.html",
+    "sayfa_tarihi": "2026-11-03"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-medakovo-doboj",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Medakovo–Doboj jug",
+    "en": "A1 Medakovo–Doboj jug"
+   },
+   "arac": {
+    "araba": 0.9
+   },
+   "birim": "BAM",
+   "bas": "2026-11-01",
+   "kaynak": {
+    "ad": "Paragraf: A1 geçiş ücretleri",
+    "url": "https://www.paragraf.ba/dnevne-vijesti/03112026/03112026-vijest2.html",
+    "sayfa_tarihi": "2026-11-03"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "banja-luka-gradiska",
+   "tur": "gise",
+   "ad": {
+    "tr": "Banja Luka–Gradiška (Hırvatistan sınırı)",
+    "en": "Banja Luka–Gradiška (Croatian border)"
+   },
+   "arac": {
+    "araba": 3.5,
+    "moto": 1.75
+   },
+   "birim": "BAM",
+   "kaynak": {
+    "ad": "Tolls.eu: Bosna-Hersek",
+    "url": "https://www.tolls.eu/bosnia-and-herzegovina"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "banja-luka-doboj",
+   "tur": "gise",
+   "ad": {
+    "tr": "Banja Luka–Doboj",
+    "en": "Banja Luka–Doboj"
+   },
+   "arac": {
+    "araba": 7,
+    "moto": 3.5
+   },
+   "birim": "BAM",
+   "kaynak": {
+    "ad": "Tolls.eu: Bosna-Hersek",
+    "url": "https://www.tolls.eu/bosnia-and-herzegovina"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

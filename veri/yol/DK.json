@@ -1,0 +1,213 @@
+{
+ "iso": "DK",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Levha farklı bir sınır gösteriyorsa levha geçerli.",
+   "en": "Where a sign shows another limit, follow the sign."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/denmark/index_en.htm",
+   "sayfa_tarihi": "2025-04-24"
+  }
+ },
+ "gecis": [
+  {
+   "id": "storebaelt-2026",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Storebælt Köprüsü",
+    "en": "Great Belt Bridge (Storebælt)"
+   },
+   "arac": {
+    "araba": 235,
+    "moto": 125
+   },
+   "birim": "DKK",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Storebælt",
+    "url": "https://storebaelt.dk/en/prices/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "storebaelt-2027",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Storebælt Köprüsü",
+    "en": "Great Belt Bridge (Storebælt)"
+   },
+   "arac": {
+    "araba": 240,
+    "moto": 127
+   },
+   "birim": "DKK",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "kaynak": {
+    "ad": "Storebælt",
+    "url": "https://storebaelt.dk/en/prices/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "oresund-2026",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Øresund Köprüsü (Danimarka–İsveç)",
+    "en": "Øresund Bridge (Denmark–Sweden)"
+   },
+   "arac": {
+    "araba": 470,
+    "moto": 240
+   },
+   "birim": "DKK",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "konum": [
+    55.5706,
+    12.8494
+   ],
+   "kaynak": {
+    "ad": "Øresundsbron",
+    "url": "https://www.oresundsbron.com/en/prices"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "oresund-2027",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Øresund Köprüsü (Danimarka–İsveç)",
+    "en": "Øresund Bridge (Denmark–Sweden)"
+   },
+   "arac": {
+    "araba": 480,
+    "moto": 245
+   },
+   "birim": "DKK",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "konum": [
+    55.5706,
+    12.8494
+   ],
+   "kaynak": {
+    "ad": "Øresundsbron",
+    "url": "https://www.oresundsbron.com/en/prices"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/denmark/index_en.htm",
+   "sayfa_tarihi": "2025-04-24"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "metin": {
+   "tr": "Ehliyetini üç yıldan kısa süre önce alanlarda sınır 1 Temmuz 2025'ten beri 0,2 (FDM).",
+   "en": "For anyone who has held a licence for under three years, the limit has been 0.2 since 1 July 2025 (FDM)."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/denmark/index_en.htm",
+   "sayfa_tarihi": "2025-04-24"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız cezası aşım oranına göre hızla büyür ve yol çalışmasında iki katına çıkar.",
+    "en": "Speeding fines rise quickly with the percentage over the limit and double at roadworks."
+   },
+   "ceza": {
+    "tr": "50 km/sa yolda %20'nin altında aşım 1.200 DKK, %20–29 aşım 1.800 DKK, %30–39 aşım 3.000 DKK. 66 km/sa ve üstünde 1.000 DKK ek ödeme de var",
+    "en": "On a 50 km/h road: under 20% over DKK 1,200, 20–29% DKK 1,800, 30–39% DKK 3,000. From 66 km/h, a DKK 1,000 charge is added"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Politi",
+    "url": "https://politi.dk/-/media/mediefiler/landsdaekkende-dokumenter/service-og-tilladelser/boeder/bed-om-et-retsmoede/vejledende-boedetakster-ved-overtraedelse-af-faerdselsloven.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "cevre-dizel",
+   "tur": "cevre",
+   "metin": {
+    "tr": "1 Ocak 2011'den önce kaydedilmiş yabancı dizel araçlar, şehirlerdeki çevre bölgelerine girmeden önce kayıt yaptırmalı.",
+    "en": "Foreign diesel cars first registered before 1 January 2011 must be registered before entering low-emission zones in cities."
+   },
+   "ceza": {
+    "tr": "1.500 DKK (80 gün içinde belgeyle 1.000 DKK)",
+    "en": "DKK 1,500 (DKK 1,000 with proof within 80 days)"
+   },
+   "yabanci": true,
+   "al": "https://miljoezoner.dk/en/filter-registration/filter-registration/",
+   "kaynak": {
+    "ad": "Miljøzoner",
+    "url": "https://miljoezoner.dk/en/filter-registration/filter-registration/"
+   },
+   "kontrol": "2026-12-18"
+  },
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Danimarka",
+    "url": "https://www.oeamtc.at/laenderinfo/daenemark/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

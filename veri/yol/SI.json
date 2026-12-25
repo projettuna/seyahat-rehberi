@@ -1,0 +1,167 @@
+{
+ "iso": "SI",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/slovenia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Otoyol ve ekspres yolda plakaya bağlı e-vinyet gerekir. Yabancı plakalı araç da alır.",
+   "en": "Motorways and expressways need an e-vignette linked to your plate. Cars with foreign plates need one too."
+  },
+  "kaynak": {
+   "ad": "DARS",
+   "url": "https://evinjeta.dars.si/en"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne ve takma aletleri",
+     "en": "Spare wheel and tools to fit it"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/slovenia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Stepne yerine patlak lastikle yola devam etmeyi sağlayan bir donanım da olur.",
+   "en": "Instead of a spare wheel you may carry a device that lets you drive on with a damaged tyre."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.0,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/slovenia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "21 yaşından küçük sürücüde ve ehliyetin ilk 2 yılında sınır sıfır.",
+   "en": "The limit is zero for drivers under 21 and for the first 2 years after getting a licence."
+  }
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–15 Mart arasında ve öteki aylarda kış koşullarında kış donanımı zorunlu.",
+   "en": "Winter equipment is required from 15 November to 15 March, and in wintry conditions outside those dates."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/slovenia/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "vinyet",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyetsiz ya da yanlış plakayla otoyola çıkmak cezalı. Yabancı plakalı araca da uygulanır.",
+    "en": "Using a motorway without a vignette, or with the wrong plate on it, is fined. This applies to foreign plates too."
+   },
+   "ceza": {
+    "tr": "300 €",
+    "en": "€300"
+   },
+   "yabanci": true,
+   "al": "https://evinjeta.dars.si/en",
+   "kaynak": {
+    "ad": "DARS",
+    "url": "https://evinjeta.dars.si/en/toll-control"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/slovenia/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

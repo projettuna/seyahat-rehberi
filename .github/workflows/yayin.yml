@@ -43,6 +43,10 @@ jobs:
         with: { persist-credentials: false }
       - run: node kaynak/yayin/ad-hash.js   # ortak dosyalara özetli ad (app/vt.kaynak.js → app/vt.<özet>.js)
       - run: node kaynak/nobetci/guncellik.js --vize-kontrol-yaz   # pasaport sayfasındaki vize kontrol tarihi hedefin kendi son_kontrol'ünden
+      - name: Yakıt fiyatları   # yol sayfası; okunamazsa depodaki son bülten kalır, yayın durmaz
+        run: |
+          set -o pipefail
+          python3 kaynak/yol/yakit-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yakıt fiyatı yenilenemedi"
       - name: Sürümü yaz
         id: surum
         run: |

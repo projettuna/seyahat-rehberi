@@ -1,0 +1,224 @@
+{
+ "iso": "IT",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Yağmur ya da karda otoyolda 110, ana şehir dışı yolda 90. Ehliyetin ilk 3 yılında otoyolda 100, ana şehir dışı yolda 90.",
+   "en": "In rain or snow: 110 on motorways, 90 on main roads outside towns. For the first 3 years after getting a licence: 100 on motorways, 90 on main roads outside towns."
+  },
+  "kaynak": {
+   "ad": "Trafik Kanunu md. 142",
+   "url": "https://www.provincia.biella.it/sites/default/files/2022-05/art%20142%20cds.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyolların çoğunda gişe var, vinyet yok. A33 (Asti–Cuneo) ile Milano çevresindeki A36, A59 ve A60'ta gişe yok, A21'in bir bölümünde de gişesiz geçiş var: ücret geçişten sonra internetten ödenir. Yabancı plakalı araç da öder. A36, A59 ve A60'ta %30 motosiklet indirimi yalnız motosiklete tanımlı elektronik geçiş cihazıyla geçerli.",
+   "en": "Most motorways have toll booths, and there is no vignette. The A33 (Asti–Cuneo) and the A36, A59 and A60 near Milan have no booths, and part of the A21 is booth-free too: you pay online after driving. Vehicles with foreign plates pay too. The 30% motorcycle discount on the A36, A59 and A60 applies only with an electronic toll device registered to the motorcycle."
+  },
+  "kaynak": {
+   "ad": "Pedemontana Lombarda",
+   "url": "https://pedemontana.com/en/pedaggio-e-assistenza/faq/free-flow-pagamento-pedaggio"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/italy/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.0,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/italy/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Ehliyetin ilk 3 yılında sınır sıfır.",
+   "en": "The limit is zero for the first 3 years after getting a licence."
+  }
+ },
+ "kis": {
+  "metin": {
+   "tr": "Levhayla gösterilen şehir dışı yollarda 15 Kasım–15 Nisan arasında kış lastiği ya da araçta zincir zorunlu. Aosta Vadisi'nde bu dönem 15 Ekim'de başlar. Motosiklet, yolda kar ya da buz varken veya kar yağarken bu yollara çıkamaz.",
+   "en": "On signposted roads outside towns, winter tyres or chains in the car are required from 15 November to 15 April. In the Aosta Valley the period starts on 15 October. Motorcycles may not use these roads when there is snow or ice, or while it is snowing."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "İtalya Ulaştırma Bakanlığı yönergesi",
+   "url": "https://www.mit.gov.it/nfsmitgov/files/media/normativa/2017-09/direttiva_ministeriale_prototocollo_1580_del_16-01-2013.pdf"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Tarihî merkezlerin çoğunda kameralı ZTL var: izinsiz araç giremez. Milano merkezine giriş ücretli, Roma'da ayrı bir çevre bölgesi var.",
+   "en": "Many historic centres have a camera-controlled ZTL that cars may not enter without a permit. Milan charges to enter the centre, and Rome has its own emissions zone."
+  },
+  "kaynak": {
+   "ad": "GOV.UK İtalya",
+   "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "ztl",
+   "tur": "ztl",
+   "metin": {
+    "tr": "Tarihî merkezde \"ZTL\" levhasını geçmeyin; kamera plakayı okur. Oteliniz bölgenin içindeyse gelmeden önce giriş iznini otele sorun.",
+    "en": "Do not drive past a \"ZTL\" sign in a historic centre; cameras read your plate. If your hotel is inside the zone, ask it about access before you arrive."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "GOV.UK İtalya",
+    "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "pedemontana",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "A33, A36, A59 ve A60'ta gişe yok. Ücreti geçişten sonraki 15 gün içinde ödeyin. Yabancı plakaya hatırlatma gelmez, borç tahsilat şirketine gider.",
+    "en": "The A33, A36, A59 and A60 have no toll booths. Pay within 15 days of driving. Foreign plates get no reminder; the debt goes to a collection company."
+   },
+   "ceza": {
+    "tr": "Geçiş ücreti, tahsilat masrafı ve idari para cezası",
+    "en": "The toll, collection costs and an administrative fine"
+   },
+   "yabanci": true,
+   "al": "https://apl.pedemontana.com",
+   "kaynak": {
+    "ad": "Pedemontana Lombarda",
+    "url": "https://pedemontana.com/en/pedaggio-e-assistenza/faq/free-flow-pagamento-pedaggio"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "emniyet-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Emniyet şeridini kötüye kullanmak.",
+    "en": "Misusing the emergency lane."
+   },
+   "ceza": {
+    "tr": "1.500 €'ya kadar",
+    "en": "Up to €1,500"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/italy/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "milano",
+   "tur": "ztl",
+   "metin": {
+    "tr": "Milano'da iki bölge var. Area B hafta içi 07.30–19.30 arasında kirletici araçlara kapalı. Merkezdeki Area C aynı saatlerde ücretli; bileti en geç girişin ertesi günü gece yarısına kadar etkinleştirin.",
+    "en": "Milan has two zones. Area B bars polluting vehicles on weekdays from 7.30am to 7.30pm. Area C in the centre charges during the same hours; activate your ticket by midnight the day after you enter."
+   },
+   "yabanci": null,
+   "sehir": {
+    "tr": "Milano",
+    "en": "Milan"
+   },
+   "kaynak": {
+    "ad": "YesMilano",
+    "url": "https://www.yesmilano.it/en/milano-car"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Şehir dışında farlar gündüz de açık olmalı; motosiklette her yerde.",
+    "en": "Outside towns, lights must be on in daylight; on motorcycles, everywhere."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: İtalya",
+    "url": "https://www.oeamtc.at/laenderinfo/italien/italien-welche-verkehrsregeln-sollte-man-unbedingt-kennen-77446168"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kucuk-moto",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Küçük motosikletle otoyola girilmez: 150 cc altı kural olarak yasak. 120 cc ve üstü yalnız 18 yaşını doldurmuş sürücüyle girebilir.",
+    "en": "Small motorcycles may not use motorways: under 150 cc is banned as a rule. From 120 cc up, only riders aged 18 or over may enter."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: İtalya",
+    "url": "https://www.oeamtc.at/laenderinfo/italien/italien-welche-verkehrsregeln-sollte-man-unbedingt-kennen-77446168"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

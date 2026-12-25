@@ -1,0 +1,230 @@
+{
+ "iso": "ME",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Ehliyeti bir yıldan yeni olanlarda ve 24 yaşından küçüklerde şehir dışında 70, otoyolda 100.",
+   "en": "With under one year's experience, or under the age of 24: 70 outside towns, 100 on motorways."
+  },
+  "kaynak": {
+   "ad": "Yol Trafik Güvenliği Yasası",
+   "url": "https://asistent.me/wp-content/uploads/2026/07/Zakon-o-bezbjednosti-saobracaja-na-putevima.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yalnız A1'in Smokovac–Mateševo kesimi ve Sozina tüneli gişeli. Vinyet yok.",
+   "en": "Only the Smokovac–Mateševo section of the A1 and the Sozina tunnel have toll booths. There is no vignette."
+  },
+  "kaynak": {
+   "ad": "Monteput",
+   "url": "https://monteput.me/cjenovnik/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "sozina",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Sozina Tüneli",
+    "en": "Sozina Tunnel"
+   },
+   "arac": {
+    "araba": 2.5,
+    "moto": 1
+   },
+   "birim": "EUR",
+   "konum": [
+    42.1825,
+    19.0414
+   ],
+   "kaynak": {
+    "ad": "Monteput",
+    "url": "https://monteput.me/cjenovnik/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a1-smokovac-matesevo",
+   "tur": "gise",
+   "ad": {
+    "tr": "A1 Smokovac–Mateševo",
+    "en": "A1 Smokovac–Mateševo"
+   },
+   "arac": {
+    "araba": 3.5,
+    "moto": 1.5
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Monteput",
+    "url": "https://monteput.me/cjenovnik/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ampul",
+    "ad": {
+     "tr": "Yedek ampul seti",
+     "en": "Spare bulbs"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Karadağ",
+   "url": "https://www.oeamtc.at/laenderinfo/montenegro/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Xenon ya da LED farlı araçta yedek ampul gerekmez.",
+   "en": "Vehicles with xenon or LED lights do not need spare bulbs."
+  },
+  "metin_moto": {
+   "tr": "Xenon ya da LED farlı araçta yedek ampul gerekmez.",
+   "en": "Vehicles with xenon or LED lights do not need spare bulbs."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.3,
+  "kaynak": {
+   "ad": "Almanya Dışişleri Bakanlığı: Karadağ",
+   "url": "https://www.auswaertiges-amt.de/de/service/laender/montenegro-node/montenegrosicherheit-216330",
+   "sayfa_tarihi": "2026-12-16"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–1 Nisan arasında yolda kar, buz ya da sulu kar varsa dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Resmî listedeki yollarda hava nasıl olursa olsun zorunlu. Çivili lastik yasak.",
+   "en": "From 15 November to 1 April, winter tyres with at least 4 mm of tread are compulsory on all four wheels when there is snow, ice or slush on the road. On officially listed roads they are compulsory in any weather. Studded tyres are banned."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "Dan: kış lastiği kuralı (Resmî Gazete 167/2026)",
+   "url": "https://www.dan.co.me/vijesti/hronika/od-15-novembra-obavezna-upotreba-zimskih-guma-kazne-za-vozace-do-300-eura/",
+   "sayfa_tarihi": "2026-11-12"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Almanya Dışişleri Bakanlığı: Karadağ",
+    "url": "https://www.auswaertiges-amt.de/de/service/laender/montenegro-node/montenegrosicherheit-216330",
+    "sayfa_tarihi": "2026-12-16"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "genc-surucu-gece",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "21 yaşından küçükler 24.00–05.00 arasında araç kullanamaz.",
+    "en": "Drivers under 21 may not drive between midnight and 5am."
+   },
+   "ceza": {
+    "tr": "300–600 € ve 60 gün sürüş yasağı",
+    "en": "€300–600 and a 60-day driving ban"
+   },
+   "ceza_kaynak": {
+    "ad": "Federalna",
+    "url": "https://federalna.ba/novi-saobracajni-zakon-u-crnoj-gori-stroze-kazne-nova-pravila-i-kritike-p7ypc"
+   },
+   "kaynak": {
+    "ad": "RTCG: yeni trafik kuralları",
+    "url": "https://rtcg.me/vijesti/drustvo/871439/nova-pravila-u-saobracaju-vece-kazne-posebna-ogranicenja-za-mlade-vozace.html",
+    "sayfa_tarihi": "2026-08-07"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

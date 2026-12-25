@@ -1,0 +1,163 @@
+{
+ "iso": "CH",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 120
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 100,
+   "otoyol": 120
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/switzerland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Otoyolda vinyet gerekir; yalnız yıllık vinyet var. Yabancı plakalı araç da alır.",
+   "en": "Motorways need a vignette, and only an annual one exists. Cars with foreign plates need one too."
+  },
+  "kaynak": {
+   "ad": "ch.ch",
+   "url": "https://www.ch.ch/en/vehicles-and-traffic/cars-and-other-vehicles/motorway-vignette/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: İsviçre",
+   "url": "https://www.oeamtc.at/laenderinfo/schweiz/schweiz-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81390805"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Üçgen bagajda değil, elinizin altında durmalı.",
+   "en": "Keep the triangle within reach, not in the boot."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.1,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/switzerland/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Küçük hız aşımı bile pahalı: şehir içinde 1–5 km/sa 40 CHF, 6–10 km/sa 120 CHF, 11–15 km/sa 250 CHF. Üstü mahkemeye gider.",
+    "en": "Even small speeding is expensive: in towns, 1–5 km/h over costs CHF 40, 6–10 km/h CHF 120, 11–15 km/h CHF 250. More goes to court."
+   },
+   "ceza": {
+    "tr": "Şehir içinde 40–250 CHF, otoyolda 20–260 CHF",
+    "en": "CHF 40–250 in towns, CHF 20–260 on motorways"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "İsviçre para cezası yönetmeliği",
+    "url": "https://www.lexfind.ch/tolv/169472/de"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "vinyet",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyetsiz otoyola çıkan cezayı ve vinyetin ücretini birlikte öder. Yabancı plakalı araca da uygulanır.",
+    "en": "Without a vignette you pay the fine and the price of the vignette. This applies to foreign plates too."
+   },
+   "ceza": {
+    "tr": "200 CHF ve vinyet ücreti",
+    "en": "CHF 200 plus the vignette"
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "ch.ch",
+    "url": "https://www.ch.ch/en/vehicles-and-traffic/cars-and-other-vehicles/motorway-vignette/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kirmizi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kırmızı ışıkta geçmek.",
+    "en": "Running a red light."
+   },
+   "ceza": {
+    "tr": "250 CHF",
+    "en": "CHF 250"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/switzerland/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/switzerland/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "kis": {
+  "metin": {
+   "tr": "Genel bir kış lastiği zorunluluğu yok. Zincir levhası varsa en az iki çekiş tekerleğine zincir takmak zorunlu.",
+   "en": "There is no general winter tyre rule. Where a sign requires chains, fit them on at least two driven wheels."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: İsviçre",
+   "url": "https://www.oeamtc.at/laenderinfo/schweiz/schweiz-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81390805"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

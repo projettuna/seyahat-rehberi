@@ -1,0 +1,186 @@
+{
+ "iso": "HU",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Paralı yollarda e-vinyet (e-matrica) gerekir; otoyola girmeden önce alın. Yabancı plakalı araç da alır.",
+   "en": "Toll roads need an e-vignette (e-matrica); buy it before you enter. Cars with foreign plates need one too."
+  },
+  "kaynak": {
+   "ad": "Ulusal ücret hizmetleri",
+   "url": "https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Macaristan",
+   "url": "https://www.oeamtc.at/laenderinfo/ungarn/ungarn-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81264462"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.0,
+  "yeni": 0.0,
+  "metin": {
+   "tr": "Bir kadeh bile ceza getirir.",
+   "en": "Even one drink can bring a fine."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "alkol-sifir",
+   "tur": "diger",
+   "metin": {
+    "tr": "Alkol sınırı sıfır: tek kadehten sonra araç kullanmayın.",
+    "en": "The alcohol limit is zero: do not drive after even one drink."
+   },
+   "ceza": {
+    "tr": "Yüksek para cezası ve sürüş yasağı",
+    "en": "A high fine and a driving ban"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Macar polisi",
+    "url": "https://www.police.hu/hu/hirek-es-informaciok/baleset-megelozes/aktualis/ne-kockaztasson-soha-ne-uljon-volan-moge-ha-alkoholt"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "emniyet-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Emniyet şeridini yalnız acil durumda ya da arızada kullanın.",
+    "en": "Use the emergency lane only in an emergency or breakdown."
+   },
+   "ceza": {
+    "tr": "156.000 HUF",
+    "en": "HUF 156,000"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "410/2007. (XII. 29.) Korm. rendelet, 5. ek",
+    "url": "https://njt.jog.gov.hu/jogszabaly/2007-410-20-22"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Şehir dışında farlar gündüz de açık olmalı.",
+    "en": "Outside towns, lights must be on in daylight."
+   },
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/hungary/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "vinyet",
+   "yabanci": true,
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyetsiz ya da yanlış plakayla paralı yola çıkan ek ücret öder. Yanlışlıkla girdiyseniz 60 dakika içinde vinyet alın.",
+    "en": "Using a toll road without a vignette, or with the wrong plate on it, means a surcharge. If you entered by mistake, buy a vignette within 60 minutes."
+   },
+   "kontrol": "2026-12-25",
+   "ceza": {
+    "tr": "2026'da 27.790 HUF, 60 günden sonra 95.730 HUF; 2027'de 28.150 ve 96.970 HUF",
+    "en": "HUF 27,790 in 2026, or 95,730 after 60 days; HUF 28,150 and 96,970 in 2027"
+   },
+   "kaynak": {
+    "ad": "autopalyamatrica.hu",
+    "url": "https://www.autopalyamatrica.hu/autopalya-matrica-buntetes-potdij"
+   }
+  }
+ ],
+ "kis": {
+  "metin": {
+   "tr": "Genel bir kış lastiği zorunluluğu yok. Kışın levhayla zincir zorunlu tutulabilir; zinciri olmayan araç o yola, hatta ülkeye alınmayabilir.",
+   "en": "There is no general winter tyre rule. In winter, signs may make snow chains compulsory; without them you may be turned away from that road or even at the border."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Macaristan",
+   "url": "https://www.oeamtc.at/laenderinfo/ungarn/ungarn-welche-verkehrsregeln-sollte-man-unbedingt-kennen-81264462"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

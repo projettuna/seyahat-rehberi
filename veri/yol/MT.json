@@ -1,0 +1,94 @@
+{
+ "iso": "MT",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "not": {
+   "tr": "Trafik soldan akar. Otoyol yok.",
+   "en": "Traffic drives on the left. There are no motorways."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/malta/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Ücretli yol yok, vinyet de yok.",
+   "en": "There are no toll roads and no vignette."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Malta",
+   "url": "https://www.oeamtc.at/laenderinfo/malta/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Malta",
+   "url": "https://www.oeamtc.at/laenderinfo/malta/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "kaynak": {
+   "ad": "Transport Malta",
+   "url": "https://www.transport.gov.mt/RoadCodeEN.pdf-f10821"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Valletta'ya girişte kameralı ücret var (CVA). ÖAMTC'ye göre yalnız Malta plakalı araçlar öder, kiralık araçlar dahil.",
+   "en": "Valletta has a camera-controlled access charge (CVA). ÖAMTC says only Maltese-registered cars pay it, rental cars included."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Malta",
+   "url": "https://www.oeamtc.at/laenderinfo/malta/"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

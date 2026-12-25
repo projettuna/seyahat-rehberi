@@ -1,0 +1,202 @@
+{
+ "iso": "BE",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 70,
+   "otoyol": 120
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 70,
+   "otoyol": 120
+  },
+  "not": {
+   "tr": "Brüksel'de şehir içi 30. Şehir dışında Flandre'da 70, Valonya ve Brüksel'de 90.",
+   "en": "In Brussels the town limit is 30. Outside towns: 70 in Flanders, 90 in Wallonia and Brussels."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/belgium/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Bugün otomobil için vinyet yok. Flandre 1 Mayıs 2027'den itibaren yabancı plakalıları da kapsayan dijital vinyet planlıyor; henüz kesin değil.",
+   "en": "Cars need no vignette today. Flanders plans a digital vignette from 1 May 2027 that would include foreign plates; it is not final yet."
+  },
+  "kaynak": {
+   "ad": "Flaman Vergi Dairesi",
+   "url": "https://www.vlaanderen.be/vlaamse-belastingdienst/wegenvignet-vanaf-1-mei-2027"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/belgium/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "İlk yardım çantası ve yangın söndürücü yalnız Belçika plakalı araçlarda zorunlu.",
+   "en": "A first-aid kit and fire extinguisher are compulsory only in Belgian-registered vehicles."
+  },
+  "metin_moto": {
+   "tr": "Eldiven, uzun kollu ceket, uzun pantolon ve bileği örten bot da zorunlu.",
+   "en": "Motorcyclists must also wear gloves, a long-sleeved jacket, long trousers and boots that cover the ankles."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.5,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/belgium/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Brüksel, Anvers ve Gent'te düşük emisyon bölgesi (LEZ) var. Yabancı plakalı araç (Anvers ve Gent'te Hollanda plakalılar hariç) kayıt yaptırır.",
+   "en": "Brussels, Antwerp and Ghent have low-emission zones (LEZ). Foreign-plated vehicles must register (in Antwerp and Ghent, Dutch plates are exempt)."
+  },
+  "kaynak": {
+   "ad": "Gent Belediyesi",
+   "url": "https://stad.gent/en/mobility-ghent/low-emission-zone-ghent/not-authorised-low-emission-zone-these-are-your-options/registration-lez-vehicle-foreign-number-plate"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "lez-bruksel",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Yabancı plakalı aracı Brüksel'e girmeden kaydedin; araç uygun olsa bile kayıtsız giriş cezalı. 2026'dan beri Euro 5 dizel ve Euro 2 benzinli araç da giremez; kural motosikleti de kapsar.",
+    "en": "Register a foreign-plated vehicle before you enter Brussels; entering unregistered is fined even if it meets the standard. Since 2026, Euro 5 diesel and Euro 2 petrol vehicles are banned too; the rules also cover motorcycles."
+   },
+   "ceza": {
+    "tr": "Kayıtsız araç 150 €. Koşulu karşılamayan araca önce uyarı gelir; üç ay sonra yinelenirse 350 €",
+    "en": "Unregistered vehicle €150. A vehicle that does not meet the standard gets a warning first, then €350 if it happens again after three months"
+   },
+   "yabanci": true,
+   "sehir": {
+    "tr": "Brüksel",
+    "en": "Brussels"
+   },
+   "al": "https://lez.brussels/lez/en/registration",
+   "kaynak": {
+    "ad": "LEZ Brussels",
+    "url": "https://lez.brussels/lez/en/practical?tab=Controls"
+   },
+   "kontrol": "2026-12-25",
+   "ceza_kaynak": {
+    "ad": "Brüksel Çevre İdaresi",
+    "url": "https://environnement.brussels/citoyen/news/2026/lez-ce-qui-change-depuis-le-1er-janvier-2026"
+   }
+  },
+  {
+   "id": "lez-anvers",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Yabancı plakalı aracı en geç Anvers'e girdiğiniz günün ertesi günü kaydedin; Hollanda plakası gerekmez.",
+    "en": "Register a foreign-plated vehicle no later than the day after you enter Antwerp; Dutch plates do not need to."
+   },
+   "yabanci": true,
+   "sehir": {
+    "tr": "Anvers",
+    "en": "Antwerp"
+   },
+   "al": "https://www.slimnaarantwerpen.be/en/lez/registration/foreign-vehicle",
+   "kaynak": {
+    "ad": "Slim naar Antwerpen",
+    "url": "https://www.slimnaarantwerpen.be/en/lez/registration/foreign-vehicle"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "lez-gent",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Yabancı plakalı aracı en geç Gent'e girdiğiniz günün ertesi günü kaydedin; kayıt ücretsiz, Hollanda plakası gerekmez.",
+    "en": "Register a foreign-plated vehicle no later than the day after you enter Ghent; it is free, and Dutch plates do not need to."
+   },
+   "yabanci": true,
+   "sehir": {
+    "tr": "Gent",
+    "en": "Ghent"
+   },
+   "al": "https://stad.gent/en/mobility-ghent/low-emission-zone-ghent",
+   "kaynak": {
+    "ad": "Gent Belediyesi",
+    "url": "https://stad.gent/en/mobility-ghent/low-emission-zone-ghent/not-authorised-low-emission-zone-these-are-your-options/registration-lez-vehicle-foreign-number-plate"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kurtarma-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Trafik sıkışınca soldaki araçlar sola, sağdakiler sağa yanaşıp ortada acil araçlara yol açar.",
+    "en": "When traffic jams, the left lane keeps left and the others keep right to open a corridor for emergency vehicles."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/belgium/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Belçika",
+    "url": "https://www.oeamtc.at/laenderinfo/belgien/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

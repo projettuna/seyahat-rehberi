@@ -1,0 +1,123 @@
+{
+ "iso": "IE",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 60,
+   "otoyol": 120
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 60,
+   "otoyol": 120
+  },
+  "not": {
+   "tr": "Trafik soldan akar. Şehir dışında 60 sınırı 7 Şubat 2025'ten beri yerel yollar içindir; bölge yolunda (R) 80, ulusal yolda (N) 100.",
+   "en": "Traffic drives on the left. Outside towns, 60 has applied on local roads since 7 February 2025; it is 80 on regional (R) roads and 100 on national (N) roads."
+  },
+  "kaynak": {
+   "ad": "Road Safety Authority",
+   "url": "https://www.rsa.ie/road-safety/campaigns/rural-speed-limit"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Bazı otoyollarda gişe var, vinyet yok. Dublin çevresindeki M50'de gişe yok: ücret geçişten sonra ödenir. Yabancı plakalı araç da öder. M50'de motosiklet ücretsiz.",
+   "en": "Some motorways have toll booths, and there is no vignette. The M50 around Dublin has no booths: you pay after driving. Vehicles with foreign plates pay too. Motorcycles use the M50 for free."
+  },
+  "kaynak": {
+   "ad": "Transport Infrastructure Ireland",
+   "url": "https://www.tii.ie/roads-tolling/tolling-information/toll-locations-and-charges/m50-barrier-free-tolling/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "m50-2026",
+   "tur": "serbest-akis",
+   "ad": {
+    "tr": "M50 (Dublin), kayıtsız araç",
+    "en": "M50 (Dublin), unregistered car"
+   },
+   "arac": {
+    "araba": 3.8,
+    "moto": 0
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Transport Infrastructure Ireland",
+    "url": "https://www.tii.ie/roads-tolling/tolling-information/toll-locations-and-charges/m50-barrier-free-tolling/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "kaynak": {
+   "ad": "Citizens Information",
+   "url": "https://www.citizensinformation.ie/en/travel-and-recreation/motoring/driving-offences/driving-offences/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "m50",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Dublin'deki M50 geçişinde gişe yok. Ücreti ertesi gün saat 20.00'ye kadar ödeyin.",
+    "en": "The M50 crossing in Dublin has no booths. Pay by 8pm the day after you cross."
+   },
+   "yabanci": true,
+   "al": "https://eflow.ie/pay-toll",
+   "kaynak": {
+    "ad": "eFlow",
+    "url": "https://www.eflow.ie/tourist-rental-information"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız sınırını aşmak.",
+    "en": "Speeding."
+   },
+   "ceza": {
+    "tr": "160 € (28 günde ödenmezse 240 €)",
+    "en": "€160 (€240 if not paid within 28 days)"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Citizens Information",
+    "url": "https://www.citizensinformation.ie/en/travel-and-recreation/motoring/driving-offences/driving-offences/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak yasak.",
+    "en": "Holding a phone while driving is banned."
+   },
+   "ceza": {
+    "tr": "120 € (28 günde ödenmezse 180 €)",
+    "en": "€120 (€180 if not paid within 28 days)"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Citizens Information",
+    "url": "https://www.citizensinformation.ie/en/travel-and-recreation/motoring/driving-offences/driving-offences/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

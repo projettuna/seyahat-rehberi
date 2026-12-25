@@ -99,13 +99,32 @@ export function adresSec(l, s, ad, sec) {
 }
 // "300" yazana 300A, 300B, 300/6 ayrı ayrı sıralanmaz, tek satırda yazdığı numara çıkar; birebir aynı numara varsa o kalır
 const noSade = (b, hn, sk, m) => { if (!hn || !kapiUyar(m, hn, sk) || (duz(m).match(/\d[\p{L}\d]*/gu) || []).includes(duz(hn).replace(/ .*/, "")) && !/[/ -]/.test(hn)) return b; const i = b.lastIndexOf(hn); return i < 0 ? b : b.slice(0, i) + hn.match(/^\d+/)[0] + b.slice(i + hn.length); };
+// Öneri satırının adı yazılanla ilgili mi: 0 adın bir sözcüğü yazılanda geçiyor ya da yarım yazılmış, 1 yalnız harf hatası kadar farklı, 2 ilgisiz ("Ledra" yazana "Lemesou"). Başka alfabedeki ad karşılaştırılamaz, kalır
+const harf = (a, b) => { let o = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(o[j] + 1, n[j - 1] + 1, o[j - 1] + (a[i - 1] !== b[j - 1])); o = n; } return o[b.length]; };
+const ALF = [/\p{Script=Latin}/u, /\p{Script=Greek}/u, /\p{Script=Cyrillic}/u, /\p{Script=Arabic}/u, /\p{Script=Han}/u, /[\p{Script=Hiragana}\p{Script=Katakana}]/u, /\p{Script=Georgian}/u, /\p{Script=Armenian}/u, /\p{Script=Hebrew}/u];
+export function adIlgi(yazilan, sokak) {
+  const a = adlar(yazilan), b = adlar(sokak); if (!a.length || !b.length) return 0;
+  if (!ALF.some(r => r.test(a.join("")) && r.test(b.join(""))) && !b.some(t => /\d/.test(t))) return 0;
+  if (b.some(t => a.some(z => t === z || !/^\d/.test(z) && z.length > 1 && t.startsWith(z) || t.length > 3 && z.startsWith(t)))) return 0;
+  const bb = b.join(""); if (bb.length > 4 && (a.join("").includes(bb) || bb.startsWith(a.join("")))) return 0;
+  return b.some(t => t.length > 5 && a.some(z => z.length > 5 && z[0] === t[0] && harf(z, t) <= (Math.min(z.length, t.length) > 8 ? 2 : 1))) ? 1 : 2;
+}
+// TomTom satırındaki sokak ve yerler. Başlık ülkeye göre değişir: Türkiye'de "mahalle, sokak 5", Bulgaristan'da "sokak 5, mahalle", İspanya'da "sokak, 5", Macaristan'da başlık yerleşimdir ve sokak alt satırdadır
+const MACAR = /^(Hungary|Macaristan|Ungarn|Hongrie|Hongarije|Hungría|Ungheria|Венгрия|المجر|هنغاريا|匈牙利|ハンガリー)$/;
+export function satirAc(x, m) {
+  const p = x.title.split(", "), e = x.address || {}, al = (Array.isArray(x.subtitles) ? x.subtitles : []).filter(z => typeof z === "string" && z), u = al.length > 1 ? al.pop() : "";
+  if ((e.countryCodeIso2 === "HU" || MACAR.test(u)) && al.length) { const [, b, il] = al.shift().match(/^(.*?)(?: \(([^)]*)\))?$/); return {b, yer: [...p, il, ...al.join(", ").split(", ")], u}; }
+  let i = e.street ? p.findIndex(z => z.includes(e.street)) : -1; if (i < 0) i = p.length > 1 && adIlgi(m, p[p.length - 1]) === 2 && adIlgi(m, p[0]) === 0 ? 0 : p.length - 1;
+  let [b] = p.splice(i, 1); if (e.houseNumber && p[i] === e.houseNumber) b += " " + p.splice(i, 1)[0];
+  return {b, yer: [...p, null, ...al.join(", ").split(", ")], u};
+}
 // Seçilecek satır: b sokak ve kapı, a mahalle, ilçe, posta kodu ve şehir, u ülke. ad: yazıda geçen yer; o yerdekiler öne alınır
 export function oneriSec(l, ad, m) {
-  const o = l.filter(x => (x.type === "street" || x.type === "address") && typeof x.title === "string").map((x, i) => {
-    const p = x.title.split(", "), e = x.address || {}, b = noSade(p.pop(), e.houseNumber, e.street, m), al = (Array.isArray(x.subtitles) ? x.subtitles : []).filter(z => typeof z === "string" && z), u = al.length > 1 ? al.pop() : "", yer = al.join(", ").split(", "), il = ILCE[kodu(yer.join(" "))] || "";
-    const a = [...p, e.municipalitySubdivision || il, ...yer].filter(z => typeof z === "string" && z).filter((z, n, h) => h.findIndex(w => duz(w) === duz(z)) === n);
-    return {i, y: ad && [e.municipality, ...a].some(z => (" " + duz(z || "") + " ").includes(" " + duz(ad) + " ")) ? 0 : 1, b: b.slice(0, 120), a: a.join(", ").slice(0, 160), u: u.slice(0, 60), t: x.type === "address" ? 1 : 0}; });
-  return o.sort((x, y) => x.y - y.y || x.i - y.i).filter((x, i, h) => h.findIndex(z => z.b === x.b && z.a === x.a) === i).slice(0, 6).map(({b, a, u, t}) => ({b, a, u, t}));
+  const o = l.filter(x => (x.type === "street" || x.type === "address") && typeof x.title === "string").map(x => { const r = satirAc(x, m); return {x, r, g: adIlgi(m, (x.address || {}).street || r.b)}; }).filter(z => z.g < 2).map(({x, r, g}, i) => {
+    const e = x.address || {}, b = noSade(r.b, e.houseNumber, e.street, m), il = !e.countryCodeIso2 || e.countryCodeIso2 === "TR" ? ILCE[kodu(r.yer.filter(Boolean).join(" "))] || "" : "", n = r.yer.indexOf(null), ek = e.municipalitySubdivision || il;
+    const a = (n < 0 ? [...r.yer, ek] : r.yer.map((z, k) => k === n ? ek : z)).filter(z => typeof z === "string" && z).filter((z, n, h) => h.findIndex(w => duz(w) === duz(z)) === n);
+    return {i, g, y: ad && [e.municipality, ...a].some(z => (" " + duz(z || "") + " ").includes(" " + duz(ad) + " ")) ? 0 : 1, b: b.slice(0, 120), a: a.join(", ").slice(0, 160), u: r.u.slice(0, 60), t: x.type === "address" ? 1 : 0}; });
+  return o.sort((x, y) => x.g - y.g || x.y - y.y || x.i - y.i).filter((x, i, h) => h.findIndex(z => z.b === x.b && z.a === x.a) === i).slice(0, 6).map(({b, a, u, t}) => ({b, a, u, t}));
 }
 
 // Şarjda anlık boş/dolu: resmî açık kaynaktan yalnız sorulan istasyonların ham cevabı geçer; çözümleme telefonda yapılır (ücretsiz planda işlemci süresi 10 ms).
@@ -141,6 +160,8 @@ const IS = {
   async adres(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q), sec = typeof q.sec === "string" ? q.sec.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 160) : ""; if (s.x === null && !sec) throw new Red(400, "yer"); await kota(env, istek, "adres");
     const sor = m => tomtom(env, "geocode?" + new URLSearchParams({query: m, countryCodesIso2: s.u || ULKE.join(","), maxResults: "10", ...(s.x === null ? {} : {position: s.x.toFixed(2) + "," + s.y.toFixed(2), radiusInMeters: String(CAP)})}), "2", s.l);
     let e = adresSec(await sor(s.m + (sec || ad ? ", " + (sec || ad) : "")), s, ad, sec); if (!sec && ad && (!e || e.d < 2 && /\d/.test(s.m))) { const e2 = adresSec(await sor(s.m), s, ad, ""); if (e2 && (!e || e2.d > e.d)) e = e2; }
+    // Arapça, Çince, Japonca ve Rusça yer adı aramayı bazen bozar: bulunmazsa yalnız posta kodu ve Latin harfli kısımla bir kez daha sorulur, sonuç yine seçilen satıra göre denetlenir
+    if (!e && sec) { const k = sec.replace(/[\p{Script=Arabic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Cyrillic}ー]+/gu, " ").replace(/[\s,،]+/g, " ").trim(); if (k !== sec.replace(/[\s,،]+/g, " ").trim()) e = adresSec(await sor(s.m + (k ? ", " + k : "")), s, ad, sec); }
     if (!e) return {}; if (e.cok && !sec) return {cok: 1};
     return {x: e.k[0], y: e.k[1], t: e.d === 2 ? 1 : 0, u: String(e.a.countryCodeIso2 || "").slice(0, 2), i: e.il.slice(0, 80), ad: [...new Set([e.st + (e.d === 2 ? " " + e.a.houseNumber : ""), e.a.neighborhood, e.il].filter(Boolean))].join(", ").slice(0, 160)}; },
   // Grup kurar. j: katılma kanıtı, b: şifreli takma ad ve durum, son: gezinin son günü
@@ -158,9 +179,9 @@ const IS = {
     const x = await env.DB.prepare("UPDATE grup SET n=?,j=?,don=0 WHERE id=? AND n=?").bind(n, j, m.g.id, n - 1).run(); if (!x.meta.changes) throw new Red(409, "surum");
     await env.DB.batch([env.DB.prepare("DELETE FROM uye WHERE g=? AND onay=0").bind(m.g.id), ...r.results.map(y => env.DB.prepare("UPDATE uye SET w=COALESCE(w||' ','')||? WHERE g=? AND u=?").bind(l[y.u], m.g.id, y.u))]); return {}; },
   async durum(q, env) { const m = await ben(env, q, false); await env.DB.prepare("UPDATE uye SET b=? WHERE g=? AND u=?").bind(metin(q.b, 20, 600, "b"), m.g.id, m.u).run(); if (q.n === m.g.n) await env.DB.prepare("UPDATE uye SET w=NULL WHERE g=? AND u=?").bind(m.g.id, m.u).run(); return {}; },
-  // Şifreli son konum: her yenisi eskisinin üstüne yazılır; b: null paylaşımı durdurur. bit: paylaşımın biteceği an, en çok 12 saat sonra; o an gelince sunucu kendisi siler
+  // Şifreli son konum: her yenisi eskisinin üstüne yazılır; b: null paylaşımı durdurur. bit: paylaşımın biteceği an, en çok 24 saat sonra; o an gelince sunucu kendisi siler
   async konum(q, env) { const m = await ben(env, q); if (q.b === null) { await env.DB.prepare("UPDATE uye SET kon=NULL,konb=NULL WHERE g=? AND u=?").bind(m.g.id, m.u).run(); return {}; }
-    if (!Number.isInteger(q.bit) || q.bit <= Date.now() || q.bit > Date.now() + 12.1 * 36e5) throw new Red(400, "bit"); await env.DB.prepare("UPDATE uye SET kon=?,konb=? WHERE g=? AND u=?").bind(metin(q.b, 20, 300, "b"), q.bit, m.g.id, m.u).run(); return {}; },
+    if (!Number.isInteger(q.bit) || q.bit <= Date.now() || q.bit > Date.now() + 24.1 * 36e5) throw new Red(400, "bit"); await env.DB.prepare("UPDATE uye SET kon=?,konb=? WHERE g=? AND u=?").bind(metin(q.b, 20, 300, "b"), q.bit, m.g.id, m.u).run(); return {}; },
   // Kabul: gruptaki herkes. Çıkarma: bekleyeni herkes geri çevirebilir, gruptakini yalnız kuran çıkarır
   async kabul(q, env) { const m = await ben(env, q); await env.DB.prepare("UPDATE uye SET onay=1 WHERE g=? AND u=?").bind(m.g.id, metin(q.kim, 4, 40, "kim")).run(); return {}; },
   async cikar(q, env) { const m = await ben(env, q), r = await env.DB.prepare("SELECT onay FROM uye WHERE g=? AND u=?").bind(m.g.id, metin(q.kim, 4, 40, "kim")).first(); if (r && r.onay && m.g.kur !== m.u) throw new Red(403, "kuran"); await env.DB.prepare("DELETE FROM uye WHERE g=? AND u=? AND u<>?").bind(m.g.id, q.kim, m.u).run(); if (r && r.onay && q.kim !== m.u) await don(env, m.g.id); return {}; },

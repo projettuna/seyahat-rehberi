@@ -1798,7 +1798,7 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
 }
 @media (max-width:899px){
  .hero.hq.gdhero{padding-top:384px!important}
- .hero.hq.gdhero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}.hero.hq.gdhero .lede{font-size:16px;line-height:1.45}
+ .hero.hq.gdhero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}.hero.hq.gdhero h1:is(:lang(zh),:lang(ja)){word-break:keep-all}.hero.hq.gdhero .lede{font-size:16px;line-height:1.45}
  body:has(.gdhero):not(.navopen) .top .ppchip{display:none!important}
 }
 @media (max-width:359px){.gdf{padding:12px}.gdk{padding-inline:10px}.gdf .gdk input[type=date]{font-size:15px}}

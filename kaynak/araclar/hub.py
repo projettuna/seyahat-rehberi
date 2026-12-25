@@ -1,6 +1,7 @@
 """Ücretsiz araçlar sayfası /<11 dil>/travel-tools/ (18.12.2026): menüdeki "Seyahatini planla" buraya gider; araçları tanıtır.
-Kullanım: python3 kaynak/araclar/hub.py <depo>. Yeni araç eklenince ARAC listesine ve vt.js ARAC3'e ekle."""
-import sys, os, re, html, json
+Kullanım: python3 kaynak/araclar/hub.py <depo>. Yeni araç eklenince ARAC listesine, vt.kaynak.js ARAC3'e ve ALT_SIRA'daki grubuna ekle.
+Görünen listeyi vt.kaynak.js'teki yolBolum() ve aracGrup() çizer: ana sayfa, menü ve bu sayfa aynı başlıkları ve sırayı kullanır (25.12.2026)."""
+import sys, os, re, html, json, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import sayfa, sitemap, tum, iki, D11, CSS
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -47,29 +48,31 @@ T = {
 # Yalnız Türkiye'ye göre hazırlananlar (konsolosluk, kontrol listesi) burada yok; onları vt.js footEk() Türk pasaportunda gösterir.
 UYARI = ['seyahatim', 'tavsiye', 'hava', 'saglik']
 def uyari(l):
-    satir = ''
+    satir = []
     for s in UYARI:
         h = open(f'{R}/{l}/{s}/index.html', encoding='utf-8').read(); a = re.search(r'<article class="seo">.*?</article>', h, re.S).group(0)
         ad = re.search(r'<h1>(.*?)</h1>', a, re.S).group(1); d = re.search(r'</h1>\s*<p[^>]*>(.*?)</p>', a, re.S).group(1)
-        ust = re.findall(r'<a href="[^"]*/uyarilar/">(.*?)</a>', a)[0]
-        satir += f'<p><a href="/{l}/{s}/"><b>{ad}</b></a><br>{re.sub("<[^>]+>", "", d)}</p>'
-    return f'<div class="arac-kutu"><h2><a href="/{l}/uyarilar/">{ust}</a></h2>{satir}</div>'
+        satir.append([f'/{l}/{s}/', {'seyahatim': 'kalp', 'hava': 'planlama'}.get(s, 'uyarilar'), html.unescape(re.sub('<[^>]+>', '', ad)), html.unescape(re.sub('<[^>]+>', '', d))])
+    return satir
 # Yolculuğa hazırlık kutusu: eSIM ve yolda para her pasaporta açık. Adlar ve Türkiye'siz açıklamalar vt.js'teki ULKEUI ve YB_D'den okunur.
 VT = open(f'{R}/app/vt.kaynak.js', encoding='utf-8').read()
 def sabit(ad): i = f'const {ad} = '; return json.JSONDecoder().raw_decode(VT, VT.index(i) + len(i))[0]
 UI, YB = sabit('ULKEUI'), sabit('YB_D')
 def hazirlik(l):
-    b = re.search(r'<title>(.*?)</title>', open(f'{R}/{l}/hazirlik/index.html', encoding='utf-8').read(), re.S).group(1)
-    b = re.sub(r'\s*2026年?$', '', re.split(r'\s*[:：]', b)[0])
-    satir = ''.join(f'<p><a href="/{l}/{s}/"><b>{html.escape(UI[l][k])}</b></a><br>{html.escape(YB[y][l])}</p>' for s, k, y in (('esim', 'esim', 'esim'), ('pratik', 'money', 'para-ipucu')))
-    return f'<div class="arac-kutu"><h2><a href="/{l}/hazirlik/">{b}</a></h2>{satir}</div>'
+    return [[f'/{l}/{s}/', ic, UI[l][k], YB[y][l]] for s, ic, k, y in (('esim', 'hazirlik', 'esim', 'esim'), ('pratik', 'fiyat', 'money', 'para-ipucu'))]
+def parca(ad):
+    """vt.kaynak.js'teki üst düzey tanımı (const/function) olduğu gibi alır."""
+    return re.search(rf'^(?:const|function) {ad}\b.*?(?=\n(?:const|function|let|var|//|/\*|try|document|addEvent|window)\b|\n(?=//|/\*))', VT, re.S | re.M).group(0)
+def liste(l):
+    js = '\n'.join(parca(a) for a in ('IC', 'ico', 'ALT_AD', 'ALT_SIRA', 'ARAC3', 'aracSatir', 'aracGrup', 'yolBolum'))
+    js = f'const L={json.dumps(l)};const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");\n{js}\nprocess.stdout.write(yolBolum()+aracGrup({json.dumps({"kesfet": uyari(l), "yol": hazirlik(l)}, ensure_ascii=False)}))'
+    return subprocess.run(['node', '-'], input=js, capture_output=True, text=True, check=True, encoding='utf-8').stdout
 T = tum(T); ARAC = [(s, tum(d)) for s, d in ARAC]
 for l in D11:
     t = T[l]
-    g = CSS + "<style>.arac-kutu h2{margin-top:0;padding-top:0;border:0}</style>" + f'<p>{html.escape(t["giris"])}</p>' + ''.join(
-        f'<div class="arac-kutu"><h2><a href="/{l}/{s}/">{html.escape(d[l][0])}</a></h2><p>{html.escape(d[l][1])}</p><p><a href="/{l}/{s}/">{t["ac"]} →</a></p></div>' for s, d in ARAC)
+    # Telefonda yalnız adlar görünür, açıklama geniş ekranda (Tuna 25.12.2026: "sürekli aşağı iniyor")
+    g = CSS + '<style>@media (max-width:699px){.arac .agr .d{display:none}}</style>' + f'<p>{html.escape(t["giris"])}</p>' + liste(l)
     ld = [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://verotrip.com/{l}/{s}/", "name": d[l][0]} for i, (s, d) in enumerate(ARAC)]}]
-    g += hazirlik(l) + uyari(l)
     g += f'<p><a href="/{l}/guides/">{iki(l, {'tr': 'Gezi türüne göre rehberler: çocukla, çift olarak, az bütçeyle', 'en': 'Guides by trip type: with kids, as a couple, on a budget'})} →</a></p>'
     g += f'<p><a href="/{l}/open-visa-data/">{iki(l, {'tr': 'Açık vize verisi: CSV ve JSON olarak indirin', 'en': 'Open visa data: download as CSV or JSON'})} →</a></p>'
     sayfa(R, l, SLUG, t, g, ld)

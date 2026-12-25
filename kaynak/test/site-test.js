@@ -189,13 +189,20 @@ async function ozellikler(b){
     await p.setViewportSize(vp);
     return kotu.length?kotu.join('\n'):true;
   });
-  await dene('Menü','Tasarım','Telefonda her özellik en çok iki dokunuşta: menüde ya da menüdeki bir bölümün içinde; Yoldayız ana sayfanın ilk ekranında',async()=>{
+  await dene('Menü','Tasarım','Telefon menüsü kapalı başlıklarla tek ekrana sığıyor ve her özellik içinde (başlığa, sonra ada dokununca açılıyor); Yoldayız menünün en üstünde, ana sayfanın ilk ekranında ve kendi bölümünde; araç listesi kısa ve eksiksiz',async()=>{
     const kotu=[];const vp=p.viewportSize();await p.setViewportSize({width:390,height:844});
     for(const l of ALL){
       await p.goto(BASE+'/'+l+'/');
       const y=await p.evaluate(()=>{const a=document.querySelector('.gdyol a');return a?Math.round(a.getBoundingClientRect().bottom+scrollY):9999;});
       if(y>844)kotu.push(`${l}: Yoldayız düğmesi ilk ekranda değil (${y} px)`);
+      const al=await p.evaluate(()=>{const s=document.getElementById('harac'),v=new Set([...s.querySelectorAll('.agr a')].filter(a=>a.offsetHeight>=44).map(a=>a.pathname.split('/')[2]));
+        return {boy:Math.round(s.getBoundingClientRect().height),yok:ARAC3.map(a=>a[0]).filter(k=>k!=='road-trip'&&!v.has(k)),cift:v.has('road-trip'),yol:!!document.querySelector('#hyol h2')};});
+      if(al.boy>1300||al.yok.length||al.cift||!al.yol)kotu.push(`${l}: ana sayfa araç listesi ${al.boy} px, eksik: ${al.yok.join(', ')||'yok'}${al.cift?' · Yoldayız listede yineleniyor':''}${al.yol?'':' · Yoldayız bölümü yok'}`);
       await p.click('#hburger');
+      const mn=await p.evaluate(()=>{const e=document.getElementById('menu');return {boy:e.scrollHeight,ilk:e.querySelector('a').dataset.s};});
+      if(mn.boy>846||mn.ilk!=='road-trip')kotu.push(`${l}: kapalı menü ${mn.boy} px, ilk satır ${mn.ilk}`);
+      for(let i=0;i<await p.locator('#mtum details').count();i++){const d=p.locator('#mtum details').nth(i);await d.locator('summary').click();if(!await d.locator('a').first().isVisible())kotu.push(`${l}: menüde ${i+1}. başlık açılmıyor`);}
+      await p.evaluate(()=>document.querySelectorAll('#mtum details').forEach(d=>{d.removeAttribute('name');d.open=true}));
       const x=await p.evaluate(()=>{const m=new Set([...document.querySelectorAll('#menu a')].filter(a=>a.offsetWidth).map(a=>a.pathname.split('/')[2]));
         const yok=ARAC3.map(a=>a[0]).filter(k=>!m.has(k));
         for(const f of Object.values(INV)){if(!isLive(f)||(trOnly(f)&&RS.from!=='TR'))continue;const k=(featLink(f)||'').replace(/^#/,'');if(!m.has(k)&&!(LOC[f.k]&&m.has(LOC[f.k].s.id)))yok.push(k);}

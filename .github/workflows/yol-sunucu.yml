@@ -1,5 +1,5 @@
 # Yoldayız sunucusunu Cloudflare'e kurar ve günceller. Yalnız elle başlatılır. Ayrıntı: kaynak/yol/sunucu/OKU.md
-# Gizli değerler (Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN ve sokak önerisi için TOMTOM_KEY. Hesap numarası gizli değildir, aşağıda durur
+# Gizli değerler (Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN, sokak önerisi için TOMTOM_KEY, Letonya şarj durumu için YOL_LV_SARJ_DURUM_KEY. Hesap numarası gizli değildir, aşağıda durur
 name: Yoldayız sunucusu
 on:
   workflow_dispatch:
@@ -40,6 +40,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 7e64290fa52d6fc2177ba6c862aed5f7
           TOMTOM_KEY: ${{ secrets.TOMTOM_KEY }}
           SOKAK: ${{ inputs.sokak }}
+          LV_KEY: ${{ secrets.YOL_LV_SARJ_DURUM_KEY }}
         run: |
           set -euo pipefail
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN gizli değeri eksik"; exit 1; }
@@ -55,6 +56,8 @@ jobs:
           # Anahtar Cloudflare'de gizli değerdir, sonraki kurulumlarda kalır. Silinince sokak önerisi o anda durur, sayfanın geri kalanı çalışır
           if [ "$SOKAK" = "aç" ]; then printf %s "$TOMTOM_KEY" | $W secret put TOMTOM; fi
           if [ "$SOKAK" = "kapat" ]; then GIZLI=$($W secret list); case "$GIZLI" in *'"TOMTOM"'*) $W secret delete TOMTOM ;; esac; fi
+          # Letonya şarj durumu; anahtar yoksa ya da konamazsa yalnız o ülke "şu an alınamadı" der
+          if [ -n "$LV_KEY" ]; then printf %s "$LV_KEY" | $W secret put LV_SARJ || echo "::warning::Letonya şarj anahtarı konamadı"; else echo "::warning::YOL_LV_SARJ_DURUM_KEY yok, Letonya şarj durumu kapalı"; fi
           ADRES=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' yayin.log | head -1)
           [ -n "$ADRES" ] || { echo "::error::Sunucu adresi okunamadı"; exit 1; }
           sleep 20

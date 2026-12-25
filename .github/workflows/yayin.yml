@@ -70,6 +70,13 @@ jobs:
         run: |
           set -o pipefail
           python3 kaynak/yol/durak/canli-fr.py . 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Fransa şarj listesi yenilenemedi"
+      - name: Letonya şarj yerleri   # aynı düğme; anahtar yoksa ya da okunamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 3
+        continue-on-error: true
+        env: { YOL_LV_SARJ_YER_KEY: "${{ secrets.YOL_LV_SARJ_YER_KEY }}" }
+        run: |
+          set -o pipefail
+          python3 kaynak/yol/durak/canli-lv.py . 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Letonya şarj listesi yenilenemedi"
       - name: Yarım kalan yol çalışması dosyalarını sil
         if: always()
         run: rm -rf veri/yol/calisma/*.yeni veri/yol/*.yeni

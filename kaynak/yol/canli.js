@@ -2,7 +2,7 @@
    İstek yalnız düğmeye basınca, kendi sunucumuzdan geçer (sunucu.mjs "sarj"); giden yalnız listede görünen en çok 8 istasyonun yeri ya da numarasıdır.
    Kaynak saatleri "son değişiklik"tir: 24 saatten eski bildirim donmuş olabilir, "bilinmiyor" sayılır. Sonuç yalnız bellekte ve 10 dakika durur.
    İki işletmeci yan yanaysa ayrı ayrı yazılır; hangi kaydın listedeki istasyon olduğu tahmin edilmez. */
-const CB={},CBK={DE:"NVBW · MobiData BW (dl-de/by-2-0), Eco-Movement, EnBW (CC BY 4.0)",NL:"NDW (CC0)",FI:"Fintraffic / digitraffic.fi (CC BY 4.0)",LT:"Via Lietuva (CC BY 4.0)",LU:"Chargy, data.public.lu (CC0)",FR:"transport.data.gouv.fr (Licence Ouverte 2.0)"},CBG=864e5,CBO=6e5;
+const CB={},CBK={DE:"NVBW · MobiData BW (dl-de/by-2-0), Eco-Movement, EnBW (CC BY 4.0)",NL:"NDW (CC0)",FI:"Fintraffic / digitraffic.fi (CC BY 4.0)",LT:"Via Lietuva (CC BY 4.0)",LU:"Chargy, data.public.lu (CC0)",FR:"transport.data.gouv.fr (Licence Ouverte 2.0)",LV:"Eco-Movement, transportdata.gov.lv (CC0)"},CBG=864e5,CBO=6e5;
 let cbIs=0,cbNot="",cbFi=null,cbGor=[];
 const cbA=s=>s.p[0].toFixed(5)+","+s.p[1].toFixed(5);
 // istasyonun ülkesi: resmî listeden geldiyse kesin; değilse kaba sınırdan, sınıra 3 km'den yakınsa iki ülkeye de sorulur
@@ -32,7 +32,12 @@ async function cbFr(l,s){const k=[...new Set(l.flatMap(q=>[-.0012,.0012].flatMap
  for(let i=bs+1,j;i<m.length;i=j+1){j=m.indexOf("\n",i);const e=N.get(m.slice(i,m.indexOf(",",i)));if(!e)continue;const r=m.slice(i,j).trim().split(","),h=r[kh]||"",z=/(Z|[+-]\d\d:\d\d)$/.test(h)?cbZam(h.replace(" ","T").replace(/(\.\d{3})\d+/,"$1")):0,t=r[ke]==="hors_service"?"OUTOFORDER":r[ke]!=="en_service"?"":r[ko]==="libre"?"AVAILABLE":/^(occupe|reserve)$/.test(r[ko])?"OCCUPIED":"";
   if(z>e.z||z===e.z&&t!=="AVAILABLE"){e.z=z;e.t=t}}
  return yer.map(y=>({p:y.p,ad:cbAd("FR",y.ad),ts:y.ts,n:y.n.map(i=>({i:i,t:N.get(i).t,z:N.get(i).z}))}))}
-async function cbSor(u,l){const c=new AbortController(),z=setTimeout(()=>c.abort(),u==="FR"?45000:15000);try{let g={u:u},yer=null;if(u==="FR")return await cbFr(l,c.signal);
+// Letonya: canlı dosya bütün ülkedir ve yer yazmaz; numaralar veri/yol/sarj-lv.json'dan (durak/canli-lv.py). Yakında kayıt yoksa dosya inmez
+let cbLl=null;
+async function cbLv(l,s){cbLl=cbLl||await fetch("/veri/yol/sarj-lv.json",{signal:s}).then(r=>{if(!r.ok)throw 0;return r.json()});const yer=cbLl.y.filter(y=>l.some(q=>mt(q.p,[y[1],y[2]])<=.08));if(!yer.length)return[];
+ const x=new DOMParser().parseFromString(await cbGet({u:"LV"},s),"text/xml"),T=(e,a)=>[...e.getElementsByTagNameNS("*",a)],M=new Map(T(x,"energyInfrastructureSiteStatus").map(q=>[T(q,"reference")[0].getAttribute("id"),q]));if(!M.size||T(x,"parsererror").length)throw 0;
+ return yer.map(y=>({p:[y[1],y[2]],ad:cbAd("LV",cbLl.a[y[3]]),n:M.has(y[0])?T(M.get(y[0]),"refillPointStatus").map(r=>({i:T(r,"reference")[0].getAttribute("id"),t:T(r,"status")[0].textContent.toUpperCase(),z:cbZam(T(r.parentNode,"lastUpdated")[0].textContent)})):[]}))}
+async function cbSor(u,l){const c=new AbortController(),z=setTimeout(()=>c.abort(),u==="FR"?45000:15000);try{let g={u:u},yer=null;if(u==="FR")return await cbFr(l,c.signal);if(u==="LV")return await cbLv(l,c.signal);
   if(u==="DE"||u==="NL")g.p=l.map(s=>[s.p[1],s.p[0]]);
   if(u==="FI"){cbFi=cbFi||await fetch("/veri/yol/sarj-fi.json",{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});yer=[];l.forEach(s=>cbFi.y.forEach(y=>{if(yer.indexOf(y)<0&&mt(s.p,[y[1],y[2]])<=.08)yer.push(y)}));if(!yer.length)return[];g=[];for(let i=0;i<yer.length&&i<16;i+=8)g.push(yer.slice(i,i+8));
    const o=await Promise.all(g.map(d=>cbGet({u:u,i:d.map(y=>y[0])},c.signal).then(t=>JSON.parse(t).map((q,i)=>q&&{p:[d[i][1],d[i][2]],ad:cbAd("FI",cbFi.a[d[i][3]]),n:q.statuses.map(v=>({i:v.evseId,t:v.status,z:cbZam(v.lastUpdatedAt)}))}))));const k=o.flat();if(k.some(q=>!q)||yer.length>16)k.eksik=1;const r=k.filter(Boolean);r.eksik=k.eksik;return r}

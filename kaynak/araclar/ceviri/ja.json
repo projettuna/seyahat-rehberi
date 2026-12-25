@@ -2332,7 +2332,7 @@
 "We measured the sea distance along the ferry line on the open map and did not add it to the total kilometres. Ask the company whether the line runs on your date, what it costs and whether it takes your vehicle. Some lines run only in summer and some have little room for vehicles.": "海上の距離は公開地図のフェリー航路に沿って測ったもので、合計距離には含めていません。その日に運航しているか、料金はいくらか、お使いの車を載せられるかは運航会社に確認してください。夏だけの航路や、車を載せる場所が少ない航路もあります。",
 "Some islands, such as Capri, do not admit visitors’ vehicles for part of the year. Check the rule with the island’s municipality.": "カプリ島のように、1年のうち一定期間は島外の車を受け入れない島があります。島の自治体に確認してください。",
 "There are vehicle crossings between the north and the south of Cyprus, but we do not calculate this route yet.": "キプロスの北部と南部の間には車で通れる検問所がありますが、このルートはまだ計算していません。",
-"Our list of stops is incomplete on the islands. An empty list does not mean there are none.": "島の立ち寄り先リストは不完全です。リストが空でも、立ち寄り先がないという意味ではありません。",
+"On the islands and in Monaco we show places close to the road; we do not know which side of the road they are on.": "島とモナコでは道路に近い場所を表示します。道路のどちら側にあるかは分かりません。",
 "We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.": "距離は、公開されているNatural Earthの道路地図で、島とモナコはOpenStreetMapとOverture Mapsのデータで測ったおおよその値です。道案内ではありません。海上の距離は走行距離にも燃料にも含みません。",
 "How is the distance calculated if there is a ferry?": "フェリーを使う場合、距離はどう計算しますか？",
 "The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "合計は道路の距離だけです。海上の距離は別に表示し、公開地図のフェリー航路に沿って測ります。実際の船の航路とは少し違うことがあります。運航日、料金、車の条件の情報はないため、運航会社に確認してください。",
@@ -2404,14 +2404,15 @@
 "The agreement between motor insurers' bureaux counts Guernsey together with the United Kingdom. Before you leave, ask your insurer in writing whether your policy or green card covers Guernsey.": "保険局間の協定では、ガーンジーは英国と一緒に扱われます。出発前に、保険またはグリーンカードがガーンジーでも有効か、保険会社に書面で確認してください。",
 "Visitors can drive on a foreign licence for up to 12 months; an international driving permit is not required.": "訪問者は外国の免許証で最長12か月運転できます。国際運転免許証は不要です。",
 "Non-residents may use a foreign-registered vehicle for up to 12 months without registering it.": "非居住者は、外国で登録した車両を現地で登録せずに最長12か月使えます。",
+"First enter where you are driving from and to, then tap Show my route. The group screen will open.": "先に出発地と目的地を入力し、「ルートを表示」をタップしてください。グループの画面が開きます。",
+"Keep the screen on while driving": "走行中は画面を消さない",
+"This uses battery, so plug your phone in. If you stay in the same place for 20 minutes, the screen can switch off as usual.": "電池を使うので、充電しながらお使いください。同じ場所に20分とどまると、画面は通常どおり消えることがあります。",
+"Your phone did not allow the screen to stay on. If battery saver mode is on, turn it off and try again.": "端末が画面を点灯したままにすることを許可しませんでした。省電力モードがオンの場合はオフにして、もう一度お試しください。",
 "Europe and Türkiye: about 99,000 cities, towns and villages, including islands you can reach by car ferry. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess.": "ヨーロッパとトルコの約99,000の都市・町・村で、カーフェリーで行ける島も含みます。アゾレス諸島とマデイラ島では島内の道路を表示します。島の外から行けるカーフェリーは見つかりませんでした。すべての国にすべての情報があるわけではありません。情報がない場合はその旨を表示し、推測は書きません。",
 "This line does not run in winter. Announced season: {a} – {b}.": "この航路は冬は運航しません。発表されている運航期間：{a}～{b}。",
 "This line does not run in winter. First announced sailing: {a}.": "この航路は冬は運航しません。発表されている最初の便：{a}。",
 "Mountain roads whose number starts with F are usually closed from mid-September until June or July. They need a four-wheel-drive vehicle, and some have river crossings. We calculate the distance without them. Check umferdin.is to see whether a road is open.": "番号がFで始まる山岳道路は、通常9月中旬から6月または7月まで閉鎖されます。四輪駆動車が必要で、川を渡る道もあります。距離はこれらの道路を使わずに計算しています。通行できるかどうかはumferdin.isで確認してください。",
 "Vaðlaheiðargöng (east of Akureyri), single trip": "Vaðlaheiðargöng（アークレイリの東）、片道1回",
 "Limits are in miles per hour: 25 mph is 40 km/h, 35 mph is 56 km/h. The highest limit on the island is 35. Roads approaching St Peter Port, local centres and schools are signed 25 mph, and The Quay is 20 mph. On the narrow lanes called Ruettes Tranquilles, 15 mph is recommended. Some coastal roads are 25 mph from June to September. With a caravan or two-wheeled trailer the maximum is 20 mph.": "制限はマイル毎時です：25 mph は時速40 km、35 mph は時速56 km。島の最高制限は 35 です。セント・ピーター・ポート、地域の中心部、学校に近づく道路には 25 mph、The Quay には 20 mph の標識があります。Ruettes Tranquilles と呼ばれる狭い道では 15 mph が推奨されています。海岸沿いの一部の道路は6月～9月に 25 mph になります。キャンピングトレーラーや二輪トレーラーをけん引するときは最高 20 mph です。",
-"First enter where you are driving from and to, then tap Show my route. The group screen will open.": "先に出発地と目的地を入力し、「ルートを表示」をタップしてください。グループの画面が開きます。",
-"Keep the screen on while driving": "走行中は画面を消さない",
-"This uses battery, so plug your phone in. If you stay in the same place for 20 minutes, the screen can switch off as usual.": "電池を使うので、充電しながらお使いください。同じ場所に20分とどまると、画面は通常どおり消えることがあります。",
-"Your phone did not allow the screen to stay on. If battery saver mode is on, turn it off and try again.": "端末が画面を点灯したままにすることを許可しませんでした。省電力モードがオンの場合はオフにして、もう一度お試しください。"
+"Our list of stops is incomplete on the islands. An empty list does not mean there are none.": "島の立ち寄り先リストは不完全です。リストが空でも、立ち寄り先がないという意味ではありません。"
 }

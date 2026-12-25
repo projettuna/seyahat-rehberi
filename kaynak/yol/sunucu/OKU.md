@@ -30,12 +30,24 @@ Adres boşken grup sekmesi, bekleme kutusu ve gizlilik bölümü görünmez, sun
 
 Eşleşme kuralı (`sokakUyar`, `kapiUyar`, `adresSec`): yol türü ve adın her sözcüğü tutmalı, yazım hatası kabul edilmez; tutmazsa yer verilmez, mesafe ilçe merkezinden kalır. TomTom sokaklarda ilçeyi yazmadığı için ilçe posta kodundan bulunur: `posta.json`, PTT listesinden `posta-uret.py` ile üretilir. Aynı ad ve numara iki yerdeyse ziyaretçiye söylenir. 25.12.2026'da kural yazılırken hiç kullanılmamış 300 Türkiye adresinde: yalnız yazınca 198'inde, listeden seçince 220'sinde doğru kapı (250 m içinde).
 
+**Canlı trafik** (`/v1/trafik`, 25.12.2026) aynı gizli değeri kullanır: `sokak: kapat` ikisini birden durdurur. Yalnız trafiği kaldırmak için `../sunucu.json` içinde `"trafik": false` yapılır ve yukarıdaki dört betik koşulur. TomTom'a yalnız harita karesinin numarası gider. Ücretsiz sınır ayda 200 bin kare, aşılırsa 429 döner, ücret çıkmaz. TomTom'un trafik vermediği ülkeler `../trafik.js` TRYOK listesindedir. TomTom yoldaki sıkışıklığı verir, pasaport ve gümrük süresini vermez.
+
 Son kullanıcı koşulları `../sokak_metin.py` KOSUL listesindedir (tomtom.com/en_gb/thirdpartyproductterms, 2026.12). TomTom'a kullanım izni 25.12.2026'da soruldu; olumsuz cevap gelirse kapatılır (Tuna, 25.12.2026).
+
+## Şarjda boş yer
+
+`/v1/sarj` ülkenin açık kaynağına sorar ve cevabı olduğu gibi verir; ayıklamayı telefon yapar (ücretsiz planda istek başına 10 ms işlem süresi var). Kaynaklar: DE MobiData BW, NL NDW, FI Fintraffic, LT Via Lietuva, LU Chargy, FR transport.data.gouv.fr, LV transportdata.gov.lv; adresleri `sunucu.mjs` içinde `SARJ`. Letonya dışında anahtar istemez, veri tabanına istasyon yazılmaz, aynı cevap 60 saniye bellekte kalır. Almanya'da yalnız lisansı yazılı kaynaklar sorulur (`SARJ_DE`). Kaynak saatleri "son değişiklik" saatidir: 24 saatten eski bildirim ekranda "bilinmiyor" olur. Lüksemburg'un yönlendirdiği adreste anahtar vardır, depoya yazılmaz; yalnız data.public.lu adresi kullanılır.
+
+Fransa'nın dosyası bütün ülkedir (10 MB, sıkışık 2 MB). Sunucu okumadan akıtır, telefon ayıklar; istasyonların numarası ve yeri `veri/yol/sarj-fr/` karelerindedir (`../durak/canli-fr.py`, her yayında yenilenir). Saat dilimi yazmayan kayıt "bilinmiyor" sayılır.
+
+Letonya anahtar ister: GitHub'daki `YOL_LV_SARJ_DURUM_KEY`, `Yoldayız sunucusu` iş akışı her koştuğunda Cloudflare'e `LV_SARJ` adıyla konur. Yer listesi `veri/yol/sarj-lv.json` (`../durak/canli-lv.py`).
+
+Bir ülkeyi kapatmak: `../canli.js` içindeki `CBK` listesinden çıkarılır, sayfalar yeniden üretilir. Hemen kapatmak: `SARJ` satırı silinip `Yoldayız sunucusu` iş akışı başlatılır; sayfa "şu an alınamadı" der.
 
 ## Sınırlar
 
 - Ücretsiz plan günde 100.000 istek, D1 günde 5 milyon satır okuma ve 100.000 satır yazma verir. Aşılınca 00:00 UTC'ye kadar hata döner; sayfa internetsizmiş gibi davranır.
-- Bir ağdan günde en çok 30 grup, 60 katılma isteği, 60 ölçüm, 10 yol uyarısı, 150 sokak önerisi, 40 adres. Grupta en çok 12 kişi.
+- Bir ağdan günde en çok 30 grup, 60 katılma isteği, 60 ölçüm, 10 yol uyarısı, 150 sokak önerisi, 40 adres, 80 şarj sorgusu, 3000 trafik karesi (İstanbul–Dedeağaç bir yenilemede 42 kare). Grupta en çok 12 kişi.
 - Süre ancak son 2 saatte en az 5 ölçüm ve 3 ayrı ağ varsa gösterilir (ortanca).
 
 ## Silme

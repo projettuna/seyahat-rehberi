@@ -54,6 +54,7 @@ jobs:
           node kaynak/test/ustmenu-test.js || k5=1
           node kaynak/test/arama-test.js || k5=1
           node kaynak/test/arac-sayfa-test.js || k5=1
+          DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/hiza-test.js || k5=1   # geniş ekran hizası (25.12): kapalı bölümler açılarak 1024/1366/1920 px
           node kaynak/test/arayuz-dil-test.js || k5=1
           node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
           node kaynak/test/metin-test.js || k5=1
@@ -67,8 +68,10 @@ jobs:
           node kaynak/test/yol-harita-test.js || k5=1
           MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js || k5=1   # aynı harita iPhone (Safari motoru) ile
           node kaynak/test/yol-sunucu-test.js || k5=1
+          node kaynak/test/yol-sarj-test.js || k5=1
           node kaynak/test/yol-grup-test.js || k5=1
           node kaynak/test/yol-sokak-test.js || k5=1
+          node kaynak/test/yol-trafik-test.js || k5=1
           node kaynak/test/ziyaretci-form-test.js || k5=1
           MOTOR=webkit DILLER=tr,ar node kaynak/test/ziyaretci-form-test.js || k5=1   # aynı formlar iPhone (Safari motoru) ile
           node kaynak/test/yilbasi-test.js || k5=1
@@ -300,6 +303,8 @@ jobs:
             python3 kaynak/seo/rehber-baslik.py . --kontrol > baslik.log 2>&1; k11=$?; cat baslik.log; cat baslik.log >> "$GITHUB_STEP_SUMMARY"
             # Araç sayfaları (Duet 23.12): içerik ortak stille gizlenmez, künye bağlantısı künyeye gider, pasaport tablosu görünür ve aranır (11 dil, 390 ve 1280 px)
             node kaynak/test/arac-sayfa-test.js > arac.log 2>&1; k12=$?; cat arac.log; cat arac.log >> "$GITHUB_STEP_SUMMARY"
+            # Geniş ekran hizası (Tuna 25.12): kapalı bölümler açılır; ortadan kayan kutu, eşit durmayan form alanı, uzayan düğme, dar bölüm, taşma (tr, de, ar; 1024, 1366, 1920 px)
+            node kaynak/test/hiza-test.js > hiza.log 2>&1; k23=$?; cat hiza.log; cat hiza.log >> "$GITHUB_STEP_SUMMARY"
             # Arayüz dili (Duet 23.12): vize verisi inerken "yükleniyor", ülke adı kalıpları, Arapça künye yönü, priz açıklaması ve kaynak dili (11 dil)
             node kaynak/test/arayuz-dil-test.js > arayuz.log 2>&1; k14=$?; cat arayuz.log; cat arayuz.log >> "$GITHUB_STEP_SUMMARY"
             # Giriş formları (24.12): form isteyen her ülkenin sayfasında ve tarih özetinde form var, muaf pasaporta görünmez
@@ -311,7 +316,7 @@ jobs:
             # Yoldayız ve yol durakları (25.12): 11 dil, gidiş yönünün tarafı, konumun telefonda kalması, internetsiz
             { node kaynak/test/yol-dil-test.js && node kaynak/test/yol-test.js && node kaynak/test/yol-durak-test.js && node kaynak/test/yol-calisma-test.js && node kaynak/test/yol-harita-test.js && MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js; } > yol.log 2>&1; k21=$?; cat yol.log; cat yol.log >> "$GITHUB_STEP_SUMMARY"
             # Yoldayız sunucusu ve arkadaş grubu (25.12): yerel sunucuyla iki telefon, 11 dil; canlıya istek gitmez
-            { node kaynak/test/yol-sunucu-test.js && node kaynak/test/yol-grup-test.js && node kaynak/test/yol-sokak-test.js; } > grup.log 2>&1; k22=$?; cat grup.log; cat grup.log >> "$GITHUB_STEP_SUMMARY"
+            { node kaynak/test/yol-sunucu-test.js && node kaynak/test/yol-sarj-test.js && node kaynak/test/yol-grup-test.js && node kaynak/test/yol-sokak-test.js && node kaynak/test/yol-trafik-test.js; } > grup.log 2>&1; k22=$?; cat grup.log; cat grup.log >> "$GITHUB_STEP_SUMMARY"
             # Ziyaretçi (24.12): araçlara ve tarih kutularına klavyeyle, ters ve olmayacak değer; yenileme, geri tuşu, üstteki pasaport; 11 dil
             node kaynak/test/ziyaretci-form-test.js > ziyaretci.log 2>&1; k18=$?; cat ziyaretci.log; cat ziyaretci.log >> "$GITHUB_STEP_SUMMARY"
             # Yılbaşı sahnesi (24.12): takvim, sayaç, durak adları, 11 dil × 3 genişlik, hareketi azalt, durdur düğmesi, form
@@ -320,7 +325,7 @@ jobs:
             node kaynak/test/tarihli-vize-test.js > tarihli.log 2>&1; k16=$?; cat tarihli.log; cat tarihli.log >> "$GITHUB_STEP_SUMMARY"
             # SEO taraması (23.12): yayındaki hâliyle bütün sayfalar, 11 dilin hepsi açıkmış gibi: başlık, açıklama, canonical, hreflang, yapısal veri. Ağacı değiştirir, bu yüzden sonda.
             DIZIN_ACIK=de,fr,nl,es,it,ru,ar,zh,ja node kaynak/seo/dizin.js . > seo.log 2>&1 && python3 kaynak/seo/tarama.py . >> seo.log 2>&1; k13=$?; cat seo.log; cat seo.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 || k16 || k17 || k18 || k19 || k20 || k21 || k22 )) ;;
+            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 || k16 || k17 || k18 || k19 || k20 || k21 || k22 || k23 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

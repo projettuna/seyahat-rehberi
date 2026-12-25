@@ -73,3 +73,6 @@ Mevsimlik hatlar `uret.js` `SEZON` içindedir: rota sezon dışında başka yol 
 - Kıbrıs'ın iki yakası arasındaki araç kapıları ağda yok; sayfa bunu açıkça söyler.
 - Adalarda durak (yakıt, şarj) listesi yok ya da eksik.
 - Ana ağda olmayan büyük hatlar: Newcastle–IJmuiden, Kiel–Klaipėda, Kiel–Oslo ve benzerleri denetlenmedi; karadan yol gösterilir.
+
+## Ada durakları (25.12.2026)
+Durak kareleri (`d-`, `o-`) adaların neredeyse hepsinde vardır. 25.12.2026 sayımında karesi olmayan kara yolları: Polonya'nın güneydoğusu (50_23, 341 km), Andøya (69_15, 98 km), Île d'Yeu (46_-3, 56 km), Lastovo (42_16, 48 km), Azor'da 39_-28 (32 km) ve toplam 30 km'yi bulmayan küçük parçalar. `bagla.py` artık bu kareleri `ada.json`'dan kendisi ekler; dosyaları ilk aylık yenilemede (`yol-durak.yml`) oluşur. Ada kenarlarının yola bağlama dosyası (`y-`) yoktur, çünkü ada kenar sırası değişebilir. Sayfa (`durak.js`) adada ve Monako'da yakıt, otopark ve dinlenme yerlerini yoldan 1,5 km'ye kadar, uzaklığıyla ve tarafı yazmadan gösterir. Öteki türler her yerdeki gibi 3 km'dir.

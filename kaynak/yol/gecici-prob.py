@@ -27,4 +27,5 @@ if at:
         print('AT biçim: adres,', p.scheme, p.hostname, '/'.join('<uzun>' if len(s) > 24 else s for s in p.path.split('/')), 'sorgu:', [q.split('=')[0] for q in p.query.split('&')])
         al('at.xml', at)
     else:
+        al('at.xml', 'https://content.asfinag.at/services/resource/' + at)
         print('AT biçim: adres değil, uzunluk', len(at), 'tire', at.count('-'), 'boşluk', at.count(' '))

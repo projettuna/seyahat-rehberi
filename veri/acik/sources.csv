@@ -44,7 +44,7 @@ AM,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa de
 AO,"Government of Angola, official portal: Angola exempts citizens of 98 countries from tourist visas (Presidential Decree 189/23, 2 October 2023)",https://governo.gov.ao/noticias/1046/governo/decreto-presidencial/angola-isenta-cidadaos-de-98-paises-de-vistos-de-turismo
 AO,Hong Kong Immigration Department: visa-free access or visa on arrival for HKSAR passport holders,https://www.immd.gov.hk/eng/service/travel_document/visa_free_access.html
 AO,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa destinations for Taiwan passport holders",https://www.boca.gov.tw/cp-37-220-9f130-1.html
-AO,Government of Angola: tourist visa portal,https://www.smevisa.gov.ao/
+AO,Government of Angola: tourist visa portal (SME),https://evisa.ao/ao/
 AO,Serbian Ministry of Foreign Affairs: Angola,https://mfa.gov.rs/en/citizens/travel-abroad/visas-and-states-travel-advisory/angola
 AO,Government of Angola: Presidential Decree 193/25,https://lex.ao/docs/presidente-da-republica/2025/decreto-presidencial-n-o-193-25-de-17-de-outubro/
 AO,"Government of Angola: Presidential Decree 189/23, article 4",https://lex.ao/docs/presidente-da-republica/2023/decreto-presidencial-n-o-189-23-de-29-de-setembro/
@@ -293,7 +293,7 @@ ET,"Embassy of Ethiopia in Washington, consular services: visa",https://consular
 ET,Hong Kong Immigration Department: visa-free access or visa on arrival for HKSAR passport holders,https://www.immd.gov.hk/eng/service/travel_document/visa_free_access.html
 FJ,Ministry of Foreign Affairs of Fiji: Visa-exempt countries (list as of 20 September 2023),https://foreignaffairs.gov.fj/fiji-high-commission-new-zealand/visa-permits-waivers
 FJ,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa destinations for Taiwan passport holders",https://www.boca.gov.tw/cp-37-220-9f130-1.html
-FK,Falkland Islands Government: visitor permit,https://www.falklands.gov.fk/customs/visitor-permit
+FK,Falkland Islands Government: visitor permit,https://www.gov.fk/customs/visitor-permit/
 FK,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa destinations for Taiwan passport holders",https://www.boca.gov.tw/cp-37-220-9f130-1.html
 FM,Embassy of the Federated States of Micronesia: for guests and visitors,https://fsmembassy.fm/for-guests-visitors/
 FM,UK Foreign Office: entry requirements,https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia/entry-requirements
@@ -443,12 +443,13 @@ KG,Ministry of External Affairs of India: visa facility for Indian nationals,htt
 KG,Ministry of Foreign Affairs of Azerbaijan: countries with a visa-free regime,https://mfa.gov.az/en/category/visa/visa-free-countries
 KG,Ministry of Foreign Affairs of the Republic of Moldova: visa rules for Moldovan citizens,https://mfa.gov.md/ro/content/regimul-de-vize-pentru-cetatenii-republicii-moldova
 KG,Embassy of Tajikistan in Minsk: visa regime with foreign countries,https://mfa.tj/ru/minsk/konsulskie-voprosy/obshchaya-informatsiya-o-vizovym-rezhime-s-inostrannymi-gosudarstvami
-KG,Ministry of Foreign Affairs of the Kyrgyz Republic: visa questions,https://mfa.gov.kg/ru/menyu---inostrannoe/konsulskie-voprosy/vizovye-voprosy/vizovye-voprosy-5c48530238580
+KG,Embassy of the Kyrgyz Republic in Hungary: visa regime with foreign countries (23 September 2026),https://egov.kg/en/subordinate/embassy-hungary/news/48517
 KH,"Royal Embassy of Cambodia, London: Visa exemptions",https://www.cambodiaembassyuk.org/faq/
 KH,Cambodia e-Visa (Ministry of Foreign Affairs),https://www.evisa.gov.kh/
 KH,Royal Embassy of Cambodia in Paris: visas,https://ambcambodgeparis.info/visas-cambodia-english-version
 KH,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa destinations for Taiwan passport holders",https://www.boca.gov.tw/cp-37-220-9f130-1.html
-KI,Tourism Authority of Kiribati: visa exemption for citizens of certain countries,https://visitkiribati.travel/?p=6294
+KI,Tourism Authority of Kiribati: entry requirements and visa,https://kiribatitourism.gov.ki/entry-requirements-visa-info
+KI,Government of Kiribati: Entry and Visa Exemption Order 2023 (PDF),https://www.mfa.gov.ki/wp-content/uploads/2023/09/VISA-EXEMPTION-ORDER-2023-1.pdf
 KI,EUR-Lex: EU visa waiver agreements,https://eur-lex.europa.eu/EN/legal-content/summary/visa-waiver-agreements.html
 KI,UK Foreign Office: entry requirements,https://www.gov.uk/foreign-travel-advice/kiribati/entry-requirements
 KI,Government of Canada: travel advice,https://travel.gc.ca/destinations/kiribati
@@ -629,7 +630,6 @@ MU,UK Foreign Office: entry requirements,https://www.gov.uk/foreign-travel-advic
 MU,Government of Canada: travel advice,https://travel.gc.ca/destinations/mauritius
 MU,U.S. Department of State: tourist visa requirements,https://travel.state.gov/en/international-travel/travel-advisories/mauritius.html
 MU,"Mauritius Passport and Immigration Office: visa requirements by country (PDF, 2025)",https://passport.govmu.org/passport/wp-content/uploads/2021/03/Visa-Requirement-Country-2025.pdf
-MV,"High Commission of the Maldives, London: Visa and passport information (2 July 2026)",https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17
 MV,Maldives Immigration: Tourist visa requirements and process,https://www.immigration.gov.mv/visa/tourist-visa
 MV,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa destinations for Taiwan passport holders",https://www.boca.gov.tw/cp-37-220-9f130-1.html
 MW,UK Foreign Office: entry requirements,https://www.gov.uk/foreign-travel-advice/malawi/entry-requirements
@@ -721,6 +721,7 @@ PA,Embassy of Panama in the United States: Visas (countries by visa category; Ex
 PA,"National Migration Service of Panama: nationalities that need a visa (PDF, October 2026)",https://www.migracion.gob.pa/wp-content/uploads/2026/10/NacionalesquerequierenVisadeAcuerdoaPasaporteordinario.pdf
 PA,"Bureau of Consular Affairs, Taiwan: visa-free, visa-on-arrival and e-visa destinations for Taiwan passport holders",https://www.boca.gov.tw/cp-37-220-9f130-1.html
 PE,Ministry of Foreign Affairs of Peru: Visa requirements and exemptions for ordinary passports (published 12 November 2026),https://www.gob.pe/institucion/rree/informes-publicaciones/2315744
+PG,Papua New Guinea Immigration (ICSA): visitor visas,https://icsa.gov.pg/explore-visa/visit/visitor
 PG,UK Foreign Office: entry requirements,https://www.gov.uk/foreign-travel-advice/papua-new-guinea/entry-requirements
 PG,Government of Canada: travel advice,https://travel.gc.ca/destinations/papua-new-guinea
 PG,Italian Ministry of Foreign Affairs: Viaggiare Sicuri,https://www.viaggiaresicuri.it/find-country/country/PNG
@@ -728,8 +729,8 @@ PG,U.S. Department of State: tourist visa requirements,https://travel.state.gov/
 PG,German Federal Foreign Office: entry requirements (open data),https://www.auswaertiges-amt.de/opendata/travelwarning/220698
 PG,French Ministry for Europe and Foreign Affairs: entry requirements,https://www.diplomatie.gouv.fr/fr/information-par-pays/papouasie-nouvelle-guinee/conseils-aux-voyageurs-entree-sejour
 PG,Spanish Ministry of Foreign Affairs: travel recommendations,https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Pap%C3%BAa+Nueva+Guinea
-PG,Papua New Guinea Immigration: visa on arrival,https://ica.gov.pg/visa-information/visa-on-arrival
-PG,Papua New Guinea Immigration: visitor visa,https://ica.gov.pg/visa/visit/visitor
+PG,Papua New Guinea Immigration (ICSA): visa on arrival,https://icsa.gov.pg/travel/visa-on-arrival
+PG,Prime Minister of Papua New Guinea: visa waiver agreement with the UAE,https://www.pmnec.gov.pg/png-and-uae-elevate-bilateral-relations-with-landmark-visa-waiver-agreement/
 PH,"Department of Foreign Affairs, Philippines (Consulate General in Vancouver): No-visa entry countries for a 30-day stay under E.O. 408",https://vancouverpcg.dfa.gov.ph/images/NO-VISA-ENTRY-COUNTRIES-FOR-30-DAY-STAY-UNDER-E.O.-408.pdf
 PH,"Department of Foreign Affairs, Philippines (Consulate General in Guangzhou): EO 408 list",https://guangzhoupcg.dfa.gov.ph/images/Visa/EO408.pdf
 PH,Philippines Department of Foreign Affairs: visa-free privileges for Indian nationals,https://dfa.gov.ph/dfa-news/statements-and-advisoriesupdate/36660-visa-free-privileges-for-indian-nationals-entering-the-philippines

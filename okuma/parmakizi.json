@@ -4536,8 +4536,10 @@
   "hash": "0e6854ff423af5efbf6cfc76d9c03893c68b20415227df896be48ef6227d3d0a",
   "tarih": "2026-12-25T04:06:00.633Z",
   "son_okuma": "2026-12-25T04:06:00.633Z",
-  "durum": "okundu",
-  "uzunluk": 3498
+  "durum": "okunamadi",
+  "uzunluk": 3498,
+  "neden": "HTTP 403",
+  "son_deneme": "2026-12-25T05:39:14.015Z"
  },
  "x-1cgw72z": {
   "hash": "ce054b04b15040c39d6971a019963fe688bf3f77e9a41d36087fc704e7a58f50",
@@ -51676,6 +51678,13 @@
   "hash": "0e6854ff423af5efbf6cfc76d9c03893c68b20415227df896be48ef6227d3d0a",
   "tarih": "2026-12-25T05:37:53.033Z",
   "son_okuma": "2026-12-25T05:37:53.033Z",
+  "durum": "okundu",
+  "uzunluk": 3498
+ },
+ "x-40bvqh": {
+  "hash": "0e6854ff423af5efbf6cfc76d9c03893c68b20415227df896be48ef6227d3d0a",
+  "tarih": "2026-12-25T05:39:14.015Z",
+  "son_okuma": "2026-12-25T05:39:14.015Z",
   "durum": "okundu",
   "uzunluk": 3498
  }

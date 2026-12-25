@@ -29,7 +29,11 @@ let acil=0,yer=null,yerHata="",kayitYok=0,hazir=0;
 const sakla=()=>{try{localStorage.setItem("vt-yol",JSON.stringify(S))}catch(x){kayitYok=1}};
 const moto=()=>S.arac==="m",tuk=()=>moto()?S.tukM:S.tuk,plaka=()=>S.pl||S.pas,ehl=()=>S.eh||S.pas;
 const bay=(c,k)=>c==="KKTC"||!c?"":`<img class="${k||"y-by"}" src="/bayrak/${c.toLowerCase()}.svg" alt="">`;
-const u=c=>V.u[c]||{};
+const u=c=>ATL&&c==="PT"?ptAda():V.u[c]||{};
+// Azor ve Madeira: anakaradaki paralı otoyol, elektronik geçiş ve Lizbon'un araç yasağı burada geçerli değil
+let ATL="";const ATLK={a:["azoresgetaways.com","https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/driving-sao-miguel","2026-12-25"],m:["RAC","https://www.rac.co.uk/drive/travel/driving-in-europe/driving-in-madeira-tips-and-advice","2026-12-25"]};
+const atl=n=>{const x=A.d[2*n],y=A.d[2*n+1];return y>3200&&y<4000?x<-2400?"a":x<-1600&&x>-1750?"m":"":""};
+function ptAda(){const p=Object.assign({},V.u.PT);p.uc={tip:"yok",t:U.at_uc,k:ATLK[ATL]};delete p.bo;delete p.gc;p.tz=(p.tz||[]).filter(t=>t.i!=="elektronik-otoyol");return p}
 // belge kaydı kime göre: el (ehliyet), pl (plaka), kp (yeşil kart gereken plaka); AB = AB ülkesi
 const AB="AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" ");
 const uyar=(q,c)=>!(q.ed&&AB.indexOf(ehl())>=0)&&(!q.el||ehl()&&(q.el.indexOf(ehl())>=0||q.el.indexOf("AB")>=0&&AB.indexOf(ehl())>=0))&&(!q.pl||plaka()&&(q.pl.indexOf(plaka())>=0||q.pl.indexOf("AB")>=0&&AB.indexOf(plaka())>=0))&&(!q.kp||plaka()&&q.kp.indexOf(plaka())>=0);
@@ -44,7 +48,7 @@ function sehirler(){SH=A.s.map((s,k)=>({k:k,u:A.u[s[0]],n:s[1],ad:s[3][DI]||s[4]
  // ada.json'daki adalar, Monako ve Kıbrıs şehirleri: yola ancak seçilince bağlanır
  (A.as||[]).forEach((s,i)=>{const c=A.u[s[0]];let n;SH.push({k:A.s.length+i,u:c,get n(){return n===undefined?n=bagla(A,s[1],s[2],c):n},ad:s[3][DI]||s[4],en:s[4],uz:1,sa:" "+nrm(adlar(s).join(" ")),ua:" "+nrm(ad(c)),na:adlar(s).map(nrm),anahtar:c+"|"+s[4]})})}
 // listedeki ilçe ya da kasabanın anahtarı kendini taşır: ÜLKE@x,y,ad,bölge[,vx,vy]; böylece kayıtlı yol liste yüklenmeden açılır
-const yBel={},bolge=(u,b)=>{if(!b)return"";const q=nrm(b),s=SH.find(x=>x.u===u&&x.na.indexOf(q)>=0);return s?s.ad:b};
+const yBel={},bolge=(u,b)=>{if(!b)return"";const q=nrm(b),s=SH.find(x=>x.u===u&&x.na.indexOf(q)>=0);return s?s.ad.replace(/ \(.*/,""):b};
 function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if(k in yBel)return yBel[k]||undefined;const m=String(k).match(/^(KKTC|[A-Z]{2})@(-?\d{1,5}),(-?\d{1,5}),([^,<>]{1,80}),([^,<>]{0,60})(?:,(-?\d{1,5}),(-?\d{1,5}))?$/),n=m&&A.u.indexOf(m[1])>0?bagla(A,+m[2],+m[3],m[1],m[6]?[+m[6],+m[7]]:null):-1;
  yBel[k]=n<0?0:{k:1e6,u:m[1],n:n,ad:m[4],en:m[4],il:bolge(m[1],m[5]),uz:1,anahtar:k};return yBel[k]||undefined}
 const AV=L==="ar"?"، ":", ";
@@ -90,8 +94,8 @@ function kutu(id,al){const g=$(id),l=$(id+"-l"),so=$(id+"s"),sk=$(id+"-so");let 
 const durum=m=>{$("ym-durum").textContent=m};
 /* ---- rota ---- */
 // Kıbrıs'ın iki yakası arasındaki kapılar ağda yok: Pire üzerinden dolaşan yol gösterilmez
-const kibris=(a,b)=>a&&b&&(a.u==="KKTC"&&b.u==="CY"||a.u==="CY"&&b.u==="KKTC"),yolYok=()=>kibris(sBul(S.a),sBul(S.b))?U.y_kk:U.ryok;
-function rotaKur(){const a=sBul(S.a),b=sBul(S.b);if(!a||!b||a===b||kibris(a,b))return null;const r=yolBul(A,a.n,b.n,S.kac);if(!r||!r.ulke.length)return null;r.a=a;r.b=b;
+const kibris=(a,b)=>a&&b&&(a.u==="KKTC"&&b.u==="CY"||a.u==="CY"&&b.u==="KKTC"),yolYok=()=>{const a=sBul(S.a),b=sBul(S.b);return kibris(a,b)?U.y_kk:a&&b&&atl(a.n)!==atl(b.n)?U.y_at:U.ryok};
+function rotaKur(){const a=sBul(S.a),b=sBul(S.b);if(!a||!b||a===b||kibris(a,b))return null;const r=yolBul(A,a.n,b.n,S.kac);if(!r||!r.ulke.length)return null;r.a=a;r.b=b;ATL=atl(a.n);
  // sınırdaki şehirde yolun ilk ya da son birkaç km'si komşuda görünebilir (harita kaba): şehrin kendi ülkesine yazılır
  const ekle=(p,q)=>p.concat(q[0][2]?q:q.slice(1)),kat=(i,j,c)=>{const x=r.ulke[i],y=r.ulke[j];if(!x||!y||x.i===c||y.i!==c||x.km>25)return;y.km+=x.km;y.yol=i<j?ekle(x.yol,y.yol):ekle(y.yol,x.yol);r.ulke.splice(i,1);r.sinir.splice(Math.min(i,j),1)};kat(0,1,a.u);kat(r.ulke.length-1,r.ulke.length-2,b.u);
  // yol şehrin ülkesine hiç girmiyorsa (Belfast–Dundalk, Basel) o ülke şehirden sınıra kadar olan kısa parçayla eklenir: vizesi, vinyeti ve kuralları kaybolmasın
@@ -167,7 +171,7 @@ function topla(ob){const k=Object.keys(ob).filter(b=>ob[b]);if(!k.length)return 
 let HT={};
 function mh(){if(Object.keys(HT).length)return`<div class="y-box w"><p>${e(U.sayi2)}</p></div>`;const m=masraf(),t=topla(m.ob),k=Object.keys(m.ob).filter(b=>m.ob[b]),cv=t&&t.c||m.s.some(r=>Object.keys(r.ob).length>1);
  return`${t?`${m.yok.length?`<p class="y-kis">${e(U.m_kis)}</p>`:""}<p class="y-big${m.yok.length?" az":""}">${e(bh(t.t))}</p>${t.c?`<p class="y-lead">${e(k.map(b=>para(m.ob[b],b)).join(" + "))}</p>`:""}<p class="y-lead">${e(m.yok.length?d(U.m_bil,{n:nf(m.yok.length)}):U.m_tam)}${cv&&Y.kur?" "+e(d(U.m_kur,{t:gun(Y.kur.tarih)})):""}</p>`:`<div class="y-box"><b>${e(U.m_hic)}</b></div>`}
- ${m.s.map(r=>{const z=topla(r.ob);return`<div class="y-t"><span class="n">${z?e(z.t):`<span class="y-yok">${e(U.yok)}</span>`}</span><b>${e(ad(r.c))}</b><em>${e(d(S.yak?U.m_ld:U.m_lb,{l:nf(r.l,r.l<9.95?1:0)}))}: ${e(r.y?para(r.l*r.y.f,r.y.b):U.yok)}</em>${r.ek.map(q=>`<em>${e(q[0])}: ${e(q[1])}</em>`).join("")}</div>`}).join("")}
+ ${m.s.map(r=>{const z=topla(r.ob);return`<div class="y-t"><span class="n">${z?e(z.t):`<span class="y-yok">${e(U.yok)}</span>`}</span><b>${e(ad(r.c))}</b><em>${e(d(S.yak?U.m_ld:U.m_lb,{l:nf(r.l,r.l<9.95?1:0)}))}: ${e(r.y?para(r.l*r.y.f,r.y.b):U.yok)}</em>${ATL&&r.c==="PT"?`<em>${e(U.at_yak)}</em>`:""}${r.ek.map(q=>`<em>${e(q[0])}: ${e(q[1])}</em>`).join("")}</div>`}).join("")}
  ${m.yok.length?`<div class="y-box"><b>${e(U.m_eks)}</b><p>${e(bh(m.yok.join(VR)))}.</p></div>`:""}`}
 function depo(a,b){const x=ye(a),y=ye(b),p=yo(a),q=yo(b);if(p&&q&&(!x||!y))return d(U.d_para,{a:ad(a),x:para3(p),b:ad(b),y:para3(q)});if(!x||!y)return d(U.d_yok,{u:[a,b].filter(c=>!yo(c)).map(ad).join(VR)});const f=(y-x)*50;return Math.abs(f)<1?U.d_es:d(f<0?U.d_son:U.d_once,{p:para(Math.abs(f),"EUR"),u:ad(b)})}
 /* ---- harita ---- */
@@ -196,7 +200,7 @@ function iskele(p){let m=12,o="";const k=Math.cos(p[1]*Math.PI/180);if(Math.abs(
 const yuv=k=>nf(k<30?Math.max(1,Math.round(k)):Math.round(k/10)*10);
 const denK=k=>nf(k<9.95?Math.max(1,Math.round(k)):k<100?Math.round(k):Math.round(k/10)*10);
 function ferIc(){const l=gemi();if(R.fi!==P){R.fi=P;l.forEach(f=>{f.a=iskele(f.yol[0]);f.b=iskele(f.yol[f.yol.length-1])})}
- return`<b>${e(U.s_fer)}</b><ul class="y-fer">${l.map(f=>`<li>${e(f.a&&f.b&&f.a!==f.b?d(U.f_km,{a:f.a,b:f.b,k:denK(f.km)}):d(U.f_km0,{k:denK(f.km)}))}${f.bel?`. <strong>${e(U.f_bel)}</strong>`:""}</li>`).join("")}</ul>${l.length>1?`<p>${e(d(U.f_cok,{n:nf(l.length)}))}</p>`:""}<p>${e(U.f_not)}${l.some(f=>f.from===f.to&&f.ek)?" "+e(U.f_ada):""}</p>`}
+ return`<b>${e(U.s_fer)}</b><ul class="y-fer">${l.map(f=>`<li>${e(f.a&&f.b&&f.a!==f.b?d(U.f_km,{a:f.a,b:f.b,k:denK(f.km)}):d(U.f_km0,{k:denK(f.km)}))}${f.bel?`. <strong>${e(U.f_bel)}</strong>`:""}${f.mev?`. <strong>${e(U.f_mev+(+S.tarih.slice(5,7)<6||+S.tarih.slice(5,7)>9?" "+U.f_mevd:""))}</strong>`:""}${f.bk&&S.tarih>=f.bk[0]&&S.tarih<=f.bk[1]?`. <strong>${e(d(U.f_bk,{t:gun(f.bk[0])}))}</strong>`:""}</li>`).join("")}</ul>${l.length>1?`<p>${e(d(U.f_cok,{n:nf(l.length)}))}</p>`:""}<p>${e(U.f_not)}${l.some(f=>f.from===f.to&&f.ek)?" "+e(U.f_ada):""}</p>`}
 const ferK=()=>{if(!gemi().length)return"";if(!P)yerYukle();return`<div class="y-box" id="y-fer">${ferIc()}</div>`};
 yerBekle.push(()=>{const n=$("y-fer");if(n&&R&&gemi().length)n.innerHTML=ferIc()});
 /* ---- ekranlar ---- */
@@ -217,7 +221,7 @@ y(){const i=S.i,x=R.ulke[i],c=x.i,q=u(c),h=q.hz,m=moto(),z=h&&(m?h.m:h.a),v=vin(
  return harita(i)+`<div class="y-p"><div class="y-adim">${R.ulke.map((k,j)=>`<button type="button" data-i="${j}" ${j===i?'aria-current="step"':""} aria-label="${e(ad(k.i))}">${bay(k.i,"y-by")}${k.i}</button>`).join("")}</div>
  ${kNot()}${UYR?uyKutu():""}<h2>${e(i?d(U.y_yeni,{u:ad(c)}):ad(c))}</h2>
  ${z?`<div class="y-hiz">${bn(z[0],U.hs)}${bn(z[1],U.hd)}${bn(z[2],U.he)}${z[3]||h.tav?`<div class="${z[3]?"":"tav"}"><i>${z[3]||h.tav}</i>${e(z[3]?U.ho:U.hot)}</div>`:""}</div><p class="y-lead y-ort">${e(h.mil?U.mph:U.kmh)}${h.n?" "+e(h.n):""}</p>`:`<div class="y-box"><b>${e(m?U.hyokm:U.hyok)}</b><p>${e(U.tabela)}</p></div>`}
- <dl class="y-dl"><dt>${e(U.y_uc)}</dt><dd>${uc}</dd>${kpu}${[0,1].map(se=>{const l=gl.filter(k=>!k.se===!se),tut=k=>m?k.m:k.a,yz=k=>tut(k)==null?`<span class="y-yok">${e(U.yok)}</span>`:e(tut(k)?para(tut(k),k.b):U.y_ucyok);if(!l.length)return"";const top=!se&&l.length>1&&l.every(k=>tut(k)!=null&&k.b===l[0].b)?para(l.reduce((t,k)=>t+tut(k),0),l[0].b):"";return`<dt>${e(se?U.y_gecS:U.y_gec)}</dt><dd>${l.length===1?yz(l[0])+`<small>${e(l[0].ad)}</small>`:e(top)+l.map(k=>`<small>${e(k.ad)}: ${yz(k)}</small>`).join("")}</dd>`}).join("")}<dt>${e(U.acil)}</dt><dd>${(q.ac||[]).map(a=>`<a href="tel:${e(a[0])}">${e(a[0])}</a>`).join(VR)||`<span class="y-yok">${e(U.yok)}</span>`}</dd><dt>${e(U.y_para)}</dt><dd>${e(paraAd(q.pr))}</dd><dt>${e(U.y_yak)}</dt><dd>${yk(c)?e((S.yak?U.diz:U.ben)+" "+para3(yk(c)))+`<small>${e(d(yk(c).v?U.y_yakv:U.y_yakt,{t:gun(yk(c).t)}))}</small>`:`<span class="y-yok">${e(U.yok)}</span>`}</dd><dt>${e(U.y_bag)}</dt><dd>${mz?e(mz.length?bh(mz.map(k=>U.mzl[k]||k).join(VR)):U.y_bag0)+(mzt(q.mz)?`<small>${e(mzt(q.mz))}</small>`:""):`<span class="y-yok">${e(U.yok)}</span>`}</dd>${q.al?`<dt>${e(U.y_alk)}</dt><dd>${e(alk(q.al))}${q.al.t?`<small>${e(q.al.t)}</small>`:""}</dd>`:""}${q.ks?`<dt>${e(U.y_kis)}</dt><dd class="d">${e(q.ks.t)}</dd>`:""}${q.yy?`<dt>${e(U.y_yard)}</dt><dd class="d">${q.yy.map(y=>`<a href="tel:${e(y[0].replace(/\s/g,""))}" dir="ltr">${e(y[0])}</a><small>${e(y[1])}</small>`).join("")}</dd>`:""}</dl>
+ <dl class="y-dl"><dt>${e(U.y_uc)}</dt><dd>${uc}</dd>${kpu}${[0,1].map(se=>{const l=gl.filter(k=>!k.se===!se),tut=k=>m?k.m:k.a,yz=k=>tut(k)==null?`<span class="y-yok">${e(U.yok)}</span>`:e(tut(k)?para(tut(k),k.b):U.y_ucyok);if(!l.length)return"";const top=!se&&l.length>1&&l.every(k=>tut(k)!=null&&k.b===l[0].b)?para(l.reduce((t,k)=>t+tut(k),0),l[0].b):"";return`<dt>${e(se?U.y_gecS:U.y_gec)}</dt><dd>${l.length===1?yz(l[0])+`<small>${e(l[0].ad)}</small>`:e(top)+l.map(k=>`<small>${e(k.ad)}: ${yz(k)}</small>`).join("")}</dd>`}).join("")}<dt>${e(U.acil)}</dt><dd>${(q.ac||[]).map(a=>`<a href="tel:${e(a[0])}">${e(a[0])}</a>`).join(VR)||`<span class="y-yok">${e(U.yok)}</span>`}</dd><dt>${e(U.y_para)}</dt><dd>${e(paraAd(q.pr))}</dd><dt>${e(U.y_yak)}</dt><dd>${yk(c)?e((S.yak?U.diz:U.ben)+" "+para3(yk(c)))+`<small>${e(d(yk(c).v?U.y_yakv:U.y_yakt,{t:gun(yk(c).t)}))}</small>${ATL&&c==="PT"?`<small>${e(U.at_yak)}</small>`:""}`:`<span class="y-yok">${e(U.yok)}</span>`}</dd><dt>${e(U.y_bag)}</dt><dd>${mz?e(mz.length?bh(mz.map(k=>U.mzl[k]||k).join(VR)):U.y_bag0)+(mzt(q.mz)?`<small>${e(mzt(q.mz))}</small>`:""):`<span class="y-yok">${e(U.yok)}</span>`}</dd>${q.al?`<dt>${e(U.y_alk)}</dt><dd>${e(alk(q.al))}${q.al.t?`<small>${e(q.al.t)}</small>`:""}</dd>`:""}${q.ks?`<dt>${e(U.y_kis)}</dt><dd class="d">${e(q.ks.t)}</dd>`:""}${q.yy?`<dt>${e(U.y_yard)}</dt><dd class="d">${q.yy.map(y=>`<a href="tel:${e(y[0].replace(/\s/g,""))}" dir="ltr">${e(y[0])}</a><small>${e(y[1])}</small>`).join("")}</dd>`:""}</dl>
  <div id="y-cl">${clIc(i)}</div>
  ${q.bo?`<div class="y-box w"><b>${e(U.y_bolge)}</b><p>${e(q.bo.t)}</p></div>`:""}
  ${tz.length?`<h3>${e(U.y_ceza)}</h3>${tz.map(t=>`<div class="y-t"><b class="ic">${t.s?e(t.s)+": ":""}${e(t.t)}</b>${t.c?`<em class="cz">${e(d(U.ceza,{c:t.c}))}</em>`:""}${t.al?`<em><a href="${e(t.al)}" target="_blank" rel="noopener">${e(U.resmi)}</a></em>`:""}</div>`).join("")}`:""}

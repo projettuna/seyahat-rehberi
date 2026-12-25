@@ -2316,6 +2316,12 @@
 "This is the road distance only; the sea crossing is listed separately below.": "这只是公路里程；海上里程在下方单独列出。",
 "{a} – {b}: about {k} km by sea": "{a} – {b}：海上约{k}公里",
 "About {k} km by sea": "海上约{k}公里",
+"We found no car ferry to the Azores or Madeira. To see the roads on the islands, choose both places in the same archipelago.": "我们没有找到前往亚速尔群岛或马德拉的汽车渡轮。如需查看岛上的道路，请在同一群岛内选择两个地点。",
+"This line takes cars only in summer (June to September in 2026).": "这条航线仅在夏季运载汽车（2026年为6月至9月）。",
+"Your date is outside this period.": "您选择的日期不在此期间内。",
+"The ship on this line is in maintenance for about six weeks from {t}; we found no car crossing during that time.": "这条航线的船从{t}起停航检修约六周；在此期间我们没有找到可运载汽车的班次。",
+"There are no toll roads in the Azores or Madeira.": "亚速尔群岛和马德拉没有收费公路。",
+"The Azores and Madeira set their own price caps, so prices on the islands differ.": "亚速尔群岛和马德拉自行规定最高油价，因此岛上价格不同。",
 "We could not confirm that this line takes cars.": "我们无法确认这条航线是否运载汽车。",
 "This route has {n} ferries; allow for the waiting time between them.": "这条路线有{n}段渡轮，请预留中间的等候时间。",
 "We measured the sea distance along the ferry line on the open map and did not add it to the total kilometres. Ask the company whether the line runs on your date, what it costs and whether it takes your vehicle. Some lines run only in summer and some have little room for vehicles.": "海上里程沿开放地图上的渡轮航线测算，未计入总公里数。请向船公司确认当天是否开航、票价以及是否接受您的车辆。有些航线只在夏季运行，有些航线车位很少。",
@@ -2323,7 +2329,7 @@
 "There are vehicle crossings between the north and the south of Cyprus, but we do not calculate this route yet.": "塞浦路斯南北之间有可以开车通过的过境点，但我们暂不计算这条路线。",
 "Our list of stops is incomplete on the islands. An empty list does not mean there are none.": "我们的岛屿停靠点列表不完整。列表为空并不表示那里没有停靠点。",
 "We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.": "里程根据Natural Earth开放道路地图测算，岛屿和摩纳哥根据OpenStreetMap和Overture Maps数据测算，为近似值，不是导航路线。海上里程不计入公里数和油耗。",
-"Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. We cannot show a route to the Azores or Madeira because we found no car ferry to them. Not every detail exists for every country; where we have no record it says so, and we never guess.": "欧洲和土耳其，约98,000个城市、城镇和村庄，包括可乘汽车渡轮到达的岛屿。不包括冰岛、法罗群岛、马恩岛和海峡群岛。我们没有找到前往亚速尔群岛和马德拉的汽车渡轮，因此无法显示路线。并非每个国家的每项信息都有；没有资料的地方我们会注明，绝不猜测。",
+"Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess.": "欧洲和土耳其，约98,000个城市、城镇和村庄，包括可乘汽车渡轮到达的岛屿。不包括冰岛、法罗群岛、马恩岛和海峡群岛。在亚速尔群岛和马德拉，我们显示岛上的道路；没有找到从外部前往那里的汽车渡轮。并非每个国家的每项信息都有；没有资料的地方我们会注明，绝不猜测。",
 "How is the distance calculated if there is a ferry?": "路线中有渡轮时，里程怎么计算？",
 "The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "总公里数只包括公路。海上里程单独列出，沿开放地图上的渡轮航线测算；船只的实际航程可能略有不同。我们没有开航日期、票价和车辆规定，请向船公司查询。"
 }

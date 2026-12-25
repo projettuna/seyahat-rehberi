@@ -17,7 +17,7 @@ function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)re
 function karoEkle(A,K){var i,j,n=[],x=0,y=0,g,a,b,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kz=A.kz||{};A.kn=(A.kn||0)+1;
   for(i=0;i<K.d.length;i+=2){x+=K.d[i];y+=K.d[i+1];a=x+","+y;if(ky[a]===undefined){ky[a]=A.d.push(x/100,y/100)/2-1;A.k.push([])}n.push(ky[a])}
   b=0;for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];A.kz[ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],1,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)]=[K.ad,b++]}
-  for(i=0;i<K.b.length;i+=3)bolKenar(A,K.b[i+1],K.b[i+2]/1e4,n[K.b[i]],ken);
+  A.bd=A.bd||{};for(i=0;i<K.b.length;i+=3){A.bd[n[K.b[i]]]=1;bolKenar(A,K.b[i+1],K.b[i+2]/1e4,n[K.b[i]],ken)}
   for(i=0;i<K.y.length;i+=4)yr[K.y[i]+","+K.y[i+1]]=[n[K.y[i+2]],K.y[i+3]/100];return A}
 // bolKenar: ana ağın j kenarını t noktasında m düğümünden geçirir; kenarın kendisi kalır, iki yanındaki en yakın bölünme noktalarına parçaları eklenir (7. öğe: asıl kenar ve aralığı, bagla ile aynı)
 function bolKenar(A,j,t,m,ken){var e=A.e[j],G=A.uc&&A.uc[j]||[0,0],L=A.bl[j]=A.bl[j]||[[0,e[0]],[1,e[1]]],i=0,p,q,g,uz,r,c=[],T=0;if(L.some(function(z){return z[1]===m}))return;while(i<L.length-2&&L[i+1][0]<=t)i++;p=L[i];q=L[i+1];
@@ -37,7 +37,9 @@ function yolHes(A,s,t,kac,ana){
   while(H.length){var u=cek()[1];if(son[u])continue;son[u]=1;if(u===t)break;
     A.k[u].forEach(function(j){var e=A.e[j];if(A.kap&&A.kap[j]||yas[e[3]]&&e[3]||ana&&A.x&&A.x[j])return;var v=e[0]===u?e[1]:e[0],c=A.u[ulkeS(e)];
       // otoyol 1, öteki yol 1,35, hızı bilinen ada yolu (A.h) süresine göre; feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), yalnız yazın işleyen (6) yıl boyu işleyenden sonra, araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
-      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));if(c&&ul[u]&&c!==ul[u])w+=15;if(A.sz&&A.sz[j]&&sezonDisi(A.sz[j],A.gun))w+=600;
+      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));
+      // ana ağdan kasaba yoluna geçiş 0,3 km sayılır: aynı uzunluktaki yan kol ya da kavşak yolu için otoyoldan çıkılmaz
+      if(A.bd&&A.kz[e[6]?e[6][0]:j])w+=.3*((A.bd[u]||0)+(A.bd[v]||0));if(c&&ul[u]&&c!==ul[u])w+=15;if(A.sz&&A.sz[j]&&sezonDisi(A.sz[j],A.gun))w+=600;
       if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
   if(D[t]>=1e9)return null;
   var z=[],x=t;while(x!==s){var j=pr[x],e=A.e[j];z.push([e,e[1]===x,j]);x=e[0]===x?e[1]:e[0]}z.reverse();

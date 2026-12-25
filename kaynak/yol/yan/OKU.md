@@ -41,3 +41,5 @@ python3 kaynak/yol/calisma-guncelle.py            # yol çalışmaları (ağ ger
 - Yolun geniş dolandığı yerlerde yakın çevrenin karesi dışında kalan yol görülmez (ör. Oryahovo–Oboga 328 km, doğrusu 264).
 - Kışın kapanan dağ geçitleri açık sayılır (ör. Plöcken/Monte Croce, Mauthen–Domegge 87 km; kapalıyken 125).
 - Süresi yakın iki yoldan hızlısı seçilir: İzmir–Edirne İstanbul üzerinden 714 km çıkar, Çanakkale üzerinden 555 km yalnız ~10 dakika uzundur. Kısa yolu kayıran maliyet 340 yolda denendi (25.12.2026), TomTom'a yaklaştırmadı, eklenmedi.
+- Ana ağdan kasaba yoluna her geçiş 0,3 km sayılır (`rota.js`, `A.bd`): aynı uzunluktaki kavşak kolu için otoyoldan çıkılmaz; çıkılırsa oradaki dinlenme tesisi listeden düşer.
+- Durak dosyaları ~100 MB'dir (yarısına yakını adsız otopark). Site paketinin sınırı 1.020 MB: yer daralırsa önce adsız otoparklar azaltılır.

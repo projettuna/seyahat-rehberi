@@ -2324,5 +2324,19 @@
 "We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.": "قسنا المسافة على خريطة الطرق المفتوحة Natural Earth، وفي الجزر وموناكو على بيانات OpenStreetMap وOverture Maps. هي تقريبية وليست وصفًا للمسار. لا تدخل المسافة البحرية في الكيلومترات ولا في الوقود.",
 "Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. We cannot show a route to the Azores or Madeira because we found no car ferry to them. Not every detail exists for every country; where we have no record it says so, and we never guess.": "أوروبا وتركيا: نحو 98,000 مدينة وبلدة وقرية، ومنها الجزر التي تصل إليها عبّارات السيارات. لا تشمل آيسلندا وجزر فارو وجزيرة مان وجزر القنال. لا يمكننا عرض طريق إلى جزر الأزور وماديرا لأننا لم نجد عبّارة سيارات إليها. لا تتوفر كل معلومة عن كل دولة؛ وحيث لا توجد لدينا بيانات نذكر ذلك ولا نخمّن أبدًا.",
 "How is the distance calculated if there is a ferry?": "كيف تُحسب المسافة إذا كانت في الطريق عبّارة؟",
-"The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "المجموع هو مسافة الطريق البري فقط. نذكر المسافة البحرية على حدة ونقيسها على خط العبّارة في الخريطة المفتوحة؛ وقد يختلف مسار السفينة الفعلي قليلًا. ليست لدينا أيام الرحلات ولا الأسعار ولا قواعد المركبات، فاسأل الشركة المشغّلة."
+"The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "المجموع هو مسافة الطريق البري فقط. نذكر المسافة البحرية على حدة ونقيسها على خط العبّارة في الخريطة المفتوحة؛ وقد يختلف مسار السفينة الفعلي قليلًا. ليست لدينا أيام الرحلات ولا الأسعار ولا قواعد المركبات، فاسأل الشركة المشغّلة.",
+"Map images come from OpenStreetMap.": "تأتي صور الخريطة من OpenStreetMap.",
+"Enlarge the map": "تكبير الخريطة",
+"Make the map smaller": "تصغير الخريطة",
+"Offline drawing. Streets appear when you have internet.": "رسم دون إنترنت. تظهر الشوارع عند توفر الإنترنت.",
+"Show the street map": "إظهار خريطة الشوارع",
+"The map images come from OpenStreetMap. If you open the map, the area you look at and your IP address go there; this can reveal roughly where you are.": "تأتي صور الخريطة من OpenStreetMap. إذا فتحت الخريطة تُرسل إليها المنطقة التي تنظر إليها وعنوان IP الخاص بك، وقد يكشف ذلك مكانك التقريبي.",
+"Back to the route overview": "العودة إلى ملخص الطريق",
+"Country by country": "بلدًا بلدًا",
+"Speed limits, charges, rules and border": "حدود السرعة والرسوم والقواعد والحدود",
+"See who is driving and who is on a break": "اعرف من يقود ومن يستريح",
+"Speed limit details": "تفاصيل حدود السرعة",
+"{k} m from the road": "على بُعد {k} م من الطريق",
+"{k} km from the road": "على بُعد {k} كم من الطريق",
+"Distances are in a straight line.": "المسافات بخط مستقيم."
 }

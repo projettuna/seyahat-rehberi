@@ -58,6 +58,7 @@ jobs:
         run: rm -f veri/yol/calisma/*.yeni
       - name: Yol durakları   # aylık liste (yol-durak.yml, sürüm dosyası); kullanılamazsa depodaki liste kalır, yayın durmaz
         timeout-minutes: 5
+        continue-on-error: true
         run: python3 kaynak/yol/durak/yerine-koy.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Sürümü yaz
         id: surum

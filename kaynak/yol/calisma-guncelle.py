@@ -28,14 +28,16 @@ KAYNAK = {"DE": ["Autobahn GmbH des Bundes", "https://www.autobahn.de/"], "FR": 
 def al(u):
     y = HAM and f"{HAM}/{re.sub(r'[^A-Za-z0-9]+', '_', u)[-90:]}"
     if y and os.path.exists(y): return open(y, "rb").read()
-    for i in range(3):
+    bas = time.time()
+    for i in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; data-check/1.0)", "Accept-Encoding": "gzip"}), timeout=90) as c: b = c.read()
             if b[:2] == b"\x1f\x8b": b = gzip.decompress(b)
+            if not b.strip(): raise ValueError("boş yanıt")  # Lüksemburg sunucusu arada boş yanıt verir (25.12.2026)
             if y: open(y, "wb").write(b)
             return b
         except Exception:
-            if i == 2: raise
+            if i == 5 or time.time() - bas > 100: raise  # adımın süresi 6 dakika
             time.sleep(3 + 5 * i)
 
 

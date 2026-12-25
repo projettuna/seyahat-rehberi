@@ -302,7 +302,7 @@ jobs:
             python3 kaynak/seo/rehber-baslik.py . --kontrol > baslik.log 2>&1; k11=$?; cat baslik.log; cat baslik.log >> "$GITHUB_STEP_SUMMARY"
             # Araç sayfaları (Duet 23.12): içerik ortak stille gizlenmez, künye bağlantısı künyeye gider, pasaport tablosu görünür ve aranır (11 dil, 390 ve 1280 px)
             node kaynak/test/arac-sayfa-test.js > arac.log 2>&1; k12=$?; cat arac.log; cat arac.log >> "$GITHUB_STEP_SUMMARY"
-            # Geniş ekran hizası (Tuna 25.12): kapalı bölümler açılır; ortadan kayan kutu, eşit durmayan form alanı, uzayan düğme, dar bölüm, taşma (tr, de, ar; 1024, 1366, 1920 px)
+            # Geniş ekran hizası (Tuna 25.12): kapalı bölümler açılır; ortadan kayan kutu, eşit durmayan form alanı, uzayan düğme, dar bölüm, taşma, modül zemini ve simge rengi (açık/koyu) (tr, de, ar; 1024, 1366, 1920 px)
             node kaynak/test/hiza-test.js > hiza.log 2>&1; k23=$?; cat hiza.log; cat hiza.log >> "$GITHUB_STEP_SUMMARY"
             # Arayüz dili (Duet 23.12): vize verisi inerken "yükleniyor", ülke adı kalıpları, Arapça künye yönü, priz açıklaması ve kaynak dili (11 dil)
             node kaynak/test/arayuz-dil-test.js > arayuz.log 2>&1; k14=$?; cat arayuz.log; cat arayuz.log >> "$GITHUB_STEP_SUMMARY"

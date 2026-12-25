@@ -20,10 +20,20 @@ Adres boşken grup sekmesi, bekleme kutusu ve gizlilik bölümü görünmez, sun
 
 İsimsiz yol uyarıları (`../uyari.js`) ayrı anahtardır ve kapalıdır: `../sunucu.json` içindeki `uyari` ile `wrangler.toml` içindeki `UYARI` birlikte açılır. Açmak Tuna'nın ayrı kararıdır; önce 5651 ve DSA koşulları (devir/yoldayiz-hukuk-devir.md) karşılanır ve gizlilik metnine paragraf eklenir.
 
+## Sokak önerisi (TomTom)
+
+`/v1/sokak` yazarken öneri, `/v1/adres` adresin yerini verir. Anahtar GitHub'da `TOMTOM_KEY`, Cloudflare'de `TOMTOM` gizli değeridir; sayfada, depoda ve günlükte görünmez. Yanıtlar hiçbir yere yazılmaz (TomTom şartı 11.4), ziyaretçinin IP adresi TomTom'a gitmez.
+
+- **Açmak:** `Yoldayız sunucusu` iş akışı `sokak: aç` ile başlatılır; `../sunucu.json` içinde `"sokak": true` olmalı (sayfadaki kutu ve gizlilik metni buna bağlı).
+- **Hemen kapatmak:** aynı iş akışı `sokak: kapat` ile başlatılır (ya da anahtar my.tomtom.com'da silinir). Sayfa "şu an çalışmıyor" der, mesafe yerin merkezinden hesaplanır.
+- **Tamamen kaldırmak:** ayrıca `"sokak": false` yapılır; `yap.py`, `gizlilik-yaz.py`, `yol.py`, `bicim.py` koşulur ve yayımlanır.
+
+Son kullanıcı koşulları `../sokak_metin.py` KOSUL listesindedir (tomtom.com/en_gb/thirdpartyproductterms, 2026.12). TomTom'a kullanım izni 25.12.2026'da soruldu; olumsuz cevap gelirse kapatılır (Tuna, 25.12.2026).
+
 ## Sınırlar
 
 - Ücretsiz plan günde 100.000 istek, D1 günde 5 milyon satır okuma ve 100.000 satır yazma verir. Aşılınca 00:00 UTC'ye kadar hata döner; sayfa internetsizmiş gibi davranır.
-- Bir ağdan günde en çok 30 grup, 60 katılma isteği, 60 ölçüm, 10 yol uyarısı. Grupta en çok 12 kişi.
+- Bir ağdan günde en çok 30 grup, 60 katılma isteği, 60 ölçüm, 10 yol uyarısı, 150 sokak önerisi, 40 adres. Grupta en çok 12 kişi.
 - Süre ancak son 2 saatte en az 5 ölçüm ve 3 ayrı ağ varsa gösterilir (ortanca).
 
 ## Silme

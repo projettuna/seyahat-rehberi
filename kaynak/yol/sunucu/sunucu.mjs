@@ -2,7 +2,7 @@
 // Bütün istekler POST + JSON gövde (önkontrol isteği doğmasın diye text/plain), GET /v1/sinir ve GET /v1/uyari herkese açık.
 // Takma ad, durum ve konum telefonda şifrelenir; bu kod onları okuyamaz. Kurulum: OKU.md. Test: kaynak/test/yol-sunucu-test.js
 import KAPILAR from "../kapilar.json" with {type: "json"};
-const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60}, UYARI = 2 * 36e5;
+const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40}, UYARI = 2 * 36e5;
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const rast = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const ozet = async s => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))));
@@ -41,7 +41,40 @@ async function oyla(env, i, h, v) {
     else await env.DB.prepare("INSERT OR IGNORE INTO oy VALUES (?,?,0)").bind(i, h).run(); }
 }
 
+// Sokak önerisi ve adresin yeri: TomTom Orbis (Suggest v3, Geocode v2). Anahtar yalnız burada, gizli değer TOMTOM; yoksa özellik kapalıdır (404 "kapali").
+// TomTom'a yalnız yazılan sokak ve seçilen yerin merkezi gider, ziyaretçinin IP adresi gitmez. Yanıt hiçbir yere yazılmaz: TomTom şartı 11.4 saklamayı yasaklar
+const DIL = {tr: "tr-TR", en: "en-GB", de: "de-DE", fr: "fr-FR", nl: "nl-NL", es: "es-ES", it: "it-IT", ru: "ru-RU", ar: "ar", zh: "zh-CN", ja: "ja-JP"}, CAP = 40000;
+const sokakOku = (q, enAz) => { const m = typeof q.q === "string" ? q.q.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim() : ""; if (m.length < enAz || m.length > 120) throw new Red(400, "q"); if (!Number.isFinite(q.x) || !Number.isFinite(q.y) || Math.abs(q.x) > 180 || Math.abs(q.y) > 85) throw new Red(400, "yer"); if (typeof q.u !== "string" || !/^[A-Z]{2}$/.test(q.u)) throw new Red(400, "u"); if (!Object.hasOwn(DIL, q.l)) throw new Red(400, "l"); return {m, x: Math.round(q.x * 100) / 100, y: Math.round(q.y * 100) / 100, u: q.u, l: DIL[q.l]}; };
+const yerAdi = q => typeof q.ad === "string" ? q.ad.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 80) : "";
+async function tomtom(env, yol, surum, dil, govde) {
+  // 429 saniyelik sınır da olabilir, aylık sınır da: bir kez beklenip yeniden denenir
+  let r; for (let i = 0; i < 2; i++) { if (i) await new Promise(t => setTimeout(t, 1100)); try { r = await fetch("https://api.tomtom.com/maps/orbis/places/" + yol, {method: govde ? "POST" : "GET", signal: AbortSignal.timeout(6000), headers: {"TomTom-Api-Key": env.TOMTOM, "TomTom-Api-Version": surum, Attributes: "results", "Accept-Language": dil, ...(govde ? {"content-type": "application/json"} : {})}, ...(govde ? {body: JSON.stringify(govde)} : {})}); } catch (x) { throw new Red(502, "servis"); } if (r.status !== 429) break; }
+  if (r.status === 401 || r.status === 403) throw new Red(404, "kapali"); if (r.status === 429) throw new Red(429, "dolu"); if (!r.ok) throw new Red(502, "servis");
+  try { const l = (await r.json()).results; return Array.isArray(l) ? l : []; } catch (x) { throw new Red(502, "servis"); }
+}
+// Bulunan sokak yazılanla aynı mı: tür sözcükleri ve ekler atılınca adın her sözcüğü yazılanda geçmeli (bir harf farkı ya da yarım yazım kabul). Uymuyorsa yer verilmez, mesafe ilçe merkezinden kalır
+const duz = s => String(s || "").replace(/İ/g, "i").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ı/g, "i").replace(/ß/g, "ss").replace(/ø/g, "o").replace(/đ/g, "d").replace(/ł/g, "l").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const TUR = new Set("cadde caddesi cad cd sokak sokagi sok sk bulvar bulvari blv bulv mahalle mahallesi mah mh no street st road rd avenue ave av lane ln drive dr square sq rue boulevard bd bld place pl chemin ch via viale piazza corso calle c avenida avda plaza paseo rua praca yolu ulica ul ulitsa utca ut strada str strasse bulevardul bulevard odos leoforos de di du des del della la le les der den dem am an im und the of".split(" "));
+const kok = t => t.replace(/(strasse|str|straat|gatan|vagen|vej|gade|gata|weg|platz)$/, ""), yakin = (a, b) => { if (a === b) return true; if (a.length < 5 || b.length < 5 || /\d/.test(a + b)) return false; if (a.startsWith(b) || b.startsWith(a)) return true; if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (a[i] === b[i] && i < a.length) i++; return [[1, 1], [1, 0], [0, 1]].some(z => a.slice(i + z[0]) === b.slice(i + z[1])) || a.slice(i, i + 2) === b[i + 1] + b[i] && a.slice(i + 2) === b.slice(i + 2); };
+// "Atatürk Mah. Bahariye Cad" mahalle adıyla Atatürk Caddesi'ne eşlenmez; yazılanda sokakta da yerin adında da olmayan sözcük kalırsa ("Fevzi Paşa" / "Paşa Sokak") sokak tutmamış sayılır
+export function sokakUyar(yazilan, sokak, yerler) { let a = duz(yazilan).split(" "); const m = Math.max(...["mahalle", "mahallesi", "mah", "mh"].map(t => a.lastIndexOf(t))); if (m > 0 && m < a.length - 1) a = a.slice(m + 1); a = a.map(kok).filter(Boolean); const b = duz(sokak).split(" ").filter(t => t && !TUR.has(t)).map(kok).filter(Boolean), c = duz(yerler).split(" ").map(kok);
+  return b.length > 0 && b.every(t => a.some(z => yakin(t, z))) && !a.some(z => z.length > 2 && !/\d/.test(z) && !TUR.has(z) && !b.some(t => yakin(t, z)) && !c.some(t => t.length > 2 && yakin(t, z))); }
+export function kapiUyar(yazilan, kapi) { if (!kapi) return false; const k = duz(kapi).split(" ")[0], n = String(yazilan).match(/\d+/g) || []; return n.length > 0 && n.includes((k.match(/^\d+/) || [""])[0]); }
+
 const IS = {
+  // Yazarken öneri: yalnız sokak ve adres, seçilen yerin merkezine 40 km içinde. b: sokak ve kapı, a: mahalle, ilçe, posta kodu, şehir. Seçilen ilçedekiler öne alınır
+  async sokak(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q, 3), ad = yerAdi(q); await kota(env, istek, "sokak"); const g = {type: "point", coordinates: [s.x, s.y]};
+    const l = await tomtom(env, "suggest", "3", s.l, {query: s.m, maxResults: 10, preferences: {geometry: g}, filters: {types: ["street", "address"], countryCodesIso2: [s.u], geometry: {type: "circle", center: g.coordinates, radiusInMeters: CAP}}});
+    const o = l.filter(x => (x.type === "street" || x.type === "address") && typeof x.title === "string").map((x, i) => { const p = x.title.split(", "), b = p.pop(), e = x.address || {}, a = [...new Set([...p, e.municipalitySubdivision, ...String((x.subtitles || [])[0] || "").split(", ")].filter(z => typeof z === "string" && z))]; return {i, y: ad && [e.municipality, ...a].some(z => (" " + duz(z || "") + " ").includes(" " + duz(ad) + " ")) ? 0 : 1, b: b.slice(0, 120), a: a.join(", ").slice(0, 120), t: x.type === "address" ? 1 : 0}; });
+    return {o: o.sort((x, y) => x.y - y.y || x.i - y.i).filter((x, i, h) => h.findIndex(z => z.b === x.b && z.a === x.a) === i).slice(0, 5).map(x => ({b: x.b, a: x.a, t: x.t}))}; },
+  // Adresin yeri. t: 1 kapı, 0 yalnız sokak. Sokak adı yazılanla uyuşmuyorsa ya da 10 km'den uzakta ve seçilen yerin sınırları dışındaysa boş döner.
+  // sec: öneriden seçilen satırın a alanı; o zaman yalnız aynı posta kodundaki (yoksa aynı ilçedeki) sokak kabul edilir
+  async adres(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q, 3), ad = yerAdi(q), sec = typeof q.sec === "string" ? q.sec.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 120) : ""; await kota(env, istek, "adres");
+    const p = duz(sec).replace(/ /g, ""), l = await tomtom(env, "geocode?" + new URLSearchParams({query: s.m + (sec || ad ? ", " + (sec || ad) : ""), countryCodesIso2: s.u, maxResults: "10", position: s.x + "," + s.y, radiusInMeters: String(CAP)}), "2", s.l), uy = l.filter(x => { const a = x.address || {}, k = x.position && x.position.coordinates, yl = [a.municipality, a.municipalitySubdivision, a.neighborhood, a.countrySecondarySubdivision].filter(Boolean); if (!k || !Number.isFinite(k[0]) || !Number.isFinite(k[1]) || !a.street) return false; const u = km(k[0], k[1], s.x, s.y); if (u > CAP / 1000 + 1) return false;
+      if (sec) { const pk = duz(a.postalCode).replace(/ /g, ""); return (/\d{3}/.test(sec) && pk ? p.includes(pk) : yl.some(z => (" " + duz(sec) + " ").includes(" " + duz(z) + " "))) && sokakUyar(s.m, a.street); }
+      return (u <= 10 || ad && [...yl, a.countrySubdivision].some(z => duz(z) === duz(ad))) && sokakUyar(s.m, a.street, [...yl, a.countrySubdivision, ad, a.postalCode].join(" ")); });
+    const e = uy.find(x => kapiUyar(s.m, x.address.houseNumber)) || uy[0]; if (!e) return {}; const k = kapiUyar(s.m, e.address.houseNumber);
+    return {x: e.position.coordinates[0], y: e.position.coordinates[1], t: k ? 1 : 0, ad: [...new Set([e.address.street + (k ? " " + e.address.houseNumber : ""), e.address.neighborhood, e.address.municipalitySubdivision || e.address.municipality].filter(Boolean))].join(", ").slice(0, 160)}; },
   // Grup kurar. j: katılma kanıtı, b: şifreli takma ad ve durum, son: gezinin son günü
   async kur(q, env, istek) { const s = bitis(q.son), b = metin(q.b, 20, 600, "b"), j = await ozet(metin(q.j, 20, 80, "j")); await kota(env, istek, "kur"); const g = rast(9), u = rast(6), t = rast(18);
     await env.DB.batch([env.DB.prepare("INSERT INTO grup (id,j,kur,son,bitis) VALUES (?,?,?,?,?)").bind(g, j, u, q.son, s), env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) VALUES (?,?,?,?,1,0)").bind(g, u, await ozet(t), b),

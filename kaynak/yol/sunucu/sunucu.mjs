@@ -134,26 +134,42 @@ const SARJ = {
   DE: ([y, x]) => "https://api.mobidata-bw.de/ocpdb/api/public/v1/locations?" + new URLSearchParams({lat: y, lon: x, radius: "80", limit: "30", source_uids: SARJ_DE}),
   NL: ([y, x]) => "https://dotnl.ndw.nu/api/rest/geojson/dynamic-road-status/charge-point-data/v1/features?bbox=" + [x - .0013, y - .0008, x + .0013, y + .0008].map(v => v.toFixed(5)).join(","),
   FI: i => "https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses?id=" + i,
-  LT: "https://ev.vialietuva.lt/ocpi/2.3.0/locations", LU: "https://data.public.lu/en/datasets/r/22f9d77a-5138-4b02-b315-15f306b77034"
+  LT: "https://ev.vialietuva.lt/ocpi/2.3.0/locations", LU: "https://data.public.lu/en/datasets/r/22f9d77a-5138-4b02-b315-15f306b77034",
+  FR: "https://proxy.transport.data.gouv.fr/resource/consolidation-nationale-irve-dynamique",
+  LV: "https://www.transportdata.gov.lv/api/v1/"
 };
-class Ham { constructor(m) { this.m = m; } }
+class Ham { constructor(m, k) { this.m = m; this.k = k; } }
 // Aynı cevap 60 saniye bellekte durur (yalnız bu sunucu kopyasında, veri tabanına yazılmaz). cf: Cloudflare'in ara belleği de en çok 60 saniye tutar; Lüksemburg "bir gün sakla" der ve sık sorana 429 verir
 const sarjBel = new Map();
 async function sarjAl(url) {
   const n = Date.now(); for (const [k, v] of sarjBel) if (n - v.z > 6e4) sarjBel.delete(k); const b = sarjBel.get(url); if (b) return b.m;
   let r; try { r = await fetch(url, {signal: AbortSignal.timeout(12000), headers: {accept: "*/*", "accept-encoding": "gzip"}, cf: {cacheEverything: true, cacheTtlByStatus: {"200-299": 60, "300-599": 0}}}); if (!r.ok) return null; const m = (await r.text()).trim(); if (m.length > 3e6 || !/^[{<]/.test(m)) return null; if (sarjBel.size < 60) sarjBel.set(url, {z: n, m}); return m; } catch (x) { return null; }
 }
+// Fransa'nın dosyası büyüktür (10 MB, sıkışık 2 MB): okunmadan, geldiği gibi akıtılır. Süre sınırı yalnız cevabın başlamasınadır
+async function sarjAk(url) {
+  const c = new AbortController(), z = setTimeout(() => c.abort(), 12000); let r;
+  try { r = await fetch(url, {signal: c.signal, headers: {accept: "text/csv", "accept-encoding": "gzip"}, cf: {cacheEverything: true, cacheTtlByStatus: {"200-299": 60, "300-599": 0}}}); } catch (x) { return null; } finally { clearTimeout(z); }
+  if (!r.ok || !r.body || !/^text\/csv/.test(r.headers.get("content-type") || "")) { if (r.body) await r.body.cancel(); return null; } return new Ham(r.body, r.headers.get("content-encoding"));
+}
+// Letonya anahtar ister (gizli değer LV_SARJ, yoksa kapalı) ve dosyanın numarası 15 dakikada bir değişir: önce numara sorulur, sonra dosya alınır. Metne çevrilmeden saklanır (2,7 MB)
+async function sarjLv(env) {
+  const n = Date.now(), b = sarjBel.get("LV"); if (b && n - b.z <= 6e4) return b.m; const h = {"x-api-key": env.LV_SARJ, "content-type": "application/json"};
+  try { let r = await fetch(SARJ.LV + "metadata/file/info", {signal: AbortSignal.timeout(6000), headers: h}); if (!r.ok) return null; const i = (await r.json()).files[0].file_id;
+    r = await fetch(SARJ.LV + "get/file/download-file", {method: "POST", signal: AbortSignal.timeout(9000), headers: h, body: JSON.stringify({file_id: String(i)})}); if (!r.ok || !/xml/.test(r.headers.get("content-type") || "")) return null; const m = await r.arrayBuffer(); if (m.byteLength > 1e7) return null; sarjBel.set("LV", {z: n, m}); return m; } catch (x) { return null; }
+}
 
 // Harita karesi: büyüklük 9-12, Avrupa ve Türkiye çevresi (boylam -32..46, enlem 27..72)
 const kareUyar = k => { const m = typeof k === "string" && k.match(/^(9|1[0-2])\/(\d{1,4})\/(\d{1,4})$/); if (!m) return false; const n = 2 ** m[1], x = m[2] / n * 360 - 180, y = Math.atan(Math.sinh(Math.PI * (1 - 2 * m[3] / n))) * 180 / Math.PI; return String(+m[2]) === m[2] && String(+m[3]) === m[3] && x >= -33 && x <= 46 && y >= 27 && y <= 73; };
 
 const IS = {
-  // u: ülke; DE ve NL'de p: en çok 8 istasyonun [enlem, boylam]'ı, FI'de i: en çok 8 resmî istasyon numarası. LT ve LU tek dosyadır, hangi istasyona bakıldığı hiç gelmez. Cevap: DE, NL, FI'de sırayla ham cevapların dizisi (alınamayan null), LT ve LU'da dosyanın kendisi
+  // u: ülke; DE ve NL'de p: en çok 8 istasyonun [enlem, boylam]'ı, FI'de i: en çok 8 resmî istasyon numarası. LT, LU, FR ve LV tek dosyadır, hangi istasyona bakıldığı hiç gelmez. Cevap: DE, NL, FI'de sırayla ham cevapların dizisi (alınamayan null), LT, LU, FR ve LV'de dosyanın kendisi
   async sarj(q, env, istek) {
     if (typeof q.u !== "string" || !Object.hasOwn(SARJ, q.u)) throw new Red(400, "u"); const k = SARJ[q.u]; let l = null;
     if (typeof k === "function") { l = q.u === "FI" ? q.i : q.p; if (!Array.isArray(l) || !l.length || l.length > 8) throw new Red(400, "p");
       l = l.map(p => { if (q.u === "FI") { if (typeof p !== "string" || !/^[\w.:*-]{1,80}$/.test(p)) throw new Red(400, "p"); return p; } if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) || p[0] < 45 || p[0] > 60 || p[1] < 0 || p[1] > 20) throw new Red(400, "p"); return p.map(v => Math.round(v * 1e5) / 1e5); }); }
-    await kota(env, istek, "sarj"); if (!l) { const m = await sarjAl(k); if (m === null) throw new Red(502, "servis"); return new Ham(m); }
+    if (q.u === "LV" && !env.LV_SARJ) throw new Red(404, "kapali"); await kota(env, istek, "sarj"); if (q.u === "LV") { const m = await sarjLv(env); if (!m) throw new Red(502, "servis"); return new Ham(m); }
+    if (q.u === "FR") { const h = await sarjAk(k); if (!h) throw new Red(502, "servis"); return h; }
+    if (!l) { const m = await sarjAl(k); if (m === null) throw new Red(502, "servis"); return new Ham(m); }
     const o = await Promise.all(l.map(p => sarjAl(k(p)))); if (o.every(m => m === null)) throw new Red(502, "servis"); return new Ham("[" + o.map(m => m === null || m[0] !== "{" ? "null" : m).join(",") + "]"); },
   // Yazarken öneri: yalnız sokak ve adres. Yazıda bir yer adı geçiyorsa x, y, u, ad o yerindir ve 40 km çevresinde aranır; geçmiyorsa haritamızdaki bütün ülkelerde
   async sokak(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q); await kota(env, istek, "sokak"); const g = {type: "point", coordinates: [s.x, s.y]};
@@ -228,7 +244,7 @@ export async function temizle(env, simdi = Date.now()) {
 export default {
   async fetch(istek, env) {
     const kok = istek.headers.get("origin") || "", izin = (env.KOKEN || "").split(",").includes(kok), b = {"content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", vary: "Origin", ...(izin ? {"access-control-allow-origin": kok} : {})};
-    const cevap = (o, s = 200) => o instanceof Ham ? new Response(o.m, {status: s, headers: {...b, "content-type": "text/plain; charset=utf-8"}}) : new Response(JSON.stringify(o), {status: s, headers: b});
+    const cevap = (o, s = 200) => o instanceof Ham ? new Response(o.m, {status: s, headers: {...b, "content-type": "text/plain; charset=utf-8", ...(o.k ? {"content-encoding": o.k} : {})}}) : new Response(JSON.stringify(o), {status: s, headers: b});
     try {
       const yol = new URL(istek.url).pathname;
       if (istek.method === "GET" && yol === "/v1/sinir") return cevap(await sinir(env));

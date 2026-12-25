@@ -13,7 +13,7 @@ export function dinle(env, kapi, ipBul) {
   const s = http.createServer(async (q, a) => {
     try { const p = []; let n = 0; for await (const x of q) { n += x.length; if (n > 40000) { a.writeHead(413, {connection: "close"}); return a.end(); } p.push(x); }
       const h = new Headers(); for (const k of ["origin", "content-type"]) if (q.headers[k]) h.set(k, q.headers[k]); h.set("cf-connecting-ip", ipBul(q));
-      const r = await sunucu.fetch(new Request("http://yol" + q.url, {method: q.method, headers: h, body: q.method === "POST" ? Buffer.concat(p) : undefined}), env); a.writeHead(r.status, Object.fromEntries(r.headers)); a.end(Buffer.from(await r.arrayBuffer()));
+      const r = await sunucu.fetch(new Request("http://yol" + q.url, {method: q.method, headers: h, body: q.method === "POST" ? Buffer.concat(p) : undefined}), env); r.headers.delete("content-encoding"); /* Node gelen dosyayı açar, başlık eskide kalır */ a.writeHead(r.status, Object.fromEntries(r.headers)); a.end(Buffer.from(await r.arrayBuffer()));
     } catch (e) { if (!a.headersSent) a.writeHead(400); a.end(); } });
   s.requestTimeout = 15000; s.headersTimeout = 10000; return new Promise(r => s.listen(kapi, "127.0.0.1", () => r(s)));
 }

@@ -21,6 +21,19 @@
    "sayfa_tarihi": "2024-09-18"
   }
  },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yol ücreti yalnız 3,5 tonun üstündeki yük araçları içindir. Otomobil ve motosiklet ödemez.",
+   "en": "The road user charge applies only to heavy goods vehicles over 3.5 tonnes. Cars and motorcycles do not pay."
+  },
+  "kaynak": {
+   "ad": "Transpordiamet (Estonya Ulaştırma Dairesi)",
+   "url": "https://www.transpordiamet.ee/en/roads-waterways-airspace/estonian-road-network/road-user-charge"
+  },
+  "kontrol": "2026-12-25"
+ },
  "malzeme": {
   "araba": [
    {

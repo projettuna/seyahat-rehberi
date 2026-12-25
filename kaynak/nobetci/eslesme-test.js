@@ -25,4 +25,7 @@ esit("maskeli metinde saat aranmaz", kars("9.00–17.00 arası açık, 12 €", 
 esit("sıfır ücretsiz", kars("0 €", "Public transport is free"), ["zayif", []]);
 esit("sözel gün", E.karsilastir("Pazartesi kapalı.", [E.dizin("Closed on Mondays\nMonday closed\nTuesday 9-5")], G).durum, "sozel");
 esit("yürürlükteki tarih sayılmaz", E.tarihler("5 Ekim 2026'dan beri; 1 Ocak 2027'den 5 €").length, 1);
+const KURAL = (tr, k) => { const r = E.karsilastir(tr, [E.dizin(k)], G, true); return [r.durum, r.kanit.length]; };
+esit("belge kuralı satırdan izlenir", KURAL("Aracın ruhsatı yanınızda olmalı.", "Menu\nYou must carry the vehicle registration document at all times.\nWeather today"), ["sozel", 1]);
+esit("belge kuralı sayfadan kalkmış", KURAL("Aracın ruhsatı yanınızda olmalı.", "Menu\nWeather today is sunny in most regions."), ["eksik", 0]);
 console.log(`eslesme: ${n} kural, ${hata} hata`); process.exit(hata ? 1 : 0);

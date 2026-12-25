@@ -25,6 +25,19 @@
    "sayfa_tarihi": "2026-04-24"
   }
  },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otomobile yol ücreti ya da vinyet yok. 1 Ocak 2027'de başlayan Via Toll sistemi yalnız kamyonet, kamyon ve otobüsler içindir.",
+   "en": "Cars pay no road toll and need no vignette. The Via Toll system, which starts on 1 January 2027, covers only vans, lorries and buses."
+  },
+  "kaynak": {
+   "ad": "Via Lietuva",
+   "url": "https://vialietuva.lt/en/via-toll-en"
+  },
+  "kontrol": "2026-12-25"
+ },
  "malzeme": {
   "araba": [
    {
@@ -130,6 +143,25 @@
     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/lithuania/index_en.htm",
     "sayfa_tarihi": "2026-04-24"
    },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "neringa",
+   "tur": "diger",
+   "sehir": {
+    "tr": "Neringa (Kuron Kıstağı)",
+    "en": "Neringa (Curonian Spit)"
+   },
+   "metin": {
+    "tr": "Kuron Kıstağı'na araçla giriş ücretli. Ücreti Alksnynė kontrol noktasında ya da önceden internetten ödeyin; motosiklet bileti yalnız orada satılır.",
+    "en": "There is a fee to enter the Curonian Spit by vehicle. Pay at the Alksnynė checkpoint or online in advance; motorcycle tickets are sold only at the checkpoint."
+   },
+   "al": "https://shop.unipark.lt/lt/neringa",
+   "kaynak": {
+    "ad": "Visit Neringa",
+    "url": "https://www.visitneringa.com/en/information/local-fee/"
+   },
+   "yabanci": null,
    "kontrol": "2026-12-25"
   }
  ]

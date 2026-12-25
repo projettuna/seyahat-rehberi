@@ -55,6 +55,8 @@ const gunler = s => GUN.map((r, i) => r.test(s) ? i : -1).filter(i => i >= 0);
 // Sayfanın olgu taşıyan satırları: tutar, saat, gün, kapalı/bilet sözcükleri. Her gün değişen gürültü (şu an açık, sayaç) sayılmaz.
 const OLGU = /\d\s?(?:[ap]\.?m\b|h\b|uhr\b)|\d{1,2}[.:]\d{2}|\b(?:fares?|prices?|admission|tickets?|closed|opening|hours|öffnungszeiten|geschlossen|horaires|fermé|tarif\w*|orari|chiuso|cerrado|horario|kapalı|ücret\w*|bilet\w*)\b/i;
 const GURULTU = /^(?:open|closed|feedback|share|cookie|menu)\b.{0,12}$|closes in|opens in|^(?:today|now)\b|(?:open|closed) now|#saat#|last (?:updated|modified|reviewed)|son güncelleme|cookies?|©|all rights reserved|\bviews?\b|\b20\d\d-\d\d-\d\dT/i;
+// Araç belgesi kuralı taşıyan satırlar (yol-belge.json kaynaklarının dillerinde)
+const BELGE = /licen[cs]e|driving permit|\bIDP\b|insur|green card|vehicle|registration|power of attorney|führerschein|fahrzeug|versicherung|grüne karte|zulassung|permis|assurance|carte (?:verte|grise)|patente|assicurazione|permiso|conducir|seguro|vozač|osiguranj|zelen|vozil|prawo jazdy|ubezpiecz|pojazd|carta de condução|jogosítvány|vezetői|biztosítás|ruhsat|ehliyet|sürücü belgesi|sigorta|yeşil kart|vekâlet|vekalet|taşıt|άδεια|ασφάλ|όχημα|свидетельств|посвідчення|страхув|кола?\b|водач|застрахов|rijbewijs|verzekering|voertuig|körkort|försäkring|førerkort|ajokort|vakuutus|juhilu|kindlustus|apliecīb|apdrošin|ferry|crossing|feribot/i;
 const oz = s => crypto.createHash("sha1").update(s).digest("base64").slice(0, 6);
 const satirOz = s => oz(s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""));
 const PARA_K = new RegExp("(?:" + BIRIM_K + ")\\.?\\s{0,2}(?:" + SAYI + ")|(?:" + SAYI + ")(?:\\s?[–/-]\\s?(?:" + SAYI + "))?(?:,-|,–)?\\s{0,2}(?:" + BIRIM_K + ")(?!\\p{L})", "gu");
@@ -81,7 +83,7 @@ function dizin(metin) {
    zayif   : hepsi kaynakta var ama en az biri yalın küçük sayı ("25"); değişimi, geçtiği satırlardan izlenir
    sozel   : kayıtta karşılaştırılacak sayı yok (yalnız "pazartesi kapalı" gibi); gün satırları ya da sayfanın olgu satırları izlenir
    eksik   : en az bir tutar ya da saat kaynakta yok */
-function karsilastir(tr, dizinler, bugun) {
+function karsilastir(tr, dizinler, bugun, kural) {
   const t = takimlar(tr, bugun), st = saatler(tr), gn = gunler(tr), saatli = dizinler.filter(d => !d.maskeli), kanit = new Set();
   const bul = v => { let en = null; for (const d of dizinler) { const e = d.deg.get(v); if (!e) continue; const g = e.para || !Number.isInteger(v) || v >= 100; if (!en || (g && !en.g)) en = {g, d, e}; } return en; };
   const dene = L => { const r = {eksik: [], zayif: false, k: []}; for (const v of L) { if (!v) { r.zayif = true; continue; }   // "0 €" ücretsiz demektir, sayı aranmaz
@@ -93,6 +95,9 @@ function karsilastir(tr, dizinler, bugun) {
   const eksik = p.eksik.map(String).concat(saatli.length || !st.length ? ss : []);
   if (eksik.length) return {durum: "eksik", eksik, kanit: [], gecis};
   if (st.length && !saatli.length) return {durum: t.simdi.length || t.gelecek.length ? "zayif" : "sozel", eksik: [], kanit: [...kanit], gecis, maskeli: true};
+  if (kural && !t.simdi.length && !t.gelecek.length) {   // sayısız kural cümlesi: sayfanın belge satırları izlenir; hiç yoksa kaynak kuralı artık söylemiyor olabilir
+    for (const d of dizinler) d.satir.filter(s => s.length > 24 && s.length < 900 && BELGE.test(s) && !GURULTU.test(s)).forEach(s => kanit.add(satirOz(s)));
+    return kanit.size ? {durum: "sozel", eksik: [], kanit: [...kanit].slice(0, 20), gecis} : {durum: "eksik", eksik: ["kural satırı"], kanit: [], gecis}; }
   if (!t.simdi.length && !t.gelecek.length && !st.length) { for (const d of dizinler) { for (const g of gn) d.gun[g].slice(0, 6).forEach(n => kanit.add(satirOz(d.satir[n]))); if (!gn.length) d.olgu.slice(0, 20).forEach(x => kanit.add(satirOz(x))); } return {durum: "sozel", eksik: [], kanit: [...kanit].slice(0, 20), gecis}; }
   return {durum: p.zayif ? "zayif" : "eslesti", eksik: [], kanit: [...kanit].slice(0, 20), gecis};
 }

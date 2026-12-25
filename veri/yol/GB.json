@@ -24,6 +24,19 @@
    "url": "https://www.gov.uk/speed-limits"
   }
  },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yolların çoğu ücretsiz. Birmingham'ın kuzeyindeki M6 Toll, Dartford geçişi ve bazı köprü ve tüneller ücretli. Londra merkezi ve Durham'da ayrıca trafik ücreti var.",
+   "en": "Most roads are free. The M6 Toll north of Birmingham, the Dartford Crossing and some bridges and tunnels charge a toll. Central London and Durham also have a road user charge."
+  },
+  "kaynak": {
+   "ad": "GOV.UK: UK toll roads",
+   "url": "https://www.gov.uk/uk-toll-roads"
+  },
+  "kontrol": "2026-12-25"
+ },
  "gecis": [
   {
    "id": "dartford",

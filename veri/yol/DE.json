@@ -22,6 +22,19 @@
   },
   "otoyol_tavsiye": 130
  },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyollar otomobil ve motosiklete ücretsiz, vinyet yok. Yalnız iki tünel ücretli: Rostock'ta Warnow Tüneli, Lübeck'te Herren Tüneli.",
+   "en": "Motorways are free for cars and motorcycles, and there is no vignette. Only two tunnels charge a toll: the Warnow Tunnel in Rostock and the Herren Tunnel in Lübeck."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Almanya",
+   "url": "https://www.oeamtc.at/laenderinfo/deutschland/"
+  },
+  "kontrol": "2026-12-25"
+ },
  "malzeme": {
   "araba": [
    {

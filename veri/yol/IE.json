@@ -55,6 +55,26 @@
     "url": "https://www.tii.ie/roads-tolling/tolling-information/toll-locations-and-charges/m50-barrier-free-tolling/"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "m50-2027",
+   "tur": "serbest-akis",
+   "ad": {
+    "tr": "M50 (Dublin), kayıtsız araç",
+    "en": "M50 (Dublin), unregistered car"
+   },
+   "arac": {
+    "araba": 4,
+    "moto": 0
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "kaynak": {
+    "ad": "Transport Infrastructure Ireland",
+    "url": "https://www.tii.ie/en/news/tii-news/toll-rates-from-1st-january-2027"
+   },
+   "kontrol": "2026-12-25"
   }
  ],
  "alkol": {

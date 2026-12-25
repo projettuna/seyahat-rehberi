@@ -1,16 +1,29 @@
 // Yoldayız: internetsiz rota hesabı. Sayfaya olduğu gibi gömülür, testte de kullanılır.
 // yol noktasının üçüncü sayısı 1 ise öncekiyle arası denizdir (feribot), çizgi oradan yeniden başlar; feribot[].from/to: iki yakanın ülkesi
 // yolBul(ag, başlangıç düğümü, bitiş düğümü, kaçınılacak ülkeler) → {km, feribot, ulke:[{i,km,yol:[[x,y]…]}], sinir:[[x,y]…], kenar:[[ağ kenarının sırası, çizim yönünde mi]…]} | null
-function agHazir(A){var n=A.d.length/2,k=[],i;for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
+function agHazir(A){var n=A.d.length/2,k=[],i;if(Array.isArray(A.h)){k=A.h;A.h={};k.forEach(function(z,j){if(z)A.h[j]=z/100});k=[]}if(Array.isArray(A.uc)){k=A.uc;A.uc={};for(i=0;i<k.length;i+=3)A.uc[k[i]]=[k[i+1]/10,k[i+2]/10];k=[]}for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
 // A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot, hiç kullanılmaz
 // A.h[kenar]: hızı bilinen yolun km başına maliyeti (Azor, Madeira, İzlanda, Faroe, Man, Manş Adaları)
+// A.uc[kenar]: [baş, son] kenarın gerçek çizgisi düğüme kadar gelmiyorsa aradaki km (kenarın km'sinin içindedir)
 // A.sz[kenar]: [ilk gün, son gün ya da 0] kışın duran hattın sezonu; A.gun (yola çıkış günü) bunun dışındaysa hat yalnız başka yol yoksa kullanılır
 // sezonDisi: verilen gün hattın sezonunda değil
 function sezonDisi(z,g){return!!(z&&g&&(g<z[0]||z[1]&&g>z[1]))}
 // adaEkle: ada.json'u (adalar, Monako, feribotlar) ağın sonuna ekler; ağ değişmiş de ek yenilenmemişse eklemez. A.x[j]: kenar ekten geldi
-function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.sz={};(X.sz||[]).forEach(function(b){A.sz[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];A.h={};if(X.h)X.h[1].forEach(function(z,j){if(z)A.h[X.n[1]+X.h[0]+j]=z/10});
+function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.sz={};(X.sz||[]).forEach(function(b){A.sz[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];A.h=A.h||{};if(X.h)X.h[1].forEach(function(z,j){if(z)A.h[X.n[1]+X.h[0]+j]=z/10});
   // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
   var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
+// karoEkle: bir derecelik karenin kasaba ve köy yollarını (veri/yol/yan, kaynak/yol/yan) ağa ekler; agHazir'dan sonra. Karolar ortak düğümlerini koordinattan tanır (A.ky).
+// K.d düğümler (0,0001 derece, öncekine göre), K.e [a, b, km×100, ülke, maliyet×100, ara nokta sayısı, dx, dy (0,001 derece)…], K.b [düğüm, ana ağ kenarı, kenardaki yeri (on binde)], K.y [x, y, düğüm, düğüme uzaklık×100]: yer.json'daki yerin gerçek yola bağlandığı nokta; x -9999 ise y ağdaki şehrin sırası
+function karoEkle(A,K){var i,j,n=[],x=0,y=0,g,a,b,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kn=(A.kn||0)+1;
+  for(i=0;i<K.d.length;i+=2){x+=K.d[i];y+=K.d[i+1];a=x+","+y;if(ky[a]===undefined){ky[a]=A.d.push(x/100,y/100)/2-1;A.k.push([])}n.push(ky[a])}
+  for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],1,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)}
+  for(i=0;i<K.b.length;i+=3)bolKenar(A,K.b[i+1],K.b[i+2]/1e4,n[K.b[i]],ken);
+  for(i=0;i<K.y.length;i+=4)yr[K.y[i]+","+K.y[i+1]]=[n[K.y[i+2]],K.y[i+3]/100];return A}
+// bolKenar: ana ağın j kenarını t noktasında m düğümünden geçirir; kenarın kendisi kalır, iki yanındaki en yakın bölünme noktalarına parçaları eklenir (7. öğe: asıl kenar ve aralığı, bagla ile aynı)
+function bolKenar(A,j,t,m,ken){var e=A.e[j],G=A.uc&&A.uc[j]||[0,0],L=A.bl[j]=A.bl[j]||[[0,e[0]],[1,e[1]]],i=0,p,q,g,uz,r,c=[],T=0;if(L.some(function(z){return z[1]===m}))return;while(i<L.length-2&&L[i+1][0]<=t)i++;p=L[i];q=L[i+1];
+  if(!(g=A.bg&&A.bg[j])){g=[[A.d[2*e[0]],A.d[2*e[0]+1]]];for(r=0;r<e[5].length;r+=2){uz=g[g.length-1];g.push([uz[0]+e[5][r],uz[1]+e[5][r+1]])}g.push([A.d[2*e[1]],A.d[2*e[1]+1]]);g.forEach(function(z,k){if(k)T+=Math.hypot((z[0]-g[k-1][0])*Math.cos(z[1]*Math.PI/18000),z[1]-g[k-1][1]);z[2]=T});g.forEach(function(z){z[2]=T?z[2]/T:0});(A.bg=A.bg||{})[j]=g}
+  var par=function(a,b){if(a[1]===b[1])return;var o=[A.d[2*a[1]],A.d[2*a[1]+1]],f=[];g.forEach(function(z){if(z[2]>a[0]+1e-6&&z[2]<b[0]-1e-6){f.push(z[0]-o[0],z[1]-o[1]);o=z}});ken([a[1],b[1],Math.max(.01,(e[2]-G[0]-G[1])*(b[0]-a[0])+(a[1]===e[0]?G[0]:0)+(b[1]===e[1]?G[1]:0)),e[3],e[4],f,[j,a[0],b[0]]])};
+  par(p,[t,m]);par([t,m],q);L.splice(i+1,0,[t,m])}
 // Önce yalnız ana ağ denenir. Ek ağ, ana ağda yol yoksa ya da karada daha uzun, denizde 30 km'den fazla uzun olmayan (ya da her deniz kilometresi için karada 3 km'den fazla kısaltan) daha iyi bir yol veriyorsa kullanılır: karadan gidilen yolculuk adalar üzerinden geçirilmez
 function yolBul(A,s,t,kac){var a=yolHes(A,s,t,kac,1),b,f=function(o){return o.feribot.reduce(function(m,q){return m+(q.tren?0:q.km)},0)};if(!A.x)return a;b=yolHes(A,s,t,kac);return a&&b?b.w<a.w-1&&b.km<=a.km+10&&(f(b)<=f(a)+30||a.km-b.km>3*(f(b)-f(a)))?b:a:a||b}
 function yolHes(A,s,t,kac,ana){
@@ -47,7 +60,7 @@ function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),
 // bagla: listedeki yeri ağa ekler (en yakın yolu o noktada böler), yeni düğümün sırasını verir.
 // Bölünen parçanın 7. öğesi [asıl kenar, başı, sonu (0-1)]: yol durakları asıl kenara göre kayıtlıdır (durak.js)
 // v: en yakın yol körfezin ya da boğazın karşısındaysa listede yazan, aynı kara parçasındaki yol noktası
-function bagla(A,x,y,u,v){if(!A.k)agHazir(A);var q=yakinYol(A,v?v[0]:x,v?v[1]:y,u);if(!q||q.km>(v?3:110))return-1;if(v)q.km=Math.hypot((x-v[0])*Math.cos(y*Math.PI/18000),y-v[1])*1.112;var e=A.e[q.j],g=A.g[q.j],uz=function(g){var r=0;for(var i=2;i<g.length;i+=2)r+=Math.hypot((g[i]-g[i-2])*Math.cos(g[i-1]*Math.PI/18000),g[i+1]-g[i-1]);return r},
+function bagla(A,x,y,u,v){if(!A.k)agHazir(A);var yr=A.yr&&A.yr[x+","+y];if(yr){if(yr[1]<.3)return yr[0];A.d.push(x,y);A.k.push([]);var yn=A.d.length/2-1,yj=A.e.push([yr[0],yn,yr[1]*1.25,A.u.indexOf(u),1,[]])-1;A.k[yr[0]].push(yj);A.k[yn].push(yj);return yn}var q=yakinYol(A,v?v[0]:x,v?v[1]:y,u);if(!q||q.km>(v?3:110))return-1;if(v)q.km=Math.hypot((x-v[0])*Math.cos(y*Math.PI/18000),y-v[1])*1.112;var e=A.e[q.j],g=A.g[q.j],uz=function(g){var r=0;for(var i=2;i<g.length;i+=2)r+=Math.hypot((g[i]-g[i-2])*Math.cos(g[i-1]*Math.PI/18000),g[i+1]-g[i-1]);return r},
     fark=function(g){var o=[];for(var i=2;i<g.length-2;i+=2)o.push(g[i]-g[i-2],g[i+1]-g[i-1]);return o},
     dug=function(a,b){A.d.push(a,b);A.k.push([]);return A.d.length/2-1},ken=function(e){var j=A.e.push(e)-1;if(A.x&&A.x[q.j])A.x[j]=1;A.k[e[0]].push(j);A.k[e[1]].push(j)},
     g1=g.slice(0,q.s).concat(q.p),g2=q.p.concat(g.slice(q.s)),a=uz(g1),b=uz(g2),o=a+b?a/(a+b):0,m=dug(q.p[0],q.p[1]),z=e[6]||[q.j,0,1],zo=z[1]+(z[2]-z[1])*o;

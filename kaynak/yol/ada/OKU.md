@@ -8,7 +8,7 @@
 3. `node kaynak/yol/yer-uret.js . <cities500.json> <admin1.json>` → `veri/yol/yer.json`
 4. `python3 kaynak/araclar/yol.py .`
 
-`ham.json` 31 MB'tır, depoda değildir: `/mnt/project-files/devir/yoldayiz-ada/ham-azor-madeira.json.gz` (geçerli olan; eski `ham.json.gz`'ye `atlantik.py` uygulanmış hâli). Overture Maps 2026-12-16 ulaşım verisinden ada kesitleri; feribotların araba bilgisi OpenStreetMap etiketlerinden (`motor_vehicle`, `motorcar`). Çıkaran betikler aynı klasörde (`kur2.py`, `bag.py`, `ag1.py`, `feri*.py`, `et2.py`, `etiket.py`).
+`ham.json` 31 MB'tır, depoda değildir: `/mnt/project-files/devir/yoldayiz-ada/ham-azor-madeira.json.gz` (geçerli olan; eski `ham.json.gz`'ye `atlantik.py` uygulanmış hâli, hızlarla). Overture Maps 2026-12-16 ulaşım verisinden ada kesitleri; feribotların araba bilgisi OpenStreetMap etiketlerinden (`motor_vehicle`, `motorcar`). Çıkaran betikler aynı klasörde (`kur2.py`, `bag.py`, `ag1.py`, `feri*.py`, `et2.py`, `etiket.py`).
 
 ## Dosyalar
 - `adlar.json`: ada ve şehirlerin 11 dilde adı (Wikidata, CC0; yaygın olmayan biçimler elle düzeltildi) ve ana yerleşimin yeri.
@@ -32,7 +32,9 @@ Yıl boyu işleyen uzun hatlar (25.12.2026, işletmeci ya da sefer sitesi): Kiel
 Sayfa sefer günü, fiyat ve araç kuralı yazmaz; şirkete sordurur. Pire–Limasol yalnız mayıs sonundan eylül başına kadar çalışır.
 
 ## Azor ve Madeira (25.12.2026)
-`atlantik.py` 11 adanın ikincil yola kadar bütün yollarını ve her iki yerleşim arasındaki en kısa yolu Overture'dan alır, `ham.json`'daki eski kesitin yerine koyar; ada köylerini `eksik.json`'a ekler. Sonra 1. adımdan devam edilir. 89 rastgele çift TomTom'la karşılaştırıldı: ortanca fark %6; büyük farklar arabayla inilmeyen fajã'lar, feribotlu çiftler ve dağdan geçen kısa yollar.
+`atlantik.py` 11 adanın ikincil yola kadar bütün yollarını ve her iki yerleşim arasındaki en hızlı yolu Overture'dan alır, `ham.json`'daki eski kesitin yerine koyar; ada köylerini `eksik.json`'a ekler. Sonra 1. adımdan devam edilir.
+Rota bu adalarda kısa değil hızlı yolu seçer: hız yol sınıfından, hız sınırından ve zeminden gelir (`hiz`, ham satırın son değeri), `ada.json`'da `h`, `rota.js`'te `A.h` olur. Köylerin yeri burada 0,001 derecedir (öteki ülkelerde 0,01): köyler sık, yuvarlama 1 km'ye varan hata yapıyordu.
+Denetim (25.12.2026): 554 rastgele yol, açık verinin tamamındaki en hızlı yolla karşılaştırıldı: ortanca fark %0,5, onda dokuzunda %5'in altında; büyük farkların çoğu süresi aynı olan iki güzergâh (Curral das Freiras–São Jorge 57 ya da 43 km, ikisi de ~66 dk). Ayrı bir servisle 89 yolda ortanca fark %3 (yalnız karşılaştırma; sonucu veriye girmez). Orada farkı %10'u aşanlar: eş süreli ikinci güzergâh (Lombo do Galego–Achada dos Aparícios, Miragaia–Ribeira Grande, Boavista–Costa, Bandeiras–São João, Ribeirinha–Fenais, Gança–Fajã dos Cubres, Santo Amaro–Atalaia), denizi bizde ayrı yazılan üç feribotlu çift, arabayla inilmeyen ve listemizde olmayan iki fajã, 1 km'den az farklı kısa yollar.
 
 Feribotlar (Atlânticoline): Mavi (Horta–Madalena) ve Yeşil (Horta–São Roque–Velas) yıl boyu araba alır. Beyaz (Velas–Graciosa–Praia da Vitória) ve Lila (Madalena–Calheta–Angra) yalnız yazın; `TIP6`, kenar türü 6: sayfa mevsimi yazar, tarih haziran–eylül dışındaysa ayrıca uyarır. Flores–Corvo yalnız yolcu, ağda yok. Kaynak: byacores.com ve caisdopico.pt, 25.12.2026; işletmecinin sitesi buluttan açılmıyor. Yaz tarihleri her mayısta yeniden bakılır (`f_mev` metninde yıl yazar).
 `BAKIM`: duyurulmuş sefer durması. Funchal–Porto Santo (Lobo Marinho) 4 Ocak 2027'den yaklaşık altı hafta yok (dnoticias.pt, 11.12.2026); kayıt 28 Şubat'ta kendiliğinden susar. Bakım her ocakta olur, aralıkta yeniden bakılır.

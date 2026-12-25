@@ -49,7 +49,7 @@ function sehirler(){SH=A.s.map((s,k)=>({k:k,u:A.u[s[0]],n:s[1],ad:s[3][DI]||s[4]
  (A.as||[]).forEach((s,i)=>{const c=A.u[s[0]];let n;SH.push({k:A.s.length+i,u:c,get n(){return n===undefined?n=bagla(A,s[1],s[2],c):n},ad:s[3][DI]||s[4],en:s[4],uz:1,sa:" "+nrm(adlar(s).join(" ")),ua:" "+nrm(ad(c)),na:adlar(s).map(nrm),anahtar:c+"|"+s[4]})})}
 // listedeki ilçe ya da kasabanın anahtarı kendini taşır: ÜLKE@x,y,ad,bölge[,vx,vy]; böylece kayıtlı yol liste yüklenmeden açılır
 const yBel={},bolge=(u,b)=>{if(!b)return"";const q=nrm(b),s=SH.find(x=>x.u===u&&x.na.indexOf(q)>=0);return s?s.ad.replace(/ \(.*/,""):b};
-function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if(k in yBel)return yBel[k]||undefined;const m=String(k).match(/^(KKTC|[A-Z]{2})@(-?\d{1,5}),(-?\d{1,5}),([^,<>]{1,80}),([^,<>]{0,60})(?:,(-?\d{1,5}),(-?\d{1,5}))?$/),n=m&&A.u.indexOf(m[1])>0?bagla(A,+m[2],+m[3],m[1],m[6]?[+m[6],+m[7]]:null):-1;
+function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if(k in yBel)return yBel[k]||undefined;const m=String(k).match(/^(KKTC|[A-Z]{2})@(-?\d{1,5}(?:\.\d)?),(-?\d{1,5}(?:\.\d)?),([^,<>]{1,80}),([^,<>]{0,60})(?:,(-?\d{1,5}),(-?\d{1,5}))?$/),n=m&&A.u.indexOf(m[1])>0?bagla(A,+m[2],+m[3],m[1],m[6]?[+m[6],+m[7]]:null):-1;
  yBel[k]=n<0?0:{k:1e6,u:m[1],n:n,ad:m[4],en:m[4],il:bolge(m[1],m[5]),uz:1,anahtar:k};return yBel[k]||undefined}
 const AV=L==="ar"?"، ":", ";
 const tamAd=s=>[s.ad,s.il&&nrm(s.il)!==nrm(s.ad)?s.il:"",ad(s.u)].filter(Boolean).join(AV);

@@ -3,8 +3,9 @@
 // yolBul(ag, başlangıç düğümü, bitiş düğümü, kaçınılacak ülkeler) → {km, feribot, ulke:[{i,km,yol:[[x,y]…]}], sinir:[[x,y]…], kenar:[[ağ kenarının sırası, çizim yönünde mi]…]} | null
 function agHazir(A){var n=A.d.length/2,k=[],i;for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
 // A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot, hiç kullanılmaz
+// A.h[kenar]: hızı bilinen yolun km başına maliyeti (Azor, Madeira)
 // adaEkle: ada.json'u (adalar, Monako, feribotlar) ağın sonuna ekler; ağ değişmiş de ek yenilenmemişse eklemez. A.x[j]: kenar ekten geldi
-function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];
+function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];A.h={};if(X.h)X.h[1].forEach(function(z,j){if(z)A.h[X.n[1]+X.h[0]+j]=z/10});
   // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
   var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
 // Önce yalnız ana ağ denenir. Ek ağ, ana ağda yol yoksa ya da karada daha uzun, denizde 30 km'den fazla uzun olmayan (ya da her deniz kilometresi için karada 3 km'den fazla kısaltan) daha iyi bir yol veriyorsa kullanılır: karadan gidilen yolculuk adalar üzerinden geçirilmez
@@ -17,8 +18,8 @@ function yolHes(A,s,t,kac,ana){
   function cek(){var r=H[0],x=H.pop();if(H.length){H[0]=x;var i=0;for(;;){var a=2*i+1,m=i;if(a<H.length&&H[a][0]<H[m][0])m=a;if(a+1<H.length&&H[a+1][0]<H[m][0])m=a+1;if(m===i)break;var y=H[m];H[m]=H[i];H[i]=y;i=m}}return r}
   while(H.length){var u=cek()[1];if(son[u])continue;son[u]=1;if(u===t)break;
     A.k[u].forEach(function(j){var e=A.e[j];if(A.kap&&A.kap[j]||yas[e[3]]&&e[3]||ana&&A.x&&A.x[j])return;var v=e[0]===u?e[1]:e[0],c=A.u[e[3]];
-      // otoyol 1, öteki yol 1,35; feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), yalnız yazın işleyen (6) yıl boyu işleyenden sonra, araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
-      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(e[4]?1.35:1);if(c&&ul[u]&&c!==ul[u])w+=15;
+      // otoyol 1, öteki yol 1,35, hızı bilinen ada yolu (A.h) süresine göre; feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), yalnız yazın işleyen (6) yıl boyu işleyenden sonra, araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
+      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));if(c&&ul[u]&&c!==ul[u])w+=15;
       if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
   if(D[t]>=1e9)return null;
   var z=[],x=t;while(x!==s){var j=pr[x],e=A.e[j];z.push([e,e[1]===x,j]);x=e[0]===x?e[1]:e[0]}z.reverse();

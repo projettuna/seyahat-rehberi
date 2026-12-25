@@ -199,7 +199,6 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;overflow-x:clip}
   .kalbd{flex:1;display:flex;flex-direction:column}
   .kalcta{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:auto 0 6px;padding-top:10px}
   .kalcta .vt-ad-tag{align-self:flex-start}.kalcta a{display:block;text-align:center;background:#e07a1f;color:#fff;font-weight:800;border-radius:10px;padding:10px 12px;text-decoration:none;}
-.cards.tools .card{display:flex;flex-direction:column;gap:4px}.cards.tools .tico svg{width:28px;height:28px}
 @media print{.zcity,.kalcta,.sthero>img{display:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .wrap{max-width:calc(var(--w) + 2*var(--gut));margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
@@ -854,18 +853,28 @@ main>*,.cblock>*,.wzres>*{min-width:0}
   .tpanel a{font-size:16px;white-space:normal}
   body.navopen .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 }
-/* Telefon menüsünde bütün araçlar (Tuna 25.12.2026): büyük satırların altında başlıklı iki sütun */
+/* Telefon menüsü (Tuna 25.12.2026): Yoldayız ayrı satır, altı kutu, sonra dokununca açılan başlıklar; kapalıyken tek ekran */
 #mtum{display:none}
 @media (max-width:1023px){
-  .hnav>a[data-s="araclar"]{display:none}
   .hnav>*{flex:none}
-  body.navopen .mfoot{margin-top:8px!important;padding-block:12px!important}
-  body.navopen #mtum{display:grid;gap:20px;padding:16px 14px 0;border-top:1px solid rgba(255,255,255,.2)}
-  #mtum p{margin:0 0 2px;font-weight:700;font-size:15px;color:#fff}
-  #mtum ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 14px}
-  #mtum a{display:flex;align-items:center;min-height:44px;padding-block:4px;font-size:14px;hyphens:auto;line-height:1.3;color:#cfe6ee!important;text-decoration:none;overflow-wrap:anywhere;line-break:strict}
+  body.navopen .hnav{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px}
+  .hnav>a{border-radius:14px;font-size:16px;line-height:1.25;gap:10px;padding:10px 14px;min-height:56px;background:rgba(255,255,255,.09);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+  .hnav>a svg{flex:none}
+  .hnav>a[data-s="road-trip"]{grid-column:1/-1;min-height:64px;margin-bottom:6px;font:700 20px/1.2 var(--f-display)}
+  .hnav>a[data-s="road-trip"] svg{width:28px;height:28px}
+  body.navopen .mfoot{grid-column:1/-1;margin-top:4px!important;padding-block:12px!important}
+  body.navopen #mtum{display:block;grid-column:1/-1;margin-top:8px}
+  #mtum details{border-bottom:1px solid rgba(255,255,255,.18)}
+  #mtum summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding-inline:4px;font-weight:600;font-size:16px;color:#fff;cursor:pointer;list-style:none}
+  #mtum summary::-webkit-details-marker{display:none}
+  #mtum summary svg{flex:none;width:18px;height:18px;transform:rotate(90deg);transition:transform .2s}
+  #mtum details[open] summary svg{transform:rotate(-90deg)}
+  #mtum ul{list-style:none;margin:0;padding:0 4px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0 16px}
+  #mtum a{display:flex;align-items:center;min-height:44px;padding-block:4px;font-size:15px;hyphens:auto;line-height:1.3;color:#cfe6ee!important;text-decoration:none;overflow-wrap:anywhere;line-break:strict}
   #mtum a[aria-current]{text-decoration:underline;background:none!important}
+  #mtum .mdz{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 0;padding-inline:4px}
 }
+@media (min-width:640px) and (max-width:1023px){body.navopen .hnav{grid-template-columns:repeat(3,1fr)}}
 /* Yoldayız eklenince uzun pasaport adıyla sığmayan diller: son sıradaki öğeler simgeye iner (adı title ve aria-label'da) */
 @media (min-width:1024px){html:is([lang="it"],[lang="de"]) .hnav>a[data-s="araclar"] span,html[lang="ru"] .hnav>a[data-s="rehberler"] span{display:none}html:is([lang="it"],[lang="de"]) .hnav>a[data-s="araclar"] svg,html[lang="ru"] .hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
 @media (min-width:1024px) and (max-width:1279px){.hnav>a[data-s="rehberler"] span{display:none}.hnav>a[data-s="rehberler"] svg{display:block;width:20px;height:20px}}
@@ -876,6 +885,26 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 .gdyol a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .gdyol svg{flex:none;width:24px;height:24px}.gdyol .arrow{width:18px;height:18px}[dir="rtl"] .gdyol .arrow{transform:scaleX(-1)}
 .gdyol b{margin-inline-end:6px}
+/* Yoldayız bölümü ve konu başlıklı araç listesi: ana sayfa, araçlar sayfası */
+.yolb{display:flex;align-items:center;gap:16px;padding:22px 20px;border-radius:24px;background:#14314a;color:#fff!important;text-decoration:none!important;box-shadow:var(--lift)}
+.yolb .yoli{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#e0773a;color:#14202b}
+.yolb .yoli svg{width:32px;height:32px}
+.yolb .yolt{flex:1;min-width:0;display:grid;gap:4px;font-size:15px;line-height:1.45;color:#dbe9f1}
+#view .yolb h2,.yolb h2{margin:0!important;padding:0!important;border:0!important;font-size:clamp(1.5rem,3vw,2rem)!important;line-height:1.2;color:#fff!important}
+.yolb .arrow{flex:none;width:24px;height:24px}[dir="rtl"] .yolb .arrow{transform:scaleX(-1)}
+.yolb:focus-visible,.agr a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.agrs{display:grid;gap:14px}.yolb+.agrs{margin-top:14px}
+.agr{background:var(--surface);color:var(--ink);border-radius:24px;box-shadow:var(--lift);padding:18px 16px 10px}
+.agr h3{margin:0 0 6px!important;padding:0!important;font-size:18px!important;line-height:1.3;color:var(--ink)}
+.agr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.agr li{margin:0;padding:0}
+.agr a{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0;color:var(--ink)!important;text-decoration:none!important}
+.agr a svg{flex:none;width:22px;height:22px;color:var(--link)}
+.agr a b{display:block;font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:break-word;hyphens:auto;line-break:strict}
+.agr a:hover b{text-decoration:underline}
+.agr:not(.arac .agr) .d{display:none}
+.arac .agrs{gap:0}.arac .agr{background:none;box-shadow:none;border-radius:0;padding:20px 0 12px}.arac .agr+.agr{border-top:1px solid var(--line)}.arac .yolb{padding:18px 16px;gap:14px}
+@media (min-width:700px){.agr:not(.arac .agr){padding:24px 26px 18px}.agr ul{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 28px}.agr a{align-items:flex-start;padding:10px 0}.agr a b{font-size:16px}.agr:not(.arac .agr) .d{display:block}.agr .d{margin-top:2px;font-size:14px;line-height:1.45;color:var(--muted)}.yolb{padding:28px 30px;gap:22px}}
 /* Ülke sayfası zengin bölümler (5.12): tanıtım, bölgeler, yeme içme, kurallar, para, SSS */
 .zhik .zhtx{columns:2 340px;column-gap:36px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}.zhik .zhtx p{line-height:1.7;margin:0;break-inside:avoid}.zhik .zhtx p:not(:last-child){margin-bottom:14px}/* Arapçada harfler bitişik yazılır: süs harfi kelimeyi koparıyordu */.zhik:not(:lang(ar)) .zhtx p:first-child::first-letter{float:left;font-size:2.9em;line-height:.9;font-weight:700;margin:4px 8px 0 0;color:#b8860b}.zhik .zsub{margin-top:var(--s5)}
 .zefs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
@@ -1225,6 +1254,8 @@ body.statik #seoblok{padding-top:clamp(28px,4vw,48px)}
 body.navopen .hnav{background:var(--navy)!important}
 body.navopen .hnav>a,body.navopen .hnav .tbtn{border-radius:16px!important;color:#fff!important}
 body.navopen .hnav>a:hover{background:rgba(255,255,255,.1)!important}
+body.navopen .hnav>a[data-s="road-trip"]:not([aria-current]){background:#e0773a!important;color:#14202b!important}
+body.navopen #menu>a[data-s="road-trip"]:not([aria-current]) :is(span,svg){color:#14202b!important}
 body.navopen .hnav>a[aria-current]{background:#fff!important;color:var(--navy)!important}
 body.navopen .hnav #mfoot,body.navopen .hnav .mfoot{color:#fff}
 /* Şehir başlığı: ülke sayfasıyla aynı geniş fotoğraf, ad alt kısımda */

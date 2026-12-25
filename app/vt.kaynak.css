@@ -822,6 +822,8 @@ main>*,.cblock>*,.wzres>*{min-width:0}
 @media (min-width:1024px) and (max-width:1279px){.hnav>a{padding:8px 8px;font-size:14px}.hnav{gap:0}.top .wrap{gap:6px}}
 /* Geniş ekran menüsü beş başlık (25.12): ana iş logodan açılan ilk ekranda, Cep rehberleri ana sayfa kartında ve altbilgide */
 @media (min-width:1024px){.hnav>a:is([data-s="gezi"],[data-s="rehberler"]){display:none}}
+/* İspanyolcada beş yazı dar masaüstünde çubuğa sığmıyor: Araçlar simgeye iner (adı title ve aria-label'da) */
+@media (min-width:1024px) and (max-width:1279px){html[lang="es"] .hnav>a[data-s="araclar"] span{display:none}html[lang="es"] .hnav>a[data-s="araclar"] svg{display:block;width:20px;height:20px}}
 .tbtn .car{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
 .tbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .tools{position:relative}

@@ -11,6 +11,14 @@ on:
         description: "Yalnız ortak konum tablosunu denetle ve bütün konumları listele"
         type: boolean
         default: false
+      suz:
+        description: "Yalnız bu düzenli ifadeye uyan adresleri tara (boşsa hepsi), ör. mfa\\.gov\\.tr"
+        type: string
+        default: ""
+      tls_alan:
+        description: "Bu alan adının sertifika zincirini openssl ve Chrome ile göster, ör. www.mfa.gov.tr"
+        type: string
+        default: ""
 permissions:
   contents: read
 concurrency: dis-baglanti
@@ -44,7 +52,7 @@ jobs:
           node-version: 22
       - name: Tara
         run: node --max-http-header-size=65536 kaynak/kalite/dis-baglanti.js .
-        env: { PARCALAR: 8, PARCA: "${{ matrix.parca }}" }
+        env: { PARCALAR: 8, PARCA: "${{ matrix.parca }}", SUZ: "${{ inputs.suz }}" }
       - name: Özet
         if: always()
         run: |
@@ -59,3 +67,20 @@ jobs:
             dis-baglanti.json
             dis-baglanti.md
           retention-days: 30
+  tls:
+    # 25.12.2026: sertifika hatası veren bir alan adı için zincirin kendisi ve gerçek tarayıcının ne gösterdiği (Chrome koşucuda kurulu)
+    if: ${{ inputs.tls_alan != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Zincir ve tarayıcı
+        env: { ALAN: "${{ inputs.tls_alan }}" }
+        run: |
+          [[ "$ALAN" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "::error::geçersiz alan adı"; exit 1; }
+          { echo "## $ALAN"; echo '```'
+            echo | timeout 20 openssl s_client -connect "$ALAN:443" -servername "$ALAN" -showcerts 2>&1 | grep -E "^ *[0-9] s:|^ *i:|NotAfter|Verify return code|verify error" || true
+            echo | timeout 20 openssl s_client -connect "$ALAN:443" -servername "$ALAN" -showcerts 2>/dev/null | awk '/BEGIN CERT/{n++} {print > ("c" n ".pem")}' || true
+            for f in c[0-9]*.pem; do [ -s "$f" ] && openssl x509 -in "$f" -noout -subject -issuer -enddate 2>/dev/null; done
+            echo "--- Chrome (başlık ve ilk satırlar)"
+            timeout 60 google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom "https://$ALAN/" 2>/dev/null | grep -o -i -m1 '<title>[^<]*' || echo "Chrome sayfayı açamadı"
+            echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"

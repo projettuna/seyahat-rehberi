@@ -29,3 +29,24 @@ if at:
     else:
         al('at.xml', 'https://content.asfinag.at/services/resource/' + at)
         print('AT biçim: adres değil, uzunluk', len(at), 'tire', at.count('-'), 'boşluk', at.count(' '))
+# Avusturya: içerik özeti (sayım ve iki örnek kayıt)
+import collections, xml.etree.ElementTree as ET
+if os.path.exists('prob/at.xml'):
+    ad = lambda e: e.tag.rsplit('}', 1)[-1]
+    k = ET.parse('prob/at.xml').getroot(); S = [s for s in k.iter() if ad(s) == 'situation']
+    C = collections.defaultdict(collections.Counter); ornek = {}
+    for s in S:
+        C['kayit/durum'][sum(ad(r) == 'situationRecord' for r in s)] += 1
+        for r in s:
+            if ad(r) != 'situationRecord': continue
+            t = next((v.split(':')[-1] for a, v in r.attrib.items() if a.endswith('}type')), ''); C['tip'][t] += 1
+            var = {ad(x) for x in r.iter()}
+            for a in ('posList', 'pointCoordinates', 'coordinatesForDisplay', 'linearExtension', 'validPeriod', 'overallEndTime', 'roadNumber', 'alertCLinear', 'openlrBinary', 'recurringTimePeriodOfDay', 'gmlLineString'):
+                C['alan'][a] += a in var
+            for x in r.iter():
+                if ad(x) in ('roadOrCarriagewayOrLaneManagementType', 'constructionWorkType', 'roadMaintenanceType', 'validityStatus', 'carriageway', 'vehicleType', 'probabilityOfOccurrence', 'roadNumber', 'alertCDirectionCoded', 'effectOnRoadLayout'): C[ad(x)][(x.text or '').strip()[:40]] += 1
+                if ad(x) == 'overallEndTime': C['bitiş yılı'][(x.text or '')[:4]] += 1
+            if t not in ornek: ornek[t] = r
+    print('durum sayısı', len(S))
+    for a, c in C.items(): print(a, dict(c.most_common(45)))
+    for t, r in list(ornek.items())[:4]: print('ÖRNEK', t, re.sub(r'\s+', ' ', re.sub(r' xmlns:\w+="[^"]*"', '', ET.tostring(r, encoding='unicode'))).replace('ns0:', '')[:6500])

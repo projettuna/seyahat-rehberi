@@ -16,5 +16,3 @@ jobs:
         env:
           YOL_EE_KEY: ${{ secrets.YOL_EE_KEY }}
           YOL_AT_ADRES: ${{ secrets.YOL_AT_ADRES }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with: { name: prob, path: prob, retention-days: 2 }

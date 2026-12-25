@@ -116,9 +116,12 @@ const feri=()=>R.feribot;
 /* ---- vize ---- */
 function vz(p,c){const t=(V.p[p]||"").split(" ").find(x=>x.replace(/[a-z].*$/,"")===c);if(!t)return null;const m=t.match(/^[A-Z]+([a-z])(.*)$/),q=m[2].split("/");return{d:m[1],g:q[0]?+q[0]:0,p:q[1]?+q[1]:0}}
 const sure=z=>z.g?z.p===365?d(U.vz_365,{g:z.g}):z.p?d(U.vz_gd,{g:z.g,d:z.p}):d(U.vz_g,{g:z.g}):"";
-const ub=c=>c==="KKTC"?"":`<a href="/${L}/ulke-${c.toLowerCase()}/">${e(d(U.upage,{u:ad(c)}))}</a>`;
+const ub=c=>c==="KKTC"||V.gv[c]?"":`<a href="/${L}/ulke-${c.toLowerCase()}/">${e(d(U.upage,{u:ad(c)}))}</a>`;
+// ülke rehberi olmayan yer (V.gv): giriş notu ve resmî sayfa; Faroe Schengen'de değildir ama Schengen oturum kartı geçer
+function vize(c){const g=V.gv[c],p=S.pas,z=g&&p&&p!==c?vz(p,c):null,v=g&&g.ot&&z&&z.d!=="s"&&z.d!=="v"&&S.otur?["ok",d(U.v_muU,{u:ad(c)}),e(g.ot)]:vizeU(c);if(!g||!v||p===c)return v;
+ return[v[0],v[1],[v[2],g.t&&(!z||z.d!=="s")?e(g.t):"",z&&z.d==="x"&&g.x&&v[0]!=="ok"?e(g.x):"",z&&z.d==="o"&&g.o?e(g.o):"",`<a href="${e(g.k[1])}" target="_blank" rel="noopener">${e(g.k[0])}</a>`].filter(Boolean).join(" ")]}
 // [renk, başlık, metin(HTML)]
-function vize(c){const p=S.pas;if(!p)return null;if(p===c)return["ok",U.v_ken,""];const z=vz(p,c),n=ad(c);
+function vizeU(c){const p=S.pas;if(!p)return null;if(p===c)return["ok",U.v_ken,""];const z=vz(p,c),n=ad(c);
  if(sch(c)){if(z&&z.d==="s")return["ok",U.v_ser,U.v_ser2];if(sch(p))return["ok",U.v_ser,U.v_ser2];if(S.otur)return["ok",U.v_otur,U.v_otur2];
   if(z&&z.d==="v")return["ok",U.v_mu,[sure(z),U.v_sch90].filter(Boolean).join(" ")];
   if(z&&z.d==="x")return["w",R.blok>1?U.v_cok:U.v_schv,R.blok>1?d(U.v_cok2,{n:R.blok}):U.v_schv2];
@@ -156,7 +159,8 @@ const yolKim=()=>[S.a,S.b,S.kac,S.arac,S.tarih,S.pas,S.pl,S.eh,S.otur].join("|")
 // vinyet: undefined = gerekmez, null = fiyatını bilmiyoruz
 function vin(i){const c=R.ulke[i].i,v=u(c).vin;if(!v||v.dis&&plaka()===c||moto()&&v.mx)return undefined;const yeni=v.y0&&S.tarih>=v.y0,l=moto()?(yeni&&v.my?v.my:!v.mbit||S.tarih<=v.mbit?v.m:null):yeni?v.y:v.u;if(!l)return null;const o=l.slice().sort((x,y)=>x[1]-y[1]);return{f:o[0][1],g:o[0][0],b:v.b}}
 // yakıt kaydı: {f: litre fiyatı, b: para birimi, t: fiyatın günü, k: kaynak}; süresi geçmiş tavan fiyat gösterilmez
-const yk=c=>{const y=Y.ulkeler[c],f=y&&y[S.yak?"dizel":"benzin95"];if(!f||y.gecerli_bitis&&y.gecerli_bitis<yerelGun())return null;const k=y.kaynak||Y.kaynak;return{f:f,b:(y.birim||Y.birim).split("/")[0],t:y.tarih||Y.tarih,v:!!y.tavan,k:[k.ad+(k.lisans?" ("+k.lisans.ad+")":""),k.url,y.tarih||Y.tarih]}};
+const kAd=a=>V.kn&&V.kn[a]||a;
+const yk=c=>{const y=Y.ulkeler[c],f=y&&y[S.yak?"dizel":"benzin95"];if(!f||y.gecerli_bitis&&y.gecerli_bitis<yerelGun())return null;const k=y.kaynak||Y.kaynak;return{f:f,b:(y.birim||Y.birim).split("/")[0],t:y.tarih||Y.tarih,v:!!y.tavan,k:[kAd(k.ad)+(k.lisans?" ("+k.lisans.ad+")":""),k.url,y.tarih||Y.tarih]}};
 // kur: 1 avro kaç birim eder (yol-yakit.json "kur"); bilinmeyen para birimi çevrilmez
 const kur=b=>{b=b==="€"?"EUR":b;return b==="EUR"?1:Y.kur&&Y.kur.r[b]||0},pb=c=>u(c).pr||"EUR",kf=c=>S.yf[c+S.yak]>0?S.yf[c+S.yak]:0;
 const yo=c=>yk(c)||(kf(c)?{f:kf(c),b:pb(c)}:null),ye=c=>{const y=yo(c);return y&&kur(y.b)?y.f/kur(y.b):0};
@@ -256,7 +260,7 @@ m(){HT={};const f=tekU(),g=f.filter(ye).sort((a,b)=>ye(a)-ye(b)),ot=f.filter(c=>
  ${n.length?n.map(c=>`<label class="y-f">${e(d(U.m_fy,{u:ad(c),b:paraAd(pb(c))}))}<input type="text" data-fy="${c}" inputmode="decimal" autocomplete="off" placeholder="${e(U.m_fyp)}" value="${kf(c)?nf(kf(c),2):""}">${hk}</label>`).join(""):""}
  <div id="y-mk">${z[1]}</div>
  ${g.length>1?`<h3>${e(U.d_bas)}</h3><div class="y-ust">${g.map((c,k)=>`<div class="y-yk">${bay(c,"y-by")}<span>${e(ad(c))}</span><b class="${k?"":"u"}">${fz(c)}</b></div>`).join("")}${ot.map(c=>`<div class="y-yk">${bay(c,"y-by")}<span>${e(ad(c))}</span><b>${fz(c)}</b></div>`).join("")}${n.filter(c=>!yo(c)).map(c=>`<div class="y-yk">${bay(c,"y-by")}<span>${e(ad(c))}</span><span class="y-yok">${e(U.yok)}</span></div>`).join("")}</div>`:""}
- <details><summary>${e(U.m_nasil)}</summary><ul><li>${e(U.m_n1)}</li><li>${e(d(U.m_n2,{t:gun(Y.tarih)}))}</li><li>${e(U.m_n3)}</li><li>${e(U.m_n4)}</li></ul></details>${kaynaklar(f.map(c=>yk(c)&&yk(c).k).concat(vinyetler().map(i=>u(R.ulke[i].i).vin).map(v=>moto()&&v.mk||v.k),R.ulke.map((x,i)=>gecisler(i).l.map(q=>q.k)).flat(),R.kapi.map((x,i)=>x?kapUc(i+1).map(q=>q.k):[]).flat(),Y.kur?[[Y.kur.kaynak.ad,Y.kur.kaynak.url,Y.kur.tarih]]:[]),`<li>${e(U.nek)}</li>`)}</div>`},
+ <details><summary>${e(U.m_nasil)}</summary><ul><li>${e(U.m_n1)}</li><li>${e(d(U.m_n2,{t:gun(Y.tarih)}))}</li><li>${e(U.m_n3)}</li><li>${e(U.m_n4)}</li></ul></details>${kaynaklar(f.map(c=>yk(c)&&yk(c).k).concat(vinyetler().map(i=>u(R.ulke[i].i).vin).map(v=>moto()&&v.mk||v.k),R.ulke.map((x,i)=>gecisler(i).l.map(q=>q.k)).flat(),R.kapi.map((x,i)=>x?kapUc(i+1).map(q=>q.k):[]).flat(),Y.kur?[[kAd(Y.kur.kaynak.ad),Y.kur.kaynak.url,Y.kur.tarih]]:[]),`<li>${e(U.nek)}</li>`)}</div>`},
 g(){return gEkran()},
 a(){const c=R.ulke[S.i].i,a=u(c).ac||[];return`<div class="y-p"><h2>${e(d(U.a_bas,{u:ad(c)}))}</h2>${a.map((n,k)=>k?`<div class="y-t"><a class="n" href="tel:${e(n[0])}">${e(n[0])}</a>${e(n[1])}</div>`:`<a class="y-no" href="tel:${e(n[0])}">${e(n[0])}</a><p>${e(n[1])}</p>`).join("")||`<p class="y-yok">${e(U.yok)}</p>`}
  ${(C.u[c]||[]).length?`<h3>${e(U.a_soz)}</h3>${C.u[c].map(k=>`<p class="y-soz" lang="${k}" dir="ltr">${e(C.d[k])}</p>`).join("")}<p class="y-lead">${e(U.a_soz2)}</p>`:""}

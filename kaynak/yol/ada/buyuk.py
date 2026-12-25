@@ -11,7 +11,7 @@ from shapely.ops import substring
 HAM, YENI, YERJ = sys.argv[1:4]
 SURUM = '2026-12-16.0'
 UCUZ = float(os.environ.get('UCUZ', .8)); ANA = ['motorway', 'trunk']; HIZ = dict(motorway=95, trunk=75, primary=55, secondary=48, tertiary=40, unclassified=30, residential=25, living_street=12)
-ADALAR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'buyuk.json')))  # {ad: [ülke, batı, güney, doğu, kuzey]}
+ADALAR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'buyuk.json')))  # {ad: [ülke, batı, güney, doğu, kuzey, 1: ham.json'da eski kesiti olan ada]}
 S = pf.S3FileSystem(region='us-west-2', anonymous=True); x_, y_ = pc.field('bbox', 'xmin'), pc.field('bbox', 'ymin')
 D = ds.dataset(f'overturemaps-us-west-2/release/{SURUM}/theme=transportation/type=segment', filesystem=S, format='parquet')
 kapali = lambda r: any(a['access_type'] == 'denied' and not a.get('when') and not a.get('between') for a in r['access_restrictions'] or [])
@@ -23,7 +23,7 @@ H['yol'] = [r for r in H['yol'] if r[0] < B0]; H['nk'] = {k: v for k, v in H['nk
 mev = set(H['nk'].values()) | {v[2] for v in H['ky'].values()} | {l[1] for l in H['liman']}; bos = iter(z for z in range(max(H['nk'].values()) - 1, 0, -1) if z not in mev)
 taban = B0; G = json.load(open(os.path.join(os.path.dirname(YERJ), 'ag.json')))  # şehirler ve feribot uçları da yola bağlanır: ag.json'dan ve ham.json'daki hatlardan
 UCLAR = [(G['d'][2 * n] / 100, G['d'][2 * n + 1] / 100) for n in {s[1] for s in G['s']} | {n for e in G['e'] if e[4] >= 2 for n in e[:2]}] + [tuple(H['uc'][c]) for c in sorted({c for h in H['hat'] for c in h['c']})]
-for ad, (ulke, a0, b0, a1, b1) in ADALAR.items():
+for ad, (ulke, a0, b0, a1, b1, *_) in ADALAR.items():
     T = D.to_table(columns=['class', 'connectors', 'access_restrictions', 'speed_limits', 'road_surface', 'geometry'], filter=(x_ > a0) & (x_ < a1) & (y_ > b0) & (y_ < b1) & (pc.field('subtype') == 'road') & pc.field('class').isin(list(HIZ))).to_pylist()
     no, NX, K = {}, [], []
     for r in T:
@@ -48,13 +48,13 @@ for ad, (ulke, a0, b0, a1, b1) in ADALAR.items():
         k = (min(a[j], b[j]), max(a[j], b[j]))
         if k not in en or W[j] < W[en[k]]: en[k] = j
     ks = list(en); M = coo_matrix(([W[en[k]] for k in ks], ([k[0] for k in ks], [k[1] for k in ks])), shape=(N, N)).tocsr()
-    al = set(); h = sorted(hedef); M = M + M.T; M.sort_indices(); yer = lambda u, v: M.indptr[u] + int(np.searchsorted(M.indices[M.indptr[u]:M.indptr[u + 1]], v))
-    for i in range(len(h)):  # alınmış yol biraz ucuz sayılır: yan yana iki sokaktan biri yeter, dosya küçük kalır
+    al = set(); h = sorted(hedef); ucuz = UCUZ if len(h) > 80 else .97; M = M + M.T; M.sort_indices(); yer = lambda u, v: M.indptr[u] + int(np.searchsorted(M.indices[M.indptr[u]:M.indptr[u + 1]], v))
+    for i in range(len(h)):  # alınmış yol biraz ucuz sayılır: yan yana iki sokaktan biri yeter, dosya küçük kalır (az yerli adada gerek yok)
         r = dijkstra(M, indices=h[i], return_predecessors=True)[1]; gor = np.zeros(N, bool)
         for z in h:
             while r[z] >= 0 and not gor[z]:
                 gor[z] = 1; u, j = int(r[z]), en[min(z, r[z]), max(z, r[z])]
-                if j not in al: al.add(j); M.data[yer(z, u)] *= UCUZ; M.data[yer(u, z)] *= UCUZ
+                if j not in al: al.add(j); M.data[yer(z, u)] *= ucuz; M.data[yer(u, z)] *= ucuz
                 z = u
     no_ = next(bos)
     for j in sorted(al):

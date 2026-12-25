@@ -72,7 +72,7 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, harita_metin as HM; from kaynak_adi import kad
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, harita_metin as HM, canli_metin as BM; from kaynak_adi import kad
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
@@ -83,9 +83,10 @@ for l in ('tr', 'en'):
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
 T = tum(T)
+for l in D11: assert not T[l]['u'].keys() & BM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(BM.U[l])
 for l in D11: T[l]['u']['syok'] = SM.SYOK[l]
 if SOK:
-    for l in D11: T[l]['u'].update({k: v for k, v in SM.U[l].items() if k not in ('s_kos2',)}); T[l]['f']['giz'] = SM.GIZ[l]; T[l]['sss'].append(SM.SSS[l])
+    for l in D11: T[l]['u'].update({k: v for k, v in SM.U[l].items() if k not in ('s_kos2',)}); T[l]['f']['giz'] = BM.giz(l, SM.GIZ[l]); T[l]['sss'].append(SM.SSS[l])
 
 # Kaza cümlesi, ülkenin dilinde. Çevirileri biz yazdık (ana dili konuşanla teyit edilmedi: devir notunda açık madde).
 CUMLE = {'is': "Við lentum í slysi. Við þurfum sjúkrabíl.", 'fo': "Vit hava verið í eini vanlukku. Okkum tørvar ein sjúkrabil.", 'de': "Wir hatten einen Unfall. Wir brauchen einen Krankenwagen.", 'fr': "Nous avons eu un accident. Nous avons besoin d’une ambulance.", 'nl': "We hebben een ongeluk gehad. We hebben een ambulance nodig.", 'it': "Abbiamo avuto un incidente. Ci serve un’ambulanza.", 'es': "Hemos tenido un accidente. Necesitamos una ambulancia.", 'pt': "Tivemos um acidente. Precisamos de uma ambulância.", 'pl': "Mieliśmy wypadek. Potrzebujemy karetki.", 'cs': "Měli jsme nehodu. Potřebujeme sanitku.", 'sk': "Mali sme nehodu. Potrebujeme sanitku.", 'hu': "Balesetünk volt. Mentőre van szükségünk.", 'ro': "Am avut un accident. Avem nevoie de o ambulanță.", 'bg': "Претърпяхме катастрофа. Нуждаем се от линейка.", 'el': "Είχαμε ατύχημα. Χρειαζόμαστε ασθενοφόρο.", 'sr': "Imali smo saobraćajnu nezgodu. Treba nam hitna pomoć.", 'hr': "Imali smo prometnu nesreću. Trebamo hitnu pomoć.", 'bs': "Imali smo saobraćajnu nesreću. Treba nam hitna pomoć.", 'sl': "Imeli smo prometno nesrečo. Potrebujemo reševalno vozilo.", 'mk': "Имавме сообраќајна несреќа. Ни треба брза помош.", 'sq': "Patëm një aksident. Na duhet një ambulancë.", 'tr': "Kaza geçirdik. Ambulans lazım.", 'da': "Vi har haft en ulykke. Vi har brug for en ambulance.", 'sv': "Vi har varit med om en olycka. Vi behöver en ambulans.", 'no': "Vi har vært i en ulykke. Vi trenger en ambulanse.", 'fi': "Olemme joutuneet onnettomuuteen. Tarvitsemme ambulanssin.", 'et': "Juhtus liiklusõnnetus. Vajame kiirabi.", 'lv': "Mēs cietām negadījumā. Mums vajadzīga ātrā palīdzība.", 'lt': "Patekome į avariją. Mums reikia greitosios pagalbos.", 'en': "We have had an accident. We need an ambulance.", 'ca': "Hem tingut un accident. Necessitem una ambulància."}
@@ -274,7 +275,7 @@ for l in D11:
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
-JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__HARITA__', open(Y + 'harita.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read()).replace('__SOKAK__', open(Y + 'sokak.js', encoding='utf-8').read())
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__HARITA__', open(Y + 'harita.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read() + open(Y + 'canli.js', encoding='utf-8').read()).replace('__SOKAK__', open(Y + 'sokak.js', encoding='utf-8').read())
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):

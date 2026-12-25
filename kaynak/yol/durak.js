@@ -10,7 +10,7 @@ const DY="/veri/yol/durak/",flr=Math.floor;
 const dkAsil=j=>A.e[A.e[j][6]?A.e[j][6][0]:j];
 // yolun geçtiği kareler: yol dosyaları ağ kenarının ilk ucuna göre, durak dosyaları yolun 15 km çevresine göre
 function durakDosya(r){r=r||R;if(!r||!r.kenar)return[];const s={};r.kenar.forEach(q=>{const x=dkAsil(q[0]);if(x[4]>1)return;s[DY+"y-"+flr(A.d[2*x[0]+1]/200)*2+"_"+flr(A.d[2*x[0]]/200)*2+".json"]=1});
- r.ulke.forEach(u=>u.yol.forEach((p,i,a)=>{const n=i?Math.max(1,Math.ceil(Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])/.2)):1;for(let j=1;j<=n;j++){const x=i?a[i-1][0]+(p[0]-a[i-1][0])*j/n:p[0],y=i?a[i-1][1]+(p[1]-a[i-1][1])*j/n:p[1];[-.14,.14].forEach(v=>[-.2,.2].forEach(w=>{const k=flr(y+v)+"_"+flr(x+w);if(V.dk&&V.dk.k.indexOf(k)>=0)s[DY+"d-"+k+".json"]=1}))}}));return[DY+"liste.json"].concat(Object.keys(s))}
+ r.ulke.forEach(u=>u.yol.forEach((p,i,a)=>{const n=i?Math.max(1,Math.ceil(Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])/.2)):1;for(let j=1;j<=n;j++){const x=i?a[i-1][0]+(p[0]-a[i-1][0])*j/n:p[0],y=i?a[i-1][1]+(p[1]-a[i-1][1])*j/n:p[1];[-.14,.14].forEach(v=>[-.2,.2].forEach(w=>{const k=flr(y+v)+"_"+flr(x+w);if(V.dk&&V.dk.k.indexOf(k)>=0)s[DY+"d-"+k+".json"]=1;if(V.dk&&V.dk.o&&V.dk.o.indexOf(k)>=0)s[DY+"o-"+k+".json"]=1}))}}));return[DY+"liste.json"].concat(Object.keys(s))}
 const dkAl=x=>("caches"in window?caches.open("vt-yol").then(k=>k.match(x)).catch(()=>null):Promise.resolve(null)).then(m=>m||fetch(x)).then(r=>{if(!r.ok)throw 0;return r.json()});
 const dkAn=r=>r.kenar.map(q=>q[0]+(q[1]?"":"-")).join();
 function durakYukle(){if(!R||!R.kenar)return;const r=R,an=dkAn(r);if(DKh===1&&DKm===an||DK&&DK.an===an)return;DK=null;DKh=1;DKm=an;DS.n=8;DS.bas=0;
@@ -18,9 +18,13 @@ function durakYukle(){if(!R||!R.kenar)return;const r=R,an=dkAn(r);if(DKh===1&&DK
 const dkTaze=h=>{if(R&&(acil===2||!acil&&S.t==="r")){const y=$("y-kay").scrollTop;if(h){const n=$("yr-ic");if(n)n.innerHTML=`<div class="y-box w"><p>${e(U.r_yuky)}</p></div>`;return}ciz();$("y-kay").scrollTop=y}};
 const mt=(a,b)=>{const k=Math.cos((a[1]+b[1])/2*Math.PI/180);return Math.hypot((a[0]-b[0])*k,a[1]-b[1])*111.2};
 const dkKes=(g,G,p)=>{let m=1e9,o=0;const k=Math.cos(p[1]*Math.PI/180);for(let i=1;i<g.length;i++){const a=g[i-1],b=g[i],x=(b[0]-a[0])*k,y=b[1]-a[1],u=(p[0]-a[0])*k,v=p[1]-a[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),h=Math.hypot(u-t*x,v-t*y);if(h<m){m=h;o=G[i-1]+t*(G[i]-G[i-1])}}return o};
-function dkKur(r,l,an){const D={},Y={},ls=l[0][1];l.slice(1).forEach(q=>{const m=q[0].match(/\/([dy])-(.*)\.json$/);if(m[1]==="d")D[m[2]]=q[1];else Object.assign(Y,Object.fromEntries(Object.entries(q[1].e).map(z=>[z[0],{v:z[1],k:q[1].k}])))});
- const c=[],no={},al=k=>{if(no[k])return no[k];const m=k.split(":"),d=D[m[0]];if(!d)return null;const s=d.s[+m[1]],b=m[0].split("_");return no[k]={t:s[0],p:[+b[1]+s[1]/1e5,+b[0]+s[2]/1e5],ad:s[3]<0?"":d.m[s[3]],x:s[4]||{},k:null,f:0}};
+// ek bilgi: yt (üreticinin kendi listesi) marka süzgecinde de sayılır
+const dkEk=(x,y)=>{const z=Object.assign({},x,y);if(z.yt)z.r=z.yt.concat((z.r||[]).filter(k=>z.yt.indexOf(k)<0));return z};
+function dkKur(r,l,an){const D={},Y={},OV={},ls=l[0][1];l.slice(1).forEach(q=>{const m=q[0].match(/\/([dyo])-(.*)\.json$/);if(m[1]==="d")D[m[2]]=q[1];else if(m[1]==="o")OV[m[2]]=q[1];else Object.assign(Y,Object.fromEntries(Object.entries(q[1].e).map(z=>[z[0],{v:z[1],k:q[1].k}])))});
+ const c=[],no={},al=k=>{if(no[k])return no[k];const m=k.split(":"),d=D[m[0]];if(!d)return null;const s=d.s[+m[1]],b=m[0].split("_");const o=OV[m[0]],ek=o&&o.e[m[1]];return no[k]={t:s[0],p:[+b[1]+s[1]/1e5,+b[0]+s[2]/1e5],ad:s[3]<0?"":d.m[s[3]],x:ek?dkEk(s[4],ek):dkEk(s[4]),k:null,f:0}};
  Object.keys(D).forEach(k=>D[k].s.forEach((s,i)=>c.push(al(k+":"+i))));
+ // Overture kayıtları (o-*.json): yolun hangi tarafında oldukları bilinmez, uzaklıkları yola göre ölçülür
+ Object.keys(OV).forEach(k=>{const b=k.split("_");OV[k].s.forEach(s=>c.push({t:s[0],p:[+b[1]+s[1]/1e5,+b[0]+s[2]/1e5],ad:OV[k].m[s[3]],x:dkEk(s[4]),k:null,f:0,o:1}))});
  // yol: gerçek çizgi; yola oturmayan kenarda kaba çizgi ve "taraf bilinmiyor"
  let kop=0;const p=[],ONC={3:0,1:1,5:2,0:3,2:4,4:5};let km=0,ek=0;const uk=[];let su=null;
  r.kenar.forEach(q=>{const x=A.e[q[0]],ul=A.u[x[3]];if(x[4]>1){su=null;kop=1;return}if(ul!==su){uk.push([ul,km]);su=ul}
@@ -35,7 +39,7 @@ function dkKur(r,l,an){const D={},Y={},ls=l[0][1];l.slice(1).forEach(q=>{const m
   {const o=p[p.length-1],yk=o&&o[4]===r.kenar&&!kop&&mt(o,g[0])<10;g.forEach((a,i)=>p.push([a[0],a[1],km+G[i],i||yk?1:0,r.kenar]));kop=0}km+=u});
  // yoldan en çok 3 km uzaktaki yerler: yolun parçaları 0,05 derecelik karelere bölünür
  const K={},ka=(x,y)=>flr(x/.05)+"_"+flr(y/.05);for(let i=1;i<p.length;i++)if(p[i][3]){const a=p[i-1],b=p[i],n=Math.ceil(Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))/.04)||1;for(let j=0;j<=n;j++){const h=ka(a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n);(K[h]=K[h]||new Set).add(i)}}
- const O={p:p,c:c,an:an,km:km,ek:ek,uk:uk,t:ls.t,K:K};
+ const O={p:p,c:c,an:an,km:km,ek:ek,uk:uk,t:ls.t,ot:ls.ot,K:K};
  O.iz=q=>{let en=null,m=1e9;const X=flr(q[0]/.05),Y0=flr(q[1]/.05),k=Math.cos(q[1]*Math.PI/180),gor={};for(let a=-2;a<3;a++)for(let b=-1;b<2;b++)(K[(X+a)+"_"+(Y0+b)]||[]).forEach(i=>{if(gor[i])return;gor[i]=1;const s=p[i-1],w=p[i],x=(w[0]-s[0])*k,y=w[1]-s[1],u=(q[0]-s[0])*k,v=q[1]-s[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),h=Math.hypot(u-t*x,v-t*y)*111.2;if(h<m){m=h;en=s[2]+t*(w[2]-s[2])}});return en===null?null:{k:en,m:m}};
  return O}
 // yoldan ölçülen uzaklık yalnız gerektiğinde, tür tür hesaplanır
@@ -45,21 +49,21 @@ const DTUR=["e","f","p","d","s","l","c"];
 const dkUy=(s,t,sc)=>{const x=s.x,m=moto();if(t==="c"){if(s.t!=="c"&&!x.c)return false}else if(t==="l"){if(s.t!=="l"&&!(s.t==="s"&&x.l))return false}else if(t==="a"){if(!x.a)return false}else if(t==="q"){if(!x.q)return false}else if(s.t!==t)return false;
  if((t==="s"||t==="l"||t==="q")&&s.t==="s"&&(m?!x.m:x.m===1))return false;if(t==="p"&&!m&&x.m)return false;
  if(!sc)return true;if(t==="e"&&DS.hiz&&!(x.g>=50))return false;if(t==="f"&&DS.lpg&&!/l/.test(x.y||""))return false;if(t==="p"&&DS.ucz&&x.u!==0)return false;
- if(t==="s"&&DS.mr&&(DS.mr==="-"?!!x.r:!(x.r&&x.r.indexOf(DS.mr)>=0)))return false;return true};
+ if(t==="s"&&DS.mr&&(DS.mr==="-"?!!(x.r||s.o&&!x.oz):!(x.r&&x.r.indexOf(DS.mr)>=0)))return false;return true};
 const yonU=(a,b)=>U.r_yon[Math.round((Math.atan2((b[0]-a[0])*Math.cos(a[1]*Math.PI/180),b[1]-a[1])*180/Math.PI+360)/45)%8];
 const kmY=k=>k<.95?d(U.r_kusm,{k:nf(Math.max(10,Math.round(k*100)*10))}):d(U.r_kus,{k:nf(k,k<10?1:0)});
 const navA=p=>{const q=p[1].toFixed(5)+","+p[0].toFixed(5),a=navigator.userAgent;return/iPhone|iPad|Macintosh/.test(a)?"https://maps.apple.com/?q="+q+"&ll="+q:/Android/.test(a)?"geo:"+q+"?q="+q:"https://www.openstreetmap.org/?mlat="+p[1].toFixed(5)+"&mlon="+p[0].toFixed(5)+"#map=17/"+p[1].toFixed(5)+"/"+p[0].toFixed(5)};
 const SOKT={c:"CCS",t:"Type 2",d:"CHAdeMO",s:"Tesla"};
-function dkBilgi(s){const x=s.x,o=[];if(s.t==="e"){if(x.g)o.push(d(U.r_kw,{n:nf(x.g)}));if(x.s)o.push(x.s.split("").map(k=>SOKT[k]).join(" + "));if(x.k)o.push(d(U.r_arac,{n:nf(x.k)}));if("u"in x)o.push(x.u?U.r_ucr:U.r_ucz);if(x.m)o.push(U.r_mus)}
+function dkBilgi(s){const x=s.x,o=[];if(s.t==="e"){if(s.o)o.push(U.r_sbil);if(x.g)o.push(d(U.r_kw,{n:nf(x.g)}));if(x.s)o.push(x.s.split("").map(k=>SOKT[k]).join(" + "));if(x.k)o.push(d(U.r_arac,{n:nf(x.k)}));if("u"in x)o.push(x.u?U.r_ucr:U.r_ucz);if(x.m)o.push(U.r_mus)}
  else if(s.t==="f"){if(/l/.test(x.y||""))o.push(U.r_lpg);if(/c/.test(x.y||""))o.push(U.r_cng)}
  else if(s.t==="p"){if(x.m)o.push(U.r_mp);o.push(x.u>0?U.r_ucr:x.u===0?U.r_ucz:U.r_ucy);if(x.k)o.push(d(U.r_arac,{n:nf(x.k)}));if(x.b)o.push(U.r_kap);if(x.y)o.push(d(U.r_yuk,{n:nf(x.y,1)}))}
  else if(s.t==="d"){if(x.g)o.push(U.r_tes);if(x.w)o.push(U.r_wc)}
- else{if(s.t==="s"){o.push(x.r?(x.y?U.r_bay:U.r_mser)+": "+x.r.join(VR):U.r_oz)}if(x.m)o.push(U.r_mm);if(x.c&&s.t!=="c")o.push(U.r_hc);if(x.l)o.push(U.r_hl);if(x.q)o.push(U.r_hq);if(x.a)o.push(U.r_ha)}
+ else{if(s.t==="c"&&s.o)o.push(U.r_cara);if(s.t==="s"){o.push(x.yt?d(U.r_ytk,{m:x.yt.join(VR)}):x.r?(x.y?U.r_bay:U.r_mser)+": "+x.r.join(VR):s.o&&!x.oz?U.r_mbil:U.r_oz)}if(x.m)o.push(U.r_mm);if(x.c&&s.t!=="c")o.push(U.r_hc);if(x.l)o.push(U.r_hl);if(x.q)o.push(U.r_hq);if(x.a)o.push(U.r_ha)}
  if(x.h)o.push(U.r_24);return o}
 const dkRenk=s=>s.k===null||!s.f?"#0b5cad":s.f===2||s.f===4?"#8a4a00":"#0b7550";
 const TARAF={3:["ok","r_keno"],1:["ok","r_ken"],0:["","r_yan"],2:["w","r_kar"],4:["w","r_karo"],5:["ok","r_karg"]};
 function dkSatir(s,i){const z=dkIz(s),t=s.k!==null?TARAF[s.f]:null,uz=[];
- if(s.g!==undefined)uz.push(kmY(s.g)+(s.g>.05?VR+yonU(yer.p,s.p):""));else{const k=Math.max(0,z.k-(DS.yk>=0?DS.yk:0));uz.push(d(DS.yk>=0?U.r_sonra:U.r_kalk,{k:nf(k,k<9.95&&k>=.05?1:0)}));if(s.k===null)uz.push(U.r_dis,kmY(z.m))}
+ if(s.g!==undefined)uz.push(kmY(s.g)+(s.g>.05?VR+yonU(yer.p,s.p):""));else{const k=Math.max(0,z.k-(DS.yk>=0?DS.yk:0));uz.push(d(DS.yk>=0?U.r_sonra:U.r_kalk,{k:nf(k,k<9.95&&k>=.05?1:0)}));if(s.k===null)uz.push(z.m<.15?U.r_tbil:U.r_dis,kmY(z.m))}
  return`<li class="yr-s" id="yr-${i}"><span class="yr-no" style="background:${dkRenk(s)}">${nf(i)}</span><div><b><bdi>${e(s.ad||U.r_adsiz)}</bdi></b><span>${e(uz.join(" · "))}</span>${t?`<span class="yr-t ${t[0]}">${e(U[t[1]])}</span>`:""}<small>${e(dkBilgi(s).join(" · "))}</small>${s.x.t?`<small>${e(U.r_uct)} <bdi>${e(s.x.t)}</bdi></small>`:""}<span class="yr-a"><a href="${e(navA(s.p))}" ${/^geo/.test(navA(s.p))?"":'target="_blank" rel="noopener"'}>${e(U.r_ac)}</a>${s.x.n?`<a href="tel:${e(s.x.n.replace(/[^\d+]/g,""))}">${e(U.r_ara.split("{n}")[0])}<bdi dir="ltr">${e(s.x.n)}</bdi>${e(U.r_ara.split("{n}")[1])}</a>`:""}</span></div></li>`}
 // liste: yolda (km sırası) ya da konuma en yakın
 function dkAra(t,sc,yakin){if(yakin){const l=[];DK.c.forEach(s=>{if(!dkUy(s,t,sc))return;s.g=mt(yer.p,s.p);if(s.g<=100)l.push(s)});return l.sort((a,b)=>a.g-b.g)}
@@ -80,7 +84,7 @@ function dkListe(t,sc){const yk=DS.mod==="y"||!sc;if(yk&&!yer)return`<div class=
  if(!l.length)return`<div class="y-box"><p>${e(sc&&(t==="e"&&DS.hiz||t==="f"&&DS.lpg||t==="p"&&DS.ucz||t==="s"&&DS.mr||DS.mod==="u"&&(DS.yon||DS.cev.indexOf(t)<0))?U.r_hicf:U.r_hic)}</p></div>`;
  // harita yakın olanları gösterir: yolda ilk sekiz yer çok yayılmışsa bile liste numaralarıyla aynı kalır
  return`${dkHarita(g)}<p class="y-lead">${e(d(U.r_say,{n:nf(l.length),m:nf(g.length)}))}</p><ol class="yr-l">${g.map((s,i)=>dkSatir(s,i+1)).join("")}</ol>${l.length>g.length?`<button type="button" class="y-btn" data-r="cok">${e(U.r_cok)}</button>`:""}`}
-const dkAlt=()=>`<p class="y-lead y-kuc">${e(d(U.r_veri,{t:gun(DK.t)}))}${DK.ek>5?" "+e(d(U.r_eksik,{k:nf(Math.round(DK.ek))})):""} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${e(U.r_lis)}</a></p>`;
+const dkAlt=()=>`<p class="y-lead y-kuc">${e(d(U.r_veri,{t:gun(DK.t)}))}${DK.ot?" "+e(d(U.r_veri2,{t:gun(DK.ot)})):""}${DK.ek>5?" "+e(d(U.r_eksik,{k:nf(Math.round(DK.ek))})):""} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${e(U.r_lis)}</a>${DK.ot?` · <a href="/veri/yol/durak/KAYNAK.txt" target="_blank" rel="noopener">Overture Maps Foundation</a>`:""}</p>`;
 const dkKonum=()=>`<button type="button" class="y-btn${yer?"":" go"}" data-r="konum">${e(yer?U.r_konyen:U.r_konal)}</button><p class="y-lead y-kuc" id="yr-k" role="status">${e(yerHata||(yer&&yer.z?d(U.r_kont,{t:new Intl.DateTimeFormat(LG,{hour:"2-digit",minute:"2-digit"}).format(yer.z)}):U.r_kong))}</p>`;
 function dkYer(){DS.yk=-1;if(yer&&DK){const z=DK.iz(yer.p);if(z&&z.m<=2)DS.yk=z.k}}
 E.r=()=>{dkYer();const t=DS.tur;let ic;if(!DK)ic=`<p class="y-lead" role="status">${e(DKh===1||DKm?U.r_yukl:U.r_yuky)}</p>`;else{

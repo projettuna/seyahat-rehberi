@@ -4,6 +4,7 @@
 2) Otoyoldaki durağa yalnız servis ve bağlantı yolundan ulaşılıyorsa "otoyol üstünde" denir; hangi yönün şeridinden girildiği bu yollardan okunur.
    Öteki yollarda durak, yolun hangi yanında olduğuna göre gidiş yönünün ya da karşı yönün tarafındadır (soldan akan ülkelerde tersi).
 3) Yazar: veri/yol/durak/d-<enlem>_<boylam>.json (1 derecelik kare, duraklar) ve y-<enlem>_<boylam>.json (2 derecelik kare, ağ kenarlarının yolu ve üstündeki duraklar), liste.json.
+Bundan sonra overture-cek.py ve overture-bagla.py yeniden koşar (o-*.json dosyaları burada silinir).
 Kullanım: python3 kaynak/yol/durak/bagla.py <depo> <klasör>     (önce osm-cek.py ve yol-cek.py; gerekir: numpy, scipy, shapely)"""
 import collections, glob, heapq, json, math, multiprocessing as mp, os, re, sys, time
 import numpy as np, shapely

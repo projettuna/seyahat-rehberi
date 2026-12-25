@@ -15,22 +15,23 @@ ADALAR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 S = pf.S3FileSystem(region='us-west-2', anonymous=True); x_, y_ = pc.field('bbox', 'xmin'), pc.field('bbox', 'ymin')
 D = ds.dataset(f'overturemaps-us-west-2/release/{SURUM}/theme=transportation/type=segment', filesystem=S, format='parquet')
 kapali = lambda r: any(a['access_type'] == 'denied' and not a.get('when') and not a.get('between') for a in r['access_restrictions'] or [])
+insaat = lambda r, p, q: any('is_under_construction' in z['values'] and max(p, (z.get('between') or (0, 1))[0]) < min(q, (z.get('between') or (0, 1))[1]) - 1e-9 for z in r['road_flags'] or [])  # henüz açılmamış yol
 def hiz(r):  # atlantik.py ile aynı
     s = [z['max_speed']['value'] for z in r['speed_limits'] or [] if z.get('max_speed')]; v = min([HIZ[r['class']]] + [.9 * z for z in s])
     return min(v, 14) if any(z['value'] in ('unpaved', 'gravel', 'dirt') for z in r['road_surface'] or []) else v
-H = json.load(open(HAM)); Y = json.load(open(YERJ))['u']; B0 = 3_000_000_000
-H['yol'] = [r for r in H['yol'] if r[0] < B0]; H['nk'] = {k: v for k, v in H['nk'].items() if int(k) < B0}  # yeniden koşulabilir
+H = json.load(open(HAM)); Y = json.load(open(YERJ))['u']; B0 = 6_000_000_000  # öteki betiklerin düğüm numaralarıyla çakışmaz (atlantik 2, kuzey 3, insaat 5 milyar)
+H['yol'] = [r for r in H['yol'] if not B0 <= r[0] < B0 + 1e9]; H['nk'] = {k: v for k, v in H['nk'].items() if not B0 <= int(k) < B0 + 1e9}  # yeniden koşulabilir
 mev = set(H['nk'].values()) | {v[2] for v in H['ky'].values()} | {l[1] for l in H['liman']}; bos = iter(z for z in range(max(H['nk'].values()) - 1, 0, -1) if z not in mev)
 taban = B0; G = json.load(open(os.path.join(os.path.dirname(YERJ), 'ag.json')))  # şehirler ve feribot uçları da yola bağlanır: ag.json'dan ve ham.json'daki hatlardan
 UCLAR = [(G['d'][2 * n] / 100, G['d'][2 * n + 1] / 100) for n in {s[1] for s in G['s']} | {n for e in G['e'] if e[4] >= 2 for n in e[:2]}] + [tuple(H['uc'][c]) for c in sorted({c for h in H['hat'] for c in h['c']})]
 for ad, (ulke, a0, b0, a1, b1, *_) in ADALAR.items():
-    T = D.to_table(columns=['class', 'connectors', 'access_restrictions', 'speed_limits', 'road_surface', 'geometry'], filter=(x_ > a0) & (x_ < a1) & (y_ > b0) & (y_ < b1) & (pc.field('subtype') == 'road') & pc.field('class').isin(list(HIZ))).to_pylist()
+    T = D.to_table(columns=['class', 'connectors', 'access_restrictions', 'speed_limits', 'road_surface', 'road_flags', 'geometry'], filter=(x_ > a0) & (x_ < a1) & (y_ > b0) & (y_ < b1) & (pc.field('subtype') == 'road') & pc.field('class').isin(list(HIZ))).to_pylist()
     no, NX, K = {}, [], []
     for r in T:
         if kapali(r): continue
         g = r['g'] = shapely.from_wkb(r['geometry']); k = r['connectors']; v = hiz(r); c = np.array(g.coords)[:, :2]; w = np.cos(np.radians(c[0, 1])); L = np.r_[0, np.cumsum(np.hypot(np.diff(c[:, 0]) * w, np.diff(c[:, 1])))] * 111.2
         for p, q in zip(k, k[1:]):
-            if q['at'] <= p['at']: continue
+            if q['at'] <= p['at'] or insaat(r, p['at'], q['at']): continue
             u = []
             for z in (p, q):
                 if z['connector_id'] not in no: no[z['connector_id']] = len(NX); t = g.interpolate(z['at'], normalized=True); NX.append((t.x, t.y))

@@ -5,11 +5,11 @@
   "birim": "km/h",
   "araba": {
    "sehir": 50,
-   "kirsal": 80
+   "kirsal": "80/90"
   },
   "moto": {
    "sehir": 50,
-   "kirsal": 80
+   "kirsal": "80/90"
   },
   "not": {
    "tr": "80 toprak ve çakıl yol içindir; asfalt yolda 90. Mahalle içinde sınır 30'a iner. Otoyol yok.",
@@ -33,6 +33,29 @@
   },
   "kontrol": "2026-12-25"
  },
+ "gecis": [
+  {
+   "id": "vadlaheidargong",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Vaðlaheiðargöng (Akureyri'nin doğusu), tek geçiş",
+    "en": "Vaðlaheiðargöng (east of Akureyri), single trip"
+   },
+   "arac": {
+    "araba": 2216
+   },
+   "birim": "ISK",
+   "konum": [
+    65.712,
+    -17.985
+   ],
+   "kaynak": {
+    "ad": "Vaðlaheiðargöng",
+    "url": "https://www.veggjald.is/en/pricing"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
  "malzeme": {
   "araba": [
    {
@@ -149,6 +172,20 @@
    "kaynak": {
     "ad": "ÖAMTC: Island",
     "url": "https://www.oeamtc.at/laenderinfo/island/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "dag-yolu",
+   "tur": "diger",
+   "metin": {
+    "tr": "F harfiyle başlayan dağ yolları genellikle eylül ortasından haziran ya da temmuza kadar kapalıdır. Dört çeker araç gerekir; bazılarında nehir geçilir. Mesafeyi bu yolları kullanmadan hesaplıyoruz. Açık olup olmadığına umferdin.is’ten bakın.",
+    "en": "Mountain roads whose number starts with F are usually closed from mid-September until June or July. They need a four-wheel-drive vehicle, and some have river crossings. We calculate the distance without them. Check umferdin.is to see whether a road is open."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ICE-SAR: SafeTravel",
+    "url": "https://safetravel.is/driving/summer/highland-driving/"
    },
    "kontrol": "2026-12-25"
   }

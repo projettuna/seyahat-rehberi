@@ -70,7 +70,7 @@ function yerAra(ham){if(!P)return[];ham=ham.trim();const w=[];ham.replace(/[^\s,
  return Object.values(o).sort((x,y)=>y.c-x.c||(x.a<y.a?-1:1)).slice(0,14)}
 // öneriler: tek sözcükte önce büyük şehirler, sonra ilçe ve kasabalar; açık adreste en iyi eşleşen yer
 function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v),y=yerAra(v),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
- k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||x.p.ara===q&&x.p.b>3)k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
+ k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
 function kutu(id,al){const g=$(id),l=$(id+"-l"),so=$(id+"s"),sk=$(id+"-so");let sec=-1,o=[];
  const kapa=()=>{l.hidden=true;g.setAttribute("aria-expanded","false");g.removeAttribute("aria-activedescendant");sec=-1};
  const ciz=()=>{o=oneriler(g.value);l.innerHTML=o.length?o.map((x,i)=>`<li role="option" id="${id}-${i}" data-n="${i}" aria-selected="${i===sec}">${bay(x.s.u,"ym-by")}<span>${x.so?`<b>${e(x.so)}</b> `:""}${e(x.s.ad)}</span> <small>${e([x.s.il&&nrm(x.s.il)!==nrm(x.s.ad)?x.s.il:"",ad(x.s.u)].filter(Boolean).join(AV))}</small></li>`).join(""):P&&nrm(g.value).length>1?`<li class="ym-yok">${e(U.syok)}</li>`:"";l.hidden=!l.innerHTML;g.setAttribute("aria-expanded",String(!l.hidden))};

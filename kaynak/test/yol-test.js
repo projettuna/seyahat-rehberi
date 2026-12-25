@@ -20,6 +20,11 @@ const metin = p => p.innerText("#y-kay");
 (async () => {
   const s = process.env.BASE ? null : await sunucu(), BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await chromium.launch();
   const sayfa = async (L, w) => { const c = await b.newContext({viewport:{width:w, height:844}, locale:L, serviceWorkers:"block"}), p = await c.newPage(), ek = m => hata.push(L + " " + w + ": " + m); p.on("pageerror", e => ek("JS hatası " + e.message)); await p.route(/googletagmanager|google-analytics/, r => r.abort()); return {c, p, ek}; };
+  // 0) Türkiye'nin 922 ilçesinin hepsi kendi yerinde bulunuyor (25.12.2026: Kaş ve on ilçe listeden düşmüştü)
+  { const n = t => t.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, ""), oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8")), I = oku("kaynak/test/tr-ilceler.json").il, Y = oku("veri/yol/yer.json"), G = oku("veri/yol/ag.json"), l = {}, ekle = (a, x, y) => (l[n(a)] = l[n(a)] || []).push([x, y]);
+    Y.u.TR.forEach(z => ekle(z[0], z[1], z[2])); G.s.filter(h => G.u[h[0]] === "TR").forEach(h => new Set([h[4], ...h[3]]).forEach(a => ekle(a, G.d[2 * h[1]], G.d[2 * h[1] + 1])));
+    const ada = ["Marmara", "Bozcaada", "Gökçeada"], sayi = Object.values(I).flat().length, yok = Object.entries(I).flatMap(([il, d]) => d.filter(([a, x, y]) => !ada.includes(a) && !(l[n(a)] || []).some(q => x === undefined || Math.hypot((q[0] / 100 - x) * .78, q[1] / 100 - y) * 111 < 12)).map(d => il + "/" + d[0]));
+    if (sayi !== 922) hata.push("ilçe listesi 922 değil: " + sayi); if (yok.length) hata.push("listede olmayan ilçe: " + yok.join(", ")); }
   // 1) Her dilde form ve dört ekran
   for (const L of DILLER) for (const w of L === "tr" || L === "ar" ? [390, 1280] : [390]) { const {c, p, ek} = await sayfa(L, w);
     try { await hazirla(p, BASE, L); const r = await rota(p, L, "Istanbul", "Alexandroupoli", "TR");

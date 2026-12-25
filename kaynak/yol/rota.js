@@ -33,7 +33,7 @@ function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),
   if(en)en.km=Math.sqrt(m)*1.112;return en}
 // bagla: listedeki yeri ağa ekler (en yakın yolu o noktada böler), yeni düğümün sırasını verir.
 // v: en yakın yol körfezin ya da boğazın karşısındaysa listede yazan, aynı kara parçasındaki yol noktası
-function bagla(A,x,y,u,v){if(!A.k)agHazir(A);var q=yakinYol(A,v?v[0]:x,v?v[1]:y,u);if(!q||q.km>(v?3:90))return-1;if(v)q.km=Math.hypot((x-v[0])*Math.cos(y*Math.PI/18000),y-v[1])*1.112;var e=A.e[q.j],g=A.g[q.j],uz=function(g){var r=0;for(var i=2;i<g.length;i+=2)r+=Math.hypot((g[i]-g[i-2])*Math.cos(g[i-1]*Math.PI/18000),g[i+1]-g[i-1]);return r},
+function bagla(A,x,y,u,v){if(!A.k)agHazir(A);var q=yakinYol(A,v?v[0]:x,v?v[1]:y,u);if(!q||q.km>(v?3:110))return-1;if(v)q.km=Math.hypot((x-v[0])*Math.cos(y*Math.PI/18000),y-v[1])*1.112;var e=A.e[q.j],g=A.g[q.j],uz=function(g){var r=0;for(var i=2;i<g.length;i+=2)r+=Math.hypot((g[i]-g[i-2])*Math.cos(g[i-1]*Math.PI/18000),g[i+1]-g[i-1]);return r},
     fark=function(g){var o=[];for(var i=2;i<g.length-2;i+=2)o.push(g[i]-g[i-2],g[i+1]-g[i-1]);return o},
     dug=function(a,b){A.d.push(a,b);A.k.push([]);return A.d.length/2-1},ken=function(e){var j=A.e.push(e)-1;A.k[e[0]].push(j);A.k[e[1]].push(j)},
     g1=g.slice(0,q.s).concat(q.p),g2=q.p.concat(g.slice(q.s)),a=uz(g1),b=uz(g2),o=a+b?a/(a+b):0,m=dug(q.p[0],q.p[1]);

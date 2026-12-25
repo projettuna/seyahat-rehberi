@@ -1,0 +1,17 @@
+{
+ "adres":"verotrip.com/road-trip",
+ "sahneler":[
+  {"tip":"kapak","baslik":"Driving abroad? Know the rules before you go","not":"Example route","gorsel":{"dizi":"kapak.jpg"}},
+  {"tip":"adim","no":"1","baslik":"Enter where you start and finish","not":"Example route","gorsel":{"dizi":{"yol":"rota/%03d.jpg","ilk":0,"son":79}}},
+  {"tip":"adim","no":"2","koyu":true,"baslik":"See the rules, country by country","not":"Example route","gorsel":{"dizi":{"yol":"ulke/%03d.jpg","ilk":0,"son":111}}},
+  {"tip":"adim","no":"3","baslik":"Estimate your fuel and road costs","not":"Example route, fuel prices of December 2026","gorsel":{"dizi":{"yol":"masraf/%03d.jpg","ilk":0,"son":99}}},
+  {"tip":"adim","no":"4","koyu":true,"baslik":"Emergency numbers, even offline","not":"Open your route once before you leave","gorsel":{"dizi":"acil.jpg"}},
+  {"tip":"son","baslik":"Try it with your own route","alt":"Free, no account needed. Your choices stay on your device."},
+  {"tip":"adim","no":"3","baslik":"Estimate your fuel and road costs","not":"Example route, fuel prices of December 2026","gorsel":{"dizi":"masraf/000.jpg"}}
+ ],
+ "gonderi":[0,1,2,6,4,5],
+ "hikaye":[0,1,2,6,4,5],
+ "reels":[{"sahne":0,"sure":2.353},{"sahne":1,"sure":3.529,"bas":0.1,"bit":0.85},{"sahne":2,"sure":5.882,"bas":0.08,"bit":0.95},{"sahne":3,"sure":4.706,"bas":0.05,"bit":0.95},{"sahne":4,"sure":2.941},{"sahne":5,"sure":3.529}],
+ "kapak_sn":1.9,
+ "aciklama":"New on VeroTrip: On the road, your companion for driving abroad.\n\nEnter where you start and finish. For every country on your way you see speed limits, documents, what must be in the vehicle, road charges, fuel prices and emergency numbers. You also get an estimate of what the drive will cost.\n\nOpen your route once before you leave and it keeps working without internet. No account needed.\n\nIt covers about 790 cities in Europe and Türkiye. It is not a navigation app, and where we have no record yet, it says so.\n\nWhere is your next drive? Tell us the route in the comments.\n\nverotrip.com/road-trip\n\nSource: government bodies, the EU’s Your Europe pages and road operators, listed on each screen\n\n#roadtrip #roadtripeurope #drivingabroad #europetravel #traveltips"
+}

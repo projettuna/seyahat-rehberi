@@ -2233,6 +2233,7 @@
 "All brands and independent garages": "所有品牌和独立维修店",
 "Independent garages only": "仅独立维修店",
 "The map does not tell whether a garage is authorised by the brand. For authorised garages, check the brand’s own site.": "地图不说明维修店是否获得品牌授权。授权维修店请查看品牌自己的网站。",
+"{m} dealer and garage finder, {u} (needs internet)": "{m}：查找经销商和维修点，{u}（需要联网）",
 "{m} official site: choose your country": "{m} 官方网站：选择国家",
 "Open in maps": "在地图中打开",
 "Call {n}": "拨打 {n}",
@@ -2315,6 +2316,5 @@
 "Most charging stations in Germany, France and the Netherlands come from official lists, retrieved on {t} and shortened: Bundesnetzagentur.de (CC BY 4.0), transport.data.gouv.fr (Licence Ouverte 2.0) and NDW. The lists do not show whether a station is free or working.": "德国、法国和荷兰的大多数充电站来自官方名单（获取日期 {t}，有删减）：Bundesnetzagentur.de（CC BY 4.0）、transport.data.gouv.fr（Licence Ouverte 2.0）和 NDW。名单不显示充电站当前是否空闲或可用。",
 "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information. Border waiting times appear once we have enough reports from our users.": "不是。它显示您途经的国家和大致距离，不提供逐街导航。部分国家会列出官方公布的道路施工和封闭信息；不提供实时路况。用户的测量数据足够时，会显示边境等待时间。",
 "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information.": "不是。它显示您途经的国家和大致距离，不提供逐街导航。部分国家会列出官方公布的道路施工和封闭信息；不提供实时路况。",
-"They come from the open map made by OpenStreetMap volunteers and from the open data of Overture Maps, and for some countries from official charging station lists; the Stops screen shows the date of each copy. We work out which side of the road a stop is on from the real road lines. Prices, opening hours and free spaces can change, and some places may be missing from the map.": "来自 OpenStreetMap 志愿者制作的开放地图和 Overture Maps 的开放数据，部分国家还使用官方充电站名单；停靠点页面会显示每份副本的日期。停靠点位于道路哪一侧，由我们根据真实道路线条自行计算。价格、营业时间和空位可能会变化，地图上也可能缺少某些地点。",
-"{m} dealer and garage finder, {u} (needs internet)": "{m}：查找经销商和维修点，{u}（需要联网）"
+"They come from the open map made by OpenStreetMap volunteers and from the open data of Overture Maps, and for some countries from official charging station lists; the Stops screen shows the date of each copy. We work out which side of the road a stop is on from the real road lines. Prices, opening hours and free spaces can change, and some places may be missing from the map.": "来自 OpenStreetMap 志愿者制作的开放地图和 Overture Maps 的开放数据，部分国家还使用官方充电站名单；停靠点页面会显示每份副本的日期。停靠点位于道路哪一侧，由我们根据真实道路线条自行计算。价格、营业时间和空位可能会变化，地图上也可能缺少某些地点。"
 }

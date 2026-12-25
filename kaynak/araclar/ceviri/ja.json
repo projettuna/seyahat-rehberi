@@ -2233,6 +2233,7 @@
 "All brands and independent garages": "全メーカーと独立系整備工場",
 "Independent garages only": "独立系整備工場のみ",
 "The map does not tell whether a garage is authorised by the brand. For authorised garages, check the brand’s own site.": "地図では、メーカーの正規工場かどうかは分かりません。正規工場はメーカーの公式サイトでご確認ください。",
+"{m} dealer and garage finder, {u} (needs internet)": "{m}：販売店・サービス工場を探す、{u}（インターネット接続が必要）",
 "{m} official site: choose your country": "{m}公式サイト：国を選択",
 "Open in maps": "地図で開く",
 "Call {n}": "{n}に電話",
@@ -2316,6 +2317,5 @@
 "Most charging stations in Germany, France and the Netherlands come from official lists, retrieved on {t} and shortened: Bundesnetzagentur.de (CC BY 4.0), transport.data.gouv.fr (Licence Ouverte 2.0) and NDW. The lists do not show whether a station is free or working.": "ドイツ、フランス、オランダの充電スポットの多くは、公式一覧（{t} 取得、抜粋）によるものです：Bundesnetzagentur.de（CC BY 4.0）、transport.data.gouv.fr（Licence Ouverte 2.0）、NDW。空きや稼働の状況は一覧からは分かりません。",
 "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information. Border waiting times appear once we have enough reports from our users.": "いいえ。通る国とおおよその距離を表示するもので、道順は案内しません。一部の国では公式の道路工事と通行止めを表示します。リアルタイムの渋滞情報はありません。国境での待ち時間は、利用者の計測が十分に集まると表示されます。",
 "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information.": "いいえ。通る国とおおよその距離を表示するもので、道順は案内しません。一部の国では公式の道路工事と通行止めを表示します。リアルタイムの渋滞情報はありません。",
-"They come from the open map made by OpenStreetMap volunteers and from the open data of Overture Maps, and for some countries from official charging station lists; the Stops screen shows the date of each copy. We work out which side of the road a stop is on from the real road lines. Prices, opening hours and free spaces can change, and some places may be missing from the map.": "OpenStreetMap のボランティアが作るオープンな地図と、Overture Maps のオープンデータ、一部の国では公式の充電スポット一覧から取得しています。それぞれの写しの日付は立ち寄り先の画面に表示されます。道路のどちら側にあるかは、実際の道路の線から当サイトが計算しています。料金、営業時間、空きは変わることがあり、地図に載っていない場所もあります。",
-"{m} dealer and garage finder, {u} (needs internet)": "{m}：販売店・サービス工場を探す、{u}（インターネット接続が必要）"
+"They come from the open map made by OpenStreetMap volunteers and from the open data of Overture Maps, and for some countries from official charging station lists; the Stops screen shows the date of each copy. We work out which side of the road a stop is on from the real road lines. Prices, opening hours and free spaces can change, and some places may be missing from the map.": "OpenStreetMap のボランティアが作るオープンな地図と、Overture Maps のオープンデータ、一部の国では公式の充電スポット一覧から取得しています。それぞれの写しの日付は立ち寄り先の画面に表示されます。道路のどちら側にあるかは、実際の道路の線から当サイトが計算しています。料金、営業時間、空きは変わることがあり、地図に載っていない場所もあります。"
 }

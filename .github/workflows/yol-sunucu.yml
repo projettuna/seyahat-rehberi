@@ -1,8 +1,14 @@
 # Yoldayız sunucusunu Cloudflare'e kurar ve günceller. Yalnız elle başlatılır. Ayrıntı: kaynak/yol/sunucu/OKU.md
-# Gizli değer (Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN. Hesap numarası gizli değildir, aşağıda durur
+# Gizli değerler (Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN ve sokak önerisi için TOMTOM_KEY. Hesap numarası gizli değildir, aşağıda durur
 name: Yoldayız sunucusu
 on:
   workflow_dispatch:
+    inputs:
+      sokak:
+        description: "Sokak önerisi (TomTom)"
+        type: choice
+        options: ["değiştirme", "aç", "kapat"]
+        default: "değiştirme"
 permissions:
   contents: read
 concurrency:
@@ -32,6 +38,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 7e64290fa52d6fc2177ba6c862aed5f7
+          TOMTOM_KEY: ${{ secrets.TOMTOM_KEY }}
+          SOKAK: ${{ inputs.sokak }}
         run: |
           set -euo pipefail
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN gizli değeri eksik"; exit 1; }
@@ -42,9 +50,17 @@ jobs:
           [ -n "$ID" ] || { echo "::error::Veri tabanı bulunamadı"; exit 1; }
           sed -i "s/YAYINDA_YAZILIR/$ID/" wrangler.toml
           $W d1 execute verotrip-yol --remote --yes --file=sema.sql
+          [ "$SOKAK" != "aç" ] || [ -n "$TOMTOM_KEY" ] || { echo "::error::TOMTOM_KEY gizli değeri eksik"; exit 1; }
           $W deploy | tee yayin.log
+          # Anahtar Cloudflare'de gizli değerdir, sonraki kurulumlarda kalır. Silinince sokak önerisi o anda durur, sayfanın geri kalanı çalışır
+          if [ "$SOKAK" = "aç" ]; then printf %s "$TOMTOM_KEY" | $W secret put TOMTOM; fi
+          if [ "$SOKAK" = "kapat" ]; then GIZLI=$($W secret list); case "$GIZLI" in *'"TOMTOM"'*) $W secret delete TOMTOM ;; esac; fi
           ADRES=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' yayin.log | head -1)
           [ -n "$ADRES" ] || { echo "::error::Sunucu adresi okunamadı"; exit 1; }
           sleep 20
           curl -fsS --retry 5 --retry-all-errors --retry-delay 5 "$ADRES/v1/sinir" | tee -a yayin.log
+          # Sokak önerisi istendiği gibi mi: açıkken bilinen bir adres bulunur (200), kapalıyken 404 döner
+          KOD=$(curl -s -o /dev/null -w '%{http_code}' -H 'origin: https://verotrip.com' -H 'content-type: text/plain' -d '{"q":"Rue de Rivoli 99","ad":"Paris","x":2.35,"y":48.86,"u":"FR","l":"en"}' "$ADRES/v1/adres")
+          echo "Sokak önerisi yanıtı: $KOD" | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$SOKAK:$KOD" in aç:200|kapat:404|değiştirme:*|:*) ;; *) echo "::error::Sokak önerisi beklenen durumda değil ($SOKAK, $KOD)"; exit 1 ;; esac
           echo "Sunucu çalışıyor: \`$ADRES\`. Siteye bağlamak için OKU.md 3. adım." >> "$GITHUB_STEP_SUMMARY"

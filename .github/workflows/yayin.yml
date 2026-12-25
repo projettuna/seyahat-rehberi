@@ -56,6 +56,9 @@ jobs:
       - name: Yarım kalan yol çalışması dosyalarını sil
         if: always()
         run: rm -f veri/yol/calisma/*.yeni
+      - name: Yol durakları   # aylık liste (yol-durak.yml, sürüm dosyası); kullanılamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 5
+        run: python3 kaynak/yol/durak/yerine-koy.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Sürümü yaz
         id: surum
         run: |

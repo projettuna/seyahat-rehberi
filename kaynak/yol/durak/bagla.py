@@ -278,20 +278,21 @@ if __name__ == '__main__':
     for f in glob.glob(f'{H}/*.json'): os.remove(f)
     kisa = lambda a: a if len(a) <= 60 else a[:58].rsplit(' ', 1)[0]+'…'
     yaz = lambda f, o: open(f'{H}/{f}.json', 'w', encoding='utf-8').write(json.dumps(o, ensure_ascii=False, separators=(',', ':')))
-    g = collections.defaultdict(list); no = {}
+    # g: dosyanın çıktığı liste. y ve o dosyaları durakları d dosyasındaki sırasıyla gösterir; telefonda eski ve yeni dosya karışırsa durak.js bunu buradan anlar
+    GUN = json.load(open(f'{K}/osm.meta.json'))['gun']; g = collections.defaultdict(list); no = {}
     for i, d in enumerate(DU):
         if not d[4].pop('z', 0) or i in usten: g[math.floor(d[2]), math.floor(d[1])].append(i)
     for (a, b), l in g.items():
         l.sort(key=lambda i: (DU[i][0], DU[i][2], DU[i][1])); m = {}; o = []
         for n_, i in enumerate(l):
             t, x, y, ad, ek, _ = DU[i]; no[i] = f'{a}_{b}', n_; r = [t, round((x-b)*1e5), round((y-a)*1e5), m.setdefault(kisa(ad), len(m)) if ad else -1]; o.append(r+[ek] if ek else r)
-        yaz(f'd-{a}_{b}', dict(m=list(m), s=o))
+        yaz(f'd-{a}_{b}', dict(g=GUN, m=list(m), s=o))
     y = collections.defaultdict(dict); kn = collections.defaultdict(dict)
     for j, r in Z:
         if not r or not any(r): continue
         e = A['e'][j]; k = math.floor(A['d'][2*e[0]+1]/200)*2, math.floor(A['d'][2*e[0]]/200)*2; b = r[0][0] if r[0] else r[1][0][::-1]
         c = [*b[0].tolist(), *np.diff(b, axis=0).ravel().tolist()]
         y[k][j] = [c, r[0][2] if r[0] else r[1][2]] + [[v for z, u, kod in w[1] if z in no for v in (kn[k].setdefault(no[z][0], len(kn[k])), no[z][1], u, kod)] if w else 0 for w in r]
-    for k, v in y.items(): yaz(f'y-{k[0]}_{k[1]}', dict(k=list(kn[k]), e=v))
-    yaz('liste', dict(t=json.load(open(f'{K}/osm.meta.json'))['gun'], yol=json.load(open(f'{K}/yol.meta.json'))['surum'], d=sorted(f'{a}_{b}' for a, b in g), y=sorted(f'{a}_{b}' for a, b in y), say=dict(collections.Counter(DU[i][0] for i in no))))
+    for k, v in y.items(): yaz(f'y-{k[0]}_{k[1]}', dict(g=GUN, k=list(kn[k]), e=v))
+    yaz('liste', dict(t=GUN, yol=json.load(open(f'{K}/yol.meta.json'))['surum'], d=sorted(f'{a}_{b}' for a, b in g), y=sorted(f'{a}_{b}' for a, b in y), say=dict(collections.Counter(DU[i][0] for i in no))))
     b = [os.path.getsize(f) for f in glob.glob(f'{H}/*.json')]; de('dosya', len(b), 'toplam MB', round(sum(b)/1e6, 1), 'en büyük KB', max(b)//1024)

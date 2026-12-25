@@ -15,7 +15,7 @@ const rota = async (p, L, a, b, o = {}) => { if (o.koy) { await p.fill("#ym-a", 
 const hepsi = async p => { for (let i = 0; i < 60 && await p.$("[data-r=cok]"); i++) await p.click("[data-r=cok]"); return p.$$eval("#yr-l li", l => l.map(x => x.innerText.replace(/\s+/g, " "))); };
 (async () => {
   // 0) Dosyalar: listede olan her kare var, yol dosyalarındaki her durak gerçekten kayıtlı, kenar sayısı ağla uyumlu
-  { const l = oku("veri/yol/durak/liste.json"), n = {}; if (!/^\d{4}-\d\d-\d\d$/.test(l.t)) hata.push("durak tarihi yok"); l.d.forEach(k => { n[k] = oku("veri/yol/durak/d-" + k + ".json").s.length; });
+  { const l = oku("veri/yol/durak/liste.json"), n = {}; if (!/^\d{4}-\d\d-\d\d$/.test(l.t)) hata.push("durak tarihi yok"); l.d.forEach(k => { const f = "veri/yol/durak/d-" + k + ".json"; n[k] = oku(f).s.length; if (fs.readFileSync(path.join(KOK, f), "utf8").includes("://")) hata.push(f + ": ad yerine web adresi"); });
     const oz = AG.e.length; l.y.forEach(k => { const y = oku("veri/yol/durak/y-" + k + ".json"); for (const j in y.e) { const v = y.e[j]; if (!(+j < oz)) hata.push("ağda olmayan kenar " + j); [2, 3].forEach(i => { if (v[i]) for (let q = 0; q < v[i].length; q += 4) if (!(v[i][q + 1] < n[y.k[v[i][q]]]) || !(v[i][q + 3] >= 0 && v[i][q + 3] <= 5)) { hata.push("y-" + k + " kenar " + j + ": kayıtsız durak"); return; } }); } });
     for (const t of "fepdsl") if (!(l.say[t] > 5000)) hata.push("durak sayısı düşük: " + t + " " + l.say[t]); }
   const s = process.env.BASE ? null : await sunucu(), BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await chromium.launch();

@@ -1,16 +1,16 @@
-// Yoldayız sunucusu: arkadaş grubu ve sınır bekleme süresi (Cloudflare Workers + D1, 25.12.2026).
-// Bütün istekler POST + JSON gövde (önkontrol isteği doğmasın diye text/plain), yalnız GET /v1/sinir herkese açık.
-// Takma ad ve durum telefonda şifrelenir; bu kod onları okuyamaz. Kurulum: OKU.md. Test: kaynak/test/yol-sunucu-test.js
+// Yoldayız sunucusu: arkadaş grubu, sınır bekleme süresi ve isimsiz yol uyarıları (Cloudflare Workers + D1; aynı kod calistir.mjs ile herhangi bir Node sunucusunda da çalışır).
+// Bütün istekler POST + JSON gövde (önkontrol isteği doğmasın diye text/plain), GET /v1/sinir ve GET /v1/uyari herkese açık.
+// Takma ad, durum ve konum telefonda şifrelenir; bu kod onları okuyamaz. Kurulum: OKU.md. Test: kaynak/test/yol-sunucu-test.js
 import KAPILAR from "../kapilar.json" with {type: "json"};
-const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, SINIR = {kur: 30, katil: 60, olcum: 60};
+const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60}, UYARI = 2 * 36e5;
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const rast = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const ozet = async s => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))));
 class Red extends Error { constructor(kod, ad) { super(ad); this.kod = kod; } }
 const metin = (x, en, ust, ad) => { if (typeof x !== "string" || x.length < en || x.length > ust || !/^[\w-]+$/.test(x)) throw new Red(400, ad); return x; };
 const gunYaz = t => new Date(t).toISOString().slice(0, 10);
-// Gezinin son günü (UTC) bittikten 12 saat sonra silinir: saat dilimi ne olursa olsun son gün bitmeden silinmez, UTC+11 ve batısında en geç 24 saat sonra silinmiş olur
-const bitis = son => { if (typeof son !== "string" || !/^\d{4}-\d\d-\d\d$/.test(son)) throw new Red(400, "son"); const t = Date.parse(son + "T00:00:00Z"); if (!(t >= Date.now() - 2 * GUN && t <= Date.now() + 61 * GUN) || gunYaz(t) !== son) throw new Red(400, "son"); return t + GUN + 12 * 36e5; };
+// Gezinin son günü (UTC) bittikten 9,5 saat sonra silinir: UTC+14'te bile yerel gün bittikten sonra 24 saat dolmadan silinmiş olur (temizlik 15 dakikada bir). UTC-9 ve doğusunda son gün bitmeden silinmez; yollar Avrupa ve Türkiye'dedir
+const bitis = son => { if (typeof son !== "string" || !/^\d{4}-\d\d-\d\d$/.test(son)) throw new Red(400, "son"); const t = Date.parse(son + "T00:00:00Z"); if (!(t >= Date.now() - 2 * GUN && t <= Date.now() + 61 * GUN) || gunYaz(t) !== son) throw new Red(400, "son"); return t + GUN + 9.5 * 36e5; };
 
 async function ag(env, istek) {
   const gun = gunYaz(Date.now());
@@ -31,28 +31,53 @@ async function ben(env, q, onayli = true) {
 }
 const grupSil = (env, g) => env.DB.batch([env.DB.prepare("DELETE FROM uye WHERE g=?").bind(g), env.DB.prepare("DELETE FROM grup WHERE id=?").bind(g)]);
 
+const don = (env, g) => env.DB.prepare("UPDATE grup SET don=1 WHERE id=?").bind(g).run();
+const km = (x1, y1, x2, y2) => Math.hypot((x1 - x2) * Math.cos(y1 * Math.PI / 180), y1 - y2) * 111.2;
+// Bir ağın bir uyarıya tek oyu vardır. "Hâlâ var" uyarıyı 2 saat daha tutar ve "yok" oylarını siler; iki ayrı ağın "yok" demesi kaldırır, tek bildirimli uyarıyı bildiren de kaldırabilir
+async function oyla(env, i, h, v) {
+  if (v) await env.DB.batch([env.DB.prepare("DELETE FROM oy WHERE i=? AND v=0").bind(i), env.DB.prepare("INSERT INTO oy VALUES (?,?,1) ON CONFLICT(i,ag) DO UPDATE SET v=1").bind(i, h), env.DB.prepare("UPDATE uyari SET z=? WHERE i=?").bind(Date.now(), i)]);
+  else { const l = (await env.DB.prepare("SELECT ag,v FROM oy WHERE i=?").bind(i).all()).results, var_ = l.filter(x => x.v), yok = new Set(l.filter(x => !x.v).map(x => x.ag)).add(h);
+    if (yok.size >= 2 || var_.every(x => x.ag === h)) await env.DB.batch([env.DB.prepare("DELETE FROM oy WHERE i=?").bind(i), env.DB.prepare("DELETE FROM uyari WHERE i=?").bind(i)]);
+    else await env.DB.prepare("INSERT OR IGNORE INTO oy VALUES (?,?,0)").bind(i, h).run(); }
+}
+
 const IS = {
   // Grup kurar. j: katılma kanıtı, b: şifreli takma ad ve durum, son: gezinin son günü
   async kur(q, env, istek) { const s = bitis(q.son), b = metin(q.b, 20, 600, "b"), j = await ozet(metin(q.j, 20, 80, "j")); await kota(env, istek, "kur"); const g = rast(9), u = rast(6), t = rast(18);
-    await env.DB.batch([env.DB.prepare("INSERT INTO grup VALUES (?,?,?,?,?)").bind(g, j, u, q.son, s), env.DB.prepare("INSERT INTO uye VALUES (?,?,?,?,1,0)").bind(g, u, await ozet(t), b)]); return {g, u, t}; },
+    await env.DB.batch([env.DB.prepare("INSERT INTO grup (id,j,kur,son,bitis) VALUES (?,?,?,?,?)").bind(g, j, u, q.son, s), env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) VALUES (?,?,?,?,1,0)").bind(g, u, await ozet(t), b)]); return {g, u, t}; },
   // Davetle katılma isteği: gruptan biri kabul edene kadar hiçbir şey görmez
   async katil(q, env, istek) { const b = metin(q.b, 20, 600, "b"), j = metin(q.j, 20, 80, "j"); await kota(env, istek, "katil"); const g = await grupBul(env, q.g); if (g.j !== await ozet(j)) throw new Red(404, "grup"); const u = rast(6), t = rast(18);
-    const r = await env.DB.prepare("INSERT INTO uye SELECT ?1,?2,?3,?4,0,(SELECT COALESCE(MAX(sira),0)+1 FROM uye WHERE g=?1) WHERE (SELECT COUNT(*) FROM uye WHERE g=?1)<?5").bind(g.id, u, await ozet(t), b, UYE_UST).run();
-    if (!r.meta.changes) throw new Red(409, "dolu"); return {u, t}; },
-  async oku(q, env) { const m = await ben(env, q, false); if (!m.onay) return {onay: 0, son: m.g.son}; const r = await env.DB.prepare("SELECT u,b,onay FROM uye WHERE g=? ORDER BY sira").bind(m.g.id).all(); return {onay: 1, son: m.g.son, kur: m.g.kur, uye: r.results}; },
-  async durum(q, env) { const m = await ben(env, q, false); await env.DB.prepare("UPDATE uye SET b=? WHERE g=? AND u=?").bind(metin(q.b, 20, 600, "b"), m.g.id, m.u).run(); return {}; },
+    const r = await env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) SELECT ?1,?2,?3,?4,0,(SELECT COALESCE(MAX(sira),0)+1 FROM uye WHERE g=?1) WHERE (SELECT COUNT(*) FROM uye WHERE g=?1)<?5").bind(g.id, u, await ozet(t), b, UYE_UST).run();
+    if (!r.meta.changes) throw new Red(409, "dolu"); return {u, t, n: g.n}; },
+  async oku(q, env) { const m = await ben(env, q, false); if (!m.onay) return {onay: 0, son: m.g.son}; const r = await env.DB.prepare("SELECT u,b,onay,CASE WHEN konb>?2 THEN kon END kon FROM uye WHERE g=?1 ORDER BY sira").bind(m.g.id, Date.now()).all(); const w = await env.DB.prepare("SELECT w FROM uye WHERE g=? AND u=?").bind(m.g.id, m.u).first(); return {onay: 1, son: m.g.son, kur: m.g.kur, uye: r.results, n: m.g.n, don: m.g.don, w: w.w}; },
+  // Anahtar yenileme: biri ayrılınca kalanlardan biri yeni anahtarı her üye için ayrı şifreler; çevrimdışı üye için zarflar sırayla birikir, üye yeni sürüme geçince silinir. Yalnız sıradaki sürüm kabul edilir; eski davet bağlantısı ve bekleyen istekler düşer
+  async anahtar(q, env) { const m = await ben(env, q), n = q.n; if (n !== m.g.n + 1 || n > 200) throw new Red(409, "surum"); const j = await ozet(metin(q.j, 20, 80, "j")), r = await env.DB.prepare("SELECT u FROM uye WHERE g=? AND onay=1").bind(m.g.id).all(), l = q.l;
+    if (!l || typeof l !== "object" || Array.isArray(l) || Object.keys(l).length !== r.results.length || !r.results.every(x => Object.hasOwn(l, x.u))) throw new Red(409, "uyeler"); r.results.forEach(x => metin(l[x.u], 20, 600, "l"));
+    const x = await env.DB.prepare("UPDATE grup SET n=?,j=?,don=0 WHERE id=? AND n=?").bind(n, j, m.g.id, n - 1).run(); if (!x.meta.changes) throw new Red(409, "surum");
+    await env.DB.batch([env.DB.prepare("DELETE FROM uye WHERE g=? AND onay=0").bind(m.g.id), ...r.results.map(y => env.DB.prepare("UPDATE uye SET w=COALESCE(w||' ','')||? WHERE g=? AND u=?").bind(l[y.u], m.g.id, y.u))]); return {}; },
+  async durum(q, env) { const m = await ben(env, q, false); await env.DB.prepare("UPDATE uye SET b=? WHERE g=? AND u=?").bind(metin(q.b, 20, 600, "b"), m.g.id, m.u).run(); if (q.n === m.g.n) await env.DB.prepare("UPDATE uye SET w=NULL WHERE g=? AND u=?").bind(m.g.id, m.u).run(); return {}; },
+  // Şifreli son konum: her yenisi eskisinin üstüne yazılır; b: null paylaşımı durdurur. bit: paylaşımın biteceği an, en çok 12 saat sonra; o an gelince sunucu kendisi siler
+  async konum(q, env) { const m = await ben(env, q); if (q.b === null) { await env.DB.prepare("UPDATE uye SET kon=NULL,konb=NULL WHERE g=? AND u=?").bind(m.g.id, m.u).run(); return {}; }
+    if (!Number.isInteger(q.bit) || q.bit <= Date.now() || q.bit > Date.now() + 12.1 * 36e5) throw new Red(400, "bit"); await env.DB.prepare("UPDATE uye SET kon=?,konb=? WHERE g=? AND u=?").bind(metin(q.b, 20, 300, "b"), q.bit, m.g.id, m.u).run(); return {}; },
   // Kabul: gruptaki herkes. Çıkarma: bekleyeni herkes geri çevirebilir, gruptakini yalnız kuran çıkarır
   async kabul(q, env) { const m = await ben(env, q); await env.DB.prepare("UPDATE uye SET onay=1 WHERE g=? AND u=?").bind(m.g.id, metin(q.kim, 4, 40, "kim")).run(); return {}; },
-  async cikar(q, env) { const m = await ben(env, q), r = await env.DB.prepare("SELECT onay FROM uye WHERE g=? AND u=?").bind(m.g.id, metin(q.kim, 4, 40, "kim")).first(); if (r && r.onay && m.g.kur !== m.u) throw new Red(403, "kuran"); await env.DB.prepare("DELETE FROM uye WHERE g=? AND u=? AND u<>?").bind(m.g.id, q.kim, m.u).run(); return {}; },
+  async cikar(q, env) { const m = await ben(env, q), r = await env.DB.prepare("SELECT onay FROM uye WHERE g=? AND u=?").bind(m.g.id, metin(q.kim, 4, 40, "kim")).first(); if (r && r.onay && m.g.kur !== m.u) throw new Red(403, "kuran"); await env.DB.prepare("DELETE FROM uye WHERE g=? AND u=? AND u<>?").bind(m.g.id, q.kim, m.u).run(); if (r && r.onay && q.kim !== m.u) await don(env, m.g.id); return {}; },
   async tarih(q, env) { const s = bitis(q.son), m = await ben(env, q); if (m.g.kur !== m.u) throw new Red(403, "kuran"); await env.DB.prepare("UPDATE grup SET son=?,bitis=? WHERE id=?").bind(q.son, s, m.g.id).run(); return {}; },
   // Ayrılan kişinin satırı hemen silinir; kuran ayrılırsa grup sıradaki üyeye geçer, onaylı üye kalmazsa grup da silinir
-  async cik(q, env) { const m = await ben(env, q, false); await env.DB.prepare("DELETE FROM uye WHERE g=? AND u=?").bind(m.g.id, m.u).run(); if (m.onay) { const r = await env.DB.prepare("SELECT u FROM uye WHERE g=? AND onay=1 ORDER BY sira LIMIT 1").bind(m.g.id).first(); if (!r) await grupSil(env, m.g.id); else if (m.g.kur === m.u) await env.DB.prepare("UPDATE grup SET kur=? WHERE id=?").bind(r.u, m.g.id).run(); } return {}; },
+  async cik(q, env) { const m = await ben(env, q, false); await env.DB.prepare("DELETE FROM uye WHERE g=? AND u=?").bind(m.g.id, m.u).run(); if (m.onay) { const r = await env.DB.prepare("SELECT u FROM uye WHERE g=? AND onay=1 ORDER BY sira LIMIT 1").bind(m.g.id).first(); if (!r) await grupSil(env, m.g.id); else await don(env, m.g.id); if (r && m.g.kur === m.u) await env.DB.prepare("UPDATE grup SET kur=? WHERE id=?").bind(r.u, m.g.id).run(); } return {}; },
   async sil(q, env) { const m = await ben(env, q); if (m.g.kur !== m.u) throw new Red(403, "kuran"); await grupSil(env, m.g.id); return {}; },
   // Sınır ölçümü. k: kapı, y: girilen ülke, s: pasaport kuyruğu (ab | diger), a: araç (a | m), dk: dakika, once: kaç dakika önce geçti (internetsiz bekleyen ölçüm)
   async olcum(q, env, istek) { const k = KAPILAR[metin(q.k, 2, 30, "k")]; if (!Array.isArray(k) || k.slice(0, 2).indexOf(q.y) < 0) throw new Red(400, "k"); if (q.s !== "ab" && q.s !== "diger" || q.a !== "a" && q.a !== "m") throw new Red(400, "s");
     if (!Number.isInteger(q.dk) || q.dk < 2 || q.dk > 1440) throw new Red(400, "dk"); if (!Number.isInteger(q.once) || q.once < 0 || q.once > 1440) throw new Red(400, "once"); const n = metin(q.n, 12, 40, "n"), h = await kota(env, istek, "olcum");
-    const z = Math.floor((Date.now() - q.once * 6e4) / 3e5) * 3e5; await env.DB.prepare("INSERT OR IGNORE INTO olcum VALUES (?,?,?,?,?,?,?,?)").bind(n, q.k, q.y, q.s, q.a, q.dk, z, h).run(); return {}; }
+    const z = Math.floor((Date.now() - q.once * 6e4) / 3e5) * 3e5; await env.DB.prepare("INSERT OR IGNORE INTO olcum VALUES (?,?,?,?,?,?,?,?)").bind(n, q.k, q.y, q.s, q.a, q.dk, z, h).run(); return {}; },
+  // Yol uyarısı. t: kaza | cisim, x y: boylam enlem (üç ondalığa, yaklaşık 100 m'ye yuvarlanır), yon: gidiş yönü 0-359 ya da null. Serbest metin yoktur. 500 m içindeki aynı tür uyarı yeni kayıt açmaz, onu doğrular
+  async uyari(q, env, istek) { if (!env.UYARI) throw new Red(404, "yol"); if (q.t !== "kaza" && q.t !== "cisim") throw new Red(400, "t"); if (!Number.isFinite(q.x) || !Number.isFinite(q.y) || Math.abs(q.x) > 180 || Math.abs(q.y) > 85) throw new Red(400, "yer"); if (q.yon !== null && !(Number.isInteger(q.yon) && q.yon >= 0 && q.yon < 360)) throw new Red(400, "yon");
+    const h = await kota(env, istek, "uyari"), x = Math.round(q.x * 1e3) / 1e3, y = Math.round(q.y * 1e3) / 1e3, l = (await env.DB.prepare("SELECT i,x,y,yon FROM uyari WHERE t=? AND z>? AND y BETWEEN ? AND ?").bind(q.t, Date.now() - UYARI, y - .005, y + .005).all()).results;
+    const e = l.find(u => km(x, y, u.x, u.y) <= .5 && (u.yon === null || q.yon === null || Math.abs((u.yon - q.yon + 540) % 360 - 180) <= 90)), i = e ? e.i : rast(6); if (!e) await env.DB.prepare("INSERT INTO uyari VALUES (?,?,?,?,?,?)").bind(i, q.t, x, y, q.yon, Date.now()).run(); await oyla(env, i, h, 1); return {i}; },
+  async oy(q, env, istek) { if (!env.UYARI) throw new Red(404, "yol"); const i = metin(q.i, 6, 12, "i"); if (q.v !== 0 && q.v !== 1) throw new Red(400, "v"); const h = await kota(env, istek, "oy"); if (!await env.DB.prepare("SELECT i FROM uyari WHERE i=? AND z>?").bind(i, Date.now() - UYARI).first()) throw new Red(404, "uyari"); await oyla(env, i, h, q.v); return {}; }
 };
+// En az ESIK ayrı ağdan bildirilen uyarı herkese görünür, tek bildirim yayımlanmaz. Bütün uyarılar tek listede verilir: hangi yola bakıldığı sunucuya hiç gelmez. n: kaç ayrı ağ bildirdi
+const uyarilar = async env => ({t: Date.now(), u: (await env.DB.prepare("SELECT * FROM (SELECT i,t,x,y,yon,z,(SELECT COUNT(*) FROM oy WHERE oy.i=uyari.i AND v=1) n FROM uyari WHERE z>?) WHERE n>=? ORDER BY z DESC LIMIT 2000").bind(Date.now() - UYARI, ESIK).all()).results});
 // Son iki saatin ölçümleri: en az 5 ölçüm ve 3 ayrı ağ yoksa süre verilmez, yalnız kaç ölçüm olduğu
 async function sinir(env) {
   const r = await env.DB.prepare("SELECT k,y,s,a,dk,z,ag FROM olcum WHERE z>? ORDER BY dk").bind(Date.now() - PENCERE).all(), g = {}, o = {};
@@ -64,8 +89,9 @@ export async function temizle(env, simdi = Date.now()) {
   const eski = gunYaz(simdi - GUN);
   await env.DB.batch([env.DB.prepare("DELETE FROM uye WHERE g IN (SELECT id FROM grup WHERE bitis<=?)").bind(simdi), env.DB.prepare("DELETE FROM grup WHERE bitis<=?").bind(simdi),
     env.DB.prepare("DELETE FROM sayac WHERE gun<?").bind(eski), env.DB.prepare("DELETE FROM tuz WHERE gun<?").bind(eski),
-    // ağ özeti 23 saatte silinir (temizlik saat başı çalışır), ölçümün saati yuvarlanır; ölçüm bir yıl sonra tümden silinir
-    env.DB.prepare("UPDATE olcum SET ag=NULL, z=z-z%3600000 WHERE ag IS NOT NULL AND z<=?").bind(simdi - 23 * 36e5), env.DB.prepare("DELETE FROM olcum WHERE z<=?").bind(simdi - 365 * GUN)]);
+    // ağ özeti 23 saatte silinir (temizlik 15 dakikada bir çalışır), ölçümün saati yuvarlanır; ölçüm bir yıl sonra tümden silinir
+    env.DB.prepare("UPDATE olcum SET ag=NULL, z=z-z%3600000 WHERE ag IS NOT NULL AND z<=?").bind(simdi - 23 * 36e5), env.DB.prepare("DELETE FROM olcum WHERE z<=?").bind(simdi - 365 * GUN),
+    env.DB.prepare("UPDATE uye SET kon=NULL,konb=NULL WHERE konb<=?").bind(simdi), env.DB.prepare("DELETE FROM uyari WHERE z<=?").bind(simdi - UYARI), env.DB.prepare("DELETE FROM oy WHERE i NOT IN (SELECT i FROM uyari)")]);
 }
 export default {
   async fetch(istek, env) {
@@ -74,9 +100,10 @@ export default {
     try {
       const yol = new URL(istek.url).pathname;
       if (istek.method === "GET" && yol === "/v1/sinir") return cevap(await sinir(env));
+      if (istek.method === "GET" && yol === "/v1/uyari" && env.UYARI) return cevap(await uyarilar(env));
       if (!izin) throw new Red(403, "koken"); if (istek.method !== "POST") throw new Red(405, "yontem");
       const ad = yol.replace(/^\/v1\//, ""); if (!Object.hasOwn(IS, ad)) throw new Red(404, "yol");
-      const h = await istek.text(); if (h.length > 2000) throw new Red(413, "uzun"); let q; try { q = JSON.parse(h); } catch (x) { throw new Red(400, "json"); } if (!q || typeof q !== "object" || Array.isArray(q)) throw new Red(400, "json");
+      const h = await istek.text(); if (h.length > 9000) throw new Red(413, "uzun"); let q; try { q = JSON.parse(h); } catch (x) { throw new Red(400, "json"); } if (!q || typeof q !== "object" || Array.isArray(q)) throw new Red(400, "json");
       return cevap(await IS[ad](q, env, istek));
     } catch (x) { return x instanceof Red ? cevap({hata: x.message}, x.kod) : cevap({hata: "sunucu"}, 500); }
   },

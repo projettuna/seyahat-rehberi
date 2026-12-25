@@ -78,7 +78,7 @@ function yerAra(ham){if(!P)return[];ham=ham.trim();const w=[];ham.replace(/[^\s,
  return Object.values(o).sort((x,y)=>y.c-x.c||(x.a<y.a?-1:1)).slice(0,14)}
 // öneriler: tek sözcükte önce büyük şehirler, sonra ilçe ve kasabalar; açık adreste en iyi eşleşen yer
 function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v),y=yerAra(v),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
- k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
+ k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||x.p.ara===q&&(x.p.b>(q.length>2?1:3)||q.indexOf(" ")>0))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
 // tek kutu: yerler ve (açıksa) sokaklar aynı listede çıkar. Yazıda yer adından başka sözcük varsa sokaklar üstte durur
 const PIN=`<svg class="ym-by ym-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 function kutu(id,al){const g=$(id),l=$(id+"-l");let sec=-1,o=[],sk=[],ara=0,no=0,z=0,ipu=0;

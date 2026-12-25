@@ -14,12 +14,8 @@ jobs:
         with: { persist-credentials: false }
       - run: python3 kaynak/yol/gecici-prob.py
         env:
-          YOL_EE_KEY: ${{ secrets.YOL_EE_KEY }}
           YOL_AT_ADRES: ${{ secrets.YOL_AT_ADRES }}
+          EIPA_KEY: ${{ secrets.EIPA_KEY }}
           YOL_SE_KEY: ${{ secrets.YOL_SE_KEY }}
           YOL_LV_CALISMA_KEY: ${{ secrets.YOL_LV_CALISMA_KEY }}
           YOL_LV_KAPANIS_KEY: ${{ secrets.YOL_LV_KAPANIS_KEY }}
-          YOL_LV_SARJ_YER_KEY: ${{ secrets.YOL_LV_SARJ_YER_KEY }}
-          YOL_LV_SARJ_DURUM_KEY: ${{ secrets.YOL_LV_SARJ_DURUM_KEY }}
-          YOL_LV_TESLA_YER_KEY: ${{ secrets.YOL_LV_TESLA_YER_KEY }}
-          YOL_LV_TESLA_DURUM_KEY: ${{ secrets.YOL_LV_TESLA_DURUM_KEY }}

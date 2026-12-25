@@ -1,30 +1,20 @@
-# GEÇİCİ: AT, SE, LV ve ekrandaki özet; anahtar yazılmaz. Teslimden önce silinir.
-import os, re, json, subprocess, sys, collections, xml.etree.ElementTree as ET
-def kos(*a, **e): r = subprocess.run([sys.executable, 'kaynak/yol/calisma-guncelle.py', *a], capture_output=True, text=True, env={**os.environ, **e}); print(r.returncode, r.stdout[-1500:], r.stderr[-1500:])
-kos('AT', 'SE', 'LV', YOL_AT_ADRES='', YOL_SE_KEY='yanlis'); kos('AT', 'SE', 'LV', '--ham', 'prob')
+# GEÇİCİ: iki AT kaydının dönemleri ve EIPA adreslerinin denemesi; adres/anahtar yazılmaz. Teslimden önce silinir.
+import urllib.parse, os, re, json, subprocess, sys, collections, gzip, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+subprocess.run([sys.executable, 'kaynak/yol/calisma-guncelle.py', 'AT', '--ham', 'prob'], capture_output=True)
 ad = lambda e: e.tag.rsplit('}', 1)[-1]; il = lambda e, n: next((x.text for x in e.iter() if ad(x) == n and x.text), '')
-oku = lambda c: json.load(open(f'veri/yol/calisma/{c}.json'))['l']
-# bağımsız karşılaştırma: yazılan her kayıt ham metinde aynı yol, uç nokta, yer ve tarihle bulunmalı
-W = []
+n = 0
 for x in ET.parse('prob/at.xml').getroot().iter():
-    if ad(x) != 'situationRecord': continue
-    m = re.sub(r'\s+', ' ', ' '.join(v.text or '' for c in x.iter() if ad(c) == 'generalPublicComment' for v in c.iter() if ad(v) == 'value'))
-    g = next((g for g in x.iter() if ad(g) == 'linearByCoordinates'), None)
-    W.append((il(x, 'roadNumber'), m, il(x, 'overallStartTime'), il(x, 'overallEndTime'), il(x, 'roadOrCarriagewayOrLaneManagementType'), [] if g is None else [(float(il(u, 'latitude')), float(il(u, 'longitude'))) for u in g if ad(u) in ('start', 'end')]))
-A = oku('AT'); fark = 0
-for q in A:
-    ay = [w for w in W if w[0][:1] + w[0][1:].lstrip('0') == q[0] and all(p in w[1] for p in q[1].split(' - ') if p) and all(p.strip() in w[1] for p in (q[6].get('y') or '').split('→'))]
-    yakin = [w for w in ay if w[5] and min(abs(p[0] - q[4][0]) + abs(p[1] - q[4][1]) for p in w[5]) < .35]
-    kap = q[2] == 1 or any(w[4] in ('roadClosed', 'carriagewayClosures') for w in yakin)
-    s = q[3][0]; bas = any(abs(int(w[2][8:10]) - int(s[0][8:10])) <= 1 or w[2][8:10] in ('01', '28', '29', '30', '31') for w in yakin) if len(s) == 2 else True
-    if not (yakin and kap and bas): fark += 1; print('AT FARK', q, len(ay), len(yakin), kap, bas, [w[1:5] for w in yakin][:1])
-print('AT', len(A), 'fark', fark, 'kapanış', sum(q[2] > 1 for q in A), 'hız yazılan', sum('h' in q[6] for q in A))
-S = []
-for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation']:
-    for x in d['Deviation']: S.append((x, d['Deviation']))
-L = oku('SE'); fark = 0
-for q in L:
-    b = [(x, D) for x, D in S if not x.get('Suspended') and (x.get('RoadNumber') or '').endswith(q[0].split()[-1]) and x['StartTime'][:10] == q[3][0][0][:10] and all(p in (x.get('LocationDescriptor') or '') for p in q[1].split(' - ') if p)]
-    h = 'h' not in q[6] or any(f"Hastighet: {q[6]['h']}" in str(y.get('TemporaryLimit')) for _, D in b for y in D); g = 'g' not in q[6] or any(str(q[6]['g']).replace('.', ',').removesuffix(',0') in str(y.get('TemporaryLimit')) for _, D in b for y in D)
-    if not (b and h and g): fark += 1; print('SE FARK', q, len(b), h, g)
-print('SE', len(L), 'fark', fark); print('LV', oku('LV'))
+    if ad(x) == 'situationRecord' and '2027-04-09' in ET.tostring(x, 'unicode') and il(x, 'roadNumber').startswith('A07') and n < 3:
+        n += 1; print('AT', [(ad(v), v.text) for v in x.iter() if 'Period' in ad(v) or 'Time' in ad(v) or 'Day' in ad(v)][:40], re.sub(r'\s+', ' ', il(next(c for c in x.iter() if ad(c) == 'generalPublicComment'), 'value'))[:400])
+h = os.environ.get('EIPA_KEY', ''); U = re.findall(r'https?://[^\s"<>,;]+', h); print('EIPA uzunluk', len(h) > 0, 'adres sayısı', len(U), 'satır', len(h.splitlines()))
+D = {}
+for u in U:
+    ev = urllib.parse.urlsplit(u); y = next((a for a in ('dictionary', 'operator', 'pool', 'station', 'point', 'dynamic') if a in u.lower()), '?')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'charging-fetch/1.0', 'Accept-Encoding': 'gzip'}), timeout=120) as c: b = c.read(); t = (c.status, c.headers.get('content-type'), len(b), {k: v for k, v in c.headers.items() if 'limit' in k.lower() or k.lower() in ('cache-control', 'etag', 'last-modified', 'access-control-allow-origin')})
+        b = gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b; j = json.loads(b); D[y] = j; l = j.get('data') if isinstance(j, dict) else j
+        print(y, ev.hostname, t, 'ham', len(b), 'üst', list(j)[:8] if isinstance(j, dict) else 'liste', 'kayıt', len(l) if hasattr(l, '__len__') else '-', 'üretim', j.get('generated') if isinstance(j, dict) else '')
+    except urllib.error.HTTPError as e: print(y, ev.hostname, 'HTTP', e.code)
+    except Exception as e: print(y, ev.hostname, type(e).__name__)
+if 'dynamic' in D:
+    l = D['dynamic'].get('data', []); print('anlık alanlar', list(l[0]) if l else '', 'dağılım', collections.Counter(json.dumps({k: v for k, v in (q.get('status') or {}).items() if k != 'ts'}, sort_keys=True) for q in l).most_common(6)); ts = sorted(str((q.get('status') or {}).get('ts')) for q in l); print('durum zamanı', ts[:1], ts[len(ts) // 10:][:1], ts[len(ts) // 2:][:1], ts[-1:]); print('fiyatı olan', sum(bool(q.get('prices')) for q in l), 'örnek', json.dumps(next((q for q in l if q.get('prices')), {}), ensure_ascii=False)[:500])

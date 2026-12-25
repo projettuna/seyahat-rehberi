@@ -60,7 +60,7 @@ const davetUrl=()=>location.origin+"/"+L+"/road-trip/#g="+G.g+"."+G.k+"&a="+enco
 function paylas(){const m=d(U.g_paym,{a:R.a.ad,b:R.b.ad}),l=davetUrl(),kop=()=>(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{gMsj=U.g_kop},()=>{const y=$("y-glink");if(y){y.hidden=false;y.value=l;y.focus();y.select()}}).then(()=>gYaz());
  if(navigator.share)navigator.share({text:m,url:l}).catch(x=>{if(x&&x.name!=="AbortError")return kop()});else kop()}
 // davet bağlantısı: sayfanın başındaki küçük betik # bölümünü adresten siler ve window.vtDavet'e koyar
-function davetAl(){const h=String(window.vtDavet||"");window.vtDavet="";const m=h.match(/^#g=([\w-]{8,40})\.([\w-]{22})(?:&|$)/);if(!m)return 0;const q=new URLSearchParams(h.slice(1)),a=q.get("a"),b=q.get("b");if(sBul(a)&&sBul(b)&&a!==b&&(S.a!==a||S.b!==b)){S.a=a;S.b=b;S.kac=[];S.i=0;S.km=0}
+function davetAl(){const h=String(window.vtDavet||"");window.vtDavet="";const m=h.match(/^#g=([\w-]{8,40})\.([\w-]{22})(?:&|$)/);if(!m)return 0;const q=new URLSearchParams(h.slice(1)),a=q.get("a"),b=q.get("b");if(sBul(a)&&sBul(b)&&a!==b&&(S.a!==a||S.b!==b)){S.a=a;S.b=b;S.as=S.bs="";S.kac=[];S.i=0;S.km=0}
  if(!sBul(S.a)||!sBul(S.b))return 0;S.git=1;S.t="g";if(G.g!==m[1]){G.dav={g:m[1],k:m[2],kim:String(q.get("k")||"").replace(/\s+/g," ").trim().slice(0,20)};gSakla()}sakla();return 1}
 /* ---- grup ekranı ---- */
 const drm=x=>x.d?U["gd_"+x.d]+(x.d==="s"&&x.k?IKI+KPI[x.k][4]:""):U.g_yeniu;

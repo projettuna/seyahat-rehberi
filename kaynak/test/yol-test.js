@@ -20,6 +20,11 @@ const metin = p => p.innerText("#y-kay");
 (async () => {
   const s = process.env.BASE ? null : await sunucu(), BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await chromium.launch();
   const sayfa = async (L, w) => { const c = await b.newContext({viewport:{width:w, height:844}, locale:L, serviceWorkers:"block"}), p = await c.newPage(), ek = m => hata.push(L + " " + w + ": " + m); p.on("pageerror", e => ek("JS hatası " + e.message)); await p.route(/googletagmanager|google-analytics/, r => r.abort()); return {c, p, ek}; };
+  // 0) Türkiye'nin 922 ilçesinin hepsi kendi yerinde bulunuyor (25.12.2026: Kaş ve on ilçe listeden düşmüştü)
+  { const n = t => t.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, ""), oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8")), I = oku("kaynak/test/tr-ilceler.json").il, Y = oku("veri/yol/yer.json"), G = oku("veri/yol/ag.json"), l = {}, ekle = (a, x, y) => (l[n(a)] = l[n(a)] || []).push([x, y]);
+    Y.u.TR.forEach(z => ekle(z[0], z[1], z[2])); G.s.filter(h => G.u[h[0]] === "TR").forEach(h => new Set([h[4], ...h[3]]).forEach(a => ekle(a, G.d[2 * h[1]], G.d[2 * h[1] + 1])));
+    const ada = ["Marmara", "Bozcaada", "Gökçeada"], sayi = Object.values(I).flat().length, yok = Object.entries(I).flatMap(([il, d]) => d.filter(([a, x, y]) => !ada.includes(a) && !(l[n(a)] || []).some(q => x === undefined || Math.hypot((q[0] / 100 - x) * .78, q[1] / 100 - y) * 111 < 12)).map(d => il + "/" + d[0]));
+    if (sayi !== 922) hata.push("ilçe listesi 922 değil: " + sayi); if (yok.length) hata.push("listede olmayan ilçe: " + yok.join(", ")); }
   // 1) Her dilde form ve dört ekran
   for (const L of DILLER) for (const w of L === "tr" || L === "ar" ? [390, 1280] : [390]) { const {c, p, ek} = await sayfa(L, w);
     try { await hazirla(p, BASE, L); const r = await rota(p, L, "Istanbul", "Alexandroupoli", "TR");
@@ -36,6 +41,17 @@ const metin = p => p.innerText("#y-kay");
       let t = await metin(p); for (const [k, x] of [["y", ""], ["m", ""]]) { await p.click(`#y-tb [data-t=${k}]`); t += await metin(p); }
       if (pas !== "TR" && /çıkış harcı/i.test(t)) ek(ad + ": Türk pasaportuna özgü çıkış harcı görünüyor"); if (!r.u.includes("TR") && pas !== "TR" && /HGS|Türkiye/.test(t)) ek(ad + ": Türkiye'ye özgü içerik görünüyor"); if (/undefined|NaN|\{[a-z]\}/.test(t)) ek(ad + ": bozuk metin");
     } catch (e) { ek(ad + " " + e.message.split("\n")[0]); } await c.close(); }
+  // 2b) İlçe, sokak ve kapı numarası: tuş tuş yazılır, yer listeden bulunur, sokak ayrı alana düşer, dışarıya istek gitmez; yenileyince ve yön değişince korunur
+  { const {c, p, ek} = await sayfa("tr", 390), dis = []; p.on("request", r => { if (!r.url().startsWith(BASE) && !/googletagmanager|google-analytics/.test(r.url())) dis.push(r.url()); });
+    try { await hazirla(p, BASE, "tr"); await p.focus("#ym-a"); await p.keyboard.type("Bağdat Caddesi 300 Maltepe", {delay:5}); await p.waitForSelector("#ym-a-l b", {timeout:20000}); await p.keyboard.press("Enter");
+      const d = () => p.evaluate(() => ["ym-a", "ym-as", "ym-b", "ym-bs"].map(i => document.getElementById(i).value)); let v = await d(); if (v[0] !== "Maltepe, İstanbul, Türkiye" || v[1] !== "Bağdat Caddesi 300") ek("Maltepe adresi yanlış ayrıldı: " + v);
+      await p.focus("#ym-b"); await p.keyboard.type("Leoforos Dimokratias 200, Alexandroupoli", {delay:5}); await p.keyboard.press("Enter"); v = await d(); if (v[2] !== "Dedeağaç, Yunanistan" || v[3] !== "Leoforos Dimokratias 200") ek("Dedeağaç adresi yanlış ayrıldı: " + v);
+      await p.fill("#ym-as", "Bağdat Caddesi 302"); await p.selectOption("#ym-pas", "TR"); await p.click("#ym-git"); await p.waitForSelector("#yd[open]"); const q = await p.evaluate(() => { const d = vtYol.durum(); return {km:d.R.km, u:d.R.ulke.map(x => x.i).join()}; }); if (q.u !== "TR,GR" || q.km < 295 || q.km > 335) ek("Maltepe–Dedeağaç yolu yanlış: " + JSON.stringify(q));
+      const g = new URL(await p.getAttribute(".y-yt", "href")).searchParams; if (g.get("origin") !== "Bağdat Caddesi 302, Maltepe, İstanbul, Türkiye" || g.get("destination") !== "Leoforos Dimokratias 200, Alexandroupoli, Greece") ek("yol tarifi bağlantısı yanlış: " + g); if (!(await metin(p)).includes("Bağdat Caddesi 302, Maltepe")) ek("hazırlık ekranında açık adres yok");
+      await p.reload(); await p.waitForSelector("#yd[open]", {timeout:20000}); if (Math.abs(await p.evaluate(() => vtYol.durum().R.km) - q.km) > 1) ek("yenileyince yol değişti"); await p.click(".y-x"); await p.click("#ym-ters"); v = await d(); if (v[0] !== "Dedeağaç, Yunanistan" || v[1] !== "Leoforos Dimokratias 200" || v[3] !== "Bağdat Caddesi 302") ek("yön değişince adres karıştı: " + v);
+      for (const [y, ist] of [["10 Downing Street, London", "Londra, Birleşik Krallık|10 Downing Street"], ["Kadıköy", "Kadıköy, İstanbul, Türkiye|"], ["maltepe istanbul", "Maltepe, İstanbul, Türkiye|"], ["Karl-Marx-Straße 5, 12043 Berlin", "Berlin, Almanya|Karl-Marx-Straße 5, 12043"]]) { await p.fill("#ym-a", ""); await p.focus("#ym-a"); await p.keyboard.type(y, {delay:3}); await p.waitForSelector("#ym-a-l li[data-n]", {timeout:15000}); await p.waitForTimeout(100); await p.keyboard.press("Enter"); v = await d(); if (v[0] + "|" + v[1] !== ist) ek(y + " yanlış ayrıldı: " + v[0] + "|" + v[1]); }
+      if (dis.length) ek("adres yazılırken dışarı istek gitti: " + dis[0]);
+    } catch (e) { ek("adres: " + e.message.split("\n")[0]); } await c.close(); }
   await b.close();
   // 3) İnternetsiz: kaydet, site yeni sürüme geçsin, sunucu dursun, tarayıcı yeniden açılsın
   if (s) { const d = fs.mkdtempSync(path.join(os.tmpdir(), "yol-")), o = {viewport:{width:390, height:844}, locale:"tr"}, ek = m => hata.push("internetsiz: " + m);
@@ -44,7 +60,7 @@ const metin = p => p.innerText("#y-kay");
       if (!(await h.evaluate(() => caches.keys())).includes("vt-yol")) ek("yeni sürüm yol kaydını sildi"); await c.close(); acik = false;
       c = await chromium.launchPersistentContext(d, o); p = await c.newPage(); p.on("pageerror", e => ek("JS hatası " + e.message)); await c.setOffline(true); await p.goto(BASE + "/tr/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:15000});
       await p.click("#ym-devam button"); await p.click("#y-tb [data-t=y]"); await p.click(".y-btn.go"); if (!(await p.innerText("#yd h2")).includes("Yunanistan")) ek("Yunanistan kartı açılmadı"); await p.waitForTimeout(400);
-      if (await p.evaluate(() => [...document.querySelectorAll("#yd img")].some(i => !i.naturalWidth))) ek("bayraklar yok"); await p.click("#y-acil"); if (!(await metin(p)).includes("112")) ek("acil ekranı yok"); await c.close();
+      if (await p.evaluate(() => [...document.querySelectorAll("#yd img")].some(i => !i.naturalWidth))) ek("bayraklar yok"); if (!(await p.evaluate(() => caches.match("/veri/yol/yer.json")))) ek("ilçe listesi kaydedilmedi"); await p.click("#y-acil"); if (!(await metin(p)).includes("112")) ek("acil ekranı yok"); await c.close();
     } catch (e) { ek(e.message.split("\n")[0]); } fs.rmSync(d, {recursive:true, force:true}); }
   if (s) s.close(); if (hata.length) { console.log("Yoldayız testi: " + hata.length + " hata"); hata.forEach(h => console.log("- " + h)); process.exit(1); } console.log("Yoldayız testi temiz (" + DILLER.length + " dil, internetsiz açılış dahil)"); process.exit(0);
 })();

@@ -1,0 +1,30 @@
+# Yoldayız'da son 30 günde kurulan grup sayısı 50'yi geçince GitHub'da kayıt açar (yalnız günlük sayı okunur). Ayrıntı: kaynak/yol/sunucu/OKU.md
+name: Yoldayız grup sayısı
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  say:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF: https://api.cloudflare.com/client/v4/accounts/7e64290fa52d6fc2177ba6c862aed5f7/d1/database
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      ESIK: "50"
+    steps:
+      - name: Son 30 günü say
+        run: |
+          set -euo pipefail
+          cf() { curl -fsS --retry 3 --retry-all-errors -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" "$@"; }
+          ID=$(cf "$CF?name=verotrip-yol" | jq -er '.result[] | select(.name=="verotrip-yol") | .uuid')
+          N=$(cf "$CF/$ID/query" -d "{\"sql\":\"SELECT COALESCE(SUM(n),0) AS n FROM gunluk WHERE gun > date('now','-30 days')\"}" | jq -er '.result[0].results[0].n')
+          echo "Son 30 günde kurulan grup: $N (eşik $ESIK)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$N" -gt "$ESIK" ] || exit 0
+          t="Yoldayız: ayda $ESIK grup geçildi"
+          v=$(gh issue list -R "$GITHUB_REPOSITORY" --state all --search "\"$t\" in:title" --json number -q '.[0].number')
+          [ -n "$v" ] || gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "Son 30 günde $N grup kuruldu. Türkiye'de sunucu ve AB temsilcisi kararı yeniden konuşulacak (kaynak/yol/sunucu/OKU.md, Trafik eşiği)."

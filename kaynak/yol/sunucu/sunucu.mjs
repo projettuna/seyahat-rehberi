@@ -44,7 +44,8 @@ async function oyla(env, i, h, v) {
 const IS = {
   // Grup kurar. j: katılma kanıtı, b: şifreli takma ad ve durum, son: gezinin son günü
   async kur(q, env, istek) { const s = bitis(q.son), b = metin(q.b, 20, 600, "b"), j = await ozet(metin(q.j, 20, 80, "j")); await kota(env, istek, "kur"); const g = rast(9), u = rast(6), t = rast(18);
-    await env.DB.batch([env.DB.prepare("INSERT INTO grup (id,j,kur,son,bitis) VALUES (?,?,?,?,?)").bind(g, j, u, q.son, s), env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) VALUES (?,?,?,?,1,0)").bind(g, u, await ozet(t), b)]); return {g, u, t}; },
+    await env.DB.batch([env.DB.prepare("INSERT INTO grup (id,j,kur,son,bitis) VALUES (?,?,?,?,?)").bind(g, j, u, q.son, s), env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) VALUES (?,?,?,?,1,0)").bind(g, u, await ozet(t), b),
+      env.DB.prepare("INSERT INTO gunluk VALUES (?,1) ON CONFLICT(gun) DO UPDATE SET n=n+1").bind(gunYaz(Date.now()))]); return {g, u, t}; },
   // Davetle katılma isteği: gruptan biri kabul edene kadar hiçbir şey görmez
   async katil(q, env, istek) { const b = metin(q.b, 20, 600, "b"), j = metin(q.j, 20, 80, "j"); await kota(env, istek, "katil"); const g = await grupBul(env, q.g); if (g.j !== await ozet(j)) throw new Red(404, "grup"); const u = rast(6), t = rast(18);
     const r = await env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) SELECT ?1,?2,?3,?4,0,(SELECT COALESCE(MAX(sira),0)+1 FROM uye WHERE g=?1) WHERE (SELECT COUNT(*) FROM uye WHERE g=?1)<?5").bind(g.id, u, await ozet(t), b, UYE_UST).run();
@@ -88,7 +89,7 @@ async function sinir(env) {
 export async function temizle(env, simdi = Date.now()) {
   const eski = gunYaz(simdi - GUN);
   await env.DB.batch([env.DB.prepare("DELETE FROM uye WHERE g IN (SELECT id FROM grup WHERE bitis<=?)").bind(simdi), env.DB.prepare("DELETE FROM grup WHERE bitis<=?").bind(simdi),
-    env.DB.prepare("DELETE FROM sayac WHERE gun<?").bind(eski), env.DB.prepare("DELETE FROM tuz WHERE gun<?").bind(eski),
+    env.DB.prepare("DELETE FROM sayac WHERE gun<?").bind(eski), env.DB.prepare("DELETE FROM tuz WHERE gun<?").bind(eski), env.DB.prepare("DELETE FROM gunluk WHERE gun<?").bind(gunYaz(simdi - 400 * GUN)),
     // ağ özeti 23 saatte silinir (temizlik 15 dakikada bir çalışır), ölçümün saati yuvarlanır; ölçüm bir yıl sonra tümden silinir
     env.DB.prepare("UPDATE olcum SET ag=NULL, z=z-z%3600000 WHERE ag IS NOT NULL AND z<=?").bind(simdi - 23 * 36e5), env.DB.prepare("DELETE FROM olcum WHERE z<=?").bind(simdi - 365 * GUN),
     env.DB.prepare("UPDATE uye SET kon=NULL,konb=NULL WHERE konb<=?").bind(simdi), env.DB.prepare("DELETE FROM uyari WHERE z<=?").bind(simdi - UYARI), env.DB.prepare("DELETE FROM oy WHERE i NOT IN (SELECT i FROM uyari)")]);

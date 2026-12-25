@@ -100,7 +100,8 @@ function alanAdlari(){
   const HOST=/(?:https?:)?\/\/([^\s"'<>\/\\`)\],?#]+)|(?:^|["'\s(>])(www\.[^\s"'<>\/\\`)\],?#]+)|"((?:[\p{L}\d-]+\.)+[\p{L}]{2,})(?:\/[^"]*)?"/gu;
   const bul=new Map();
   const gez=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,e.name);if(e.isDirectory()){if(!['kaynak','node_modules','.git','uygulama','sosyal','foto'].includes(e.name))gez(f);}else if(/\.(html|js|json)$/.test(e.name)){const s=fs.readFileSync(f,'utf8');
-    for(const x of s.matchAll(HOST)){const h=(x[1]||x[2]||x[3]).split(':')[0].toLowerCase();if(!/[^\x00-\x7F]/.test(h)||IDN_IZINLI.includes(h))continue;if(!bul.has(h))bul.set(h,new Set());bul.get(h).add(f.replace(ROOT,''));}}}};
+    // yol durakları (OpenStreetMap) işletme adlarını olduğu gibi taşır ("J.Böhm", "Karosář.cz"); adres içermezler, orada yalnız // ile başlayan bağlantıya bakılır
+    const durak=/[\/\\]veri[\/\\]yol[\/\\]durak[\/\\]/.test(f);for(const x of s.matchAll(HOST)){if(durak&&!x[1])continue;const h=(x[1]||x[2]||x[3]).split(':')[0].toLowerCase();if(!/[^\x00-\x7F]/.test(h)||IDN_IZINLI.includes(h))continue;if(!bul.has(h))bul.set(h,new Set());bul.get(h).add(f.replace(ROOT,''));}}}};
   gez(ROOT);
   const liste=ayikla([...bul].map(([h,f])=>`${h} (${[...f].slice(0,3).join(', ')})`),x=>x);
   kaydet('Bağlantılar','Veri Güncelleme',`Alan adlarında ASCII dışı harf (yazım hatası; gerçek IDN ise IDN_IZINLI'ye ekleyin)`,liste.length===0,liste.slice(0,30).join('\n'));

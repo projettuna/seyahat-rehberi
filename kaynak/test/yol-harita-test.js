@@ -33,5 +33,12 @@ const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"appli
       await c.setOffline(true); await p.waitForSelector(".y-hn:not([hidden])", {timeout:5000}); if (await p.$(".y-hk.ac") || !(await p.isVisible(".y-hk svg.y-map"))) ek("internetsizken çizim görünmüyor"); await gez("internetsiz"); await c.setOffline(false); await acik();
     } catch (e) { ek(e.message.split("\n").slice(0, 2).join(" ")); } await c.close(); };
   for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(dil));
+  // yavaş internet ve farklı ekranlar: ilk görsel inmeden ekran yeniden yazılsa da harita gelir (Leaflet redraw() yarım yakınlaştırmada "6.5" adresli görsel istiyordu), uçlar düğmelerin altında kalmaz
+  for (const w of [320, 360, 375, 412, 1366]) { const ek = m => hata.push(w + " px: " + m), c = await b.newContext({viewport:{width:w, height:800}, locale:"tr", serviceWorkers:"block"}), p = await c.newPage(); await p.route(/googletagmanager|google-analytics/, r => r.abort());
+    await p.route("https://tile.openstreetmap.org/**", async r => { await new Promise(t => setTimeout(t, 700)); if (!/\/\d+\/\d+\/\d+\.png$/.test(r.request().url())) { ek("karo adresi yanlış " + r.request().url()); return r.fulfill({status:400}).catch(() => 0); } return r.fulfill({body:PNG, contentType:"image/png"}).catch(() => 0); });
+    await c.addInitScript(() => { localStorage.setItem("vt-cerez", "0"); localStorage.setItem("vt-yol", JSON.stringify({a:"TR|Istanbul", b:"GR|Alexandroupoli", pas:"TR", git:1, t:"h"})); });
+    try { await p.goto(BASE + "/tr/road-trip/"); await p.click("#ym-devam:not([hidden]) button", {timeout:20000}); await p.waitForSelector(".y-hk.ac .leaflet-tile-loaded", {timeout:15000});
+      if (await p.evaluate(() => { const d = document.querySelector(".y-hd").getBoundingClientRect(); return [...document.querySelectorAll(".leaflet-overlay-pane path.leaflet-interactive")].some(x => { const r = x.getBoundingClientRect(); return r.right > d.left && r.left < d.right && r.top < d.bottom && r.bottom > d.top; }); })) ek("yolun ucu harita düğmelerinin altında");
+    } catch (e) { ek("harita gelmedi: " + e.message.split("\n")[0]); } await c.close(); }
   await b.close(); s.close(); console.log(hata.length ? "Yol haritası testi: " + hata.length + " hata\n- " + hata.join("\n- ") : "Yol haritası testi temiz (" + DILLER.length + " dil" + (IOS ? ", Safari motoru" : "") + ")"); process.exit(hata.length ? 1 : 0);
 })();

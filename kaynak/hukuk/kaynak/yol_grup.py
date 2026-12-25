@@ -2,8 +2,9 @@
 Yalnız kaynak/yol/sunucu.json içinde sunucu adresi varken metne girer (yap.py). Tuna metni ve kalan riski görüp 25.12.2026'da açmayı onayladı.
 Bağlayıcı metin Türkçedir. Süreler kaynak/yol/sunucu/sunucu.mjs ile aynı olmalıdır; biri değişince öbürü de değişir."""
 import json, os, sys
-_YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../yol"); sys.path.insert(0, _YOL); import sokak_metin as SM
+_YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../yol"); sys.path.insert(0, _YOL); import sokak_metin as SM, canli_metin as BM, trafik_metin as TM
 SOKAK = bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("sokak"))
+TRAFIK = SOKAK and bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("trafik"))
 GUNCEL = "2026-12-25"  # yayın günü yazılır
 
 # Eski cümleden yenisine: "tek istisna", "veri tabanımız yok" ve sağlayıcı listesi artık doğru olmadığı için
@@ -127,3 +128,7 @@ def uygula(l, d):
     if SOKAK:  # sokak önerisi (TomTom): kaynak/yol/sokak_metin.py HUKUK
         bas, eski, yeni, *p = SM.HUKUK[l]; b[-1][0] = bas; b[-1][1][4:4] = p; degis(4, eski, yeni)
         x = "Cloudflare、" if l in ("zh", "ja") else "Cloudflare وGoogle" if l == "ar" else "Cloudflare, "; degis(7, x, {"ar": "Cloudflare وTomTom وGoogle"}.get(l, x + ("TomTom、" if l in ("zh", "ja") else "TomTom, ")))
+        # canlı trafik (TomTom, kaynak/yol/trafik_metin.py) sokak önerisi paragraflarından, şarjda boş yer sorgusu (kaynak/yol/canli_metin.py) ondan sonra
+        n = 4 + len(p); bas2, yeni2, p2 = BM.HUKUK[l]
+        if TRAFIK: b[-1][1].insert(n, TM.HUKUK[l][4]); n += 1; bas2, yeni2 = BM.trafikli(l, 0, bas2), BM.trafikli(l, 1, yeni2)
+        b[-1][0] = bas2; degis(4, yeni, yeni2); b[-1][1].insert(n, p2); degis(len(b)-1, *BM.IKI[l])

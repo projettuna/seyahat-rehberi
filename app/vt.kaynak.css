@@ -1853,3 +1853,36 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
 body:has(.cjump.yapis) #vtkr{bottom:76px}
 .krb{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.krb button{font:600 15px/1.2 var(--f-body);min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);cursor:pointer}.krb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media (max-width:640px){#vtkr{inset-inline-end:12px}}
+/* 25.12.2026 geniş ekran hizası (kaynak/test/hiza-test.js denetler) */
+.shead h2+p{margin-inline-end:auto}
+.clist a:not(:has(>.st,>[data-dp]:not([hidden]))) .flag{grid-row:auto}
+.cblock.cblock .zhik.zhik{background:none!important;border:0!important;box-shadow:none!important}
+.alist li>p{flex:1 1 100%;margin:0}
+.modhead+.howto{width:100%}
+.cpdf>.cics{grid-column:1/-1}
+.arac .satir>div>:is(input:not([type=checkbox],[type=radio]),select),.arac .satir>div>label>input:not([type=checkbox],[type=radio]){width:100%}
+.arac :is(input:not([type=checkbox],[type=radio]),select){min-height:48px}
+.arac .satir>div>label:has(input){margin-bottom:0}
+@media (min-width:700px){.arac .satir>div:first-child:not(:has(~:not([hidden])))>input[type=date]{max-width:232px}}
+.arac .pg-iki{align-items:end}
+.arac #vk-ara{display:block;width:100%;margin-bottom:20px}
+#arac-trip-budget .arac-sonuc td{text-align:end}
+/* "Hata mı gördünüz?" araç ile altındaki açıklamanın arasına girmez */
+body:has(>.repbar+#seoblok){display:flex;flex-direction:column}
+body:has(>.repbar+#seoblok)>*{flex:none}
+body:has(>.repbar+#seoblok)>.wrap{width:100%}
+body:has(>.repbar+#seoblok)>.repbar{order:1}
+body:has(>.repbar+#seoblok)>#seoblok~*{order:2}
+@media (min-width:700px){
+ :is(#view,.seo) .lrow:not(.rtact .lrow,.wzact .lrow){width:max-content;max-width:100%;justify-self:start}
+ #view #clmore{margin:20px auto 0}
+ body:not(.statik,.mod) #seoblok .seo{max-width:none}
+ body:not(.statik,.mod) #seoblok .seo>p:not(.seo-uyari){max-width:72ch}
+}
+@media (min-width:900px){body:not(.statik,.mod) #seoblok .seo>ul{columns:3;column-gap:28px}}
+@media (min-width:1000px){
+ #view .plr:has(>.plmap:not(.nomap)){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;align-items:start}
+ #view .plr:has(>.plmap:not(.nomap))>*{grid-column:2}
+ #view .plr:has(>.plmap:not(.nomap))>h3{grid-column:1/-1}
+ #view .plr:has(>.plmap:not(.nomap))>.plmap{grid-column:1;grid-row:2/span 9;max-width:none}
+}

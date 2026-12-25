@@ -2,10 +2,13 @@
 // yol noktasının üçüncü sayısı 1 ise öncekiyle arası denizdir (feribot), çizgi oradan yeniden başlar; feribot[].from/to: iki yakanın ülkesi
 // yolBul(ag, başlangıç düğümü, bitiş düğümü, kaçınılacak ülkeler) → {km, feribot, ulke:[{i,km,yol:[[x,y]…]}], sinir:[[x,y]…], kenar:[[ağ kenarının sırası, çizim yönünde mi]…]} | null
 function agHazir(A){var n=A.d.length/2,k=[],i;for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
-// A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot, hiç kullanılmaz
-// A.h[kenar]: hızı bilinen yolun km başına maliyeti (Azor, Madeira)
+// A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot ya da yerine gerçek yolları konmuş ada yolu (ada/buyuk.json), hiç kullanılmaz
+// A.h[kenar]: hızı bilinen yolun km başına maliyeti (Azor, Madeira, İzlanda, Faroe, Man, Manş Adaları, buyuk.json'daki adalar)
+// A.sz[kenar]: [ilk gün, son gün ya da 0] kışın duran hattın sezonu; A.gun (yola çıkış günü) bunun dışındaysa hat yalnız başka yol yoksa kullanılır
+// sezonDisi: verilen gün hattın sezonunda değil
+function sezonDisi(z,g){return!!(z&&g&&(g<z[0]||z[1]&&g>z[1]))}
 // adaEkle: ada.json'u (adalar, Monako, feribotlar) ağın sonuna ekler; ağ değişmiş de ek yenilenmemişse eklemez. A.x[j]: kenar ekten geldi
-function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];A.h={};if(X.h)X.h[1].forEach(function(z,j){if(z)A.h[X.n[1]+X.h[0]+j]=z/10});
+function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.sz={};(X.sz||[]).forEach(function(b){A.sz[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];A.h={};if(X.h)X.h[1].forEach(function(z,j){if(z)A.h[X.n[1]+X.h[0]+j]=z/10});
   // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
   var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
 // Önce yalnız ana ağ denenir. Ek ağ, ana ağda yol yoksa ya da karada daha uzun, denizde 30 km'den fazla uzun olmayan (ya da her deniz kilometresi için karada 3 km'den fazla kısaltan) daha iyi bir yol veriyorsa kullanılır: karadan gidilen yolculuk adalar üzerinden geçirilmez
@@ -19,14 +22,14 @@ function yolHes(A,s,t,kac,ana){
   while(H.length){var u=cek()[1];if(son[u])continue;son[u]=1;if(u===t)break;
     A.k[u].forEach(function(j){var e=A.e[j];if(A.kap&&A.kap[j]||yas[e[3]]&&e[3]||ana&&A.x&&A.x[j])return;var v=e[0]===u?e[1]:e[0],c=A.u[e[3]];
       // otoyol 1, öteki yol 1,35, hızı bilinen ada yolu (A.h) süresine göre; feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), yalnız yazın işleyen (6) yıl boyu işleyenden sonra, araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
-      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));if(c&&ul[u]&&c!==ul[u])w+=15;
+      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));if(c&&ul[u]&&c!==ul[u])w+=15;if(A.sz&&A.sz[j]&&sezonDisi(A.sz[j],A.gun))w+=600;
       if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
   if(D[t]>=1e9)return null;
   var z=[],x=t;while(x!==s){var j=pr[x],e=A.e[j];z.push([e,e[1]===x,j]);x=e[0]===x?e[1]:e[0]}z.reverse();
   var o={w:D[t],km:0,feribot:[],ulke:[],sinir:[],kenar:z.map(function(q){return[q[2],q[1]]})},su=null,kop=0,bek=[],bir=function(a,b){return a.concat(b[0][2]?b:b.slice(1))};
   z.forEach(function(q){var e=q[0],p=[[A.d[2*e[0]],A.d[2*e[0]+1]]],c=A.u[e[3]],i;for(i=0;i<e[5].length;i+=2){var b=p[p.length-1];p.push([b[0]+e[5][i],b[1]+e[5][i+1]])}
     p.push([A.d[2*e[1]],A.d[2*e[1]+1]]);if(!q[1])p.reverse();p=p.map(function(a){return[a[0]/100,a[1]/100]});
-    if(e[4]>=2){var f={km:e[2],yol:p,tren:e[4]===3,bel:e[4]===5,mev:e[4]===6,bk:A.bk&&A.bk[q[2]],from:su&&su.i,ek:!!(A.x&&A.x[q[2]])};o.feribot.push(f);bek.push(f);kop=1;return}
+    if(e[4]>=2){var f={km:e[2],yol:p,tren:e[4]===3,bel:e[4]===5,mev:e[4]===6,bk:A.bk&&A.bk[q[2]],sz:A.sz&&A.sz[q[2]],from:su&&su.i,ek:!!(A.x&&A.x[q[2]])};o.feribot.push(f);bek.push(f);kop=1;return}
     if(kop&&e[4]<2){p[0]=[p[0][0],p[0][1],1];kop=0;bek.forEach(function(f){f.to=c});bek=[]}
     o.km+=e[2];if(!su||su.i!==c){if(su)o.sinir.push(p[0]);su={i:c,km:0,yol:[]};o.ulke.push(su)}
     su.km+=e[2];su.yol=su.yol.length?bir(su.yol,p):p});
@@ -36,7 +39,7 @@ function yolHes(A,s,t,kac,ana){
 // yakinYol: noktaya (derece*100) o ülkedeki en yakın yol → {km, j: kenar, t: kenardaki yeri 0-1, p: izdüşüm, s: kaçıncı parça}
 function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),en=null,m=1e18;
   if(!A.g)A.g=[];
-  for(var j=0;j<A.e.length;j++){var e=A.e[j];if(e[3]!==c||e[4]>=2||suz&&!suz(j))continue;var g=A.g[j];
+  for(var j=0;j<A.e.length;j++){var e=A.e[j];if(e[3]!==c||e[4]>=2||A.kap&&A.kap[j]||suz&&!suz(j))continue;var g=A.g[j];
     if(!g){var a0=A.d[2*e[0]],b0=A.d[2*e[0]+1];g=[a0,b0];for(var i=0;i<e[5].length;i+=2){a0+=e[5][i];b0+=e[5][i+1];g.push(a0,b0)}g.push(A.d[2*e[1]],A.d[2*e[1]+1]);A.g[j]=g}
     for(i=2;i<g.length;i+=2){var ax=(g[i-2]-x)*k,ay=g[i-1]-y,dx=(g[i]-g[i-2])*k,dy=g[i+1]-g[i-1],q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,z=(ax+t*dx)*(ax+t*dx)+(ay+t*dy)*(ay+t*dy);
       if(z<=m+1e-9){m=z;en={j:j,s:i,t:t,p:[g[i-2]+t*(g[i]-g[i-2]),g[i-1]+t*dy]}}}}

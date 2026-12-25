@@ -59,10 +59,10 @@ if (fs.existsSync(DY)) for (const f of fs.readdirSync(DY).filter(f => /^[A-Z]{2}
   for (const g of L) { const tr = [g.arac.araba, g.arac.moto].filter(x => x).map(x => String(x).replace(".", ",") + " " + g.birim).join(" / "), r = {iso: "YOL-" + iso, yol: `yol/${iso}.gecis[${g.id}].arac`, tur: "fiyat", tr, tutar: tutarlar(tr), url: adresler(g.kaynak), kontrol: g.kontrol || ""};
     const devam = g.bit && L.some(x => x !== g && kok(x) === kok(g) && (x.bas || "") > g.bit); if (g.bit && g.bit < gunIso(0) && devam) continue;
     if (tr) kayitlar.push(r); if (g.bit && g.bit <= gunIso(10) && !devam) tarife.push([r, `geçiş tarifesi ${g.bit} günü ${g.bit < gunIso(0) ? "bitti, sayfada tutar görünmüyor" : "bitiyor"}; yeni tarifeyi resmî kaynaktan gir`]); } }
-// Yakıt: AB, GB ve TR fiyatını yayın kendisi yeniler (yakit-guncelle.py); öbürleri (Sırbistan: her cuma yeni tavan fiyat) ve elle girilen kur elle okunur
+// Yakıt: AB, GB, TR ve IS fiyatını yayın kendisi yeniler (yakit-guncelle.py); öbürleri (Sırbistan: her cuma yeni tavan fiyat) ve elle girilen kur elle okunur
 const YF = path.join(DA, "yol-yakit.json");
 if (fs.existsSync(YF)) { const j = JSON.parse(fs.readFileSync(YF, "utf8"));
-  for (const [iso, y] of Object.entries(j.ulkeler)) if (y.gecerli_bitis && !["GB", "TR"].includes(iso)) { const r = {iso: "ARAC", yol: "yol-yakit." + iso, tur: "fiyat", tr: `${y.benzin95} / ${y.dizel} ${y.birim}`, tutar: [], url: adresler(y.kaynak), kontrol: y.kontrol || ""};
+  for (const [iso, y] of Object.entries(j.ulkeler)) if (y.gecerli_bitis && !["GB", "TR", "IS"].includes(iso)) { const r = {iso: "ARAC", yol: "yol-yakit." + iso, tur: "fiyat", tr: `${y.benzin95} / ${y.dizel} ${y.birim}`, tutar: [], url: adresler(y.kaynak), kontrol: y.kontrol || ""};
     if (y.gecerli_bitis < gunIso(0)) tarife.push([r, `yakıt fiyatının süresi ${y.gecerli_bitis} günü bitti, sayfada görünmüyor; yeni duyuruyu oku`]); }
   for (const [b, x] of Object.entries((j.kur || {}).elle || {})) if (gunFark(x.tarih) > 45) tarife.push([{iso: "ARAC", yol: "yol-yakit.kur." + b, tr: String(x.r), url: adresler(x.kaynak), kontrol: x.tarih}, `elle girilen kur ${gunFark(x.tarih)} günlük; 60 günde sayfadan düşer`]); }
 // Yol durakları (OpenStreetMap, Overture, EPDK ve DE/FR/NL resmî şarj listeleri, en eskisi sayılır): ayda bir kendiliğinden yeniden üretilir (.github/workflows/yol-durak.yml); 45 günü geçen harita günü uyarı verir

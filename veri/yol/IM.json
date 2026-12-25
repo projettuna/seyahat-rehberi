@@ -1,0 +1,83 @@
+{
+ "iso": "IM",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "mph",
+  "araba": {
+   "sehir": 30
+  },
+  "moto": {
+   "sehir": 30
+  },
+  "not": {
+   "tr": "Sınırlar mil/saat: 30 mil 48 km/sa. Birçok yerleşimde sınır 20 mil (32 km/sa). Şehir dışında genel bir üst sınır yok ama levhadaki sınır geçerlidir; tehlikeli hız yine cezalıktır.",
+   "en": "Limits are in miles per hour: 30 mph is 48 km/h. Many built-up areas are 20 mph (32 km/h). There is no general limit outside towns, but signed limits apply and dangerous speeding is still an offence."
+  },
+  "kaynak": {
+   "ad": "ANWB: Isle of Man",
+   "url": "https://www.anwb.nl/vakantie/isle-of-man/reisvoorbereiding/verkeer"
+  }
+ },
+ "malzeme": {
+  "araba": [],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ANWB: Isle of Man",
+   "url": "https://www.anwb.nl/vakantie/isle-of-man/reisvoorbereiding/verkeer"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yabancı araçta bulunması zorunlu bir gereç resmî sayfalarda ve ANWB'nin listesinde yazmıyor. Uyarı üçgeni ve yelek bulundurmanız iyi olur.",
+   "en": "Neither the official pages nor ANWB list any equipment that visiting cars must carry. A warning triangle and a vest are still a good idea."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.8,
+  "kaynak": {
+   "ad": "ANWB: Isle of Man",
+   "url": "https://www.anwb.nl/vakantie/isle-of-man/reisvoorbereiding/verkeer"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "sol",
+   "tur": "diger",
+   "metin": {
+    "tr": "Trafik soldan akar.",
+    "en": "Traffic drives on the left."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Isle of Man",
+    "url": "https://www.anwb.nl/vakantie/isle-of-man/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "sari-cizgi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Tek sarı çizgide park etmek, çift sarı çizgide durmak ve park etmek yasak.",
+    "en": "Parking is banned along a single yellow line; stopping and parking are banned along a double yellow line."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Isle of Man",
+    "url": "https://www.anwb.nl/vakantie/isle-of-man/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

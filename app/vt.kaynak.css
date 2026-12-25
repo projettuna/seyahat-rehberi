@@ -1785,7 +1785,7 @@ body:has(#seoblok .seo-yol a[href$="/vize-giris/"]) #view:empty{min-height:120px
 .gdh{margin:0;color:var(--risk);font-weight:600}.gdh:empty{display:none}
 .gdlk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:12px 0 0}
 .gdlk :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:var(--head);font:700 16px/1.3 var(--f-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-#gdtek{position:relative;z-index:5;margin-top:4px}
+#gdtek{position:relative;z-index:5;margin-top:4px}#gdtek .search{margin-inline:auto}
 :is(.gdf,.gdlk,#gdx) :is(a,button,input,select):focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .gdf .gdk :is(select,input):focus-visible{outline:0}
 @media (min-width:900px){

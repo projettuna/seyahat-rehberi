@@ -14,7 +14,7 @@ const nf=(n,b)=>new Intl.NumberFormat(LG,{minimumFractionDigits:b||0,maximumFrac
 const TRP=(n,k,b)=>nf(n,k)+"\u00a0"+({EUR:"€",TRY:"TL",GBP:"£"}[b]||b);
 const para=(n,b)=>{b=b==="€"?"EUR":b;const k=Math.abs(n-Math.round(n))<.005&&b!=="EUR"?0:2;if(L==="tr")return TRP(n,k,b);try{return new Intl.NumberFormat(LG,{style:"currency",currency:b,minimumFractionDigits:k,maximumFractionDigits:k}).format(n)}catch(x){return nf(n,2)+" "+b}};
 const gun=t=>{try{return new Intl.DateTimeFormat(LG,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t+"T00:00:00Z"))}catch(x){return t}};
-const nrm=s=>String(s).toLocaleLowerCase(LG).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/ı/g,"i").replace(/ß/g,"ss").replace(/ø/g,"o").replace(/đ/g,"d").replace(/ł/g,"l").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[.,'’()&-]/g," ").replace(/\s+/g," ").trim();
+const nrm=s=>/^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/.test(s)?String(s).toLowerCase():/* 98 bin yer adının çoğu düz harf: kısa yol listeyi iki kat hızlı kurar */String(s).toLocaleLowerCase(LG).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/ı/g,"i").replace(/ß/g,"ss").replace(/ø/g,"o").replace(/đ/g,"d").replace(/ł/g,"l").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[.,'’()&-]/g," ").replace(/\s+/g," ").trim();
 let dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(x){}let dp;try{dp=new Intl.DisplayNames([L],{type:"currency"})}catch(x){}
 const ad=c=>{if(c==="KKTC")return KK;try{return dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(x){return c}};
 const bh=s=>s.charAt(0).toLocaleUpperCase(LG)+s.slice(1);
@@ -49,7 +49,7 @@ function sehirler(){SH=A.s.map((s,k)=>({k:k,u:A.u[s[0]],n:s[1],ad:s[3][DI]||s[4]
  (A.as||[]).forEach((s,i)=>{const c=A.u[s[0]];let n;SH.push({k:A.s.length+i,u:c,get n(){return n===undefined?n=bagla(A,s[1],s[2],c):n},ad:s[3][DI]||s[4],en:s[4],uz:1,sa:" "+nrm(adlar(s).join(" ")),ua:" "+nrm(ad(c)),na:adlar(s).map(nrm),anahtar:c+"|"+s[4]})})}
 // listedeki ilçe ya da kasabanın anahtarı kendini taşır: ÜLKE@x,y,ad,bölge[,vx,vy]; böylece kayıtlı yol liste yüklenmeden açılır
 const yBel={},bolge=(u,b)=>{if(!b)return"";const q=nrm(b),s=SH.find(x=>x.u===u&&x.na.indexOf(q)>=0);return s?s.ad.replace(/ \(.*/,""):b};
-function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if(k in yBel)return yBel[k]||undefined;const m=String(k).match(/^(KKTC|[A-Z]{2})@(-?\d{1,5}),(-?\d{1,5}),([^,<>]{1,80}),([^,<>]{0,60})(?:,(-?\d{1,5}),(-?\d{1,5}))?$/),n=m&&A.u.indexOf(m[1])>0?bagla(A,+m[2],+m[3],m[1],m[6]?[+m[6],+m[7]]:null):-1;
+function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if(k in yBel)return yBel[k]||undefined;const m=String(k).match(/^(KKTC|[A-Z]{2})@(-?\d{1,5}(?:\.\d)?),(-?\d{1,5}(?:\.\d)?),([^,<>]{1,80}),([^,<>]{0,60})(?:,(-?\d{1,5}),(-?\d{1,5}))?$/),n=m&&A.u.indexOf(m[1])>0?bagla(A,+m[2],+m[3],m[1],m[6]?[+m[6],+m[7]]:null):-1;
  yBel[k]=n<0?0:{k:1e6,u:m[1],n:n,ad:m[4],en:m[4],il:bolge(m[1],m[5]),uz:1,anahtar:k};return yBel[k]||undefined}
 const AV=L==="ar"?"، ":", ";
 const tamAd=s=>[s.ad,s.il&&nrm(s.il)!==nrm(s.ad)?s.il:"",ad(s.u)].filter(Boolean).join(AV);
@@ -58,7 +58,7 @@ function oner(q){q=nrm(q);if(!q)return[];const w=q.split(" "),ds=SH.filter(s=>(s
 /* ---- ilçe, kasaba ve açık adres: yazılanın içinden yer adı bulunur, kalanı sokak sayılır. Hepsi cihazda; hiçbir adres servisine sorulmaz ---- */
 let yerSoz=null;const yerBekle=[];
 // liste inmezse (internet yok, kayıt eski) yalnız ağdaki şehirlerle çalışır, kutuya yeniden dokununca bir daha denenir
-function yerYukle(){if(yerSoz)return yerSoz;return yerSoz=fetch(YERD).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{setTimeout(()=>{yerSoz=null},3000);return{u:{},i:[]}}).then(async v=>{const l=[];for(const u in v.u){await new Promise(t=>setTimeout(t,0));/* telefonda yazarken takılmasın */v.u[u].forEach(z=>{l.push({u:u,z:z,il:v.i[z[3]],ara:nrm(z[0]),b:z[4]});if(z[5])[].concat(z[5]).forEach(a=>l.push({u:u,z:z,il:v.i[z[3]],ara:nrm(a),b:z[4]}))})}SH.forEach(s=>s.na.concat([].concat((v.s||{})[s.anahtar]||"").map(nrm)).filter((n,i)=>n&&s.na.indexOf(n)===(i<s.na.length?i:-1)).forEach(n=>l.push({u:s.u,s:s,il:"",ara:n,b:12})));
+function yerYukle(){if(yerSoz)return yerSoz;return yerSoz=fetch(YERD).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{setTimeout(()=>{yerSoz=null},3000);return{u:{},i:[]}}).then(async v=>{const l=[];for(const u in v.u){await new Promise(t=>setTimeout(t,0));/* telefonda yazarken takılmasın */v.u[u].forEach(z=>{/* "Arrasate / Mondragón": tamamı da parçaları da aranır; İsviçre'de ilk parça belediyedir, kendi satırı var */const y=z[0].split("/"),ek=y.length>1?y.slice(u==="CH"?1:0):[];l.push({u:u,z:z,il:v.i[z[3]],ara:nrm(y.join(" ")),b:z[4]});ek.forEach(a=>l.push({u:u,z:z,il:v.i[z[3]],ara:nrm(a),b:z[4]}));if(z[5])[].concat(z[5]).forEach(a=>l.push({u:u,z:z,il:v.i[z[3]],ara:nrm(a),b:z[4]}))})}SH.forEach(s=>s.na.concat([].concat((v.s||{})[s.anahtar]||"").map(nrm)).filter((n,i)=>n&&s.na.indexOf(n)===(i<s.na.length?i:-1)).forEach(n=>l.push({u:s.u,s:s,il:"",ara:n,b:12})));
  l.sort((a,b)=>a.ara<b.ara?-1:a.ara>b.ara?1:0);if(!P||l.length>P.length)P=l;yerBekle.forEach(f=>f())})}
 const yerIlk=q=>{let a=0,b=P.length;while(a<b){const m=(a+b)>>1;if(P[m].ara<q)a=m+1;else b=m}return a};
 const SOKAK=/^(cad|cadde|caddesi|cd|sok|sokak|sokagi|sk|bulvari|bulvar|blv|mah|mahallesi|mh|asfalti|yolu|street|st|road|rd|avenue|ave|lane|ln|drive|square|str|strasse|\S+strasse|\S+str|platz|allee|weg|rue|boulevard|bd|chemin|via|viale|piazza|corso|calle|avenida|avda|plaza|paseo|rua|praca|ulica|ul|ulitsa|utca|ut|strada|bulevardul|odos|leoforos|straat|laan|gatan|vej|gade|gate|οδος|λεωφορος|улица|ул|бул)$/,ONC=/^(rue|via|viale|corso|piazza|calle|avenida|avda|plaza|paseo|rua|praca|strada|bulevardul|ulica|ul|ulitsa|avenue|boulevard|bd|odos|οδος|улица|ул|бул|de|di|du|des|del|della|da|do|la)$/;
@@ -72,13 +72,13 @@ function yerAra(ham){if(!P)return[];ham=ham.trim();const w=[];ham.replace(/[^\s,
   let so="",sn=-1;w.forEach((x,k)=>{if(at[k])return;const ara=sn<0?"":sn===k-1?ham.slice(w[k-1].s,x.i):", ";so+=ara+ham.slice(x.i,x.s);sn=k});so=so.replace(/\s+/g," ").replace(/^[\s,;/-]+|[\s,;/-]+$/g,"").slice(0,120);
   if(so&&!no&&!sk&&!w.some((x,k)=>!at[k]&&SOKAK.test(x.n)))c-=20;
   const a=yerAnah(p);if(!o[a]||o[a].c<c)o[a]={c:c,a:a,p:p,so:so}};
- for(let i=0;i<w.length;i++)for(let j=i+1;j<=Math.min(w.length,i+5);j++){if(j===i+1&&w.length>1&&(SOKAK.test(w[i].n)||ONC.test(w[i].n)))continue;const q=w.slice(i,j).map(x=>x.n).join(" ");let k=yerIlk(q),bas=k;for(;k<P.length&&P[k].ara===q;k++)ekle(P[k],i,j,1);
+ for(let i=0;i<w.length;i++)for(let j=i+1;j<=Math.min(w.length,i+8);j++){if(j===i+1&&w.length>1&&(SOKAK.test(w[i].n)||ONC.test(w[i].n)))continue;const q=w.slice(i,j).map(x=>x.n).join(" ");let k=yerIlk(q),bas=k;for(;k<P.length&&P[k].ara===q;k++)ekle(P[k],i,j,1);
   if(/^st /.test(q))["sankt","saint","sint"].forEach(t=>{const z=t+q.slice(2);for(let y=yerIlk(z);y<P.length&&P[y].ara===z;y++)ekle(P[y],i,j,1)});
   if(j===w.length&&q.length>1&&(k===bas||i===0)){const l=[];for(let y=k,t=0;y<P.length&&t<4000&&P[y].ara.startsWith(q);y++,t++)l.push(P[y]);l.sort((x,y)=>y.b-x.b).slice(0,6).forEach(p=>ekle(p,i,j,0))}}
  return Object.values(o).sort((x,y)=>y.c-x.c||(x.a<y.a?-1:1)).slice(0,14)}
 // öneriler: tek sözcükte önce büyük şehirler, sonra ilçe ve kasabalar; açık adreste en iyi eşleşen yer
-function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v),y=yerAra(v),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
- k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
+function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v.replace(/[،;/]/g," ")),yh=yerAra(v),tm=x=>q.indexOf(" ")>0&&x.p.ara===q&&!x.so,y=yh.filter(tm).concat(yh.filter(x=>!tm(x))),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
+ k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||tm(x)||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
 // tek kutu: yerler ve (açıksa) sokaklar aynı listede çıkar. Yazıda yer adından başka sözcük varsa sokaklar üstte durur
 const PIN=`<svg class="ym-by ym-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 function kutu(id,al){const g=$(id),l=$(id+"-l");let sec=-1,o=[],sk=[],ara=0,no=0,z=0,ipu=0;
@@ -116,9 +116,12 @@ const feri=()=>R.feribot;
 /* ---- vize ---- */
 function vz(p,c){const t=(V.p[p]||"").split(" ").find(x=>x.replace(/[a-z].*$/,"")===c);if(!t)return null;const m=t.match(/^[A-Z]+([a-z])(.*)$/),q=m[2].split("/");return{d:m[1],g:q[0]?+q[0]:0,p:q[1]?+q[1]:0}}
 const sure=z=>z.g?z.p===365?d(U.vz_365,{g:z.g}):z.p?d(U.vz_gd,{g:z.g,d:z.p}):d(U.vz_g,{g:z.g}):"";
-const ub=c=>c==="KKTC"?"":`<a href="/${L}/ulke-${c.toLowerCase()}/">${e(d(U.upage,{u:ad(c)}))}</a>`;
+const ub=c=>c==="KKTC"||V.gv[c]?"":`<a href="/${L}/ulke-${c.toLowerCase()}/">${e(d(U.upage,{u:ad(c)}))}</a>`;
+// ülke rehberi olmayan yer (V.gv): giriş notu ve resmî sayfa; Faroe Schengen'de değildir ama Schengen oturum kartı geçer
+function vize(c){const g=V.gv[c],p=S.pas,z=g&&p&&p!==c?vz(p,c):null,v=g&&g.ot&&z&&z.d!=="s"&&z.d!=="v"&&S.otur?["ok",d(U.v_muU,{u:ad(c)}),e(g.ot)]:vizeU(c);if(!g||!v||p===c)return v;
+ return[v[0],v[1],[v[2],g.t&&(!z||z.d!=="s")?e(g.t):"",z&&z.d==="x"&&g.x&&v[0]!=="ok"?e(g.x):"",z&&z.d==="o"&&g.o?e(g.o):"",`<a href="${e(g.k[1])}" target="_blank" rel="noopener">${e(g.k[0])}</a>`].filter(Boolean).join(" ")]}
 // [renk, başlık, metin(HTML)]
-function vize(c){const p=S.pas;if(!p)return null;if(p===c)return["ok",U.v_ken,""];const z=vz(p,c),n=ad(c);
+function vizeU(c){const p=S.pas;if(!p)return null;if(p===c)return["ok",U.v_ken,""];const z=vz(p,c),n=ad(c);
  if(sch(c)){if(z&&z.d==="s")return["ok",U.v_ser,U.v_ser2];if(sch(p))return["ok",U.v_ser,U.v_ser2];if(S.otur)return["ok",U.v_otur,U.v_otur2];
   if(z&&z.d==="v")return["ok",U.v_mu,[sure(z),U.v_sch90].filter(Boolean).join(" ")];
   if(z&&z.d==="x")return["w",R.blok>1?U.v_cok:U.v_schv,R.blok>1?d(U.v_cok2,{n:R.blok}):U.v_schv2];
@@ -156,7 +159,8 @@ const yolKim=()=>[S.a,S.b,S.kac,S.arac,S.tarih,S.pas,S.pl,S.eh,S.otur].join("|")
 // vinyet: undefined = gerekmez, null = fiyatını bilmiyoruz
 function vin(i){const c=R.ulke[i].i,v=u(c).vin;if(!v||v.dis&&plaka()===c||moto()&&v.mx)return undefined;const yeni=v.y0&&S.tarih>=v.y0,l=moto()?(yeni&&v.my?v.my:!v.mbit||S.tarih<=v.mbit?v.m:null):yeni?v.y:v.u;if(!l)return null;const o=l.slice().sort((x,y)=>x[1]-y[1]);return{f:o[0][1],g:o[0][0],b:v.b}}
 // yakıt kaydı: {f: litre fiyatı, b: para birimi, t: fiyatın günü, k: kaynak}; süresi geçmiş tavan fiyat gösterilmez
-const yk=c=>{const y=Y.ulkeler[c],f=y&&y[S.yak?"dizel":"benzin95"];if(!f||y.gecerli_bitis&&y.gecerli_bitis<yerelGun())return null;const k=y.kaynak||Y.kaynak;return{f:f,b:(y.birim||Y.birim).split("/")[0],t:y.tarih||Y.tarih,v:!!y.tavan,k:[k.ad+(k.lisans?" ("+k.lisans.ad+")":""),k.url,y.tarih||Y.tarih]}};
+const kAd=a=>V.kn&&V.kn[a]||a;
+const yk=c=>{const y=Y.ulkeler[c],f=y&&y[S.yak?"dizel":"benzin95"];if(!f||y.gecerli_bitis&&y.gecerli_bitis<yerelGun())return null;const k=y.kaynak||Y.kaynak;return{f:f,b:(y.birim||Y.birim).split("/")[0],t:y.tarih||Y.tarih,v:!!y.tavan,k:[kAd(k.ad)+(k.lisans?" ("+k.lisans.ad+")":""),k.url,y.tarih||Y.tarih]}};
 // kur: 1 avro kaç birim eder (yol-yakit.json "kur"); bilinmeyen para birimi çevrilmez
 const kur=b=>{b=b==="€"?"EUR":b;return b==="EUR"?1:Y.kur&&Y.kur.r[b]||0},pb=c=>u(c).pr||"EUR",kf=c=>S.yf[c+S.yak]>0?S.yf[c+S.yak]:0;
 const yo=c=>yk(c)||(kf(c)?{f:kf(c),b:pb(c)}:null),ye=c=>{const y=yo(c);return y&&kur(y.b)?y.f/kur(y.b):0};
@@ -224,7 +228,7 @@ o(){const q=liste().l,n=q.filter(okMi).length,v=R.ulke.slice(1,-1).map(x=>x.i).f
  return harita(S.i)+`<div class="y-p"><p class="y-oz">${e(d(U.ozet,{k:yuv(R.km*olcek()),n:nf(R.ulke.length)}))}${feri().some(f=>f.tren)?" "+e(U.tunv):""}${gemi().length?" "+e(U.ferv):""}</p>${ferK()}
  <div class="y-seritler">${R.ulke.map((x,i)=>`<button type="button" data-i="${i}">${bay(x.i,"y-mb")}${e(ad(x.i))}</button>`).join("")}</div>
  <div id="y-clo">${clOzet()}</div>
- <nav id="y-tb">${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}</nav>
+ <nav id="y-tb">${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}</nav>
  <dl class="y-adr"><dt>${e(U.nrd)}</dt><dd>${skAdrY("a",R.a)}</dd>${skNot("a",R.a)}<dt>${e(U.nry)}</dt><dd>${skAdrY("b",R.b)}</dd>${skNot("b",R.b)}</dl>${skKredi()}${gmap()}
  ${v.length||S.kac.length?`<details${S.kac.length?" open":""}><summary>${e(U.kac)}</summary><div class="y-cip">${S.kac.map(c=>`<button type="button" data-kac="${c}" aria-pressed="true">${e(ad(c))} ×</button>`).join("")}${v.map(c=>`<button type="button" data-kac="${c}" aria-pressed="false">${e(ad(c))}</button>`).join("")}</div><p class="y-lead" id="y-kacm" role="status"></p></details>`:""}
  <div class="y-box ${hazir===2?"ok":""}" id="y-net">${netKutu()}</div></div>`},
@@ -256,7 +260,7 @@ m(){HT={};const f=tekU(),g=f.filter(ye).sort((a,b)=>ye(a)-ye(b)),ot=f.filter(c=>
  ${n.length?n.map(c=>`<label class="y-f">${e(d(U.m_fy,{u:ad(c),b:paraAd(pb(c))}))}<input type="text" data-fy="${c}" inputmode="decimal" autocomplete="off" placeholder="${e(U.m_fyp)}" value="${kf(c)?nf(kf(c),2):""}">${hk}</label>`).join(""):""}
  <div id="y-mk">${z[1]}</div>
  ${g.length>1?`<h3>${e(U.d_bas)}</h3><div class="y-ust">${g.map((c,k)=>`<div class="y-yk">${bay(c,"y-by")}<span>${e(ad(c))}</span><b class="${k?"":"u"}">${fz(c)}</b></div>`).join("")}${ot.map(c=>`<div class="y-yk">${bay(c,"y-by")}<span>${e(ad(c))}</span><b>${fz(c)}</b></div>`).join("")}${n.filter(c=>!yo(c)).map(c=>`<div class="y-yk">${bay(c,"y-by")}<span>${e(ad(c))}</span><span class="y-yok">${e(U.yok)}</span></div>`).join("")}</div>`:""}
- <details><summary>${e(U.m_nasil)}</summary><ul><li>${e(U.m_n1)}</li><li>${e(d(U.m_n2,{t:gun(Y.tarih)}))}</li><li>${e(U.m_n3)}</li><li>${e(U.m_n4)}</li></ul></details>${kaynaklar(f.map(c=>yk(c)&&yk(c).k).concat(vinyetler().map(i=>u(R.ulke[i].i).vin).map(v=>moto()&&v.mk||v.k),R.ulke.map((x,i)=>gecisler(i).l.map(q=>q.k)).flat(),R.kapi.map((x,i)=>x?kapUc(i+1).map(q=>q.k):[]).flat(),Y.kur?[[Y.kur.kaynak.ad,Y.kur.kaynak.url,Y.kur.tarih]]:[]),`<li>${e(U.nek)}</li>`)}</div>`},
+ <details><summary>${e(U.m_nasil)}</summary><ul><li>${e(U.m_n1)}</li><li>${e(d(U.m_n2,{t:gun(Y.tarih)}))}</li><li>${e(U.m_n3)}</li><li>${e(U.m_n4)}</li></ul></details>${kaynaklar(f.map(c=>yk(c)&&yk(c).k).concat(vinyetler().map(i=>u(R.ulke[i].i).vin).map(v=>moto()&&v.mk||v.k),R.ulke.map((x,i)=>gecisler(i).l.map(q=>q.k)).flat(),R.kapi.map((x,i)=>x?kapUc(i+1).map(q=>q.k):[]).flat(),Y.kur?[[kAd(Y.kur.kaynak.ad),Y.kur.kaynak.url,Y.kur.tarih]]:[]),`<li>${e(U.nek)}</li>`)}</div>`},
 g(){return gEkran()},
 a(){const c=R.ulke[S.i].i,a=u(c).ac||[];return`<div class="y-p"><h2>${e(d(U.a_bas,{u:ad(c)}))}</h2>${a.map((n,k)=>k?`<div class="y-t"><a class="n" href="tel:${e(n[0])}">${e(n[0])}</a>${e(n[1])}</div>`:`<a class="y-no" href="tel:${e(n[0])}">${e(n[0])}</a><p>${e(n[1])}</p>`).join("")||`<p class="y-yok">${e(U.yok)}</p>`}
  ${(C.u[c]||[]).length?`<h3>${e(U.a_soz)}</h3>${C.u[c].map(k=>`<p class="y-soz" lang="${k}" dir="ltr">${e(C.d[k])}</p>`).join("")}<p class="y-lead">${e(U.a_soz2)}</p>`:""}
@@ -297,9 +301,11 @@ function ac(){R=rotaKur();if(!R)return false;skTaze();durakYukle();clYukle();if(
 // kayıtlı yol yeniden açılınca sokak bellekte yoktur: ekran merkezden hesapla açılır, adres bulununca bir kez düzeltilir (ülke sırası değişiyorsa ilk ekrana dönmeden dokunulmaz)
 function skTaze(){if(!skIzin)return;const k=yolKim();skGeri().then(skAdres).then(c=>{if(!c||!R||yolKim()!==k)return;const y=rotaKur();if(!y||S.i&&y.ulke.map(x=>x.i).join()!==R.ulke.map(x=>x.i).join())return;R=y;if(S.i>=R.ulke.length)S.i=0;durakYukle();clYukle();if(yd.open&&!acil)ciz()})}
 const acikMi=()=>!!(history.state&&history.state.vtYol);
-function kapat(){if(yd.open){hTam=0;yd.close()}}
+// "close" olayı geç gelir: imleç hemen taşınır, o arada kutuya dokunanın imleci sonradan alınmaz
+let kpOdak=0;const gitOdak=()=>$("ym-git").focus({preventScroll:true});
+function kapat(){if(yd.open){hTam=0;kpOdak=1;yd.close();gitOdak()}}
 // geri tuşu ekranı kapatır, yenileyince aynı yerde açılır (adrese # eklenmez: site bilmediği #adresleri yönlendirir)
-yd.addEventListener("close",()=>{if(acikMi())history.back();devam();$("ym-git").focus({preventScroll:true})});
+yd.addEventListener("close",()=>{if(acikMi())history.back();devam();if(!kpOdak)gitOdak();kpOdak=0});
 window.addEventListener("popstate",()=>{if(!acikMi()){if(yd.open&&(hTam||acil||S.t!=="o")){history.pushState({vtYol:1},"");if(hTam)hKucult();else if(acil){acil=0;ciz();ust()}else ozet()}else kapat()}else if(!yd.open&&A)ac()});
 function devam(){const a=sBul(S.a),b=sBul(S.b),k=$("ym-devam");k.hidden=!(a&&b&&S.git);if(a&&b)k.querySelector("button").textContent=d(U.devam,{a:a.ad,b:b.ad})}
 function nerede(){const y=$("y-nere");if(!navigator.geolocation){y.textContent=U.kvyok;return}y.textContent=U.ariyor;navigator.geolocation.getCurrentPosition(p=>{const q=[p.coords.longitude,p.coords.latitude],z=ulkeBul(q),su=R.ulke[S.i].i;let c=z.c;if(c&&c!==su&&z.y.indexOf(su)>=0){z.y=z.y.filter(k=>k!==su).concat(c);c=su}else if(c&&!R.ulke.some(k=>k.i===c)){const k=z.y.find(k=>R.ulke.some(x=>x.i===k));if(k){z.y=z.y.filter(x=>x!==k).concat(c);c=k}}const yz=z.y.length?d(U.nersin,{u:ad(c),v:ad(z.y[z.y.length-1])}):"";yer={p:q,t:p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)};const i=R.ulke.findIndex((x,j)=>x.i===c&&j>=S.i),j=i<0?R.ulke.findIndex(x=>x.i===c):i;if(j>=0){S.i=j;ciz();ust();$("y-nere").textContent=yz||d(U.neroku,{u:ad(c)})}else{ciz();$("y-nere").textContent=c?yz||d(U.nerdis,{u:ad(c)}):U.neryok}},()=>{$("y-nere").textContent=U.kvhata},{enableHighAccuracy:true,timeout:15000})}
@@ -337,7 +343,7 @@ const tarihBak=()=>{const t=$("ym-tar"),ok=tarihOk(t.value);t.setAttribute("aria
 $("ym-tar").onchange=function(){if(tarihOk(this.value)){S.tarih=this.value;sakla();tarihBak()}};$("ym-tar").addEventListener("blur",tarihBak);
 document.addEventListener("vt-pasaport",x=>{if(x.detail&&V&&V.pl.indexOf(x.detail)>=0){S.pas=x.detail;form();sakla()}});
 $("ym").addEventListener("submit",x=>{x.preventDefault();if(!A)return;const bk=["a","b"].map(k=>skBek[k]&&skBek[k].p).filter(Boolean);if(bk.length){$("ym-git").disabled=true;$("ym-yuk").textContent=U.s_ara;$("ym-yuk").hidden=false;Promise.race([Promise.all(bk),new Promise(t=>setTimeout(t,8000))]).then(()=>{$("ym-git").disabled=false;$("ym-yuk").hidden=true;skBek.a=skBek.b=null;if(sBul(S.a)&&sBul(S.b))$("ym").requestSubmit()});return}for(const k of["a","b"])if(!sBul(S[k])){$("ym-"+k).setAttribute("aria-invalid","true");durum(U.sehsec);$("ym-"+k).focus();return}if(S.a===S.b){durum(U.aynis);return}if(!tarihBak()){$("ym-tar").focus();return}S.tarih=$("ym-tar").value;
- const git=()=>{S.i=0;S.t="o";S.km=0;S.git=1;if(!rotaKur()){S.kac=[];if(!rotaKur()){durum(yolYok());return}}durum("");ac();kaydet()};
+ const git=()=>{S.i=0;S.t="o";S.km=0;S.git=1;if(!rotaKur()){S.kac=[];if(!rotaKur()){durum(yolYok());return}}durum("");if(SRV&&gIste){S.t="g";gIste=0;gForms()}ac();kaydet()};
  // sokak önerisi açıksa önce adres bulunur (en çok 8 saniye); beklerken yol değişirse eski istek ekranı açmaz
  if(!skIzin){git();return}const dg=$("ym-git"),k=[S.a,S.b].join();dg.disabled=true;$("ym-yuk").textContent=U.s_ara;$("ym-yuk").hidden=false;Promise.race([skAdres(),new Promise(t=>setTimeout(t,8000))]).then(()=>{dg.disabled=false;$("ym-yuk").hidden=true;if([S.a,S.b].join()===k)git()})});
 $("ym-devam").querySelector("button").onclick=()=>{S.t="o";ac()};

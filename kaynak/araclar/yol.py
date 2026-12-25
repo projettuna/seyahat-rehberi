@@ -83,6 +83,10 @@ PARA = dict(AL='ALL', BA='BAM', CH='CHF', CZ='CZK', DK='DKK', GB='GBP', HU='HUF'
 YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict(p=[[11.0, 55.34]]), 'GB/dartford': dict(p=[[.26, 51.465]], r=.05), 'GR/ardanio': dict(p=[[26.2, 40.93]], tam=60), 'TR/kmo-kinali-fatih': dict(p=[[27.95, 41.09]], r=.15, se=1),
        # Avrupa Otoyolu: Tekirdağ üzerinden İpsala'ya giden Kınalı'da çıkar, Edirne'ye giden sonuna kadar kalır
        'TR/o3-mahmutbey-kinali': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.5, 40.98]], r=.15, tam=300), 'TR/o3-mahmutbey-edirne': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.0, 41.45]], r=.2, tam=300),
+       # Egnatia (A2) ana hat gişeleri: hangi iki çıkış arasında oldukları okundu. Selanik gişesi kuzey çevre yolunda, yalnız şehri baştan başa geçen öder
+       'GR/mesti': dict(p=[[25.65, 40.98]]), 'GR/iasmos': dict(p=[[25.183, 41.133]]), 'GR/kavala': dict(p=[[24.56, 40.96]], r=.08), 'GR/moustheni': dict(p=[[24.13, 40.85]]), 'GR/asprovalta': dict(p=[[23.7, 40.717]]), 'GR/analipsi': dict(p=[[23.1733, 40.7208]]),
+       'GR/selanik': dict(p=[[22.66, 40.6], [23.17, 40.72]]), 'GR/malgara': dict(p=[[22.66, 40.6]]), 'GR/polymylos': dict(p=[[22.12, 40.4]]), 'GR/siatista': dict(p=[[21.67, 40.27]]), 'GR/malakasi': dict(p=[[21.28, 39.79]]), 'GR/pamvotida': dict(p=[[21.05, 39.72]], r=.08), 'GR/tyria': dict(p=[[20.62, 39.52]]),
+       'GR/strymoniko': dict(p=[[23.32, 41.05]]), 'GR/ieropigi': dict(p=[[21.08, 40.6]]),
        'AT/a13-brenner': dict(p=[[11.47, 47.09]]), 'AT/a10-tauern': dict(p=[[13.43, 47.17]]), 'AT/a11-karawanken': dict(p=[[14.02, 46.48]]), 'AT/a9-gleinalm': dict(p=[[15.05, 47.22]]), 'AT/a9-bosruck': dict(p=[[14.33, 47.61]]), 'AT/s16-arlberg': dict(p=[[10.2, 47.13]]),
        # Sırbistan: uçtan uca güzergâh ücretleri; aynı gruptan en uzunu sayılır (sıra önemli)
        'RS/belgrad-presevo': dict(p=[[20.6, 44.65], [21.9, 43.3], [21.68, 42.35]], r=.2, g='guney', tam=410), 'RS/belgrad-dimitrovgrad': dict(p=[[20.6, 44.65], [21.95, 43.3], [22.7, 43.03]], r=.2, g='guney', tam=350),

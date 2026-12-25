@@ -1,0 +1,83 @@
+// Yoldayız: adalar, Monako ve ana ağın uzak kaldığı kıyılar için ek yollar ve feribot hatları (25.12.2026) → veri/yol/ada.json.
+// ag.json'a dokunmaz: sayfa bu dosyayı yüklenirken ağın sonuna ekler (rota.js adaEkle). ag.json değişirse yeniden üretilir; "n" uymazsa sayfa eki yok sayar.
+// Kullanım: node kaynak/yol/ada/uret.js <depo> <ham.json>     ham.json: Overture Maps ulaşım verisi (OpenStreetMap, ODbL), nasıl çıkarıldığı OKU.md'de
+// Çıktı: {n:[ag.json düğüm, kenar sayısı], u:[ag.json'da olmayan ülkeler], kap:[ag.json'da artık sefer olmayan feribot kenarları], s:[[ülke sırası, boylam, enlem, [11 dilde ad], anahtar]…], d:[…], e:[…]}; d ve e biçimi ag.json ile aynı, koordinat 0,001 derece. Kenar türü 2: araba alan feribot, 5: araba aldığı doğrulanamayan feribot.
+const fs = require("fs"), path = require("path"), [R, HAM] = process.argv.slice(2);
+const M = new Function(fs.readFileSync(path.join(__dirname, "..", "rota.js"), "utf8") + ";return{agHazir,yakinYol,bagla}")();
+// Hatların 25.12.2026'da işletmeci ve sefer sitelerinden yapılan ikinci kontrolü (kaynaklar OKU.md'de)
+// ag.json'da (Natural Earth) çizili ama artık araba taşımayan ya da hiç olmayan hatlar: kenar sırası. ag.json'a dokunulmaz, sayfa bu kenarlardan geçmez.
+const KAPA = [407, 494, 601, 748, 1031, 1050, 1180, 2414, 1482, 1939, 2172, 2284, 2319, 2495, 2607, 2620, 3393, 3616, 3897, 4433, 4536, 4571, 4692, 4747, 5040, 5635, 5670, 6456, 6629, 6894, 7771, 7954, 8050];
+const TIP5 = /^(Penzance - St Mary's|Årsta - Utö|Quiberon\/Houat|Κως - Μπόντρουμ)/; // ziyaretçi arabası almıyor ya da aldığı doğrulanamadı
+const HATYOK = h => h.ad === "Palermo - Ustica" && !h.c[0].startsWith("497d27"); // aynı hattın üç çizimi var; uzunu kalır, adadaki ucu yola bağlı iskeleye verilir
+// işleyen ama iki kaynakta da olmayan arabalı hatlar, elle; çizgi kabaca, uzunluk çizgiden: [ülke, ülke, noktalar]
+const HATEK = [["GB", "GB", [[-354.5, 5861.2], [-351, 5880], [-345, 5892], [-333, 5894.5], [-329.7, 5896.2]]], ["GB", "GB", [[-316, 5863.9], [-308, 5871], [-300, 5878], [-296, 5882.5]]], ["GB", "GB", [[-208, 5714.5], [-190, 5750], [-235, 5880], [-285, 5905], [-296, 5900.5]]], ["GB", "GB", [[-296, 5900.5], [-265, 5915], [-160, 5965], [-105, 6005], [-114, 6016]]],
+  ["IT", "MT", [[1484.6, 3671.3], [1465, 3610], [1451, 3589.5]]], ["NO", "DK", [[1003.5, 5904.5], [1002, 5890], [996.5, 5759.5]]], ["GB", "NL", [[-26.5, 5374.2], [5, 5360], [40, 5345], [380, 5205], [415, 5196]]],
+  ["TR", "GR", [[2669.2, 3931.4], [2665, 3928], [2660, 3917], [2656.1, 3910.2]]], ["IT", "AL", [[1686.5, 4113.8], [1690, 4117], [1938, 4129], [1945.4, 4130.8]]],
+  // yıl boyu işleyen uzun hatlar: ara ülke atlanınca (örneğin İngiltere'ye girmeden İrlanda–Fransa) yol bunlardan geçer
+  ["DE", "NO", [[1014.5, 5432.5], [1030, 5450], [1090, 5460], [1100, 5530], [1085, 5600], [1130, 5700], [1080, 5800], [1055, 5910], [1062, 5965], [1074, 5990]]], ["DK", "NO", [[1260, 5571], [1265, 5605], [1200, 5640], [1130, 5740], [1080, 5800], [1055, 5910], [1062, 5965], [1074, 5990]]], ["GB", "NL", [[-144, 5500], [-130, 5501], [440, 5250], [459, 5246]]],
+  ["IE", "FR", [[-620, 5334.5], [-600, 5330], [-590, 5215], [-600, 5000], [-300, 4985], [-162, 4965]]], ["IE", "FR", [[-633.5, 5225.5], [-620, 5215], [-600, 5000], [-300, 4985], [-162, 4965]]], ["IE", "FR", [[-633.5, 5225.5], [-620, 5215], [-600, 5000], [-300, 4997], [0, 5030], [140, 5090], [165, 5105], [220, 5104]]], ["IE", "ES", [[-633.5, 5225.5], [-620, 5215], [-600, 5000], [-580, 4850], [-320, 4350], [-306, 4336]]],
+  ["GB", "FR", [[-110, 5080.5], [-100, 5055], [-180, 4980], [-250, 4960], [-260, 4885], [-203, 4864.5]]], ["IT", "ES", [[1178, 4210], [1000, 4135], [925, 4131], [850, 4130], [217, 4135]]], ["IT", "AL", [[1350.5, 4362.5], [1370, 4365], [1600, 4240], [1900, 4135], [1945.4, 4130.8]]],
+  ["DE", "SE", [[1087, 5394], [1110, 5402], [1220, 5440], [1300, 5500], [1316, 5537]]], ["DE", "SE", [[1087, 5394], [1110, 5402], [1220, 5440], [1260, 5505], [1275, 5545], [1300, 5562]]], ["DE", "LV", [[1087, 5394], [1110, 5402], [1220, 5440], [1300, 5480], [1500, 5510], [2080, 5648], [2101, 5652]]], ["EE", "SE", [[2405, 5935], [2380, 5945], [2000, 5960], [1907, 5972]]],
+  ["TR", "KKTC", [[3463.5, 3679], [3468, 3650], [3475, 3570], [3440, 3510], [3394.5, 3512.5]], 1],
+  // Pire'den On İki Ada'nın ana hatları (kaynak veride Kalimnos ve Kos'a Pire bağı eksik)
+  ["GR", "GR", [[2363, 3794.5], [2368, 3780], [2400, 3760], [2500, 3725], [2560, 3722], [2640, 3700], [2690, 3690], [2698.6, 3694.8]], 1], ["GR", "GR", [[2363, 3794.5], [2368, 3780], [2400, 3760], [2500, 3725], [2560, 3722], [2640, 3700], [2690, 3688], [2728.8, 3689.8]], 1]];
+const A = M.agHazir(JSON.parse(fs.readFileSync(R + "/veri/yol/ag.json"))), Z = JSON.parse(fs.readFileSync(HAM)), N0 = A.d.length / 2, E0 = A.e.length;
+if (!A.u.includes("KKTC")) A.u.push("KKTC"); const U = A.u, kmh = (a, b) => Math.hypot((a[0] - b[0]) * Math.cos((a[1] + b[1]) / 2 * Math.PI / 18000), a[1] - b[1]) * 1.112;
+Z.hat.forEach(h => { if (h.ad === "Palermo - Ustica" && h.c[0].startsWith("497d27")) h.c[1] = Object.keys(Z.uc).find(c => c.startsWith("9e5daf")); });
+// 1) ham düğümlerin yeri ve ülkesi
+const Y = {}, UL = {}; let yol = Z.yol; for (const [a, b, , u, , p] of yol) { Y[a] = p[0]; Y[b] = p[p.length - 1]; if (u) UL[a] = UL[b] = u; }
+for (let d = true; d;) { d = false; for (const r of yol) if (!r[3]) { const u = UL[r[0]] || UL[r[1]]; if (u) { r[3] = UL[r[0]] = UL[r[1]] = u; d = true; } } } // kıyı çizgisinin dışına düşen iskele yolu komşu yolun ülkesini alır (Girne)
+for (const k in Z.ky) if (!Y[k]) { Y[k] = Z.ky[k].slice(0, 2); Z.nk[k] = Z.ky[k][2]; } // yolu olmayan tek düğüm: kapının ya da yerleşimin tam üstündeki liman
+const komp = {}; yol.forEach(r => { const c = Z.nk[r[0]]; if (r[3]) (komp[c] = komp[c] || {})[r[3]] = (komp[c][r[3]] || 0) + 1; }); // ülkesi yazılmamış ada: önce kendi yollarının, yoksa en yakın yerleşimin ülkesi
+const orn = {}; yol.forEach(r => { orn[Z.nk[r[0]]] = r[5][0]; }); for (const k in Z.ky) orn[Z.nk[k]] = orn[Z.nk[k]] || Y[k]; const KU = {}, kul = c => KU[c] !== undefined ? KU[c] : KU[c] = Object.entries(komp[c] || {}).sort((x, y) => y[1] - x[1]).map(x => x[0])[0] || (orn[c] && Z.yer.map(y => [kmh(orn[c], [y[1], y[2]]), y[0]]).filter(x => x[0] < 25).sort((x, y) => x[0] - y[0]).map(x => x[1])[0]);
+const son = Object.values(Z.nk).reduce((a, b) => Math.max(a, b), 0); // Melilla parçası (en büyük numara): Fas'a taşan yol alınmaz
+yol = yol.filter(r => r[3] || Z.nk[r[0]] !== son).map(r => r[3] ? r : [r[0], r[1], r[2], UL[r[0]] || UL[r[1]] || kul(Z.nk[r[0]]), r[4], r[5]]).filter(r => U.includes(r[3]));
+const no = {}, dg = (k, p) => no[k] !== undefined ? no[k] : (A.d.push(p[0], p[1]), A.k.push([]), no[k] = A.d.length / 2 - 1);
+// 2) anakaradaki kapılar ve yolu indirilmemiş limanlar: ağın o noktasına bağlanır (ada yolları eklenmeden önce)
+// kapının ülkesi yoksa ya da o ülkede 30 km içinde yol yoksa en yakın yol hangi ülkedeyse o alınır
+const enYakin = p => U.map((u, i) => [i && u !== "KKTC" ? (M.yakinYol(A, p[0], p[1], u) || {km:1e9}).km : 1e9, u]).sort((x, y) => x[0] - y[0])[0];
+const bag = (k, p, u) => { const q = u && M.yakinYol(A, p[0], p[1], u); if (!q || q.km > 30) { const e = enYakin(p); console.log("kapı ülkesi", k, p.join(), u, q && Math.round(q.km), "→", e[1], e[0].toFixed(1)); u = e[1]; } const n = M.bagla(A, p[0], p[1], u); if (n < 0) throw new Error("bağlanamadı " + k + " " + p); no[k] = n; };
+for (const k in Z.kapi) if (Y[k]) bag(k, Y[k], UL[k] || kul(Z.nk[k]));
+// kaynağı kopuk gelen köprülü ada, elle (R319): Dooagh, Keel, Achill Sound köprüsü, Mulranny
+const ELLE = [["IE", [[-1012.6, 5397.5], [-1007.5, 5397.4], [-998, 5396], [-992.2, 5393.2], [-985, 5391.5], [-978, 5390.5]]]];
+ELLE.forEach(([u, p], i) => bag("e" + i, p[p.length - 1], u));
+// kaynağın kesitine girmeyen küçük adalar, elle: [ülke, yerleşim, ada iskelesi, karşı iskele, tür]; iskele yeri kabaca (sonuncusu Fanø: Molslinjen araba alır)
+const ADA5 = [["FR", [-284.3, 4759.6], [-285.4, 4760.3], [-286.5, 4760.8]], ["IT", [1008, 4571.6], [1009.1, 4569.4], [1010, 4569]], ["SE", [1180, 5760], [1178.5, 5760.8], [1186.4, 5766]], ["DK", [840, 5544.5], [840.6, 5545], [843.4, 5546.8], 2]];
+ADA5.forEach(([u, , , k], i) => bag("a" + i, k, u));
+// ana ağda olmayan ada (HATEK satırının dördüncü değeri 1): ikinci uç, ek yolların en yakın düğümüne bağlanır
+const ucBag = (k, p, u, ada) => { if (!ada) return bag(k, p, u); const y = Object.keys(UL).filter(q => UL[q] === u && Y[q]).map(q => [kmh(p, Y[q]), q]).sort((x, y) => x[0] - y[0])[0]; if (!y || y[0] > 5) throw new Error("iskele yola uzak " + k); no[k] = dg(y[1], Y[y[1]]); };
+HATEK.forEach(([u, w, p, ada], i) => { ucBag("h" + i, p[0], u); ucBag("i" + i, p[p.length - 1], w, ada); });
+const LM = {}; Z.liman.forEach(([c, e, n]) => (LM[c] = LM[c] || []).push(n));
+const uclar = {}; for (const h of Z.hat) for (const c of h.c) uclar[c] = 1;
+for (const c in uclar) { const p = Z.uc[c].map(v => v * 100), l = (LM[c] || []).filter(n => Y[n]); if (!l.length && Z.dogrudan.includes(c)) { const en = enYakin(p); bag("c" + c, p, en[1]); } }
+const EB = A.e.length;
+// 3) ham yollar ve feribotlar
+const E = A.e.slice(E0).map(e => { const p = [[A.d[2 * e[0]], A.d[2 * e[0] + 1]]]; for (let i = 0; i < e[5].length; i += 2) { const b = p[p.length - 1]; p.push([b[0] + e[5][i], b[1] + e[5][i + 1]]); } p.push([A.d[2 * e[1]], A.d[2 * e[1] + 1]]); return {a:e[0], b:e[1], km:e[2], u:e[3], t:e[4], p}; });
+for (const [a, b, km, u, t, p] of yol) { const x = dg(a, Y[a]), y = dg(b, Y[b]); if (x !== y) E.push({a:x, b:y, km, u:U.indexOf(u), t, p}); }
+ELLE.forEach(([u, p], i) => E.push({a:dg("b" + i, p[0]), b:no["e" + i], km:p.slice(1).reduce((t, q, j) => t + kmh(p[j], q), 0) * 1.15, u:U.indexOf(u), t:1, p}));
+ADA5.forEach(([u, y, l, k, t], i) => { const p = dg("ay" + i, y), q = dg("al" + i, l); E.push({a:p, b:q, km:kmh(y, l) * 1.25, u:U.indexOf(u), t:1, p:[y, l]}, {a:q, b:no["a" + i], km:kmh(l, k), u:0, t:t || 5, p:[l, k]}); });
+HATEK.forEach(([, , p], i) => E.push({a:no["h" + i], b:no["i" + i], km:p.slice(1).reduce((t, q, j) => t + kmh(p[j], q), 0), u:0, t:2, p}));
+for (const h of Z.hat) { if (HATYOK(h)) continue; if (TIP5.test(h.ad || "")) h.t = 5; const g = h.g.map(p => p.map(v => v * 100)), L = [0]; for (let i = 1; i < g.length; i++) L.push(L[i - 1] + kmh(g[i - 1], g[i])); const T = L[L.length - 1];
+  const nokta = c => { if (no["c" + c] !== undefined) return no["c" + c]; const n = dg("c" + c, Z.uc[c].map(v => v * 100)); for (const l of (LM[c] || [])) if (Y[l] && dg(l, Y[l]) >= 0) E.push({a:n, b:no[l], km:Math.max(.1, kmh(Y[l], Z.uc[c].map(v => v * 100))), u:U.indexOf(UL[l] || kul(Z.nk[l])), t:1, p:[Z.uc[c].map(v => v * 100), Y[l]]}); return n; };
+  for (let i = 1; i < h.c.length; i++) { const a = nokta(h.c[i - 1]), b = nokta(h.c[i]), s0 = h.at[i - 1] * T, s1 = h.at[i] * T; if (a === b) continue; E.push({a, b, km:s1 - s0, u:0, t:h.t, p:[Z.uc[h.c[i - 1]].map(v => v * 100), ...g.filter((q, j) => L[j] > s0 + .01 && L[j] < s1 - .01), Z.uc[h.c[i]].map(v => v * 100)]}); } }
+// ülkesi bulunamayan iskele bağı: yakınındaki yolun ülkesi; 30 km içinde kapsadığımız ülke yoksa (İzlanda, Faroe) atılır
+for (let i = E.length; i--;) if (E[i].t < 2 && E[i].u < 1) { const e = enYakin(E[i].p[0]); if (e[0] < 30) E[i].u = U.indexOf(e[1]); else E.splice(i, 1); }
+// 4) iki komşulu ara düğümleri erit, feribotun çıkmaz deniz uçlarını at, çizgiyi sadeleştir
+const G = new Map(), ek = (x, e) => { G.has(x) || G.set(x, new Set()); G.get(x).add(e); }, sil = e => { G.get(e.a).delete(e); G.get(e.b).delete(e); }; E.forEach(e => { ek(e.a, e); ek(e.b, e); });
+for (let d = true; d;) { d = false; for (const [x, g] of G) if (x >= N0 && g.size === 1) { const e = [...g][0]; if (e.t >= 2) { sil(e); d = true; } } }
+for (const x of [...G.keys()]) { if (x < N0) continue; const g = [...G.get(x)]; if (g.length !== 2) continue; const [e, f] = g; if (e.u !== f.u || e.t !== f.t) continue; const a = e.a === x ? e.b : e.a, b = f.a === x ? f.b : f.a; if (a === b || a === x || b === x) continue;
+  const m = {a, b, km:e.km + f.km, u:e.u, t:e.t, p:(e.b === x ? e.p : [...e.p].reverse()).concat((f.a === x ? f.p : [...f.p].reverse()).slice(1))}; sil(e); sil(f); ek(a, m); ek(b, m); G.delete(x); }
+const dp = (p, e) => { if (p.length < 3) return p; const a = p[0], b = p[p.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let m = 0, x = 0; for (let i = 1; i < p.length - 1; i++) { const d = L ? Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / L : Math.hypot(p[i][0] - a[0], p[i][1] - a[1]); if (d > m) { m = d; x = i; } } return m > e ? [...dp(p.slice(0, x + 1), e).slice(0, -1), ...dp(p.slice(x), e)] : [a, b]; };
+const kn = new Set(); G.forEach(g => g.forEach(e => kn.add(e)));
+// aynı iki düğüm arasında en kısa kenar yeter
+const ik = new Map(); for (const e of kn) { const k = Math.min(e.a, e.b) + "|" + Math.max(e.a, e.b) + "|" + (e.t >= 2); if (e.a !== e.b && (!ik.has(k) || ik.get(k).km > e.km)) ik.set(k, e); }
+const yn = new Map(), d = [], yuv = v => Math.round(v * 10) / 10, sira = x => { if (x < N0) return x; if (!yn.has(x)) { yn.set(x, N0 + d.length / 2); d.push(yuv(A.d[2 * x]), yuv(A.d[2 * x + 1])); } return yn.get(x); };
+const cik = [...ik.values()].sort((x, y) => x.u - y.u || x.a - y.a).map(e => { const p = dp(e.p, e.t >= 2 ? 2 : .5).map(q => q.map(yuv)), f = []; let o = p[0]; for (const q of p.slice(1, -1)) { f.push(yuv(q[0] - o[0]), yuv(q[1] - o[1])); o = q; } return [sira(e.a), sira(e.b), +e.km.toFixed(e.km < 10 ? 1 : 0) || .1, e.u, e.t, f]; });
+// adaların, Monako'nun ve Kıbrıs'ın 11 dilde adları (adlar.json; Wikidata, CC0). Konum ana yerleşimindir, adı adadan başkaysa ayraç içinde yazılır
+const s = JSON.parse(fs.readFileSync(path.join(__dirname, "adlar.json"))).map(([u, x, y, yer, , ad, k]) => [U.indexOf(u), Math.round(x * 1000) / 10, Math.round(y * 1000) / 10, ad.map(a => yer ? a + " (" + yer + ")" : a), k]);
+for (const j of KAPA) if (A.e[j][4] !== 2 && j < E0) throw new Error("kapatılan kenar feribot değil " + j);
+// iskelenin bilinen adı: en yakın yerleşim yanıltıyorsa (Keratsíni değil Pire); [boylam, enlem, ad ya da 11 dilde ad]
+const LIMAN = [[2363, 3794, ["Pire", "Piraeus", "Piräus", "Le Pirée", "Piraeus", "El Pireo", "Il Pireo", "Пирей", "بيرايوس", "比雷埃夫斯", "ピレウス"]], [2364, 3786, 0], [2375, 3765, 0], [-634, 5225, "Rosslare"], [-620, 5344, "Dublin"], [-80, 5070, "Portsmouth"], [-82, 5053, "Portsmouth"], [1351, 4363, "Ancona"], [1362, 4355, "Ancona"], [-17, 5081, "Newhaven"], [140, 5195, "Harwich"], [417, 5194, "Hoek van Holland"], [1226, 4542, "Venezia"], [-144, 5500, "Newcastle"], [220, 5104, "Dunkerque"], [-35, 4932, "Caen"], [226, 4144, "Barcelona"], [157, 4119, "Barcelona"], [-324, 4345, "Santander"], [-306, 4336, "Bilbao"], [953, 4260, "Bastia"], [1352, 3817, "Palermo"], [845, 4426, "Savona"], [1907, 5972, "Kapellskär"], [1678, 5860, "Nynäshamn"], [1019, 5441, "Kiel"], [1181, 5764, "Göteborg"], [1196, 5782, "Göteborg"], [3463, 3679, "Mersin"], [1308, 5538, "Trelleborg"], [259, 3941, "Palma"], [252, 3953, "Palma"], [2036, 6366, "Umeå"], [2520, 6022, "Helsinki"], [-24.5, 5374, "Hull"]];
+LIMAN.forEach(x => { if (!x[2]) x[2] = LIMAN[0][2]; });
+const y = JSON.stringify({_kaynak:"© OpenStreetMap contributors, Overture Maps Foundation (2026-12-16), ODbL 1.0", n:[N0, E0], kap:KAPA, u:U.slice(JSON.parse(fs.readFileSync(R + "/veri/yol/ag.json")).u.length), l:LIMAN, s, d, e:cik});
+fs.writeFileSync(R + "/veri/yol/ada.json", y); console.log("ada.json düğüm", d.length / 2, "kenar", cik.length, "feribot", cik.filter(e => e[4] >= 2).length, Math.round(y.length / 1024) + " KB, sıkışık " + Math.round(require("zlib").gzipSync(y).length / 1024) + " KB");

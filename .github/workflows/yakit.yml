@@ -1,5 +1,7 @@
 # Yol yakıt fiyatları: AB bülteni perşembe çıkar, Türkiye fiyatı (EPDK) her gün değişebilir. Yeni bülten varsa ya da canlıdaki
 # Türkiye fiyatı 3 günden eskiyse yayını başlatır; yayin.yml fiyatları yayın anında yeniler (main değişmez).
+# Resmî yol çalışması listeleri de yayında yenilenir: canlıdaki en yeni liste 20 saatten eskiyse yayın başlar,
+# bir ülkenin listesi 4 gündür yenilenemiyorsa koşu kırmızı olur (kaynak adresi ya da biçimi değişmiş olabilir).
 name: Yakıt fiyatları
 on:
   schedule:
@@ -32,3 +34,16 @@ jobs:
           if [ "$GITHUB_REF" != refs/heads/main ]; then echo "main dışında deneme koşusu, yayın başlatılmadı"; exit 0; fi
           # EPDK okunamadıysa (yeni de "TR-eski") yalnız AB bülteni karşılaştırılır; sonuçsuz yayın başlatılmaz
           [ "$yeni" = "$canli" ] || [ "$yeni" = "${canli%TR-*}TR-eski" ] || gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"
+      - name: Yol çalışması listeleri canlıda taze mi
+        if: always() && github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -eo pipefail
+          for i in $(ls veri/yol/calisma | grep '\.json$' | cut -d. -f1); do
+            t=$(curl -fsSL -m 30 "https://verotrip.com/veri/yol/calisma/$i.json?$GITHUB_RUN_ID" | python3 -c "import json, sys; print(json.load(sys.stdin)['t'])" || echo 2000-01-01T00:00Z)
+            echo "$i $(( ($(date +%s) - $(date -d "$t" +%s)) / 3600 ))"
+          done | tee yas.txt
+          { echo "Yol çalışması listelerinin yaşı (saat):"; cat yas.txt; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$(sort -k2 -n yas.txt | head -1 | cut -d' ' -f2)" -le 20 ] || gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"
+          eski=$(awk '$2 > 96 && $2 < 200000 {print $1}' yas.txt | xargs)
+          [ -z "$eski" ] || { echo "::error::yol çalışması listesi 4 günden eski: $eski (kaynak/yol/calisma-guncelle.py)"; exit 1; }

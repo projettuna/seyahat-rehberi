@@ -9,6 +9,10 @@ o-*.json: Overture Maps Foundation, Places theme (overturemaps.org), filtered, s
 - Apache License 2.0 (Foursquare): https://www.apache.org/licenses/LICENSE-2.0
   Copyright 2024 Foursquare Labs, Inc. All rights reserved. Changes were made to the data by Overture Maps Foundation and by VeroTrip.
 - Charging stations in Türkiye: public web service of the Energy Market Regulatory Authority of Türkiye (EPDK), https://www.epdk.gov.tr/Detay/Icerik/3-0-226/web-servisler
+- Charging stations in Germany: Ladesäulenregister of the Bundesnetzagentur, source: Bundesnetzagentur.de, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Shortened by VeroTrip; operators that look like private persons are shown without a name.
+- Charging stations in France: Base nationale consolidée des IRVE, transport.data.gouv.fr, Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Shortened by VeroTrip.
+- Charging stations in the Netherlands: NDW, DOT-NL, CC0 1.0 (https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden/). Shortened by VeroTrip.
+Retrieval dates: liste.json, field "rt".
 Overture attribution page: https://docs.overturemaps.org/attribution/
 
 To have a business removed from the o-*.json files: hello@verotrip.com

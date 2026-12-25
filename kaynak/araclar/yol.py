@@ -72,7 +72,7 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, harita_metin as HM
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, harita_metin as HM; from kaynak_adi import kad
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
@@ -121,7 +121,7 @@ BILINMEZ = {'FR', 'IT', 'ES', 'PT', 'PL', 'GR', 'HR', 'RS', 'TR', 'IE', 'GB', 'N
 K = oku('kaynak/kontrol/kontrol.json'); KG = oku('veri/ulke-rehber/GR.json')['zengin']['ulasim_ici']; KGI = {x['id']: x for x in KG if 'id' in x}
 VN = {u['iso']: u for u in oku('veri/araclar/vinyet.json')['ulkeler']}; VNK = oku('veri/araclar/vinyet.json')['kontrol']
 B = oku('veri/araclar/yol-belge.json'); VH = oku('veri/araclar/vize-harita.json')
-kk = lambda l, x, g=None: [iki(l, x['ad']) if isinstance(x['ad'], dict) else x['ad'], x['url'], x.get('kontrol') or g]
+kk = lambda l, x, g=None: [x['ad'], x['url'], x.get('kontrol') or g]  # ad verideki gibi kalır, dile çevirme en sonda: kaynaklar()
 def kkm(l, i): k = next(m for m in K['maddeler'] if m['id'] == i)['kaynak']; return [*K['kaynaklar'][k[0]], K['son_kontrol']] if k else None
 def kontrol(l, i, **o): b, t = K['metin'][l][i]; return dict(id=i, b=b, t=e(t), k=kkm(l, i), **o)
 # 2027 vinyetleri (sitede iki kez okunan kayıtlar: vinyet.json notları ve AT.json rehberi)
@@ -244,6 +244,17 @@ def vize():
 # Karadağ Vize Rejimi Yönetmeliği (Resmî Gazete 158/2026), madde 5; gov.me "Visas" sayfası (25.12.2026'da okundu)
 VN_ME = {'tr': 'Geçerli Schengen vizesi ya da ABD, Birleşik Krallık, Kanada, Avustralya, Japonya, Yeni Zelanda veya İrlanda vizesi olanlar vizesiz girip en çok 30 gün kalabilir. Bu ülkelerden birinin oturma izni de geçerlidir. Vize ya da izin daha erken bitiyorsa o gün çıkmak gerekir.',
          'en': 'Holders of a valid Schengen visa or a valid visa of the United States, the United Kingdom, Canada, Australia, Japan, New Zealand or Ireland can enter without a Montenegrin visa and stay up to 30 days. A residence permit of one of these countries is accepted too. If the visa or permit expires earlier, you must leave by that day.'}
+def kaynaklar(l, o):
+    """Verideki bütün [ad, adres, gün] kaynaklarının adını l diline çevirir (kaynak/yol/kaynak-adi.json)."""
+    if isinstance(o, dict): return {k: kaynaklar(l, v) for k, v in o.items()}
+    if not isinstance(o, (list, tuple)): return o
+    if len(o) > 1 and isinstance(o[0], str) and isinstance(o[1], str) and o[1].startswith('http'): return [kad(l, o[0]), *o[1:]]
+    return [kaynaklar(l, v) for v in o]
+# sayfanın çalışırken okuduğu dosyalardaki adlar (yakıt fiyatı, kur, yol çalışması): dilde farklı yazılanlar V.kn ile gider
+def anlik():
+    Y = oku('veri/araclar/yol-yakit.json'); r = {Y['kaynak']['ad'], Y['kur']['kaynak']['ad'], *(u['kaynak']['ad'] for u in Y['ulkeler'].values() if 'kaynak' in u), *re.findall(r'"[A-Z]{2}": \["([^"]+)", "http', open(os.path.dirname(os.path.abspath(__file__)) + '/../yol/calisma-guncelle.py', encoding='utf-8').read())}
+    return sorted(r)
+ANLIK = anlik()
 for l in D11:
     vn = {}
     for c in ('AL', 'MK', 'ME', 'BA', 'XK', 'MD', 'TR', 'GB', 'IE'):
@@ -257,6 +268,7 @@ for l in D11:
              u={c: ulke(l, c) for c in AG},
              dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
              cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE anahtarlıdır, dosyaları yayında yazılır
+    kv = V.pop('kv'); V = {**kaynaklar(l, V), 'kv': kv, 'kn': {a: kad(l, a) for a in ANLIK if kad(l, a) != a}}
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
 

@@ -60,6 +60,7 @@ jobs:
           node kaynak/test/gezi-dosya-test.js || k5=1
           node kaynak/test/gezi-harita-test.js || k5=1
           node kaynak/test/yol-test.js || k5=1
+          node kaynak/test/yol-dil-test.js || k5=1
           node kaynak/test/yol-durak-test.js || k5=1
           node kaynak/test/yol-calisma-test.js || k5=1
           node kaynak/test/yol-harita-test.js || k5=1
@@ -307,7 +308,7 @@ jobs:
             # Seyahat haritası ve kural uyarısı (24.12): işaretleme klavyeyle, görsel, yedek, biten gezi, geziyi etkileyen kural; 11 dil
             node kaynak/test/gezi-harita-test.js > harita.log 2>&1; k19=$?; cat harita.log; cat harita.log >> "$GITHUB_STEP_SUMMARY"
             # Yoldayız ve yol durakları (25.12): 11 dil, gidiş yönünün tarafı, konumun telefonda kalması, internetsiz
-            { node kaynak/test/yol-test.js && node kaynak/test/yol-durak-test.js && node kaynak/test/yol-calisma-test.js && node kaynak/test/yol-harita-test.js && MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js; } > yol.log 2>&1; k21=$?; cat yol.log; cat yol.log >> "$GITHUB_STEP_SUMMARY"
+            { node kaynak/test/yol-dil-test.js && node kaynak/test/yol-test.js && node kaynak/test/yol-durak-test.js && node kaynak/test/yol-calisma-test.js && node kaynak/test/yol-harita-test.js && MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js; } > yol.log 2>&1; k21=$?; cat yol.log; cat yol.log >> "$GITHUB_STEP_SUMMARY"
             # Yoldayız sunucusu ve arkadaş grubu (25.12): yerel sunucuyla iki telefon, 11 dil; canlıya istek gitmez
             { node kaynak/test/yol-sunucu-test.js && node kaynak/test/yol-grup-test.js && node kaynak/test/yol-sokak-test.js; } > grup.log 2>&1; k22=$?; cat grup.log; cat grup.log >> "$GITHUB_STEP_SUMMARY"
             # Ziyaretçi (24.12): araçlara ve tarih kutularına klavyeyle, ters ve olmayacak değer; yenileme, geri tuşu, üstteki pasaport; 11 dil

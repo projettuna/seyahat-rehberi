@@ -34,7 +34,9 @@ Son kullanıcı koşulları `../sokak_metin.py` KOSUL listesindedir (tomtom.com/
 
 ## Şarjda boş yer
 
-`/v1/sarj` ülkenin açık kaynağına sorar ve cevabı olduğu gibi verir; ayıklamayı telefon yapar (ücretsiz planda istek başına 10 ms işlem süresi var). Kaynaklar: DE MobiData BW, NL NDW, FI Fintraffic, LT Via Lietuva, LU Chargy; adresleri `sunucu.mjs` içinde `SARJ`. Anahtar istemez, veri tabanına istasyon yazılmaz, aynı cevap 60 saniye bellekte kalır. Almanya'da yalnız lisansı yazılı kaynaklar sorulur (`SARJ_DE`). Kaynak saatleri "son değişiklik" saatidir: 24 saatten eski bildirim ekranda "bilinmiyor" olur. Lüksemburg'un yönlendirdiği adreste anahtar vardır, depoya yazılmaz; yalnız data.public.lu adresi kullanılır.
+`/v1/sarj` ülkenin açık kaynağına sorar ve cevabı olduğu gibi verir; ayıklamayı telefon yapar (ücretsiz planda istek başına 10 ms işlem süresi var). Kaynaklar: DE MobiData BW, NL NDW, FI Fintraffic, LT Via Lietuva, LU Chargy, FR transport.data.gouv.fr; adresleri `sunucu.mjs` içinde `SARJ`. Anahtar istemez, veri tabanına istasyon yazılmaz, aynı cevap 60 saniye bellekte kalır. Almanya'da yalnız lisansı yazılı kaynaklar sorulur (`SARJ_DE`). Kaynak saatleri "son değişiklik" saatidir: 24 saatten eski bildirim ekranda "bilinmiyor" olur. Lüksemburg'un yönlendirdiği adreste anahtar vardır, depoya yazılmaz; yalnız data.public.lu adresi kullanılır.
+
+Fransa'nın dosyası bütün ülkedir (10 MB, sıkışık 2 MB). Sunucu okumadan akıtır, telefon ayıklar; istasyonların numarası ve yeri `veri/yol/sarj-fr/` karelerindedir (`../durak/canli-fr.py`, her yayında yenilenir). Saat dilimi yazmayan kayıt "bilinmiyor" sayılır.
 
 Bir ülkeyi kapatmak: `../canli.js` içindeki `CBK` listesinden çıkarılır, sayfalar yeniden üretilir. Hemen kapatmak: `SARJ` satırı silinip `Yoldayız sunucusu` iş akışı başlatılır; sayfa "şu an alınamadı" der.
 

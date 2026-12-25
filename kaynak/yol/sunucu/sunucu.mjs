@@ -134,23 +134,31 @@ const SARJ = {
   DE: ([y, x]) => "https://api.mobidata-bw.de/ocpdb/api/public/v1/locations?" + new URLSearchParams({lat: y, lon: x, radius: "80", limit: "30", source_uids: SARJ_DE}),
   NL: ([y, x]) => "https://dotnl.ndw.nu/api/rest/geojson/dynamic-road-status/charge-point-data/v1/features?bbox=" + [x - .0013, y - .0008, x + .0013, y + .0008].map(v => v.toFixed(5)).join(","),
   FI: i => "https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses?id=" + i,
-  LT: "https://ev.vialietuva.lt/ocpi/2.3.0/locations", LU: "https://data.public.lu/en/datasets/r/22f9d77a-5138-4b02-b315-15f306b77034"
+  LT: "https://ev.vialietuva.lt/ocpi/2.3.0/locations", LU: "https://data.public.lu/en/datasets/r/22f9d77a-5138-4b02-b315-15f306b77034",
+  FR: "https://proxy.transport.data.gouv.fr/resource/consolidation-nationale-irve-dynamique"
 };
-class Ham { constructor(m) { this.m = m; } }
+class Ham { constructor(m, k) { this.m = m; this.k = k; } }
 // Aynı cevap 60 saniye bellekte durur (yalnız bu sunucu kopyasında, veri tabanına yazılmaz). cf: Cloudflare'in ara belleği de en çok 60 saniye tutar; Lüksemburg "bir gün sakla" der ve sık sorana 429 verir
 const sarjBel = new Map();
 async function sarjAl(url) {
   const n = Date.now(); for (const [k, v] of sarjBel) if (n - v.z > 6e4) sarjBel.delete(k); const b = sarjBel.get(url); if (b) return b.m;
   let r; try { r = await fetch(url, {signal: AbortSignal.timeout(12000), headers: {accept: "*/*", "accept-encoding": "gzip"}, cf: {cacheEverything: true, cacheTtlByStatus: {"200-299": 60, "300-599": 0}}}); if (!r.ok) return null; const m = (await r.text()).trim(); if (m.length > 3e6 || !/^[{<]/.test(m)) return null; if (sarjBel.size < 60) sarjBel.set(url, {z: n, m}); return m; } catch (x) { return null; }
 }
+// Fransa'nın dosyası büyüktür (10 MB, sıkışık 2 MB): okunmadan, geldiği gibi akıtılır. Süre sınırı yalnız cevabın başlamasınadır
+async function sarjAk(url) {
+  const c = new AbortController(), z = setTimeout(() => c.abort(), 12000); let r;
+  try { r = await fetch(url, {signal: c.signal, headers: {accept: "text/csv", "accept-encoding": "gzip"}, cf: {cacheEverything: true, cacheTtlByStatus: {"200-299": 60, "300-599": 0}}}); } catch (x) { return null; } finally { clearTimeout(z); }
+  if (!r.ok || !r.body || !/^text\/csv/.test(r.headers.get("content-type") || "")) { if (r.body) await r.body.cancel(); return null; } return new Ham(r.body, r.headers.get("content-encoding"));
+}
 
 const IS = {
-  // u: ülke; DE ve NL'de p: en çok 8 istasyonun [enlem, boylam]'ı, FI'de i: en çok 8 resmî istasyon numarası. LT ve LU tek dosyadır, hangi istasyona bakıldığı hiç gelmez. Cevap: DE, NL, FI'de sırayla ham cevapların dizisi (alınamayan null), LT ve LU'da dosyanın kendisi
+  // u: ülke; DE ve NL'de p: en çok 8 istasyonun [enlem, boylam]'ı, FI'de i: en çok 8 resmî istasyon numarası. LT, LU ve FR tek dosyadır, hangi istasyona bakıldığı hiç gelmez. Cevap: DE, NL, FI'de sırayla ham cevapların dizisi (alınamayan null), LT, LU ve FR'de dosyanın kendisi
   async sarj(q, env, istek) {
     if (typeof q.u !== "string" || !Object.hasOwn(SARJ, q.u)) throw new Red(400, "u"); const k = SARJ[q.u]; let l = null;
     if (typeof k === "function") { l = q.u === "FI" ? q.i : q.p; if (!Array.isArray(l) || !l.length || l.length > 8) throw new Red(400, "p");
       l = l.map(p => { if (q.u === "FI") { if (typeof p !== "string" || !/^[\w.:*-]{1,80}$/.test(p)) throw new Red(400, "p"); return p; } if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) || p[0] < 45 || p[0] > 60 || p[1] < 0 || p[1] > 20) throw new Red(400, "p"); return p.map(v => Math.round(v * 1e5) / 1e5); }); }
-    await kota(env, istek, "sarj"); if (!l) { const m = await sarjAl(k); if (m === null) throw new Red(502, "servis"); return new Ham(m); }
+    await kota(env, istek, "sarj"); if (q.u === "FR") { const h = await sarjAk(k); if (!h) throw new Red(502, "servis"); return h; }
+    if (!l) { const m = await sarjAl(k); if (m === null) throw new Red(502, "servis"); return new Ham(m); }
     const o = await Promise.all(l.map(p => sarjAl(k(p)))); if (o.every(m => m === null)) throw new Red(502, "servis"); return new Ham("[" + o.map(m => m === null || m[0] !== "{" ? "null" : m).join(",") + "]"); },
   // Yazarken öneri: yalnız sokak ve adres. Yazıda bir yer adı geçiyorsa x, y, u, ad o yerindir ve 40 km çevresinde aranır; geçmiyorsa haritamızdaki bütün ülkelerde
   async sokak(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q); await kota(env, istek, "sokak"); const g = {type: "point", coordinates: [s.x, s.y]};
@@ -219,7 +227,7 @@ export async function temizle(env, simdi = Date.now()) {
 export default {
   async fetch(istek, env) {
     const kok = istek.headers.get("origin") || "", izin = (env.KOKEN || "").split(",").includes(kok), b = {"content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", vary: "Origin", ...(izin ? {"access-control-allow-origin": kok} : {})};
-    const cevap = (o, s = 200) => o instanceof Ham ? new Response(o.m, {status: s, headers: {...b, "content-type": "text/plain; charset=utf-8"}}) : new Response(JSON.stringify(o), {status: s, headers: b});
+    const cevap = (o, s = 200) => o instanceof Ham ? new Response(o.m, {status: s, headers: {...b, "content-type": "text/plain; charset=utf-8", ...(o.k ? {"content-encoding": o.k} : {})}}) : new Response(JSON.stringify(o), {status: s, headers: b});
     try {
       const yol = new URL(istek.url).pathname;
       if (istek.method === "GET" && yol === "/v1/sinir") return cevap(await sinir(env));

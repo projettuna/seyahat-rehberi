@@ -223,7 +223,7 @@ function iskele(p){let m=12,o="";const k=Math.cos(p[1]*Math.PI/180);if(Math.abs(
  (P||[]).forEach(x=>{if(x.z)bak(x.z[1]/100,x.z[2]/100,x.b*.5,()=>x.z[0])});SH.forEach(s=>{const q=A.as&&s.k>=A.s.length&&s.k<1e6?A.as[s.k-A.s.length]:null,z=q?[q[1],q[2]]:[A.d[2*A.s[s.k][1]],A.d[2*A.s[s.k][1]+1]];bak(z[0]/100,z[1]/100,6,()=>s.ad.replace(/ \(.*/,""))});return o}
 // kısa yolda 10 km'ye yuvarlamak yanıltır (Napoli–Capri: karada 2 km)
 const yuv=k=>nf(k<30?Math.max(1,Math.round(k)):Math.round(k/10)*10);
-const denK=k=>nf(k<9.95?Math.max(1,Math.round(k)):k<100?Math.round(k):Math.round(k/10)*10);
+const denK=k=>k<.95?nf(Math.max(.1,k),1):nf(k<9.95?Math.max(1,Math.round(k)):k<100?Math.round(k):Math.round(k/10)*10);
 function ferIc(){const l=gemi();if(R.fi!==P){R.fi=P;l.forEach(f=>{f.a=iskele(f.yol[0]);f.b=iskele(f.yol[f.yol.length-1])})}
  return`<b>${e(U.s_fer)}</b><ul class="y-fer">${l.map(f=>`<li>${e(f.a&&f.b&&f.a!==f.b?d(U.f_km,{a:f.a,b:f.b,k:denK(f.km)}):d(U.f_km0,{k:denK(f.km)}))}${f.bel?`. <strong>${e(U.f_bel)}</strong>`:""}${f.mev?`. <strong>${e(U.f_mev+(+S.tarih.slice(5,7)<6||+S.tarih.slice(5,7)>9?" "+U.f_mevd:""))}</strong>`:""}${f.sz?`. <strong>${e(d(f.sz[1]?U.f_sz:U.f_sz0,{a:gun(f.sz[0]),b:gun(f.sz[1]||f.sz[0])})+(sezonDisi(f.sz,S.tarih)?" "+U.f_mevd:""))}</strong>`:""}${f.bk&&S.tarih>=f.bk[0]&&S.tarih<=f.bk[1]?`. <strong>${e(d(U.f_bk,{t:gun(f.bk[0])}))}</strong>`:""}</li>`).join("")}</ul>${l.length>1?`<p>${e(d(U.f_cok,{n:nf(l.length)}))}</p>`:""}<p>${e(U.f_not)}${l.some(f=>f.from===f.to&&f.ek)?" "+e(U.f_ada):""}</p>`}
 const ferK=()=>{if(!gemi().length)return"";if(!P)yerYukle();return`<div class="y-box" id="y-fer">${ferIc()}</div>`};
@@ -301,12 +301,12 @@ const netKutu=()=>hazir===2?`<b>${e(U.n_ok)}</b><p>${e(U.n_ok2)}</p><details><su
 function netYaz(){const n=$("y-net");if(n){n.innerHTML=netKutu();n.className="y-box"+(hazir===2?" ok":"")}}
 function kaydet(){if(!("caches"in window)||!("serviceWorker"in navigator)){hazir=0;netYaz();return Promise.resolve()}if(hazir===1)return Promise.resolve();hazir=1;netYaz();
  // bölge dosyaları inmeden liste çıkarılmaz: internetsiz açılışta yol onlarla hesaplanır, durak dosyaları o yolunkiler olmalı
- return Promise.resolve(krSon).then(netYol).then(ny=>{const s={},kim=yolKim(),r=rotaKur()||R,DD=durakDosya(r).concat(karoDosya(),ny);[location.pathname].concat(DOSYA,YERD,DD,clDosya(r),Object.keys(V.u).map(c=>"/bayrak/"+c.toLowerCase()+".svg")).forEach(x=>s[x]=1);
+ return Promise.resolve(krSon).then(netYol).then(ny=>{const s={},kim=yolKim(),r=rotaKur()||R,DD=durakDosya(r).concat(karoDosya(),ny),DN=durakYan(DD);[location.pathname].concat(DOSYA,YERD,DD,DN,clDosya(r),Object.keys(V.u).map(c=>"/bayrak/"+c.toLowerCase()+".svg")).forEach(x=>s[x]=1);
  document.querySelectorAll("script[src],link[rel=stylesheet],link[rel=icon],link[rel=manifest]").forEach(x=>{const h=x.src||x.href;if(h.indexOf(location.origin)===0)s[h.slice(location.origin.length)]=1});
  try{performance.getEntriesByType("resource").forEach(x=>{if(x.name.indexOf(location.origin+"/")===0&&!/\/(uyarilar\.json|pdf\/|sw\.js)/.test(x.name))s[x.name.slice(location.origin.length)]=1})}catch(x){}
  const zor=[location.pathname].concat(DOSYA,DD);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>0);
  return navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(()=>navigator.serviceWorker.ready).then(()=>caches.open("vt-yol")).then(k=>Promise.all(Object.keys(s).map(x=>fetch(x,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return k.put(x,r)}).catch(()=>k.match(x).then(m=>{if(!m&&zor.indexOf(x)>=0)throw 1})))))
-  .then(()=>caches.open("vt-yol")).then(k=>k.keys().then(l=>Promise.all(l.map(q=>{const y=new URL(q.url).pathname;return(y.indexOf(DY)===0||y.indexOf(YAN)===0)&&DD.indexOf(y)<0||y.indexOf(CY)===0&&!s[y]?k.delete(q):0}))))
+  .then(()=>caches.open("vt-yol")).then(k=>k.keys().then(l=>Promise.all(l.map(q=>{const y=new URL(q.url).pathname;return(y.indexOf(DY)===0||y.indexOf(YAN)===0)&&DD.indexOf(y)<0&&DN.indexOf(y)<0||y.indexOf(CY)===0&&!s[y]?k.delete(q):0}))))
   .then(()=>{if(yolKim()!==kim){hazir=0;return kaydet()}hazir=2;try{localStorage.setItem("vt-yol-net",yerelGun())}catch(x){}netYaz()})}).catch(()=>{hazir=0;netYaz()})}
 function netBak(){if(!("caches"in window))return Promise.resolve();return caches.open("vt-yol").then(k=>Promise.all([location.pathname].concat(DOSYA,S.git?durakDosya(rotaKur()).concat(karoDosya()):[]).map(x=>k.match(x)))).then(r=>{hazir=r.every(Boolean)?2:0}).catch(()=>{hazir=0})}
 /* ---- çerçeve ---- */

@@ -237,6 +237,10 @@ def kapi(l):
 
 # yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar)
 DURAK = oku('veri/yol/durak/liste.json'); DURAK, DURAKO = DURAK['d'], DURAK['o']  # o: Overture kayıtları (overture-bagla.py)
+def durak_yok():
+    """durak.js durakYan'ın isteyebileceği yol dosyalarından var olmayanlar: telefonda boşuna istenmez"""
+    i = {k for a, b in (map(int, d.split('_')) for d in DURAK) for k in (f'y-{a//2*2}_{b//2*2}', f'n-a{a//2*2}_{b//2*2}')} | {'n-' + k for k in oku('veri/yol/ag.json')['kr']['l'].split()}
+    return sorted(k for k in i if not os.path.exists(f'{R}/veri/yol/durak/{k}.json'))
 def vize():
     """Pasaport → ağdaki ülkelerin vize durumu; biçim vize-harita.json ile aynı."""
     r = {}
@@ -275,7 +279,7 @@ for l in D11:
     V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, gv=giris(l), ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
-             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
+             dk=dict(k=DURAK, o=DURAKO, yok=durak_yok(), m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
              cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE anahtarlıdır, dosyaları yayında yazılır
     kv = V.pop('kv'); V = {**kaynaklar(l, V), 'kv': kv, 'kn': {a: kad(l, a) for a in ANLIK if kad(l, a) != a}}
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

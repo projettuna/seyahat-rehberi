@@ -17,4 +17,11 @@ UC=uclar(); h=[]
 for j,e in enumerate(AG['e']):
     v=YD.get(str(j)); h.append(int(max(80,round(95/(kk[j]/dd[j])*100))) if e[4]<2 and v and v[0] and dd[j]>0 and kk[j]>.5*v[1]/10*.5 else 0)
     if e[4]<2 and v and v[0]: g=sum(UC.get(j,(0,0))); e[2]=round(v[1]/10+g,1) if g or v[1]<100 else round(v[1]/10)
+from kaba import kaba
+KB=kaba(h)
+for j,r in KB.items():
+    v=YD.get(str(j)); gercek=v and v[0]
+    if r is None: h[j]=0 if gercek else 1900
+    else: h[j]=int(min(1900,max(80,round(r[1]*95/60*100)))); AG['e'][j][2]=AG['e'][j][2] if gercek else round(r[0],1)
+print('kaba kenar',len(KB),'yolu olmayan',sum(r is None for r in KB.values()))
 A={k:v for k,v in AG.items() if k not in('h','uc','kr')}; A['h']=h; A['uc']=[x for j,v in sorted(UC.items()) for x in(j,round(v[0]*10),round(v[1]*10))]; json.dump(A,open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':')); h=np.array(h); print((h>0).sum(),np.percentile(h[h>0],[5,25,50,75,95]))

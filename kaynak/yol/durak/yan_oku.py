@@ -8,4 +8,5 @@ def kenarlar(R):
         while i < len(e):
             a, b, km, u, _, g = e[i:i+6]; p, q = n[a]; c = [(p/1e4, q/1e4)]
             for k in range(i+6, i+6+2*g, 2): p += e[k]*10; q += e[k+1]*10; c.append((p/1e4, q/1e4))
-            c.append((n[b][0]/1e4, n[b][1]/1e4)); yield dict(ad=ad, i=j, bolge=f'{int(c[0][1]//6*6)}_{int(c[0][0]//8*8)}', u=u, km=km/100, c=c); i += 6+2*g; j += 1
+            c.append((n[b][0]/1e4, n[b][1]/1e4)); i += 6+2*g; j += 1
+            if u: yield dict(ad=ad, i=j-1, bolge=f'{int(c[0][1]//6*6)}_{int(c[0][0]//8*8)}', u=u, km=km/100, c=c)  # ülkesi 0 olan araba feribotudur, yola oturtulmaz

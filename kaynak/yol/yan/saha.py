@@ -26,3 +26,11 @@ def yerler(A):
     for u,l in J('yer.json')['u'].items():
         for z in l: L.append((u,z[0],z[1]/100,z[2]/100,z[4],-1,(z[6]/100,z[7]/100) if len(z)>6 else None))
     return L
+def iskeleler(A):
+    """Feribot iskeleleri, yerlerin ardına eklenir: (ülke, 'iskele', boylam, enlem, 0, düğüm sırası, None). Kareler her iskeleyi gerçek yola bağlar (K.y'de x -9998), yoksa feribottan inen araç ada.json'un kaba yolunun ucuna kadar gider"""
+    d,e=A['d'],A['e']; ul={}; fer=set()
+    for q in e:
+        for n in q[:2]:
+            if q[4] in (2,5,6): fer.add(n)
+            elif q[4]<2 and A['u'][q[3]] in UK: ul.setdefault(n,A['u'][q[3]])
+    return [(ul[n],'iskele',d[2*n]/100,d[2*n+1]/100,0,n,None) for n in sorted(fer) if n in ul]

@@ -1437,7 +1437,7 @@
 "We have no motorcycle speed limits yet": "Non abbiamo ancora i limiti di velocità per le moto",
 "Follow the road signs.": "Seguite i cartelli stradali.",
 "Road charge": "Pedaggio",
-"Vignette needed, {g}-day price {p}": "Serve la vignetta, {p} per {g} giorni",
+"Vignette needed, {g}-day price {p}": "Serve la vignetta, {p} per {g} {g|giorno|giorni}",
 "Vignette needed": "Serve la vignetta",
 "Some sections are tolled": "Alcuni tratti sono a pagamento",
 "To pay on this route": "Da pagare su questo percorso",
@@ -1500,7 +1500,7 @@
 "One way.": "Sola andata.",
 "{l} litres of petrol": "{l} litri di benzina",
 "{l} litres of diesel": "{l} litri di diesel",
-"{g}-day vignette": "Vignetta da {g} giorni",
+"{g}-day vignette": "Vignetta da {g} {g|giorno|giorni}",
 "fuel in {u}": "carburante ({u})",
 "vignette for {u}": "vignetta ({u})",
 "motorway tolls in {u}": "pedaggi autostradali ({u})",
@@ -2030,5 +2030,12 @@
 "Vehicles with xenon or LED lights do not need spare bulbs.": "I veicoli con luci allo xeno o a LED non hanno bisogno di lampadine di ricambio.",
 "Winter tyres are not compulsory, but you can be fined if you hold up traffic on summer tyres in wintry conditions. Where a sign requires snow chains, you must fit them.": "Gli pneumatici invernali non sono obbligatori, ma si rischia una multa se si intralcia il traffico con pneumatici estivi in condizioni invernali. Se un segnale impone le catene, dovete montarle.",
 "With under one year's experience, or under the age of 24: 70 outside towns, 100 on motorways.": "Con meno di un anno di patente, o sotto i 24 anni: 70 fuori città, 100 in autostrada.",
-"€300–600 and a 60-day driving ban": "300–600 € e 60 giorni di divieto di guida"
+"€300–600 and a 60-day driving ban": "300–600 € e 60 giorni di divieto di guida",
+"{u}: border insurance": "{u}: assicurazione di frontiera",
+"Anyone who gets out of the vehicle outside a town must wear a vest.": "Chi scende dal veicolo fuori città deve indossare un giubbotto.",
+"On a motorcycle, a helmet is the only compulsory item.": "In moto è obbligatorio solo il casco.",
+"A reflective vest is recommended.": "È consigliato un giubbotto riflettente.",
+"A first-aid kit and fire extinguisher are compulsory only in Belgian-registered vehicles.": "Kit di pronto soccorso ed estintore sono obbligatori solo nei veicoli immatricolati in Belgio.",
+"Motorcyclists must also wear gloves, a long-sleeved jacket, long trousers and boots that cover the ankles.": "In moto sono obbligatori anche guanti, giacca a maniche lunghe, pantaloni lunghi e stivali che coprono le caviglie.",
+"Holders of a valid Schengen visa or a valid visa of the United States, the United Kingdom, Canada, Australia, Japan, New Zealand or Ireland can enter without a Montenegrin visa and stay up to 30 days. A residence permit of one of these countries is accepted too. If the visa or permit expires earlier, you must leave by that day.": "Con un visto Schengen valido o un visto valido di Stati Uniti, Regno Unito, Canada, Australia, Giappone, Nuova Zelanda o Irlanda potete entrare senza visto montenegrino e restare al massimo 30 giorni. È accettato anche un permesso di soggiorno di uno di questi paesi. Se il visto o il permesso scade prima, dovete uscire entro quel giorno."
 }

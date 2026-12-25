@@ -48,6 +48,8 @@ par += [([(22.88, 43.99), (22.9486, 44.0047)], 'BG', 0), ([(22.9486, 44.0047), (
         ([(9.5167, 47.1337), (9.505, 47.135)], 'LI', 1), ([(9.505, 47.135), (9.49, 47.137)], 'CH', 1),
         # Pelješac Köprüsü (2022): Dubrovnik'e Bosna-Hersek'e girmeden; Natural Earth'te eksik iki Romanya yolu (E58–E583, DN1C)
         ([(17.52, 42.95), (17.535, 42.925), (17.55, 42.90), (17.64, 42.85), (17.71, 42.84)], 'HR', 1),
+        # Pozantı'da Ankara otoyolu (O-21) ile Tarsus otoyolu arasındaki bir kilometrelik boşluk; Andorra–Barselona yolu (N-260, La Seu d'Urgell–Puigcerdà)
+        ([(34.859, 37.452), (34.863, 37.44)], 'TR', 0), ([(-.39, 39.49), (-.37, 39.5)], 'ES', 0), ([(1.44, 42.35), (1.65, 42.37), (1.78, 42.372), (1.923, 42.373)], 'ES', 1),
         ([(27.59, 47.16), (27.01, 47.21), (26.91, 47.43), (26.66, 47.74)], 'RO', 1), ([(23.58, 47.65), (23.28, 47.75), (22.88, 47.79)], 'RO', 1)]
 # 2) düğümler: uçlar, kesişimler ve 3 km içinde başka yola bakan boş uçların o yoldaki izdüşümü
 L = [LineString(c) for c, _, _ in par]; TL = STRtree(L); kes = collections.defaultdict(set); ek = []
@@ -72,6 +74,20 @@ for k, g in enumerate(L):
         for d, q, m in sorted(en)[:2 if r == 3 else 1]:
             kes[m].add(q)
             if q != p: ek.append(([p, q], par[m][1], 1))
+# şehir, kendi ülkesindeki en yakın yolun ona en yakın noktasına bağlanır
+SN = {}
+for f in oku('ne_10m_populated_places'):
+    x, y = f['geometry']['coordinates'][:2]; pt = Point(x, y); p = f['properties']
+    i = 'XK' if p['ADM0_A3'] == 'KOS' else 'CY' if p['ADM0_A3'] in ('CYN', 'CYP') else p['ISO_A2']
+    if i not in P or i == 'VA' or not KUTU.contains(pt): continue
+    en = []
+    for m in TL.query(pt.buffer(.7)):
+        if par[m][2] < 2 and par[m][1] == i: q = yv(L[m].interpolate(L[m].project(pt)).coords[0]); en.append((km((x, y), q), q, m))
+    if en and min(en)[0] <= 40:
+        d, q, m = min(en); u_ = min((par[m][0][0], par[m][0][-1], *kes[m]), key=lambda z: km(z, q))
+        if km(u_, q) < 1.5: q = u_
+        else: kes[m].add(q)
+        SN[x, y] = (d, q)
 kenar = []
 for k, (c, i, t) in enumerate(par):
     g = L[k]; o = sorted({(g.project(Point(p)), p) for p in kes[k]} | {(0, c[0]), (g.length, c[-1])}); v = [(g.project(Point(p)), p) for p in c]
@@ -85,12 +101,6 @@ def bag(c, i, t):
     if a == b: return
     e = [a, b, uz(c), i, t, c]; G[a].append(e); G[b].append(e)
 for e in kenar: bag(*e)
-hucre = collections.defaultdict(list)
-for n in G: hucre[int(n[0]*20), int(n[1]*20)].append(n)
-def yakin(p, r):
-    m = int(r/2)+2 if r > 3 else 1
-    return sorted((km(p, n), n) for a in range(-m, m+1) for b in range(-m, m+1) for n in hucre.get((int(p[0]*20)+a, int(p[1]*20)+b), ()) if n != p)
-def yer(n): return next((e[3] for e in G[n] if e[3]), '')
 # 3) şehirler
 S = []
 for f in oku('ne_10m_populated_places'):
@@ -99,9 +109,8 @@ for f in oku('ne_10m_populated_places'):
     # ülke, şehrin kendi kaydından: sınır şehirleri (Basel, Yergöğü) en yakın yola göre komşuya yazılmasın. Vatikan'a araçla gidilmez, Roma yeter
     i = 'XK' if p['ADM0_A3'] == 'KOS' else 'CY' if p['ADM0_A3'] in ('CYN', 'CYP') else p['ISO_A2']
     if i not in P or i == 'VA': continue
-    y_ = [q for q in yakin((x, y), 40) if any(e[4] < 2 and e[3] == i for e in G[q[1]])]
-    if not y_: continue
-    S.append([i, p, (round(x, 2), round(y, 2)), y_[0][1], y_[0][0]])
+    if (x, y) not in SN: continue
+    S.append([i, p, (round(x, 2), round(y, 2)), SN[x, y][1], SN[x, y][0]])
 sehir = {s[3] for s in S}
 # 4) iki komşulu ara düğümleri erit (aynı ülke, aynı tür)
 for n in list(G):
@@ -146,6 +155,11 @@ for e in sorted(E.values(), key=lambda e: (no[e[0]], no[e[1]])):
     mx, my = (e[0][0]+e[1][0])/2, (e[0][1]+e[1][1])/2
     if e[3] == 'DE' and 7.64 < mx < 7.67 and 47.55 < my < 47.57: e[3] = 'CH'
     sat.append([no[e[0]], no[e[1]], round(e[2], 1) if e[2] < 10 else round(e[2]), UL.index(e[3]), e[4], d])
+# en yakın yolu ana ağa bağlı olmayan şehir, ana ağın kendi ülkesindeki en yakın düğümüne bağlanır
+for s_ in S:
+    if s_[3] not in no:
+        o = sorted((km(s_[2], n), n) for n in en if any(e[4] < 2 and e[3] == s_[0] for e in G[n]))
+        if o and o[0][0] <= 40: s_[3], s_[4] = o[0][1], o[0][0]
 atla = [s for s in S if s[3] not in no]
 S = [s for s in S if s[3] in no]
 S.sort(key=lambda s: -s[1]['POP_MAX'])

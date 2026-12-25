@@ -127,8 +127,12 @@
   },
   "kontrol": "2026-12-25",
   "metin": {
-   "tr": "Bu malzemeler otomobil içindir; iki tekerlekli motosiklette aranmaz. Şehir dışında araçtan inen herkes yelek giyer.",
-   "en": "These items are for cars; two-wheeled motorcycles do not need them. Anyone who gets out of the vehicle outside a town must wear a vest."
+   "tr": "Şehir dışında araçtan inen herkes yelek giyer.",
+   "en": "Anyone who gets out of the vehicle outside a town must wear a vest."
+  },
+  "metin_moto": {
+   "tr": "Motosiklette kask dışında malzeme zorunlu değil.",
+   "en": "On a motorcycle, a helmet is the only compulsory item."
   }
  },
  "alkol": {

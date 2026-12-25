@@ -2,8 +2,8 @@
 // yol noktasının üçüncü sayısı 1 ise öncekiyle arası denizdir (feribot), çizgi oradan yeniden başlar; feribot[].from/to: iki yakanın ülkesi
 // yolBul(ag, başlangıç düğümü, bitiş düğümü, kaçınılacak ülkeler) → {km, feribot, ulke:[{i,km,yol:[[x,y]…]}], sinir:[[x,y]…], kenar:[[ağ kenarının sırası, çizim yönünde mi]…]} | null
 function agHazir(A){var n=A.d.length/2,k=[],i;for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
-// A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot, hiç kullanılmaz
-// A.h[kenar]: hızı bilinen yolun km başına maliyeti (Azor, Madeira, İzlanda, Faroe, Man, Manş Adaları)
+// A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot ya da yerine gerçek yolları konmuş ada yolu (ada/buyuk.json), hiç kullanılmaz
+// A.h[kenar]: hızı bilinen yolun km başına maliyeti (Azor, Madeira, İzlanda, Faroe, Man, Manş Adaları, buyuk.json'daki adalar)
 // A.sz[kenar]: [ilk gün, son gün ya da 0] kışın duran hattın sezonu; A.gun (yola çıkış günü) bunun dışındaysa hat yalnız başka yol yoksa kullanılır
 // sezonDisi: verilen gün hattın sezonunda değil
 function sezonDisi(z,g){return!!(z&&g&&(g<z[0]||z[1]&&g>z[1]))}
@@ -39,7 +39,7 @@ function yolHes(A,s,t,kac,ana){
 // yakinYol: noktaya (derece*100) o ülkedeki en yakın yol → {km, j: kenar, t: kenardaki yeri 0-1, p: izdüşüm, s: kaçıncı parça}
 function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),en=null,m=1e18;
   if(!A.g)A.g=[];
-  for(var j=0;j<A.e.length;j++){var e=A.e[j];if(e[3]!==c||e[4]>=2||suz&&!suz(j))continue;var g=A.g[j];
+  for(var j=0;j<A.e.length;j++){var e=A.e[j];if(e[3]!==c||e[4]>=2||A.kap&&A.kap[j]||suz&&!suz(j))continue;var g=A.g[j];
     if(!g){var a0=A.d[2*e[0]],b0=A.d[2*e[0]+1];g=[a0,b0];for(var i=0;i<e[5].length;i+=2){a0+=e[5][i];b0+=e[5][i+1];g.push(a0,b0)}g.push(A.d[2*e[1]],A.d[2*e[1]+1]);A.g[j]=g}
     for(i=2;i<g.length;i+=2){var ax=(g[i-2]-x)*k,ay=g[i-1]-y,dx=(g[i]-g[i-2])*k,dy=g[i+1]-g[i-1],q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,z=(ax+t*dx)*(ax+t*dx)+(ay+t*dy)*(ay+t*dy);
       if(z<=m+1e-9){m=z;en={j:j,s:i,t:t,p:[g[i-2]+t*(g[i]-g[i-2]),g[i-1]+t*dy]}}}}

@@ -3,12 +3,13 @@
 `ag.json` (Natural Earth) adaları, Monako'yu ve Kıbrıs'ı içermez. `ada.json` onları ayrı bir ek olarak taşır; sayfa yüklenirken ağın sonuna eklenir (`rota.js`, `adaEkle`). `ag.json` yeniden numaralanmaz, çünkü durak ve yol çalışması verileri kenar sırasına bağlıdır.
 
 ## Üretme sırası
+0. (büyük adalar değişecekse) `python3 kaynak/yol/ada/buyuk.py <ham.json> <yeni ham.json> veri/yol/yer.json`
 1. `node kaynak/yol/ada/uret.js . <ham.json>` → `veri/yol/ada.json`. `ag.json` her değiştiğinde yeniden koşulur; koşulmazsa sayfa eki yok sayar, `yol-test.js` kırmızı olur.
 2. `python3 kaynak/yol/harita.py . <Natural Earth klasörü>` → `veri/yol/harita.json`
 3. `node kaynak/yol/yer-uret.js . <cities500.json> <admin1.json>` → `veri/yol/yer.json`
 4. `python3 kaynak/araclar/yol.py .`
 
-`ham.json` 31 MB'tır, depoda değildir: `/mnt/project-files/devir/yoldayiz-ada/ham-kuzey.json.gz` (geçerli olan: `ham-azor-madeira.json.gz`'ye sırayla yeni `atlantik.py`, `insaat.py` ve `kuzey.py` uygulanmış hâli; eski `ham.json.gz`'ye `atlantik.py` uygulanmış hâli, hızlarla). Overture Maps 2026-12-16 ulaşım verisinden ada kesitleri; feribotların araba bilgisi OpenStreetMap etiketlerinden (`motor_vehicle`, `motorcar`). Çıkaran betikler aynı klasörde (`kur2.py`, `bag.py`, `ag1.py`, `feri*.py`, `et2.py`, `etiket.py`).
+`ham.json` açılınca yaklaşık 100 MB'tır, depoda değildir: `/mnt/project-files/devir/yoldayiz-ada/ham-hepsi.json.gz` (geçerli olan; eski `ham.json.gz`'ye sırayla `atlantik.py`, `insaat.py`, `kuzey.py` ve `buyuk.py` uygulanmış hâli). Overture Maps 2026-12-16 ulaşım verisinden ada kesitleri; feribotların araba bilgisi OpenStreetMap etiketlerinden (`motor_vehicle`, `motorcar`). Çıkaran betikler aynı klasörde (`kur2.py`, `bag.py`, `ag1.py`, `feri*.py`, `et2.py`, `etiket.py`).
 
 ## Dosyalar
 - `adlar.json`: ada ve şehirlerin 11 dilde adı (Wikidata, CC0; yaygın olmayan biçimler elle düzeltildi) ve ana yerleşimin yeri.
@@ -27,6 +28,8 @@
 
 Yıl boyu işleyen uzun hatlar (25.12.2026, işletmeci ya da sefer sitesi): Kiel–Oslo, Kopenhag–Oslo, Newcastle–IJmuiden, Dublin–Cherbourg, Rosslare–Cherbourg, Rosslare–Dunkirk, Rosslare–Bilbao, Portsmouth–Saint-Malo, Civitavecchia–Barselona, Ancona–Durrës, Travemünde–Trelleborg, Malmö ve Liepāja, Paldiski–Kapellskär, Mersin–Gazimağusa, Pire–Kalimnos ve Pire–Kos. Nynäshamn–Gdańsk eklenmedi: sefer günleri kaynakta çelişkili. Karadan ya da kısa feribotla yol varsa sayfa yine onu gösterir; uzun hat, ara ülke "atla" ile çıkarılınca kullanılır.
 
+Büyük adalara eklenen yıl boyu, araba alan hatlar (25.12.2026): Pire–Kandiye (ferryhopper.com, gtp.gr), Livorno–Olbia (grimaldi-lines.com, ferryhopper.com), Barselona–İbiza (ferryhopper.com, directferries.com).
+
 `TIP5`: ziyaretçi arabası almadığı görülen ya da aldığı doğrulanamayan hatlar. Bodrum–Kos burada: iki sefer sitesi "araba alınmaz", bilet acentesi "genelde olmuyor, araçlı feribot Çeşme–Sakız ve Ayvalık–Midilli'dir" yazıyor; işletmecinin kendi sayfası bulunamadı. Marmaris–Rodos, Kuşadası–Sisam, Turgutreis–Kos ve Fethiye–Rodos yalnız yolcu taşır, listede yoktur. Rota tip 5'i yalnız başka yol yoksa kullanır, sayfa "araba aldığını doğrulayamadık" yazar.
 
 Sayfa sefer günü, fiyat ve araç kuralı yazmaz; şirkete sordurur. Pire–Limasol yalnız mayıs sonundan eylül başına kadar çalışır.
@@ -40,9 +43,14 @@ Feribotlar (Atlânticoline): Mavi (Horta–Madalena) ve Yeşil (Horta–São Roq
 `BAKIM`: duyurulmuş sefer durması. Funchal–Porto Santo (Lobo Marinho) 4 Ocak 2027'den yaklaşık altı hafta yok (dnoticias.pt, 11.12.2026); kayıt 28 Şubat'ta kendiliğinden susar. Bakım her ocakta olur, aralıkta yeniden bakılır.
 Ada yolunda sayfa Portekiz'in paralı otoyol, Easytoll ve Lizbon bölgesi bilgisini göstermez (`sayfa.js`, `ptAda`): adalarda ücretli yol yok (RAC, azoresgetaways.com).
 
+## Büyük adalar ve Kanaryalar (25.12.2026)
+Girit, Midilli, Rodos, Sardinya, Sicilya, Korsika, Mayorka, İbiza, Malta ve Gotland ana ağda birkaç çizgiydi (Girit 5, Mayorka 8 kenar); köyler arası mesafe ortanca %11-57 yanlıştı. Tenerife, Gran Canaria, Lanzarote, Fuerteventura, La Palma, Menorka ve Elba'da ise rota kısa ama yavaş dağ yolunu seçiyordu.
+`buyuk.py`, `buyuk.json`'daki kutularda listedeki her iki yer arasındaki en hızlı yolu alır (hız `atlantik.py` ile aynı). `uret.js` ana ağın o kutudaki kaba yollarını `kap` ile kapatır, şehir ve iskeleleri gerçek yola bağlar; "uzak bağ" satırı, ana ağdaki feribot çizgisinin gerçek limandan uzakta bittiği yerdir (Midilli 12 ve 10 km, Rodos 19, Mayorka 12, Palermo 6): feribotla gelen yolda bu kadar düz çizgi vardır. Kutuya ada eklemek yeter; altıncı değer 1 ise adanın ham.json'daki eski kesiti atılır.
+Denetim: 3.264 rastgele yol, açık verinin en hızlı yoluyla: on adada ortanca %0,2-0,6 (Girit %1,5), Kanaryalar, Menorka ve Elba'da %0,7-2,1. Farkı %15'i aşanlar %0-4, Elba'da %8. Girit ve Tenerife'deki farkın bir kısmı ölçümden: karşılaştırma ağı yapımı süren yolları açık sayıyordu, veri saymıyor (Hanya-Kandiye 140 km). TomTom'la 80 yolda (sekiz ada, yalnız kontrol) ortanca fark %0,3-5,9; önce %3-19 idi. Kalan büyük farklar süresi yakın iki güzergâhtır (Maspalomas-Tejeda 79 ya da 49 km); en çok La Palma'da.
+
 ## İzlanda, Faroe, Man, Jersey, Guernsey (25.12.2026)
 `kuzey.py` beş yerin yollarını (ana yolların hepsi, her iki yerleşim arasındaki en hızlı yol, her yolun hızı) ve 23 feribot hattını Overture'dan alıp ham veriye ekler. Hız sınırı ve kaplama yolun parçası parçası okunur; İzlanda'da çakıl 50 km/sa sayılır, F yolları ve toprak yaylalar (`YAYLA`) yalnız tek yolsa alınır. Yapımı süren yol alınmaz.
-Sıra: `atlantik.py` → `insaat.py` → `kuzey.py` → `ada/uret.js` → `yer-uret.js` → `yol.py`.
+Sıra: `atlantik.py` → `insaat.py` → `kuzey.py` → `buyuk.py` → `ada/uret.js` → `yer-uret.js` → `yol.py`.
 Karşılaştırma: 230 rastgele çiftte TomTom'a göre ortanca fark (iki ayrı örnek) İzlanda %0,5, Faroe %0,8, Man %1–3, Jersey %3–6, Guernsey %6–9 (Manş Adaları'nda yollar kısa, fark genelde 1 km'nin altında, dar ara yol seçiminden). TomTom sonucu siteye yazılmaz. İzlanda'da büyük farklar aynı süreli iki yoldan birinin seçilmesidir.
 
 `insaat.py`: ilk ham veride Overture'ın "is_under_construction" işaretli yolları açıkmış gibi duruyordu (Rogfast tüneli, Lefkoşa–Trodos otoyolu, Tenerife ve Gran Canaria tünelleri, Kınık–Kalkan). 94 km çıkarıldı, uçlar bugün açık olan yollardan bağlandı. Kvitsøy'a artık Mekjarvik feribotuyla gidilir. Polonya'daki 812 genişletme olduğu için kaldı. Overture yenilenince betik yeniden koşulur.
@@ -57,6 +65,8 @@ Feribot kaynakları (işletmeci sayfası ya da tarifesi, 25.12.2026):
 Mevsimlik hatlar `uret.js` `SEZON` içindedir: rota sezon dışında başka yol varsa o hattı seçmez, sayfa sezonu yazar. **Yenileme:** Dublin–Man'ın 2027 sonu ve üç hattın 2028 sezonu duyurulunca (sonbahar 2027).
 
 ## Bilinen eksikler
+- ANAKARA: köy ve kasaba arası kısa yollar (15-110 km) seyrek ağ yüzünden bölgeye göre ortanca %8-33 yanlış; şehirler arası %5-8 kısa. Ölçüm ve seçenekler: `/mnt/project-files/devir/yoldayiz-anakara-devir.md`.
+- Krk ve karşısındaki kıyı arası yollar ortanca %13 yanlış; sebebi anakara tarafındaki seyrek ağ.
 - Azor ve Madeira'ya dışarıdan, Helgoland ve Christiansø'ya hiç araba feribotu yok: açık mesaj çıkar.
 - São Miguel–Santa Maria (Isabel C, araba ve en çok 16 yolcu) yalnız 2 Temmuz–1 Ekim 2026'da denendi; 2027 seferi duyurulmadı, ağda yok. Haziran 2027'de yeniden bakılır.
 - Azor ve Madeira'nın bölgesel tavan yakıt fiyatı tutulmaz; sayfa Portekiz ortalamasını gösterir ve adada farklı olduğunu yazar.

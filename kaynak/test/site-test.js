@@ -189,6 +189,22 @@ async function ozellikler(b){
     await p.setViewportSize(vp);
     return kotu.length?kotu.join('\n'):true;
   });
+  await dene('Menü','Tasarım','Telefonda her özellik en çok iki dokunuşta: menüde ya da menüdeki bir bölümün içinde; Yoldayız ana sayfanın ilk ekranında',async()=>{
+    const kotu=[];const vp=p.viewportSize();await p.setViewportSize({width:390,height:844});
+    for(const l of ALL){
+      await p.goto(BASE+'/'+l+'/');
+      const y=await p.evaluate(()=>{const a=document.querySelector('.gdyol a');return a?Math.round(a.getBoundingClientRect().bottom+scrollY):9999;});
+      if(y>844)kotu.push(`${l}: Yoldayız düğmesi ilk ekranda değil (${y} px)`);
+      await p.click('#hburger');
+      const x=await p.evaluate(()=>{const m=new Set([...document.querySelectorAll('#menu a')].filter(a=>a.offsetWidth).map(a=>a.pathname.split('/')[2]));
+        const yok=ARAC3.map(a=>a[0]).filter(k=>!m.has(k));
+        for(const f of Object.values(INV)){if(!isLive(f)||(trOnly(f)&&RS.from!=='TR'))continue;const k=(featLink(f)||'').replace(/^#/,'');if(!m.has(k)&&!(LOC[f.k]&&m.has(LOC[f.k].s.id)))yok.push(k);}
+        const e=document.getElementById('menu');return {yok,tasan:e.scrollWidth>e.clientWidth+1};});
+      if(x.yok.length||x.tasan)kotu.push(`${l}: menüden ulaşılamıyor ${x.yok.join(', ')}${x.tasan?' · menü taşıyor':''}`);
+    }
+    await p.setViewportSize(vp);
+    return kotu.length?kotu.join('\n'):true;
+  });
   // Yönlendirmeler
   await dene('Yönlendirme','SEO','Kök adres bir dil sayfasına gidiyor, eski #bölüm bağlantıları çalışıyor, olmayan sayfa 404 gösteriyor',async()=>{
     await p.goto(BASE+'/');await bekle(800);const t=await p.evaluate(()=>document.body.innerText.length);if(t<50&&!/\/[a-z]{2}\//.test(p.url()))return 'Kök adres boş';

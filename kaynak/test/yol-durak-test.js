@@ -3,11 +3,11 @@
 const {chromium} = require("playwright"), {bolum, karo} = require("./yol-ortak.js"), http = require("http"), fs = require("fs"), os = require("os"), path = require("path");
 const KOK = path.resolve(__dirname, "../.."), SIRA = "tr,en,de,fr,nl,es,it,ru,ar,zh,ja".split(","), DILLER = (process.env.DILLER || SIRA.join()).split(",");
 const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json"};
-let acik = true; const hata = [], oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8"));
+let acik = true, yavas = 0; const hata = [], oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8"));
 const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { if (!acik) return q.socket.destroy();
   let f = path.join(KOK, decodeURIComponent(q.url.split("?")[0])); if (f.startsWith(KOK) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
   if (!f.startsWith(KOK) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); }
-  a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"}); fs.createReadStream(f).pipe(a); }).listen(0, () => r(s)); });
+  a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"}); setTimeout(() => fs.createReadStream(f).pipe(a), q.url.includes("/yol/yan/") ? yavas : 0); }).listen(0, () => r(s)); });
 const AG = oku("veri/yol/ag.json"), sehir = (L, k) => { const x = AG.s.find(s => [].concat(s[3])[1] === k || [].concat(s[3])[0] === k); return [].concat(x[3])[SIRA.indexOf(L)] || [].concat(x[3])[0]; };
 const hazirla = async (p, base, L) => { await p.goto(base + "/" + L + "/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:20000}); await p.click('[data-cz="0"]', {timeout:1500}).catch(() => {}); };
 const yaz = async (p, alan, ad) => { await p.focus(alan); await p.fill(alan, ""); await p.keyboard.type(ad, {delay:5}); await p.waitForTimeout(300); await p.keyboard.press("Enter"); };
@@ -86,6 +86,13 @@ const hepsi = async p => { for (let i = 0; i < 60 && await p.$("[data-r=cok]"); 
     try { let c = await karo(await chromium.launchPersistentContext(d, o)), p = await c.newPage(); await hazirla(p, BASE, "tr"); await rota(p, "tr", "Istanbul", "Alexandroupoli", {pas:"TR"}); await p.waitForFunction(() => vtYol.durum().hazir === 2, null, {timeout:60000}); await c.close(); acik = false;
       c = await karo(await chromium.launchPersistentContext(d, o)); p = await c.newPage(); p.on("pageerror", e => ek("JS hatası " + e.message)); await c.setOffline(true); await p.goto(BASE + "/tr/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:15000});
       await p.click("#ym-devam button"); await bolum(p, "r"); await p.waitForSelector("#yr-l", {timeout:15000}); await p.click("[data-yr-tur=f]"); if ((await p.$$("#yr-l li")).length < 8) ek("yakıt listesi açılmadı"); await p.click("[data-r=konum]"); await p.waitForTimeout(500); await p.click("[data-r=kal]"); await p.click("[data-yr-kal=l]"); if (!(await p.$$("#yd .yr-l li")).length) ek("en yakın lastikçi çıkmadı"); await c.close();
+    } catch (e) { ek(e.message.split("\n")[0]); } fs.rmSync(d, {recursive:true, force:true}); }
+  // Yavaş ağ (25.12): bölge dosyaları 8 saniyeden geç inerse de yol gerçek yollardan yeniden çizilir ve kayıt internetsiz açılınca duraklar çıkar (yalnız yerelde)
+  if (s) { acik = true; const d = fs.mkdtempSync(path.join(os.tmpdir(), "yavas-")), o = {viewport:{width:390, height:844}, locale:"tr", serviceWorkers:"allow"}, ek = m => hata.push("yavaş ağ: " + m);
+    try { let c = await karo(await chromium.launchPersistentContext(d, o)), p = await c.newPage(); await hazirla(p, BASE, "tr"); yavas = 11000;
+      await yaz(p, "#ym-a", sehir("tr", "Istanbul")); await yaz(p, "#ym-b", sehir("tr", "Alexandroupoli")); await p.click("#ym-git"); await p.waitForSelector("#yd[open]", {timeout:20000}); const ilk = await p.evaluate(() => vtYol.durum().R.kenar.length);
+      await p.waitForFunction(() => vtYol.durum().hazir === 2, null, {timeout:90000}); if (await p.evaluate(() => vtYol.durum().R.kenar.length) === ilk) ek("geç inen yollarla yeniden çizilmedi"); await c.close(); acik = false; yavas = 0;
+      c = await karo(await chromium.launchPersistentContext(d, o)); p = await c.newPage(); await c.setOffline(true); await p.goto(BASE + "/tr/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:15000}); await p.click("#ym-devam button"); await bolum(p, "r"); await p.waitForSelector("#yr-l", {timeout:15000}); await c.close();
     } catch (e) { ek(e.message.split("\n")[0]); } fs.rmSync(d, {recursive:true, force:true}); }
   if (s) s.close(); if (hata.length) { console.log("Yol durakları testi: " + hata.length + " hata"); hata.forEach(h => console.log("- " + h)); process.exit(1); } console.log("Yol durakları testi temiz (" + DILLER.length + " dil, internetsiz açılış dahil)"); process.exit(0);
 })();

@@ -43,3 +43,4 @@ python3 kaynak/yol/calisma-guncelle.py            # yol çalışmaları (ağ ger
 - Süresi yakın iki yoldan hızlısı seçilir: İzmir–Edirne İstanbul üzerinden 714 km çıkar, Çanakkale üzerinden 555 km yalnız ~10 dakika uzundur. Kısa yolu kayıran maliyet 340 yolda denendi (25.12.2026), TomTom'a yaklaştırmadı, eklenmedi.
 - Ana ağdan kasaba yoluna her geçiş 0,3 km sayılır (`rota.js`, `A.bd`): aynı uzunluktaki kavşak kolu için otoyoldan çıkılmaz; çıkılırsa oradaki dinlenme tesisi listeden düşer.
 - Durak dosyaları ~100 MB'dir (yarısına yakını adsız otopark). Site paketinin sınırı 1.020 MB: yer daralırsa önce adsız otoparklar azaltılır.
+- Kareler ağa hep aynı sırayla eklenir (`sayfa.js`, `krKat`): iki karede de duran yolun hangi dosyadan okunacağı sıraya bağlıdır. İnternetsiz kayıtta durak dosyaları baştan kurulan ağdan bulunur (`netYol`).

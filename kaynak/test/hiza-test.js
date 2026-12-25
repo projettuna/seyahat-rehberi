@@ -4,6 +4,7 @@
 //  1) ortalı kardeşler arasında bir yana yapışık kutu   2) aynı satırda alt kenarı tutmayan form kutuları
 //  3) tek satır yazısı olan, ekran boyunca uzayan düğme  4) sayfa kenarından içeride başlayan bölüm
 //  5) yanındaki yazıyla aynı hizada olmayan bayrak       6) yatay taşma, sayfa içinde ikinci büyük kaydırma alanı
+//  7) zemini sayfanınkinden farklı modül (açık ve koyu tema)  8) zeminiyle aynı renkte, görünmeyen düğme simgesi  9) kenar çizgisine yapışan yazı (Arapçada sağ)
 // Yerel: python3 -m http.server 8765 & node kaynak/test/hiza-test.js   Canlı: BASE=https://verotrip.com …   DILLER=tr SAYFALAR=ulke-de,esim
 const {chromium} = require("playwright");
 const BASE = (process.env.BASE || "http://localhost:8765").replace(/\/$/, ""), DILLER = (process.env.DILLER || "tr,de,ar").split(","), EN = [1024, 1366, 1920];
@@ -14,6 +15,13 @@ const ac = () => { const d = [document, ...[...document.querySelectorAll("iframe
   for (const x of d) { x.querySelectorAll("details:not([open])").forEach(e => { if (!e.closest(".top,.foot")) e.open = true; });
     x.querySelectorAll("button[aria-expanded=false][aria-controls]").forEach(b => { if (b.getClientRects().length && !b.closest(".top,.foot,[role=combobox]")) b.click(); }); } };
 
+// 7 ve 8: iki temada da bakılır
+const renkBak = () => { const out = new Set(), bg = d => d.defaultView.getComputedStyle(d.body).backgroundColor;
+  document.querySelectorAll("iframe").forEach(i => { try { if (i.contentDocument && i.contentDocument.body && i.getClientRects().length && i.contentDocument.documentElement.classList.contains("vtm") && bg(i.contentDocument) !== bg(document)) out.add(`modülün zemini sayfadan farklı: ${bg(i.contentDocument)} / ${bg(document)}`); } catch (e) {} });
+  document.querySelectorAll(".top a svg,.top button svg,#view a svg,#view button svg").forEach(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); if (!e.getClientRects().length || r.width < 8 || r.width > 40 || s.stroke === "none" || s.visibility === "hidden") return;
+    for (let k = e; k; k = k.parentElement) { const z = getComputedStyle(k); if (z.backgroundImage !== "none") return; if (z.backgroundColor === "rgba(0, 0, 0, 0)") continue; if (z.backgroundColor === s.stroke) { const a = e.closest("a,button"); out.add(`simge zeminiyle aynı renkte, görünmüyor: "${(a.getAttribute("aria-label") || a.textContent).trim().slice(0, 40)}"`); } return; } });
+  return [...out]; };
+
 const bak = () => { const out = new Set();
   const tara = (doc, yer) => { const win = doc.defaultView, gs = e => win.getComputedStyle(e), CW = doc.documentElement.clientWidth, kutu = e => e.getBoundingClientRect();
     const ad = e => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (e.classList[0] ? "." + e.classList[0] : "") + ` "${(e.innerText || e.placeholder || "").trim().replace(/\s+/g, " ").slice(0, 40)}"`;
@@ -21,7 +29,8 @@ const bak = () => { const out = new Set();
     const gorunur = e => { if (!e.getClientRects().length) return false; const s = gs(e), r = kutu(e); return s.visibility !== "hidden" && !/absolute|fixed/.test(s.position) && r.width > 4 && r.height > 4 && !e.matches(".vh,.skip,.sr-only"); };
     const zeminli = e => { const s = gs(e); return s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.backgroundImage !== "none" || parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0 || /^(IMG|INPUT|SELECT|BUTTON|IFRAME|CANVAS|TABLE)$/i.test(e.tagName); };
     // öğenin gözle görülen yatay sınırı: zemini varsa kendisi, yoksa içindekiler
-    const sinir = e => { if (e.tagName === "svg" || zeminli(e)) { const r = kutu(e); return [r.left, r.right]; } let a = 1e9, b = -1e9;
+    const sinir = e => { if (e.tagName === "svg" || zeminli(e)) { const r = kutu(e); return [r.left, r.right]; } return icerik(e); };
+    const icerik = e => { let a = 1e9, b = -1e9;
       for (const n of e.childNodes) { if (n.nodeType === 3 && n.textContent.trim()) { const r = doc.createRange(); r.selectNodeContents(n); for (const k of r.getClientRects()) if (k.width > 2) { a = Math.min(a, k.left); b = Math.max(b, k.right); } } else if (n.nodeType === 1 && gorunur(n)) { const [x, y] = sinir(n); a = Math.min(a, x); b = Math.max(b, y); } } return [a, b]; };
     for (const k of doc.querySelectorAll("body *")) { if (k.closest("svg,table,.top,.foot,.yb-gece,.leaflet-container") || !k.getClientRects().length) continue; const s = gs(k), r = kutu(k);
       // 1
@@ -34,6 +43,8 @@ const bak = () => { const out = new Set();
       if (k.matches("img.flag") && k.nextElementSibling && gorunur(k.nextElementSibling) && k.parentElement.children.length <= 3 && r.height < 40) { const q = kutu(k.nextElementSibling), l = parseFloat(gs(k.nextElementSibling).lineHeight) || 24; if (q.left < r.right + 40 && q.right > r.left - 40 && q.height < l * 1.6 && q.top < r.bottom && q.bottom > r.top && Math.abs((q.top + q.bottom - r.top - r.bottom) / 2) > 5
         // adın altında vize etiketi varsa bayrak ikisinin ortasında durur
         && (() => { const y = [...k.parentElement.children].filter(c => c !== k && gorunur(c)).map(kutu), u = Math.min(...y.map(c => c.top)), a = Math.max(...y.map(c => c.bottom)); return y.length < 2 || Math.abs((u + a - r.top - r.bottom) / 2) > 5; })()) ek("bayrak yazıyla aynı hizada değil", k.closest("ul,ol,section,.arac-kutu") || k.parentElement); }
+      // 9
+      for (const [y, p] of [["Left", 0], ["Right", 1]]) if (parseFloat(s["border" + y + "Width"]) >= 3 && parseFloat(s["border" + (p ? "Left" : "Right") + "Width"]) < 3 && r.height > 14 && r.width > 80) { const [a, b] = icerik(k), d = p ? r.right - parseFloat(s.borderRightWidth) - b : a - r.left - parseFloat(s.borderLeftWidth); if (b > a && d < 5) ek("yazı kenar çizgisine yapışık", k.closest("ul,ol,section") || k); }
       // 6
       if (/auto|scroll/.test(s.overflowY) && k.scrollHeight > k.clientHeight + 4 && r.height > innerHeight * .6 && r.width > CW * .5 && s.position !== "fixed" && k !== doc.body) ek("sayfa içinde ikinci kaydırma çubuğu", k); }
     if (doc.documentElement.scrollWidth > CW + 1) out.add(`${yer}yatay taşma: ${doc.documentElement.scrollWidth} > ${CW}`);
@@ -53,7 +64,8 @@ const bak = () => { const out = new Set();
     for (let x; x = is.shift();) { const u = `/${x[0]}/${x[1] === "." ? "" : x[1] + "/"}`, yaz = (m, y) => { if (!bulgu.has(m)) bulgu.set(m, []); bulgu.get(m).push(y); };
       try { await p.setViewportSize({width:EN[0], height:900}); if (x[2]) { await p.goto(BASE + "/marka/", {waitUntil:"commit"}).catch(() => {}); await p.evaluate(([g, r]) => { localStorage.setItem("vt-gezi", JSON.stringify(g)); localStorage.setItem("vt-rota", JSON.stringify(r)); }, [G, R]); } const r = await p.goto(BASE + u, {waitUntil:"load", timeout:30000}); if (r.status() >= 400) { if (x[0] === "tr") yaz(`sayfa açılmadı (${r.status()})`, u); continue; }
         await p.waitForTimeout(600); await p.evaluate(ac); await p.waitForTimeout(250); if (x[1] === "." && !await p.isVisible("#gdtek .search")) yaz("ana sayfadaki arama kutusu açılmadı", u); n++;
-        for (const w of EN) { await p.setViewportSize({width:w, height:900}); await p.waitForTimeout(150); for (const m of await p.evaluate(bak)) yaz(m, u + (x[2] ? " (gezili)" : "") + " @" + w); } if (x[2]) await p.evaluate(() => { localStorage.removeItem("vt-gezi"); localStorage.removeItem("vt-rota"); }); }
+        for (const w of EN) { await p.setViewportSize({width:w, height:900}); await p.waitForTimeout(150); for (const m of await p.evaluate(bak)) yaz(m, u + (x[2] ? " (gezili)" : "") + " @" + w);
+          for (const t of ["light", "dark"]) { await p.emulateMedia({colorScheme:t}); await p.waitForTimeout(t === "dark" ? 350 : 0); for (const m of await p.evaluate(renkBak)) yaz(m, `${u} @${w} ${t}`); } await p.emulateMedia({colorScheme:"light"}); } if (x[2]) await p.evaluate(() => { localStorage.removeItem("vt-gezi"); localStorage.removeItem("vt-rota"); }); }
       catch (e) { yaz("hata: " + String(e.message).split("\n")[0], u); } } }));
   await b.close();
   for (const [m, y] of bulgu) console.log(`✗ ${m}\n    ${y.length} görünüm: ${y.slice(0, 4).join(", ")}`);

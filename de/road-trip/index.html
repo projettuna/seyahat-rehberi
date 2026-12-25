@@ -222,7 +222,7 @@ const nf=(n,b)=>new Intl.NumberFormat(LG,{minimumFractionDigits:b||0,maximumFrac
 const TRP=(n,k,b)=>nf(n,k)+"\u00a0"+({EUR:"€",TRY:"TL",GBP:"£"}[b]||b);
 const para=(n,b)=>{b=b==="€"?"EUR":b;const k=Math.abs(n-Math.round(n))<.005&&b!=="EUR"?0:2;if(L==="tr")return TRP(n,k,b);try{return new Intl.NumberFormat(LG,{style:"currency",currency:b,minimumFractionDigits:k,maximumFractionDigits:k}).format(n)}catch(x){return nf(n,2)+" "+b}};
 const gun=t=>{try{return new Intl.DateTimeFormat(LG,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t+"T00:00:00Z"))}catch(x){return t}};
-const nrm=s=>String(s).toLocaleLowerCase(LG).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/ı/g,"i").replace(/ß/g,"ss").replace(/ø/g,"o").replace(/đ/g,"d").replace(/ł/g,"l").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[.,'’()&-]/g," ").replace(/\s+/g," ").trim();
+const nrm=s=>/^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/.test(s)?String(s).toLowerCase():/* 98 bin yer adının çoğu düz harf: kısa yol listeyi iki kat hızlı kurar */String(s).toLocaleLowerCase(LG).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/ı/g,"i").replace(/ß/g,"ss").replace(/ø/g,"o").replace(/đ/g,"d").replace(/ł/g,"l").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[.,'’()&-]/g," ").replace(/\s+/g," ").trim();
 let dn;try{dn=new Intl.DisplayNames([L],{type:"region"})}catch(x){}let dp;try{dp=new Intl.DisplayNames([L],{type:"currency"})}catch(x){}
 const ad=c=>{if(c==="KKTC")return KK;try{return dn?dn.of(c).replace(/^Соедин.нные/,"Соединённые"):c}catch(x){return c}};
 const bh=s=>s.charAt(0).toLocaleUpperCase(LG)+s.slice(1);

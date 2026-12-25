@@ -202,7 +202,7 @@ def kapi(l):
     return r
 
 # yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar)
-DURAK = oku('veri/yol/durak/liste.json')['d']
+DURAK = oku('veri/yol/durak/liste.json'); DURAK, DURAKO = DURAK['d'], DURAK['o']  # o: Overture kayıtları (overture-bagla.py)
 def vize():
     """Pasaport → ağdaki ülkelerin vize durumu; biçim vize-harita.json ile aynı."""
     r = {}
@@ -225,7 +225,7 @@ for l in D11:
     V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
-             dk=dict(k=DURAK, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, sol=['GB', 'IE', 'MT', 'CY']))
+             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, sol=['GB', 'IE', 'MT', 'CY']))
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
 

@@ -198,7 +198,7 @@ const adrY=(s,so)=>e([so,tamAd(s)].filter(Boolean).join(AV));
 const gmap=()=>`<a class="y-btn y-yt" target="_blank" rel="noopener noreferrer" href="${e("https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(skAdr("a",R.a))+"&destination="+encodeURIComponent(skAdr("b",R.b)))}">${e(U.gm)}</a><p class="y-lead y-kuc">${e(U.gm2)}</p>`;
 /* ---- feribotlar: hangi iki yer arası, denizde kaç km. İskelenin adı en yakın yerleşimden gelir (liste inince) ---- */
 const gemi=()=>feri().filter(f=>!f.tren);
-function iskele(p){let m=12,o="";const k=Math.cos(p[1]*Math.PI/180);if(Math.abs(p[1])>90)return o;const bak=(x,y,b,t)=>{const h=Math.hypot((x-p[0])*k,y-p[1])*111.2;if(h<12&&h-b<m){m=h-b;o=t()}};
+function iskele(p){let m=12,o="";const k=Math.cos(p[1]*Math.PI/180);if(Math.abs(p[1])>90)return o;const l=(A.l||[]).find(q=>Math.hypot((q[0]/100-p[0])*k,q[1]/100-p[1])*111.2<4);if(l)return Array.isArray(l[2])?l[2][DI]:l[2];const bak=(x,y,b,t)=>{const h=Math.hypot((x-p[0])*k,y-p[1])*111.2;if(h<12&&h-b<m){m=h-b;o=t()}};
  (P||[]).forEach(x=>{if(x.z)bak(x.z[1]/100,x.z[2]/100,x.b*.5,()=>x.z[0])});SH.forEach(s=>{const q=A.as&&s.k>=A.s.length&&s.k<1e6?A.as[s.k-A.s.length]:null,z=q?[q[1],q[2]]:[A.d[2*A.s[s.k][1]],A.d[2*A.s[s.k][1]+1]];bak(z[0]/100,z[1]/100,6,()=>s.ad.replace(/ \(.*/,""))});return o}
 // kısa yolda 10 km'ye yuvarlamak yanıltır (Napoli–Capri: karada 2 km)
 const yuv=k=>nf(k<30?Math.max(1,Math.round(k)):Math.round(k/10)*10);

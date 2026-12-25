@@ -50,6 +50,8 @@ par += [([(22.88, 43.99), (22.9486, 44.0047)], 'BG', 0), ([(22.9486, 44.0047), (
         ([(17.52, 42.95), (17.535, 42.925), (17.55, 42.90), (17.64, 42.85), (17.71, 42.84)], 'HR', 1),
         # Pozantı'da Ankara otoyolu (O-21) ile Tarsus otoyolu arasındaki bir kilometrelik boşluk; Andorra–Barselona yolu (N-260, La Seu d'Urgell–Puigcerdà)
         ([(34.859, 37.452), (34.863, 37.44)], 'TR', 0), ([(-.39, 39.49), (-.37, 39.5)], 'ES', 0), ([(1.44, 42.35), (1.65, 42.37), (1.78, 42.372), (1.923, 42.373)], 'ES', 1),
+        # Lushnjë'de Berat yolu ile ana yol arasındaki boşluk; Gramsh–Elbasan yolu
+        ([(19.7236, 40.913), (19.67, 40.92)], 'AL', 1), ([(20.1843, 40.8697), (20.12, 41.0), (20.1, 41.11)], 'AL', 1),
         ([(27.59, 47.16), (27.01, 47.21), (26.91, 47.43), (26.66, 47.74)], 'RO', 1), ([(23.58, 47.65), (23.28, 47.75), (22.88, 47.79)], 'RO', 1)]
 # 2) düğümler: uçlar, kesişimler ve 3 km içinde başka yola bakan boş uçların o yoldaki izdüşümü
 L = [LineString(c) for c, _, _ in par]; TL = STRtree(L); kes = collections.defaultdict(set); ek = []
@@ -76,6 +78,7 @@ for k, g in enumerate(L):
             if q != p: ek.append(([p, q], par[m][1], 1))
 # şehir, kendi ülkesindeki en yakın yolun ona en yakın noktasına bağlanır
 SN = {}
+denizde = lambda a, b, i: LineString([a, b]).difference(P[i]).length*100 > 5
 for f in oku('ne_10m_populated_places'):
     x, y = f['geometry']['coordinates'][:2]; pt = Point(x, y); p = f['properties']
     i = 'XK' if p['ADM0_A3'] == 'KOS' else 'CY' if p['ADM0_A3'] in ('CYN', 'CYP') else p['ISO_A2']
@@ -87,6 +90,10 @@ for f in oku('ne_10m_populated_places'):
         d, q, m = min(en); u_ = min((par[m][0][0], par[m][0][-1], *kes[m]), key=lambda z: km(z, q))
         if km(u_, q) < 1.5: q = u_
         else: kes[m].add(q)
+        if d > 9:
+            # uzak yola bağlanan şehir: arada deniz varsa (Korfu) listeye girmez, karada aradaki parça ikinci sınıf yol olarak kilometreye girer
+            if denizde((x, y), q, i): continue
+            s = yv((x, y)); ek.append(([s, q], i, 1)); d, q = 0, s
         SN[x, y] = (d, q)
 kenar = []
 for k, (c, i, t) in enumerate(par):
@@ -159,7 +166,11 @@ for e in sorted(E.values(), key=lambda e: (no[e[0]], no[e[1]])):
 for s_ in S:
     if s_[3] not in no:
         o = sorted((km(s_[2], n), n) for n in en if any(e[4] < 2 and e[3] == s_[0] for e in G[n]))
-        if o and o[0][0] <= 40: s_[3], s_[4] = o[0][1], o[0][0]
+        if o and o[0][0] <= 40 and not denizde(s_[2], o[0][1], s_[0]):
+            s_[3], s_[4] = o[0][1], o[0][0]
+            if s_[4] > 9:
+                # aradaki parça kilometreye girsin
+                no[s_[2]] = len(dug); dug.append(s_[2]); sat.append([no[s_[2]], no[s_[3]], round(s_[4]), UL.index(s_[0]), 1, []]); s_[3], s_[4] = s_[2], 0
 atla = [s for s in S if s[3] not in no]
 S = [s for s in S if s[3] in no]
 S.sort(key=lambda s: -s[1]['POP_MAX'])

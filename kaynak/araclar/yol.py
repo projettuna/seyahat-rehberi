@@ -39,7 +39,7 @@ T = {'tr': dict(baslik="Yoldayız: arabayla yurt dışına çıkanların yol ark
     a_bas="Yardım: {u}", a_soz="Gösterin ya da okuyun", a_soz2="Anlamı: Kaza geçirdik. Ambulans lazım.", a_ner="Neredesiniz?", a_koor="Koordinatımı göster", kapat="Kapat", a_yan="Yanlış ülke mi? Yol sekmesinde bayrağa dokunun.", hrt="Harita: {a} – {b}. Ülkeler: {u}.", geri="Kapat ve ilk ekrana dön"),
   sssb="Sık sorulanlar", sss=[
     ("İnternetsiz nasıl çalışıyor?", "Yolu bir kez gösterdiğinizde sayfa, harita, ülke bilgileri ve yakıt fiyatları telefonunuzun tarayıcısına kaydedilir. Hazırlık sekmesinde İnternetsiz hazır yazısını görün, sonra uçak modunda bir kez deneyin."),
-    ("Bu bir navigasyon mu?", "Hayır. Geçeceğiniz ülkeleri ve yaklaşık mesafeyi gösterir, sokak sokak yol tarif etmez. Trafik, yol çalışması ve sınır bekleme süresi henüz yok."),
+    ("Bu bir navigasyon mu?", "Hayır. Geçeceğiniz ülkeleri ve yaklaşık mesafeyi gösterir, sokak sokak yol tarif etmez. Bazı ülkelerde resmî yol çalışmalarını ve kapanışları listeler; canlı trafik bilgisi yoktur."),
     ("Hangi ülkeler var?", "Avrupa ve Türkiye: yaklaşık 90 bin şehir, ilçe, kasaba ve köy. Her ülkede her bilgi yok; kaydımız olmayan yerde henüz yok yazar, tahmin yazmayız."),
     ("Bilgiler nereden geliyor?", "Devlet kurumları, AB’nin Your Europe sayfaları ve yol işletmecilerinden. Her ekranın altında kaynağı ve kontrol gününü görebilirsiniz.")])}
 T['en'] = dict(baslik="On the road: your companion for driving abroad", title="Driving Abroad: Documents, Tolls, Speed Limits, Costs | VeroTrip",
@@ -68,16 +68,16 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     a_bas="Help: {u}", a_soz="Show or read this", a_soz2="Meaning: We have had an accident. We need an ambulance.", a_ner="Where are you?", a_koor="Show my coordinates", kapat="Close", a_yan="Wrong country? Tap the flag on the Road tab.", hrt="Map: {a} – {b}. Countries: {u}.", geri="Close and return to the first screen"),
   sssb="Frequently asked questions", sss=[
     ("How does it work offline?", "Once you show your route, the page, map, country information and fuel prices are saved in your phone’s browser. Look for Ready for offline use on the Prepare tab, then try it once in flight mode."),
-    ("Is this a navigation app?", "No. It shows the countries on your way and the approximate distance, not street-by-street directions. Traffic, roadworks and border waiting times are not available yet."),
+    ("Is this a navigation app?", "No. It shows the countries on your way and the approximate distance, not street-by-street directions. For some countries it lists official roadworks and closures; it has no live traffic information."),
     ("Which countries are covered?", "Europe and Türkiye: about 90,000 cities, towns and villages. Not every detail exists for every country; where we have no record it says so, and we never guess."),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
 for l in ('tr', 'en'):
-    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['sss'].append(DM.SSS[l])
+    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['sss'].append(DM.SSS[l])
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 T = tum(T)
 
@@ -225,13 +225,14 @@ for l in D11:
     V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
-             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, sol=['GB', 'IE', 'MT', 'CY']))
+             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, sol=['GB', 'IE', 'MT', 'CY']),
+             cl=sorted(f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py)
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
-JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read())
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read())
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):

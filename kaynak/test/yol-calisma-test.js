@@ -1,0 +1,54 @@
+// Yoldayız resmî yol çalışmaları testi: dosyalar, yön, tarih, haftalık tekrar, birleştirme, bayat liste, 11 dil ve internetsiz açılış (25.12.2026).
+// Sayfa denemesi uydurma kayıtlarla yapılır (gerçek liste her gün değişir). node kaynak/test/yol-calisma-test.js   DILLER=tr,ar ile bölünür
+const {chromium} = require("playwright"), http = require("http"), fs = require("fs"), os = require("os"), path = require("path");
+const KOK = path.resolve(__dirname, "../.."), SIRA = "tr,en,de,fr,nl,es,it,ru,ar,zh,ja".split(","), DILLER = (process.env.DILLER || SIRA.join()).split(","), D = "veri/yol/calisma/";
+const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json"};
+const hata = [], oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8")), AG = oku("veri/yol/ag.json"), N = AG.e.length;
+let acik = true, SAHTE = {};
+const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { if (!acik) return q.socket.destroy(); const u = decodeURIComponent(q.url.split("?")[0]), m = u.match(/^\/veri\/yol\/calisma\/(\w+)\.json$/);
+  if (m) { const j = SAHTE[m[1]]; a.writeHead(j ? 200 : 404, {"content-type":"application/json", "cache-control":"no-store"}); return a.end(j ? JSON.stringify(j) : ""); }
+  let f = path.join(KOK, u); if (f.startsWith(KOK) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); if (!f.startsWith(KOK) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); }
+  a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"}); fs.createReadStream(f).pipe(a); }).listen(0, () => r(s)); });
+const gun = (t, n) => { const z = new Date(t + "T00:00:00Z"); z.setUTCDate(z.getUTCDate() + n); return z.toISOString().slice(0, 10); }, BUGUN = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+(async () => {
+  // 0) Depodaki dosyalar: sayfanın beklediği ülkeler, ağla aynı kenar sayısı, geçerli kayıtlar
+  const cl = oku("veri/yol/v-tr.json").cl, var_ = fs.readdirSync(path.join(KOK, D)).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5)).sort(); if (cl.join() !== var_.join() || cl.length < 6) hata.push("ülke listesi dosyalarla uyuşmuyor: " + cl + " / " + var_);
+  if (!fs.existsSync(path.join(KOK, D + "KAYNAK.txt"))) hata.push("KAYNAK.txt yok");
+  const S = /^20\d\d-\d\d-\d\d$/, Z = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/;
+  for (const c of var_) { const j = oku(D + c + ".json"), ek = m => hata.push(D + c + ".json: " + m); if (j.n !== N) ek("yol ağı değişmiş, calisma-guncelle.py yeniden koşulmalı"); if (!/^20.*Z$/.test(j.t) || !j.k[0] || !/^https:/.test(j.k[1]) || !j.l.length) ek("başlık eksik");
+    j.l.forEach((x, i) => { if (x.length !== 7 || ![1, 2, 3].includes(x[2]) || !x[3].length || !(x[4][0] > 27 && x[4][0] < 72 && x[4][1] > -19 && x[4][1] < 46) || !x[5].length || x[5].length % 3 || /[<>]|:\/\//.test(x[0] + x[1])) ek("bozuk kayıt " + i);
+      for (let k = 0; k < x[5].length; k += 3) if (!(x[5][k] >= 0 && x[5][k] < N) || AG.u[AG.e[x[5][k]][3]] === undefined || !(x[5][k + 1] >= 0 && x[5][k + 2] <= 1000)) ek("kenar yanlış " + i);
+      x[3].forEach(s => { if (s.length === 5 ? !(S.test(s[0]) && S.test(s[1]) && /^[1-7]+$/.test(s[4])) : !(s.length === 2 && Z.test(s[0]) && (s[1] === "" || Z.test(s[1]) && s[1] >= s[0]))) ek("süre bozuk " + i + " " + s); }); }); }
+  // 1) Rota: Rotterdam – Hamburg; kayıtlar rotanın gerçek kenarlarına konur
+  const F = new Function(fs.readFileSync(path.join(KOK, "kaynak/yol/rota.js"), "utf8") + ";return{yolBul,agHazir}")(), bul = k => AG.s.find(s => s[4] === k), a = bul("Rotterdam"), b = bul("Hamburg"), r = F.yolBul(F.agHazir(AG), a[1], b[1], []), yolda = {}; r.kenar.forEach(q => yolda[q[0]] = q[1]);
+  const kn = (c, n) => r.kenar.filter(q => AG.u[AG.e[q[0]][3]] === c && AG.e[q[0]][2] > 6 && AG.e[q[0]][4] < 2)[n], disi = AG.e.findIndex((e, j) => AG.u[e[3]] === "DE" && !(j in yolda));
+  const T0 = gun(BUGUN, 20), ileri = (q, x, y) => q[1] ? [q[0], x, y] : [q[0], 1000 - x, 1000 - y], ters = (q, x, y) => { const z = ileri(q, x, y); return [z[0], z[2], z[1]]; }, k0 = kn("DE", 0), k1 = kn("DE", 1), k2 = kn("DE", 2), P = [52, 8], hg = String(new Date(gun(T0, 1) + "T00:00:00Z").getUTCDay() || 7), oncesi = "1234567".split("").filter(g => ![0, 1, 2, 3].some(i => String(new Date(gun(T0, i) + "T00:00:00Z").getUTCDay() || 7) === g)).join("");
+  const gece = [[gun(T0, 1) + "T22:00", gun(T0, 2) + "T05:00"]], uzun = [[gun(T0, -90) + "T00:00", gun(T0, 90) + "T00:00"]], bas = c => ({t:BUGUN + "T04:00Z", n:N, k:["Kaynak " + c, "https://example.org/"]});
+  const kur = () => { SAHTE = {DE:{...bas("DE"), l:[["A901", "Bir - İki", 3, gece, P, ileri(k0, 300, 500), {t:1, k:3, y:"X → Y"}], ["A902", "", 3, gece, P, ters(k0, 300, 500), {t:1, k:3}], ["A903", "", 2, gece, P, [disi, 100, 400], {}],
+    ["A904", "", 1, [[gun(T0, -30) + "T00:00", gun(T0, -1) + "T23:00"]], P, ileri(k0, 100, 200), {t:1}], ["A905", "", 1, [[gun(T0, 4) + "T00:00", gun(T0, 9) + "T23:00"]], P, ileri(k0, 100, 200), {t:1}],
+    ["A906", "Baş - Orta", 1, uzun, P, ileri(k1, 100, 200), {t:1, k:1, h:80, g:3.5}], ["A906", "Orta - Son", 1, uzun, P, ileri(k1, 210, 300), {t:1, k:1, h:60}], ["A907", "", 1, [[gun(T0, -9), gun(T0, 30), "22:00", "24:00", hg]], P, ileri(k2, 400, 500), {t:1}],
+    ["A908", "", 1, [[gun(T0, -9), gun(T0, 30), "22:00", "24:00", oncesi]], P, ileri(k2, 400, 500), {t:1}], ["", "", 1, [[gun(T0, -9) + "T00:00", ""]], P, ileri(k2, 600, 700), {z:"n"}]]}, NL:{...bas("NL"), l:[]}}; }; kur();
+  const s = await sunucu(), BASE = "http://localhost:" + s.address().port, t = await chromium.launch(), DI = s => s[3], ad = (L, x) => [].concat(DI(x))[SIRA.indexOf(L)] || x[4];
+  const git = async (p, L, son) => { await p.goto("about:blank"); await p.goto(BASE + "/" + L + "/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:20000}); await p.click('[data-cz="0"]', {timeout:1200}).catch(() => {});
+    for (const [k, x] of [["#ym-a", a], ["#ym-b", son || b]]) { await p.focus(k); await p.keyboard.type(ad(L, x), {delay:5}); await p.waitForTimeout(250); await p.keyboard.press("Enter"); }
+    await p.fill("#ym-tar", T0); await p.click("#ym-git"); await p.waitForSelector("#yd[open]", {timeout:8000}); };
+  const ulke = async (p, c) => { await p.click("#y-tb [data-t=y]"); await p.click(`.y-adim button:has-text("${c}")`); await p.waitForFunction(() => document.querySelector("#y-cl h3") && !document.querySelector("#y-cl [role=status]"), null, {timeout:8000}); await p.evaluate(() => document.querySelectorAll("#y-cl details").forEach(d => d.open = true)); return p.innerText("#y-cl"); };
+  const dil = async L => { const c = await t.newContext({viewport:{width:360, height:800}, locale:L, serviceWorkers:"block"}), p = await c.newPage(), ek = m => hata.push(L + ": " + m); p.on("pageerror", e => ek("JS hatası " + e.message)); await p.route(/googletagmanager|google-analytics/, r => r.abort());
+    try { await git(p, L); await p.waitForFunction(() => document.querySelector("#y-clo b"), null, {timeout:8000}); const o = await p.innerText("#y-clo"); if (!/A901/.test(o) || /A90[2-9]/.test(o)) ek("hazırlık kutusu yanlış: " + o);
+      const x = await ulke(p, "DE"); for (const k of ["A901", "A906", "A907"]) if (!x.includes(k)) ek(k + " görünmüyor"); for (const k of ["A902", "A903", "A904", "A905", "A908"]) if (x.includes(k)) ek(k + " görünmemeli");
+      if ((x.match(/A906/g) || []).length !== 1 || !/Baş - Son/.test(x) || !/60/.test(x)) ek("art arda gelen parçalar birleşmedi"); if (!/22:00/.test(x) || !/Kaynak DE/.test(x)) ek("saat ya da kaynak yok"); if (x.indexOf("A901") > x.indexOf("A906")) ek("kapanış önde değil");
+      if ((await p.$$("#y-cl .y-cl.k")).length !== 1) ek("kapanış işareti yanlış"); const n = await ulke(p, "NL"); if (/undefined|NaN|\{[a-z]\}|\[object/.test(o + x + n)) ek("bozuk metin"); if (await p.evaluate(() => { const k = document.getElementById("y-kay"); return k.scrollWidth > k.clientWidth; })) ek("yana taşıyor");
+      if (L === "tr" && (!/Gidiş yönünüz kapalı/.test(x) || !/Yalnız gece/.test(x) || !/Bitiş günü bildirilmemiş/.test(x) || !/Yol numarası bildirilmemiş/.test(x) || !/kayıt yok/.test(n))) ek("Türkçe metin eksik: " + x + n);
+    } catch (e) { ek(e.message.split("\n")[0]); } await c.close(); };
+  for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(dil));
+  // 2) Listesi olmayan ülke, inmeyen liste, eski ağla üretilmiş liste, bayat liste
+  if (DILLER.includes("tr")) { const c = await t.newContext({viewport:{width:390, height:800}, locale:"tr", serviceWorkers:"block"}), p = await c.newPage(), ek = m => hata.push("durumlar: " + m); try { await git(p, "tr", bul("Prague")); const u = await p.$$eval(".y-seritler span", l => l.length); if (u < 3) ek("rota beklenen gibi değil"); await p.click("#y-tb [data-t=y]"); await p.click(".y-adim button:last-child"); if (!/listesi bizde yok/.test(await p.innerText("#y-cl"))) ek("listesi olmayan ülke yazmıyor");
+      SAHTE.DE.t = gun(BUGUN, -6) + "T04:00Z"; delete SAHTE.NL; await git(p, "tr"); if (!/tarihli\. Yeni kapanışlar eksik olabilir/.test(await ulke(p, "DE"))) ek("bayat liste uyarısı yok"); if (!/indirilemedi/.test(await ulke(p, "NL"))) ek("inmeyen liste yazmıyor"); kur(); SAHTE.DE.n = N - 1; await git(p, "tr"); if (!/indirilemedi/.test(await ulke(p, "DE"))) ek("eski ağın listesi gösterildi"); } catch (e) { ek(e.message.split("\n")[0]); } await c.close(); }
+  await t.close(); kur();
+  // 3) İnternetsiz: kaydedilen liste açılır
+  if (DILLER.includes("tr")) { const d = fs.mkdtempSync(path.join(os.tmpdir(), "calisma-")), o = {viewport:{width:390, height:844}, locale:"tr"}, ek = m => hata.push("internetsiz: " + m);
+    try { let c = await chromium.launchPersistentContext(d, o), p = await c.newPage(); await git(p, "tr"); await p.waitForFunction(() => vtYol.durum().hazir === 2, null, {timeout:60000}); await c.close(); acik = false;
+      c = await chromium.launchPersistentContext(d, o); p = await c.newPage(); p.on("pageerror", e => ek("JS hatası " + e.message)); await c.setOffline(true); await p.goto(BASE + "/tr/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:15000}); await p.click("#ym-devam button"); if (!/A901/.test(await ulke(p, "DE"))) ek("kapanış açılmadı"); await c.close();
+    } catch (e) { ek(e.message.split("\n")[0]); } fs.rmSync(d, {recursive:true, force:true}); }
+  s.close(); if (hata.length) { console.log("Yol çalışması testi: " + hata.length + " hata"); hata.forEach(h => console.log("- " + h)); process.exit(1); } console.log("Yol çalışması testi temiz (" + DILLER.length + " dil, internetsiz açılış dahil)"); process.exit(0);
+})();

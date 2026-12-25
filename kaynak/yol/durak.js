@@ -39,7 +39,7 @@ function dkKur(r,l,an){const D={},Y={},OV={},ls=l[0][1];l.slice(1).forEach(q=>{c
   {const o=p[p.length-1],yk=o&&o[4]===r.kenar&&!kop&&mt(o,g[0])<10;g.forEach((a,i)=>p.push([a[0],a[1],km+G[i],i||yk?1:0,r.kenar]));kop=0}km+=u});
  // yoldan en çok 3 km uzaktaki yerler: yolun parçaları 0,05 derecelik karelere bölünür
  const K={},ka=(x,y)=>flr(x/.05)+"_"+flr(y/.05);for(let i=1;i<p.length;i++)if(p[i][3]){const a=p[i-1],b=p[i],n=Math.ceil(Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))/.04)||1;for(let j=0;j<=n;j++){const h=ka(a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n);(K[h]=K[h]||new Set).add(i)}}
- const O={p:p,c:c,an:an,km:km,ek:ek,uk:uk,t:ls.t,ot:ls.ot,et:ls.et,K:K};
+ const O={p:p,c:c,an:an,km:km,ek:ek,uk:uk,t:ls.t,ot:ls.ot,et:ls.et,rt:ls.rt,K:K};
  O.iz=q=>{let en=null,m=1e9;const X=flr(q[0]/.05),Y0=flr(q[1]/.05),k=Math.cos(q[1]*Math.PI/180),gor={};for(let a=-2;a<3;a++)for(let b=-1;b<2;b++)(K[(X+a)+"_"+(Y0+b)]||[]).forEach(i=>{if(gor[i])return;gor[i]=1;const s=p[i-1],w=p[i],x=(w[0]-s[0])*k,y=w[1]-s[1],u=(q[0]-s[0])*k,v=q[1]-s[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),h=Math.hypot(u-t*x,v-t*y)*111.2;if(h<m){m=h;en=s[2]+t*(w[2]-s[2])}});return en===null?null:{k:en,m:m}};
  return O}
 // yoldan ölçülen uzaklık yalnız gerektiğinde, tür tür hesaplanır
@@ -84,7 +84,7 @@ function dkListe(t,sc){const yk=DS.mod==="y"||!sc;if(yk&&!yer)return`<div class=
  if(!l.length)return`<div class="y-box"><p>${e(sc&&(t==="e"&&DS.hiz||t==="f"&&DS.lpg||t==="p"&&DS.ucz||t==="s"&&DS.mr||DS.mod==="u"&&(DS.yon||DS.cev.indexOf(t)<0))?U.r_hicf:U.r_hic)}</p></div>`;
  // harita yakın olanları gösterir: yolda ilk sekiz yer çok yayılmışsa bile liste numaralarıyla aynı kalır
  return`${dkHarita(g)}<p class="y-lead">${e(d(U.r_say,{n:nf(l.length),m:nf(g.length)}))}</p><ol class="yr-l">${g.map((s,i)=>dkSatir(s,i+1)).join("")}</ol>${l.length>g.length?`<button type="button" class="y-btn" data-r="cok">${e(U.r_cok)}</button>`:""}`}
-const dkAlt=()=>`<p class="y-lead y-kuc">${e(d(U.r_veri,{t:gun(DK.t)}))}${DK.ot?" "+e(d(U.r_veri2,{t:gun(DK.ot)})):""}${DK.et&&DK.uk.some(q=>q[0]==="TR")?" "+e(d(U.r_veri3,{t:gun(DK.et)})):""}${DK.ek>5?" "+e(d(U.r_eksik,{k:nf(Math.round(DK.ek))})):""} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${e(U.r_lis)}</a>${DK.ot?` · <a href="/veri/yol/durak/KAYNAK.txt" target="_blank" rel="noopener">Overture Maps Foundation</a>`:""}</p>`;
+const dkAlt=()=>`<p class="y-lead y-kuc">${e(d(U.r_veri,{t:gun(DK.t)}))}${DK.ot?" "+e(d(U.r_veri2,{t:gun(DK.ot)})):""}${DK.et&&DK.uk.some(q=>q[0]==="TR")?" "+e(d(U.r_veri3,{t:gun(DK.et)})):""}${DK.rt&&DK.uk.some(q=>["DE","FR","NL"].indexOf(q[0])>=0)?" "+e(d(U.r_veri4,{t:gun(DK.rt)})):""}${DK.ek>5?" "+e(d(U.r_eksik,{k:nf(Math.round(DK.ek))})):""} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${e(U.r_lis)}</a>${DK.ot?` · <a href="/veri/yol/durak/KAYNAK.txt" target="_blank" rel="noopener">Overture Maps Foundation</a>`:""}</p>`;
 const dkKonum=()=>`<button type="button" class="y-btn${yer?"":" go"}" data-r="konum">${e(yer?U.r_konyen:U.r_konal)}</button><p class="y-lead y-kuc" id="yr-k" role="status">${e(yerHata||(yer&&yer.z?d(U.r_kont,{t:new Intl.DateTimeFormat(LG,{hour:"2-digit",minute:"2-digit"}).format(yer.z)}):U.r_kong))}</p>`;
 function dkYer(){DS.yk=-1;if(yer&&DK){const z=DK.iz(yer.p);if(z&&z.m<=2)DS.yk=z.k}}
 E.r=()=>{dkYer();const t=DS.tur;let ic;if(!DK)ic=`<p class="y-lead" role="status">${e(DKh===1||DKm?U.r_yukl:U.r_yuky)}</p>`;else{

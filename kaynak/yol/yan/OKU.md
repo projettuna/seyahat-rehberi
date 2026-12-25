@@ -23,7 +23,7 @@ Kare inmezse sayfa yolu yalnız ana ağdan hesaplar.
 Yeniden seçme (yılda bir): `python3 feribot_cek.py su.parquet etiket.json` (ham veri; 25.12.2026 kopyası `/mnt/project-files/yol-calisma/feribot/`), sonra `python3 feribot_sec.py su.parquet etiket.json` (iş klasöründe `ham` ve `ek` gerekir) ve üretimin tamamı.
 
 ## Üretme
-`bash kaynak/yol/yan/hepsi.sh`, sonra `python3 kaynak/yol/gecit/gecit.py` ve `python3 kaynak/araclar/yol.py .`. Gerekenler: numpy, scipy, shapely, pyarrow, node, g++. Overture sürümü `indir.py` içindedir (`S`).
+`bash kaynak/yol/yan/hepsi.sh`, sonra `python3 kaynak/yol/gecit/gecit.py`, `python3 kaynak/yol/gecit/tara.py mevsim.json` ve `python3 kaynak/araclar/yol.py .`. Gerekenler: numpy, scipy, shapely, pyarrow, node, g++. Overture sürümü `indir.py` içindedir (`S`).
 Yılda bir iki kez ya da yeni otoyol açılınca yeniden koşulur. `sehir.json`: ag.json'daki şehirlerin gerçek yeri (GeoNames, CC BY 4.0; ana ağda en yakın kaba düğüme bağlıydılar).
 
 ## Denetim

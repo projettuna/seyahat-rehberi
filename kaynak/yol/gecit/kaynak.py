@@ -67,8 +67,9 @@ G = [
  ("Fláje (III/2484)", 'CZ', [(13.9169, 50.7321)], 2, *V, '', ''),
  ("Sognefjellet (Fv55)", 'NO', [(7.990, 61.565)], 1, (11, 12), (4, 5), 1, '', 'no-sognefjellet'), ("Valdresflye (Fv51)", 'NO', [(8.810, 61.390)], 1, (12, 1), (3, 5), 1, '', 'no-valdresflye'),
  ("Gaularfjellet (Fv613)", 'NO', [(6.4289, 61.3368)], 1, (11, 1), (3, 5), 1, '', 'no-gaularfjellet'),
- ("Trollstigen (Fv63)", 'NO', [(7.670, 62.456), (7.6248, 62.4056)], 1, (10, 12), (4, 6), 1, '', 'no-geiranger--trollstigen'), ("Geiranger–Langvatnet (Fv63)", 'NO', [(7.267, 62.049)], 1, (11, 1), (4, 6), 1, '', 'no-geiranger--trollstigen'),
+ ("Trollstigen (Fv63)", 'NO', [(7.670, 62.456), (7.6248, 62.4056)], 1, (10, 12), (4, 6), 1, '', 'no-geiranger--trollstigen'), ("Geiranger–Langvatnet (Fv63)", 'NO', [(7.2594, 62.0604)], 1, (11, 1), (4, 6), 1, '', 'no-geiranger--trollstigen'),
  ("Suleskard–Brokke (Fv337)", 'NO', [(7.1234, 59.0269), (7.3895, 59.0711)], 2, *V, '', ''), ("Hellandsbygd (Fv520)", 'NO', [(6.6515, 59.7358)], 2, *V, '', ''),
  ("Tindevegen", 'NO', [(7.7364, 61.4393)], 2, *V, '', ''), ("Friisvegen", 'NO', [(10.3472, 61.6021)], 2, *V, '', ''), ("Imingfjell", 'NO', [(8.5617, 60.2013)], 2, *V, '', ''),
- ("Tessungdalen", 'NO', [(8.6324, 60.1461)], 2, *V, '', ''), ("Gaustavegen", 'NO', [(8.7413, 59.8105)], 2, *V, '', ''), ("Svineroivegen", 'NO', [(8.6894, 59.8534)], 2, *V, '', ''),
+ ("Tessungdalen", 'NO', [(8.6324, 60.1461)], 2, *V, '', ''), ("Gaustavegen", 'NO', [(8.7413, 59.8105)], 2, *V, '', ''), ("Vestfjellvegen", 'NO', [(9.8011, 61.1457), (9.7403, 61.1362)], 2, *V, '', ''), ("Steinbuvegen", 'NO', [(5.9671, 60.3915)], 2, *V, '', ''), ("Couvet–Mauborget", 'CH', [(6.6337, 46.8872)], 2, *V, '', ''), ("Malý Semerink", 'CZ', [(15.171, 50.7782)], 2, *V, '', ''),
+ ("Svineroivegen", 'NO', [(8.6894, 59.8534)], 2, *V, '', ''),
 ]

@@ -71,6 +71,12 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Is this a navigation app?", "No. It shows the countries on your way and the approximate distance, not street-by-street directions. Traffic, roadworks and border waiting times are not available yet."),
     ("Which countries are covered?", "Europe and Türkiye: about 790 cities. Not every detail exists for every country; where we have no record it says so, and we never guess."),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
+# Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM
+SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
+for l in ('tr', 'en'):
+    T[l]['u'].update(GM.U[l]); T[l]['liste'] = GM.LISTE[l]
+    if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 T = tum(T)
 
 # Kaza cümlesi, ülkenin dilinde. Çevirileri biz yazdık (ana dili konuşanla teyit edilmedi: devir notunda açık madde).
@@ -223,12 +229,14 @@ for l in D11:
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read())
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
+KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):
     t = T[l]; f = t['f']; j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    b = JS.replace('__UI__', j(t['u'])).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
+    b = JS.replace('__SRV__', j(SRV)).replace('__KAPI__', KPI).replace('__UI__', j(t['u'])).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
     sehir = lambda k, ad: f'<div class="ym-s"><label for="ym-{k}">{e(ad)}</label><input id="ym-{k}" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ym-{k}-l" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="{e(f["ip"])}"><ul id="ym-{k}-l" role="listbox" aria-label="{e(ad)}" hidden></ul></div>'
-    govde = f'''{CSS}<style>{CSS2}</style><p class="arac-lede">{e(t["lede"])}</p>
+    govde = f'''{CSS}<style>{CSS2}</style><script>if(/^#g=/.test(location.hash)){{window.vtDavet=location.hash;history.replaceState(null,"",location.pathname+location.search)}}</script><p class="arac-lede">{e(t["lede"])}</p>
 <div id="ym-devam" hidden><button type="button" class="ana"></button></div>
 <form id="ym" class="arac-kutu" novalidate>{sehir("a", f["a"])}<button type="button" id="ym-ters" aria-label="{e(f["ters"])}" title="{e(f["ters"])}">⇅</button>{sehir("b", f["b"])}
 <div><label for="ym-pas">{e(f["pas"])}</label><select id="ym-pas"></select></div>
@@ -236,9 +244,13 @@ for i, l in enumerate(D11):
 <div><label for="ym-tar">{e(f["tar"])}</label><input type="date" id="ym-tar" aria-describedby="ym-tarh"><p id="ym-tarh" class="kotu" role="alert"></p></div>
 <details><summary>{e(f["fazla"])}</summary><div><label for="ym-pl">{e(f["pl"])}</label><select id="ym-pl"></select></div><div><label for="ym-eh">{e(f["eh"])}</label><select id="ym-eh"></select></div><label id="ym-ok" class="ym-kt"><input type="checkbox" id="ym-otur"> {e(f["otur"])}</label></details>
 <button type="submit" id="ym-git" class="ana" disabled>{e(f["git"])}</button><p id="ym-durum" class="kotu" role="alert"></p><p id="ym-yuk" class="not" role="status">{e(f["yuk"])}</p><noscript><p class="kotu">{e(f["betik"])}</p></noscript><p class="not">{e(f["giz"])}</p></form>
+<section id="ym-sinir" hidden><h2>{e(t["liste"]["b"])}</h2><p>{e(t["liste"]["t"])}</p><ul id="ym-sl"></ul></section>
 {sss_html(t["sssb"], t["sss"], KAYNAK_AD[l])}
 <dialog id="yd" aria-labelledby="y-bas"><div id="y-kay"><header class="y-top"><button type="button" class="y-x" data-a="cik" aria-label="{e(t["u"]["geri"])}">×</button><div><strong id="y-bas" class="y-h1"></strong><small id="y-alt"></small></div><button type="button" id="y-acil" data-a="acil">{e(t["u"]["acil"])}</button></header><div id="y-m"></div><nav class="y-tabs"><div id="y-tb"></div></nav></div></dialog>
 <script>{b}</script>'''
     sayfa(R, l, SLUG, t, govde, [faq_ld(t['sss'])])
+    if SRV:  # CSP: sunucu adresi yalnız bu sayfada açılır, sitenin geri kalanı ona istek gönderemez
+        yer = f'{R}/{l}/{SLUG}/index.html'; h = open(yer, encoding='utf-8').read(); assert h.count("connect-src 'self' ") == 1, yer
+        open(yer, 'w', encoding='utf-8').write(h.replace("connect-src 'self' ", f"connect-src 'self' {SRV} "))
 sitemap(R, SLUG)
 print('road-trip: 11 dil')

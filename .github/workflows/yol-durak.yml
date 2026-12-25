@@ -1,0 +1,67 @@
+# Yoldayız durak ve şarj listeleri (25.12.2026): ayda bir baştan üretilir, denetlenir, "yol-durak" sürüm dosyasına konur ve yayın başlatılır; main değişmez.
+# Yayın (yayin.yml) dosyayı sürümden alıp depodaki listenin yerine koyar: kaynak/yol/durak/yerine-koy.py. Depodaki durak dosyaları elle değiştirilirse
+# eski paket kullanılmaz; bu iş akışı bir kez elle başlatılır. Bir kaynak eksik gelirse koşu kırmızı olur, canlıda eski liste kalır.
+# İkinci tarih yedektir: son paket 10 günden yeniyse bir şey yapmaz. EPDK günde tek istek kabul eder; aynı gün yeniden başlatmayın.
+name: Yoldayız durak listesi
+on:
+  schedule:
+    - cron: "35 1 18 * *"
+    - cron: "35 1 21 * *"
+  workflow_dispatch:
+permissions:
+  contents: write   # yalnız "yol-durak" sürümü
+  actions: write    # yalnız yayin.yml'yi başlatmak için
+concurrency: yol-durak
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env: { GH_TOKEN: "${{ github.token }}", K: /tmp/yol-durak }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Yeni liste gerekiyor mu
+        id: bak
+        run: |
+          t=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/yol-durak" --jq '.assets[] | select(.name=="yol-durak.tar.gz") | .updated_at' 2>/dev/null | grep '^20' || echo 2000-01-01)
+          yas=$(( ($(date +%s) - $(date -d "$t" +%s)) / 86400 ))
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$yas" -lt 10 ]; then echo "Son paket $yas günlük, yenisi gerekmez" | tee -a "$GITHUB_STEP_SUMMARY"; echo gerek=0 >> "$GITHUB_OUTPUT"; else echo gerek=1 >> "$GITHUB_OUTPUT"; fi
+      - name: Hazırlık
+        if: steps.bak.outputs.gerek == '1'
+        run: |
+          pip install -q osmium==4.4.0 numpy==2.5.3 shapely==2.2.0 scipy==1.18.1 pyarrow==27.0.0
+          mkdir -p "$K"; python3 kaynak/yol/durak/yerine-koy.py; cp veri/yol/durak/liste.json /tmp/eski-liste.json; free -g; df -h /tmp
+      - name: Kısa süren kaynaklar   # önce bunlar: biri açılmıyorsa saatler süren okuma boşa gitmesin
+        if: steps.bak.outputs.gerek == '1'
+        run: |
+          python3 kaynak/yol/durak/epdk-cek.py "$K"
+          python3 kaynak/yol/durak/overture-cek.py "$K"
+      - name: OpenStreetMap (~97 GB okunur, diske inmez)
+        if: steps.bak.outputs.gerek == '1'
+        run: python3 kaynak/yol/durak/osm-cek.py "$K"
+      - name: Yollar
+        if: steps.bak.outputs.gerek == '1'
+        run: python3 kaynak/yol/durak/yol-cek.py . "$K"
+      - name: Durakları yollara bağla, listeleri birleştir
+        if: steps.bak.outputs.gerek == '1'
+        run: |
+          set -eo pipefail
+          { python3 kaynak/yol/durak/bagla.py . "$K" --yeni; python3 kaynak/yol/durak/overture-bagla.py . "$K"; python3 kaynak/yol/durak/resmi-sarj.py . "$K" --indir; } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Denetle ve paketle
+        if: steps.bak.outputs.gerek == '1'
+        run: |
+          set -eo pipefail
+          python3 kaynak/yol/durak/denetle.py /tmp/eski-liste.json veri/yol/durak/liste.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 kaynak/yol/durak/yerine-koy.py --paketle /tmp/yol-durak.tar.gz | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm i --no-save --no-package-lock playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null)
+          node kaynak/yayin/ad-hash.js >/dev/null
+          NODE_PATH=/tmp/pw/node_modules node kaynak/test/yol-durak-test.js
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.bak.outputs.gerek == '1'
+        with: { name: yol-durak, path: /tmp/yol-durak.tar.gz, retention-days: 14, compression-level: 0 }
+      - name: Sürüme koy ve yayını başlat
+        if: steps.bak.outputs.gerek == '1' && github.ref == 'refs/heads/main'
+        run: |
+          gh release view yol-durak -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create yol-durak -R "$GITHUB_REPOSITORY" --target main --latest=false -t "Yoldayız durak listesi" -n "Aylık durak ve şarj listesi. Otomatik yüklenir; elle değiştirmeyin (.github/workflows/yol-durak.yml). Kaynaklar ve lisanslar: veri/yol/durak/KAYNAK.txt"
+          gh release upload yol-durak /tmp/yol-durak.tar.gz --clobber -R "$GITHUB_REPOSITORY"
+          gh workflow run yayin.yml --ref main -R "$GITHUB_REPOSITORY"

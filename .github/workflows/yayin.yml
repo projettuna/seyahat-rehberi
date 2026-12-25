@@ -48,14 +48,23 @@ jobs:
           set -o pipefail
           python3 kaynak/yol/yakit-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yakıt fiyatı yenilenemedi"
       - name: Yol çalışmaları   # yol sayfası; okunamayan ülkenin depodaki dosyası kalır, yayın durmaz
-        timeout-minutes: 6
+        timeout-minutes: 8
         continue-on-error: true
+        env:   # hesap isteyen ülkeler (AT, SE, LV); anahtar yoksa sitedeki son liste kalır
+          YOL_AT_ADRES: "${{ secrets.YOL_AT_ADRES }}"
+          YOL_SE_KEY: "${{ secrets.YOL_SE_KEY }}"
+          YOL_LV_CALISMA_KEY: "${{ secrets.YOL_LV_CALISMA_KEY }}"
+          YOL_LV_KAPANIS_KEY: "${{ secrets.YOL_LV_KAPANIS_KEY }}"
         run: |
           set -o pipefail
           python3 kaynak/yol/calisma-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yol çalışması listelerinden biri yenilenemedi"
       - name: Yarım kalan yol çalışması dosyalarını sil
         if: always()
         run: rm -f veri/yol/calisma/*.yeni
+      - name: Yol durakları   # aylık liste (yol-durak.yml, sürüm dosyası); kullanılamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python3 kaynak/yol/durak/yerine-koy.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Sürümü yaz
         id: surum
         run: |

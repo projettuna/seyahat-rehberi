@@ -2,26 +2,30 @@
 
 Arkadaş grubu ve sınırda bekleme ölçümü için küçük sunucu: Cloudflare Workers + D1. Kod `sunucu.mjs`, tablolar `sema.sql`, kapı listesi `../kapilar.json`.
 
-Takma ad ve durum telefonda şifrelenir; anahtar yalnız davet bağlantısındadır, sunucu okuyamaz. Konum, telefon, e-posta ve açık IP adresi hiçbir tabloda yoktur.
+Takma ad, durum ve son yer telefonda şifrelenir; anahtar yalnız gruptakilerin telefonunda ve davet bağlantısındadır, sunucu okuyamaz. Yalnız son yer durur, geçmiş tutulmaz. Biri ayrılınca anahtar yenilenir. Telefon, e-posta ve açık IP adresi hiçbir tabloda yoktur.
+
+`calistir.mjs` aynı kodu Cloudflare olmadan, Node 24 ve tek SQLite dosyasıyla çalıştırır. Testler onu kullanır; ileride Türkiye'deki bir sunucuya taşınırken de o kullanılır (önüne HTTPS veren ve gerçek adresi `cf-connecting-ip` başlığıyla ileten bir vekil sunucu konur, istek günlüğü kapatılır, D1 dökümü alınıp dosyaya yüklenir).
 
 ## Açılış sırası
 
-1. Cloudflare hesabı ücretsiz açılır (Workers Free yeter). Panelde Workers bölümü bir kez açılır ve alt alan adı `verotrip` yapılır (adres sayfanın kaynağında görünür; kişi adı ya da e-posta kalmasın). Depoya iki gizli değer eklenir: `CLOUDFLARE_API_TOKEN` (yetkiler: Account > Workers Scripts > Edit, Account > D1 > Edit) ve `CLOUDFLARE_ACCOUNT_ID`.
+1. Cloudflare hesabı ücretsiz açılır (Workers Free yeter). Panelde Workers bölümü bir kez açılır ve alt alan adı `verotrip` yapılır (adres sayfanın kaynağında görünür; kişi adı ya da e-posta kalmasın). Depoya tek gizli değer eklenir: `CLOUDFLARE_API_TOKEN` (yetkiler: Workers Scripts > Edit, D1 > Edit). Hesap numarası gizli değildir, iş akışında yazar.
 2. `Yoldayız sunucusu` iş akışı main dalında elle başlatılır. Veri tabanını Avrupa Birliği yargı bölgesinde kurar, tabloları yazar, sunucuyu yayına alır, adresi özete yazar.
-3. Tuna gizlilik metnini onayladıktan sonra adres `../sunucu.json` dosyasına yazılır ve sayfalar yeniden üretilir:
+3. Tuna gizlilik metnini ve kalan KVKK riskini görüp açmayı onayladıktan sonra (Cloudflare standart sözleşmeyi imzalarsa metindeki "henüz imzalanmamıştır" cümlesi değişir) adres `../sunucu.json` dosyasına yazılır ve sayfalar yeniden üretilir:
    - `kaynak/hukuk/kaynak/yol_grup.py` içindeki `GUNCEL` yayın günü yapılır
-   - `python3 kaynak/hukuk/kaynak/yap.py`, ardından `node kaynak/seo/uret.js` (yalnız `<dil>/gizlilik/` sayfaları alınır, öbür değişiklikler geri çevrilir)
+   - `python3 kaynak/hukuk/kaynak/yap.py`, ardından `python3 kaynak/hukuk/gizlilik-yaz.py`
    - `python3 kaynak/araclar/yol.py .` ve `python3 kaynak/araclar/bicim.py .`
    - testler: `yol-sunucu-test.js`, `yol-grup-test.js`, `yol-test.js`
 
 Adres boşken grup sekmesi, bekleme kutusu ve gizlilik bölümü görünmez, sunucuya hiçbir istek gitmez. Kapatmak için adres boşaltılıp sayfalar yeniden üretilir.
 
+İsimsiz yol uyarıları (`../uyari.js`) ayrı anahtardır ve kapalıdır: `../sunucu.json` içindeki `uyari` ile `wrangler.toml` içindeki `UYARI` birlikte açılır. Açmak Tuna'nın ayrı kararıdır; önce 5651 ve DSA koşulları (devir/yoldayiz-hukuk-devir.md) karşılanır ve gizlilik metnine paragraf eklenir.
+
 ## Sınırlar
 
 - Ücretsiz plan günde 100.000 istek, D1 günde 5 milyon satır okuma ve 100.000 satır yazma verir. Aşılınca 00:00 UTC'ye kadar hata döner; sayfa internetsizmiş gibi davranır.
-- Bir ağdan günde en çok 30 grup, 60 katılma isteği, 60 ölçüm. Grupta en çok 12 kişi.
+- Bir ağdan günde en çok 30 grup, 60 katılma isteği, 60 ölçüm, 10 yol uyarısı. Grupta en çok 12 kişi.
 - Süre ancak son 2 saatte en az 5 ölçüm ve 3 ayrı ağ varsa gösterilir (ortanca).
 
 ## Silme
 
-Saat başı temizlik: grup son günden sonra 12:00 UTC'de, ağ özeti 24 saatte, günlük sayı ve sayaçlar 48 saatte, ölçümler 365 günde silinir. D1 yedekleri (Time Travel) ücretsiz planda 7, ücretli planda 30 gündür; plan değişirse gizlilik metni de değişir.
+15 dakikada bir temizlik: grup son günden sonra 12:00 UTC'de, paylaşılan yer süresi dolunca, ağ özeti 24 saatte, günlük sayı ve sayaçlar 48 saatte, ölçümler 365 günde silinir. D1 yedekleri (Time Travel) ücretsiz planda 7, ücretli planda 30 gündür; plan değişirse gizlilik metni de değişir.

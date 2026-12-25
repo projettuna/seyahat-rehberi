@@ -6,8 +6,10 @@ workers_dev = true
 preview_urls = false
 [vars]
 KOKEN = "https://verotrip.com"
+# "1" isimsiz yol uyarılarını açar; hukuk sonucu ve Tuna'nın onayı olmadan açılmaz (kaynak/yol/sunucu.json "uyari" ile birlikte)
+UYARI = ""
 [triggers]
-crons = ["7 * * * *"]
+crons = ["*/15 * * * *"]
 [observability]
 enabled = false
 [[d1_databases]]

@@ -74,8 +74,10 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
+# İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
+UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
 for l in ('tr', 'en'):
-    T[l]['u'].update(GM.U[l]); T[l]['liste'] = GM.LISTE[l]
+    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 T = tum(T)
 
@@ -226,12 +228,12 @@ for l in D11:
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
-JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read())
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '')
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):
     t = T[l]; f = t['f']; j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    b = JS.replace('__SRV__', j(SRV)).replace('__KAPI__', KPI).replace('__UI__', j(t['u'])).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
+    b = JS.replace('__SRV__', j(SRV)).replace('__UYR__', j(UYR)).replace('__KAPI__', KPI).replace('__UI__', j(t['u'])).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
     sehir = lambda k, ad: f'<div class="ym-s"><label for="ym-{k}">{e(ad)}</label><input id="ym-{k}" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ym-{k}-l" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="{e(f["ip"])}"><ul id="ym-{k}-l" role="listbox" aria-label="{e(ad)}" hidden></ul></div>'
     govde = f'''{CSS}<style>{CSS2}</style><script>if(/^#g=/.test(location.hash)){{window.vtDavet=location.hash;history.replaceState(null,"",location.pathname+location.search)}}</script><p class="arac-lede">{e(t["lede"])}</p>
 <div id="ym-devam" hidden><button type="button" class="ana"></button></div>
@@ -246,8 +248,10 @@ for i, l in enumerate(D11):
 <dialog id="yd" aria-labelledby="y-bas"><div id="y-kay"><header class="y-top"><button type="button" class="y-x" data-a="cik" aria-label="{e(t["u"]["geri"])}">×</button><div><strong id="y-bas" class="y-h1"></strong><small id="y-alt"></small></div><button type="button" id="y-acil" data-a="acil">{e(t["u"]["acil"])}</button></header><div id="y-m"></div><nav class="y-tabs"><div id="y-tb"></div></nav></div></dialog>
 <script>{b}</script>'''
     sayfa(R, l, SLUG, t, govde, [faq_ld(t['sss'])])
-    if SRV:  # CSP: sunucu adresi yalnız bu sayfada açılır, sitenin geri kalanı ona istek gönderemez
+    if SRV:  # CSP: sunucu adresi yalnız bu sayfada açılır, sitenin geri kalanı ona istek gönderemez. Konum görünen bu sayfada Google Analytics hiç yüklenmez
         yer = f'{R}/{l}/{SLUG}/index.html'; h = open(yer, encoding='utf-8').read(); assert h.count("connect-src 'self' ") == 1, yer
-        open(yer, 'w', encoding='utf-8').write(h.replace("connect-src 'self' ", f"connect-src 'self' {SRV} "))
+        h = h.replace("connect-src 'self' ", f"connect-src 'self' {SRV} "); c = re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>', h)[0]
+        h = h.replace(c, re.sub(r' https://(www\.googletagmanager|\*\.google-analytics|\*\.analytics\.google|\*\.googletagmanager)\.com', '', c) + '<script>window.vtAnaliz0=1</script>'); assert 'google' not in h[:h.index('window.vtAnaliz0')], yer
+        open(yer, 'w', encoding='utf-8').write(h)
 sitemap(R, SLUG)
 print('road-trip: 11 dil')

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """veri/araclar/yol-yakit.json dosyasını AB Haftalık Petrol Bülteni'nden yeniler (perşembe yayımlanır).
-Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden yeniler.
+Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden, İzlanda'yı Gasvaktin'den yeniler.
 Avro karşılığı için kurları Avrupa Merkez Bankası'ndan alır.
 Öbür ülkelerin kayıtlarına dokunmaz; onlar elle okunur (gecerli_bitis geçince ekranda gösterilmez).
 Kullanım: python3 kaynak/yol/yakit-guncelle.py [--dosya bulten.xlsx]
@@ -131,15 +131,37 @@ def tr_kayit(d, gun, eski):
             "kaynak": {"ad": "EPDK: Petrol Piyasası Bayi Satış Fiyatı Bülteni", "url": "https://www.epdk.gov.tr/Detay/Icerik/21-48-1008/akaryakit-fiyatlari"}}
 
 
+GASVAKTIN = "https://raw.githubusercontent.com/gasvaktin/gasvaktin/master/vaktin/"
+
+
+def izlanda(eski):
+    """Gasvaktin: İzlanda'daki bütün istasyonların liste fiyatı (MIT lisansı, istasyon sitelerinden günde birkaç kez toplanır) → istasyonların düz ortalaması, ISK/L.
+    Dosyada tarih yok; gün, şirket fiyat geçmişindeki son değişiklikten okunur: toplama durursa tarih eskir, kayıt yenilenmez ve ekrandan düşer."""
+    return is_kayit(json.loads(indir(GASVAKTIN + "gas.min.json")), json.loads(indir(GASVAKTIN + "trends.min.json")), datetime.date.today(), eski)
+
+
+def is_kayit(d, gecmis, gun, eski):
+    son = max(v[-1]["timestamp"] for v in gecmis.values() if v)[:10]
+    if not (gun - datetime.timedelta(21)).isoformat() <= son <= (gun + datetime.timedelta(1)).isoformat(): raise ValueError("Gasvaktin verisi eski: " + son)
+    y = {}
+    for k, a in (("benzin95", "bensin95"), ("dizel", "diesel")):
+        f = [s[a] for s in d["stations"] if s.get(a)]
+        if len(f) < 150: raise ValueError("Gasvaktin istasyon sayısı düşük: %d" % len(f))
+        y[k] = round(sum(f) / len(f), 1)
+        if not 100 <= y[k] <= 600 or eski and abs(y[k] / eski[k] - 1) > 0.3: raise ValueError("Gasvaktin fiyatı aralık dışı: %s %s" % (k, y[k]))
+    return {**y, "birim": "ISK/L", "tarih": min(son, gun.isoformat()), "gecerli_bitis": (gun + datetime.timedelta(14)).isoformat(), "kontrol": gun.isoformat(),
+            "kaynak": {"ad": "Gasvaktin", "url": "https://github.com/gasvaktin/gasvaktin", "lisans": {"ad": "MIT", "url": "https://github.com/gasvaktin/gasvaktin/blob/master/LICENSE"}}}
+
+
 def kurlar(xml, eski):
     """Avrupa Merkez Bankası günlük referans kurları (1 avro = kaç birim). Bosna-Hersek markı avroya sabit (1,95583).
     Sırp dinarı AMB listesinde yok: elle okunan NBS orta kuru 60 gün kullanılır, sonra düşer (sayfa o tutarı ayrı yazar)."""
     k = ET.fromstring(xml)
     c = [x for x in k.iter() if x.tag.endswith("}Cube")]
     tarih = next(x.get("time") for x in c if x.get("time"))
-    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK")}
+    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK", "ISK")}
     bugun = datetime.date.today()
-    if len(r) != 10 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
+    if len(r) != 11 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
     e = eski.get("kur", {}).get("r", {})
     for b, v in r.items():
         if e.get(b) and abs(v / e[b] - 1) > 0.2: raise ValueError("AMB kuru aralık dışı: %s %s -> %s" % (b, e[b], v))
@@ -165,6 +187,10 @@ def main():
         u["TR"] = turkiye(eski.get("ulkeler", {}).get("TR"))
     except Exception as x:   # eldeki TR kaydı süresi dolana kadar kalır
         print("::warning::TR yakıt fiyatı okunamadı: %s" % x)
+    try:
+        u["IS"] = izlanda(eski.get("ulkeler", {}).get("IS"))
+    except Exception as x:   # eldeki IS kaydı süresi dolana kadar kalır
+        print("::warning::IS yakıt fiyatı okunamadı: %s" % x)
     kur = eski.get("kur")
     try:
         kur = kurlar(indir(KUR), eski)

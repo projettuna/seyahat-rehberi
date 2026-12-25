@@ -1,0 +1,241 @@
+{
+ "iso": "FO",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80
+  },
+  "not": {
+   "tr": "Römork ya da karavan çekerken en çok 70. Tünellerde de sınır 80; dar tünellerde yavaş gidin. Otoyol yok.",
+   "en": "The maximum is 70 when towing a trailer or caravan. The limit in tunnels is 80 too; slow down in narrow ones. There are no motorways."
+  },
+  "kaynak": {
+   "ad": "Ferðslulógin (logir.fo)",
+   "url": "https://logir.fo/Logtingslogarkunngerd/14-fra-02-03-1988-um-ferdslu-sum-seinast-broytt-vid-logtingslog-nr-49-fra-11"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yollar ücretsiz, dört deniz altı tüneli ücretli: Vágatunnilin, Norðoyatunnilin, Eysturoyartunnilin ve Sandoyartunnilin. Gişe yok, ücret internetten ödenir. Vinyet yok.",
+   "en": "Roads are free, but four undersea tunnels charge a toll: Vágatunnilin, Norðoyatunnilin, Eysturoyartunnilin and Sandoyartunnilin. There are no booths; you pay online. There is no vignette."
+  },
+  "kaynak": {
+   "ad": "Tunnil",
+   "url": "https://www.tunnil.fo/english"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "vagatunnilin",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Vágatunnilin (Streymoy–Vágar), tek yön; Vágar'dan çıkarken iki yön birden alınır",
+    "en": "Vágatunnilin (Streymoy–Vágar), one way; both directions are charged when you leave Vágar"
+   },
+   "arac": {
+    "araba": 50,
+    "moto": 0
+   },
+   "birim": "DKK",
+   "kaynak": {
+    "ad": "Tunnil",
+    "url": "https://www.tunnil.fo/english"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "nordoyatunnilin",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Norðoyatunnilin (Eysturoy–Klaksvík), tek yön; Klaksvík'ten çıkarken iki yön birden alınır",
+    "en": "Norðoyatunnilin (Eysturoy–Klaksvík), one way; both directions are charged when you leave Klaksvík"
+   },
+   "arac": {
+    "araba": 50,
+    "moto": 0
+   },
+   "birim": "DKK",
+   "kaynak": {
+    "ad": "Tunnil",
+    "url": "https://www.tunnil.fo/english"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "eysturoyartunnilin",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Eysturoyartunnilin (Streymoy–Eysturoy), tek yön",
+    "en": "Eysturoyartunnilin (Streymoy–Eysturoy), one way"
+   },
+   "arac": {
+    "araba": 175,
+    "moto": 160
+   },
+   "birim": "DKK",
+   "kaynak": {
+    "ad": "Tunnil",
+    "url": "https://www.tunnil.fo/english"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "eysturoyartunnilin-strendur",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Eysturoyartunnilin (Strendur–Runavík), tek yön",
+    "en": "Eysturoyartunnilin (Strendur–Runavík), one way"
+   },
+   "arac": {
+    "araba": 125,
+    "moto": 120
+   },
+   "birim": "DKK",
+   "kaynak": {
+    "ad": "Tunnil",
+    "url": "https://www.tunnil.fo/english"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "sandoyartunnilin",
+   "tur": "tunel",
+   "ad": {
+    "tr": "Sandoyartunnilin (Streymoy–Sandoy), tek yön",
+    "en": "Sandoyartunnilin (Streymoy–Sandoy), one way"
+   },
+   "arac": {
+    "araba": 175,
+    "moto": 160
+   },
+   "birim": "DKK",
+   "kaynak": {
+    "ad": "Tunnil",
+    "url": "https://www.tunnil.fo/english"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Ferðslulógin (logir.fo)",
+   "url": "https://logir.fo/Logtingslogarkunngerd/14-fra-02-03-1988-um-ferdslu-sum-seinast-broytt-vid-logtingslog-nr-49-fra-11"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.2,
+  "kaynak": {
+   "ad": "Ferðslulógin (logir.fo)",
+   "url": "https://logir.fo/Logtingslogarkunngerd/14-fra-02-03-1988-um-ferdslu-sum-seinast-broytt-vid-logtingslog-nr-49-fra-11"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Çivili lastik yalnız 15 Ekim–15 Mayıs arasında serbest.",
+   "en": "Studded tyres are allowed only from 15 October to 15 May."
+  },
+  "bas_ay": 10,
+  "bit_ay": 5,
+  "kaynak": {
+   "ad": "Kringvarp Føroya",
+   "url": "https://kvf.fo/node/155995"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Faeröer",
+    "url": "https://www.anwb.nl/vakantie/faeroer/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "tunel-odeme",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Tünel ücretini geçişten sonraki 6 gün içinde internetten ödeyin. Faroe'de kiralanan araçta ücreti kiralama şirketine ödersiniz.",
+    "en": "Pay the tunnel toll online within 6 days of driving through. If you rented the car in the Faroes, you pay the rental company."
+   },
+   "ceza": {
+    "tr": "Süresinde ödenmezse fatura gelir, 50 kron eklenir",
+    "en": "If unpaid, you get an invoice with DKK 50 added"
+   },
+   "yabanci": true,
+   "al": "https://www.tunnil.fo/english/pay-toll-charge/",
+   "kaynak": {
+    "ad": "Tunnil",
+    "url": "https://www.tunnil.fo/english"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "park-karti",
+   "tur": "diger",
+   "metin": {
+    "tr": "Tórshavn, Klaksvík, Runavík ve havalimanında park saati kartı gerekir; bankalardan ve turizm bürolarından ücretsiz alınır.",
+    "en": "You need a parking disc in Tórshavn, Klaksvík, Runavík and at the airport; it is free from banks and tourist offices."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Faeröer",
+    "url": "https://www.anwb.nl/vakantie/faeroer/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "tek-serit",
+   "tur": "diger",
+   "metin": {
+    "tr": "Tek şeritli tünelde ve dar yolda karşıdan gelene cepte yol verin, ceplere park etmeyin. Yola koyun çıkabilir.",
+    "en": "In single-lane tunnels and on narrow roads, let oncoming traffic pass at the passing places, and never park in them. Watch for sheep on the road."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Faeröer",
+    "url": "https://www.anwb.nl/vakantie/faeroer/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

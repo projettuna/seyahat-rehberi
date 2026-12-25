@@ -11,7 +11,7 @@ from ortak import sayfa, sitemap, faq_ld, sss_html, tum, iki, cev, D9, D11, LOC,
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'road-trip'; e = html.escape
 oku = lambda f: json.load(open(f'{R}/{f}', encoding='utf-8'))
-AG = oku('veri/yol/ag.json')['u'][1:]
+AG = oku('veri/yol/ag.json')['u'][1:] + ['IS', 'FO', 'IM', 'JE', 'GG']  # son beşi ana ağda yok, yolları ada.json'dadır (kaynak/yol/ada)
 
 T = {'tr': dict(baslik="Yoldayız: arabayla yurt dışına çıkanların yol arkadaşı", title="Arabayla Yurt Dışı: Belge, Vinyet, Hız, Masraf | VeroTrip",
   desc="Nereden nereye gittiğinizi yazın: geçeceğiniz ülkelerin belgeleri, hız sınırları, yol ücretleri, yakıt fiyatları ve acil numaraları tek ekranda. İnternetsiz de açılır.",
@@ -88,9 +88,9 @@ if SOK:
     for l in D11: T[l]['u'].update({k: v for k, v in SM.U[l].items() if k not in ('s_kos2',)}); T[l]['f']['giz'] = SM.GIZ[l]; T[l]['sss'].append(SM.SSS[l])
 
 # Kaza cümlesi, ülkenin dilinde. Çevirileri biz yazdık (ana dili konuşanla teyit edilmedi: devir notunda açık madde).
-CUMLE = {'de': "Wir hatten einen Unfall. Wir brauchen einen Krankenwagen.", 'fr': "Nous avons eu un accident. Nous avons besoin d’une ambulance.", 'nl': "We hebben een ongeluk gehad. We hebben een ambulance nodig.", 'it': "Abbiamo avuto un incidente. Ci serve un’ambulanza.", 'es': "Hemos tenido un accidente. Necesitamos una ambulancia.", 'pt': "Tivemos um acidente. Precisamos de uma ambulância.", 'pl': "Mieliśmy wypadek. Potrzebujemy karetki.", 'cs': "Měli jsme nehodu. Potřebujeme sanitku.", 'sk': "Mali sme nehodu. Potrebujeme sanitku.", 'hu': "Balesetünk volt. Mentőre van szükségünk.", 'ro': "Am avut un accident. Avem nevoie de o ambulanță.", 'bg': "Претърпяхме катастрофа. Нуждаем се от линейка.", 'el': "Είχαμε ατύχημα. Χρειαζόμαστε ασθενοφόρο.", 'sr': "Imali smo saobraćajnu nezgodu. Treba nam hitna pomoć.", 'hr': "Imali smo prometnu nesreću. Trebamo hitnu pomoć.", 'bs': "Imali smo saobraćajnu nesreću. Treba nam hitna pomoć.", 'sl': "Imeli smo prometno nesrečo. Potrebujemo reševalno vozilo.", 'mk': "Имавме сообраќајна несреќа. Ни треба брза помош.", 'sq': "Patëm një aksident. Na duhet një ambulancë.", 'tr': "Kaza geçirdik. Ambulans lazım.", 'da': "Vi har haft en ulykke. Vi har brug for en ambulance.", 'sv': "Vi har varit med om en olycka. Vi behöver en ambulans.", 'no': "Vi har vært i en ulykke. Vi trenger en ambulanse.", 'fi': "Olemme joutuneet onnettomuuteen. Tarvitsemme ambulanssin.", 'et': "Juhtus liiklusõnnetus. Vajame kiirabi.", 'lv': "Mēs cietām negadījumā. Mums vajadzīga ātrā palīdzība.", 'lt': "Patekome į avariją. Mums reikia greitosios pagalbos.", 'en': "We have had an accident. We need an ambulance.", 'ca': "Hem tingut un accident. Necessitem una ambulància."}
-DILI = dict(AD='ca', AL='sq', AT='de', BA='bs', BE='nl fr', BG='bg', CH='de fr it', CY='el', CZ='cs', DE='de', DK='da', EE='et', ES='es', FI='fi', FR='fr', GB='en', GR='el', HR='hr', HU='hu', IE='en', IT='it', LI='de', LT='lt', LU='fr de', LV='lv', MC='fr', MD='ro', ME='sr', MK='mk', MT='en', NL='nl', NO='no', PL='pl', PT='pt', RO='ro', RS='sr', SE='sv', SI='sl', SK='sk', SM='it', TR='tr', VA='it', XK='sq')
-PARA = dict(AL='ALL', BA='BAM', CH='CHF', CZ='CZK', DK='DKK', GB='GBP', HU='HUF', LI='CHF', MD='MDL', MK='MKD', NO='NOK', PL='PLN', RO='RON', RS='RSD', SE='SEK', TR='TRY')
+CUMLE = {'is': "Við lentum í slysi. Við þurfum sjúkrabíl.", 'fo': "Vit hava verið í eini vanlukku. Okkum tørvar ein sjúkrabil.", 'de': "Wir hatten einen Unfall. Wir brauchen einen Krankenwagen.", 'fr': "Nous avons eu un accident. Nous avons besoin d’une ambulance.", 'nl': "We hebben een ongeluk gehad. We hebben een ambulance nodig.", 'it': "Abbiamo avuto un incidente. Ci serve un’ambulanza.", 'es': "Hemos tenido un accidente. Necesitamos una ambulancia.", 'pt': "Tivemos um acidente. Precisamos de uma ambulância.", 'pl': "Mieliśmy wypadek. Potrzebujemy karetki.", 'cs': "Měli jsme nehodu. Potřebujeme sanitku.", 'sk': "Mali sme nehodu. Potrebujeme sanitku.", 'hu': "Balesetünk volt. Mentőre van szükségünk.", 'ro': "Am avut un accident. Avem nevoie de o ambulanță.", 'bg': "Претърпяхме катастрофа. Нуждаем се от линейка.", 'el': "Είχαμε ατύχημα. Χρειαζόμαστε ασθενοφόρο.", 'sr': "Imali smo saobraćajnu nezgodu. Treba nam hitna pomoć.", 'hr': "Imali smo prometnu nesreću. Trebamo hitnu pomoć.", 'bs': "Imali smo saobraćajnu nesreću. Treba nam hitna pomoć.", 'sl': "Imeli smo prometno nesrečo. Potrebujemo reševalno vozilo.", 'mk': "Имавме сообраќајна несреќа. Ни треба брза помош.", 'sq': "Patëm një aksident. Na duhet një ambulancë.", 'tr': "Kaza geçirdik. Ambulans lazım.", 'da': "Vi har haft en ulykke. Vi har brug for en ambulance.", 'sv': "Vi har varit med om en olycka. Vi behöver en ambulans.", 'no': "Vi har vært i en ulykke. Vi trenger en ambulanse.", 'fi': "Olemme joutuneet onnettomuuteen. Tarvitsemme ambulanssin.", 'et': "Juhtus liiklusõnnetus. Vajame kiirabi.", 'lv': "Mēs cietām negadījumā. Mums vajadzīga ātrā palīdzība.", 'lt': "Patekome į avariją. Mums reikia greitosios pagalbos.", 'en': "We have had an accident. We need an ambulance.", 'ca': "Hem tingut un accident. Necessitem una ambulància."}
+DILI = dict(AD='ca', AL='sq', AT='de', BA='bs', BE='nl fr', BG='bg', CH='de fr it', CY='el', CZ='cs', DE='de', DK='da', EE='et', ES='es', FI='fi', FR='fr', GB='en', GR='el', FO='fo', GG='en', HR='hr', HU='hu', IE='en', IM='en', IS='is', IT='it', JE='en', LI='de', LT='lt', LU='fr de', LV='lv', MC='fr', MD='ro', ME='sr', MK='mk', MT='en', NL='nl', NO='no', PL='pl', PT='pt', RO='ro', RS='sr', SE='sv', SI='sl', SK='sk', SM='it', TR='tr', VA='it', XK='sq')
+PARA = dict(AL='ALL', BA='BAM', CH='CHF', CZ='CZK', DK='DKK', FO='DKK', GB='GBP', GG='GBP', HU='HUF', IM='GBP', IS='ISK', JE='GBP', LI='CHF', MD='MDL', MK='MKD', NO='NOK', PL='PLN', RO='RON', RS='RSD', SE='SEK', TR='TRY')
 
 # Ücretli kesimlerin yeri (boylam, enlem): yol bütün noktalara yakın geçiyorsa toplama girer. g: aynı gruptan yalnız ilk uyan sayılır.
 # se=1: aynı yere ücretsiz ya da başka ücretli yoldan da gidilir; gösterilir ama toplama girmez
@@ -133,8 +133,27 @@ VIN_EK = {'HU': dict(u=[[1, 5550], [10, 6900], [30, 11170], [365, 61760]], y=VN[
           'BG': dict(mx=1), 'RO': dict(mx=1), 'CZ': dict(mx=1, mk=['portal.gov.cz', 'https://portal.gov.cz', '2026-12-25']), 'SK': dict(mx=1, mk=['eznamka.sk', 'https://eznamka.sk/en/evignettes/glossary', '2026-12-25'])}
 assert '5.550' in VN['HU']['not']['tr'] and '61.760' in VN['HU']['not']['tr'] and '3,80' in VN['AT']['not']['tr'] and '108,90' in VN['AT']['not']['tr'], 'vinyet.json değişti: VIN_EK yenilenmeli'
 
+# Ülke rehberi olmayan yerler: acil numara ve giriş kuralı burada durur (25.12.2026'da resmî sayfalarından okundu). Sayfa onlara ülke sayfası bağlantısı vermez.
+HEPSI = {'tr': 'Polis, ambulans, itfaiye', 'en': 'Police, ambulance, fire'}
+ACIL = {'FO': ([('112', HEPSI), ('114', {'tr': 'Polis (acil olmayan)', 'en': 'Police (non-emergency)'})], 'Politiet: Faroe Islands Police', 'https://politi.dk/en/faroe-islands-police'),
+        'IM': ([('999', HEPSI)], 'Isle of Man Government', 'https://www.gov.im/ambulance'),
+        'JE': ([('999', HEPSI), ('112', HEPSI)], 'Government of Jersey', 'https://www.gov.je/LifeEvents/MovingToJersey/WhenYouArrive/Pages/ContactEmergencyServices.aspx'),
+        'GG': ([('999', HEPSI), ('112', HEPSI)], 'States of Guernsey', 'https://www.gov.gg/ambulance')}
+ETA = {'tr': 'Seyahat izni (ETA) Birleşik Krallık, Jersey, Guernsey ve Man Adası için ortaktır: birinden alınan izin öbürlerinde de geçer.', 'en': 'The travel authorisation (ETA) is shared by the United Kingdom, Jersey, Guernsey and the Isle of Man: one issued by any of them is valid in the others.'}
+# t: her pasaporta, x: yalnız vize gerekene, o: yalnız seyahat izni gerekene, ot: Schengen oturum izni olana yazılır
+GIRIS = {'FO': dict(t={'tr': 'Faroe Adaları Schengen bölgesinde değil.', 'en': 'The Faroe Islands are not in the Schengen area.'},
+                    x={'tr': 'Schengen vizesi, üzerinde Faroe Adaları için de geçerli olduğu yazmıyorsa yetmez. Vizeye başvururken Faroe’ye de gideceğinizi söyleyin.', 'en': 'A Schengen visa is not enough unless it says it is also valid for the Faroe Islands. When you apply, say that you will visit the Faroes too.'},
+                    ot={'tr': 'Danimarka’nın ya da başka bir Schengen ülkesinin verdiği oturum kartıyla ayrı vize gerekmez. Kartın aslı ve pasaport yanınızda olmalı. Uzun süreli (D) vize yetmez.', 'en': 'With a residence card issued by Denmark or another Schengen country you do not need a separate visa. Carry the physical card and your passport. A long-stay (D) visa is not enough.'},
+                    k=('Danish Immigration Service (nyidanmark.dk)', 'https://nyidanmark.dk/en-GB/News-Front-Page/2026/03/New-access-to-entry-to-the-Faroe-Islands-and-Greenland-for-third-country-nationals')),
+         'IM': dict(o=ETA, k=('Visit Isle of Man', 'https://www.visitisleofman.com/traveltrade/news/read/2026/04/isle-of-man-electronic-travel-authorisation-eta-scheme-b470')),
+         'JE': dict(o=ETA, x={'tr': 'Birleşik Krallık, Guernsey ya da Man Adası’nın verdiği geçerli vize Jersey’de de geçer.', 'en': 'A valid visa issued by the United Kingdom, Guernsey or the Isle of Man is accepted in Jersey too.'}, k=('Government of Jersey', 'https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/GetETA.aspx')),
+         'GG': dict(o=ETA, x={'tr': 'Geçerli Birleşik Krallık ziyaretçi vizesi Guernsey’de de geçer, ayrı vize gerekmez.', 'en': 'A valid UK visitor visa is accepted in Guernsey too; you do not need a separate one.'}, k=('States of Guernsey', 'https://www.gov.gg/ETA_introduction_2026'))}
+def giris(l):
+    return {c: {**{a: iki(l, g[a]) for a in ('t', 'x', 'o', 'ot') if a in g}, 'k': [*g['k'], '2026-12-25']} for c, g in GIRIS.items()}
+
 def ulke(l, c):
     o = dict(pr=PARA.get(c, 'EUR')); f = f'veri/ulke-rehber/{c}.json'
+    if c in ACIL: n, a, b = ACIL[c]; o['ac'] = [[x, iki(l, y)] for x, y in n]; o['ak'] = [a, b, '2026-12-25']
     if os.path.exists(f'{R}/{f}'):
         a = oku(f).get('acil') or {}
         if a.get('numaralar'): o['ac'] = [[n['no'], iki(l, n['metin'])] for n in a['numaralar']]; o['ak'] = kk(l, a['kaynak'], a['kontrol'])
@@ -214,7 +233,12 @@ def vize():
     r = {}
     for p, s in VH['p'].items():
         o = ' '.join(t for t in s.split(' ') if re.match(r'(KKTC|[A-Z]{2})', t) and re.match(r'(KKTC|[A-Z]{2})', t)[1] in AG)
-        if o: r[p] = o.replace('|', '')
+        # Man, Jersey ve Guernsey Birleşik Krallık'ın listesini uygular; Faroe'de Danimarka'nın vizesiz uyrukları geçerli, süre yazılmaz (Schengen'in 90 gününden ayrı sayılır)
+        for t in s.split(' '):
+            m = re.match(r'(GB|DK)([a-z])', t)
+            if m: o += ''.join(f' {c}{m[2] if m[1] == "DK" else t[2:]}' for c in (['FO'] if m[1] == 'DK' else ['IM', 'JE', 'GG']))
+        if p in ('GB', 'DK'): o += ' FOs' if p == 'DK' else ' IMs JEs GGs'
+        if o: r[p] = o.strip().replace('|', '')
     return r
 
 # Karadağ Vize Rejimi Yönetmeliği (Resmî Gazete 158/2026), madde 5; gov.me "Visas" sayfası (25.12.2026'da okundu)
@@ -228,10 +252,10 @@ for l in D11:
     vn['ME'] = iki(l, VN_ME)
     ek = [kontrol(l, 'harc', pas=['TR'], cik='TR', t1='2026-12-31'), dict(id='harc', b=iki(l, HARC27B), t=e(iki(l, HARC27)), k=kkm(l, 'harc'), pas=['TR'], cik='TR', t0='2027-01-01'), kontrol(l, 'nakit', cik='TR'), kontrol(l, 'hgs', plD=['TR'], var='TR'), kontrol(l, 'yesil-yab', plD=['TR'], gir='TR'), kontrol(l, 'pas-yab', pasD=['TR', 'KKTC'], gir='TR')]
     x = KGI['dd-arac-belge']; ek.append(dict(id='tr-gr', b=x['ad'] if l == 'tr' else iki(l, {'tr': x['ad'], 'en': x['ad_en']}), t=e(iki(l, x['aciklama'])), k=kk(l, x['kaynak'], x['kontrol']), pl=['TR'], gir='GR'))
-    V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
+    V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, gv=giris(l), ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
-             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY']),
+             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
              cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE anahtarlıdır, dosyaları yayında yazılır
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')

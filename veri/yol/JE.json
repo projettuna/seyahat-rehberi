@@ -1,0 +1,99 @@
+{
+ "iso": "JE",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "mph",
+  "araba": {
+   "sehir": 30,
+   "kirsal": 40
+  },
+  "moto": {
+   "sehir": 30,
+   "kirsal": 40
+  },
+  "not": {
+   "tr": "Sınırlar mil/saat: 30 mil 48, 40 mil 64 km/sa. Köy merkezlerinde 20 mil (32 km/sa), Green Lane yollarında 15 mil (24 km/sa). Römork çekerken en çok 30 mil.",
+   "en": "Limits are in miles per hour: 30 mph is 48 km/h, 40 mph is 64 km/h. Village centres are 20 mph (32 km/h) and Green Lanes 15 mph (24 km/h). With a trailer the maximum is 30 mph."
+  },
+  "kaynak": {
+   "ad": "Government of Jersey: speed limits",
+   "url": "https://www.gov.je/travel/roads/pages/frameworkspeedlimit.aspx"
+  }
+ },
+ "malzeme": {
+  "araba": [],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ANWB: Jersey",
+   "url": "https://www.anwb.nl/vakantie/jersey/reisvoorbereiding/verkeer"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yabancı araçta bulunması zorunlu bir gereç resmî sayfalarda ve ANWB'nin listesinde yazmıyor. Uyarı üçgeni ve yelek bulundurmanız iyi olur.",
+   "en": "Neither the official pages nor ANWB list any equipment that visiting cars must carry. A warning triangle and a vest are still a good idea."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.8,
+  "kaynak": {
+   "ad": "Government of Jersey: drink driving",
+   "url": "https://gov.je/StayingSafe/Outdoor/Roads/Pages/DrinkDriving.aspx"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "sol",
+   "tur": "diger",
+   "metin": {
+    "tr": "Trafik soldan akar.",
+    "en": "Traffic drives on the left."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Jersey",
+    "url": "https://www.anwb.nl/vakantie/jersey/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "filter",
+   "tur": "diger",
+   "metin": {
+    "tr": "\"Filter in turn\" yazan kavşakta her yönden araçlar sırayla, birer birer geçer.",
+    "en": "At junctions marked \"Filter in turn\", vehicles from each direction take turns, one at a time."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Jersey",
+    "url": "https://www.anwb.nl/vakantie/jersey/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "sari-cizgi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Yolu enine kesen sarı çizgide durup yol verin. Yol kenarındaki kesintisiz sarı çizgide durmak yasak.",
+    "en": "Stop and give way at a yellow line across the road. Stopping beside a continuous yellow line at the roadside is banned."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Jersey",
+    "url": "https://www.anwb.nl/vakantie/jersey/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

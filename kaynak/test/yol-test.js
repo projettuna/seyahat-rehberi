@@ -26,6 +26,12 @@ const metin = async p => { await p.evaluate(() => document.querySelectorAll("#y-
     { const A = oku("veri/yol/ada.json"), U = G.u.concat(A.u); A.s.filter(h => U[h[0]] === "TR").forEach(h => new Set([h[4], ...h[3].map(a => a.replace(/ Adası$/, ""))]).forEach(a => ekle(a, h[1], h[2]))); }
     const sayi = Object.values(I).flat().length, yok = Object.entries(I).flatMap(([il, d]) => d.filter(([a, x, y]) => !(l[n(a)] || []).some(q => x === undefined || Math.hypot((q[0] / 100 - x) * .78, q[1] / 100 - y) * 111 < 12)).map(d => il + "/" + d[0]));
     if (sayi !== 922) hata.push("ilçe listesi 922 değil: " + sayi); if (yok.length) hata.push("listede olmayan ilçe: " + yok.join(", ")); }
+  // 0a) İzlanda, Faroe, Man, Jersey ve Guernsey bilgisi 11 dilde tam: hız, acil numara, belge, giriş (25.12.2026)
+  { const HIZ = {IS:[50, 80], FO:[50, 80], IM:[30, null], JE:[30, 40], GG:[25, 35]};
+    for (const L of SIRA) { const v = JSON.parse(fs.readFileSync(path.join(KOK, "veri/yol/v-" + L + ".json"), "utf8"));
+      for (const [c, h] of Object.entries(HIZ)) { const u = v.u[c]; if (!u) { hata.push(L + " " + c + " bilgisi yok"); continue; }
+        if (u.hz.a[0] !== h[0] || u.hz.a[1] !== h[1]) hata.push(L + " " + c + " hız sınırı beklenmedik: " + u.hz.a); if (!u.ac.length || !u.pr || !u.al) hata.push(L + " " + c + " acil numara, para ya da alkol sınırı eksik");
+        if (c !== "IS" && !(v.gv[c] && /^https:/.test(v.gv[c].k[1]))) hata.push(L + " " + c + " giriş kuralı ya da kaynağı eksik"); } } }
   // 0b) Adalar, Monako ve Kıbrıs: ek ağ ana ağa uyuyor, listedeki her yere yol var, mesafeler ve feribotlar beklenen aralıkta (elle denetlenmiş değerler, 25.12.2026)
   { const oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8")), F = new Function(fs.readFileSync(path.join(KOK, "kaynak/yol/rota.js"), "utf8") + ";return{agHazir,adaEkle,yolBul,bagla}")(), X = oku("veri/yol/ada.json"), G0 = oku("veri/yol/ag.json");
     if (X.n[0] !== G0.d.length / 2 || X.n[1] !== G0.e.length) hata.push("ada.json ag.json'a uymuyor: node kaynak/yol/ada/uret.js yeniden koşulmalı");

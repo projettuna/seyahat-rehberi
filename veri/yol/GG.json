@@ -1,0 +1,113 @@
+{
+ "iso": "GG",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "mph",
+  "araba": {
+   "sehir": 25,
+   "kirsal": 35
+  },
+  "moto": {
+   "sehir": 25,
+   "kirsal": 35
+  },
+  "not": {
+   "tr": "Sınırlar mil/saat: 25 mil 40, 35 mil 56 km/sa. Okul çevresinde 20, Ruettes Tranquilles denen dar yollarda 15 mil. Bazı sahil yollarında yazın 25 mil. Römork çekerken en çok 20 mil.",
+   "en": "Limits are in miles per hour: 25 mph is 40 km/h, 35 mph is 56 km/h. Near schools it is 20 mph, and 15 mph on narrow lanes called Ruettes Tranquilles. Some coastal roads are 25 mph in summer. With a trailer the maximum is 20 mph."
+  },
+  "kaynak": {
+   "ad": "ANWB: Guernsey",
+   "url": "https://www.anwb.nl/vakantie/guernsey/reisvoorbereiding/verkeer"
+  }
+ },
+ "malzeme": {
+  "araba": [],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ANWB: Guernsey",
+   "url": "https://www.anwb.nl/vakantie/guernsey/reisvoorbereiding/verkeer"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yabancı araçta bulunması zorunlu bir gereç resmî sayfalarda ve ANWB'nin listesinde yazmıyor. Uyarı üçgeni ve yelek bulundurmanız iyi olur.",
+   "en": "Neither the official pages nor ANWB list any equipment that visiting cars must carry. A warning triangle and a vest are still a good idea."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.8,
+  "kaynak": {
+   "ad": "ANWB: Guernsey",
+   "url": "https://www.anwb.nl/vakantie/guernsey/reisvoorbereiding/verkeer"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "sol",
+   "tur": "diger",
+   "metin": {
+    "tr": "Trafik soldan akar.",
+    "en": "Traffic drives on the left."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Guernsey",
+    "url": "https://www.anwb.nl/vakantie/guernsey/reisvoorbereiding/verkeer"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "park-saati",
+   "tur": "diger",
+   "metin": {
+    "tr": "Süreli park yerinde park saati kartı koyun; park ücretsiz.",
+    "en": "Use a parking clock in timed spaces; parking is free."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Visit Guernsey",
+    "url": "https://visitguernsey.com/planning/useful-information/things-to-know-on-island"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "karavan",
+   "tur": "diger",
+   "metin": {
+    "tr": "Motokaravan ve karavanla gelmeden önce izin alın ve izinli kamp yerinden yer ayırtın. En çok 2,31 m genişlik; motokaravanda 9,45 m uzunluk.",
+    "en": "Get a permit before you arrive with a motorhome or caravan, and book a listed campsite. Maximum width is 2.31 m; a motorhome may be 9.45 m long."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "States of Guernsey",
+    "url": "https://www.gov.gg/motorhomescaravans"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "herm-sark",
+   "tur": "diger",
+   "metin": {
+    "tr": "Herm ve Sark adalarında otomobil yasak.",
+    "en": "Cars are banned on the islands of Herm and Sark."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Visit Guernsey",
+    "url": "https://visitguernsey.com/planning/useful-information/things-to-know-on-island"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

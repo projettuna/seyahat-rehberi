@@ -183,9 +183,9 @@ def at():
         if len(u) == 2 and abs(u[0] - u[1]) >= 100: e["k"] = round(abs(u[0] - u[1]) / 1000, 1)
         if q := re.search(r"In Fahrtrichtung von (.+?) nach (.+?) (?:zwischen|bei|von|im|in|auf|vor|nach)\b", m): e["y"] = f"{q[1]} → {q[2]}"
         elif q := re.search(r"in Fahrtrichtung (.+?) zwischen\b", m): e["y"] = "→ " + q[1]
-        kav = r"(?:Anschlussstelle|Knoten|Halbanschlussstelle|Raststation|Rastplatz|Grenze|Tunnel) "; yer = ""
-        if q := re.search(rf"zwischen (?:{kav})?(.+?) und (?:{kav})?(.+?) (?:ist|sind|gesperrt|veränderte|wird|werden|Gegenverkehr|auf|kommt|gilt)\b", m): yer = f"{q[1]} - {q[2]}"
-        elif q := re.search(rf"bei {kav}(.+?) (?:ist|sind|gesperrt|veränderte|wird|werden|Gegenverkehr|auf|kommt|gilt)\b", m): yer = q[1]
+        kav = r"(?:Anschlussstelle|Knoten|Halbanschlussstelle|Raststation|Rastplatz|Grenze|Tunnel) "; yer = ""; dur = r"(?:ist|sind|der|die|Die|Der|Das|gesperrt|veränderte|Verkehr|wird|werden|Gegenverkehr|auf|kommt|gilt|kein|keine|Bei|\d+)\b"
+        if q := re.search(rf"zwischen (?:{kav})?(.+?) und (?:{kav})?(.+?) {dur}", m): yer = f"{q[1]} - {q[2]}"
+        elif q := re.search(rf"bei {kav}(.+?) {dur}", m): yer = q[1]
         o.append(("A" + yol[1:].lstrip("0") if yol[0] == "A" else "S" + yol[1:].lstrip("0"), yer, 3 if y in ("roadClosed", "carriagewayClosures") else 1, at_sure(r), n, e))
     return o
 

@@ -9,7 +9,8 @@ for x in ET.parse('prob/at.xml').getroot().iter() if os.path.exists('prob/at.xml
         for g in [g for g in x.iter() if ad(g) == 'linearByCoordinates'][:1]:
             for u in [u for u in g if ad(u) in ('start', 'end')]:
                 H[round(float(il(u, 'latitude')), 4), round(float(il(u, 'longitude')), 4)][re.sub(r'\s+', ' ', il(next(c for c in x.iter() if ad(c) == 'generalPublicComment'), 'value'))[:260]] += 1
-for q in oku('AT'): print('AT', q[0], '|', q[1], '|', q[2], q[3][:2], len(q[3]), q[6], len(q[5]) // 3, '\n    ', ' ## '.join(list(H[tuple(q[4])])[:3]))
+A = oku('AT'); print('AT yer', collections.Counter(q[1] for q in A).most_common(200)); print('AT yön', collections.Counter(q[6].get('y') for q in A).most_common(80)); print('AT tekrar', [q[3][:2] for q in A if len(q[3][0]) > 2][:12], 'yönsüz', sum('t' not in q[6] for q in A), 'yol', collections.Counter(q[0] for q in A))
+for q in [q for q in A if q[2] > 1 and q[0] != 'A10'] + [q for q in A if not q[1] or not q[6].get('y')][:25]: print('AT', q[0], '|', q[1], '|', q[2], q[3][:2], q[6], '##', list(H[tuple(q[4])])[:2])
 S = collections.defaultdict(set)
 for d in (json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] if os.path.exists('prob/se.json') else []):
     for x in d['Deviation']:

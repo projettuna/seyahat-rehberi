@@ -8,7 +8,7 @@ const dosya = fs.readdirSync(YAN).filter(f => f.endsWith(".json")), liste = AG.k
 if (liste.length !== dosya.length - 1 || liste.some(k => !dosya.includes(k + ".json")) || !dosya.includes("ana.json")) hata.push("ag.json'daki bölge listesi klasörle uyuşmuyor");
 if (AG.h.length !== AG.e.length) hata.push("ana ağın hız listesi kenar sayısına uymuyor");
 for (const f of dosya) { const K = oku("yan/" + f), n = K.d.length / 2; if (K.g !== AG.kr.g) { hata.push(f + " başka üretimden kalmış"); continue; }
-  for (let i = 0; i < K.e.length; i += 6 + 2 * K.e[i + 5]) if (!(K.e[i] < n && K.e[i + 1] < n && K.e[i + 2] > 0 && AG.u[K.e[i + 3]] && K.e[i + 4] >= 50 && K.e[i + 4] <= 2000)) { hata.push(f + " yol kaydı bozuk: " + i); break; }
+  for (let i = 0; i < K.e.length; i += 6 + 2 * K.e[i + 5]) if (!(K.e[i] < n && K.e[i + 1] < n && K.e[i + 2] > 0 && (K.e[i + 3] === 0 ? K.e[i + 4] <= 1e5 : AG.u[K.e[i + 3]] && K.e[i + 4] <= 2000) && K.e[i + 4] >= 50)) { hata.push(f + " yol kaydı bozuk: " + i); break; }
   for (let i = 0; i < K.b.length; i += 3) if (!(K.b[i] < n && AG.e[K.b[i + 1]] && AG.e[K.b[i + 1]][4] < 2 && K.b[i + 2] >= 0 && K.b[i + 2] <= 1e4)) { hata.push(f + " bağlantı kaydı bozuk: " + i); break; } }
 // 2) Bilinen yollar: [ülke, yer, ülke, yer, en az km, en çok km]; aralık 25.12.2026'da TomTom'un en hızlı ve en kısa yolundan (yalnız karşılaştırma)
 const yerBul = (u, a) => { const k = AG.s.findIndex(s => AG.u[s[0]] === u && [].concat(s[3], s[4]).includes(a)); if (k >= 0) return {k, p: [AG.d[2 * AG.s[k][1]], AG.d[2 * AG.s[k][1] + 1]]}; const z = YER[u].find(q => q[0] === a) || ADA.s.filter(q => AG.u[q[0]] === u && q[4] === a).map(q => [q[4], q[1], q[2]])[0]; return z && {z, p: [z[1], z[2]]}; };

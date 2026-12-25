@@ -3,7 +3,7 @@ from scipy.spatial import cKDTree
 def blok(core,cik=None,Y=None):
     x0,y0,x1,y1=core; t=time.time(); mx=1.6 if y0<52 else 2.2; my=1.1
     H=ham(x0-mx,y0-my,x1+mx,y1+my); id_,ii=np.unique(np.r_[H['a'],H['b']],return_inverse=True); m=len(H['a']); A,B=ii[:m],ii[m:]; N=len(id_)
-    P=np.empty((N,2));P[A]=H['A'];P[B]=H['B']; bil=connected_components(coo_matrix((np.ones(m,bool),(A,B)),shape=(N,N)),directed=False)[1]; boy=np.bincount(bil); nu=np.empty(N,int); nu[A]=H['u'];nu[B]=H['u']
+    P=np.empty((N,2));P[A]=H['A'];P[B]=H['B']; bil=connected_components(coo_matrix((np.ones(m,bool),(A,B)),shape=(N,N)),directed=False)[1]; boy=np.bincount(bil); nu=np.full(N,-1); y_=H['c']<9; nu[A[y_]]=H['u'][y_];nu[B[y_]]=H['u'][y_]
     X=np.array([(y[2],y[3]) for y in Y]); ic=np.flatnonzero((X[:,0]>=x0-mx)&(X[:,0]<x1+mx)&(X[:,1]>=y0-my)&(X[:,1]<y1+my)); b=np.array([Y[i][4] for i in ic]); k=np.cos(np.radians((y0+y1)/2)); Q=np.c_[X[ic,0]*k,X[ic,1]]*111.2
     # yer -> aynı ülkedeki en yakın düğüm (büyük bileşen)
     yn=np.full(len(ic),-1);yd=np.full(len(ic),99.); yu=np.array([UK.index(Y[i][0]) if Y[i][0] in UK else -9 for i in ic])
@@ -33,13 +33,14 @@ def blok(core,cik=None,Y=None):
         for s,dd,nn in zip(S,d,n):
             w=(dd<=30)&(dd>=1); nn=ho[nn[w]]; r=Q[nn]-Q[s]; yo=((np.arctan2(r[:,1],r[:,0])+np.pi)/(2*np.pi)*8).astype(int)%8; hs[s].update(nn[np.unique(yo,return_index=True)[1]].tolist())
     uz=np.flatnonzero((b>=4)&(yn>=0)); kt=cKDTree(Q[uz])
-    for s in S[b[S]>=2]:  # her yönde 60-100 km uzakta bir kasaba: uzun yola çıkış
-        c=np.array(kt.query_ball_point(Q[s],100)); 
+    kk_=np.flatnonzero((b>=3)&(yn>=0)); kn=cKDTree(Q[kk_])
+    for s,(uzl,agc,r0,r1) in [(s,(uz,kt,60,100)) for s in S[b[S]>=2]]+[(s,(kk_,kn,30,60)) for s in S]:  # her yönde 60-100 km uzakta bir kasaba (uzun yola çıkış) ve 30-60 km uzakta bir kasaba (köyden orta uzaklığa)
+        c=np.array(agc.query_ball_point(Q[s],r1)); 
         if not len(c): continue
-        d=Q[uz[c]]-Q[s]; r=np.hypot(*d.T); c,d=c[r>60],d[r>60]; yo=((np.arctan2(d[:,1],d[:,0])+np.pi)/(2*np.pi)*8).astype(int)%8
+        d=Q[uzl[c]]-Q[s]; r=np.hypot(*d.T); c,d=c[r>r0],d[r>r0]; yo=((np.arctan2(d[:,1],d[:,0])+np.pi)/(2*np.pi)*8).astype(int)%8
         for w in range(8):
             f=c[yo==w]
-            if len(f): hs[s].add(int(uz[f[np.argmax(b[f])]]))
+            if len(f): hs[s].add(int(uzl[f[np.argmax(b[uzl[f]])]]))
     src=[s for s in S if hs[s]]; hed=[no[yn[sorted(hs[s])]] for s in src]
     if not src: return None
     sn=[60+2.4*max(np.hypot(*(Q[h]-Q[s])) for h in hs[s]) for s in src]  # dakika: karşı kıyıdaki komşu için bütün bölge aranmasın

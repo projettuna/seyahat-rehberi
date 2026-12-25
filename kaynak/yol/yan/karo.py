@@ -6,7 +6,7 @@ def kis(K,G,esik=.15):
     def bul(x):
         while ata[x]!=x: ata[x]=ata[ata[x]]; x=ata[x]
         return x
-    for e in sorted((e for e in E if e[0]<esik),key=lambda e:e[0]):
+    for e in sorted((e for e in E if e[0]<esik and e[2]<len(UK)),key=lambda e:e[0]):
         a,b=bul(e[5]),bul(e[6])
         if a!=b and boy[a]+boy[b]+e[0]<=.3:
             if K['bag'][b] and not K['bag'][a]: a,b=b,a
@@ -50,7 +50,7 @@ def yaz(en,bag,YN,K,yid,yd,dam,cik,TOL=.004,ad=None):
     for (a,b),(km,dk,u,c,g,_) in sorted(en.items()):
         if a==b: continue
         t=kr(a); q=shapely.get_coordinates(shapely.simplify(shapely.LineString(np.vstack([pn[a],g,pn[b]])),TOL))[1:-1]; q=np.round(q*1e3).astype(int); o=np.round(pn[a]*1e3).astype(int); dd=np.diff(np.vstack([o,q]),axis=0).ravel().tolist() if len(q) else []
-        al(t)['e'].append([dn(t,a),dn(t,b),max(1,round(km*100)),AG['u'].index(UK[u]),max(80,round(95/(km/dk*60)*100)) if dk>0 else 135,len(dd)//2,*dd])
+        al(t)['e'].append([dn(t,a),dn(t,b),max(1,round(km*100)),AG['u'].index(UK[u]) if u<len(UK) else 0,max(80,round(95/(km/dk*60)*100)) if dk>0 else 135,len(dd)//2,*dd])
     B=np.flatnonzero(bag); X=merc(P[B]); a,j=HZ.YT.query_nearest(shapely.points(X),all_matches=False); t_=shapely.line_locate_point(HZ.YL[j],shapely.points(X[a]),normalized=True); BG={}
     for i,jj,tt in zip(a,j,t_):
         e=int(HZ.YJ[jj]); L=HZ.YD[str(e)][1]/10; tt=float(tt); tt=0. if tt*L<.15 else 1. if (1-tt)*L<.15 else tt; BG[int(B[i])]=(e,round(tt*1e4))

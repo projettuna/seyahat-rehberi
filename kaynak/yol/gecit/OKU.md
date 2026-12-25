@@ -1,6 +1,6 @@
 # Kışın kapanan dağ geçitleri (veri/yol/gecit.json)
 
-`kaynak.py` 89 geçit ve dağ yolunu, kapandıkları ayları ve kaynaklarını tutar (son okuma 25.12.2026). `gecit.py` her geçidin ağda hangi yolun üstünde olduğunu bulur ve `veri/yol/gecit.json`'u yazar. Kareler (`../yan`), `ag.json` ya da `kaynak.py` değişince yeniden koşulur; damgası tutmayan dosyayı sayfa kullanmaz, `yol-gecit-test.js` hata verir.
+`kaynak.py` 90 geçit ve dağ yolunu, kapandıkları ayları ve kaynaklarını tutar (son okuma 25.12.2026). `gecit.py` her geçidin ağda hangi yolun üstünde olduğunu bulur ve `veri/yol/gecit.json`'u yazar. Kareler (`../yan`), `ag.json` ya da `kaynak.py` değişince yeniden koşulur; damgası tutmayan dosyayı sayfa kullanmaz, `yol-gecit-test.js` hata verir.
 
 - Tür 1: kaynağa göre her kış kapanır. Kapalı olması beklenen aylarda yol başka yerden çizilir ve sayfa bunu yazar; başka uygun yol yoksa geçitten geçer ve uyarır. Kapanış ve açılış aylarında yalnız "kapalı olabilir" denir.
 - Tür 2: kışın kapanabilir. Yol değişmez, uyarı çıkar. Kaynağı olmayanlar OpenStreetMap'teki mevsimlik kapanış kaydından gelir; sayfa "resmî kaynaktan doğrulayamadık" der.

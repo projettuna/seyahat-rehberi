@@ -5,7 +5,7 @@ def ana():
     for f in sorted(os.listdir(W+'/ek')):
         z=np.load(W+'/ham/'+f);e=np.load(W+'/ek/'+f); 
         if not len(e['o']): continue
-        i,j=map(int,f[:-4].split('_')); n=z['n'];ua,ub,o=e['ua'],e['ub'],e['o']; q=np.flatnonzero(((z['c']<=2)|o)&gecer(z,e)); xy=z['xy']
+        i,j=map(int,f[:-4].split('_')); n=z['n'];ua,ub,o=e['ua'],e['ub'],e['o']; q=np.flatnonzero(((z['c']<=2)|(z['c']==9)|o)&gecer(z,e)); xy=z['xy']
         L.append((z['a'][q],z['b'][q],z['km'][q],z['v'][q],xy[n[:-1][q]],xy[n[1:][q]-1],o[q])); T.append((np.int64(i+50)*1000+j+50)*10**7+q)
     a,b,km,v,PA,PB,o=[np.concatenate([l[k] for l in L]) for k in range(7)]; ids=np.concatenate(T); del L,T; gc.collect()
     id_,ii=np.unique(np.r_[a,b],return_inverse=True); m=len(a);A,B=ii[:m],ii[m:];N=len(id_); P=np.empty((N,2),'f4');P[A]=PA;P[B]=PB; print('ham',m,N,time.time()-t,flush=True)

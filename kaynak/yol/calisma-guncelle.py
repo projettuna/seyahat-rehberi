@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Yoldayız: resmî yol çalışmaları ve kapanışlar. veri/yol/calisma/<ISO>.json dosyalarını yeniler; her yayında koşar (yayin.yml), ek kurulum gerekmez.
+Kaynaklar ve şartları (25.12.2026'da okundu; ekranda ve KAYNAK.txt'de adları yazar):
+DE  Autobahn GmbH, verkehr.autobahn.de (yalnız otoyol; yazılı kullanım şartı bulunamadı, Tuna'nın 25.12.2026 kararıyla kaynağı yazılarak kullanılır, itiraz gelirse aynı gün kaldırılır)
+ES  DGT, nap.dgt.es (Katalonya ve Bask Bölgesi yok; sayfasında "Licence and Free of charge" yazar, aynı karar)
+FR  Bison Futé / DIR, tipi.bison-fute.gouv.fr (Licence Ouverte 2.0; ücretli otoyollar yok)   NL  NDW, opendata.ndw.nu (CC0)
+LU  CITA, cita.lu (CC0)   FI  Fintraffic, tie.digitraffic.fi (CC BY 4.0)
+Yazılan kayıt: [yol, yer, tür, süreler, orta nokta, kenarlar, ek]
+  tür 1 çalışma (yol açık), 2 yol kapalı, 3 bir gidiş yönü kapalı
+  süreler [[başlangıç, bitiş]] ülkenin yerel saatiyle; bitiş "" = bildirilmemiş; haftalık tekrar [ilk gün, son gün, saat, saat, "35"] (1 = pazartesi)
+  orta nokta [enlem, boylam]; kenarlar [ağ kenarının sırası (veri/yol/ag.json "e"), kesimin başı, sonu (binde), …]: sayfa rotanın kenarlarıyla eşler, konuma bakmaz
+  ek {k: uzunluk km, h: hız sınırı, g: en dar geçiş m, y: gidiş yönü, t: 1 = baştan sona sıra gidiş yönüdür, z: n yalnız gece, d yalnız gündüz}
+Yalnız yol ağımızın (veri/yol/durak/y-*.json) üstündeki kayıtlar yazılır; rampa ve yalnız kamyonu ilgilendiren kayıtlar atlanır.
+Kaynak okunamazsa ya da kayıt sayısı birden çok düşerse o ülkenin eski dosyası kalır (dosyadaki tarih ekranda görünür), çıkış 1 olur.
+Kullanım: python3 kaynak/yol/calisma-guncelle.py [ISO …] [--ham klasör]   (--ham: inen dosyaları saklar, varsa oradan okur)"""
+import concurrent.futures, datetime as Z, glob, gzip, json, math, os, re, sys, time, urllib.request, zoneinfo
+import xml.etree.ElementTree as ET
+KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."); H = KOK + "/veri/yol/calisma"; SIMDI = Z.datetime.now(Z.timezone.utc)
+A = sys.argv[1:]; HAM = A[A.index("--ham") + 1] if "--ham" in A else None; IST = [x for x in A if re.fullmatch("[A-Z]{2}", x)]
+UFUK = 400  # gün: daha ilerisi yazılmaz
+YER_TUTUCU = str(SIMDI.year + 10)
+SAAT = {"DE": "Europe/Berlin", "FR": "Europe/Paris", "NL": "Europe/Amsterdam", "LU": "Europe/Luxembourg", "FI": "Europe/Helsinki", "ES": "Europe/Madrid"}
+KAYNAK = {"DE": ["Autobahn GmbH des Bundes", "https://www.autobahn.de/"], "FR": ["Bison Futé, DIR (Licence Ouverte 2.0)", "https://www.bison-fute.gouv.fr/"],
+          "NL": ["NDW (CC0)", "https://opendata.ndw.nu/"], "LU": ["CITA (CC0)", "https://www.cita.lu/"],
+          "FI": ["Fintraffic / digitraffic.fi (CC BY 4.0)", "https://www.digitraffic.fi/en/road-traffic/"], "ES": ["DGT", "https://nap.dgt.es/"]}
+
+
+def al(u):
+    y = HAM and f"{HAM}/{re.sub(r'[^A-Za-z0-9]+', '_', u)[-90:]}"
+    if y and os.path.exists(y): return open(y, "rb").read()
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; data-check/1.0)", "Accept-Encoding": "gzip"}), timeout=90) as c: b = c.read()
+            if b[:2] == b"\x1f\x8b": b = gzip.decompress(b)
+            if y: open(y, "wb").write(b)
+            return b
+        except Exception:
+            if i == 2: raise
+            time.sleep(3 + 5 * i)
+
+
+def yerel(t, iso):  # ISO zaman → "2027-01-06T08:00" yerel
+    if not t: return ""
+    d = Z.datetime.fromisoformat(re.sub(r"(\.\d{6})\d+", r"\1", t.replace("Z", "+00:00")))
+    return (d.astimezone(zoneinfo.ZoneInfo(SAAT[iso])) if d.tzinfo else d).strftime("%Y-%m-%dT%H:%M")
+
+
+# ---------- Almanya: JSON, süreler Almanca açıklama satırlarında ----------
+GUNLER = {a: str(i + 1) for i, a in enumerate("Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag".split())}
+gd = lambda s: "20%s-%s-%s" % tuple(reversed(s.split(".")))
+def de_sure(l):
+    s = []; bas = None; T, S = r"(\d\d\.\d\d\.\d\d)", r"(\d\d:\d\d)"
+    for q in l:
+        if q.startswith("Die Baustelle gilt nicht"): break
+        if m := re.fullmatch(rf"Beginn: {T} um {S} Uhr", q): bas = f"{gd(m[1])}T{m[2]}"
+        elif m := re.fullmatch(rf"Ende: {T} um {S} Uhr", q): s.append([bas or "", f"{gd(m[1])}T{m[2]}"])
+        elif m := re.fullmatch(rf"{T} von {S} bis {S} Uhr\.?", q): s.append([f"{gd(m[1])}T{m[2]}", f"{gd(m[1])}T{m[3]}"])
+        elif m := re.fullmatch(rf"{T} {S}(?: Uhr)? bis zum {T} {S} Uhr\.?", q): s.append([f"{gd(m[1])}T{m[2]}", f"{gd(m[3])}T{m[4]}"])
+        elif m := re.fullmatch(rf"Jeden (.+) zwischen dem {T} und dem {T} von {S} bis {S} Uhr\.?", q): s.append([gd(m[2]), gd(m[3]), m[4], "24:00" if m[5] == "00:00" else m[5], "".join(sorted({GUNLER[g] for g in re.findall(r"\w+tag|Mittwoch", m[1])}))])
+    return s
+def de():
+    K = "https://verkehr.autobahn.de/o/autobahn/"; yollar = [y.strip() for y in json.loads(al(K))["roads"]]; assert len(yollar) > 90, "otoyol listesi eksik"
+    with concurrent.futures.ThreadPoolExecutor(6) as p: l = list(p.map(lambda a: (a[0], json.loads(al(K + a[0] + "/services/" + a[1]))), [(y, s) for y in yollar for s in ("roadworks", "closure")]))
+    o = []; suresiz = 0
+    for yol, j in l:
+        for x in j.get("roadworks", []) + j.get("closure", []):
+            a = [q.strip() for q in x["description"]]; tur = {"ROADWORKS": 1, "SHORT_TERM_ROADWORKS": 1, "CLOSURE": 3}.get(x["display_type"])
+            m = next((m for m in (re.match(r"(A\d+\w?): (.+?) -> (.+?), (.+)$", q) for q in a) if m), None)
+            if not tur or not m or x["geometry"]["type"] != "LineString": continue  # rampa, park yeri, kamyon sınırı; yolun adı açıklamadan alınır, başlıktaki kavşaklarda öbür yol olabiliyor
+            if x["isBlocked"] == "true": tur = 3
+            s = de_sure(a)
+            if not s: suresiz += 1; continue
+            e = {"y": f"{m[2]} → {m[3]}", "t": 1}; uz = next((q for q in a if q.startswith("Länge:")), "")
+            if m2 := re.search(r"Länge: ([\d.]+) km", uz): e["k"] = round(float(m2[1]), 1)
+            if m2 := re.search(r"Max\. (\d+) km/h", uz): e["h"] = int(m2[1])
+            if m2 := re.search(r"Durchfahrtsbreite: ([\d.]+) m", uz): e["g"] = float(m2[1])
+            yer = x["title"].split(" | ", 1)[1] if " | " in x["title"] else re.sub(r"[\d.]+ km (?:vor|hinter) |^zwischen |\b(?:AS|AK|AD) ", "", m[4]).replace(" und ", " - ")
+            o.append((m[1], yer, tur, s, [(c[1], c[0]) for c in x["geometry"]["coordinates"]], e))
+    assert suresiz < len(o) / 20, f"Almanya: {suresiz} kaydın süresi okunamadı"
+    return o
+
+
+# ---------- DATEX II: Fransa (v2), Hollanda, Lüksemburg, İspanya (v3) ----------
+ad = lambda e: e.tag.rsplit("}", 1)[-1]
+def hepsi(e, *n): return [x for x in e.iter() if ad(x) in n]
+def ilk(e, *n): return next((x.text.strip() for x in e.iter() if ad(x) in n and x.text and x.text.strip()), "")
+tipi = lambda e: next((v.split(":")[-1] for k, v in e.attrib.items() if k.endswith("}type")), "")
+KAPA = {"roadClosed": 2, "carriagewayClosures": 3, "closedPermanentlyForTheWinter": 2}
+CALIS = {"laneClosures", "narrowLanes", "contraflow", "singleAlternateLineTraffic", "lanesDeviated", "newRoadworksLayout", "intermittentShortTermClosures", "doNotUseSpecifiedLanesOrCarriageways"}
+def noktalar(r):
+    g = hepsi(r, "posList")
+    if g: return max(([(float(v[i]), float(v[i + 1])) for i in range(0, len(v) - 1, 2)] for v in (x.text.split() for x in g)), key=len) if len(g) == 1 else [p for x in g for p in zip(*[iter(map(float, x.text.split()))] * 2)]
+    l = []
+    for k in ("from", "to"):
+        for x in hepsi(r, k)[:1]: l.append((float(ilk(x, "latitude")), float(ilk(x, "longitude"))))
+    return l or [(float(ilk(x, "latitude")), float(ilk(x, "longitude"))) for x in hepsi(r, "pointCoordinates")[:1]]
+def sureler(r, iso):
+    p = [[yerel(ilk(x, "startOfPeriod"), iso), yerel(ilk(x, "endOfPeriod"), iso)] for x in hepsi(r, "validPeriod") if ilk(x, "startOfPeriod")]  # Fransa'da validPeriod yalnız "gece" gibi bir ad taşır
+    return p or [[yerel(ilk(r, "overallStartTime"), iso), yerel(ilk(r, "overallEndTime"), iso)]]
+def datex(b, iso):
+    o = []
+    def bir(s):
+        R = [r for r in s if ad(r) == "situationRecord"]; isv = any(tipi(r) in ("MaintenanceWorks", "ConstructionWorks") for r in R) or any("roadMaintenance" in (x.text or "") or "constructionWork" in (x.text or "") for r in R for x in hepsi(r, "causeType")); yorum = [x.text or "" for r in R for x in hepsi(r, "value")]
+        for r in R:
+            t = tipi(r); y = ilk(r, "roadOrCarriagewayOrLaneManagementType"); ar = {x.text for x in hepsi(r, "vehicleType")}; kis = y == "closedPermanentlyForTheWinter"
+            tur = KAPA.get(y) or (1 if y in CALIS or t in ("MaintenanceWorks", "ConstructionWorks") else 0)
+            if not tur or not (isv or kis) or ar and not ar & {"car", "anyVehicle", "carOrLightVehicle"} or hepsi(r, "grossWeightCharacteristic", "heightCharacteristic", "widthCharacteristic"): continue
+            ty = {x.text for x in hepsi(r, "carriageway") if x.text and x.text.strip()}; rampa = ty & {"entrySlipRoad", "exitSlipRoad", "slipRoads", "serviceRoad", "connectingCarriageway"}
+            if rampa and (iso != "NL" or not ty & {"mainCarriageway", "parallelCarriageway"}): continue  # yalnız rampayı ilgilendirir
+            if tur == 3 and any("beide richtingen" in x for x in yorum): tur = 2
+            n = noktalar(r)
+            if not n or not ilk(r, "overallStartTime") or iso == "NL" and len(n) < 2: continue  # Hollanda'da tek nokta kaydı işin adresidir; yolu etkileyen kesim ayrı kayıttadır
+            if iso == "FR":
+                sc = {}
+                for x in hepsi(r, "name"): sc.setdefault(ilk(x, "tpegOtherPointDescriptorType"), []).append(ilk(x, "value"))
+                yol = (sc.get("linkName") or [ilk(r, "roadNumber")])[0]; yer = " - ".join(dict.fromkeys(reversed(sc.get("townName", [])[:2])))
+            elif iso == "NL": 
+                # yol numarası açıklamada geçer; "volg A59" gibi yönlendirme sözünden sonrası başka yoldur, alınmaz
+                m = {q for x in yorum for q in re.findall(r"\b([AN]\d{1,3})\b", re.split(r"(?i)volg|omleid|omgeleid|richting|\bvia\b|\broute", x)[0])}; yol = m.pop() if len(m) == 1 else ""
+                yer = re.sub(r"^(?:Gemeente|Provincie) ", "", next((ilk(q, "value") for q in hepsi(r, "sourceName")), "")); yer = "" if "[" in yer or "beheerder" in yer else yer
+            else: yol = ilk(r, "roadName", "roadNumber"); yer = ilk(r, "municipality")
+            e = {}; h = ilk(r, "roadDestination"); ne = {ilk(x, "value") for x in hepsi(r, "periodName")}
+            if "Uniquement de nuit" in ne: e["z"] = "n"
+            elif "Uniquement de jour" in ne: e["z"] = "d"
+            if iso == "NL" and tur != 2: e["t"] = 1  # Hollanda çizgileri gidiş yönündedir (25.12.2026: karşılıklı 272 kayıt çiftinin hepsinde doğrulandı)
+            if iso == "LU" and h: e["y"] = h
+            elif iso == "ES" and h: e["y"] = "→ " + h
+            o.append((yol, yer, tur, sureler(r, iso), n, e))
+    import io
+    for _, s in ET.iterparse(io.BytesIO(b)):
+        if ad(s) == "situation": bir(s); s.clear()
+    return o
+
+
+# ---------- Finlandiya ----------
+def fi():
+    o = []
+    for f in json.loads(al("https://tie.digitraffic.fi/api/traffic-message/v2/roadworks"))["features"]:
+        g = f["geometry"]
+        if not g: continue
+        c = g["coordinates"]; cok = g["type"] == "MultiLineString" and len(c) > 1; c = max(c, key=len) if g["type"] == "MultiLineString" else c if g["type"] == "LineString" else [c]
+        for a in f["properties"]["announcements"][:1]:
+            for p in a["roadWorkPhases"] or []:
+                l = ((p.get("locationDetails") or a.get("locationDetails") or {}).get("roadAddressLocation") or {}); u = l.get("primaryPoint") or {}; v = l.get("secondaryPoint") or {}; kis = {r["type"]: r["restriction"] for r in p["restrictions"]}; e = {}
+                if "speed limit" in kis: e["h"] = int(kis["speed limit"]["quantity"])
+                if "vehicle width limit" in kis: e["g"] = kis["vehicle width limit"]["quantity"]
+                if cok: e["k"] = 0  # parçalı çizginin uzunluğu bilinmez
+                yer = " - ".join(dict.fromkeys(x for x in ((q.get("alertCLocation") or {}).get("name") for q in (u, v)) if x)) or u.get("municipality") or ""; no = (u.get("roadAddress") or {}).get("road")
+                o.append((str(no or ""), yer, 2 if "road closed" in kis else 3 if "single carriageway closed" in kis else 1, [[yerel(p["timeAndDuration"]["startTime"], "FI"), yerel(p["timeAndDuration"].get("endTime"), "FI")]], [(q[1], q[0]) for q in c], e))
+    return o
+
+
+OKU = {"DE": de, "FI": fi, "FR": lambda: datex(al("https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml"), "FR"),
+       "NL": lambda: datex(al("https://opendata.ndw.nu/planningsfeed_wegwerkzaamheden_en_evenementen.xml.gz"), "NL"), "LU": lambda: datex(al("https://cita.lu/info_trafic/datex/situationrecord36"), "LU"),
+       "ES": lambda: datex(al("https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml"), "ES")}
+EN_AZ = {"DE": 400, "FR": 15, "NL": 100, "LU": 1, "FI": 40, "ES": 60}
+# ---------- yol ağının gerçek çizgileri: 0,01 derecelik karelerde parçalar (kenar sırası ve kenardaki yeriyle) ----------
+AG = {}; BOY = {}
+def ag():
+    for f in glob.glob(KOK + "/veri/yol/durak/y-*.json"):
+        for no, v in json.load(open(f, encoding="utf-8"))["e"].items():
+            c = v[0]
+            if not c: continue
+            x, y = c[0], c[1]; u = 0; no = int(no)
+            for i in range(2, len(c), 2):
+                a, b = x + c[i], y + c[i + 1]; n = max(abs(c[i]), abs(c[i + 1])) // 80 + 1; w = math.hypot(c[i] * math.cos(math.radians(y / 1e4)), c[i + 1])
+                for q in {(int((x + (a - x) * j / n) // 100), int((y + (b - y) * j / n) // 100)) for j in range(n + 1)}: AG.setdefault(q, []).append((x, y, a, b, no, u, w))
+                x, y = a, b; u += w
+            BOY[no] = u
+def yakin(p):  # {kenar: (metre, kenardaki yeri 0-1)}
+    x, y = p[1] * 1e4, p[0] * 1e4; k = math.cos(math.radians(p[0])); X, Y = int(x // 100), int(y // 100); en = {}
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            for a, b, c, d, no, bas, w0 in AG.get((X + i, Y + j), ()):
+                u, v, w, z = (c - a) * k, d - b, (x - a) * k, y - b; t = max(0, min(1, (w * u + z * v) / (u * u + v * v or 1))); m = math.hypot(w - t * u, z - t * v) * 11.12
+                if m < en.get(no, (9e9,))[0]: en[no] = (m, (bas + t * w0) / (BOY[no] or 1))
+    return en
+def boy(n): return sum(math.hypot((a[0] - b[0]) * 111200, (a[1] - b[1]) * 111200 * math.cos(math.radians(a[0]))) for a, b in zip(n, n[1:]))
+def ornek(n, k):
+    if len(n) <= 2: return list(n)
+    m = [0]
+    for a, b in zip(n, n[1:]): m.append(m[-1] + boy([a, b]))
+    o = []
+    for q in range(k):
+        h = m[-1] * q / (k - 1); i = next((i for i in range(1, len(m)) if m[i] >= h - 1e-9), len(m) - 1); t = (h - m[i - 1]) / (m[i] - m[i - 1] or 1); o.append(tuple(n[i - 1][z] + (n[i][z] - n[i - 1][z]) * t for z in (0, 1)))
+    return o
+def agda(n, iso):  # kesimin üstünde olduğu kenarlar [sıra, baş, son, …] ya da []
+    esik = {"NL": 45}.get(iso, 120)
+    if iso == "NL" and boy(n) < 200: return []  # kısa sokak kapanışı kavşakta ana yola değer
+    s = [yakin(p) for p in ornek(n, 9)]; var = [q for q in s if q and min(m for m, _ in q.values()) <= esik]
+    if len(var) < math.ceil(len(s) * .85): return []
+    k = {}
+    for q in var:
+        e = min(m for m, _ in q.values())
+        for no, (m, f) in q.items():
+            if m <= e + 25 and m <= esik: k.setdefault(no, []).append(f)  # aynı yolu paylaşan kenarların hepsi
+    az = 1 if len(var) < 3 else 2; k = {no: f for no, f in k.items() if len(f) >= az} or k
+    return [z for no, f in sorted(k.items()) for z in (no, round(f[0] * 1000), round(f[-1] * 1000))]
+
+
+def yenile(iso):
+    ham = OKU[iso](); bugun = SIMDI.strftime("%Y-%m-%d"); son = (SIMDI + Z.timedelta(UFUK)).strftime("%Y-%m-%d"); o = {}; at = {"süresi dolmuş": 0, "yol ağı dışında": 0}
+    for yol, yer, tur, s, n, e in ham:
+        s = [[q[0], "" if q[1] >= YER_TUTUCU else q[1]] + list(q[2:]) for q in s]  # "2050-01-01" gibi bitişler yer tutucudur
+        s = sorted({tuple(q) for q in s if (not q[1] or q[1] >= bugun) and q[0][:10] <= son})[:40]
+        if not s: at["süresi dolmuş"] += 1; continue
+        kn = agda(n, iso)
+        if not kn: at["yol ağı dışında"] += 1; continue
+        ort = ornek(n, 3)[len(ornek(n, 3)) // 2]; yer = re.sub(r"\s+", " ", re.sub(r"[<>]|https?://\S+", "", yer)).strip(" -")[:90]; k = (yol, tuple(round(v * 1e3) for p in (n[0], n[-1]) for v in p), tuple(s))
+        if k in o and (o[k][2] != 1 or tur == 1): continue  # aynı kesimin en ağır kaydı kalır
+        if "k" not in e and len(n) > 1 and boy(n) >= 100: e = {**e, "k": round(boy(n) / 1000, 1)}
+        if not e.get("k", 1): e = {a: b for a, b in e.items() if a != "k"}
+        o[k] = [yol[:20], yer, tur, [list(q) for q in s], [round(v, 4) for v in ort], kn, e]
+    l = sorted(o.values(), key=lambda q: (q[0], q[4], q[3], q[2], q[5])); assert len(ham) >= EN_AZ[iso] and l or iso == "LU" and ham, f"{iso}: yalnız {len(ham)} kayıt okundu"
+    y = f"{H}/{iso}.json"
+    if os.path.exists(y):
+        d = json.load(open(y, encoding="utf-8")); yas = (SIMDI - Z.datetime.fromisoformat(d["t"].replace("Z", "+00:00"))).days
+        assert len(l) >= len(d["l"]) * .4 or len(d["l"]) < 15 or yas > 4, f"{iso}: kayıt sayısı {len(d['l'])} iken {len(l)} oldu, eski dosya kaldı"
+    os.makedirs(H, exist_ok=True); json.dump({"t": SIMDI.strftime("%Y-%m-%dT%H:%MZ"), "n": KENAR, "k": KAYNAK[iso], "l": l}, open(y + ".yeni", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(y + ".yeni", y)
+    print(f"Yol çalışması {iso}: {len(ham)} kayıttan {len(l)} yazıldı ({sum(q[2] != 1 for q in l)} kapanış), {os.path.getsize(y) // 1024} KB; {at}")
+
+
+if __name__ == "__main__":
+    if HAM: os.makedirs(HAM, exist_ok=True)
+    KENAR = len(json.load(open(KOK + "/veri/yol/ag.json", encoding="utf-8"))["e"]); ag(); assert AG, "yol ağı okunamadı"; hata = 0
+    for iso in IST or list(OKU):
+        try: yenile(iso)
+        except Exception as e: hata = 1; print(f"::warning::yol çalışması {iso} yenilenemedi, eski dosya kaldı: {type(e).__name__} {str(e)[:200]}")
+    sys.exit(hata)

@@ -47,6 +47,15 @@ jobs:
         run: |
           set -o pipefail
           python3 kaynak/yol/yakit-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yakıt fiyatı yenilenemedi"
+      - name: Yol çalışmaları   # yol sayfası; okunamayan ülkenin depodaki dosyası kalır, yayın durmaz
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 kaynak/yol/calisma-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yol çalışması listelerinden biri yenilenemedi"
+      - name: Yarım kalan yol çalışması dosyalarını sil
+        if: always()
+        run: rm -f veri/yol/calisma/*.yeni
       - name: Sürümü yaz
         id: surum
         run: |

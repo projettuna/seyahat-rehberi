@@ -76,6 +76,9 @@ a{color:var(--link);overflow-wrap:anywhere}
 [dir="rtl"] .row summary{text-align:right}
 [dir="rtl"] .pill{font-family:var(--f-body);font-size:13px}
 @media (max-width:480px){summary{grid-template-columns:minmax(0,1fr)!important}summary .pill{justify-self:start}nav a{white-space:normal}.vtm .band nav,nav{flex-wrap:wrap!important;overflow-x:visible!important}}
+/* Arapçada adres ve bağlantı soldan sağa yazılır ama satırın sağında durur */
+[dir="rtl"] .m>a[dir="ltr"]{justify-self:start}
+[dir="rtl"] .m div[dir="auto"]{text-align:right}
 </style>
 
 <header class="band">

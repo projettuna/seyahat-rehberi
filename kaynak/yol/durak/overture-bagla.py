@@ -118,6 +118,8 @@ if __name__ == '__main__':
     oz = lambda s: {w for w in re.split(r'[^\w.]+', sade(s)) if w and w not in GENEL and len(w) > 1}
     def benzer(a, b):
         if not a or not b: return False
+        u, v = (re.sub(r'[^\w]', '', sade(q)) for q in (a, b))  # "KwikFit" ile "Kwik Fit"
+        if u and (u == v or min(len(u), len(v)) >= 8 and difflib.SequenceMatcher(None, u, v).ratio() >= .9): return True
         x, y = oz(a), oz(b)
         if x and y: return len(x & y)/min(len(x), len(y)) >= .6 or difflib.SequenceMatcher(None, ''.join(sorted(x)), ''.join(sorted(y))).ratio() >= .85
         return sade(a) == sade(b)
@@ -130,14 +132,17 @@ if __name__ == '__main__':
         if d <= 150 and benzer(a[1], b[1]): return 2
         return 1 if d <= 15 and a[0] == b[0] else 0
     once = lambda r: (-('ep' in r), -('yt' in r['x_']), -(r['tur'] == 'c' or 'c' in r['x_']), -r['c'], r['i'])
-    A.sort(key=once); P = ara([r['y'] for r in A], [r['x'] for r in A]); C = lambda r: (r['tur'], r['g'], r['x_'].get('n', '')); bir = {}; KD = cKDTree(P); at_ = set()
+    A.sort(key=once); P = ara([r['y'] for r in A], [r['x'] for r in A]); C = lambda r: (r['tur'], r['g'], r['x_'].get('n', '')); say_ep = []; KD = cKDTree(P); at_ = set()
     komsu = KD.query_ball_point(P, 300)
     for i, r in enumerate(A):
         if i in at_: continue
         for j in sorted(komsu[i]):
             if j <= i or j in at_: continue
             q = A[j]
-            if 'ep' in r and 'ep' in q: continue  # resmî listede yan yana iki istasyon ayrı istasyondur
+            if 'ep' in r and 'ep' in q:  # resmî listede yan yana iki istasyon ayrı istasyondur; işletmecisi ve adı da aynıysa tek yerde gösterilir, soketleri toplanır
+                if np.hypot(*(P[i]-P[j])) <= 50 and re.sub(r'\W', '', sade(r['g'])) == re.sub(r'\W', '', sade(q['g'])):
+                    at_.add(j); a, b = r['x_'], q['x_']; a['sk'] += b['sk']; a['s'] = ''.join(k for k in 'ctd' if k in a['s']+b['s']); a.update({'g': max(a.get('g', 0), b['g'])} if 'g' in b else {}); say_ep.append(r['g'])
+                continue
             v = ayni(C(r), C(q), float(np.hypot(*(P[i]-P[j]))))
             if not v: continue
             if v == 1 and r['tur'] != 'e' and ('yt' in r['x_']) != ('yt' in q['x_']): continue
@@ -147,7 +152,7 @@ if __name__ == '__main__':
                     if k_ == 'yt': r['x_']['yt'] = list(dict.fromkeys(r['x_'].get('yt', []) + w))
                     elif k_ != 'm': r['x_'].setdefault(k_, w)
                 if q['tur'] == 'c' and r['tur'] != 'c': r['x_']['c'] = 1
-    print('Overture içinde aynı yer', len(at_)); A = [r for i, r in enumerate(A) if i not in at_]
+    print('Overture içinde aynı yer', len(at_), 'EPDK tekrarı', len(say_ep), say_ep[:5]); A = [r for i, r in enumerate(A) if i not in at_]
     O = []
     for k_ in L['d']:
         d = json.load(open(f'{H}/d-{k_}.json', encoding='utf-8')); a, b = map(int, k_.split('_'))

@@ -1,0 +1,384 @@
+{
+ "iso": "AT",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 100,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 100,
+   "otoyol": 130
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/austria/index_en.htm",
+   "sayfa_tarihi": "2024-10-29"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": true,
+  "metin": {
+   "tr": "Otoyol ve ekspres yolda vinyet gerekir. Brenner, Tauern, Karawanken gibi kesimlerde vinyet yerine ayrı geçiş ücreti ödenir. Yabancı plakalı araç da öder; motosiklet ve otomobil aynı ücrete tabi.",
+   "en": "Motorways and expressways need a vignette. Sections such as Brenner, Tauern and Karawanken charge a separate toll instead. Foreign plates pay too, and motorcycles and cars pay the same section toll."
+  },
+  "kaynak": {
+   "ad": "ASFINAG yardım merkezi",
+   "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "a13-brenner",
+   "tur": "gise",
+   "ad": {
+    "tr": "A13 Brenner",
+    "en": "A13 Brenner"
+   },
+   "arac": {
+    "araba": 12.5,
+    "moto": 12.5
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "ASFINAG yardım merkezi",
+    "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a10-tauern",
+   "tur": "gise",
+   "ad": {
+    "tr": "A10 Tauern ve Katschberg tünelleri",
+    "en": "A10 Tauern and Katschberg tunnels"
+   },
+   "arac": {
+    "araba": 15,
+    "moto": 15
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "ASFINAG yardım merkezi",
+    "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a11-karawanken",
+   "tur": "tunel",
+   "ad": {
+    "tr": "A11 Karawanken Tüneli",
+    "en": "A11 Karawanken tunnel"
+   },
+   "arac": {
+    "araba": 9,
+    "moto": 9
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "ASFINAG yardım merkezi",
+    "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a9-gleinalm",
+   "tur": "tunel",
+   "ad": {
+    "tr": "A9 Gleinalm Tüneli",
+    "en": "A9 Gleinalm tunnel"
+   },
+   "arac": {
+    "araba": 12,
+    "moto": 12
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "ASFINAG yardım merkezi",
+    "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a9-bosruck",
+   "tur": "tunel",
+   "ad": {
+    "tr": "A9 Bosruck Tüneli",
+    "en": "A9 Bosruck tunnel"
+   },
+   "arac": {
+    "araba": 7,
+    "moto": 7
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "ASFINAG yardım merkezi",
+    "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "s16-arlberg",
+   "tur": "tunel",
+   "ad": {
+    "tr": "S16 Arlberg Tüneli",
+    "en": "S16 Arlberg tunnel"
+   },
+   "arac": {
+    "araba": 13,
+    "moto": 13
+   },
+   "birim": "EUR",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "ASFINAG yardım merkezi",
+    "url": "https://help.asfinag.at/en/vignette-and-section-tolls/section-toll/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a13-brenner-2027",
+   "tur": "gise",
+   "ad": {
+    "tr": "A13 Brenner",
+    "en": "A13 Brenner"
+   },
+   "arac": {
+    "araba": 13,
+    "moto": 13
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a10-tauern-2027",
+   "tur": "gise",
+   "ad": {
+    "tr": "A10 Tauern ve Katschberg tünelleri",
+    "en": "A10 Tauern and Katschberg tunnels"
+   },
+   "arac": {
+    "araba": 15.5,
+    "moto": 15.5
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a11-karawanken-2027",
+   "tur": "tunel",
+   "ad": {
+    "tr": "A11 Karawanken Tüneli",
+    "en": "A11 Karawanken tunnel"
+   },
+   "arac": {
+    "araba": 9.3,
+    "moto": 9.3
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a9-gleinalm-2027",
+   "tur": "tunel",
+   "ad": {
+    "tr": "A9 Gleinalm Tüneli",
+    "en": "A9 Gleinalm tunnel"
+   },
+   "arac": {
+    "araba": 12.5,
+    "moto": 12.5
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "a9-bosruck-2027",
+   "tur": "tunel",
+   "ad": {
+    "tr": "A9 Bosruck Tüneli",
+    "en": "A9 Bosruck tunnel"
+   },
+   "arac": {
+    "araba": 7.5,
+    "moto": 7.5
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "s16-arlberg-2027",
+   "tur": "tunel",
+   "ad": {
+    "tr": "S16 Arlberg Tüneli",
+    "en": "S16 Arlberg tunnel"
+   },
+   "arac": {
+    "araba": 13.5,
+    "moto": 13.5
+   },
+   "birim": "EUR",
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/austria/index_en.htm",
+   "sayfa_tarihi": "2024-10-29"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.1,
+  "metin": {
+   "tr": "Ehliyeti 3 yıldan yeni olanlarda sınır 0,1. 0,8'den itibaren ehliyet alınır.",
+   "en": "The limit is 0.1 for the first 3 years after getting a licence. From 0.8 the licence is withdrawn."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/austria/index_en.htm",
+   "sayfa_tarihi": "2024-10-29"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Kasım–15 Nisan arasında yolda kar, sulu kar ya da buz varsa dört tekerlekte de kış lastiği (en az 4 mm diş) zorunlu. Zincir yalnız yol tümüyle ya da büyük ölçüde kar ya da buzla kaplıysa kış lastiğinin yerine geçer.",
+   "en": "From 1 November to 15 April, all four wheels need winter tyres (at least 4 mm of tread) when there is snow, slush or ice on the road. Chains count instead only when the road is fully or almost fully covered with snow or ice."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "Avusturya Ulaştırma Bakanlığı",
+   "url": "https://www.bmimi.gv.at/en/topics/transport/roads/safety/tyres.html"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "vinyet",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyetsiz otoyola çıkan yerinde ek ücret öder; ödemezse daha ağır ceza alır. Yabancı plakalı araç da vinyet almak zorunda. İnternetten alınan 2 aylık ve yıllık vinyet 18. günde başlar; hemen yola çıkıyorsanız 1 ya da 10 günlük alın.",
+    "en": "Driving on a motorway without a vignette means a surcharge on the spot, or a heavier fine if you do not pay it. Vehicles with foreign plates need one too. A 2-month or annual vignette bought online starts on day 18; if you leave now, choose 1 or 10 days."
+   },
+   "ceza": {
+    "tr": "Yerinde otomobil 200 €, motosiklet 100 €; ödenmezse 300–3.000 €",
+    "en": "On the spot €200 for cars, €100 for motorcycles; if unpaid, €300–3,000"
+   },
+   "yabanci": true,
+   "al": "https://shop.asfinag.at/en/",
+   "kaynak": {
+    "ad": "oesterreich.gv.at",
+    "url": "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t"
+   },
+   "kontrol": "2026-12-25",
+   "ceza_kaynak": {
+    "ad": "ADAC: Avusturya",
+    "url": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   }
+  },
+  {
+   "id": "moto-far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette kısa far gündüz de açık olmalı.",
+    "en": "Motorcycles must use headlights in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/austria/index_en.htm",
+    "sayfa_tarihi": "2024-10-29"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

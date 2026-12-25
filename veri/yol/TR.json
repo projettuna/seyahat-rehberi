@@ -1,0 +1,324 @@
+{
+ "iso": "TR",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 90,
+   "otoyol": 100
+  },
+  "not": {
+   "tr": "Ekspres sütunu bölünmüş yolu gösterir. Kuzey Marmara gibi yap-işlet-devret otoyollarında otomobil sınırı 140; levhaya bakın.",
+   "en": "The expressway figure is for divided roads. On build-operate-transfer motorways such as the Northern Marmara, the car limit is 140; follow the signs."
+  },
+  "kaynak": {
+   "ad": "KGM: hız sınırları",
+   "url": "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/Trafik/HizSinirlari.aspx"
+  }
+ },
+ "ucret": {
+  "tip": "gise",
+  "vinyet": false,
+  "metin": {
+   "tr": "Otoyollar ve bazı köprüler ücretli, vinyet yok. Geçiş HGS etiketiyle ödenir. Yabancı plakalı araç da HGS almalı; gümrük kapılarında, PTT'de ve anlaşmalı bankalarda satılır.",
+   "en": "Motorways and some bridges are tolled; there is no vignette. You pay with an HGS tag. Cars with foreign plates need one too; it is sold at customs checkpoints, PTT post offices and participating banks."
+  },
+  "kaynak": {
+   "ad": "KGM: yabancı plakalı araçlar",
+   "url": "https://www.kgm.gov.tr/Sayfalar/KGM/SiteEng/Root/ForeignPlates.aspx"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "kmo-kinali-fatih",
+   "tur": "gise",
+   "ad": {
+    "tr": "Kuzey Marmara Otoyolu, Kınalı–Fatih",
+    "en": "Northern Marmara Motorway, Kınalı–Fatih"
+   },
+   "arac": {
+    "araba": 260,
+    "moto": 195
+   },
+   "birim": "TRY",
+   "bas": "2026-07-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "Kuzey Marmara Otoyolu (işletmeci), 2026 revize tarife",
+    "url": "https://www.kuzeymarmaraotoyolu.com/Content/files/avrupa-guncel-fiyat/avrupa-ucret-2026-2.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "o3-mahmutbey-kinali",
+   "tur": "gise",
+   "ad": {
+    "tr": "Avrupa Otoyolu (O-3), Mahmutbey–Kınalı",
+    "en": "European Motorway (O-3), Mahmutbey–Kınalı"
+   },
+   "arac": {
+    "araba": 73,
+    "moto": 33
+   },
+   "birim": "TRY",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "KGM, 2026 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "o3-mahmutbey-edirne",
+   "tur": "gise",
+   "ad": {
+    "tr": "Avrupa Otoyolu (O-3), Mahmutbey–Edirne",
+    "en": "European Motorway (O-3), Mahmutbey–Edirne"
+   },
+   "arac": {
+    "araba": 168,
+    "moto": 69
+   },
+   "birim": "TRY",
+   "bas": "2026-01-01",
+   "bit": "2026-12-31",
+   "kaynak": {
+    "ad": "KGM, 2026 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni (2 adet)",
+     "en": "Warning triangles (2)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne ve takma aletleri",
+     "en": "Spare wheel and tools to fit it"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "gozluk",
+    "ad": {
+     "tr": "Koruma gözlüğü (sürücü)",
+     "en": "Eye protection (rider)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Karayolları Trafik Yönetmeliği, 1 sayılı cetvel",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8182&MevzuatTur=7&MevzuatTertip=5"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Araçta ayrıca yedek ampul, pense, tornavida, el feneri ve çekme halatı, karlı havada zincir de bulunmalı. Stepne yerine lastik patlayınca yola devam ettiren bir sistem de olur. ADAC ve ÖAMTC'ye göre yangın söndürücü yabancı plakalı araçta zorunlu değil.",
+   "en": "You must also carry spare bulbs, pliers, a screwdriver, a torch and a tow rope, plus chains in snow. Instead of a spare wheel, a system that lets you drive on after a puncture is accepted. ADAC and ÖAMTC say the fire extinguisher is not compulsory for vehicles with foreign plates."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "moto": 0.21,
+  "metin": {
+   "tr": "0,5 sınırı yalnız özel otomobil içindir. Motosiklet dahil öteki araçlarda sınır 0,21.",
+   "en": "The 0.5 limit is for private cars only. For all other vehicles, motorcycles included, it is 0.21."
+  },
+  "kaynak": {
+   "ad": "Karayolları Trafik Kanunu md. 48",
+   "url": "https://www.uab.gov.tr/uploads/legislations/karayollari-trafik-kanunu/karayollari-trafik-kanunu.pdf"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–15 Nisan arasında yolcu ve yük taşıyan ticari araçlarda kış lastiği zorunlu, yabancı plakalılar dahil. Özel otomobil için genel zorunluluk yok; motosiklet kapsam dışı. Karlı yolda uygun lastik yoksa ceza kesilebilir.",
+   "en": "From 15 November to 15 April, winter tyres are compulsory on commercial passenger and goods vehicles, foreign plates included. There is no general duty for private cars, and motorcycles are exempt. You can be fined on snowy roads without suitable tyres."
+  },
+  "bas_ay": 11,
+  "bit_ay": 4,
+  "kaynak": {
+   "ad": "Kış lastiği tebliği",
+   "url": "https://www.lexpera.com.tr/mevzuat/tebligler/kis-lastigi-kullanma-zorunlulugu-ile-ilgili-usul-ve-esaslar-hakkinda-teblig"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "hgs",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "HGS etiketi ya da yeterli bakiye olmadan ücretli yoldan geçerseniz 15 gün içinde ödeyin, ceza yazılmaz. Borç duruyorsa yabancı plakalı araç gümrükten çıkamaz.",
+    "en": "If you use a toll road without an HGS tag or enough credit, pay within 15 days and there is no fine. A vehicle with foreign plates cannot leave through customs while the debt is unpaid."
+   },
+   "ceza": {
+    "tr": "Geçiş ücretine ek olarak: 16–45. günlerde ücretin 1 katı, 45. günden sonra 4 katı",
+    "en": "On top of the toll: one times the toll from day 16 to day 45, four times after day 45"
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Yabancı plakalı araçlar geçiş ücreti yönetmeliği (RG 29.07.2026, 33324)",
+    "url": "https://www.alomaliye.com/2026/07/29/yabanci-plakali-araclarin-karayolu-gecis-ucretleri-ve-cezalari-yonetmeligi/",
+    "sayfa_tarihi": "2026-07-29"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız cezası aşıma göre artar. Şehir içinde 6, şehir dışında 11 km/sa aşımdan başlar.",
+    "en": "Speeding fines rise with your speed. They start at 6 km/h over in towns and 11 km/h over outside."
+   },
+   "ceza": {
+    "tr": "2026'da 2.000–30.000 TL; büyük aşımda ehliyet 30–90 gün geri alınır. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "2,000–30,000 TL in 2026; for large excesses the licence is withdrawn for 30–90 days. The fine is expected to rise by about 28% in 2027."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "7574 sayılı Kanun (TBMM)",
+    "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/KanunMetni/df1886cd-184c-4347-a107-15075f1cc0f3.htm",
+    "sayfa_tarihi": "2026-02-27"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kirmizi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kırmızı ışıkta geçmek. Ceza bir yıl içindeki her tekrarda artar.",
+    "en": "Running a red light. The fine rises with each repeat within a year."
+   },
+   "ceza": {
+    "tr": "2026'da ilk seferde 5.000 TL. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "5,000 TL the first time in 2026. The fine is expected to rise by about 28% in 2027."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "7574 sayılı Kanun (TBMM)",
+    "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/KanunMetni/df1886cd-184c-4347-a107-15075f1cc0f3.htm",
+    "sayfa_tarihi": "2026-02-27"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken cep telefonu kullanmak.",
+    "en": "Using a mobile phone while driving."
+   },
+   "ceza": {
+    "tr": "2026'da ilk seferde 5.000 TL, ikincide 10.000 TL. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "5,000 TL the first time in 2026, 10,000 TL the second. The fine is expected to rise by about 28% in 2027."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "7574 sayılı Kanun (TBMM)",
+    "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/KanunMetni/df1886cd-184c-4347-a107-15075f1cc0f3.htm",
+    "sayfa_tarihi": "2026-02-27"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "alkol",
+   "tur": "diger",
+   "metin": {
+    "tr": "Alkol sınırını aşmak.",
+    "en": "Driving over the alcohol limit."
+   },
+   "ceza": {
+    "tr": "2026'da ilk seferde 25.000 TL; ehliyet 6 ay geri alınır. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "25,000 TL the first time in 2026, and the licence is withdrawn for 6 months. The fine is expected to rise by about 28% in 2027."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "7574 sayılı Kanun (TBMM)",
+    "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/KanunMetni/df1886cd-184c-4347-a107-15075f1cc0f3.htm",
+    "sayfa_tarihi": "2026-02-27"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kemer-kask",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kemersiz araç ya da kasksız motosiklet kullanmak.",
+    "en": "Driving without a seat belt or riding without a helmet."
+   },
+   "ceza": {
+    "tr": "2026'da 2.500 TL. Para cezasının 2027'de yaklaşık %28 artması bekleniyor.",
+    "en": "2,500 TL in 2026. The fine is expected to rise by about 28% in 2027."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "7574 sayılı Kanun (TBMM)",
+    "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/KanunMetni/df1886cd-184c-4347-a107-15075f1cc0f3.htm",
+    "sayfa_tarihi": "2026-02-27"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "odenmemis-ceza",
+   "tur": "diger",
+   "metin": {
+    "tr": "Yabancı uyruklu sürücünün ödemeden çıktığı trafik cezası, Türkiye'ye yeniden girişte tahsil edilir. Ödenmezse girişe izin verilmez.",
+    "en": "If a foreign national leaves without paying a traffic fine, it is collected on the next entry to Türkiye. Entry is refused if it is not paid."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "7574 sayılı Kanun (TBMM)",
+    "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/KanunMetni/df1886cd-184c-4347-a107-15075f1cc0f3.htm",
+    "sayfa_tarihi": "2026-02-27"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

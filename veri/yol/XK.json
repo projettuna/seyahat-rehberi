@@ -1,0 +1,164 @@
+{
+ "iso": "XK",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 80,
+   "ekspres": 110,
+   "otoyol": 130
+  },
+  "not": {
+   "tr": "Bölünmüş ulusal yolda 100. Ehliyeti iki yıldan yeni olanlarda şehir dışı 70, ekspres yol 80, otoyol 110.",
+   "en": "100 on dual-carriageway national roads. With under two years' experience: 70 outside towns, 80 on expressways, 110 on motorways."
+  },
+  "kaynak": {
+   "ad": "08/L-186 sayılı Yasa md. 52–53",
+   "url": "https://www.kosovopolice.com/wp-content/uploads/2024/03/LAW-NO.-08-L-186-ON-ROAD-TRAFFIC-PROVISIONS.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "yok",
+  "vinyet": false,
+  "metin": {
+   "tr": "Ücretli yol yok, vinyet de yok.",
+   "en": "There are no toll roads and no vignette."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Kosova",
+   "url": "https://www.oeamtc.at/laenderinfo/kosovo/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ANWB: Kosova",
+   "url": "https://www.anwb.nl/vakantie/kosovo/reisvoorbereiding/verkeersregels"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yelek ve çekme halatı ANWB'nin listesinde var, ÖAMTC'ninkinde yok; ikisini de araçta bulundurun.",
+   "en": "ANWB lists the vest and a tow rope as compulsory, ÖAMTC does not; carry both."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.0,
+  "kaynak": {
+   "ad": "ÖAMTC: Kosova",
+   "url": "https://www.oeamtc.at/laenderinfo/kosovo/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–15 Mart arasında dört tekerlekte de en az 4 mm dişli kış lastiği zorunlu. Ocak 2026'dan beri yaz lastiği ve zincir yetmiyor. ÖAMTC'ye göre araçta kar zinciri de bulunmalı.",
+   "en": "From 15 November to 15 March, winter tyres with at least 4 mm of tread are compulsory on all four wheels. Since January 2026, summer tyres plus chains are no longer enough. ÖAMTC says you must carry snow chains too."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "ANWB: Kosova",
+   "url": "https://www.anwb.nl/vakantie/kosovo/reisvoorbereiding/verkeersregels"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "sinir-sigortasi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Yeşil kart Kosova'da geçmez. Yabancı plakalı araca sınırda yerel trafik sigortası alın.",
+    "en": "The green card is not valid in Kosovo. Cars with foreign plates must buy local insurance at the border."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Almanya Dışişleri Bakanlığı: Kosova",
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/kosovosicherheit/207442"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight too."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "ANWB: Kosova",
+    "url": "https://www.anwb.nl/vakantie/kosovo/reisvoorbereiding/verkeersregels"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

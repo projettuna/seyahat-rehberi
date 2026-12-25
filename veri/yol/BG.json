@@ -1,0 +1,240 @@
+{
+ "iso": "BG",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 140
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 120,
+   "otoyol": 140
+  },
+  "not": {
+   "tr": "125 cc sınıfı (A1) motosiklet otoyola ve ekspres yola giremez; şehir dışında sınırı 80.",
+   "en": "Small motorcycles (A1) may not use motorways or expressways; their limit outside towns is 80."
+  },
+  "kaynak": {
+   "ad": "Trafik Yasası md. 21 (7.9.2025'ten beri)",
+   "url": "https://haskovo-rs.justice.bg/upload/130714/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%20%D0%97%D0%90%20%D0%94%D0%92%D0%98%D0%96%D0%95%D0%9D%D0%98%D0%95%D0%A2%D0%9E%20%D0%9F%D0%9E%20%D0%9F%D0%AA%D0%A2%D0%98%D0%A9%D0%90%D0%A2%D0%90.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Otoyollarda ve şehir dışındaki ana yollarda e-vinyet gerekir. Yabancı plakalı otomobil de alır, motosiklet muaf. Plakayı hatasız yazın.",
+   "en": "Motorways and main roads outside towns need an e-vignette. Cars with foreign plates need one too; motorcycles are exempt. Type your plate correctly."
+  },
+  "kaynak": {
+   "ad": "BGTOLL",
+   "url": "https://bgtoll.bg/en/e-vignette"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "gecis": [
+  {
+   "id": "vidin-calafat",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Vidin–Calafat Köprüsü (Romanya'ya)",
+    "en": "Vidin–Calafat bridge (to Romania)"
+   },
+   "arac": {
+    "araba": 6,
+    "moto": 0
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "Vidin–Calafat Köprüsü",
+    "url": "https://vidincalafatbridge.bg/en/charges"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "ruse-giurgiu",
+   "tur": "kopru",
+   "ad": {
+    "tr": "Rusçuk–Giurgiu Köprüsü (Romanya'ya)",
+    "en": "Ruse–Giurgiu bridge (to Romania)"
+   },
+   "arac": {
+    "araba": 2,
+    "moto": 0
+   },
+   "birim": "EUR",
+   "kaynak": {
+    "ad": "ÖAMTC: Bulgaristan",
+    "url": "https://www.oeamtc.at/laenderinfo/bulgarien/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "malzeme": {
+  "araba": [
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Trafik Yasası md. 139",
+   "url": "https://globi.bg/zdvp/chl-139"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Şehir dışında araçtan inen herkes yelek giyer.",
+   "en": "Anyone who gets out of the vehicle outside a town must wear a vest."
+  },
+  "metin_moto": {
+   "tr": "Motosiklette kask dışında malzeme zorunlu değil.",
+   "en": "On a motorcycle, a helmet is the only compulsory item."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.5,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "ortalama-hiz",
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız sınırı, iki nokta arasındaki ortalama hıza da uygulanır; kameradan sonra hızlanmak sizi kurtarmaz.",
+    "en": "Speed limits also apply to your average speed between two points, so speeding up after a camera does not help."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Trafik Yasası md. 21 (7.9.2025'ten beri)",
+    "url": "https://haskovo-rs.justice.bg/upload/130714/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%20%D0%97%D0%90%20%D0%94%D0%92%D0%98%D0%96%D0%95%D0%9D%D0%98%D0%95%D0%A2%D0%9E%20%D0%9F%D0%9E%20%D0%9F%D0%AA%D0%A2%D0%98%D0%A9%D0%90%D0%A2%D0%90.pdf"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "plaka-yazimi",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyette plaka yanlış yazılırsa ücret ödenmemiş sayılır.",
+    "en": "If the plate on your vignette is wrong, the fee counts as unpaid."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "BGTOLL",
+    "url": "https://bgtoll.bg/en/news/up-to-date-information/electronic-vignettes-can-be-purchased-on-wwwbgtollbg-via-the-mobile-app-and-through-official-sales-channels"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "Farlar gündüz de açık olmalı.",
+    "en": "Lights must be on in daylight."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Your Europe (AB)",
+    "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm",
+    "sayfa_tarihi": "2024-09-18"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "sofya-cevre",
+   "yabanci": null,
+   "tur": "cevre",
+   "metin": {
+    "tr": "Sofya merkezine kışın eski araçla girmek yasak; kameralar plakayı okur.",
+    "en": "Older cars may not enter central Sofia in winter; cameras read number plates."
+   },
+   "ceza": {
+    "tr": "25–250 €",
+    "en": "€25–250"
+   },
+   "sehir": {
+    "tr": "Sofya",
+    "en": "Sofia"
+   },
+   "kaynak": {
+    "ad": "Sofya Belediyesi",
+    "url": "https://bezemisii.sofia.bg/low-emission-zones-automobiles/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "kis": {
+  "metin": {
+   "tr": "15 Kasım–1 Mart arasında kar olmasa da kış lastiği ya da en az 4 mm dişli lastik zorunlu.",
+   "en": "From 15 November to 1 March you need winter tyres, or tyres with at least 4 mm of tread, even when there is no snow."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "Trafik Yasası md. 139",
+   "url": "https://globi.bg/zdvp/chl-139"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Sofya'da 1 Aralık–28 Şubat arasında her gün düşük emisyon bölgesi uygulanır. En eski araçlar (benzinli 1996, dizel 2002 öncesi) büyük halkaya, biraz daha yenileri (benzinli 1996–1998, dizel 2002–2007) merkezdeki küçük halkaya giremez. Etiket ya da kayıt gerekmez.",
+   "en": "Sofia runs a low-emission zone every day from 1 December to 28 February. The oldest cars (petrol before 1996, diesel before 2002) may not enter the large ring; slightly newer ones (petrol 1996–1998, diesel 2002–2007) may not enter the small central ring. No sticker or registration is needed."
+  },
+  "kaynak": {
+   "ad": "Sofya Belediyesi",
+   "url": "https://bezemisii.sofia.bg/low-emission-zones-automobiles/"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

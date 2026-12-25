@@ -1,0 +1,172 @@
+{
+ "iso": "DE",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 100
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 100
+  },
+  "not": {
+   "tr": "Otoyolda genel sınır yok, önerilen hız 130. Levha varsa levhadaki sınır geçerli.",
+   "en": "There is no general motorway limit; 130 is the recommended speed. Where a sign shows a limit, it applies."
+  },
+  "kaynak": {
+   "ad": "StVO md. 3 ve 18 / Your Europe",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_en.htm",
+   "sayfa_tarihi": "2025-07-01"
+  },
+  "otoyol_tavsiye": 130
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_en.htm",
+   "sayfa_tarihi": "2025-07-01"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.0,
+  "metin": {
+   "tr": "21 yaş altı ve deneme süresindeki sürücüye alkol tamamen yasak. 0,3'ten itibaren sürüş bozulursa suç sayılır.",
+   "en": "Drivers under 21 and new drivers may not drink at all. From 0.3, impaired driving is a crime."
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/germany/index_en.htm",
+   "sayfa_tarihi": "2025-07-01"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Buz, kar ya da sulu kar varsa kış lastiği zorunlu; belirli bir tarih yok. Motosiklet bu kuraldan muaf.",
+   "en": "Winter tyres are required whenever there is ice, snow or slush; there are no fixed dates. Motorcycles are exempt."
+  },
+  "kaynak": {
+   "ad": "StVO § 2 (3a)",
+   "url": "https://www.gesetze-im-internet.de/stvo_2013/__2.html"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Bazı şehirlerde çevre bölgesi (Umweltzone) var; girmek için camda yeşil etiket gerekir. Yabancı plakalı otomobil de bu kurala tabi. Motosiklet muaf.",
+   "en": "Some cities have a low-emission zone (Umweltzone), and you need a green sticker on the windscreen to enter. Cars with foreign plates are covered too. Motorcycles are exempt."
+  },
+  "kaynak": {
+   "ad": "Umweltbundesamt",
+   "url": "https://www.umweltbundesamt.de/themen/luft/regelungen-strategien/umweltzonen-in-deutschland"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "umweltzone",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Yeşil etiket olmadan çevre bölgesine girmek cezalı. Yabancı plakalı araca da uygulanır. Etiketi yola çıkmadan alın: Almanya'nın her yerinde geçerli.",
+    "en": "Entering a low-emission zone without the green sticker is fined. It also applies to foreign plates. Get the sticker before you travel: it is valid across Germany."
+   },
+   "ceza": {
+    "tr": "100 €",
+    "en": "€100"
+   },
+   "yabanci": true,
+   "al": "https://www.berlin.de/sen/uvk/en/environment/air/low-emission-zone/vehicle-sticker",
+   "ceza_kaynak": {
+    "ad": "Umweltbundesamt",
+    "url": "https://www.umweltbundesamt.de/themen/luft/regelungen-strategien/umweltzonen-in-deutschland"
+   },
+   "kaynak": {
+    "ad": "Almanya Dışişleri (Londra)",
+    "url": "https://uk.diplo.de/uk-en/environmental-zones/2487904"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "kurtarma-seridi",
+   "tur": "diger",
+   "metin": {
+    "tr": "Otoyolda ve şehir dışında tek yönde en az iki şeritli yolda trafik yürüme hızına inince, en sol şerit ile hemen sağındaki şerit arasında polis ve ambulans için boşluk bırakmak zorunlu.",
+    "en": "When traffic slows to walking pace on a motorway, or on a road outside towns with at least two lanes each way, you must leave a corridor for emergency vehicles between the far-left lane and the lane next to it."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "StVO § 11",
+    "url": "https://www.gesetze-im-internet.de/stvo_2013/__11.html"
+   },
+   "kontrol": "2026-12-25",
+   "ceza": {
+    "tr": "200 € ve 1 ay sürüş yasağı",
+    "en": "€200 and a 1-month driving ban"
+   },
+   "ceza_kaynak": {
+    "ad": "BKatV, no. 50",
+    "url": "https://www.gesetze-im-internet.de/bkatv_2013/anlage.html"
+   }
+  },
+  {
+   "id": "telefon",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak cezalı.",
+    "en": "Holding a phone while driving is fined."
+   },
+   "ceza": {
+    "tr": "100 €",
+    "en": "€100"
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Hessen ceza kataloğu 2025",
+    "url": "https://wirtschaft.hessen.de/sites/wirtschaft.hessen.de/files/2025-12/bussgeldkatalog_2025.pdf"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

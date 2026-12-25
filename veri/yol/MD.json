@@ -1,0 +1,218 @@
+{
+ "iso": "MD",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 110
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90
+  },
+  "not": {
+   "tr": "110 yalnız ekspres yol levhası olan yollarda. Motosiklette şehir dışı sınırı her yerde 90. Ehliyeti bir yıldan yeni olanlarda en çok 70. Yağmur, sis, kar ya da buzda 20 düşürün.",
+   "en": "110 applies only on roads with the expressway sign. Motorcycles: 90 everywhere outside towns. With under one year's experience: 70 at most. Go 20 slower in rain, fog, snow or ice."
+  },
+  "kaynak": {
+   "ad": "Trafik Yönetmeliği md. 47",
+   "url": "https://ucauto.md/regulamentul-circulatiei-rutiere/"
+  }
+ },
+ "ucret": {
+  "tip": "vinyet",
+  "vinyet": true,
+  "metin": {
+   "tr": "Yabancı plakalı otomobil bütün yollarda e-vinyet almak zorunda. 2026 fiyatı: 7 gün 4 €, 15 gün 8 €, 30 gün 16 €, 90 gün 45 €, 180 gün 85 €. Motosiklete gerekmez.",
+   "en": "Cars with foreign plates need an e-vignette on all roads. 2026 prices: 7 days €4, 15 days €8, 30 days €16, 90 days €45, 180 days €85. Motorcycles do not need one."
+  },
+  "kaynak": {
+   "ad": "Moldova 2026 yol vergisi tarifesi (Vergi Yasası, IX. başlık, ek 2)",
+   "url": "https://dataset.gov.md/dataset/1fbfb0fa-c342-4f0c-ae63-4a5f7560d75a/resource/c54e31b2-1c55-4d76-8633-3c4f0dc5b4f7/download/anul-2026.pdf"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ilkyardim",
+    "ad": {
+     "tr": "İlk yardım çantası",
+     "en": "First-aid kit"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "sondurucu",
+    "ad": {
+     "tr": "Yangın söndürücü",
+     "en": "Fire extinguisher"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "ÖAMTC: Moldova",
+   "url": "https://www.oeamtc.at/laenderinfo/moldau/"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Yelek araçtaki herkes için olmalı.",
+   "en": "Carry a vest for everyone in the car."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.0,
+  "kaynak": {
+   "ad": "Almanya Dışişleri Bakanlığı: Moldova",
+   "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/moldausicherheit-201932",
+   "sayfa_tarihi": "2026-12-17"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "1 Aralık–1 Mart arasında bütün tekerleklerde kış lastiği zorunlu. 1 Kasım–31 Mart arasında araçta kar zinciri bulunmalı.",
+   "en": "Winter tyres are compulsory on all wheels from 1 December to 1 March. Carry snow chains from 1 November to 31 March."
+  },
+  "bas_ay": 11,
+  "bit_ay": 3,
+  "kaynak": {
+   "ad": "ÖAMTC: Moldova",
+   "url": "https://www.oeamtc.at/laenderinfo/moldau/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "vinyet",
+   "tur": "vinyet",
+   "metin": {
+    "tr": "Vinyet yalnız otoyolda değil, bütün yollarda gerekir. Yola çıkmadan resmî siteden alın.",
+    "en": "The vignette is needed on all roads, not only motorways. Buy it on the official site before you drive."
+   },
+   "yabanci": true,
+   "al": "https://evinieta.gov.md/",
+   "kaynak": {
+    "ad": "Almanya Dışişleri Bakanlığı: Moldova",
+    "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/moldausicherheit-201932",
+    "sayfa_tarihi": "2026-12-17"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "far",
+   "tur": "diger",
+   "metin": {
+    "tr": "1 Kasım–31 Mart arasında farlar gündüz de açık olmalı; motosiklette bütün yıl.",
+    "en": "From 1 November to 31 March, lights must be on in daylight too; on motorcycles, all year."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Trafik Yönetmeliği md. 34",
+    "url": "https://ucauto.md/regulamentul-circulatiei-rutiere/"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "hiz",
+   "yabanci": null,
+   "tur": "radar",
+   "metin": {
+    "tr": "Hız cezası aşım 10 km/sa'yi geçince başlar ve aşımla büyür.",
+    "en": "Speeding fines start at more than 10 km/h over the limit and rise with your speed."
+   },
+   "ceza": {
+    "tr": "10–20 km/sa aşımda 600–900 MDL, 20–40'ta 900–1.200 MDL, 40–60'ta 1.500–1.800 MDL",
+    "en": "10–20 km/h over MDL 600–900, 20–40 km/h MDL 900–1,200, 40–60 km/h MDL 1,500–1,800"
+   },
+   "kaynak": {
+    "ad": "Mubi: Moldova trafik cezaları",
+    "url": "https://mubi.pl/poradniki/mandaty-w-moldawii/",
+    "sayfa_tarihi": "2026-11-25"
+   },
+   "kontrol": "2026-12-25"
+  },
+  {
+   "id": "telefon",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç kullanırken telefonu elde tutmak yasak.",
+    "en": "Holding a phone while driving is banned."
+   },
+   "ceza": {
+    "tr": "450–600 MDL",
+    "en": "MDL 450–600"
+   },
+   "kaynak": {
+    "ad": "Mubi: Moldova trafik cezaları",
+    "url": "https://mubi.pl/poradniki/mandaty-w-moldawii/",
+    "sayfa_tarihi": "2026-11-25"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "iso": "PT",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 100,
+   "otoyol": 120
+  },
+  "moto": {
+   "sehir": 50,
+   "kirsal": 90,
+   "ekspres": 100,
+   "otoyol": 120
+  },
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  }
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "ucgen",
+    "ad": {
+     "tr": "Uyarı üçgeni",
+     "en": "Warning triangle"
+    },
+    "zorunlu": true
+   },
+   {
+    "id": "yelek",
+    "ad": {
+     "tr": "Reflektörlü yelek",
+     "en": "Reflective vest"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": null,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "ÖAMTC'ye göre reflektörlü yelek yalnız Portekiz plakalı araçlarda (kiralık araçlar dahil) zorunlu; herkese önerilir.",
+   "en": "ÖAMTC says the reflective vest is compulsory only in Portuguese-registered vehicles, rental cars included; it is recommended for everyone."
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "yeni": 0.2,
+  "kaynak": {
+   "ad": "Your Europe (AB)",
+   "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/portugal/index_en.htm",
+   "sayfa_tarihi": "2024-09-18"
+  },
+  "kontrol": "2026-12-25",
+  "metin": {
+   "tr": "Ehliyetin ilk 3 yılında sınır 0,2.",
+   "en": "The limit is 0.2 for the first 3 years after getting a licence."
+  }
+ },
+ "tuzak": [
+  {
+   "id": "elektronik-otoyol",
+   "tur": "serbest-akis",
+   "metin": {
+    "tr": "Bazı otoyollarda gişe yok, ücret yalnız elektronik ödenir. Yabancı plakalı araçla girmeden önce Easytoll ya da Tollcard alın. Postanede sonradan ödeme yalnız Portekiz plakaları içindir.",
+    "en": "Some motorways have no booths and take electronic payment only. With foreign plates, set up Easytoll or a Tollcard before you drive on them. Paying later at a post office is only for Portuguese plates."
+   },
+   "ceza": {
+    "tr": "Ödenmeyen geçiş ücretinin en az 5 katı ve en az 25 €",
+    "en": "At least 5 times the unpaid toll, and at least €25"
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Infraestruturas de Portugal",
+    "url": "https://www.infraestruturasdeportugal.pt/pt-pt/faq-perguntas-frequentes-0"
+   },
+   "kontrol": "2026-12-25",
+   "ceza_kaynak": {
+    "ad": "Portekiz Resmî Gazetesi, 27/2023 sayılı Yasa",
+    "url": "https://files.diariodarepublica.pt/1s/2023/07/12800/0000500007.pdf",
+    "sayfa_tarihi": "2023-07-04"
+   }
+  },
+  {
+   "id": "moto-far",
+   "yabanci": null,
+   "tur": "diger",
+   "metin": {
+    "tr": "Motosiklette far gündüz de açık olmalı.",
+    "en": "Motorcycles must have their lights on in daylight."
+   },
+   "kaynak": {
+    "ad": "ÖAMTC: Portekiz",
+    "url": "https://www.oeamtc.at/laenderinfo/portugal/"
+   },
+   "kontrol": "2026-12-25"
+  }
+ ],
+ "ucret": {
+  "metin": {
+   "tr": "Otoyolların bir bölümü ücretli, vinyet yok. Güneydeki A22 (Algarve) ile A23, A24 ve A25 Ocak 2025'ten beri ücretsiz.",
+   "en": "Some motorways charge a toll and there is no vignette. The A22 in the Algarve and the A23, A24 and A25 have been free since January 2025."
+  },
+  "tip": "karma",
+  "vinyet": false,
+  "kaynak": {
+   "ad": "ÖAMTC: Portekiz",
+   "url": "https://www.oeamtc.at/laenderinfo/portugal/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "bolge": {
+  "metin": {
+   "tr": "Lizbon merkezinde hafta içi 07.00–21.00 arasında eski araçlar giremez: 1. bölgede Euro 0–2, 2. bölgede Euro 0–1. Etiket ya da kayıt gerekmez.",
+   "en": "Older vehicles may not enter central Lisbon on weekdays from 7am to 9pm: Euro 0–2 in zone 1 and Euro 0–1 in zone 2. No sticker or registration is needed."
+  },
+  "kaynak": {
+   "ad": "ÖAMTC: Portekiz",
+   "url": "https://www.oeamtc.at/laenderinfo/portugal/"
+  },
+  "kontrol": "2026-12-25"
+ }
+}

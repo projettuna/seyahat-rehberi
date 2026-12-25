@@ -19,9 +19,9 @@ def al(ad, url, bas={}, veri=None):
     except Exception as e:
         print(ad, 'hata', type(e).__name__)
 ee = os.environ.get('YOL_EE_KEY', '').strip()
-if ee: al('ee.xml', 'https://tarktee.ee/api/v1/datex/restrictions', {'X-DATEX-API-KEY': ee})
+if False: al('ee.xml', 'https://tarktee.ee/api/v1/datex/restrictions', {'X-DATEX-API-KEY': ee})
 at = os.environ.get('YOL_AT_ADRES', '').strip()
-if at:
+if False:
     if at.startswith('http'):
         p = urlsplit(at)
         print('AT biçim: adres,', p.scheme, p.hostname, '/'.join('<uzun>' if len(s) > 24 else s for s in p.path.split('/')), 'sorgu:', [q.split('=')[0] for q in p.query.split('&')])
@@ -29,24 +29,19 @@ if at:
     else:
         al('at.xml', 'https://content.asfinag.at/services/resource/' + at)
         print('AT biçim: adres değil, uzunluk', len(at), 'tire', at.count('-'), 'boşluk', at.count(' '))
-# Avusturya: içerik özeti (sayım ve iki örnek kayıt)
-import collections, xml.etree.ElementTree as ET
-if os.path.exists('prob/at.xml'):
-    ad = lambda e: e.tag.rsplit('}', 1)[-1]
-    k = ET.parse('prob/at.xml').getroot(); S = [s for s in k.iter() if ad(s) == 'situation']
-    C = collections.defaultdict(collections.Counter); ornek = {}
-    for s in S:
-        C['kayit/durum'][sum(ad(r) == 'situationRecord' for r in s)] += 1
-        for r in s:
-            if ad(r) != 'situationRecord': continue
-            t = next((v.split(':')[-1] for a, v in r.attrib.items() if a.endswith('}type')), ''); C['tip'][t] += 1
-            var = {ad(x) for x in r.iter()}
-            for a in ('posList', 'pointCoordinates', 'coordinatesForDisplay', 'linearExtension', 'validPeriod', 'overallEndTime', 'roadNumber', 'alertCLinear', 'openlrBinary', 'recurringTimePeriodOfDay', 'gmlLineString'):
-                C['alan'][a] += a in var
-            for x in r.iter():
-                if ad(x) in ('roadOrCarriagewayOrLaneManagementType', 'constructionWorkType', 'roadMaintenanceType', 'validityStatus', 'carriageway', 'vehicleType', 'probabilityOfOccurrence', 'roadNumber', 'alertCDirectionCoded', 'effectOnRoadLayout'): C[ad(x)][(x.text or '').strip()[:40]] += 1
-                if ad(x) == 'overallEndTime': C['bitiş yılı'][(x.text or '')[:4]] += 1
-            if t not in ornek: ornek[t] = r
-    print('durum sayısı', len(S))
-    for a, c in C.items(): print(a, dict(c.most_common(45)))
-    for t, r in list(ornek.items())[:4]: print('ÖRNEK', t, re.sub(r'\s+', ' ', re.sub(r' xmlns:\w+="[^"]*"', '', ET.tostring(r, encoding='unicode'))).replace('ns0:', '')[:6500])
+# İsveç: içerik özeti
+import collections, json
+se = os.environ.get('YOL_SE_KEY', '').strip()
+if se:
+    from xml.sax.saxutils import quoteattr
+    al('se.json', 'https://api.trafikinfo.trafikverket.se/v2/data.json', {'Content-Type': 'text/xml'},
+       ('<REQUEST><LOGIN authenticationkey=%s/><QUERY objecttype="Situation" namespace="Road.TrafficInfo" schemaversion="1.6" limit="20000"><FILTER><ELEMENTMATCH><EQ name="Deviation.MessageType" value="Vägarbete"/></ELEMENTMATCH></FILTER></QUERY></REQUEST>' % quoteattr(se)).encode())
+if os.path.exists('prob/se.json'):
+    R = json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]; S = R.get('Situation', []); print('durum', len(S), {k: v for k, v in R.items() if k != 'Situation'})
+    C = collections.defaultdict(collections.Counter); D = [d for s in S for d in s.get('Deviation', [])]; print('kayıt', len(D))
+    for d in D:
+        for a in d: C['alan'][a] += 1
+        for a in ('MessageType', 'MessageCode', 'MessageCodeValue', 'IconId', 'SeverityText', 'TrafficRestrictionType', 'Suspended', 'ManagedCause', 'Creator', 'ValidUntilFurtherNotice', 'AffectedDirection', 'AffectedDirectionValue', 'NumberOfLanesRestricted', 'RoadNumberNumeric'): C[a][str(d.get(a))[:50]] += 1
+        C['bitiş yılı'][str(d.get('EndTime'))[:4]] += 1; C['geometri'][str({k: str(v)[:12] if isinstance(v, str) else list(v) for k, v in (d.get('Geometry') or {}).items()})[:200]] += 1
+    for a, c in C.items(): print(a, dict(c.most_common(30)))
+    for d in D[:3] + [d for d in D if 'LINE' in json.dumps(d)][:3] + [d for d in D if 'avstäng' in json.dumps(d, ensure_ascii=False).lower()][:4]: print('ÖRNEK', re.sub(r'(LINESTRING \([^)]{200})[^)]*', r'\1…', json.dumps(d, ensure_ascii=False))[:2500])

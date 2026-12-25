@@ -16,3 +16,4 @@ jobs:
         env:
           YOL_EE_KEY: ${{ secrets.YOL_EE_KEY }}
           YOL_AT_ADRES: ${{ secrets.YOL_AT_ADRES }}
+          YOL_SE_KEY: ${{ secrets.YOL_SE_KEY }}

@@ -2,7 +2,7 @@ name: Gecici yol prob
 on:
   push:
     branches: [claude/project-thread-e2vz3k]
-    paths: [kaynak/yol/gecici-prob.py, .github/workflows/gecici-yol-prob.yml]
+    paths: [kaynak/yol/calisma-guncelle.py, kaynak/yol/gecici-prob.py, .github/workflows/gecici-yol-prob.yml]
 permissions:
   contents: read
 jobs:

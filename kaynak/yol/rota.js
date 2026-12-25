@@ -23,3 +23,19 @@ function yolBul(A,s,t,kac){
   // sınır boyunca giden yolun komşuya girip çıkan kısa parçaları (en çok 10 km) aynı ülkeye yazılır
   for(var i=1;i<o.ulke.length-1;i++)if(o.ulke[i].km<=10&&o.ulke[i-1].i===o.ulke[i+1].i){var a=o.ulke[i-1],b=o.ulke[i],d=o.ulke[i+1];a.km+=b.km+d.km;a.yol=a.yol.concat(b.yol.slice(1),d.yol.slice(1));o.ulke.splice(i,2);o.sinir.splice(i-1,2);i--}
   return o}
+// yakinYol: noktaya (derece*100) o ülkedeki en yakın yol → {km, j: kenar, t: kenardaki yeri 0-1, p: izdüşüm, s: kaçıncı parça}
+function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),en=null,m=1e18;
+  if(!A.g)A.g=[];
+  for(var j=0;j<A.e.length;j++){var e=A.e[j];if(e[3]!==c||e[4]>=2||suz&&!suz(j))continue;var g=A.g[j];
+    if(!g){var a0=A.d[2*e[0]],b0=A.d[2*e[0]+1];g=[a0,b0];for(var i=0;i<e[5].length;i+=2){a0+=e[5][i];b0+=e[5][i+1];g.push(a0,b0)}g.push(A.d[2*e[1]],A.d[2*e[1]+1]);A.g[j]=g}
+    for(i=2;i<g.length;i+=2){var ax=(g[i-2]-x)*k,ay=g[i-1]-y,dx=(g[i]-g[i-2])*k,dy=g[i+1]-g[i-1],q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,z=(ax+t*dx)*(ax+t*dx)+(ay+t*dy)*(ay+t*dy);
+      if(z<=m+1e-9){m=z;en={j:j,s:i,t:t,p:[g[i-2]+t*(g[i]-g[i-2]),g[i-1]+t*dy]}}}}
+  if(en)en.km=Math.sqrt(m)*1.112;return en}
+// bagla: listedeki yeri ağa ekler (en yakın yolu o noktada böler), yeni düğümün sırasını verir.
+// v: en yakın yol körfezin ya da boğazın karşısındaysa listede yazan, aynı kara parçasındaki yol noktası
+function bagla(A,x,y,u,v){if(!A.k)agHazir(A);var q=yakinYol(A,v?v[0]:x,v?v[1]:y,u);if(!q||q.km>(v?3:90))return-1;if(v)q.km=Math.hypot((x-v[0])*Math.cos(y*Math.PI/18000),y-v[1])*1.112;var e=A.e[q.j],g=A.g[q.j],uz=function(g){var r=0;for(var i=2;i<g.length;i+=2)r+=Math.hypot((g[i]-g[i-2])*Math.cos(g[i-1]*Math.PI/18000),g[i+1]-g[i-1]);return r},
+    fark=function(g){var o=[];for(var i=2;i<g.length-2;i+=2)o.push(g[i]-g[i-2],g[i+1]-g[i-1]);return o},
+    dug=function(a,b){A.d.push(a,b);A.k.push([]);return A.d.length/2-1},ken=function(e){var j=A.e.push(e)-1;A.k[e[0]].push(j);A.k[e[1]].push(j)},
+    g1=g.slice(0,q.s).concat(q.p),g2=q.p.concat(g.slice(q.s)),a=uz(g1),b=uz(g2),o=a+b?a/(a+b):0,m=dug(q.p[0],q.p[1]);
+  ken([e[0],m,e[2]*o,e[3],e[4],fark(g1)]);ken([m,e[1],e[2]*(1-o),e[3],e[4],fark(g2)]);
+  if(q.km<.3)return m;var n=dug(x,y);ken([m,n,q.km*(v?1.4:1.25),e[3],1,[]]);return n}

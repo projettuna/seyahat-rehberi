@@ -4,6 +4,7 @@ Süzgeç: kaynağın kategorisi yetmez (çekici diye römork satıcısı, servis
 "Markanın kendi listesinde": AllThePlaces, üreticilerin sitelerindeki servis listelerini toplar; yalnız bu kayıtlar o markanın servisi sayılır.
 Yazar: veri/yol/durak/o-<enlem>_<boylam>.json {m: adlar, s: [[tür, dx, dy, ad, ek]], e: {OSM durağının sırası: {n: telefon, c: çekici, yt: [markalar]}}} ve liste.json'a o, ot, osay.
 bagla.py'den SONRA çalışır (o bütün dosyaları silip yeniden yazar). Sayfadan çıkmak isteyen işletmenin Overture kimliği overture-cikar.json'a eklenir.
+Türkiye'nin şarj istasyonları EPDK'nın halka açık servisinden gelir (epdk-cek.py → <klasör>/epdk.json); dosya varsa Overture'ın Türkiye şarj kayıtları yazılmaz.
 Kullanım: python3 kaynak/yol/durak/overture-bagla.py <depo> <klasör> [--ornek]     (önce overture-cek.py; gerekir: numpy, scipy)"""
 import collections, difflib, glob, json, math, os, random, re, sys, unicodedata
 import numpy as np
@@ -76,13 +77,30 @@ def sinif(r):
         return 's', x
     if k == 'battery_store' and 'a' in x: return 's', x
     return None
+def epdk():
+    """EPDK listesi → e kayıtları. Yalnız halka açık olanlar; konumu kaba (en çok 3 basamak), birçok adrese aynı yazılmış ya da adresindeki ilden 150 km'den uzak olanlar yazılmaz"""
+    D = json.load(open(f'{K}/epdk.json', encoding='utf-8'))['data']; D = [r for r in D if r['hizmetSekli'] == 'HALKA_ACIK' and r['enlem'] and r['boylam'] and r['soketler']]
+    il = lambda r: sade(r['adres'].split('/')[-1]); nok = collections.Counter((r['enlem'], r['boylam']) for r in D); mer = collections.defaultdict(list); o = []; at = collections.Counter()
+    for r in D: mer[il(r)].append((r['enlem'], r['boylam']))
+    mer = {k: np.median(v, axis=0) for k, v in mer.items()}; bas = lambda v: len(str(v).split('.')[-1]); TIP = dict(DC_CCS='c', AC_TYPE2='t', DC_CHADEMO='d')
+    for r in D:
+        m = mer[il(r)]
+        if min(bas(r['enlem']), bas(r['boylam'])) <= 3 and max(bas(r['enlem']), bas(r['boylam'])) <= 4: at['kaba konum'] += 1; continue
+        if nok[r['enlem'], r['boylam']] >= 6: at['aynı nokta'] += 1; continue
+        if math.hypot((r['boylam']-m[1])*.77, r['enlem']-m[0])*111.2 > 150: at['ilinden uzak'] += 1; continue
+        b = re.sub(r'\s+', ' ', re.sub(r' (?:ANONİM|LİMİTED) ŞİRKETİ$| A\.? ?Ş\.?$', '', r['marka'].strip())); b = b.replace('i', 'İ').upper() if b.islower() and len(b) <= 4 else b; n = re.sub(r'\s+', ' ', r['sarjIstasyonuAdi']).strip(); w = [float(s['soketGucu'] or 0) for s in r['soketler']]
+        g = b if sade(n) == sade(b) else n if sade(b) in sade(n) else f'{b} – {n}'; x = dict(s=''.join(k for k in 'ctd' if any(TIP.get(s['soketTuru']) == k for s in r['soketler'])), sk=len(w))
+        if 1 <= max(w) <= 1000: x['g'] = round(max(w))
+        o.append(dict(i=r['sarjIstasyonuNo'], ad=n, m=b, g=g if len(g) <= 60 else g[:58].rsplit(' ', 1)[0]+'…', u='TR', c=1, x=r['boylam'], y=r['enlem'], tur='e', x_=x, ep=1))
+    print('EPDK', len(D), 'halka açık; yazılmayan', dict(at)); return o
 if __name__ == '__main__':
     L = json.load(open(f'{H}/liste.json')); KARE = set(L['d']); kare = lambda y, x: f'{math.floor(y)}_{math.floor(x)}'
-    A = []; ele = collections.Counter(); at = collections.defaultdict(list)
+    EP = epdk() if os.path.exists(f'{K}/epdk.json') else []; A = [r for r in EP if kare(r['y'], r['x']) in KARE]; ele = collections.Counter(); at = collections.defaultdict(list)
     for l in open(f'{K}/ov.jsonl', encoding='utf-8'):
         r = json.loads(l)
         if r['c'] < .6: continue
         if kare(r['y'], r['x']) not in KARE: continue
+        if EP and r['u'] == 'TR' and r['k'] == 'ev_charging_station': continue
         s = sinif(r)
         if not s: ele[r['k']] += 1; at[r['k']].append(r); continue
         r['tur'], r['x_'] = s; r['g'] = temiz(r['ad'], r['u'])
@@ -111,14 +129,16 @@ if __name__ == '__main__':
         if a[2] and b[2] and son9(a[2]) == son9(b[2]): return 2
         if d <= 150 and benzer(a[1], b[1]): return 2
         return 1 if d <= 15 and a[0] == b[0] else 0
-    once = lambda r: (-('yt' in r['x_']), -(r['tur'] == 'c' or 'c' in r['x_']), -r['c'], r['i'])
+    once = lambda r: (-('ep' in r), -('yt' in r['x_']), -(r['tur'] == 'c' or 'c' in r['x_']), -r['c'], r['i'])
     A.sort(key=once); P = ara([r['y'] for r in A], [r['x'] for r in A]); C = lambda r: (r['tur'], r['g'], r['x_'].get('n', '')); bir = {}; KD = cKDTree(P); at_ = set()
     komsu = KD.query_ball_point(P, 300)
     for i, r in enumerate(A):
         if i in at_: continue
         for j in sorted(komsu[i]):
             if j <= i or j in at_: continue
-            q = A[j]; v = ayni(C(r), C(q), float(np.hypot(*(P[i]-P[j]))))
+            q = A[j]
+            if 'ep' in r and 'ep' in q: continue  # resmî listede yan yana iki istasyon ayrı istasyondur
+            v = ayni(C(r), C(q), float(np.hypot(*(P[i]-P[j]))))
             if not v: continue
             if v == 1 and r['tur'] != 'e' and ('yt' in r['x_']) != ('yt' in q['x_']): continue
             at_.add(j)
@@ -133,8 +153,14 @@ if __name__ == '__main__':
         d = json.load(open(f'{H}/d-{k_}.json', encoding='utf-8')); a, b = map(int, k_.split('_'))
         for i, s in enumerate(d['s']):
             if s[0] in 'slce': O.append((k_, i, s[0], d['m'][s[3]] if s[3] >= 0 else '', a+s[2]/1e5, b+s[1]/1e5, s[4] if len(s) > 4 else {}))
-    KO = cKDTree(ara([o[4] for o in O], [o[5] for o in O])); P = ara([r['y'] for r in A], [r['x'] for r in A]); E = collections.defaultdict(dict); Y = []; say = collections.Counter()
+    KO = cKDTree(ara([o[4] for o in O], [o[5] for o in O])); P = ara([r['y'] for r in A], [r['x'] for r in A]); E = collections.defaultdict(dict); Y = []; say = collections.Counter(); kul = set()
     for r, p, l in zip(A, P, KO.query_ball_point(P, 300)):
+        if 'ep' in r:  # OSM'deki istasyon aynı işletmecinin ya da adsızsa soket bilgisi ona eklenir; başka işletmeciyse ayrı istasyondur
+            q = [(float(np.hypot(*(p-KO.data[i]))), i) for i in l if O[i][2] == 'e']; q = [(z, i) for z, i in q if z <= 100 and (not O[i][3] or benzer(r['m'], O[i][3]) or benzer(r['ad'], O[i][3]) or sade(r['m']).replace(' ', '') in sade(O[i][3]).replace(' ', ''))]
+            q = [(z, i) for z, i in q if (O[i][0], O[i][1]) not in kul]
+            if q: i = min(q)[1]; o = O[i]; kul.add((o[0], o[1])); E[o[0]][o[1]] = r['x_']; say['EPDK ile tamamlanan OSM'] += 1
+            else: Y.append(r)
+            continue
         en = max(((ayni(C(r), (O[i][2], O[i][3], O[i][6].get('n', '')), float(np.hypot(*(p-KO.data[i])))), -float(np.hypot(*(p-KO.data[i]))), i) for i in l), default=(0, 0, 0))
         if not en[0] or en[0] == 1 and 'yt' in r['x_']: Y.append(r); continue
         say['OSM\'de var ' + r['tur']] += 1
@@ -153,6 +179,8 @@ if __name__ == '__main__':
         for r in sorted(g[k_], key=lambda r: (r['tur'], r['y'], r['x'], r['i'])): s.append([r['tur'], round((r['x']-b)*1e5), round((r['y']-a)*1e5), m.setdefault(r['g'], len(m))] + ([r['x_']] if r['x_'] else []))
         json.dump(dict(m=list(m), s=s, e={str(i): z for i, z in sorted(E[k_].items())}), open(f'{H}/o-{k_}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     L['o'] = sorted(set(g) | set(E)); L['ot'] = json.load(open(f'{K}/ov.meta.json'))['surum'].split('.')[0]; L['osay'] = {**collections.Counter(r['tur'] for r in Y), 'yt': sum('yt' in r['x_'] for r in Y) + say['eklenen yt'], 'c2': sum(r['tur'] != 'c' and 'c' in r['x_'] for r in Y)}
+    L.pop('et', None); L.pop('esay', None)
+    if EP: L['et'] = json.load(open(f'{K}/epdk.meta.json'))['gun']; L['esay'] = sum('ep' in r for r in Y) + say['EPDK ile tamamlanan OSM']
     json.dump(L, open(f'{H}/liste.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(dict(say)); print('yazılan', L['osay'], 'dosya', len(L['o']), 'MB', round(sum(os.path.getsize(f) for f in glob.glob(f'{H}/o-*.json'))/1e6, 1), 'en büyük KB', max(os.path.getsize(f) for f in glob.glob(f'{H}/o-*.json'))//1024)
     for u in ('TR', 'GR', 'BG', 'RS', 'DE', 'FR', 'IT'): print(u, dict(collections.Counter(r['tur'] + ('*' if 'yt' in r['x_'] else '') for r in Y if r['u'] == u)))

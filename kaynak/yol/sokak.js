@@ -7,7 +7,7 @@ const skSec={a:null,b:null},skYer={};
 const skSecili=al=>{const s=skSec[al];return skIzin&&s&&s.y===S[al]&&s.t===S[al+"s"]?s:null},sokAd=al=>{const s=skSecili(al);return s?s.ad:S[al+"s"]};
 // seçilen öneri başka ilçede olabilir: ekranda ve Google bağlantısında kendi mahallesi ve posta koduyla yazılır
 const skAdr=(al,s)=>{const x=skSecili(al);return x?[x.ad,x.a,s.u==="KKTC"?"Northern Cyprus":de_?de_.of(s.u):s.u].filter(Boolean).join(", "):adr(s,S[al+"s"])},skAdrY=(al,s)=>{const x=skSecili(al);return x?e([x.ad,x.a,ad(s.u)].filter(Boolean).join(AV)):adrY(s,S[al+"s"])};
-const skMer=s=>{const m=String(s.anahtar).match(/@(-?\d+),(-?\d+)/);return m?[m[1]/100,m[2]/100]:[A.d[2*s.n]/100,A.d[2*s.n+1]/100]};
+const skMer=s=>{const m=String(s.anahtar).match(/@(-?[\d.]+),(-?[\d.]+)/);return m?[m[1]/100,m[2]/100]:[A.d[2*s.n]/100,A.d[2*s.n+1]/100]};
 const skAnah=(al,s)=>s.anahtar+"\n"+sokAd(al)+"\n"+((skSecili(al)||{}).a||""),skBul=(al,s)=>skIzin&&s&&sokAd(al)?skYer[skAnah(al,s)]:null;
 const skUygun=q=>skIzin&&skHata<3&&navigator.onLine!==false&&q.length>=3&&/\p{L}{2}/u.test(q);
 const skIste=(is,q,s,ek)=>{const m=s&&skMer(s);return api(is,{q:q,l:L,...(m?{x:m[0],y:m[1],u:s.u}:{}),...ek}).then(r=>{if(r.s===200){skHata=0;return r.g}if(r.s===404||r.s===429)skHata=3;else skHata++;skDur();throw 0})};

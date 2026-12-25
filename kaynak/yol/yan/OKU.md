@@ -16,7 +16,7 @@ Kare inmezse sayfa yolu yalnız ana ağdan hesaplar.
 - `yer.json`, `ada.json` ya da `ag.json` değişince yeniden üretilir: kareler yerleri koordinatından tanır, koordinatı değişen yer eski usulle en yakın yola bağlanır.
 
 ## Üretme
-`bash kaynak/yol/yan/hepsi.sh`, sonra durak bağı (aşağıda), sonra `python3 kaynak/araclar/yol.py .`. Gerekenler: numpy, scipy, shapely, pyarrow, node, g++. Overture sürümü `indir.py` içindedir (`S`).
+`bash kaynak/yol/yan/hepsi.sh`, sonra durak bağı (aşağıda), `python3 kaynak/yol/gecit/gecit.py` ve `python3 kaynak/araclar/yol.py .`. Gerekenler: numpy, scipy, shapely, pyarrow, node, g++. Overture sürümü `indir.py` içindedir (`S`).
 Yılda bir iki kez ya da yeni otoyol açılınca yeniden koşulur. `sehir.json`: ag.json'daki şehirlerin gerçek yeri (GeoNames, CC BY 4.0; ana ağda en yakın kaba düğüme bağlıydılar).
 
 ## Durak bağı (`veri/yol/yan` her değiştiğinde zorunlu)
@@ -39,7 +39,7 @@ python3 kaynak/yol/calisma-guncelle.py            # yol çalışmaları (ağ ger
 - Fiyort ve ırmak feribotlarının çoğu veride yok (ör. Moss–Horten, Glückstadt–Wischhafen; denetimde görüldü): sayfa oralarda feribotsuz kara yolunu verir; yol doğrudur ama uzundur.
 - Süreleri birbirine çok yakın iki yolda TomTom ile farklı yol seçilebilir.
 - Yolun geniş dolandığı yerlerde yakın çevrenin karesi dışında kalan yol görülmez (ör. Oryahovo–Oboga 328 km, doğrusu 264).
-- Kışın kapanan dağ geçitleri açık sayılır (ör. Plöcken/Monte Croce, Mauthen–Domegge 87 km; kapalıyken 125).
+- Kışın kapanan dağ geçitleri ayrı listededir (`../gecit/OKU.md`). Overture'da o gün kapalı işaretli geçit (ör. Galibier) ağa hiç girmez: kışın doğrudur, yazın yol uzun çıkar.
 - Süresi yakın iki yoldan hızlısı seçilir: İzmir–Edirne İstanbul üzerinden 714 km çıkar, Çanakkale üzerinden 555 km yalnız ~10 dakika uzundur. Kısa yolu kayıran maliyet 340 yolda denendi (25.12.2026), TomTom'a yaklaştırmadı, eklenmedi.
 - Ana ağdan kasaba yoluna her geçiş 0,3 km sayılır (`rota.js`, `A.bd`): aynı uzunluktaki kavşak kolu için otoyoldan çıkılmaz; çıkılırsa oradaki dinlenme tesisi listeden düşer.
 - Durak dosyaları ~100 MB'dir (yarısına yakını adsız otopark). Site paketinin sınırı 1.020 MB: yer daralırsa önce adsız otoparklar azaltılır.

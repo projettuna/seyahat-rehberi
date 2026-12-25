@@ -12,11 +12,22 @@ function sezonDisi(z,g){return!!(z&&g&&(g<z[0]||z[1]&&g>z[1]))}
 function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.bk={};(X.bk||[]).forEach(function(b){A.bk[X.n[1]+b[0]]=b.slice(1)});A.sz={};(X.sz||[]).forEach(function(b){A.sz[X.n[1]+b[0]]=b.slice(1)});A.l=X.l||[];A.h=A.h||{};var hc=Array.isArray(A.h)?10:.1;if(X.h)X.h[1].forEach(function(z,j){if(z)A.h[X.n[1]+X.h[0]+j]=z*hc});
   // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
   var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
+// gecitEkle: kışın kapanan dağ geçitleri (veri/yol/gecit.json, kaynak/yol/gecit), karoEkle'den önce. A.ga[kenar]: [[geçit, kenardaki yeri]…]; geçit listesi başka üretimden kalmışsa eklenmez
+function gecitEkle(A,G){if(!G||!A.kr||G.g!==A.kr.g)return A;A.gp=G.p;A.gk=G.k;A.gt=G.t;A.gy=G.y;A.ga={};G.a.forEach(function(q){(A.ga[q[0]]=A.ga[q[0]]||[]).push([q[1],q[2]/1e4])});return A}
+// gecitler: kenarın üstündeki geçitler (bölünmüş parçada yalnız o aralıktakiler)
+function gecitler(A,j){var o=A.e[j][6]||[j,0,1],l=A.ga&&A.ga[o[0]];return l?l.filter(function(q){return q[1]>=o[1]-1e-4&&q[1]<=o[2]+1e-4}).map(function(q){return q[0]}):[]}
+// gecitDurum(geçit, gün): 2 kapalı olması beklenir, 1 kapalı olabilir, 0 açık. p: [ad, tür, kapanış ayı en erken, en geç, açılış en erken, en geç, ay kaynakta mı, kapandığı görülen gün, kaynak]
+function gecitDurum(p,g){if(!g)return 0;var y=+g.slice(0,4),m=+g.slice(5,7),f=function(a,b){return(b-a+12)%12},z,s;if(p[1]===3)return y<p[4]?2:y===p[4]?1:0;s=f(p[2],m)<=f(p[2],p[5])?1:0;if(p[1]===2)return s;
+  if(f(p[3],m)>0&&f(p[3],m)<f(p[3],p[4]))return 2;if(p[7]&&g>=p[7]){z=+p[7].slice(0,4)+(p[4]<=+p[7].slice(5,7)?1:0);if(g<z+"-"+("0"+p[4]).slice(-2)+"-01")return 2}return s}
+// yolKis: seçilen günde kapalı olması beklenen geçitten geçmeyen yolu arar; başka yol yoksa geçitten geçen kalır. o.gec: yoldaki geçitler [sıra, durum], o.dol: dolaşılan geçitler
+function yolGec(A,o){var l=[];o.kenar.forEach(function(q){gecitler(A,q[0]).forEach(function(i){if(!l.some(function(z){return z[0]===i}))l.push([i,gecitDurum(A.gp[i],A.gun)])})});return l.filter(function(z){return z[1]})}
+function yolKis(A,s,t,kac){A.gkap=0;var a=yolBul(A,s,t,kac),b,f=function(l){return l.filter(function(z){return z[1]===2})};if(!a)return a;a.gec=A.gp?yolGec(A,a):[];a.dol=[];if(!f(a.gec).length)return a;A.gkap=1;b=yolBul(A,s,t,kac);A.gkap=0;if(!b)return a;b.gec=yolGec(A,b);if(f(b.gec).length>=f(a.gec).length)return a;b.dol=f(a.gec).filter(function(z){return!b.gec.some(function(q){return q[0]===z[0]})}).map(function(z){return z[0]});return b}
 // karoEkle: bir derecelik karenin kasaba ve köy yollarını (veri/yol/yan, kaynak/yol/yan) ağa ekler; agHazir'dan sonra. Karolar ortak düğümlerini koordinattan tanır (A.ky).
 // K.ad karenin adı (A.kz[kenar] = [ad, karedeki sırası]: durak ve yol çalışması dosyaları bununla bulur), K.d düğümler (0,0001 derece, öncekine göre), K.e [a, b, km×100, ülke, maliyet×100, ara nokta sayısı, dx, dy (0,001 derece)…], K.b [düğüm, ana ağ kenarı, kenardaki yeri (on binde)], K.y [x, y, düğüm, düğüme uzaklık×100]: yer.json'daki yerin gerçek yola bağlandığı nokta; x -9999 ise y ağdaki şehrin sırası
-function karoEkle(A,K){var i,j,n=[],x=0,y=0,g,a,b,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kz=A.kz||{};A.kn=(A.kn||0)+1;
-  for(i=0;i<K.d.length;i+=2){x+=K.d[i];y+=K.d[i+1];a=x+","+y;if(ky[a]===undefined){ky[a]=A.d.push(x/100,y/100)/2-1;A.k.push([])}n.push(ky[a])}
-  b=0;for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];A.kz[ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],1,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)]=[K.ad,b++]}
+function karoEkle(A,K){var i,j,n=[],ko=[],x=0,y=0,g,a,b,sr=0,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kz=A.kz||{};A.kn=(A.kn||0)+1;
+  for(i=0;i<K.d.length;i+=2){x+=K.d[i];y+=K.d[i+1];a=x+","+y;if(ky[a]===undefined){ky[a]=A.d.push(x/100,y/100)/2-1;A.k.push([])}n.push(ky[a]);ko.push(a)}
+  for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];A.kz[ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],1,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)]=[K.ad,sr++];
+    if(A.gy&&(a=A.gy[[ko[K.e[i]],ko[K.e[i+1]],K.e[i+2]].join()])){A.ga[j]=[];for(b=0;b<a.length;b+=2)A.ga[j].push([a[b],a[b+1]/1e4])}}
   A.bd=A.bd||{};for(i=0;i<K.b.length;i+=3){A.bd[n[K.b[i]]]=1;bolKenar(A,K.b[i+1],K.b[i+2]/1e4,n[K.b[i]],ken)}
   for(i=0;i<K.y.length;i+=4)yr[K.y[i]+","+K.y[i+1]]=[n[K.y[i+2]],K.y[i+3]/100];return A}
 // bolKenar: ana ağın j kenarını t noktasında m düğümünden geçirir; kenarın kendisi kalır, iki yanındaki en yakın bölünme noktalarına parçaları eklenir (7. öğe: asıl kenar ve aralığı, bagla ile aynı)
@@ -25,7 +36,7 @@ function bolKenar(A,j,t,m,ken){var e=A.e[j],G=A.uc&&A.uc[j]||[0,0],L=A.bl[j]=A.b
   var par=function(a,b){if(a[1]===b[1])return;var o=[A.d[2*a[1]],A.d[2*a[1]+1]],f=[];g.forEach(function(z){if(z[2]>a[0]+1e-6&&z[2]<b[0]-1e-6){f.push(z[0]-o[0],z[1]-o[1]);o=z}});ken([a[1],b[1],Math.max(.01,(e[2]-G[0]-G[1])*(b[0]-a[0])+(a[1]===e[0]?G[0]:0)+(b[1]===e[1]?G[1]:0)),e[3],e[4],f,[j,a[0],b[0]]])};
   par(p,[t,m]);par([t,m],q);L.splice(i+1,0,[t,m])}
 // Önce yalnız ana ağ denenir. Ek ağ, ana ağda yol yoksa ya da karada daha uzun, denizde 30 km'den fazla uzun olmayan (ya da her deniz kilometresi için karada 3 km'den fazla kısaltan) daha iyi bir yol veriyorsa kullanılır: karadan gidilen yolculuk adalar üzerinden geçirilmez
-function yolBul(A,s,t,kac){var a=yolHes(A,s,t,kac,1),b,f=function(o){return o.feribot.reduce(function(m,q){return m+(q.tren?0:q.km)},0)};if(!A.x)return a;b=yolHes(A,s,t,kac);return a&&b?b.w<a.w-1&&b.km<=a.km+10&&(f(b)<=f(a)+30||a.km-b.km>3*(f(b)-f(a)))?b:a:a||b}
+function yolBul(A,s,t,kac){var a=yolHes(A,s,t,kac,1),b,f=function(o){return o.feribot.reduce(function(m,q){return m+(q.tren?0:q.km)},0)};if(!A.x)return a;b=yolHes(A,s,t,kac);if(A.gkap&&a&&b){var ka=function(o){return yolGec(A,o).filter(function(z){return z[1]===2}).length};if(ka(a)!==ka(b))return ka(a)<ka(b)?a:b}return a&&b?b.w<a.w-1&&b.km<=a.km+10&&(f(b)<=f(a)+30||a.km-b.km>3*(f(b)-f(a)))?b:a:a||b}
 // ulkeS: yolun ülkesi; ana ağdaki yolun ucunu karodaki kavşağa bağlayan boysuz parça (bolKenar) hiçbir ülkeye sayılmaz, yoksa sınır yanındaki kavşakta sınır geçilmiş görünür
 function ulkeS(e){return e[6]&&e[6][1]===e[6][2]?0:e[3]}
 function yolHes(A,s,t,kac,ana){
@@ -39,7 +50,7 @@ function yolHes(A,s,t,kac,ana){
       // otoyol 1, öteki yol 1,35, hızı bilinen ada yolu (A.h) süresine göre; feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), yalnız yazın işleyen (6) yıl boyu işleyenden sonra, araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
       var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));
       // ana ağdan kasaba yoluna geçiş 0,3 km sayılır: aynı uzunluktaki yan kol ya da kavşak yolu için otoyoldan çıkılmaz
-      if(A.bd&&A.kz[e[6]?e[6][0]:j])w+=.3*((A.bd[u]||0)+(A.bd[v]||0));if(c&&ul[u]&&c!==ul[u])w+=15;if(A.sz&&A.sz[j]&&sezonDisi(A.sz[j],A.gun))w+=600;
+      if(A.bd&&A.kz[e[6]?e[6][0]:j])w+=.3*((A.bd[u]||0)+(A.bd[v]||0));if(c&&ul[u]&&c!==ul[u])w+=15;if(A.sz&&A.sz[j]&&sezonDisi(A.sz[j],A.gun))w+=600;if(A.gkap&&A.ga[e[6]?e[6][0]:j])gecitler(A,j).forEach(function(i){if(gecitDurum(A.gp[i],A.gun)===2)w+=600});
       if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
   if(D[t]>=1e9)return null;
   var z=[],x=t;while(x!==s){var j=pr[x],e=A.e[j];z.push([e,e[1]===x,j]);x=e[0]===x?e[1]:e[0]}z.reverse();

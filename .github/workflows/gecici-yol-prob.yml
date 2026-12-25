@@ -1,0 +1,21 @@
+name: Gecici yol prob
+on:
+  push:
+    branches: [claude/project-thread-e2vz3k]
+    paths: [kaynak/yol/calisma-guncelle.py, kaynak/yol/gecici-prob.py, .github/workflows/gecici-yol-prob.yml]
+permissions:
+  contents: read
+jobs:
+  prob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 kaynak/yol/gecici-prob.py
+        env:
+          YOL_AT_ADRES: ${{ secrets.YOL_AT_ADRES }}
+          EIPA_KEY: ${{ secrets.EIPA_KEY }}
+          YOL_SE_KEY: ${{ secrets.YOL_SE_KEY }}
+          YOL_LV_CALISMA_KEY: ${{ secrets.YOL_LV_CALISMA_KEY }}
+          YOL_LV_KAPANIS_KEY: ${{ secrets.YOL_LV_KAPANIS_KEY }}

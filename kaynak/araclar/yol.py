@@ -72,7 +72,7 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
@@ -81,7 +81,7 @@ SOK = bool(SRV) and bool(os.environ['YOL_SOKAK'] == '1' if 'YOL_SOKAK' in os.env
 # Canlı trafik (TomTom) da ayrı anahtardır; sunucuda aynı gizli değeri (TOMTOM) kullanır
 TRF = SOK and bool(os.environ['YOL_TRAFIK'] == '1' if 'YOL_TRAFIK' in os.environ else oku('kaynak/yol/sunucu.json').get('trafik'))
 for l in ('tr', 'en'):
-    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['u'].update(HM.U[l]); T[l]['u'].update(AM.U[l]); T[l]['sss'][2] = (T[l]['sss'][2][0], AM.ULKE[l]); T[l]['sss'].insert(3, AM.SSS[l]); T[l]['sss'].append(DM.SSS[l])
+    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['u'].update(HM.U[l]); T[l]['u'].update(AM.U[l]); assert not set(GCM.U[l]) & set(T[l]['u']); T[l]['u'].update(GCM.U[l]); T[l]['sss'][2] = (T[l]['sss'][2][0], AM.ULKE[l]); T[l]['sss'].insert(3, AM.SSS[l]); T[l]['sss'].append(DM.SSS[l])
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
 T = tum(T)
@@ -237,6 +237,10 @@ def kapi(l):
 
 # yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar)
 DURAK = oku('veri/yol/durak/liste.json'); DURAK, DURAKO = DURAK['d'], DURAK['o']  # o: Overture kayıtları (overture-bagla.py)
+def durak_yok():
+    """durak.js durakYan'ın isteyebileceği yol dosyalarından var olmayanlar: telefonda boşuna istenmez"""
+    i = {k for a, b in (map(int, d.split('_')) for d in DURAK) for k in (f'y-{a//2*2}_{b//2*2}', f'n-a{a//2*2}_{b//2*2}')} | {'n-' + k for k in oku('veri/yol/ag.json')['kr']['l'].split()}
+    return sorted(k for k in i if not os.path.exists(f'{R}/veri/yol/durak/{k}.json'))
 def vize():
     """Pasaport → ağdaki ülkelerin vize durumu; biçim vize-harita.json ile aynı."""
     r = {}
@@ -275,7 +279,7 @@ for l in D11:
     V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, gv=giris(l), ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
-             dk=dict(k=DURAK, o=DURAKO, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
+             dk=dict(k=DURAK, o=DURAKO, yok=durak_yok(), m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
              cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE anahtarlıdır, dosyaları yayında yazılır
     kv = V.pop('kv'); V = {**kaynaklar(l, V), 'kv': kv, 'kn': {a: kad(l, a) for a in ANLIK if kad(l, a) != a}}
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

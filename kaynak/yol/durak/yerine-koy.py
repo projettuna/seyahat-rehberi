@@ -7,7 +7,7 @@ Kullanım: python3 kaynak/yol/durak/yerine-koy.py [paket.tar.gz]
           python3 kaynak/yol/durak/yerine-koy.py --paketle <paket.tar.gz>     (yol-durak.yml: yeni üretilen dosyalardan paket yapar)"""
 import glob, io, json, os, re, shutil, signal, subprocess, sys, tarfile, tempfile, urllib.request
 R = os.path.abspath(f'{os.path.dirname(os.path.abspath(__file__))}/../../..'); H = f'{R}/veri/yol/durak'
-ADRES = 'https://github.com/projettuna/seyahat-rehberi/releases/download/yol-durak/yol-durak.tar.gz'; DOSYA = re.compile(r'(?:[dyo]--?\d+_-?\d+|liste)\.json')
+ADRES = 'https://github.com/projettuna/seyahat-rehberi/releases/download/yol-durak/yol-durak.tar.gz'; DOSYA = re.compile(r'(?:[dyo]--?\d+_-?\d+|n-a?-?\d+_-?\d+|liste)\.json')
 def taban():
     """Depodaki durak dosyalarının ve rota ağının git özeti: paket hangi hâlin üstüne üretildiyse yalnız onda kullanılır"""
     return ' '.join(subprocess.run(['git', '-C', R, 'rev-parse', f'HEAD:{y}'], capture_output=True, text=True, check=True).stdout.strip() for y in ('veri/yol/durak', 'veri/yol/ag.json'))
@@ -43,7 +43,7 @@ def koy(paket):
                     with open(f'{yeni}/{u.name}', 'wb') as y: y.write(t.extractfile(u).read())
         L = json.load(open(f'{yeni}/liste.json')); E = json.load(open(f'{H}/liste.json'))
         if L['t'] < E['t']: return 'paketin listesi depodakinden eski, depodaki kaldı'
-        gerek = {'liste.json', *(f'{h}-{k}.json' for h in 'dyo' for k in L[h])}
+        gerek = {'liste.json', *(f'{h}-{k}.json' for h in 'dyon' for k in L.get(h, []))}
         if gerek != set(os.listdir(yeni)): return 'paket eksik, depodaki liste kaldı'
         for f in os.listdir(H):
             if not DOSYA.fullmatch(f): shutil.copy(f'{H}/{f}', yeni)

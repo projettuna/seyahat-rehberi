@@ -12,7 +12,7 @@ LV  Latvijas Valsts ceļi, transportdata.gov.lv (CC0; yol numarası vermez)   YO
 Yazılan kayıt: [yol, yer, tür, süreler, orta nokta, kenarlar, ek]
   tür 1 çalışma (yol açık), 2 yol kapalı, 3 bir gidiş yönü kapalı
   süreler [[başlangıç, bitiş]] ülkenin yerel saatiyle; bitiş "" = bildirilmemiş; haftalık tekrar [ilk gün, son gün, saat, saat, "35"] (1 = pazartesi)
-  orta nokta [enlem, boylam]; kenarlar [ağ kenarının sırası (veri/yol/ag.json "e"), kesimin başı, sonu (binde), …]: sayfa rotanın kenarlarıyla eşler, konuma bakmaz
+  orta nokta [enlem, boylam]; kenarlar [ağ kenarının sırası (veri/yol/ag.json "e") ya da kasaba yolu "kare:sıra" (veri/yol/yan; dosyanın "g" damgası ağınkiyle aynıysa geçerli), kesimin başı, sonu (binde), …]: sayfa rotanın kenarlarıyla eşler, konuma bakmaz
   ek {k: uzunluk km, h: hız sınırı, g: en dar geçiş m, y: gidiş yönü, t: 1 = baştan sona sıra gidiş yönüdür, z: n yalnız gece, d yalnız gündüz}
 Yalnız yol ağımızın (veri/yol/durak/y-*.json) üstündeki kayıtlar yazılır; rampa ve yalnız kamyonu ilgilendiren kayıtlar atlanır.
 Kaynak okunamazsa ya da kayıt sayısı birden çok düşerse o ülkenin eski dosyası kalır (dosyadaki tarih ekranda görünür), çıkış 1 olur.
@@ -244,18 +244,30 @@ OKU = {"DE": de, "AT": at, "SE": se, "LV": lv, "FI": fi, "FR": lambda: datex(al(
        "ES": lambda: datex(al("https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml"), "ES")}
 EN_AZ = {"DE": 400, "FR": 15, "NL": 100, "LU": 1, "FI": 40, "ES": 60, "AT": 50, "SE": 200, "LV": 3}
 # ---------- yol ağının gerçek çizgileri: 0,01 derecelik karelerde parçalar (kenar sırası ve kenardaki yeriyle) ----------
-AG = {}; BOY = {}
+# kasaba yollarının (veri/yol/yan) çizgileri n-*.json'dadır, sırası "kare:sıra" yazılır; çok yer tuttuğu için yalnız kayıtların geçtiği kareleri okunur
+AG = {}; BOY = {}; KASABA = {}
+def kenar_ekle(no, c, kare=None):
+    x, y = c[0], c[1]; u = 0
+    for i in range(2, len(c), 2):
+        a, b = x + c[i], y + c[i + 1]; n = max(abs(c[i]), abs(c[i + 1])) // 80 + 1; w = math.hypot(c[i] * math.cos(math.radians(y / 1e4)), c[i + 1])
+        for q in {(int((x + (a - x) * j / n) // 100), int((y + (b - y) * j / n) // 100)) for j in range(n + 1)}:
+            if kare is None or q in kare: AG.setdefault(q, []).append((x, y, a, b, no, u, w))
+        x, y = a, b; u += w
+    BOY[no] = u
 def ag():
     for f in glob.glob(KOK + "/veri/yol/durak/y-*.json"):
         for no, v in json.load(open(f, encoding="utf-8"))["e"].items():
-            c = v[0]
-            if not c: continue
-            x, y = c[0], c[1]; u = 0; no = int(no)
-            for i in range(2, len(c), 2):
-                a, b = x + c[i], y + c[i + 1]; n = max(abs(c[i]), abs(c[i + 1])) // 80 + 1; w = math.hypot(c[i] * math.cos(math.radians(y / 1e4)), c[i + 1])
-                for q in {(int((x + (a - x) * j / n) // 100), int((y + (b - y) * j / n) // 100)) for j in range(n + 1)}: AG.setdefault(q, []).append((x, y, a, b, no, u, w))
-                x, y = a, b; u += w
-            BOY[no] = u
+            if v[0]: kenar_ekle(int(no), v[0])
+def kasaba(N):  # N: kayıtların çizgileri
+    for q in [q for q in AG if isinstance(AG[q][-1][4], str)]: AG[q] = [z for z in AG[q] if not isinstance(z[4], str)]  # önceki ülkeninki
+    for q in [q for q in AG if not AG[q]]: del AG[q]
+    kare = {(int(p[1] * 100 // 1) + i, int(p[0] * 100 // 1) + j) for n in N for p in ornek(n, 9) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    # kare dosyası kenarın ilk ucuna göredir: komşu kareler de okunur
+    b1 = {f"{y // 100 + i}_{x // 100 + j}" for x, y in kare for i in (-1, 0, 1) for j in (-1, 0, 1)}; b2 = {f"a{(y // 100 // 2 + i) * 2}_{(x // 100 // 2 + j) * 2}" for x, y in kare for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    for ad_ in sorted(b1 | b2):
+        f = f"{KOK}/veri/yol/durak/n-{ad_}.json"
+        if not os.path.exists(f): continue
+        for no, v in json.load(open(f, encoding="utf-8"))["e"].items(): kenar_ekle(("ana" if ad_[0] == "a" else ad_) + ":" + no, v[0], kare)
 def yakin(p):  # {kenar: (metre, kenardaki yeri 0-1)}
     x, y = p[1] * 1e4, p[0] * 1e4; k = math.cos(math.radians(p[0])); X, Y = int(x // 100), int(y // 100); en = {}
     for i in (-1, 0, 1):
@@ -284,7 +296,7 @@ def agda(n, iso):  # kesimin üstünde olduğu kenarlar [sıra, baş, son, …] 
         for no, (m, f) in q.items():
             if m <= e + 25 and m <= esik: k.setdefault(no, []).append(f)  # aynı yolu paylaşan kenarların hepsi
     az = 1 if len(var) < 3 else 2; k = {no: f for no, f in k.items() if len(f) >= az} or k
-    return [z for no, f in sorted(k.items()) for z in (no, round(f[0] * 1000), round(f[-1] * 1000))]
+    return [z for no, f in sorted(k.items(), key=lambda q: (isinstance(q[0], str), q[0])) for z in (no, round(f[0] * 1000), round(f[-1] * 1000))]
 
 
 def canlidan(iso):  # anahtarlı ülkenin depoda dosyası yok: "eski dosya" sitede duran son listedir
@@ -298,6 +310,7 @@ def canlidan(iso):  # anahtarlı ülkenin depoda dosyası yok: "eski dosya" site
 
 def yenile(iso):
     ham = OKU[iso](); bugun = SIMDI.strftime("%Y-%m-%d"); son = (SIMDI + Z.timedelta(UFUK)).strftime("%Y-%m-%d"); o = {}; at = {"süresi dolmuş": 0, "yol ağı dışında": 0}
+    kasaba([q[4] for q in ham])
     for yol, yer, tur, s, n, e in ham:
         s = [[q[0], "" if q[1] >= YER_TUTUCU else q[1]] + list(q[2:]) for q in s]  # "2050-01-01" gibi bitişler yer tutucudur
         s = sorted({tuple(q) for q in s if (not q[1] or q[1] >= bugun) and q[0][:10] <= son})[:40]
@@ -310,18 +323,18 @@ def yenile(iso):
         if "k" not in e and len(n) > 1 and boy(n) >= 100: e = {**e, "k": round(boy(n) / 1000, 1)}
         if not e.get("k", 1): e = {a: b for a, b in e.items() if a != "k"}
         o[k] = [yol[:20], yer, tur, [list(q) for q in s], [round(v, 4) for v in ort], kn, e]
-    l = sorted(o.values(), key=lambda q: (q[0], q[4], q[3], q[2], q[5])); assert len(ham) >= EN_AZ[iso] and l or iso in ("LU", "LV") and ham, f"{iso}: yalnız {len(ham)} kayıt okundu"
+    l = sorted(o.values(), key=lambda q: (q[0], q[4], q[3], q[2], str(q[5]))); assert len(ham) >= EN_AZ[iso] and l or iso in ("LU", "LV") and ham, f"{iso}: yalnız {len(ham)} kayıt okundu"
     y = f"{H}/{iso}.json"
     if os.path.exists(y):
         d = json.load(open(y, encoding="utf-8")); yas = (SIMDI - Z.datetime.fromisoformat(d["t"].replace("Z", "+00:00"))).days
         assert len(l) >= len(d["l"]) * .4 or len(d["l"]) < 15 or yas > 4, f"{iso}: kayıt sayısı {len(d['l'])} iken {len(l)} oldu, eski dosya kaldı"
-    os.makedirs(H, exist_ok=True); json.dump({"t": SIMDI.strftime("%Y-%m-%dT%H:%MZ"), "n": KENAR, "k": KAYNAK[iso], "l": l}, open(y + ".yeni", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(y + ".yeni", y)
+    os.makedirs(H, exist_ok=True); json.dump({"t": SIMDI.strftime("%Y-%m-%dT%H:%MZ"), "n": KENAR, "g": DAMGA, "k": KAYNAK[iso], "l": l}, open(y + ".yeni", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(y + ".yeni", y)
     print(f"Yol çalışması {iso}: {len(ham)} kayıttan {len(l)} yazıldı ({sum(q[2] != 1 for q in l)} kapanış), {os.path.getsize(y) // 1024} KB; {at}")
 
 
 if __name__ == "__main__":
     if HAM: os.makedirs(HAM, exist_ok=True)
-    KENAR = len(json.load(open(KOK + "/veri/yol/ag.json", encoding="utf-8"))["e"]); ag(); assert AG, "yol ağı okunamadı"; hata = 0
+    _ = json.load(open(KOK + "/veri/yol/ag.json", encoding="utf-8")); KENAR = len(_["e"]); DAMGA = (_.get("kr") or {}).get("g", ""); ag(); assert AG, "yol ağı okunamadı"; hata = 0
     for iso in IST or list(OKU):
         if iso in ANAHTAR: canlidan(iso)
         if not all(map(anahtar, ANAHTAR.get(iso, []))): print(f"Yol çalışması {iso}: anahtar yok, atlandı"); continue

@@ -65,13 +65,11 @@ Feribot kaynakları (işletmeci sayfası ya da tarifesi, 25.12.2026):
 Mevsimlik hatlar `uret.js` `SEZON` içindedir: rota sezon dışında başka yol varsa o hattı seçmez, sayfa sezonu yazar. **Yenileme:** Dublin–Man'ın 2027 sonu ve üç hattın 2028 sezonu duyurulunca (sonbahar 2027).
 
 ## Bilinen eksikler
-- ANAKARA: köy ve kasaba arası kısa yollar (15-110 km) seyrek ağ yüzünden bölgeye göre ortanca %8-33 yanlış; şehirler arası %5-8 kısa. Ölçüm ve seçenekler: `/mnt/project-files/devir/yoldayiz-anakara-devir.md`.
-- Krk ve karşısındaki kıyı arası yollar ortanca %13 yanlış; sebebi anakara tarafındaki seyrek ağ.
+- Anakara yolları 25.12.2026'da kasaba ve köy yollarıyla tamamlandı (`../yan/OKU.md`): Fethiye–Kaş, Split–Trogir ve Krk–kıyı arası düzeldi. `ag.json` uzunlukları değişince ada.json'daki ana yol parçalarının km'sini `../yan/paketle.py` yeniler.
 - Azor ve Madeira'ya dışarıdan, Helgoland ve Christiansø'ya hiç araba feribotu yok: açık mesaj çıkar.
 - São Miguel–Santa Maria (Isabel C, araba ve en çok 16 yolcu) yalnız 2 Temmuz–1 Ekim 2026'da denendi; 2027 seferi duyurulmadı, ağda yok. Haziran 2027'de yeniden bakılır.
 - Azor ve Madeira'nın bölgesel tavan yakıt fiyatı tutulmaz; sayfa Portekiz ortalamasını gösterir ve adada farklı olduğunu yazar.
 - Kuzey adaları: Sark, Alderney ve Herm yok (araba feribotu yok). Hrísey, Flatey, Mykines, Skúvoy, Koltur ve Stóra Dímun'a araba gitmez, listede yoklar. Man, Jersey ve Guernsey yakıt fiyatı yok.
-- Ana ağda (Natural Earth) ve anakara eklerinde bazı sahil yolları eksik: Fethiye–Kaş 172 km çıkıyor (gerçekte ~107; Kalkan–Kaş arası D400 yok), Split–Trogir 54 km (gerçekte ~28).
 - Kıbrıs'ın iki yakası arasındaki araç kapıları ağda yok; sayfa bunu açıkça söyler.
 - Adalarda durak (yakıt, şarj) listesi yok ya da eksik.
 - Ana ağda olmayan büyük hatlar: Newcastle–IJmuiden, Kiel–Klaipėda, Kiel–Oslo ve benzerleri denetlenmedi; karadan yol gösterilir.

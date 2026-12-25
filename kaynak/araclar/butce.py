@@ -44,7 +44,7 @@ SEH = [
  dict(id="istanbul", cc="TR", tr="İstanbul", en="Istanbul", cur="TRY", tek=65, gun=615, hav=47.89, vergi=None,
       y=[["Topkapı Sarayı (kombine, yabancı ziyaretçi)", "Topkapi Palace (combined, foreign visitors)", 2750, None], ["Galata Kulesi (yabancı ziyaretçi)", "Galata Tower (foreign visitors)", 30, None, "EUR"]], n=["ist"]),
  dict(id="dublin", cc="IE", tr="Dublin", en="Dublin", cur="EUR", tek=2, gun={"1": 8, "3": 18}, hav=2.60, vergi=None,
-      y=[["İrlanda Ulusal Galerisi", "National Gallery of Ireland", 0, None], ["Guinness Storehouse", "Guinness Storehouse", 14, None], ["Book of Kells (Trinity College)", "Book of Kells (Trinity College)", 21.50, None]], n=["baslangic"]),
+      y=[["İrlanda Ulusal Galerisi", "National Gallery of Ireland", 0, None], ["Guinness Storehouse", "Guinness Storehouse", 24, None], ["Book of Kells (Trinity College)", "Book of Kells (Trinity College)", 21.50, None]], n=["baslangic"]),
  dict(id="floransa", cc="IT", tr="Floransa", en="Florence", cur="EUR", tek=2, gun=None, hav=2, vergi={"kg": 8, "en": 3.5},
       y=[["Uffizi Galerisi", "Uffizi Galleries", 29, 30], ["Accademia Galerisi", "Galleria dell'Accademia", 27, None], ["Bargello Müzesi", "Bargello Museum", 12, None]], n=["floransa"]),
 ]

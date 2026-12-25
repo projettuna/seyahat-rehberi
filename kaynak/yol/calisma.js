@@ -13,10 +13,10 @@ const gunE=(t,n)=>{const z=new Date(t+"T00:00:00Z");z.setUTCDate(z.getUTCDate()+
 const clGun=()=>[S.tarih,gunE(S.tarih,3)];
 function clSure(s){const g=clGun();if(s.length<4)return s[0].slice(0,10)<=g[1]&&(!s[1]||s[1]>=g[0]);for(let i=0;i<4;i++){const t=gunE(g[0],i);if(t>=s[0]&&t<=s[1]&&s[4].indexOf(String(new Date(t+"T00:00:00Z").getUTCDay()||7))>=0)return true}return false}
 // rotanın asıl kenarları: {kenar: [[baş, son (0-1), çizim yönünde mi, kalkıştan km, km]]}
-function clKenar(){if(R.clk)return R.clk;const o={};let km=0;R.kenar.forEach(q=>{const x=A.e[q[0]];if(x[4]>1)return;const w=x[6]||[q[0],0,1];(o[w[0]]=o[w[0]]||[]).push([w[1],w[2],q[1],km,x[2]]);km+=x[2]});return R.clk=o}
+function clKenar(){if(R.clk)return R.clk;const o={};let km=0;R.kenar.forEach(q=>{const x=A.e[q[0]];if(x[4]>1)return;const w=x[6]||[q[0],0,1],n=A.kz&&A.kz[w[0]]?A.kz[w[0]].join(":"):w[0];(o[n]=o[n]||[]).push([w[1],w[2],q[1],km,x[2]]);km+=x[2]});return R.clk=o}
 function clListe(c){const j=CL[c];if(!j||j.n!==A.n0)return[];const K=clKenar(),o=[];
  j.l.forEach(x=>{const s=x[3].filter(clSure);if(!s.length)return;let a=1e9,b=-1,ters=0;
-  for(let i=0;i<x[5].length;i+=3){const f=x[5][i+1]/1e3,h=x[5][i+2]/1e3,u=Math.min(f,h),v=Math.max(f,h);(K[x[5][i]]||[]).forEach(w=>{if(v<w[0]||u>w[1])return;if(x[6].t&&v-u>.001&&(h>f)!==w[2]){ters=1;return}
+  for(let i=0;i<x[5].length;i+=3){const f=x[5][i+1]/1e3,h=x[5][i+2]/1e3,u=Math.min(f,h),v=Math.max(f,h);(typeof x[5][i]==="string"&&j.g!==(A.kr&&A.kr.g)?[]:K[x[5][i]]||[]).forEach(w=>{if(v<w[0]||u>w[1])return;if(x[6].t&&v-u>.001&&(h>f)!==w[2]){ters=1;return}
    const yer=t=>{const z=w[1]>w[0]?(Math.max(w[0],Math.min(w[1],t))-w[0])/(w[1]-w[0]):0;return w[3]+(w[2]?z:1-z)*w[4]},p=yer(u),q=yer(v);a=Math.min(a,p,q);b=Math.max(b,p,q)})}
   if(b>=0)o.push({r:x[0],y:x[1],t:x[2],s:s,p:x[4],e:x[6],a:a,b:b,k:x[6].k||0})});
  o.sort((p,q)=>p.a-q.a);

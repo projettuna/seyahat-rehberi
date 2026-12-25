@@ -41,12 +41,12 @@ jobs:
         run: python3 kaynak/yol/durak/osm-cek.py "$K"
       - name: Yollar
         if: steps.bak.outputs.gerek == '1'
-        run: python3 kaynak/yol/durak/yol-cek.py . "$K"
+        run: python3 kaynak/yol/durak/yol-cek.py . "$K" && python3 kaynak/yol/durak/yol-cek.py . "$K" --yan
       - name: Durakları yollara bağla, listeleri birleştir
         if: steps.bak.outputs.gerek == '1'
         run: |
           set -eo pipefail
-          { python3 kaynak/yol/durak/bagla.py . "$K" --yeni; python3 kaynak/yol/durak/overture-bagla.py . "$K"; python3 kaynak/yol/durak/resmi-sarj.py . "$K" --indir; } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          { python3 kaynak/yol/durak/bagla.py . "$K" --yeni; python3 kaynak/yol/durak/overture-bagla.py . "$K"; python3 kaynak/yol/durak/resmi-sarj.py . "$K" --indir; python3 kaynak/yol/durak/bagla.py . "$K" --yan; } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Denetle ve paketle
         if: steps.bak.outputs.gerek == '1'
         run: |

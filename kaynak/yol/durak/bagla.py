@@ -86,6 +86,14 @@ def is_(j):
 
 # ---------- duraklar ----------
 B = lambda s: re.sub(r'\s+', ' ', s or '').strip()
+def isim(*aday):
+    """İlk dolu ad; ad yerine web adresi yazılmışsa sıradaki ad, hiçbiri yoksa adresin yalın hâli"""
+    aday = [a for a in aday if a]; WEB = r'\S*://\S*|\bwww\.\S+'
+    for a in aday:
+        if not re.search(WEB, a, re.I): return a
+        y = B(re.sub(WEB, ' ', a, flags=re.I)).strip(' -–|,;:/()')
+        if y: return y
+    return re.sub(r'^.*?://|^www\.', '', re.sub(r'^.*?://', '', aday[0]), flags=re.I).split('/')[0] if aday else ''
 KAPALI = {'private', 'permit', 'no', 'employees', 'residents', 'customers', 'delivery', 'military', 'staff', 'permissive;private'}
 SOKET = (('type2_combo', 'c'), ('type2_cable', 't'), ('type2', 't'), ('chademo', 'd'), ('tesla_supercharger', 's'), ('nacs', 's'))
 def kw(v):
@@ -105,7 +113,7 @@ def durak(o):
         y = {k: t.get('fuel:'+k) for k in ('lpg', 'cng', 'diesel')}; y = ''.join(k for k, q in (('l', 'lpg'), ('c', 'cng')) if y[q] == 'yes')
         if t.get('fuel:diesel') == 'no' and t.get('fuel:octane_95') != 'yes' and t.get('fuel:e10') != 'yes': return None  # yalnız LPG, hidrojen ya da odun satan yer
         if y: x['y'] = y
-        return ['f', marka or ad or isl, x]
+        return ['f', isim(marka, ad, isl), x]
     if a == 'charging_station':
         if er in KAPALI-{'customers'} or t.get('motorcar') == 'no' or t.get('car') == 'no' or t.get('bicycle') == 'yes' and t.get('motorcar') != 'yes' and not any(k.startswith('socket:type2') or k.startswith('socket:chademo') for k in t): return None
         so = ''.join(dict.fromkeys(k for q, k in SOKET if t.get('socket:'+q) not in (None, 'no', '0'))); g = max([kw(v) for k, v in t.items() if re.fullmatch(r'socket:\w+:output|charging_station:output|maxpower', k)] or [0])
@@ -114,35 +122,35 @@ def durak(o):
         if re.fullmatch(r'[1-9]\d?', t.get('capacity', '')): x['k'] = int(t['capacity'])
         if t.get('fee') in ('yes', 'no'): x['u'] = int(t['fee'] == 'yes')
         if er == 'customers': x['m'] = 1
-        return ['e', marka or t.get('network') and B(t['network']) or isl or ad, x]
+        return ['e', isim(marka, B(t.get('network')), isl, ad), x]
     if a in ('parking', 'motorcycle_parking'):
         if er in KAPALI or t.get('parking') in ('street_side', 'lane', 'on_kerb', 'half_on_kerb', 'carports', 'garage_boxes', 'sheds') and not t.get('fee'): return None
         f = t.get('fee'); x['u'] = 1 if f and f not in ('no', 'unknown', 'none') else 0 if f == 'no' else -1
         c = B(t.get('charge'))
-        if c and re.search(r'\d', c) and len(c) <= 60: x['t'] = c; x['u'] = 1
+        if c and re.search(r'\d', c) and len(c) <= 60 and not re.search(r'://|www\.', c, re.I): x['t'] = c; x['u'] = 1
         if re.fullmatch(r'[1-9]\d{0,4}', t.get('capacity', '')): x['k'] = int(t['capacity'])
         if t.get('parking') in ('underground', 'multi-storey'): x['b'] = 1
         v = t.get('maxheight', '')
         if re.fullmatch(r'\d(?:\.\d+)?', v): x['y'] = float(v)
         if a == 'motorcycle_parking': x['m'] = 1
         elif not (x['u'] >= 0 or ad or x.get('k', 0) >= 20 or t.get('park_ride') not in (None, 'no')): x['z'] = 1  # hakkında hiçbir şey bilinmiyor: yalnız yolun üstündeyse yazılır
-        return ['p', ad or isl, x]
+        return ['p', isim(ad, isl), x]
     if h in ('rest_area', 'services'):
         if er in ('private', 'no'): return None
         if re.match(r'naplatna postaja|toll plaza', ad, re.I): return None  # ücret gişesi, tesis değil
         if h == 'services': x['g'] = 1
         if t.get('toilets') == 'yes': x['w'] = 1
-        return ['d', ad or marka, x]
+        return ['d', isim(ad, marka), x]
     n = tel(t)
     if n: x['n'] = n
-    if 'towing' in (a, s, t.get('office'), t.get('craft'), t.get('service'), t.get('emergency'), t.get('emergency_service')) or a == 'vehicle_recovery' or s == 'breakdown_recovery': return ['c', ad or marka or isl, x]
+    if 'towing' in (a, s, t.get('office'), t.get('craft'), t.get('service'), t.get('emergency'), t.get('emergency_service')) or a == 'vehicle_recovery' or s == 'breakdown_recovery': return ['c', isim(ad, marka, isl), x]
     ce = sv(t, 'towing', 'breakdown_recovery', 'breakdown', 'recovery', 'roadside_assistance')
     if ce: x['c'] = 1
     if sv(t, 'electrical', 'electrics', 'auto_electrics', 'diagnostics', 'electric'): x['q'] = 1
     if sv(t, 'batteries', 'battery') or s == 'battery': x['a'] = 1
     if s == 'tyres':
         if sv(t, 'motorcycle_repair') or 'motorcycle' in t.get('service', ''): x['m'] = 2
-        return ['l', ad or marka or isl, x]
+        return ['l', isim(ad, marka, isl), x]
     if sv(t, 'tyres'): x['l'] = 1
     # marka: "Renault;Dacia" gibi; çok markalı listeler (6+) marka servisi sayılmaz
     mk = [B(q) for q in re.split(r'[;,]', t.get('service:vehicle:brand') or marka) if B(q)]; mk = list(dict.fromkeys(MK[q.lower()] for q in mk if q.lower() in MK)) if len(mk) <= 5 else []
@@ -152,7 +160,7 @@ def durak(o):
         if not x['m']: del x['m']
         if s in ('car', 'motorcycle'): x['y'] = 1  # satış yeri de var: bayi
         if mk: x['r'] = mk
-        return ['s', ad or marka or isl, x]
+        return ['s', isim(ad, marka, isl), x]
     return None
 
 # ---------- 2) duraktan geriye: hangi otoyol noktalarından, yalnız servis ve bağlantı yoluyla girilir ----------
@@ -209,6 +217,11 @@ def yol_durak(x):
                 i = min(max(int(np.searchsorted(km, l, 'right'))-1, 0), len(f)-1); s, tek = Y['s'][f[i]], Y['y'][f[i]] > 0; gr = GI.get(z)
                 a_, b_ = c[i], c[i+1]; yan = ((b_[0]-a_[0])*(n_[1]-a_[1])-(b_[1]-a_[1])*(n_[0]-a_[0]))*ters  # artı: gidiş yönünün karşı yanında
                 m_ = [(v, dug[n]) for n, v in gr.items() if n in dug] if gr else []
+                kol = Y['l'][f[i]] == 1 or l < 1 or l > km[-1]-1  # en yakın parça bağlantı kolu ya da kenarın ucu: yan buradan okunmaz
+                if m_ and kol:
+                    # girişin ayrıldığı noktada, ana yolun gidiş çizgisine göre bakılır
+                    h_ = min(m_)[1]; a_ = np.array(shapely.line_interpolate_point(g, max(0, h_-150)).coords[0]); b_ = np.array(shapely.line_interpolate_point(g, h_).coords[0])
+                    if np.hypot(*(b_-a_)) > 20: yan = min(yan, ((b_[0]-a_[0])*(n_[1]-a_[1])-(b_[1]-a_[1])*(n_[0]-a_[0]))*ters)
                 if m_:
                     # karşı yandaki tesise arka servis yolundan dolaşılarak varılıyorsa (öteki yönün girişinden çok uzunsa) "ulaşılır" denmez
                     v = min(m_); o.append((z, round(v[1]/100), 3 if yan <= 0 or d <= 7 else 5 if v[0] <= 1.6*min(gr.values())+150 else 4)); continue
@@ -216,7 +229,7 @@ def yol_durak(x):
                 if gr and (s == 0 or tek and s == 1):
                     # "karşı yön" yalnız giriş bu yolun öteki şeridindeyse; başka bir otoyolun tesisiyse yol dışı sayılır
                     gn = np.fromiter(gr, int); gn = shapely.points(duzlem(np.column_stack([DX[gn], DY[gn]]), k))
-                    if shapely.distance(gn, g).min() < 60: o.append((z, round(l/100), 4 if yan > 0 else 0))
+                    if shapely.distance(gn, g).min() < 60: o.append((z, round(l/100), 4 if yan > 0 and not kol else 0))
                     continue
                 if s == 0 or d > 150: continue
                 o.append((z, round(l/100), 0 if d < 7 else 1 if yan < 0 else 2))

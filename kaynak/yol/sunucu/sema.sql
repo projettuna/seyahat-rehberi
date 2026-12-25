@@ -10,6 +10,8 @@ CREATE INDEX IF NOT EXISTS olcum_z ON olcum (z);
 -- Kötüye kullanım sayacı: anahtar = iş + günlük özet; 48 saatte silinir. tuz: her gün yeni rastgele sayı, 48 saatte silinir.
 CREATE TABLE IF NOT EXISTS sayac (a TEXT PRIMARY KEY, gun TEXT NOT NULL, n INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS tuz (gun TEXT PRIMARY KEY, d TEXT NOT NULL);
+-- Günlük kurulan grup sayısı: yalnız gün ve sayı; hiçbir kayda, kişiye ya da ağa bağlı değildir. 400 günde silinir. Haftalık kontrol: .github/workflows/yol-sayac.yml
+CREATE TABLE IF NOT EXISTS gunluk (gun TEXT PRIMARY KEY, n INTEGER NOT NULL);
 -- Yol uyarısı: yer 100 m'ye yuvarlanır, kişi ya da grup yazılmaz; son doğrulamadan 2 saat sonra gösterilmez, en geç bir saat içinde silinir. oy.ag = günlük ağ özeti, uyarıyla birlikte silinir.
 CREATE TABLE IF NOT EXISTS uyari (i TEXT PRIMARY KEY, t TEXT NOT NULL, x REAL NOT NULL, y REAL NOT NULL, yon INTEGER, z INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS oy (i TEXT NOT NULL, ag TEXT NOT NULL, v INTEGER NOT NULL, PRIMARY KEY (i, ag));

@@ -102,7 +102,7 @@ const SECTIONS = [
 const IC = {
   ana:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
   guven:'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>',
-  yol:'<path d="M8 3L4 21"/><path d="M16 3l4 18"/><path d="M12 4v2.5M12 10.5v3M12 17.5V20"/>',
+  araba:'<path d="M4 16v-3.6l2-5A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.4l2 5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4.4 12h15.2M6.5 17v2M17.5 17v2M7.5 14.5h1.2M15.3 14.5h1.2"/>',yol:'<path d="M8 3L4 21"/><path d="M16 3l4 18"/><path d="M12 4v2.5M12 10.5v3M12 17.5V20"/>',
   planlama:'<path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
   topluluk:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M15.5 5.6a3 3 0 010 5.8M17.6 14.9c1.8.7 3 2.5 3.4 5.1"/>',
   pasaport:'<rect x="5" y="3" width="14" height="18" rx="2.2"/><circle cx="12" cy="10.5" r="3.2"/><path d="M9 17.2h6"/>',
@@ -176,20 +176,38 @@ const ALT_AD = {
   kesfet:{tr:"Keşfet",en:"Explore",de:"Entdecken",fr:"Explorer",nl:"Ontdekken",es:"Explorar",it:"Esplora",ru:"Куда поехать",ar:"استكشف",zh:"探索",ja:"旅先を探す"},
   vize:{tr:"Vize ve pasaport",en:"Visa & passport",de:"Visum & Pass",fr:"Visa et passeport",nl:"Visum & paspoort",es:"Visado y pasaporte",it:"Visto e passaporto",ru:"Виза и паспорт",ar:"التأشيرة وجواز السفر",zh:"签证与护照",ja:"ビザとパスポート"},
   yol:{tr:"Ulaşım ve bütçe",en:"Transport & budget",de:"Transport & Budget",fr:"Transport et budget",nl:"Vervoer & budget",es:"Transporte y presupuesto",it:"Trasporti e budget",ru:"Транспорт и бюджет",ar:"النقل والميزانية",zh:"交通与预算",ja:"交通と予算"}};
+const yolAd = () => { const t = ARAC3.find(a=>a[0]==="road-trip")[2]; return t[L]||t.en; };
+const YOL_ALT = {tr:"Arabayla yolculuk",en:"Travelling by car",de:"Reisen mit dem Auto",fr:"Voyager en voiture",nl:"Reizen met de auto",es:"Viajar en coche",it:"Viaggiare in auto",ru:"Поездка на машине",ar:"السفر بالسيارة",zh:"自驾出行",ja:"車で旅する"};
 const HAKKIMIZDA_AD = {tr:"Hakkımızda",en:"About us",de:"Über uns",fr:"À propos",nl:"Over ons",es:"Quiénes somos",it:"Chi siamo",ru:"О нас",ar:"من نحن",zh:"关于我们",ja:"私たちについて"};
 const ALT_SIRA = [
-  ["kesfet", ["ulkeler","sehirler","rehberler","world-events","uyarilar"]],
-  ["vize", ["pasaport","visa-free-map","visa-free-together","schengen-90-180","passport-validity","digital-arrival-cards","schengen-visa-refusal-rates","ne-degisti"]],
-  ["yol", ["road-trip","europe-vignettes","airport-to-city","trip-budget","city-pass-calculator","pratik","esim"]],
+  ["kesfet", ["ulkeler","sehirler","rehberler","world-events","uyarilar","dil"]],
+  ["vize", ["pasaport","visa-free-map","visa-free-together","schengen-90-180","passport-validity","digital-arrival-cards","schengen-visa-refusal-rates","ne-degisti","etias-eta"]],
+  ["yol", ["road-trip","europe-vignettes","airport-to-city","trip-budget","city-pass-calculator","fiyat","pratik","esim","hava-grev"]],
   ["vero", ["seyahatim","travel-map","daily-country"]]];
-function renderFoot(){
-  const x = o => o[L]||o.en, ad = {ulkeler:navAd("ulkeler"), sehirler:zu("sehirler"), rehberler:zu("rehberler"), uyarilar:sAd(DSEC.find(s=>s.id==="uyarilar")), pasaport:x(VIZE_MENU), pratik:uu("money"), esim:uu("esim"), seyahatim:x(SEYAHATIM_AD), "travel-tools":x(ARACLAR_AD), hakkimizda:x(HAKKIMIZDA_AD)};
+const ETIAS_AD = {tr:"ETIAS ve UK ETA",en:"ETIAS & UK ETA",de:"ETIAS und UK ETA",fr:"ETIAS et UK ETA",nl:"ETIAS en UK ETA",es:"ETIAS y UK ETA",it:"ETIAS e UK ETA",ru:"ETIAS и UK ETA",ar:"ETIAS وUK ETA",zh:"ETIAS 与 UK ETA",ja:"ETIASとUK ETA"};
+// Bütün özelliklerin adı ve başlıklı grupları: altbilgi ile telefon menüsü aynı listeden çizilir, biri eksik kalmaz.
+function altGrup(){
+  const x = o => o[L]||o.en, ad = {ulkeler:navAd("ulkeler"), sehirler:zu("sehirler"), rehberler:zu("rehberler"), uyarilar:sAd(DSEC.find(s=>s.id==="uyarilar")), pasaport:x(VIZE_MENU), pratik:uu("money"), esim:uu("esim"), seyahatim:x(SEYAHATIM_AD), "travel-tools":x(ARACLAR_AD), hakkimizda:x(HAKKIMIZDA_AD), "etias-eta":x(ETIAS_AD), dil:fAd(INV.ingilizce), "hava-grev":fAd(INV.grev), fiyat:sAd(DSEC.find(s=>s.id==="fiyat"))};
   ARAC3.forEach(([slug,,t])=>{ ad[slug] = x(t); });
   const yerli = new Set(ALT_SIRA.flatMap(g=>g[1])), son = ARAC3.map(a=>a[0]).filter(k=>!yerli.has(k)).concat("travel-tools", "hakkimizda");
   if (KURUMSAL){ ad.kurumsal = yui("biz"); son.push("kurumsal"); }
+  return ALT_SIRA.map(([id, ks])=>({id, ad:id==="vero" ? "VeroTrip" : x(ALT_AD[id]), og:(id==="vero" ? ks.concat(son) : ks).filter(k=>ad[k]).map(k=>[k, ad[k]])}));
+}
+const altListe = (og, bas) => '<ul aria-labelledby="'+bas+'">'+og.map(([k, t])=>'<li><a href="/'+L+'/'+k+'/">'+esc(t)+'</a></li>').join("")+'</ul>';
+// Telefon menüsünün alt yarısı (Tuna 25.12.2026: "özellik ulaşılmaz olmasın"): üstteki büyük satırlarda olmayan her araç, başlığıyla. Menü açılınca çizilir.
+// Türk pasaportuna özel araçlar yalnız o pasaport seçiliyken eklenir.
+const MENU_TR = {kesfet:["tr-konsolosluk","seyahat-asi"], vize:["sihirbaz","basvuru","dogrulayici"], yol:["havalimani"], vero:["kontrol"]};
+function menuTum(){
+  const m = document.getElementById("menu"), ust = new Set([...m.querySelectorAll(":scope>a")].map(a=>a.dataset.s).filter(k=>k!=="araclar"));
+  let e = document.getElementById("mtum"); if (!e){ e = document.createElement("div"); e.id = "mtum"; m.append(e); }
+  e.innerHTML = altGrup().map(g=>{
+    const og = g.og.filter(([k])=>!ust.has(k)).concat(RS.from==="TR" ? (MENU_TR[g.id]||[]).map(k=>INV[k]).filter(Boolean).map(f=>[featLink(f).slice(1), fAd(f)]) : []);
+    return og.length ? '<div class="mgr"><p id="mg-'+g.id+'">'+esc(g.ad)+'</p>'+altListe(og, "mg-"+g.id)+'</div>' : ""; }).join("");
+}
+function renderFoot(){
+  const x = o => o[L]||o.en;
   document.getElementById("footbrand").innerHTML = '<span class="fbl"><span dir="ltr">'+ui("brand")+'</span></span><span class="fsos" role="group" aria-label="'+esc(x(SOSYAL_AD))+'">'+SOSYAL.map(([a, url, d])=>'<a href="'+url+'" target="_blank" rel="noopener me" aria-label="VeroTrip: '+a+'" title="'+a+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></a>').join("")+'</span>';
-  document.getElementById("footnav").innerHTML = ALT_SIRA.map(([id, ks])=>'<div class="fgr"><p id="fg-'+id+'">'+(id==="vero" ? "VeroTrip" : esc(x(ALT_AD[id])))+'</p><ul aria-labelledby="fg-'+id+'">'+
-    (id==="vero" ? ks.concat(son) : ks).filter(k=>ad[k]).map(k=>'<li><a href="/'+L+'/'+k+'/">'+esc(ad[k])+'</a></li>').join("")+'</ul></div>').join("");
+  document.getElementById("footnav").innerHTML = altGrup().map(g=>'<div class="fgr"><p id="fg-'+g.id+'">'+esc(g.ad)+'</p>'+altListe(g.og, "fg-"+g.id)+'</div>').join("");
 }
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
@@ -203,7 +221,7 @@ function renderChrome(){
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
   const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
   if (inP && hb0) hb0.before(th0, lp0);
-  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["pasaport", VIZE_MENU[L]||VIZE_MENU.en, "pasaport"], ["rehberler", zu("rehberler"), "rehber"], ["araclar", ARACLAR_AD[L]||ARACLAR_AD.en, "planlama"], ["seyahatim", SEYAHATIM_AD[L]||SEYAHATIM_AD.en, "kalp"]].map(([id, t, ic])=>'<a href="'+(id==="araclar" ? "/"+L+"/travel-tools/" : "#"+id)+'" data-s="'+id+'" title="'+esc(t)+'"'+(id==="araclar"||id==="rehberler"?' aria-label="'+esc(t)+'"':'')+'>'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
+  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["pasaport", VIZE_MENU[L]||VIZE_MENU.en, "pasaport"], ["road-trip", yolAd(), "araba"], ["rehberler", zu("rehberler"), "rehber"], ["araclar", ARACLAR_AD[L]||ARACLAR_AD.en, "planlama"], ["seyahatim", SEYAHATIM_AD[L]||SEYAHATIM_AD.en, "kalp"]].map(([id, t, ic])=>'<a href="'+(id==="araclar" ? "/"+L+"/travel-tools/" : id==="road-trip" ? "/"+L+"/road-trip/" : "#"+id)+'" data-s="'+id+'" title="'+esc(t)+'"'+(id==="araclar"||id==="rehberler"||id==="road-trip"?' aria-label="'+esc(t)+'"':'')+'>'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   if (inP) document.getElementById("mfoot").append(th0, lp0);
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
@@ -336,6 +354,7 @@ function viewHome(){
   // 24.12.2026 (Tuna, A kararı): ilk ekranda gezi formu; tek ülke/şehir araması altındaki bağlantıyla açılır. Üst çubuk araması burada gizli (CSS :has(.hero.hq)).
   const kg = gdGet();
   let h = '<section class="hero hq gdhero"><div class="hbg" id="hbg" aria-hidden="true"></div><div class="hcap" id="hcap"></div><div class="hgrid"><div class="hcopy">'+helloH()+'<h1>'+esc(gdf("h"))+'</h1><p class="lede">'+esc(gdf("d"))+'</p>'+gdForm();
+  h += '<p class="gdyol"><a href="/'+L+'/road-trip/">'+ico("araba")+'<span><b>'+esc(yolAd())+'</b> <span>'+esc(YOL_ALT[L]||YOL_ALT.en)+'</span></span>'+ico("arrow","arrow")+'</a></p>';
   h += '<p class="gdlk">'+(kg ? '<a href="#seyahatim">'+esc(gdf("kg"))+'</a>' : '')+'<button type="button" id="gdul" onclick="if(!window.vtHz){var g=document.getElementById(\'gdtek\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden);if(!g.hidden)document.getElementById(\'q\').focus()}" aria-expanded="false" aria-controls="gdtek">'+esc(gdf("ul"))+'</button><a href="/'+L+'/travel-map/">'+esc(hrAd())+'</a></p>';
   h += '<div id="gdtek" hidden><form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div></div>';
   h += '</div></div></section>';
@@ -2376,7 +2395,7 @@ function show(keepScroll){
     else if (r.sec){ cur = r.sec; const s0 = DSEC.find(s=>s.id===r.sec); ttl = s0 ? sAd(s0) : null; view.innerHTML = noFb(bb("ana")+viewSection(r.sec)); } else if (STATIK()){ cur = ""; view.innerHTML = ""; } else { eski = gdAl(); const tas = !eski || eski.ilk ? gdTas() : null; gdBit = 0; view.innerHTML = viewHome(); if (tas) try { gdKoy(tas); } catch(e) { gdTas(null); } gdKoy(eski); setTimeout(rtShow, 0); }
     if(!keepScroll){ window.scrollTo(0, eski && eski.ilk ? eski.sy : 0); if (r.ulke) capaGit(); }
   }
-  document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && h===pathFor(cur))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#menu a").forEach(a=>{ const h = a.getAttribute("href"); if (h==="#"+cur || (PATHS && (h===pathFor(cur) || h===location.pathname))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   { const tb = document.getElementById("tbtn"); if (tb) tb.classList.toggle("on", TOOLS.includes(cur)); }
   // Statik sayfanın kendi özeti (#seoblok) ve başlığı yalnızca o sayfanın adresindeyken gösterilir.
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
@@ -2391,7 +2410,7 @@ function navOpen(o){ const b = document.getElementById("hburger"), mf = document
   if (!b || o===isNav()) return;
   document.body.classList.toggle("navopen", o); b.setAttribute("aria-expanded", o?"true":"false"); b.setAttribute("aria-label", o ? (HN.close[L]||HN.close.en) : uu("more"));
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')+'"/></svg>';
-  if (o){ if (mf && th && lp) mf.append(th, lp); const f = document.querySelector("#menu a"); if (f) f.focus({preventScroll:true}); }
+  if (o){ menuTum(); if (mf && th && lp) mf.append(th, lp); const f = document.querySelector("#menu a"); if (f) f.focus({preventScroll:true}); }
   else if (th && lp) b.before(th, lp);
 }
 addEventListener("keydown", e=>{

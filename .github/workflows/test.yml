@@ -216,7 +216,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parca: [ozellik, ek, denetim-1/2, denetim-2/2, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        parca: [ozellik, ek, yol, denetim-1/2, denetim-2/2, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
     name: parça ${{ matrix.parca }}
     # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
     container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
@@ -314,10 +314,6 @@ jobs:
             node kaynak/test/gezi-dosya-test.js > gezi.log 2>&1; k17=$?; cat gezi.log; cat gezi.log >> "$GITHUB_STEP_SUMMARY"
             # Seyahat haritası ve kural uyarısı (24.12): işaretleme klavyeyle, görsel, yedek, biten gezi, geziyi etkileyen kural; 11 dil
             node kaynak/test/gezi-harita-test.js > harita.log 2>&1; k19=$?; cat harita.log; cat harita.log >> "$GITHUB_STEP_SUMMARY"
-            # Yoldayız (25.12): 11 dil, bilinen yolların uzunluğu, kışın kapanan geçitler, gidiş yönünün tarafı, konumun telefonda kalması, yavaş ağ ve internetsiz
-            { node kaynak/test/yol-dil-test.js && node kaynak/test/yol-test.js && node kaynak/test/yol-mesafe-test.js && node kaynak/test/yol-gecit-test.js && node kaynak/test/yol-durak-test.js && node kaynak/test/yol-calisma-test.js && node kaynak/test/yol-harita-test.js && MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js; } > yol.log 2>&1; k21=$?; cat yol.log; cat yol.log >> "$GITHUB_STEP_SUMMARY"
-            # Yoldayız sunucusu ve arkadaş grubu (25.12): yerel sunucuyla iki telefon, 11 dil; canlıya istek gitmez
-            { node kaynak/test/yol-sunucu-test.js && node kaynak/test/yol-sarj-test.js && node kaynak/test/yol-grup-test.js && node kaynak/test/yol-sokak-test.js && node kaynak/test/yol-trafik-test.js; } > grup.log 2>&1; k22=$?; cat grup.log; cat grup.log >> "$GITHUB_STEP_SUMMARY"
             # Ziyaretçi (24.12): araçlara ve tarih kutularına klavyeyle, ters ve olmayacak değer; yenileme, geri tuşu, üstteki pasaport; 11 dil
             node kaynak/test/ziyaretci-form-test.js > ziyaretci.log 2>&1; k18=$?; cat ziyaretci.log; cat ziyaretci.log >> "$GITHUB_STEP_SUMMARY"
             # Yılbaşı sahnesi (24.12): takvim, sayaç, durak adları, 11 dil × 3 genişlik, hareketi azalt, durdur düğmesi, form
@@ -326,7 +322,14 @@ jobs:
             node kaynak/test/tarihli-vize-test.js > tarihli.log 2>&1; k16=$?; cat tarihli.log; cat tarihli.log >> "$GITHUB_STEP_SUMMARY"
             # SEO taraması (23.12): yayındaki hâliyle bütün sayfalar, 11 dilin hepsi açıkmış gibi: başlık, açıklama, canonical, hreflang, yapısal veri. Ağacı değiştirir, bu yüzden sonda.
             DIZIN_ACIK=de,fr,nl,es,it,ru,ar,zh,ja node kaynak/seo/dizin.js . > seo.log 2>&1 && python3 kaynak/seo/tarama.py . >> seo.log 2>&1; k13=$?; cat seo.log; cat seo.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 || k16 || k17 || k18 || k19 || k20 || k21 || k22 || k23 )) ;;
+            k=$(( k4 || k6 || k7 || k8 || k9 || k10 || k11 || k12 || k13 || k14 || k15 || k16 || k17 || k18 || k19 || k20 || k23 )) ;;
+          yol)
+            # 25.12: yol testleri "ek" parçasındaydı, o parça 28 dakikaya çıkıp 30 dakikalık sınıra takıldı. Aynı testler ayrı parçada, yan yana koşar.
+            # Yoldayız (25.12): 11 dil, bilinen yolların uzunluğu, kışın kapanan geçitler, gidiş yönünün tarafı, konumun telefonda kalması, yavaş ağ ve internetsiz
+            { node kaynak/test/yol-dil-test.js && node kaynak/test/yol-test.js && node kaynak/test/yol-mesafe-test.js && node kaynak/test/yol-gecit-test.js && node kaynak/test/yol-durak-test.js && node kaynak/test/yol-calisma-test.js && node kaynak/test/yol-harita-test.js && MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js; } > yol.log 2>&1; k21=$?; cat yol.log; cat yol.log >> "$GITHUB_STEP_SUMMARY"
+            # Yoldayız sunucusu ve arkadaş grubu (25.12): yerel sunucuyla iki telefon, 11 dil; canlıya istek gitmez
+            { node kaynak/test/yol-sunucu-test.js && node kaynak/test/yol-sarj-test.js && node kaynak/test/yol-grup-test.js && node kaynak/test/yol-sokak-test.js && node kaynak/test/yol-trafik-test.js; } > grup.log 2>&1; k22=$?; cat grup.log; cat grup.log >> "$GITHUB_STEP_SUMMARY"
+            k=$(( k21 || k22 )) ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

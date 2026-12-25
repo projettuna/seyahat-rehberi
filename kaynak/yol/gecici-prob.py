@@ -15,6 +15,17 @@ S = collections.defaultdict(set)
 for d in (json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] if os.path.exists('prob/se.json') else []):
     for x in d['Deviation']:
         if not x.get('Suspended') and x.get('RoadNumber') and x.get('LocationDescriptor'): S[re.sub('^Väg ', '', x['RoadNumber'])].add((x['StartTime'][:16], x['MessageCodeValue'], x['LocationDescriptor'][:110], (x.get('Message') or '').replace('\n', ' ')[:130]))
-L = oku('SE'); print('SE', collections.Counter(q[2] for q in L), collections.Counter(q[0] for q in L).most_common(40))
-for q in [q for q in L if q[2] > 1] + [q for q in L if q[2] == 1][::4]: print('SE', q[0], '|', q[1], '|', q[2], q[3][:2], q[4], q[6], len(q[5]) // 3, '\n    ', [y for y in S[q[0]] if y[0] == q[3][0][0]][:2])
-for q in oku('LV'): print('LV', q)
+L = oku('SE')
+for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation']:
+    D = [x for x in d['Deviation'] if not x.get('Suspended')]
+    if any(x['MessageCodeValue'] == 'roadClosed' and x.get('RoadNumber') in ('Väg 46', 'E45', 'Väg 73') for x in D):
+        print('DURUM'); [print('  ', x['MessageCodeValue'], x['AffectedDirectionValue'], x.get('RoadNumber'), x['StartTime'][:16], x.get('EndTime', '')[:16], x.get('LocationDescriptor'), '|', x.get('Message'), '|', x.get('TemporaryLimit'), '|', str((x.get('Geometry') or {}).get('Line', {}).get('WGS84'))[:260], len(str((x.get('Geometry') or {}).get('Line')))) for x in D]
+C = collections.Counter()
+for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation']:
+    D = [x for x in d['Deviation'] if not x.get('Suspended')]
+    for x in D:
+        if x['MessageCodeValue'] == 'roadClosed' and x.get('RoadNumber'):
+            C[bool(x.get('LocationDescriptor')), bool(x.get('Message'))] += 1
+            print('KAPALI', x['RoadNumber'], x['AffectedDirectionValue'], x.get('LocationDescriptor'), '|', (x.get('Message') or '').replace('\n', ' ')[:200], '|', sorted(y['MessageCodeValue'] for y in D if y is not x))
+print(C)
+print('gelecek', sum(x['StartTime'][:10] > '2026-12-25' for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] for x in d['Deviation'] if not x.get('Suspended')), sum(x['StartTime'][:10] > '2026-12-25' for d in json.load(open('prob/se.json'))['RESPONSE']['RESULT'][0]['Situation'] for x in d['Deviation'] if x.get('Suspended')))

@@ -186,8 +186,19 @@ def at():
         kav = r"(?:Anschlussstelle|Knoten|Halbanschlussstelle|Raststation|Rastplatz|Grenze|Tunnel) "; yer = ""; dur = r"(?:ist|sind|der|die|Die|Der|Das|gesperrt|veränderte|Verkehr|wird|werden|Gegenverkehr|auf|kommt|gilt|kein|keine|Bei|\d+)\b"
         if q := re.search(rf"zwischen (?:{kav})?(.+?) und (?:{kav})?(.+?) {dur}", m): yer = f"{q[1]} - {q[2]}"
         elif q := re.search(rf"bei {kav}(.+?) {dur}", m): yer = q[1]
-        o.append(("A" + yol[1:].lstrip("0") if yol[0] == "A" else "S" + yol[1:].lstrip("0"), yer, 3 if y in ("roadClosed", "carriagewayClosures") else 1, at_sure(r), n, e))
-    return o
+        o.append(("A" + yol[1:].lstrip("0") if yol[0] == "A" else "S" + yol[1:].lstrip("0"), yer, 3 if y in ("roadClosed", "carriagewayClosures") else 1, at_sure(r), n, e, u))
+    # aynı işin art arda gelen ya da üst üste binen parçaları (şerit şerit bildirilir) tek kesim olur; 1 km'den çok ara varsa ayrı kalır
+    gr = {}; son = []
+    for x in o: gr.setdefault((x[0], x[1], x[2], str(sorted(x[3])), x[5].get("y"), len(x[6]) == 2 and x[6][0] <= x[6][1]), []).append(x)
+    for g in gr.values():
+        yon = 1 if g[0][6] and g[0][6][0] <= g[0][6][-1] else -1; g.sort(key=lambda x: [v * yon for v in x[6]]); b = None
+        for x in g:
+            u = [v * yon for v in x[6]]
+            if b and len(u) == 2 and u[0] - b[1] <= 1000:
+                if u[1] > b[1]: b[1] = u[1]; son[-1][4][1] = x[4][1]
+            else: b = u if len(u) == 2 else None; son.append([x[0], x[1], x[2], x[3], list(x[4]), dict(x[5])])
+            if b and b[1] - b[0] >= 100: son[-1][5]["k"] = round((b[1] - b[0]) / 1000, 1)
+    return son
 
 
 # ---------- İsveç: JSON ----------

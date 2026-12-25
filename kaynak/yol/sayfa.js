@@ -77,7 +77,7 @@ function yerAra(ham){if(!P)return[];ham=ham.trim();const w=[];ham.replace(/[^\s,
   if(j===w.length&&q.length>1&&(k===bas||i===0)){const l=[];for(let y=k,t=0;y<P.length&&t<4000&&P[y].ara.startsWith(q);y++,t++)l.push(P[y]);l.sort((x,y)=>y.b-x.b).slice(0,6).forEach(p=>ekle(p,i,j,0))}}
  return Object.values(o).sort((x,y)=>y.c-x.c||(x.a<y.a?-1:1)).slice(0,14)}
 // öneriler: tek sözcükte önce büyük şehirler, sonra ilçe ve kasabalar; açık adreste en iyi eşleşen yer
-function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v.replace(/[،;/]/g," ")),yh=yerAra(v),tm=x=>q.indexOf(" ")>0&&x.p.ara===q&&!x.so,y=yh.filter(tm).concat(yh.filter(x=>!tm(x))),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
+function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v.replace(/[،;/]/g," ")),yh=yerAra(v),tm=x=>q.indexOf(" ")>0&&x.p.ara===q&&!x.so,tv=yh.filter(tm),y=tv.concat(yh.filter(x=>!tm(x)&&!(tv.length&&x.so))),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
  k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||tm(x)||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
 // tek kutu: yerler ve (açıksa) sokaklar aynı listede çıkar. Yazıda yer adından başka sözcük varsa sokaklar üstte durur
 const PIN=`<svg class="ym-by ym-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;

@@ -118,7 +118,7 @@ function kYaz(){const v=$("y-kv"),s=$("y-ks");if(v){const p=v.dataset.k.split("|
 yd.addEventListener("change",x=>{if(x.target.id==="y-kk"){kSec[x.target.dataset.c]=x.target.value;ciz();$("y-kk").focus({preventScroll:true})}});
 yd.addEventListener("input",x=>{if(x.target.id==="y-gad")G.ad=x.target.value;if(x.target.id==="y-g18")g18=x.target.checked});
 // ekran açıkken: grup sekmesinde 30 saniyede, öbür sekmelerde 2 dakikada bir; ekran kapalıyken hiç istek yok
-function grupTur(hep){if(!SRV||document.hidden)return;if(yd.open){kYaz();if(S.t==="g")gYaz()}if(navigator.onLine===false){gNet=0;gYaz();return}tikSay++;if(G.kuy.length)olcGonder();konTur();if(!yd.open&&!hep)return;
+function grupTur(hep){if(!SRV||document.hidden)return;if(yd.open){kYaz();if(S.t==="g")gYaz()}if(navigator.onLine===false){gNet=0;gYaz();if(TRF)trTur();return}tikSay++;if(G.kuy.length)olcGonder();konTur();if(TRF)trTur();if(!yd.open&&!hep)return;
  if(hep||tikSay%4===0){if(sbIst)sbAl();if(UYR)uyAl()}if(G.g&&!gMesgul&&(hep||S.t==="g"||tikSay%4===0))tazele().then(c=>{if(c)gCiz();else gYaz()})}
 function grupBasla(){if(!SRV)return;$("ym-sb").addEventListener("click",()=>{sbIst=1;const v=$("ym-sd");v.focus({preventScroll:true});kYaz();sbAl()});kYaz();const a=davetAl();setInterval(grupTur,30000);document.addEventListener("visibilitychange",()=>grupTur(1));window.addEventListener("online",()=>grupTur(1));window.addEventListener("offline",()=>{gNet=0;gYaz()});
  // sayfa açıkken yeni bir davet bağlantısına basılırsa

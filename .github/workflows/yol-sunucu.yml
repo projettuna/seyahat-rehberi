@@ -62,5 +62,8 @@ jobs:
           # Sokak önerisi istendiği gibi mi: açıkken bilinen bir adres bulunur (200), kapalıyken 404 döner
           KOD=$(curl -s -o /dev/null -w '%{http_code}' -H 'origin: https://verotrip.com' -H 'content-type: text/plain' -d '{"q":"Rue de Rivoli 99","ad":"Paris","x":2.35,"y":48.86,"u":"FR","l":"en"}' "$ADRES/v1/adres")
           echo "Sokak önerisi yanıtı: $KOD" | tee -a "$GITHUB_STEP_SUMMARY"
+          TRF=$(curl -s -o /dev/null -w '%{http_code}' -H 'origin: https://verotrip.com' -H 'content-type: text/plain' -d '{"k":["12/2350/1534"]}' "$ADRES/v1/trafik")
+          echo "Canlı trafik yanıtı: $TRF" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$KOD" != 200 ] || [ "$TRF" = 200 ] || { echo "::error::Canlı trafik çalışmıyor ($TRF)"; exit 1; }
           case "$SOKAK:$KOD" in aç:200|kapat:404|değiştirme:*|:*) ;; *) echo "::error::Sokak önerisi beklenen durumda değil ($SOKAK, $KOD)"; exit 1 ;; esac
           echo "Sunucu çalışıyor: \`$ADRES\`. Siteye bağlamak için OKU.md 3. adım." >> "$GITHUB_STEP_SUMMARY"

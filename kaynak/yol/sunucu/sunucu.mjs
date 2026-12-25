@@ -3,7 +3,7 @@
 // Takma ad, durum ve konum telefonda şifrelenir; bu kod onları okuyamaz. Kurulum: OKU.md. Test: kaynak/test/yol-sunucu-test.js
 import KAPILAR from "../kapilar.json" with {type: "json"};
 import POSTA from "./posta.json" with {type: "json"};
-const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40}, UYARI = 2 * 36e5;
+const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40, trafik: 3000}, UYARI = 2 * 36e5;
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const rast = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const ozet = async s => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))));
@@ -21,8 +21,8 @@ async function ag(env, istek) {
   let ip = istek.headers.get("cf-connecting-ip") || "yok"; if (ip.includes(":")) { const [a, b] = ip.split("::"), x = a.split(":"), y = b ? b.split(":") : []; if (ip.includes("::")) while (x.length + y.length < 8) x.push("0"); ip = x.concat(y).slice(0, 4).join(":"); }
   return {gun, h: (await ozet(r.d + ip)).slice(0, 16)};
 }
-async function kota(env, istek, is) {
-  const x = await ag(env, istek), r = await env.DB.prepare("INSERT INTO sayac VALUES (?,?,1) ON CONFLICT(a) DO UPDATE SET n=n+1 RETURNING n").bind(is + x.h, x.gun).first();
+async function kota(env, istek, is, adet = 1) {
+  const x = await ag(env, istek), r = await env.DB.prepare("INSERT INTO sayac VALUES (?1,?2,?3) ON CONFLICT(a) DO UPDATE SET n=n+?3 RETURNING n").bind(is + x.h, x.gun, adet).first();
   if (r.n > SINIR[is]) throw new Red(429, "kota"); return x.h;
 }
 async function grupBul(env, g) { const r = await env.DB.prepare("SELECT * FROM grup WHERE id=? AND bitis>?").bind(metin(g, 8, 40, "g"), Date.now()).first(); if (!r) throw new Red(404, "grup"); return r; }
@@ -108,6 +108,9 @@ export function oneriSec(l, ad, m) {
   return o.sort((x, y) => x.y - y.y || x.i - y.i).filter((x, i, h) => h.findIndex(z => z.b === x.b && z.a === x.a) === i).slice(0, 6).map(({b, a, u, t}) => ({b, a, u, t}));
 }
 
+// Harita karesi: büyüklük 9-12, Avrupa ve Türkiye çevresi (boylam -32..46, enlem 27..72)
+const kareUyar = k => { const m = typeof k === "string" && k.match(/^(9|1[0-2])\/(\d{1,4})\/(\d{1,4})$/); if (!m) return false; const n = 2 ** m[1], x = m[2] / n * 360 - 180, y = Math.atan(Math.sinh(Math.PI * (1 - 2 * m[3] / n))) * 180 / Math.PI; return String(+m[2]) === m[2] && String(+m[3]) === m[3] && x >= -33 && x <= 46 && y >= 27 && y <= 73; };
+
 const IS = {
   // Yazarken öneri: yalnız sokak ve adres. Yazıda bir yer adı geçiyorsa x, y, u, ad o yerindir ve 40 km çevresinde aranır; geçmiyorsa haritamızdaki bütün ülkelerde
   async sokak(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q); await kota(env, istek, "sokak"); const g = {type: "point", coordinates: [s.x, s.y]};
@@ -119,6 +122,12 @@ const IS = {
     let e = adresSec(await sor(s.m + (sec || ad ? ", " + (sec || ad) : "")), s, ad, sec); if (!sec && ad && (!e || e.d < 2 && /\d/.test(s.m))) { const e2 = adresSec(await sor(s.m), s, ad, ""); if (e2 && (!e || e2.d > e.d)) e = e2; }
     if (!e) return {}; if (e.cok && !sec) return {cok: 1};
     return {x: e.k[0], y: e.k[1], t: e.d === 2 ? 1 : 0, u: String(e.a.countryCodeIso2 || "").slice(0, 2), i: e.il.slice(0, 80), ad: [...new Set([e.st + (e.d === 2 ? " " + e.a.houseNumber : ""), e.a.neighborhood, e.il].filter(Boolean))].join(", ").slice(0, 160)}; },
+  // Canlı trafik: k en çok 40 harita karesi, "z/x/y". TomTom Orbis "vector incident tiles" (ayda 200 bin kare ücretsiz; aşılırsa 429 döner, ücret çıkmaz). TomTom'a yalnız kare numarası gider, yanıt hiçbir yere yazılmaz.
+  // Yanıt ikilidir: sırayla her kare için 4 bayt uzunluk ve karenin kendisi; 0xFFFFFFFF o kare alınamadı demektir. Kota kare sayar. Ücretsiz Worker bir istekte en çok 50 dış istek yapar, onun için 40
+  async trafik(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const l = q.k; if (!Array.isArray(l) || !l.length || l.length > 40 || new Set(l).size !== l.length || !l.every(kareUyar)) throw new Red(400, "k"); await kota(env, istek, "trafik", l.length); let red = 0;
+    const p = await Promise.all(l.map(async k => { try { const r = await fetch("https://api.tomtom.com/maps/orbis/traffic/incidents/vector/tile/" + k, {signal: AbortSignal.timeout(15000), headers: {"TomTom-Api-Key": env.TOMTOM, "TomTom-Api-Version": "2"}}); if (r.status === 204) return new Uint8Array(0); if (!r.ok) { red = r.status; return null; } return new Uint8Array(await r.arrayBuffer()); } catch (x) { return null; } }));
+    if (p.every(x => !x)) { if (red === 401 || red === 403) throw new Red(404, "kapali"); throw red === 429 ? new Red(429, "dolu") : new Red(502, "servis"); }
+    const o = new Uint8Array(p.reduce((n, x) => n + 4 + (x ? x.length : 0), 0)), v = new DataView(o.buffer); let i = 0; for (const x of p) { v.setUint32(i, x ? x.length : 0xffffffff); i += 4; if (x) { o.set(x, i); i += x.length; } } return o; },
   // Grup kurar. j: katılma kanıtı, b: şifreli takma ad ve durum, son: gezinin son günü
   async kur(q, env, istek) { const s = bitis(q.son), b = metin(q.b, 20, 600, "b"), j = await ozet(metin(q.j, 20, 80, "j")); await kota(env, istek, "kur"); const g = rast(9), u = rast(6), t = rast(18);
     await env.DB.batch([env.DB.prepare("INSERT INTO grup (id,j,kur,son,bitis) VALUES (?,?,?,?,?)").bind(g, j, u, q.son, s), env.DB.prepare("INSERT INTO uye (g,u,t,b,onay,sira) VALUES (?,?,?,?,1,0)").bind(g, u, await ozet(t), b),
@@ -182,7 +191,7 @@ export default {
       if (!izin) throw new Red(403, "koken"); if (istek.method !== "POST") throw new Red(405, "yontem");
       const ad = yol.replace(/^\/v1\//, ""); if (!Object.hasOwn(IS, ad)) throw new Red(404, "yol");
       const h = await istek.text(); if (h.length > 9000) throw new Red(413, "uzun"); let q; try { q = JSON.parse(h); } catch (x) { throw new Red(400, "json"); } if (!q || typeof q !== "object" || Array.isArray(q)) throw new Red(400, "json");
-      return cevap(await IS[ad](q, env, istek));
+      const o = await IS[ad](q, env, istek); return o instanceof Uint8Array ? new Response(o, {headers: {...b, "content-type": "application/vnd.mapbox-vector-tile"}}) : cevap(o);
     } catch (x) { return x instanceof Red ? cevap({hata: x.message}, x.kod) : cevap({hata: "sunucu"}, 500); }
   },
   async scheduled(olay, env) { await temizle(env); }

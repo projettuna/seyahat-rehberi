@@ -96,6 +96,7 @@ a{color:var(--link);overflow-wrap:anywhere}
     <section>
       <h2 id="yh2">Yurt dışındaki büyükelçilik ve konsolosluklarımız</h2>
       <p class="intro" id="yintro">Ülkeyi ya da şehri yazın. Satıra dokununca o ülkedeki temsilciliklerin resmî sitelerini görürsünüz; adres, telefon ve çalışma saatleri temsilciliğin kendi sitesinde yazar.</p>
+    <p id="ysert" role="note"></p>
     </section>
     <div class="note">
       <b id="ynt">Konsolosluk işlemleri ve randevu</b>
@@ -157,6 +158,8 @@ const YU = {
  zh:{h2:"土耳其驻外大使馆和领事馆", intro:"输入国家或城市。点击一行即可查看土耳其在该国使领馆的官方网站；地址、电话和办公时间请见各使领馆官网。", nt:"领事服务和预约", np:"在国外办理领事业务和预约，请使用土耳其外交部的{a}门户网站。", q:"搜索国家或城市…", qa:"搜索国家或城市", fl:"按类型筛选", T:["大使馆","总领事馆","常驻代表团","其他"], empty:"没有符合搜索条件的使领馆。", cnt:"{u}个国家，{t}个使领馆", srcn:"土耳其外交部 – 驻外机构"},
  ja:{h2:"海外のトルコ大使館・総領事館", intro:"国名か都市名を入力してください。行をタップすると、その国にあるトルコ在外公館の公式サイトが表示されます。住所・電話・受付時間は各公館のサイトに掲載されています。", nt:"領事手続きと予約", np:"海外での領事手続きと予約は、トルコ外務省のポータル {a} で行います。", q:"国や都市を検索…", qa:"国や都市を検索", fl:"種類で絞り込む", T:["大使館","総領事館","政府代表部","その他"], empty:"この検索に一致する公館はありません。", cnt:"{u}か国、{t}公館", srcn:"トルコ外務省 – 在外公館"}
 };
+// GEÇİCİ (25.12.2026): *.mfa.gov.tr sertifikası doldu; yenilenince SERT ve #ysert silinir.
+const SERT = {"tr":"Geçici uyarı (25 Aralık 2026): Türkiye'nin elçilik ve konsolosluk sitelerinin güvenlik sertifikasının süresi doldu; tarayıcınız uyarı verebilir. Uyarı çıkarsa siteyi açmayın, bilgi girmeyin. Dışişleri Bakanlığı'nın sertifikası geçerli sitesi: {a}","en":"Temporary notice (25 December 2026): the security certificate of Türkiye's embassy and consulate websites has expired, so your browser may show a warning. If it does, do not open the site or enter any details. The Ministry of Foreign Affairs site has a valid certificate: {a}","de":"Vorübergehender Hinweis (25. Dezember 2026): Das Sicherheitszertifikat der Websites der türkischen Botschaften und Konsulate ist abgelaufen; Ihr Browser zeigt möglicherweise eine Warnung an. Öffnen Sie die Seite dann nicht und geben Sie keine Daten ein. Die Website des Außenministeriums hat ein gültiges Zertifikat: {a}","fr":"Avis temporaire (25 décembre 2026) : le certificat de sécurité des sites des ambassades et consulats de Türkiye a expiré ; votre navigateur peut afficher un avertissement. Dans ce cas, n’ouvrez pas le site et ne saisissez aucune information. Le site du ministère des Affaires étrangères a un certificat valide : {a}","nl":"Tijdelijke melding (25 december 2026): het beveiligingscertificaat van de websites van de Turkse ambassades en consulaten is verlopen; uw browser kan een waarschuwing tonen. Open de site dan niet en vul geen gegevens in. De website van het ministerie van Buitenlandse Zaken heeft een geldig certificaat: {a}","es":"Aviso temporal (25 de diciembre de 2026): el certificado de seguridad de los sitios web de las embajadas y consulados de Turquía ha caducado; su navegador puede mostrar una advertencia. En ese caso, no abra el sitio ni introduzca datos. El sitio del Ministerio de Asuntos Exteriores tiene un certificado válido: {a}","it":"Avviso temporaneo (25 dicembre 2026): il certificato di sicurezza dei siti delle ambasciate e dei consolati della Turchia è scaduto; il browser può mostrare un avviso. In tal caso non aprite il sito e non inserite dati. Il sito del Ministero degli Affari Esteri ha un certificato valido: {a}","ru":"Временное предупреждение (25 декабря 2026 года): срок действия сертификата безопасности сайтов посольств и консульств Турции истёк; браузер может показать предупреждение. В этом случае не открывайте сайт и не вводите данные. У сайта Министерства иностранных дел сертификат действителен: {a}","ar":"تنبيه مؤقت (25 ديسمبر 2026): انتهت صلاحية شهادة الأمان لمواقع سفارات تركيا وقنصلياتها، وقد يعرض متصفحك تحذيرًا. إذا ظهر التحذير فلا تفتح الموقع ولا تُدخل أي بيانات. موقع وزارة الخارجية شهادته سارية: {a}","zh":"临时提示（2026年12月25日）：土耳其驻外使领馆网站的安全证书已过期，浏览器可能会显示警告。如出现警告，请勿打开该网站，也不要输入任何信息。土耳其外交部网站的证书有效：{a}","ja":"一時的なお知らせ（2026年12月25日）：トルコの大使館・総領事館サイトのセキュリティ証明書の有効期限が切れており、ブラウザに警告が表示されることがあります。警告が出た場合は、サイトを開かず、情報を入力しないでください。トルコ外務省のサイトの証明書は有効です：{a}"};
 let yf = null;
 const yname = u => L==="tr" ? u.ulke : cname(u);
 const mname = m => L==="tr" ? m.ad : ((m.ad_i18n||{})[L] || (m.ad_i18n||{}).en || m.ad);
@@ -165,6 +168,7 @@ function setYD(){
   el.dir = L==="ar"?"rtl":"ltr"; el.lang = L;
   document.getElementById("yh2").textContent = Y.h2;
   document.getElementById("yintro").textContent = Y.intro;
+  document.getElementById("ysert").innerHTML = esc(SERT[L]||SERT.en).replace("{a}", '<a href="https://www.mfa.gov.tr/" target="_blank" rel="noopener" dir="ltr">www.mfa.gov.tr</a>');
   document.getElementById("ynt").textContent = Y.nt;
   document.getElementById("ynp").innerHTML = esc(Y.np).replace("{a}", KP);
   const q = document.getElementById("yq"); q.placeholder = Y.q; q.setAttribute("aria-label", Y.qa);

@@ -29,3 +29,5 @@ Yılda bir iki kez ya da yeni otoyol açılınca yeniden koşulur. `sehir.json`:
 - Süreleri birbirine çok yakın iki yolda TomTom ile farklı yol seçilebilir.
 - Yolun geniş dolandığı yerlerde yakın çevrenin karesi dışında kalan yol görülmez (ör. Oryahovo–Oboga 328 km, doğrusu 264).
 - Yol çalışması listesi yalnız ana ağ yollarını izler.
+- Kışın kapanan dağ geçitleri açık sayılır (ör. Plöcken/Monte Croce, Mauthen–Domegge 87 km; kapalıyken 125).
+- Süresi yakın iki yoldan hızlısı seçilir: İzmir–Edirne İstanbul üzerinden 714 km çıkar, Çanakkale üzerinden 555 km yalnız ~10 dakika uzundur. Kısa yolu kayıran maliyet 340 yolda denendi (25.12.2026), TomTom'a yaklaştırmadı, eklenmedi.

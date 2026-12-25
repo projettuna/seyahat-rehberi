@@ -103,7 +103,7 @@ __SOKAK__
 /* ---- rota ---- */
 // Kıbrıs'ın iki yakası arasındaki kapılar ağda yok: Pire üzerinden dolaşan yol gösterilmez
 const kibris=(a,b)=>a&&b&&(a.u==="KKTC"&&b.u==="CY"||a.u==="CY"&&b.u==="KKTC"),yolYok=()=>{const a=sBul(S.a),b=sBul(S.b);return kibris(a,b)?U.y_kk:a&&b&&atl(a.n)!==atl(b.n)?U.y_at:U.ryok};
-function rotaKur(){const a=sBul(S.a),b=sBul(S.b);if(!a||!b||a===b||kibris(a,b))return null;let r=yolBul(A,skN("a",a),skN("b",b),S.kac);if(!r||!r.ulke.length)r=yolBul(A,a.n,b.n,S.kac);if(!r||!r.ulke.length)return null;r.a=a;r.b=b;ATL=atl(a.n);
+function rotaKur(){const a=sBul(S.a),b=sBul(S.b);if(!a||!b||a===b||kibris(a,b))return null;A.gun=S.tarih;let r=yolBul(A,skN("a",a),skN("b",b),S.kac);if(!r||!r.ulke.length)r=yolBul(A,a.n,b.n,S.kac);if(!r||!r.ulke.length)return null;r.a=a;r.b=b;ATL=atl(a.n);
  // sınırdaki şehirde yolun ilk ya da son birkaç km'si komşuda görünebilir (harita kaba): şehrin kendi ülkesine yazılır
  const ekle=(p,q)=>p.concat(q[0][2]?q:q.slice(1)),kat=(i,j,c)=>{const x=r.ulke[i],y=r.ulke[j];if(!x||!y||x.i===c||y.i!==c||x.km>25)return;y.km+=x.km;y.yol=i<j?ekle(x.yol,y.yol):ekle(y.yol,x.yol);r.ulke.splice(i,1);r.sinir.splice(Math.min(i,j),1)};kat(0,1,a.u);kat(r.ulke.length-1,r.ulke.length-2,b.u);
  // yol şehrin ülkesine hiç girmiyorsa (Belfast–Dundalk, Basel) o ülke şehirden sınıra kadar olan kısa parçayla eklenir: vizesi, vinyeti ve kuralları kaybolmasın
@@ -214,7 +214,7 @@ function iskele(p){let m=12,o="";const k=Math.cos(p[1]*Math.PI/180);if(Math.abs(
 const yuv=k=>nf(k<30?Math.max(1,Math.round(k)):Math.round(k/10)*10);
 const denK=k=>nf(k<9.95?Math.max(1,Math.round(k)):k<100?Math.round(k):Math.round(k/10)*10);
 function ferIc(){const l=gemi();if(R.fi!==P){R.fi=P;l.forEach(f=>{f.a=iskele(f.yol[0]);f.b=iskele(f.yol[f.yol.length-1])})}
- return`<b>${e(U.s_fer)}</b><ul class="y-fer">${l.map(f=>`<li>${e(f.a&&f.b&&f.a!==f.b?d(U.f_km,{a:f.a,b:f.b,k:denK(f.km)}):d(U.f_km0,{k:denK(f.km)}))}${f.bel?`. <strong>${e(U.f_bel)}</strong>`:""}${f.mev?`. <strong>${e(U.f_mev+(+S.tarih.slice(5,7)<6||+S.tarih.slice(5,7)>9?" "+U.f_mevd:""))}</strong>`:""}${f.bk&&S.tarih>=f.bk[0]&&S.tarih<=f.bk[1]?`. <strong>${e(d(U.f_bk,{t:gun(f.bk[0])}))}</strong>`:""}</li>`).join("")}</ul>${l.length>1?`<p>${e(d(U.f_cok,{n:nf(l.length)}))}</p>`:""}<p>${e(U.f_not)}${l.some(f=>f.from===f.to&&f.ek)?" "+e(U.f_ada):""}</p>`}
+ return`<b>${e(U.s_fer)}</b><ul class="y-fer">${l.map(f=>`<li>${e(f.a&&f.b&&f.a!==f.b?d(U.f_km,{a:f.a,b:f.b,k:denK(f.km)}):d(U.f_km0,{k:denK(f.km)}))}${f.bel?`. <strong>${e(U.f_bel)}</strong>`:""}${f.mev?`. <strong>${e(U.f_mev+(+S.tarih.slice(5,7)<6||+S.tarih.slice(5,7)>9?" "+U.f_mevd:""))}</strong>`:""}${f.sz?`. <strong>${e(d(f.sz[1]?U.f_sz:U.f_sz0,{a:gun(f.sz[0]),b:gun(f.sz[1]||f.sz[0])})+(sezonDisi(f.sz,S.tarih)?" "+U.f_mevd:""))}</strong>`:""}${f.bk&&S.tarih>=f.bk[0]&&S.tarih<=f.bk[1]?`. <strong>${e(d(U.f_bk,{t:gun(f.bk[0])}))}</strong>`:""}</li>`).join("")}</ul>${l.length>1?`<p>${e(d(U.f_cok,{n:nf(l.length)}))}</p>`:""}<p>${e(U.f_not)}${l.some(f=>f.from===f.to&&f.ek)?" "+e(U.f_ada):""}</p>`}
 const ferK=()=>{if(!gemi().length)return"";if(!P)yerYukle();return`<div class="y-box" id="y-fer">${ferIc()}</div>`};
 yerBekle.push(()=>{const n=$("y-fer");if(n&&R&&gemi().length)n.innerHTML=ferIc()});
 /* ---- ekranlar ---- */
@@ -237,7 +237,7 @@ h(){const q=liste(),n=q.l.filter(okMi).length,duz=t=>t.replace(/<details><summar
  <h3>${S.pas?e(d(U.hz,{n:nf(n),m:nf(q.l.length)})):e(U.yan)}</h3>${S.pas?"":`<p class="y-lead">${e(U.passec)}</p>`}
  ${q.l.map(x=>`<div class="y-c ${x[1]==="w"?"w":""}"><input type="checkbox" id="ok-${x[0]}" aria-label="${e(x[2])}" data-ok="${x[0]}" data-oz="${oz(x)}" ${okMi(x)?"checked":""}>${x[3]?`<details${x[1]==="w"?" open":""}><summary><b>${e(x[2])}</b></summary><div class="em">${duz(x[3])}</div></details>`:`<div><label for="ok-${x[0]}"><b>${e(x[2])}</b></label></div>`}</div>`).join("")}
  <button type="button" class="y-btn go" data-t="y">${e(U.cik)}</button>${kaynaklar(q.k.concat([V.kv]))}</div>`},
-y(){const i=S.i,x=R.ulke[i],c=x.i,q=u(c),h=q.hz,m=moto(),z=h&&(m?h.m:h.a),v=vin(i),bn=(a,b)=>a?`<div><i>${a}</i>${e(b)}</div>`:"";
+y(){const i=S.i,x=R.ulke[i],c=x.i,q=u(c),h=q.hz,m=moto(),z=h&&(m?h.m:h.a),v=vin(i),bn=(a,b)=>a?`<div><i${(a+"").length>3?' class="uz"':""}>${a}</i>${e(b)}</div>`:"";
  const yk0=`<span class="y-yok">${e(U.yok)}</span>`,al=q.vin?` <a href="${e(q.vin.al)}" target="_blank" rel="noopener">${e(U.resmi)}</a>`:"",mx=m&&q.vin&&q.vin.mx,
   uc=mx?[e(U.y_vinm),q.uc&&q.uc.m?e(q.uc.m):""]:q.vin?[e(v?d(U.y_vin,{g:nf(v.g),p:para(v.f,v.b)}):U.y_vin0),(q.vin.n?e(q.vin.n):"")+al+(q.uc&&q.uc.t?`<p>${e(q.uc.t)}</p>`:"")]:q.uc?[e({yok:U.y_ucyok,gise:U.y_gis,karma:U.y_gis,vinyet:U.y_vin0}[q.uc.tip]||""),e(m&&q.uc.m?q.uc.m:q.uc.t)]:[yk0,""];
  const kp=i?R.kapi[i-1]:null,kpu=kp?kapUc(i).map(k=>{const n=m?k.m:k.a;return sr(e(U.y_gec),n!=null?e(n?para(n,k.b):U.y_ucyok):yk0,e(k.t||k.ad))}).join(""):"";

@@ -2333,7 +2333,6 @@
 "There are vehicle crossings between the north and the south of Cyprus, but we do not calculate this route yet.": "塞浦路斯南北之间有可以开车通过的过境点，但我们暂不计算这条路线。",
 "Our list of stops is incomplete on the islands. An empty list does not mean there are none.": "我们的岛屿停靠点列表不完整。列表为空并不表示那里没有停靠点。",
 "We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.": "里程根据Natural Earth开放道路地图测算，岛屿和摩纳哥根据OpenStreetMap和Overture Maps数据测算，为近似值，不是导航路线。海上里程不计入公里数和油耗。",
-"Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess.": "欧洲和土耳其，约98,000个城市、城镇和村庄，包括可乘汽车渡轮到达的岛屿。不包括冰岛、法罗群岛、马恩岛和海峡群岛。在亚速尔群岛和马德拉，我们显示岛上的道路；没有找到从外部前往那里的汽车渡轮。并非每个国家的每项信息都有；没有资料的地方我们会注明，绝不猜测。",
 "How is the distance calculated if there is a ferry?": "路线中有渡轮时，里程怎么计算？",
 "The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.": "总公里数只包括公路。海上里程单独列出，沿开放地图上的渡轮航线测算；船只的实际航程可能略有不同。我们没有开航日期、票价和车辆规定，请向船公司查询。",
 "Map images come from OpenStreetMap.": "地图图像来自 OpenStreetMap。",
@@ -2398,7 +2397,6 @@
 "Carry proof of insurance. A green card is valid in Jersey if it shows that it applies in Great Britain and Northern Ireland. A UK, Guernsey or Isle of Man policy is enough if it covers Jersey.": "请携带保险证明。绿卡上若注明适用于大不列颠和北爱尔兰，在泽西即有效。英国、根西或马恩岛的保单若涵盖泽西也可以。",
 "Visitors can drive on a valid foreign licence for 12 months from their last entry.": "访客持有效外国驾照，自最近一次入境起可驾车 12 个月。",
 "Non-residents may use a vehicle registered abroad for up to one year without registering it in Jersey.": "非居民可使用在国外登记的车辆，最长一年无需在泽西登记。",
-"Limits are in miles per hour: 25 mph is 40 km/h, 35 mph is 56 km/h. Near schools it is 20 mph, and 15 mph on narrow lanes called Ruettes Tranquilles. Some coastal roads are 25 mph in summer. With a trailer the maximum is 20 mph.": "限速单位为英里/小时：25 mph 为 40 公里/小时，35 mph 为 56 公里/小时。学校附近为 20 mph，名为 Ruettes Tranquilles 的窄路为 15 mph。部分海岸公路夏季为 25 mph。拖挂拖车时最高 20 mph。",
 "Use a parking clock in timed spaces; parking is free.": "在限时车位请使用停车时间盘；停车免费。",
 "Get a permit before you arrive with a motorhome or caravan, and book a listed campsite. Maximum width is 2.31 m; a motorhome may be 9.45 m long.": "驾房车或拖挂房车前来，须在抵达前取得许可并预订指定营地。最大宽度 2.31 米；自行式房车最长 9.45 米。",
 "Cars are banned on the islands of Herm and Sark.": "赫姆岛和萨克岛禁止汽车通行。",
@@ -2408,5 +2406,11 @@
 "First enter where you are driving from and to, then tap Show my route. The group screen will open.": "请先填写出发地和目的地，然后点按“显示路线”，群组页面就会打开。",
 "Keep the screen on while driving": "行车途中保持屏幕常亮",
 "This uses battery, so plug your phone in. If you stay in the same place for 20 minutes, the screen can switch off as usual.": "这会耗电，请给手机充电。如果您在同一地点停留20分钟，屏幕可能会照常熄灭。",
-"Your phone did not allow the screen to stay on. If battery saver mode is on, turn it off and try again.": "手机不允许屏幕保持常亮。如果开启了省电模式，请关闭后重试。"
+"Your phone did not allow the screen to stay on. If battery saver mode is on, turn it off and try again.": "手机不允许屏幕保持常亮。如果开启了省电模式，请关闭后重试。",
+"Europe and Türkiye: about 99,000 cities, towns and villages, including islands you can reach by car ferry. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess.": "欧洲和土耳其，约99,000个城市、城镇和村庄，包括可乘汽车渡轮到达的岛屿。在亚速尔群岛和马德拉，我们显示岛上的道路；没有找到从外部前往那里的汽车渡轮。并非每个国家的每项信息都有；没有资料的地方我们会注明，绝不猜测。",
+"This line does not run in winter. Announced season: {a} – {b}.": "这条航线冬季停航。已公布的运营季：{a} – {b}。",
+"This line does not run in winter. First announced sailing: {a}.": "这条航线冬季停航。已公布的首个航班：{a}。",
+"Mountain roads whose number starts with F are usually closed from mid-September until June or July. They need a four-wheel-drive vehicle, and some have river crossings. We calculate the distance without them. Check umferdin.is to see whether a road is open.": "编号以F开头的山区公路通常从9月中旬关闭至6月或7月。需要四驱车，有些路段还要涉水过河。我们计算距离时不使用这些公路。请在 umferdin.is 查看道路是否开放。",
+"Vaðlaheiðargöng (east of Akureyri), single trip": "Vaðlaheiðargöng（阿克雷里以东），单次通行",
+"Limits are in miles per hour: 25 mph is 40 km/h, 35 mph is 56 km/h. The highest limit on the island is 35. Roads approaching St Peter Port, local centres and schools are signed 25 mph, and The Quay is 20 mph. On the narrow lanes called Ruettes Tranquilles, 15 mph is recommended. Some coastal roads are 25 mph from June to September. With a caravan or two-wheeled trailer the maximum is 20 mph.": "限速单位为英里/小时：25 mph 为 40 公里/小时，35 mph 为 56 公里/小时。岛上最高限速为 35。通往圣彼得港、当地中心和学校的道路标示 25 mph，The Quay 为 20 mph。名为 Ruettes Tranquilles 的窄路建议 15 mph。部分海岸公路在6月至9月为 25 mph。拖挂房车或两轮拖车时最高 20 mph。"
 }

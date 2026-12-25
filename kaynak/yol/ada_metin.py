@@ -13,6 +13,8 @@ U = {'tr': dict(
     y_at="Azor Adaları ve Madeira’ya araba feribotu bulamadık. Ada içindeki yolu görmek için iki yeri de aynı takımadadan seçin.",
     f_mev="Bu hat arabayı yalnız yazın taşır (2026’da haziran–eylül).",
     f_mevd="Seçtiğiniz tarih bu dönemin dışında.",
+    f_sz="Bu hat kışın çalışmaz. Duyurulan sezon: {a} – {b}.",
+    f_sz0="Bu hat kışın çalışmaz. Duyurulan ilk sefer: {a}.",
     f_bk="Bu hattın gemisi {t} tarihinden başlayarak yaklaşık altı hafta bakımda; bu sürede araba taşıyan sefer bulamadık.",
     at_uc="Azor Adaları ve Madeira’da paralı yol yok.",
     at_yak="Azor Adaları ve Madeira’nın kendi tavan fiyatı var, adadaki fiyat farklıdır.",
@@ -31,12 +33,14 @@ U = {'tr': dict(
     y_at="We found no car ferry to the Azores or Madeira. To see the roads on the islands, choose both places in the same archipelago.",
     f_mev="This line takes cars only in summer (June to September in 2026).",
     f_mevd="Your date is outside this period.",
+    f_sz="This line does not run in winter. Announced season: {a} – {b}.",
+    f_sz0="This line does not run in winter. First announced sailing: {a}.",
     f_bk="The ship on this line is in maintenance for about six weeks from {t}; we found no car crossing during that time.",
     at_uc="There are no toll roads in the Azores or Madeira.",
     at_yak="The Azores and Madeira set their own price caps, so prices on the islands differ.",
     m_n1="We measured the distance on the open Natural Earth road map and, for the islands and Monaco, on OpenStreetMap and Overture Maps data. It is approximate and not a route description. The sea crossing is not counted in the kilometres or the fuel.")}
 # "Hangi ülkeler var?" sorusunun cevabı ve feribot sorusu
-ULKE = {'tr': "Avrupa ve Türkiye: yaklaşık 98 bin şehir, ilçe, kasaba ve köy. Araba feribotuyla gidilen adalar da var. İzlanda, Faroe Adaları, Man Adası ve Manş Adaları yok. Azor Adaları ve Madeira’da ada içindeki yolları gösteririz; dışarıdan oraya araba feribotu bulamadık. Her ülkede her bilgi yok; kaydımız olmayan yerde henüz yok yazar, tahmin yazmayız.",
-        'en': "Europe and Türkiye: about 98,000 cities, towns and villages, including islands you can reach by car ferry. Iceland, the Faroe Islands, the Isle of Man and the Channel Islands are not covered. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess."}
+ULKE = {'tr': "Avrupa ve Türkiye: yaklaşık 99 bin şehir, ilçe, kasaba ve köy. Araba feribotuyla gidilen adalar da var. Azor Adaları ve Madeira’da ada içindeki yolları gösteririz; dışarıdan oraya araba feribotu bulamadık. Her ülkede her bilgi yok; kaydımız olmayan yerde henüz yok yazar, tahmin yazmayız.",
+        'en': "Europe and Türkiye: about 99,000 cities, towns and villages, including islands you can reach by car ferry. In the Azores and Madeira we show the roads on the islands; we found no car ferry to them from outside. Not every detail exists for every country; where we have no record it says so, and we never guess."}
 SSS = {'tr': ("Yolda feribot varsa mesafe nasıl hesaplanıyor?", "Toplam kilometre yalnız kara yoludur. Deniz yolunu ayrı yazarız ve açık haritadaki feribot hattından ölçeriz; geminin gerçek yolu biraz farklı olabilir. Sefer günü, fiyat ve araç kuralı kaydımız yok, hattı işleten şirkete sorun."),
        'en': ("How is the distance calculated if there is a ferry?", "The total is the road distance only. We list the sea crossing separately and measure it along the ferry line on the open map; the ship’s actual route may differ slightly. We have no record of sailing days, prices or vehicle rules, so ask the company that runs the line.")}

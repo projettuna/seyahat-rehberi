@@ -1,27 +1,36 @@
 // Yoldayız: internetsiz rota hesabı. Sayfaya olduğu gibi gömülür, testte de kullanılır.
+// yol noktasının üçüncü sayısı 1 ise öncekiyle arası denizdir (feribot), çizgi oradan yeniden başlar; feribot[].from/to: iki yakanın ülkesi
 // yolBul(ag, başlangıç düğümü, bitiş düğümü, kaçınılacak ülkeler) → {km, feribot, ulke:[{i,km,yol:[[x,y]…]}], sinir:[[x,y]…], kenar:[[ağ kenarının sırası, çizim yönünde mi]…]} | null
 function agHazir(A){var n=A.d.length/2,k=[],i;for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
-function yolBul(A,s,t,kac){
+// A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot, hiç kullanılmaz
+// adaEkle: ada.json'u (adalar, Monako, feribotlar) ağın sonuna ekler; ağ değişmiş de ek yenilenmemişse eklemez. A.x[j]: kenar ekten geldi
+function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)return A;A.x=[];A.kap={};(X.kap||[]).forEach(function(j){A.kap[j]=1});X.e.forEach(function(e,j){A.x[A.e.length+j]=1});A.u=A.u.concat(X.u);A.d=A.d.concat(X.d);A.e=A.e.concat(X.e);A.as=X.s||[];A.l=X.l||[];
+  // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
+  var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
+// Önce yalnız ana ağ denenir. Ek ağ, ana ağda yol yoksa ya da karada daha uzun, denizde 30 km'den fazla uzun olmayan (ya da her deniz kilometresi için karada 3 km'den fazla kısaltan) daha iyi bir yol veriyorsa kullanılır: karadan gidilen yolculuk adalar üzerinden geçirilmez
+function yolBul(A,s,t,kac){var a=yolHes(A,s,t,kac,1),b,f=function(o){return o.feribot.reduce(function(m,q){return m+(q.tren?0:q.km)},0)};if(!A.x)return a;b=yolHes(A,s,t,kac);return a&&b?b.w<a.w-1&&b.km<=a.km+10&&(f(b)<=f(a)+30||a.km-b.km>3*(f(b)-f(a)))?b:a:a||b}
+function yolHes(A,s,t,kac,ana){
   if(!A.k)agHazir(A);var n=A.d.length/2,D=new Float64Array(n).fill(1e9),pr=new Int32Array(n).fill(-1),son=new Uint8Array(n),yas={},ul=new Array(n).fill("");
   (kac||[]).forEach(function(c){yas[A.u.indexOf(c)]=1});D[s]=0;
   var H=[[0,s]];
   function it(x){var i=H.push(x)-1;while(i){var p=(i-1)>>1;if(H[p][0]<=H[i][0])break;var y=H[p];H[p]=H[i];H[i]=y;i=p}}
   function cek(){var r=H[0],x=H.pop();if(H.length){H[0]=x;var i=0;for(;;){var a=2*i+1,m=i;if(a<H.length&&H[a][0]<H[m][0])m=a;if(a+1<H.length&&H[a+1][0]<H[m][0])m=a+1;if(m===i)break;var y=H[m];H[m]=H[i];H[i]=y;i=m}}return r}
   while(H.length){var u=cek()[1];if(son[u])continue;son[u]=1;if(u===t)break;
-    A.k[u].forEach(function(j){var e=A.e[j];if(yas[e[3]]&&e[3])return;var v=e[0]===u?e[1]:e[0],c=A.u[e[3]];
-      // otoyol 1, öteki yol 1,35; feribot pahalı; ülke değiştirmek 15 km sayılır
-      var w=e[4]===2?e[2]*2+90:e[4]===3?e[2]+40:e[2]*(e[4]?1.35:1);if(c&&ul[u]&&c!==ul[u])w+=15;
+    A.k[u].forEach(function(j){var e=A.e[j];if(A.kap&&A.kap[j]||yas[e[3]]&&e[3]||ana&&A.x&&A.x[j])return;var v=e[0]===u?e[1]:e[0],c=A.u[e[3]];
+      // otoyol 1, öteki yol 1,35; feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
+      var w=e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(e[4]?1.35:1);if(c&&ul[u]&&c!==ul[u])w+=15;
       if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
   if(D[t]>=1e9)return null;
   var z=[],x=t;while(x!==s){var j=pr[x],e=A.e[j];z.push([e,e[1]===x,j]);x=e[0]===x?e[1]:e[0]}z.reverse();
-  var o={km:0,feribot:[],ulke:[],sinir:[],kenar:z.map(function(q){return[q[2],q[1]]})},su=null;
+  var o={w:D[t],km:0,feribot:[],ulke:[],sinir:[],kenar:z.map(function(q){return[q[2],q[1]]})},su=null,kop=0,bek=[],bir=function(a,b){return a.concat(b[0][2]?b:b.slice(1))};
   z.forEach(function(q){var e=q[0],p=[[A.d[2*e[0]],A.d[2*e[0]+1]]],c=A.u[e[3]],i;for(i=0;i<e[5].length;i+=2){var b=p[p.length-1];p.push([b[0]+e[5][i],b[1]+e[5][i+1]])}
     p.push([A.d[2*e[1]],A.d[2*e[1]+1]]);if(!q[1])p.reverse();p=p.map(function(a){return[a[0]/100,a[1]/100]});
-    if(e[4]>=2){o.feribot.push({km:e[2],yol:p,tren:e[4]===3,from:su&&su.i});return}
+    if(e[4]>=2){var f={km:e[2],yol:p,tren:e[4]===3,bel:e[4]===5,from:su&&su.i,ek:!!(A.x&&A.x[q[2]])};o.feribot.push(f);bek.push(f);kop=1;return}
+    if(kop&&e[4]<2){p[0]=[p[0][0],p[0][1],1];kop=0;bek.forEach(function(f){f.to=c});bek=[]}
     o.km+=e[2];if(!su||su.i!==c){if(su)o.sinir.push(p[0]);su={i:c,km:0,yol:[]};o.ulke.push(su)}
-    su.km+=e[2];su.yol=su.yol.concat(su.yol.length?p.slice(1):p)});
+    su.km+=e[2];su.yol=su.yol.length?bir(su.yol,p):p});
   // sınır boyunca giden yolun komşuya girip çıkan kısa parçaları (en çok 10 km) aynı ülkeye yazılır
-  for(var i=1;i<o.ulke.length-1;i++)if(o.ulke[i].km<=10&&o.ulke[i-1].i===o.ulke[i+1].i){var a=o.ulke[i-1],b=o.ulke[i],d=o.ulke[i+1];a.km+=b.km+d.km;a.yol=a.yol.concat(b.yol.slice(1),d.yol.slice(1));o.ulke.splice(i,2);o.sinir.splice(i-1,2);i--}
+  for(var i=1;i<o.ulke.length-1;i++)if(o.ulke[i].km<=10&&o.ulke[i-1].i===o.ulke[i+1].i){var a=o.ulke[i-1],b=o.ulke[i],d=o.ulke[i+1];a.km+=b.km+d.km;a.yol=bir(bir(a.yol,b.yol),d.yol);o.ulke.splice(i,2);o.sinir.splice(i-1,2);i--}
   return o}
 // yakinYol: noktaya (derece*100) o ülkedeki en yakın yol → {km, j: kenar, t: kenardaki yeri 0-1, p: izdüşüm, s: kaçıncı parça}
 function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),en=null,m=1e18;
@@ -36,7 +45,7 @@ function yakinYol(A,x,y,u,suz){var c=A.u.indexOf(u),k=Math.cos(y*Math.PI/18000),
 // v: en yakın yol körfezin ya da boğazın karşısındaysa listede yazan, aynı kara parçasındaki yol noktası
 function bagla(A,x,y,u,v){if(!A.k)agHazir(A);var q=yakinYol(A,v?v[0]:x,v?v[1]:y,u);if(!q||q.km>(v?3:110))return-1;if(v)q.km=Math.hypot((x-v[0])*Math.cos(y*Math.PI/18000),y-v[1])*1.112;var e=A.e[q.j],g=A.g[q.j],uz=function(g){var r=0;for(var i=2;i<g.length;i+=2)r+=Math.hypot((g[i]-g[i-2])*Math.cos(g[i-1]*Math.PI/18000),g[i+1]-g[i-1]);return r},
     fark=function(g){var o=[];for(var i=2;i<g.length-2;i+=2)o.push(g[i]-g[i-2],g[i+1]-g[i-1]);return o},
-    dug=function(a,b){A.d.push(a,b);A.k.push([]);return A.d.length/2-1},ken=function(e){var j=A.e.push(e)-1;A.k[e[0]].push(j);A.k[e[1]].push(j)},
+    dug=function(a,b){A.d.push(a,b);A.k.push([]);return A.d.length/2-1},ken=function(e){var j=A.e.push(e)-1;if(A.x&&A.x[q.j])A.x[j]=1;A.k[e[0]].push(j);A.k[e[1]].push(j)},
     g1=g.slice(0,q.s).concat(q.p),g2=q.p.concat(g.slice(q.s)),a=uz(g1),b=uz(g2),o=a+b?a/(a+b):0,m=dug(q.p[0],q.p[1]),z=e[6]||[q.j,0,1],zo=z[1]+(z[2]-z[1])*o;
   ken([e[0],m,e[2]*o,e[3],e[4],fark(g1),[z[0],z[1],zo]]);ken([m,e[1],e[2]*(1-o),e[3],e[4],fark(g2),[z[0],zo,z[2]]]);
   if(q.km<.3)return m;var n=dug(x,y);ken([m,n,q.km*(v?1.4:1.25),e[3],1,[]]);return n}

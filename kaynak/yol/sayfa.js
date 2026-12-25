@@ -218,7 +218,7 @@ a(){const c=R.ulke[S.i].i,a=u(c).ac||[];return`<div class="y-p"><h2>${e(d(U.a_ba
  ${(C.u[c]||[]).length?`<h3>${e(U.a_soz)}</h3>${C.u[c].map(k=>`<p class="y-soz" lang="${k}" dir="ltr">${e(C.d[k])}</p>`).join("")}<p class="y-lead">${e(U.a_soz2)}</p>`:""}
  <h3>${e(U.a_ner)}</h3><div id="y-yer" aria-live="polite">${yer&&yer.t?`<p class="y-soz" dir="ltr">${yer.t}</p>`:yerHata?`<p>${e(yerHata)}</p>`:""}</div><button type="button" class="y-btn" data-a="yer">${e(U.a_koor)}</button><p class="y-lead y-kuc">${e(U.gps)}</p>
  ${u(c).yy?`<h3>${e(U.y_yard)}</h3>${u(c).yy.map(y=>`<div class="y-t"><a class="n" dir="ltr" href="tel:${e(y[0].replace(/\s/g,""))}">${e(y[0])}</a>${e(y[1])}</div>`).join("")}`:""}
- <button type="button" class="y-btn" data-a="kapa">${e(U.kapat)}</button><p class="y-lead y-kuc">${e(U.a_yan)}</p>${kaynaklar([u(c).ak])}</div>`}};
+ <button type="button" class="y-btn sil" data-r="kal">${e(U.r_kal)}</button><button type="button" class="y-btn" data-a="kapa">${e(U.kapat)}</button><p class="y-lead y-kuc">${e(U.a_yan)}</p>${kaynaklar([u(c).ak])}</div>`}};
 const alk=a=>{const n=m=>a.b==="g/l"?d(U.gl,{n:nf(m,Math.abs(m*10-Math.round(m*10))>.01?2:1)}):nf(m,1)+" "+a.b,g=moto()&&a.m!=null?a.m:a.g;return(g===0?U.alk0:n(g))+(a.y!=null&&a.y!==g?", "+d(U.alky,{n:a.y===0?U.alk0:n(a.y)}):"")};
 const paraAd=k=>{if(!k)return"";let n=k;try{n=dp?dp.of(k):k}catch(x){}return n+" ("+k+")"};
 const para3=y=>lt3(y.f,y.b)+"/L";
@@ -229,24 +229,26 @@ function sinir(i){const a=R.ulke[i].i,b=R.ulke[i+1].i,ic=sch(a)&&sch(b),k=R.kapi
  else{g+=S.pas?kt(vize(b)):`<div class="y-box w"><b>${e(U.s_pas)}</b><p>${e(U.s_pas2)}</p></div>`;g+=`<div class="y-t"><b>${e(U.s_el)}</b><em>${e(U.s_el2)}${S.otur?" "+e(U.s_el3):""}</em></div>`;
   const z=S.pas&&vz(S.pas,"DE")||{};if(sch(b)&&S.pas&&!sch(S.pas)&&!S.otur&&z.d!=="s")g+=`<div class="y-t"><b>${e(U.s_ees)}</b><em>${e(U.s_ees2)}</em></div>`}
  const bk=SRV&&!ic?bekleme(i):"",sr=bk&&G.sira&&G.sira.y===b&&bk.indexOf('data-g="gec"')>0;return`<h3>${e(d(U.s_bas,{u:ad(b)}))}</h3>${bk}${g}<div class="y-t"><b>${e(U.d_kisa)}</b><em>${e(depo(a,b))}</em></div>${sr?"":`<button type="button" class="y-btn go" data-i="${i+1}">${e(d(U.s_gec,{u:ad(b)}))}</button>`}`}
+__DURAK__
 /* ---- internetsiz kayıt: sayfa, betikleri, yazı tipleri ve veriler ayrı bir önbellekte (sw.js "vt-yol" adını silmez) ---- */
 const netKutu=()=>hazir===2?`<b>${e(U.n_ok)}</b><p>${e(U.n_ok2)}</p><details><summary>${e(U.n_iph)}</summary><p>${e(U.n_iph2)}</p></details>`:hazir===1?`<b>${e(U.n_bek)}</b>`:`<b>${e(U.n_yok)}</b><p>${e(U.n_yok2)}</p><button type="button" class="y-btn" data-a="kaydet">${e(U.n_btn)}</button>`;
 function netYaz(){const n=$("y-net");if(n){n.innerHTML=netKutu();n.className="y-box"+(hazir===2?" ok":"")}}
 function kaydet(){if(!("caches"in window)||!("serviceWorker"in navigator)){hazir=0;netYaz();return Promise.resolve()}if(hazir===1)return Promise.resolve();hazir=1;netYaz();
- const s={};[location.pathname].concat(DOSYA,YERD,Object.keys(V.u).map(c=>"/bayrak/"+c.toLowerCase()+".svg")).forEach(x=>s[x]=1);
+ const s={},DD=durakDosya(R||rotaKur());[location.pathname].concat(DOSYA,YERD,DD,Object.keys(V.u).map(c=>"/bayrak/"+c.toLowerCase()+".svg")).forEach(x=>s[x]=1);
  document.querySelectorAll("script[src],link[rel=stylesheet],link[rel=icon],link[rel=manifest]").forEach(x=>{const h=x.src||x.href;if(h.indexOf(location.origin)===0)s[h.slice(location.origin.length)]=1});
  try{performance.getEntriesByType("resource").forEach(x=>{if(x.name.indexOf(location.origin+"/")===0&&!/\/(uyarilar\.json|pdf\/|sw\.js)/.test(x.name))s[x.name.slice(location.origin.length)]=1})}catch(x){}
- const zor=[location.pathname].concat(DOSYA);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>0);
+ const zor=[location.pathname].concat(DOSYA,DD);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>0);
  return navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(()=>navigator.serviceWorker.ready).then(()=>caches.open("vt-yol")).then(k=>Promise.all(Object.keys(s).map(x=>fetch(x,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return k.put(x,r)}).catch(()=>k.match(x).then(m=>{if(!m&&zor.indexOf(x)>=0)throw 1})))))
+  .then(()=>caches.open("vt-yol")).then(k=>k.keys().then(l=>Promise.all(l.map(q=>{const y=new URL(q.url).pathname;return y.indexOf(DY)===0&&DD.indexOf(y)<0?k.delete(q):0}))))
   .then(()=>{hazir=2;try{localStorage.setItem("vt-yol-net",yerelGun())}catch(x){}netYaz()}).catch(()=>{hazir=0;netYaz()})}
-function netBak(){if(!("caches"in window))return Promise.resolve();return caches.open("vt-yol").then(k=>Promise.all([location.pathname].concat(DOSYA).map(x=>k.match(x)))).then(r=>{hazir=r.every(Boolean)?2:0}).catch(()=>{hazir=0})}
+function netBak(){if(!("caches"in window))return Promise.resolve();return caches.open("vt-yol").then(k=>Promise.all([location.pathname].concat(DOSYA,S.git?durakDosya(rotaKur()):[]).map(x=>k.match(x)))).then(r=>{hazir=r.every(Boolean)?2:0}).catch(()=>{hazir=0})}
 /* ---- çerçeve ---- */
 function ciz(){if(!R)return;S.i=Math.min(S.i,R.ulke.length-1);$("y-bas").textContent=R.a.ad+" – "+R.b.ad;$("y-alt").textContent=[S.pas?d(U.pasp,{u:ad(S.pas)}):"",moto()?U.mot:U.oto].filter(Boolean).join(VR);
- $("y-m").innerHTML=E[acil?"a":S.t]()+(kayitYok?`<p class="y-p y-lead">${e(U.kyok)}</p>`:"");$("y-acil").hidden=!!acil;
- $("y-tb").innerHTML=[["h",U.t_h],["y",U.t_y],["m",U.t_m]].concat(SRV?[["g",U.t_g+(gBekle()?" ("+nf(gBekle())+")":"")]]:[]).map(t=>`<button type="button" data-t="${t[0]}" ${!acil&&S.t===t[0]?'aria-current="page"':""}>${e(t[1])}</button>`).join("");sakla()}
+ $("y-m").innerHTML=E[acil===2?"k":acil?"a":S.t]()+(kayitYok?`<p class="y-p y-lead">${e(U.kyok)}</p>`:"");$("y-acil").hidden=!!acil;
+ $("y-tb").innerHTML=[["h",U.t_h],["y",U.t_y],["r",U.t_r],["m",U.t_m]].concat(SRV?[["g",U.t_g+(gBekle()?" ("+nf(gBekle())+")":"")]]:[]).map(t=>`<button type="button" data-t="${t[0]}" ${!acil&&S.t===t[0]?'aria-current="page"':""}>${e(t[1])}</button>`).join("");sakla()}
 function okYenile(){const k=yolKim();if(S.okk!==k){S.ok={};S.okk=k}}
 const ust=()=>{$("y-kay").scrollTop=0};
-function ac(){R=rotaKur();if(!R)return false;if(S.i>=R.ulke.length)S.i=0;acil=0;okYenile();ciz();if(!yd.open){yd.showModal();if(SRV)setTimeout(()=>grupTur(1),0);if(!acikMi())try{history.pushState({vtYol:1},"")}catch(x){}}ust();devam();return true}
+function ac(){R=rotaKur();if(!R)return false;durakYukle();if(S.i>=R.ulke.length)S.i=0;acil=0;okYenile();ciz();if(!yd.open){yd.showModal();if(SRV)setTimeout(()=>grupTur(1),0);if(!acikMi())try{history.pushState({vtYol:1},"")}catch(x){}}ust();devam();return true}
 const acikMi=()=>!!(history.state&&history.state.vtYol);
 function kapat(){if(yd.open)yd.close()}
 // geri tuşu ekranı kapatır, yenileyince aynı yerde açılır (adrese # eklenmez: site bilmediği #adresleri yönlendirir)
@@ -260,7 +262,7 @@ function ulkeBul(q){const px=q[0]*100,py=q[1]*100,kc=Math.cos(q[1]*Math.PI/180),
  const s=Object.keys(m).filter(c=>c!==ic).sort((a,b)=>m[a]-m[b]);if(!ic&&s.length&&m[s[0]]<=15)ic=s.shift();return{c:ic,y:ic?s.filter(c=>m[c]<=3):[]}}
 yd.addEventListener("click",x=>{const b=x.target.closest("button");if(!b)return;const q=b.dataset;let t=0;
  if(q.g){gTik(q);return}if(UYR&&q.u){uyTik(q);return}if(q.t){S.t=q.t;acil=0;t=1;kMsj=null;if(SRV&&q.t==="g")grupTur(1)}else if(q.i){kMsj=null;S.i=+q.i;S.t="y";t=1}else if(q.yak){S.yak=+q.yak}
- else if(q.kac){const c=q.kac,o=S.kac.slice();S.kac=o.indexOf(c)>=0?o.filter(k=>k!==c):o.concat(c);const r=rotaKur();if(!r){S.kac=o;$("y-kacm").textContent=d(U.kacyok,{u:ad(c)});return}const es=R.km;R=r;S.i=0;S.km=0;okYenile();ciz();const y=$("y-kacm");if(y)y.textContent=d(U.kacok,{k:nf(Math.round(R.km/10)*10),n:nf(R.ulke.length),f:new Intl.NumberFormat(LG,{signDisplay:"exceptZero"}).format(Math.round((R.km-es)/10)*10)});return}
+ else if(q.kac){const c=q.kac,o=S.kac.slice();S.kac=o.indexOf(c)>=0?o.filter(k=>k!==c):o.concat(c);const r=rotaKur();if(!r){S.kac=o;$("y-kacm").textContent=d(U.kacyok,{u:ad(c)});return}const es=R.km;R=r;S.i=0;S.km=0;okYenile();durakYukle();kaydet();ciz();const y=$("y-kacm");if(y)y.textContent=d(U.kacok,{k:nf(Math.round(R.km/10)*10),n:nf(R.ulke.length),f:new Intl.NumberFormat(LG,{signDisplay:"exceptZero"}).format(Math.round((R.km-es)/10)*10)});return}
  else if(q.a==="acil"){acil=1;t=1}else if(q.a==="kapa"){acil=0;t=1}else if(q.a==="cik"){kapat();return}else if(q.a==="kaydet"){kaydet();return}else if(q.a==="nere"){nerede();return}
  else if(q.a==="yer"){if(!navigator.geolocation){yerHata=U.kvyok;ciz();return}b.textContent=U.ariyor;navigator.geolocation.getCurrentPosition(p=>{yer={p:[p.coords.longitude,p.coords.latitude],t:p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)};yerHata="";if(acil)ciz()},()=>{yerHata=U.kvhata;if(acil)ciz()},{enableHighAccuracy:true,timeout:15000});return}
  else return;ciz();if(t)ust();if(q.yak)yd.querySelector(`[data-yak="${q.yak}"]`).focus({preventScroll:true})});

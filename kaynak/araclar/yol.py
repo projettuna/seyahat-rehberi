@@ -72,12 +72,12 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", "Europe and Türkiye: about 90,000 cities, towns and villages. Not every detail exists for every country; where we have no record it says so, and we never guess."),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
 for l in ('tr', 'en'):
-    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]
+    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['sss'].append(DM.SSS[l])
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 T = tum(T)
 
@@ -201,6 +201,8 @@ def kapi(l):
         r.append(o)
     return r
 
+# yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar)
+DURAK = oku('veri/yol/durak/liste.json')['d']
 def vize():
     """Pasaport → ağdaki ülkelerin vize durumu; biçim vize-harita.json ile aynı."""
     r = {}
@@ -222,13 +224,14 @@ for l in D11:
     x = KGI['dd-arac-belge']; ek.append(dict(id='tr-gr', b=x['ad'] if l == 'tr' else iki(l, {'tr': x['ad'], 'en': x['ad_en']}), t=e(iki(l, x['aciklama'])), k=kk(l, x['kaynak'], x['kontrol']), pl=['TR'], gir='GR'))
     V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
-             u={c: ulke(l, c) for c in AG})
+             u={c: ulke(l, c) for c in AG},
+             dk=dict(k=DURAK, m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, sol=['GB', 'IE', 'MT', 'CY']))
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
-JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '')
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read())
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):

@@ -17,3 +17,5 @@ jobs:
           YOL_EE_KEY: ${{ secrets.YOL_EE_KEY }}
           YOL_AT_ADRES: ${{ secrets.YOL_AT_ADRES }}
           YOL_SE_KEY: ${{ secrets.YOL_SE_KEY }}
+          YOL_LV_CALISMA_KEY: ${{ secrets.YOL_LV_CALISMA_KEY }}
+          YOL_LV_KAPANIS_KEY: ${{ secrets.YOL_LV_KAPANIS_KEY }}

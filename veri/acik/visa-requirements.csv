@@ -77,7 +77,7 @@ AD,ID,visa_on_arrival,,,,,ID,2026-12-06
 AD,IE,visa_free,,,,,IE,2026-12-22
 AD,IL,electronic_authorisation,90,,,,IL,2026-12-22
 AD,IN,e_visa,,,,,IN,2026-12-22
-AD,IQ,e_visa,60,,,,IQ,2026-12-22
+AD,IQ,e_visa,30,,,,IQ,2026-12-25
 AD,IR,visa_required,,,,,IR,2026-12-23
 AD,IS,visa_free,90,180,,,schengen,2026-12-24
 AD,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -269,7 +269,7 @@ AE,ID,visa_on_arrival,,,,,ID,2026-12-06
 AE,IE,visa_free,,,,,IE,2026-12-22
 AE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 AE,IN,e_visa,,,,,IN,2026-12-22
-AE,IQ,e_visa,60,,,,IQ,2026-12-22
+AE,IQ,e_visa,30,,,,IQ,2026-12-25
 AE,IR,visa_free,15,,,,IR,2026-12-23
 AE,IS,visa_free,90,180,,,schengen,2026-12-24
 AE,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -463,7 +463,7 @@ AF,ID,visa_required,,,,,ID,2026-12-06
 AF,IE,visa_required,,,,,IE,2026-12-22
 AF,IL,visa_required,,,,,IL,2026-12-22
 AF,IN,visa_required,,,,,IN,2026-12-22
-AF,IQ,e_visa,60,,,,IQ,2026-12-22
+AF,IQ,e_visa,30,,,,IQ,2026-12-25
 AF,IR,visa_required,,,,,IR,2026-12-23
 AF,IS,visa_required,,,,,schengen,2026-12-24
 AF,IT,visa_required,,,,,schengen,2026-12-24
@@ -657,7 +657,7 @@ AG,ID,e_visa,60,,,,ID,2026-12-06
 AG,IE,visa_free,,,,,IE,2026-12-22
 AG,IL,visa_required,,,,,IL,2026-12-22
 AG,IN,e_visa,,,,,IN,2026-12-22
-AG,IQ,e_visa,60,,,,IQ,2026-12-22
+AG,IQ,e_visa,30,,,,IQ,2026-12-25
 AG,IR,visa_required,,,,,IR,2026-12-23
 AG,IS,visa_free,90,180,,,schengen,2026-12-24
 AG,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -928,7 +928,7 @@ AL,ID,visa_on_arrival,,,,,ID,2026-12-06
 AL,IE,visa_required,,,,,IE,2026-12-22
 AL,IL,electronic_authorisation,90,,,,IL,2026-12-22
 AL,IN,e_visa,,,,,IN,2026-12-22
-AL,IQ,e_visa,60,,,,IQ,2026-12-22
+AL,IQ,e_visa,30,,,,IQ,2026-12-25
 AL,IR,visa_required,,,,,IR,2026-12-23
 AL,IS,visa_free,90,180,,,schengen,2026-12-24
 AL,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -1127,7 +1127,7 @@ AM,ID,visa_on_arrival,,,,,ID,2026-12-06
 AM,IE,visa_required,,,,,IE,2026-12-22
 AM,IL,visa_required,,,,,IL,2026-12-22
 AM,IN,e_visa,,,,,IN,2026-12-22
-AM,IQ,e_visa,60,,,,IQ,2026-12-22
+AM,IQ,e_visa,30,,,,IQ,2026-12-25
 AM,IR,visa_free,,,,,IR,2026-12-23
 AM,IS,visa_required,,,,,schengen,2026-12-24
 AM,IT,visa_required,,,,,schengen,2026-12-24
@@ -1326,7 +1326,7 @@ AO,ID,e_visa,60,,,,ID,2026-12-06
 AO,IE,visa_required,,,,,IE,2026-12-22
 AO,IL,visa_required,,,,,IL,2026-12-22
 AO,IN,e_visa,,,,,IN,2026-12-22
-AO,IQ,e_visa,60,,,,IQ,2026-12-22
+AO,IQ,e_visa,30,,,,IQ,2026-12-25
 AO,IR,visa_required,,,,,IR,2026-12-23
 AO,IS,visa_required,,,,,schengen,2026-12-24
 AO,IT,visa_required,,,,,schengen,2026-12-24
@@ -1526,7 +1526,7 @@ AR,ID,visa_on_arrival,,,,,ID,2026-12-06
 AR,IE,visa_free,,,,,IE,2026-12-22
 AR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 AR,IN,e_visa,,,,,IN,2026-12-22
-AR,IQ,e_visa,60,,,,IQ,2026-12-22
+AR,IQ,e_visa,30,,,,IQ,2026-12-25
 AR,IR,visa_required,,,,,IR,2026-12-23
 AR,IS,visa_free,90,180,,,schengen,2026-12-24
 AR,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -1726,7 +1726,7 @@ AT,ID,visa_on_arrival,,,,,ID,2026-12-06
 AT,IE,visa_free,,,,,IE,2026-12-22
 AT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 AT,IN,e_visa,,,,,IN,2026-12-22
-AT,IQ,e_visa,60,,,,IQ,2026-12-22
+AT,IQ,e_visa,30,,,,IQ,2026-12-25
 AT,IR,visa_required,,,,,IR,2026-12-23
 AT,IS,free_movement,,,,,schengen,2026-12-24
 AT,IT,free_movement,,,,,schengen,2026-12-24
@@ -1925,7 +1925,7 @@ AU,ID,visa_on_arrival,,,,,ID,2026-12-06
 AU,IE,visa_free,,,,,IE,2026-12-22
 AU,IL,electronic_authorisation,90,,,,IL,2026-12-22
 AU,IN,e_visa,,,,,IN,2026-12-22
-AU,IQ,e_visa,60,,,,IQ,2026-12-22
+AU,IQ,e_visa,30,,,,IQ,2026-12-25
 AU,IR,visa_required,,,,,IR,2026-12-23
 AU,IS,visa_free,90,180,,,schengen,2026-12-24
 AU,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -2126,7 +2126,7 @@ AZ,ID,visa_on_arrival,,,,,ID,2026-12-06
 AZ,IE,visa_required,,,,,IE,2026-12-22
 AZ,IL,visa_required,,,,,IL,2026-12-22
 AZ,IN,e_visa,,,,,IN,2026-12-22
-AZ,IQ,e_visa,60,,,,IQ,2026-12-22
+AZ,IQ,e_visa,30,,,,IQ,2026-12-25
 AZ,IR,visa_free,,,,,IR,2026-12-23
 AZ,IS,visa_required,,,,,schengen,2026-12-24
 AZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -2134,7 +2134,7 @@ AZ,JM,visa_on_arrival,,,,,JM,2026-12-06
 AZ,JO,visa_on_arrival,,,,,JO,2026-12-22
 AZ,JP,visa_required,,,,,JP,2026-11-29
 AZ,KE,electronic_authorisation,,,,,KE,2026-12-06
-AZ,KG,visa_free,,,,,KG,2026-12-22
+AZ,KG,visa_free,90,,,,KG,2026-12-22
 AZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
 AZ,KI,visa_required,,,,,KI,2026-12-23
 AZ,KN,e_visa,,,,,KN,2026-12-22
@@ -2325,7 +2325,7 @@ BA,ID,visa_on_arrival,,,,,ID,2026-12-06
 BA,IE,visa_required,,,,,IE,2026-12-22
 BA,IL,visa_required,,,,,IL,2026-12-22
 BA,IN,e_visa,,,,,IN,2026-12-22
-BA,IQ,e_visa,60,,,,IQ,2026-12-22
+BA,IQ,e_visa,30,,,,IQ,2026-12-25
 BA,IR,visa_free,15,,,,IR,2026-12-23
 BA,IS,visa_free,90,180,,,schengen,2026-12-24
 BA,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -2517,7 +2517,7 @@ BB,ID,e_visa,60,,,,ID,2026-12-06
 BB,IE,visa_free,,,,,IE,2026-12-22
 BB,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BB,IN,e_visa,,,,,IN,2026-12-22
-BB,IQ,e_visa,60,,,,IQ,2026-12-22
+BB,IQ,e_visa,30,,,,IQ,2026-12-25
 BB,IR,visa_required,,,,,IR,2026-12-23
 BB,IS,visa_free,90,180,,,schengen,2026-12-24
 BB,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -2716,7 +2716,7 @@ BD,ID,e_visa,60,,,,ID,2026-12-06
 BD,IE,visa_required,,,,,IE,2026-12-22
 BD,IL,visa_required,,,,,IL,2026-12-22
 BD,IN,e_visa,,,,,IN,2026-12-22
-BD,IQ,e_visa,60,,,,IQ,2026-12-22
+BD,IQ,e_visa,30,,,,IQ,2026-12-25
 BD,IR,visa_required,,,,,IR,2026-12-23
 BD,IS,visa_required,,,,,schengen,2026-12-24
 BD,IT,visa_required,,,,,schengen,2026-12-24
@@ -2913,7 +2913,7 @@ BE,ID,visa_on_arrival,,,,,ID,2026-12-06
 BE,IE,visa_free,,,,,IE,2026-12-22
 BE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BE,IN,e_visa,,,,,IN,2026-12-22
-BE,IQ,e_visa,60,,,,IQ,2026-12-22
+BE,IQ,e_visa,30,,,,IQ,2026-12-25
 BE,IR,visa_required,,,,,IR,2026-12-23
 BE,IS,free_movement,,,,,schengen,2026-12-24
 BE,IT,free_movement,,,,,schengen,2026-12-24
@@ -3110,7 +3110,7 @@ BF,ID,e_visa,60,,,,ID,2026-12-06
 BF,IE,visa_required,,,,,IE,2026-12-22
 BF,IL,visa_required,,,,,IL,2026-12-22
 BF,IN,visa_required,,,,,IN,2026-12-22
-BF,IQ,e_visa,60,,,,IQ,2026-12-22
+BF,IQ,e_visa,30,,,,IQ,2026-12-25
 BF,IR,visa_required,,,,,IR,2026-12-23
 BF,IS,visa_required,,,,,schengen,2026-12-24
 BF,IT,visa_required,,,,,schengen,2026-12-24
@@ -3308,7 +3308,7 @@ BG,ID,visa_on_arrival,,,,,ID,2026-12-06
 BG,IE,visa_free,,,,,IE,2026-12-22
 BG,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BG,IN,e_visa,,,,,IN,2026-12-22
-BG,IQ,e_visa,60,,,,IQ,2026-12-22
+BG,IQ,e_visa,30,,,,IQ,2026-12-25
 BG,IR,visa_required,,,,,IR,2026-12-23
 BG,IS,free_movement,,,,,schengen,2026-12-24
 BG,IT,free_movement,,,,,schengen,2026-12-24
@@ -3511,7 +3511,7 @@ BH,ID,visa_on_arrival,,,,,ID,2026-12-06
 BH,IE,visa_required,,,,,IE,2026-12-22
 BH,IL,visa_required,,,,,IL,2026-12-22
 BH,IN,e_visa,,,,,IN,2026-12-22
-BH,IQ,e_visa,60,,,,IQ,2026-12-22
+BH,IQ,e_visa,30,,,,IQ,2026-12-25
 BH,IR,visa_free,15,,,,IR,2026-12-23
 BH,IS,visa_required,,,,,schengen,2026-12-24
 BH,IT,visa_required,,,,,schengen,2026-12-24
@@ -3709,7 +3709,7 @@ BI,ID,e_visa,60,,,,ID,2026-12-06
 BI,IE,visa_required,,,,,IE,2026-12-22
 BI,IL,visa_required,,,,,IL,2026-12-22
 BI,IN,e_visa,,,,,IN,2026-12-22
-BI,IQ,e_visa,60,,,,IQ,2026-12-22
+BI,IQ,e_visa,30,,,,IQ,2026-12-25
 BI,IR,visa_required,,,,,IR,2026-12-23
 BI,IS,visa_required,,,,,schengen,2026-12-24
 BI,IT,visa_required,,,,,schengen,2026-12-24
@@ -3902,7 +3902,7 @@ BJ,ID,e_visa,60,,,,ID,2026-12-06
 BJ,IE,visa_required,,,,,IE,2026-12-22
 BJ,IL,visa_required,,,,,IL,2026-12-22
 BJ,IN,e_visa,,,,,IN,2026-12-22
-BJ,IQ,e_visa,60,,,,IQ,2026-12-22
+BJ,IQ,e_visa,30,,,,IQ,2026-12-25
 BJ,IR,visa_required,,,,,IR,2026-12-23
 BJ,IS,visa_required,,,,,schengen,2026-12-24
 BJ,IT,visa_required,,,,,schengen,2026-12-24
@@ -4177,7 +4177,7 @@ BN,ID,visa_free,30,,,,ID,2026-12-06
 BN,IE,visa_free,,,,,IE,2026-12-22
 BN,IL,visa_required,,,,,IL,2026-12-22
 BN,IN,e_visa,,,,,IN,2026-12-22
-BN,IQ,e_visa,60,,,,IQ,2026-12-22
+BN,IQ,e_visa,30,,,,IQ,2026-12-25
 BN,IR,visa_free,15,,,,IR,2026-12-23
 BN,IS,visa_free,90,180,,,schengen,2026-12-24
 BN,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -4376,7 +4376,7 @@ BO,ID,e_visa,60,,,,ID,2026-12-06
 BO,IE,visa_required,,,,,IE,2026-12-22
 BO,IL,visa_required,,,,,IL,2026-12-22
 BO,IN,e_visa,,,,,IN,2026-12-22
-BO,IQ,e_visa,60,,,,IQ,2026-12-22
+BO,IQ,e_visa,30,,,,IQ,2026-12-25
 BO,IR,visa_free,,,,,IR,2026-12-23
 BO,IS,visa_required,,,,,schengen,2026-12-24
 BO,IT,visa_required,,,,,schengen,2026-12-24
@@ -4577,7 +4577,7 @@ BR,ID,visa_free,30,,,,ID,2026-12-06
 BR,IE,visa_free,,,,,IE,2026-12-22
 BR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BR,IN,e_visa,,,,,IN,2026-12-22
-BR,IQ,e_visa,60,,,,IQ,2026-12-22
+BR,IQ,e_visa,30,,,,IQ,2026-12-25
 BR,IR,visa_free,15,,,,IR,2026-12-23
 BR,IS,visa_free,90,180,,,schengen,2026-12-24
 BR,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -4774,7 +4774,7 @@ BS,ID,e_visa,60,,,,ID,2026-12-06
 BS,IE,visa_free,,,,,IE,2026-12-22
 BS,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BS,IN,e_visa,,,,,IN,2026-12-22
-BS,IQ,e_visa,60,,,,IQ,2026-12-22
+BS,IQ,e_visa,30,,,,IQ,2026-12-25
 BS,IR,visa_required,,,,,IR,2026-12-23
 BS,IS,visa_free,90,180,,,schengen,2026-12-24
 BS,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -4973,7 +4973,7 @@ BT,ID,e_visa,60,,,,ID,2026-12-06
 BT,IE,visa_required,,,,,IE,2026-12-22
 BT,IL,visa_required,,,,,IL,2026-12-22
 BT,IN,visa_free,,,,,IN,2026-12-22
-BT,IQ,e_visa,60,,,,IQ,2026-12-22
+BT,IQ,e_visa,30,,,,IQ,2026-12-25
 BT,IR,visa_required,,,,,IR,2026-12-23
 BT,IS,visa_required,,,,,schengen,2026-12-24
 BT,IT,visa_required,,,,,schengen,2026-12-24
@@ -5171,7 +5171,7 @@ BW,ID,e_visa,60,,,,ID,2026-12-06
 BW,IE,visa_required,,,,,IE,2026-12-22
 BW,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BW,IN,e_visa,,,,,IN,2026-12-22
-BW,IQ,e_visa,60,,,,IQ,2026-12-22
+BW,IQ,e_visa,30,,,,IQ,2026-12-25
 BW,IR,visa_required,,,,,IR,2026-12-23
 BW,IS,visa_required,,,,,schengen,2026-12-24
 BW,IT,visa_required,,,,,schengen,2026-12-24
@@ -5372,7 +5372,7 @@ BY,ID,visa_free,30,,,,ID,2026-12-06
 BY,IE,visa_required,,,,,IE,2026-12-22
 BY,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BY,IN,e_visa,,,,,IN,2026-12-22
-BY,IQ,e_visa,60,,,,IQ,2026-12-22
+BY,IQ,e_visa,30,,,,IQ,2026-12-25
 BY,IR,visa_free,15,,,,IR,2026-12-23
 BY,IS,visa_required,,,,,schengen,2026-12-24
 BY,IT,visa_required,,,,,schengen,2026-12-24
@@ -5568,7 +5568,7 @@ BZ,ID,e_visa,60,,,,ID,2026-12-06
 BZ,IE,visa_free,,,,,IE,2026-12-22
 BZ,IL,electronic_authorisation,90,,,,IL,2026-12-22
 BZ,IN,e_visa,,,,,IN,2026-12-22
-BZ,IQ,e_visa,60,,,,IQ,2026-12-22
+BZ,IQ,e_visa,30,,,,IQ,2026-12-25
 BZ,IR,visa_required,,,,,IR,2026-12-23
 BZ,IS,visa_required,,,,,schengen,2026-12-24
 BZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -5772,7 +5772,7 @@ CA,ID,visa_on_arrival,,,,,ID,2026-12-06
 CA,IE,visa_free,,,,,IE,2026-12-22
 CA,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CA,IN,e_visa,,,,,IN,2026-12-22
-CA,IQ,e_visa,60,,,,IQ,2026-12-22
+CA,IQ,e_visa,30,,,,IQ,2026-12-25
 CA,IR,visa_required,,,,,IR,2026-12-23
 CA,IS,visa_free,90,180,,,schengen,2026-12-24
 CA,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -5979,7 +5979,7 @@ CD,ID,e_visa,60,,,,ID,2026-12-06
 CD,IE,visa_required,,,,,IE,2026-12-22
 CD,IL,visa_required,,,,,IL,2026-12-22
 CD,IN,visa_required,,,,,IN,2026-12-22
-CD,IQ,e_visa,60,,,,IQ,2026-12-22
+CD,IQ,e_visa,30,,,,IQ,2026-12-25
 CD,IR,visa_required,,,,,IR,2026-12-23
 CD,IS,visa_required,,,,,schengen,2026-12-24
 CD,IT,visa_required,,,,,schengen,2026-12-24
@@ -6175,7 +6175,7 @@ CF,ID,e_visa,60,,,,ID,2026-12-06
 CF,IE,visa_required,,,,,IE,2026-12-22
 CF,IL,visa_required,,,,,IL,2026-12-22
 CF,IN,visa_required,,,,,IN,2026-12-22
-CF,IQ,e_visa,60,,,,IQ,2026-12-22
+CF,IQ,e_visa,30,,,,IQ,2026-12-25
 CF,IR,visa_required,,,,,IR,2026-12-23
 CF,IS,visa_required,,,,,schengen,2026-12-24
 CF,IT,visa_required,,,,,schengen,2026-12-24
@@ -6372,7 +6372,7 @@ CG,ID,e_visa,60,,,,ID,2026-12-06
 CG,IE,visa_required,,,,,IE,2026-12-22
 CG,IL,visa_required,,,,,IL,2026-12-22
 CG,IN,visa_required,,,,,IN,2026-12-22
-CG,IQ,e_visa,60,,,,IQ,2026-12-22
+CG,IQ,e_visa,30,,,,IQ,2026-12-25
 CG,IR,visa_required,,,,,IR,2026-12-23
 CG,IS,visa_required,,,,,schengen,2026-12-24
 CG,IT,visa_required,,,,,schengen,2026-12-24
@@ -6568,7 +6568,7 @@ CH,ID,visa_on_arrival,,,,,ID,2026-12-06
 CH,IE,visa_free,,,,,IE,2026-12-22
 CH,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CH,IN,e_visa,,,,,IN,2026-12-22
-CH,IQ,e_visa,60,,,,IQ,2026-12-22
+CH,IQ,e_visa,30,,,,IQ,2026-12-25
 CH,IR,visa_required,,,,,IR,2026-12-23
 CH,IS,free_movement,,,,,schengen,2026-12-24
 CH,IT,free_movement,,,,,schengen,2026-12-24
@@ -6767,7 +6767,7 @@ CI,ID,e_visa,60,,,,ID,2026-12-06
 CI,IE,visa_required,,,,,IE,2026-12-22
 CI,IL,visa_required,,,,,IL,2026-12-22
 CI,IN,e_visa,,,,,IN,2026-12-22
-CI,IQ,e_visa,60,,,,IQ,2026-12-22
+CI,IQ,e_visa,30,,,,IQ,2026-12-25
 CI,IR,visa_required,,,,,IR,2026-12-23
 CI,IS,visa_required,,,,,schengen,2026-12-24
 CI,IT,visa_required,,,,,schengen,2026-12-24
@@ -6965,7 +6965,7 @@ CL,ID,visa_on_arrival,,,,,ID,2026-12-06
 CL,IE,visa_free,,,,,IE,2026-12-22
 CL,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CL,IN,e_visa,,,,,IN,2026-12-22
-CL,IQ,e_visa,60,,,,IQ,2026-12-22
+CL,IQ,e_visa,30,,,,IQ,2026-12-25
 CL,IR,visa_required,,,,,IR,2026-12-23
 CL,IS,visa_free,90,180,,,schengen,2026-12-24
 CL,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -7161,7 +7161,7 @@ CM,ID,e_visa,60,,,,ID,2026-12-06
 CM,IE,visa_required,,,,,IE,2026-12-22
 CM,IL,visa_required,,,,,IL,2026-12-22
 CM,IN,e_visa,,,,,IN,2026-12-22
-CM,IQ,e_visa,60,,,,IQ,2026-12-22
+CM,IQ,e_visa,30,,,,IQ,2026-12-25
 CM,IR,visa_required,,,,,IR,2026-12-23
 CM,IS,visa_required,,,,,schengen,2026-12-24
 CM,IT,visa_required,,,,,schengen,2026-12-24
@@ -7355,7 +7355,7 @@ CN,ID,visa_on_arrival,,,,,ID,2026-12-06
 CN,IE,visa_required,,,,,IE,2026-12-22
 CN,IL,visa_required,,,,,IL,2026-12-22
 CN,IN,visa_required,,,,,IN,2026-12-22
-CN,IQ,e_visa,60,,,,IQ,2026-12-22
+CN,IQ,e_visa,30,,,,IQ,2026-12-25
 CN,IR,visa_free,21,,,,IR,2026-12-23
 CN,IS,visa_required,,,,,schengen,2026-12-24
 CN,IT,visa_required,,,,,schengen,2026-12-24
@@ -7554,7 +7554,7 @@ CO,ID,visa_free,30,,,,ID,2026-12-06
 CO,IE,visa_required,,,,,IE,2026-12-22
 CO,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CO,IN,e_visa,,,,,IN,2026-12-22
-CO,IQ,e_visa,60,,,,IQ,2026-12-22
+CO,IQ,e_visa,30,,,,IQ,2026-12-25
 CO,IR,visa_required,,,,,IR,2026-12-23
 CO,IS,visa_free,90,180,,,schengen,2026-12-24
 CO,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -7754,7 +7754,7 @@ CR,ID,e_visa,60,,,,ID,2026-12-06
 CR,IE,visa_free,,,,,IE,2026-12-22
 CR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CR,IN,e_visa,,,,,IN,2026-12-22
-CR,IQ,e_visa,60,,,,IQ,2026-12-22
+CR,IQ,e_visa,30,,,,IQ,2026-12-25
 CR,IR,visa_required,,,,,IR,2026-12-23
 CR,IS,visa_free,90,180,,,schengen,2026-12-24
 CR,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -7951,7 +7951,7 @@ CU,ID,e_visa,60,,,,ID,2026-12-06
 CU,IE,visa_required,,,,,IE,2026-12-22
 CU,IL,visa_required,,,,,IL,2026-12-22
 CU,IN,e_visa,,,,,IN,2026-12-22
-CU,IQ,e_visa,60,,,,IQ,2026-12-22
+CU,IQ,e_visa,30,,,,IQ,2026-12-25
 CU,IR,visa_free,15,,,,IR,2026-12-23
 CU,IS,visa_required,,,,,schengen,2026-12-24
 CU,IT,visa_required,,,,,schengen,2026-12-24
@@ -8148,7 +8148,7 @@ CV,ID,e_visa,60,,,,ID,2026-12-06
 CV,IE,visa_required,,,,,IE,2026-12-22
 CV,IL,visa_required,,,,,IL,2026-12-22
 CV,IN,e_visa,,,,,IN,2026-12-22
-CV,IQ,e_visa,60,,,,IQ,2026-12-22
+CV,IQ,e_visa,30,,,,IQ,2026-12-25
 CV,IR,visa_required,,,,,IR,2026-12-23
 CV,IS,visa_required,,,,,schengen,2026-12-24
 CV,IT,visa_required,,,,,schengen,2026-12-24
@@ -8348,7 +8348,7 @@ CY,ID,visa_on_arrival,,,,,ID,2026-12-06
 CY,IE,visa_free,,,,,IE,2026-12-22
 CY,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CY,IN,e_visa,,,,,IN,2026-12-22
-CY,IQ,e_visa,60,,,,IQ,2026-12-22
+CY,IQ,e_visa,30,,,,IQ,2026-12-25
 CY,IR,visa_required,,,,,IR,2026-12-23
 CY,IS,free_movement,,,,,schengen,2026-12-24
 CY,IT,free_movement,,,,,schengen,2026-12-24
@@ -8550,7 +8550,7 @@ CZ,ID,visa_on_arrival,,,,,ID,2026-12-06
 CZ,IE,visa_free,,,,,IE,2026-12-22
 CZ,IL,electronic_authorisation,90,,,,IL,2026-12-22
 CZ,IN,e_visa,,,,,IN,2026-12-22
-CZ,IQ,e_visa,60,,,,IQ,2026-12-22
+CZ,IQ,e_visa,30,,,,IQ,2026-12-25
 CZ,IR,visa_required,,,,,IR,2026-12-23
 CZ,IS,free_movement,,,,,schengen,2026-12-24
 CZ,IT,free_movement,,,,,schengen,2026-12-24
@@ -8758,7 +8758,7 @@ DE,ID,visa_on_arrival,,,,,ID,2026-12-06
 DE,IE,visa_free,,,,,IE,2026-12-22
 DE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 DE,IN,e_visa,,,,,IN,2026-12-22
-DE,IQ,e_visa,60,,,,IQ,2026-12-22
+DE,IQ,e_visa,30,,,,IQ,2026-12-25
 DE,IR,visa_required,,,,,IR,2026-12-23
 DE,IS,free_movement,,,,,schengen,2026-12-24
 DE,IT,free_movement,,,,,schengen,2026-12-24
@@ -8959,7 +8959,7 @@ DJ,ID,e_visa,60,,,,ID,2026-12-06
 DJ,IE,visa_required,,,,,IE,2026-12-22
 DJ,IL,visa_required,,,,,IL,2026-12-22
 DJ,IN,e_visa,,,,,IN,2026-12-22
-DJ,IQ,e_visa,60,,,,IQ,2026-12-22
+DJ,IQ,e_visa,30,,,,IQ,2026-12-25
 DJ,IR,visa_required,,,,,IR,2026-12-23
 DJ,IS,visa_required,,,,,schengen,2026-12-24
 DJ,IT,visa_required,,,,,schengen,2026-12-24
@@ -9162,7 +9162,7 @@ DK,ID,visa_on_arrival,,,,,ID,2026-12-06
 DK,IE,visa_free,,,,,IE,2026-12-22
 DK,IL,electronic_authorisation,90,,,,IL,2026-12-22
 DK,IN,e_visa,,,,,IN,2026-12-22
-DK,IQ,e_visa,60,,,,IQ,2026-12-22
+DK,IQ,e_visa,30,,,,IQ,2026-12-25
 DK,IR,visa_required,,,,,IR,2026-12-23
 DK,IS,free_movement,,,,,schengen,2026-12-24
 DK,IT,free_movement,,,,,schengen,2026-12-24
@@ -9364,7 +9364,7 @@ DM,ID,e_visa,60,,,,ID,2026-12-06
 DM,IE,visa_required,,,,,IE,2026-12-22
 DM,IL,electronic_authorisation,90,,,,IL,2026-12-22
 DM,IN,e_visa,,,,,IN,2026-12-22
-DM,IQ,e_visa,60,,,,IQ,2026-12-22
+DM,IQ,e_visa,30,,,,IQ,2026-12-25
 DM,IR,visa_required,,,,,IR,2026-12-23
 DM,IS,visa_free,90,180,,,schengen,2026-12-24
 DM,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -9562,7 +9562,7 @@ DO,ID,e_visa,60,,,,ID,2026-12-06
 DO,IE,visa_required,,,,,IE,2026-12-22
 DO,IL,electronic_authorisation,90,,,,IL,2026-12-22
 DO,IN,e_visa,,,,,IN,2026-12-22
-DO,IQ,e_visa,60,,,,IQ,2026-12-22
+DO,IQ,e_visa,30,,,,IQ,2026-12-25
 DO,IR,visa_required,,,,,IR,2026-12-23
 DO,IS,visa_required,,,,,schengen,2026-12-24
 DO,IT,visa_required,,,,,schengen,2026-12-24
@@ -9758,7 +9758,7 @@ DZ,ID,e_visa,60,,,,ID,2026-12-06
 DZ,IE,visa_required,,,,,IE,2026-12-22
 DZ,IL,visa_required,,,,,IL,2026-12-22
 DZ,IN,visa_required,,,,,IN,2026-12-22
-DZ,IQ,e_visa,60,,,,IQ,2026-12-22
+DZ,IQ,e_visa,30,,,,IQ,2026-12-25
 DZ,IR,visa_required,,,,,IR,2026-12-23
 DZ,IS,visa_required,,,,,schengen,2026-12-24
 DZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -9953,7 +9953,7 @@ EC,ID,visa_on_arrival,,,,,ID,2026-12-06
 EC,IE,visa_required,,,,,IE,2026-12-22
 EC,IL,electronic_authorisation,90,,,,IL,2026-12-22
 EC,IN,e_visa,,,,,IN,2026-12-22
-EC,IQ,e_visa,60,,,,IQ,2026-12-22
+EC,IQ,e_visa,30,,,,IQ,2026-12-25
 EC,IR,visa_required,,,,,IR,2026-12-23
 EC,IS,visa_required,,,,,schengen,2026-12-24
 EC,IT,visa_required,,,,,schengen,2026-12-24
@@ -10157,7 +10157,7 @@ EE,ID,visa_on_arrival,,,,,ID,2026-12-06
 EE,IE,visa_free,,,,,IE,2026-12-22
 EE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 EE,IN,e_visa,,,,,IN,2026-12-22
-EE,IQ,e_visa,60,,,,IQ,2026-12-22
+EE,IQ,e_visa,30,,,,IQ,2026-12-25
 EE,IR,visa_required,,,,,IR,2026-12-23
 EE,IS,free_movement,,,,,schengen,2026-12-24
 EE,IT,free_movement,,,,,schengen,2026-12-24
@@ -10554,7 +10554,7 @@ ER,ID,e_visa,60,,,,ID,2026-12-06
 ER,IE,visa_required,,,,,IE,2026-12-22
 ER,IL,visa_required,,,,,IL,2026-12-22
 ER,IN,e_visa,,,,,IN,2026-12-22
-ER,IQ,e_visa,60,,,,IQ,2026-12-22
+ER,IQ,e_visa,30,,,,IQ,2026-12-25
 ER,IR,visa_required,,,,,IR,2026-12-23
 ER,IS,visa_required,,,,,schengen,2026-12-24
 ER,IT,visa_required,,,,,schengen,2026-12-24
@@ -10758,7 +10758,7 @@ ES,ID,visa_on_arrival,,,,,ID,2026-12-06
 ES,IE,visa_free,,,,,IE,2026-12-22
 ES,IL,electronic_authorisation,90,,,,IL,2026-12-22
 ES,IN,e_visa,,,,,IN,2026-12-22
-ES,IQ,e_visa,60,,,,IQ,2026-12-22
+ES,IQ,e_visa,30,,,,IQ,2026-12-25
 ES,IR,visa_required,,,,,IR,2026-12-23
 ES,IS,free_movement,,,,,schengen,2026-12-24
 ES,IT,free_movement,,,,,schengen,2026-12-24
@@ -10960,7 +10960,7 @@ ET,ID,e_visa,60,,,,ID,2026-12-06
 ET,IE,visa_required,,,,,IE,2026-12-22
 ET,IL,visa_required,,,,,IL,2026-12-22
 ET,IN,visa_required,,,,,IN,2026-12-22
-ET,IQ,e_visa,60,,,,IQ,2026-12-22
+ET,IQ,e_visa,30,,,,IQ,2026-12-25
 ET,IR,visa_required,,,,,IR,2026-12-23
 ET,IS,visa_required,,,,,schengen,2026-12-24
 ET,IT,visa_required,,,,,schengen,2026-12-24
@@ -11160,7 +11160,7 @@ FI,ID,visa_on_arrival,,,,,ID,2026-12-06
 FI,IE,visa_free,,,,,IE,2026-12-22
 FI,IL,electronic_authorisation,90,,,,IL,2026-12-22
 FI,IN,e_visa,,,,,IN,2026-12-22
-FI,IQ,e_visa,60,,,,IQ,2026-12-22
+FI,IQ,e_visa,30,,,,IQ,2026-12-25
 FI,IR,visa_required,,,,,IR,2026-12-23
 FI,IS,free_movement,,,,,schengen,2026-12-24
 FI,IT,free_movement,,,,,schengen,2026-12-24
@@ -11356,7 +11356,7 @@ FJ,ID,e_visa,60,,,,ID,2026-12-06
 FJ,IE,visa_free,,,,,IE,2026-12-22
 FJ,IL,electronic_authorisation,90,,,,IL,2026-12-22
 FJ,IN,e_visa,,,,,IN,2026-12-22
-FJ,IQ,e_visa,60,,,,IQ,2026-12-22
+FJ,IQ,e_visa,30,,,,IQ,2026-12-25
 FJ,IR,visa_required,,,,,IR,2026-12-23
 FJ,IS,visa_required,,,,,schengen,2026-12-24
 FJ,IT,visa_required,,,,,schengen,2026-12-24
@@ -11621,7 +11621,7 @@ FM,ID,e_visa,60,,,,ID,2026-12-06
 FM,IE,visa_required,,,,,IE,2026-12-22
 FM,IL,electronic_authorisation,90,,,,IL,2026-12-22
 FM,IN,e_visa,,,,,IN,2026-12-22
-FM,IQ,e_visa,60,,,,IQ,2026-12-22
+FM,IQ,e_visa,30,,,,IQ,2026-12-25
 FM,IR,visa_required,,,,,IR,2026-12-23
 FM,IS,visa_free,90,180,,,schengen,2026-12-24
 FM,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -11825,7 +11825,7 @@ FR,ID,visa_on_arrival,,,,,ID,2026-12-06
 FR,IE,visa_free,,,,,IE,2026-12-22
 FR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 FR,IN,e_visa,,,,,IN,2026-12-22
-FR,IQ,e_visa,60,,,,IQ,2026-12-22
+FR,IQ,e_visa,30,,,,IQ,2026-12-25
 FR,IR,visa_required,,,,,IR,2026-12-23
 FR,IS,free_movement,,,,,schengen,2026-12-24
 FR,IT,free_movement,,,,,schengen,2026-12-24
@@ -12026,7 +12026,7 @@ GA,ID,e_visa,60,,,,ID,2026-12-06
 GA,IE,visa_required,,,,,IE,2026-12-22
 GA,IL,visa_required,,,,,IL,2026-12-22
 GA,IN,e_visa,,,,,IN,2026-12-22
-GA,IQ,e_visa,60,,,,IQ,2026-12-22
+GA,IQ,e_visa,30,,,,IQ,2026-12-25
 GA,IR,visa_required,,,,,IR,2026-12-23
 GA,IS,visa_required,,,,,schengen,2026-12-24
 GA,IT,visa_required,,,,,schengen,2026-12-24
@@ -12227,7 +12227,7 @@ GB,ID,visa_on_arrival,,,,,ID,2026-12-06
 GB,IE,visa_free,,,,,IE,2026-12-22
 GB,IL,electronic_authorisation,90,,,,IL,2026-12-22
 GB,IN,e_visa,,,,,IN,2026-12-22
-GB,IQ,e_visa,60,,,,IQ,2026-12-22
+GB,IQ,e_visa,30,,,,IQ,2026-12-25
 GB,IR,visa_required,,,,,IR,2026-12-23
 GB,IS,visa_free,90,180,,,schengen,2026-12-24
 GB,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -12428,7 +12428,7 @@ GD,ID,e_visa,60,,,,ID,2026-12-06
 GD,IE,visa_free,,,,,IE,2026-12-22
 GD,IL,electronic_authorisation,90,,,,IL,2026-12-22
 GD,IN,e_visa,,,,,IN,2026-12-22
-GD,IQ,e_visa,60,,,,IQ,2026-12-22
+GD,IQ,e_visa,30,,,,IQ,2026-12-25
 GD,IR,visa_required,,,,,IR,2026-12-23
 GD,IS,visa_free,90,180,,,schengen,2026-12-24
 GD,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -12628,7 +12628,7 @@ GE,ID,e_visa,60,,,,ID,2026-12-06
 GE,IE,visa_required,,,,,IE,2026-12-22
 GE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 GE,IN,e_visa,,,,,IN,2026-12-22
-GE,IQ,e_visa,60,,,,IQ,2026-12-22
+GE,IQ,e_visa,30,,,,IQ,2026-12-25
 GE,IR,visa_free,,,,,IR,2026-12-23
 GE,IS,visa_free,90,180,,,schengen,2026-12-24
 GE,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -12822,7 +12822,7 @@ GH,ID,e_visa,60,,,,ID,2026-12-06
 GH,IE,visa_required,,,,,IE,2026-12-22
 GH,IL,visa_required,,,,,IL,2026-12-22
 GH,IN,e_visa,,,,,IN,2026-12-22
-GH,IQ,e_visa,60,,,,IQ,2026-12-22
+GH,IQ,e_visa,30,,,,IQ,2026-12-25
 GH,IR,visa_required,,,,,IR,2026-12-23
 GH,IS,visa_required,,,,,schengen,2026-12-24
 GH,IT,visa_required,,,,,schengen,2026-12-24
@@ -13086,7 +13086,7 @@ GM,ID,e_visa,60,,,,ID,2026-12-06
 GM,IE,visa_required,,,,,IE,2026-12-22
 GM,IL,visa_required,,,,,IL,2026-12-22
 GM,IN,e_visa,,,,,IN,2026-12-22
-GM,IQ,e_visa,60,,,,IQ,2026-12-22
+GM,IQ,e_visa,30,,,,IQ,2026-12-25
 GM,IR,visa_required,,,,,IR,2026-12-23
 GM,IS,visa_required,,,,,schengen,2026-12-24
 GM,IT,visa_required,,,,,schengen,2026-12-24
@@ -13283,7 +13283,7 @@ GN,ID,e_visa,60,,,,ID,2026-12-06
 GN,IE,visa_required,,,,,IE,2026-12-22
 GN,IL,visa_required,,,,,IL,2026-12-22
 GN,IN,e_visa,,,,,IN,2026-12-22
-GN,IQ,e_visa,60,,,,IQ,2026-12-22
+GN,IQ,e_visa,30,,,,IQ,2026-12-25
 GN,IR,visa_required,,,,,IR,2026-12-23
 GN,IS,visa_required,,,,,schengen,2026-12-24
 GN,IT,visa_required,,,,,schengen,2026-12-24
@@ -13479,7 +13479,7 @@ GQ,ID,e_visa,60,,,,ID,2026-12-06
 GQ,IE,visa_required,,,,,IE,2026-12-22
 GQ,IL,visa_required,,,,,IL,2026-12-22
 GQ,IN,e_visa,,,,,IN,2026-12-22
-GQ,IQ,e_visa,60,,,,IQ,2026-12-22
+GQ,IQ,e_visa,30,,,,IQ,2026-12-25
 GQ,IR,visa_required,,,,,IR,2026-12-23
 GQ,IS,visa_required,,,,,schengen,2026-12-24
 GQ,IT,visa_required,,,,,schengen,2026-12-24
@@ -13679,7 +13679,7 @@ GR,ID,visa_on_arrival,,,,,ID,2026-12-06
 GR,IE,visa_free,,,,,IE,2026-12-22
 GR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 GR,IN,e_visa,,,,,IN,2026-12-22
-GR,IQ,e_visa,60,,,,IQ,2026-12-22
+GR,IQ,e_visa,30,,,,IQ,2026-12-25
 GR,IR,visa_required,,,,,IR,2026-12-23
 GR,IS,free_movement,,,,,schengen,2026-12-24
 GR,IT,free_movement,,,,,schengen,2026-12-24
@@ -13876,7 +13876,7 @@ GT,ID,visa_on_arrival,,,,,ID,2026-12-06
 GT,IE,visa_free,,,,,IE,2026-12-22
 GT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 GT,IN,e_visa,,,,,IN,2026-12-22
-GT,IQ,e_visa,60,,,,IQ,2026-12-22
+GT,IQ,e_visa,30,,,,IQ,2026-12-25
 GT,IR,visa_required,,,,,IR,2026-12-23
 GT,IS,visa_free,90,180,,,schengen,2026-12-24
 GT,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -14074,7 +14074,7 @@ GW,ID,e_visa,60,,,,ID,2026-12-06
 GW,IE,visa_required,,,,,IE,2026-12-22
 GW,IL,visa_required,,,,,IL,2026-12-22
 GW,IN,visa_required,,,,,IN,2026-12-22
-GW,IQ,e_visa,60,,,,IQ,2026-12-22
+GW,IQ,e_visa,30,,,,IQ,2026-12-25
 GW,IR,visa_required,,,,,IR,2026-12-23
 GW,IS,visa_required,,,,,schengen,2026-12-24
 GW,IT,visa_required,,,,,schengen,2026-12-24
@@ -14270,7 +14270,7 @@ GY,ID,e_visa,60,,,,ID,2026-12-06
 GY,IE,visa_free,,,,,IE,2026-12-22
 GY,IL,visa_required,,,,,IL,2026-12-22
 GY,IN,e_visa,,,,,IN,2026-12-22
-GY,IQ,e_visa,60,,,,IQ,2026-12-22
+GY,IQ,e_visa,30,,,,IQ,2026-12-25
 GY,IR,visa_required,,,,,IR,2026-12-23
 GY,IS,visa_required,,,,,schengen,2026-12-24
 GY,IT,visa_required,,,,,schengen,2026-12-24
@@ -14599,7 +14599,7 @@ HN,ID,e_visa,60,,,,ID,2026-12-06
 HN,IE,visa_required,,,,,IE,2026-12-22
 HN,IL,electronic_authorisation,90,,,,IL,2026-12-22
 HN,IN,e_visa,,,,,IN,2026-12-22
-HN,IQ,e_visa,60,,,,IQ,2026-12-22
+HN,IQ,e_visa,30,,,,IQ,2026-12-25
 HN,IR,visa_required,,,,,IR,2026-12-23
 HN,IS,visa_free,90,180,,,schengen,2026-12-24
 HN,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -14796,7 +14796,7 @@ HR,ID,visa_on_arrival,,,,,ID,2026-12-06
 HR,IE,visa_free,,,,,IE,2026-12-22
 HR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 HR,IN,e_visa,,,,,IN,2026-12-22
-HR,IQ,e_visa,60,,,,IQ,2026-12-22
+HR,IQ,e_visa,30,,,,IQ,2026-12-25
 HR,IR,visa_free,15,,,,IR,2026-12-23
 HR,IS,free_movement,,,,,schengen,2026-12-24
 HR,IT,free_movement,,,,,schengen,2026-12-24
@@ -14988,7 +14988,7 @@ HT,ID,e_visa,60,,,,ID,2026-12-06
 HT,IE,visa_required,,,,,IE,2026-12-22
 HT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 HT,IN,e_visa,,,,,IN,2026-12-22
-HT,IQ,e_visa,60,,,,IQ,2026-12-22
+HT,IQ,e_visa,30,,,,IQ,2026-12-25
 HT,IR,visa_required,,,,,IR,2026-12-23
 HT,IS,visa_required,,,,,schengen,2026-12-24
 HT,IT,visa_required,,,,,schengen,2026-12-24
@@ -15185,7 +15185,7 @@ HU,ID,visa_on_arrival,,,,,ID,2026-12-06
 HU,IE,visa_free,,,,,IE,2026-12-22
 HU,IL,electronic_authorisation,90,,,,IL,2026-12-22
 HU,IN,e_visa,,,,,IN,2026-12-22
-HU,IQ,e_visa,60,,,,IQ,2026-12-22
+HU,IQ,e_visa,30,,,,IQ,2026-12-25
 HU,IR,visa_required,,,,,IR,2026-12-23
 HU,IS,free_movement,,,,,schengen,2026-12-24
 HU,IT,free_movement,,,,,schengen,2026-12-24
@@ -15383,7 +15383,7 @@ ID,HU,visa_required,,,,,schengen,2026-12-24
 ID,IE,visa_required,,,,,IE,2026-12-22
 ID,IL,visa_required,,,,,IL,2026-12-22
 ID,IN,e_visa,,,,,IN,2026-12-22
-ID,IQ,e_visa,60,,,,IQ,2026-12-22
+ID,IQ,e_visa,30,,,,IQ,2026-12-25
 ID,IR,visa_free,15,,,,IR,2026-12-23
 ID,IS,visa_required,,,,,schengen,2026-12-24
 ID,IT,visa_required,,,,,schengen,2026-12-24
@@ -15579,7 +15579,7 @@ IE,HU,free_movement,,,,,schengen,2026-12-24
 IE,ID,visa_on_arrival,,,,,ID,2026-12-06
 IE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 IE,IN,e_visa,,,,,IN,2026-12-22
-IE,IQ,e_visa,60,,,,IQ,2026-12-22
+IE,IQ,e_visa,30,,,,IQ,2026-12-25
 IE,IR,visa_required,,,,,IR,2026-12-23
 IE,IS,free_movement,,,,,schengen,2026-12-24
 IE,IT,free_movement,,,,,schengen,2026-12-24
@@ -15964,7 +15964,7 @@ IN,HU,visa_required,,,,,schengen,2026-12-24
 IN,ID,visa_on_arrival,,,,,ID,2026-12-06
 IN,IE,visa_required,,,,,IE,2026-12-22
 IN,IL,visa_required,,,,,IL,2026-12-22
-IN,IQ,e_visa,60,,,,IQ,2026-12-22
+IN,IQ,e_visa,30,,,,IQ,2026-12-25
 IN,IR,visa_required,,,,,IR,2026-12-23
 IN,IS,visa_required,,,,,schengen,2026-12-24
 IN,IT,visa_required,,,,,schengen,2026-12-24
@@ -16553,7 +16553,7 @@ IS,ID,visa_on_arrival,,,,,ID,2026-12-06
 IS,IE,visa_free,,,,,IE,2026-12-22
 IS,IL,electronic_authorisation,90,,,,IL,2026-12-22
 IS,IN,e_visa,,,,,IN,2026-12-22
-IS,IQ,e_visa,60,,,,IQ,2026-12-22
+IS,IQ,e_visa,30,,,,IQ,2026-12-25
 IS,IR,visa_required,,,,,IR,2026-12-23
 IS,IT,free_movement,,,,,schengen,2026-12-24
 IS,JM,visa_free,90,,,,JM,2026-12-06
@@ -16755,7 +16755,7 @@ IT,ID,visa_on_arrival,,,,,ID,2026-12-06
 IT,IE,visa_free,,,,,IE,2026-12-22
 IT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 IT,IN,e_visa,,,,,IN,2026-12-22
-IT,IQ,e_visa,60,,,,IQ,2026-12-22
+IT,IQ,e_visa,30,,,,IQ,2026-12-25
 IT,IR,visa_required,,,,,IR,2026-12-23
 IT,IS,free_movement,,,,,schengen,2026-12-24
 IT,JM,visa_free,90,,,,JM,2026-12-06
@@ -16955,7 +16955,7 @@ JM,ID,e_visa,60,,,,ID,2026-12-06
 JM,IE,visa_required,,,,,IE,2026-12-22
 JM,IL,electronic_authorisation,90,,,,IL,2026-12-22
 JM,IN,e_visa,,,,,IN,2026-12-22
-JM,IQ,e_visa,60,,,,IQ,2026-12-22
+JM,IQ,e_visa,30,,,,IQ,2026-12-25
 JM,IR,visa_required,,,,,IR,2026-12-23
 JM,IS,visa_required,,,,,schengen,2026-12-24
 JM,IT,visa_required,,,,,schengen,2026-12-24
@@ -17357,7 +17357,7 @@ JP,ID,visa_on_arrival,,,,,ID,2026-12-06
 JP,IE,visa_free,,,,,IE,2026-12-22
 JP,IL,electronic_authorisation,90,,,,IL,2026-12-22
 JP,IN,e_visa,,,,,IN,2026-12-22
-JP,IQ,e_visa,60,,,,IQ,2026-12-22
+JP,IQ,e_visa,30,,,,IQ,2026-12-25
 JP,IR,visa_free,15,,,,IR,2026-12-23
 JP,IS,visa_free,90,180,,,schengen,2026-12-24
 JP,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -17556,7 +17556,7 @@ KE,ID,visa_on_arrival,,,,,ID,2026-12-06
 KE,IE,visa_required,,,,,IE,2026-12-22
 KE,IL,visa_required,,,,,IL,2026-12-22
 KE,IN,e_visa,,,,,IN,2026-12-22
-KE,IQ,e_visa,60,,,,IQ,2026-12-22
+KE,IQ,e_visa,30,,,,IQ,2026-12-25
 KE,IR,visa_required,,,,,IR,2026-12-23
 KE,IS,visa_required,,,,,schengen,2026-12-24
 KE,IT,visa_required,,,,,schengen,2026-12-24
@@ -17756,7 +17756,7 @@ KG,ID,e_visa,60,,,,ID,2026-12-06
 KG,IE,visa_required,,,,,IE,2026-12-22
 KG,IL,visa_required,,,,,IL,2026-12-22
 KG,IN,e_visa,,,,,IN,2026-12-22
-KG,IQ,e_visa,60,,,,IQ,2026-12-22
+KG,IQ,e_visa,30,,,,IQ,2026-12-25
 KG,IR,visa_free,15,,,,IR,2026-12-23
 KG,IS,visa_required,,,,,schengen,2026-12-24
 KG,IT,visa_required,,,,,schengen,2026-12-24
@@ -17953,7 +17953,7 @@ KH,ID,visa_free,30,,,,ID,2026-12-06
 KH,IE,visa_required,,,,,IE,2026-12-22
 KH,IL,visa_required,,,,,IL,2026-12-22
 KH,IN,e_visa,,,,,IN,2026-12-22
-KH,IQ,e_visa,60,,,,IQ,2026-12-22
+KH,IQ,e_visa,30,,,,IQ,2026-12-25
 KH,IR,visa_free,15,,,,IR,2026-12-23
 KH,IS,visa_required,,,,,schengen,2026-12-24
 KH,IT,visa_required,,,,,schengen,2026-12-24
@@ -18152,7 +18152,7 @@ KI,ID,e_visa,60,,,,ID,2026-12-06
 KI,IE,visa_free,,,,,IE,2026-12-22
 KI,IL,visa_required,,,,,IL,2026-12-22
 KI,IN,e_visa,,,,,IN,2026-12-22
-KI,IQ,e_visa,60,,,,IQ,2026-12-22
+KI,IQ,e_visa,30,,,,IQ,2026-12-25
 KI,IR,visa_required,,,,,IR,2026-12-23
 KI,IS,visa_free,90,180,,,schengen,2026-12-24
 KI,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -18355,7 +18355,7 @@ KM,ID,e_visa,60,,,,ID,2026-12-06
 KM,IE,visa_required,,,,,IE,2026-12-22
 KM,IL,visa_required,,,,,IL,2026-12-22
 KM,IN,e_visa,,,,,IN,2026-12-22
-KM,IQ,e_visa,60,,,,IQ,2026-12-22
+KM,IQ,e_visa,30,,,,IQ,2026-12-25
 KM,IR,visa_required,,,,,IR,2026-12-23
 KM,IS,visa_required,,,,,schengen,2026-12-24
 KM,IT,visa_required,,,,,schengen,2026-12-24
@@ -18549,7 +18549,7 @@ KN,ID,e_visa,60,,,,ID,2026-12-06
 KN,IE,visa_required,,,,,IE,2026-12-22
 KN,IL,electronic_authorisation,90,,,,IL,2026-12-22
 KN,IN,e_visa,,,,,IN,2026-12-22
-KN,IQ,e_visa,60,,,,IQ,2026-12-22
+KN,IQ,e_visa,30,,,,IQ,2026-12-25
 KN,IR,visa_required,,,,,IR,2026-12-23
 KN,IS,visa_free,90,180,,,schengen,2026-12-24
 KN,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -18748,7 +18748,7 @@ KP,ID,visa_required,,,,,ID,2026-12-06
 KP,IE,visa_required,,,,,IE,2026-12-22
 KP,IL,visa_required,,,,,IL,2026-12-22
 KP,IN,visa_required,,,,,IN,2026-12-22
-KP,IQ,e_visa,60,,,,IQ,2026-12-22
+KP,IQ,e_visa,30,,,,IQ,2026-12-25
 KP,IR,visa_required,,,,,IR,2026-12-23
 KP,IS,visa_required,,,,,schengen,2026-12-24
 KP,IT,visa_required,,,,,schengen,2026-12-24
@@ -18939,7 +18939,7 @@ KR,ID,visa_on_arrival,,,,,ID,2026-12-06
 KR,IE,visa_free,,,,,IE,2026-12-22
 KR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 KR,IN,e_visa,,,,,IN,2026-12-22
-KR,IQ,e_visa,60,,,,IQ,2026-12-22
+KR,IQ,e_visa,30,,,,IQ,2026-12-25
 KR,IR,visa_required,,,,,IR,2026-12-23
 KR,IS,visa_free,90,180,,,schengen,2026-12-24
 KR,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -19138,7 +19138,7 @@ KW,ID,visa_on_arrival,,,,,ID,2026-12-06
 KW,IE,visa_required,,,,,IE,2026-12-22
 KW,IL,visa_required,,,,,IL,2026-12-22
 KW,IN,e_visa,,,,,IN,2026-12-22
-KW,IQ,e_visa,60,,,,IQ,2026-12-22
+KW,IQ,e_visa,30,,,,IQ,2026-12-25
 KW,IR,visa_free,15,,,,IR,2026-12-23
 KW,IS,visa_required,,,,,schengen,2026-12-24
 KW,IT,visa_required,,,,,schengen,2026-12-24
@@ -19411,7 +19411,7 @@ KZ,ID,visa_free,30,,,,ID,2026-12-06
 KZ,IE,visa_required,,,,,IE,2026-12-22
 KZ,IL,visa_required,,,,,IL,2026-12-22
 KZ,IN,e_visa,,,,,IN,2026-12-22
-KZ,IQ,e_visa,60,,,,IQ,2026-12-22
+KZ,IQ,e_visa,30,,,,IQ,2026-12-25
 KZ,IS,visa_required,,,,,schengen,2026-12-24
 KZ,IT,visa_required,,,,,schengen,2026-12-24
 KZ,JM,visa_free,30,,,,JM,2026-12-06
@@ -19609,7 +19609,7 @@ LA,ID,visa_free,30,,,,ID,2026-12-06
 LA,IE,visa_required,,,,,IE,2026-12-22
 LA,IL,visa_required,,,,,IL,2026-12-22
 LA,IN,e_visa,,,,,IN,2026-12-22
-LA,IQ,e_visa,60,,,,IQ,2026-12-22
+LA,IQ,e_visa,30,,,,IQ,2026-12-25
 LA,IR,visa_required,,,,,IR,2026-12-23
 LA,IS,visa_required,,,,,schengen,2026-12-24
 LA,IT,visa_required,,,,,schengen,2026-12-24
@@ -20003,7 +20003,7 @@ LC,ID,e_visa,60,,,,ID,2026-12-06
 LC,IE,visa_required,,,,,IE,2026-12-22
 LC,IL,electronic_authorisation,90,,,,IL,2026-12-22
 LC,IN,e_visa,,,,,IN,2026-12-22
-LC,IQ,e_visa,60,,,,IQ,2026-12-22
+LC,IQ,e_visa,30,,,,IQ,2026-12-25
 LC,IR,visa_required,,,,,IR,2026-12-23
 LC,IS,visa_free,90,180,,,schengen,2026-12-24
 LC,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -20201,7 +20201,7 @@ LI,ID,visa_on_arrival,,,,,ID,2026-12-06
 LI,IE,visa_free,,,,,IE,2026-12-22
 LI,IL,electronic_authorisation,90,,,,IL,2026-12-22
 LI,IN,e_visa,,,,,IN,2026-12-22
-LI,IQ,e_visa,60,,,,IQ,2026-12-22
+LI,IQ,e_visa,30,,,,IQ,2026-12-25
 LI,IR,visa_required,,,,,IR,2026-12-23
 LI,IS,free_movement,,,,,schengen,2026-12-24
 LI,IT,free_movement,,,,,schengen,2026-12-24
@@ -20399,7 +20399,7 @@ LK,ID,e_visa,60,,,,ID,2026-12-06
 LK,IE,visa_required,,,,,IE,2026-12-22
 LK,IL,visa_required,,,,,IL,2026-12-22
 LK,IN,e_visa,,,,,IN,2026-12-22
-LK,IQ,e_visa,60,,,,IQ,2026-12-22
+LK,IQ,e_visa,30,,,,IQ,2026-12-25
 LK,IR,visa_required,,,,,IR,2026-12-23
 LK,IS,visa_required,,,,,schengen,2026-12-24
 LK,IT,visa_required,,,,,schengen,2026-12-24
@@ -20597,7 +20597,7 @@ LR,ID,visa_required,,,,,ID,2026-12-06
 LR,IE,visa_required,,,,,IE,2026-12-22
 LR,IL,visa_required,,,,,IL,2026-12-22
 LR,IN,e_visa,,,,,IN,2026-12-22
-LR,IQ,e_visa,60,,,,IQ,2026-12-22
+LR,IQ,e_visa,30,,,,IQ,2026-12-25
 LR,IR,visa_required,,,,,IR,2026-12-23
 LR,IS,visa_required,,,,,schengen,2026-12-24
 LR,IT,visa_required,,,,,schengen,2026-12-24
@@ -20795,7 +20795,7 @@ LS,ID,e_visa,60,,,,ID,2026-12-06
 LS,IE,visa_required,,,,,IE,2026-12-22
 LS,IL,electronic_authorisation,90,,,,IL,2026-12-22
 LS,IN,e_visa,,,,,IN,2026-12-22
-LS,IQ,e_visa,60,,,,IQ,2026-12-22
+LS,IQ,e_visa,30,,,,IQ,2026-12-25
 LS,IR,visa_required,,,,,IR,2026-12-23
 LS,IS,visa_required,,,,,schengen,2026-12-24
 LS,IT,visa_required,,,,,schengen,2026-12-24
@@ -20993,7 +20993,7 @@ LT,ID,visa_on_arrival,,,,,ID,2026-12-06
 LT,IE,visa_free,,,,,IE,2026-12-22
 LT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 LT,IN,e_visa,,,,,IN,2026-12-22
-LT,IQ,e_visa,60,,,,IQ,2026-12-22
+LT,IQ,e_visa,30,,,,IQ,2026-12-25
 LT,IR,visa_required,,,,,IR,2026-12-23
 LT,IS,free_movement,,,,,schengen,2026-12-24
 LT,IT,free_movement,,,,,schengen,2026-12-24
@@ -21193,7 +21193,7 @@ LU,ID,visa_on_arrival,,,,,ID,2026-12-06
 LU,IE,visa_free,,,,,IE,2026-12-22
 LU,IL,electronic_authorisation,90,,,,IL,2026-12-22
 LU,IN,e_visa,,,,,IN,2026-12-22
-LU,IQ,e_visa,60,,,,IQ,2026-12-22
+LU,IQ,e_visa,30,,,,IQ,2026-12-25
 LU,IR,visa_required,,,,,IR,2026-12-23
 LU,IS,free_movement,,,,,schengen,2026-12-24
 LU,IT,free_movement,,,,,schengen,2026-12-24
@@ -21392,7 +21392,7 @@ LV,ID,visa_on_arrival,,,,,ID,2026-12-06
 LV,IE,visa_free,,,,,IE,2026-12-22
 LV,IL,electronic_authorisation,90,,,,IL,2026-12-22
 LV,IN,e_visa,,,,,IN,2026-12-22
-LV,IQ,e_visa,60,,,,IQ,2026-12-22
+LV,IQ,e_visa,30,,,,IQ,2026-12-25
 LV,IR,visa_required,,,,,IR,2026-12-23
 LV,IS,free_movement,,,,,schengen,2026-12-24
 LV,IT,free_movement,,,,,schengen,2026-12-24
@@ -21589,7 +21589,7 @@ LY,ID,e_visa,60,,,,ID,2026-12-06
 LY,IE,visa_required,,,,,IE,2026-12-22
 LY,IL,visa_required,,,,,IL,2026-12-22
 LY,IN,visa_required,,,,,IN,2026-12-22
-LY,IQ,e_visa,60,,,,IQ,2026-12-22
+LY,IQ,e_visa,30,,,,IQ,2026-12-25
 LY,IR,visa_required,,,,,IR,2026-12-23
 LY,IS,visa_required,,,,,schengen,2026-12-24
 LY,IT,visa_required,,,,,schengen,2026-12-24
@@ -21777,7 +21777,7 @@ MA,ID,visa_on_arrival,,,,,ID,2026-12-06
 MA,IE,visa_required,,,,,IE,2026-12-22
 MA,IL,visa_required,,,,,IL,2026-12-22
 MA,IN,e_visa,,,,,IN,2026-12-22
-MA,IQ,e_visa,60,,,,IQ,2026-12-22
+MA,IQ,e_visa,30,,,,IQ,2026-12-25
 MA,IR,visa_required,,,,,IR,2026-12-23
 MA,IS,visa_required,,,,,schengen,2026-12-24
 MA,IT,visa_required,,,,,schengen,2026-12-24
@@ -21975,7 +21975,7 @@ MC,ID,visa_on_arrival,,,,,ID,2026-12-06
 MC,IE,visa_free,,,,,IE,2026-12-22
 MC,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MC,IN,e_visa,,,,,IN,2026-12-22
-MC,IQ,e_visa,60,,,,IQ,2026-12-22
+MC,IQ,e_visa,30,,,,IQ,2026-12-25
 MC,IR,visa_required,,,,,IR,2026-12-23
 MC,IS,visa_free,90,180,,,schengen,2026-12-24
 MC,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -22172,7 +22172,7 @@ MD,ID,e_visa,60,,,,ID,2026-12-06
 MD,IE,visa_required,,,,,IE,2026-12-22
 MD,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MD,IN,e_visa,,,,,IN,2026-12-22
-MD,IQ,e_visa,60,,,,IQ,2026-12-22
+MD,IQ,e_visa,30,,,,IQ,2026-12-25
 MD,IR,visa_required,,,,,IR,2026-12-23
 MD,IS,visa_free,90,180,,,schengen,2026-12-24
 MD,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -22180,7 +22180,7 @@ MD,JM,visa_free,30,,,,JM,2026-12-06
 MD,JO,visa_on_arrival,,,,,JO,2026-12-22
 MD,JP,visa_required,,,,,JP,2026-11-29
 MD,KE,electronic_authorisation,,,,,KE,2026-12-06
-MD,KG,visa_free,,,,,KG,2026-12-22
+MD,KG,visa_free,90,,,,KG,2026-12-22
 MD,KH,visa_on_arrival,30,,,,KH,2026-12-22
 MD,KI,visa_required,,,,,KI,2026-12-23
 MD,KN,electronic_authorisation,,,,,KN,2026-12-22
@@ -22366,7 +22366,7 @@ ME,ID,e_visa,60,,,,ID,2026-12-06
 ME,IE,visa_required,,,,,IE,2026-12-22
 ME,IL,electronic_authorisation,90,,,,IL,2026-12-22
 ME,IN,e_visa,,,,,IN,2026-12-22
-ME,IQ,e_visa,60,,,,IQ,2026-12-22
+ME,IQ,e_visa,30,,,,IQ,2026-12-25
 ME,IR,visa_required,,,,,IR,2026-12-23
 ME,IS,visa_free,90,180,,,schengen,2026-12-24
 ME,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -22565,7 +22565,7 @@ MG,ID,e_visa,60,,,,ID,2026-12-06
 MG,IE,visa_required,,,,,IE,2026-12-22
 MG,IL,visa_required,,,,,IL,2026-12-22
 MG,IN,e_visa,,,,,IN,2026-12-22
-MG,IQ,e_visa,60,,,,IQ,2026-12-22
+MG,IQ,e_visa,30,,,,IQ,2026-12-25
 MG,IR,visa_required,,,,,IR,2026-12-23
 MG,IS,visa_required,,,,,schengen,2026-12-24
 MG,IT,visa_required,,,,,schengen,2026-12-24
@@ -22762,7 +22762,7 @@ MH,ID,e_visa,60,,,,ID,2026-12-06
 MH,IE,visa_required,,,,,IE,2026-12-22
 MH,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MH,IN,e_visa,,,,,IN,2026-12-22
-MH,IQ,e_visa,60,,,,IQ,2026-12-22
+MH,IQ,e_visa,30,,,,IQ,2026-12-25
 MH,IR,visa_required,,,,,IR,2026-12-23
 MH,IS,visa_free,90,180,,,schengen,2026-12-24
 MH,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -22961,7 +22961,7 @@ MK,ID,e_visa,60,,,,ID,2026-12-06
 MK,IE,visa_required,,,,,IE,2026-12-22
 MK,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MK,IN,e_visa,,,,,IN,2026-12-22
-MK,IQ,e_visa,60,,,,IQ,2026-12-22
+MK,IQ,e_visa,30,,,,IQ,2026-12-25
 MK,IR,visa_required,,,,,IR,2026-12-23
 MK,IS,visa_free,90,180,,,schengen,2026-12-24
 MK,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -23155,7 +23155,7 @@ ML,ID,e_visa,60,,,,ID,2026-12-06
 ML,IE,visa_required,,,,,IE,2026-12-22
 ML,IL,visa_required,,,,,IL,2026-12-22
 ML,IN,e_visa,,,,,IN,2026-12-22
-ML,IQ,e_visa,60,,,,IQ,2026-12-22
+ML,IQ,e_visa,30,,,,IQ,2026-12-25
 ML,IR,visa_required,,,,,IR,2026-12-23
 ML,IS,visa_required,,,,,schengen,2026-12-24
 ML,IT,visa_required,,,,,schengen,2026-12-24
@@ -23352,7 +23352,7 @@ MM,ID,visa_free,30,,,,ID,2026-12-06
 MM,IE,visa_required,,,,,IE,2026-12-22
 MM,IL,visa_required,,,,,IL,2026-12-22
 MM,IN,e_visa,,,,,IN,2026-12-22
-MM,IQ,e_visa,60,,,,IQ,2026-12-22
+MM,IQ,e_visa,30,,,,IQ,2026-12-25
 MM,IR,visa_required,,,,,IR,2026-12-23
 MM,IS,visa_required,,,,,schengen,2026-12-24
 MM,IT,visa_required,,,,,schengen,2026-12-24
@@ -23551,7 +23551,7 @@ MN,ID,visa_on_arrival,,,,,ID,2026-12-06
 MN,IE,visa_required,,,,,IE,2026-12-22
 MN,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MN,IN,e_visa,,,,,IN,2026-12-22
-MN,IQ,e_visa,60,,,,IQ,2026-12-22
+MN,IQ,e_visa,30,,,,IQ,2026-12-25
 MN,IR,visa_required,,,,,IR,2026-12-23
 MN,IS,visa_required,,,,,schengen,2026-12-24
 MN,IT,visa_required,,,,,schengen,2026-12-24
@@ -24023,7 +24023,7 @@ MR,ID,e_visa,60,,,,ID,2026-12-06
 MR,IE,visa_required,,,,,IE,2026-12-22
 MR,IL,visa_required,,,,,IL,2026-12-22
 MR,IN,e_visa,,,,,IN,2026-12-22
-MR,IQ,e_visa,60,,,,IQ,2026-12-22
+MR,IQ,e_visa,30,,,,IQ,2026-12-25
 MR,IR,visa_free,15,,,,IR,2026-12-23
 MR,IS,visa_required,,,,,schengen,2026-12-24
 MR,IT,visa_required,,,,,schengen,2026-12-24
@@ -24293,7 +24293,7 @@ MT,ID,visa_on_arrival,,,,,ID,2026-12-06
 MT,IE,visa_free,,,,,IE,2026-12-22
 MT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MT,IN,e_visa,,,,,IN,2026-12-22
-MT,IQ,e_visa,60,,,,IQ,2026-12-22
+MT,IQ,e_visa,30,,,,IQ,2026-12-25
 MT,IR,visa_required,,,,,IR,2026-12-23
 MT,IS,free_movement,,,,,schengen,2026-12-24
 MT,IT,free_movement,,,,,schengen,2026-12-24
@@ -24489,7 +24489,7 @@ MU,ID,visa_on_arrival,,,,,ID,2026-12-06
 MU,IE,visa_required,,,,,IE,2026-12-22
 MU,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MU,IN,e_visa,,,,,IN,2026-12-22
-MU,IQ,e_visa,60,,,,IQ,2026-12-22
+MU,IQ,e_visa,30,,,,IQ,2026-12-25
 MU,IR,visa_free,15,,,,IR,2026-12-23
 MU,IS,visa_free,90,180,,,schengen,2026-12-24
 MU,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -24682,7 +24682,7 @@ MV,ID,visa_on_arrival,,,,,ID,2026-12-06
 MV,IE,visa_free,,,,,IE,2026-12-22
 MV,IL,visa_required,,,,,IL,2026-12-22
 MV,IN,visa_free,90,,,,IN,2026-12-22
-MV,IQ,e_visa,60,,,,IQ,2026-12-22
+MV,IQ,e_visa,30,,,,IQ,2026-12-25
 MV,IR,visa_required,,,,,IR,2026-12-23
 MV,IS,visa_required,,,,,schengen,2026-12-24
 MV,IT,visa_required,,,,,schengen,2026-12-24
@@ -24879,7 +24879,7 @@ MW,ID,e_visa,60,,,,ID,2026-12-06
 MW,IE,visa_required,,,,,IE,2026-12-22
 MW,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MW,IN,e_visa,,,,,IN,2026-12-22
-MW,IQ,e_visa,60,,,,IQ,2026-12-22
+MW,IQ,e_visa,30,,,,IQ,2026-12-25
 MW,IR,visa_required,,,,,IR,2026-12-23
 MW,IS,visa_required,,,,,schengen,2026-12-24
 MW,IT,visa_required,,,,,schengen,2026-12-24
@@ -25081,7 +25081,7 @@ MX,ID,visa_on_arrival,,,,,ID,2026-12-06
 MX,IE,visa_free,,,,,IE,2026-12-22
 MX,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MX,IN,e_visa,,,,,IN,2026-12-22
-MX,IQ,e_visa,60,,,,IQ,2026-12-22
+MX,IQ,e_visa,30,,,,IQ,2026-12-25
 MX,IR,visa_free,15,,,,IR,2026-12-23
 MX,IS,visa_free,90,180,,,schengen,2026-12-24
 MX,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -25471,7 +25471,7 @@ MZ,ID,visa_on_arrival,,,,,ID,2026-12-06
 MZ,IE,visa_required,,,,,IE,2026-12-22
 MZ,IL,visa_required,,,,,IL,2026-12-22
 MZ,IN,e_visa,,,,,IN,2026-12-22
-MZ,IQ,e_visa,60,,,,IQ,2026-12-22
+MZ,IQ,e_visa,30,,,,IQ,2026-12-25
 MZ,IR,visa_required,,,,,IR,2026-12-23
 MZ,IS,visa_required,,,,,schengen,2026-12-24
 MZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -25668,7 +25668,7 @@ NA,ID,e_visa,60,,,,ID,2026-12-06
 NA,IE,visa_required,,,,,IE,2026-12-22
 NA,IL,visa_required,,,,,IL,2026-12-22
 NA,IN,e_visa,,,,,IN,2026-12-22
-NA,IQ,e_visa,60,,,,IQ,2026-12-22
+NA,IQ,e_visa,30,,,,IQ,2026-12-25
 NA,IR,visa_required,,,,,IR,2026-12-23
 NA,IS,visa_required,,,,,schengen,2026-12-24
 NA,IT,visa_required,,,,,schengen,2026-12-24
@@ -25865,7 +25865,7 @@ NE,ID,e_visa,60,,,,ID,2026-12-06
 NE,IE,visa_required,,,,,IE,2026-12-22
 NE,IL,visa_required,,,,,IL,2026-12-22
 NE,IN,e_visa,,,,,IN,2026-12-22
-NE,IQ,e_visa,60,,,,IQ,2026-12-22
+NE,IQ,e_visa,30,,,,IQ,2026-12-25
 NE,IR,visa_required,,,,,IR,2026-12-23
 NE,IS,visa_required,,,,,schengen,2026-12-24
 NE,IT,visa_required,,,,,schengen,2026-12-24
@@ -26059,7 +26059,7 @@ NG,ID,visa_required,,,,,ID,2026-12-06
 NG,IE,visa_required,,,,,IE,2026-12-22
 NG,IL,visa_required,,,,,IL,2026-12-22
 NG,IN,visa_required,,,,,IN,2026-12-22
-NG,IQ,e_visa,60,,,,IQ,2026-12-22
+NG,IQ,e_visa,30,,,,IQ,2026-12-25
 NG,IR,visa_required,,,,,IR,2026-12-23
 NG,IS,visa_required,,,,,schengen,2026-12-24
 NG,IT,visa_required,,,,,schengen,2026-12-24
@@ -26253,7 +26253,7 @@ NI,ID,e_visa,60,,,,ID,2026-12-06
 NI,IE,visa_required,,,,,IE,2026-12-22
 NI,IL,visa_required,,,,,IL,2026-12-22
 NI,IN,e_visa,,,,,IN,2026-12-22
-NI,IQ,e_visa,60,,,,IQ,2026-12-22
+NI,IQ,e_visa,30,,,,IQ,2026-12-25
 NI,IR,visa_required,,,,,IR,2026-12-23
 NI,IS,visa_free,90,180,,,schengen,2026-12-24
 NI,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -26456,7 +26456,7 @@ NL,ID,visa_on_arrival,,,,,ID,2026-12-06
 NL,IE,visa_free,,,,,IE,2026-12-22
 NL,IL,electronic_authorisation,90,,,,IL,2026-12-22
 NL,IN,e_visa,,,,,IN,2026-12-22
-NL,IQ,e_visa,60,,,,IQ,2026-12-22
+NL,IQ,e_visa,30,,,,IQ,2026-12-25
 NL,IR,visa_required,,,,,IR,2026-12-23
 NL,IS,free_movement,,,,,schengen,2026-12-24
 NL,IT,free_movement,,,,,schengen,2026-12-24
@@ -26659,7 +26659,7 @@ NO,ID,visa_on_arrival,,,,,ID,2026-12-06
 NO,IE,visa_free,,,,,IE,2026-12-22
 NO,IL,electronic_authorisation,90,,,,IL,2026-12-22
 NO,IN,e_visa,,,,,IN,2026-12-22
-NO,IQ,e_visa,60,,,,IQ,2026-12-22
+NO,IQ,e_visa,30,,,,IQ,2026-12-25
 NO,IR,visa_required,,,,,IR,2026-12-23
 NO,IS,free_movement,,,,,schengen,2026-12-24
 NO,IT,free_movement,,,,,schengen,2026-12-24
@@ -26859,7 +26859,7 @@ NP,ID,e_visa,60,,,,ID,2026-12-06
 NP,IE,visa_required,,,,,IE,2026-12-22
 NP,IL,visa_required,,,,,IL,2026-12-22
 NP,IN,visa_free,,,,,IN,2026-12-22
-NP,IQ,e_visa,60,,,,IQ,2026-12-22
+NP,IQ,e_visa,30,,,,IQ,2026-12-25
 NP,IR,visa_required,,,,,IR,2026-12-23
 NP,IS,visa_required,,,,,schengen,2026-12-24
 NP,IT,visa_required,,,,,schengen,2026-12-24
@@ -27056,7 +27056,7 @@ NR,ID,e_visa,60,,,,ID,2026-12-06
 NR,IE,visa_required,,,,,IE,2026-12-22
 NR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 NR,IN,e_visa,,,,,IN,2026-12-22
-NR,IQ,e_visa,60,,,,IQ,2026-12-22
+NR,IQ,e_visa,30,,,,IQ,2026-12-25
 NR,IR,visa_required,,,,,IR,2026-12-23
 NR,IS,visa_required,,,,,schengen,2026-12-24
 NR,IT,visa_required,,,,,schengen,2026-12-24
@@ -27254,7 +27254,7 @@ NZ,ID,visa_on_arrival,,,,,ID,2026-12-06
 NZ,IE,visa_free,,,,,IE,2026-12-22
 NZ,IL,electronic_authorisation,90,,,,IL,2026-12-22
 NZ,IN,e_visa,,,,,IN,2026-12-22
-NZ,IQ,e_visa,60,,,,IQ,2026-12-22
+NZ,IQ,e_visa,30,,,,IQ,2026-12-25
 NZ,IR,visa_required,,,,,IR,2026-12-23
 NZ,IS,visa_free,90,180,,,schengen,2026-12-24
 NZ,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -27456,7 +27456,7 @@ OM,ID,visa_on_arrival,,,,,ID,2026-12-06
 OM,IE,visa_required,,,,,IE,2026-12-22
 OM,IL,visa_required,,,,,IL,2026-12-22
 OM,IN,e_visa,,,,,IN,2026-12-22
-OM,IQ,e_visa,60,,,,IQ,2026-12-22
+OM,IQ,e_visa,30,,,,IQ,2026-12-25
 OM,IS,visa_required,,,,,schengen,2026-12-24
 OM,IT,visa_required,,,,,schengen,2026-12-24
 OM,JM,visa_required,,,,,JM,2026-12-06
@@ -27653,7 +27653,7 @@ PA,ID,e_visa,60,,,,ID,2026-12-06
 PA,IE,visa_free,,,,,IE,2026-12-22
 PA,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PA,IN,e_visa,,,,,IN,2026-12-22
-PA,IQ,e_visa,60,,,,IQ,2026-12-22
+PA,IQ,e_visa,30,,,,IQ,2026-12-25
 PA,IR,visa_required,,,,,IR,2026-12-23
 PA,IS,visa_free,90,180,,,schengen,2026-12-24
 PA,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -27851,7 +27851,7 @@ PE,ID,visa_free,30,,,,ID,2026-12-06
 PE,IE,visa_required,,,,,IE,2026-12-22
 PE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PE,IN,e_visa,,,,,IN,2026-12-22
-PE,IQ,e_visa,60,,,,IQ,2026-12-22
+PE,IQ,e_visa,30,,,,IQ,2026-12-25
 PE,IR,visa_free,15,,,,IR,2026-12-23
 PE,IS,visa_free,90,180,,,schengen,2026-12-24
 PE,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -28048,7 +28048,7 @@ PG,ID,visa_on_arrival,,,,,ID,2026-12-06
 PG,IE,visa_required,,,,,IE,2026-12-22
 PG,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PG,IN,e_visa,,,,,IN,2026-12-22
-PG,IQ,e_visa,60,,,,IQ,2026-12-22
+PG,IQ,e_visa,30,,,,IQ,2026-12-25
 PG,IR,visa_required,,,,,IR,2026-12-23
 PG,IS,visa_required,,,,,schengen,2026-12-24
 PG,IT,visa_required,,,,,schengen,2026-12-24
@@ -28249,7 +28249,7 @@ PH,ID,visa_free,30,,,,ID,2026-12-06
 PH,IE,visa_required,,,,,IE,2026-12-22
 PH,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PH,IN,e_visa,,,,,IN,2026-12-22
-PH,IQ,e_visa,60,,,,IQ,2026-12-22
+PH,IQ,e_visa,30,,,,IQ,2026-12-25
 PH,IR,visa_required,,,,,IR,2026-12-23
 PH,IS,visa_required,,,,,schengen,2026-12-24
 PH,IT,visa_required,,,,,schengen,2026-12-24
@@ -28448,7 +28448,7 @@ PK,ID,e_visa,60,,,,ID,2026-12-06
 PK,IE,visa_required,,,,,IE,2026-12-22
 PK,IL,visa_required,,,,,IL,2026-12-22
 PK,IN,visa_required,,,,,IN,2026-12-22
-PK,IQ,e_visa,60,,,,IQ,2026-12-22
+PK,IQ,e_visa,30,,,,IQ,2026-12-25
 PK,IR,visa_required,,,,,IR,2026-12-23
 PK,IS,visa_required,,,,,schengen,2026-12-24
 PK,IT,visa_required,,,,,schengen,2026-12-24
@@ -28650,7 +28650,7 @@ PL,ID,visa_on_arrival,,,,,ID,2026-12-06
 PL,IE,visa_free,,,,,IE,2026-12-22
 PL,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PL,IN,e_visa,,,,,IN,2026-12-22
-PL,IQ,e_visa,60,,,,IQ,2026-12-22
+PL,IQ,e_visa,30,,,,IQ,2026-12-25
 PL,IR,visa_required,,,,,IR,2026-12-23
 PL,IS,free_movement,,,,,schengen,2026-12-24
 PL,IT,free_movement,,,,,schengen,2026-12-24
@@ -29053,7 +29053,7 @@ PT,ID,visa_on_arrival,,,,,ID,2026-12-06
 PT,IE,visa_free,,,,,IE,2026-12-22
 PT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PT,IN,e_visa,,,,,IN,2026-12-22
-PT,IQ,e_visa,60,,,,IQ,2026-12-22
+PT,IQ,e_visa,30,,,,IQ,2026-12-25
 PT,IR,visa_required,,,,,IR,2026-12-23
 PT,IS,free_movement,,,,,schengen,2026-12-24
 PT,IT,free_movement,,,,,schengen,2026-12-24
@@ -29251,7 +29251,7 @@ PW,ID,e_visa,60,,,,ID,2026-12-06
 PW,IE,visa_required,,,,,IE,2026-12-22
 PW,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PW,IN,e_visa,,,,,IN,2026-12-22
-PW,IQ,e_visa,60,,,,IQ,2026-12-22
+PW,IQ,e_visa,30,,,,IQ,2026-12-25
 PW,IR,visa_required,,,,,IR,2026-12-23
 PW,IS,visa_free,90,180,,,schengen,2026-12-24
 PW,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -29450,7 +29450,7 @@ PY,ID,e_visa,60,,,,ID,2026-12-06
 PY,IE,visa_free,,,,,IE,2026-12-22
 PY,IL,electronic_authorisation,90,,,,IL,2026-12-22
 PY,IN,e_visa,,,,,IN,2026-12-22
-PY,IQ,e_visa,60,,,,IQ,2026-12-22
+PY,IQ,e_visa,30,,,,IQ,2026-12-25
 PY,IR,visa_required,,,,,IR,2026-12-23
 PY,IS,visa_free,90,180,,,schengen,2026-12-24
 PY,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -29650,7 +29650,7 @@ QA,ID,visa_on_arrival,,,,,ID,2026-12-06
 QA,IE,visa_required,,,,,IE,2026-12-22
 QA,IL,visa_required,,,,,IL,2026-12-22
 QA,IN,e_visa,,,,,IN,2026-12-22
-QA,IQ,e_visa,60,,,,IQ,2026-12-22
+QA,IQ,e_visa,30,,,,IQ,2026-12-25
 QA,IR,visa_free,15,,,,IR,2026-12-23
 QA,IS,visa_required,,,,,schengen,2026-12-24
 QA,IT,visa_required,,,,,schengen,2026-12-24
@@ -29846,7 +29846,7 @@ RO,ID,visa_on_arrival,,,,,ID,2026-12-06
 RO,IE,visa_free,,,,,IE,2026-12-22
 RO,IL,electronic_authorisation,90,,,,IL,2026-12-22
 RO,IN,e_visa,,,,,IN,2026-12-22
-RO,IQ,e_visa,60,,,,IQ,2026-12-22
+RO,IQ,e_visa,30,,,,IQ,2026-12-25
 RO,IR,visa_required,,,,,IR,2026-12-23
 RO,IS,free_movement,,,,,schengen,2026-12-24
 RO,IT,free_movement,,,,,schengen,2026-12-24
@@ -30049,7 +30049,7 @@ RS,ID,visa_on_arrival,,,,,ID,2026-12-06
 RS,IE,visa_required,,,,,IE,2026-12-22
 RS,IL,electronic_authorisation,90,,,,IL,2026-12-22
 RS,IN,e_visa,,,,,IN,2026-12-22
-RS,IQ,e_visa,60,,,,IQ,2026-12-22
+RS,IQ,e_visa,30,,,,IQ,2026-12-25
 RS,IR,visa_free,15,,,,IR,2026-12-23
 RS,IS,visa_free,90,180,,,schengen,2026-12-24
 RS,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -30255,7 +30255,7 @@ RU,ID,visa_on_arrival,,,,,ID,2026-12-06
 RU,IE,visa_required,,,,,IE,2026-12-22
 RU,IL,electronic_authorisation,90,,,,IL,2026-12-22
 RU,IN,e_visa,,,,,IN,2026-12-22
-RU,IQ,e_visa,60,,,,IQ,2026-12-22
+RU,IQ,e_visa,30,,,,IQ,2026-12-25
 RU,IR,e_visa,,,,,IR,2026-12-23
 RU,IS,visa_required,,,,,schengen,2026-12-24
 RU,IT,visa_required,,,,,schengen,2026-12-24
@@ -30454,7 +30454,7 @@ RW,ID,visa_on_arrival,,,,,ID,2026-12-06
 RW,IE,visa_required,,,,,IE,2026-12-22
 RW,IL,visa_required,,,,,IL,2026-12-22
 RW,IN,e_visa,,,,,IN,2026-12-22
-RW,IQ,e_visa,60,,,,IQ,2026-12-22
+RW,IQ,e_visa,30,,,,IQ,2026-12-25
 RW,IR,visa_required,,,,,IR,2026-12-23
 RW,IS,visa_required,,,,,schengen,2026-12-24
 RW,IT,visa_required,,,,,schengen,2026-12-24
@@ -30650,7 +30650,7 @@ SA,ID,visa_on_arrival,,,,,ID,2026-12-06
 SA,IE,visa_required,,,,,IE,2026-12-22
 SA,IL,visa_required,,,,,IL,2026-12-22
 SA,IN,visa_required,,,,,IN,2026-12-22
-SA,IQ,e_visa,60,,,,IQ,2026-12-22
+SA,IQ,e_visa,30,,,,IQ,2026-12-25
 SA,IR,visa_free,15,,,,IR,2026-12-23
 SA,IS,visa_required,,,,,schengen,2026-12-06
 SA,IT,visa_required,,,,,schengen,2026-12-06
@@ -30846,7 +30846,7 @@ SB,ID,e_visa,60,,,,ID,2026-12-06
 SB,IE,visa_free,,,,,IE,2026-12-22
 SB,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SB,IN,e_visa,,,,,IN,2026-12-22
-SB,IQ,e_visa,60,,,,IQ,2026-12-22
+SB,IQ,e_visa,30,,,,IQ,2026-12-25
 SB,IR,visa_required,,,,,IR,2026-12-23
 SB,IS,visa_free,90,180,,,schengen,2026-12-24
 SB,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -31041,7 +31041,7 @@ SC,ID,visa_on_arrival,,,,,ID,2026-12-06
 SC,IE,visa_free,,,,,IE,2026-12-22
 SC,IL,visa_required,,,,,IL,2026-12-22
 SC,IN,e_visa,,,,,IN,2026-12-22
-SC,IQ,e_visa,60,,,,IQ,2026-12-22
+SC,IQ,e_visa,30,,,,IQ,2026-12-25
 SC,IR,visa_free,15,,,,IR,2026-12-23
 SC,IS,visa_free,90,180,,,schengen,2026-12-24
 SC,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -31239,7 +31239,7 @@ SD,ID,e_visa,60,,,,ID,2026-12-06
 SD,IE,visa_required,,,,,IE,2026-12-22
 SD,IL,visa_required,,,,,IL,2026-12-22
 SD,IN,visa_required,,,,,IN,2026-12-22
-SD,IQ,e_visa,60,,,,IQ,2026-12-22
+SD,IQ,e_visa,30,,,,IQ,2026-12-25
 SD,IR,visa_required,,,,,IR,2026-12-23
 SD,IS,visa_required,,,,,schengen,2026-12-24
 SD,IT,visa_required,,,,,schengen,2026-12-24
@@ -31437,7 +31437,7 @@ SE,ID,visa_on_arrival,,,,,ID,2026-12-06
 SE,IE,visa_free,,,,,IE,2026-12-22
 SE,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SE,IN,e_visa,,,,,IN,2026-12-22
-SE,IQ,e_visa,60,,,,IQ,2026-12-22
+SE,IQ,e_visa,30,,,,IQ,2026-12-25
 SE,IR,visa_required,,,,,IR,2026-12-23
 SE,IS,free_movement,,,,,schengen,2026-12-24
 SE,IT,free_movement,,,,,schengen,2026-12-24
@@ -31632,7 +31632,7 @@ SG,ID,visa_free,30,,,,ID,2026-12-06
 SG,IE,visa_free,,,,,IE,2026-12-22
 SG,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SG,IN,e_visa,,,,,IN,2026-12-22
-SG,IQ,e_visa,60,,,,IQ,2026-12-22
+SG,IQ,e_visa,30,,,,IQ,2026-12-25
 SG,IR,visa_free,15,,,,IR,2026-12-23
 SG,IS,visa_free,90,180,,,schengen,2026-12-24
 SG,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -31899,7 +31899,7 @@ SI,ID,visa_on_arrival,,,,,ID,2026-12-06
 SI,IE,visa_free,,,,,IE,2026-12-22
 SI,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SI,IN,e_visa,,,,,IN,2026-12-22
-SI,IQ,e_visa,60,,,,IQ,2026-12-22
+SI,IQ,e_visa,30,,,,IQ,2026-12-25
 SI,IR,visa_required,,,,,IR,2026-12-23
 SI,IS,free_movement,,,,,schengen,2026-12-24
 SI,IT,free_movement,,,,,schengen,2026-12-24
@@ -32100,7 +32100,7 @@ SK,ID,visa_on_arrival,,,,,ID,2026-12-06
 SK,IE,visa_free,,,,,IE,2026-12-22
 SK,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SK,IN,e_visa,,,,,IN,2026-12-22
-SK,IQ,e_visa,60,,,,IQ,2026-12-22
+SK,IQ,e_visa,30,,,,IQ,2026-12-25
 SK,IR,visa_required,,,,,IR,2026-12-23
 SK,IS,free_movement,,,,,schengen,2026-12-24
 SK,IT,free_movement,,,,,schengen,2026-12-24
@@ -32296,7 +32296,7 @@ SL,ID,e_visa,60,,,,ID,2026-12-06
 SL,IE,visa_required,,,,,IE,2026-12-22
 SL,IL,visa_required,,,,,IL,2026-12-22
 SL,IN,e_visa,,,,,IN,2026-12-22
-SL,IQ,e_visa,60,,,,IQ,2026-12-22
+SL,IQ,e_visa,30,,,,IQ,2026-12-25
 SL,IR,visa_required,,,,,IR,2026-12-23
 SL,IS,visa_required,,,,,schengen,2026-12-24
 SL,IT,visa_required,,,,,schengen,2026-12-24
@@ -32494,7 +32494,7 @@ SM,ID,visa_on_arrival,,,,,ID,2026-12-06
 SM,IE,visa_free,,,,,IE,2026-12-22
 SM,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SM,IN,e_visa,,,,,IN,2026-12-22
-SM,IQ,e_visa,60,,,,IQ,2026-12-22
+SM,IQ,e_visa,30,,,,IQ,2026-12-25
 SM,IR,visa_required,,,,,IR,2026-12-23
 SM,IS,visa_free,90,180,,,schengen,2026-12-24
 SM,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -32691,7 +32691,7 @@ SN,ID,e_visa,60,,,,ID,2026-12-06
 SN,IE,visa_required,,,,,IE,2026-12-22
 SN,IL,visa_required,,,,,IL,2026-12-22
 SN,IN,e_visa,,,,,IN,2026-12-22
-SN,IQ,e_visa,60,,,,IQ,2026-12-22
+SN,IQ,e_visa,30,,,,IQ,2026-12-25
 SN,IR,visa_required,,,,,IR,2026-12-23
 SN,IS,visa_required,,,,,schengen,2026-12-24
 SN,IT,visa_required,,,,,schengen,2026-12-24
@@ -32887,7 +32887,7 @@ SO,ID,visa_required,,,,,ID,2026-12-06
 SO,IE,visa_required,,,,,IE,2026-12-22
 SO,IL,visa_required,,,,,IL,2026-12-22
 SO,IN,visa_required,,,,,IN,2026-12-22
-SO,IQ,e_visa,60,,,,IQ,2026-12-22
+SO,IQ,e_visa,30,,,,IQ,2026-12-25
 SO,IR,visa_required,,,,,IR,2026-12-23
 SO,IS,visa_required,,,,,schengen,2026-12-24
 SO,IT,visa_required,,,,,schengen,2026-12-24
@@ -33078,7 +33078,7 @@ SR,ID,visa_free,30,,,,ID,2026-12-06
 SR,IE,visa_required,,,,,IE,2026-12-22
 SR,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SR,IN,e_visa,,,,,IN,2026-12-22
-SR,IQ,e_visa,60,,,,IQ,2026-12-22
+SR,IQ,e_visa,30,,,,IQ,2026-12-25
 SR,IR,visa_required,,,,,IR,2026-12-23
 SR,IS,visa_required,,,,,schengen,2026-12-24
 SR,IT,visa_required,,,,,schengen,2026-12-24
@@ -33269,7 +33269,7 @@ SS,ID,e_visa,60,,,,ID,2026-12-06
 SS,IE,visa_required,,,,,IE,2026-12-22
 SS,IL,visa_required,,,,,IL,2026-12-22
 SS,IN,visa_required,,,,,IN,2026-12-22
-SS,IQ,e_visa,60,,,,IQ,2026-12-22
+SS,IQ,e_visa,30,,,,IQ,2026-12-25
 SS,IR,visa_required,,,,,IR,2026-12-23
 SS,IS,visa_required,,,,,schengen,2026-12-24
 SS,IT,visa_required,,,,,schengen,2026-12-24
@@ -33454,7 +33454,7 @@ ST,ID,e_visa,60,,,,ID,2026-12-06
 ST,IE,visa_required,,,,,IE,2026-12-22
 ST,IL,visa_required,,,,,IL,2026-12-22
 ST,IN,visa_required,,,,,IN,2026-12-22
-ST,IQ,e_visa,60,,,,IQ,2026-12-22
+ST,IQ,e_visa,30,,,,IQ,2026-12-25
 ST,IR,visa_required,,,,,IR,2026-12-23
 ST,IS,visa_required,,,,,schengen,2026-12-24
 ST,IT,visa_required,,,,,schengen,2026-12-24
@@ -33654,7 +33654,7 @@ SV,ID,e_visa,60,,,,ID,2026-12-06
 SV,IE,visa_free,,,,,IE,2026-12-22
 SV,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SV,IN,e_visa,,,,,IN,2026-12-22
-SV,IQ,e_visa,60,,,,IQ,2026-12-22
+SV,IQ,e_visa,30,,,,IQ,2026-12-25
 SV,IR,visa_required,,,,,IR,2026-12-23
 SV,IS,visa_free,90,180,,,schengen,2026-12-24
 SV,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -34044,7 +34044,7 @@ SZ,ID,e_visa,60,,,,ID,2026-12-06
 SZ,IE,visa_required,,,,,IE,2026-12-22
 SZ,IL,electronic_authorisation,90,,,,IL,2026-12-22
 SZ,IN,e_visa,,,,,IN,2026-12-22
-SZ,IQ,e_visa,60,,,,IQ,2026-12-22
+SZ,IQ,e_visa,30,,,,IQ,2026-12-25
 SZ,IR,visa_required,,,,,IR,2026-12-23
 SZ,IS,visa_required,,,,,schengen,2026-12-24
 SZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -34314,7 +34314,7 @@ TD,ID,e_visa,60,,,,ID,2026-12-06
 TD,IE,visa_required,,,,,IE,2026-12-22
 TD,IL,visa_required,,,,,IL,2026-12-22
 TD,IN,visa_required,,,,,IN,2026-12-22
-TD,IQ,e_visa,60,,,,IQ,2026-12-22
+TD,IQ,e_visa,30,,,,IQ,2026-12-25
 TD,IR,visa_required,,,,,IR,2026-12-23
 TD,IS,visa_required,,,,,schengen,2026-12-24
 TD,IT,visa_required,,,,,schengen,2026-12-24
@@ -34510,7 +34510,7 @@ TG,ID,e_visa,60,,,,ID,2026-12-06
 TG,IE,visa_required,,,,,IE,2026-12-22
 TG,IL,visa_required,,,,,IL,2026-12-22
 TG,IN,e_visa,,,,,IN,2026-12-22
-TG,IQ,e_visa,60,,,,IQ,2026-12-22
+TG,IQ,e_visa,30,,,,IQ,2026-12-25
 TG,IR,visa_required,,,,,IR,2026-12-23
 TG,IS,visa_required,,,,,schengen,2026-12-24
 TG,IT,visa_required,,,,,schengen,2026-12-24
@@ -34707,7 +34707,7 @@ TH,ID,visa_free,30,,,,ID,2026-12-06
 TH,IE,visa_required,,,,,IE,2026-12-22
 TH,IL,visa_required,,,,,IL,2026-12-22
 TH,IN,e_visa,,,,,IN,2026-12-22
-TH,IQ,e_visa,60,,,,IQ,2026-12-22
+TH,IQ,e_visa,30,,,,IQ,2026-12-25
 TH,IR,visa_required,,,,,IR,2026-12-23
 TH,IS,visa_required,,,,,schengen,2026-12-24
 TH,IT,visa_required,,,,,schengen,2026-12-24
@@ -34909,7 +34909,7 @@ TJ,ID,e_visa,60,,,,ID,2026-12-06
 TJ,IE,visa_required,,,,,IE,2026-12-22
 TJ,IL,visa_required,,,,,IL,2026-12-22
 TJ,IN,e_visa,,,,,IN,2026-12-22
-TJ,IQ,e_visa,60,,,,IQ,2026-12-22
+TJ,IQ,e_visa,30,,,,IQ,2026-12-25
 TJ,IS,visa_required,,,,,schengen,2026-12-24
 TJ,IT,visa_required,,,,,schengen,2026-12-24
 TJ,JM,visa_on_arrival,,,,,JM,2026-12-06
@@ -35103,7 +35103,7 @@ TL,ID,visa_free,30,,,,ID,2026-12-06
 TL,IE,visa_required,,,,,IE,2026-12-22
 TL,IL,visa_required,,,,,IL,2026-12-22
 TL,IN,visa_required,,,,,IN,2026-12-22
-TL,IQ,e_visa,60,,,,IQ,2026-12-22
+TL,IQ,e_visa,30,,,,IQ,2026-12-25
 TL,IR,visa_required,,,,,IR,2026-12-23
 TL,IS,visa_free,90,180,,,schengen,2026-12-24
 TL,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -35300,7 +35300,7 @@ TM,ID,e_visa,60,,,,ID,2026-12-06
 TM,IE,visa_required,,,,,IE,2026-12-22
 TM,IL,visa_required,,,,,IL,2026-12-22
 TM,IN,visa_required,,,,,IN,2026-12-22
-TM,IQ,e_visa,60,,,,IQ,2026-12-22
+TM,IQ,e_visa,30,,,,IQ,2026-12-25
 TM,IS,visa_required,,,,,schengen,2026-12-24
 TM,IT,visa_required,,,,,schengen,2026-12-24
 TM,JM,visa_on_arrival,,,,,JM,2026-12-06
@@ -35495,7 +35495,7 @@ TN,ID,visa_on_arrival,,,,,ID,2026-12-06
 TN,IE,visa_required,,,,,IE,2026-12-22
 TN,IL,visa_required,,,,,IL,2026-12-22
 TN,IN,visa_required,,,,,IN,2026-12-22
-TN,IQ,e_visa,60,,,,IQ,2026-12-22
+TN,IQ,e_visa,30,,,,IQ,2026-12-25
 TN,IR,visa_free,15,,,,IR,2026-12-23
 TN,IS,visa_required,,,,,schengen,2026-12-24
 TN,IT,visa_required,,,,,schengen,2026-12-24
@@ -35690,7 +35690,7 @@ TO,ID,e_visa,60,,,,ID,2026-12-06
 TO,IE,visa_free,,,,,IE,2026-12-22
 TO,IL,electronic_authorisation,90,,,,IL,2026-12-22
 TO,IN,e_visa,,,,,IN,2026-12-22
-TO,IQ,e_visa,60,,,,IQ,2026-12-22
+TO,IQ,e_visa,30,,,,IQ,2026-12-25
 TO,IR,visa_required,,,,,IR,2026-12-23
 TO,IS,visa_free,90,180,,,schengen,2026-12-24
 TO,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -35888,7 +35888,7 @@ TR,ID,visa_free,30,,,,turk-vatandaslari,2026-12-06
 TR,IE,visa_required,,,,,turk-vatandaslari,2026-12-22
 TR,IL,visa_required,,,,,turk-vatandaslari,2026-12-22
 TR,IN,visa_required,,,,,turk-vatandaslari,2026-12-22
-TR,IQ,special_case,,,,,turk-vatandaslari,2026-12-22
+TR,IQ,special_case,,,,,turk-vatandaslari,2026-12-25
 TR,IR,visa_free,90,,,,turk-vatandaslari,2026-12-23
 TR,IS,visa_required,,,,,turk-vatandaslari,2026-12-06
 TR,IT,visa_required,,,,,turk-vatandaslari,2026-12-06
@@ -36087,7 +36087,7 @@ TT,ID,e_visa,60,,,,ID,2026-12-06
 TT,IE,visa_required,,,,,IE,2026-12-22
 TT,IL,electronic_authorisation,90,,,,IL,2026-12-22
 TT,IN,e_visa,,,,,IN,2026-12-22
-TT,IQ,e_visa,60,,,,IQ,2026-12-22
+TT,IQ,e_visa,30,,,,IQ,2026-12-25
 TT,IR,visa_required,,,,,IR,2026-12-23
 TT,IS,visa_free,90,180,,,schengen,2026-12-24
 TT,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -36286,7 +36286,7 @@ TV,ID,e_visa,60,,,,ID,2026-12-06
 TV,IE,visa_free,,,,,IE,2026-12-22
 TV,IL,electronic_authorisation,90,,,,IL,2026-12-22
 TV,IN,e_visa,,,,,IN,2026-12-22
-TV,IQ,e_visa,60,,,,IQ,2026-12-22
+TV,IQ,e_visa,30,,,,IQ,2026-12-25
 TV,IR,visa_required,,,,,IR,2026-12-23
 TV,IS,visa_free,90,180,,,schengen,2026-12-24
 TV,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -36665,7 +36665,7 @@ TZ,ID,visa_on_arrival,,,,,ID,2026-12-06
 TZ,IE,visa_required,,,,,IE,2026-12-22
 TZ,IL,visa_required,,,,,IL,2026-12-22
 TZ,IN,e_visa,,,,,IN,2026-12-22
-TZ,IQ,e_visa,60,,,,IQ,2026-12-22
+TZ,IQ,e_visa,30,,,,IQ,2026-12-25
 TZ,IR,visa_free,15,,,,IR,2026-12-23
 TZ,IS,visa_required,,,,,schengen,2026-12-24
 TZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -36864,7 +36864,7 @@ UA,ID,visa_on_arrival,,,,,ID,2026-12-06
 UA,IE,visa_free,,,,,IE,2026-12-22
 UA,IL,electronic_authorisation,90,,,,IL,2026-12-22
 UA,IN,e_visa,,,,,IN,2026-12-22
-UA,IQ,e_visa,60,,,,IQ,2026-12-22
+UA,IQ,e_visa,30,,,,IQ,2026-12-25
 UA,IR,visa_required,,,,,IR,2026-12-23
 UA,IS,visa_free,90,180,,,schengen,2026-12-24
 UA,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -37062,7 +37062,7 @@ UG,ID,e_visa,60,,,,ID,2026-12-06
 UG,IE,visa_required,,,,,IE,2026-12-22
 UG,IL,visa_required,,,,,IL,2026-12-22
 UG,IN,e_visa,,,,,IN,2026-12-22
-UG,IQ,e_visa,60,,,,IQ,2026-12-22
+UG,IQ,e_visa,30,,,,IQ,2026-12-25
 UG,IR,visa_required,,,,,IR,2026-12-23
 UG,IS,visa_required,,,,,schengen,2026-12-24
 UG,IT,visa_required,,,,,schengen,2026-12-24
@@ -37263,7 +37263,7 @@ US,ID,visa_on_arrival,,,,,ID,2026-12-06
 US,IE,visa_free,,,,,IE,2026-12-22
 US,IL,electronic_authorisation,90,,,,IL,2026-12-22
 US,IN,e_visa,,,,,IN,2026-12-22
-US,IQ,e_visa,60,,,,IQ,2026-12-22
+US,IQ,e_visa,30,,,,IQ,2026-12-25
 US,IR,visa_required,,,,,IR,2026-12-23
 US,IS,visa_free,90,180,,,schengen,2026-12-24
 US,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -37468,7 +37468,7 @@ UY,ID,e_visa,60,,,,ID,2026-12-06
 UY,IE,visa_free,,,,,IE,2026-12-22
 UY,IL,electronic_authorisation,90,,,,IL,2026-12-22
 UY,IN,e_visa,,,,,IN,2026-12-22
-UY,IQ,e_visa,60,,,,IQ,2026-12-22
+UY,IQ,e_visa,30,,,,IQ,2026-12-25
 UY,IR,visa_required,,,,,IR,2026-12-23
 UY,IS,visa_free,90,180,,,schengen,2026-12-24
 UY,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -37668,7 +37668,7 @@ UZ,ID,visa_on_arrival,,,,,ID,2026-12-06
 UZ,IE,visa_required,,,,,IE,2026-12-22
 UZ,IL,visa_required,,,,,IL,2026-12-22
 UZ,IN,e_visa,,,,,IN,2026-12-22
-UZ,IQ,e_visa,60,,,,IQ,2026-12-22
+UZ,IQ,e_visa,30,,,,IQ,2026-12-25
 UZ,IR,visa_free,15,,,,IR,2026-12-23
 UZ,IS,visa_required,,,,,schengen,2026-12-24
 UZ,IT,visa_required,,,,,schengen,2026-12-24
@@ -37857,7 +37857,7 @@ VA,ID,visa_on_arrival,,,,,ID,2026-12-06
 VA,IE,visa_free,,,,,IE,2026-12-22
 VA,IL,visa_required,,,,,IL,2026-12-22
 VA,IN,e_visa,,,,,IN,2026-12-22
-VA,IQ,e_visa,60,,,,IQ,2026-12-22
+VA,IQ,e_visa,30,,,,IQ,2026-12-25
 VA,IR,visa_required,,,,,IR,2026-12-23
 VA,IS,visa_free,90,180,,,schengen,2026-12-24
 VA,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -38025,7 +38025,7 @@ VC,ID,e_visa,60,,,,ID,2026-12-06
 VC,IE,visa_free,,,,,IE,2026-12-22
 VC,IL,electronic_authorisation,90,,,,IL,2026-12-22
 VC,IN,e_visa,,,,,IN,2026-12-22
-VC,IQ,e_visa,60,,,,IQ,2026-12-22
+VC,IQ,e_visa,30,,,,IQ,2026-12-25
 VC,IR,visa_required,,,,,IR,2026-12-23
 VC,IS,visa_free,90,180,,,schengen,2026-12-24
 VC,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -38223,7 +38223,7 @@ VE,ID,visa_on_arrival,,,,,ID,2026-12-06
 VE,IE,visa_required,,,,,IE,2026-12-22
 VE,IL,visa_required,,,,,IL,2026-12-22
 VE,IN,e_visa,,,,,IN,2026-12-22
-VE,IQ,e_visa,60,,,,IQ,2026-12-22
+VE,IQ,e_visa,30,,,,IQ,2026-12-25
 VE,IR,visa_free,,,,,IR,2026-12-23
 VE,IS,visa_free,90,180,,,schengen,2026-12-24
 VE,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -38491,7 +38491,7 @@ VN,ID,visa_free,30,,,,ID,2026-12-06
 VN,IE,visa_required,,,,,IE,2026-12-22
 VN,IL,visa_required,,,,,IL,2026-12-22
 VN,IN,e_visa,,,,,IN,2026-12-22
-VN,IQ,e_visa,60,,,,IQ,2026-12-22
+VN,IQ,e_visa,30,,,,IQ,2026-12-25
 VN,IR,visa_free,15,,,,IR,2026-12-23
 VN,IS,visa_required,,,,,schengen,2026-12-24
 VN,IT,visa_required,,,,,schengen,2026-12-24
@@ -38690,7 +38690,7 @@ VU,ID,e_visa,60,,,,ID,2026-12-06
 VU,IE,visa_required,,,,,IE,2026-12-22
 VU,IL,electronic_authorisation,90,,,,IL,2026-12-22
 VU,IN,e_visa,,,,,IN,2026-12-22
-VU,IQ,e_visa,60,,,,IQ,2026-12-22
+VU,IQ,e_visa,30,,,,IQ,2026-12-25
 VU,IR,visa_required,,,,,IR,2026-12-23
 VU,IS,visa_required,,,,,schengen,2026-12-24
 VU,IT,visa_required,,,,,schengen,2026-12-24
@@ -38886,7 +38886,7 @@ WS,ID,e_visa,60,,,,ID,2026-12-06
 WS,IE,visa_free,,,,,IE,2026-12-22
 WS,IL,electronic_authorisation,90,,,,IL,2026-12-22
 WS,IN,e_visa,,,,,IN,2026-12-22
-WS,IQ,e_visa,60,,,,IQ,2026-12-22
+WS,IQ,e_visa,30,,,,IQ,2026-12-25
 WS,IR,visa_required,,,,,IR,2026-12-23
 WS,IS,visa_free,90,180,,,schengen,2026-12-24
 WS,IT,visa_free,90,180,,,schengen,2026-12-24
@@ -39383,7 +39383,7 @@ ZA,ID,visa_on_arrival,,,,,ID,2026-12-06
 ZA,IE,visa_required,,,,,IE,2026-12-22
 ZA,IL,electronic_authorisation,90,,,,IL,2026-12-22
 ZA,IN,e_visa,,,,,IN,2026-12-22
-ZA,IQ,e_visa,60,,,,IQ,2026-12-22
+ZA,IQ,e_visa,30,,,,IQ,2026-12-25
 ZA,IR,visa_required,,,,,IR,2026-12-23
 ZA,IS,visa_required,,,,,schengen,2026-12-24
 ZA,IT,visa_required,,,,,schengen,2026-12-24
@@ -39579,7 +39579,7 @@ ZM,ID,e_visa,60,,,,ID,2026-12-06
 ZM,IE,visa_required,,,,,IE,2026-12-22
 ZM,IL,visa_required,,,,,IL,2026-12-22
 ZM,IN,e_visa,,,,,IN,2026-12-22
-ZM,IQ,e_visa,60,,,,IQ,2026-12-22
+ZM,IQ,e_visa,30,,,,IQ,2026-12-25
 ZM,IR,visa_required,,,,,IR,2026-12-23
 ZM,IS,visa_required,,,,,schengen,2026-12-24
 ZM,IT,visa_required,,,,,schengen,2026-12-24
@@ -39778,7 +39778,7 @@ ZW,ID,e_visa,60,,,,ID,2026-12-06
 ZW,IE,visa_required,,,,,IE,2026-12-22
 ZW,IL,visa_required,,,,,IL,2026-12-22
 ZW,IN,e_visa,,,,,IN,2026-12-22
-ZW,IQ,e_visa,60,,,,IQ,2026-12-22
+ZW,IQ,e_visa,30,,,,IQ,2026-12-25
 ZW,IR,visa_free,15,,,,IR,2026-12-23
 ZW,IS,visa_required,,,,,schengen,2026-12-24
 ZW,IT,visa_required,,,,,schengen,2026-12-24

@@ -1,0 +1,20 @@
+name: Gecici yol prob
+on:
+  push:
+    branches: [claude/project-thread-e2vz3k]
+    paths: [kaynak/yol/gecici-prob.py, .github/workflows/gecici-yol-prob.yml]
+permissions:
+  contents: read
+jobs:
+  prob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 kaynak/yol/gecici-prob.py
+        env:
+          YOL_EE_KEY: ${{ secrets.YOL_EE_KEY }}
+          YOL_AT_ADRES: ${{ secrets.YOL_AT_ADRES }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: prob, path: prob, retention-days: 2 }

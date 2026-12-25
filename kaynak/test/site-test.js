@@ -175,6 +175,20 @@ async function ozellikler(b){
     const kotu=[];for(const h of hs){if(!h.startsWith(BASE))continue;const r=await p.request.get(h.split('#')[0]);if(r.status()>=400)kotu.push(`${h.replace(BASE,'')} → ${r.status()}`);}
     return kotu.length?kotu.join('\n'):true;
   });
+  await dene('Menü','Tasarım','Alt bilgi 11 dilde dört başlıklı sütun, bağlantılar tekrarsız, telefonda taşma yok',async()=>{
+    const kotu=[];const vp=p.viewportSize();
+    for(const l of ALL){
+      await p.goto(BASE+'/'+l+'/');
+      for(const w of [390,1280]){
+        await p.setViewportSize({width:w,height:844});
+        const x=await p.evaluate(()=>{const f=document.querySelector('.foot'),g=[...f.querySelectorAll('.fgr')],h=[...f.querySelectorAll('#footnav a')].map(a=>a.getAttribute('href'));
+          return {g:g.length,ad:g.map(e=>e.querySelector('p').textContent.trim()),bos:g.filter(e=>!e.querySelector('li a')).length,n:h.length,tek:new Set(h).size,sos:f.querySelectorAll('.fsos a').length,tasan:[...f.querySelectorAll('a,p')].filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left<-1).length};});
+        if(x.g!==4||x.bos||new Set(x.ad).size!==4||x.ad.includes('')||x.n<20||x.tek!==x.n||!x.sos||x.tasan)kotu.push(`${l} ${w}px ${JSON.stringify(x)}`);
+      }
+    }
+    await p.setViewportSize(vp);
+    return kotu.length?kotu.join('\n'):true;
+  });
   // Yönlendirmeler
   await dene('Yönlendirme','SEO','Kök adres bir dil sayfasına gidiyor, eski #bölüm bağlantıları çalışıyor, olmayan sayfa 404 gösteriyor',async()=>{
     await p.goto(BASE+'/');await bekle(800);const t=await p.evaluate(()=>document.body.innerText.length);if(t<50&&!/\/[a-z]{2}\//.test(p.url()))return 'Kök adres boş';

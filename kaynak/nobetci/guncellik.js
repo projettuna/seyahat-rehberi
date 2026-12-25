@@ -65,9 +65,9 @@ if (fs.existsSync(YF)) { const j = JSON.parse(fs.readFileSync(YF, "utf8"));
   for (const [iso, y] of Object.entries(j.ulkeler)) if (y.gecerli_bitis && !["GB", "TR"].includes(iso)) { const r = {iso: "ARAC", yol: "yol-yakit." + iso, tur: "fiyat", tr: `${y.benzin95} / ${y.dizel} ${y.birim}`, tutar: [], url: adresler(y.kaynak), kontrol: y.kontrol || ""};
     if (y.gecerli_bitis < gunIso(0)) tarife.push([r, `yakıt fiyatının süresi ${y.gecerli_bitis} günü bitti, sayfada görünmüyor; yeni duyuruyu oku`]); }
   for (const [b, x] of Object.entries((j.kur || {}).elle || {})) if (gunFark(x.tarih) > 45) tarife.push([{iso: "ARAC", yol: "yol-yakit.kur." + b, tr: String(x.r), url: adresler(x.kaynak), kontrol: x.tarih}, `elle girilen kur ${gunFark(x.tarih)} günlük; 60 günde sayfadan düşer`]); }
-// Yol durakları (OpenStreetMap): ayda bir yeniden üretilir (kaynak/yol/durak/); 45 günü geçen harita günü uyarı verir
+// Yol durakları (OpenStreetMap, Overture ve EPDK, en eskisi sayılır): ayda bir yeniden üretilir (kaynak/yol/durak/); 45 günü geçen harita günü uyarı verir
 const DL = path.join(__dirname, "../../veri/yol/durak/liste.json");
-if (fs.existsSync(DL)) { const t = JSON.parse(fs.readFileSync(DL, "utf8")).t; if (gunFark(t) > 45) tarife.push([{iso: "ARAC", yol: "yol-durak", tr: t, url: ["https://www.openstreetmap.org/copyright"], kontrol: t}, `yol durakları haritası ${gunFark(t)} günlük; kaynak/yol/durak/ ile yeniden üret`]); }
+if (fs.existsSync(DL)) { const dl = JSON.parse(fs.readFileSync(DL, "utf8")), t = [dl.t, dl.ot, dl.et].filter(Boolean).sort()[0]; if (gunFark(t) > 45) tarife.push([{iso: "ARAC", yol: "yol-durak", tr: t, url: ["https://www.openstreetmap.org/copyright"], kontrol: t}, `yol durakları haritası ${gunFark(t)} günlük; kaynak/yol/durak/ ile yeniden üret`]); }
 // Vinyet fiyat tablosu metin değil dizi: [gün, fiyat]
 const VF = path.join(DA, "vinyet.json");
 if (fs.existsSync(VF)) { const j = JSON.parse(fs.readFileSync(VF, "utf8")); for (const u of j.ulkeler || []) for (const [g, f] of u.urun || []) { const tr = `${String(f).replace(".", ",")} ${u.birim}`; if (tutarlar(tr).length) kayitlar.push({iso: "ARAC", yol: `vinyet.${u.iso}.urun[${g}]`, tur: "fiyat", tr, tutar: tutarlar(tr), url: adresler(u.kaynak || u.kaynaklar || u.resmi || u.url), kontrol: u.kontrol || j.kontrol || ""}); } }

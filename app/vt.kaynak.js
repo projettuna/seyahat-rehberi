@@ -169,7 +169,28 @@ const SOSYAL = [
   ["TikTok", "https://www.tiktok.com/@verotrip3", "M14 3v11.5a3.8 3.8 0 11-3.8-3.8M14 3c.3 2.8 2.2 4.6 5 4.8"],
   ["YouTube", "https://www.youtube.com/@verotripofficial", "M6 5.5h12a3.5 3.5 0 013.5 3.5v6a3.5 3.5 0 01-3.5 3.5H6A3.5 3.5 0 012.5 15V9A3.5 3.5 0 016 5.5zM10 9.2l5 2.8-5 2.8z"],
   ["Pinterest", "https://www.pinterest.com/verotripofficial/", "M12 3a9 9 0 100 18 9 9 0 000-18zM10 20l2.2-9.5M9 12.6a3.2 3.2 0 116 .1c0 2-1.2 3.3-2.6 3.3-.9 0-1.4-.4-1.6-1"]];
+const ARACLAR_AD = {tr:"Araçlar",en:"Tools",de:"Tools",fr:"Outils",nl:"Tools",es:"Herramientas",it:"Strumenti",ru:"Сервисы",ar:"أدوات",zh:"工具",ja:"ツール"};
 const HN = {close:{tr:"Kapat",en:"Close",de:"Schließen",fr:"Fermer",nl:"Sluiten",es:"Cerrar",it:"Chiudi",ru:"Закрыть",ar:"إغلاق",zh:"关闭",ja:"閉じる"}};
+// Altbilgi (Tuna 25.12.2026): bağlantılar dört başlık altında; ALT_SIRA'da adı geçmeyen yeni araç "VeroTrip" sütununa düşer, kaybolmaz.
+const ALT_AD = {
+  kesfet:{tr:"Keşfet",en:"Explore",de:"Entdecken",fr:"Explorer",nl:"Ontdekken",es:"Explorar",it:"Esplora",ru:"Куда поехать",ar:"استكشف",zh:"探索",ja:"旅先を探す"},
+  vize:{tr:"Vize ve pasaport",en:"Visa & passport",de:"Visum & Pass",fr:"Visa et passeport",nl:"Visum & paspoort",es:"Visado y pasaporte",it:"Visto e passaporto",ru:"Виза и паспорт",ar:"التأشيرة وجواز السفر",zh:"签证与护照",ja:"ビザとパスポート"},
+  yol:{tr:"Ulaşım ve bütçe",en:"Transport & budget",de:"Transport & Budget",fr:"Transport et budget",nl:"Vervoer & budget",es:"Transporte y presupuesto",it:"Trasporti e budget",ru:"Транспорт и бюджет",ar:"النقل والميزانية",zh:"交通与预算",ja:"交通と予算"}};
+const HAKKIMIZDA_AD = {tr:"Hakkımızda",en:"About us",de:"Über uns",fr:"À propos",nl:"Over ons",es:"Quiénes somos",it:"Chi siamo",ru:"О нас",ar:"من نحن",zh:"关于我们",ja:"私たちについて"};
+const ALT_SIRA = [
+  ["kesfet", ["ulkeler","sehirler","rehberler","world-events","uyarilar"]],
+  ["vize", ["pasaport","visa-free-map","visa-free-together","schengen-90-180","passport-validity","digital-arrival-cards","schengen-visa-refusal-rates","ne-degisti"]],
+  ["yol", ["road-trip","europe-vignettes","airport-to-city","trip-budget","city-pass-calculator","pratik","esim"]],
+  ["vero", ["seyahatim","travel-map","daily-country"]]];
+function renderFoot(){
+  const x = o => o[L]||o.en, ad = {ulkeler:navAd("ulkeler"), sehirler:zu("sehirler"), rehberler:zu("rehberler"), uyarilar:sAd(DSEC.find(s=>s.id==="uyarilar")), pasaport:x(VIZE_MENU), pratik:uu("money"), esim:uu("esim"), seyahatim:x(SEYAHATIM_AD), "travel-tools":x(ARACLAR_AD), hakkimizda:x(HAKKIMIZDA_AD)};
+  ARAC3.forEach(([slug,,t])=>{ ad[slug] = x(t); });
+  const yerli = new Set(ALT_SIRA.flatMap(g=>g[1])), son = ARAC3.map(a=>a[0]).filter(k=>!yerli.has(k)).concat("travel-tools", "hakkimizda");
+  if (KURUMSAL){ ad.kurumsal = yui("biz"); son.push("kurumsal"); }
+  document.getElementById("footbrand").innerHTML = '<span class="fbl"><span dir="ltr">'+ui("brand")+'</span></span><span class="fsos" role="group" aria-label="'+esc(x(SOSYAL_AD))+'">'+SOSYAL.map(([a, url, d])=>'<a href="'+url+'" target="_blank" rel="noopener me" aria-label="VeroTrip: '+a+'" title="'+a+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></a>').join("")+'</span>';
+  document.getElementById("footnav").innerHTML = ALT_SIRA.map(([id, ks])=>'<div class="fgr"><p id="fg-'+id+'">'+(id==="vero" ? "VeroTrip" : esc(x(ALT_AD[id])))+'</p><ul aria-labelledby="fg-'+id+'">'+
+    (id==="vero" ? ks.concat(son) : ks).filter(k=>ad[k]).map(k=>'<li><a href="/'+L+'/'+k+'/">'+esc(ad[k])+'</a></li>').join("")+'</ul></div>').join("");
+}
 function renderChrome(){
   const t = T(); document.documentElement.lang = L; document.documentElement.dir = t.dir || "ltr";
   document.getElementById("brand").innerHTML = ui("brand");
@@ -182,16 +203,14 @@ function renderChrome(){
   const dA = id => { const x = DSEC.find(z=>z.id===id); return x ? sAd(x) : id; };
   const th0 = document.getElementById("themebtn"), lp0 = document.querySelector(".langpick"), hb0 = document.getElementById("hburger"), inP = th0 && m.contains(th0);
   if (inP && hb0) hb0.before(th0, lp0);
-  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["pasaport", VIZE_MENU[L]||VIZE_MENU.en, "pasaport"], ["rehberler", zu("rehberler"), "rehber"], ["araclar", ({tr:"Araçlar",en:"Tools",de:"Tools",fr:"Outils",nl:"Tools",es:"Herramientas",it:"Strumenti",ru:"Сервисы",ar:"أدوات",zh:"工具",ja:"ツール"})[L]||"Tools", "planlama"], ["seyahatim", SEYAHATIM_AD[L]||SEYAHATIM_AD.en, "kalp"]].map(([id, t, ic])=>'<a href="'+(id==="araclar" ? "/"+L+"/travel-tools/" : "#"+id)+'" data-s="'+id+'" title="'+esc(t)+'"'+(id==="araclar"||id==="rehberler"?' aria-label="'+esc(t)+'"':'')+'>'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
+  m.innerHTML = [["ulkeler", navAd("ulkeler"), "ulkeler"], ["sehirler", zu("sehirler"), "pin"], ["pasaport", VIZE_MENU[L]||VIZE_MENU.en, "pasaport"], ["rehberler", zu("rehberler"), "rehber"], ["araclar", ARACLAR_AD[L]||ARACLAR_AD.en, "planlama"], ["seyahatim", SEYAHATIM_AD[L]||SEYAHATIM_AD.en, "kalp"]].map(([id, t, ic])=>'<a href="'+(id==="araclar" ? "/"+L+"/travel-tools/" : "#"+id)+'" data-s="'+id+'" title="'+esc(t)+'"'+(id==="araclar"||id==="rehberler"?' aria-label="'+esc(t)+'"':'')+'>'+ico(ic)+'<span>'+esc(t)+'</span></a>').join("")+
     '<div class="mfoot" id="mfoot"></div>';
   if (inP) document.getElementById("mfoot").append(th0, lp0);
   const hb = document.getElementById("hburger"); hb.setAttribute("aria-label", document.body.classList.contains("navopen") ? (HN.close[L]||HN.close.en) : uu("more"));
   document.getElementById("langlbl").textContent = ui("lang");
   document.getElementById("sitelang").innerHTML = LANGS.map(l=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+esc(CEVIRI[l].ad)+'</option>').join("");
   document.getElementById("foot").textContent = ui("h1")+(L==="ja"||L==="zh"?"。":". ")+ui("footer");
-  document.getElementById("footbrand").innerHTML = document.querySelector(".brand .mark").innerHTML + '<span>'+ui("brand")+'</span>';
-  document.getElementById("footnav").innerHTML = [["ulkeler", navAd("ulkeler")], ["sehirler", zu("sehirler")], ["pasaport", VIZE_MENU[L]||VIZE_MENU.en], ["rehberler", zu("rehberler")], ["seyahatim", SEYAHATIM_AD[L]||SEYAHATIM_AD.en]].map(([id, t])=>'<a href="#'+id+'">'+esc(t)+'</a>').join("")+ARAC3.map(([slug,,t])=>'<a href="'+"/"+L+"/"+slug+'/">'+esc(t[L]||t.en)+'</a>').join("")+'<a href="/'+L+'/hakkimizda/">'+esc(({"tr": "Hakkımızda", "en": "About us", "de": "Über uns", "fr": "À propos", "nl": "Over ons", "es": "Quiénes somos", "it": "Chi siamo", "ru": "О нас", "ar": "من نحن", "zh": "关于我们", "ja": "私たちについて"})[L]||"About us")+'</a>'+(KURUMSAL?'<a href="/'+L+'/kurumsal/">'+esc(yui("biz"))+'</a>':'');
-  document.getElementById("footnav").insertAdjacentHTML("beforeend", '<span class="fsos" role="group" aria-label="'+esc(SOSYAL_AD[L]||SOSYAL_AD.en)+'">'+SOSYAL.map(([ad, url, d])=>'<a href="'+url+'" target="_blank" rel="noopener me" aria-label="VeroTrip: '+ad+'" title="'+ad+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></a>').join("")+'</span>');
+  renderFoot();
   if (document.getElementById("themebtn").firstChild) renderThemeBtn();
   const bz = document.getElementById("bizl"); if (bz && KURUMSAL){ bz.hidden = false; bz.href = "/"+L+"/kurumsal/"; bz.textContent = yui("biz"); }
   try { renderChip(); } catch(e) {}
@@ -2363,14 +2382,7 @@ function show(keepScroll){
   const own = PATHS && VT.path && location.pathname===VT.path, sb = document.getElementById("seoblok");
   if (sb) sb.hidden = !own || gated; document.body.classList.toggle("statik", STATIK());
   document.title = own && VT.title ? VT.title : (ttl ? ttl+" · VeroTrip" : "VeroTrip · "+ui("h1"));
-  footEk(); pathLinks(); renderChip();
-}
-// Altbilgide menüden ulaşılamayan yararlı sayfalar (denetim O11): uyarılar, eSIM ve yolda para.
-function footEk(){
-  const n = document.getElementById("footnav"); if (!n) return; n.querySelectorAll(".fek").forEach(x=>x.remove());
-  const xs = [["uyarilar", sAd(DSEC.find(s=>s.id==="uyarilar"))]].concat([["esim", uu("esim")], ["pratik", uu("money")]]);
-  const son = n.querySelector('a[href$="/hakkimizda/"]'), h = xs.map(([k, t])=>'<a class="fek" href="/'+L+'/'+k+'/">'+esc(t)+'</a>').join("");
-  if (son) son.insertAdjacentHTML("beforebegin", h); else n.insertAdjacentHTML("beforeend", h);
+  pathLinks(); renderChip();
 }
 window.addEventListener("hashchange", ()=>show());
 function tClose(){ const p = document.getElementById("tpanel"), b = document.getElementById("tbtn"); if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded","false"); }

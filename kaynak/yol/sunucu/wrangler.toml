@@ -1,0 +1,16 @@
+# Yoldayız sunucusu. Yayın: .github/workflows/yol-sunucu.yml (elle başlatılır). database_id yayın sırasında yazılır.
+name = "verotrip-yol"
+main = "sunucu.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+[vars]
+KOKEN = "https://verotrip.com"
+[triggers]
+crons = ["7 * * * *"]
+[observability]
+enabled = false
+[[d1_databases]]
+binding = "DB"
+database_name = "verotrip-yol"
+database_id = "YAYINDA_YAZILIR"

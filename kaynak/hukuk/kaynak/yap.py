@@ -8,6 +8,9 @@ from tr_en import TR, EN
 from ceviri_1 import DE, FR, NL, ES
 from ceviri_2 import IT, RU, AR, ZH, JA
 from harita import HARITA
+import yol_grup
+# Yoldayız grubu ve sınır ölçümü: sunucu adresi varsa 9. bölüm girer, yoksa metin eskisi gibi kalır
+YOL_SUNUCU = os.environ.get("YOL_SUNUCU", json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../yol/sunucu.json"), encoding="utf-8"))["adres"])
 
 # Çerez sayfasının 2. paragrafı (eskisi aktarımı "açık rızaya dayanır" diye risk bilgisi vermeden anlatıyordu;
 # KVKK md. 9/6-a açık rızanın muhtemel riskler bildirilerek alınmasını şart koşar).
@@ -151,11 +154,13 @@ for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", 
     d["gizlilik"]["bolumler"][6][1].append(ORTAK[l])
     d["gizlilik"]["bolumler"][6][1].append(GYG[l])
     d["gizlilik"]["bolumler"][6][1].append(ORTAKLIST[l])
+    if YOL_SUNUCU: yol_grup.uygula(l, d)
     # OLCUM yalnız ortak_tik ölçümü sitede olunca eklenir (Hukuk 5.12)
     for k in ("gizlilik", "kosullar"):
-        assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]), (l, k)
+        assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]) + (1 if YOL_SUNUCU and k == "gizlilik" else 0), (l, k)
     out[l] = d
-p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "metinler.json")
+if YOL_SUNUCU: out["guncelleme_sayfa"]["gizlilik"] = yol_grup.GUNCEL
+p = os.environ.get("CIKTI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "metinler.json")  # CIKTI: taslağa bakmak için başka dosya
 with open(p, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 print("ok", p)

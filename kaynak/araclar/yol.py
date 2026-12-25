@@ -72,14 +72,14 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, harita_metin as HM; from kaynak_adi import kad
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM; from kaynak_adi import kad
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
 # Sokak önerisi (TomTom) ayrı anahtardır: kapalıyken metni sayfaya girmez, sayfa hiçbir sokağı göndermez. Sunucudaki gizli değer TOMTOM silinince de durur
 SOK = bool(SRV) and bool(os.environ['YOL_SOKAK'] == '1' if 'YOL_SOKAK' in os.environ else oku('kaynak/yol/sunucu.json').get('sokak'))
 for l in ('tr', 'en'):
-    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['u'].update(HM.U[l]); T[l]['u'].update(AM.U[l]); T[l]['sss'][2] = (T[l]['sss'][2][0], AM.ULKE[l]); T[l]['sss'].insert(3, AM.SSS[l]); T[l]['sss'].append(DM.SSS[l])
+    T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['u'].update(HM.U[l]); T[l]['u'].update(AM.U[l]); assert not set(GCM.U[l]) & set(T[l]['u']); T[l]['u'].update(GCM.U[l]); T[l]['sss'][2] = (T[l]['sss'][2][0], AM.ULKE[l]); T[l]['sss'].insert(3, AM.SSS[l]); T[l]['sss'].append(DM.SSS[l])
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
 for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
 T = tum(T)

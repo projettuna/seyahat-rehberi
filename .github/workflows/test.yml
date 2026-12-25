@@ -61,6 +61,7 @@ jobs:
           node kaynak/test/gezi-harita-test.js || k5=1
           node kaynak/test/yol-test.js || k5=1
           node kaynak/test/yol-mesafe-test.js || k5=1
+          node kaynak/test/yol-gecit-test.js || k5=1
           node kaynak/test/yol-dil-test.js || k5=1
           node kaynak/test/yol-durak-test.js || k5=1
           node kaynak/test/yol-calisma-test.js || k5=1

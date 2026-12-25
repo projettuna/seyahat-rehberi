@@ -23,6 +23,19 @@
    "sayfa_tarihi": "2025-04-24"
   }
  },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yollar ücretsiz. Yalnız iki köprü ücretli: Storebælt ve İsveç'e giden Øresund.",
+   "en": "Roads are free. Only two bridges charge a toll: the Great Belt (Storebælt) and the Øresund to Sweden."
+  },
+  "kaynak": {
+   "ad": "VisitDenmark",
+   "url": "https://www.visitdenmark.com/faq/toll-bridges"
+  },
+  "kontrol": "2026-12-25"
+ },
  "gecis": [
   {
    "id": "storebaelt-2026",

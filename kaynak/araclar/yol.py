@@ -97,12 +97,12 @@ YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict
        'MK/uskup-gostivar': dict(p=[[21.35, 42.0], [20.92, 41.82]], r=.12, tam=75), 'MK/uskup-kadrifakovo': dict(p=[[21.62, 41.95], [22.05, 41.8]], r=.12, tam=85),
        'BA/a1-sarajevo-zenica': dict(p=[[18.27, 43.93], [17.95, 44.17]], r=.1), 'BA/a1-sarajevo-bradina': dict(p=[[18.25, 43.82], [17.97, 43.63]], r=.1), 'BA/a1-ljubuski-capljina': dict(p=[[17.55, 43.13], [17.68, 43.1]], r=.06),
        'BA/a1-svilaj-odzak': dict(p=[[18.33, 45.07]], r=.06), 'BA/a1-medakovo-doboj': dict(p=[[18.03, 44.68]], r=.06), 'BA/banja-luka-gradiska': dict(p=[[17.19, 44.85], [17.25, 45.1]], r=.1), 'BA/banja-luka-doboj': dict(p=[[17.3, 44.85], [18.0, 44.77]], r=.12),
-       'AL/rruga-e-kombit': dict(p=[[19.75, 41.7], [20.4, 42.08]], r=.2), 'ME/a1-smokovac-matesevo': dict(p=[[19.3, 42.47], [19.55, 42.76]], r=.12, se=1), 'IE/m50-2026': dict(p=[[-6.37, 53.38]], r=.05, se=1),
+       'AL/rruga-e-kombit': dict(p=[[19.75, 41.7], [20.4, 42.08]], r=.2), 'ME/a1-smokovac-matesevo': dict(p=[[19.3, 42.47], [19.55, 42.76]], r=.12, se=1), 'IE/m50-2026': dict(p=[[-6.37, 53.38]], r=.05, se=1), 'IE/m50-2027': dict(p=[[-6.37, 53.38]], r=.05, se=1),
        'HR/a3-zagreb-lipovac': dict(p=[[15.98, 45.77], [19.05, 45.05]], r=.15, tam=330), 'HR/a3-bregana': dict(p=[[15.7, 45.84]]), 'HR/a1-zagreb-karamatici': dict(p=[[15.98, 45.77], [17.42, 43.05]], r=.15, g='a1'), 'HR/a1-zagreb-split': dict(p=[[15.98, 45.77], [16.55, 43.57]], r=.15, g='a1'),
        'HR/a1-zagreb-zadar': dict(p=[[15.98, 45.77], [15.4, 44.13]], r=.15, g='a1'), 'HR/a6-zagreb-rijeka': dict(p=[[15.98, 45.77], [14.5, 45.37]], r=.15), 'NL/a24-blankenburg': dict(p=[[4.23, 51.92]], r=.04), 'NL/a24-blankenburg-2027': dict(p=[[4.23, 51.92]], r=.04)}
 KAPI_UC = {'vidin-calafat', 'ruse-giurgiu', 'oresund-2026', 'oresund-2027'}
 # Gişe tutarının bir kısmı bilinmiyorsa "toplamda olmayanlar"a yazılacak ülkeler (vinyetli ülkelerin ayrı geçişleri tek tek listede olduğu için girmez)
-BILINMEZ = {'FR', 'IT', 'ES', 'PT', 'PL', 'GR', 'HR', 'RS', 'TR', 'IE', 'GB', 'NO', 'DK', 'SE', 'BA', 'MK', 'AL', 'XK'}
+BILINMEZ = {'FR', 'IT', 'ES', 'PT', 'PL', 'GR', 'HR', 'RS', 'TR', 'IE', 'GB', 'NO', 'SE', 'BA', 'MK', 'AL', 'XK'}
 
 K = oku('kaynak/kontrol/kontrol.json'); KG = oku('veri/ulke-rehber/GR.json')['zengin']['ulasim_ici']; KGI = {x['id']: x for x in KG if 'id' in x}
 VN = {u['iso']: u for u in oku('veri/araclar/vinyet.json')['ulkeler']}; VNK = oku('veri/araclar/vinyet.json')['kontrol']
@@ -113,7 +113,7 @@ def kontrol(l, i, **o): b, t = K['metin'][l][i]; return dict(id=i, b=b, t=e(t), 
 # 2027 vinyetleri (sitede iki kez okunan kayıtlar: vinyet.json notları ve AT.json rehberi)
 # mx: motosiklete vinyet gerekmez. m / my: motosiklet fiyatı, my y0'dan sonra. mk: motosiklet bilgisinin kaynağı (25.12.2026'da okundu)
 VIN_EK = {'HU': dict(u=[[1, 5550], [10, 6900], [30, 11170], [365, 61760]], y=VN['HU']['urun'], y0='2027-01-01', m=[[1, 2770], [10, 3450], [30, 5590], [365, 61760]], my=[[1, 2810], [10, 3490], [30, 5660], [365, 62560]], mk=['Nemzeti Mobilfizetési Zrt.', 'https://nemzetimobilfizetes.gov.hu', '2026-12-25']),
-          'AT': dict(y=[[1, 9.8], [365, 108.9]], y0='2027-01-01', m=[[1, 3.8], [10, 5.1], [61, 12.8], [365, 42.7]], mbit='2026-12-31'), 'MD': dict(dis=1, mx=1),
+          'AT': dict(y=[[1, 9.8], [10, 13], [61, 32.6], [365, 108.9]], y0='2027-01-01', m=[[1, 3.8], [10, 5.1], [61, 12.8], [365, 42.7]], my=[[1, 3.9], [10, 5.2], [61, 13], [365, 43.5]], mk=['ÖAMTC', 'https://www.oeamtc.at/thema/maut-vignette/die-digitale-vignette-in-oesterreich-25765729', '2026-12-25']), 'MD': dict(dis=1, mx=1),
           'CH': dict(m=[[365, 40]], mk=['ch.ch', 'https://www.ch.ch/en/vehicles-and-traffic/how-to-behave-in-road-traffic/motorway-vignette/', '2026-12-25']),
           'SI': dict(m=[[7, 8], [182, 32], [365, 58.7]], mk=['ADAC: Slovenia', 'https://www.adac.de/fahrzeugwelt/faq/faq-mautportal-en/faq-slovenia', '2026-12-25']),
           'BG': dict(mx=1), 'RO': dict(mx=1), 'CZ': dict(mx=1, mk=['portal.gov.cz', 'https://portal.gov.cz', '2026-12-25']), 'SK': dict(mx=1, mk=['eznamka.sk', 'https://eznamka.sk/en/evignettes/glossary', '2026-12-25'])}
@@ -156,7 +156,6 @@ def ulke(l, c):
             if d.get(a) and d[a].get('metin'): o[b] = dict(t=t(d[a]['metin']), k=kk(l, d[a]['kaynak'], d[a].get('kontrol', G)))
         o['tz'] = [{k: v for k, v in dict(i=x['id'], s=t(x.get('sehir')), t=t(x['metin']), c=t(x.get('ceza')) if isinstance(x.get('ceza'), dict) else x.get('ceza'), al=x.get('al'), bas=x.get('bas'), bit=x.get('bit'), k=kk(l, x['kaynak'], x.get('kontrol', G))).items() if v} for x in d.get('tuzak', [])]
     if c == 'TR' and 'uc' not in o: o['uc'] = dict(tip='karma', t=K['metin'][l]['hgs'][1], k=kkm(l, 'hgs'))
-    if c == 'DE' and 'uc' not in o: o['uc'] = dict(tip='yok', t=DE_UC[l], k=['BALM', 'https://www.balm.bund.de/EN/Service/FAQs/FaqsAboutHgvTolls/faqsabouthgvtolls_node.html', '2026-11-29'])
     if c in BILINMEZ and 'uc' in o and o['uc']['tip'] != 'yok': o['uc']['b'] = 1
     x = B['ulkeler'].get(c)
     if x:
@@ -170,8 +169,6 @@ def ulke(l, c):
         if x.get('yol_yardim'): o['yy'] = [[y['no'], iki(l, y['ad'])] for y in x['yol_yardim']]
     return o
 
-DE_UC = {'tr': "Otoyol ücreti yalnız 3,5 tonun üstündeki yük araçları içindir; otomobil ve motosiklet için vinyet yok.", 'en': "The motorway toll applies only to goods vehicles above 3.5 tonnes; there is no vignette for cars and motorcycles."}
-DE_UC = {l: iki(l, DE_UC) for l in D11}
 KAPI = [dict(id='ipsala', u=['TR', 'GR'], x=26.31, y=40.94, ad='İpsala – Kipoi'), dict(id='pazarkule', u=['TR', 'GR'], x=26.49, y=41.65, ad='Pazarkule – Kastanies'), dict(id='kapikule', u=['TR', 'BG'], x=26.35, y=41.72, ad='Kapıkule – Kapitan Andreevo'),
         dict(id='hamzabeyli', u=['TR', 'BG'], x=26.6, y=41.96, ad='Hamzabeyli – Lesovo'), dict(id='derekoy', u=['TR', 'BG'], x=27.42, y=41.96, ad='Dereköy – Malko Tarnovo'), dict(id='vidin', kop='vidin-calafat', u=['BG', 'RO'], x=22.95, y=43.99, ad='Vidin – Calafat'), dict(id='ruse', kop='ruse-giurgiu', u=['BG', 'RO'], x=25.96, y=43.89, ad='Ruse – Giurgiu'),
         dict(id='oresund', u=['DK', 'SE'], x=12.85, y=55.57, ad='Øresund')]

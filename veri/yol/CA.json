@@ -1,0 +1,97 @@
+{
+ "iso": "CA",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "not": {
+   "tr": "Ülke çapında tek bir hız sınırı kaydımız yok: trafik kuralları eyalet ve bölgeye göre değişir. Sınırlar km/saat olarak yazılır; levhaya uyun.",
+   "en": "We have no single national speed limit: road rules differ between provinces and territories. Limits are in kilometres per hour; follow the signs."
+  },
+  "kaynak": {
+   "ad": "GOV.UK: Canada travel advice",
+   "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security"
+  }
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.8,
+  "metin": {
+   "tr": "0,8 g/L ülke çapındaki ceza hukuku sınırıdır (bu değer ve üstü suç). Eyalet ve bölgelerin ek kuralları olabilir; gideceğiniz yerinkine bakın.",
+   "en": "0.8 g/L is the national criminal limit (at or above it is an offence). Provinces and territories may have additional rules; check the one you are visiting."
+  },
+  "kaynak": {
+   "ad": "Department of Justice Canada: Impaired driving laws",
+   "url": "https://www.justice.gc.ca/eng/cj-jp/sidl-rlcfa/"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "kis": {
+  "metin": {
+   "tr": "Bazı eyalet ve bölgelerde kış lastiği zorunlu.",
+   "en": "Winter tyres are mandatory in some provinces and territories."
+  },
+  "kaynak": {
+   "ad": "Canada.ca: Driving in Canada",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/driving.html"
+  },
+  "kontrol": "2026-12-07"
+ },
+ "tuzak": [
+  {
+   "id": "telefon",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç sürerken telefonu elde kullanmayın.",
+    "en": "Do not use a hand-held device such as your phone while driving."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Canada.ca: Driving in Canada",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/driving.html"
+   },
+   "kontrol": "2026-12-07"
+  },
+  {
+   "id": "kemer-cocuk",
+   "tur": "diger",
+   "metin": {
+    "tr": "Sürücü ve yolcular emniyet kemeri takar; çocuklar onaylı çocuk koltuğunda ya da yükselticide oturur.",
+    "en": "Driver and passengers use seat belts; children need an approved car seat or booster seat."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Canada.ca: Driving in Canada",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/driving.html"
+   },
+   "kontrol": "2026-12-07"
+  },
+  {
+   "id": "radar-detektoru",
+   "tur": "radar",
+   "metin": {
+    "tr": "Radar detektörü Québec, Ontario, Manitoba, Yukon ve Northwest Territories'de, kullanılmasa bile yasak; polis el koyabilir ve ceza yazabilir.",
+    "en": "Radar detectors are illegal in Québec, Ontario, Manitoba, Yukon and the Northwest Territories, even if switched off; police can seize them and fine you."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "U.S. Department of State: Canada travel advisory",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/canada.html"
+   },
+   "kontrol": "2026-12-26"
+  },
+  {
+   "id": "esrar-sinir",
+   "tur": "diger",
+   "metin": {
+    "tr": "Esrar Kanada'da yasal olsa da sınırdan içeri ya da dışarı geçirmek ağır suçtur.",
+    "en": "Cannabis is legal in Canada, but taking it into or out of the country is a serious crime."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Canada Border Services Agency: Cannabis",
+    "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html"
+   },
+   "kontrol": "2026-12-26"
+  }
+ ]
+}

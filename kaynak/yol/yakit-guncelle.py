@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """veri/araclar/yol-yakit.json dosyasını AB Haftalık Petrol Bülteni'nden yeniler (perşembe yayımlanır).
-Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden, İzlanda'yı Gasvaktin'den yeniler.
+Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden, İzlanda'yı Gasvaktin'den, Meksika'yı hükûmetin istasyon fiyat dosyasından yeniler.
 Avro karşılığı için kurları Avrupa Merkez Bankası'ndan alır.
 Öbür ülkelerin kayıtlarına dokunmaz; onlar elle okunur (gecerli_bitis geçince ekranda gösterilmez).
 Kullanım: python3 kaynak/yol/yakit-guncelle.py [--dosya bulten.xlsx]
@@ -153,15 +153,36 @@ def is_kayit(d, gecmis, gun, eski):
             "kaynak": {"ad": "Gasvaktin", "url": "https://github.com/gasvaktin/gasvaktin", "lisans": {"ad": "MIT", "url": "https://github.com/gasvaktin/gasvaktin/blob/master/LICENSE"}}}
 
 
+MX_DOSYA = "https://publicacionexterna.azurewebsites.net/publicaciones/prices"
+
+
+def meksika(eski):
+    """Meksika hükûmetinin (CRE/CNE) yayımladığı istasyon fiyat dosyası → istasyonların düz ortalaması (regular ve dizel), MXN/L.
+    Dosyada tarih yok, gün indirildiği gündür. Kayıt 7 gün yenilenmezse ekrandan düşer."""
+    return mx_kayit(indir(MX_DOSYA), datetime.date.today(), eski)
+
+
+def mx_kayit(xml, gun, eski):
+    k = ET.fromstring(xml)
+    y = {}
+    for a, tur in (("benzin95", "regular"), ("dizel", "diesel")):
+        f = [v for v in (float(x.text) for x in k.iter("gas_price") if x.get("type") == tur) if 10 < v < 60]
+        if len(f) < 5000: raise ValueError("Meksika istasyon sayısı düşük: %s %d" % (tur, len(f)))
+        y[a] = round(sum(f) / len(f), 2)
+        if eski and abs(y[a] / eski[a] - 1) > 0.3: raise ValueError("Meksika fiyatı aralık dışı: %s %s" % (tur, y[a]))
+    return {**y, "birim": "MXN/L", "tarih": gun.isoformat(), "gecerli_bitis": (gun + datetime.timedelta(7)).isoformat(), "kontrol": gun.isoformat(),
+            "kaynak": {"ad": "Gobierno de México (CNE)", "url": MX_DOSYA}}
+
+
 def kurlar(xml, eski):
     """Avrupa Merkez Bankası günlük referans kurları (1 avro = kaç birim). Bosna-Hersek markı avroya sabit (1,95583).
     Sırp dinarı AMB listesinde yok: elle okunan NBS orta kuru 60 gün kullanılır, sonra düşer (sayfa o tutarı ayrı yazar)."""
     k = ET.fromstring(xml)
     c = [x for x in k.iter() if x.tag.endswith("}Cube")]
     tarih = next(x.get("time") for x in c if x.get("time"))
-    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK", "ISK")}
+    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK", "ISK", "MXN")}
     bugun = datetime.date.today()
-    if len(r) != 11 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
+    if len(r) != 12 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
     e = eski.get("kur", {}).get("r", {})
     for b, v in r.items():
         if e.get(b) and abs(v / e[b] - 1) > 0.2: raise ValueError("AMB kuru aralık dışı: %s %s -> %s" % (b, e[b], v))
@@ -191,6 +212,10 @@ def main():
         u["IS"] = izlanda(eski.get("ulkeler", {}).get("IS"))
     except Exception as x:   # eldeki IS kaydı süresi dolana kadar kalır
         print("::warning::IS yakıt fiyatı okunamadı: %s" % x)
+    try:
+        u["MX"] = meksika(eski.get("ulkeler", {}).get("MX"))
+    except Exception as x:   # eldeki MX kaydı süresi dolana kadar kalır
+        print("::warning::MX yakıt fiyatı okunamadı: %s" % x)
     kur = eski.get("kur")
     try:
         kur = kurlar(indir(KUR), eski)

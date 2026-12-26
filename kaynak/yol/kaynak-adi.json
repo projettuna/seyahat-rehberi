@@ -1,6 +1,6 @@
 {
  "_not": "Yoldayız'da görünen kaynak adları, 11 dilde: tr, en, de, fr, nl, es, it, ru, ar, zh, ja. Anahtar, veri dosyasındaki addır (veri/yol/<ISO>.json, belge, kontrol, yakıt, yol çalışması). ozel: kurumun ya da yasanın kendi adı, her dilde aynı yazılır; alan adları (ch.ch) listeye girmez. ulkeli: \"ÖAMTC: İtalya\" gibi adların baş kısmı (null: her dilde aynı), ülke adını kod çevirir. Yeni kaynak adı buraya yazılmadan yol.py çalışmaz. Kod: kaynak/yol/kaynak_adi.py, test: yol-dil-test.js.",
- "ozel": ["ACI: Codice della strada, art. 135",
+ "ozel": ["ACI: Codice della strada, art. 135", "Gobierno de México (CNE)",
   "AMSS",
   "TCS",
   "ASFINAG (CC BY 4.0)",

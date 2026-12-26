@@ -13,7 +13,7 @@ const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => {
 const hata = [];
 const hazirla = async (p, base, L) => { await p.goto(base + "/" + L + "/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:20000}); await p.click('[data-cz="0"]', {timeout:1500}).catch(() => {}); };
 // Şehir adı sayfanın dilinde değişir; sayfadaki tam adı alıp tuş tuş yazar
-const SIRA = "tr,en,de,fr,nl,es,it,ru,ar,zh,ja".split(","), SEHIR = JSON.parse(fs.readFileSync(path.join(KOK, "veri/yol/ag.json"), "utf8")).s;
+const SIRA = "tr,en,de,fr,nl,es,it,ru,ar,zh,ja".split(","), SEHIR = JSON.parse(fs.readFileSync(path.join(KOK, "veri/yol/ag.json"), "utf8")).s.concat(JSON.parse(fs.readFileSync(path.join(KOK, "veri/yol/na/sehir.json"), "utf8")).s.map(s => [s[0], 0, 0, s[4], s[5]]));
 const yaz = async (p, L, alan, k) => { const x = SEHIR.find(s => [].concat(s[3])[1] === k || [].concat(s[3])[0] === k), ad = [].concat(x[3])[SIRA.indexOf(L)] || [].concat(x[3])[0]; await p.focus(alan); await p.fill(alan, ""); await p.keyboard.type(ad, {delay:5}); await p.keyboard.press("Enter"); };
 const rota = async (p, L, a, b, pas, moto) => { await yaz(p, L, "#ym-a", a); await yaz(p, L, "#ym-b", b); await p.selectOption("#ym-pas", pas); if (moto) await p.click('[data-arac="m"]'); await p.click("#ym-git"); await p.waitForSelector("#yd[open]", {timeout:5000}); return p.evaluate(() => { const d = vtYol.durum(); return {km:Math.round(d.R.km), u:d.R.ulke.map(x => x.i)}; }); };
 const metin = async p => { await p.evaluate(() => document.querySelectorAll("#y-m details").forEach(d => d.open = true)); return p.innerText("#y-kay"); };
@@ -101,7 +101,7 @@ const metin = async p => { await p.evaluate(() => document.querySelectorAll("#y-
       if (dis.length) ek("adres yazılırken dışarı istek gitti: " + dis[0]);
     } catch (e) { ek("adres: " + e.message.split("\n")[0]); } await c.close(); }
   // 2c) Vize verisinden ayrı giriş kuralı (kara_metin.py): İrlanda'dan gelene ETA muafiyeti yazar, başka yoldan gelene yazmaz; Mısır pasaportuna karadan e-vize uyarısı çıkar
-  for (const [ad, a, z, pas, m, olmali] of [["IE-GB", "Dublin", "Belfast", "DE", "gov.uk/eta/when-not-need-eta", true], ["FR-GB", "Calais", "London", "DE", "gov.uk/eta/when-not-need-eta", false], ["GR-TR", "Alexandroupoli", "Istanbul", "EG", "mfa.gov.tr/visa-information", true], ["GR-TR2", "Alexandroupoli", "Istanbul", "DE", "mfa.gov.tr/visa-information", false]]) { const {c, p, ek} = await sayfa("tr", 390);
+  for (const [ad, a, z, pas, m, olmali] of [["IE-GB", "Dublin", "Belfast", "DE", "gov.uk/eta/when-not-need-eta", true], ["FR-GB", "Calais", "London", "DE", "gov.uk/eta/when-not-need-eta", false], ["GR-TR", "Alexandroupoli", "Istanbul", "EG", "mfa.gov.tr/visa-information", true], ["GR-TR2", "Alexandroupoli", "Istanbul", "DE", "mfa.gov.tr/visa-information", false], ["US-CA", "Boston", "Halifax", "DE", "canada.ca/en/immigration", true], ["US-MX", "Laredo", "Monterrey", "TR", "inm.gob.mx", true], ["US-MX2", "Laredo", "Monterrey", "DE", "inm.gob.mx", false]]) { const {c, p, ek} = await sayfa("tr", 390);
     try { await hazirla(p, BASE, "tr"); await rota(p, "tr", a, z, pas); await bolum(p, "h"); if (await p.locator(`#yd a[href*="${m}"]`).count() > 0 !== olmali) ek(ad + " giriş kuralı " + (olmali ? "yok" : "yanlış yerde")); } catch (h) { ek(ad + " " + h.message.split("\n")[0]); } await c.close(); }
   await b.close();
   // 3) İnternetsiz: kaydet, site yeni sürüme geçsin, sunucu dursun, tarayıcı yeniden açılsın

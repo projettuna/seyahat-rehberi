@@ -269,9 +269,15 @@ def durak_yok():
         yok |= {k for k in i if not os.path.exists(f'{R}/veri/yol/{b}durak/{k}.json')}
     return sorted(yok)
 def sehir_na():
-    """Kuzey Amerika şehirleri ağ inmeden aranabilsin: [ülke sırası, boylam×100, enlem×100, büyüklük, 11 dilde ad, İngilizce ad]"""
-    d = NA['d']
-    json.dump(dict(u=NA['u'], s=[[s[0], d[2*s[1]], d[2*s[1]+1], s[2], s[3], s[4]] for s in NA['s']]), open(f'{R}/veri/yol/na/sehir.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    """Kuzey Amerika şehirleri ağ inmeden aranabilsin: [ülke sırası, boylam×100, enlem×100, büyüklük, 11 dilde ad, İngilizce ad, eyalet/il]. Eyalet aynı adlı şehirleri ayırır (kaynak/yol/yan/na_il.py)"""
+    d = NA['d']; il = oku('kaynak/yol/na-il.json')
+    # Natural Earth'te yanlış ad taşıyan şehirler (Mazatlán yerine "Juarez", Sonora'daki Mazatán'a "Mazatlán", Celaya'ya "Guanajuato"…): aranan şehrin yerine başkası çıkmasın
+    DOGRU = {'-10642,2322': 'Mazatlán', '-11014,2901': 'Mazatán', '-10080,2053': 'Celaya', '-9787,2230': 'Tampico', '-9807,2292': 'Aldama', '-7967,4751': 'New Liskeard', '-8194,4597': 'Little Current', '-8695,4972': 'Geraldton'}
+    dil = {'Mazatán': ['Масатан', 'مازاتان', '马萨坦', 'マサタン']}
+    def adi(s):
+        a = DOGRU.get(f"{d[2*s[1]]},{d[2*s[1]+1]}")
+        return ([a]*7 + dil.get(a, s[3][7:]), a) if a else (s[3], s[4])
+    json.dump(dict(u=NA['u'], s=[[s[0], d[2*s[1]], d[2*s[1]+1], s[2], *adi(s), il[f"{d[2*s[1]]},{d[2*s[1]+1]}"]] for s in NA['s']]), open(f'{R}/veri/yol/na/sehir.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 sehir_na()
 def vize():
     """Pasaport → ağdaki ülkelerin vize durumu; biçim vize-harita.json ile aynı."""

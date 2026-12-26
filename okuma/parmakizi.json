@@ -51723,11 +51723,11 @@
   "uzunluk": 275
  },
  "x-1wufsos": {
-  "hash": "edf98e288b84bd941ac23a1bcf78a79a1cab8e98c604324bf2e9fe2bcea44667",
-  "tarih": "2026-12-25T20:23:00.041Z",
-  "son_okuma": "2026-12-25T20:23:00.041Z",
+  "hash": "58ca09acf9c028678c7491d54389f81d3bc12081e036e04bd312c8d9ee78e15c",
+  "tarih": "2026-12-26T05:15:02.468Z",
+  "son_okuma": "2026-12-26T05:15:02.468Z",
   "durum": "okundu",
-  "uzunluk": 5952
+  "uzunluk": 5983
  },
  "x-8t3wh": {
   "durum": "okunamadi",
@@ -52696,5 +52696,10 @@
   "durum": "okunamadi",
   "son_deneme": "2026-12-26T04:07:32.379Z",
   "neden": "TimeoutError: page.goto: Timeout 30000ms exceeded."
+ },
+ "x-olk48k": {
+  "durum": "okunamadi",
+  "son_deneme": "2026-12-26T05:15:02.468Z",
+  "neden": "HTTP 405"
  }
 }

@@ -1891,3 +1891,130 @@ body:has(>.repbar+#seoblok)>#seoblok~*{order:2}
  #view .plr:has(>.plmap:not(.nomap))>h3{grid-column:1/-1}
  #view .plr:has(>.plmap:not(.nomap))>.plmap{grid-column:1;grid-row:2/span 9;max-width:none}
 }
+/* ===== Yolculuk tasarımı (26.12.2026): sade giriş + noktalı dünya haritası, dört adımlı yol. Yılbaşı sahnesi (.yb-on) açıkken kendi gök rengi geçerli. ===== */
+@media screen{
+.hero.hq.ylhero:not(.yb-on){--hero-top:#fbf8f2;--hero-mid:#fbf8f2;--hero-end:#fbf8f2;--head:#14324a;--lede:#35566e;padding-bottom:40px!important}
+.hero.hq.ylhero.ylyb:not(.yb-on){padding-bottom:clamp(225px,25vw,360px)!important}
+.hero.hq.ylhero:not(.yb-on)::before{display:none!important}
+.ylyol:empty{min-height:100vh}
+.hero.hq.ylhero:not(.yb-on)::after{inset:0;height:auto;background:url(/app/harita.5b6300a2e5.svg) center 62%/max(1100px,100%) auto no-repeat;opacity:.26;filter:none!important}
+:root[data-theme="dark"] .hero.hq.ylhero:not(.yb-on){--hero-top:#0d1d2b;--hero-mid:#0d1d2b;--hero-end:#0d1d2b;--head:#eef6f5;--lede:#bcd6da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq.ylhero:not(.yb-on){--hero-top:#0d1d2b;--hero-mid:#0d1d2b;--hero-end:#0d1d2b;--head:#eef6f5;--lede:#bcd6da}}
+.hero.hq.ylhero h1 em{font-style:normal;color:#b8430f}
+:root[data-theme="dark"] .hero.hq.ylhero h1 em{color:#ff9a66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq.ylhero h1 em{color:#ff9a66}}
+.hero.hq.ylhero h1{font-size:clamp(2rem,5vw,3.6rem);text-wrap:balance}
+.ylust{margin:0 0 10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lede)}
+:lang(ar) .ylust{letter-spacing:0}
+.ylf{position:relative;z-index:6;display:grid;gap:10px;margin-top:20px!important;padding:14px;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 14px 34px rgba(20,50,74,.18);text-align:start}
+.ylk{position:relative;display:block;min-width:0}
+.ylk>label,.ylk>span{position:absolute;z-index:1;top:8px;inset-inline:14px;pointer-events:none;font:800 12px/1.3 var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ylk :is(input,select){width:100%;min-height:60px;margin:0;padding:24px 14px 6px;border:1.5px solid var(--line);border-radius:14px;background-color:var(--surface);color:var(--ink);font:700 17px/1.3 var(--f-body);box-shadow:none;text-overflow:ellipsis}
+.ylk select{padding-inline-end:30px}
+.ylk select option{color:#111;background:#fff}
+.ylk input::placeholder{color:var(--muted);opacity:1;font-weight:500}
+.ylgo{min-height:60px;padding:0 26px;border:0;border-radius:14px;background:#b8430f;color:#fff;font:800 17px/1.2 var(--f-body);cursor:pointer}
+.ylf :is(input,select,button):focus-visible,#gdpl>.gdpld+* :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.ylf .gdh{grid-column:1/-1}
+.ylnr .gdl{top:64px}
+.ylhero .gdlk{align-items:center;gap:0 20px}
+.ylhero .gdlk span{flex:1 0 100%;color:var(--lede);font-weight:600}
+.ylhero .gdlk :is(a,button){font-size:15px}
+#gdpl{position:relative;z-index:4}#gdpl[hidden]{display:none}
+.gdpld{margin:8px auto 0;max-width:60ch;color:var(--lede);font-size:15px}
+#gdpl .gdf{margin-top:12px!important;text-align:start}
+.ylyol{max-width:1140px;margin:0 auto;padding:8px 0}
+.ylfoto{position:relative;margin:0 0 8px;border-radius:24px;overflow:hidden;background:#14324a;color:#fff}
+.ylfoto img{display:block;width:100%;height:clamp(300px,38vw,440px);object-fit:cover}
+.ylbas{position:absolute;inset:auto 0 0 0;padding:64px clamp(20px,3vw,40px) 34px;background:linear-gradient(180deg,transparent,rgba(8,24,38,.55) 40%,rgba(8,24,38,.88));text-align:center}
+.ylfoto.yok .ylbas{position:static;background:none;padding-top:34px}
+#ylyol#ylyol#ylyol .ylbas h2,#ylyol#ylyol#ylyol .ylbas h2 *{margin:0;font:800 clamp(1.8rem,3.6vw,2.8rem)/1.15 var(--f-display)!important;color:#fff!important}
+body .ylfoto .ylbas p{margin:8px 0 0;font:500 16px/1.5 var(--f-body);color:#e4eef3!important}
+.ylfoto figcaption{position:absolute;top:10px;inset-inline-end:12px;padding:2px 10px;border-radius:999px;background:rgba(8,24,38,.55);font-size:11px;line-height:1.5;color:#fff}
+.ylfoto.yok figcaption{display:none}
+.ylfoto figcaption a{color:inherit;display:inline-block;min-height:24px;line-height:24px}
+.yls4{display:grid;grid-template-columns:minmax(0,1fr);row-gap:12px}
+.yldur{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:32px 16px 20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.yldur:first-child{border-top:0}
+.ylik{width:28px;height:28px;margin:0 0 18px;fill:none;stroke:var(--head,var(--ink));stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.yldur .ylet{margin:0 0 4px;font:800 12px/1.4 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#b8430f}
+:root[data-theme="dark"] .yldur .ylet{color:#ff9a66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .yldur .ylet{color:#ff9a66}}
+:lang(ar) .yldur .ylet{letter-spacing:0;font-size:14px}
+.yldur h3{margin:0 0 20px;font:700 16px/1.45 var(--f-body);color:var(--muted)}
+.yldur p{margin:0 0 12px;font:500 16px/1.6 var(--f-body);color:var(--ink)}
+.yldur p b{font-weight:800}
+.yldur .ylbig{margin:0 0 12px;font:800 1.65rem/1.25 var(--f-display);letter-spacing:-.01em;color:var(--head,var(--ink))}
+:lang(ar) .yldur .ylbig,:lang(zh) .yldur .ylbig,:lang(ja) .yldur .ylbig{letter-spacing:0}
+.yldur .ylbig.yl-ok{color:var(--ok)}.yldur .ylbig.yl-warn{color:var(--warn)}.yldur .ylbig.yl-risk{color:var(--risk)}
+.yldur a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line)}
+.yldur a:hover{text-decoration-color:currentColor}
+.yldur .yluy{padding:10px 12px;border-radius:12px;background:var(--risk-soft);font-size:15px}
+.yldur .girisyolu{font-size:15px}
+.yldur .ylalt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;flex-direction:column;gap:0;margin:auto 0 0;padding-top:8px}
+.yldur .yldv{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;color:var(--head,var(--ink));text-decoration:none}
+.ylk1{font-size:13px;color:var(--muted);white-space:nowrap}
+.ylk1 a{display:inline-block;min-height:24px;line-height:24px}
+.yldur .yls{font-size:14px;color:var(--muted)}
+/* Alt bilgi: bağlantı listesi kapalı gelir */
+.foot nav{display:block}
+.fhep>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:800;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.fhep>summary::-webkit-details-marker{display:none}
+.fhep>summary::after{content:"▾"}.fhep[open]>summary::after{content:"▴"}
+.fgl{display:grid;gap:var(--s5);grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+@media (min-width:720px){.fgl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:720px){.ylf{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}}
+@media (min-width:640px){.yls4{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.yldur:nth-child(2){border-top:0}}
+@media (min-width:980px){.yls4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}.yldur{border-top:0;border-inline-start:1px solid var(--line);padding-inline:24px}.yldur:first-child{border-inline-start:0}}
+@media (max-width:899px){.ylhero h1{margin-top:0}}
+@media (max-width:359px){.ylf{padding:10px}}
+/* Ana sayfada sonraki bölümler: renkli şeritler yerine sakin zemin; yol aracı bandı lacivert + noktalı. */
+body:has(.ylhero) #view>.band::before{display:none}
+body:has(.ylhero) #view>.band:not(#hyol){margin-top:0;padding:24px 0 8px}
+body:has(.ylhero) #view>.band#hyol{margin-top:40px}
+body:has(.ylhero) #view>.band:not(#hyol)::after{background:transparent!important}
+body:has(.ylhero) #view>.band:not(#hyol) :is(h2,.shead p){color:var(--head,var(--ink))!important}
+body:has(.ylhero) #view>.bandev#hyol::after{background:#14324a url(/app/harita.5b6300a2e5.svg) center/cover no-repeat;box-shadow:inset 0 0 0 100vmax rgba(20,50,74,.82)}
+body:has(.ylhero) #view>.bandev#hyol h2{color:#fff!important;--vurgu:#ffc46b}
+}
+/* 26.12 (Tuna: "karalama defteri gibi"): tek yazı ailesi (başlığınki) ve sakin ülke sayfası adımları. Yalnız ekran; PDF düzeni değişmez. */
+@media screen{
+:root{--f-body:"Manrope","IBM Plex Sans Arabic",-apple-system,"Segoe UI",system-ui,sans-serif}
+body{font-weight:500}
+body:has(#view .cgrp) #view>.band::before{display:none}
+body:has(#view .cgrp) #view>.band::after{background:transparent}
+body:has(#view .cgrp) #view>.band{margin-top:0;padding:8px 0}
+body:has(#view .cgrp) #view .band .cgv{display:none}
+body:has(#view .cgrp) #view .band .cgrp{min-height:0;margin-top:32px!important;padding:24px 0 8px!important;border-top:1px solid var(--line)!important;font:800 clamp(1.6rem,3vw,2.2rem)/1.2 var(--f-display);color:var(--head,var(--ink))}
+body:has(#view .cgrp) #view .band .cgrp .cgn{background:none;box-shadow:none;width:auto;height:auto;color:#b8430f;font-size:.7em}
+body:has(#view .cgrp) #view .band>.cblock{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;margin-top:12px!important}
+body:has(#view .cgrp) #view .band>.cblock>h2:first-child{background:transparent!important;border-radius:inherit;font:800 clamp(1.15rem,2vw,1.35rem)/1.35 var(--f-display)!important;color:var(--head,var(--ink))!important}
+body:has(#view .cgrp) #view .band>.cblock>h2 em{color:inherit!important}
+/* Alt bilgi düz: dalga ve maskot yok */
+.foot::before,.foot::after{display:none!important}
+}
+/* Ana sayfa: tek hiza (ortalı) ve bölümler arasında eşit boşluk */
+@media screen{
+body:has(.ylhero){--blm:64px}
+body:has(.ylhero) #view>#ylyol{padding-block:0!important}
+body:has(.ylhero) #view>.band1{margin-top:0!important;padding-block:0!important}
+body:has(.ylhero) #view>#hyol{margin-top:0!important;padding-block:var(--blm)!important}
+body:has(.ylhero) #view>.principle{margin:0 auto!important;flex-direction:column;align-items:center;text-align:center}
+body:has(.ylhero) .repbar{display:flex;justify-content:center;padding-block:0 var(--blm)!important}
+body:has(.ylhero) #view .band1 .shead,body:has(.ylhero) #view #hyol .shead{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+body:has(.ylhero) #view .band1 .shead>*,body:has(.ylhero) #view #hyol .shead>*{margin-inline:auto}
+body:has(.ylhero) #view #hcity{flex-wrap:wrap;justify-content:center}
+body:has(.ylhero) #view .band1 .dests{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0}
+.foot .wrap{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.foot #footbrand,.foot #foot{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:640px;margin-inline:auto}
+.foot #footnav{width:100%;max-width:900px}
+.foot .fhep>summary{width:max-content;margin-inline:auto}
+.foot .fgl{text-align:start}
+body .foot{padding-top:48px!important;margin-top:0!important}
+}
+@media screen and (max-width:640px){body:has(.ylhero){--blm:40px}
+body:has(.ylhero) #view #hcity{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+.foot .fgl{width:100%}
+body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media screen{body:has(.ylhero) #view .band1 .dests .dest:nth-child(n+7){display:none}}
+@media screen and (min-width:900px){body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(6,minmax(0,1fr))!important}}

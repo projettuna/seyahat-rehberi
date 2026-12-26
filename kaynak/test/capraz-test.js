@@ -23,8 +23,9 @@
 //  T1 turkiye-ozel   Yabancı pasaportta Türkiye'ye özel içerik (Türk vatandaşı, HGS, sıla yolu, Kapıkule…) görünmez.
 //  G1 bos-metin      "undefined", "null", "NaN", "[object Object]", doldurulmamış {x}, tek başına "…" ve boş başlık/bağlantı/düğme yok.
 //  G2 kirik          Kırık iç bağlantı, eksik görsel, HTTP 4xx/5xx, JS hatası yok.
-//  G3 foto           Ana sayfa arka planı seçili pasaportun ülkesine aittir (fotoğrafı yoksa o ülkenin bayrak renkleri); başka ülkenin
-//                    fotoğrafı ASLA çıkmaz. Pasaport listesindeki TÜM ülkelerle, tarayıcıda eski bir "hedef" kaydı varken de denenir.
+//  G3 foto           Ana sayfanın başlık zemini dünya haritasıdır (yılbaşı günlerinde yılbaşı sahnesi); ülke fotoğrafı taşımaz, hele başka
+//                    ülkenin fotoğrafı ASLA çıkmaz; zemin boş da kalmaz. Yolculuk kartının fotoğrafı kartların anlattığı hedef ülkeye aittir (formdan hedef
+//                    seçilerek de denenir). Pasaport listesindeki TÜM ülkelerle, eski bir "hedef" kaydı varken de denenir.
 //  B1 bos-icerik    Hiçbir sayfanın içerik alanı boş/beyaz açılmaz (doğrudan adresle açılan eski sayfalar dahil; Alman ve Türk pasaportu, her dil).
 //  B2 bayat-kabuk    Modül dosyası bulunamazsa (yayından sonra eski sayfa açık kalınca) boş alan değil, yenileme mesajı görünür.
 //  M1 mobil-tasma   Telefonda (390 ve 360 px) sayfa yana taşmaz; menü/sekme şeritleri yana kaymaz.
@@ -112,7 +113,7 @@ const OLC=()=>{
   const link=[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>h&&h[0]==='/'&&h[1]!=='/').map(h=>h.split('#')[0].split('?')[0]))];
   const gorsel=[...new Set([...document.querySelectorAll('img[src]')].map(i=>i.getAttribute('src')).filter(s=>s&&s[0]==='/'))];
   const kirikGorsel=[...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')&&gorunur(i)).map(i=>i.getAttribute('src'));
-  const q=s=>document.querySelector(s);const hb=q('#hbg');
+  const q=s=>document.querySelector(s);
   const vz=q('#c-vize');
   return{metin,bos,kart,link,gorsel,kirikGorsel,
     h1:[...document.querySelectorAll('h1')].filter(gorunur).map(e=>e.innerText.trim()),
@@ -120,7 +121,6 @@ const OLC=()=>{
     ppbar:((q('.ppbar b')||{}).innerText||'').trim(),
     hero:(q('.chero img:not(.flag), .cph img, .shero img:not(.flag)')||{getAttribute:()=>''}).getAttribute('src')||'',
     bayrak:(q('.ctop img.flag')||{getAttribute:()=>''}).getAttribute('src')||'',
-    hbg:hb?getComputedStyle(hb).backgroundImage+' '+(hb.getAttribute('style')||''):'',
     yon:[...document.querySelectorAll('.vh,.kl,.ppdir,[title]')].map(e=>(e.textContent||'')+' '+(e.title||'')).join(' ¦ '),
     vize:vz?{rozet:(((vz.querySelector('#ppvz')?vz.querySelector('#ppvz .st'):vz.querySelector('.st'))||{}).innerText||'').trim(),metin:(vz.innerText||'').trim().slice(0,400),dis:[...vz.querySelectorAll('a[href^="http"]')].length}:null,
     bekleyen:document.querySelectorAll('.dwait').length,cerceve:document.querySelectorAll('iframe').length};
@@ -219,10 +219,7 @@ async function sayfa(p,P,L,yol,tur,durum,nereden,mob){
     if(yabanci&&!one.some(k=>k.iso==='TR'))ekle('K3 turkiye-hedef',L,yol,'yabancı pasaportta Türkiye öne çıkan hedefler arasında yok',P);
     for(const k of one)if(k.rozet)durum[k.iso]=k.rozet;
     if(yabanci)for(const k of one.filter(k=>k.iso==='TR'))if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'öne çıkan Türkiye kartı Türkiye rehberine değil +k.href+ adresine gidiyor',P);
-    const hedef=var_('foto/'+P.toLowerCase()+'-480.webp')?P:null;
-    if(hedef&&!new RegExp('/foto/'+P.toLowerCase()+'-').test(o.hbg))ekle('G3 foto',L,yol,'arka plan fotoğrafı pasaport ülkesine ('+pn+') ait değil: '+(o.hbg.match(/\/foto\/[^")]+/)||['fotoğraf yok'])[0],P);
-    if(!hedef&&/\/foto\//.test(o.hbg))ekle('G3 foto',L,yol,pn+' için fotoğraf yokken başka ülkenin fotoğrafı çıkıyor: '+o.hbg.match(/\/foto\/[^")]+/)[0],P);
-    if(!hedef&&!/gradient/.test(o.hbg))ekle('G3 foto',L,yol,'arka plan boş (fotoğraf da bayrak zemini de yok)',P);
+    for(const x of zeminKusur(await p.evaluate(ZEMIN)))ekle('G3 foto',L,yol,x,P);
   }
   if(tur==='liste'&&yabanci){const t=o.kart.filter(k=>k.liste&&k.iso==='TR');if(!t.length)ekle('K5 turkiye-rehber',L,yol,'Ülkeler listesinde Türkiye yok',P);for(const k of t)if(!/\/ulke-tr\/$/.test(k.href))ekle('K5 turkiye-rehber',L,yol,'listede Türkiye satırı Türkiye rehberine değil "'+k.href+'" adresine gidiyor',P)}
   if(yabanci&&/\/ulke-tr\//.test(yol)){const m=o.metin.match(/Türk vatandaş[\p{L}]*|Türk pasaportuyla|Turkish citizens|Turkish passport holders/u);if(m)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde yabancı pasaportla "'+m[0]+'" geçiyor',P);if(tur==='ulke'&&o.vize&&!o.vize.rozet)ekle('K5 turkiye-rehber',L,yol,'Türkiye rehberinde '+pn+' pasaportu için vize durumu yok',P)}
@@ -300,6 +297,33 @@ async function is(b,P,L,k,mob){
   await ctx.close();return n;
 }
 
+// Ana sayfa başlık bölümünde çizilen her zemin ve görsel (kendisi, altındakiler, ::before/::after).
+const ZEMIN=()=>{const h=document.querySelector('.hero');if(!h)return null;const bg=[h,...h.querySelectorAll('*')].flatMap(e=>{const s=getComputedStyle(e);if(s.display==='none')return [];
+    return [s.backgroundImage,getComputedStyle(e,'::before').backgroundImage,getComputedStyle(e,'::after').backgroundImage,e.tagName==='IMG'?e.getAttribute('src')||'':''].filter(x=>x&&x!=='none')}).join(' ');
+  return {yilbasi:h.classList.contains('yb-on'),bg}};
+const zeminKusur=z=>{if(!z)return ['ana sayfada başlık bölümü yok'];const f=z.bg.match(/\/foto\/[^")\s]+/);
+  return f?['başlık zemininde ülke fotoğrafı: '+f[0]]:!z.yilbasi&&!/harita|gradient/.test(z.bg)?['başlık zemini boş (dünya haritası çıkmadı)']:[]};
+
+// Yolculuk kartları: fotoğraf, kartların bağlandığı ülkeye ait olmalı. beklenen: formdan seçilen hedef (yoksa yalnız tutarlılık).
+const YOL=()=>({foto:(((document.querySelector('.ylfoto img')||{getAttribute:()=>''}).getAttribute('src')||'').match(/\/foto\/([a-z]{2})-\d+\.webp/)||[])[1]||'',
+  ulke:[...new Set([...document.querySelectorAll('.yldur a.yldv')].map(a=>(a.getAttribute('href').match(/\/ulke-([a-z]{2})\//)||[])[1]))]});
+async function yolKusur(p,beklenen){
+  try{await p.waitForFunction(b=>{const a=document.querySelector('.yldur a.yldv');return a&&(!b||a.getAttribute('href').includes('/ulke-'+b+'/'))},beklenen||'',{timeout:8000})}catch(e){}
+  const y=await p.evaluate(YOL);
+  if(y.ulke.length!==1)return [(beklenen?'hedef '+beklenen.toUpperCase()+' seçildi, ':'')+'yolculuk kartları çizilmedi ya da farklı ülkelere bağlanıyor: '+(y.ulke.join(', ')||'kart yok')];
+  if(beklenen&&y.ulke[0]!==beklenen)return ['hedef '+beklenen.toUpperCase()+' seçildi, kartlar '+y.ulke[0].toUpperCase()+' anlatıyor'];
+  if(y.foto!==(var_('foto/'+y.ulke[0]+'-800.webp')?y.ulke[0]:''))return ['yolculuk fotoğrafı ('+(y.foto||'yok')+') anlatılan ülkeye ('+y.ulke[0]+') ait değil'];
+  return [];}
+async function hedefTuru(b){
+  const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await ctx.newPage();let n=0;
+  await p.addInitScript(()=>localStorage.setItem('vt-cerez','0'));
+  for(const [hedef,yazi] of [['jp','Japonya'],['gr','Yunanistan'],['th','Tayland']]){
+    await p.goto(BASE+'/tr/',{waitUntil:'load'});n++;
+    try{await p.locator('#ylq').pressSequentially(yazi,{delay:30});await p.locator('#yll [role=option]').first().click({timeout:8000})}catch(e){ekle('G3 foto','tr','/tr/','yolculuk formunda hedef seçilemedi: '+yazi,'TR');continue}
+    for(const x of await yolKusur(p,hedef))ekle('G3 foto','tr','/tr/',x,'TR');}
+  await ctx.close();return n;
+}
+
 // G3, tüm pasaportlar: ana sayfa arka planı. Tarayıcıda önceden başka bir ülke "hedef" olarak kayıtlıyken (ülke sayfası gezilmiş gibi) açılır.
 async function fotoTuru(b,liste){
   const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await ctx.newPage();let n=0;
@@ -307,13 +331,8 @@ async function fotoTuru(b,liste){
   for(const P of liste){const eski=P==='GR'?'IT':'GR';
     await p.evaluate(([P,eski])=>{localStorage.setItem('vt-rota',JSON.stringify({from:P,to:eski,sel:1}));localStorage.setItem('vt-cerez','0')},[P,eski]);
     await p.goto(BASE+'/tr/',{waitUntil:'load'});n++;
-    try{await p.waitForFunction(()=>{const h=document.getElementById('hbg');return h&&h.classList.contains('on')},null,{timeout:4000})}catch(e){}
-    const o=await p.evaluate(()=>{const h=document.getElementById('hbg');return h?{bg:(h.getAttribute('style')||'')+' '+getComputedStyle(h).backgroundImage,cap:(document.getElementById('hcap')||{}).innerText||''}:null});
-    const s=P.toLowerCase(),var1=var_('foto/'+s+'-480.webp'),f=o&&(o.bg.match(/\/foto\/([a-z-]+?)-\d+\.webp/)||[])[1];
-    if(!o){ekle('G3 foto','tr','/tr/','ana sayfada arka plan öğesi yok',P);continue}
-    if(f&&f!==s)ekle('G3 foto','tr','/tr/','pasaport '+ad(P,'tr')+' seçiliyken başka ülkenin fotoğrafı: /foto/'+f+' ('+o.cap.split('·')[0].trim()+')',P);
-    else if(var1&&!f)ekle('G3 foto','tr','/tr/',ad(P,'tr')+' fotoğrafı var ama arka planda gösterilmiyor',P);
-    else if(!var1&&!/gradient/.test(o.bg))ekle('G3 foto','tr','/tr/',ad(P,'tr')+': fotoğraf yok, bayrak zemini de çıkmadı (arka plan boş)',P);}
+    try{await p.waitForSelector('.hero.ylhero',{timeout:6000})}catch(e){}
+    for(const x of [...zeminKusur(await p.evaluate(ZEMIN)),...await yolKusur(p)])ekle('G3 foto','tr','/tr/',x,P);}
   await ctx.close();return n;
 }
 
@@ -332,7 +351,7 @@ async function fotoTuru(b,liste){
    try{await p.goto(BASE+yol,{waitUntil:'load'});await p.waitForSelector('.modfail',{timeout:8000});const t=((await p.textContent('.modfail'))||'').trim();if(t.length<10)ekle('B2 bayat-kabuk','tr',yol,'modül dosyası yokken mesaj boş','DE')}
    catch(e){ekle('B2 bayat-kabuk','tr',yol,'modül dosyası bulunamayınca içerik alanı boş kalıyor (yenileme mesajı yok)','DE')}
    toplam++;await ctx.close()}
-  if(CI===1&&(!process.env.PASAPORT||process.env.FOTO))toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0);
+  if(CI===1&&(!process.env.PASAPORT||process.env.FOTO))toplam+=(await Promise.all(parca.map(l=>fotoTuru(b,l)))).reduce((a,c)=>a+c,0)+await hedefTuru(b);
   await Promise.all(Array.from({length:ISCI},async()=>{while(kuyruk.length){const [P,L,k,mob]=kuyruk.shift();try{toplam+=await is(b,P,L,k,mob)}catch(e){ekle('G2 kirik',L,'(tur)','tur yarıda kaldı: '+String(e).slice(0,160),P)}}}));
   await b.close();
   const hepsi=[...bulgu.values()].map(x=>({...x,pas:[...x.pas].sort()})).sort((a,c)=>a.kural.localeCompare(c.kural)||a.yer.localeCompare(c.yer));

@@ -193,10 +193,10 @@ async function ozellikler(b){
     const kotu=[];const vp=p.viewportSize();await p.setViewportSize({width:390,height:844});
     for(const l of ALL){
       await p.goto(BASE+'/'+l+'/');
-      // 25.12 (Tuna, "Hepsini uygula"): ilk ekranda yalnız form ve tek bağlantı; altında iki bölüm; Yoldayız, cep rehberleri ve araçlar kart olarak durur
-      const al=await p.evaluate(()=>{const g=e=>e&&e.offsetHeight>=44&&getComputedStyle(e).visibility!=='hidden',yol=[...document.querySelectorAll('#hyol .hkart a')].filter(g).map(a=>a.pathname.split('/')[2]),b=document.querySelector('.gdgo').getBoundingClientRect();
-        return {dugme:Math.round(b.bottom+scrollY),ek:[...document.querySelectorAll('.gdhero :is(a,button)')].filter(e=>e.offsetHeight&&!e.closest('.gdf,#gdtek,.hcap,.yb')).length,bant:document.querySelectorAll('#view>.bandev').length,yok:['road-trip','rehberler','travel-tools'].filter(k=>!yol.includes(k)),sehir:document.querySelectorAll('#hcity a').length,h1:document.querySelectorAll('#view h1').length};});
-      if(al.dugme>720||al.ek!==1||al.bant!==2||al.yok.length||al.sehir<9||al.h1!==1)kotu.push(`${l}: ana sayfa ${JSON.stringify(al)}`);
+      // 26.12 (Tuna, "A: Yolculuk"): ilk ekranda ülke + pasaport formu, "Gezimi planla" ve "Sitede ara"; altında yolculuk ve ülkeler; Yoldayız, cep rehberleri ve araçlar kart olarak durur
+      const al=await p.evaluate(()=>{const g=e=>e&&e.offsetHeight>=44&&getComputedStyle(e).visibility!=='hidden',yol=[...document.querySelectorAll('#hyol .hkart a')].filter(g).map(a=>a.pathname.split('/')[2]),b=document.querySelector('.ylgo').getBoundingClientRect();
+        return {dugme:Math.round(b.bottom+scrollY),ek:[...document.querySelectorAll('.gdhero :is(a,button)')].filter(e=>e.offsetHeight&&!e.closest('.ylf,#gdpl,#gdtek,.yb')).map(e=>e.id).join(),bant:document.querySelectorAll('#view>.bandev').length,yok:['road-trip','rehberler','travel-tools'].filter(k=>!yol.includes(k)),sehir:document.querySelectorAll('#hcity a').length,h1:document.querySelectorAll('#view h1').length};});
+      if(al.dugme>720||al.ek!=='gdpb,gdul'||al.bant!==3||al.yok.length||al.sehir<9||al.h1!==1)kotu.push(`${l}: ana sayfa ${JSON.stringify(al)}`);
       await p.click('#hburger');
       const mn=await p.evaluate(()=>{const e=document.getElementById('menu');return {boy:e.scrollHeight,ilk:e.querySelector('a').dataset.s};});
       if(mn.boy>846||mn.ilk!=='gezi')kotu.push(`${l}: kapalı menü ${mn.boy} px, ilk satır ${mn.ilk}`);

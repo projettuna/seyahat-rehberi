@@ -12,9 +12,10 @@ import collections, glob, heapq, json, math, multiprocessing as mp, os, re, sys,
 import numpy as np, shapely
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
-R, K = sys.argv[1:3]; t0 = time.time(); H = f'{R}/veri/yol/durak'; YAN = '--yan' in sys.argv and sys.argv[sys.argv.index('--yan')+1:][:1]  # [bölge] | [] | False
+R, K = sys.argv[1:3]; t0 = time.time(); NA = os.environ.get('BOLGE') == 'na'; V = f'{R}/veri/yol/' + ('na/' if NA else ''); H = V + 'durak'; YAN = '--yan' in sys.argv and sys.argv[sys.argv.index('--yan')+1:][:1]  # [bölge] | [] | False
+ISCI = 2 if NA else 4  # Kuzey Amerika verisi 4 işçiyle belleğe sığmaz
 de = lambda *a: print(f'{time.time()-t0:4.0f} sn', *a, flush=True)
-A = json.load(open(f'{R}/veri/yol/ag.json')); SOL = {'GB', 'IE', 'MT', 'CY'}
+A = json.load(open(V + 'ag.json')); SOL = {'GB', 'IE', 'MT', 'CY'}
 M = 111200.0  # 1 derece enlem, metre
 # ağda henüz yolu olmayan adalar da yazılır (enlem, enlem, boylam, boylam): Kıbrıs, Yunan adaları, Balear, Korsika ve Sardinya, Sicilya ve Malta, Kanarya, Madeira, Azor, Gotland, Åland, Saaremaa, Bornholm, İskoç adaları ve Man
 ADALAR = ((34, 36, 32, 35), (34, 41, 19, 29), (38, 41, 1, 5), (38, 44, 8, 10), (35, 39, 11, 16), (27, 30, -19, -13), (32, 34, -18, -16), (36, 40, -32, -24), (56, 59, 16, 20), (59, 61, 19, 22), (57, 60, 21, 24), (54, 56, 14, 16), (54, 61, -8, 0))
@@ -171,6 +172,7 @@ def durak(o):
         if re.fullmatch(r'\d(?:\.\d+)?', v): x['y'] = float(v)
         if a == 'motorcycle_parking': x['m'] = 1
         elif not (x['u'] >= 0 or ad or x.get('k', 0) >= 20 or t.get('park_ride') not in (None, 'no')): x['z'] = 1  # hakkında hiçbir şey bilinmiyor: yalnız yolun üstündeyse yazılır
+        if NA and not ad: return None  # Kuzey Amerika'da 1,2 milyon otopark var, paket sınırına sığmaz: adsız otopark yazılmaz
         return ['p', isim(ad, isl), x]
     if h in ('rest_area', 'services'):
         if er in ('private', 'no'): return None
@@ -303,15 +305,15 @@ def ustundekiler(S):
     # otoyola 700 m içindeki duraklar
     q = np.flatnonzero(q & (Y['x'] == 0)); c = np.cos(np.radians(orta[q, 1])); ya = set()
     ok = shapely.STRtree(shapely.points(np.column_stack([orta[q, 0]*c, orta[q, 1]]))); P = np.array([(d[1]*math.cos(math.radians(d[2])), d[2]) for d in DU]); ya = np.unique(ok.query(shapely.points(P), predicate='dwithin', distance=1200/M)[0]).tolist()
-    with mp.Pool(4) as h: GI = {k: v for k, v in h.imap_unordered(giris, ya, 200) if v}
+    with mp.Pool(ISCI) as h: GI = {k: v for k, v in h.imap_unordered(giris, ya, 200) if v}
     de('otoyola yakın durak', len(ya), 'otoyoldan doğrudan girilen', len(GI))
-    with mp.Pool(4) as h: Z = h.map(yol_durak, S, 20)
+    with mp.Pool(ISCI) as h: Z = h.map(yol_durak, S, 20)
     return Z
 
 def yan_bolge():
     """--yan: bir bölgenin kasaba yolları; duraklar yazılmış d-*.json'dan, adsız otoparklar osm.jsonl'den"""
     global DU
-    with mp.Pool(4) as h: S = h.map(is_, range(len(A['e'])), 100)
+    with mp.Pool(ISCI) as h: S = h.map(is_, range(len(A['e'])), 100)
     say = [sum(a is None and b is None for _, a, b in S), sum((a is None) != (b is None) for _, a, b in S)]; km = lambda q: round(sum(A['e'][j][2] for j, a, b in S if q(a, b)))
     de(YAN[0], 'kenar', len(S), 'km', km(lambda a, b: 1), 'oturmayan', say[0], 'km', km(lambda a, b: a is None and b is None), 'tek yönü oturan', say[1], 'km', km(lambda a, b: (a is None) != (b is None)))
     kare = {(math.floor(y+a), math.floor(x+b)) for e in A['e'] for x, y in e[1][::3]+e[1][-1:] for a in (-.2, 0, .2) for b in (-.2, 0, .2)}; DU = []; REF = []; var = set()
@@ -338,7 +340,7 @@ if __name__ == '__main__':
     pk = f'{K}/kenar.pkl'; pickle = __import__('pickle')
     if os.path.exists(pk) and '--yeni' not in sys.argv: S = pickle.load(open(pk, 'rb'))
     else:
-        with mp.Pool(4) as h: S = h.map(is_, range(len(A['e'])), 20)
+        with mp.Pool(ISCI) as h: S = h.map(is_, range(len(A['e'])), 20)
         pickle.dump(S, open(pk, 'wb'))
     yok = [j for j, a, b in S if A['e'][j][4] < 2 and (a is None or b is None)]; yk = lambda l: round(sum(A['e'][j][2] for j in l))
     de('kenar', len(S), 'gerçek yola oturmayan (iki yönden en az biri)', len(yok), 'km', yk(yok), 'ikisi de', len([1 for j, a, b in S if A['e'][j][4] < 2 and a is None and b is None]))
@@ -348,9 +350,9 @@ if __name__ == '__main__':
         if e[4] < 2:
             c = cizgi(e); c = np.concatenate([np.linspace(a, b, 2+int(np.abs(b-a).max()/.3)) for a, b in zip(c[:-1], c[1:])])
             for x, y in c: kare |= {(math.floor(y+a), math.floor(x+b)) for a in (-.2, 0, .2) for b in (-.3, 0, .3)}
-    for a0, a1, b0, b1 in ADALAR: kare |= {(a, b) for a in range(a0, a1) for b in range(b0, b1)}
+    for a0, a1, b0, b1 in () if NA else ADALAR: kare |= {(a, b) for a in range(a0, a1) for b in range(b0, b1)}
     # ada.json'un kara yollarının geçtiği kareler (kutuların dışında kalanlar: Lastovo, Île d'Yeu, Andøya, Polonya'nın güneydoğusu)
-    X = json.load(open(f'{R}/veri/yol/ada.json', encoding='utf-8')); XD = A['d'] + X['d']
+    X = dict(d=[], e=[]) if NA else json.load(open(f'{R}/veri/yol/ada.json', encoding='utf-8')); XD = A['d'] + X['d']
     for e in X['e']:
         if e[4] < 2:
             c = np.array([XD[2*e[0]:2*e[0]+2]] + [v for v in np.reshape(e[5], (-1, 2)).tolist()]); c = np.vstack([np.cumsum(c, 0), [XD[2*e[1]:2*e[1]+2]]])/100

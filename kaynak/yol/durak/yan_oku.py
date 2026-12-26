@@ -1,8 +1,9 @@
 """Kasaba yolu karelerini (veri/yol/yan, biçimi rota.js karoEkle'nin üstünde) kenar kenar okur; yol-cek.py, bagla.py ve calisma-guncelle.py kullanır. Ek kurulum gerekmez."""
 import glob, json, os
+BOLGE = 'na/' if os.environ.get('BOLGE') == 'na' else ''  # veri/yol/na: ABD, Kanada, Meksika
 def kenarlar(R):
     """{'ad': karenin adı, 'i': karedeki sırası, 'bolge': işleme bölgesi, 'u': ülke sırası (ag.json "u"), 'km', 'c': kaba çizgi [(boylam, enlem)]}"""
-    for f in sorted(glob.glob(f'{R}/veri/yol/yan/*.json')):
+    for f in sorted(glob.glob(f'{R}/veri/yol/{BOLGE}yan/*.json')):
         ad = os.path.basename(f)[:-5]; o = json.load(open(f, encoding='utf-8')); d, e = o['d'], o['e']; n = []; x = y = i = 0; j = 0
         for k in range(0, len(d), 2): x += d[k]; y += d[k+1]; n.append((x, y))
         while i < len(e):

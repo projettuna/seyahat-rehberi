@@ -25,7 +25,7 @@
 //  G2 kirik          Kırık iç bağlantı, eksik görsel, HTTP 4xx/5xx, JS hatası yok.
 //  G3 foto           Ana sayfanın başlık zemini dünya haritasıdır (yılbaşı günlerinde yılbaşı sahnesi); ülke fotoğrafı taşımaz, hele başka
 //                    ülkenin fotoğrafı ASLA çıkmaz; zemin boş da kalmaz. Yolculuk kartının fotoğrafı kartların anlattığı hedef ülkeye aittir (formdan hedef
-//                    seçilerek de denenir). Pasaport listesindeki TÜM ülkelerle, eski bir "hedef" kaydı varken de denenir.
+//                    seçilerek de denenir). Şehir seçilince fotoğraf o şehrindir ya da hiç yoktur. Pasaport listesindeki TÜM ülkelerle, eski bir "hedef" kaydı varken de denenir.
 //  B1 bos-icerik    Hiçbir sayfanın içerik alanı boş/beyaz açılmaz (doğrudan adresle açılan eski sayfalar dahil; Alman ve Türk pasaportu, her dil).
 //  B2 bayat-kabuk    Modül dosyası bulunamazsa (yayından sonra eski sayfa açık kalınca) boş alan değil, yenileme mesajı görünür.
 //  M1 mobil-tasma   Telefonda (390 ve 360 px) sayfa yana taşmaz; menü/sekme şeritleri yana kaymaz.
@@ -305,22 +305,23 @@ const zeminKusur=z=>{if(!z)return ['ana sayfada başlık bölümü yok'];const f
   return f?['başlık zemininde ülke fotoğrafı: '+f[0]]:!z.yilbasi&&!/harita|gradient/.test(z.bg)?['başlık zemini boş (dünya haritası çıkmadı)']:[]};
 
 // Yolculuk kartları: fotoğraf, kartların bağlandığı ülkeye ait olmalı. beklenen: formdan seçilen hedef (yoksa yalnız tutarlılık).
-const YOL=()=>({foto:(((document.querySelector('.ylfoto img')||{getAttribute:()=>''}).getAttribute('src')||'').match(/\/foto\/([a-z]{2})-\d+\.webp/)||[])[1]||'',
+const YOL=()=>({foto:(((document.querySelector('.ylfoto img')||{getAttribute:()=>''}).getAttribute('src')||'').match(/\/foto\/((?:yer\/)?[a-z0-9-]+?)-\d+\.webp/)||[])[1]||'',
   ulke:[...new Set([...document.querySelectorAll('.yldur a.yldv')].map(a=>(a.getAttribute('href').match(/\/ulke-([a-z]{2})\//)||[])[1]))]});
-async function yolKusur(p,beklenen){
+async function yolKusur(p,beklenen,sehir){
   try{await p.waitForFunction(b=>{const a=document.querySelector('.yldur a.yldv');return a&&(!b||a.getAttribute('href').includes('/ulke-'+b+'/'))},beklenen||'',{timeout:8000})}catch(e){}
   const y=await p.evaluate(YOL);
   if(y.ulke.length!==1)return [(beklenen?'hedef '+beklenen.toUpperCase()+' seçildi, ':'')+'yolculuk kartları çizilmedi ya da farklı ülkelere bağlanıyor: '+(y.ulke.join(', ')||'kart yok')];
   if(beklenen&&y.ulke[0]!==beklenen)return ['hedef '+beklenen.toUpperCase()+' seçildi, kartlar '+y.ulke[0].toUpperCase()+' anlatıyor'];
+  if(sehir)return y.foto===''||y.foto==='yer/'+sehir?[]:['şehir seçildi ('+sehir+'), yolculuk fotoğrafı başka yerin: '+y.foto];
   if(y.foto!==(var_('foto/'+y.ulke[0]+'-800.webp')?y.ulke[0]:''))return ['yolculuk fotoğrafı ('+(y.foto||'yok')+') anlatılan ülkeye ('+y.ulke[0]+') ait değil'];
   return [];}
 async function hedefTuru(b){
   const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'}),p=await ctx.newPage();let n=0;
   await p.addInitScript(()=>localStorage.setItem('vt-cerez','0'));
-  for(const [hedef,yazi] of [['jp','Japonya'],['gr','Yunanistan'],['th','Tayland']]){
+  for(const [hedef,yazi,sehir] of [['jp','Japonya'],['gr','Yunanistan'],['th','Tayland'],['gr','Dedeağaç','gr-dedeagac'],['gr','Selanik','gr-selanik']]){
     await p.goto(BASE+'/tr/',{waitUntil:'load'});n++;
     try{await p.locator('#ylq').pressSequentially(yazi,{delay:30});await p.locator('#yll [role=option]').first().click({timeout:8000})}catch(e){ekle('G3 foto','tr','/tr/','yolculuk formunda hedef seçilemedi: '+yazi,'TR');continue}
-    for(const x of await yolKusur(p,hedef))ekle('G3 foto','tr','/tr/',x,'TR');}
+    for(const x of await yolKusur(p,hedef,sehir))ekle('G3 foto','tr','/tr/',x,'TR');}
   await ctx.close();return n;
 }
 

@@ -433,11 +433,15 @@ async function ylCiz(){
   const kr = (Z.kurallar||[]).find(x=>zok(x) && lt(x.metin)), ac = ((RH.acil||{}).numaralar||[])[0], pz = Z.priz;
   const k4 = (ac ? buyuk(esc(yl("acil"))+' <bdi dir="ltr">'+esc(ac.no)+'</bdi>') : '')+(kr ? satir(esc(lt(kr.metin))) : '')+(pz && [].concat(pz.tip||[]).length ? satir('<b>'+esc(yl("priz")+IK().trimEnd())+'</b> <bdi dir="ltr">'+esc([].concat(pz.tip).join(", "))+'</bdi>') : '') || bos();
   const s4 = kr ? kay([].concat(kr.kaynak)[0].url, kr.kontrol) : "";
-  const ft = u.ft, kunye = ft ? '<figcaption>'+bd(ft[0])+' · <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+bd(ft[1])+'</a>'+arV()+'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+bd(ft[2])+'</a></figcaption>' : "";
+  // Şehir seçildiyse o şehrin kendi fotoğrafı; kendi fotoğrafı yoksa ülke fotoğrafı konmaz, sade zemin (ziyaretçi başka yeri seçtiği şehir sanmasın).
+  const sf = YL.c && bg && bg.id===YL.c && bg.foto && bg.foto.d && bg.foto.sahip ? bg.foto : null, cc = sf && /^CC BY(-SA)? (\d\.\d)/.exec(sf.lisans||"");
+  const ft = YL.c ? (sf ? [ylAd(), sf.sahip, sf.lisans||"", cc ? "https://creativecommons.org/licenses/by"+(cc[1] ? "-sa" : "")+"/"+cc[2]+"/" : sf.sayfa, sf.sayfa] : null) : u.ft;
+  const fb = sf ? fotoYer(sf.d) : fotoP(i), fs = sf ? fb+"-800.webp 800w" : fb+"-800.webp 800w, "+fb+"-1600.webp 1600w";
+  const kunye = ft ? '<figcaption>'+bd(ft[0])+' · <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+bd(ft[1])+'</a>'+arV()+'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+bd(ft[2])+'</a></figcaption>' : "";
   const bas = !YL.i ? yl("orn") : fmt(yl("yb"),{c:ylAd()});
   // "Pasaport: A → B" biçimi: ülke adı yalnız yolculuk satırında geçer.
   const alt = ornek ? yl("orna") : !p ? yl("ybn") : fmt(yl("ybp"),{p:cName(p)})+(L==="ar" ? " ← " : " → ")+(sehir && !YL.c ? sehir : ylAd() || nm);
-  o.innerHTML = noFb('<figure class="ylfoto'+(ft ? '' : ' yok')+'">'+(ft ? '<img src="'+fotoP(i)+'-800.webp" srcset="'+fotoP(i)+'-800.webp 800w, '+fotoP(i)+'-1600.webp 1600w" sizes="(min-width:1140px) 1140px, 100vw" alt="'+esc(ft[0])+'" loading="lazy" width="1600" height="900">' : '')+'<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div>'+kunye+'</figure><div class="yls4">'+
+  o.innerHTML = noFb('<figure class="ylfoto'+(ft ? '' : ' yok')+'">'+(ft ? '<img src="'+fb+'-800.webp" srcset="'+fs+'" sizes="(min-width:1140px) 1140px, 100vw" alt="'+esc(ft[0])+'" loading="lazy" width="1600" height="900">' : '')+'<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div>'+kunye+'</figure><div class="yls4">'+
     kart(1, "gitmeden", b1, tv+k1, s1)+kart(2, "inince", b2, k2, s2)+kart(3, "gezerken", yl("gz"), k3, s3)+kart(4, "dikkat", yl("bg"), k4, s4)+'</div>');
   pathLinks();
 }

@@ -797,9 +797,14 @@ view.addEventListener("input", e=>{ if (e.target.id!=="ppq") return; PP.q = e.ta
 // Geçerlilik tarihleri (veri 6.12: gecerli_baslangic / gecerli_bitis): süresi geçmiş kural gösterilmez, ileri tarihli başlangıç ve bitiş rozetin yanında yazılır.
 const GB_L = {tr:"Başlangıç",en:"From",de:"Ab",fr:"À partir du",nl:"Vanaf",es:"Desde",it:"Dal",ru:"С",ar:"اعتبارًا من",zh:"生效日期",ja:"開始日"};
 const GE_L = {tr:"Bitiş",en:"Until",de:"Bis",fr:"Jusqu'au",nl:"Tot",es:"Hasta",it:"Fino al",ru:"До",ar:"حتى",zh:"截止日期",ja:"終了日"};
+// Giriş yolu henüz doğrulanmamış hedeflerde kesin kural söylemeyen genel uyarı ve hedefin resmî sitesi (26.12.2026)
+const GG_M = {tr:"e-Vize ya da seyahat izni her sınır kapısında geçmeyebilir. Karadan veya denizden gelecekseniz yola çıkmadan resmî siteden kontrol edin.",en:"An e-visa or travel authorisation may not be accepted at every entry point. If you are arriving by land or sea, check the official website before you travel.",de:"Ein E-Visum oder eine Reisegenehmigung wird möglicherweise nicht an jedem Grenzübergang akzeptiert. Wenn Sie über Land oder See einreisen, prüfen Sie dies vorher auf der offiziellen Website.",fr:"Un e-visa ou une autorisation de voyage n’est pas forcément accepté à tous les points d’entrée. Si vous arrivez par la route ou par la mer, vérifiez sur le site officiel avant de partir.",es:"Una e-visa o autorización de viaje puede no aceptarse en todos los puntos de entrada. Si llega por tierra o por mar, compruébelo en la web oficial antes de viajar.",it:"Un’e-visa o un’autorizzazione di viaggio potrebbe non essere accettata in tutti i punti d’ingresso. Se arrivate via terra o via mare, controllate sul sito ufficiale prima di partire.",nl:"Een e-visum of reistoestemming wordt mogelijk niet bij elke grenspost aanvaard. Komt u over land of over zee, controleer dit dan vooraf op de officiële website.",ru:"Электронная виза или разрешение на поездку могут приниматься не во всех пунктах въезда. Если вы прибываете по суше или морем, заранее проверьте это на официальном сайте.",ar:"قد لا تُقبل التأشيرة الإلكترونية أو تصريح السفر في جميع منافذ الدخول. إذا كنت ستصل برًا أو بحرًا فتحقق من الموقع الرسمي قبل السفر.",zh:"电子签证或旅行许可不一定在所有入境口岸都有效。如走陆路或海路入境，出发前请在官方网站核实。",ja:"電子ビザや渡航認証は、すべての入国地点で使えるとは限りません。陸路や海路で入国する場合は、出発前に公式サイトで確認してください。"};
+const GG_A = {tr:"Resmî site",en:"Official website",de:"Offizielle Website",fr:"Site officiel",es:"Web oficial",it:"Sito ufficiale",nl:"Officiële website",ru:"Официальный сайт",ar:"الموقع الرسمي",zh:"官方网站",ja:"公式サイト"};
 async function girisAl(t){
   const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler[t], j = fn && await rtGet("rotalar/"+fn+".json"), gy = j && j.giris_yolu;
-  return gy ? {metin:gy.metin[L]||gy.metin.en, ad:gy.kaynak.ad, url:gy.kaynak.url, tarih:gy.kontrol} : null;
+  if (gy) return {metin:gy.metin[L]||gy.metin.en, ad:gy.kaynak.ad, url:gy.kaynak.url, tarih:gy.kontrol};
+  const gr = j && j.giris_resmi;
+  return gr ? {metin:GG_M[L]||GG_M.en, ad:gr.ad, url:gr.url, etiket:GG_A[L]||GG_A.en} : null;
 }
 async function rtStatus(f, t){
   const r = await rtStatus0(f, t); if (!r || r.same) return r;
@@ -813,7 +818,7 @@ async function rtStatus(f, t){
   }
   return r;
 }
-const girisHtml = r => r.giris ? '<p class="rtnote girisyolu"><bdi>'+esc(r.giris.metin)+'</bdi> <a href="'+esc(r.giris.url)+'" target="_blank" rel="noopener" title="'+esc(r.giris.ad)+'">'+esc(uu("ptSrc"))+'</a> · '+esc(dmy(r.giris.tarih))+'</p>' : '';
+const girisHtml = r => r.giris ? '<p class="rtnote girisyolu"><bdi>'+esc(r.giris.metin)+'</bdi> <a href="'+esc(r.giris.url)+'" target="_blank" rel="noopener" title="'+esc(r.giris.ad)+'">'+esc(r.giris.etiket||uu("ptSrc"))+'</a>'+(r.giris.tarih?' · '+esc(dmy(r.giris.tarih)):'')+'</p>' : '';
 // Kalış sınırı sayı olarak [gün, dönem]: yazılmış cümleden okunmaz ("her 180 günde en çok 90 gün" 180, "Bitiş 31.12.2026" 31, Dışişleri'nin "180 günde 90 gün"ü 180 sanılıyordu, 24.12.2026).
 const sureN = v => { if (!v) return null; if (typeof v==="object") return v.gun ? [+v.gun, +v.donem||0] : null; const x = String(v).trim(), d = /^(\d+) günde (\d+) gün$/i.exec(x), m = /^(\d+)(?:\s*\/\s*(\d+)|\s*(gün|hafta|ay|yıl))?$/i.exec(x); return d ? [+d[2], +d[1]] : m ? [m[1]*({hafta:7, ay:30, "yıl":365}[(m[3]||"").toLowerCase()]||1), +m[2]||0] : null; };
 // Seyahat tarihindeki kural: gezi, kuralın bittiği günden sonra başlıyorsa sıradaki kural ("sonra"); o da yoksa kural belli değildir (yok:1), bugünkü kural söylenmez.

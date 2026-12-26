@@ -1,7 +1,7 @@
 // Yayındaki hâl (26.12.2026): durak ve kasaba yolu dosyaları yalnız .gz olarak durur, sayfada VGZ=1 (kaynak/yayin/sikistir.js). Depoda dosya değiştirmeden
 // sunucu aynısını taklit eder. Bakılanlar: duraklar ve kasaba yolu açılır, .json istenmez, internetsiz kayıt açılır, DecompressionStream'i olmayan eski tarayıcı.
-// Yerel: node kaynak/test/yol-sikisik-test.js
-const {chromium} = require("playwright"), {bolum, karo} = require("./yol-ortak.js"), {sikisir, sayfaYama} = require("../yayin/sikistir.js");
+// Yerel: node kaynak/test/yol-sikisik-test.js   MOTOR=webkit: iPhone (Safari motoru), yalnız çevrimiçi bölüm
+const pw = require("playwright"), MOTOR = process.env.MOTOR || "chromium", chromium = pw[MOTOR], {bolum, karo} = require("./yol-ortak.js"), {sikisir, sayfaYama} = require("../yayin/sikistir.js");
 const http = require("http"), fs = require("fs"), os = require("os"), path = require("path"), zlib = require("zlib");
 const KOK = path.resolve(__dirname, "../.."), TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json", gz:"application/gzip"};
 let acik = true; const hata = [], istek = [], oku = f => JSON.parse(fs.readFileSync(path.join(KOK, f), "utf8"));
@@ -27,7 +27,7 @@ const an = a => { const z = oku("veri/yol/yer.json").u.TR.find(q => q[0] === a);
       if (eski && !istek.some(u => /^app\/gunzip-/.test(u))) ek("yedek açıcı inmedi"); if (!eski && istek.some(u => /^app\/gunzip-/.test(u))) ek("yedek açıcı boşuna indi");
     } catch (e) { ek(e.message.split("\n")[0]); } await c.close(); }
   // internetsiz: kaydet, sunucuyu kapat, yeniden aç
-  { const ek = m => hata.push("internetsiz: " + m), d = fs.mkdtempSync(path.join(os.tmpdir(), "sikisik-")), o = {viewport:{width:390, height:844}, locale:"tr"};
+  if (MOTOR === "chromium") { const ek = m => hata.push("internetsiz: " + m), d = fs.mkdtempSync(path.join(os.tmpdir(), "sikisik-")), o = {viewport:{width:390, height:844}, locale:"tr"};
     try { let c = await karo(await chromium.launchPersistentContext(d, o)), p = await c.newPage(); await hazirla(p, BASE); await kayitli(p, BASE, an("Fethiye"), an("Kaş")); await p.waitForFunction(() => vtYol.durum().hazir === 2, null, {timeout:90000});
       const k = await p.evaluate(async () => { const k = await caches.open("vt-yol"), l = (await k.keys()).map(q => new URL(q.url).pathname).filter(y => /\/yol\/(durak|yan)\//.test(y)), ilk = l.length ? await (await k.match(l[0])).text() : ""; return {n:l.length, gz:l.filter(y => y.endsWith(".gz")).length, ilk:ilk[0]}; });
       if (!k.n || k.gz || k.ilk !== "{") ek("kayıt .json adıyla açılmış durmuyor " + JSON.stringify(k)); await c.close(); acik = false;

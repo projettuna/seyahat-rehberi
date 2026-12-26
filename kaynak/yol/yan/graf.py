@@ -1,14 +1,14 @@
 import numpy as np, os, json, shapely
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
-from saha import W,BU,UK,SCH
+from saha import W,BU,UK,SCH,OF,EK_AD
 def izin(a,b):  # sınırı ara yoldan geçilebilir mi (Schengen içi, GB-IE)
     s=np.array([u in SCH for u in UK]+[False]); g=np.array([u in('GB','IE') for u in UK]+[False]); return (a==b)&(a>=0)|(s[a]&s[b])|(g[a]&g[b])
 # Schengen dışı sınırda ara yoldan geçilebilen kapılar (sinir.json: açık veride sınır kapısı işaretli, birincil ve üstü yollar ile elle bakılmış ikincil ve üçüncü derece yollar)
-KAPI=shapely.STRtree(shapely.points([k[1:3] for k in json.load(open(os.path.join(BU,'sinir.json')))]))
+KAPI=shapely.STRtree(shapely.points([k[1:3] for k in json.load(open(os.path.join(BU,f'sinir{EK_AD}.json')))]))
 def gecer(z,e):
     ua,ub=e['ua'],e['ub']; ok=izin(ua,ub)|(e['o']&(ua>=0)&(ub>=0)); q=np.flatnonzero(~ok&(ua>=0)&(ub>=0)&(z['c']<=4))
-    if len(q): n=z['n']; m=z['xy'][n[q]+(n[q+1]-n[q])//2]; i=KAPI.query(shapely.points(m),predicate='dwithin',distance=.003)[0]; ok[q[i]]=True
+    if len(q): n=z['n']; m=z['xy'][n[q]+(n[q+1]-n[q])//2]; i=KAPI.query(shapely.points(m),predicate='dwithin',distance=.0001 if EK_AD else .003)[0]; ok[q[i]]=True
     return ok&(z['a']!=z['b'])
 def ham(x0,y0,x1,y1):
     L=[];T=[]
@@ -20,7 +20,7 @@ def ham(x0,y0,x1,y1):
             if not len(e['o']): continue
             n=z['n'];xy=z['xy']; ua,ub,o=e['ua'],e['ub'],e['o']; ok=gecer(z,e)
             if i==900: p,r=xy[n[:-1]],xy[n[1:]-1]; ok&=(np.minimum(p[:,0],r[:,0])>=x0)&(np.maximum(p[:,0],r[:,0])<=x1)&(np.minimum(p[:,1],r[:,1])>=y0)&(np.maximum(p[:,1],r[:,1])<=y1)
-            q=np.flatnonzero(ok); L.append((z['a'][q],z['b'][q],z['km'][q],z['v'][q],z['c'][q],ua[q],o[q],xy[n[:-1][q]],xy[n[1:][q]-1])); T.append((np.int64(i+50)*1000+j+50)*10**7+q)
+            q=np.flatnonzero(ok); L.append((z['a'][q],z['b'][q],z['km'][q],z['v'][q],z['c'][q],ua[q],o[q],xy[n[:-1][q]],xy[n[1:][q]-1])); T.append((np.int64(i+OF)*1000+j+OF)*10**7+q)
     r=[np.concatenate([l[k] for l in L]) for k in range(9)]; return dict(a=r[0],b=r[1],km=r[2].astype(float),v=r[3].astype(float),c=r[4],u=r[5],o=r[6],A=r[7].astype(float),B=r[8].astype(float),id=np.concatenate(T))
 HK=np.array([0,0,0,0,0])
 def hizla(v,c): return v

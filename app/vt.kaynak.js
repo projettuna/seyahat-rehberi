@@ -797,14 +797,23 @@ view.addEventListener("input", e=>{ if (e.target.id!=="ppq") return; PP.q = e.ta
 // Geçerlilik tarihleri (veri 6.12: gecerli_baslangic / gecerli_bitis): süresi geçmiş kural gösterilmez, ileri tarihli başlangıç ve bitiş rozetin yanında yazılır.
 const GB_L = {tr:"Başlangıç",en:"From",de:"Ab",fr:"À partir du",nl:"Vanaf",es:"Desde",it:"Dal",ru:"С",ar:"اعتبارًا من",zh:"生效日期",ja:"開始日"};
 const GE_L = {tr:"Bitiş",en:"Until",de:"Bis",fr:"Jusqu'au",nl:"Tot",es:"Hasta",it:"Fino al",ru:"До",ar:"حتى",zh:"截止日期",ja:"終了日"};
+async function girisAl(t){
+  const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler[t], j = fn && await rtGet("rotalar/"+fn+".json"), gy = j && j.giris_yolu;
+  return gy ? {metin:gy.metin[L]||gy.metin.en, ad:gy.kaynak.ad, url:gy.kaynak.url, tarih:gy.kontrol} : null;
+}
 async function rtStatus(f, t){
   const r = await rtStatus0(f, t); if (!r || r.same) return r;
   const bugun = new Date().toISOString().slice(0,10);
   if (r.ge && r.ge < bugun) return null;
   const g = []; if (r.gb && r.gb > bugun) g.push((GB_L[L]||GB_L.en)+" "+dmy(r.gb)); if (r.ge) g.push((GE_L[L]||GE_L.en)+" "+dmy(r.ge));
   if (g.length) r.stay = [r.stay].concat(g).filter(Boolean).join(" · ");
+  // e-Vize/izin her kapıdan geçmez (26.12.2026): giriş yolu şartı, kayıt hangi dosyadan gelirse gelsin, yalnız e-vizesi/izni olan pasaporta gösterilir.
+  if (["evize","kosullu_evize","on_izin"].includes(r.d)){
+    const g2 = await girisAl(t); if (g2) r.giris = g2;
+  }
   return r;
 }
+const girisHtml = r => r.giris ? '<p class="rtnote girisyolu"><bdi>'+esc(r.giris.metin)+'</bdi> <a href="'+esc(r.giris.url)+'" target="_blank" rel="noopener" title="'+esc(r.giris.ad)+'">'+esc(uu("ptSrc"))+'</a> · '+esc(dmy(r.giris.tarih))+'</p>' : '';
 // Kalış sınırı sayı olarak [gün, dönem]: yazılmış cümleden okunmaz ("her 180 günde en çok 90 gün" 180, "Bitiş 31.12.2026" 31, Dışişleri'nin "180 günde 90 gün"ü 180 sanılıyordu, 24.12.2026).
 const sureN = v => { if (!v) return null; if (typeof v==="object") return v.gun ? [+v.gun, +v.donem||0] : null; const x = String(v).trim(), d = /^(\d+) günde (\d+) gün$/i.exec(x), m = /^(\d+)(?:\s*\/\s*(\d+)|\s*(gün|hafta|ay|yıl))?$/i.exec(x); return d ? [+d[2], +d[1]] : m ? [m[1]*({hafta:7, ay:30, "yıl":365}[(m[3]||"").toLowerCase()]||1), +m[2]||0] : null; };
 // Seyahat tarihindeki kural: gezi, kuralın bittiği günden sonra başlıyorsa sıradaki kural ("sonra"); o da yoksa kural belli değildir (yok:1), bugünkü kural söylenmez.
@@ -891,7 +900,7 @@ async function rtShow(){
     const r = await rtStatus(f, t); if (RS.from!==f || RS.to!==t) return;
     let h = '<div class="rtcard"><div class="rtroute">'+flag(f)+'<i></i>'+flag(t)+'</div>';
     if (r && r.same) h += '<p class="rtbig">'+stPill("vizesiz")+'</p><p>'+esc(uu("rtSame"))+'</p>';
-    else if (r) h += '<p class="rtbig">'+stPill(r.d, r.belge)+(r.stay?'<span class="rtstay">'+esc(uu("rtStay"))+IK()+'<b>'+esc(r.stay)+'</b></span>':'')+'</p>'+(r.txt?'<blockquote'+(r.txtLang&&r.txtLang!==L?' lang="'+r.txtLang+'" dir="ltr"':'')+'>'+esc(r.txt)+(r.txtNot?'<cite>'+esc(r.txtNot)+'</cite>':'')+'</blockquote>':'')+(r.note?'<p class="rtnote">'+esc(r.note)+'</p>':'')+
+    else if (r) h += '<p class="rtbig">'+stPill(r.d, r.belge)+(r.stay?'<span class="rtstay">'+esc(uu("rtStay"))+IK()+'<b>'+esc(r.stay)+'</b></span>':'')+'</p>'+(r.txt?'<blockquote'+(r.txtLang&&r.txtLang!==L?' lang="'+r.txtLang+'" dir="ltr"':'')+'>'+esc(r.txt)+(r.txtNot?'<cite>'+esc(r.txtNot)+'</cite>':'')+'</blockquote>':'')+girisHtml(r)+(r.note?'<p class="rtnote">'+esc(r.note)+'</p>':'')+
       '<p class="rtsrc">'+(r.src[1]?'<a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||uu("ptSrc"))+'</a> · ':'')+esc(uu("checked"))+' '+esc(dmy(r.date))+age(r.date, r.e)+'</p>';
     else h += '<p>'+esc(uu("rtNo"))+'</p>';
     h += '<div class="rtact"><a class="lrow" href="'+ulkeLink(t)+'"><span>'+esc(cName(t))+'</span>'+ico("arrow","arrow")+'</a>'+(f==="TR"&&SHZ&&SHZ.sonuclar[t]&&r&&r.d!=="vizesiz"?'<a class="lrow" href="#sihirbaz-'+t.toLowerCase()+'"><span>'+esc(uu("rtWiz"))+'</span>'+ico("arrow","arrow")+'</a>':'')+'</div></div>';
@@ -1307,7 +1316,7 @@ function ppNoTr(pf, iso, nm){
     if (r && varisKay(iso, pf, r.d)){ r.txt = varisKirp(r.txt, iso); r.note = varisKirp(r.note, iso); }
     if (!r || !r.d){ el.innerHTML = yok; const idx = await rtGet("rotalar/index.json"), fn = idx && idx.hedefler && idx.hedefler[iso], j = fn && await rtGet("rotalar/"+fn+".json"), k = j && (j.kaynaklar||[])[0];
       if (k && k.url && el.isConnected && el.dataset.i===iso+pf && !el.querySelector(".srcd")) el.insertAdjacentHTML("beforeend", '<p class="src2 srcd">'+esc(uu("ptSrc"))+IK()+'<a href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.ad||k.url)+'</a>'+kDil(k.url)+'</p>'); return; }
-    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d, r.belge)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?(r.txtLang && r.txtLang!==L ? '<p><span class="muted">'+esc(uu("official"))+' ('+esc(dilAd(r.txtLang))+'):</span> <q lang="'+r.txtLang+'" dir="ltr">'+esc(r.txt)+'</q></p>' : '<p>'+esc(r.txt)+'</p>'+(r.txtNot?'<p class="muted">'+esc(r.txtNot)+'</p>':'')):'')+kmlk(pf, iso)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+IK()+'<a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+kDil(r.src[1])+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':'');
+    el.innerHTML = '<p><span class="kl">'+esc(fmt(uu("withPass"),{c:p}))+'</span> '+stPill(r.d, r.belge)+(r.stay?' <span class="ks">'+esc(r.stay)+'</span>':'')+'</p>'+(r.txt?(r.txtLang && r.txtLang!==L ? '<p><span class="muted">'+esc(uu("official"))+' ('+esc(dilAd(r.txtLang))+'):</span> <q lang="'+r.txtLang+'" dir="ltr">'+esc(r.txt)+'</q></p>' : '<p>'+esc(r.txt)+'</p>'+(r.txtNot?'<p class="muted">'+esc(r.txtNot)+'</p>':'')):'')+girisHtml(r)+kmlk(pf, iso)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.src&&r.src[1]?'<p class="src2">'+esc(uu("ptSrc"))+IK()+'<a href="'+esc(r.src[1])+'" target="_blank" rel="noopener">'+esc(r.src[0]||r.src[1])+'</a>'+kDil(r.src[1])+(r.date?' · '+esc(dmy(r.date)):'')+'</p>':'');
     // Denetim #19 (6.12): vize gereken pasaporta vizesizlere ait haber (ETIAS, ETA) gösterilmez.
     if (["vize","evize","kosullu_evize","kapida"].includes(r.d)){ const gw = el.parentNode && el.parentNode.querySelector(".gnotw"); if (gw){ gw.querySelectorAll("li.vzsz").forEach(x=>x.remove()); if (!gw.querySelector("li")) gw.remove(); } }
     document.querySelectorAll("[data-yz]").forEach(x=>{ if (yzUy(x.dataset.yz, r.d)) return; const b = x.closest("#c-hatalar"); x.remove(); if (b && !b.querySelector(".zrules li")) b.remove(); }); }, 0);
@@ -1998,6 +2007,9 @@ function viewCountry(iso){
     setTimeout(async ()=>{ const j = await rtGet("mfa-ceviri/"+L+".json"), el = document.getElementById("mfatr"); if (!el || el.dataset.i!==iso || !j || !j.n) return;
       const x = j.n[iso]; if (!x || x[0]!==mfaH(o.vt[2])) return;
       el.outerHTML = '<blockquote class="quote" lang="'+L+'" style="overflow-wrap:anywhere">'+esc(x[1])+'<cite>'+esc(j.ui[0])+' · <a href="'+MFA_TR+'" target="_blank" rel="noopener" hreflang="tr">'+esc(j.ui[1])+'</a></cite></blockquote>'; }, 0); }
+  // Türk pasaportu kutusu ppNoTr'den geçmez: e-vize/izin giriş yolu şartı burada eklenir (26.12.2026).
+  if (trp && iso!=="TR" && TRV(o) && ["evize","kosullu_evize","on_izin"].includes(TRV(o)[0]) && !(o.vt && o.vt[3] && trTur()==="umuma")){ v += '<div id="trgiris" data-i="'+iso+'"></div>';
+    setTimeout(async ()=>{ const g = await girisAl(iso), el = document.getElementById("trgiris"); if (g && el && el.dataset.i===iso) el.outerHTML = girisHtml({giris:g}); }, 0); }
   // Pasaport seçilmemişse genel kural notu; Türk dışı pasaportta doğrulanmış rota verisi ya da o hükümetin resmî sayfası.
   const vz = pf===iso ? "" : vozBox(iso, nm);
   if (!pf) v += vz + '<p class="muted">'+esc(uu("ppPickD"))+'</p>';

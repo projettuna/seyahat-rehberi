@@ -144,6 +144,11 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node kaynak/yayin/onceki.js | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
+      # Yol durağı ve kasaba yolu dosyaları yayın kopyasında gzip'lenir (~190 MB → ~60 MB, 26.12.2026); sayfa kendisi açar (kaynak/yayin/sikistir.js).
+      - name: Yol verisini sıkıştır
+        run: |
+          set -o pipefail
+          node kaynak/yayin/sikistir.js . | tee -a "$GITHUB_STEP_SUMMARY"
       # GitHub Pages site paketi üst sınırı 1 GB. Sınır aşılırsa dağıtım düşer; burada neyin büyüdüğü açık yazılsın.
       - name: Paket boyutu
         run: |

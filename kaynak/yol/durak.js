@@ -6,6 +6,12 @@ const DS={osm:0,mod:"u",tur:"e",mr:"",hiz:0,lpg:0,ucz:0,yon:0,cev:"eslc",n:8,bas
 {const x=oku("vt-yol-durak");if(x)for(const k of["osm","mod","tur","mr","hiz","lpg","ucz","yon","cev"])if(typeof x[k]===typeof DS[k])DS[k]=x[k]}
 const dkSak=()=>{try{localStorage.setItem("vt-yol-durak",JSON.stringify({osm:DS.osm,mod:DS.mod,tur:DS.tur,mr:DS.mr,hiz:DS.hiz,lpg:DS.lpg,ucz:DS.ucz,yon:DS.yon,cev:DS.cev}))}catch(x){}};
 const DY="/veri/yol/durak/",flr=Math.floor;
+// Yayında durak ve kasaba yolu dosyaları yalnız .gz olarak durur (site paketi sınırı; kaynak/yayin/sikistir.js dosyaları sıkıştırır ve VGZ'yi 1 yapar).
+// Depoda ve yerelde VGZ=0: .json okunur. Önbellek anahtarı ("vt-yol") her iki durumda da .json adıdır, içeriği açılmış hâlidir: eski internetsiz kayıtlar geçerli kalır.
+const VGZ=0;
+let gzY=null;const gzYedek=()=>gzY||(gzY=new Promise((t,h)=>{const s=document.createElement("script");s.src="/app/gunzip-0.8.2.js";s.onload=()=>t(window.fflate);s.onerror=()=>{gzY=null;h(0)};document.head.appendChild(s)}));// eski tarayıcı (iOS 16.3 ve öncesi)
+const gzAc=b=>{const u=new Uint8Array(b);if(u[0]!==31||u[1]!==139)return b;return"DecompressionStream"in window?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():gzYedek().then(f=>f.gunzipSync(u))};
+const vAl=(x,o)=>VGZ&&(x.indexOf(DY)===0||x.indexOf(YAN)===0)?fetch(x+".gz",o).then(r=>r.ok?r.arrayBuffer().then(gzAc).then(b=>new Response(b,{headers:{"content-type":"application/json"}})):r):fetch(x,o);
 // şehir ya da köy bir kenarı bölmüşse (rota.js, bagla) asıl kenar
 const dkAsil=j=>A.e[A.e[j][6]?A.e[j][6][0]:j];
 // kasaba yolu (rota.js karoEkle): durak dosyasının adı; büyük şehirler arası uzun parçalar (ana) ilk uçlarına göre 2 derecelik dosyalarda
@@ -15,12 +21,12 @@ function durakDosya(r){r=r||R;if(!r||!r.kenar)return[];const s={};r.kenar.forEac
  r.ulke.forEach(u=>u.yol.forEach((p,i,a)=>{if(p[2])i=0;const n=i?Math.max(1,Math.ceil(Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])/.2)):1;for(let j=1;j<=n;j++){const x=i?a[i-1][0]+(p[0]-a[i-1][0])*j/n:p[0],y=i?a[i-1][1]+(p[1]-a[i-1][1])*j/n:p[1];[-.14,.14].forEach(v=>[-.2,.2].forEach(w=>{const k=flr(y+v)+"_"+flr(x+w);if(V.dk&&V.dk.k.indexOf(k)>=0)s[DY+"d-"+k+".json"]=1;if(V.dk&&V.dk.o&&V.dk.o.indexOf(k)>=0)s[DY+"o-"+k+".json"]=1}))}}));return[DY+"liste.json"].concat(Object.keys(s))}
 // internetsiz kayda eklenir: yolun geçtiği yerlerin öteki yol dosyaları. Aynı yolu ana ağdan, uzun parçadan ya da kasaba karesinden izleyen eşit uzunlukta yollar vardır; oturumda başka karelerle hesaplanmışsa internetsiz açılışta öteki seçilebilir ve durakları kayıtsız kalırdı
 function durakYan(l){const s={},yk=V.dk&&V.dk.yok||[],ek=k=>{const f=DY+k+".json";if(yk.indexOf(k)<0&&l.indexOf(f)<0)s[f]=1};l.forEach(x=>{const m=x.match(/\/d-(-?\d+)_(-?\d+)\.json$/);if(!m)return;const k=flr(m[1]/2)*2+"_"+flr(m[2]/2)*2;ek("y-"+k);ek("n-a"+k);if(l.indexOf(YAN+m[1]+"_"+m[2]+".json")>=0)ek("n-"+m[1]+"_"+m[2])});return Object.keys(s)}
-const dkAl=x=>("caches"in window?caches.open("vt-yol").then(k=>k.match(x)).catch(()=>null):Promise.resolve(null)).then(m=>m||fetch(x)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const dkAl=x=>("caches"in window?caches.open("vt-yol").then(k=>k.match(x)).catch(()=>null):Promise.resolve(null)).then(m=>m||vAl(x)).then(r=>{if(!r.ok)throw 0;return r.json()});
 // d, y ve o dosyaları aynı listeden olmalı (g damgası): ay içinde liste yenilenince telefonda eskiyle yeni karışabilir
 const dkAyni=l=>l.every(q=>q[1].g===l[1][1].g||/liste\.json$/.test(q[0]));
 const dkAn=r=>r.kenar.map(q=>q[0]+(q[1]?"":"-")).join();
 function durakYukle(){if(!R||!R.kenar)return;const r=R,an=dkAn(r);if(DKh===1&&DKm===an||DK&&DK.an===an)return;DK=null;DKh=1;DKm=an;DS.n=8;DS.bas=0;
- const ds=durakDosya(r);Promise.all(ds.map(x=>dkAl(x).then(j=>[x,j]))).then(l=>l.length<2||dkAyni(l)?l:Promise.all(ds.map(x=>fetch(x,{cache:"no-cache"}).then(q=>{if(!q.ok)throw 0;return q.json()}).then(j=>[x,j]))).catch(()=>l)).then(l=>{if(DKm!==an)return;DK=dkKur(r,l,an);DKh=2;dkTaze();if(yd.open&&(acil||S.t!=="r"))hKur();if(TRF)trTur()}).catch(()=>{if(DKm!==an)return;DKh=0;DKm=null;dkTaze(1)})}
+ const ds=durakDosya(r);Promise.all(ds.map(x=>dkAl(x).then(j=>[x,j]))).then(l=>l.length<2||dkAyni(l)?l:Promise.all(ds.map(x=>vAl(x,{cache:"no-cache"}).then(q=>{if(!q.ok)throw 0;return q.json()}).then(j=>[x,j]))).catch(()=>l)).then(l=>{if(DKm!==an)return;DK=dkKur(r,l,an);DKh=2;dkTaze();if(yd.open&&(acil||S.t!=="r"))hKur();if(TRF)trTur()}).catch(()=>{if(DKm!==an)return;DKh=0;DKm=null;dkTaze(1)})}
 const dkTaze=h=>{if(R&&(acil===2||!acil&&S.t==="r")){const y=$("y-kay").scrollTop;if(h){const n=$("yr-ic");if(n)n.innerHTML=`<div class="y-box w"><p>${e(U.r_yuky)}</p></div>`;return}ciz();$("y-kay").scrollTop=y}};
 const mt=(a,b)=>{const k=Math.cos((a[1]+b[1])/2*Math.PI/180);return Math.hypot((a[0]-b[0])*k,a[1]-b[1])*111.2};
 const dkKes=(g,G,p)=>{let m=1e9,o=0;const k=Math.cos(p[1]*Math.PI/180);for(let i=1;i<g.length;i++){const a=g[i-1],b=g[i],x=(b[0]-a[0])*k,y=b[1]-a[1],u=(p[0]-a[0])*k,v=p[1]-a[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),h=Math.hypot(u-t*x,v-t*y);if(h<m){m=h;o=G[i-1]+t*(G[i]-G[i-1])}}return o};

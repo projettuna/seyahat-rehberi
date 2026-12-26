@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")"; export BOLGE=na YAN_IS=${YAN_IS:-/tmp/na}; E=$1
 [ -d "$YAN_IS/ham" ] || python3 na_indir.py   # Overture yolları (~40 dk); devir notundaki ortak klasörde hazır kopyası var
+python3 na_ek.py                              # Meksika'nın "unclassified" kır yolları (bir kez)
 python3 hazir.py 4                            # her parçanın ülkesi
 python3 na_hiz.py                             # ABD ve Kanada varsayılan hızları
 python3 feribot.py                            # feribot-na.json (yeniden seçme: na_feribot.py)

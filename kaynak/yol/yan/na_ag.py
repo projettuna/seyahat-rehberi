@@ -9,10 +9,13 @@ from scipy.spatial import cKDTree
 DIL = 'tr en de fr nl es it ru ar zh ja'.split(); t0 = time.time(); de = lambda *a: print(f'{time.time()-t0:5.0f}', *a, flush=True)
 def oku():
     L = []; T = []
+    # iskele yolları çoğu kez 4. sınıftır: iskeleye 3 km içindeki 4. sınıf parçalar da ana ağa alınır, yoksa feribot karaya bağlanmaz (Digby–Saint John)
+    ul = np.array([p for f in json.load(open(os.path.join(BU, 'feribot-na.json'), encoding='utf-8')) for p in (f[7][0], f[7][-1])]); kk = cKDTree(np.c_[ul[:, 0]*np.cos(np.radians(ul[:, 1])), ul[:, 1]]*111.2)
     for f in sorted(os.listdir(W+'/ek')):
         z = np.load(W+'/ham/'+f); e = np.load(W+'/ek/'+f)
         if not len(e['o']): continue
-        i, j = map(int, f[:-4].split('_')); q = np.flatnonzero(((z['c'] <= 3) | (z['c'] == 9)) & gecer(z, {k: (np.zeros_like(e[k]) if k == 'o' else e[k]) for k in ('ua', 'ub', 'o')}))
+        i, j = map(int, f[:-4].split('_')); p0 = z['xy'][z['n'][:-1]]; yakin = z['c'] == 4; w = np.flatnonzero(yakin); yakin[w] = kk.query(np.c_[p0[w, 0]*np.cos(np.radians(p0[w, 1])), p0[w, 1]]*111.2, distance_upper_bound=3)[0] < 3
+        q = np.flatnonzero(((z['c'] <= 3) | (z['c'] == 9) | yakin) & gecer(z, {k: (np.zeros_like(e[k]) if k == 'o' else e[k]) for k in ('ua', 'ub', 'o')}))
         L.append((z['a'][q], z['b'][q], z['km'][q], z['v'][q], z['c'][q], np.where(z['c'][q] == 9, len(UK), e['ua'][q]).astype('i1')))
         T.append((np.int64(i+OF)*1000+j+OF)*10**7+q)
     return [np.concatenate([l[k] for l in L]) for k in range(6)], np.concatenate(T)
@@ -39,6 +42,7 @@ if __name__ == '__main__':
         p = f['properties']; i = p['ISO_A2']
         if i in UK: S.append((p['POP_MAX'], i, p, *f['geometry']['coordinates'][:2]))
     S.sort(key=lambda s: -s[0]); X = np.array([(s[3], s[4]) for s in S])
+    kara = np.zeros(N, bool); kara[A[c != 9]] = True; kara[B[c != 9]] = True; buyuk = buyuk[kara[buyuk]]
     kt = cKDTree(U3(P[buyuk].astype(float))); d, nn = kt.query(U3(X)); al = d < 40
     yok = [s[2]['NAME'] for s, z in zip(S, al) if not z]; de('şehir', len(S), 'yola uzak (alınmadı)', len(yok), yok)
     S = [s for s, z in zip(S, al) if z]; X = X[al]; yn = buyuk[nn[al]]; yd = d[al]
@@ -53,6 +57,9 @@ if __name__ == '__main__':
         G_.setdefault((int(q['longitude']//.5), int(q['latitude']//.5)), (q['longitude'], q['latitude']))
     aday = np.array(list(G_.values())); es = cKDTree(U3(X)); uzak = aday[es.query(U3(aday))[0] > 40]
     d, nn = kt.query(U3(uzak)); al = d < 8; X = np.vstack([X, uzak[al]]); yn = np.r_[yn, buyuk[nn[al]]]; de('uzak bölge noktası', int(al.sum()))
+    # 3 km'den uzun her feribot ana ağda bulunur (Digby–Saint John gibi): iki iskelesi de ek nokta olur, yoksa uzun yolda denizden geçiş görülmez
+    F = [f for f in json.load(open(os.path.join(BU, 'feribot-na.json'), encoding='utf-8')) if f[2] >= 3]
+    uc3 = np.array([p for f in F for p in (f[7][0], f[7][-1])]); d, nn = kt.query(U3(uc3)); al = d < 3; X = np.vstack([X, uc3[al]]); yn = np.r_[yn, buyuk[nn[al]]]; de('iskele noktası', int(al.sum()))
     ux = np.zeros(N, bool); un = np.full(N, 99, 'i1'); un[A] = u; ux[A] |= un[A] != u; ux[B] |= (un[B] != 99) & (un[B] != u); un[B] = u; ux[A] |= un[A] != u
     tut = ux.copy(); tut[yn] = True
     z, U, V = zincir(A, B, tut, N); dk = np.bincount(z, km/v*60); kk = np.bincount(z, km); iy = np.flatnonzero((U >= 0) & (U != V))
@@ -68,7 +75,7 @@ if __name__ == '__main__':
     assert (no[yn] >= 0).all()
     M = csr(len(dug), uv[:ne], uv[ne:], dk[iy], kk[iy]); gw, gk, hb = dij(M, no[yn], [no[yn[h]] for h in hed], 2600, True)
     ku = np.zeros(ne, int); import blok; blok.kullan(ku)
-    f = np.zeros(z.max()+1, bool); f[iy[ku > 0]] = True; hm = f[z]; de('çift', len(gw), 'yolsuz', int(np.isnan(gw).sum()), 'kullanılan km', round(kk[iy[ku > 0]].sum()))
+    f = np.zeros(z.max()+1, bool); f[iy[ku > 0]] = True; hm = f[z] | ((c == 9) & (km >= 3)); de('çift', len(gw), 'yolsuz', int(np.isnan(gw).sum()), 'kullanılan km', round(kk[iy[ku > 0]].sum()))
     al = np.flatnonzero(hm); al = al[np.argsort(ids[al])]; kid = ids[al]
     ida, ii = np.unique(np.r_[A[al], B[al], yn], return_inverse=True); m2 = len(al); A2, B2, YN = ii[:m2], ii[m2:2*m2], ii[2*m2:]; N2 = len(ida)
     g = cizgi_al(kid); P2 = P[ida].astype(float); km2, v2, c2, u2 = km[al].astype(float), v[al].astype(float), c[al], u[al]

@@ -1,0 +1,71 @@
+{
+ "iso": "US",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "mph",
+  "not": {
+   "tr": "Ülke çapında tek bir hız sınırı kaydımız yok: kurallar eyalete göre değişir. Levhaya uyun.",
+   "en": "We have no single national speed limit: rules differ from state to state. Follow the posted signs."
+  },
+  "kaynak": {
+   "ad": "GOV.UK: USA travel advice",
+   "url": "https://www.gov.uk/foreign-travel-advice/usa/safety-and-security"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Yaklaşık 35 eyalette bazı yol, köprü ve tüneller ücretli. Elektronik ödeme hesapları her eyalette geçmeyebilir.",
+   "en": "Some roads, bridges and tunnels charge tolls, in about 35 states. An electronic toll account from one area may not work in another."
+  },
+  "kaynak": {
+   "ad": "FHWA: Nationwide Electronic Toll Collection Interoperability",
+   "url": "https://ops.fhwa.dot.gov/publications/fhwahop21023/fhwahop21023.pdf"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "eyalete_gore": true,
+  "metin": {
+   "tr": "Alkol sınırı eyalete göre değişir: Utah'ta 0,5 g/L; öteki eyaletlerde ve Washington DC'de 0,8 g/L (BAC 0,08).",
+   "en": "The alcohol limit depends on the state: 0.5 g/L in Utah; 0.8 g/L (BAC 0.08) in the other states and Washington DC."
+  },
+  "kaynak": {
+   "ad": "NHTSA: Drunk Driving",
+   "url": "https://www.nhtsa.gov/risky-driving/drunk-driving"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "tuzak": [
+  {
+   "id": "okul-otobusu",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kırmızı ışıkları yanıp sönen ve dur kolu açık okul otobüsünü arkadan geçmek her eyalette yasak; durun. Karşıdan gelen için de çoğu durumda durmak gerekir; bölünmüş yolda kural eyalete göre değişir.",
+    "en": "In every state it is illegal to pass, from behind, a school bus with flashing red lights and its stop arm out: stop. Oncoming traffic must usually stop too; on divided roads the rule varies by state."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "NHTSA: Reducing the Illegal Passing of School Buses",
+    "url": "https://www.nhtsa.gov/school-bus-safety/reducing-illegal-passing-school-buses"
+   },
+   "kontrol": "2026-12-24"
+  },
+  {
+   "id": "esrar-sinir",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kanada sınırından, iki yönde de, esrar ya da esrarlı ürün geçirmek yasak; bulunduğunuz yerde yasal olsa bile ciddi suçtur.",
+    "en": "Taking cannabis or cannabis products across the Canadian border, in either direction, is illegal and a serious offence, even where cannabis itself is legal."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Canada Border Services Agency: Cannabis",
+    "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html"
+   },
+   "kontrol": "2026-12-26"
+  }
+ ]
+}

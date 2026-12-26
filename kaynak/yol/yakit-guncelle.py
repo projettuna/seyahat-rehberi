@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """veri/araclar/yol-yakit.json dosyasını AB Haftalık Petrol Bülteni'nden yeniler (perşembe yayımlanır).
-Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden, İzlanda'yı Gasvaktin'den yeniler.
+Ek kurulum gerekmez. Birleşik Krallık'ı GOV.UK haftalık verisinden, Türkiye'yi EPDK'nın günlük bülteninden, İzlanda'yı Gasvaktin'den, Meksika'yı hükûmetin istasyon fiyat dosyasından, ABD'yi EIA haftalık, Kanada'yı StatCan aylık verisinden yeniler.
 Avro karşılığı için kurları Avrupa Merkez Bankası'ndan alır.
 Öbür ülkelerin kayıtlarına dokunmaz; onlar elle okunur (gecerli_bitis geçince ekranda gösterilmez).
 Kullanım: python3 kaynak/yol/yakit-guncelle.py [--dosya bulten.xlsx]
 Şüpheli bülten (eksik ülke, eski tarih, aşırı fiyat ya da değişim) dosyayı değiştirmez, 1 ile çıkar."""
-import datetime, html, io, json, os, re, sys, urllib.request, zipfile
+import csv, datetime, html, io, json, os, re, sys, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 
 SAYFA = "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
@@ -20,8 +20,8 @@ KUR = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 AD = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
-def indir(u):
-    r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; VeroTrip)"})
+def indir(u, ajan="Mozilla/5.0 (compatible; VeroTrip)"):
+    r = urllib.request.Request(u, headers={"User-Agent": ajan})
     with urllib.request.urlopen(r, timeout=60) as c:
         return c.read()
 
@@ -153,15 +153,87 @@ def is_kayit(d, gecmis, gun, eski):
             "kaynak": {"ad": "Gasvaktin", "url": "https://github.com/gasvaktin/gasvaktin", "lisans": {"ad": "MIT", "url": "https://github.com/gasvaktin/gasvaktin/blob/master/LICENSE"}}}
 
 
+MX_DOSYA = "https://publicacionexterna.azurewebsites.net/publicaciones/prices"
+
+
+def meksika(eski):
+    """Meksika hükûmetinin (CRE/CNE) yayımladığı istasyon fiyat dosyası → istasyonların düz ortalaması (regular ve dizel), MXN/L.
+    Dosyada tarih yok, gün indirildiği gündür. Kayıt 7 gün yenilenmezse ekrandan düşer."""
+    return mx_kayit(indir(MX_DOSYA), datetime.date.today(), eski)
+
+
+def mx_kayit(xml, gun, eski):
+    k = ET.fromstring(xml)
+    y = {}
+    for a, tur in (("benzin95", "regular"), ("dizel", "diesel")):
+        f = [v for v in (float(x.text) for x in k.iter("gas_price") if x.get("type") == tur) if 10 < v < 60]
+        if len(f) < 5000: raise ValueError("Meksika istasyon sayısı düşük: %s %d" % (tur, len(f)))
+        y[a] = round(sum(f) / len(f), 2)
+        if eski and abs(y[a] / eski[a] - 1) > 0.3: raise ValueError("Meksika fiyatı aralık dışı: %s %s" % (tur, y[a]))
+    return {**y, "birim": "MXN/L", "tarih": gun.isoformat(), "gecerli_bitis": (gun + datetime.timedelta(7)).isoformat(), "kontrol": gun.isoformat(),
+            "kaynak": {"ad": "Gobierno de México (CNE)", "url": MX_DOSYA}}
+
+
+EIA = "https://www.eia.gov/petroleum/gasdiesel/includes/gas_diesel_rss.xml"
+GALON = 3.785411784
+
+
+def abd(eski):
+    """ABD Enerji Bilgi İdaresi (EIA) haftalık ülke ortalaması (kamu malı): normal benzin ve otoyol dizeli, USD/galon → USD/L.
+    Kayıt 15 gün yenilenmezse ekrandan düşer."""
+    return us_kayit(indir(EIA, "VeroTrip/1.0 (+https://verotrip.com)").decode("latin-1"), datetime.date.today(), eski)
+
+
+def us_kayit(t, gun, eski):
+    a, y, g = re.search(r"Data For (\d\d)/(\d\d)/(\d\d)", t).groups()[0:3]
+    tarih = datetime.date(2000 + int(g), int(a), int(y))
+    if not gun - datetime.timedelta(20) <= tarih <= gun: raise ValueError("EIA verisi eski: %s" % tarih)
+    benzin, dizel = t.split("On-Highway Diesel")
+    if "Regular Gasoline" not in benzin or "Gallon" not in dizel: raise ValueError("EIA dosyasının biçimi değişmiş")
+    u = {}
+    for k, b in (("benzin95", benzin), ("dizel", dizel)):
+        u[k] = round(float(re.search(r"(\d\.\d{3})\s*\.\.\s*U\.S\.", b).group(1)) / GALON, 3)
+        if not 0.4 <= u[k] <= 3 or eski and abs(u[k] / eski[k] - 1) > 0.3: raise ValueError("EIA fiyatı aralık dışı: %s %s" % (k, u[k]))
+    return {**u, "birim": "USD/L", "tarih": tarih.isoformat(), "gecerli_bitis": (tarih + datetime.timedelta(15)).isoformat(), "kontrol": gun.isoformat(),
+            "kaynak": {"ad": "U.S. Energy Information Administration", "url": "https://www.eia.gov/petroleum/gasdiesel/"}}
+
+
+STATCAN = "https://www150.statcan.gc.ca/n1/tbl/csv/18100001-eng.zip"
+
+
+def kanada(eski):
+    """Statistics Canada, tablo 18-10-0001-01 (aylık): tabloda dizelin ülke ortalaması yok, iki yakıtta da listedeki şehirlerin düz ortalaması alınır, CAD/L.
+    Ayın verisi ertesi ayın ortasında çıkar; ayın sonundan 60 gün sonra ekrandan düşer."""
+    z = zipfile.ZipFile(io.BytesIO(indir(STATCAN)))
+    return ca_kayit(z.read("18100001.csv").decode("utf-8-sig"), datetime.date.today(), eski)
+
+
+def ca_kayit(metin, gun, eski):
+    s = [x for x in csv.DictReader(io.StringIO(metin)) if x["GEO"] != "Canada" and x["VALUE"]]
+    ay = max(x["REF_DATE"] for x in s)
+    bas = datetime.date.fromisoformat(ay + "-01")
+    son = (bas + datetime.timedelta(32)).replace(day=1) - datetime.timedelta(1)
+    if not gun - datetime.timedelta(60) <= son <= gun: raise ValueError("StatCan verisi eski: " + ay)
+    u = {}
+    for k, tur in (("benzin95", "Regular unleaded gasoline at self service filling stations"), ("dizel", "Diesel fuel at self service filling stations")):
+        f = [float(x["VALUE"]) / 100 for x in s if x["REF_DATE"] == ay and x["Type of fuel"] == tur]
+        if len(f) < 12: raise ValueError("StatCan şehir sayısı düşük: %s %d" % (tur, len(f)))
+        u[k] = round(sum(f) / len(f), 3)
+        if not 0.7 <= u[k] <= 4 or eski and abs(u[k] / eski[k] - 1) > 0.3: raise ValueError("StatCan fiyatı aralık dışı: %s %s" % (k, u[k]))
+    return {**u, "birim": "CAD/L", "tarih": son.isoformat(), "gecerli_bitis": (son + datetime.timedelta(60)).isoformat(), "kontrol": gun.isoformat(),
+            "kaynak": {"ad": "Adapted from Statistics Canada, Table 18-10-0001-01. This does not constitute an endorsement by Statistics Canada of this product.", "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101",
+                       "lisans": {"ad": "Statistics Canada Open Licence", "url": "https://www.statcan.gc.ca/en/reference/licence"}}}
+
+
 def kurlar(xml, eski):
     """Avrupa Merkez Bankası günlük referans kurları (1 avro = kaç birim). Bosna-Hersek markı avroya sabit (1,95583).
     Sırp dinarı AMB listesinde yok: elle okunan NBS orta kuru 60 gün kullanılır, sonra düşer (sayfa o tutarı ayrı yazar)."""
     k = ET.fromstring(xml)
     c = [x for x in k.iter() if x.tag.endswith("}Cube")]
     tarih = next(x.get("time") for x in c if x.get("time"))
-    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK", "ISK")}
+    r = {x.get("currency"): float(x.get("rate")) for x in c if x.get("currency") in ("TRY", "CZK", "DKK", "GBP", "HUF", "PLN", "RON", "SEK", "CHF", "NOK", "ISK", "MXN", "USD", "CAD")}
     bugun = datetime.date.today()
-    if len(r) != 11 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
+    if len(r) != 14 or not (bugun - datetime.timedelta(10)).isoformat() <= tarih <= bugun.isoformat(): raise ValueError("AMB kuru eksik ya da eski: %s %s" % (tarih, r))
     e = eski.get("kur", {}).get("r", {})
     for b, v in r.items():
         if e.get(b) and abs(v / e[b] - 1) > 0.2: raise ValueError("AMB kuru aralık dışı: %s %s -> %s" % (b, e[b], v))
@@ -191,6 +263,15 @@ def main():
         u["IS"] = izlanda(eski.get("ulkeler", {}).get("IS"))
     except Exception as x:   # eldeki IS kaydı süresi dolana kadar kalır
         print("::warning::IS yakıt fiyatı okunamadı: %s" % x)
+    try:
+        u["MX"] = meksika(eski.get("ulkeler", {}).get("MX"))
+    except Exception as x:   # eldeki MX kaydı süresi dolana kadar kalır
+        print("::warning::MX yakıt fiyatı okunamadı: %s" % x)
+    for iso, oku in (("US", abd), ("CA", kanada)):
+        try:
+            u[iso] = oku(eski.get("ulkeler", {}).get(iso))
+        except Exception as x:   # eldeki kayıt süresi dolana kadar kalır
+            print("::warning::%s yakıt fiyatı okunamadı: %s" % (iso, x))
     kur = eski.get("kur")
     try:
         kur = kurlar(indir(KUR), eski)

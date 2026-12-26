@@ -1,6 +1,23 @@
 {
  "eyalet": {
   "AK": {
+   "kis": {
+    "metin": {
+     "tr": "Mevsim dışında çivili lastik veya zincirle sürmek için araçta özel izin belgesi bulunmalı. Mevsim dışı: 60° kuzey enleminin kuzeyinde (ve Sterling Highway'in asfalt kesiminde) 1 Mayıs - 15 Eylül; güneyinde 15 Nisan - 30 Eylül.",
+     "en": "Driving with studded tires or chains in the off-season requires a Special Traction Permit shown in the vehicle. Off-season: May 1 to September 15 north of 60° north latitude (and on paved parts of the Sterling Highway); April 15 to September 30 south of it."
+    },
+    "kaynak": {
+     "ad": "Alaska DMV: Special Traction Permit (Form 866)",
+     "url": "https://dmv.alaska.gov/media/nzhddrfo/866.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "WHEN YOUR VEHICLE IS OPERATED WITH STUDDED TIRES OR CHAINS DURING THE",
+     "OFF-SEASON (SEE BELOW), THIS PERMIT MUST BE DISPLAYED IN YOUR VEHICLE",
+     "May 1st through September 15th (North of 60 north latitude and at any latitude on a paved portion of the Sterling Highway.)",
+     "April 15 through September 30 (South of 60 north latitude)"
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Aksi levhayla belirtilmedikçe: iş bölgesi 20 mph, yerleşim bölgesi 25 mph, diğer tüm yollar 55 mph. Seçilmiş bazı otoyollarda levhayla 65 mph olabilir.",
@@ -733,6 +750,22 @@
    }
   },
   "CT": {
+   "malzeme": {
+    "metin": {
+     "tr": "Sigorta kimlik kartı her zaman araçta bulunmalı ve istendiğinde gösterilmeli.",
+     "en": "Your insurance identification card must be kept in the vehicle at all times and shown on demand."
+    },
+    "kaynak": {
+     "ad": "Connecticut Insurance Department: Bulletin PC-37",
+     "url": "https://portal.ct.gov/cid/-/media/cid/bulpc37pdf.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "An Automobile Insurance Identification Card shall at all times be",
+     "carried in each private passenger motor vehicle registered in the State.",
+     "The card must be produced upon demand."
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Çok şeritli, erişimi kontrollü otoyollarda levha sınırı en çok 65 mph olabilir. Ayrı bir sınır belirlenmemiş kamu yollarında sınır 55 mph'dir; levhalara uyun.",
@@ -1045,6 +1078,20 @@
    }
   },
   "FL": {
+   "kis": {
+    "metin": {
+     "tr": "Florida trafik dairesine göre lastik zinciri yasaktır; kamuya açık yollarda yalnız çekişi artıran kauçuk çivili lastiklere izin verilir.",
+     "en": "According to FLHSMV, tire chains are not allowed; only tires with rubber studs designed to improve traction are permitted on public roads."
+    },
+    "kaynak": {
+     "ad": "FLHSMV: Driving in Icy Conditions",
+     "url": "https://www.flhsmv.gov/safety-center/driving-safety/inclement-weather-conditions/driving-icy-conditions/"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Florida does not allow tire chains. Section 316.299, Florida Statutes, states that only tires with rubber studs designed to improve traction are permitted on public roadways."
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Aksi levhayla belirtilmedikçe: belediye, iş veya yerleşim alanında 30 mph, cadde ve yollarda 55 mph, erişimi kontrollü otoyolda 70 mph.",
@@ -1153,6 +1200,21 @@
    }
   },
   "GA": {
+   "kis": {
+    "metin": {
+     "tr": "Olağanüstü kış havasında yol sınırlı erişime alınırsa levhalar uyarır; geçmek için zincir, uygun lastikli dört çeker veya üreticisi dört mevsim olarak derecelendirilmiş kar lastiği gerekir. Uymadan kazaya yol açan ya da trafiği tıkayan sürücüye 1.000 USD'ye kadar ceza verilir.",
+     "en": "If a road is limited during a winter weather emergency, signs will say vehicles need tire chains, four-wheel drive with adequate tires, or all-weather rated snow tires to proceed. A driver who fails to comply and causes a crash or blocks traffic is fined up to $1,000."
+    },
+    "kaynak": {
+     "ad": "Georgia DDS: Commercial Driver's Study Guide, 1.3.9 Georgia Traffic Laws",
+     "url": "https://dds.georgia.gov/section139"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "When the department determines a road shall have limited access due to a declared state of emergency for inclement winter weather conditions, notice shall be given to motorists through posted signage that motor vehicles must be equipped with tire chains, four-wheel drive with adequate tires for existing conditions, or snow tires with a manufacturer's all weather rating in order to proceed.",
+     "A driver of a motor vehicle who causes an accident or blocks the flow of traffic while failing to comply with the requirements of this code section shall be fined up to $1,000.00."
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Aksi levhayla belirtilmedikçe: kentsel/yerleşim bölgesi 30 mph, asfaltsız ilçe yolu 35 mph, kırsal interstate 70 mph, kentsel interstate ve bölünmüş çok şeritli yol 65 mph, diğer yerler 55 mph.",
@@ -1566,6 +1628,20 @@
      "1st to April 30th. Some years, the Idaho Transportation",
      "Department adjusts the dates due to weather conditions.",
      "Use tire chains on very slippery roads."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken elde cihaz kullanmak yasaktır; kırmızı ışıkta veya dur levhasındaki kısa duruşlar da buna dahildir.",
+     "en": "Using a handheld device while driving is prohibited, including during brief stops at traffic signals or stop signs."
+    },
+    "kaynak": {
+     "ad": "Idaho Transportation Department: hands-free duyurusu (7 Nisan 2026)",
+     "url": "https://itd.idaho.gov/news/itd-warns-drivers-march-madness-means-more-distraction-on-the-road/"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Idaho’s hands-free law* prohibits using a handheld device while driving, including during brief stops at traffic signals or stop signs."
     ]
    }
   },
@@ -2416,8 +2492,8 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "55 lb altı çocuklar çocuk güvenlik koltuğunda; 8 yaşından küçük ve 55-80 lb arası çocuklar onaylı yükselticide olmalı. 12 yaş altı ve 100 lb altı çocuklar mümkünse arka koltukta oturmalı. El kitabına göre 2 yaş altı bebekler arka koltukta arkaya bakmalı.",
-     "en": "Children under 55 lb ride in a child safety seat; those 55 to under 80 lb and under 8 in an approved booster. Under 12 and under 100 lb ride in the back if possible. The manual says infants under 2 should ride rear-facing in the back."
+     "tr": "8 yaşından küçük ve 55-80 lb arası çocuklar onaylı yükselticide olmalı; daha hafif çocuklar çocuk güvenlik koltuğunda. 12 yaş altı ve 100 lb altı çocuklar mümkünse arka koltukta oturmalı. El kitabına göre bebekler arka koltukta arkaya bakmalı.",
+     "en": "Children 55 to under 80 lb and under 8 ride in an approved booster; lighter children in a child safety seat. Under 12 and under 100 lb ride in the back if possible. The manual says infants should ride rear-facing in the back."
     },
     "kaynak": {
      "ad": "Maine BMV: Driver's License Manual",
@@ -2973,6 +3049,21 @@
    }
   },
   "NC": {
+   "kis": {
+    "metin": {
+     "tr": "Ehliyet el kitabının tavsiyesi: kar ve buzda daha iyi çekiş için gerekirse zincir kullanın. Zincir ve kar lastiği de buzda ve sıkışmış karda kayabilir.",
+     "en": "Driver handbook advice: on snow and ice, use chains if necessary for better traction. Even chains and snow tires can slide on ice and packed snow."
+    },
+    "kaynak": {
+     "ad": "NCDMV: North Carolina Driver Handbook",
+     "url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Use chains if necessary for better traction,",
+     "but do not forget that even chains and snow tires can slide on ice and packed snow."
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Aksi levhayla belirtilmedikçe: asfalt ve çizgili şehir/kasaba yollarında 35 mph, asfaltsız veya çizgisiz yollarda 25 mph, yerleşim dışında 55 mph. Interstate'lerde 70 mph.",
@@ -4606,6 +4697,123 @@
    }
   },
   "TN": {
+   "hiz": {
+    "metin": {
+     "tr": "Eyaletlerarası otoyollarda en fazla 70 mph; bazı yoğun kentsel kesimlerde 55 mph'ye kadar düşebilir. Aksi belirtilmedikçe birincil ve ikincil eyalet ve federal yollarda sınır 55 mph'dir; yerleşim ve şehir sokaklarında 25 veya 35 mph gibi düşük olabilir.",
+     "en": "The maximum on interstates is 70 mph, and it may be as low as 55 mph in some larger urban areas. Unless otherwise posted, primary and secondary state and federal highways are 55 mph; residential roads and city streets may be as low as 25 or 35 mph."
+    },
+    "kaynak": {
+     "ad": "Tennessee DOSHS: Driver License Manual (2022)",
+     "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The maximum speed set by Tennessee law for interstate",
+     "highways is 70 m.p.h.",
+     "It may be set as low as 55 m.p.h. in some larger",
+     "urban areas where there is more traffic congestion.",
+     "Unless otherwise posted, the speed limit on",
+     "primary and secondary state and federal highways is 55 m.p.h.",
+     "residential roads or city streets may have limits as low as 25 or",
+     "35 m.p.h. at all times."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "0,8 g/L (BAC 0,08) ve üzeri her zaman yasaktır. 16 yaşını doldurmuş ama 21 yaşından küçükseniz 0,2 g/L (BAC 0,02) ile araç kullanmak suçtur.",
+     "en": "BAC 0.08 is always illegal. If you are at least 16 but not yet 21, driving with BAC 0.02 is an offense."
+    },
+    "kaynak": {
+     "ad": "Tennessee DOSHS: Driver License Manual (2022)",
+     "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "including Tennessee, .08 is the level of intoxication which",
+     "is always illegal.",
+     "Under 21 BAC: A person who is at least 16, but is not",
+     "yet 21 years old, and who is found: (1) driving with a",
+     "BAC of .02 percent"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Mali sorumluluk zorunludur; en kolay yolu sorumluluk sigortasıdır. Asgari tutarlar: kaza başına bir kişinin yaralanması veya ölümü için 25.000 USD, toplam yaralanma veya ölüm için 50.000 USD, mal hasarı için 25.000 USD.",
+     "en": "Financial responsibility is required, and auto liability insurance is the easiest way to meet it. Minimum limits: 25,000 USD per person injured or killed, 50,000 USD total for injuries or deaths, and 25,000 USD for property damage, per accident."
+    },
+    "kaynak": {
+     "ad": "Tennessee Revenue: Financial Responsibility Law",
+     "url": "https://www.tn.gov/revenue/title-and-registration/drive-insured-tennessee/why-you-should-have-insurance.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "the easiest way to meet your financial responsibility requirement under state law is to get covered by an auto liability insurance policy.",
+     "The required minimum limits of your liability car insurance are:",
+     "$25,000 for each injury or death per accident.",
+     "$50,000 for total injuries or deaths per accident.",
+     "$25,000 for property damage per accident."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "1 yaşından küçük veya 20 pounddan hafif çocuk arkaya bakan koltukta; 1-3 yaş ve 20 pounddan ağır çocuk öne bakan koltukta olmalıdır. 4-8 yaşında ve boyu 4 feet 9 inçten kısa çocuk emniyet kemeriyle birlikte yükseltici koltuk kullanmalıdır.",
+     "en": "A child under 1 or under 20 pounds must ride in a rear-facing car seat; ages 1 through 3 and over 20 pounds in a forward-facing seat. Ages 4 through 8 and under 4 feet 9 inches must use a belt-positioning booster with a seat belt."
+    },
+    "kaynak": {
+     "ad": "Tennessee DOSHS: Driver License Manual (2022)",
+     "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "A child under one year old, or any child weighing less than",
+     "20 pounds, must be in a child passenger restraint system (car",
+     "seat) that is facing the rear of the car.",
+     "Children who are one through three years old, and who weigh",
+     "more than 20 pounds, must be in a child passenger restraint",
+     "system that is facing forward.",
+     "Children who are four through eight years old and whose",
+     "height is under four feet, nine inches, must be in a belt",
+     "positioning booster seat system (child booster car seat) and",
+     "wearing a seatbelt."
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Araç kullanırken ehliyetiniz (veya geçici ehliyetiniz) yanınızda olmalıdır. Bir ihlalle suçlandığınızda veya kazaya karıştığınızda mali sorumluluk kanıtı (ör. sigorta kartı) göstermeniz gerekir.",
+     "en": "You must have your driver license (or temporary license) with you while driving. If you are charged with a violation or involved in a crash, you must show evidence of financial responsibility, such as an insurance card."
+    },
+    "kaynak": {
+     "ad": "Tennessee DOSHS: Driver License Manual (2022)",
+     "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "While driving in Tennessee you must have your driver license",
+     "or Temporary Driver License in your possession to show on",
+     "request to any law enforcement officer.",
+     "the Financial Responsibility Law requires drivers to produce",
+     "evidence of financial responsibility. This is required when",
+     "charged with any violation or when involved in a motor",
+     "vehicle crash without regard to apparent or actual fault.",
+     "(3) An insurance card from an insurance company authorized"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Aksi işaretle belirtilmedikçe, tam durduktan sonra yaya ve çapraz trafik yoksa kırmızıda sağa dönebilirsiniz.",
+     "en": "Unless otherwise posted, you may turn right on red after a complete stop when no pedestrians or cross traffic are present."
+    },
+    "kaynak": {
+     "ad": "Tennessee DOSHS: Driver License Manual (2022)",
+     "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless otherwise",
+     "posted, you may turn right on red after coming to a complete",
+     "stop and when no pedestrians or cross traffic are present."
+    ]
+   },
    "telefon": {
     "metin": {
      "tr": "Sürücünün cep telefonu veya mobil cihazı vücudunun herhangi bir yeriyle tutması yasak (Hands-Free Law).",
@@ -5026,8 +5234,8 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "2 yaş altı: beş noktalı/kemerli arkaya bakan koltuk. 2-5 yaş: kemerli koltuk (arkaya ya da öne bakan). 8 yaşından küçük, kemerli koltukta değilse yükselticide olmalı. 13 yaş altı mümkünse arka koltukta oturmalı.",
-     "en": "Under 2: rear-facing seat with harness. Over 2 and under 5: rear- or forward-facing harness seat. Under 8 and not in a harness seat: booster. Under 13 ride in the back if practical."
+     "tr": "2 yaş altı: kemerli arkaya bakan koltuk. 2-5 yaş: federal onaylı koltukta. 8 yaşından küçük, kemerli koltukta değilse yükselticide olmalı. 13 yaş altı mümkünse arka koltukta oturmalı.",
+     "en": "Under 2: rear-facing seat with harness. Over 2 and under 5: federally approved seat. Under 8 and not in a harness seat: booster. Under 13 ride in the back if practical."
     },
     "kaynak": {
      "ad": "Vermont DMV: Driver's Manual (2025)",

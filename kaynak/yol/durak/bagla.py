@@ -8,7 +8,8 @@ Bundan sonra overture-cek.py ve overture-bagla.py yeniden koşar (o-*.json dosya
 4) --yan: aynı işi kasaba yolları (veri/yol/yan) için yapar: n-<kare>.json (kare adı yan dosyasınınki; ana.json'unki 2 derecelik a<enlem>_<boylam>). Yukarıdaki dosyalardan sonra koşar,
    durakları d-*.json'daki sırasıyla gösterir; adsız otoparklar d-*.json'da yoksa n dosyasının kendi listesine (s) yazılır. Bölge bölge çalışır, bellek taşmaz.
 Kullanım: python3 kaynak/yol/durak/bagla.py <depo> <klasör> [--yeni | --yan]     (önce osm-cek.py ve yol-cek.py, --yan için yol-cek.py --yan; gerekir: numpy, scipy, shapely)"""
-import collections, glob, heapq, json, math, multiprocessing as mp, os, re, sys, time
+import collections, glob, heapq, json, math, multiprocessing, os, re, sys, time
+mp = multiprocessing.get_context("fork")  # Python 3.14 "forkserver" ile başlar: işçiler ana süreçteki ağı görmez
 import numpy as np, shapely
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra

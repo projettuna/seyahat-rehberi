@@ -1156,7 +1156,9 @@ main h1,main h2{color:var(--head)}
 .ztable,.kaltab table,.cblock table{border-collapse:separate!important;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
 .ztable thead th,.cblock table thead th{background:var(--navy);color:#fff}
 .ztable td,.ztable th{padding:10px 14px!important}
-.ztable tbody tr:nth-child(even) td{background:var(--mint)}
+.ztable tbody:nth-of-type(even) td{background:var(--mint)}
+.ztable tr:has(+.zn) td{border-bottom:0;padding-bottom:2px!important}
+.ztable .zn td{padding-top:0!important}
 /* Kaynaklar ve SSS */
 details.srcs>summary,.zsss summary{border-radius:999px}
 .zsss details{background:var(--surface);border:1px solid var(--line);padding:4px 16px;margin-bottom:8px}

@@ -205,10 +205,11 @@ function menuTum(){
     if (og.length<3) return og.length ? '<p class="mdz">'+og.map(([k, t])=>'<a href="/'+L+'/'+k+'/">'+esc(t)+'</a>').join("")+'</p>' : "";
     return '<details name="mgr"'+(og.some(([k])=>k===su)?' open':'')+'><summary id="mg-'+g.id+'"><span>'+esc(g.ad)+'</span>'+ico("arrow","arrow")+'</summary>'+altListe(og, "mg-"+g.id)+'</details>'; }).join("");
 }
+const FHEP = {tr:"Tüm sayfalar",en:"All pages",de:"Alle Seiten",fr:"Toutes les pages",nl:"Alle pagina’s",es:"Todas las páginas",it:"Tutte le pagine",ru:"Все страницы",ar:"كل الصفحات",zh:"全部页面",ja:"すべてのページ"};
 function renderFoot(){
   const x = o => o[L]||o.en;
   document.getElementById("footbrand").innerHTML = '<span class="fbl"><span dir="ltr">'+ui("brand")+'</span></span><span class="fsos" role="group" aria-label="'+esc(x(SOSYAL_AD))+'">'+SOSYAL.map(([a, url, d])=>'<a href="'+url+'" target="_blank" rel="noopener me" aria-label="VeroTrip: '+a+'" title="'+a+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></a>').join("")+'</span>';
-  document.getElementById("footnav").innerHTML = altGrup().map(g=>'<div class="fgr"><p id="fg-'+g.id+'">'+esc(g.ad)+'</p>'+altListe(g.og, "fg-"+g.id)+'</div>').join("");
+  document.getElementById("footnav").innerHTML = '<details class="fhep"><summary>'+esc(FHEP[L]||FHEP.en)+'</summary><div class="fgl">'+altGrup().map(g=>'<div class="fgr"><p id="fg-'+g.id+'">'+esc(g.ad)+'</p>'+altListe(g.og, "fg-"+g.id)+'</div>').join("")+'</div></details>';
 }
 // Telefon menüsünün ilk satırı sitenin ana işine götürür: kayıtlı gezi varsa listesine, yoksa ana sayfadaki forma (25.12.2026).
 const geziYer = () => "/"+L+"/"+(gdGet() ? "seyahatim/" : "");
@@ -393,46 +394,51 @@ async function ylCiz(){
   const ks = [].concat(RH.kaynaklar||[], ((u.ek||{}).kaynak||[]).map(k=>({ad:k[0], url:k[1]}))).filter(k=>k && /^https:/.test(k.url||""));
   const resmi = (url, ad) => '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(ad||yl("res"))+'</a>';
   const bos = () => { const k = ks[0] || (r && r.src && r.src[1] ? {url:r.src[1], ad:r.src[0]} : null); return '<p>'+esc(yl("yok"))+'</p>'+(k ? '<p class="yls">'+esc(yl("res"))+IK()+resmi(k.url, k.ad)+kDil(k.url)+'</p>' : ''); };
-  const li = xs => '<ul>'+xs.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+  // Ana sayfada her adım aynı kalıpta: etiket, kısa başlık, tek ana cevap, en çok iki satır, altta bağlantı ve kaynak (26.12, Tuna: "iç içe", "karalama defteri gibi").
+  // Saatler, istisnalar ve kaynakların tamamı ülke sayfasındadır.
   const hedef = a => (PATHS ? pathFor("ulke-"+i.toLowerCase()) : ulkeLink(i))+(a ? "#g-"+a : "");
-  const kart = (n, id, bas, ic, ust) => '<article class="yldur"><span class="ylno" aria-hidden="true">'+n+'</span><div class="ylkart">'+(ust||"")+'<div class="ylic"><p class="ylet">'+esc(yl("a"+n))+'</p><h3>'+esc(bas)+'</h3>'+ic+'<a class="yldv" href="'+esc(hedef(id))+'">'+esc(yl("dv")+" · "+nm)+' '+dAr()+'</a></div></div></article>';
-  // 1 Gitmeden: vize/giriş + pasaport geçerliliği + resmî seyahat uyarısı
-  let b1, k1 = "";
-  if (!p){ b1 = yl("a1"); k1 = '<p>'+esc(yl("sec"))+'</p>'; }
-  else if (p===i){ b1 = uu("secVisa"); k1 = '<p>'+esc(uu("rtSame"))+'</p>'; }
-  else if (r && !r.same){ b1 = uu("secVisa"); k1 = '<p>'+stPill(r.d, r.belge)+(r.stay ? ' <span class="ylsure">'+esc(r.stay)+'</span>' : '')+'</p>'+girisHtml(r)+(r.src && r.src[1] ? '<p class="yls">'+resmi(r.src[1], /T[üu]rk/i.test(r.src[0]||"") ? yl("res") : r.src[0]||uu("ptSrc"))+' · '+esc(uu("checked"))+' '+esc(dmy(r.date))+age(r.date, r.e)+'</p>' : ''); }
-  else { b1 = uu("secVisa"); k1 = bos(); }
+  const IKON = ['<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3.5"/><path d="M8.5 17h7"/>','<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4M9.5 14h.01M14.5 14h.01"/>','<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>','<path d="M12 3 2.5 20h19zM12 10v4M12 17h.01"/>'];
+  const kay = (url, tarih) => url ? '<span class="ylk1">'+resmi(url, uu("ptSrc"))+(tarih ? ' · '+esc(dmy(tarih)) : '')+'</span>' : '';
+  const kart = (n, id, bas, ic, kaynak) => '<article class="yldur"><svg class="ylik" viewBox="0 0 24 24" aria-hidden="true">'+IKON[n-1]+'</svg><p class="ylet">'+esc(yl("a"+n))+'</p><h3>'+esc(bas)+'</h3>'+ic+'<p class="ylalt"><a class="yldv" href="'+esc(hedef(id))+'" aria-label="'+esc(yl("dv")+" · "+yl("a"+n)+" · "+nm)+'">'+esc(yl("dv"))+' '+dAr()+'</a>'+(kaynak||'')+'</p></article>';
+  const buyuk = (t, c) => '<p class="ylbig'+(c ? ' '+c : '')+'">'+t+'</p>', satir = t => '<p>'+t+'</p>';
+  // 1 Gitmeden
+  let b1 = uu("secVisa"), k1, s1 = "";
+  if (!p){ b1 = yl("a1"); k1 = satir(esc(yl("sec"))); }
+  else if (p===i) k1 = buyuk(esc(uu("rtSame")));
+  else if (r && !r.same){ const eski = r.date && (Date.now()-Date.parse(r.date))/864e5 > (r.e||45);
+    k1 = buyuk(esc(stAd(r.d, r.belge)), "yl-"+(ST_CLS[r.d]||"plan"))+(r.stay ? satir(esc(r.stay)) : '')+girisHtml(r)+(eski ? satir(age(r.date, r.e)) : ''); if (r.src && r.src[1]) s1 = kay(r.src[1], r.date); }
+  else k1 = bos();
   { let k = PG && (PG.k||{})[i], ov = ""; if (PG && p) for (const x in PG.o||{}){ const y = PG.o[x]; if (y.h.includes(i) && y.p.includes(p) && !(y.son && gzI(new Date())>y.son)){ k = y.k; ov = x; } }
-    if (k && p!==i && KR){ const t = ov==="ab" ? KR.ab : k.nt ? (k.nt[L]||k.nt.en) : (KR.k||{})[i] && !ov ? KR.k[i] : ov && (KR.o||{})[ov]; if (t) k1 += '<p class="ylpg"><b>'+esc(yl("pg")+IK().trimEnd())+'</b> '+esc(t)+' '+(k.url ? resmi(k.url, uu("ptSrc")) : '')+'</p>'; } }
+    if (k && p!==i && KR){ const t = ov==="ab" ? KR.ab : k.nt ? (k.nt[L]||k.nt.en) : (KR.k||{})[i] && !ov ? KR.k[i] : ov && (KR.o||{})[ov]; if (t) k1 += '<p class="ylpg">'+(k.url ? resmi(k.url, yl("pg")) : esc(yl("pg")))+esc(IK().trimEnd())+' '+esc(t)+'</p>'; } }
   // Uyarı 3-4 düzeyi: kartın başında, gizlenemez
   const tv = u.tv && u.tv[0]>=3 ? '<p class="yluy"><b>'+esc(uu("advice")+IK().trimEnd())+'</b> '+esc((uu("lvl")||[])[u.tv[0]]||"")+'</p>' : "";
-  // 2 İnince
+  // 2 İnince: ilk seçenek; "süre · ücret" büyük, adı altında
   const cep = ((Z.cep||{})[bid]||{}).havalimani || [], ui = (Z.ulasim_ici||[]).filter(x=>zok(x) && ltAd(x)), hv = (RH.havalimanlari||[]).filter(a=>a && a.url && ltAd(a));
-  let b2, k2;
-  const cp = cep.filter(x=>ltAd(x)).slice(0,3);
-  if (cp.length){ b2 = yl("ha"); const ks3 = cp.flatMap(x=>[].concat(x.kaynak||[])).filter((k,n,a)=>k && k.url && a.findIndex(y=>y && y.url===k.url)===n), kt = cp.map(x=>x.kontrol).filter(Boolean).sort()[0] || ((Z.cep||{})[bid]||{}).kontrol;
-    k2 = li(cp.map(x=>'<b>'+esc(ltAd(x))+'</b>'+[lt(x.sure), fytE(x.fiyat)].filter(Boolean).map(v=>' · '+esc(v)).join("")+hvN(x).map(n=>'<small>'+esc(n)+'</small>').join("")))+(ks3.length ? '<p class="yls">'+ks3.map(k=>resmi(k.url, cepAd(k.ad))+kDil(k.url)).join(" · ")+(kt ? ' · '+esc(dmy(kt)) : '')+'</p>' : ''); }
-  else if (ui.length || hv.length){ b2 = yl("va"); const x = ui.slice(0,2); k2 = li(hv.slice(0,x.length ? 1 : 2).map(a=>resmi(a.url, ltAd(a))).concat(x.map(z=>'<b>'+esc(ltAd(z))+'</b>'))); }
-  else { b2 = yl("va"); k2 = bos(); }
+  let b2 = yl("va"), k2, s2 = "";
+  const x2 = cep.find(x=>ltAd(x));
+  if (x2){ b2 = yl("ha"); const kk = [].concat(x2.kaynak||[]).find(k=>k && k.url);
+    // Notu olan ücret yalnız yabancılara özel olabilir (ör. JR Haruka): kendi ülkesindeki ziyaretçiye ücret yazılmaz.
+    const oz = [lt(x2.sure), p===i && hvN(x2).length ? "" : fytE(x2.fiyat)].filter(Boolean).join(" · ");
+    k2 = oz ? buyuk(esc(oz))+satir(esc(ltAd(x2))) : buyuk(esc(ltAd(x2))); if (kk) s2 = kay(kk.url, x2.kontrol || ((Z.cep||{})[bid]||{}).kontrol); }
+  else if (hv.length){ k2 = buyuk(esc(ltAd(hv[0])))+(ui.length ? satir(esc(ltAd(ui[0]))) : ''); s2 = kay(hv[0].url); }
+  else if (ui.length){ const kk = [].concat(ui[0].kaynak||[])[0]; k2 = buyuk(esc(ltAd(ui[0]))); if (kk) s2 = kay(kk.url, ui[0].kontrol); }
+  else k2 = bos();
   // 3 Gezerken
   const gz = (RH.gezilecek||[]).filter(x=>x && ltAd(x)), gs = gz.filter(x=>x.bolge===bid), g3 = (gs.length ? gs : gz).slice(0,3);
   const ym = (Z.yeme_icme||[]).filter(x=>zok(x) && ltAd(x)), ys = ym.filter(x=>x.bolge===bid), y3 = (ys.length ? ys : ym).slice(0,2);
-  const kl = (Z.kalinacak||[]).filter(x=>zok(x) && ltAd(x)), ks2 = kl.filter(x=>x.bolge===bid), k3s = (ks2.length ? ks2 : kl)[0];
-  const l3 = []; if (y3.length) l3.push('<b>'+esc(yl("ye")+IK().trimEnd())+'</b> '+esc(y3.map(x=>ylAlan(ltAd(x))).join(", "))); if (k3s) l3.push('<b>'+esc(yl("kl")+IK().trimEnd())+'</b> '+esc(ylAlan(ltAd(k3s))));
-  const b3 = g3.length ? g3.map(x=>ylAlan(ltAd(x))).join(L==="zh"||L==="ja" ? "、" : L==="ar" ? "، " : ", ") : yl("gz");
-  const k3 = g3.length || l3.length ? (l3.length ? li(l3) : "") : bos();
-  const ft = u.ft, foto = ft ? '<figure class="ylft"><img src="'+fotoP(i)+'-800.webp" alt="'+esc(ft[0])+'" loading="lazy" width="800" height="533"><figcaption>'+bd(ft[0])+' · <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+bd(ft[1])+'</a>'+arV()+'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+bd(ft[2])+'</a></figcaption></figure>' : "";
-  // 4 Dikkat
-  const kr = (Z.kurallar||[]).filter(x=>zok(x) && lt(x.metin)).slice(0,1), ac = ((RH.acil||{}).numaralar||[])[0], pz = Z.priz, l4 = [];
-  kr.forEach(x=>l4.push(esc(lt(x.metin))));
-  if (ac) l4.push('<b>'+esc(yl("acil")+IK().trimEnd())+'</b> <bdi dir="ltr">'+esc(ac.no)+'</bdi>'+(lt(ac.metin) ? ' · '+esc(lt(ac.metin)) : ''));
-  if (pz && [].concat(pz.tip||[]).length) l4.push('<b>'+esc(yl("priz")+IK().trimEnd())+'</b> <bdi dir="ltr">'+esc([].concat(pz.tip).join(", "))+'</bdi>');
-  const k4 = l4.length ? li(l4) : bos();
+  const ayrac = L==="zh"||L==="ja" ? "、" : L==="ar" ? "، " : ", ";
+  const k3 = g3.length ? buyuk(esc(ylAlan(ltAd(g3[0]))))+(g3.length>1 ? satir(esc(g3.slice(1).map(x=>ylAlan(ltAd(x))).join(ayrac))) : '')+(y3.length ? satir('<b>'+esc(yl("ye")+IK().trimEnd())+'</b> '+esc(y3.map(x=>ylAlan(ltAd(x))).join(ayrac))) : '') : bos();
+  const s3 = g3.length && g3[0].kaynak ? kay(g3[0].kaynak.url, g3[0].kontrol) : "";
+  // 4 Dikkat: acil numara büyük, tek kural
+  const kr = (Z.kurallar||[]).find(x=>zok(x) && lt(x.metin)), ac = ((RH.acil||{}).numaralar||[])[0], pz = Z.priz;
+  const k4 = (ac ? buyuk(esc(yl("acil"))+' <bdi dir="ltr">'+esc(ac.no)+'</bdi>') : '')+(kr ? satir(esc(lt(kr.metin))) : '')+(pz && [].concat(pz.tip||[]).length ? satir('<b>'+esc(yl("priz")+IK().trimEnd())+'</b> <bdi dir="ltr">'+esc([].concat(pz.tip).join(", "))+'</bdi>') : '') || bos();
+  const s4 = kr ? kay([].concat(kr.kaynak)[0].url, kr.kontrol) : "";
+  const ft = u.ft, kunye = ft ? '<figcaption>'+bd(ft[0])+' · <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+bd(ft[1])+'</a>'+arV()+'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+bd(ft[2])+'</a></figcaption>' : "";
   const bas = !YL.i ? yl("orn") : fmt(yl("yb"),{c:ylAd()});
   // "Pasaport: A → B" biçimi: ülke adı yalnız yolculuk satırında geçer.
   const alt = ornek ? yl("orna") : !p ? yl("ybn") : fmt(yl("ybp"),{p:cName(p)})+(L==="ar" ? " ← " : " → ")+(sehir && !YL.c ? sehir : ylAd() || nm);
-  o.innerHTML = noFb('<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div><div class="yls4"><img class="ylvero" src="/app/vero.8b8122d65d.svg" alt="" width="64" height="80" aria-hidden="true">'+
-    kart(1, "gitmeden", b1, tv+k1)+kart(2, "inince", b2, k2)+kart(3, "gezerken", b3, k3, foto)+kart(4, "dikkat", yl("bg"), k4)+'</div>');
+  o.innerHTML = noFb('<figure class="ylfoto'+(ft ? '' : ' yok')+'">'+(ft ? '<img src="'+fotoP(i)+'-800.webp" srcset="'+fotoP(i)+'-800.webp 800w, '+fotoP(i)+'-1600.webp 1600w" sizes="(min-width:1140px) 1140px, 100vw" alt="'+esc(ft[0])+'" loading="lazy" width="1600" height="900">' : '')+'<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div>'+kunye+'</figure><div class="yls4">'+
+    kart(1, "gitmeden", b1, tv+k1, s1)+kart(2, "inince", b2, k2, s2)+kart(3, "gezerken", yl("gz"), k3, s3)+kart(4, "dikkat", yl("bg"), k4, s4)+'</div>');
   pathLinks();
 }
 const ylListe = () => { const i = document.getElementById("ylq"), l = document.getElementById("yll"); if (!i.value.trim()) return ylKapa(); const xs = gdAra(i.value);

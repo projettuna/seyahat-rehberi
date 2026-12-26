@@ -47,9 +47,9 @@ let SH=[];
 const BL=[{kok:"/veri/yol/",sh:[]},{kok:"/veri/yol/na/",sh:[]}];let bNo=0,DOSYA,YERD;
 const bolgeNo=k=>/^(US|CA|MX)[@|]/.test(k)?1:0;
 const jAl=x=>fetch(x).then(r=>{if(!r.ok)throw 0;return r.json()});
-const dosyaL=i=>{const k=BL[i].kok;return[k+"ag.json",k+"harita.json","/veri/yol/v-"+L+".json","/veri/araclar/yol-yakit.json"].concat(i?[k+"sehir.json"]:[k+"ada.json",k+"gecit.json"])};
+const dosyaL=i=>{const k=BL[i].kok;return[k+"ag.json",k+"harita.json","/veri/yol/v-"+L+".json","/veri/araclar/yol-yakit.json"].concat(i?[k+"sehir.json",k+"gecit.json"]:[k+"ada.json",k+"gecit.json"])};
 function bolgeSec(i){const b=BL[i];if(i!==bNo){krSon=null;DK=null;DKm=null;DKh=0}bNo=i;if(b.A){A=b.A;H=b.H}YAN=b.kok+"yan/";DY=b.kok+"durak/";DOSYA=dosyaL(i);YERD=b.kok+"yer.json"}
-function bolgeYukle(i){const b=BL[i];if(b.A)return Promise.resolve();return b.soz||(b.soz=Promise.all([jAl(b.kok+"ag.json"),jAl(b.kok+"harita.json"),sehirNaYukle()]).then(r=>{const n0=r[0].e.length;b.A=agHazir(r[0]);b.A.n0=n0;b.H=r[1]}).catch(x=>{b.soz=null;throw x}))}
+function bolgeYukle(i){const b=BL[i];if(b.A)return Promise.resolve();return b.soz||(b.soz=Promise.all([jAl(b.kok+"ag.json"),jAl(b.kok+"harita.json"),sehirNaYukle(),jAl(b.kok+"gecit.json").catch(()=>null)]).then(r=>{const n0=r[0].e.length;b.A=gecitEkle(agHazir(r[0]),r[3]);b.A.n0=n0;b.H=r[1]}).catch(x=>{b.soz=null;throw x}))}
 // Kuzey Amerika şehirleri (veri/yol/na/sehir.json, yol.py yazar): ağ inmeden de aranır; düğüm ağ inince bulunur
 function sehirNa(j){const B=BL[1];if(B.sh.length)return;B.sh=j.s.map((s,i)=>{const c=j.u[s[0]];return{k:1e5+i,u:c,get n(){const X=B.A;if(!X)return-1;const y=X.yr&&X.yr["-9999,"+i];return y?y[0]:X.s[i][1]},ad:s[4][DI]||s[5],en:s[5],uz:s[3],xy:[s[1]/100,s[2]/100],sa:" "+nrm([s[5]].concat(s[4]).join(" ")),ua:" "+nrm(ad(c)),na:[s[5]].concat(s[4]).map(nrm),anahtar:c+"|"+s[5]}});SH=SH.concat(B.sh)}
 let naSoz=null;const sehirNaYukle=()=>BL[1].sh.length?Promise.resolve():naSoz||(naSoz=jAl(BL[1].kok+"sehir.json").then(sehirNa).catch(x=>{naSoz=null;throw x}));
@@ -250,9 +250,9 @@ function ferIc(){const l=gemi();if(R.fi!==P){R.fi=P;l.forEach(f=>{f.a=iskele(f.y
 const ferK=()=>{if(!gemi().length)return"";if(!P)yerYukle();return`<div class="y-box" id="y-fer">${ferIc()}</div>`};
 yerBekle.push(()=>{const n=$("y-fer");if(n&&R&&gemi().length)n.innerHTML=ferIc()});
 // kışın kapanan dağ geçitleri: dolaşılanlar, yolda kalanlar, kaynakları
-function gecK(){const g=R.gec||[],o=R.dol||[],ay=m=>new Intl.DateTimeFormat(LG,{month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2026,m-1,15))),sat=(p,t)=>`<li>${e(d(t,{g:p[0],y:p[4]}))}${p[6]&&p[1]<3?" "+e(d(U.gc_ay,{a:ay(p[2]),b:ay(p[5])})):""}${p[8]<0?" "+e(U.gc_kay0):""}</li>`;if(!g.length&&!o.length)return"";
+function gecK(){const g=R.gec||[],o=R.dol||[],na=bNo===1,say=p=>(A.gu||[]).indexOf(A.gp.indexOf(p))>=0,ay=m=>new Intl.DateTimeFormat(LG,{month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2026,m-1,15))),sat=(p,t)=>say(p)?`<li>${e(d(U.kk_uy,{g:p[0]}))} <a href="${e(A.gk[p[8]][1])}" target="_blank" rel="noopener">${e(U.kk_say)}</a></li>`:`<li>${e(d(t,{g:p[0],y:p[4]}))}${p[6]&&p[1]<3?" "+e(d(U.gc_ay,{a:ay(p[2]),b:ay(p[5])})):""}${p[8]<0?" "+e(U.gc_kay0):""}</li>`;if(!g.length&&!o.length)return"";
  const l=o.map(i=>[A.gp[i],2,1]).concat(g.map(z=>[A.gp[z[0]],z[1]]).sort((a,b)=>b[1]-a[1]));
- return`<div class="y-box${g.length?" w":""}" id="y-gec"><b>${e(U.gc_bas)}</b><ul class="y-fer">${l.map(([p,n,k])=>sat(p,p[1]===3?(k?U.gc_dol3:U.gc_uz):k?U.gc_dol:p[1]===2?U.gc_kab:n===2?U.gc_kal:U.gc_bel)).join("")}</ul><p>${e(U.gc_not)}</p>${l.some(z=>z[0][8]>=0)?kaynaklar(l.filter(z=>z[0][8]>=0).map(z=>A.gk[z[0][8]].concat(A.gt))):""}</div>`}
+ return`<div class="y-box${g.length?" w":""}" id="y-gec"><b>${e(na?U.kk_bas:U.gc_bas)}</b><ul class="y-fer">${l.map(([p,n,k])=>sat(p,p[1]===3?(k?U.gc_dol3:U.gc_uz):k?U.gc_dol:p[1]===2?(na?U.kk_kab:U.gc_kab):n===2?U.gc_kal:U.gc_bel)).join("")}</ul><p>${e(na?U.kk_not:U.gc_not)}</p>${l.some(z=>z[0][8]>=0&&!say(z[0]))?kaynaklar(l.filter(z=>z[0][8]>=0&&!say(z[0])).map(z=>A.gk[z[0][8]].concat(A.gt))):""}</div>`}
 /* ---- ekranlar ---- */
 // satır: solda ad, sağda kısa değer; uzun açıklama satıra dokununca açılır
 const sr=(b,v,a)=>a?`<details class="y-sr"><summary><span>${b}</span><b>${v||""}</b></summary><div>${a}</div></details>`:`<div class="y-sr"><span>${b}</span><b>${v}</b></div>`;
@@ -318,7 +318,7 @@ function sinir(i){const a=R.ulke[i].i,b=R.ulke[i+1].i,ic=sch(a)&&sch(b),k=R.kapi
 __DURAK__
 __TRAFIK__
 // kayıtlı yol internetsiz açılınca ağ baştan kurulur: o yolun durak dosyaları aynı biçimde kurulan ağdan bulunur (bu ekrandaki ağda önceki aramaların bölgeleri ve sokak da vardır)
-function netYol(){const kd=karoDosya(),ag=DOSYA[0],ek=bNo?["",""]:[DOSYA[4],DOSYA[5]];return Promise.all([ag].concat(ek,kd).map(x=>x?dkAl(x).catch(()=>null):null)).then(q=>{const g=q[0];if(!g||!g.kr||g.kr.g!==A.kr.g)return[];const es=A,B=BL[bNo],n0=g.e.length;try{A=B.A=gecitEkle(agHazir(adaEkle(g,q[1])),q[2]);A.n0=n0;A.gun=S.tarih;krKat(A,kd.map((x,i)=>[x,q[i+3]]).filter(z=>z[1]));A.kn="k"+Date.now();B.A=A;const a=sBul(S.a),b=sBul(S.b),y=a&&b&&yolKis(A,a.n,b.n,S.kac);return y&&y.ulke.length?durakDosya(y):[]}finally{A=B.A=es}}).catch(()=>[])}
+function netYol(){const kd=karoDosya(),ag=DOSYA[0],ek=[bNo?"":DOSYA[4],DOSYA[5]];return Promise.all([ag].concat(ek,kd).map(x=>x?dkAl(x).catch(()=>null):null)).then(q=>{const g=q[0];if(!g||!g.kr||g.kr.g!==A.kr.g)return[];const es=A,B=BL[bNo],n0=g.e.length;try{A=B.A=gecitEkle(agHazir(adaEkle(g,q[1])),q[2]);A.n0=n0;A.gun=S.tarih;krKat(A,kd.map((x,i)=>[x,q[i+3]]).filter(z=>z[1]));A.kn="k"+Date.now();B.A=A;const a=sBul(S.a),b=sBul(S.b),y=a&&b&&yolKis(A,a.n,b.n,S.kac);return y&&y.ulke.length?durakDosya(y):[]}finally{A=B.A=es}}).catch(()=>[])}
 /* ---- internetsiz kayıt: sayfa, betikleri, yazı tipleri ve veriler ayrı bir önbellekte (sw.js "vt-yol" adını silmez) ---- */
 const netKutu=()=>hazir===2?`<b>${e(U.n_ok)}</b><p>${e(U.n_ok2)}</p><details><summary>${e(U.n_iph)}</summary><p>${e(U.n_iph2)}</p></details>`:hazir===1?`<b>${e(U.n_bek)}</b>`:`<b>${e(U.n_yok)}</b><p>${e(U.n_yok2)}</p><button type="button" class="y-btn" data-a="kaydet">${e(U.n_btn)}</button>`;
 function netYaz(){const n=$("y-net");if(n){n.innerHTML=netKutu();n.className="y-box"+(hazir===2?" ok":"")}}

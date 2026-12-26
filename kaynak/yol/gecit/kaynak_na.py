@@ -1,6 +1,7 @@
 """Yoldayız Kuzey Amerika: kışın kapanan yollar, mevsimlik sınır kapıları ve feribotlar. BOLGE=na gecit.py okur, veri/yol/na/gecit.json'u yazar. Son okuma 26.12.2026.
 Satır biçimi ve türler kaynak.py'deki gibi: (ad, ülke, [(boylam, enlem)…], tür, kapanış ayları, açılış ayları, aylar kaynakta mı, bu kış kapandığı görülen gün, kaynak).
-tür 1: resmî sayfaya göre her kış kapanır. 2: kışın kapanabilir; kaynak boşsa resmî sayfadan DOĞRULAYAMADIK (OpenStreetMap kaydı ya da açılamayan sayfa). Meksika'da kışın kapanan yol aranmadı: listede yok."""
+tür 1: resmî sayfaya göre her kış kapanır. 2: kışın kapanabilir. DY (belki, ferbelki): kışın kapandığını resmî sayfadan DOĞRULAYAMADIK; ekran yalnız "kapalı olabilir, resmî sayfaya bak" ve bağlantı gösterir
+(bağlantı bilgi kaynağı değildir). Meksika: resmî sayfada her kış kapanan yol bulunamadı (kapanışlar kar olayına bağlı), listede yok."""
 GUN = '2026-12-26'
 _d = 'https://dot.ca.gov/caltrans-near-me/'; _n = 'https://www.nps.gov/'
 K = {
@@ -35,15 +36,27 @@ K = {
  'chi': ("Ontario Ferries", "https://www.ontarioferries.com/"),
  'stq': ("Société des traversiers du Québec", "https://www.traversiers.com/en/our-ferries/riviere-du-loup-saint-simeon-ferry"),
  'bib': ("Beaver Island Boat Company", "https://www.bibco.com/?p=283"),
+ 'cdotS': ("Colorado DOT", "https://www.codot.gov/travel/winter-driving/seasonalclosures"),
+ 'iag': ("Société des traversiers du Québec", "https://www.traversiers.com/fr/nos-traverses/traverse-lisle-aux-grues-montmagny/accueil"),
+ 'bcn': ("Société des traversiers du Québec", "https://www.traversiers.com/en/our-ferries/maritime-service-to-anticosti-island-and-the-lower-north-shore"),
+ # aşağıdakiler yalnız "resmî sayfaya bak" bağlantısıdır (yolun ya da hattın sahibi); kışın kapanma bu sayfalardan doğrulanamadı
+ 'vt': ("Vermont Agency of Transportation", "https://vtrans.vermont.gov/notch"),
+ 'yt511': ("Government of Yukon", "https://yukon.ca/en/driving-and-transportation/travel-yukon/find-road-conditions-511yukon"),
+ 'tp': ("Traverse Trois-Pistoles – Les Escoumins", "https://www.bonjourquebec.com/fr/repertoire/transport-et-services/traverse-trois-pistoles-les-escoumins/0rg2"),
+ 'car': ("Parks Canada", "https://parks.canada.ca/lhn-nhs/qc/canalcarillon/visit"),
+ 'bcf': ("BC Ferries", "https://bcferries.com/routes-fares/schedules/seasonal/PPH-BEC"),
+ 'mil': ("Miller Ferry", "https://www.millerferry.com/"),
+ 'tic': ("Town of Ticonderoga", "https://townofticonderoga.gov/?p=9234"),
 }
 TUR = {}
+DY = set()  # doğrulayamadık
 G = []
 V = ((11, 11), (4, 6), 0)  # ayı kaynakta yazmayan: aralık–mart kapalı beklenir
 def _ay(z): return z if isinstance(z, tuple) else (z, z)
 def y(ad, u, nk, kap, ac, k, gun='', ay=1, tur=1): G.append((ad, u, nk if isinstance(nk, list) else [nk], tur, _ay(kap), _ay(ac), ay, gun, k))
-def belki(ad, u, nk, kap=V[0], ac=V[1]): y(ad, u, nk, kap, ac, '', ay=0, tur=2)  # resmî sayfadan doğrulayamadık
+def belki(ad, u, nk, kap=V[0], ac=V[1], k=''): y(ad, u, nk, kap, ac, k, ay=0, tur=2); DY.add(ad)  # resmî sayfadan doğrulayamadık
 def fer(ad, u, nk, *a, **kw): y(ad, u, nk, *a, **kw); TUR[ad] = 'f'
-def ferbelki(ad, u, nk, *a): belki(ad, u, nk, *a); TUR[ad] = 'f'
+def ferbelki(ad, u, nk, *a, **kw): belki(ad, u, nk, *a, **kw); TUR[ad] = 'f'
 # --- ABD: California (Sierra, Lassen, Yosemite, Sequoia–Kings Canyon)
 y("Tioga Pass (SR 120)", 'US', [(-119.2571, 37.9108), (-119.4647, 37.8103)], 11, (5, 7), 'd9', '2026-11-20', 0)
 y("Sonora Pass (SR 108)", 'US', (-119.6359, 38.3281), 11, (4, 5), 'd10', '2026-11-20', 0)
@@ -64,7 +77,7 @@ y("Stevens Canyon Road (Mount Rainier)", 'US', (-121.6500, 46.7600), *V[:2], 'mo
 y("Independence Pass (CO 82)", 'US', (-106.5637, 39.1086), (10, 11), (5, 5), 'cdot', '2026-11-03')
 y("Trail Ridge Road (US 34)", 'US', (-105.7554, 40.4122), (10, 11), (5, 5), 'romo', '2026-11-13')
 y("Mount Blue Sky (CO 5)", 'US', (-105.6400, 39.6000), (9, 11), (5, 6), 'cdot5', '', 0)
-belki("Cottonwood Pass (CO)", 'US', (-106.4090, 38.8280))
+y("Cottonwood Pass (CO)", 'US', (-106.4090, 38.8280), 11, 5, 'cdotS')
 y("Going-to-the-Sun Road", 'US', (-113.7187, 48.6966), 10, (6, 7), 'glac')
 y("Many Glacier Road", 'US', (-113.5800, 48.8100), 11, 5, 'glac')
 y("Beartooth Highway (US 212)", 'US', (-109.4710, 44.9690), 10, 5, 'mdt')
@@ -77,7 +90,7 @@ for _a, _p in (("Monte Cristo (SR 39)", (-111.3135, 41.5010)), ("East Canyon (SR
                ("Mirror Lake Highway (SR 150)", (-110.8600, 40.7200)), ("Mount Holly (SR 153)", (-112.4400, 38.3200)), ("Cedar Breaks (SR 148)", (-112.8380, 37.6400))):
     y(_a, 'US', _p, 11, (5, 6), 'udot', '2026-12-26')
 # --- Vermont, New Hampshire, New York, Sierra güneyi (resmî metin okunamadı)
-belki("Smugglers’ Notch (VT 108)", 'US', (-72.7940, 44.5570))
+belki("Smugglers’ Notch (VT 108)", 'US', (-72.7940, 44.5570), k='vt')
 belki("Hazens Notch Road", 'US', (-72.5360, 44.8430))
 belki("Hurricane Mountain Road", 'US', (-71.0460, 44.0720))
 belki("Lake Ontario State Parkway", 'US', (-78.2120, 43.3630), 12, (3, 4))
@@ -92,7 +105,7 @@ y("Forestry Trunk Road (AB 940)", 'CA', (-114.4700, 50.1500), 12, 5, 'abp')
 y("Alberta 532", 'CA', (-114.3600, 50.0700), 12, 5, 'abp')
 y("Alberta 546", 'CA', (-114.6500, 50.6500), 12, 5, 'abp')
 y("Cavell Road (Jasper)", 'CA', (-118.0600, 52.7000), 11, 5, 'jas')
-belki("Top of the World Highway (Yukon 9)", 'CA', (-140.0749, 64.2010))
+belki("Top of the World Highway (Yukon 9)", 'CA', (-140.0749, 64.2010), k='yt511')
 # --- mevsimlik sınır kapıları
 y("Chief Mountain sınır kapısı", 'CA US', (-113.6590, 48.9970), 9, 5, 'chief', '2026-09-30'); TUR["Chief Mountain sınır kapısı"] = 's'
 y("Poker Creek – Little Gold Creek sınır kapısı", 'CA US', (-141.0010, 64.0860), 9, 5, 'gold', '2026-09-15'); TUR["Poker Creek – Little Gold Creek sınır kapısı"] = 's'
@@ -107,7 +120,7 @@ fer("La Crete Ferry", 'CA', (-117.1410, 57.9735), 11, (4, 5), 'ab')
 fer("Shaftesbury Ferry", 'CA', (-117.5680, 56.0940), 11, (4, 5), 'ab')
 fer("Split Lake – York Landing", 'CA', [(-96.2369, 56.1164)], 11, (5, 6), 'mb', '2026-12-26', 0)
 ferbelki("Matheson Island Cable Ferry", 'CA', (-96.9415, 51.7120))
-ferbelki("Sea Falls – Norway House", 'CA', (-97.5865, 54.2425))
+ferbelki("Sea Falls – Norway House", 'CA', (-97.5865, 54.2425), k='mb')
 ferbelki("South Indian Lake Ferry", 'CA', (-98.9220, 56.8110))
 # NT: buz tutarken ve erirken kapalı, kışın yerine buz yolu geçer -> "kapanabilir"
 fer("Peel River (Dempster Highway)", 'CA', (-134.8770, 67.3385), 11, 6, 'nt', tur=2)
@@ -116,13 +129,13 @@ ferbelki("Pelly Barge (Ross River)", 'CA', (-132.4475, 61.9880))
 fer("Leamington/Kingsville – Pelee Island – Sandusky", 'CA US', [(-82.6949, 41.7412), (-82.6932, 41.7504)], 12, 4, 'pelee')
 fer("Tobermory – South Baymouth (Chi-Cheemaun)", 'CA', [(-81.8423, 45.4089)], 10, 5, 'chi', '2026-12-26')
 fer("Rivière-du-Loup – Saint-Siméon", 'CA', [(-69.7273, 47.7995)], (1, 1), (3, 4), 'stq')
-ferbelki("Trois-Pistoles – Les Escoumins", 'CA', [(-69.2938, 48.2329)], (10, 10), (5, 5))
-ferbelki("L’Isle-aux-Grues – Montmagny", 'CA', (-70.5420, 47.0220), (12, 12), (4, 4))
-ferbelki("Carillon – Pointe-Fortune", 'CA', (-74.3755, 45.5630), (11, 12), (4, 4))
-ferbelki("Blanc-Sablon / Basse-Côte-Nord (Bella Desgagnés)", 'CA', [(-60.9737, 50.1481), (-59.8892, 50.1564), (-58.5290, 50.9983), (-57.8705, 51.2491), (-56.9615, 51.3074)], (1, 1), (3, 4))
-ferbelki("Bella Coola – Port Hardy / Bella Bella", 'CA', [(-127.9408, 51.8525), (-127.4622, 52.3452), (-127.3218, 52.4186)], (9, 10), (6, 6))
+ferbelki("Trois-Pistoles – Les Escoumins", 'CA', [(-69.2938, 48.2329)], (10, 10), (5, 5), k='tp')
+fer("L’Isle-aux-Grues – Montmagny", 'CA', (-70.5420, 47.0220), (12, 12), (4, 4), 'iag')
+ferbelki("Carillon – Pointe-Fortune", 'CA', (-74.3755, 45.5630), (11, 12), (4, 4), k='car')
+fer("Blanc-Sablon / Basse-Côte-Nord (Bella Desgagnés)", 'CA', [(-60.9737, 50.1481), (-59.8892, 50.1564), (-58.5290, 50.9983), (-57.8705, 51.2491), (-56.9615, 51.3074)], (1, 1), (4, 4), 'bcn')
+ferbelki("Bella Coola – Port Hardy / Bella Bella", 'CA', [(-127.9408, 51.8525), (-127.4622, 52.3452), (-127.3218, 52.4186)], (9, 10), (6, 6), k='bcf')
 fer("Beaver Island Ferry", 'US', [(-85.3813, 45.5388)], (12, 1), 4, 'bib')
-ferbelki("Catawba – Middle Bass Island", 'US', [(-82.8475, 41.6404)], (10, 11), (4, 5))
-ferbelki("Catawba – Put-in-Bay", 'US', [(-82.8366, 41.6080)], (11, 12), (3, 4))
-ferbelki("Ticonderoga Ferry", 'US', (-73.3805, 43.8545), (10, 11), (5, 5))
+ferbelki("Catawba – Middle Bass Island", 'US', [(-82.8475, 41.6404)], (10, 11), (4, 5), k='mil')
+ferbelki("Catawba – Put-in-Bay", 'US', [(-82.8366, 41.6080)], (11, 12), (3, 4), k='mil')
+ferbelki("Ticonderoga Ferry", 'US', (-73.3805, 43.8545), (10, 11), (5, 5), k='tic')
 ferbelki("Virgelle Ferry", 'US', (-110.2535, 48.0015), 11, (4, 5))

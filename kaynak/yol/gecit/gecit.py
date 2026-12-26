@@ -6,8 +6,8 @@ a [ana ağ kenarı, geçit, kenardaki yeri (on binde)], y {"x1,y1,x2,y2,km×100"
 import json, os, sys, numpy as np, shapely
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BOLGE = os.environ.get('BOLGE', '')  # 'na': ABD, Kanada, Meksika (kaynak_na.py -> veri/yol/na/gecit.json)
-if BOLGE: from kaynak_na import G, K, GUN, TUR
-else: from kaynak import G, K; GUN = '2026-12-25'; TUR = {}
+if BOLGE: from kaynak_na import G, K, GUN, TUR, DY
+else: from kaynak import G, K; GUN = '2026-12-25'; TUR = {}; DY = set()
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..', 'veri/yol', BOLGE)
 def oku(f): return json.load(open(os.path.join(KOK, f), encoding='utf-8'))
 AG = oku('ag.json'); LISTE = set(AG['kr']['l'].split())
@@ -46,5 +46,6 @@ for ad, ulke, noktalar, tur, kap, ac, ay, gun, kay in G:
     p.append([ad, tur, *kap, *ac, ay, gun, kl.index(kay) if kay else -1])
 O = {'g': AG['kr']['g'], 't': GUN, 'k': [list(K[k]) for k in kl], 'p': p, 'a': a, 'y': y_}
 if TUR: O['c'] = {i: TUR[q[0]] for i, q in enumerate(p) if q[0] in TUR}  # 'f' mevsimlik feribot, 's' mevsimlik sınır kapısı; ötekiler yol
+if DY: O['u'] = [i for i, q in enumerate(p) if q[0] in DY]  # doğrulanamayanlar
 json.dump(O, open(os.path.join(KOK, 'gecit.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(p), 'geçit,', len(a), 'ana yol,', len(y_), 'kare yolu; ağda olmayan:', ', '.join(yok))

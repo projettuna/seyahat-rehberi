@@ -70,6 +70,7 @@ def yanahtar(Y,i,ns):  # yer.json yeri: [x*100, y*100]; şehir: [-9999, sıra]; 
     y=Y[i]; return (-9999,int(i)) if i<ns else (-9998,int(y[5])) if y[1]=='iskele' else (round(y[2]*100),round(y[3]*100))
 def denizasiri(A,Y,yi,yd,kk):
     """karadan ulaşılmayan küçük adadaki yer ve iskele (True): karolarda adanın yolu olmadığından karşı kıyıya, denizin ötesine bağlanırlardı (Heybeliada, Ýdra, Groix); ada.json'daki kendi yollarında kalırlar. İskelesi anakara yolunun 200 m yakınında olan parça ada değildir (Bergen). kk: karodaki düğümü anakaraya karadan bağlı"""
+    if BOLGE: return np.zeros(len(yi),bool)  # na: yer listesi yalnız yola ya da feribota bağlı yerlerdir (na_yer.py), ada yolları karelerdedir
     d=np.array(A['d']).reshape(-1,2)/100; E=[x for x in A['e'] if x[4]<2 or x[4]==3]; a,b=np.array([x[:2] for x in E]).T; c=connected_components(coo_matrix((np.ones(len(a),bool),(a,b)),shape=(len(d),)*2),directed=False)[1]; kuc=np.bincount(c)[c]<=100
     kuc&=~np.isin(c,[c[Y[i][5]] for i,k,q in zip(yi,yd,kk) if q and k<=.2 and Y[i][1]=='iskele'])
     def ciz(x): q=np.vstack([d[x[0]][None],np.array(x[5][:2*(len(x[5])//2)],float).reshape(-1,2)/100]).cumsum(0); return np.vstack([q,d[x[1]]])

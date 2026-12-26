@@ -4,10 +4,10 @@ import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../araclar')); from ortak import D11, yerel
 A = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kaynak-adi.json'), encoding='utf-8'))
 OZEL = set(A['ozel'])
-KOD = 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FO FR GB GG GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR UA VA XK'.split()
+KOD = 'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FO FR GB GG GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR UA VA XK US CA MX'.split()
 ULKE = yerel(KOD, [])[0]
 # verideki yazılış → kod: Türkçe ve İngilizce adlar ile kaynağın kendi yazdığı biçimler
-YAZIM = {**{ULKE[l][c]: c for l in ('tr', 'en') for c in KOD}, 'Lihtenştayn': 'LI', 'Island': 'IS', 'Faeröer': 'FO', 'Turkey': 'TR', 'Bosnia and Herzegovina': 'BA'}
+YAZIM = {**{ULKE[l][c]: c for l in ('tr', 'en') for c in KOD}, 'Lihtenştayn': 'LI', 'Island': 'IS', 'Faeröer': 'FO', 'Turkey': 'TR', 'USA': 'US', 'Bosnia and Herzegovina': 'BA'}
 IKI = {'fr': '\u00a0: ', 'zh': '：', 'ja': '：'}
 VIRGUL = {'ar': '، ', 'zh': '，', 'ja': '、'}
 

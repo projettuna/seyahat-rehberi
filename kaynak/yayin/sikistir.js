@@ -4,9 +4,9 @@
 // Kullanım (yayin.yml, paket boyutundan hemen önce; dosyaları SİLER, yalnız yayın kopyasında koşulur): node kaynak/yayin/sikistir.js .
 // Sayfalardan biri beklenen işareti taşımıyorsa hiçbir şey değiştirmeden hata verir: yayın durur, eski site yayında kalır.
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
-const KLASOR = ['veri/yol/durak', 'veri/yol/yan'], ONCE = 'const VGZ=0;', SONRA = 'const VGZ=1;';
+const KLASOR = ['veri/yol/durak', 'veri/yol/yan', 'veri/yol/na/durak', 'veri/yol/na/yan'], ONCE = 'const VGZ=0;', SONRA = 'const VGZ=1;';
 const DILLER = 'tr,en,de,fr,nl,es,it,ru,ar,zh,ja'.split(',');
-const sikisir = y => /^veri\/yol\/(durak|yan)\/[^/]+\.json$/.test(y);
+const sikisir = y => /^veri\/yol\/(na\/)?(durak|yan)\/[^/]+\.json$/.test(y);
 const sayfaYama = h => { if (h.split(ONCE).length !== 2) throw new Error('VGZ işareti yok ya da birden çok'); return h.replace(ONCE, SONRA); };
 module.exports = { sikisir, sayfaYama };
 if (require.main === module) {

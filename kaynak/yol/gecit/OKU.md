@@ -13,3 +13,12 @@ Her ekim ve nisanda kaynaklar yeniden okunur: `gun` (o kış kapandığı görü
 
 Tünelli yollar kapalı sayılmaz: Gotthard, San Bernardino, Büyük Sankt Bernhard, Lærdal. Testte örnekleri vardır.
 Eksik: Norveç'in il yolları için resmî liste okunamadı (vegvesen.no buluttan açılmıyor), OSM'den gelenler "kapanabilir" diye yazılır.
+
+## Kuzey Amerika (veri/yol/na/gecit.json)
+
+`kaynak_na.py`: yollar, sınır kapıları ve feribotlar (26.12.2026). Üretim: `BOLGE=na YAN_IS=/tmp/na python3 kaynak/yol/gecit/gecit.py`; iş klasöründe `y.json` yoksa (na_ag.py koşulmadıysa) önce `na_ciz.py`. Test: `node kaynak/test/yol-gecit-na-test.js` (test.yml'de henüz yok).
+
+- `c` alanı (yalnız na): kayıt sırası -> 'f' mevsimlik feribot, 's' mevsimlik sınır kapısı. Sayfa bunlara "geçit" dememeli.
+- Kaynağı boş (-1) kayıt: resmî sayfadan doğrulayamadık.
+- gecit.py "ağda olmayan" dediklerinin yolu ağda yok: yol hesabı oradan geçmez, veriye girmezler.
+- Meksika için aranmadı. Idaho, Nevada, Maine, New Hampshire, BC ve Québec yolları resmî listelerden taranmadı (yalnız OpenStreetMap mevsim taraması).

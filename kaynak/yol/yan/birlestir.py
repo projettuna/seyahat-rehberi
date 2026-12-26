@@ -2,9 +2,9 @@ import sys,glob,pickle,time,json; from saha import *; from graf import *
 import hazir as HZ
 from multiprocessing import Pool
 def anakara():
-    e=np.array([(x[0],x[1]) for x in AG['e'] if x[4]<2 or x[4]==3]); c=connected_components(coo_matrix((np.ones(len(e),bool),(e[:,0],e[:,1])),shape=(N0,N0)),directed=False)[1]; s=np.bincount(c); print('ağ parçaları',sorted(s)[-8:]); return np.array([s[c[x[0]]]>=100 for x in AG['e']])
+    e=np.array([(x[0],x[1]) for x in AG['e'] if x[4]<2 or x[4]==3 or BOLGE and x[4]==2]); c=connected_components(coo_matrix((np.ones(len(e),bool),(e[:,0],e[:,1])),shape=(N0,N0)),directed=False)[1]; s=np.bincount(c); print('ağ parçaları',sorted(s)[-8:]); return np.array([s[c[x[0]]]>=(2 if BOLGE else 100) for x in AG['e']])
 def _kare(t):
-    ids,s0,s1,kk,om=_B; k=kk[t]; q=ids[s0[t]:s1[t]]; f=f'{k//1000-50}_{k%1000-50}.npz'; z=np.load(W+'/ham/'+f);e=np.load(W+'/ek/'+f); w0=np.isin(q,om); q=q%10**7; n=z['n']; xy=z['xy'].astype(float); a_,b_=z['a'],z['b']; o=e['o']; cv=np.unique(np.r_[a_[o],b_[o]])
+    ids,s0,s1,kk,om=_B; k=kk[t]; q=ids[s0[t]:s1[t]]; f=f'{k//1000-OF}_{k%1000-OF}.npz'; z=np.load(W+'/ham/'+f);e=np.load(W+'/ek/'+f); w0=np.isin(q,om); q=q%10**7; n=z['n']; xy=z['xy'].astype(float); a_,b_=z['a'],z['b']; o=e['o']; cv=np.unique(np.r_[a_[o],b_[o]])
     qo=q[o[q]]; w=qo[w0[o[q]]]; J=np.full(len(qo),-1)
     if len(qo): i_,j_=HZ.YT.query_nearest(shapely.points(merc(xy[(n[qo]+n[qo+1]-1)//2])),all_matches=False); J[i_]=HZ.YJ[j_]
     w0=w0[~o[q]]; q=q[~o[q]]; bo=n[q+1]-n[q]; ii=np.repeat(n[q]-np.r_[0,np.cumsum(bo)[:-1]],bo)+np.arange(bo.sum())

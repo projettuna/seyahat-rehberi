@@ -10,7 +10,8 @@ const sunucu = () => new Promise(r => { const s = http.createServer((q, a) => { 
   if (f.startsWith(KOK) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
   const gz = u.endsWith(".gz") && sikisir(u.slice(0, -3)); if (gz) f = f.slice(0, -3); else if (sikisir(u)) return yok();   // yayında .json silinmiş durumda
   if (!f.startsWith(KOK) || !fs.existsSync(f)) return yok();
-  let b = fs.readFileSync(f); if (/[\\/]road-trip[\\/]index\.html$/.test(f)) b = sayfaYama(b.toString()); if (gz) b = zlib.gzipSync(b);
+  let b = fs.readFileSync(f); if (/[\\/]road-trip[\\/]index\.html$/.test(f)) b = sayfaYama(b.toString()); if (f.endsWith(".html")) b = b.toString().replace(/;? *upgrade-insecure-requests;?/g, "");   // Safari motoru bu kuralı yerel sunucuda da uygular, dosyalar inmez (yol-harita-test ile aynı)
+  if (gz) b = zlib.gzipSync(b);
   a.writeHead(200, {"content-type":TUR[gz ? "gz" : f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"}); a.end(b); }).listen(0, () => r(s)); });
 const hazirla = async (p, base) => { await p.goto(base + "/tr/road-trip/"); await p.waitForFunction(() => window.vtYol && !document.querySelector("#ym-git").disabled, null, {timeout:20000}); await p.click('[data-cz="0"]', {timeout:1500}).catch(() => 0); };
 const yakit = async p => { await bolum(p, "r"); await p.waitForSelector("#yr-l", {timeout:30000}); await p.click("[data-yr-tur=f]"); return (await p.$$("#yr-l li")).length; };
@@ -21,11 +22,12 @@ const an = a => { const z = oku("veri/yol/yer.json").u.TR.find(q => q[0] === a);
   const inen = () => ({d:istek.filter(u => /^veri\/yol\/durak\/.+\.json\.gz$/.test(u)).length, y:istek.filter(u => /^veri\/yol\/yan\/.+\.json\.gz$/.test(u)).length, acik:istek.filter(u => sikisir(u))});
   for (const eski of [false, true]) { const ek = m => hata.push((eski ? "eski tarayıcı: " : "") + m); istek.length = 0;
     const c = await tarayici.newContext({viewport:{width:390, height:844}, locale:"tr", serviceWorkers:"block"}), p = await c.newPage(); p.on("pageerror", e => ek("JS hatası " + e.message));
+    const iz = []; p.on("console", m => { if (m.type() === "error") iz.push(m.text()); }); p.on("requestfailed", r => iz.push("inmedi " + r.url().replace(BASE, "")));   // kırmızıysa nedeni günlükte görünsün
     if (eski) await p.addInitScript(() => { delete window.DecompressionStream; });
     try { await hazirla(p, BASE); await kayitli(p, BASE, an("Fethiye"), an("Kaş")); const n = await yakit(p); if (n < 8) ek("Fethiye–Kaş yakıt az " + n);
       const i = inen(); if (!i.d || !i.y) ek("sıkışık dosya istenmedi " + JSON.stringify([i.d, i.y])); if (i.acik.length) ek(".json istendi: " + i.acik[0]);
       if (eski && !istek.some(u => /^app\/gunzip-/.test(u))) ek("yedek açıcı inmedi"); if (!eski && istek.some(u => /^app\/gunzip-/.test(u))) ek("yedek açıcı boşuna indi");
-    } catch (e) { ek(e.message.split("\n")[0]); } await c.close(); }
+    } catch (e) { ek(e.message.split("\n")[0] + " · " + iz.slice(0, 5).join(" · ")); } await c.close(); }
   // internetsiz: kaydet, sunucuyu kapat, yeniden aç
   if (MOTOR === "chromium") { const ek = m => hata.push("internetsiz: " + m), d = fs.mkdtempSync(path.join(os.tmpdir(), "sikisik-")), o = {viewport:{width:390, height:844}, locale:"tr"};
     try { let c = await karo(await chromium.launchPersistentContext(d, o)), p = await c.newPage(); await hazirla(p, BASE); await kayitli(p, BASE, an("Fethiye"), an("Kaş")); await p.waitForFunction(() => vtYol.durum().hazir === 2, null, {timeout:90000});

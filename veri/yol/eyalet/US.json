@@ -4276,32 +4276,32 @@
    },
    "telefon": {
     "metin": {
-     "tr": "18 yaşından küçük (probationary ehliyetli) sürücüler cep telefonu dahil hiçbir mobil cihaz kullanamaz.",
-     "en": "Probationary drivers under 18 may not use any mobile device, including cell phones."
+     "tr": "Araç sürerken telefonu ya da başka bir elektronik cihazı elde tutmak, kullanmak veya vücudunuzla desteklemek bütün sürücülere yasak; yasada sayılı istisnalar var. 18 yaşından küçük (probationary ehliyetli) sürücüler hiçbir mobil cihaz kullanamaz.",
+     "en": "No driver may use, hold or physically support a phone or other electronic device while driving; the law lists exceptions. Probationary drivers under 18 may not use any mobile device at all."
     },
     "kaynak": {
-     "ad": "Ohio BMV: Graduated Driver License",
-     "url": "https://bmv.ohio.gov/dl-gdl.aspx"
+     "ad": "Ohio Revised Code 4511.204",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.204"
     },
     "kontrol": "2026-12-26",
     "alinti": [
-     "After the First 12 Months of Holding a License and Under Age 18",
-     "Probationary License Restrictions",
-     "Driver may not use any mobile devices, including cellular phones."
+     "(A) No person shall operate a motor vehicle, trackless trolley, or streetcar on any street, highway, or property open to the public for vehicular traffic while using, holding, or physically supporting with any part of the person's body an electronic wireless communications device. (B) Division (A) of this section does not apply to any of the following",
+     "Driver may not use any mobile devices, including cellular phones. (https://bmv.ohio.gov/dl-gdl.aspx, Under Age 18)"
     ]
    },
    "alkol": {
     "metin": {
-     "tr": "21 yaş altında BAC 0,02 ve üzeri, 0,08 altında (0,2-0,8 g/L) araç kullanmak mahkûmiyette ehliyet askısı getirir.",
-     "en": "Under 21, a court conviction for driving with BAC of 0.02 or more but less than 0.08 brings a license suspension."
+     "tr": "Yetişkinlerde yasal sınır 0,8 g/L (BAC 0,08): bu değer ve üstüyle araç kullanmak yasak. 21 yaşından küçüklerde 0,2 g/L (BAC 0,02) ve üstü de yasak.",
+     "en": "The adult limit is a BAC of 0.08 (0.8 g/L): driving at or above it is illegal. Under 21, a BAC of 0.02 (0.2 g/L) or more is already illegal."
     },
     "kaynak": {
-     "ad": "Ohio BMV: First Offense OVI Suspension",
-     "url": "https://bmv.ohio.gov/susp-ad-first-offense.aspx"
+     "ad": "Ohio Revised Code 4511.19",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.19"
     },
     "kontrol": "2026-12-26",
     "alinti": [
-     "This type of suspension happens when a driver under the age of 21, at the time of the traffic offense, was convicted by a court of driving with a blood alcohol concentration (BAC) of .02 percent or more, but less than .08 percent."
+     "The person has a concentration of eight-hundredths of one per cent or more but less than seventeen-hundredths of one per cent by weight per unit volume of alcohol in the person's whole blood.",
+     "years of age shall operate any vehicle ... if ... The person has a concentration of at least two-hundredths of one per cent but less than eight-hundredths of one per cent"
     ]
    },
    "hiz": {

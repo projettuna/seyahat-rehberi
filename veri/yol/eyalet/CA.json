@@ -112,10 +112,10 @@
     },
     "kontrol": "2026-12-26",
     "alinti": [
-     "If an approved screening device shows a driver has a blood alcohol content that is equal to or greater than 0.05 police can serve them with a driving prohibition.",
-     "More than 0.08 blood alcohol content, or",
-     "• Zero blood alcohol content — you must not drive after",
-     "consuming any amount of alcohol."
+     "If the device reads Warn your sample shows a blood-alcohol content of not less than 0.05, police may:",
+     "Issue you a Notice of Driving Prohibition.",
+     "More than 0.08 blood alcohol content",
+     "If a Graduated Licensing Program driver or a Class 5 driver with restrictions has any alcohol"
     ]
    },
    "sigorta": {
@@ -131,7 +131,7 @@
     "alinti": [
      "For situations where lawsuits are permitted, Basic insurance provides you with $200,000 worth of",
      "Third Party Liability coverage in case you are found responsible",
-     "insure your vehicle and drive safely to protect you and other"
+     "all B.C. motorists must carry at least a minimum amount of insurance."
     ]
    },
    "cocuk": {
@@ -156,8 +156,8 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Sürerken (kırmızı ışıkta ve sıkışık trafikte de) telefonu kullanmak, bakmak veya tutmak, mesaj okumak/göndermek ve GPS'i elle ayarlamak yasak. GLP sürücüleri eller serbest cihaz da kullanamaz.",
-     "en": "While driving, even at a red light or in traffic, you may not use, view or hold a phone, read or send texts, or manually program GPS. GLP drivers may not use hands-free devices either."
+     "tr": "Sürerken (kırmızı ışıkta ve sıkışık trafikte de) telefonu kullanmak, bakmak veya tutmak, mesaj okumak/göndermek ve GPS'i elle ayarlamak yasak. GLP sürücüleri, 911'i arayıp acil durum bildirmek dışında eller serbest cihaz da kullanamaz.",
+     "en": "While driving, even at a red light or in traffic, you may not use, view or hold a phone, read or send texts, or manually program GPS. GLP drivers may not use hands-free devices either, except to call 9-1-1 to report an emergency."
     },
     "kaynak": {
      "ad": "ICBC: Learn to Drive Smart",
@@ -169,7 +169,8 @@
      "• send or read emails or texts,",
      "• manually program or adjust GPS systems while driving. The",
      "when you are stopped at a red light or in bumper-to-bumper",
-     "GLP drivers are also restricted from operating hands-free"
+     "GLP drivers are also restricted from operating hands-free",
+     "except calling 9-1-1 to report"
     ]
    },
    "malzeme": {
@@ -535,7 +536,8 @@
      "between .05 - .08 is a step in the right direction towards fighting impaired driving.",
      "In Canada, the legal limit is 80 milligrams of alcohol per 100 millilitres of blood (or 80mg%...or simply \"80\"). In Nova Scotia, suspensions are issued between 50 & 80.",
      "the concentration of alcohol in their blood exceeds 0 mg of alcohol in 100 ml of blood; or"
-    ]
+    ],
+    "ek_kaynak": "https://novascotia.ca/just/regulations/regs/2026-226.pdf"
    },
    "sigorta": {
     "metin": {
@@ -704,8 +706,8 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Sürerken telefonu veya başka bir elde cihazı tutmak bile yasak; yalnız ambulans, polis veya itfaiye acil çağrısı için dokunabilirsin. Eller serbest kullanım serbest.",
-     "en": "Simply holding a phone or other device while driving is illegal; you may only touch it to call emergency services. Hands-free use is allowed."
+     "tr": "Sürerken telefonu veya başka bir elde cihazı tutmak bile yasak; elde tutulan cihaza yalnız ambulans, polis veya itfaiyeyi aramak için dokunabilirsin. Eller serbest kullanım serbest; sağlam sabitlenmiş telefonda aramayı başlatmak, yanıtlamak veya bitirmek için tuşa dokunabilirsin.",
+     "en": "Simply holding a phone or other device while driving is illegal; a hand-held one may only be touched to call emergency services. Hands-free use is allowed, and you may press a button on a securely mounted phone to make, answer or end a call."
     },
     "kaynak": {
      "ad": "Ontario: Distracted driving",
@@ -715,7 +717,8 @@
     "alinti": [
      "In fact, simply holding a phone or other device while driving is against the law.",
      "you can only touch a device to call ambulance, police or fire department emergency services",
-     "You are allowed to use hands-free wireless communications devices with an earpiece, lapel button or Bluetooth."
+     "You are allowed to use hands-free wireless communications devices with an earpiece, lapel button or Bluetooth.",
+     "a mounted device (e.g. phone, GPS) as long as it is secure, and only to touch/press a button on your phone to make, answer or end a call."
     ]
    },
    "malzeme": {
@@ -731,7 +734,8 @@
     "alinti": [
      "When driving your own or someone else’s vehicle, you must carry the “pink slip” (liability insurance card) for that particular vehicle.",
      "You must immediately, upon the police officer’s request, surrender your driver’s licence, vehicle permit (or copy) and insurance."
-    ]
+    ],
+    "ek_kaynak": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along"
    },
    "sag": {
     "metin": {
@@ -784,7 +788,7 @@
    },
    "alkol": {
     "metin": {
-     "tr": "Deneyimli sürücüler (22 yaş ve üstü, GDL dışı) 0,4 g/L (BAC 0,04) üzerinden 0,8 g/L'ye (BAC 0,08) kadar ehliyetini kaybeder. 21 yaş ve altı yeni sürücüler için sıfır tolerans var.",
+     "tr": "Deneyimli sürücüler (22 yaş ve üstü, GDL dışı) 0,4 g/L (BAC 0,04) üzerinden 0,8 g/L'ye (BAC 0,08) kadar ehliyetini kaybeder. 21 yaş ve altı dahil yeni sürücüler için sıfır tolerans var.",
      "en": "Experienced drivers (22 and over, not in GDL) lose their licence above BAC 0.04 up to 0.08. New drivers, including those 21 and under, face zero tolerance."
     },
     "kaynak": {
@@ -836,7 +840,7 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Elde telefon tutmak, bakmak veya kullanmak yasak. Deneyimli sürücüler sesli komutlu veya tek dokunuşlu, sabitlenmiş eller serbest telefon kullanabilir; GLP sürücüleri hiç kullanamaz.",
+     "tr": "Elde telefon tutmak, bakmak veya kullanmak yasak. Deneyimli sürücüler sesli komutlu veya tek dokunuşlu, sabitlenmiş eller serbest telefon kullanabilir; GDL sürücüleri hiç kullanamaz.",
      "en": "Holding, viewing or manipulating a hand-held phone is prohibited. Experienced drivers may use a mounted hands-free phone by voice or one touch; GDL drivers may not."
     },
     "kaynak": {

@@ -16,8 +16,8 @@
    "otoyol": 110
   },
   "not": {
-   "tr": "Ulusal yasanın tavan hızlarıdır; levha daha düşük olabilir. Şehirde ara sokaklarda 30, kontrolsüz girişli ana caddelerde 50; okul ve hastane çevresinde 20–30. Şehir dışı 80, eyalet yolunda; federal yol ve otoyolda otomobil için 110. Levhasız federal yolda gündüz 100, gece 90.",
-   "en": "These are the ceilings in national law; signs may set less. In towns 30 on side streets and 50 on main avenues without access control; 20–30 near schools and hospitals. 80 on state highways outside towns; 110 for cars on federal roads and motorways. On a federal road without signs: 100 by day, 90 at night."
+   "tr": "Ulusal yasanın tavan hızlarıdır; levha daha düşük olabilir. Şehirde ara sokaklarda 30, kontrolsüz girişli ana caddelerde 50; okul ve hastane çevresinde 20–30. Şehir dışındaki eyalet yolunda 80; federal yol ve otoyolda otomobil için 110. Federal yol yönetmeliğine göre levhasız kırsal federal yolda otomobil için gündüz 100, gece 90.",
+   "en": "These are the ceilings in national law; signs may set less. In towns 30 on side streets and 50 on main avenues without access control; 20–30 near schools and hospitals. 80 on state highways outside towns; 110 for cars on federal roads and motorways. Under the federal road regulation, on a rural federal road without signs a car may do 100 by day and 90 at night."
   },
   "kaynak": {
    "ad": "Ley General de Movilidad y Seguridad Vial (Cámara de Diputados)",
@@ -28,7 +28,7 @@
   "tip": "karma",
   "vinyet": false,
   "metin": {
-   "tr": "Vinyet bilgisi değil, gişeli yollar söz konusu: numarasında D harfi olan \"cuota\" yolları ücretli, \"libre\" yollar ücretsiz. Ücretli yollarda polis devriyesi daha sıktır.",
+   "tr": "Numarasında D harfi olan \"cuota\" yolları ücretli, \"libre\" yollar ücretsiz. Ücretli yollarda polis devriyesi daha sıktır.",
    "en": "Toll (\"cuota\") roads are numbered with a D; \"libre\" roads are free. Toll roads are patrolled by police more often."
   },
   "kaynak": {
@@ -42,8 +42,8 @@
    {
     "id": "stepne",
     "ad": {
-     "tr": "Stepne ve takma aletleri",
-     "en": "Spare wheel and tools to fit it"
+     "tr": "Stepne",
+     "en": "Spare wheel"
     },
     "zorunlu": true
    }
@@ -144,8 +144,8 @@
    "id": "sahte-polis",
    "tur": "diger",
    "metin": {
-    "tr": "Kendini polis gibi tanıtıp sebepsiz ceza isteyen dolandırıcılar, kiralık araçları hedef alabiliyor. Görevlinin adını, sicil ve araç numarasını not edin.",
-    "en": "Criminals posing as police may try to fine you for no reason, targeting rental cars. Note the officer's name, badge number and patrol car number."
+    "tr": "Kendini polis gibi tanıtan dolandırıcılar sebepsiz ceza kesmeye ya da gözaltına almaya kalkabiliyor; kiralık araçlar hedef alınmış. Gerçek polislerden de haraç isteyen olmuş: para ya da pasaport vermeyin, sonradan ödenecek ceza makbuzunu ve kimlik isteyin; görevlinin adını, sicil ve devriye aracı numarasını not etmeye çalışın.",
+    "en": "Criminals posing as police may try to fine or arrest you for no reason and have targeted rental cars. Some real officers have also extorted tourists: do not hand over money or your passport, ask for a copy of the fine (payable later) and for ID, and try to note the officer's name, badge number and patrol car number."
    },
    "yabanci": null,
    "kaynak": {
@@ -158,8 +158,8 @@
    "id": "mexico-city-kisit",
    "tur": "cevre",
    "metin": {
-    "tr": "Meksiko'da hava kirliliğine karşı araçlar belirli gün ve saatlerde trafiğe çıkamaz; Meksiko ya da Estado de México plakası olmayan araçlar için ek kısıtlar var.",
-    "en": "Mexico City bans vehicles on certain days and hours to cut pollution, with extra limits for plates from outside Mexico City and the State of Mexico."
+    "tr": "Hava kirliliğine karşı Meksiko'nun bazı kesimlerine ve başka bazı yerlere, plakaya göre haftanın belirli günlerinde araçla girmek yasak (Hoy No Circula). Meksiko ya da Estado de México plakası olmayan araçlar ayrıca hafta içi 05.00–11.00, cumartesi 05.00–22.00 arasında Meksiko'ya giremez.",
+    "en": "To cut pollution, cars are banned from parts of Mexico City and some other places on certain weekdays, based on the number plate (Hoy No Circula). Vehicles without Mexico City or State of Mexico plates also may not enter Mexico City Monday to Friday 5am–11am or Saturday 5am–10pm."
    },
    "yabanci": null,
    "kaynak": {

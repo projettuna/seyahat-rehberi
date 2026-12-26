@@ -4,8 +4,8 @@
  "hiz": {
   "birim": "mph",
   "not": {
-   "tr": "Ülke çapında tek bir hız sınırı kaydımız yok: kurallar eyalete göre değişir. Sınırlar mil/saat olarak yazılır; levhaya uyun.",
-   "en": "We have no single national speed limit: rules differ from state to state. Limits are posted in miles per hour; follow the signs."
+   "tr": "Ülke çapında tek bir hız sınırı kaydımız yok: kurallar eyalete göre değişir. Levhaya uyun.",
+   "en": "We have no single national speed limit: rules differ from state to state. Follow the posted signs."
   },
   "kaynak": {
    "ad": "GOV.UK: USA travel advice",
@@ -16,7 +16,7 @@
   "tip": "karma",
   "vinyet": false,
   "metin": {
-   "tr": "Vinyet bilgisi değil, tek tek ücretli yollar söz konusu: yaklaşık 35 eyalette ücretli yol, köprü ve tünel var. Elektronik ödeme hesapları her eyalette geçmeyebilir.",
+   "tr": "Yaklaşık 35 eyalette bazı yol, köprü ve tüneller ücretli. Elektronik ödeme hesapları her eyalette geçmeyebilir.",
    "en": "Some roads, bridges and tunnels charge tolls, in about 35 states. An electronic toll account from one area may not work in another."
   },
   "kaynak": {
@@ -27,6 +27,7 @@
  },
  "alkol": {
   "birim": "g/l",
+  "eyalete_gore": true,
   "metin": {
    "tr": "Alkol sınırı eyalete göre değişir: Utah'ta 0,5 g/L; öteki eyaletlerde ve Washington DC'de 0,8 g/L (BAC 0,08).",
    "en": "The alcohol limit depends on the state: 0.5 g/L in Utah; 0.8 g/L (BAC 0.08) in the other states and Washington DC."
@@ -35,8 +36,7 @@
    "ad": "NHTSA: Drunk Driving",
    "url": "https://www.nhtsa.gov/risky-driving/drunk-driving"
   },
-  "kontrol": "2026-12-25",
-  "eyalete_gore": true
+  "kontrol": "2026-12-25"
  },
  "tuzak": [
   {

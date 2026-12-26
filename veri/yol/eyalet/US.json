@@ -65,7 +65,7 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Araç kullanırken mesaj yazmak yasak. Görüntülü ekranı çalışan bir cihazla araç kullanmak da yasaktır (yasadaki istisnalar AS 28.35.161'de).",
+     "tr": "Araç kullanırken mesaj yazmak yasak. Görüntülü ekranı çalışan bir cihazla araç kullanmak da yasaktır (yasaklanan kullanımların tam listesi AS 28.35.161'de).",
      "en": "Texting while driving is prohibited. It is also illegal to drive with a visual screen device operating (see AS 28.35.161 for details)."
     },
     "kaynak": {
@@ -173,8 +173,8 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Araç kullanırken mesaj veya e-posta yazmak, göndermek, okumak yasak. El kitabına göre, telefonu elde tutarken şeritten sapar, sinyalsiz şerit değiştirir veya hatalı sürersen Hands-Free yasasını ihlal edersin.",
-     "en": "Writing, sending or reading texts or e-mail while driving is banned. Per the manual, holding a phone while swerving, changing lanes without a signal or otherwise driving improperly violates the Hands-Free Law."
+     "tr": "Araç kullanırken mesaj veya e-posta yazmak, göndermek, okumak yasak. El kitabına göre, telefonu elde tutarken şeritten sapar, sinyalsiz şerit değiştirir veya hatalı sürersen Hands-Free yasasını ihlal edersin. En güvenlisi telefonu eline almamak. 16 yaşındakiler ve ehliyeti 6 aydan yeni 17 yaşındakiler elde tutulan iletişim cihazı kullanamaz.",
+     "en": "Writing, sending or reading texts or e-mail while driving is banned. Per the manual, holding a phone while swerving, changing lanes without a signal or otherwise driving improperly violates the Hands-Free Law. Safest is not to hold it at all. Drivers aged 16, or 17 with a license under 6 months old, may not use any handheld communication device."
     },
     "kaynak": {
      "ad": "ALEA: Alabama Driver Manual (Kasım 2024)",
@@ -183,7 +183,10 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "Physically holding a wireless telecommunications device* is a violation of Alabama’s Hands-Free Law when a driver is observed crossing in and out of a traffic lane without using a turn signal, swerving or otherwise operating a motor vehicle in an improper manner.",
-     "prohibits using a wireless device to write, send or read a text message, instant message or e-mail while operating a motor vehicle."
+     "prohibits using a wireless device to write, send or read a text message, instant message or e-mail while operating a motor vehicle.",
+     "Restrictions on the license of a person who is 16",
+     "years of age or age 17 with a license less than 6",
+     "Drive while operating any handheld communication device."
     ]
    },
    "malzeme": {
@@ -324,7 +327,8 @@
     "alinti": [
      "Unless otherwise posted, the ideal maximum speed limit on most California highways is 65 mph. It is 55 mph on a two-lane undivided highway and for vehicles towing trailers.",
      "Business or Residential Districts The speed limit is 25 mph, unless otherwise posted."
-    ]
+    ],
+    "ek_kaynak": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/"
    },
    "alkol": {
     "metin": {
@@ -426,8 +430,8 @@
    },
    "kis": {
     "metin": {
-     "tr": "El kitabı, karlı bölgelerde sürüyorsan aracına uygun tür ve sayıda kar zinciri taşımanı söylüyor.",
-     "en": "The handbook says to carry snow chains if you drive in snowy areas, in the correct number and type for your vehicle."
+     "tr": "El kitabı, karlı bölgelerde sürüyorsan aracına uygun tür ve sayıda kar zinciri taşımanı öneriyor.",
+     "en": "The handbook advises carrying snow chains if you drive in snowy areas, in the correct number and type for your vehicle."
     },
     "kaynak": {
      "ad": "California DMV: Driver Handbook",
@@ -458,8 +462,8 @@
    },
    "alkol": {
     "metin": {
-     "tr": "BAC 0,08 ve üstü yasal olarak sarhoş sayılır (0,8 g/L). 21 yaş ve altında sınır 0,2 g/L (BAC 0,02)'dir.",
-     "en": "You are legally intoxicated at BAC 0.08 or above. At age 21 or younger, the limit is BAC 0.02."
+     "tr": "0,8 g/L (BAC 0,08) ve üstü yasal olarak sarhoş sayılır. 21 yaş altında sınır 0,2 g/L (BAC 0,02).",
+     "en": "You are legally intoxicated at BAC 0.08 or above. Under age 21, the limit is BAC 0.02."
     },
     "kaynak": {
      "ad": "Connecticut DMV: Driving Under the Influence",
@@ -468,8 +472,10 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "You’re considered legally intoxicated if your BAC is .08 or above.",
-     "If you’re age 21 or younger, you’re considered legally intoxicated at a .02 BAC or higher."
-    ]
+     "In addition, if you are under 21 years of age, you are subject to “zero tolerance.”",
+     "with any measurable amount of alcohol in your blood, defined as two hundredths of one percent (.02%) or more"
+    ],
+    "ek_kaynak": "https://portal.ct.gov/dmv/-/media/dmv/dmv-pdfs/drivers-manual-english.pdf"
    },
    "sigorta": {
     "metin": {
@@ -886,20 +892,6 @@
      "A person 21 or more years of age is considered \"Under the Influence of Alcohol\" when 0.08 gm or more by alcohol weight is present in the blood; A person under 21 years of age is irrefutably considered \"Under the Influence of Alcohol\" when 0.02 gm or more"
     ]
    },
-   "sigorta": {
-    "metin": {
-     "tr": "DDS kuralında mali sorumluluk kanıtı olarak istenen poliçenin asgari tutarları: bir kişinin yaralanması/ölümü 25.000 USD, iki veya daha fazla kişi 50.000 USD, başkasının mal hasarı 25.000 USD.",
-     "en": "Under the DDS proof-of-financial-responsibility rule, the policy must pay at least USD 25,000 for injury or death of one person, USD 50,000 for two or more, and USD 25,000 for property of others."
-    },
-    "kaynak": {
-     "ad": "Georgia DDS: Rule 375-3-3-.02 (mali sorumluluk kanıtı)",
-     "url": "https://dds.georgia.gov/document/document/375-3-3-02-proof-financial-responsibility-probationary-licensepdf/download"
-    },
-    "kontrol": "2026-12-26",
-    "alinti": [
-     "The liability insurance policy shall provide for payment of not less than $25,000 because of bodily injury to or death of one person in any one accidentcrash, and not less than $50,000 because of bodily injury to or death of two or more persons in any one accidentcrash, and to a limit of not less than $25,000 because of injury to or destruction of property of others in any one accidentcrash."
-    ]
-   },
    "cocuk": {
     "metin": {
      "tr": "8 yaşından küçük çocuk, boyuna ve kilosuna uygun bir çocuk bağlama sisteminde oturmalı (taksi ve toplu taşıma hariç; sınırlı istisnalar var).",
@@ -1044,8 +1036,8 @@
   "IA": {
    "hiz": {
     "metin": {
-     "tr": "Levha yoksa: kırsal eyaletler arası otoyolda 70; ana yollar, şehir içi otoyol ve tali yollarda 60; asfaltsız tali yolda gün batımından doğuşuna 50; banliyöde 45; yerleşim ve okul bölgesinde 25; iş bölgesinde 20 mph.",
-     "en": "If not posted: 70 mph on rural interstates; 60 on primary roads, urban interstates and secondary roads; 50 on unsurfaced secondary roads from sunset to sunrise; 45 in suburban, 25 in residential or school, 20 in business districts."
+     "tr": "Levha yoksa: kırsal eyaletler arası otoyolda 70; ana yollar, şehir içi otoyol ve tali yollarda 60; asfaltsız tali yolda gün batımından doğuşuna 50; banliyöde ve başka araç çeken araçlar için 45; yerleşim ve okul bölgesinde 25; iş bölgesinde 20 mph.",
+     "en": "If not posted: 70 mph on rural interstates; 60 on primary roads, urban interstates and secondary roads; 50 on unsurfaced secondary roads from sunset to sunrise; 45 in suburban districts and for vehicles pulling another vehicle, 25 in residential or school, 20 in business districts."
     },
     "kaynak": {
      "ad": "Iowa DOT: Iowa Driver's License Manual",
@@ -1061,12 +1053,13 @@
      "60 mph on all primary roads, urban interstate",
      "highways, and secondary roads, including",
      "unpaved roads from sunrise to sunset",
-     "70 mph on rural interstate highways"
+     "70 mph on rural interstate highways",
+     "45 mph for any vehicle pulling another vehicle"
     ]
    },
    "alkol": {
     "metin": {
-     "tr": "BAC 0,08 (0,8 g/L) ve üzeri alkollü araç kullanma (OWI) sayılır. Yaşı küçük (under age) sürücülerde 0,2 g/L (BAC 0,02) ve üzeri yaptırım doğurur.",
+     "tr": "BAC 0,08 (0,8 g/L) ve üzeri alkollü araç kullanma (OWI) sayılır. Yasal içki yaşının altındaki sürücülerde 0,2 g/L (BAC 0,02) ve üzerinde ehliyet iptal edilir.",
      "en": "Operating While Intoxicated is BAC 0.08 or higher. Underage drivers face revocation at BAC 0.02 or more."
     },
     "kaynak": {
@@ -1117,8 +1110,8 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Sürerken telefonu hiçbir şekilde elinde tutamazsın; arama, mesaj ve numara çevirme yalnızca eller serbest veya sesle yapılabilir. Mesaj veya e-posta için yol dışında tamamen durmalısın.",
-     "en": "You can't hold your phone in any way; calls, texts and dialing only hands-free or by voice. To write, send or read a message, stop completely off the traveled roadway."
+     "tr": "Sürerken telefonu hiçbir şekilde elinde tutamazsın; arama, mesaj ve numara çevirme yalnızca eller serbest veya sesle yapılabilir. Mesaj veya e-posta için yol dışında tamamen durmalısın. 18 yaş altı öğrenci, ara veya özel küçük ehliyetliler, yol dışında tam durmadıkça telefonla konuşamaz.",
+     "en": "You can't hold your phone in any way; calls, texts and dialing only hands-free or by voice. To write, send or read a message, stop completely off the traveled roadway. Permit, intermediate or minor restricted license holders under 18 may not talk on the phone unless stopped off the roadway."
     },
     "kaynak": {
      "ad": "Iowa DOT: Iowa Driver's License Manual",
@@ -1131,7 +1124,8 @@
      "hands-free or voice activation.",
      "sending, or reading a text message, email, or",
      "social media post, the vehicle must be brought",
-     "to a complete stop off the traveled portion of the"
+     "to a complete stop off the traveled portion of the",
+     "Drivers under the age of 18 with an instruction"
     ]
    },
    "malzeme": {
@@ -1270,8 +1264,8 @@
    },
    "kis": {
     "metin": {
-     "tr": "Çivili kar lastiği yalnız 1 Ekim - 30 Nisan arasında kullanılabilir (hava koşullarına göre tarihler değişebilir). Çok kaygan yolda zincir kullan.",
-     "en": "Studded snow tires may be used only from October 1 to April 30 (dates may be adjusted for weather). Use tire chains on very slippery roads."
+     "tr": "Çivili kar lastiği yalnız 1 Ekim - 30 Nisan arasında kullanılabilir (hava koşullarına göre tarihler değişebilir). El kitabı çok kaygan yolda zincir kullanmanı öneriyor.",
+     "en": "Studded snow tires may be used only from October 1 to April 30 (dates may be adjusted for weather). The manual advises tire chains on very slippery roads."
     },
     "kaynak": {
      "ad": "Idaho Transportation Department: Driver's Handbook (July 2026)",
@@ -1359,11 +1353,11 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Araç hareket hâlindeyken telefonu elinde tutmak veya kullanmak yasak; eller serbest ya da sesle kullanım serbest. Gerçek acil durumda 911'i aramak için elde kullanılabilir.",
-     "en": "You may not hold or use a phone while driving a moving vehicle; hands-free or voice operation is allowed, and you may use or hold it to call 911 in a real emergency."
+     "tr": "Araç hareket hâlindeyken telefonu elinde tutmak veya kullanmak yasak; eller serbest ya da sesle kullanım serbest. Gerçek acil durumda 911'i aramak için elde kullanılabilir. 21 yaşından küçükler, 911 acil araması dışında eller serbest dahil cihaz kullanamaz.",
+     "en": "You may not hold or use a phone while driving a moving vehicle; hands-free or voice operation is allowed, and you may use or hold it to call 911 in a real emergency. Drivers under 21 may not use a device at all, even hands-free, except for a 911 emergency call."
     },
     "kaynak": {
-     "ad": "Indiana Code Title 9 (2022 compilation), IC 9-21-8-59",
+     "ad": "Indiana Code Title 9 (2022 compilation), IC 9-21-8-59; IC 9-24-11-3.7",
      "url": "https://www.in.gov/ipac/files/Title-9-Indiana-Code-2022.pdf"
     },
     "kontrol": "2026-12-26",
@@ -1371,7 +1365,10 @@
      "a person may not hold or use",
      "a telecommunications device while operating a moving motor vehicle.",
      "A telecommunications device may be used in conjunction with hands free or voice",
-     "A telecommunications device may be used or held to call 911 to report a bona fide"
+     "A telecommunications device may be used or held to call 911 to report a bona fide",
+     "An individual who is less than twenty-one (21) years of age may not operate a",
+     "motor vehicle while using a telecommunications device, unless the individual is using the",
+     "telecommunications device to make a 911 emergency call."
     ]
    },
    "malzeme": {
@@ -1462,8 +1459,8 @@
    },
    "sigorta": {
     "metin": {
-     "tr": "Kesintisiz mali sorumluluk sigortası zorunlu; asgari teminata kişisel yaralanma (PIP) ve sigortasız sürücü teminatı da dahildir. Polis isteyince sigorta kanıtını göstermelisin.",
-     "en": "Continuous liability insurance is required; minimum coverage also includes personal injury protection and uninsured motorist coverage. Show evidence of insurance when an officer asks."
+     "tr": "Sigorta zorunlu. Asgari teminat: bedensel yaralanma ve mal hasarı sorumluluğu, kişisel yaralanma (PIP) ve sigortasız/eksik sigortalı sürücü teminatı.",
+     "en": "Insurance is mandatory. Minimum coverage: bodily injury and property damage liability, personal injury protection and uninsured/underinsured motorist protection."
     },
     "kaynak": {
      "ad": "Kansas DOR: Insurance Reporting Guide",
@@ -1471,10 +1468,9 @@
     },
     "kontrol": "2026-12-26",
     "alinti": [
+     "We anticipate the mandatory insurance",
      "The minimum coverage level in Kansas is liability.",
-     "property damage liability, personal injury protection and uninsured/underinsured motorist protection.",
-     "Failing to maintain continuous liability insurance on your vehicle",
-     "Upon requesting evidence of insurance as required by K.S.A. 8-1604 or K.S.A. 40-3104 and such evidence is not furnished, a traffic citation is to"
+     "property damage liability, personal injury protection and uninsured/underinsured motorist protection."
     ]
    },
    "cocuk": {
@@ -2033,8 +2029,8 @@
   "MO": {
    "hiz": {
     "metin": {
-     "tr": "Kılavuz tablosuna göre levha yoksa: kırsal eyaletler arası otoyolda 75, kırsal ekspres yolda 65, diğer yollarda 60, harfli yollarda 55, şehir ve kasabada 25 mph. Aynı sayfa eyaletler arası azami sınırı 70 de yazıyor; levhaya uy.",
-     "en": "Guide table, unless posted otherwise: 75 mph on rural interstates, 65 on rural expressways, 60 on other roads, 55 on lettered roads, 25 in cities and towns. The same page also gives 70 as the interstate maximum, so follow posted signs."
+     "tr": "Levha yoksa: eyaletler arası otoyolda azami 70 (kentleşmiş bölgelerde 60), kırsal ekspres yolda 65, diğer yollarda 60, harfli yollarda 55, şehir ve kasabada 25 mph. Levhaya uy.",
+     "en": "Unless posted otherwise: interstate maximum 70 mph (60 in urbanized areas), 65 on rural expressways, 60 on other roads, 55 on lettered roads, 25 in cities and towns. Follow posted signs."
     },
     "kaynak": {
      "ad": "Missouri DOR: Missouri Driver Guide (rev. Aug 2026)",
@@ -2042,14 +2038,14 @@
     },
     "kontrol": "2026-12-26",
     "alinti": [
-     "Rural interstates and freeways 75",
      "Rural expressways 65",
      "All other roads and highways not located in an urbanized area 60",
      "Lettered roads 55",
      "The speed limit in any city, town, or village is 25 mph, unless posted",
      "otherwise.",
      "Their maximum",
-     "speed limit is 70 mph."
+     "speed limit is 70 mph.",
+     "Interstate highways, freeways or"
     ]
    },
    "alkol": {
@@ -2087,7 +2083,7 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "4 yaşından küçük veya 40 lb'den hafif çocuklar çocuk koltuğunda olmalı. 4-8 yaş, 40-80 lb ve 4 ft 9 in'den kısaysa koltuk veya yükseltici. 8 yaş üstü, 80 lb üstü ya da 4 ft 9 in'den uzunlar kemer veya yükseltici kullanır.",
+     "tr": "4 yaşından küçük veya 40 lb'den hafif çocuklar çocuk koltuğunda olmalı. 4-8 yaş, 40-80 lb ve 4 ft 9 in'den kısaysa koltuk veya yükseltici. En az 8 yaşında, en az 80 lb ya da 4 ft 9 in'den uzunlar kemer veya yükseltici kullanır.",
      "en": "Under 4 or under 40 lb: child restraint. Ages 4 to 8 weighing 40 to 80 lb and under 4'9\": child restraint or booster. At least 8, 80 lb, or taller than 4'9\": seat belt or booster."
     },
     "kaynak": {
@@ -2109,8 +2105,8 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Araç hareket hâlindeyken telefonu elinde veya vücudunla tutmak, mesaj yazmak ya da okumak ve video izlemek yasak. Eller serbest veya sesle arama, sesle mesaj ve navigasyon serbest.",
-     "en": "While moving, you may not hold or support a phone with any part of your body, type or read texts, or watch video. Hands-free or voice calls, voice-to-text and GPS navigation are allowed."
+     "tr": "Araç hareket hâlindeyken telefonu elinde veya vücudunla tutmak, mesaj yazmak ya da okumak ve video izlemek, kaydetmek veya yayınlamak yasak. Eller serbest veya sesle arama, sesle mesaj ve navigasyon serbest.",
+     "en": "While moving, you may not hold or support a phone with any part of your body, type or read texts, or watch, record or broadcast video. Hands-free or voice calls, voice-to-text and GPS navigation are allowed."
     },
     "kaynak": {
      "ad": "Missouri DOR: Missouri Driver Guide (rev. Aug 2026)",
@@ -2123,7 +2119,8 @@
      "Watching a video or movie.",
      "Place or receive voice calls utilizing voice-operated or hands-free",
      "Send or receive text-based communication through voice-to-text features",
-     "Utilize cellphone GPS navigation and music or podcast functions"
+     "Utilize cellphone GPS navigation and music or podcast functions",
+     "Recording, posting, sending or broadcasting video, including video calls"
     ]
    },
    "malzeme": {
@@ -2220,7 +2217,7 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "4 yaşından küçükler çocuk koltuğunda olmalı. 4 ile 7 yaş arası, boyu 4'9\"dan kısa veya kilosu 65 pound'dan az çocuklar kemeri konumlandıran yükselticide oturmalı.",
+     "tr": "4 yaşından küçükler çocuk koltuğunda olmalı. En az 4 yaşında olup 7 yaşından küçük, boyu 4'9\"dan kısa veya kilosu 65 pound'dan az çocuklar kemeri konumlandıran yükselticide oturmalı.",
      "en": "Children under 4 must be in a car seat. Children 4 to under 7 who are shorter than 4'9\" or weigh less than 65 pounds must use a belt-positioning booster."
     },
     "kaynak": {
@@ -2311,8 +2308,8 @@
    },
    "sigorta": {
     "metin": {
-     "tr": "Sorumluluk sigortası zorunlu. 1 Temmuz 2025'ten sonra düzenlenen veya yenilenen poliçelerde asgari: bir kişinin yaralanması 50.000 USD, iki veya daha fazla kişi 100.000 USD, mal hasarı 50.000 USD.",
-     "en": "Liability insurance is required. For policies issued or renewed after July 1, 2025 the minimums are USD 50,000 bodily injury per person, USD 100,000 for two or more people, USD 50,000 property damage."
+     "tr": "Sorumluluk sigortası zorunlu. 1 Temmuz 2025'ten sonra düzenlenen veya yenilenen poliçelerde asgari: bir kişinin yaralanması 50.000 USD, iki veya daha fazla kişi 100.000 USD, mal hasarı 50.000 USD. Sigortasız/eksik sigortalı sürücü teminatı da zorunlu.",
+     "en": "Liability insurance is required. For policies issued or renewed after July 1, 2025 the minimums are USD 50,000 bodily injury per person, USD 100,000 for two or more people, USD 50,000 property damage. Uninsured/underinsured motorist coverage is also required."
     },
     "kaynak": {
      "ad": "NCDMV: Vehicle Insurance Requirements",
@@ -2321,7 +2318,8 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "Minimum coverage amount for policies issued or renewed after July 1, 2025 Bodily injury (one person) $30,000 $50,000 Bodily injury (two or more people) $60,000 $100,000 Property damage $25,000 $50,000",
-     "North Carolina's liability insurance law is strictly enforced"
+     "North Carolina's liability insurance law is strictly enforced",
+     "also requires insurance coverage for uninsured/underinsured motorists"
     ]
    },
    "cocuk": {
@@ -2411,8 +2409,8 @@
    },
    "sigorta": {
     "metin": {
-     "tr": "Sigorta zorunlu. Asgari sorumluluk: yaralanmada kişi başı 25.000 USD, kaza başı 50.000 USD, mal hasarı 25.000 USD. Sigortasız sürücü teminatı (25.000/50.000) ve 30.000 USD kusursuzluk (PIP) teminatı da zorunlu.",
-     "en": "Insurance is required. Minimum liability: USD 25,000 per person and 50,000 per accident for injury, 25,000 for property damage. Uninsured motorist (25,000/50,000) and USD 30,000 no-fault (PIP) coverage are also required."
+     "tr": "Sigorta zorunlu. Asgari sorumluluk: yaralanmada kişi başı 25.000 USD, kaza başı 50.000 USD, mal hasarı 25.000 USD. Sigortasız sürücü teminatı (25.000/50.000), aynı tutarda eksik sigortalı sürücü teminatı ve 30.000 USD kusursuzluk (PIP) teminatı da zorunlu.",
+     "en": "Insurance is required. Minimum liability: USD 25,000 per person and 50,000 per accident for injury, 25,000 for property damage. Uninsured motorist (25,000/50,000), matching underinsured motorist and USD 30,000 no-fault (PIP) coverage are also required."
     },
     "kaynak": {
      "ad": "North Dakota DOT: Motor Vehicle Registration Manual",
@@ -2496,7 +2494,7 @@
    },
    "kis": {
     "metin": {
-     "tr": "Çivili kar lastikleri yalnızca 15 Ekim ile 15 Nisan arasında kullanılabilir.",
+     "tr": "Çivili kar lastikleri 15 Ekim ile 15 Nisan arasında kullanılabilir.",
      "en": "Studded snow tires may be used from October 15 to April 15."
     },
     "kaynak": {
@@ -2513,8 +2511,8 @@
   "NE": {
    "hiz": {
     "metin": {
-     "tr": "Levha yoksa: kırsal eyaletler arası otoyolda 75, eyalet sistemindeki ekspres yol ve otoyollarda 70, diğer eyalet yollarında 65, asfalt (eyalet dışı) yollarda 55, çakıl yolda 50, yerleşimde 25, iş bölgesinde 20 mph.",
-     "en": "Unless posted otherwise: 75 mph on rural interstates, 70 on state expressways and freeways, 65 on other state highways, 55 on paved non-state roads, 50 on gravel, 25 in residential and 20 in business districts."
+     "tr": "Levha yoksa: kırsal eyaletler arası otoyolda 75, eyalet sistemindeki ekspres yol ve otoyollarda 70, diğer eyalet yollarında 65, eyalet sistemi dışındaki dört şeritli bölünmüş yollarda 65, diğer asfalt (eyalet dışı) yollarda 55, çakıl yolda 50, yerleşimde 25, iş bölgesinde 20 mph.",
+     "en": "Unless posted otherwise: 75 mph on rural interstates, 70 on state expressways and freeways, 65 on other state highways, 65 on four-lane divided non-state highways, 55 on other paved non-state roads, 50 on gravel, 25 in residential and 20 in business districts."
     },
     "kaynak": {
      "ad": "Nebraska DMV: Driver's Manual",
@@ -2528,7 +2526,8 @@
      "55 MPH on any dustless (or paved) roadway and not part of the state",
      "65 MPH on the state highway system other than an expressway, super-two",
      "70 MPH on expressways or super-two-highways and freeways that are part",
-     "75 MPH on rural interstate highways"
+     "75 MPH on rural interstate highways",
+     "65 MPH on any four-lane divided highway not a part of the state highway"
     ]
    },
    "alkol": {
@@ -2625,8 +2624,8 @@
    },
    "malzeme": {
     "metin": {
-     "tr": "Sigorta (mali sorumluluk) kanıtı her zaman araçta bulunmalı; telefonda elektronik görüntü olarak da gösterilebilir.",
-     "en": "Proof of financial responsibility (insurance) must be carried in the vehicle at all times; it may be shown as an electronic image."
+     "tr": "Nebraska'da tescilli araçlarda sigorta (mali sorumluluk) kanıtı her zaman araçta bulunmalı; telefonda elektronik görüntü olarak da gösterilebilir.",
+     "en": "In vehicles registered in Nebraska, proof of financial responsibility (insurance) must be carried at all times; it may be shown as an electronic image."
     },
     "kaynak": {
      "ad": "Nebraska DMV: Insurance Requirements",
@@ -2966,8 +2965,8 @@
    },
    "kis": {
     "metin": {
-     "tr": "Çivili kar lastiği yalnız 1 Ekim - 30 Nisan arasında kullanılabilir. Karlı ve buzlu yolda dört mevsim radyal lastik, kar lastiği veya zincir kullan.",
-     "en": "Studded snow tires may only be used from October 1 through April 30. On snow and ice, use all-weather radials, snow tires or chains."
+     "tr": "Çivili kar lastiği yalnız 1 Ekim - 30 Nisan arasında kullanılabilir. El kitabı karlı ve buzlu yolda dört mevsim radyal lastik, kar lastiği veya zincir kullanmanı öneriyor.",
+     "en": "Studded snow tires may only be used from October 1 through April 30. For snow and ice, the handbook advises all-weather radials, snow tires or chains."
     },
     "kaynak": {
      "ad": "Nevada DMV: Driver's Handbook (March 2024)",
@@ -3076,8 +3075,8 @@
    },
    "sigorta": {
     "metin": {
-     "tr": "Sorumluluk sigortası zorunlu. Asgari, kaza başına: yaralanma/ölüm için 25.000 / 50.000 USD, mal hasarı 25.000 USD.",
-     "en": "Liability insurance is required. Minimums per accident: USD 25,000 / 50,000 for injury or death, USD 25,000 for property damage."
+     "tr": "Sorumluluk sigortası zorunlu. Asgari, kaza başına: bir kişinin yaralanması/ölümü 25.000 USD, iki veya daha fazla kişi 50.000 USD, mal hasarı 25.000 USD.",
+     "en": "Liability insurance is required. Minimums per accident: USD 25,000 for injury or death of one person, 50,000 for two or more, USD 25,000 for property damage."
     },
     "kaynak": {
      "ad": "Service Oklahoma: Oklahoma Driver Manual",
@@ -3085,7 +3084,8 @@
     },
     "kontrol": "2026-12-26",
     "alinti": [
-     "All Oklahoma drivers and/or vehicle owners are required by law to carry the minimum limits of liability for this state: ■ $25,000 for injury or death of two or more persons. ■ $50,000 for injury or death of two or more persons ■ $25,000 of property damage ■ All the minimum liability limits are per accident."
+     "All Oklahoma drivers and/or vehicle owners are required by law to carry the minimum limits of liability for this state: ■ $25,000 for injury or death of two or more persons. ■ $50,000 for injury or death of two or more persons ■ $25,000 of property damage ■ All the minimum liability limits are per accident.",
+     "$25,000 for injury or death of one person"
     ]
    },
    "cocuk": {
@@ -3631,7 +3631,7 @@
   "UT": {
    "hiz": {
     "metin": {
-     "tr": "Tabela veya özel sınır yoksa: yerleşim (urban district) içinde 25 mph, diğer yerlerde 55 mph; indirimli okul bölgesinde 20 mph. Levhadaki sınır daha yüksek olabilir.",
+     "tr": "Tabela veya özel sınır yoksa: yerleşim (urban district) içinde 25 mph, diğer yerlerde 55 mph; indirimli okul bölgesinde 20 mph. Levhadaki sınır farklı olabilir.",
      "en": "Unless another limit is set: 25 mph in urban districts, 55 mph elsewhere, 20 mph in a reduced speed school zone. Posted limits may differ."
     },
     "kaynak": {
@@ -3682,8 +3682,8 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "8 yaş ve altı çocuklar, 57 inç boyunda değillerse onaylı çocuk koltuğunda olmalı. En az 2 yaşına kadar arka koltukta arkaya dönük; yaklaşık 4 yaş ve 40 lb'den sonra kemer düzgün oturana ve 57 inç olana kadar yükseltici.",
-     "en": "Children eight and under must use an approved child safety seat unless they are 57 inches tall. Rear-facing in the back until at least age 2; from about age 4 and 40 lb, a booster until the belt fits and they are 57 inches."
+     "tr": "8 yaş ve altı çocuklar, 57 inç boyunda değillerse onaylı çocuk koltuğunda olmalı. En az 2 yaş ve 30 lb olana kadar arka koltukta arkaya dönük; yaklaşık 4 yaş ve 40 lb'den sonra kemer düzgün oturana ve 57 inç olana kadar yükseltici.",
+     "en": "Children eight and under must use an approved child safety seat unless they are 57 inches tall. Rear-facing in the back until at least age 2 and 30 lb; from about age 4 and 40 lb, a booster until the belt fits and they are 57 inches."
     },
     "kaynak": {
      "ad": "Utah DPS Driver License Division: Driver Handbook 2026",
@@ -3844,11 +3844,11 @@
    },
    "malzeme": {
     "metin": {
-     "tr": "Sürerken geçerli ehliyetin ve araç tescil kartın yanında olmalı; sigorta kanıtını da araçta bulundurman istenir.",
+     "tr": "Sürerken geçerli ehliyetin ve araç tescil kartın yanında olmalı; sigorta kanıtını da araçta bulundurman tavsiye edilir.",
      "en": "Carry a valid license and the vehicle registration card when driving; drivers should also keep proof of insurance in the vehicle at all times."
     },
     "kaynak": {
-     "ad": "Virginia DMV: Virginia Driver's Manual",
+     "ad": "Virginia DMV: Virginia Driver's Manual ve Insurance Requirements sayfası",
      "url": "https://www.dmv.virginia.gov/sites/default/files/forms/dmv39.pdf"
     },
     "kontrol": "2026-12-26",
@@ -4130,7 +4130,7 @@
      "en": "Over 21, it is illegal to drive at BAC 0.08 or greater. Under 21, any amount of alcohol is illegal (0.00)."
     },
     "kaynak": {
-     "ad": "Wisconsin DOT: Drunk driving law",
+     "ad": "Wisconsin DOT: Drunk driving law and Motorists' Handbook",
      "url": "https://wisconsindot.gov/Pages/safety/education/drunk-drv/ddlaw.aspx"
     },
     "kontrol": "2026-12-26",
@@ -4148,7 +4148,7 @@
      "en": "Liability insurance is required: at least USD 10,000 for property damage, 25,000 for injury or death of one person, 50,000 for more than one person."
     },
     "kaynak": {
-     "ad": "Wisconsin DMV: Minimum insurance requirements",
+     "ad": "Wisconsin DMV: Minimum insurance requirements and Motorists' Handbook",
      "url": "https://wisconsindot.gov/pages/dmv/license-drvs/rcd-crsh-rpt/auto-insurance.aspx"
     },
     "kontrol": "2026-12-26",
@@ -4161,8 +4161,8 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "1 yaşından küçük veya 20 lb altı: arkaya dönük koltuk. 4 yaşa ve 40 lb'ye kadar çocuk koltuğu; 8 yaşa, 80 lb üstüne ya da 4 ft 9 in üstüne kadar yükseltici veya koltuk.",
-     "en": "Under 1 or under 20 lb: rear-facing seat. Car seat until age 4 and 40 lb; booster until age 8, over 80 lb, or over 4 ft 9 in."
+     "tr": "1 yaşından küçük veya 20 lb altı: arkaya dönük koltuk (varsa arka koltukta). 4 yaşa ve 40 lb'ye kadar çocuk koltuğu; 8 yaşa, 80 lb üstüne ya da 4 ft 9 in üstüne kadar yükseltici veya koltuk.",
+     "en": "Under 1 or under 20 lb: rear-facing seat, in the back seat if there is one. Car seat until age 4 and 40 lb; booster until age 8, over 80 lb, or over 4 ft 9 in."
     },
     "kaynak": {
      "ad": "Wisconsin DOT: Child safety seat laws",
@@ -4176,8 +4176,8 @@
    },
    "telefon": {
     "metin": {
-     "tr": "Sürerken mesaj veya e-posta yazmak ve göndermek yasak. Geçici (probationary) ehliyet veya öğrenci izni olanlar, acil durum dışında eller serbest bile telefon kullanamaz. Çalışma bölgesinde telefon yalnız acil ihbar içindir.",
-     "en": "Composing or sending texts or emails while driving is banned. Probationary and permit drivers may not use a phone, even hands-free, except for emergencies. In construction zones, use a phone only to report an emergency."
+     "tr": "Sürerken mesaj veya e-posta yazmak ve göndermek yasak. Geçici (probationary) ehliyet veya öğrenci izni olanlar, telefonu yalnız acil durum ihbarı için kullanabilir. El kitabına göre çalışma bölgesinde de telefon yalnız acil ihbar içindir.",
+     "en": "Composing or sending texts or emails while driving is banned. Permit and probationary drivers may use a phone only to report an emergency. Per the handbook, in construction zones use a phone only to report an emergency."
     },
     "kaynak": {
      "ad": "Wisconsin DOT: Distracted driving; Cell phones; Motorists' Handbook",
@@ -4186,11 +4186,9 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "Wisconsin state law now forbids driving \"any motor vehicle while composing or sending an electronic text message or an electronic mail message.\"",
-     "Using a cell phone while driving is against the law in Wisconsin for any driver with",
-     "a probationary license or instruction permit, except to report an emergency.",
-     "The law applies to handheld and hands-free operation of a cell phone.",
      "You can only use your cellphone in a construction zone if",
-     "you are reporting an emergency."
+     "you are reporting an emergency.",
+     "Instruction permit and probationary license holders can only use a cell phone to report an"
     ]
    },
    "malzeme": {
@@ -4199,7 +4197,7 @@
      "en": "You must show proof of insurance at traffic stops or crashes if police request it, so keep it with you."
     },
     "kaynak": {
-     "ad": "Wisconsin DMV: Minimum insurance requirements",
+     "ad": "Wisconsin DMV: Minimum insurance requirements and Motorists' Handbook",
      "url": "https://wisconsindot.gov/pages/dmv/license-drvs/rcd-crsh-rpt/auto-insurance.aspx"
     },
     "kontrol": "2026-12-26",

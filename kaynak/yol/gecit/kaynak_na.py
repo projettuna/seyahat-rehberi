@@ -39,13 +39,15 @@ K = {
  'cdotS': ("Colorado DOT", "https://www.codot.gov/travel/winter-driving/seasonalclosures"),
  'iag': ("Société des traversiers du Québec", "https://www.traversiers.com/fr/nos-traverses/traverse-lisle-aux-grues-montmagny/accueil"),
  'bcn': ("Société des traversiers du Québec", "https://www.traversiers.com/en/our-ferries/maritime-service-to-anticosti-island-and-the-lower-north-shore"),
+ 'nh': ("New Hampshire DOT", "https://dot.nh.gov/news-and-media/hurricane-mountain-road-seasonal-closing"),
+ 'wm': ("US Forest Service", "https://www.fs.usda.gov/r09/whitemountain/alerts/forest-roads-status"),
  # aşağıdakiler yalnız "resmî sayfaya bak" bağlantısıdır (yolun ya da hattın sahibi); kışın kapanma bu sayfalardan doğrulanamadı
  'vt': ("Vermont Agency of Transportation", "https://vtrans.vermont.gov/notch"),
  'yt511': ("Government of Yukon", "https://yukon.ca/en/driving-and-transportation/travel-yukon/find-road-conditions-511yukon"),
- 'tp': ("Traverse Trois-Pistoles – Les Escoumins", "https://www.bonjourquebec.com/fr/repertoire/transport-et-services/traverse-trois-pistoles-les-escoumins/0rg2"),
  'car': ("Parks Canada", "https://parks.canada.ca/lhn-nhs/qc/canalcarillon/visit"),
  'bcf': ("BC Ferries", "https://bcferries.com/routes-fares/schedules/seasonal/PPH-BEC"),
  'mil': ("Miller Ferry", "https://www.millerferry.com/"),
+ 'tp': ("Compagnie de navigation des Basques", "https://traversiercnb.ca/"),
  'tic': ("Town of Ticonderoga", "https://townofticonderoga.gov/?p=9234"),
 }
 TUR = {}
@@ -92,7 +94,11 @@ for _a, _p in (("Monte Cristo (SR 39)", (-111.3135, 41.5010)), ("East Canyon (SR
 # --- Vermont, New Hampshire, New York, Sierra güneyi (resmî metin okunamadı)
 belki("Smugglers’ Notch (VT 108)", 'US', (-72.7940, 44.5570), k='vt')
 belki("Hazens Notch Road", 'US', (-72.5360, 44.8430))
-belki("Hurricane Mountain Road", 'US', (-71.0460, 44.0720))
+y("Hurricane Mountain Road", 'US', (-71.0463, 44.0717), 11, (4, 5), 'nh', '', 0)
+# White Mountain Ulusal Ormanı: "not maintained for winter travel" (orman idaresinin yol durumu sayfası, 20.12.2026)
+for _a, _p in (("Evans Notch (ME 113)", (-71.0107, 44.2656)), ("Jefferson Notch Road", [(-71.3581, 44.3046), (-71.3886, 44.3570)]), ("Mount Clinton Road", (-71.3877, 44.2556)),
+               ("Pinkham B (Dolly Copp) Road", [(-71.2368, 44.3567), (-71.2131, 44.3362)]), ("Sandwich Notch Road", [(-71.5297, 43.8601), (-71.5876, 43.8851)])):
+    y(_a, 'US', _p, *V[:2], 'wm', '2026-12-20', 0)
 belki("Lake Ontario State Parkway", 'US', (-78.2120, 43.3630), 12, (3, 4))
 belki("Horseshoe Meadows Road", 'US', (-118.0920, 36.4830))
 # --- Alaska
@@ -129,7 +135,7 @@ ferbelki("Pelly Barge (Ross River)", 'CA', (-132.4475, 61.9880))
 fer("Leamington/Kingsville – Pelee Island – Sandusky", 'CA US', [(-82.6949, 41.7412), (-82.6932, 41.7504)], 12, 4, 'pelee')
 fer("Tobermory – South Baymouth (Chi-Cheemaun)", 'CA', [(-81.8423, 45.4089)], 10, 5, 'chi', '2026-12-26')
 fer("Rivière-du-Loup – Saint-Siméon", 'CA', [(-69.7273, 47.7995)], (1, 1), (3, 4), 'stq')
-ferbelki("Trois-Pistoles – Les Escoumins", 'CA', [(-69.2938, 48.2329)], (10, 10), (5, 5), k='tp')
+fer("Trois-Pistoles – Les Escoumins", 'CA', [(-69.2938, 48.2329)], (10, 10), (5, 5), 'tp', '2026-12-26', 0)
 fer("L’Isle-aux-Grues – Montmagny", 'CA', (-70.5420, 47.0220), (12, 12), (4, 4), 'iag')
 ferbelki("Carillon – Pointe-Fortune", 'CA', (-74.3755, 45.5630), (11, 12), (4, 4), k='car')
 fer("Blanc-Sablon / Basse-Côte-Nord (Bella Desgagnés)", 'CA', [(-60.9737, 50.1481), (-59.8892, 50.1564), (-58.5290, 50.9983), (-57.8705, 51.2491), (-56.9615, 51.3074)], (1, 1), (4, 4), 'bcn')
@@ -137,5 +143,5 @@ ferbelki("Bella Coola – Port Hardy / Bella Bella", 'CA', [(-127.9408, 51.8525)
 fer("Beaver Island Ferry", 'US', [(-85.3813, 45.5388)], (12, 1), 4, 'bib')
 ferbelki("Catawba – Middle Bass Island", 'US', [(-82.8475, 41.6404)], (10, 11), (4, 5), k='mil')
 ferbelki("Catawba – Put-in-Bay", 'US', [(-82.8366, 41.6080)], (11, 12), (3, 4), k='mil')
-ferbelki("Ticonderoga Ferry", 'US', (-73.3805, 43.8545), (10, 11), (5, 5), k='tic')
+fer("Ticonderoga Ferry", 'US', (-73.3805, 43.8545), (10, 10), (5, 5), 'tic')
 ferbelki("Virgelle Ferry", 'US', (-110.2535, 48.0015), 11, (4, 5))

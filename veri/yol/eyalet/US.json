@@ -930,6 +930,38 @@
     "alinti": [
      "motorists who are stopped by the police are required to display their driver license, vehicle registration and proof of insurance."
     ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "Yetişkinlerde alkol sınırı 0,8 g/L'dir (BAC 0,08). 21 yaşından küçükseniz ölçülebilen her miktar alkol yasaktır.",
+     "en": "The alcohol limit for adults is BAC 0.08. Under age 21, any measurable amount of alcohol counts as intoxicated."
+    },
+    "kaynak": {
+     "ad": "D.C. Code § 50-2206.01 (ve § 50-2206.11)",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2206.01"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "An alcohol concentration at the time of testing of 0.08 grams or more per 100 milliliters of the person’s blood or per 210 liters of the person’s breath",
+     "Any measurable amount of alcohol in the person’s blood, urine, or breath if the person is under 21 years of age.",
+     "No person shall operate or be in physical control of any vehicle in the District:",
+     "While the person is intoxicated; or"
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "3 yaş altı çocuk koltuğunda olmalı; 2 yaş altı ve 40 lb'den hafif ya da 40 inçten kısa olanlar arkaya bakan koltukta. 8 yaş altı, üretici talimatına uygun bebek, dönüştürülebilir veya yükseltici koltukta oturmalı (yükseltici yalnız bel ve omuz kemeriyle). 16 yaşından küçük herkes koltukta ya da kemerli olmalı.",
+     "en": "Under 3 must ride in a child restraint seat; under 2 and under 40 lb or 40 in, rear-facing. Under 8 must use an infant, convertible or booster seat per the maker's instructions (booster only with lap and shoulder belt). Everyone under 16 must be in a child restraint or seat belt."
+    },
+    "kaynak": {
+     "ad": "D.C. Code § 50-1703",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-1703"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The operator of a motor vehicle may not transport any child of less than 3 years of age unless the child is properly restrained in a child restraint seat; provided, that, if the child weighs less than 40 pounds or measures less than 40 inches in length, and is under 2 years of age, the child shall be properly restrained in a rear-facing child restraint seat.",
+     "The operator of a motor vehicle shall not transport any child under 16 years of age unless the child is properly restrained in an approved child safety restraint system or restrained in a seat belt. Children under 8 years of age shall be properly seated in an installed infant, convertible (toddler) or booster child safety seat, according to the manufacturer’s instructions. A booster seat shall only be used with both a lap and shoulder belt."
+    ]
    }
   },
   "DE": {
@@ -1382,6 +1414,58 @@
     "alinti": [
      "After stopping, you may turn right except when a sign prohibits such movement. You must yield to all pedestrians and all vehicles when making such a turn."
     ]
+   },
+   "hiz": {
+    "metin": {
+     "tr": "Eyalet genelinde tek bir varsayılan sınır yok: county yönetmeliği ve resmî tabelalardaki sınırlara uy. Sınırı 30 mph veya daha fazla aşmak, ya da sınır ne olursa olsun 80 mph ve üstü sürmek aşırı hız suçudur.",
+     "en": "There is no single statewide default: follow limits set by county ordinance and official signs. Driving 30 mph or more over the limit, or 80 mph or more regardless of the limit, is excessive speeding."
+    },
+    "kaynak": {
+     "ad": "Hawaii Revised Statutes §§ 291C-102, 291C-105",
+     "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol05_Ch0261-0319/HRS0291C/HRS_0291C-0105.htm"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "where the maximum or minimum speed limit is established by county ordinance or by official signs placed by the director of transportation on highways under the director's jurisdiction.",
+     "No person shall drive a motor vehicle at a speed exceeding:",
+     "The applicable state or county speed limit by thirty miles per hour or more; or",
+     "Eighty miles per hour or more irrespective of the applicable state or county speed limit."
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Araç sigortası zorunlu. Asgari sorumluluk: kişi başı 40.000 USD, kaza başı 80.000 USD, mal hasarı 20.000 USD; ayrıca kişi başı 10.000 USD limitli kişisel yaralanma koruması (PIP).",
+     "en": "Motor vehicle insurance is required. Minimum liability: USD 40,000 per person, USD 80,000 per accident, USD 20,000 property damage, plus personal injury protection with a USD 10,000 per-person limit."
+    },
+    "kaynak": {
+     "ad": "Hawaii Revised Statutes §§ 431:10C-104, 301, 103.5",
+     "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol09_Ch0431-0435H/HRS0431/HRS_0431-0010C-0301.htm"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "no person shall operate or use a motor vehicle upon any public street, road, or highway of this State at any time unless such motor vehicle is insured at all times under a motor vehicle insurance policy.",
+     "Liability coverage of not less than $40,000 per person, with an aggregate limit of $80,000 per accident",
+     "Liability coverage of not less than $20,000 for all damages arising out of damage to or destruction of property",
+     "Coverage specified in section 431:10C-304",
+     "Personal injury protection benefits shall be subject to an aggregate limit of $10,000 per person"
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik yalnızca Mauna Kea Science Reserve içindeki yollarda ve Hale Pohaku üstündeki Mauna Kea erişim yolunda serbest. Normal takılıp sökülebilen patinaj zinciri kullanılabilir.",
+     "en": "Studded tires are allowed only on the Mauna Kea access road above Hale Pohaku and roads within the Mauna Kea Science Reserve. Ordinary detachable tire or skid chains are allowed."
+    },
+    "kaynak": {
+     "ad": "Hawaii Revised Statutes § 291-33",
+     "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol05_Ch0261-0319/HRS0291/HRS_0291-0033.htm"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "There shall not be operated or moved upon any public road, street, or highway within the State, any vehicle, motor vehicle, or other power vehicle the face of the wheels of which are fitted or equipped with flanges, ribs, clamps, cleats, lugs, chains, spikes or other projections, other than rubber blocks, destructive to the road surfaces.",
+     "but shall not be construed to prevent the use of:",
+     "Ordinary detachable tire or skid chains; or",
+     "Studded snow tires on either the Mauna Kea access road above Hale Pohaku or on any other road within the Mauna Kea Science Reserve leased to the University of Hawaii."
+    ]
    }
   },
   "IA": {
@@ -1510,6 +1594,21 @@
      "light unless there is a “NO TURN ON RED” sign.",
      "to safely turning, you must come to a complete stop",
      "and yield to all other traffic."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Kar, buz veya kayma riski varsa güvenlik gerektirdiğinde zincir takılabilir. Çivili lastik (çıkıntı en fazla 1/16 inç) yalnızca 1 Kasım-1 Nisan arasında serbest.",
+     "en": "Tire chains are allowed when needed for safety because of snow, ice or skid conditions. Studded tires (studs projecting at most 1/16 inch) are allowed only from November 1 to April 1."
+    },
+    "kaynak": {
+     "ad": "Iowa Code § 321.442",
+     "url": "https://www.legis.iowa.gov/docs/code/321.442.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Tire chains of reasonable proportions upon any vehicle when required for safety because of snow, ice, or other conditions tending to cause a vehicle to skid.",
+     "Pneumatic tires with inserted ice grips or tire studs projecting not more than one-sixteenth inch beyond the tread of the traction surface of the tire upon any vehicle from November 1 of each year to April 1 of the following year"
     ]
    }
   },
@@ -2436,6 +2535,27 @@
      "designated snow emergency routes when a",
      "snow emergency is declared."
     ]
+   },
+   "hiz": {
+    "metin": {
+     "tr": "Aksi belirtilmedikçe: iş bölgesinde ve bölünmemiş yerleşim yolunda 30, bölünmüş yerleşim yolunda 35, diğer yerlerde bölünmemiş yolda 50, bölünmüş yolda 55 mph. 55 mph üstü yalnız eyaletlerarası ve ekspres yollarda olabilir, hiçbir yolda 70'i geçemez; levhaya uyun.",
+     "en": "Unless otherwise posted: 30 mph in business districts and on undivided residential highways, 35 on divided residential highways, 50 on other undivided and 55 on other divided highways. Limits above 55 are only on interstates and expressways and never above 70; follow signs."
+    },
+    "kaynak": {
+     "ad": "Maryland Code, Transportation § 21-801.1",
+     "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtr&section=21-801.1"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "30 miles per hour on:",
+     "All highways in a business district; and",
+     "Undivided highways in a residential district;",
+     "35 miles per hour on divided highways in a residential district;",
+     "50 miles per hour on undivided highways in other locations; and",
+     "55 miles per hour on divided highways in other locations.",
+     "a maximum speed limit of more than 55 miles per hour may not be established or continued on any highway in this State that is not an interstate highway or an expressway.",
+     "a maximum speed limit of more than 70 miles per hour may not be established on any highway in the State."
+    ]
    }
   },
   "ME": {
@@ -2492,23 +2612,27 @@
    },
    "cocuk": {
     "metin": {
-     "tr": "8 yaşından küçük ve 55-80 lb arası çocuklar onaylı yükselticide olmalı; daha hafif çocuklar çocuk güvenlik koltuğunda. 12 yaş altı ve 100 lb altı çocuklar mümkünse arka koltukta oturmalı. El kitabına göre bebekler arka koltukta arkaya bakmalı.",
-     "en": "Children 55 to under 80 lb and under 8 ride in an approved booster; lighter children in a child safety seat. Under 12 and under 100 lb ride in the back if possible. The manual says infants should ride rear-facing in the back."
+     "tr": "2 yaş altı arkaya bakan koltukta (üreticinin arkaya bakma sınırını aşan dönüştürülebilir koltuk öne çevrilebilir). 2 yaş ve üstü, 55 lb altı iç kemerli koltukta (koltuğun boy sınırını aşınca yükselticide). 8 yaşından küçük, 80 lb altı ve 57 inçten kısa olan (üçü birlikte) yükseltici ya da çocuk koltuğunda. 18 yaş altı diğerleri emniyet kemeriyle; 12 yaş altı mümkünse arka koltukta.",
+     "en": "Under 2 ride rear-facing (a convertible seat may face forward once its rear-facing limit is exceeded). Age 2 and over under 55 lb use a harness seat (a booster once over its height limit). Under 8, under 80 lb and under 57 in (all three) use a booster or other child seat. Other under-18s use a seat belt; under 12 ride in the back if possible."
     },
     "kaynak": {
-     "ad": "Maine BMV: Driver's License Manual",
-     "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/Maine%20Driver%20License%20Manual_2.pdf"
+     "ad": "Maine Revised Statutes, Title 29-A § 2081",
+     "url": "https://legislature.maine.gov/statutes/29-A/title29-Asec2081.html"
     },
     "kontrol": "2026-12-26",
     "alinti": [
-     "When a child who weighs less than",
-     "the operator must have the child properly secured",
-     "in a child safety seat.",
-     "who weighs at least 55 pounds but less than 80",
-     "pounds and who is less than 8 years of age is properly secured in a federally approved",
-     "The operator shall ensure that a child who is less than 12 years of age and who weighs",
-     "less than 100 pounds is properly secured in the rear seat of a vehicle, if possible.",
-     "always ride in the back seat facing the rear."
+     "When a child who is less than 2 years of age is being transported",
+     "properly secured in a rear-facing child restraint system or convertible child restraint system",
+     "exceeds the manufacturer recommended weight or height limit for the rear-facing position",
+     "who is 2 years of age or older and who weighs less than 55 pounds",
+     "in a child restraint system with an internal harness",
+     "manufacturer's recommended height limit",
+     "belt positioning seat",
+     "a child who weighs less than 80 pounds, who is less than 57 inches in height and who is less than 8 years of age is properly secured in a belt positioning seat or other child restraint system",
+     "a child who is less than 18 years of age",
+     "is properly secured in a seat belt",
+     "a child who is less than 12 years of age",
+     "is properly secured in the rear seat of a vehicle, if possible."
     ]
    },
    "telefon": {
@@ -2559,6 +2683,23 @@
      "A right turn at a red light is",
      "permitted, after stopping, unless posted otherwise. Vehicles making a right turn on red must",
      "yield to pedestrians and all vehicle traffic."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "1 Mayıs - 1 Ekim arasında metal çivili lastikle araç kullanmak yasaktır (itfaiye araçları ve okul otobüsleri hariç). Ulaştırma Komiseri süreyi uzatabilir veya izin verebilir. İçeri çekilebilen çiviler bu dönemde açılmamalıdır.",
+     "en": "Metal studded tires are banned from May 1 to October 1 (fire department vehicles and school buses exempt). The Transportation Commissioner may extend the season or issue a permit. Retractable studs must not be extended in that period."
+    },
+    "kaynak": {
+     "ad": "Maine Revised Statutes, Title 29-A § 1919",
+     "url": "https://legislature.maine.gov/statutes/29-A/title29-Asec1919.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "from the first day of May to the first day of October, a person may not operate a vehicle with tires having metal studs, wires, spikes or other metal protruding from the tire tread.",
+     "except that the protuberances may not be engaged or extended from the first day of May to the first day of October.",
+     "if the Commissioner of Transportation extends the use period or, in a special case, issues a permit covering stated periods of time for the use of studded tires.",
+     "Subsection 1 does not apply to fire department vehicles or school buses."
     ]
    }
   },
@@ -2796,6 +2937,39 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "Proof of insurance must be in the vehicle at all times and shown to law enforcement upon demand."
+    ]
+   },
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa: ara sokakta 10 mph, şehir ve kasaba yollarında 30, başka belirtilmeyen yerlerde 55 mph. Tabeladaki sınır azami hızdır; 55 ve üstü iki şeritli yolda geçiş yaparken 10 mph artırabilirsiniz.",
+     "en": "Unless signed otherwise: 10 mph in alleys, 30 mph on urban or town roads, 55 mph elsewhere. The posted limit is the maximum; on two-lane highways posted 55 or higher you may add 10 mph while passing."
+    },
+    "kaynak": {
+     "ad": "Minnesota DVS: Driver's Manual (June 2026)",
+     "url": "https://assets.dps.mn.gov/files/dvs/dvs-class-d-drivers-manual-english.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The posted speed limit is the maximum speed allowed on that road. On two-lane highways with a speed limit of 55 mph or higher, you can increase your speed by 10 mph when lawfully passing another vehicle.",
+     "Speed limits under ideal conditions (unless otherwise indicated by signs):",
+     "10 mph — in alleys",
+     "30 mph — on urban or town roads",
+     "55 mph — in all other locations that are not specified in this list"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tam durduktan sonra, yol açıksa kırmızıda sağa dönebilirsiniz; \"No Turn on Red\" tabelası varsa yeşili bekleyin. Tek yönlüden tek yönlüye sola dönüş de koşullu serbest.",
+     "en": "After a complete stop you may turn right on red when the intersection is clear, unless a \"No Turn on Red\" sign is posted. Left on red from a one-way onto a one-way road is allowed under conditions."
+    },
+    "kaynak": {
+     "ad": "Minnesota DVS: Driver's Manual (June 2026)",
+     "url": "https://assets.dps.mn.gov/files/dvs/dvs-class-d-drivers-manual-english.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Right turn on red: After stopping, you may make a right turn when the intersection is clear, if traffic is permitted to travel in that direction. If a “No Turn on Red” sign is posted, you must wait for the light to turn green.",
+     "Left turn on red: If certain conditions are met, you may make a left turn from a one-way road onto a one way cross street while the traffic light is red."
     ]
    }
   },
@@ -3045,6 +3219,123 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "you must STOP COMPLETELY and yield to other traffic and pedestrians. You may NOT turn on red if a sign prohibits you. Before turning right on red you MUST first stop completely"
+    ]
+   }
+  },
+  "MT": {
+   "hiz": {
+    "metin": {
+     "tr": "Eyaletlerarası otoyolda 80 mph (nüfusu 50.000 ve üstü kentsel alanda 65); 10 mil ve daha uzun dört şeritli ulusal yol kesimlerinde gündüz 75, gece 70; diğer yollarda gündüz 70, gece 65; kent bölgesinde 25 mph. Özel hız bölgeleri farklı olabilir.",
+     "en": "Interstates: 80 mph (65 within urbanized areas of 50,000 or more); four-lane national highway sections of 10 miles or more: 75 day, 70 night; other highways: 70 day, 65 night; urban districts: 25 mph. Special speed zones may differ."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-8-303",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0030/0610-0080-0030-0030.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "on an interstate highway outside an urbanized area of 50,000 population or more is 80 miles an hour at all times and the speed limit for vehicles traveling on interstate highways within an urbanized area of 50,000 population or more is 65 miles an hour at all times;",
+     "on any portion of a national highway that is 10 miles or greater that has been expanded to four lanes, and that is not subject to a permanent special speed zone, as provided in 61-8-309 and 61-8-310, is 75 miles an hour during the daytime and 70 miles an hour during the nighttime;",
+     "on any other public highway of this state is 70 miles an hour during the daytime and 65 miles an hour during the nighttime;",
+     "in an urban district is 25 miles an hour."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "Sınır 0,8 g/L (BAC 0,08). 21 yaş altında 0,2 g/L (BAC 0,02).",
+     "en": "The limit is BAC 0.08. Under 21 it is BAC 0.02."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-8-1002",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0100/section_0020/0610-0080-0100-0020.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "a noncommercial vehicle upon the ways of this state open to the public while the person's alcohol concentration, as shown by analysis of the person's blood, breath, oral fluid, or other bodily substance, is 0.08 or more;",
+     "a vehicle within this state when the person is under 21 years of age at the time of the offense while the person's alcohol concentration, as shown by analysis of the person's blood, breath, oral fluid, or other bodily substance, is 0.02 or more;"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Mali sorumluluk sigortası zorunlu. Asgari: bir kişinin yaralanması/ölümü 25.000 USD, iki veya daha fazla kişi için 50.000 USD, mal hasarı 20.000 USD.",
+     "en": "Liability insurance is required. Minimums: USD 25,000 for injury or death of one person, USD 50,000 for two or more, USD 20,000 for property damage."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-6-103",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0060/part_0010/section_0030/0610-0060-0010-0030.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "$25,000 because of bodily injury to or death of one person in any one accident and subject to the limit for one person;",
+     "$50,000 because of bodily injury to or death of two or more persons in any one accident; and",
+     "$20,000 because of injury to or destruction of property of others in any one accident.",
+     "It is unlawful for a person to operate a motor vehicle on ways of this state open to the public as defined in 61-8-102 without a valid policy of liability insurance in effect in an amount not less than that required by 61-6-103"
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "2 yaş altı arkaya dönük koltukta; 2-4 yaş arkaya veya öne dönük, iç kemerli koltukta; 4-8 yaş öne dönük iç kemerli koltukta veya üç noktalı kemerle bağlı yükselticide oturmalı. 9 yaşında ya da yükselticinin boy/kilo sınırını aşınca (hangisi önceyse) yetişkin kemeri kullanılır.",
+     "en": "Under 2: rear-facing seat. Ages 2 to 4: rear or forward-facing harness seat. Ages 4 to 8: forward-facing harness seat or booster with lap-shoulder belt. At 9, or once the booster's height or weight limit is outgrown (whichever is first), use an adult seat belt."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-9-420",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0090/part_0040/section_0200/0610-0090-0040-0200.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "A motor vehicle passenger who is under 2 years of age must be properly restrained in a rear-facing child safety restraint system",
+     "A motor vehicle passenger who is between 2 years of age and up to 4 years of age must be properly restrained in a rear-facing or forward-facing child safety restraint system with an internal harness",
+     "A motor vehicle passenger who is between 4 years of age and up to 8 years of age must be properly restrained in a forward-facing child safety restraint system with an internal harness or a child booster seat that is secured with a vehicle lap-shoulder seat belt",
+     "A motor vehicle passenger who is at least 9 years of age or has outgrown the height or weight limits of a child booster seat as set by the manufacturer, whichever comes first, must be secured with a motor vehicle adult safety belt."
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Sigorta kartını veya sigortacının elektronik belgesini gösterebilen bir cihazı araçta bulundurmak zorunlu.",
+     "en": "You must carry an insurance card, or an electronic device that can display the insurer's proof of insurance, in the vehicle."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-6-302",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0060/part_0030/section_0020/0610-0060-0030-0020.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Each owner or operator of a motor vehicle shall carry in the motor vehicle as proof of compliance with 61-6-301 either:",
+     "an insurance card approved by the department but issued by the insurance carrier to the motor vehicle owner; or",
+     "an electronic device on which an electronic document issued by the insurance carrier showing proof of compliance with 61-6-301 may be displayed."
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Kırmızı ışıkta, tabela yasaklamıyorsa, tam durduktan sonra sağa dönebilirsiniz (tek yönlüden tek yönlüye sola da). Araçlara ve yayalara yol verin.",
+     "en": "On a steady red, unless a sign prohibits it, you may turn right after stopping (or left from a one-way onto a one-way street). Yield to vehicles and pedestrians."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-8-207",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0020/section_0070/0610-0080-0020-0070.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Except when a traffic control device is in place that prohibits a turn, vehicular traffic facing a steady circular red signal may cautiously enter the intersection to turn right or to turn left from a one-way street onto another one-way street after stopping",
+     "the operator of a vehicle shall yield the right-of-way to any vehicle in the intersection",
+     "shall yield the right-of-way to pedestrians within the intersection or within an adjacent crosswalk."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik yalnızca 1 Ekim-31 Mayıs arasında serbest. Kar veya buzda güvenlik için zincir takılabilir; tabelayla zincir veya çekiş ekipmanı zorunlu tutulabilir.",
+     "en": "Studded tires are allowed only from October 1 through May 31. Chains may be used when snow or ice make it necessary, and signs may require chains or traction devices."
+    },
+    "kaynak": {
+     "ad": "Montana Code Annotated 2025 § 61-9-406",
+     "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0090/part_0040/section_0060/0610-0090-0040-0060.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "It is also permissible to use tire chains of reasonable proportions or pneumatic tires, the traction surfaces of which have been embedded with material, such as wood, wire, plastic or metal",
+     "upon a vehicle when required for safety because of snow, ice, or other conditions tending to cause a vehicle to skid.",
+     "the use of pneumatic tires embedded as provided in this section is permitted only between October 1 and May 31 of each year",
+     "The department of transportation may determine at any time that dangerous or unsafe conditions on a highway require particular tires, tire chains, or traction devices"
     ]
    }
   },
@@ -3633,6 +3924,53 @@
      "The law in New Mexico requires all children up to their 7th birthday, regardless of weight, and all children less than 60 pounds, regardless of age, to ride in a child safety seat. The law also states that children ages 7 to 12 must ride in a booster seat until the adult seat belt fits them properly.",
      "All children must remain rear facing until they are at least 1 year of age and 20 pounds."
     ]
+   },
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa: yerleşim ve iş bölgelerinde 30 mph, kamu yollarında 55, kırsal eyaletlerarası otoyolda 75 mph. Hız sınırı tabelalı okul bölgesinde 15 mph.",
+     "en": "Unless posted otherwise: 30 mph in business or residential areas, 55 mph on public highways, 75 mph on rural interstates. 15 mph in a school zone with a posted limit."
+    },
+    "kaynak": {
+     "ad": "New Mexico MVD: Driver Manual",
+     "url": "https://realfile.tax.newmexico.gov/English%20Drivers%20Manualver12.9.26.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "15 mph within a school zone, with a posted speed limit",
+     "30 mph in business or residential areas, unless posted otherwise",
+     "55 mph on public highways, unless posted otherwise",
+     "75 mph on rural interstate highways, unless, posted otherwise"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tam durduktan sonra, güvenliyse ve yasaklayan tabela yoksa kırmızıda sağa dönebilirsiniz. Tek yönlüden tek yönlüye sola dönüş de yasaklanmadıkça serbest.",
+     "en": "After a full stop you may turn right on red if it is safe and no sign prohibits it. You may also turn left from a one-way street into another one-way street unless prohibited."
+    },
+    "kaynak": {
+     "ad": "New Mexico MVD: Driver Manual",
+     "url": "https://realfile.tax.newmexico.gov/English%20Drivers%20Manualver12.9.26.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "If you are turning right, you may turn after coming to a full stop, if it is safe to do so and if there is no sign prohibiting the turn on a red light.",
+     "You may turn right on red unless prohibited. You may also turn left from a one-way street into another one-way street unless prohibited."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "El kitabı yol karlıyken kar lastiği veya zincir kullanmanızı söylüyor. Buzlanmanın yoğun olduğu bazı bölgelerde çivili lastik serbest, birçok bölge veya yolda ise yasak.",
+     "en": "The manual says to use snow tires or chains on snowy roads. Studded tires are allowed in some very icy areas but not in many areas or on certain roads."
+    },
+    "kaynak": {
+     "ad": "New Mexico MVD: Driver Manual",
+     "url": "https://realfile.tax.newmexico.gov/English%20Drivers%20Manualver12.9.26.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Use snow tires or chains when the road has snow on it.",
+     "In some areas where there is a lot of icy weather, special studded tires are allowed. Because these tires can cause road damage, they are not allowed in many areas or on certain roads."
+    ]
    }
   },
   "NV": {
@@ -3964,6 +4302,76 @@
     "kontrol": "2026-12-26",
     "alinti": [
      "This type of suspension happens when a driver under the age of 21, at the time of the traffic offense, was convicted by a court of driving with a blood alcohol concentration (BAC) of .02 percent or more, but less than .08 percent."
+    ]
+   },
+   "hiz": {
+    "metin": {
+     "tr": "Levha yoksa belediye dışında genelde 55 mph; kırsal otoyolda (freeway) 70, sinyalsiz kırsal ekspres yolda ve kentsel otoyollarda 65 mph. Belediye içinde genelde 25 mph, iş bölgesi dışındaki eyalet ve ana yollarda 35, ara sokakta 15 mph. Okul bölgesinde levhalıysa okul giriş çıkış saatlerinde 20 mph.",
+     "en": "Unless posted otherwise: generally 55 mph outside cities and villages, 70 on rural freeways, 65 on rural expressways without signals and urbanized freeways. In municipalities generally 25 mph, 35 on state routes and through highways outside business districts, 15 in alleys. Signed school zones: 20 mph at recess and school opening and closing times."
+    },
+    "kaynak": {
+     "ad": "Ohio Revised Code § 4511.21",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.21"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Twenty miles per hour in school zones during school recess and while children are going to or leaving school during the opening or closing hours, and when twenty miles per hour school speed limit signs are erected",
+     "Twenty-five miles per hour in all other portions of a municipal corporation, except on state routes outside business districts, through highways outside business districts, and alleys;",
+     "Thirty-five miles per hour on all state routes or through highways within municipal corporations outside business districts",
+     "Fifty-five miles per hour on highways outside municipal corporations",
+     "Fifteen miles per hour on all alleys within the municipal corporation;",
+     "Sixty-five miles per hour on all rural expressways without traffic control signals;",
+     "Seventy miles per hour on all rural freeways;",
+     "Sixty-five miles per hour on all portions of freeways or expressways without traffic control signals in urbanized areas."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "4 yaşından küçük veya 40 lb'den hafif çocuk, çocuk güvenlik koltuğunda olmalı. Bunun dışında 8 yaşından küçük ve 4 ft 9 inçten kısa çocuk yükselticide oturmalı. 8-15 yaş arası çocuk koltuk ya da emniyet kemeriyle bağlanmalı.",
+     "en": "A child under 4 or under 40 lb must be in a child restraint. Otherwise, a child under 8 and under 4 ft 9 in must use a booster seat. Ages 8 to 15 must be in a child restraint or seat belt."
+    },
+    "kaynak": {
+     "ad": "Ohio Revised Code § 4511.81",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.81"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "A child who is less than four years of age;",
+     "A child who weighs less than forty pounds.",
+     "When any child who is less than eight years of age and less than four feet nine inches in height, who is not required by division (A) or (B) of this section to be secured in a child restraint system",
+     "properly secured in accordance with the manufacturer's instructions on a booster seat",
+     "When any child who is at least eight years of age but not older than fifteen years of age",
+     "in a child restraint system that meets federal motor vehicle safety standards or in an occupant restraining device"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tam durduktan sonra kırmızıda sağa (tek yönlü yoldan tek yönlü yola sola da) dönebilirsiniz. Yasaklayan bir işaret veya sabit kırmızı ok varsa dönmeyin. Dönüşte STOP levhasındaki kurallar geçerlidir.",
+     "en": "After stopping you may turn right on red (or left from one-way to one-way), unless a sign prohibits it or a steady red arrow is shown. Stop-sign rules apply to the turn."
+    },
+    "kaynak": {
+     "ad": "Ohio Revised Code § 4511.13",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.13"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Except when a traffic control device is in place prohibiting a turn on red or a steady red arrow signal indication is displayed, vehicular traffic facing a steady circular red signal indication is permitted, after stopping, to enter the intersection to turn right, or to turn left from a one-way street into a one-way street. The right to proceed with the turn shall be subject to the provisions that are applicable after making a stop at a stop sign."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik yalnız 1 Kasım - 15 Nisan arasında kullanılabilir; içeri çekilebilen çivili lastik, çiviler kapalıyken her zaman serbesttir. Bu kısıtlama, yolda kar veya buz varken kullanılan zincirleri kapsamaz.",
+     "en": "Studded tires are allowed only November 1 through April 15; retractable studs may be driven retracted any time. The restriction does not apply to tire chains used when there is snow or ice."
+    },
+    "kaynak": {
+     "ad": "Ohio Revised Code § 5589.081",
+     "url": "https://codes.ohio.gov/ohio-revised-code/section-5589.081"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "except during the period extending from the first day of November of each year through the fifteenth day of April of the succeeding year.",
+     "A person may operate a motor vehicle that is equipped with retractable studded tires with the studs retracted at any time of the year",
+     "This section does not apply to the use of tire chains when there is snow or ice on the streets or highways where such chains are being used"
     ]
    }
   },
@@ -4936,6 +5344,20 @@
     "alinti": [
      "right turn on red – turning right when the red signal is on, after stopping behind the intersection guides, unless specifically prohibited to turn"
     ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "El kitabı zinciri en etkili yöntem sayar ve buz ile karın yolda kaldığı yerlerde kullanılmasını önerir. Zincir veya kar lastiği de kaygan yolda normal hızla sürmeye yetmez.",
+     "en": "The handbook calls chains the most effective aid and says to use them where ice and snow remain on the road. Neither chains nor snow tires let you drive at normal speeds on slick pavement."
+    },
+    "kaynak": {
+     "ad": "Texas DPS: Texas Driver Handbook (January 2026)",
+     "url": "https://www.dps.texas.gov/internetforms/forms/dl-7.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Chains are the most effective and should be used where ice and snow remain on the road. One word of caution, neither chains nor snow tires will permit you to drive on slick pavement at normal speeds so don’t get a false feeling of security."
+    ]
    }
   },
   "UT": {
@@ -5182,6 +5604,22 @@
      "You may not turn right on red if signs are posted at the intersection that read “No Turn on Red,” or if a red arrow pointing to the right is displayed.",
      "Right turn on red: You may turn right while the traffic signal displays a red light. Before turning, you must come to a complete stop. Look both ways and yield the right-of-way to pedestrians and other traffic."
     ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik yalnız 15 Ekim - 15 Nisan arasında, 10.000 lb'yi aşmayan araçlarda; çivi en fazla 1/16 inç çıkabilir ve temas yüzeyinin en fazla %3'ünü kaplayabilir. Kar, buz veya kayma riskinde güvenlik için gerektiğinde makul ölçüde zincir kullanılabilir.",
+     "en": "Studded tires are allowed only October 15 to April 15, on vehicles up to 10,000 lb, with studs projecting at most 1/16 in and covering at most 3% of the traction surface. Reasonable tire chains are allowed when needed for safety in snow, ice or skid conditions."
+    },
+    "kaynak": {
+     "ad": "Code of Virginia § 46.2-1044",
+     "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter10/section46.2-1044/"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "to use tire chains of reasonable proportions when required for safety because of snow, ice, or other conditions tending to cause a vehicle to slide or skid.",
+     "use on any vehicle whose gross weight does not exceed 10,000 pounds tires with studs which project no more than one-sixteenth of an inch beyond the tread of the traction surface of the tire when compressed if the studs cover no more than three percent of the traction surface of the tire.",
+     "The use of studded tires shall be permissible only from October 15 to April 15."
+    ]
    }
   },
   "VT": {
@@ -5409,6 +5847,24 @@
     "alinti": [
      "Use snow tires or chains when it’s required.",
      "During winter months, you can improve traction by adding chains to your tires or changing to studded tires."
+    ]
+   },
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa: şehir ve kasaba sokaklarında 25 mph, county yollarında 50, eyalet yollarında 60 mph. Tabela ile otoyollarda 75 mph'e kadar yükseltilebilir; 10.000 lb üstü araçlar ve katar araçlar en fazla 60 mph.",
+     "en": "Unless posted otherwise: 25 mph on city and town streets, 50 on county roads, 60 on state highways. Signs may raise limits up to 75 mph; vehicles over 10,000 lb and vehicle combinations are limited to 60."
+    },
+    "kaynak": {
+     "ad": "Washington State Legislature: RCW 46.61.400, 46.61.410",
+     "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=46.61.400"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "(a) Twenty-five miles per hour on city and town streets;",
+     "(b) Fifty miles per hour on county roads;",
+     "(c) Sixty miles per hour on state highways.",
+     "the secretary may increase the maximum speed limit on any highway or portion thereof to not more than seventy-five miles per hour",
+     "The maximum speed limit for vehicles over ten thousand pounds gross weight and vehicles in combination except auto stages shall not exceed sixty miles per hour"
     ]
    }
   },

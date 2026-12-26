@@ -1,0 +1,876 @@
+{
+ "eyalet": {
+  "AB": {
+   "alkol": {
+    "metin": {
+     "tr": "0,5-0,79 g/L (BAC 0,05-0,079) anında ehliyet askısı ve araç alıkoyma getirir; 0,8 g/L (BAC 0,08) ve üzeri daha ağırdır. Class 7 aday ve Class 5-GDL sürücüler için sıfır tolerans.",
+     "en": "BAC 0.05 to 0.079 brings an immediate licence suspension and vehicle seizure, with harsher penalties at 0.08 or more. Class 7 learners and Class 5-GDL drivers have zero tolerance."
+    },
+    "kaynak": {
+     "ad": "Alberta: Impaired driving penalties",
+     "url": "https://www.alberta.ca/impaired-driving-penalties"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The following WARN penalties occur when your blood alcohol concentration is between 0.05 and 0.079",
+     "an immediate 3-day driver’s licence suspension where you are unable to drive under any circumstances",
+     "a 3-day vehicle seizure",
+     "your blood alcohol concentration is 0.08 or more",
+     "there is zero tolerance for any alcohol and drugs for novice drivers in the Class 7 learner’s licence or a Class 5-GDL licence category."
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Temel araç sigortası (kaza yardımları ve üçüncü şahıs mali sorumluluk) yasal olarak zorunlu. 1 Ocak 2027'den itibaren Care-First sistemine geçiliyor.",
+     "en": "Basic auto insurance (accident benefits and third-party liability) is required by law. Alberta moves to the Care-First model starting January 1, 2027."
+    },
+    "kaynak": {
+     "ad": "Alberta: Automobile insurance",
+     "url": "https://www.alberta.ca/automobile-insurance"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "In Alberta, basic automobile insurance (accident benefits and third-party liability) is required by law.",
+     "Starting January 1, 2027, Alberta’s automobile insurance system will be transitioning to the Care-First model"
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "6 yaşından küçük ve 18 kg veya daha hafif çocuklar çocuk koltuğunda olmalı. 6-15 yaş veya 18 kg üstü çocuk emniyet kemeri takmalı; yükseltici zorunlu değil ama önerilir.",
+     "en": "Children under 6 who weigh 18 kg or less must be in a child safety seat. Ages 6 to 15, or over 18 kg, must wear a seatbelt; booster seats are recommended but not required."
+    },
+    "kaynak": {
+     "ad": "Alberta: Child seats",
+     "url": "https://www.alberta.ca/child-seats"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "By law in Alberta, children under the age of 6 who weigh 18 kg (40 lbs) or less must be in a child safety seat.",
+     "Booster seats are not required by law in Alberta. Drivers must ensure children aged 6 to 15 or who weigh more than 40 lbs wear a seatbelt. However, booster seats are highly recommended"
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken (kırmızı ışıkta beklerken de) elde telefon kullanmak ve mesaj yazmak yasak; ceza 390 CAD ve 3 ceza puanı. Sesle veya tek dokunuşla çalışan eller serbest kullanım serbest.",
+     "en": "Hand-held phone use and texting are banned, even stopped at red lights; the penalty is a $390 fine and 3 demerit points. Voice or one-touch hands-free use is allowed."
+    },
+    "kaynak": {
+     "ad": "Alberta: Distracted driving",
+     "url": "https://www.alberta.ca/distracted-driving"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "It restricts drivers from doing any of the following, even while stopped at red lights:",
+     "using hand-held cell phones",
+     "texting or e-mailing",
+     "The penalty for distracted driving in Alberta is a $390 fine and 3 demerit points.",
+     "the device is not held in the driver’s hand and is activated by voice or a single touch to the device"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela aksini söylemiyorsa kırmızıda durduktan sonra sağa dönebilirsin; yeşil ışığı olan araç ve yayalara yol ver.",
+     "en": "Unless a sign says otherwise, you may turn right on red after stopping, yielding to vehicles and pedestrians facing the green light."
+    },
+    "kaynak": {
+     "ad": "Alberta: Intersection rules",
+     "url": "https://www.alberta.ca/intersection-rules"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless a sign states otherwise, drivers can turn right after stopping, but they must yield the right of way to any vehicles and pedestrians who are facing the green light."
+    ]
+   }
+  },
+  "BC": {
+   "hiz": {
+    "metin": {
+     "tr": "Tabela aksini söylemiyorsa şehir ve kasabalarda 50 km/sa, dışında 80 km/sa; belediyelerde ara sokaklarda en fazla 20 km/sa. Otoyolda tabeladaki sınıra uy.",
+     "en": "Unless a sign says otherwise, 50 km/h within cities and towns, 80 km/h outside them, and at most 20 km/h in municipal lanes and alleys. On highways follow the posted limit."
+    },
+    "kaynak": {
+     "ad": "ICBC: Learn to Drive Smart",
+     "url": "https://www.icbc.com/assets/en/63cHBOAVpOAQGOOMBFhFbL/driver-full.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless a sign tells you otherwise, speed limits are:",
+     "• 50 km/h within cities and towns",
+     "• 80 km/h outside cities and towns",
+     "• 20 km/h is the maximum speed limit in a lane or alleyway",
+     "within municipalities unless otherwise posted."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "0,5 g/L (BAC 0,05) ve üzerinde polis sürüş yasağı verebilir; 0,8 g/L (BAC 0,08) üzeri daha ağırdır. Öğrenci ve acemi (GLP) sürücüler için sınır sıfır.",
+     "en": "Police can prohibit you from driving at BAC 0.05 or more, with tougher consequences over 0.08. Learner and novice (GLP) drivers must be at zero."
+    },
+    "kaynak": {
+     "ad": "B.C. government: Alcohol driving prohibitions; ICBC: Learn to Drive Smart",
+     "url": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/roadsafetybc/prohibitions/alcohol"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "If an approved screening device shows a driver has a blood alcohol content that is equal to or greater than 0.05 police can serve them with a driving prohibition.",
+     "More than 0.08 blood alcohol content, or",
+     "• Zero blood alcohol content — you must not drive after",
+     "consuming any amount of alcohol."
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Temel (Basic) Autoplan sigortasında 200.000 CAD üçüncü şahıs mali sorumluluk teminatı vardır; aracını sigortalatman gerekir.",
+     "en": "You must insure your vehicle; Basic Autoplan includes CAD 200,000 of third-party liability coverage."
+    },
+    "kaynak": {
+     "ad": "ICBC: Autoplan Insurance Guide; Learn to Drive Smart",
+     "url": "https://www.icbc.com/assets/pa/4bYpswFaIjYOKJO2cDlysF/autoplan-insurance-brochure.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "For situations where lawsuits are permitted, Basic insurance provides you with $200,000 worth of",
+     "Third Party Liability coverage in case you are found responsible",
+     "insure your vehicle and drive safely to protect you and other"
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "Bebek en az 1 yaşına ve 9 kg'a kadar arkaya bakan koltukta; sonra en az 18 kg'a kadar üst bağlantı kayışlı öne bakan koltukta. 18 kg üstünde, en az 9 yaşına veya 145 cm'ye (hangisi önceyse) kadar yükseltici zorunlu.",
+     "en": "Rear-facing from birth until at least 1 year and 9 kg, then forward-facing with tether up to at least 18 kg. Over 18 kg a booster is required until at least age 9 or 145 cm, whichever comes first."
+    },
+    "kaynak": {
+     "ad": "ICBC: Learn to Drive Smart",
+     "url": "https://www.icbc.com/assets/en/63cHBOAVpOAQGOOMBFhFbL/driver-full.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "• From birth until at least one year old and 9 kg (20 lbs).",
+     "• Must be over one year old and over 9 kg (20 lbs).",
+     "• Up to at least 18 kg (40 lbs).",
+     "• Always use with a tether strap.",
+     "• Must be over 18 kg (40 lbs).",
+     "• Required until at least nine years old or 145 cm (4’9”),",
+     "whichever comes first."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken (kırmızı ışıkta ve sıkışık trafikte de) telefonu kullanmak, bakmak veya tutmak, mesaj okumak/göndermek ve GPS'i elle ayarlamak yasak. GLP sürücüleri eller serbest cihaz da kullanamaz.",
+     "en": "While driving, even at a red light or in traffic, you may not use, view or hold a phone, read or send texts, or manually program GPS. GLP drivers may not use hands-free devices either."
+    },
+    "kaynak": {
+     "ad": "ICBC: Learn to Drive Smart",
+     "url": "https://www.icbc.com/assets/en/63cHBOAVpOAQGOOMBFhFbL/driver-full.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "• operate, view or hold hand-held cellphones or other",
+     "• send or read emails or texts,",
+     "• manually program or adjust GPS systems while driving. The",
+     "when you are stopped at a red light or in bumper-to-bumper",
+     "GLP drivers are also restricted from operating hands-free"
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Araç kullanırken ehliyetini her zaman yanında bulundur.",
+     "en": "Always carry your driver's licence when driving."
+    },
+    "kaynak": {
+     "ad": "ICBC: Learn to Drive Smart",
+     "url": "https://www.icbc.com/assets/en/63cHBOAVpOAQGOOMBFhFbL/driver-full.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "• always carry your licence when driving"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela yasaklamıyorsa kırmızıda tam durup kavşağın araç, bisiklet ve yayalardan boş olduğundan emin olduktan sonra sağa dönebilirsin.",
+     "en": "Unless a sign prohibits it, you may turn right on a red light after stopping and making sure the intersection is clear of vehicles, cyclists and pedestrians."
+    },
+    "kaynak": {
+     "ad": "ICBC: Learn to Drive Smart",
+     "url": "https://www.icbc.com/assets/en/63cHBOAVpOAQGOOMBFhFbL/driver-full.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "After you have stopped and made sure the intersection is clear",
+     "of all vehicles, cyclists and pedestrians, you may turn right or",
+     "Watch for signs prohibiting you"
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çoğu karayolunda 1 Ekim-30 Nisan arasında kış lastiği veya zincir zorunlu; dağ geçidi ve yoğun kar dışındaki bazı yollarda 31 Mart'ta biter. Güzergah haritalarına bak.",
+     "en": "Winter tires or chains are required on most B.C. routes from October 1 to April 30; on some highways outside mountain passes and heavy-snow areas the rule ends March 31."
+    },
+    "kaynak": {
+     "ad": "B.C. government: Winter tire and chain routes",
+     "url": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Winter tires or chains are required on most routes in British Columbia from October 1 to April 30. For select highways not located through mountain passes and/or high snowfall areas, tire and chain requirements end March 31."
+    ]
+   }
+  },
+  "MB": {
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa en yüksek hız kırsalda 90 km/sa, kentsel alanlarda 50 km/sa. Otoyollarda tabeladaki sınıra uy.",
+     "en": "Unless otherwise posted, the maximum is 90 km/h in rural areas and 50 km/h in urban areas. On highways follow the posted limit."
+    },
+    "kaynak": {
+     "ad": "MPI: Manitoba Driver's Handbook (2026)",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless otherwise posted, the maximum speed limit is 90 km/h in",
+     "rural areas and 50 km/h in urban areas."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "0,5-0,79 g/L (BAC 0,05-0,079) yol kenarında ehliyet askısı getirir; 0,8 g/L (BAC 0,08) ve üzerinde 3 aylık askı uygulanır ve ceza suçudur. Acemi (GDL) sürücülerin kanında alkol ve uyuşturucu bulunamaz.",
+     "en": "BAC 0.05 to 0.079 brings an immediate licence suspension; 0.08 or more means a three-month suspension and is a criminal offence. Novice drivers cannot have any drugs or alcohol in their system."
+    },
+    "kaynak": {
+     "ad": "MPI: Manitoba Driver's Handbook (2026)",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "concentration between .05 and .079, registers a “warn” on an",
+     "Administrative Licence Suspension.",
+     "Licence Suspension if:",
+     "• your blood alcohol concentration is equal to or over .08",
+     "You will receive an immediate three-month Administrative",
+     "• driving with a blood alcohol concentration equal to or over .08;",
+     "Novice drivers cannot have drugs or alcohol in their system."
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Temel Autopac sigortasında 500.000 CAD'e kadar üçüncü şahıs mali sorumluluk teminatı vardır.",
+     "en": "Basic Autopac includes third-party liability coverage of up to CAD 500,000."
+    },
+    "kaynak": {
+     "ad": "MPI: 2026 Guide to Autopac",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/guide-to-autopac.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Basic Autopac is insurance available to every Manitoba",
+     "Basic third-party liability",
+     "insures you against claims others make against you for up to",
+     "$500,000 if your vehicle:"
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "Çocuk 145 cm, 36 kg veya 9 yaşından birine ulaşana kadar yükselticide (küçükler arkaya veya öne bakan araç koltuğunda) oturmalı.",
+     "en": "Children must stay in booster seats (after rear and forward-facing seats) until they are at least 145 cm, 36 kg or nine years old."
+    },
+    "kaynak": {
+     "ad": "MPI: Manitoba Driver's Handbook (2026)",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Provincial law requires children to remain in booster seats until",
+     "they’re at least 145 cm (4’9”), 36 kg (80 lb.) or nine years old.",
+     "Once your child reaches the weight and height limits of their",
+     "forward-facing seat, they can move into a booster seat."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken telefon, akıllı telefon veya tablet gibi elle kullanılan cihazları herhangi bir amaçla kullanmak yasak; ilk ihlalde 3 gün ehliyet askısı ve 672 CAD ceza var.",
+     "en": "Using a hand-operated electronic device for any reason while driving is against the law; a first offence brings a three-day suspension and a $672 fine."
+    },
+    "kaynak": {
+     "ad": "MPI: Manitoba Driver's Handbook (2026)",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "electronic device, such as a cellphone, smartphone or tablet, for",
+     "any reason while driving.",
+     "In Manitoba, it’s against the law",
+     "three-day licence suspension for a first offence",
+     "also result in a $672 fine"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela aksini göstermiyorsa ve araç veya yaya trafiği engel değilse kırmızıda tam durduktan sonra sağa dönebilirsin. Kırmızı yanarken yeşil sol ok varsa sağa dönemezsin.",
+     "en": "Unless a sign shows otherwise or traffic does not permit, you may turn right on red after stopping completely. Never turn right when a green left arrow shows with the red light."
+    },
+    "kaynak": {
+     "ad": "MPI: Manitoba Driver's Handbook (2026)",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless a sign shows",
+     "otherwise or vehicle/pedestrian traffic does not permit,",
+     "you may, after stopping completely, turn right.",
+     "It’s illegal to make a",
+     "right turn at an intersection when a green left-arrow is"
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik 30 Nisan ile 1 Ekim arasında yasak.",
+     "en": "Studded tires are illegal between April 30 and October 1."
+    },
+    "kaynak": {
+     "ad": "MPI: Manitoba Driver's Handbook (2026)",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "• Studded tires are illegal between April 30 and Oct. 1."
+    ]
+   }
+  },
+  "NB": {
+   "malzeme": {
+    "metin": {
+     "tr": "Sigorta kartını (Pink Card) gösterebilmelisin; sigortacın veriyorsa telefondaki elektronik kart da geçerli.",
+     "en": "Be able to show your liability insurance card (Pink Card); an electronic version on a mobile device is accepted."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Approval of Electronic Proof of Automobile Insurance",
+     "url": "https://www2.gnb.ca/content/dam/gnb/Departments/ps-sp/pdf/drivers_vehicles/approval-of-electronic-proof-of-automobile-insurance.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "the Registrar of Motor Vehicles has approved the use of an electronic version of",
+     "the motor vehicle liability insurance card (commonly known as the “Pink Card”).",
+     "driver of a motor vehicle may now show proof of insurance using an electronic mobile device."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik 15 Ekim ile 1 Mayıs arasında serbest.",
+     "en": "Studded tires are allowed between October 15 and May 1."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Winter Driving Safety",
+     "url": "https://www2.gnb.ca/content/gnb/en/departments/public-safety/community_safety/content/drivers_vehicles/content/winter_driving_safety.html"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "In New Brunswick, you are allowed to have studded tires between October 15th and May 1st."
+    ]
+   }
+  },
+  "NL": {
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa: Trans-Canada'nın asfalt kesimlerinde 100 km/sa, diğer asfalt karayollarında 80, çakıl yollarda 60, yerleşimlerden geçerken ve işaretsiz okul bölgelerinde 50 km/sa.",
+     "en": "With no posted sign: 100 km/h on paved Trans-Canada Highway, 80 on other paved highways, 60 on gravel roads, and 50 through communities and in unmarked school zones."
+    },
+    "kaynak": {
+     "ad": "Newfoundland and Labrador: Driver's Handbook",
+     "url": "https://www.gov.nl.ca/motorregistration/files/drivers-driversandvehicles-driverlicensing-road-users-guide.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "In the event there is no visibly posted sign, the speed limit is 100 km/h",
+     "on paved portions of the Trans-Canada Highway, 80 km/h on other",
+     "paved highways, 60 km/h on gravel roads, 50 km/h through communities",
+     "and 50km/h in unmarked school zones, unless otherwise stated."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "Tam ehliyetli (Class 5) sürücüler için 0,5 g/L (BAC 0,05) ve üzeri yasak. Aday veya 22 yaş altı deneyimsiz sürücüler ve refakatçi sürücü sıfır BAC olmalı.",
+     "en": "Fully licensed (Class 5) drivers may not drive at BAC 0.05 or more. Learners or inexperienced drivers under 22, and accompanying drivers, must be at zero."
+    },
+    "kaynak": {
+     "ad": "Newfoundland and Labrador: Driver's Handbook",
+     "url": "https://www.gov.nl.ca/motorregistration/files/drivers-driversandvehicles-driverlicensing-road-users-guide.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "If you are a learner or inexperienced driver under 22 years of age or an",
+     "accompanying driver, you must maintain a zero BAC.",
+     "it is illegal for fully licensed drivers (Class 5)",
+     "to operate a vehicle with a BAC of 0.05 or more."
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Zorunlu sigorta: üçüncü şahıs mali sorumluluk en az 200.000 CAD (faiz ve masraflar hariç).",
+     "en": "Insurance is mandatory, with at least CAD 200,000 of third-party liability, exclusive of interest and costs."
+    },
+    "kaynak": {
+     "ad": "NL Board of Commissioners of Public Utilities: Automobile Insurance Review (2019)",
+     "url": "https://www.gov.nl.ca/gs/files/insurance-pdf-auto-ins-review-01-29-2019.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Drivers in Newfoundland and Labrador are required by law to carry a minimum amount of Third",
+     "Party Liability coverage of $200,000, exclusive of interest and costs."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "9 kg'a kadar arkaya bakan koltuk, 9-18 kg arası üst kayışlı öne bakan koltuk. 18-37 kg ve 145 cm veya daha kısa çocuklar onaylı yükselticide oturmalı.",
+     "en": "Rear-facing seat up to 9 kg, then a tethered forward-facing seat from 9 to 18 kg. Children of 18 to 37 kg and 145 cm or less must use an approved booster."
+    },
+    "kaynak": {
+     "ad": "Newfoundland and Labrador: Driver's Handbook",
+     "url": "https://www.gov.nl.ca/motorregistration/files/drivers-driversandvehicles-driverlicensing-road-users-guide.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Infants up to nine kilograms (20 pounds) must be properly restrained in",
+     "a correctly installed infant carrier that faces the rear of the vehicle.",
+     "Children between nine and 18 kilograms (20-40 pounds) must be",
+     "properly restrained in a forward-facing car seat",
+     "strap properly installed.",
+     "Children who weigh between 18 and 37 kilograms (40 to 80 pounds) and",
+     "are 145 cm (4’ 9”) or less must be secured in an approved booster seat."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken cep telefonu veya elde tutulan başka bir elektronik cihaz kullanmak yasak.",
+     "en": "Driving while using a mobile phone or any other hand-held electronic device is illegal."
+    },
+    "kaynak": {
+     "ad": "Government of NL: Back to School Road Safety Reminder (2019)",
+     "url": "https://www.gov.nl.ca/releases/2019/servicenl/0829n04/"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "driving while using a mobile phone or any other hand-held electronic device is illegal"
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Sigorta belgesi her zaman araçta bulunmalı.",
+     "en": "Proof of insurance must be kept in the vehicle at all times."
+    },
+    "kaynak": {
+     "ad": "Newfoundland and Labrador: Driver's Handbook",
+     "url": "https://www.gov.nl.ca/motorregistration/files/drivers-driversandvehicles-driverlicensing-road-users-guide.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Proof of insurance must",
+     "be kept in the vehicle at all times."
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela yasaklamıyorsa kırmızıda tam durup yayalara ve diğer trafiğe yol verdikten sonra sağa dönebilirsin.",
+     "en": "Unless a sign prohibits it, you may turn right on red after a complete stop and yielding to pedestrians and other traffic."
+    },
+    "kaynak": {
+     "ad": "Newfoundland and Labrador: Driver's Handbook",
+     "url": "https://www.gov.nl.ca/motorregistration/files/drivers-driversandvehicles-driverlicensing-road-users-guide.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "You may make a right turn providing you come to a",
+     "complete stop and yield right-of-way to pedestrians and",
+     "other traffic before proceeding (unless a sign prohibits you",
+     "from doing so)."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Metal çivili lastik 1 Mayıs - 31 Ekim arasında kullanılamaz (Bakan farklı belirlemedikçe).",
+     "en": "Tires with metal studs may not be used between May 1 and October 31, unless the Minister prescribes otherwise."
+    },
+    "kaynak": {
+     "ad": "Newfoundland and Labrador: Driver's Handbook",
+     "url": "https://www.gov.nl.ca/motorregistration/files/drivers-driversandvehicles-driverlicensing-road-users-guide.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "No tires with metal studs may be used between May 1 and October 31, or as",
+     "otherwise prescribed by the Minister."
+    ]
+   }
+  },
+  "NS": {
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa hız sınırı 80 km/sa, yerleşim (kentsel) alanlarında ve parklarda 50 km/sa. Otoyollarda tabeladaki sınıra uy.",
+     "en": "Where no sign is posted, the limit is 80 km/h, and 50 km/h in urban areas and public parks. On highways follow the posted limit."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Using the Road Regulations (N.S. Reg. 230/2026)",
+     "url": "https://novascotia.ca/just/regulations/regs/2026-230.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Except as provided in subsection (3), the speed limit is 80 km/h.",
+     "The speed limit is 50 km/h in any of the following areas:",
+     "an urban area;",
+     "a public park;"
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "Yasal ceza sınırı 0,8 g/L (BAC 0,08); 0,5 ile 0,8 g/L (BAC 0,05-0,08) arasında ehliyet askıya alınır. Aday, yeni ve acemi sürücüler için sınır sıfır.",
+     "en": "The criminal limit is BAC 0.08, and licence suspensions apply from BAC 0.05 to 0.08. Learners, newly licensed and other novice drivers must be at zero."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Low BAC Q&A; Driver's Licence Regulations (N.S. Reg. 226/2026)",
+     "url": "https://novascotia.ca/tran/roadsafety/lowbacq&a.asp"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "You may be charged criminally with impaired driving or driving with a BAC over .08",
+     "between .05 - .08 is a step in the right direction towards fighting impaired driving.",
+     "In Canada, the legal limit is 80 milligrams of alcohol per 100 millilitres of blood (or 80mg%...or simply \"80\"). In Nova Scotia, suspensions are issued between 50 & 80.",
+     "the concentration of alcohol in their blood exceeds 0 mg of alcohol in 100 ml of blood; or"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Zorunlu üçüncü şahıs mali sorumluluk sigortası: bir kaza için en az 500.000 CAD.",
+     "en": "Third-party liability insurance is mandatory, with a minimum of CAD 500,000 for any one accident."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Auto Insurance Discussion Paper (2022)",
+     "url": "https://novascotia.ca/automobile-insurance-review-engagement/docs/auto-insurance-discussion-paper-en.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The minimum coverage in Nova Scotia is $500,000 for any one accident."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "Çocuk 2 yaşına kadar (veya 10 kg altındaysa) arkaya bakan koltukta, en az 4 yaşına kadar 5 noktalı kemerli koltukta olmalı. 4-8 yaşında, en az 18 kg ve 145 cm altındaki çocuk yükseltici kullanır.",
+     "en": "Children ride rear-facing until at least 2 (or while under 10 kg) and in a 5-point harness seat until at least 4. A child aged 4 to 8 who weighs at least 18 kg and is under 145 cm uses a booster."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Changes to traffic safety legislation",
+     "url": "https://novascotia.ca/changes-to-traffic-safety-legislation/"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "child who is younger than 2 years old",
+     "a child of any age whose weight is less than 10kg (22lb)",
+     "they are at least 4 years old, but younger than 9 years old",
+     "they weigh at least 18kg",
+     "they have a standing height of less than 145cm",
+     "Based on the above definitions, children must remain in a rear-facing child restraint until at least 2 years old and children must remain in a child restraint with a 5-point harness until at least 4 years old."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Araç kullanırken elde cihaz kullanmak, tutmak veya kurcalamak yasak. GPS de yalnız eller serbest modda kullanılabilir.",
+     "en": "You may not use, hold or manipulate a hand-held device while driving. GPS may only be used in hands-free mode."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Summary Offence Ticket Booklet (Traffic Safety Act)",
+     "url": "https://novascotia.ca/just/regulations/sots/nssotbooklet.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Driving vehicle while using, holding or manipulating hand-held device",
+     "Driving vehicle while using global positioning device not in hands-"
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Araç kullanırken sigorta belgeni yanında bulundur.",
+     "en": "Carry your proof of insurance when driving."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Summary Offence Ticket Booklet (Traffic Safety Act s.151)",
+     "url": "https://novascotia.ca/just/regulations/sots/nssotbooklet.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Driving vehicle without proof of insurance"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela yasaklamıyorsa kırmızıda tam durduktan sonra, kavşaktaki trafiğe ve yaya geçidindeki yayalara yol vererek sağa dönebilirsin.",
+     "en": "Unless a sign prohibits it, you may turn right on a red light after a full stop, yielding to traffic and to pedestrians in the crosswalk."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Using the Road Regulations (N.S. Reg. 230/2026)",
+     "url": "https://novascotia.ca/just/regulations/regs/2026-230.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless prohibited by a traffic control device, a driver facing a steady red ball traffic signal may enter the intersection and proceed to make the following turns in accordance with subsection (4):",
+     "at any intersection, a right turn;",
+     "stop as required by subsections (1) and (2);",
+     "traffic in or approaching the intersection, and so close that it constitutes an immediate hazard, and",
+     "pedestrians lawfully crossing in a crosswalk;"
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik yalnız 15 Ekim ile 31 Mayıs arasında kullanılabilir. Kar, buz veya yol koşulları gerektiriyorsa makul boyutta lastik zinciri takılabilir.",
+     "en": "Studded tires are allowed only from October 15 to May 31. Tire chains of reasonable size may be used when snow, ice or road conditions require them."
+    },
+    "kaynak": {
+     "ad": "Nova Scotia: Using the Road Regulations (N.S. Reg. 230/2026)",
+     "url": "https://novascotia.ca/just/regulations/regs/2026-230.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "a motor vehicle equipped with studded tires driven on a highway between October 15 in any year and May 31 in the following year;",
+     "a vehicle equipped with tire chains of reasonable proportions required for safety because of snow, ice or other road conditions present that tend to cause a vehicle to slide or skid."
+    ]
+   }
+  },
+  "ON": {
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa en yüksek hız şehir, kasaba ve köylerde 50 km/sa, diğer yerlerde 80 km/sa. Otoyolda tabeladaki sınıra uy.",
+     "en": "Where no limit is posted, the maximum is 50 km/h in cities, towns and villages and 80 km/h elsewhere. On freeways follow the posted limit."
+    },
+    "kaynak": {
+     "ad": "Ontario MTO: Driver's Handbook",
+     "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/driving-along"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Where there are no posted speed limits, the maximum speed is 50 km/h in cities, towns and villages, and 80 km/h elsewhere."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "0,8 g/L (BAC 0,08) ve üzeri suçtur; 0,5-0,79 g/L (BAC 0,05-0,079) uyarı aralığında da yaptırım vardır. 21 yaş ve altındakiler ile G1, G2, M1, M2 ehliyetliler için sınır sıfır.",
+     "en": "You can be charged at BAC 0.08 or more, and face penalties in the warn range of 0.05 to 0.079. Drivers 21 and under, and G1, G2, M1 or M2 holders, must have zero alcohol."
+    },
+    "kaynak": {
+     "ad": "Ontario: Impaired driving",
+     "url": "https://www.ontario.ca/page/impaired-driving"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "You can face charges if your blood alcohol concentration is 0.08 or more, or if you are in the warn range (blood alcohol concentration between 0.05 and 0.079).",
+     "you cannot have any alcohol in your system if you are:",
+     "age 21 or under",
+     "a driver of any age who holds a G1, G2, M1, or M2 licence"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Üçüncü şahıs mali sorumluluk sigortası zorunlu: en az 200.000 CAD.",
+     "en": "Third-party liability insurance is mandatory, at least CAD 200,000."
+    },
+    "kaynak": {
+     "ad": "Ontario: Register and insure a vehicle",
+     "url": "https://www.ontario.ca/page/register-and-insure-vehicle-ontario"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "All vehicles must be insured for third-party liability for at least $200,000."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "9 kg'a kadar arkaya bakan koltuk, 9-18 kg öne bakan koltuk (üretici izin verirse arkaya bakan). 8 yaş altı, 18-36 kg ve 145 cm altı yükseltici; 8 yaş, 36 kg veya 145 cm'den birine ulaşınca emniyet kemeri yeterli.",
+     "en": "Rear-facing seat up to 9 kg, forward-facing (or rear-facing if the maker allows) at 9 to 18 kg. Booster for under 8, 18 to 36 kg and under 145 cm; a seatbelt alone is allowed on reaching 8 years, 36 kg or 145 cm."
+    },
+    "kaynak": {
+     "ad": "Ontario: Choosing a child car seat",
+     "url": "https://www.ontario.ca/page/choosing-child-car-seat"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Rear-facing child car seat",
+     "Up to 9 kg (20 lb)",
+     "9-18 kg (20-40 lb)",
+     "Under the age of 8",
+     "18-36 kg (40-80 lb)",
+     "Under 145 cm (4 ft 9 in) tall",
+     "Your child can use a seatbelt alone when they reach any of the following milestones:",
+     "turns 8 years old",
+     "weighs 36 kg (80 lb)",
+     "reaches a height of 145 cm (4 ft 9 in) or more"
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken telefonu veya başka bir elde cihazı tutmak bile yasak; yalnız ambulans, polis veya itfaiye acil çağrısı için dokunabilirsin. Eller serbest kullanım serbest.",
+     "en": "Simply holding a phone or other device while driving is illegal; you may only touch it to call emergency services. Hands-free use is allowed."
+    },
+    "kaynak": {
+     "ad": "Ontario: Distracted driving",
+     "url": "https://www.ontario.ca/page/distracted-driving"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "In fact, simply holding a phone or other device while driving is against the law.",
+     "you can only touch a device to call ambulance, police or fire department emergency services",
+     "You are allowed to use hands-free wireless communications devices with an earpiece, lapel button or Bluetooth."
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Sürerken o araca ait sigorta kartını (pink slip) yanında bulundur. Polis isterse ehliyetini, araç ruhsatını (veya kopyasını) ve sigortayı hemen göstermelisin.",
+     "en": "Carry the insurance card (pink slip) for the vehicle you drive. On police request you must immediately hand over your licence, vehicle permit (or a copy) and insurance."
+    },
+    "kaynak": {
+     "ad": "Ontario: Register and insure a vehicle; MTO Driver's Handbook",
+     "url": "https://www.ontario.ca/page/register-and-insure-vehicle-ontario"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "When driving your own or someone else’s vehicle, you must carry the “pink slip” (liability insurance card) for that particular vehicle.",
+     "You must immediately, upon the police officer’s request, surrender your driver’s licence, vehicle permit (or copy) and insurance."
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela yasaklamıyorsa tam durup yol boşalınca kırmızıda sağa dönebilirsin.",
+     "en": "Unless a sign says otherwise, you may turn right on red after a complete stop, once the way is clear."
+    },
+    "kaynak": {
+     "ad": "Ontario MTO: Driver's Handbook, Traffic lights",
+     "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Unless a sign tells you not to, you may turn right on a red light only after coming to a complete stop and waiting until the way is clear."
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Çivili lastik Kuzey Ontario'da kayıtlı araçlarda serbest; Güney Ontario'da, il dışından gelen ziyaretçiler ve Kuzey Ontario sakinleri hariç yasak. Kış lastiği takacaksan dördünü birden tak.",
+     "en": "Studded tires are allowed on vehicles registered in Northern Ontario, and are banned in Southern Ontario except for out-of-province visitors and Northern Ontario residents. If you use winter tires, fit all four."
+    },
+    "kaynak": {
+     "ad": "Ontario: Winter driving",
+     "url": "https://www.ontario.ca/page/winter-driving"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "are allowed on vehicles registered in Northern Ontario",
+     "are not allowed in Southern Ontario, unless you’re visiting from out-of-province or a resident of Northern Ontario",
+     "Be sure to install four winter tires"
+    ]
+   }
+  },
+  "SK": {
+   "hiz": {
+    "metin": {
+     "tr": "Tabela yoksa hız sınırı 80 km/sa. Kasaba ve şehirlerde girişteki tabela, aksi belirtilmedikçe tüm yerleşim için geçerli.",
+     "en": "Without signs, the limit is 80 km/h. In towns and cities the limit posted at the entrance applies everywhere inside unless otherwise posted."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook (07/2026)",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "In the absence of signs, the speed limit is 80 km/h. Most urban",
+     "centres post speed limit signs at the entrances to the town or city. Those",
+     "speed limits apply to all locations within community boundaries, unless",
+     "otherwise posted."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "Deneyimli sürücüler (22 yaş ve üstü, GDL dışı) 0,4 g/L (BAC 0,04) üzerinden 0,8 g/L'ye (BAC 0,08) kadar ehliyetini kaybeder. 21 yaş ve altı yeni sürücüler için sıfır tolerans var.",
+     "en": "Experienced drivers (22 and over, not in GDL) lose their licence above BAC 0.04 up to 0.08. New drivers, including those 21 and under, face zero tolerance."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook (07/2026)",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Experienced drivers (any driver age 22 years and over that is not in the GDL",
+     "Content (BAC) level exceeding .04 to .08 and/or are impaired by drugs will",
+     "lose their licence and face other consequences",
+     "There is zero tolerance for alcohol for new drivers",
+     "New drivers are:",
+     "• 21 years of age and under"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Plaka sigortası 200.000 CAD sorumluluk teminatı sağlar; asgari tutar budur.",
+     "en": "Plate insurance provides up to CAD 200,000 in liability coverage, which is the minimum."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook (07/2026)",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Plate insurance provides up to $200,000 in liability coverage.",
+     "it increases your liability from the minimum $200,000."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "7 yaşından küçük çocuklar boy, kilo ve yaşlarına uygun onaylı araç koltuğu veya yükselticide, arka koltukta oturmalı. Tek başına emniyet kemeri genelde 7 yaş ve 36 kg üstünde yeterli olur.",
+     "en": "Children under seven must be in an approved car or booster seat suited to their size and age, in the back seat. A seatbelt alone is usually enough from age seven and over 36 kg."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook (07/2026)",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "In Saskatchewan, children under seven years old must be properly fitted into",
+     "correctly installed and approved car seats or booster seats for their size,",
+     "These seats belong in the back seat",
+     "until they are large enough and old enough, which is usually age seven and",
+     "when they weigh more than 36 kg (80 lb.)."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Elde telefon tutmak, bakmak veya kullanmak yasak. Deneyimli sürücüler sesli komutlu veya tek dokunuşlu, sabitlenmiş eller serbest telefon kullanabilir; GLP sürücüleri hiç kullanamaz.",
+     "en": "Holding, viewing or manipulating a hand-held phone is prohibited. Experienced drivers may use a mounted hands-free phone by voice or one touch; GDL drivers may not."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook (07/2026)",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Holding, viewing or manipulating a hand-held cellphone or mobile device is",
+     "prohibited in Saskatchewan. Experienced drivers, who are no longer in the",
+     "GDL, can use hands-free cellphones if they’re activated with voice commands",
+     "or one-touch, and are dashboard, visor or cradle mounted.",
+     "Note: Hands-free cellphone or mobile devices are prohibited for drivers in the"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Tabela yasaklamıyorsa kırmızıda durup yayalara ve kavşaktan geçen araçlara yol verdikten sonra sağa dönebilirsin.",
+     "en": "Unless a sign prohibits it, you may turn right on a red light after stopping and yielding to pedestrians and vehicles in the intersection."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook (07/2026)",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "making a right turn at an",
+     "intersection (where there’s",
+     "no sign prohibiting it), stop",
+     "and yield the right of way to",
+     "pedestrians and any other",
+     "vehicles travelling through"
+    ]
+   }
+  }
+ }
+}

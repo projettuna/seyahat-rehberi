@@ -87,6 +87,8 @@ for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
 T = tum(T)
 for l in D11: assert not T[l]['u'].keys() & BM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(BM.U[l])
 for l in D11: T[l]['u']['syok'] = SM.SYOK[l]
+import yol_eyalet as EY
+for l in D11: assert not T[l]['u'].keys() & EY.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(EY.U[l])
 if SOK:
     for l in D11: T[l]['u'].update({k: v for k, v in SM.U[l].items() if k not in ('s_kos2',)}); T[l]['f']['giz'] = BM.giz(l, SM.GIZ[l]); T[l]['sss'].append(SM.SSS[l])
 if TRF:
@@ -193,7 +195,7 @@ def ulke(l, c):
             o['mzk'] = kk(l, x['kaynak'], x.get('kontrol', G))
             for m in (x.get('araba') or []) + (x.get('moto') or []): assert m['id'] in T['tr']['u']['mzl'], (c, m['id'])
         x = d.get('alkol')
-        if x and x.get('genel') is not None: o['al'] = {k: v for k, v in dict(b=x['birim'], g=x['genel'], y=x.get('yeni'), m=x.get('moto'), t=t(x.get('metin')), k=kk(l, x['kaynak'], x.get('kontrol', G))).items() if v is not None}
+        if x and (x.get('genel') is not None or x.get('eyalete_gore')): o['al'] = {k: v for k, v in dict(b=x['birim'], g=x.get('genel'), y=x.get('yeni'), m=x.get('moto'), t=t(x.get('metin')), k=kk(l, x['kaynak'], x.get('kontrol', G))).items() if v is not None}
         for a, b in (('kis', 'ks'), ('bolge', 'bo')):
             if d.get(a) and d[a].get('metin'): o[b] = dict(t=t(d[a]['metin']), k=kk(l, d[a]['kaynak'], d[a].get('kontrol', G)))
         o['tz'] = [{k: v for k, v in dict(i=x['id'], s=t(x.get('sehir')), t=t(x['metin']), c=t(x.get('ceza')) if isinstance(x.get('ceza'), dict) else x.get('ceza'), al=x.get('al'), bas=x.get('bas'), bit=x.get('bit'), k=kk(l, x['kaynak'], x.get('kontrol', G))).items() if v} for x in d.get('tuzak', [])]
@@ -284,6 +286,8 @@ for l in D11:
     kv = V.pop('kv'); V = {**kaynaklar(l, V), 'kv': kv, 'kn': {a: kad(l, a) for a in ANLIK if kad(l, a) != a}}
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
+
+EY.yaz(R, D11)
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()

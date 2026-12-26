@@ -27,16 +27,16 @@
  },
  "alkol": {
   "birim": "g/l",
-  "genel": 0.5,
   "metin": {
-   "tr": "Sınır Utah'ta 0,5; öteki bütün eyaletlerde, Washington DC'de ve Porto Riko'da 0,8 g/L (BAC 0,08).",
-   "en": "The limit is 0.5 in Utah; in all other states, Washington DC and Puerto Rico it is 0.8 g/L (BAC 0.08)."
+   "tr": "Alkol sınırı eyalete göre değişir: Utah'ta 0,5 g/L; öteki eyaletlerde ve Washington DC'de 0,8 g/L (BAC 0,08).",
+   "en": "The alcohol limit depends on the state: 0.5 g/L in Utah; 0.8 g/L (BAC 0.08) in the other states and Washington DC."
   },
   "kaynak": {
    "ad": "NHTSA: Drunk Driving",
    "url": "https://www.nhtsa.gov/risky-driving/drunk-driving"
   },
-  "kontrol": "2026-12-25"
+  "kontrol": "2026-12-25",
+  "eyalete_gore": true
  },
  "tuzak": [
   {

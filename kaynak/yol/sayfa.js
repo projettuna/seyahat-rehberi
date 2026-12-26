@@ -46,9 +46,10 @@ let SH=[];
 // yerin ağdaki düğümü: bölge dosyası (karoYukle) sonradan inerse yeniden bulunur
 const dugum=f=>{let n,k=-1;return()=>{if(k!==(A.kn||0)){k=A.kn||0;n=f()}return n}};
 const adlar=s=>[s[4]].concat(s[3]).reduce((l,x)=>l.concat(x,/\(/.test(x)?[x.replace(/ \(.*/,""),x.replace(/.*\(|\).*/g,"")]:[]),[]);
+const TAKMA={"ES|Tenerife":["Santa Cruz de Tenerife"],"ES|La Palma":["Santa Cruz de La Palma"]};
 function sehirler(){SH=A.s.map((s,k)=>({k:k,u:A.u[s[0]],get n(){const y=A.yr&&A.yr["-9999,"+k];return y?y[0]:s[1]},ad:s[3][DI]||s[4],en:s[4],uz:s[2],sa:" "+nrm([s[4]].concat(s[3]).join(" ")),ua:" "+nrm(ad(A.u[s[0]])),na:[s[4]].concat(s[3]).map(nrm)}));
  // ada.json'daki adalar, Monako ve Kıbrıs şehirleri: yola ancak seçilince bağlanır
- (A.as||[]).forEach((s,i)=>{const c=A.u[s[0]],g=dugum(()=>bagla(A,s[1],s[2],c));SH.push({k:A.s.length+i,u:c,get n(){return g()},ad:s[3][DI]||s[4],en:s[4],uz:1,sa:" "+nrm(adlar(s).join(" ")),ua:" "+nrm(ad(c)),na:adlar(s).map(nrm),anahtar:c+"|"+s[4]})})}
+ (A.as||[]).forEach((s,i)=>{const c=A.u[s[0]],g=dugum(()=>bagla(A,s[1],s[2],c)),al=adlar(s).concat(TAKMA[c+"|"+s[4]]||[]);SH.push({k:A.s.length+i,u:c,get n(){return g()},ad:s[3][DI]||s[4],en:s[4],uz:1,sa:" "+nrm(al.join(" ")),ua:" "+nrm(ad(c)),na:al.map(nrm),anahtar:c+"|"+s[4]})})}
 // listedeki ilçe ya da kasabanın anahtarı kendini taşır: ÜLKE@x,y,ad,bölge[,vx,vy]; böylece kayıtlı yol liste yüklenmeden açılır
 const yBel={},bolge=(u,b)=>{if(!b)return"";const q=nrm(b),s=SH.find(x=>x.u===u&&x.na.indexOf(q)>=0);return s?s.ad.replace(/ \(.*/,""):b};
 function sBul(k){if(String(k).indexOf("@")<0)return SH.find(x=>x.anahtar===k);if(k in yBel)return yBel[k]||undefined;const m=String(k).match(/^(KKTC|[A-Z]{2})@(-?\d{1,5}(?:\.\d)?),(-?\d{1,5}(?:\.\d)?),([^,<>]{1,80}),([^,<>]{0,60})(?:,(-?\d{1,5}),(-?\d{1,5}))?$/),q=m&&A.u.indexOf(m[1])>0?yakinYol(A,+(m[6]||m[2]),+(m[7]||m[3]),m[1]):null,g=q&&q.km<=(m[6]?3:110)?dugum(()=>bagla(A,+m[2],+m[3],m[1],m[6]?[+m[6],+m[7]]:null)):0;
@@ -89,7 +90,11 @@ function yerAra(ham){if(!P)return[];ham=ham.trim();const w=[];ham.replace(/[^\s,
  return Object.values(o).sort((x,y)=>y.c-x.c||(x.a<y.a?-1:1)).slice(0,14)}
 // öneriler: tek sözcükte önce büyük şehirler, sonra ilçe ve kasabalar; açık adreste en iyi eşleşen yer
 function oneriler(v){const h=oner(v).map(s=>({s:s,so:""})),q=nrm(v.replace(/[،;/]/g," ")),yh=yerAra(v),tm=x=>q.indexOf(" ")>0&&x.p.ara===q&&!x.so,tv=yh.filter(tm),y=tv.concat(yh.filter(x=>!tm(x)&&!(tv.length&&x.so))),coz=x=>{const s=x.p.s||sBul(x.a);return s?{s:s,so:x.so}:null},g={},top=[],k=l=>l.forEach(x=>{if(x&&!g[x.s.anahtar]&&top.length<6){g[x.s.anahtar]=1;top.push(x)}});
- k(h.filter(x=>x.s.na.indexOf(q)>=0));for(const x of y){if(top.length>=6)break;if(x.so||x.c>90||tm(x)||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!y.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of y){if(top.length>=6)break;k([coz(x)])}return top}
+ k(h.filter(x=>x.s.na.indexOf(q)>=0));
+ // iki sözcüklü ad yazılırken ("Nova Gor", "La Spez") ilk sözcük köy, kalanı sokak sanılmasın: yazılanın tamamıyla başlayan adlar önce gelir, önce büyük şehirler
+ let bas=0;const son=q.slice(q.lastIndexOf(" ")+1);
+ if(q.indexOf(" ")>0&&!SOKAK.test(son)){k(y.filter(tm).map(coz));const sh=SH.filter(s=>s.na.some(n=>n.startsWith(q))).sort((a,b)=>a.k-b.k/* liste nüfus sırasındadır */),yr=y.filter(x=>!x.so&&x.p.ara.startsWith(q)).sort((a,b)=>b.p.b-a.p.b);bas=sh.length+yr.length;k(sh.map(s=>({s:s,so:""})));for(const x of yr){if(top.length>=6)break;k([coz(x)])}}
+ const yk=bas?y.filter(x=>!x.so):y;for(const x of yk){if(top.length>=6)break;if(x.so||x.c>90||tm(x)||x.p.ara===q&&x.p.b>(q.length>2?1:3))k([coz(x)])}if(!yk.some(x=>x.c>40&&(x.so||x.c>90)))k(h);for(const x of yk){if(top.length>=6)break;k([coz(x)])}return top}
 // tek kutu: yerler ve (açıksa) sokaklar aynı listede çıkar. Yazıda yer adından başka sözcük varsa sokaklar üstte durur
 const PIN=`<svg class="ym-by ym-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 function kutu(id,al){const g=$(id),l=$(id+"-l");let sec=-1,o=[],sk=[],ara=0,no=0,z=0,ipu=0;
@@ -379,5 +384,6 @@ Promise.all(DOSYA.map((x,i)=>{const y=fetch(x).then(r=>{if(!r.ok)throw 0;return 
   let g="";try{g=localStorage.getItem("vt-yol-net")||""}catch(x){}if(S.git&&hazir===2&&navigator.onLine!==false&&g!==yerelGun()){R=R||rotaKur();kaydet()}})
 }).catch(()=>{$("ym-yuk").textContent=U.hata});
 if(!E[S.t]||S.t==="a"||S.t==="k"||!SRV&&S.t==="g")S.t="o";
-window.vtYol={durum:()=>({S:S,R:R,hazir:hazir})};
+// yalnız testler için: kutuya yazılınca çıkacak öneriler ve listedeki şehirlerin adları
+window.vtYol={durum:()=>({S:S,R:R,hazir:hazir}),ara:v=>oneriler(v).map(x=>({a:x.s.anahtar,so:x.so,ad:x.s.ad})),hazirAra:()=>yerYukle(),sehirler:()=>SH.map(s=>({a:s.anahtar,na:s.na}))};
 })();

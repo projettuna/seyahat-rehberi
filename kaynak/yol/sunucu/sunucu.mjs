@@ -45,8 +45,9 @@ async function oyla(env, i, h, v) {
 // Sokak önerisi ve adresin yeri: TomTom Orbis (Suggest v3, Geocode v2). Anahtar yalnız burada, gizli değer TOMTOM; yoksa özellik kapalıdır (404 "kapali").
 // TomTom'a yalnız yazılan sokak ve seçilen yerin merkezi gider, ziyaretçinin IP adresi gitmez. Yanıt hiçbir yere yazılmaz: TomTom şartı 11.4 saklamayı yasaklar
 const DIL = {tr: "tr-TR", en: "en-GB", de: "de-DE", fr: "fr-FR", nl: "nl-NL", es: "es-ES", it: "it-IT", ru: "ru-RU", ar: "ar", zh: "zh-CN", ja: "ja-JP"}, CAP = 40000;
-// Yoldayız yol ağındaki ülkeler; sokak yalnız bunlarda aranır
-const ULKE = "AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR XK".split(" ");
+// Yoldayız yol ağındaki ülkeler; sokak yalnız bunlarda aranır. Yer adı yazılmadan sorulunca sayfa bölgeyi q.b ile söyler: "na" Kuzey Amerika, "hepsi" iki bölge, yoksa Avrupa
+const ULKE = "AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM TR XK".split(" "), ULKE_NA = ["US", "CA", "MX"];
+const ulkeler = b => b === "na" ? ULKE_NA : b === "hepsi" ? ULKE.concat(ULKE_NA) : ULKE;
 const sokakOku = q => { const m = typeof q.q === "string" ? q.q.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim() : ""; if (m.length < 3 || m.length > 160) throw new Red(400, "q"); if (!Object.hasOwn(DIL, q.l)) throw new Red(400, "l"); if (q.x === undefined && q.y === undefined && q.u === undefined) return {m, x: null, y: null, u: "", l: DIL[q.l]};
   if (!Number.isFinite(q.x) || !Number.isFinite(q.y) || Math.abs(q.x) > 180 || Math.abs(q.y) > 85) throw new Red(400, "yer"); if (typeof q.u !== "string" || !/^[A-Z]{2}$/.test(q.u)) throw new Red(400, "u"); return {m, x: Math.round(q.x * 100) / 100, y: Math.round(q.y * 100) / 100, u: q.u, l: DIL[q.l]}; };
 const yerAdi = q => typeof q.ad === "string" ? q.ad.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 80) : "";
@@ -110,6 +111,7 @@ export function adIlgi(yazilan, sokak) {
   return b.some(t => t.length > 5 && a.some(z => z.length > 5 && z[0] === t[0] && harf(z, t) <= (Math.min(z.length, t.length) > 8 ? 2 : 1))) ? 1 : 2;
 }
 // TomTom satırındaki sokak ve yerler. Başlık ülkeye göre değişir: Türkiye'de "mahalle, sokak 5", Bulgaristan'da "sokak 5, mahalle", İspanya'da "sokak, 5", Macaristan'da başlık yerleşimdir ve sokak alt satırdadır
+const TRAD = /^(Türkiye|Turkey|Türkei|Turquie|Turkije|Turquía|Turchia|Турция|تركيا|土耳其|トルコ)$/;
 const MACAR = /^(Hungary|Macaristan|Ungarn|Hongrie|Hongarije|Hungría|Ungheria|Венгрия|المجر|هنغاريا|匈牙利|ハンガリー)$/;
 export function satirAc(x, m) {
   const p = x.title.split(", "), e = x.address || {}, al = (Array.isArray(x.subtitles) ? x.subtitles : []).filter(z => typeof z === "string" && z), u = al.length > 1 ? al.pop() : "";
@@ -121,7 +123,7 @@ export function satirAc(x, m) {
 // Seçilecek satır: b sokak ve kapı, a mahalle, ilçe, posta kodu ve şehir, u ülke. ad: yazıda geçen yer; o yerdekiler öne alınır
 export function oneriSec(l, ad, m) {
   const o = l.filter(x => (x.type === "street" || x.type === "address") && typeof x.title === "string").map(x => { const r = satirAc(x, m); return {x, r, g: adIlgi(m, (x.address || {}).street || r.b)}; }).filter(z => z.g < 2).map(({x, r, g}, i) => {
-    const e = x.address || {}, b = noSade(r.b, e.houseNumber, e.street, m), il = !e.countryCodeIso2 || e.countryCodeIso2 === "TR" ? ILCE[kodu(r.yer.filter(Boolean).join(" "))] || "" : "", n = r.yer.indexOf(null), ek = e.municipalitySubdivision || il;
+    const e = x.address || {}, b = noSade(r.b, e.houseNumber, e.street, m), il = e.countryCodeIso2 === "TR" || !e.countryCodeIso2 && TRAD.test(r.u) /* yoksa başka ülkenin posta kodu Türkiye ilçesine benzer */ ? ILCE[kodu(r.yer.filter(Boolean).join(" "))] || "" : "", n = r.yer.indexOf(null), ek = e.municipalitySubdivision || il;
     const a = (n < 0 ? [...r.yer, ek] : r.yer.map((z, k) => k === n ? ek : z)).filter(z => typeof z === "string" && z).filter((z, n, h) => h.findIndex(w => duz(w) === duz(z)) === n);
     return {i, g, y: ad && [e.municipality, ...a].some(z => (" " + duz(z || "") + " ").includes(" " + duz(ad) + " ")) ? 0 : 1, b: b.slice(0, 120), a: a.join(", ").slice(0, 160), u: r.u.slice(0, 60), t: x.type === "address" ? 1 : 0}; });
   return o.sort((x, y) => x.g - y.g || x.y - y.y || x.i - y.i).filter((x, i, h) => h.findIndex(z => z.b === x.b && z.a === x.a) === i).slice(0, 6).map(({b, a, u, t}) => ({b, a, u, t}));
@@ -158,8 +160,8 @@ async function sarjLv(env) {
     r = await fetch(SARJ.LV + "get/file/download-file", {method: "POST", signal: AbortSignal.timeout(9000), headers: h, body: JSON.stringify({file_id: String(i)})}); if (!r.ok || !/xml/.test(r.headers.get("content-type") || "")) return null; const m = await r.arrayBuffer(); if (m.byteLength > 1e7) return null; sarjBel.set("LV", {z: n, m}); return m; } catch (x) { return null; }
 }
 
-// Harita karesi: büyüklük 9-12, Avrupa ve Türkiye çevresi (boylam -32..46, enlem 27..72)
-const kareUyar = k => { const m = typeof k === "string" && k.match(/^(9|1[0-2])\/(\d{1,4})\/(\d{1,4})$/); if (!m) return false; const n = 2 ** m[1], x = m[2] / n * 360 - 180, y = Math.atan(Math.sinh(Math.PI * (1 - 2 * m[3] / n))) * 180 / Math.PI; return String(+m[2]) === m[2] && String(+m[3]) === m[3] && x >= -33 && x <= 46 && y >= 27 && y <= 73; };
+// Harita karesi: büyüklük 9-12, Avrupa ve Türkiye çevresi (boylam -32..46, enlem 27..72) ya da Kuzey Amerika (boylam -170..-50, enlem 14..72)
+const kareUyar = k => { const m = typeof k === "string" && k.match(/^(9|1[0-2])\/(\d{1,4})\/(\d{1,4})$/); if (!m) return false; const n = 2 ** m[1], x = m[2] / n * 360 - 180, y = Math.atan(Math.sinh(Math.PI * (1 - 2 * m[3] / n))) * 180 / Math.PI; return String(+m[2]) === m[2] && String(+m[3]) === m[3] && (x >= -33 && x <= 46 && y >= 27 && y <= 73 || x >= -170 && x <= -50 && y >= 14 && y <= 73); };
 
 const IS = {
   // u: ülke; DE ve NL'de p: en çok 8 istasyonun [enlem, boylam]'ı, FI'de i: en çok 8 resmî istasyon numarası. LT, LU, FR ve LV tek dosyadır, hangi istasyona bakıldığı hiç gelmez. Cevap: DE, NL, FI'de sırayla ham cevapların dizisi (alınamayan null), LT, LU, FR ve LV'de dosyanın kendisi
@@ -173,16 +175,16 @@ const IS = {
     const o = await Promise.all(l.map(p => sarjAl(k(p)))); if (o.every(m => m === null)) throw new Red(502, "servis"); return new Ham("[" + o.map(m => m === null || m[0] !== "{" ? "null" : m).join(",") + "]"); },
   // Yazarken öneri: yalnız sokak ve adres. Yazıda bir yer adı geçiyorsa x, y, u, ad o yerindir ve 40 km çevresinde aranır; geçmiyorsa haritamızdaki bütün ülkelerde
   async sokak(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q); await kota(env, istek, "sokak"); const g = {type: "point", coordinates: [s.x, s.y]};
-    const l = await tomtom(env, "suggest", "3", s.l, {query: s.m, maxResults: 10, ...(s.x === null ? {} : {preferences: {geometry: g}}), filters: {types: ["street", "address"], countryCodesIso2: s.u ? [s.u] : ULKE, ...(s.x === null ? {} : {geometry: {type: "circle", center: g.coordinates, radiusInMeters: CAP}})}});
+    const l = await tomtom(env, "suggest", "3", s.l, {query: s.m, maxResults: 10, ...(s.x === null ? {} : {preferences: {geometry: g}}), filters: {types: ["street", "address"], countryCodesIso2: s.u ? [s.u] : ulkeler(q.b), ...(s.x === null ? {} : {geometry: {type: "circle", center: g.coordinates, radiusInMeters: CAP}})}});
     return {o: oneriSec(l, ad, s.m)}; },
   // Adresin yeri: t 1 kapı, 0 yalnız sokak; u ülke, i ilçe ya da belediye. Tutmazsa boş, aynı ad birden çok yerdeyse cok döner. İlk sorguda kapı çıkmazsa yer adı olmadan bir kez daha sorulur (yer adı bazen sokak adını bastırır)
   async adres(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const s = sokakOku(q), ad = yerAdi(q), sec = typeof q.sec === "string" ? q.sec.replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 160) : ""; if (s.x === null && !sec) throw new Red(400, "yer"); await kota(env, istek, "adres");
-    const sor = m => tomtom(env, "geocode?" + new URLSearchParams({query: m, countryCodesIso2: s.u || ULKE.join(","), maxResults: "10", ...(s.x === null ? {} : {position: s.x.toFixed(2) + "," + s.y.toFixed(2), radiusInMeters: String(CAP)})}), "2", s.l);
+    const sor = m => tomtom(env, "geocode?" + new URLSearchParams({query: m, countryCodesIso2: s.u || ulkeler(q.b).join(","), maxResults: "10", ...(s.x === null ? {} : {position: s.x.toFixed(2) + "," + s.y.toFixed(2), radiusInMeters: String(CAP)})}), "2", s.l);
     let e = adresSec(await sor(s.m + (sec || ad ? ", " + (sec || ad) : "")), s, ad, sec); if (!sec && ad && (!e || e.d < 2 && /\d/.test(s.m))) { const e2 = adresSec(await sor(s.m), s, ad, ""); if (e2 && (!e || e2.d > e.d)) e = e2; }
     // Arapça, Çince, Japonca ve Rusça yer adı aramayı bazen bozar: bulunmazsa yalnız posta kodu ve Latin harfli kısımla bir kez daha sorulur, sonuç yine seçilen satıra göre denetlenir
     if (!e && sec) { const k = sec.replace(/[\p{Script=Arabic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Cyrillic}ー]+/gu, " ").replace(/[\s,،]+/g, " ").trim(); if (k !== sec.replace(/[\s,،]+/g, " ").trim()) e = adresSec(await sor(s.m + (k ? ", " + k : "")), s, ad, sec); }
     if (!e) return {}; if (e.cok && !sec) return {cok: 1};
-    return {x: e.k[0], y: e.k[1], t: e.d === 2 ? 1 : 0, u: String(e.a.countryCodeIso2 || "").slice(0, 2), i: e.il.slice(0, 80), ad: [...new Set([e.st + (e.d === 2 ? " " + e.a.houseNumber : ""), e.a.neighborhood, e.il].filter(Boolean))].join(", ").slice(0, 160)}; },
+    return {x: e.k[0], y: e.k[1], t: e.d === 2 ? 1 : 0, u: String(e.a.countryCodeIso2 || "").slice(0, 2), i: e.il.slice(0, 80), ad: [...new Set([e.d !== 2 ? e.st : /^(US|CA)$/.test(e.a.countryCodeIso2) ? e.a.houseNumber + " " + e.st /* ABD ve Kanada numarayı öne yazar */ : e.st + " " + e.a.houseNumber, e.a.neighborhood, e.il].filter(Boolean))].join(", ").slice(0, 160)}; },
   // Canlı trafik: k en çok 40 harita karesi, "z/x/y". TomTom Orbis "vector incident tiles" (ayda 200 bin kare ücretsiz; aşılırsa 429 döner, ücret çıkmaz). TomTom'a yalnız kare numarası gider, yanıt hiçbir yere yazılmaz.
   // Yanıt ikilidir: sırayla her kare için 4 bayt uzunluk ve karenin kendisi; 0xFFFFFFFF o kare alınamadı demektir. Kota kare sayar. Ücretsiz Worker bir istekte en çok 50 dış istek yapar, onun için 40
   async trafik(q, env, istek) { if (!env.TOMTOM) throw new Red(404, "kapali"); const l = q.k; if (!Array.isArray(l) || !l.length || l.length > 40 || new Set(l).size !== l.length || !l.every(kareUyar)) throw new Red(400, "k"); await kota(env, istek, "trafik", l.length); let red = 0;

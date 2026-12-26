@@ -8,7 +8,7 @@ for j,e in enumerate(AG['e']):
     if e[4]<2:
         q=yciz(j)
         if q is not None: YL.append(shapely.LineString(merc(q)));YJ.append(j)
-YL=np.array(YL);YJ=np.array(YJ);YT=shapely.STRtree(YL)
+YL=np.array(YL,dtype=object);YJ=np.array(YJ,dtype=int);YT=shapely.STRtree(YL)
 def bir(f):
     ad=W+'/ek/'+f
     if os.path.exists(ad): return

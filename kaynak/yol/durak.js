@@ -5,7 +5,7 @@ let DK=null,DKh=0,DKm=null;
 const DS={osm:0,mod:"u",tur:"e",mr:"",hiz:0,lpg:0,ucz:0,yon:0,cev:"eslc",n:8,bas:0};
 {const x=oku("vt-yol-durak");if(x)for(const k of["osm","mod","tur","mr","hiz","lpg","ucz","yon","cev"])if(typeof x[k]===typeof DS[k])DS[k]=x[k]}
 const dkSak=()=>{try{localStorage.setItem("vt-yol-durak",JSON.stringify({osm:DS.osm,mod:DS.mod,tur:DS.tur,mr:DS.mr,hiz:DS.hiz,lpg:DS.lpg,ucz:DS.ucz,yon:DS.yon,cev:DS.cev}))}catch(x){}};
-const DY="/veri/yol/durak/",flr=Math.floor;
+let DY="/veri/yol/durak/";const flr=Math.floor;
 // Yayında durak ve kasaba yolu dosyaları yalnız .gz olarak durur (site paketi sınırı; kaynak/yayin/sikistir.js dosyaları sıkıştırır ve VGZ'yi 1 yapar).
 // Depoda ve yerelde VGZ=0: .json okunur. Önbellek anahtarı ("vt-yol") her iki durumda da .json adıdır, içeriği açılmış hâlidir: eski internetsiz kayıtlar geçerli kalır.
 const VGZ=0;
@@ -90,7 +90,7 @@ function dkHarita(l,hep){if(!l.length)return"";const q=l.map(s=>s.p),yv=yer&&(l[
  const cx=(x0+x1)/2,cy=(y0+y1)/2,k=Math.cos(cy*Math.PI/180),W=368,Hh=280;let w=Math.max((x1-x0)*k*1.28,.012),h=Math.max((y1-y0)*1.4,.01);if(h/w<Hh/W)h=w*Hh/W;else w=h*W/Hh;const s=W/w,P=p=>[(p[0]-cx)*k*s+W/2,(cy-p[1])*s+Hh/2],f=n=>n.toFixed(1),ic=(p,z)=>p[0]>-z&&p[0]<W+z&&p[1]>-z&&p[1]<Hh+z;
  let ul="";Object.keys(H).forEach(c=>H[c].forEach(r=>{let x=r[0],y=r[1],a=1e9,b=-1e9,g=1e9,z=-1e9;const n=[[x,y]];for(let j=2;j<r.length;j+=2){x+=r[j];y+=r[j+1];n.push([x,y])}n.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);g=Math.min(g,p[1]);z=Math.max(z,p[1])});if(b/100<cx-w/k||a/100>cx+w/k||z/100<cy-h||g/100>cy+h)return;ul+=`<path d="M${n.map(p=>P([p[0]/100,p[1]/100]).map(v=>f(Math.max(-9e4,Math.min(9e4,v)))).join(" ")).join("L")}Z"/>`}));
  let yo="",on=null;DK.p.forEach((p,i)=>{const m=P(p),v=p[3]&&on&&(ic(m,60)||ic(on,60)||Math.hypot(m[0]-on[0],m[1]-on[1])>200);if(v){if(!yo||yo.slice(-1)==="|")yo=yo.slice(0,-1)+"M"+f(on[0])+" "+f(on[1]);yo+="L"+f(m[0])+" "+f(m[1])}else if(yo&&yo.slice(-1)!=="|")yo+="|";on=m});yo=yo.replace("|","");
- const sh=[];A.s.some((c,i)=>{const n=[A.d[2*c[1]]/100,A.d[2*c[1]+1]/100],m=P(n);if(ic(m,-24)&&!sh.some(z=>Math.hypot(z[0]-m[0],z[1]-m[1])<70))sh.push([m[0],m[1],SH[i]?SH[i].ad:""]);return sh.length>3});
+ const sh=[];A.s.some((c,i)=>{const n=[A.d[2*c[1]]/100,A.d[2*c[1]+1]/100],m=P(n);if(ic(m,-24)&&!sh.some(z=>Math.hypot(z[0]-m[0],z[1]-m[1])<70))sh.push([m[0],m[1],BL[bNo].sh[i]?BL[bNo].sh[i].ad:""]);return sh.length>3});
  // ölçek çubuğu
  const kmp=W/(w*111.2),ol=[.1,.2,.5,1,2,5,10,20,50,100,200,500].filter(v=>v*kmp<110).pop()||.1,gy=[];
  const pn=l.map((q,i)=>{let m=P(q.p),t=0;while(t++<14&&gy.some(z=>Math.hypot(z[0]-m[0],z[1]-m[1])<21))m=[m[0]+(t%2?13:-9),m[1]+(t%3?-11:15)];m=[Math.max(13,Math.min(W-13,m[0])),Math.max(13,Math.min(Hh-13,m[1]))];gy.push(m);const g=P(q.p);return[g,m,i+1,dkRenk(q)]});

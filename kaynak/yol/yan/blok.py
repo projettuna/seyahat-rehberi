@@ -71,5 +71,5 @@ if __name__=='__main__':
         import collections
         for (x,y),n in collections.Counter((int(y[2]//3)*3,int(y[3]//3)*3) for y in Y if y[0] in UK).items():
             a=f'{x},{y},{x+3},{y+3}'
-            if x>=-12 and y>=33 and not os.path.exists(f'{W}/blok/{a}.pkl'): print(n,a)
+            if (BOLGE or x>=-12 and y>=33) and not os.path.exists(f'{W}/blok/{a}.pkl'): print(n,a)
     for a in sys.argv[1:]: blok(tuple(map(float,a.split(','))),W+'/blok/'+a+'.pkl',Y)

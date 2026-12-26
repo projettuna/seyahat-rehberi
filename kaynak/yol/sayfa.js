@@ -129,8 +129,11 @@ function vz(p,c){const t=(V.p[p]||"").split(" ").find(x=>x.replace(/[a-z].*$/,""
 const sure=z=>z.g?z.p===365?d(U.vz_365,{g:z.g}):z.p?d(U.vz_gd,{g:z.g,d:z.p}):d(U.vz_g,{g:z.g}):"";
 const ub=c=>c==="KKTC"||V.gv[c]?"":`<a href="/${L}/ulke-${c.toLowerCase()}/">${e(d(U.upage,{u:ad(c)}))}</a>`;
 // ülke rehberi olmayan yer (V.gv): giriş notu ve resmî sayfa; Faroe Schengen'de değildir ama Schengen oturum kartı geçer
-function vize(c){const g=V.gv[c],p=S.pas,z=g&&p&&p!==c?vz(p,c):null,v=g&&g.ot&&z&&z.d!=="s"&&z.d!=="v"&&S.otur?["ok",d(U.v_muU,{u:ad(c)}),e(g.ot)]:vizeU(c);if(!g||!v||p===c)return v;
+function vizeG(c){const g=V.gv[c],p=S.pas,z=g&&p&&p!==c?vz(p,c):null,v=g&&g.ot&&z&&z.d!=="s"&&z.d!=="v"&&S.otur?["ok",d(U.v_muU,{u:ad(c)}),e(g.ot)]:vizeU(c);if(!g||!v||p===c)return v;
  return[v[0],v[1],[v[2],g.t&&(!z||z.d!=="s")?e(g.t):"",z&&z.d==="x"&&g.x&&v[0]!=="ok"?e(g.x):"",z&&z.d==="o"&&g.o?e(g.o):"",`<a href="${e(g.k[1])}" target="_blank" rel="noopener">${e(g.k[0])}</a>`].filter(Boolean).join(" ")]}
+// vize verisinden ayrı tutulan giriş kuralı (kara_metin.py): yalnız uçakla istenen ya da geçen izin ve e-vizeler
+function vize(c){const v=vizeG(c),k=V.kg&&V.kg[c],p=S.pas;if(!v||!k||!p||p===c)return v;const z=vz(p,c);if(!z||k.d.indexOf(z.d)<0||k.pas&&k.pas.indexOf(p)<0||k.on&&!R.ulke.some((x,i)=>i&&x.i===c&&k.on.indexOf(R.ulke[i-1].i)>=0))return v;
+ return[k.r||v[0],k.b?d(k.b,{u:ad(c)}):v[1],[k.b?"":v[2],e(k.t),z.d!=="x"&&k.e?e(k.e):"",k.px&&k.px[p]?e(k.px[p]):"",k.k.map(a=>`<a href="${e(a[1])}" target="_blank" rel="noopener">${e(a[0])}</a>`).join(" ")].filter(Boolean).join(" ")]}
 // [renk, başlık, metin(HTML)]
 function vizeU(c){const p=S.pas;if(!p)return null;if(p===c)return["ok",U.v_ken,""];const z=vz(p,c),n=ad(c);
  if(sch(c)){if(z&&z.d==="s")return["ok",U.v_ser,U.v_ser2];if(sch(p))return["ok",U.v_ser,U.v_ser2];if(S.otur)return["ok",U.v_otur,U.v_otur2];

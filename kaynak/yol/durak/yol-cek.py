@@ -23,14 +23,15 @@ def olcek(g): return shapely.transform(g, lambda c: np.column_stack([c[:, 0]*np.
 def cek(siniflar, yakin, m, ad, bol=None):
     """yakin çizgilerine en çok m metre uzaktaki yollar; bol verilirse (her çizginin bölgesi) her bölge ayrı dosyaya yazılır"""
     ag = shapely.STRtree(yakin); bol = np.array(['']*len(yakin) if bol is None else bol); BA = sorted(set(bol.tolist())); bn = np.searchsorted(BA, bol)
-    f = F('class').isin(siniflar) & (F('bbox', 'xmin') > KUTU[0]) & (F('bbox', 'xmin') < KUTU[1]) & (F('bbox', 'ymin') > KUTU[2]) & (F('bbox', 'ymin') < KUTU[3])
+    ek = NA and ad == 'yan'  # Meksika kır yolları "unclassified" sınıfındadır (na_ek.py ağa ekler); üçüncü derece gibi sayılır
+    f = (F('class').isin(siniflar) | (F('class') == 'unclassified') & (F('bbox', 'ymin') < 32.8) & (F('bbox', 'xmin') > -118) & (F('bbox', 'xmin') < -86) & ek) & (F('bbox', 'xmin') > KUTU[0]) & (F('bbox', 'xmin') < KUTU[1]) & (F('bbox', 'ymin') > KUTU[2]) & (F('bbox', 'ymin') < KUTU[3])
     X = [([], [], [], []) for _ in BA]; top = 0
     for b in D.to_batches(columns=['class', 'subclass', 'access_restrictions', 'connectors', 'geometry'], filter=f, batch_size=50000, batch_readahead=4, fragment_readahead=3):
         if not b.num_rows: continue
         top += b.num_rows; g = shapely.from_wkb(b['geometry'].to_numpy(zero_copy_only=False)); i, j = ag.query(olcek(g), predicate='dwithin', distance=m/111200)
         if not len(i): continue
         ik = np.unique(i.astype(np.int64)*len(BA)+bn[j]); q, qi = np.unique(ik//len(BA), return_inverse=True); bb = ik % len(BA)
-        b = b.take(q); g = g[q]; sn = [SINIF.index(x) for x in b['class'].to_pylist()]; ln = [x == 'link' for x in b['subclass'].to_pylist()]
+        b = b.take(q); g = g[q]; sn = [4 if x == 'unclassified' else SINIF.index(x) for x in b['class'].to_pylist()]; ln = [x == 'link' for x in b['subclass'].to_pylist()]
         o, n, h = [], [], []
         for s, l, ar, bg in zip(sn, ln, b['access_restrictions'].to_pylist(), b['connectors'].to_pylist()):
             yon = 0; yasak = 0  # yon: 1 yalnız çizim yönünde, 2 yalnız ters yönde; yasak: herkese kapalı (inşaat, özel)

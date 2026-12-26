@@ -1,8 +1,9 @@
 """ABD eyaletleri + DC ve Kanada eyalet/bölgeleri: eyalete göre değişen sürüş kuralları.
 Okur veri/yol/eyalet/<US|CA>.json, yazar veri/yol/e-<dil>.json (sayfa yalnız yol ABD'den ya da Kanada'dan geçince indirir).
 Sınırlar veri/yol/eyalet-sinir.json (kaynak/yol/eyalet-sinir.py). Kayıtlı olmayan konu yazılmaz; sayfa "kayıtlı değil" der.
-Kural metinleri tr ve en; öteki 9 dilde İngilizce gösterilir, konu başlıkları 11 dildedir."""
-import json, os, re
+Kural metinleri tr ve en eyalet dosyasında; öteki 9 dil kaynak/yol/eyalet-ceviri/<dil>.json'da, İngilizce metnin özetine (sha1) bağlı.
+İngilizce metin değişirse eski çeviri kullanılmaz: o satır çevrilene kadar İngilizce gösterilir (eyalet-ceviri-test.py bunu yakalar)."""
+import hashlib, json, os, re
 KONU = ('hiz', 'alkol', 'sigorta', 'cocuk', 'telefon', 'malzeme', 'sag', 'kis')
 _A = ('ey_bas', 'ey_not', 'ey_yok', 'ey_diger') + tuple('ey_' + k for k in KONU)
 _U = dict(
@@ -35,6 +36,9 @@ def resmi(k, v):
     u = '/'.join(q[0]['url'].split('/')[:3]) + '/'
     return [u.split('/')[2].removeprefix('www.'), u]
 
+def ozet(en):
+    return hashlib.sha1(en.encode()).hexdigest()[:10]
+
 def yaz(R, diller):
     ulke = {}
     for c in ('US', 'CA'):
@@ -43,10 +47,14 @@ def yaz(R, diller):
     for k in RESMI: ulke.setdefault(k, {})
     bek = json.load(open(f'{R}/veri/yol/ikinci-okuma.json', encoding='utf-8'))['eyalet']
     for l in diller:
-        d = l if l == 'tr' else 'en'; o = {}
+        o = {}; cv = {}
+        if l not in ('tr', 'en'): cv = json.load(open(f'{R}/kaynak/yol/eyalet-ceviri/{l}.json', encoding='utf-8'))
+        def satir(x):  # [metin, [kaynak]] ; üçüncü öğe 1: çevirisi yok, İngilizce
+            m = x['metin']; t = m.get(l) if l in ('tr', 'en') else cv.get(ozet(m['en']))
+            return [t or m['en'], [x['kaynak']['ad'], x['kaynak']['url'], x['kontrol']]] + ([] if t else [1])
         for k, v in ulke.items():
             gizli = bek.get(k, [])
-            o[k] = {konu: [v[konu]['metin'][d], [v[konu]['kaynak']['ad'], v[konu]['kaynak']['url'], v[konu]['kontrol']]] for konu in KONU if konu in v and konu not in gizli}
+            o[k] = {konu: satir(v[konu]) for konu in KONU if konu in v and konu not in gizli}
             o[k]['_'] = resmi(k, v)
             y = {konu: [v[konu]['kaynak']['ad'], v[konu]['kaynak']['url']] for konu in gizli if konu in v}
             if y: o[k]['y'] = y

@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const VR=__L__==="ar"?"، ":["ja","zh"].includes(__L__)?"、":", ";// sayılan şeylerin arası
-const SRV=__SRV__,UYR=SRV&&__UYR__,SOK=SRV&&__SOK__,TRF=SRV&&__TRF__,U=__UI__,L=__L__,LG=__LG__,KK=__KK__,DI=__DI__,C=__SOZ__,SCH="AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH MC SM VA".split(" ");
+const SRV=__SRV__,UYR=SRV&&__UYR__,SOK=SRV&&__SOK__,TRF=SRV&&__TRF__,NAS=SRV&&__NAS__,U=__UI__,L=__L__,LG=__LG__,KK=__KK__,DI=__DI__,C=__SOZ__,SCH="AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH MC SM VA".split(" ");
 let A,H,V,Y,P=null,R=null;
 const $=i=>document.getElementById(i),yd=$("yd");document.body.appendChild(yd);
 const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -141,7 +141,7 @@ function eyaletler(x){if(x.i!=="US"&&x.i!=="CA")return[];if(!EYS){eyYukle();retu
  x.yol.forEach((p,j)=>{const q=x.yol[j-1];if(q&&!p[2]){const n=Math.ceil(Math.hypot(p[0]-q[0],p[1]-q[1])/.05);for(let t=1;t<n;t++)bak(q[0]+(p[0]-q[0])*t/n,q[1]+(p[1]-q[1])*t/n)}bak(p[0],p[1])});return o}
 // kaydı olmayan ya da ikinci kez doğrulanamayan konu: "kaydımız yok" ve resmî bağlantı
 const yokBag=k=>`<span class="y-yok">${e(U.ey_yok)}</span>${k?` <a href="${e(k[1])}" target="_blank" rel="noopener">${e(k[0])}</a>`:""}`;
-function eyKutu(x){const l=eyaletler(x);if(!l.length)return"";return`<h3>${e(U.ey_bas)}</h3><p class="y-lead">${e(U.ey_not)}</p><div class="y-srl">${l.map(c=>{const q=EYM[c]||{},n=EYK.filter(k=>q[k]).length;return sr(e(EYS[c].ad),"",EYK.map(k=>`<div class="y-t"><b class="ic">${e(U["ey_"+k])}</b>${q[k]?`<p${L==="tr"||L==="en"?"":` lang="en" dir="ltr"`}>${e(q[k][0])}</p><em><a href="${e(q[k][1][1])}" target="_blank" rel="noopener">${e(q[k][1][0])}</a></em>`:`<p>${yokBag((q.y||{})[k]||q._)}</p>`}</div>`).join(""))}).join("")}</div>`}
+function eyKutu(x){const l=eyaletler(x);if(!l.length)return"";return`<h3>${e(U.ey_bas)}</h3><p class="y-lead">${e(U.ey_not)}</p><div class="y-srl">${l.map(c=>{const q=EYM[c]||{},n=EYK.filter(k=>q[k]).length;return sr(e(EYS[c].ad),"",EYK.map(k=>`<div class="y-t"><b class="ic">${e(U["ey_"+k])}</b>${q[k]?`<p${q[k][2]?` lang="en" dir="ltr"`:""}>${e(q[k][0])}</p><em><a href="${e(q[k][1][1])}" target="_blank" rel="noopener">${e(q[k][1][0])}</a></em>`:`<p>${yokBag((q.y||{})[k]||q._)}</p>`}</div>`).join(""))}).join("")}</div>`}
 const kapUc=i=>{const k=R.kapi[i-1];return k?(k.uc||[]).filter(q=>gec(q)&&(!q.bas0||q.bas0===R.ulke[i-1].i)):[]};
 const olcek=()=>S.km>0&&R.km?S.km/R.km:1,uk=i=>R.ulke[i].km*olcek(),lt=i=>uk(i)*tuk()/100;
 const feri=()=>R.feribot;
@@ -263,7 +263,7 @@ const E={
 o(){const q=liste().l,n=q.filter(okMi).length,v=R.ulke.slice(1,-1).map(x=>x.i).filter((c,i,a)=>a.indexOf(c)===i&&c!==R.a.u&&c!==R.b.u);
  return harita(S.i)+`<div class="y-p"><p class="y-oz">${e(d(U.ozet,{k:yuv(R.km*olcek()),n:nf(R.ulke.length)}))}${feri().some(f=>f.tren)?" "+e(U.tunv):""}${gemi().length?" "+e(U.ferv):""}</p>${gecK()}${ferK()}
  <div class="y-seritler">${R.ulke.map((x,i)=>`<button type="button" data-i="${i}">${bay(x.i,"y-mb")}${e(ad(x.i))}</button>`).join("")}</div>
- <div id="y-clo">${clOzet()}</div>${TRF&&!bNo?trKutu():""}
+ <div id="y-clo">${clOzet()}</div>${TRF&&(!bNo||NAS)?trKutu():""}
  <nav id="y-tb">${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}</nav>
  <dl class="y-adr"><dt>${e(U.nrd)}</dt><dd>${skAdrY("a",R.a)}</dd>${skNot("a",R.a)}<dt>${e(U.nry)}</dt><dd>${skAdrY("b",R.b)}</dd>${skNot("b",R.b)}</dl>${skKredi()}${gmap()}
  ${v.length||S.kac.length?`<details${S.kac.length?" open":""}><summary>${e(U.kac)}</summary><div class="y-cip">${S.kac.map(c=>`<button type="button" data-kac="${c}" aria-pressed="true">${e(ad(c))} ×</button>`).join("")}${v.map(c=>`<button type="button" data-kac="${c}" aria-pressed="false">${e(ad(c))}</button>`).join("")}</div><p class="y-lead" id="y-kacm" role="status"></p></details>`:""}
@@ -314,7 +314,7 @@ function sinir(i){const a=R.ulke[i].i,b=R.ulke[i+1].i,ic=sch(a)&&sch(b),k=R.kapi
  if(ic)g+=sr(e(U.s_ic),"",e(U.s_ic2));
  else{g+=S.pas?kt(vize(b)):`<div class="y-box w"><b>${e(U.s_pas)}</b><p>${e(U.s_pas2)}</p></div>`;g+=sr(e(U.s_el),"",e(bNo?U.s_el2n:U.s_el2)+(S.otur?" "+e(U.s_el3):""));
   const z=S.pas&&vz(S.pas,"DE")||{};if(sch(b)&&S.pas&&!sch(S.pas)&&!S.otur&&z.d!=="s")g+=sr(e(U.s_ees),"",e(U.s_ees2))}
- const bk=SRV&&!ic?bekleme(i):"",sirada=bk&&G.sira&&G.sira.y===b&&bk.indexOf('data-g="gec"')>0;return`<h3>${e(d(U.s_bas,{u:ad(b)}))}</h3>${TRF&&!bNo?trKapiK(i):""}${bk}${g}<div class="y-t"><b>${e(U.d_kisa)}</b><em>${e(depo(a,b))}</em></div>${sirada?"":`<button type="button" class="y-btn go" data-i="${i+1}">${e(d(U.s_gec,{u:ad(b)}))}</button>`}`}
+ const bk=SRV&&!ic?bekleme(i):"",sirada=bk&&G.sira&&G.sira.y===b&&bk.indexOf('data-g="gec"')>0;return`<h3>${e(d(U.s_bas,{u:ad(b)}))}</h3>${TRF&&(!bNo||NAS)?trKapiK(i):""}${bk}${g}<div class="y-t"><b>${e(U.d_kisa)}</b><em>${e(depo(a,b))}</em></div>${sirada?"":`<button type="button" class="y-btn go" data-i="${i+1}">${e(d(U.s_gec,{u:ad(b)}))}</button>`}`}
 __DURAK__
 __TRAFIK__
 // kayıtlı yol internetsiz açılınca ağ baştan kurulur: o yolun durak dosyaları aynı biçimde kurulan ağdan bulunur (bu ekrandaki ağda önceki aramaların bölgeleri ve sokak da vardır)

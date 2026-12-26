@@ -11,7 +11,6 @@ sinir-na.json elle gözden geçirilerek üretildi: ham veride iki yanı farklı 
 Ortanca fark %1,5. %10'dan fazla sapan (ve 3 km'den fazla): %6,3 (ABD %4,2, Kanada %4,2, Meksika %11,8, uzun %4,5). Farklı tohumla (1) 408 rotada %5,4 (yol ağının erken hali). Aynı yöntemle Avrupa: kısa %8,1, uzun %3,3. Karşılaştırmalar arasında yer listesi değişince rastgele çiftler de değişir; küçük farklar gürültüdür.
 
 ## Bilinen eksikler
-- Kışın kapanan yollar: hiç yapılmadı (veri/yol/na/gecit.json yok). gecit.py veri/yol ve durak/y-* yoluna sabit, bölge parametresi gerekir.
-- Mevsimlik feribot ve kablolu geçişler (Bleriot, George Black, Dempster vb.) kışın kapalı olarak işaretli değil.
+- Kışın kapananlar: veri/yol/na/gecit.json (26.12.2026), liste ve kaynaklar ../gecit/kaynak_na.py, ayrıntı ../gecit/OKU.md. Liste tam olduğu kanıtlanmadı.
 - Ketchikan ana ağda yok; Hawaii adaları arasında yol yok (beklenen).
 - Meksika kır yollarında sapma yüksek; bir kısmı TomTom'un başka yol seçmesi (ayrıca doğrulanmadı).

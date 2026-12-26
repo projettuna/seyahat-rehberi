@@ -1993,3 +1993,28 @@ body:has(#view .cgrp) #view .band>.cblock>h2 em{color:inherit!important}
 /* Alt bilgi düz: dalga ve maskot yok */
 .foot::before,.foot::after{display:none!important}
 }
+/* Ana sayfa: tek hiza (ortalı) ve bölümler arasında eşit boşluk */
+@media screen{
+body:has(.ylhero){--blm:64px}
+body:has(.ylhero) #view>#ylyol{padding-block:0!important}
+body:has(.ylhero) #view>.band1{margin-top:0!important;padding-block:0!important}
+body:has(.ylhero) #view>#hyol{margin-top:0!important;padding-block:var(--blm)!important}
+body:has(.ylhero) #view>.principle{margin:0 auto!important;flex-direction:column;align-items:center;text-align:center}
+body:has(.ylhero) .repbar{display:flex;justify-content:center;padding-block:0 var(--blm)!important}
+body:has(.ylhero) #view .band1 .shead,body:has(.ylhero) #view #hyol .shead{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+body:has(.ylhero) #view .band1 .shead>*,body:has(.ylhero) #view #hyol .shead>*{margin-inline:auto}
+body:has(.ylhero) #view #hcity{flex-wrap:wrap;justify-content:center}
+body:has(.ylhero) #view .band1 .dests{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0}
+.foot .wrap{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.foot #footbrand,.foot #foot{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:640px;margin-inline:auto}
+.foot #footnav{width:100%;max-width:900px}
+.foot .fhep>summary{width:max-content;margin-inline:auto}
+.foot .fgl{text-align:start}
+body .foot{padding-top:48px!important;margin-top:0!important}
+}
+@media screen and (max-width:640px){body:has(.ylhero){--blm:40px}
+body:has(.ylhero) #view #hcity{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+.foot .fgl{width:100%}
+body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media screen{body:has(.ylhero) #view .band1 .dests .dest:nth-child(n+7){display:none}}
+@media screen and (min-width:900px){body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(6,minmax(0,1fr))!important}}

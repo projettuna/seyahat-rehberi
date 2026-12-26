@@ -9,10 +9,11 @@ Bundan sonra overture-cek.py ve overture-bagla.py yeniden koşar (o-*.json dosya
    durakları d-*.json'daki sırasıyla gösterir; adsız otoparklar d-*.json'da yoksa n dosyasının kendi listesine (s) yazılır. Bölge bölge çalışır, bellek taşmaz.
 Kullanım: python3 kaynak/yol/durak/bagla.py <depo> <klasör> [--yeni | --yan]     (önce osm-cek.py ve yol-cek.py, --yan için yol-cek.py --yan; gerekir: numpy, scipy, shapely)"""
 import collections, glob, heapq, json, math, multiprocessing, os, re, sys, time
-mp = multiprocessing.get_context("fork")  # Python 3.14 "forkserver" ile başlar: işçiler ana süreçteki ağı görmez
 import numpy as np, shapely
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
+# işçiler ana sürecin genel tablolarını (A, Y, DU...) kopyalanmış olarak görür. Python 3.14 Linux'ta varsayılan yöntemi forkserver yaptı: işçide o tablolar yok (26.12 koşusu bununla düştü)
+mp = multiprocessing.get_context('fork')
 R, K = sys.argv[1:3]; t0 = time.time(); NA = os.environ.get('BOLGE') == 'na'; V = f'{R}/veri/yol/' + ('na/' if NA else ''); H = V + 'durak'; YAN = '--yan' in sys.argv and sys.argv[sys.argv.index('--yan')+1:][:1]  # [bölge] | [] | False
 ISCI = 2 if NA else 4  # Kuzey Amerika verisi 4 işçiyle belleğe sığmaz
 de = lambda *a: print(f'{time.time()-t0:4.0f} sn', *a, flush=True)

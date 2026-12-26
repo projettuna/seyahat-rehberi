@@ -5,8 +5,10 @@ Kullanım: python3 kaynak/yol/gecit/gecit.py [-v]   (ag.json, veri/yol/yan ya da
 a [ana ağ kenarı, geçit, kenardaki yeri (on binde)], y {"x1,y1,x2,y2,km×100": [geçit, yer, geçit, yer…]} kare yolları (uç düğümlerin koordinatı, 0,0001 derece)."""
 import json, os, sys, numpy as np, shapely
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kaynak import G, K
-KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..', 'veri/yol'); GUN = '2026-12-25'
+BOLGE = os.environ.get('BOLGE', '')  # 'na': ABD, Kanada, Meksika (kaynak_na.py -> veri/yol/na/gecit.json)
+if BOLGE: from kaynak_na import G, K, GUN, TUR, DY
+else: from kaynak import G, K; GUN = '2026-12-25'; TUR = {}; DY = set()
+KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..', 'veri/yol', BOLGE)
 def oku(f): return json.load(open(os.path.join(KOK, f), encoding='utf-8'))
 AG = oku('ag.json'); LISTE = set(AG['kr']['l'].split())
 def kare(f):  # karenin yolları: anahtar, çizgi
@@ -15,9 +17,9 @@ def kare(f):  # karenin yolları: anahtar, çizgi
         g = e[i + 5]; a, b = d[e[i]], d[e[i + 1]]; q = np.array(e[i + 6:i + 6 + 2 * g], float).reshape(-1, 2) * 10
         o.append(('%d,%d,%d,%d,%d' % (*a, *b, e[i + 2]), np.vstack([a + np.vstack([[0, 0], np.cumsum(q, 0)]) if g else [a], [b]]) / 1e4)); i += 6 + 2 * g
     return o
-def ana():  # ana ağ kenarlarının gerçek çizgisi durak dosyalarındadır
+def ana():  # ana ağ kenarlarının gerçek çizgisi durak dosyalarında; Kuzey Amerika'da iş klasöründe (na_ag.py ya da na_ciz.py yazar)
     import glob
-    for f in glob.glob(os.path.join(KOK, 'durak/y-*.json')):
+    for f in [os.path.join(os.environ.get('YAN_IS', '/tmp/na'), 'y.json')] if BOLGE else glob.glob(os.path.join(KOK, 'durak/y-*.json')):
         for j, v in json.load(open(f))['e'].items():
             if v and v[0] and len(v[0]) > 2: yield int(j), np.cumsum(np.array(v[0], float).reshape(-1, 2), 0) / 1e4
 def yer(p, x, y):  # noktanın çizgiye uzaklığı (km) ve çizgideki yeri
@@ -32,7 +34,7 @@ for ad, ulke, noktalar, tur, kap, ac, ay, gun, kay in G:
                 u, t = yer(q, x, y)
                 if u < .25: var['ANA%d' % j, round(t * 1e4)] = u; a.append([j, n, round(t * 1e4)])
         # kare yolu komşu karelerin dosyasında da durabilir; ana.json hepsinde aranır
-        for f in ['ana'] + ['%d_%d' % (int(np.floor(y)) + i, int(np.floor(x)) + k) for i in (-1, 0, 1) for k in (-1, 0, 1)]:
+        for f in (['ana'] if os.path.exists(os.path.join(KOK, 'yan/ana.json')) else []) + ['%d_%d' % (int(np.floor(y)) + i, int(np.floor(x)) + k) for i in (-1, 0, 1) for k in (-1, 0, 1)]:
             if f != 'ana' and f not in LISTE: continue
             if f not in KR: KR[f] = kare(f)
             for key, q in KR[f]:
@@ -42,5 +44,8 @@ for ad, ulke, noktalar, tur, kap, ac, ay, gun, kay in G:
     if not var: yok.append(ad); continue
     if '-v' in sys.argv: print(ad, [(k[0], k[1], round(u, 2)) for k, u in var.items()])
     p.append([ad, tur, *kap, *ac, ay, gun, kl.index(kay) if kay else -1])
-json.dump({'g': AG['kr']['g'], 't': GUN, 'k': [list(K[k]) for k in kl], 'p': p, 'a': a, 'y': y_}, open(os.path.join(KOK, 'gecit.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+O = {'g': AG['kr']['g'], 't': GUN, 'k': [list(K[k]) for k in kl], 'p': p, 'a': a, 'y': y_}
+if TUR: O['c'] = {i: TUR[q[0]] for i, q in enumerate(p) if q[0] in TUR}  # 'f' mevsimlik feribot, 's' mevsimlik sınır kapısı; ötekiler yol
+if DY: O['u'] = [i for i, q in enumerate(p) if q[0] in DY]  # doğrulanamayanlar
+json.dump(O, open(os.path.join(KOK, 'gecit.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(p), 'geçit,', len(a), 'ana yol,', len(y_), 'kare yolu; ağda olmayan:', ', '.join(yok))

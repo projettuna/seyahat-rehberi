@@ -16,3 +16,5 @@ python3 blok.py | sort -rn | awk '{print $2}' | OMP_NUM_THREADS=1 xargs -r -P 4 
 python3 karo.py "$YAN_IS/yan"
 python3 paketle.py ../../../veri/yol/na/ag.json "$YAN_IS/yan" ../../../veri/yol/na
 python3 na_harita.py
+python3 sinir_bol.py --yaz                   # sınırı geçen yol parçaları (ag.json ve karolara "sb"); gecit.py damgasından önce
+python3 ../gecit/gecit.py                     # kışın kapanan yol, sınır kapısı, feribot -> veri/yol/na/gecit.json (damga değiştiği için her üretimde)

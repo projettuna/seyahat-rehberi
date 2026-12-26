@@ -139,16 +139,17 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         run: NODE_PATH=/tmp/sharp/node_modules node kaynak/yayin/foto-kucult.js /tmp/foto-onbellek | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
-      # Eski HTML ~10 dk daha saklı kalır ve eski dosya adlarını ister: canlıdaki sürümün betik, stil ve modülleri bir yayın daha pakette durur.
-      - name: Önceki sürümün dosyaları
-        timeout-minutes: 3
-        continue-on-error: true
-        run: node kaynak/yayin/onceki.js | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
       # Yol durağı ve kasaba yolu dosyaları yayın kopyasında gzip'lenir (~190 MB → ~60 MB, 26.12.2026); sayfa kendisi açar (kaynak/yayin/sikistir.js).
       - name: Yol verisini sıkıştır
         run: |
           set -o pipefail
           node kaynak/yayin/sikistir.js . | tee -a "$GITHUB_STEP_SUMMARY"
+      # Sıkıştırmadan SONRA: onceki.js 980 MB sınırını paketin o anki boyutundan hesaplar; önce koşunca yer kalmadı sanıp eski dosyaları eklemiyordu (26.12).
+      # Eski HTML ~10 dk daha saklı kalır ve eski dosya adlarını ister: canlıdaki sürümün betik, stil ve modülleri bir yayın daha pakette durur.
+      - name: Önceki sürümün dosyaları
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node kaynak/yayin/onceki.js | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
       # GitHub Pages site paketi üst sınırı 1 GB. Sınır aşılırsa dağıtım düşer; burada neyin büyüdüğü açık yazılsın.
       - name: Paket boyutu
         run: |

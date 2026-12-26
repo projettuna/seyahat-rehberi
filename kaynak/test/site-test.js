@@ -341,20 +341,22 @@ async function vizeTutarlilik(b){
     let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
     const kod=el=>{if(!el)return null;const t=el.textContent.trim().replace(/\u2011/g,'-');  // rozetlerde bölünmez tire (U+2011)
     return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
-    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
+    const umuma=document.querySelector('.ppt .pplist li .st');let kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
+    // Dışişleri listesi yerine doğrulanmış rota verisi gösterilen ülkelerde (vt[3]: RW, KN) üst kartın yerinde #ppvz kutusu durur; eTA'lı kutuda belge adı yazar.
+    let kpiKod=null;if(!kpi){kpi=document.querySelector('#ppvz .st');const [on,son]=String(U.onIzinB||'').split('{b}').map(x=>x.replace(/-/g,'\u2011').trim()),m=kpi&&kpi.textContent.trim();if(son!==undefined&&m&&m!==String((S||{}).on_izin||'').replace(/-/g,'\u2011')&&m.startsWith(on)&&m.endsWith(son))kpiKod='on_izin';}
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
     const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}
     for(const [k,v] of Object.entries(TR.st||{}))if(v!==(U.st||{})[k])trDeg.add(v.trim());
     const etiket=[...document.querySelectorAll('.chero .kl,.chero .st,.kpis .kl,.kpis .st,.chero .eyebrow,.ppt h3,.ppt .muted,.ppt .pn,.ppt .st,section.cblock>h2,.where h3,.wiz b')].map(e=>e.textContent.trim()).filter(Boolean);
     const sizinti=L==='tr'?[]:etiket.filter(t=>/[ğıİş]/.test(t.replace(/Türkiye/g,''))||trDeg.has(t));
-    return {umuma:kod(umuma),kpi:kod(kpi),metin,sizinti:[...new Set(sizinti)]};});
+    return {umuma:kod(umuma),kpi:kpiKod||kod(kpi),metin,sizinti:[...new Set(sizinti)]};});
   const kotu=[];let sayi=0;
   for(const iso of vizeUlkeleri()){
     const s={};
     for(const L of ['tr',...LANGS.filter(x=>x!=='tr')]){
       const r=`/${L}/ulke-${iso}/`;p._cur=r;sayi++;
-      try{const res=await p.goto(BASE+r,{waitUntil:'load',timeout:30000});if(!res||res.status()>=400){kotu.push(`${r}: açılmadı`);continue;}await p.waitForSelector('.chero',{timeout:8000}).catch(()=>{});await bekle(250);}
+      try{const res=await p.goto(BASE+r,{waitUntil:'load',timeout:30000});if(!res||res.status()>=400){kotu.push(`${r}: açılmadı`);continue;}await p.waitForSelector('.chero',{timeout:8000}).catch(()=>{});await bekle(250);if(await p.$('#ppvz'))await p.waitForSelector('#ppvz .st',{timeout:8000}).catch(()=>{});}
       catch(e){kotu.push(`${r}: açılmadı`);continue;}
       let d;try{d=await oku();}catch(e){kotu.push(`${r}: okunamadı ${String(e).split('\n')[0].slice(0,80)}`);continue;}
       s[L]=d;const tr=s.tr||{};

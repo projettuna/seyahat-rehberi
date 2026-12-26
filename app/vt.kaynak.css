@@ -1891,3 +1891,83 @@ body:has(>.repbar+#seoblok)>#seoblok~*{order:2}
  #view .plr:has(>.plmap:not(.nomap))>h3{grid-column:1/-1}
  #view .plr:has(>.plmap:not(.nomap))>.plmap{grid-column:1;grid-row:2/span 9;max-width:none}
 }
+/* ===== Yolculuk tasarımı (26.12.2026): sade giriş + noktalı dünya haritası, dört adımlı yol. Yılbaşı sahnesi (.yb-on) açıkken kendi gök rengi geçerli. ===== */
+@media screen{
+.hero.hq.ylhero:not(.yb-on){--hero-top:#fbf8f2;--hero-mid:#fbf8f2;--hero-end:#fbf8f2;--head:#14324a;--lede:#35566e;padding-bottom:40px!important}
+.hero.hq.ylhero.ylyb:not(.yb-on){padding-bottom:clamp(225px,25vw,360px)!important}
+.hero.hq.ylhero:not(.yb-on)::before{display:none!important}
+.ylyol:empty{min-height:100vh}
+.hero.hq.ylhero:not(.yb-on)::after{inset:0;height:auto;background:url(/app/harita.5b6300a2e5.svg) center 62%/max(1100px,100%) auto no-repeat;opacity:.26;filter:none!important}
+:root[data-theme="dark"] .hero.hq.ylhero:not(.yb-on){--hero-top:#0d1d2b;--hero-mid:#0d1d2b;--hero-end:#0d1d2b;--head:#eef6f5;--lede:#bcd6da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq.ylhero:not(.yb-on){--hero-top:#0d1d2b;--hero-mid:#0d1d2b;--hero-end:#0d1d2b;--head:#eef6f5;--lede:#bcd6da}}
+.hero.hq.ylhero h1 em{font-style:normal;color:#b8430f}
+:root[data-theme="dark"] .hero.hq.ylhero h1 em{color:#ff9a66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.hq.ylhero h1 em{color:#ff9a66}}
+.hero.hq.ylhero h1{font-size:clamp(2rem,5vw,3.6rem);text-wrap:balance}
+.ylust{margin:0 0 10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lede)}
+:lang(ar) .ylust{letter-spacing:0}
+.ylf{position:relative;z-index:6;display:grid;gap:10px;margin-top:20px!important;padding:14px;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 14px 34px rgba(20,50,74,.18);text-align:start}
+.ylk{position:relative;display:block;min-width:0}
+.ylk>label,.ylk>span{position:absolute;z-index:1;top:8px;inset-inline:14px;pointer-events:none;font:800 12px/1.3 var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ylk :is(input,select){width:100%;min-height:60px;margin:0;padding:24px 14px 6px;border:1.5px solid var(--line);border-radius:14px;background-color:var(--surface);color:var(--ink);font:700 17px/1.3 var(--f-body);box-shadow:none;text-overflow:ellipsis}
+.ylk select{padding-inline-end:30px}
+.ylk select option{color:#111;background:#fff}
+.ylk input::placeholder{color:var(--muted);opacity:1;font-weight:500}
+.ylgo{min-height:60px;padding:0 26px;border:0;border-radius:14px;background:#b8430f;color:#fff;font:800 17px/1.2 var(--f-body);cursor:pointer}
+.ylf :is(input,select,button):focus-visible,#gdpl>.gdpld+* :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.ylf .gdh{grid-column:1/-1}
+.ylnr .gdl{top:64px}
+.ylhero .gdlk{align-items:center;gap:0 20px}
+.ylhero .gdlk span{flex:1 0 100%;color:var(--lede);font-weight:600}
+.ylhero .gdlk :is(a,button){font-size:15px}
+#gdpl{position:relative;z-index:4}#gdpl[hidden]{display:none}
+.gdpld{margin:8px auto 0;max-width:60ch;color:var(--lede);font-size:15px}
+#gdpl .gdf{margin-top:12px!important;text-align:start}
+.ylyol{max-width:1140px;margin:0 auto;padding:28px 0 8px}
+.ylbas{text-align:center;margin-bottom:18px}
+.ylbas h2{margin:0;font:900 clamp(1.5rem,3.4vw,2.2rem)/1.15 var(--f-display);color:var(--head,var(--ink))}
+.ylbas p{margin:6px 0 0;color:var(--muted);font-weight:600}
+.yls4{position:relative;display:grid;gap:16px;padding-top:76px}
+.ylvero{position:absolute;top:0;inset-inline-start:0;width:56px;height:70px}
+.yls4::before{content:"";position:absolute;top:70px;bottom:40px;inset-inline-start:17px;border-inline-start:3px dashed #5fa9a0}
+.yldur{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;min-width:0}
+.ylno{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;margin-top:14px;border-radius:50%;background:#14324a;color:#fff;font:900 16px/1 var(--f-body);box-shadow:0 0 0 4px var(--bg)}
+.yldur:nth-of-type(4) .ylno{background:#b8430f}
+.ylkart{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--card-sh);overflow:hidden}
+.ylic{display:flex;flex-direction:column;flex:1;padding:16px;min-width:0;overflow-wrap:anywhere}
+.ylet{margin:0;font:800 12px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#b8430f}
+:root[data-theme="dark"] .ylet{color:#ff9a66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ylet{color:#ff9a66}}
+:lang(ar) .ylet{letter-spacing:0}
+.ylic h3{margin:4px 0 8px;font:800 1.15rem/1.3 var(--f-display);color:var(--head,var(--ink))}
+.ylic p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.ylic ul{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.ylic a{color:var(--link);text-underline-offset:3px}
+.ylic a:not(.yldv){display:inline-block;min-height:24px}
+.ylic li small{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+.ylic .yls{font-size:13px;color:var(--muted)}
+.ylic .ylpg{padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.ylic .yluy{padding:8px 10px;border-radius:12px;background:var(--risk-soft);color:var(--ink);font-size:14px}
+.ylsure{font-weight:700}
+.yldv{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800}
+.ylft{margin:0}.ylft img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ylft figcaption{padding:4px 12px 0;font-size:11px;line-height:1.5;color:var(--muted)}.ylft figcaption a{color:inherit;display:inline-block;min-height:24px}
+@media (min-width:720px){.ylf{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}}
+@media (min-width:640px) and (max-width:979px){.yls4{grid-template-columns:repeat(2,minmax(0,1fr))}.yls4::before{display:none}}
+@media (min-width:980px){
+ .yls4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .yls4::before{top:94px;bottom:auto;inset-inline:6%;border-inline-start:0;border-top:3px dashed #5fa9a0}
+ .yldur{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-items:stretch;gap:8px}
+ .ylno{margin-top:0}.ylkart{justify-self:stretch}
+}
+@media (max-width:899px){.ylhero h1{margin-top:0}}
+@media (max-width:359px){.ylf{padding:10px}.yldur{grid-template-columns:30px minmax(0,1fr);gap:8px}.ylno{width:30px;height:30px}.yls4::before{inset-inline-start:13px}}
+/* Ana sayfada sonraki bölümler: renkli şeritler yerine sakin zemin; yol aracı bandı lacivert + noktalı. */
+body:has(.ylhero) #view>.band::before{display:none}
+body:has(.ylhero) #view>.band:not(#hyol){margin-top:0;padding:24px 0 8px}
+body:has(.ylhero) #view>.band#hyol{margin-top:40px}
+body:has(.ylhero) #view>.band:not(#hyol)::after{background:transparent!important}
+body:has(.ylhero) #view>.band:not(#hyol) :is(h2,.shead p){color:var(--head,var(--ink))!important}
+body:has(.ylhero) #view>.bandev#hyol::after{background:#14324a url(/app/harita.5b6300a2e5.svg) center/cover no-repeat;box-shadow:inset 0 0 0 100vmax rgba(20,50,74,.82)}
+body:has(.ylhero) #view>.bandev#hyol h2{color:#fff!important;--vurgu:#ffc46b}
+}

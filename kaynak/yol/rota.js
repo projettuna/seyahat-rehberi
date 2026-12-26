@@ -1,7 +1,12 @@
 // Yoldayız: internetsiz rota hesabı. Sayfaya olduğu gibi gömülür, testte de kullanılır.
 // yol noktasının üçüncü sayısı 1 ise öncekiyle arası denizdir (feribot), çizgi oradan yeniden başlar; feribot[].from/to: iki yakanın ülkesi
 // yolBul(ag, başlangıç düğümü, bitiş düğümü, kaçınılacak ülkeler) → {km, feribot, ulke:[{i,km,yol:[[x,y]…]}], sinir:[[x,y]…], kenar:[[ağ kenarının sırası, çizim yönünde mi]…]} | null
-function agHazir(A){var n=A.d.length/2,k=[],i;if(Array.isArray(A.h)){k=A.h;A.h={};k.forEach(function(z,j){if(z)A.h[j]=z/100});k=[]}if(Array.isArray(A.uc)){k=A.uc;A.uc={};for(i=0;i<k.length;i+=3)A.uc[k[i]]=[k[i+1]/10,k[i+2]/10];k=[]}for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;return A}
+function agHazir(A){var n=A.d.length/2,k=[],i;if(Array.isArray(A.h)){k=A.h;A.h={};k.forEach(function(z,j){if(z)A.h[j]=z/100});k=[]}if(Array.isArray(A.uc)){k=A.uc;A.uc={};for(i=0;i<k.length;i+=3)A.uc[k[i]]=[k[i+1]/10,k[i+2]/10];k=[]}for(i=0;i<n;i++)k.push([]);A.e.forEach(function(e,j){k[e[0]].push(j);k[e[1]].push(j)});A.k=k;for(i in A.sb||{})sinirBol(A,+i,A.sb[i]);return A}
+// sinirBol: ülke sınırını düğümsüz geçen kenar (A.sb, karoda K.sb; kaynak/yol/yan/sinir_bol.py) sınır noktasında bölünür, her parça kendi ülkesine yazılır.
+// l = [ülke, t, x, y, ülke, …]: ülke A.u sırası, t sınırın kenardaki yeri (0-1), x,y sınır noktası (derece*100). Yalnız [ülke]: kenar baştan sona öbür ülkededir
+function sinirBol(A,j,l){var i,m,ken=function(e){var n=A.e.push(e)-1;if(A.x&&A.x[j])A.x[n]=1;A.k[e[0]].push(n);A.k[e[1]].push(n);return n};A.e[j][3]=l[0];if(l.length<5)return;
+  A.kap=A.kap||{};A.bl=A.bl||{};(A.sk=A.sk||{})[j]=[[0,l[0]]];(A.sp=A.sp||{})[j]={};for(i=1;i<l.length;i+=4)A.sk[j].push([l[i],l[i+3]]);
+  for(i=1;i<l.length;i+=4){m=A.d.push(l[i+1],l[i+2])/2-1;A.k.push([]);bolKenar(A,j,l[i],m,ken)}}
 // A.kap[j]: ana ağda çizili ama artık sefer olmayan feribot ya da yerine gerçek yolları konmuş ada yolu (ada/buyuk.json), hiç kullanılmaz
 // A.h[kenar] (dosyada ×100, agHazir böler): hızı bilinen yolun km başına maliyeti (ana ağın hızı ölçülen kenarları, Azor, Madeira, İzlanda, Faroe, Man, Manş Adaları, buyuk.json'daki adalar)
 // A.uc[kenar]: [baş, son] kenarın gerçek çizgisi düğüme kadar gelmiyorsa aradaki km (kenarın km'sinin içindedir)
@@ -28,14 +33,17 @@ function yolKis(A,s,t,kac){A.gkap=0;var a=yolBul(A,s,t,kac),b,f=function(l){retu
 function karoEkle(A,K){var i,j,n=[],ko=[],x=0,y=0,g,a,b,r,ky=A.ky=A.ky||{},yr=A.yr=A.yr||{},ken=function(e,c){j=A.e.push(e)-1;if(c)A.h[j]=c;A.k[e[0]].push(j);A.k[e[1]].push(j);return j};A.h=A.h||{};A.bl=A.bl||{};A.kz=A.kz||{};A.kn=(A.kn||0)+1;
   for(i=0;i<K.d.length;i+=2){x+=K.d[i];y+=K.d[i+1];a=x+","+y;if(ky[a]===undefined){ky[a]=A.d.push(x/100,y/100)/2-1;A.k.push([])}n.push(ky[a]);ko.push(a)}
   r=0;for(i=0;i<K.e.length;i+=6+2*g){g=K.e[i+5];A.kz[ken([n[K.e[i]],n[K.e[i+1]],K.e[i+2]/100,K.e[i+3],K.e[i+3]?1:2,K.e.slice(i+6,i+6+2*g).map(function(v){return v/10})],K.e[i+4]/100)]=[K.ad,r++];
-    if(A.gy&&(a=A.gy[[ko[K.e[i]],ko[K.e[i+1]],K.e[i+2]].join()])){A.ga[j]=[];for(b=0;b<a.length;b+=2)A.ga[j].push([a[b],a[b+1]/1e4])}}
+    if(A.gy&&(a=A.gy[[ko[K.e[i]],ko[K.e[i+1]],K.e[i+2]].join()])){A.ga[j]=[];for(b=0;b<a.length;b+=2)A.ga[j].push([a[b],a[b+1]/1e4])}
+    if(K.sb&&K.sb[r-1])sinirBol(A,A.e.length-1,K.sb[r-1])}
   A.bd=A.bd||{};for(i=0;i<K.b.length;i+=3){A.bd[n[K.b[i]]]=1;bolKenar(A,K.b[i+1],K.b[i+2]/1e4,n[K.b[i]],ken)}
   for(i=0;i<K.y.length;i+=4){yr[K.y[i]+","+K.y[i+1]]=[n[K.y[i+2]],K.y[i+3]/100];
     if(K.y[i]===-9998&&A.x&&A.k[b=K.y[i+1]]){a=n[K.y[i+2]];r=A.k[a].filter(function(q){return A.e[q][4]<2})[0];g=Math.hypot((A.d[2*a]-A.d[2*b])*Math.cos(A.d[2*a+1]*Math.PI/18000),A.d[2*a+1]-A.d[2*b+1])*1.112;if(r!==undefined&&g<3&&!A.k[a].some(function(q){return A.e[q][0]===b||A.e[q][1]===b}))ken([a,b,Math.max(.05,Math.round(g*100)/100),A.e[r][3],1,[]])}}return A}
 // bolKenar: ana ağın j kenarını t noktasında m düğümünden geçirir; kenarın kendisi kalır, iki yanındaki en yakın bölünme noktalarına parçaları eklenir (7. öğe: asıl kenar ve aralığı, bagla ile aynı)
 function bolKenar(A,j,t,m,ken){var e=A.e[j],G=A.uc&&A.uc[j]||[0,0],L=A.bl[j]=A.bl[j]||[[0,e[0]],[1,e[1]]],i=0,p,q,g,uz,r,c=[],T=0;if(L.some(function(z){return z[1]===m}))return;while(i<L.length-2&&L[i+1][0]<=t)i++;p=L[i];q=L[i+1];
   if(!(g=A.bg&&A.bg[j])){g=[[A.d[2*e[0]],A.d[2*e[0]+1]]];for(r=0;r<e[5].length;r+=2){uz=g[g.length-1];g.push([uz[0]+e[5][r],uz[1]+e[5][r+1]])}g.push([A.d[2*e[1]],A.d[2*e[1]+1]]);g.forEach(function(z,k){if(k)T+=Math.hypot((z[0]-g[k-1][0])*Math.cos(z[1]*Math.PI/18000),z[1]-g[k-1][1]);z[2]=T});g.forEach(function(z){z[2]=T?z[2]/T:0});(A.bg=A.bg||{})[j]=g}
-  var par=function(a,b){if(a[1]===b[1])return;var o=[A.d[2*a[1]],A.d[2*a[1]+1]],f=[];g.forEach(function(z){if(z[2]>a[0]+1e-6&&z[2]<b[0]-1e-6){f.push(z[0]-o[0],z[1]-o[1]);o=z}});ken([a[1],b[1],Math.max(.01,(e[2]-G[0]-G[1])*(b[0]-a[0])+(a[1]===e[0]?G[0]:0)+(b[1]===e[1]?G[1]:0)),e[3],e[4],f,[j,a[0],b[0]]])};
+  var sk=A.sk&&A.sk[j];if(sk){r=p[1]+","+q[1];A.kap[A.sp[j][r]===undefined?j:A.sp[j][r]]=1}/* bölünen parça eski ülkesiyle yol aramasında kalmasın */
+  var par=function(a,b){if(a[1]===b[1])return;var o=[A.d[2*a[1]],A.d[2*a[1]+1]],f=[];g.forEach(function(z){if(z[2]>a[0]+1e-6&&z[2]<b[0]-1e-6){f.push(z[0]-o[0],z[1]-o[1]);o=z}});var u=e[3],h=(a[0]+b[0])/2;if(sk)sk.forEach(function(z){if(z[0]<=h)u=z[1]});
+    var n=ken([a[1],b[1],Math.max(.01,(e[2]-G[0]-G[1])*(b[0]-a[0])+(a[1]===e[0]?G[0]:0)+(b[1]===e[1]?G[1]:0)),u,e[4],f,[j,a[0],b[0]]]);if(sk)A.sp[j][a[1]+","+b[1]]=n};
   par(p,[t,m]);par([t,m],q);L.splice(i+1,0,[t,m])}
 // Önce yalnız ana ağ denenir. Ek ağ, ana ağda yol yoksa ya da karada daha uzun, denizde 30 km'den fazla uzun olmayan (ya da her deniz kilometresi için karada 3 km'den fazla kısaltan) daha iyi bir yol veriyorsa kullanılır: karadan gidilen yolculuk adalar üzerinden geçirilmez
 function yolBir(A,s,t,kac){var a=yolHes(A,s,t,kac,1),b,f=function(o){return o.feribot.reduce(function(m,q){return m+(q.tren?0:q.km)},0)};if(!A.x)return a;b=yolHes(A,s,t,kac);if(A.gkap&&a&&b){var ka=function(o){return yolGec(A,o).filter(function(z){return z[1]===2}).length};if(ka(a)!==ka(b))return ka(a)<ka(b)?a:b}return a&&b?b.w<a.w-1&&b.km<=a.km+10&&(f(b)<=f(a)+30||a.km-b.km>3*(f(b)-f(a)))?b:a:a||b}

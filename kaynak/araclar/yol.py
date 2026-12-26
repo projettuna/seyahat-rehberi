@@ -308,6 +308,8 @@ def anlik():
     Y = oku('veri/araclar/yol-yakit.json'); r = {Y['kaynak']['ad'], Y['kur']['kaynak']['ad'], *(u['kaynak']['ad'] for u in Y['ulkeler'].values() if 'kaynak' in u), *re.findall(r'"[A-Z]{2}": \["([^"]+)", "http', open(os.path.dirname(os.path.abspath(__file__)) + '/../yol/calisma-guncelle.py', encoding='utf-8').read())}
     return sorted(r)
 ANLIK = anlik()
+# kaynak listesindeki vize haritası bağlantısının adı (vize sonucunu söylemez)
+VH_AD = dict(tr='vize haritası', en='visa map', de='Visumkarte', fr='carte des visas', nl='visumkaart', es='mapa de visados', it='mappa dei visti', ru='карта виз', ar='خريطة التأشيرات', zh='签证地图', ja='ビザマップ')
 for l in D11:
     vn = {}
     for c in ('AL', 'MK', 'ME', 'BA', 'XK', 'MD', 'TR', 'GB', 'IE'):
@@ -316,7 +318,7 @@ for l in D11:
     vn['ME'] = iki(l, VN_ME)
     ek = [kontrol(l, 'harc', pas=['TR'], cik='TR', t1='2026-12-31'), dict(id='harc', b=iki(l, HARC27B), t=e(iki(l, HARC27)), k=kkm(l, 'harc'), pas=['TR'], cik='TR', t0='2027-01-01'), kontrol(l, 'nakit', cik='TR'), kontrol(l, 'hgs', plD=['TR'], var='TR'), kontrol(l, 'yesil-yab', plD=['TR'], gir='TR'), kontrol(l, 'pas-yab', pasD=['TR', 'KKTC'], gir='TR')]
     x = KGI['dd-arac-belge']; ek.append(dict(id='tr-gr', b=x['ad'] if l == 'tr' else iki(l, {'tr': x['ad'], 'en': x['ad_en']}), t=e(iki(l, x['aciklama'])), k=kk(l, x['kaynak'], x['kontrol']), pl=['TR'], gir='GR'))
-    V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, gv=giris(l), kg=kara(l), ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + T[l]['u']['v_mu'], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
+    V = dict(gun=BUGUN, p=vize(), pl=sorted(VH['p']), vn=vn, gv=giris(l), kg=kara(l), ek=ek, kapi=kapi(l), kv=['VeroTrip: ' + VH_AD[l], f'https://verotrip.com/{l}/visa-free-map/', VH['son_kontrol']],
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
              dk=dict(k=DURAK, o=DURAKO, yok=durak_yok(), m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),

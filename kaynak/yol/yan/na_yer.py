@@ -34,6 +34,11 @@ if __name__ == '__main__':
         x, y = round(lo*100), round(la*100); l = o.setdefault(u, {}).setdefault((nrm(ad), il.index(b)), [])
         if any(math.hypot((w[1]-x)*math.cos(math.radians(la)), w[2]-y)*1.112 < 6 for w in l): say['ayni'] += 1; continue
         l.append([ad, x, y, il.index(b), max(0, min(9, int(math.log2(c['population']/500)))) if c['population'] else 4])
+    # sık aranan park ve vadi adları (26.12.2026 denetimi): "Yosemite" parkın vadisini, "Jackson Hole" Jackson WY'yi bulur
+    for u, ad, x, y, b, ara in (('US', 'Yosemite Valley', -11958, 3774, 4, ['Yosemite', 'Yosemite National Park']), ('US', 'Jackson', -11076, 4348, 4, ['Jackson Hole'])):
+        for l in o[u].values():
+            for z in l:
+                if z[:3] == [ad, x, y]: z[4] = b; z.append(ara)
     u_ = {u: sorted((z for l in g.values() for z in l), key=lambda z: z[0]) for u, g in o.items()}
     s = json.dumps(dict(_kaynak='GeoNames cities500, CC BY 4.0 (geonames.org)', i=il, s={}, u=u_), ensure_ascii=False, separators=(',', ':'))
     open(VERI+'yer.json', 'w', encoding='utf-8').write(s); print('yer', {u: len(v) for u, v in u_.items()}, 'bölge', len(il)-1, say, 'KB', len(s.encode())//1024)

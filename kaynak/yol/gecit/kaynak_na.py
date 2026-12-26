@@ -95,7 +95,7 @@ for _a, _p in (("Monte Cristo (SR 39)", (-111.3135, 41.5010)), ("East Canyon (SR
 belki("Smugglers’ Notch (VT 108)", 'US', (-72.7940, 44.5570), k='vt')
 belki("Hazens Notch Road", 'US', (-72.5360, 44.8430))
 y("Hurricane Mountain Road", 'US', (-71.0463, 44.0717), 11, (4, 5), 'nh', '', 0)
-# White Mountain Ulusal Ormanı: "not maintained for winter travel" (orman idaresinin yol durumu sayfası, 20.12.2026)
+# White Mountain Ulusal Ormanı: "not maintained for winter travel" (orman idaresinin yol durumu sayfası, 20.12.2026; 26.12 ikinci okuma: sayfa 18.12.2026 güncel, Evans satırı 17.11.2026, Sandwich 18.12.2026, ikisi de kapalı)
 for _a, _p in (("Evans Notch (ME 113)", (-71.0107, 44.2656)), ("Jefferson Notch Road", [(-71.3581, 44.3046), (-71.3886, 44.3570)]), ("Mount Clinton Road", (-71.3877, 44.2556)),
                ("Pinkham B (Dolly Copp) Road", [(-71.2368, 44.3567), (-71.2131, 44.3362)]), ("Sandwich Notch Road", [(-71.5297, 43.8601), (-71.5876, 43.8851)])):
     y(_a, 'US', _p, *V[:2], 'wm', '2026-12-20', 0)

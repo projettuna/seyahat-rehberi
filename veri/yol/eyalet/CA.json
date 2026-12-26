@@ -340,6 +340,95 @@
    }
   },
   "NB": {
+   "hiz": {
+    "metin": {
+     "tr": "Levha yoksa: yerel yönetim (local authority) alanındaki yollarda 50 km/h, Highway Act'teki 'local highway' yollarda ve kırsal bölgede (rural district) 80 km/h. Levha varsa levhaya uy.",
+     "en": "Where no speed signs are posted: 50 km/h on roads in a local authority area, but 80 km/h on 'local highways' under the Highway Act and in rural districts. Obey posted limits."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Motor Vehicle Act s.140 (2023, c.7)",
+     "url": "https://www2.gnb.ca/content/dam/gnb/Departments/ag-pg/PDF/ActsLois/2023/AV-2023.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "no person shall drive a vehicle on a highway or a part of highway for which no signs giving notice of the maximum speed limit are erected at a speed in excess of,",
+     "in a local authority,",
+     "on a local highway as that term is defined in the Highway Act, 80 km/h, or",
+     "on any other highway, 50 km/h,",
+     "the maximum speed limit prescribed in accordance with the provisions of section 141, or",
+     "80 km/h in a rural district."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "0,5 g/L (BAC 0,05) ve üzeri yol kenarında ehliyet askısı getirir: ilkinde 7 gün, 5 yıl içinde ikincide 15, üçüncü ve sonrasında 30 gün. Acemi (novice) sürücü için sınır sıfır.",
+     "en": "A BAC of 0.05 or more brings a roadside licence suspension: 7 days the first time, 15 for a second and 30 for a third or later one within 5 years. Novice drivers have a zero limit."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Motor Vehicle Act s.310.01 (2016, c.8) ve s.84 (2008 değişikliği)",
+     "url": "https://www2.gnb.ca/content/dam/gnb/Departments/ag-pg/PDF/ActsLois/2016/AV-2016.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "seven days, in the case of a first revocation and suspension,",
+     "15 days, in the case of a second revocation and suspension in the five years preceding the date of the revocation and suspension, and",
+     "30 days, in the case of a third or subsequent rev",
+     "ocation and suspension in the five years preceding the date of the revocation and suspension.",
+     "50 mg or more of alcohol in 100 ml of blood,",
+     "the novice driver shall not have consumed alcohol in such a quantity that the concentration in the novice driver’s blood exceeds zero milligrams of alcohol in one hundred millilitres of blood."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "16 yaşından küçük yolcu ya emniyet kemerini düzgün takmalı ya da yönetmelikte öngörülen çocuk koltuğu/güvenlik sisteminde düzgünce bağlı olmalı.",
+     "en": "A passenger under 16 must either wear the seat belt properly or be properly secured in a child seating and restraint system prescribed by regulation."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Motor Vehicle Act s.200.1 (2007, c.44)",
+     "url": "https://www2.gnb.ca/content/dam/gnb/Departments/ag-pg/PDF/ActsLois/2007/AV-2007.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "No person shall drive on a highway a motor vehicle in which there is a passenger under the age of sixteen years unless",
+     "that passenger occupies a seating position for which a seat belt assembly has been provided and is wearing the complete seat belt assembly in a properly adjusted and secure fashion, or",
+     "that passenger occupies and is properly secured in a child seating and restraint system prescribed by regulation."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken (yolda durmuşken araç kontrolündeyken de) elde kullanılan elektronik cihaz yasak. Eller serbest telefon, acil çağrı ve yol kenarında güvenle park etmişken kullanım istisnadır.",
+     "en": "You may not use a hand-operated electronic device while driving, including while stopped on the highway in control of the vehicle. Hands-free phone use, emergency calls and use while safely parked at the curb or shoulder are exceptions."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Motor Vehicle Act s.265.01-265.03 (2010, c.33; 2014, c.21)",
+     "url": "https://www2.gnb.ca/content/dam/gnb/Departments/ag-pg/PDF/ActsLois/2010/AV-2010.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "No person shall operate a motor vehicle on a",
+     "highway while using a hand-operated electronic device.",
+     "police department, the Royal Canadian Mounted Po",
+     "ured and equipped to be used as a hands-free telephone,",
+     "to have the physical control of a motor vehicle that is stopped on the highway;",
+     "who uses a hand-operated electronic device while operating a motor vehicle that is safely parked near the curb or outer edge of the shoulder of the highway."
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Kırmızı ışıkta tam dur; ardından dikkatlice sağa dönebilirsin. Yaya geçidindeki yayalara ve kavşağı kurallara uygun kullanan trafiğe yol ver.",
+     "en": "At a red light come to a full stop, then you may cautiously turn right, yielding to pedestrians in a crosswalk and to other traffic lawfully using the intersection."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Motor Vehicle Act s.119.1(2)(c) (2021, c.23)",
+     "url": "https://www2.gnb.ca/content/dam/gnb/Departments/ag-pg/PDF/ActsLois/2021/AV-2021.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "shall bring their vehicle to a full stop at a clearly marked Stop line",
+     "may cautiously enter the intersection for the purpose of making a right turn after bringing their vehicle to a full stop, and shall yield the right-of-way to pedestrians lawfully within a crosswalk and to other traffic",
+     "lawfully using the intersection"
+    ]
+   },
    "malzeme": {
     "metin": {
      "tr": "Sigorta kartını (Pink Card) gösterebilmelisin; sigortacın veriyorsa telefondaki elektronik kart da geçerli.",
@@ -635,6 +724,153 @@
     ]
    }
   },
+  "NU": {
+   "hiz": {
+    "metin": {
+     "tr": "Levha yoksa yerleşim yeri veya belediye içinde sınır 50 km/h, dışında 90 km/h.",
+     "en": "Unless signs say otherwise, the limit is 50 km/h within a settlement or municipality and 90 km/h outside it."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Traffic Safety Act (konsolide 2019-12-06)",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/8180"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "within a settlement or municipality at a speed greater than",
+     "50 km/h if there is no maximum speed limit set out by a",
+     "outside a settlement or municipality at a speed greater than",
+     "90 km/h if there is no maximum speed limit set out by a"
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "0,5 g/L (BAC 0,05) ve üzeri ehliyete en az 24 saat askı getirir. Reşit olmayanlar, acemi sürücüler ve ticari araç sürücüleri için sıfır tolerans: herhangi bir alkol 30 gün askı demektir.",
+     "en": "A BAC of 0.05 or more means a licence suspension of at least 24 hours. Minors, novice drivers and commercial drivers have zero tolerance: any amount of alcohol means a 30-day suspension."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Traffic Safety Act (konsolide 2019-12-06)",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/8180"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "the period of suspension or disqualification is the",
+     "at least 50 milligrams of alcohol in 100 millilitres of their",
+     "30 days, if the person is a minor, a novice driver or driving a",
+     "any amount of alcohol, or"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Trafiğe çıkan araçta zorunlu mali sorumluluk sigortası (veya Registrar'ın verdiği mali sorumluluk belgesi) gerekir. Poliçe her kaza için bedensel yaralanma, ölüm ve mal hasarına karşı en az 200.000 CAD teminat vermelidir.",
+     "en": "You need motor vehicle liability insurance (or a certificate of financial responsibility from the Registrar) to drive. The policy must cover at least CAD 200,000 per accident for bodily injury, death and property damage."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Traffic Safety Act s.36 ve Insurance Act s.144",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/9155"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "operate a motor vehicle on a highway unless,",
+     "a motor vehicle liability policy that is in force and that",
+     "required by section 144 of the Insurance Act, or",
+     "a valid certificate issued under subsection 38(1); or",
+     "any one accident, to the limit of not less than $200,000, exclusive of interest and costs, against",
+     "liability resulting from bodily injury to or the death of one or more persons and the loss of or",
+     "damage to property."
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "9 kg altındaki bebek arkaya bakan çocuk koltuğunda olmalı. 9 kg ve üstü, 18 kg altı çocuk ebeveyninin veya vasisinin aracında çocuk koltuğunda, başka araçta çocuk koltuğunda ya da bel kemeriyle bağlı olmalı. 15 yaş altı herkes kemer takmalı.",
+     "en": "An infant under 9 kg must ride in a rear-facing child restraint. A child from 9 kg to under 18 kg needs a child restraint in a parent's or guardian's vehicle, and a child restraint or lap belt in other vehicles. Passengers under 15 must wear a seat belt."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Seat Belt and Child Restraint Regulations ve Traffic Safety Act s.146",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/4843"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "\"infant\" means a person whose weight is less than 9 kg;",
+     "\"toddler\" means a person whose weight is 9 kg or more",
+     "but less than 18 kg.",
+     "An infant shall be secured in a rearward facing child restraint system",
+     "her parent or legal guardian, the toddler shall be secured in a child restraint system",
+     "or her parent, the toddler shall be secured in a child restraint system referred to in subsection (1) or by the pelvic restraint mechanism of a seat belt assembly.",
+     "a passenger who is under the age of 15 years,",
+     "is wearing the seat belt assembly in a properly adjusted and"
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken elde elektronik cihaz tutmak veya kullanmak yasak; eller serbest modda, cihazı tutmadan kullanabilirsin. Acil servisleri aramak ve araç yol dışında ya da kurallara uygun park halinde, hareketsiz ve trafiği engellemeden kullanım istisnadır.",
+     "en": "You may not hold or use a hand-held electronic device while driving; hands-free use without holding it is allowed. Exceptions include contacting emergency services, and when you are off the roadway or lawfully parked, not moving and not impeding traffic."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Traffic Safety Act (konsolide 2019-12-06)",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/8180"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "No person shall drive a vehicle on a highway while holding or using a hand-",
+     "using, but not holding, a device described in that subsection in hands-free mode.",
+     "Subsection (1) does not apply in respect of the use of a device to contact",
+     "the vehicle is off the roadway or is lawfully parked;",
+     "the vehicle is not in motion;",
+     "the vehicle is not impeding traffic."
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Araçta tescil belgesi (veya transit izni) ile sigorta kartı ya da kabul edilen sigorta/mali sorumluluk belgesi bulunmalı.",
+     "en": "Keep the certificate of registration (or in transit permit) and an insurance card or accepted proof of insurance or financial responsibility inside the vehicle."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Traffic Safety Act (konsolide 2019-12-06)",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/8180"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "highway unless the following documents are located inside the vehicle:",
+     "the certificate of registration or in transit permit for the",
+     "a certificate issued under subsection 38(1), an insurance",
+     "card or written proof accepted by the Registrar that the"
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Kırmızı ışıkta önce tam dur; trafiğe yol verdikten sonra dikkatlice sağa dönebilirsin.",
+     "en": "At a red light you may turn right after stopping and yielding to traffic, proceeding with caution."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Traffic Safety Act (konsolide 2019-12-06)",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/8180"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "may, after bringing his",
+     "to turn the vehicle to the right; or",
+     "by a traffic light shall yield the right of way to traffic within the intersection",
+     "proceed to turn right with caution"
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Fabrikada çivili olarak üretilmiş lastikler serbest. Buzlu veya karlı yolda kar zinciri kullanılabilir.",
+     "en": "Tires manufactured as studded tires are allowed. Snow chains may be used in icy or snowy road conditions."
+    },
+    "kaynak": {
+     "ad": "Nunavut: Motor Vehicle Equipment Regulations s.81-82",
+     "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/4836"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "No person shall operate a vehicle equipped with tracks, cleats or other protrusions designed for traction except",
+     "Section 81 does not apply to",
+     "vehicles with tires manufactured as studded tires;",
+     "vehicles using snow chains during icy or snowy road conditions; or"
+    ]
+   }
+  },
   "ON": {
    "hiz": {
     "metin": {
@@ -765,6 +1001,24 @@
      "are allowed on vehicles registered in Northern Ontario",
      "are not allowed in Southern Ontario, unless you’re visiting from out-of-province or a resident of Northern Ontario",
      "Be sure to install four winter tires"
+    ]
+   }
+  },
+  "QC": {
+   "sigorta": {
+    "metin": {
+     "tr": "KISMİ BİLGİ: SAAQ'nin kamu planı yalnız trafik kazasındaki yaralanma ve ölümü karşılar (kusura bakılmaz; primi ehliyet veya tescil yenilerken ödenir). Mal hasarını kapsamaz; bunu zorunlu sigortanın tamamı sanma, araç için ayrıca hangi sigortanın gerektiğini resmî kaynaktan kontrol et.",
+     "en": "PARTIAL: SAAQ's public plan covers only injury and death from traffic accidents, regardless of fault (paid for when renewing a driver's licence or registration). It does not cover property damage; do not treat it as all the insurance you need, and check official sources for what else your vehicle must carry."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Québec's Public Automobile Insurance Plan (güncelleme 2022-05-17)",
+     "url": "https://saaq.gouv.qc.ca/en/traffic-accident/public-automobile-insurance-plan"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The public automobile insurance plan protects all Quebecers in the event of injury or death as a result of a traffic accident.",
+     "all Quebecers are covered for injuries sustained in a traffic accident, anywhere in the world, regardless of whether they are responsible for the accident.",
+     "The insurance contribution paid when renewing a driver’s licence or vehicle registration represents the cost of insurance coverage for bodily injury"
     ]
    }
   },

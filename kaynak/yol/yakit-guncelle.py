@@ -221,7 +221,7 @@ def ca_kayit(metin, gun, eski):
         u[k] = round(sum(f) / len(f), 3)
         if not 0.7 <= u[k] <= 4 or eski and abs(u[k] / eski[k] - 1) > 0.3: raise ValueError("StatCan fiyatı aralık dışı: %s %s" % (k, u[k]))
     return {**u, "birim": "CAD/L", "tarih": son.isoformat(), "gecerli_bitis": (son + datetime.timedelta(60)).isoformat(), "kontrol": gun.isoformat(),
-            "kaynak": {"ad": "Statistics Canada", "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101",
+            "kaynak": {"ad": "Adapted from Statistics Canada, Table 18-10-0001-01. This does not constitute an endorsement by Statistics Canada of this product.", "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101",
                        "lisans": {"ad": "Statistics Canada Open Licence", "url": "https://www.statcan.gc.ca/en/reference/licence"}}}
 
 

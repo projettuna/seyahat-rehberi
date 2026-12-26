@@ -1182,6 +1182,50 @@
    "siklik": "aylik",
    "son_kontrol": "2026-11-29",
    "durum": "dogrulandi"
+  },
+  {
+   "id": "rota-ca-eta-x",
+   "modul": "rota-CA",
+   "konu": "Kanada eTA-X: vizesiz eTA uygunluğu (koşullu uyruklar)",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html",
+   "son_bilinen": "eta-x 2026-10-30 (Veri Güncelleme rota seti)",
+   "yontem": "web",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-12-10",
+   "durum": "yeni"
+  },
+  {
+   "id": "rota-us-vwp-state",
+   "modul": "rota-US",
+   "konu": "ABD Vize Muafiyet Programı (Dışişleri sayfası): ülke listesi ve ESTA şartı",
+   "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+   "son_bilinen": "Veri Güncelleme rota seti, 1.12.2026",
+   "yontem": "web",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-12-10",
+   "durum": "yeni"
+  },
+  {
+   "id": "rota-tr-mfa-yabanci",
+   "modul": "rota-TR",
+   "konu": "Türkiye'ye giriş: yabancılar için vize bilgisi (uyruk bazında)",
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+   "son_bilinen": "Veri Güncelleme rota seti, 1.12.2026; buluttan açılmaz",
+   "yontem": "tarayici",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-12-10",
+   "durum": "yeni"
+  },
+  {
+   "id": "rota-tr-evisa",
+   "modul": "rota-TR",
+   "konu": "Türkiye e-Vize: uygun uyruklar ve resmî başvuru adresi",
+   "url": "https://www.evisa.gov.tr/en/",
+   "son_bilinen": "Veri Güncelleme rota seti, 1.12.2026",
+   "yontem": "web",
+   "siklik": "haftalik",
+   "son_kontrol": "2026-12-10",
+   "durum": "yeni"
   }
  ]
 }

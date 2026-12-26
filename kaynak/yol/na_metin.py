@@ -1,0 +1,40 @@
+"""Yoldayız: Kuzey Amerika ekran metinleri, 11 dilde (26.12.2026). yol.py okur.
+eyh_bas: ABD/Kanada'da hız kutusu; ic_*: aynı ülkenin iki şehri arası yol başka ülkeden geçiyorsa; m_n2n: yakıtın kaynağı (Avrupa dışı);
+mi ve m_*G, d_*G: ABD pasaportlu yolcuya mil, galon ve mpg."""
+_A = ('eyh_bas', 'ic_bas', 'ic_2', 'ic_btn', 'm_n2n', 'br_mi', 'm_mpg', 'm_mi', 'm_lbG', 'm_ldG', 'm_fyG', 'd_sonG', 'd_onceG')
+_M = {
+ 'tr': ('Hız sınırı eyalete ya da ile göre değişir', 'Bu yol {u} içinden geçiyor', 'Yalnız transit geçseniz de {u} giriş kurallarını karşılamanız gerekir.', '{u} olmadan yol göster',
+        'Yakıt için resmî kurumların yayımladığı ülke ortalamalarını kullandık ({t}); kurumlar aşağıdaki kaynaklarda yazılı. İstasyona göre değişir.', 'mil', 'Yakıt tüketimi (mil/galon, mpg)', 'Toplam yol (mil)',
+        '{l} galon benzin', '{l} galon dizel', '{u}: galon fiyatı ({b})', 'Sınırdan sonra doldurun. {u} 15 galonda {p} daha ucuz.', 'Sınırdan önce doldurun. {u} 15 galonda {p} daha pahalı.'),
+ 'en': ('Speed limits depend on the state or province', 'This route goes through {u}', 'Even if you only drive through, you need to meet the entry rules of {u}.', 'Show a route without {u}',
+        'For fuel we used country averages published by official bodies ({t}); they are listed in the sources below. Prices vary by station.', 'mi', 'Fuel economy (mpg)', 'Total distance (miles)',
+        '{l} gallons of petrol', '{l} gallons of diesel', '{u}: price per gallon ({b})', 'Fill up after the border. 15 gallons cost {p} less in {u}.', 'Fill up before the border. 15 gallons cost {p} more in {u}.'),
+ 'de': ('Das Tempolimit hängt vom Bundesstaat oder von der Provinz ab', 'Diese Route führt durch {u}', 'Auch bei reiner Durchfahrt müssen Sie die Einreiseregeln von {u} erfüllen.', 'Route ohne {u} anzeigen',
+        'Für Kraftstoff haben wir die Landesdurchschnitte amtlicher Stellen verwendet ({t}); sie stehen unten bei den Quellen. Die Preise schwanken je nach Tankstelle.', 'mi', 'Verbrauch (Meilen pro Gallone, mpg)', 'Gesamtstrecke (Meilen)',
+        '{l} Gallonen Benzin', '{l} Gallonen Diesel', '{u}: Preis pro Gallone ({b})', 'Tanken Sie nach der Grenze. 15 Gallonen kosten in {u} {p} weniger.', 'Tanken Sie vor der Grenze. 15 Gallonen kosten in {u} {p} mehr.'),
+ 'fr': ('La limitation de vitesse dépend de l’État ou de la province', 'Cet itinéraire passe par {u}', 'Même en simple transit, vous devez remplir les conditions d’entrée de ce pays : {u}.', 'Voir un itinéraire sans {u}',
+        'Pour le carburant, nous avons utilisé les moyennes nationales publiées par des organismes officiels ({t}) ; ils figurent dans les sources ci-dessous. Les prix varient d’une station à l’autre.', 'mi', 'Consommation (miles par gallon, mpg)', 'Distance totale (miles)',
+        '{l} gallons d’essence', '{l} gallons de diesel', '{u} : prix au gallon ({b})', 'Faites le plein après la frontière. 15 gallons coûtent {p} de moins : {u}.', 'Faites le plein avant la frontière. 15 gallons coûtent {p} de plus : {u}.'),
+ 'nl': ('De maximumsnelheid hangt af van de staat of provincie', 'Deze route gaat door {u}', 'Ook als u alleen doorrijdt, moet u aan de inreisregels van {u} voldoen.', 'Toon een route zonder {u}',
+        'Voor brandstof gebruikten we de landelijke gemiddelden van officiële instanties ({t}); ze staan hieronder bij de bronnen. Prijzen verschillen per tankstation.', 'mi', 'Verbruik (mijl per gallon, mpg)', 'Totale afstand (mijl)',
+        '{l} gallon benzine', '{l} gallon diesel', '{u}: prijs per gallon ({b})', 'Tank na de grens. 15 gallon kost {p} minder in {u}.', 'Tank vóór de grens. 15 gallon kost {p} meer in {u}.'),
+ 'es': ('El límite de velocidad depende del estado o la provincia', 'Esta ruta pasa por {u}', 'Aunque solo vaya de paso, debe cumplir los requisitos de entrada de {u}.', 'Ver una ruta sin {u}',
+        'Para el combustible usamos las medias nacionales publicadas por organismos oficiales ({t}); figuran abajo en las fuentes. Los precios varían según la gasolinera.', 'mi', 'Consumo (millas por galón, mpg)', 'Distancia total (millas)',
+        '{l} galones de gasolina', '{l} galones de diésel', '{u}: precio por galón ({b})', 'Reposte después de la frontera. 15 galones cuestan {p} menos en {u}.', 'Reposte antes de la frontera. 15 galones cuestan {p} más en {u}.'),
+ 'it': ('Il limite di velocità dipende dallo stato o dalla provincia', 'Questo percorso attraversa: {u}', 'Anche se è solo di passaggio, deve rispettare i requisiti d’ingresso di questo Paese: {u}.', 'Mostra un percorso senza {u}',
+        'Per il carburante abbiamo usato le medie nazionali pubblicate da enti ufficiali ({t}); sono indicati tra le fonti qui sotto. I prezzi variano da distributore a distributore.', 'mi', 'Consumo (miglia per gallone, mpg)', 'Distanza totale (miglia)',
+        '{l} galloni di benzina', '{l} galloni di gasolio', '{u}: prezzo al gallone ({b})', 'Faccia il pieno dopo il confine. 15 galloni costano {p} in meno: {u}.', 'Faccia il pieno prima del confine. 15 galloni costano {p} in più: {u}.'),
+ 'ru': ('Ограничение скорости зависит от штата или провинции', 'Маршрут проходит через: {u}', 'Даже при транзите нужно выполнить правила въезда этой страны: {u}.', 'Показать маршрут без этой страны: {u}',
+        'Для топлива взяты средние цены по стране от официальных органов ({t}); они указаны в источниках ниже. Цены на разных заправках различаются.', 'миль', 'Расход топлива (миль на галлон, mpg)', 'Весь путь (миль)',
+        '{l} галл. бензина', '{l} галл. дизеля', '{u}: цена за галлон ({b})', 'Заправьтесь после границы. 15 галлонов дешевле на {p}: {u}.', 'Заправьтесь до границы. 15 галлонов дороже на {p}: {u}.'),
+ 'ar': ('حد السرعة يختلف بحسب الولاية أو المقاطعة', 'يمر هذا الطريق عبر {u}', 'حتى لو كنت عابرًا فقط، يجب أن تستوفي شروط الدخول إلى {u}.', 'اعرض طريقًا لا يمر عبر {u}',
+        'للوقود استخدمنا المتوسطات الوطنية التي تنشرها جهات رسمية ({t})، وهي مذكورة في المصادر أدناه. تختلف الأسعار من محطة إلى أخرى.', 'ميل', 'استهلاك الوقود (ميل لكل غالون، mpg)', 'المسافة الكلية (ميل)',
+        '{l} غالون بنزين', '{l} غالون ديزل', '{u}: سعر الغالون ({b})', 'املأ الخزان بعد الحدود. 15 غالونًا أرخص بمقدار {p} في {u}.', 'املأ الخزان قبل الحدود. 15 غالونًا أغلى بمقدار {p} في {u}.'),
+ 'zh': ('限速因州或省而异', '此路线经过{u}', '即使只是过境，也需要符合{u}的入境规定。', '显示不经过{u}的路线',
+        '油价采用官方机构公布的全国平均值（{t}），具体机构见下方来源。各加油站价格不同。', '英里', '油耗（英里/加仑，mpg）', '总里程（英里）',
+        '汽油{l}加仑', '柴油{l}加仑', '{u}：每加仑价格（{b}）', '过境后再加油。在{u}加15加仑便宜{p}。', '过境前先加油。在{u}加15加仑贵{p}。'),
+ 'ja': ('制限速度は州によって異なります', 'このルートは{u}を通ります', '通過するだけでも、{u}の入国条件を満たす必要があります。', '{u}を通らないルートを表示',
+        '燃料は公的機関が公表する全国平均価格（{t}）を使いました。機関名は下の出典にあります。価格はスタンドによって異なります。', 'マイル', '燃費（マイル/ガロン、mpg）', '総距離（マイル）',
+        'ガソリン{l}ガロン', '軽油{l}ガロン', '{u}：1ガロンの価格（{b}）', '国境を越えてから給油してください。{u}では15ガロンで{p}安くなります。', '国境の手前で給油してください。{u}では15ガロンで{p}高くなります。'),
+}
+U = {l: dict(zip(_A, v, strict=True)) for l, v in _M.items()}

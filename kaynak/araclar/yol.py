@@ -74,7 +74,7 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad; import na_metin as NM
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
@@ -93,6 +93,7 @@ for l in D11: assert not T[l]['u'].keys() & BM.U[l].keys(), 'aynı adlı ekran m
 for l in D11: T[l]['u']['syok'] = SM.SYOK[l]
 import yol_eyalet as EY
 for l in D11: assert not T[l]['u'].keys() & EY.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(EY.U[l])
+for l in D11: assert not T[l]['u'].keys() & NM.U[l].keys(), 'aynı adlı ekran metni ' + str(T[l]['u'].keys() & NM.U[l].keys()); T[l]['u'].update(NM.U[l])
 if SOK:
     for l in D11: T[l]['u'].update({k: v for k, v in SM.U[l].items() if k not in ('s_kos2',)}); T[l]['f']['giz'] = BM.giz(l, SM.GIZ[l]); T[l]['sss'].append(SM.SSS[l])
 if TRF:
@@ -251,6 +252,7 @@ def kapi(l):
                 if (q['kop'], c) in BEDAVA: o.setdefault('uc', []).append(dict(ad=o['ad'], a=0, m=0, b='EUR', bas0=c, k=kk(l, oku('veri/yol/RO.json')['ucret']['kaynak'], oku('veri/yol/RO.json')['kontrol'])))
             o.pop('kop')
         r.append(o)
+    r.extend({k: v for k, v in q.items() if k != 'id'} for q in oku('kaynak/yol/kapilar-na.json')['kapi'])  # ABD–Kanada ve ABD–Meksika kapılarının adları
     return r
 
 # yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar). İki bölgenin kareleri çakışmaz, liste tektir

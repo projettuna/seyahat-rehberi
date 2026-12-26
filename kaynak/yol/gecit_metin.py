@@ -21,3 +21,6 @@ U = {'tr': dict(
     gc_uz="{g} is closed long-term; the announced reopening year is {y}. This route goes over it.",
     gc_ay="Usual closed period: {a} – {b}.",
     gc_not="The days a pass closes and opens change every year with the weather. Check the road operator’s notice before you leave. Passes not listed here may close too.")}
+# Kuzey Amerika: liste yalnız geçit değil (yol, sınır kapısı, feribot); kk_uy: resmî kaynaktan doğrulanamayan kayıt
+U['tr'].update(kk_bas="Kışın kapanan yerler", kk_kab="Bu yol {g} üzerinden geçiyor. Burası kışın kapanabilir.", kk_uy="{g} kışın kapalı olabilir. Bunu resmî bir kaynaktan doğrulayamadık; yola çıkmadan resmî sayfaya bakın.", kk_say="Resmî sayfa", kk_not="Kapanış ve açılış günleri her yıl havaya göre değişir. Yola çıkmadan işleten kurumun duyurusuna bakın. Burada yazmayan yerler de kapanabilir.")
+U['en'].update(kk_bas="Winter closures", kk_kab="This route goes over {g}, which may close in winter.", kk_uy="{g} may be closed in winter. We could not confirm this from an official source; check the official page before you leave.", kk_say="Official page", kk_not="Closing and reopening days change every year with the weather. Check the operator’s notice before you leave. Places not listed here may close too.")

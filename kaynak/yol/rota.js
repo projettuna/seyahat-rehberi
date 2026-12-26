@@ -14,7 +14,7 @@ function adaEkle(A,X){if(!X||!X.n||X.n[0]!==A.d.length/2||X.n[1]!==A.e.length)re
   // A.ada[i]: düğüm küçük bir kara parçasında (feribotsuz ulaşılan düğüm sayısı 400'den az)
   var b=[],k,n=A.d.length/2,s=[],i;for(i=0;i<n;i++){b[i]=i;s[i]=0}k=function(i){while(b[i]!==i)i=b[i]=b[b[i]];return i};A.e.forEach(function(e){if(e[4]<2||e[4]===3)b[k(e[0])]=k(e[1])});for(i=0;i<n;i++)s[k(i)]++;A.ada=b.map(function(q,i){return s[k(i)]<400});return A}
 // gecitEkle: kışın kapanan dağ geçitleri (veri/yol/gecit.json, kaynak/yol/gecit), karoEkle'den önce. A.ga[kenar]: [[geçit, kenardaki yeri]…]; geçit listesi başka üretimden kalmışsa eklenmez
-function gecitEkle(A,G){if(!G||!A.kr||G.g!==A.kr.g)return A;A.gp=G.p;A.gk=G.k;A.gt=G.t;A.gy=G.y;A.ga={};G.a.forEach(function(q){(A.ga[q[0]]=A.ga[q[0]]||[]).push([q[1],q[2]/1e4])});return A}
+function gecitEkle(A,G){if(!G||!A.kr||G.g!==A.kr.g)return A;A.gp=G.p;A.gu=G.u;A.gk=G.k;A.gt=G.t;A.gy=G.y;A.ga={};G.a.forEach(function(q){(A.ga[q[0]]=A.ga[q[0]]||[]).push([q[1],q[2]/1e4])});return A}
 // gecitler: kenarın üstündeki geçitler (bölünmüş parçada yalnız o aralıktakiler)
 function gecitler(A,j){var o=A.e[j][6]||[j,0,1],l=A.ga&&A.ga[o[0]];return l?l.filter(function(q){return q[1]>=o[1]-1e-4&&q[1]<=o[2]+1e-4}).map(function(q){return q[0]}):[]}
 // gecitDurum(geçit, gün): 2 kapalı olması beklenir, 1 kapalı olabilir, 0 açık. p: [ad, tür, kapanış ayı en erken, en geç, açılış en erken, en geç, ay kaynakta mı, kapandığı görülen gün, kaynak]

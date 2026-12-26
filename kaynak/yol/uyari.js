@@ -4,7 +4,7 @@ let UY=null,UYh=0,uyF="",uyM="",uyG=0,uyO={};
 // noktanın yolumuza yeri: {s: kaçıncı parça, yon: yolun oradaki yönü} | null. Yol ağı kaba çizilmiştir, 4 km'ye kadar yakın sayılır
 function uyYer(p){let en=4,o=null,s=0;const c=Math.cos(p[1]*Math.PI/180);R.ulke.forEach(x=>{for(let j=1;j<x.yol.length;j++){s++;const a=x.yol[j-1],b=x.yol[j];if(b[2])continue;const dx=(b[0]-a[0])*c,dy=b[1]-a[1],ux=(p[0]-a[0])*c,uy=p[1]-a[1],t=Math.max(0,Math.min(1,(ux*dx+uy*dy)/(dx*dx+dy*dy||1))),m=Math.hypot(ux-t*dx,uy-t*dy)*111.2;if(m<en){en=m;o={s:s+t,yon:(Math.round(Math.atan2(dx,dy)*180/Math.PI)+360)%360}}}});return o}
 const uyYol=()=>UY&&Date.now()-UY.a<9e5?UY.u.map(x=>{const y=uyYer([x.x,x.y]);return y&&Object.assign({s:y.s,ay:x.yon===null?null:Math.abs((x.yon-y.yon+540)%360-180)<=90},x)}).filter(Boolean).sort((a,b)=>a.s-b.s):[];
-function uySehir(p){let m=1e9,o=null;SH.forEach(s=>{const n=s.n,k=uzk(p,[A.d[2*n]/100,A.d[2*n+1]/100]);if(k<m){m=k;o=s}});return d(U.w_yer,{s:o.ad,k:nf(Math.max(1,Math.round(m)))})}
+function uySehir(p){let m=1e9,o=null;BL[bNo].sh.forEach(s=>{const n=s.n,k=uzk(p,[A.d[2*n]/100,A.d[2*n+1]/100]);if(k<m){m=k;o=s}});return d(U.w_yer,{s:o.ad,k:nf(Math.max(1,Math.round(m)))})}
 function uyIc(){const b=(a,t,c,k)=>`<button type="button" class="y-btn ${c||""}" data-u="${a}" data-k="${k||""}" ${uyG?"disabled":""}>${e(t)}</button>`,m=`<p class="y-gm" role="status">${e(uyM)}</p>`;
  if(uyF){const n=(u(R.ulke[S.i].i).ac||[])[0];return`<b>${e(U["w_"+uyF])}</b>${uyF==="kaza"?`<p><strong>${e(U.w_acil)}</strong> ${n?`<a class="y-no" href="tel:${e(n[0])}">${e(n[0])}</a>`:""}</p>`:""}<p>${e(U.w_sor)}</p><p>${e(U.w_sur)}</p>${m}<div class="y-iki">${b("gon",U.w_gon,"go")}${b("vaz",U.w_vaz)}</div>`}
  const l=uyYol(),yok=!UY||Date.now()-UY.a>=9e5;

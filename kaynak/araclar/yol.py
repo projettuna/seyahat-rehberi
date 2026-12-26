@@ -12,6 +12,8 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SLUG = 'road-trip'; e = html.escape
 oku = lambda f: json.load(open(f'{R}/{f}', encoding='utf-8'))
 AG = oku('veri/yol/ag.json')['u'][1:] + ['IS', 'FO', 'IM', 'JE', 'GG']  # son beşi ana ağda yok, yolları ada.json'dadır (kaynak/yol/ada)
+NA = oku('veri/yol/na/ag.json')  # Kuzey Amerika ayrı ağdır (ABD, Kanada, Meksika)
+AG += NA['u'][1:]
 
 T = {'tr': dict(baslik="Yoldayız: arabayla yurt dışına çıkanların yol arkadaşı", title="Arabayla Yurt Dışı: Belge, Vinyet, Hız, Masraf | VeroTrip",
   desc="Nereden nereye gittiğinizi yazın: geçeceğiniz ülkelerin belgeleri, hız sınırları, yol ücretleri, yakıt fiyatları ve acil numaraları tek ekranda. İnternetsiz de açılır.",
@@ -27,12 +29,12 @@ T = {'tr': dict(baslik="Yoldayız: arabayla yurt dışına çıkanların yol ark
     v_schv="Vize gerekir", v_schv2="Vizenizi yola çıkmadan almış olmalısınız. Tek girişli vizeyle Schengen’den çıkarsanız geri giremezsiniz.", v_cok="Vizeniz çok girişli olmalı", v_cok2="Bu yol Schengen bölgesine {n} ayrı giriş gerektiriyor: arada bölgeden çıkıp geri giriyorsunuz. Vizenizde giriş sayısı MULT yazmalı ya da {n} girişe yetmeli.", v_yok="Bu pasaport için kaydımız yok", v_yokU="{u}: bu pasaport için kaydımız yok", v_muU="{u}: vize gerekmez", v_rs="{u}: ayrı vize gerekmez", v_rs2="Geçerli Schengen vizeniz ya da oturum izniniz varsa 6 ayda en çok 90 gün kalabilirsiniz.",
     v_ist="Vizesiz giriş için istisnalar", v_xU="{u}: vize gerekir", v_eU="{u}: internetten e-vize gerekir", v_kU="{u}: vize sınır kapısında alınır, kara kapısında verilip verilmediğini kontrol edin", v_oU="{u}: yola çıkmadan seyahat izni gerekir", v_cU="{u}: e-vize yalnız bazı koşullarda verilir", v_zU="{u}: özel kural var",
     p_sure="Pasaport süresi (Schengen)", p_sure2="Schengen bölgesinden çıkış gününüzden sonra en az 3 ay geçerli olmalı ve son 10 yılda verilmiş olmalı.",
-    b_ruh="Ruhsat", b_ruh2="Aracın ruhsatının aslını yanınıza alın.", b_sig="Trafik sigortası ve yeşil kart", b_sig2="Yeşil kartınız varsa geçeceğiniz ülkelerin kodlarının üstü çizilmemiş olmalı.", b_ehl="Ehliyet", b_ehl2="Ehliyetinizin aslını yanınıza alın.", b_vek="Araç başkasının ya da kiralıksa", b_vek2="Sahibinin yazılı izni ya da kira sözleşmesi yanınızda olsun. Kiralık araçta yurt dışına çıkış iznini şirkete sorun.", b_dig="Öteki araç kuralları", b_ulke="Ülke ülke göster", b_ser="{p} plakası yeter, yeşil kart gerekmez.", b_kart="{p} plakalı araçta yeşil kart gerekir. Kartınız bu ülkeyi kapsamalı.", yokU="Bilgimiz olmayan ülkeler:", yokK="Bu yoldaki ülkeler için özel bir kaydımız henüz yok.",
+    b_ruh="Ruhsat", b_ruh2="Aracın ruhsatının aslını yanınıza alın.", b_sig="Trafik sigortası ve yeşil kart", b_sigN="Trafik sigortası", b_sig2="Yeşil kartınız varsa geçeceğiniz ülkelerin kodlarının üstü çizilmemiş olmalı.", b_ehl="Ehliyet", b_ehl2="Ehliyetinizin aslını yanınıza alın.", b_vek="Araç başkasının ya da kiralıksa", b_vek2="Sahibinin yazılı izni ya da kira sözleşmesi yanınızda olsun. Kiralık araçta yurt dışına çıkış iznini şirkete sorun.", b_dig="Öteki araç kuralları", b_ulke="Ülke ülke göster", b_ser="{p} plakası yeter, yeşil kart gerekmez.", b_kart="{p} plakalı araçta yeşil kart gerekir. Kartınız bu ülkeyi kapsamalı.", yokU="Bilgimiz olmayan ülkeler:", yokK="Bu yoldaki ülkeler için özel bir kaydımız henüz yok.",
     vin="Vinyetler", vin2="Otoyola çıkmadan alın. Resmî satış:", vinm="Motosiklet fiyatı bizde olmayan ülkelerde fiyatı satış sayfasında görün.", mz="Araçta bulunması gerekenler", mz2="Kurallar ülkeye göre değişir; sayı ve istisnalar için ülkelere tek tek bakın.",
     mzl=dict(ilkyardim="ilk yardım çantası", ucgen="uyarı üçgeni", yelek="reflektörlü yelek", kask="kask (sürücü ve yolcu)", sondurucu="yangın söndürücü", stepne="stepne ve takma aletleri", ampul="yedek ampul seti", halat="çekme halatı", gozluk="koruyucu gözlük", eldiven="koruyucu eldiven"),
     y_yeni="Yeni ülke: {u}", hs="Şehir içi", hd="Şehir dışı", he="Ekspres yol", ho="Otoyol", hot="Otoyol, tavsiye", kmh="Saatte kilometre. Levha her zaman önce gelir.", mph="Saatte mil. Levha her zaman önce gelir.", hyok="Hız sınırı kaydımız henüz yok", hyokm="Motosiklet hız kaydımız henüz yok", tabela="Yoldaki levhaya uyun.",
     y_uc="Yol ücreti", y_vin="Vinyet gerekir, {g} günlük {p}", y_vin0="Vinyet gerekir", y_vinm="Motosiklete vinyet gerekmez", y_ucyok="Ücretsiz", y_gis="Ücretli kesimler var", y_gec="Bu yolda ödenecek", y_gecS="Bu otoyolu seçerseniz", y_para="Para", y_yak="Yakıt", y_yakt="Ülke ortalaması, {t}", y_yakv="Devletin tavan fiyatı, {t}", y_bag="Araçta", y_bag0="Zorunlu malzeme yazmıyor", y_alk="Alkol sınırı", gl="{n} g/L", alk0="sıfır", alky="yeni sürücüde {n}", y_kis="Kış lastiği", y_yard="Yol yardım", y_bolge="Şehre girecekseniz", y_ceza="Ceza yedirenler", ceza="Ceza: {c}", y_son="Son ülkedesiniz", y_son2="{b} için bu ülkede yaklaşık {k} km var.", y_konum="Hangi ülkedeyim?", gps="Konum telefonunuzun GPS’inden okunur, hiçbir yere gönderilmez.", ariyor="Aranıyor…", kvyok="Bu tarayıcı konum veremiyor.", kvhata="Konum alınamadı. Telefonunuzun konum iznini kontrol edin.", neroku="Konumunuz: {u}.", nerdis="Konumunuz {u} görünüyor. Bu ülke yolunuzda yok.", neryok="Konumunuz kapsadığımız ülkelerin dışında.", nersin="Sınıra çok yakınsınız: {u} ya da {v}. Kesin bilgi için levhalara bakın.", nek="Yol ağı ve harita: Natural Earth, kamu malı. Yer adları: GeoNames, CC BY 4.0",
-    s_bas="Sırada: {u}", s_gec="Sınırı geçtim: {u}", s_ic="Schengen içi sınır", s_ic2="Olağan pasaport kontrolü yok. Geçici kontrol olabilir, pasaportunuz ya da kimliğiniz elinizin altında olsun.", s_pas="Pasaportunuzu seçmediniz", s_pas2="Seçerseniz vize durumunuz burada yazar.", s_el="Elinizde olsun", s_el2="Pasaport, ruhsat, ehliyet, sigorta belgesi ya da yeşil kart.", s_el3="Oturum kartı.", s_ees="Parmak izi ve fotoğraf", s_ees2="AB’nin giriş-çıkış sistemi (EES) ilk girişinizde parmak izinizi ve fotoğrafınızı kaydeder. İlk girişte biraz daha uzun sürebilir.", s_fer="Feribot", s_tun="Manş Tüneli", s_fer2="Saat ve fiyat kaydımız henüz yok. Yerinizi işletmecinin sitesinden önceden ayırın.",
+    s_bas="Sırada: {u}", s_gec="Sınırı geçtim: {u}", s_ic="Schengen içi sınır", s_ic2="Olağan pasaport kontrolü yok. Geçici kontrol olabilir, pasaportunuz ya da kimliğiniz elinizin altında olsun.", s_pas="Pasaportunuzu seçmediniz", s_pas2="Seçerseniz vize durumunuz burada yazar.", s_el="Elinizde olsun", s_el2="Pasaport, ruhsat, ehliyet, sigorta belgesi ya da yeşil kart.", s_el2n="Pasaport, ruhsat, ehliyet ve sigorta belgesi.", s_el3="Oturum kartı.", s_ees="Parmak izi ve fotoğraf", s_ees2="AB’nin giriş-çıkış sistemi (EES) ilk girişinizde parmak izinizi ve fotoğrafınızı kaydeder. İlk girişte biraz daha uzun sürebilir.", s_fer="Feribot", s_tun="Manş Tüneli", s_fer2="Saat ve fiyat kaydımız henüz yok. Yerinizi işletmecinin sitesinden önceden ayırın.",
     d_kisa="Depo", d_bas="Yakıt nerede ucuz?", d_yok="Karşılaştıramıyoruz, fiyatı henüz yok: {u}.", d_para="Para birimleri farklı: {a} {x}, {b} {y}.", d_es="İki ülkede fiyat hemen hemen aynı.", d_son="Sınırdan sonra doldurun. {u} 50 litrede {p} daha ucuz.", d_once="Sınırdan önce doldurun. {u} 50 litrede {p} daha pahalı.",
     m_bas="Yol kaça gelir?", ben="Benzin", diz="Dizel", m_tuk="100 km’de litre", m_km="Toplam yol (km)", m_km2="Navigasyonunuz farklı gösteriyorsa kendi sayınızı yazın.", m_fy="{u}: litre fiyatı ({b})", m_fyp="Biliyorsanız yazın", m_bil="Tek yön. Toplama girmeyen kalem sayısı: {n}.", m_kis="Bildiğimiz kısım", m_hic="Bu yol için fiyat kaydımız henüz yok.", m_yakl="yaklaşık {p}", m_kur="Euro karşılığı yaklaşıktır, {t} kurlarıyla hesaplandı.", sayi="{a} ile {b} arasında bir sayı yazın.", sayi2="Yukarıdaki kutuyu düzeltince hesap yeniden yapılır.", tarh="Bugünden başlayarak en çok bir yıl sonrasına bir tarih seçin.", b_plk="Plaka: {u}.", b_eht="Ehliyet: {u}.", b_deg="Farklıysa ilk ekranda değiştirin.", m_tam="Tek yön.", m_lb="{l} litre benzin", m_ld="{l} litre dizel", m_vin="{g} günlük vinyet", m_yakU="{u} yakıtı", m_vinU="{u} vinyeti", m_sin="{u}: sınır sigortası", m_gisU="{u} otoyol ücretleri", m_fer="feribot", m_tun="Manş Tüneli treni", m_kopu="{u}: köprü ya da geçiş ücreti", m_eks="Toplamda olmayanlar",
     m_nasil="Nasıl hesapladık?", m_n2="Yakıt için AB haftalık petrol bülteninin {t} ülke ortalamalarını ve ülkelerin resmî fiyatlarını kullandık. Üç basamağa yuvarladık; istasyona göre değişir.", m_n3="Vinyette her ülke için en ucuz kısa süreli vinyeti aldık. Dönüşü ya da uzun kalışı ayrıca hesaplayın.", m_n4="Yemek, konaklama ve otopark yok.",
@@ -56,12 +58,12 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     v_schv="Visa needed", v_schv2="You must have your visa before you leave. If you exit Schengen on a single-entry visa, you cannot enter again.", v_cok="You need a multiple-entry visa", v_cok2="This route needs {n} separate entries into the Schengen area, because you leave the area and come back. The number of entries on your visa must be MULT or cover {n} entries.", v_yok="We have no record for this passport", v_yokU="{u}: we have no record for this passport", v_muU="{u}: no visa needed", v_rs="{u}: no separate visa needed", v_rs2="With a valid Schengen visa or residence permit you can stay up to 90 days in 6 months.",
     v_ist="Exceptions for visa-free entry", v_xU="{u}: visa needed", v_eU="{u}: e-visa needed, apply online", v_kU="{u}: visa issued on arrival, check whether land borders issue it", v_oU="{u}: travel authorisation needed before you leave", v_cU="{u}: e-visa only under certain conditions", v_zU="{u}: a special rule applies",
     p_sure="Passport validity (Schengen)", p_sure2="Your passport must be valid for at least 3 months after the day you leave the Schengen area and issued within the last 10 years.",
-    b_ruh="Vehicle registration", b_ruh2="Take the original registration certificate.", b_sig="Motor insurance and green card", b_sig2="If you have a green card, the codes of the countries on your way must not be crossed out.", b_ehl="Driving licence", b_ehl2="Take your original driving licence.", b_vek="If the vehicle is borrowed or rented", b_vek2="Carry the owner’s written permission or the rental contract. Ask the rental company for permission to drive abroad.", b_dig="Other vehicle rules", b_ulke="Show by country", b_ser="A number plate from {p} is enough, no green card needed.", b_kart="Vehicles with a number plate from {p} need a green card. It must cover this country.", yokU="Countries we have no record for:", yokK="We have no specific record yet for the countries on this route.",
+    b_ruh="Vehicle registration", b_ruh2="Take the original registration certificate.", b_sig="Motor insurance and green card", b_sigN="Motor insurance", b_sig2="If you have a green card, the codes of the countries on your way must not be crossed out.", b_ehl="Driving licence", b_ehl2="Take your original driving licence.", b_vek="If the vehicle is borrowed or rented", b_vek2="Carry the owner’s written permission or the rental contract. Ask the rental company for permission to drive abroad.", b_dig="Other vehicle rules", b_ulke="Show by country", b_ser="A number plate from {p} is enough, no green card needed.", b_kart="Vehicles with a number plate from {p} need a green card. It must cover this country.", yokU="Countries we have no record for:", yokK="We have no specific record yet for the countries on this route.",
     vin="Vignettes", vin2="Buy them before you enter the motorway. Official sales:", vinm="Where we do not have the motorcycle price, see it on the sales page.", mz="What must be in the vehicle", mz2="The rules differ by country; check each country for quantities and exceptions.",
     mzl=dict(ilkyardim="first-aid kit", ucgen="warning triangle", yelek="reflective vest", kask="helmet (rider and passenger)", sondurucu="fire extinguisher", stepne="spare wheel and tools to fit it", ampul="spare bulbs", halat="tow rope", gozluk="protective goggles", eldiven="protective gloves"),
     y_yeni="New country: {u}", hs="In towns", hd="Outside towns", he="Expressway", ho="Motorway", hot="Motorway, advised", kmh="Kilometres per hour. Road signs always come first.", mph="Miles per hour. Road signs always come first.", hyok="We have no speed limits yet", hyokm="We have no motorcycle speed limits yet", tabela="Follow the road signs.",
     y_uc="Road charge", y_vin="Vignette needed, {g}-day price {p}", y_vin0="Vignette needed", y_vinm="No vignette needed for motorcycles", y_ucyok="Free", y_gis="Some sections are tolled", y_gec="To pay on this route", y_gecS="If you take this motorway", y_para="Money", y_yak="Fuel", y_yakt="Country average, {t}", y_yakv="Government price cap, {t}", y_bag="In the vehicle", y_bag0="No required items listed", y_alk="Alcohol limit", gl="{n} g/L", alk0="zero", alky="new drivers {n}", y_kis="Winter tyres", y_yard="Roadside assistance", y_bolge="If you drive into a city", y_ceza="Easy ways to get fined", ceza="Fine: {c}", y_son="This is your last country", y_son2="About {k} km in this country to {b}.", y_konum="Which country am I in?", gps="Your location is read from the phone’s GPS and never sent anywhere.", ariyor="Searching…", kvyok="This browser cannot provide a location.", kvhata="Location not available. Check the location permission on your phone.", neroku="Your location: {u}.", nerdis="You appear to be in {u}. It is not on your route.", neryok="Your location is outside the countries we cover.", nersin="You are very close to a border: {u} or {v}. Check the road signs to be sure.", nek="Road network and map: Natural Earth, public domain. Place names: GeoNames, CC BY 4.0",
-    s_bas="Next: {u}", s_gec="I crossed the border: {u}", s_ic="Border inside Schengen", s_ic2="No routine passport control. Temporary checks are possible, so keep your passport or ID card at hand.", s_pas="You have not chosen a passport", s_pas2="Choose it to see your visa status here.", s_el="Have these at hand", s_el2="Passport, vehicle registration, driving licence, insurance papers or green card.", s_el3="Residence card.", s_ees="Fingerprints and photo", s_ees2="The EU Entry/Exit System (EES) records your fingerprints and photo on your first entry. The first entry may take a little longer.", s_fer="Ferry", s_tun="Channel Tunnel", s_fer2="We have no timetable or price yet. Book your place on the operator’s site in advance.",
+    s_bas="Next: {u}", s_gec="I crossed the border: {u}", s_ic="Border inside Schengen", s_ic2="No routine passport control. Temporary checks are possible, so keep your passport or ID card at hand.", s_pas="You have not chosen a passport", s_pas2="Choose it to see your visa status here.", s_el="Have these at hand", s_el2="Passport, vehicle registration, driving licence, insurance papers or green card.", s_el2n="Passport, registration certificate, driving licence and proof of insurance.", s_el3="Residence card.", s_ees="Fingerprints and photo", s_ees2="The EU Entry/Exit System (EES) records your fingerprints and photo on your first entry. The first entry may take a little longer.", s_fer="Ferry", s_tun="Channel Tunnel", s_fer2="We have no timetable or price yet. Book your place on the operator’s site in advance.",
     d_kisa="Fuel stop", d_bas="Where is fuel cheaper?", d_yok="We cannot compare; no price yet for: {u}.", d_para="Different currencies: {a} {x}, {b} {y}.", d_es="The price is almost the same in both countries.", d_son="Fill up after the border. 50 litres cost {p} less in {u}.", d_once="Fill up before the border. 50 litres cost {p} more in {u}.",
     m_bas="What will the drive cost?", ben="Petrol", diz="Diesel", m_tuk="Litres per 100 km", m_km="Total distance (km)", m_km2="If your navigation shows a different figure, type it here.", m_fy="{u}: price per litre ({b})", m_fyp="Type it if you know it", m_bil="One way. Items not included in the total: {n}.", m_kis="The part we know", m_hic="We have no prices for this route yet.", m_yakl="about {p}", m_kur="Euro amounts are approximate, converted at the rates of {t}.", sayi="Enter a number between {a} and {b}.", sayi2="The calculation is updated once you correct the field above.", tarh="Choose a date from today up to one year ahead.", b_plk="Number plate: {u}.", b_eht="Driving licence: {u}.", b_deg="If this is different, change it on the first screen.", m_tam="One way.", m_lb="{l} litres of petrol", m_ld="{l} litres of diesel", m_vin="{g}-day vignette", m_yakU="fuel in {u}", m_vinU="vignette for {u}", m_sin="{u}: border insurance", m_gisU="motorway tolls in {u}", m_fer="ferry", m_tun="Channel Tunnel train", m_kopu="{u}: bridge or crossing charge", m_eks="Not in the total",
     m_nasil="How did we calculate this?", m_n2="For fuel we used the country averages of {t} from the EU Weekly Oil Bulletin and official national prices, rounded to three decimals. Prices vary by station.", m_n3="For vignettes we took the cheapest short-term product in each country. Work out the way back or a longer stay separately.", m_n4="Food, accommodation and parking are not included.",
@@ -131,7 +133,7 @@ BILINMEZ = {'FR', 'IT', 'ES', 'PT', 'PL', 'GR', 'HR', 'RS', 'TR', 'IE', 'GB', 'N
 
 K = oku('kaynak/kontrol/kontrol.json'); KG = oku('veri/ulke-rehber/GR.json')['zengin']['ulasim_ici']; KGI = {x['id']: x for x in KG if 'id' in x}
 VN = {u['iso']: u for u in oku('veri/araclar/vinyet.json')['ulkeler']}; VNK = oku('veri/araclar/vinyet.json')['kontrol']
-B = oku('veri/araclar/yol-belge.json'); VH = oku('veri/araclar/vize-harita.json')
+IKINCI = oku('veri/yol/ikinci-okuma.json'); B = oku('veri/araclar/yol-belge.json'); VH = oku('veri/araclar/vize-harita.json')
 kk = lambda l, x, g=None: [x['ad'], x['url'], x.get('kontrol') or g]  # ad verideki gibi kalır, dile çevirme en sonda: kaynaklar()
 def kkm(l, i): k = next(m for m in K['maddeler'] if m['id'] == i)['kaynak']; return [*K['kaynaklar'][k[0]], K['son_kontrol']] if k else None
 def kontrol(l, i, **o): b, t = K['metin'][l][i]; return dict(id=i, b=b, t=e(t), k=kkm(l, i), **o)
@@ -172,8 +174,16 @@ def ulke(l, c):
         v = VN[c]; o['vin'] = dict(b=v['birim'], u=v['urun'], al=v['al'], k=[re.sub(r'^https?://(www\.)?', '', v['kaynak'][0]).split('/')[0], v['kaynak'][0], VNK], **{})
         o['vin'].update(VIN_EK.get(c, {}))
     f = f'veri/yol/{c}.json'
+    ik = {}  # ikinci kez doğrulanamayan bilgi: yazılmaz, sayfada "kaydımız yok" ve resmî bağlantı çıkar (veri/yol/ikinci-okuma.json)
     if os.path.exists(f'{R}/{f}'):
-        d = oku(f); G = d['kontrol']; t = lambda x: iki(l, x) if x else None
+        d = oku(f)
+        for a in IKINCI['ulke'].get(c, []):
+            if a.startswith('tuzak/'):
+                z = [x for x in d['tuzak'] if x['id'] == a[6:]]; assert z, (c, a); d['tuzak'].remove(z[0])
+                k = [z[0]['kaynak']['ad'], z[0]['kaynak']['url']]
+                if k not in ik.setdefault('tz', []): ik['tz'].append(k)
+            else: x = d.pop(a); ik[{'ucret': 'uc', 'alkol': 'al', 'kis': 'ks'}[a]] = [x['kaynak']['ad'], x['kaynak']['url']]
+        G = d['kontrol']; t = lambda x: iki(l, x) if x else None
         h = d.get('hiz')
         if h:
             s = lambda a: [a.get(k) for k in ('sehir', 'kirsal', 'ekspres', 'otoyol')] if a else None
@@ -203,14 +213,18 @@ def ulke(l, c):
     if c in BILINMEZ and 'uc' in o and o['uc']['tip'] != 'yok': o['uc']['b'] = 1
     x = B['ulkeler'].get(c)
     if x:
+        gizli = IKINCI['belge'].get(c, [])
         def z(*ad):
             r = []
             for a in ad:
-                for y in (x[a] if isinstance(x.get(a), list) else [x[a]] if a in x else []):
-                    r.append({k: v for k, v in dict(t=iki(l, y), k=kk(l, y['kaynak'], y['kontrol']), el=y.get('ehliyet'), pl=y.get('plaka'), kp=y.get('kart_plaka'), ed=1 if a in ('ehliyet', 'idp') and re.search(r'AEA dışı|AB/EFTA dışı|Cenevre ya da Viyana Sözleşmesi ülkelerinin', y['tr']) else None).items() if v})
+                for i, y in enumerate(x[a] if isinstance(x.get(a), list) else [x[a]] if a in x else []):
+                    r.append({k: v for k, v in dict(t=EY.U[l]['ey_yok'] if a in gizli or f'{a}/{i}' in gizli else iki(l, y), k=kk(l, y['kaynak'], y['kontrol']), el=y.get('ehliyet'), pl=y.get('plaka'), kp=y.get('kart_plaka'), ed=1 if a in ('ehliyet', 'idp') and re.search(r'AEA dışı|AB/EFTA dışı|Cenevre ya da Viyana Sözleşmesi ülkelerinin', y['tr']) else None).items() if v})
             return r
         o['bl'] = {k: v for k, v in dict(ruh=z('ruhsat'), sig=z('sigorta', 'sinir_sigorta'), ehl=z('ehliyet', 'idp'), vek=z('vekalet', 'kiralik'), dig=z('gecici_ithal', 'ek')).items() if v}
-        if x.get('yol_yardim'): o['yy'] = [[y['no'], iki(l, y['ad'])] for y in x['yol_yardim']]
+        yy = [y for i, y in enumerate(x.get('yol_yardim', [])) if f'yol_yardim/{i}' not in gizli]
+        if yy: o['yy'] = [[y['no'], iki(l, y['ad'])] for y in yy]
+        elif x.get('yol_yardim'): y = x['yol_yardim'][0]['kaynak']; ik['yy'] = [y['ad'], y['url']]
+    if ik: o['ik'] = ik
     return o
 
 KAPI = [dict(id='ipsala', u=['TR', 'GR'], x=26.31, y=40.94, ad='İpsala – Kipoi'), dict(id='pazarkule', u=['TR', 'GR'], x=26.49, y=41.65, ad='Pazarkule – Kastanies'), dict(id='kapikule', u=['TR', 'BG'], x=26.35, y=41.72, ad='Kapıkule – Kapitan Andreevo'),
@@ -237,12 +251,26 @@ def kapi(l):
         r.append(o)
     return r
 
-# yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar)
-DURAK = oku('veri/yol/durak/liste.json'); DURAK, DURAKO = DURAK['d'], DURAK['o']  # o: Overture kayıtları (overture-bagla.py)
+# yol durakları: hangi 1 derecelik karelerin dosyası var (kaynak/yol/durak/bagla.py yazar). İki bölgenin kareleri çakışmaz, liste tektir
+BOLGE = [('', 'veri/yol/ag.json'), ('na/', 'veri/yol/na/ag.json')]
+DURAK, DURAKO = [], []  # o: Overture kayıtları (overture-bagla.py)
+for k, _ in BOLGE:
+    f = f'veri/yol/{k}durak/liste.json'
+    if os.path.exists(f'{R}/{f}'): x = oku(f); DURAK += x['d']; DURAKO += x['o']
 def durak_yok():
     """durak.js durakYan'ın isteyebileceği yol dosyalarından var olmayanlar: telefonda boşuna istenmez"""
-    i = {k for a, b in (map(int, d.split('_')) for d in DURAK) for k in (f'y-{a//2*2}_{b//2*2}', f'n-a{a//2*2}_{b//2*2}')} | {'n-' + k for k in oku('veri/yol/ag.json')['kr']['l'].split()}
-    return sorted(k for k in i if not os.path.exists(f'{R}/veri/yol/durak/{k}.json'))
+    yok = set()
+    for b, ag in BOLGE:
+        f = f'veri/yol/{b}durak/liste.json'
+        if not os.path.exists(f'{R}/{f}'): continue
+        i = {k for a, c in (map(int, d.split('_')) for d in oku(f)['d']) for k in (f'y-{a//2*2}_{c//2*2}', f'n-a{a//2*2}_{c//2*2}')} | {'n-' + k for k in oku(ag)['kr']['l'].split()}
+        yok |= {k for k in i if not os.path.exists(f'{R}/veri/yol/{b}durak/{k}.json')}
+    return sorted(yok)
+def sehir_na():
+    """Kuzey Amerika şehirleri ağ inmeden aranabilsin: [ülke sırası, boylam×100, enlem×100, büyüklük, 11 dilde ad, İngilizce ad]"""
+    d = NA['d']
+    json.dump(dict(u=NA['u'], s=[[s[0], d[2*s[1]], d[2*s[1]+1], s[2], s[3], s[4]] for s in NA['s']]), open(f'{R}/veri/yol/na/sehir.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+sehir_na()
 def vize():
     """Pasaport → ağdaki ülkelerin vize durumu; biçim vize-harita.json ile aynı."""
     r = {}

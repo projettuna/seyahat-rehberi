@@ -10,7 +10,9 @@ import pyarrow.compute as pc, pyarrow.dataset as ds, pyarrow.fs as pf
 R, K = sys.argv[1:3]; S3 = pf.S3FileSystem(region='us-west-2', anonymous=True); F = pc.field; t0 = time.time()
 surum = sorted(x.base_name for x in S3.get_file_info(pf.FileSelector('overturemaps-us-west-2/release')))[-1]
 D = ds.dataset(f'overturemaps-us-west-2/release/{surum}/theme=transportation/type=segment', filesystem=S3, format='parquet')
-A = json.load(open(f'{R}/veri/yol/ag.json'))
+NA = os.environ.get('BOLGE') == 'na'  # ABD, Kanada, Meksika (veri/yol/na); K klasörü Avrupa'nınkinden ayrı olmalı
+A = json.load(open(f'{R}/veri/yol/{"na/" if NA else ""}ag.json'))
+KUTU = (-170, -50, 14, 72) if NA else (-11, 45, 34, 71.5)  # boylam, boylam, enlem, enlem
 def cizgi(e):
     x, y = A['d'][2*e[0]], A['d'][2*e[0]+1]; o = [(x, y)]
     for i in range(0, len(e[5]), 2): x += e[5][i]; y += e[5][i+1]; o.append((x, y))
@@ -21,7 +23,7 @@ def olcek(g): return shapely.transform(g, lambda c: np.column_stack([c[:, 0]*np.
 def cek(siniflar, yakin, m, ad, bol=None):
     """yakin çizgilerine en çok m metre uzaktaki yollar; bol verilirse (her çizginin bölgesi) her bölge ayrı dosyaya yazılır"""
     ag = shapely.STRtree(yakin); bol = np.array(['']*len(yakin) if bol is None else bol); BA = sorted(set(bol.tolist())); bn = np.searchsorted(BA, bol)
-    f = F('class').isin(siniflar) & (F('bbox', 'xmin') > -11) & (F('bbox', 'xmin') < 45) & (F('bbox', 'ymin') > 34) & (F('bbox', 'ymin') < 71.5)
+    f = F('class').isin(siniflar) & (F('bbox', 'xmin') > KUTU[0]) & (F('bbox', 'xmin') < KUTU[1]) & (F('bbox', 'ymin') > KUTU[2]) & (F('bbox', 'ymin') < KUTU[3])
     X = [([], [], [], []) for _ in BA]; top = 0
     for b in D.to_batches(columns=['class', 'subclass', 'access_restrictions', 'connectors', 'geometry'], filter=f, batch_size=50000, batch_readahead=4, fragment_readahead=3):
         if not b.num_rows: continue

@@ -36,7 +36,7 @@ async function trAl(){if(trM||!DK||DK.an!==dkAn(R))return;const an=DK.an;trM=1;t
   K.kp.forEach(b=>{if(b)b.ek=[...b.l].some(t=>ek.has(t))});trH=0;TR={an:an,t:Date.now(),l:trTopla(h,K.kp),ek:ek.size>0,kp:K.kp,z:K.z}}finally{trM=0;trS=Date.now();trYaz();if(yd.open)hKur();if(DK&&R&&DK.an===dkAn(R)&&DK.an!==an)trTur()}}
 const trVar=()=>trIzin&&TR&&R&&TR.an===dkAn(R)&&Date.now()-TR.t<TRE?TR:null;
 // yol ekranı açıkken 10 dakikada bir yenilenir; alınamadıysa 2 dakika sonra yeniden denenir
-function trTur(hep){if(!trIzin||!yd.open||!R)return;if(TR&&!trVar()){TR=null;trYaz();hKur()}if(document.hidden||navigator.onLine===false||!DK||DK.an!==dkAn(R)){trYaz();return}const v=trVar();if(hep||!v&&(!trH||Date.now()-trS>12e4)||v&&Date.now()-v.t>TRO&&Date.now()-trS>12e4)trAl();else trYaz()}
+function trTur(hep){if(!trIzin||!yd.open||!R||bNo)return;/* sunucu yalnız Avrupa karelerini kabul eder */if(TR&&!trVar()){TR=null;trYaz();hKur()}if(document.hidden||navigator.onLine===false||!DK||DK.an!==dkAn(R)){trYaz();return}const v=trVar();if(hep||!v&&(!trH||Date.now()-trS>12e4)||v&&Date.now()-v.t>TRO&&Date.now()-trS>12e4)trAl();else trYaz()}
 /* ekran */
 const trSn=s=>sureY(Math.max(1,Math.round(s/60))),trKm=x=>{const u=Math.max(.1,x.b-x.a);return nf(u,u<9.95?1:0)},trBoy=x=>e(d(x.s?U.t_sat:U.t_uzn,{u:trKm(x),d:x.s?trSn(x.s):""}));
 const trNk=k=>{const p=DK.p;let i=p.findIndex(q=>q[2]>=k);if(i<1)i=1;const a=p[i-1],b=p[i],t=b[2]>a[2]?Math.max(0,Math.min(1,(k-a[2])/(b[2]-a[2]))):0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};

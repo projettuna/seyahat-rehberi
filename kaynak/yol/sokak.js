@@ -38,7 +38,7 @@ const skYaz=x=>[x.ad,x.a,x.u].filter(Boolean).join(AV);
 const skNo=(v,x)=>{if(x.t)return"";const b=x.b.match(/\d+/g)||[],l=[...v.matchAll(/(?:^|[\s,])(\d{1,4}\p{L}?(?:[/-]\d+\p{L}?)?)(?=$|[\s,])/gu)].map(m=>m[1]).filter(n=>b.indexOf(n.match(/\d+/)[0])<0);return l.length?l[l.length-1]:""};
 // adresin ilçesi ya da şehri kendi listemizden bulunur: önce adı tutan, yoksa 8 km içindeki en büyük, o da yoksa en yakın yer.
 // Kıbrıs: TomTom iki yakayı ayırmaz; en yakın yer alınır, öbür yakadaki yer de 5 km içinde uzaksa hangi yaka olduğu bilinemez, yer verilmez
-function skYeri(g){const i=nrm(g.i||""),uz=p=>{const m=p.s?skMer(p.s):[p.z[1]/100,p.z[2]/100];return Math.hypot((m[0]-g.x)*Math.cos(g.y*Math.PI/180),m[1]-g.y)*111.2},l=(P&&P.length?P:SH.map(s=>({u:s.u,s:s,ara:nrm(s.ad),b:12}))).filter(p=>p.u===g.u||g.u==="CY"&&p.u==="KKTC").map(p=>({p:p,d:uz(p)})).filter(x=>x.d<60).sort((x,y)=>x.d-y.d);
+function skYeri(g){const i=nrm(g.i||""),uz=p=>{const m=p.s?skMer(p.s):[p.z[1]/100,p.z[2]/100];return Math.hypot((m[0]-g.x)*Math.cos(g.y*Math.PI/180),m[1]-g.y)*111.2},l=(P&&P.length?P:BL[bNo].sh.map(s=>({u:s.u,s:s,ara:nrm(s.ad),b:12}))).filter(p=>p.u===g.u||g.u==="CY"&&p.u==="KKTC").map(p=>({p:p,d:uz(p)})).filter(x=>x.d<60).sort((x,y)=>x.d-y.d);
  if(g.u==="CY"&&l.length){const n=l[0],o=l.find(x=>x.p.u!==n.p.u);return o&&o.d-n.d<5?null:n.p.s||sBul(yerAnah(n.p))||null}
  for(const x of l.filter(x=>x.p.ara===i).concat(l.filter(x=>x.d<8).sort((x,y)=>y.p.b-x.p.b||x.d-y.d),l).slice(0,8)){const s=x.p.s||sBul(yerAnah(x.p));if(s)return s}return null}
 // listeden sokak seçildi: yeri sorulur, kutunun yeri (S.a, S.b) bulunan ilçe olur

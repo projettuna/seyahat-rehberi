@@ -1,6 +1,24 @@
 {
  "eyalet": {
   "AB": {
+   "kis": {
+    "metin": {
+     "tr": "Alberta kış lastiğini zorunlu tutmuyor. Yine de ağır kış koşullarında dört kış lastiği veya dört mevsim kullanılabilen kışlık (all-weather) lastik takmanız önerilir.",
+     "en": "Alberta does not require winter tires. Four winter or all-weather tires are still recommended for severe winter conditions."
+    },
+    "kaynak": {
+     "ad": "Government of Alberta: Winter Tires (bilgi notu)",
+     "url": "https://www.alberta.ca/system/files/custom_downloaded_images/tr-swh-winter-tires.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Currently, Alberta has not mandated",
+     "winter tires for vehicles during the",
+     "winter months.",
+     "recommends driving in severe winter",
+     "four winter or all-weather tires"
+    ]
+   },
    "alkol": {
     "metin": {
      "tr": "0,5-0,79 g/L (BAC 0,05-0,079) anında ehliyet askısı ve araç alıkoyma getirir; 0,8 g/L (BAC 0,08) ve üzeri daha ağırdır. Class 7 aday ve Class 5-GDL sürücüler için sıfır tolerans.",
@@ -219,6 +237,22 @@
    }
   },
   "MB": {
+   "malzeme": {
+    "metin": {
+     "tr": "Araç kullanırken ehliyetiniz üzerinizde olmalı. Polis isterse ehliyetle birlikte araç tescil belgesini de göstermelisiniz.",
+     "en": "Carry your driver's licence at all times while driving. If a peace officer asks, you must produce it along with the vehicle registration certificate."
+    },
+    "kaynak": {
+     "ad": "Manitoba Public Insurance: Driver's Handbook",
+     "url": "https://www.mpi.mb.ca/wp-content/uploads/2022/10/CompleteHandbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Your driver’s licence must be in your possession at all times while",
+     "driving and must be produced, along with the vehicle registration",
+     "certificate, when requested by a peace officer."
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Tabela yoksa en yüksek hız kırsalda 90 km/sa, kentsel alanlarda 50 km/sa. Otoyollarda tabeladaki sınıra uy.",
@@ -427,6 +461,23 @@
      "shall bring their vehicle to a full stop at a clearly marked Stop line",
      "may cautiously enter the intersection for the purpose of making a right turn after bringing their vehicle to a full stop, and shall yield the right-of-way to pedestrians lawfully within a crosswalk and to other traffic",
      "lawfully using the intersection"
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Zorunlu. Kaydı gereken her motorlu araçta sigorta poliçesi olmalı; üçüncü şahıs mali sorumluluk için asgari sınır kaza başına 200.000 CAD'dir (yaralanma, ölüm ve mal hasarı birlikte). Sigortasız araç sürmenin cezası en az 1.000 CAD'dir.",
+     "en": "Insurance is mandatory for every motor vehicle that must be registered. Minimum third-party liability is CAD 200,000 per accident (injury, death and property damage combined). The fine for driving uninsured is at least CAD 1,000."
+    },
+    "kaynak": {
+     "ad": "New Brunswick: Insurance Act (s. 243) and Motor Vehicle Act (s. 17.1)",
+     "url": "https://laws.gnb.ca/en/document/cs/I-12"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Every motor vehicle required to be registered under this Act shall be covered by a policy providing the insurance referred to in sections 243, 255 and 264 of the Insurance Act.",
+     "No person shall operate and no owner shall permit to be operated a motor vehicle not covered by a policy of insurance as required by subsection (1).",
+     "a judge shall impose a fine under that Act of not less than one thousand dollars on a person convicted of an offence under subsection (2)",
+     "Every contract evidenced by a motor vehicle liability policy insures, in respect of any one accident, to the limit of at least two hundred thousand dollars exclusive of interest and costs, against liability resulting from bodily injury to or the death of one or more persons and loss of or damage to property."
     ]
    },
    "malzeme": {
@@ -1005,24 +1056,179 @@
    }
   },
   "QC": {
-   "sigorta": {
+   "hiz": {
     "metin": {
-     "tr": "KISMİ BİLGİ: SAAQ'nin kamu planı yalnız trafik kazasındaki yaralanma ve ölümü karşılar (kusura bakılmaz; primi ehliyet veya tescil yenilerken ödenir). Mal hasarını kapsamaz; bunu zorunlu sigortanın tamamı sanma, araç için ayrıca hangi sigortanın gerektiğini resmî kaynaktan kontrol et.",
-     "en": "PARTIAL: SAAQ's public plan covers only injury and death from traffic accidents, regardless of fault (paid for when renewing a driver's licence or registration). It does not cover property damage; do not treat it as all the insurance you need, and check official sources for what else your vehicle must carry."
+     "tr": "Otoyolda en çok 100 km/h (en az 60), asfalt veya beton yolda 90 km/h, çakıl yolda 70 km/h. Şehir, köy ve okul bölgesinde levha aksini göstermiyorsa 50 km/h.",
+     "en": "Maximum 100 km/h on autoroutes (minimum 60), 90 km/h on paved roads, 70 km/h on gravel roads. In towns, villages and school zones it is 50 km/h unless a sign says otherwise."
     },
     "kaynak": {
-     "ad": "SAAQ: Québec's Public Automobile Insurance Plan (güncelleme 2022-05-17)",
-     "url": "https://saaq.gouv.qc.ca/en/traffic-accident/public-automobile-insurance-plan"
+     "ad": "SAAQ: Guide de la route (4. baskı)",
+     "url": "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/guide-route.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Sur les autoroutes :",
+     "minimum de 60 km/h ;",
+     "maximum de 100 km/h.",
+     "Sur un chemin dont le pavage est de béton ou d’asphalte :",
+     "maximum de 90 km/h.",
+     "Sur un chemin de gravier :",
+     "maximum de 70 km/h.",
+     "Dans une zone scolaire :",
+     "maximum de 50 km/h à moins qu’un panneau de signalisation",
+     "n’indique une vitesse différente",
+     "Dans une ville ou un village, sauf si une signalisation contraire",
+     "maximum de 50 km/h."
+    ]
+   },
+   "alkol": {
+    "metin": {
+     "tr": "Yetişkin sınırı 0,8 g/L (BAC 0,08). 22 yaşından küçükler, sürücü adayları ve deneme ehliyeti (probationary) sahipleri için sıfır alkol.",
+     "en": "The limit is BAC 0.08. Drivers under 22, learners and probationary licence holders must have zero alcohol."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Drinking and Driving, What the Law Says",
+     "url": "https://saaq.gouv.qc.ca/en/road-safety/behaviours/drinking-driving/what-law-says"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Your blood alcohol concentration is equal to or over 80 mg of alcohol per 100 ml of blood (0.08)",
+     "Zero alcohol for drivers under age 22 (all licence classes), learner drivers and holders of a probationary licence (regardless of age) and people who have never held a licence"
+    ]
+   },
+   "cocuk": {
+    "metin": {
+     "tr": "145 cm'den kısa veya 9 yaşından küçük çocuk, kilosuna ve boyuna uygun, onaylı bir çocuk koltuğu veya yükselticide oturmalı. Taksiler ve polis araçları bu kuralın dışında; orada emniyet kemeri kullanılır.",
+     "en": "A child shorter than 145 cm or younger than 9 must ride in an approved car seat or booster suited to their weight and height. Taxis and police vehicles are exempt; the seat belt is used there."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Guide de la route (4. baskı)",
+     "url": "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/guide-route.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Tout enfant mesurant moins de 145 cm ou âgé de moins de 9 ans doit",
+     "être installé dans un dispositif de retenue ou un siège d’appoint adapté",
+     "à son poids et à sa taille",
+     "Cette obligation ne s’applique",
+     "toutefois pas aux taxis ni aux véhicules de police, où l’enfant doit",
+     "alors être retenu à l’aide de la ceinture de sécurité disponible."
+    ]
+   },
+   "telefon": {
+    "metin": {
+     "tr": "Sürerken telefonu veya başka bir elektronik cihazı elde tutmak yasak; kırmızı ışıkta veya trafikte beklerken de geçerli. Yalnız eller serbest kullanım serbest; ilk ihlalde 300-600 CAD ceza ve 5 ceza puanı.",
+     "en": "Do not hold a phone or other portable electronic device while driving, including at a red light or in traffic. Only hands-free use is allowed; a first offence costs CAD 300 to 600 and 5 demerit points."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Distractions, What the Law Says",
+     "url": "https://saaq.gouv.qc.ca/en/road-safety/behaviours/distractions/what-law-says"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "The law is very clear: you must not use a cell phone or other portable electronic device while driving, unless it is a hands-free device.",
+     "Simply holding a portable electronic device in your hand or in any other manner",
+     "Even when you are stopped at a red light or stuck in traffic, you are driving!",
+     "First offence: $300 to $600",
+     "5 demerit points"
+    ]
+   },
+   "malzeme": {
+    "metin": {
+     "tr": "Araç kullanırken ehliyetiniz, araç tescil belgesi ve sorumluluk sigortası belgesi yanınızda olmalı.",
+     "en": "While driving, you must have your driver's licence, the vehicle's registration certificate and the liability insurance certificate with you."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Liability Insurance for Property Damage",
+     "url": "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/property-damage-liability-insurance.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "When driving, or having care or control of a vehicle, you are required",
+     "by the Highway Safety Code to have with you:",
+     "your insurance certificate;",
+     "your driver’s licence;",
+     "the vehicle’s registration certificate."
+    ]
+   },
+   "sag": {
+    "metin": {
+     "tr": "Kırmızı ışıkta durduktan sonra sağa dönüş serbest; Montréal adasında ve levhayla yasaklanan yerlerde yasak.",
+     "en": "After stopping, you may turn right on red, except on the island of Montréal and where a sign prohibits it."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Turning Right at a Red Light",
+     "url": "https://saaq.gouv.qc.ca/en/road-safety/behaviours/turning-right-red-light"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "Turning right at a red light is allowed across the Province of Québec, except on the island of Montréal and where prohibited by a traffic sign.",
+     "immobiliser le véhicule avant la ligne d’arrêt"
+    ]
+   },
+   "kis": {
+    "metin": {
+     "tr": "Québec plakalı binek araçlar (orada kiralananlar dahil) ve taksiler 1 Aralık-15 Mart arasında kış lastiği takmak zorunda. Çivili lastik 15 Ekim-1 Mayıs arası serbest; aksın iki ucunda olmalı, öndeyse arkada da bulunmalı.",
+     "en": "Passenger vehicles registered in Québec (including rentals offered there) and taxis must have winter tires from December 1 to March 15. Studded tires are allowed October 15 to May 1; fit them at both ends of an axle, and if they are on the front, also on the rear."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Guide de la route (4. baskı)",
+     "url": "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/guide-route.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "du 1er décembre au 15 mars,",
+     "tous les taxis et les véhicules de promenade immatriculés au Québec",
+     "doivent être munis de pneus conçus spécifiquement pour la conduite",
+     "hivernale. Cela s’applique aussi aux véhicules de promenade offerts",
+     "en location au Québec.",
+     "L’utilisation de pneus à crampons est permise entre le 15 octobre",
+     "et le 1er mai",
+     "ainsi que pour les véhicules",
+     "de promenade et les taxis, à la condition que ces véhicules soient",
+     "munis de pneus à crampons aux deux extrémités d’un essieu et,",
+     "s’ils sont munis de pneus à crampons sur les roues de l’essieu avant,",
+     "qu’ils le soient également sur les roues de l’essieu arrière."
+    ]
+   },
+   "sigorta": {
+    "metin": {
+     "tr": "Yaralanma ve ölüm, kusura bakılmaksızın SAAQ'nin kamu planıyla karşılanır (primi ehliyet veya tescil yenilerken ödenir). Ayrıca araç sahibinin Québec yollarında en az 50.000 CAD mal hasarı sorumluluk sigortası olmalıdır.",
+     "en": "Injury and death are covered by SAAQ's public plan regardless of fault (paid when renewing a driver's licence or registration). Vehicle owners must also carry at least CAD 50,000 of property damage liability insurance on Québec roads."
+    },
+    "kaynak": {
+     "ad": "SAAQ: Public Automobile Insurance Plan; Liability Insurance for Property Damage",
+     "url": "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/property-damage-liability-insurance.pdf"
     },
     "kontrol": "2026-12-26",
     "alinti": [
      "The public automobile insurance plan protects all Quebecers in the event of injury or death as a result of a traffic accident.",
      "all Quebecers are covered for injuries sustained in a traffic accident, anywhere in the world, regardless of whether they are responsible for the accident.",
-     "The insurance contribution paid when renewing a driver’s licence or vehicle registration represents the cost of insurance coverage for bodily injury"
+     "The insurance contribution paid when renewing a driver’s licence or vehicle registration represents the cost of insurance coverage for bodily injury",
+     "To cover property damage you may have caused with a road vehicle,",
+     "the Automobile Insurance Act requires that you carry liability insurance:",
+     "of at least $50,000 as the owner of a motor vehicle operated on",
+     "Québec roads;"
     ]
    }
   },
   "SK": {
+   "malzeme": {
+    "metin": {
+     "tr": "Polis isterse ehliyetinizi ve araç tescil belgenizi göstermelisiniz. Yanınızda değillerse polis bunları sunmanız için 48 saate kadar süre tanıyabilir.",
+     "en": "If police ask, you must show your driver's licence and vehicle registration. If you don't have them with you, police may allow up to 48 hours to produce them."
+    },
+    "kaynak": {
+     "ad": "SGI: Saskatchewan Driver's Handbook",
+     "url": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+    },
+    "kontrol": "2026-12-26",
+    "alinti": [
+     "If requested, you must show the police your driver’s licence and vehicle",
+     "registration. If you don’t have them with you, the police may allow you up to",
+     "48 hours to produce them."
+    ]
+   },
    "hiz": {
     "metin": {
      "tr": "Tabela yoksa hız sınırı 80 km/sa. Kasaba ve şehirlerde girişteki tabela, aksi belirtilmedikçe tüm yerleşim için geçerli.",

@@ -797,6 +797,10 @@ view.addEventListener("input", e=>{ if (e.target.id!=="ppq") return; PP.q = e.ta
 // Geçerlilik tarihleri (veri 6.12: gecerli_baslangic / gecerli_bitis): süresi geçmiş kural gösterilmez, ileri tarihli başlangıç ve bitiş rozetin yanında yazılır.
 const GB_L = {tr:"Başlangıç",en:"From",de:"Ab",fr:"À partir du",nl:"Vanaf",es:"Desde",it:"Dal",ru:"С",ar:"اعتبارًا من",zh:"生效日期",ja:"開始日"};
 const GE_L = {tr:"Bitiş",en:"Until",de:"Bis",fr:"Jusqu'au",nl:"Tot",es:"Hasta",it:"Fino al",ru:"До",ar:"حتى",zh:"截止日期",ja:"終了日"};
+async function girisAl(t){
+  const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler[t], j = fn && await rtGet("rotalar/"+fn+".json"), gy = j && j.giris_yolu;
+  return gy ? {metin:gy.metin[L]||gy.metin.en, ad:gy.kaynak.ad, url:gy.kaynak.url, tarih:gy.kontrol} : null;
+}
 async function rtStatus(f, t){
   const r = await rtStatus0(f, t); if (!r || r.same) return r;
   const bugun = new Date().toISOString().slice(0,10);
@@ -805,8 +809,7 @@ async function rtStatus(f, t){
   if (g.length) r.stay = [r.stay].concat(g).filter(Boolean).join(" · ");
   // e-Vize/izin her kapıdan geçmez (26.12.2026): giriş yolu şartı, kayıt hangi dosyadan gelirse gelsin, yalnız e-vizesi/izni olan pasaporta gösterilir.
   if (["evize","kosullu_evize","on_izin"].includes(r.d)){
-    const ix = await rtGet("rotalar/index.json"), fn = ix && ix.hedefler && ix.hedefler[t], j = fn && await rtGet("rotalar/"+fn+".json"), gy = j && j.giris_yolu;
-    if (gy) r.giris = {metin:gy.metin[L]||gy.metin.en, ad:gy.kaynak.ad, url:gy.kaynak.url, tarih:gy.kontrol};
+    const g2 = await girisAl(t); if (g2) r.giris = g2;
   }
   return r;
 }
@@ -2004,6 +2007,9 @@ function viewCountry(iso){
     setTimeout(async ()=>{ const j = await rtGet("mfa-ceviri/"+L+".json"), el = document.getElementById("mfatr"); if (!el || el.dataset.i!==iso || !j || !j.n) return;
       const x = j.n[iso]; if (!x || x[0]!==mfaH(o.vt[2])) return;
       el.outerHTML = '<blockquote class="quote" lang="'+L+'" style="overflow-wrap:anywhere">'+esc(x[1])+'<cite>'+esc(j.ui[0])+' · <a href="'+MFA_TR+'" target="_blank" rel="noopener" hreflang="tr">'+esc(j.ui[1])+'</a></cite></blockquote>'; }, 0); }
+  // Türk pasaportu kutusu ppNoTr'den geçmez: e-vize/izin giriş yolu şartı burada eklenir (26.12.2026).
+  if (trp && iso!=="TR" && TRV(o) && ["evize","kosullu_evize","on_izin"].includes(TRV(o)[0]) && !(o.vt && o.vt[3] && trTur()==="umuma")){ v += '<div id="trgiris" data-i="'+iso+'"></div>';
+    setTimeout(async ()=>{ const g = await girisAl(iso), el = document.getElementById("trgiris"); if (g && el && el.dataset.i===iso) el.outerHTML = girisHtml({giris:g}); }, 0); }
   // Pasaport seçilmemişse genel kural notu; Türk dışı pasaportta doğrulanmış rota verisi ya da o hükümetin resmî sayfası.
   const vz = pf===iso ? "" : vozBox(iso, nm);
   if (!pf) v += vz + '<p class="muted">'+esc(uu("ppPickD"))+'</p>';

@@ -2092,3 +2092,14 @@ body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(2,minmax(0,1f
 }
 /* Yoldayız rota ekranı (kaynak/yol/sayfa.css) kendi renk adlarını kullanır: yalnız renkler aynı gece tonlarına çekilir, düzene dokunulmaz. */
 @media screen{:root:root #yd{--b:#0a101c;--i:#f3ecdd;--mu:#aab4c9;--li:#2a3650;--so:#1a2539;--ca:#121b2c;--lk:#8cc2f7;color-scheme:dark;font-family:var(--f-body)}:root:root #yd :is(.y-h1,h2,h3){font-family:var(--f-display)}}
+
+/* Cep rehberi indirme düğmesi belirgin (Tuna 27.12: "indirmeyi göremedim, kaybolmuş sanki"). Gece görünümünde liste satırı gibi kayboluyordu. */
+@media screen{
+.pvpdf{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:10px auto 0;width:100%;max-width:620px;padding:8px 14px;border:1.5px solid #ffb84d;border-radius:14px;color:#ffb84d;font:800 16px/1.25 var(--f-display);text-decoration:none;text-align:center}
+.pvpdf svg{width:20px;height:20px;flex:none}
+.pvpdf:hover{background:rgba(255,184,77,.12)}
+:root:root .stintro .cpdf>a.lrow[data-pdfdl],:root:root .cpdfust>.lrow{background:#ffb84d!important;border-color:#ffb84d!important;color:#10151f!important;font-weight:800;min-height:56px}
+:root:root .stintro .cpdf>a.lrow[data-pdfdl] *,:root:root .cpdfust>.lrow *{color:#10151f!important}
+:root:root .cpdfs>a.lrow[data-pdfdl]{border:1.5px solid #ffb84d!important}
+.cpdfust{margin:16px 0}
+}

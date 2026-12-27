@@ -548,7 +548,7 @@ function viewHome(){
   // 24.12.2026 (Tuna, A kararı): ilk ekranda gezi formu; 25.12.2026 (Tuna, "Hepsini uygula"): ilk ekran tek iş söyler, altında iki bölüm (ülkeler ve şehirler, yolda). tek ülke/şehir araması altındaki bağlantıyla açılır. Üst çubuk araması burada gizli (CSS :has(.hero.hq)).
   const kg = gdGet();
   const h1 = esc(pvm("h")).replace(/\*([^*]+)\*/, "<em>$1</em>").replace(/_([^_]+)_/, '<em class="v">$1</em>'), ac = gdAcik();
-  let h = '<section class="hero hq gdhero ylhero pv'+(!window.__veri && ybGunu() ? ' ylyb' : '')+'"><div class="hgrid"><div class="hcopy"><h1>'+h1+'</h1><p class="lede">'+esc(pvm("d"))+'</p>'+ylForm()+pvPerde();
+  let h = '<section class="hero hq gdhero ylhero pv'+(!window.__veri && ybGunu() ? ' ylyb' : '')+'"><div class="hgrid"><div class="hcopy"><h1>'+h1+'</h1><p class="lede">'+esc(pvm("d"))+'</p>'+ylForm()+'<a class="pvpdf" href="/'+L+'/rehberler/">'+ico("rehber")+'<span>'+esc(zu("rehberler"))+' (PDF)</span>'+ico("arrow","arrow")+'</a>'+pvPerde();
   h += '<p class="gdlk">'+(kg ? '<a href="#seyahatim">'+esc(gdf("kg"))+'</a>' : '<span>'+esc(yl("cok"))+'</span>')+'<button type="button" id="gdpb" onclick="if(!window.vtHz){var g=document.getElementById(\'gdpl\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden)}" aria-expanded="'+ac+'" aria-controls="gdpl">'+esc(yl("pl"))+'</button><button type="button" id="gdul" onclick="if(!window.vtHz){var g=document.getElementById(\'gdtek\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden);if(!g.hidden)document.getElementById(\'q\').focus()}" aria-expanded="false" aria-controls="gdtek">'+esc(yl("ara"))+'</button></p>';
   h += '<div id="gdtek" hidden><form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div></div>';
   h += '<div id="gdpl"'+(ac ? '' : ' hidden')+'><p class="gdpld">'+esc(gdf("d"))+'</p>'+gdForm()+'</div>';
@@ -2193,7 +2193,7 @@ function viewCountry(iso){
   const pf = RS.from || "", trp = pf==="TR", RH = urh(iso), pr = RH.pratik || {};
   // Pasaport ayarı: "Pasaportum: [bayrak] Almanya · değiştir". Bütün satır yerel seçiciyi açar (dokunma alanı 44 px).
   h += pf ? '</section>' : '<div class="ppbar"><span class="ppl">'+esc(uu("rtFrom"))+'</span><label class="ppsel">'+(pf?flag(pf):'<span class="flag any">'+ico("pasaport")+'</span>')+'<b>'+esc(pf?cName(pf):uu("pickPass"))+'</b>'+(pf?'<span class="ppchg">'+esc(uu("ppChange"))+'</span>':'')+'<select id="cpass" aria-label="'+esc(uu("rtFrom"))+'">'+(pf?'':'<option value="" selected>'+esc(uu("pickPass"))+'…</option>')+rtOpts(pf)+'</select></label>'+(pf?'':'<span class="pphelp">'+esc(uu("ppPickMe"))+'</span>')+'</div></section>';
-  h += tvUst(iso, 1) + gzBox(iso, "") + ilk60(iso);
+  h += tvUst(iso, 1) + '<!--PDFUST-->' + gzBox(iso, "") + ilk60(iso);
   // Bölüm atlama çipleri sonda eklenir (yalnız görünen bölümler).
   const S = [], Z = RH.zengin || {};
   // 0) Tanıtım
@@ -2319,6 +2319,10 @@ function viewCountry(iso){
   // Tasarım v2 (6.12, denetim #7): "Gitmeyin" düzeyindeki ülkede PDF, takvim ve reklam yok; rehberi olmayan ülkede boş PDF ve takvim düğmesi yok.
   const gitme = !!(o.tv && o.tv[0]===4);
   if (!gitme && (spdf.length || RH.zengin)) S.push(["hazirlik", uu("secPrep"), (pp?'<div class="tiles">'+pp+'</div>':'')+(spdf.length ? '<div class="cpdf cpdfs">'+spdf.map(b=>pdfA(iso, b.id, '<span>'+esc(cityAd(b))+IK()+esc(uu("pdf")+pdfDn(iso, b.id))+'</span>'+ico("arrow","arrow"))).join("")+'<p class="muted">'+esc(uu("pdfF"))+'</p>'+icsBox(iso, "", nm)+'</div>' : '<div class="cpdf">'+(RH.zengin && !(RH.gezilecek||[]).length && !(RH.zengin.bolgeler||[]).length ? '' : (RH.zengin ? pdfA(iso, "", '<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")) : '<button type="button" class="lrow" id="cpdf"><span>'+esc(uu("pdf"))+'</span>'+ico("arrow","arrow")+'</button>')+'<p class="muted">'+esc(uu(RH.zengin ? "pdfF" : "pdfD"))+'</p>')+icsBox(iso, "", nm)+'</div>')]);
+  // Cep rehberi ülke sayfasının üstünden de bulunur (Tuna 27.12: "indirmeyi göremedim"): tek rehberse dosya iner, şehir rehberleri varsa listeye götürür.
+  { const et = '<span>'+esc(zu("rehberler"))+' (PDF)</span>'+ico("arrow","arrow");
+    const d = gitme ? "" : spdf.length ? '<button type="button" class="lrow" data-jump="c-hazirlik">'+et+'</button>' : RH.zengin && ((RH.gezilecek||[]).length || (RH.zengin.bolgeler||[]).length) ? pdfA(iso, "", '<span>'+esc(uu("pdf")+pdfDn(iso))+'</span>'+ico("arrow","arrow")) : "";
+    h = h.replace("<!--PDFUST-->", d ? '<div class="cpdf cpdfust">'+d+'</div>' : ""); }
   if ((Z.bolgeler||[]).some(b=>b.sayfa && ltAd(b))){ for (let i = S.length-1; i>=0; i--) if (["bolgeler","gezi","rotalar","planla","kalinacak","yeme"].includes(S[i][0])) S.splice(i, 1);
     S.push(["sehirler", zu("sehirler"), cityCards(iso, Z)]);
     // Şehir sayfası olan ülkede hiçbir şehre bağlı olmayan yer, yemek ve rotalar ülke sayfasında kalır (yoksa hiçbir yerde görünmez).

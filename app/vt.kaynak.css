@@ -2076,3 +2076,17 @@ body:has(.ylhero) #view #hcity{flex-wrap:wrap;overflow:visible;margin-inline:0;p
 body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media screen{body:has(.ylhero) #view .band1 .dests .dest:nth-child(n+7){display:none}}
 @media screen and (min-width:900px){body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+
+/* ===== Gece görünümü bütün sitede (27.12.2026, Tuna: "canlı sitede eksiksiz uyumlu hale getir"): ana sayfanın renkleri ve yazı tipleri
+   ülke, şehir, vize, Yoldayız ve araç sayfalarında da aynı. Amber = uçakla, fosfor yeşili = arabayla. Yalnız ekran; yazdırma ve PDF açık kalır. ===== */
+@media screen{
+:root:root:root{--bg:#0a101c;--surface:#121b2c;--surface-2:#1a2539;--ink:#f3ecdd;--muted:#aab4c9;--line:#2a3650;--head:#f3ecdd;--lede:#aab4c9;--accent:#2468b8;--accent-ink:#fff;--accent-soft:#14243a;--link:#8cc2f7;--brand:#f3ecdd;--navy:#111a2b;--sun:#ffb84d;--sand:#2a241c;--mint:#152033;--sea:#4aa3e0;--ok:#55d2a3;--ok-soft:#0f2a21;--warn:#f0b860;--warn-soft:#2a2013;--risk:#f28d92;--risk-soft:#2d1518;--info:#86bbea;--info-soft:#13263a;--plan:#b0b2ba;--plan-soft:#1a2539;--ring:#ffb84d;--vurgu:#ffb84d;--hero-top:#0a101c;--hero-mid:#0a101c;--hero-end:#0a101c;--hero-a:#121b2c;--hero-b:#0a101c;--hero-ink:#f3ecdd;--shadow:none;--card-sh:none;--lift:none;
+ --f-display:"Bricolage Grotesque",Manrope,"IBM Plex Sans Arabic",system-ui,sans-serif;--f-body:Figtree,"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--serif:var(--f-display);color-scheme:dark}
+#themebtn{display:none!important}
+.top>.wrap{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.35)}
+.top .hnav a[aria-current]{background:#f3ecdd!important;color:#0a101c!important}
+.top .hnav a[aria-current] :is(span,svg){color:#0a101c!important}
+:root h1 em,:root h2 em.vs,:root h1 em.vs,:root .hero h1 em{font-style:normal;font-weight:inherit;color:#ffb84d}
+/* gündüz manzarası gece zemininde kararır */
+.hero.hq::after{filter:brightness(.55) saturate(.85)}
+}

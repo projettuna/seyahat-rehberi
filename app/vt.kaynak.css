@@ -2095,9 +2095,10 @@ body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(2,minmax(0,1f
 
 /* Cep rehberi indirme düğmesi belirgin (Tuna 27.12: "indirmeyi göremedim, kaybolmuş sanki"). Gece görünümünde liste satırı gibi kayboluyordu. */
 @media screen{
-.pvpdf{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:10px auto 0;width:100%;max-width:620px;padding:8px 14px;border:1.5px solid #ffb84d;border-radius:14px;color:#ffb84d;font:800 16px/1.25 var(--f-display);text-decoration:none;text-align:center}
+.pvpdf{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:4px auto 14px;width:calc(100% - 28px);max-width:620px;padding:8px 14px;border:1.5px solid #ffb84d;border-radius:14px;background:#ffb84d;color:#10151f!important;font:800 16px/1.25 var(--f-display);text-decoration:none;text-align:center}
 .pvpdf svg{width:20px;height:20px;flex:none}
-.pvpdf:hover{background:rgba(255,184,77,.12)}
+.pvpdf:hover{filter:brightness(1.06)}
+.pvpdf *{color:#10151f!important}
 :root:root .stintro .cpdf>a.lrow[data-pdfdl],:root:root .cpdfust>.lrow{background:#ffb84d!important;border-color:#ffb84d!important;color:#10151f!important;font-weight:800;min-height:56px}
 :root:root .stintro .cpdf>a.lrow[data-pdfdl] *,:root:root .cpdfust>.lrow *{color:#10151f!important}
 :root:root .cpdfs>a.lrow[data-pdfdl]{border:1.5px solid #ffb84d!important}

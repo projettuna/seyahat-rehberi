@@ -503,7 +503,7 @@ async function ylCiz(){
   const bas = !YL.i ? yl("orn") : fmt(yl("yb"),{c:ylAd()});
   // "Pasaport: A → B" biçimi: ülke adı yalnız yolculuk satırında geçer.
   const alt = ornek ? yl("orna") : !p ? yl("ybn") : fmt(yl("ybp"),{p:cName(p)})+(L==="ar" ? " ← " : " → ")+(sehir && !YL.c ? sehir : ylAd() || nm);
-  o.innerHTML = noFb('<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div><div class="yls4">'+
+  o.innerHTML = noFb('<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div>'+'<a class="pvpdf" href="/'+L+'/rehberler/">'+ico("rehber")+'<span>'+esc(zu("rehberler"))+' (PDF)</span>'+ico("arrow","arrow")+'</a>'+'<div class="yls4">'+
     kart(1, "gitmeden", b1, tv+k1, s1)+kart(2, "inince", b2, k2, s2)+kart(3, "gezerken", yl("gz"), k3, s3)+kart(4, "dikkat", yl("bg"), k4, s4)+'</div>');
   const yer = YL.c ? ylAd() : nm;
   { const im = document.getElementById("pvimg"), ad = document.getElementById("pvn"), kn = document.getElementById("pvkn"), an = document.getElementById("pvans");
@@ -548,7 +548,7 @@ function viewHome(){
   // 24.12.2026 (Tuna, A kararı): ilk ekranda gezi formu; 25.12.2026 (Tuna, "Hepsini uygula"): ilk ekran tek iş söyler, altında iki bölüm (ülkeler ve şehirler, yolda). tek ülke/şehir araması altındaki bağlantıyla açılır. Üst çubuk araması burada gizli (CSS :has(.hero.hq)).
   const kg = gdGet();
   const h1 = esc(pvm("h")).replace(/\*([^*]+)\*/, "<em>$1</em>").replace(/_([^_]+)_/, '<em class="v">$1</em>'), ac = gdAcik();
-  let h = '<section class="hero hq gdhero ylhero pv'+(!window.__veri && ybGunu() ? ' ylyb' : '')+'"><div class="hgrid"><div class="hcopy"><h1>'+h1+'</h1><p class="lede">'+esc(pvm("d"))+'</p>'+ylForm()+'<a class="pvpdf" href="/'+L+'/rehberler/">'+ico("rehber")+'<span>'+esc(zu("rehberler"))+' (PDF)</span>'+ico("arrow","arrow")+'</a>'+pvPerde();
+  let h = '<section class="hero hq gdhero ylhero pv'+(!window.__veri && ybGunu() ? ' ylyb' : '')+'"><div class="hgrid"><div class="hcopy"><h1>'+h1+'</h1><p class="lede">'+esc(pvm("d"))+'</p>'+ylForm()+pvPerde();
   h += '<p class="gdlk">'+(kg ? '<a href="#seyahatim">'+esc(gdf("kg"))+'</a>' : '<span>'+esc(yl("cok"))+'</span>')+'<button type="button" id="gdpb" onclick="if(!window.vtHz){var g=document.getElementById(\'gdpl\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden)}" aria-expanded="'+ac+'" aria-controls="gdpl">'+esc(yl("pl"))+'</button><button type="button" id="gdul" onclick="if(!window.vtHz){var g=document.getElementById(\'gdtek\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden);if(!g.hidden)document.getElementById(\'q\').focus()}" aria-expanded="false" aria-controls="gdtek">'+esc(yl("ara"))+'</button></p>';
   h += '<div id="gdtek" hidden><form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div></div>';
   h += '<div id="gdpl"'+(ac ? '' : ' hidden')+'><p class="gdpld">'+esc(gdf("d"))+'</p>'+gdForm()+'</div>';

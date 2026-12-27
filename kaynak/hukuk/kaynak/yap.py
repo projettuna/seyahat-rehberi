@@ -158,6 +158,9 @@ for l, d in [("tr", TR), ("en", EN), ("de", DE), ("fr", FR), ("nl", NL), ("es", 
     # OLCUM yalnız ortak_tik ölçümü sitede olunca eklenir (Hukuk 5.12)
     for k in ("gizlilik", "kosullar"):
         assert len(d[k]["bolumler"]) == len(TR[k]["bolumler"]) + (1 if YOL_SUNUCU and k == "gizlilik" else 0), (l, k)
+    # başlıklarda telefon genişliğinde tireden bölünmesin (U+2011, #616): "e-posta", "Live-Verkehr"
+    for b in d["gizlilik"]["bolumler"]:
+        b[0] = b[0].replace("e-posta", "e\u2011posta").replace("Live-Verkehr", "Live\u2011Verkehr")
     out[l] = d
 if YOL_SUNUCU: out["guncelleme_sayfa"]["gizlilik"] = yol_grup.GUNCEL
 p = os.environ.get("CIKTI") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "metinler.json")  # CIKTI: taslağa bakmak için başka dosya

@@ -148,17 +148,13 @@ async function ozellikler(b){
       const t=await p.evaluate(()=>document.body.innerText);if(!t.includes(q))return `Enter sonrası sayfada "${q}" yok (${p.url()})`;
     });
   }
-  // Tema (telefonda tema ve dil düğmeleri menü panelinde)
+  // Görünüm (27.12.2026 birleşik tasarım): site tek görünümde, gece; tema düğmesi yok (tema ve dil düğmeleri telefonda menü panelinde).
   const ac=async()=>{if(await p.isVisible('#hburger')&&!(await p.evaluate(()=>document.body.classList.contains('navopen')))){await p.click('#hburger');await bekle(200);}};
-  await dene('Tema','Tasarım','Tema düğmesi koyu/açık arasında geçiyor ve tercih yenilemede korunuyor',async()=>{
-    await p.goto(BASE+'/tr/esim/');const t0=await p.evaluate(()=>document.documentElement.dataset.theme||'');   // ana sayfa hep gece; düğme öbür sayfalarda
-    await ac();await p.click('#themebtn');await bekle(200);const t1=await p.evaluate(()=>document.documentElement.dataset.theme||'');
-    if(t0===t1)return `Tema değişmedi (${t0})`;
-    const bg1=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-    await p.reload();await bekle(300);const t2=await p.evaluate(()=>document.documentElement.dataset.theme||'');
-    if(t2!==t1)return `Yenileyince tema geri döndü (${t1} → ${t2})`;
-    await ac();await p.click('#themebtn');await bekle(200);const bg2=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-    if(bg1===bg2)return `Arka plan rengi değişmedi (${bg1})`;
+  await dene('Tema','Tasarım','Site açık sistem temasında da gece görünümünde, modül de aynı zeminde, tema düğmesi gizli',async()=>{
+    await p.emulateMedia({colorScheme:'light'});await p.goto(BASE+'/tr/esim/');await bekle(600);await ac();
+    if(await p.isVisible('#themebtn'))return 'Tema düğmesi görünüyor';
+    const r=await p.evaluate(()=>{const f=document.querySelector('iframe'),d=f&&f.contentDocument;return [getComputedStyle(document.body).backgroundColor,d&&d.body?getComputedStyle(d.body).backgroundColor:'modül yok']});
+    if(r[0]!=='rgb(10, 16, 28)'||r[1]!==r[0])return `Zemin: sayfa ${r[0]}, modül ${r[1]}`;
   });
   // Dil seçici
   await dene('Dil seçici','Tasarım','Dil seçici aynı sayfanın diğer diline gidiyor (tr → en, ar sağdan sola)',async()=>{

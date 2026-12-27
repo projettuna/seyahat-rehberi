@@ -2090,3 +2090,5 @@ body:has(.ylhero) #view .band1 .dests{grid-template-columns:repeat(2,minmax(0,1f
 /* gündüz manzarası gece zemininde kararır */
 .hero.hq::after{filter:brightness(.55) saturate(.85)}
 }
+/* Yoldayız rota ekranı (kaynak/yol/sayfa.css) kendi renk adlarını kullanır: yalnız renkler aynı gece tonlarına çekilir, düzene dokunulmaz. */
+@media screen{:root:root #yd{--b:#0a101c;--i:#f3ecdd;--mu:#aab4c9;--li:#2a3650;--so:#1a2539;--ca:#121b2c;--lk:#8cc2f7;color-scheme:dark;font-family:var(--f-body)}:root:root #yd :is(.y-h1,h2,h3){font-family:var(--f-display)}}

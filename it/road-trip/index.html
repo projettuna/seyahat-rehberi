@@ -181,6 +181,7 @@ color-scheme:light;box-sizing:border-box;position:fixed;inset:0;width:100%;heigh
 @media(max-height:700px){.su-buyuk>b{font-size:40px}.su-hiz i{width:44px;height:44px;border-width:5px;font-size:16px}.su-hiz i.uz{font-size:10px}#yd #y-sur .su-hiz>p{margin-top:4px}.su-dur{margin-top:6px}.su-buyuk>small{font-size:15px}}
 @media(max-height:480px){#yd #y-sur header{padding-block:2px}#y-sur header small{display:none}.su-bil{padding-block:4px}.su-buyuk{grid-template-columns:auto minmax(0,1fr)}.su-buyuk>span{grid-row:1}.su-buyuk>b{font-size:34px}.su-hiz em{font-size:11px}.su-hiz i{width:38px;height:38px;border-width:4px;font-size:14px}}
 #yd #y-sur .su-ey{font-size:15px;margin-top:4px}
+#yd #y-sur .su-hn summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;text-decoration:underline}#yd #y-sur .su-hn summary::after{content:"▾"}#yd #y-sur .su-hn p{margin:0 0 8px}
 </style><script>if(/^#g=/.test(location.hash)){window.vtDavet=location.hash;history.replaceState(null,"",location.pathname+location.search)}</script><p class="arac-lede">Inserite il percorso e vedrete cosa chiedono alla frontiera, limiti di velocità, pedaggi, dove il carburante costa meno e numeri di emergenza. Apritela una volta e funzionerà anche senza internet.</p>
 <div id="ym-devam" hidden><button type="button" class="ana"></button></div>
 <div class="ym-sek"><a href="#ym" aria-current="true">Il mio percorso</a><button type="button" id="ym-grup">Amici in viaggio</button></div><p id="ym-gs" role="status"></p>
@@ -1081,7 +1082,7 @@ function suYaz(){if(!SU||!R)return;suYer();
   ek=`<small>${bay(nx,"su-by")}${e(ad(nx))}${kp?" · "+e(kp.ad):""}</small>${fr||ic||pl?`<small class="su-u">${e([fr?fr.tren?U.s_tun:U.s_fer:"",ic?U.s_ic:"",pl].filter(Boolean).join(" · "))}</small>`:""}`}
  suKoy(".su-buyuk",`<span>${e(sonU?U.su_varis:U.su_sinir)}</span><b>${e(suKm(kal,c))}</b>${ek}`);
  const h=q.hz,z=h&&(m?h.m:h.a),ey=!z&&!m?suEyalet(R.ulke[i]):null,lv=(v,a)=>v?`<div><i${String(v).length>3?' class="uz"':""}>${e(v)}</i><em>${e(a)}</em></div>`:"";
- suKoy(".su-hiz",`<p>${e(d(U.su_hiz,{u:ad(c)}))}${z?" · "+e(h.mil?U.mph:U.kmh):""}</p>${z?`<div>${lv(z[0],U.hs)}${lv(z[1],U.hd)}${lv(z[2],U.he)}${lv(z[3]||h.tav,z[3]?U.ho:U.hot)}</div>`:ey?`<p class="su-ey"><b>${e(ey[0])}:</b> <bdi${ey[1][2]?` lang="en" dir="ltr"`:""}>${e(ey[1][0])}</bdi></p>`:`<p>${e(m?U.hyokm:U.hyok)}. ${e(U.tabela)}</p>`}`);
+ suKoy(".su-hiz",`<p>${e(d(U.su_hiz,{u:ad(c)}))}${z?" · "+e(h.mil?U.mph:U.kmh):""}</p>${z?`<div>${lv(z[0],U.hs)}${lv(z[1],U.hd)}${lv(z[2],U.he)}${lv(z[3]||h.tav,z[3]?U.ho:U.hot)}</div>${h.n?`<details class="su-hn"><summary>${e(U.y_hizn)}</summary><p>${e(h.n)}</p></details>`:""}`:ey?`<p class="su-ey"><b>${e(ey[0])}:</b> <bdi${ey[1][2]?` lang="en" dir="ltr"`:""}>${e(ey[1][0])}</bdi></p>`:`<p>${e(m?U.hyokm:U.hyok)}. ${e(U.tabela)}</p>`}`);
  const durak=["e","f","d"].map(t=>[t,suDurak(t)]);SU.dur=durak;
  suKoy(".su-dur",durak.map(([t,v])=>{const bas=`<svg viewBox="0 0 24 24" aria-hidden="true">${SUIK[t]}</svg>`;return v?`<a href="${e(suYol(v[0].p))}" target="_blank" rel="noopener noreferrer">${bas}<span><em>${e(U["su_"+t])}</em><bdi>${e(v[0].ad||U.r_adsiz)}</bdi></span><b>${e(suKm(v[1],c))}</b></a>`:`<div>${bas}<span><em>${e(U["su_"+t])}</em>${e(U.su_yok)}</span></div>`}).join(""));
  suCiz()}

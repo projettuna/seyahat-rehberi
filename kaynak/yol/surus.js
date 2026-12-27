@@ -42,7 +42,7 @@ function suYaz(){if(!SU||!R)return;suYer();
   ek=`<small>${bay(nx,"su-by")}${e(ad(nx))}${kp?" · "+e(kp.ad):""}</small>${fr||ic||pl?`<small class="su-u">${e([fr?fr.tren?U.s_tun:U.s_fer:"",ic?U.s_ic:"",pl].filter(Boolean).join(" · "))}</small>`:""}`}
  suKoy(".su-buyuk",`<span>${e(sonU?U.su_varis:U.su_sinir)}</span><b>${e(suKm(kal,c))}</b>${ek}`);
  const h=q.hz,z=h&&(m?h.m:h.a),ey=!z&&!m?suEyalet(R.ulke[i]):null,lv=(v,a)=>v?`<div><i${String(v).length>3?' class="uz"':""}>${e(v)}</i><em>${e(a)}</em></div>`:"";
- suKoy(".su-hiz",`<p>${e(d(U.su_hiz,{u:ad(c)}))}${z?" · "+e(h.mil?U.mph:U.kmh):""}</p>${z?`<div>${lv(z[0],U.hs)}${lv(z[1],U.hd)}${lv(z[2],U.he)}${lv(z[3]||h.tav,z[3]?U.ho:U.hot)}</div>`:ey?`<p class="su-ey"><b>${e(ey[0])}:</b> <bdi${ey[1][2]?` lang="en" dir="ltr"`:""}>${e(ey[1][0])}</bdi></p>`:`<p>${e(m?U.hyokm:U.hyok)}. ${e(U.tabela)}</p>`}`);
+ suKoy(".su-hiz",`<p>${e(d(U.su_hiz,{u:ad(c)}))}${z?" · "+e(h.mil?U.mph:U.kmh):""}</p>${z?`<div>${lv(z[0],U.hs)}${lv(z[1],U.hd)}${lv(z[2],U.he)}${lv(z[3]||h.tav,z[3]?U.ho:U.hot)}</div>${h.n?`<details class="su-hn"><summary>${e(U.y_hizn)}</summary><p>${e(h.n)}</p></details>`:""}`:ey?`<p class="su-ey"><b>${e(ey[0])}:</b> <bdi${ey[1][2]?` lang="en" dir="ltr"`:""}>${e(ey[1][0])}</bdi></p>`:`<p>${e(m?U.hyokm:U.hyok)}. ${e(U.tabela)}</p>`}`);
  const durak=["e","f","d"].map(t=>[t,suDurak(t)]);SU.dur=durak;
  suKoy(".su-dur",durak.map(([t,v])=>{const bas=`<svg viewBox="0 0 24 24" aria-hidden="true">${SUIK[t]}</svg>`;return v?`<a href="${e(suYol(v[0].p))}" target="_blank" rel="noopener noreferrer">${bas}<span><em>${e(U["su_"+t])}</em><bdi>${e(v[0].ad||U.r_adsiz)}</bdi></span><b>${e(suKm(v[1],c))}</b></a>`:`<div>${bas}<span><em>${e(U["su_"+t])}</em>${e(U.su_yok)}</span></div>`}).join(""));
  suCiz()}

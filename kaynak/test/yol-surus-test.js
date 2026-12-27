@@ -28,6 +28,8 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const once = await yazi(".su-buyuk b"); await c.setGeolocation({latitude:41.5, longitude:26.6, accuracy:10}); await bekle(() => document.querySelector("#y-sur .su-d").textContent); if ((await yazi(".su-buyuk b")) !== once) ek("yoldan ayrılınca uzaklık değişti " + once + " → " + await yazi(".su-buyuk b"));
       // Yunanistan: varışa kalan ve ülkenin sınırları
       await git(280); await bekle(() => !document.querySelector("#y-sur .su-d").textContent && /30|٣٠/.test(document.querySelector("#y-sur .su-hiz i").textContent));
+      // Yunanistan şehir içi 30, geniş yolda 50: levha 30 gösterir, ülke notu 50'yi söyler
+      await p.click("#y-sur .su-hn summary"); if (!/50|٥٠/.test(await yazi(".su-hn p"))) ek("Yunanistan hız notunda 50 yok");
       // internet gidince rakamlar güncellenmeye devam eder
       await c.setOffline(true); const x = await yazi(".su-buyuk b"); await git(287); await p.waitForFunction(x => document.querySelector("#y-sur .su-buyuk b").innerText !== x, x, {timeout:15000}); await c.setOffline(false);
       // geri tuşu ve Esc yalnız sürüş ekranını kapatır

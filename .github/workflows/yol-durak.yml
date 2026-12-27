@@ -56,6 +56,11 @@ jobs:
       - name: Yollar
         if: steps.bak.outputs.gerek == '1'
         run: python3 kaynak/yol/durak/yol-cek.py . "$K" && python3 kaynak/yol/durak/yol-cek.py . "$K" --yan
+      - name: Takas alanı (Kuzey Amerika)   # 26.12: 16 GB bellek yetmedi, koşucu bu adımda koptu
+        if: steps.bak.outputs.gerek == '1' && env.BOLGE == 'na'
+        run: |
+          sudo fallocate -l 24G /takas && sudo chmod 600 /takas && sudo mkswap /takas && sudo swapon /takas
+          free -g; df -h /
       - name: Durakları yollara bağla, listeleri birleştir
         if: steps.bak.outputs.gerek == '1'
         run: |

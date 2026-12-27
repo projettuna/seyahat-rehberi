@@ -369,13 +369,75 @@ ar:{ust:"دليل سفر للبلدان والمدن",h:"اعرف وجهتك *ك
 zh:{ust:"国家与城市旅行指南",h:"像|*当地人*一样|了解目的地。",d:"入境要准备什么、怎样离开机场、看什么、吃什么：每个国家一份指南，按您的护照显示。",n:"去哪里？",np:"输入国家或城市",ac:"打开指南",cok:"有多个停留地、日期或同行者？",pl:"规划行程",ara:"站内搜索",orn:"示例行程：罗马",orna:"持美国护照 · 请在上方选择您的行程",yb:"您的行程：{c}",ybp:"护照：{p}",ybn:"尚未选择护照",a1:"出发前",a2:"抵达后",a3:"游玩时",a4:"注意",dv:"更多",ha:"从机场到市中心",va:"抵达与交通",gz:"值得一看",ye:"吃什么",kl:"住哪里",bg:"出发前须知",acil:"紧急电话",priz:"插座",res:"官方来源",yok:"本站暂无经过核实的相关信息，请查看官方来源。",sec:"签证和入境规定因护照而异，请在上方选择护照。",pg:"护照有效期",sen:"请从列表中选择目的地。",ulk:"每个国家都按四步介绍：出发前、抵达后、游玩时、注意。",arb:"开车去吗？"},
 ja:{ust:"国と都市の旅行ガイド",h:"行き先を|*地元の人のように*|知る。",d:"入国に必要なもの、空港からの移動、見どころと食べ物。パスポートに合わせた、国ごとの一つのガイドです。",n:"行き先は？",np:"国名か都市名を入力",ac:"ガイドを開く",cok:"複数の滞在先や日程、同行者がいますか？",pl:"旅を計画する",ara:"サイト内検索",orn:"旅の例：ローマ",orna:"米国パスポートの場合 · 上でご自身の旅を選んでください",yb:"あなたの旅：{c}",ybp:"パスポート：{p}",ybn:"パスポート未選択",a1:"出発前",a2:"到着したら",a3:"滞在中",a4:"注意",dv:"詳しく",ha:"空港から市内へ",va:"到着と交通",gz:"見どころ",ye:"食べ物",kl:"泊まるエリア",bg:"行く前に知っておくこと",acil:"緊急通報",priz:"コンセント",res:"公式情報",yok:"この項目の確認済み情報はまだありません。公式情報をご覧ください。",sec:"ビザと入国条件はパスポートによって異なります。上で選んでください。",pg:"パスポートの残存期間",sen:"一覧から行き先を選んでください。",ulk:"どの国も同じ4つの手順で紹介します：出発前、到着したら、滞在中、注意。",arb:"車で行きますか？"}};
 const yl = k => (YLM[L]||YLM.en)[k];
+// ===== Birleşik ana sayfa (27.12.2026): perde (uçakla / arabayla), yol hizmetleri, rehber kartı. Ön cam modülü: kaynak/araclar/perde. =====
+// h: *…* amber (uçakla), _…_ yeşil (arabayla)
+const PVM = {
+tr:{h:"*Uçakla* mı, _arabayla_ mı?",d:"Pasaportunuza göre gezi rehberi; arabayla yurt dışında şarj, harita ve sınır bilgisi.",pp:"Hangi pasaportla?",sr:"Gezi rehberi",sa:"Vize, ulaşım, gezi",ar:"Arabayla",aa:"Şarj, harita, sınır",u:"Uçakla",us:"rehberi aşağıda açın",c:"Arabayla",cs:"ön camdan yola çıkın",sv:["Şarj","Harita","Yol üstü","Otel, tur","Araçlar"],pe:"Perde: sağa uçakla, sola arabayla görünümü",pm:"Akşam yolunda şarj istasyonuna yaklaşan araba camı çizimi",ay:"Ayrıntı",py:"{p} pasaportu, {c}:",ft:"Fotoğraf",al:"Tüm hizmetler",g1:"Rehber ve vize",g2:"Yol ve bütçe",g3:"Uyarılar ve keşif",rk:"Otel, tur, araç, transfer, tren ve sigorta bağlantıları ülke sayfalarındadır."},
+en:{h:"*By plane* or _by car_?",d:"A travel guide matched to your passport; charging, maps and border info for driving abroad.",pp:"Which passport?",sr:"Travel guide",sa:"Visa, transport, sights",ar:"By car",aa:"Charging, map, border",u:"By plane",us:"open the guide below",c:"By car",cs:"set off behind the wheel",sv:["Charging","Map","On the way","Hotels, tours","Tools"],pe:"Curtain: drag right for the plane view, left for the car view",pm:"Drawing of an evening road seen through a windscreen, nearing a charging station",ay:"Details",py:"{p} passport, {c}:",ft:"Photo",al:"All services",g1:"Guides and visas",g2:"Road and budget",g3:"Alerts and discovery",rk:"Hotel, tour, car, transfer, train and insurance links are on the country pages."},
+de:{h:"*Mit dem Flugzeug* oder _mit dem Auto_?",d:"Reiseführer passend zu Ihrem Pass; Laden, Karte und Grenzinfos für Fahrten ins Ausland.",pp:"Welcher Pass?",sr:"Reiseführer",sa:"Visum, Anreise, Sehenswertes",ar:"Mit dem Auto",aa:"Laden, Karte, Grenze",u:"Flugzeug",us:"Führer unten öffnen",c:"Auto",cs:"am Steuer losfahren",sv:["Laden","Karte","Unterwegs","Hotels, Touren","Tools"],pe:"Vorhang: nach rechts für die Flugansicht, nach links für die Autoansicht",pm:"Zeichnung: Abendstraße durch die Windschutzscheibe, kurz vor einer Ladestation",ay:"Details",py:"{p}, Pass für {c}:",ft:"Foto",al:"Alle Angebote",g1:"Reiseführer und Visa",g2:"Straße und Budget",g3:"Warnungen und Entdecken",rk:"Links zu Hotels, Touren, Mietwagen, Transfers, Bahn und Versicherung stehen auf den Länderseiten."},
+fr:{h:"*En avion* ou _en voiture_ ?",d:"Un guide adapté à votre passeport ; recharge, carte et frontières pour rouler à l’étranger.",pp:"Quel passeport ?",sr:"Guide de voyage",sa:"Visa, transport, visites",ar:"En voiture",aa:"Recharge, carte, frontière",u:"En avion",us:"ouvrir le guide en bas",c:"En voiture",cs:"prendre le volant",sv:["Recharge","Carte","En route","Hôtels, visites","Outils"],pe:"Rideau : à droite pour la vue avion, à gauche pour la vue voiture",pm:"Dessin d’une route du soir vue du pare-brise, près d’une borne de recharge",ay:"Détails",py:"Passeport {p}, {c} :",ft:"Photo",al:"Tous les services",g1:"Guides et visas",g2:"Route et budget",g3:"Alertes et découverte",rk:"Les liens hôtels, visites, voitures, transferts, trains et assurance sont sur les pages des pays."},
+nl:{h:"*Met het vliegtuig* of _met de auto_?",d:"Een reisgids afgestemd op uw paspoort; laden, kaart en grensinfo voor rijden in het buitenland.",pp:"Welk paspoort?",sr:"Reisgids",sa:"Visum, vervoer, bezienswaardigheden",ar:"Met de auto",aa:"Laden, kaart, grens",u:"Vliegtuig",us:"open de gids hieronder",c:"Auto",cs:"vertrek achter het stuur",sv:["Laden","Kaart","Onderweg","Hotels, tours","Tools"],pe:"Gordijn: naar rechts voor vliegen, naar links voor de auto",pm:"Tekening van een avondweg door de voorruit, vlak voor een laadstation",ay:"Details",py:"Paspoort {p}, {c}:",ft:"Foto",al:"Alle diensten",g1:"Gidsen en visa",g2:"Weg en budget",g3:"Waarschuwingen en ontdekken",rk:"Links voor hotels, tours, auto’s, transfers, treinen en verzekering staan op de landenpagina’s."},
+es:{h:"¿*En avión* o _en coche_?",d:"Una guía según su pasaporte; carga, mapa y fronteras para conducir en el extranjero.",pp:"¿Qué pasaporte?",sr:"Guía de viaje",sa:"Visado, transporte, visitas",ar:"En coche",aa:"Carga, mapa, frontera",u:"En avión",us:"abra la guía abajo",c:"En coche",cs:"salga al volante",sv:["Carga","Mapa","En ruta","Hoteles, tours","Herramientas"],pe:"Cortina: a la derecha para el avión, a la izquierda para el coche",pm:"Dibujo de una carretera al atardecer desde el parabrisas, cerca de un punto de carga",ay:"Detalles",py:"Pasaporte {p}, {c}:",ft:"Foto",al:"Todos los servicios",g1:"Guías y visados",g2:"Carretera y presupuesto",g3:"Alertas y descubrimiento",rk:"Los enlaces de hoteles, tours, coches, traslados, trenes y seguros están en las páginas de cada país."},
+it:{h:"*In aereo* o _in auto_?",d:"Una guida in base al vostro passaporto; ricarica, mappa e confini per guidare all’estero.",pp:"Quale passaporto?",sr:"Guida di viaggio",sa:"Visto, trasporti, visite",ar:"In auto",aa:"Ricarica, mappa, confine",u:"In aereo",us:"aprite la guida qui sotto",c:"In auto",cs:"partite al volante",sv:["Ricarica","Mappa","In viaggio","Hotel, tour","Strumenti"],pe:"Tenda: a destra per l’aereo, a sinistra per l’auto",pm:"Disegno di una strada serale dal parabrezza, vicino a una stazione di ricarica",ay:"Dettagli",py:"Passaporto {p}, {c}:",ft:"Foto",al:"Tutti i servizi",g1:"Guide e visti",g2:"Strada e budget",g3:"Avvisi e scoperte",rk:"I link a hotel, tour, auto, transfer, treni e assicurazioni sono nelle pagine dei paesi."},
+ru:{h:"*Самолётом* или _на машине_?",d:"Путеводитель с учётом вашего паспорта; зарядка, карта и границы для поездок за рулём.",pp:"Какой паспорт?",sr:"Путеводитель",sa:"Виза, транспорт, что посмотреть",ar:"На машине",aa:"Зарядка, карта, граница",u:"Самолётом",us:"открыть путеводитель ниже",c:"На машине",cs:"в путь за рулём",sv:["Зарядка","Карта","В пути","Отели, туры","Инструменты"],pe:"Шторка: вправо — самолётом, влево — на машине",pm:"Рисунок вечерней дороги через лобовое стекло перед зарядной станцией",ay:"Подробнее",py:"Паспорт: {p}. {c}:",ft:"Фото",al:"Все сервисы",g1:"Путеводители и визы",g2:"Дорога и бюджет",g3:"Предупреждения и открытия",rk:"Ссылки на отели, туры, авто, трансферы, поезда и страховку — на страницах стран."},
+ar:{h:"*بالطائرة* أم _بالسيارة_؟",d:"دليل سفر حسب جواز سفرك، ومعلومات الشحن والخريطة والحدود للقيادة خارج بلدك.",pp:"بأي جواز سفر؟",sr:"دليل السفر",sa:"التأشيرة والتنقل والمعالم",ar:"بالسيارة",aa:"الشحن والخريطة والحدود",u:"بالطائرة",us:"افتح الدليل أدناه",c:"بالسيارة",cs:"انطلق خلف المقود",sv:["الشحن","الخريطة","على الطريق","فنادق وجولات","الأدوات"],pe:"ستارة: اسحبها للتبديل بين الطائرة والسيارة",pm:"رسم لطريق مسائي من خلف الزجاج الأمامي قرب محطة شحن",ay:"التفاصيل",py:"جواز سفر {p}، {c}:",ft:"الصورة",al:"كل الخدمات",g1:"الأدلة والتأشيرات",g2:"الطريق والميزانية",g3:"التنبيهات والاستكشاف",rk:"روابط الفنادق والجولات والسيارات والنقل والقطارات والتأمين في صفحات البلدان."},
+zh:{h:"*坐飞机*，还是_开车_？",d:"按您的护照显示旅行指南；出国自驾可查充电、地图和边境信息。",pp:"持哪国护照？",sr:"旅行指南",sa:"签证、交通、景点",ar:"自驾",aa:"充电、地图、边境",u:"坐飞机",us:"在下方打开指南",c:"开车",cs:"坐上驾驶座出发",sv:["充电","地图","沿途","酒店游览","工具"],pe:"分隔条：向右看飞机视图，向左看自驾视图",pm:"从挡风玻璃看傍晚公路、驶近充电站的插画",ay:"详情",py:"{p}护照，前往{c}：",ft:"图片",al:"全部服务",g1:"指南与签证",g2:"道路与预算",g3:"提醒与探索",rk:"酒店、游览、租车、接送、火车和保险链接在各国家页面。"},
+ja:{h:"*飛行機*で行く？_車_で行く？",d:"パスポートに合わせた旅行ガイドと、海外ドライブの充電・地図・国境情報。",pp:"どのパスポート？",sr:"旅行ガイド",sa:"ビザ・交通・観光",ar:"車で",aa:"充電・地図・国境",u:"飛行機",us:"下のガイドを開く",c:"車",cs:"運転席から出発",sv:["充電","地図","道中","宿・ツアー","ツール"],pe:"仕切り：右へ動かすと飛行機、左へ動かすと車の画面",pm:"フロントガラス越しの夕暮れの道と充電ステーションの絵",ay:"詳細",py:"{p}のパスポートで{c}：",ft:"写真",al:"すべてのサービス",g1:"ガイドとビザ",g2:"道路と予算",g3:"注意情報と発見",rk:"ホテル、ツアー、レンタカー、送迎、鉄道、保険のリンクは各国ページにあります。"}};
+const pvm = k => (PVM[L]||PVM.en)[k];
+// Ön cam ve perde durumu (ylCiz doldurur, modül okur)
+const PV = {iso:"", ad:"", durum:"", gez:"", acil:"", url:"", ft:"", foto:"", ornek:true};
+let pvYukl = false, PVX = 50;
+function pvYukle(hemen){
+  if (window.__veri || pvYukl) return; pvYukl = true;
+  const ekle = () => { const y = document.createElement("script"); y.src = "/app/oncam.e884d3b9e9.js"; y.onload = ()=>{ if (PV.bekle!=null){ const i = PV.bekle; PV.bekle = null; window.vtPerde.ac(i); } }; y.onerror = ()=>{ pvYukl = false; y.remove(); if (PV.bekle!=null){ PV.bekle = null; location.assign("/"+L+"/road-trip/"); } }; /* perde inemezse (bağlantı yok) Yoldayız sayfası açılır */ document.body.appendChild(y); };
+  hemen || document.readyState==="complete" ? ekle() : addEventListener("load", ()=>setTimeout(ekle, 200));
+}
+const pvAc = i => { if (window.vtPerde) return window.vtPerde.ac(i); PV.bekle = i; pvYukle(true); };
+const PVS = ['<path d="M13 2 4 14h6l-1 8 10-13h-6z" fill="#b9f267"/>','<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z" fill="#b9f267" fill-rule="evenodd"/>','<path d="M5 3h10v18H5zM7 5v6h6V5zM16 8l3 3v7a1.5 1.5 0 0 1-3 0z" fill="#b9f267" fill-rule="evenodd"/>','<path d="M3 5h2v9h16v6h-2v-3H5v3H3zM8 8a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM12 9h6a3 3 0 0 1 3 3v1h-9z" fill="#ffb84d"/>','<path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z" fill="#ffb84d"/>'];
+function pvPerde(){
+  const rtl = L==="ar", X = PVX;
+  return '<div class="pvans" id="pvans" aria-live="polite" hidden></div>'+
+    '<div class="pvst'+(rtl ? ' rtl' : '')+'" id="pvst" dir="ltr" style="--x:'+X+'%">'+
+    '<figure class="pvside pvair ylfoto"><img id="pvimg" alt="" width="1600" height="900" fetchpriority="high" hidden><figcaption class="pvcap" dir="'+(rtl?"rtl":"ltr")+'"><small>'+esc(pvm("sr"))+'</small><strong id="pvn"></strong><span>'+esc(pvm("sa"))+'</span></figcaption></figure>'+
+    '<div class="pvside pvroad"><canvas id="pvm" role="img" aria-label="'+esc(pvm("pm"))+'"></canvas><div class="pvcap" dir="'+(rtl?"rtl":"ltr")+'"><small>'+esc(yolAd())+'</small><strong>'+esc(pvm("ar"))+'</strong><span>'+esc(pvm("aa"))+'</span></div></div>'+
+    '<div class="pvh"><button type="button" class="pvknob" id="pvknob" role="slider" aria-label="'+esc(pvm("pe"))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(X)+'"><svg viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2 2 9l7 7M25 2l7 7-7 7"/></svg></button></div></div>'+
+    '<p class="pvkn" id="pvkn"></p>'+
+    '<div class="pvsw"><button type="button" data-pv="ucak">'+esc(pvm("u"))+'<span>'+esc(pvm("us"))+'</span></button><button type="button" data-pv="0">'+esc(pvm("c"))+'<span>'+esc(pvm("cs"))+'</span></button></div>'+
+    '<div class="pvsv">'+[1,2,3,6,7].map((durak, k)=>'<button type="button" data-pv="'+durak+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+PVS[k]+'</svg>'+esc(pvm("sv")[k])+(durak===6 ? '<small>'+esc(uu("adTag"))+'</small>' : '')+'</button>').join("")+'</div>';
+}
+// Perde: sürükle ya da ok tuşları; dokunuş o yandaki seçeneği açar. Arapçada uçak sağdadır.
+function pvSet(v){
+  const s = document.getElementById("pvst"); if (!s) return; PVX = Math.max(12, Math.min(88, v));
+  s.style.setProperty("--x", PVX+"%"); const k = document.getElementById("pvknob"); if (k) k.setAttribute("aria-valuenow", Math.round(PVX));
+  const sol = s.querySelector(L==="ar" ? ".pvroad .pvcap" : ".pvair .pvcap"), sag = s.querySelector(L==="ar" ? ".pvair .pvcap" : ".pvroad .pvcap");
+  sol.style.visibility = PVX<34 ? "hidden" : ""; sag.style.visibility = PVX>66 ? "hidden" : "";
+  sol.style.maxWidth = "calc("+PVX+"% - 30px)"; sag.style.maxWidth = "calc("+(100-PVX)+"% - 30px)";
+}
+const pvKart = () => { const o = document.getElementById("ylyol"); if (o) o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+let pvSur = null;
+view.addEventListener("pointerdown", e=>{ const s = e.target.closest && e.target.closest("#pvst"); if (!s || e.button>0) return; pvSur = {s, x:e.clientX, m:0}; try { s.setPointerCapture(e.pointerId); } catch(er) {} });
+view.addEventListener("pointermove", e=>{ if (!pvSur) return; pvSur.m = Math.max(pvSur.m, Math.abs(e.clientX-pvSur.x)); if (pvSur.m>6){ const r = pvSur.s.getBoundingClientRect(); pvSet((e.clientX-r.left)/r.width*100); } });
+view.addEventListener("pointerup", e=>{ if (!pvSur) return; const {s, m} = pvSur; pvSur = null; if (m>6 || e.target.closest("#pvknob")) return;
+  const r = s.getBoundingClientRect(), sagda = (e.clientX-r.left)/r.width*100 > PVX; sagda !== (L==="ar") ? pvAc(0) : pvKart(); });
+view.addEventListener("pointercancel", ()=>pvSur = null);
+view.addEventListener("keydown", e=>{ if (e.target.id!=="pvknob") return; const d = {ArrowLeft:-8, ArrowRight:8}[e.key]; if (d){ e.preventDefault(); pvSet(PVX+d); } });
+view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("button[data-pv]"); if (!b) return; b.dataset.pv==="ucak" ? pvKart() : pvAc(+b.dataset.pv); });
+// Tüm hizmetler: ad listesi sitenin kendi sayfa adlarından (11 dil), elle yazılmaz.
+function pvTum(){
+  const ar = k => { const a = ARAC3.find(a=>a[0]===k); return a ? [ "/"+L+"/"+k+"/", a[2][L]||a[2].en ] : null; };
+  const bl = id => { const d = DSEC.find(x=>x.id===id); return d ? ["#"+id, sAd(d)] : null; };
+  const grup = (h, xs) => '<div><h3>'+esc(h)+'</h3><ul>'+xs.filter(Boolean).map(([u, t])=>'<li><a href="'+esc(u)+'">'+esc(t)+'</a></li>').join("")+'</ul></div>';
+  return '<div class="pvtum">'+grup(pvm("g1"), [bl("ulkeler"), ["#sehirler", zu("sehirler")], ar("visa-free-map"), ar("visa-free-together"), ar("schengen-90-180"), ar("passport-validity"), ar("schengen-visa-refusal-rates"), ar("digital-arrival-cards")])+
+    grup(pvm("g2"), [ar("road-trip"), ar("europe-vignettes"), ar("airport-to-city"), ar("trip-budget"), ar("city-pass-calculator"), ar("travel-map")])+
+    grup(pvm("g3"), [bl("uyarilar"), ar("world-events"), ar("daily-country"), ar("esim"), ar("travel-tools")])+'</div>';
+}
 const YL = {i:"", c:"", q:""};
 const ylAd = () => !YL.i ? "" : YL.c ? gdAd(YL.i, YL.c) : cName(YL.i);
 function ylForm(){
   const p = RS.from || "";
   return '<form class="ylf" id="ylf" novalidate onsubmit="return false"><div class="ylk ylnr"><label for="ylq">'+esc(yl("n"))+'</label><input type="text" id="ylq" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="yll" autocomplete="off" spellcheck="false" placeholder="'+esc(yl("np"))+'" value="'+esc(ylAd()||YL.q)+'"><ul class="gdl" id="yll" role="listbox" hidden></ul></div>'+
-    '<label class="ylk"><span>'+esc(uu("rtFrom"))+'</span><select class="ylp" id="ylp"><option value="">'+esc(yui("anyPick"))+'</option>'+rtOpts(p).replace(/<option value="">[^<]*<\/option>/,"")+'</select></label>'+
-    '<button type="submit" class="ylgo" onclick="if(!window.vtHz)this.dataset.b=1">'+esc(yl("ac"))+'</button><p class="gdh" id="ylh" role="alert"></p></form>';
+    '<label class="ylk"><span>'+esc(pvm("pp"))+'</span><select class="ylp" id="ylp"><option value="">'+esc(yui("anyPick"))+'</option>'+rtOpts(p).replace(/<option value="">[^<]*<\/option>/,"")+'</select></label>'+
+    '<button type="submit" class="ylgo" aria-label="'+esc(yl("ac"))+'" onclick="if(!window.vtHz)this.dataset.b=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="gdh" id="ylh" role="alert"></p></form>';
 }
 function ylBolum(){
   setTimeout(ylCiz, 0);
@@ -437,12 +499,22 @@ async function ylCiz(){
   const sf = YL.c && bg && bg.id===YL.c && bg.foto && bg.foto.d && bg.foto.sahip ? bg.foto : null, cc = sf && /^CC BY(-SA)? (\d\.\d)/.exec(sf.lisans||"");
   const ft = YL.c ? (sf ? [ylAd(), sf.sahip, sf.lisans||"", cc ? "https://creativecommons.org/licenses/by"+(cc[1] ? "-sa" : "")+"/"+cc[2]+"/" : sf.sayfa, sf.sayfa] : null) : u.ft;
   const fb = sf ? fotoYer(sf.d) : fotoP(i), fs = sf ? fb+"-800.webp 800w" : fb+"-800.webp 800w, "+fb+"-1600.webp 1600w";
-  const kunye = ft ? '<figcaption>'+bd(ft[0])+' · <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+bd(ft[1])+'</a>'+arV()+'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+bd(ft[2])+'</a></figcaption>' : "";
+  const kunye = ft ? esc(pvm("ft"))+IK()+bd(ft[0])+' · <a href="'+esc(ft[4])+'" target="_blank" rel="noopener">'+bd(ft[1])+'</a>'+arV()+'<a href="'+esc(ft[3])+'" target="_blank" rel="noopener">'+bd(ft[2])+'</a>' : "";
   const bas = !YL.i ? yl("orn") : fmt(yl("yb"),{c:ylAd()});
   // "Pasaport: A → B" biçimi: ülke adı yalnız yolculuk satırında geçer.
   const alt = ornek ? yl("orna") : !p ? yl("ybn") : fmt(yl("ybp"),{p:cName(p)})+(L==="ar" ? " ← " : " → ")+(sehir && !YL.c ? sehir : ylAd() || nm);
-  o.innerHTML = noFb('<figure class="ylfoto'+(ft ? '' : ' yok')+'">'+(ft ? '<img src="'+fb+'-800.webp" srcset="'+fs+'" sizes="(min-width:1140px) 1140px, 100vw" alt="'+esc(ft[0])+'" loading="lazy" width="1600" height="900">' : '')+'<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div>'+kunye+'</figure><div class="yls4">'+
+  o.innerHTML = noFb('<div class="ylbas"><h2>'+esc(bas)+'</h2><p>'+esc(alt)+'</p></div><div class="yls4">'+
     kart(1, "gitmeden", b1, tv+k1, s1)+kart(2, "inince", b2, k2, s2)+kart(3, "gezerken", yl("gz"), k3, s3)+kart(4, "dikkat", yl("bg"), k4, s4)+'</div>');
+  const yer = YL.c ? ylAd() : nm;
+  { const im = document.getElementById("pvimg"), ad = document.getElementById("pvn"), kn = document.getElementById("pvkn"), an = document.getElementById("pvans");
+    if (im){ if (ft){ im.sizes = "(min-width:1140px) 1140px, 100vw"; im.srcset = fs; im.src = fb+"-800.webp"; im.alt = ft[0]; im.hidden = false; } else { im.removeAttribute("srcset"); im.removeAttribute("src"); im.alt = ""; im.hidden = true; } }
+    if (ad) ad.textContent = yer;
+    if (kn) kn.innerHTML = noFb(kunye);
+    if (an){ const cevap = YL.i && p && (p===i ? esc(uu("rtSame")) : r && !r.same ? esc(stAd(r.d, r.belge))+'</b>'+(r.stay ? ' · '+esc(r.stay) : '')+'<b>' : "");
+      an.hidden = !cevap; an.innerHTML = cevap ? noFb('<span>'+esc(fmt(pvm("py"),{p:cName(p), c:yer}))+'<br><b>'+cevap+'</b></span><a href="'+esc(YL.c ? cityLink(i, YL.c) : hedef(""))+'">'+esc(pvm("ay"))+'</a>') : ""; } }
+  Object.assign(PV, {iso:i, ad:yer, ornek, gez:g3.map(x=>ylAlan(ltAd(x))).join(ayrac), acil:ac ? String(ac.no) : "", url:hedef(""), ft:ft ? ft.slice(0,3).filter(Boolean).join(" · ") : "", foto:ft ? fb+"-800.webp" : "",
+    durum:!p ? yl("sec") : p===i ? uu("rtSame") : r && !r.same ? stAd(r.d, r.belge)+(r.stay ? " · "+r.stay : "") : ""});
+  pvSet(PVX); pvYukle(); if (window.vtPerde) window.vtPerde.basla();
   pathLinks();
 }
 const ylListe = () => { const i = document.getElementById("ylq"), l = document.getElementById("yll"); if (!i.value.trim()) return ylKapa(); const xs = gdAra(i.value);
@@ -475,8 +547,8 @@ function ybGunu(){ const m = /[?&]yilbasi=([^&]+)/.exec(location.search), s = m 
 function viewHome(){
   // 24.12.2026 (Tuna, A kararı): ilk ekranda gezi formu; 25.12.2026 (Tuna, "Hepsini uygula"): ilk ekran tek iş söyler, altında iki bölüm (ülkeler ve şehirler, yolda). tek ülke/şehir araması altındaki bağlantıyla açılır. Üst çubuk araması burada gizli (CSS :has(.hero.hq)).
   const kg = gdGet();
-  const h1 = esc(yl("h")).replace(/\*([^*]+)\*/, "<em>$1</em>").replace(/\|/g,"<wbr>"), ac = gdAcik();
-  let h = '<section class="hero hq gdhero ylhero'+(!window.__veri && ybGunu() ? ' ylyb' : '')+'"><div class="hgrid"><div class="hcopy"><p class="ylust">'+esc(yl("ust"))+'</p><h1>'+h1+'</h1><p class="lede">'+esc(yl("d"))+'</p>'+ylForm();
+  const h1 = esc(pvm("h")).replace(/\*([^*]+)\*/, "<em>$1</em>").replace(/_([^_]+)_/, '<em class="v">$1</em>'), ac = gdAcik();
+  let h = '<section class="hero hq gdhero ylhero pv'+(!window.__veri && ybGunu() ? ' ylyb' : '')+'"><div class="hgrid"><div class="hcopy"><h1>'+h1+'</h1><p class="lede">'+esc(pvm("d"))+'</p>'+ylForm()+pvPerde();
   h += '<p class="gdlk">'+(kg ? '<a href="#seyahatim">'+esc(gdf("kg"))+'</a>' : '<span>'+esc(yl("cok"))+'</span>')+'<button type="button" id="gdpb" onclick="if(!window.vtHz){var g=document.getElementById(\'gdpl\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden)}" aria-expanded="'+ac+'" aria-controls="gdpl">'+esc(yl("pl"))+'</button><button type="button" id="gdul" onclick="if(!window.vtHz){var g=document.getElementById(\'gdtek\');g.hidden=!g.hidden;this.setAttribute(\'aria-expanded\',!g.hidden);if(!g.hidden)document.getElementById(\'q\').focus()}" aria-expanded="false" aria-controls="gdtek">'+esc(yl("ara"))+'</button></p>';
   h += '<div id="gdtek" hidden><form class="search" role="search" onsubmit="return false"><label class="vh" for="q">'+esc(yui("q"))+'</label>'+ico("search")+'<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(zu("hq"))+'"></form><div id="results" class="results" aria-live="polite"></div></div>';
   h += '<div id="gdpl"'+(ac ? '' : ' hidden')+'><p class="gdpld">'+esc(gdf("d"))+'</p>'+gdForm()+'</div>';
@@ -2059,7 +2131,7 @@ const anaU = k => ANA_U[k][L]||ANA_U[k].en;
 // Ana sayfanın ikinci bölümü: yolda işe yarayan üç kapı. Araçların tam listesi Araçlar sayfasında, menüde ve altbilgide.
 function homeYol(){
   const a = ARAC3.find(a=>a[0]==="road-trip"), kart = [["road-trip", "araba", yolAd(), a[3][L]||a[3].en], ["rehberler", "rehber", zu("rehberler"), anaU("c")], ["travel-tools", "planlama", aracBas(), anaU("a")]];
-  return '<section id="hyol"><div class="shead"><h2>'+esc(anaU("k"))+'</h2></div><ul class="hkart">'+kart.map(([k, ic, t, d])=>'<li><a href="/'+L+'/'+k+'/">'+ico(ic)+'<span><b>'+esc(t)+'</b><span>'+esc(d)+'</span></span></a></li>').join("")+'</ul></section>';
+  return '<section id="hyol"><div class="shead"><h2>'+esc(anaU("k"))+'</h2></div><ul class="hkart">'+kart.map(([k, ic, t, d])=>'<li><a href="/'+L+'/'+k+'/">'+ico(ic)+'<span><b>'+esc(t)+'</b><span>'+esc(d)+'</span></span></a></li>').join("")+'</ul>'+'<div class="shead pvtumb"><h2>'+esc(pvm("al"))+'</h2></div>'+pvTum()+'<p class="muted">'+esc(uu("adTag")+IK()+pvm("rk"))+'</p></section>';
 }
 function yolBolum(){
   const a = ARAC3.find(a=>a[0]==="road-trip"), x = o => o[L]||o.en;

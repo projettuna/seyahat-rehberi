@@ -298,7 +298,8 @@ async function is(b,P,L,k,mob){
 }
 
 // Ana sayfa başlık bölümünde çizilen her zemin ve görsel (kendisi, altındakiler, ::before/::after).
-const ZEMIN=()=>{const h=document.querySelector('.hero');if(!h)return null;const bg=[h,...h.querySelectorAll('*')].flatMap(e=>{const s=getComputedStyle(e);if(s.display==='none')return [];
+// Perde (.pvst) zemin değil, içerik: hedef ülkenin fotoğrafını gösterir; fotoğrafın ülkeye uyduğunu YOL denetler.
+const ZEMIN=()=>{const h=document.querySelector('.hero');if(!h)return null;const bg=[h,...h.querySelectorAll('*')].filter(e=>!e.closest('.pvst')).flatMap(e=>{const s=getComputedStyle(e);if(s.display==='none')return [];
     return [s.backgroundImage,getComputedStyle(e,'::before').backgroundImage,getComputedStyle(e,'::after').backgroundImage,e.tagName==='IMG'?e.getAttribute('src')||'':''].filter(x=>x&&x!=='none')}).join(' ');
   return {yilbasi:h.classList.contains('yb-on'),bg}};
 const zeminKusur=z=>{if(!z)return ['ana sayfada başlık bölümü yok'];const f=z.bg.match(/\/foto\/[^")\s]+/);

@@ -1,0 +1,42 @@
+// Yoldayız sürüş ekranı (27.12.2026): 11 dil, sahte konumla İstanbul–Dedeağaç; sınıra kalan yol, hız sınırları, sıradaki duraklar, yoldan ayrılma, kapanış, internetsiz.
+// node kaynak/test/yol-surus-test.js   DILLER=tr,ar ile bölünür. OpenStreetMap'e istek gitmez.
+const {chromium} = require("playwright"), {karo} = require("./yol-ortak.js"), http = require("http"), fs = require("fs"), path = require("path");
+const KOK = path.resolve(__dirname, "../.."), DILLER = (process.env.DILLER || "tr,en,de,fr,nl,es,it,ru,ar,zh,ja").split(","), hata = [];
+const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json"};
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+(async () => {
+  const s = http.createServer((q, a) => { let f = path.join(KOK, decodeURIComponent(q.url.split("?")[0])); if (f.startsWith(KOK) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); if (!f.startsWith(KOK) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); }
+    a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"});
+    // sahte konum için yolun gerçek noktaları sayfadan okunur
+    if (f.endsWith(".html")) a.end(fs.readFileSync(f, "utf8").replace(/;? *upgrade-insecure-requests;?/g, "").replace("function suYer(){", "window.__dk=()=>DK&&{p:DK.p,km:DK.km};function suYer(){")); else fs.createReadStream(f).pipe(a); });
+  await new Promise(r => s.listen(0, r)); const BASE = "http://localhost:" + s.address().port, b = await karo(await chromium.launch(), PNG);
+  const dil = async (L, w, h) => { const ek = m => hata.push(L + " " + w + "x" + h + ": " + m), c = await b.newContext({viewport:{width:w, height:h}, isMobile:true, hasTouch:true, locale:L, serviceWorkers:"block", permissions:["geolocation"], geolocation:{latitude:0, longitude:0, accuracy:5000}}), p = await c.newPage(), kr = [];
+    p.on("pageerror", e => ek("JS hatası " + e.message)); p.on("console", m => { if (/Content Security Policy/.test(m.text())) ek("CSP: " + m.text().slice(0, 150)); }); p.on("request", r => { if (/openstreetmap\.org/.test(r.url())) kr.push(r.url()); });
+    await c.addInitScript(() => { localStorage.setItem("vt-cerez", "0"); if (!localStorage.getItem("vt-yol")) localStorage.setItem("vt-yol", JSON.stringify({a:"TR|Istanbul", b:"GR|Alexandroupoli", pas:"TR", git:1})); });
+    const yazi = q => p.evaluate(q => (document.querySelector("#y-sur " + q) || {}).innerText || "", q);
+    const git = async k => { const g = await p.evaluate(k => { const d = window.__dk(), q = d.p.find(x => x[2] >= k); return {latitude:q[1], longitude:q[0], accuracy:10}; }, k); await c.setGeolocation(g); };
+    const bekle = f => p.waitForFunction(f, null, {timeout:15000});
+    try { await p.goto(BASE + "/" + L + "/road-trip/"); await p.click("#ym-devam:not([hidden]) button", {timeout:30000}); await p.click("[data-su=ac]"); await p.waitForSelector("#y-sur .su-hiz>div>div", {timeout:40000});
+      // konum doğruluğu kötüyse yer sayılmaz
+      if (!(await yazi(".su-d"))) ek("konum yokken bekleme yazısı yok");
+      await git(238); await bekle(() => !document.querySelector("#y-sur .su-d").textContent && /11/.test(document.querySelector("#y-sur .su-buyuk b").textContent.replace(/[١]/g, "1")) || document.documentElement.lang === "ar" && !document.querySelector("#y-sur .su-d").textContent);
+      const hiz = await p.$$eval("#y-sur .su-hiz i", l => l.length); if (hiz !== 4) ek("Türkiye'de " + hiz + " hız levhası"); if ((await p.$$("#y-sur .su-dur>a")).length !== 3) ek("sıradaki üç durak yok " + await yazi(".su-dur"));
+      if (await p.locator("#y-sur .leaflet-tile").count()) ek("izinsiz sürüş haritası görseli"); if (await p.locator("#y-sur .su-h path").count() < 2) ek("yol çizgisi yok"); if (!(await p.$("#y-sur .su-ben"))) ek("konum işareti yok");
+      const t = await p.evaluate(() => { const e = document.getElementById("y-sur"), o = [], g = e.querySelector(".su-bil"); if (e.scrollWidth > e.clientWidth || g.scrollWidth > g.clientWidth) o.push("yana taşıyor"); if (e.querySelector(".su-h").getBoundingClientRect().height < 160) o.push("harita çok küçük"); if (/undefined|NaN|\{\w+\}/.test(e.innerText)) o.push("bozuk metin " + e.innerText.slice(0, 200)); return o; }); t.forEach(ek);
+      const once0 = kr.length; await p.click("[data-su=osm]"); await bekle(() => document.querySelector("#y-sur .leaflet-tile")); if (kr.length <= once0) ek("izinden sonra harita istenmedi");
+      // yoldan ayrılınca son yer korunur
+      const once = await yazi(".su-buyuk b"); await c.setGeolocation({latitude:41.5, longitude:26.6, accuracy:10}); await bekle(() => document.querySelector("#y-sur .su-d").textContent); if ((await yazi(".su-buyuk b")) !== once) ek("yoldan ayrılınca uzaklık değişti " + once + " → " + await yazi(".su-buyuk b"));
+      // Yunanistan: varışa kalan ve ülkenin sınırları
+      await git(280); await bekle(() => !document.querySelector("#y-sur .su-d").textContent && /30|٣٠/.test(document.querySelector("#y-sur .su-hiz i").textContent));
+      // Yunanistan şehir içi 30, geniş yolda 50: levha 30 gösterir, ülke notu 50'yi söyler
+      await p.click("#y-sur .su-hn summary"); if (!/50|٥٠/.test(await yazi(".su-hn p"))) ek("Yunanistan hız notunda 50 yok");
+      // internet gidince rakamlar güncellenmeye devam eder
+      await c.setOffline(true); const x = await yazi(".su-buyuk b"); await git(287); await p.waitForFunction(x => document.querySelector("#y-sur .su-buyuk b").innerText !== x, x, {timeout:15000}); await c.setOffline(false);
+      // geri tuşu ve Esc yalnız sürüş ekranını kapatır
+      await p.goBack(); await p.waitForTimeout(300); if (await p.$("#y-sur") || !(await p.$("#y-tb"))) ek("geri tuşu yol ekranına dönmedi"); await p.click("[data-su=ac]"); await p.keyboard.press("Escape"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.evaluate(() => document.getElementById("yd").open))) ek("Esc yalnız sürüş ekranını kapatmadı");
+      await p.click("[data-su=ac]"); await p.click("[data-su=acil]"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.$(".y-no"))) ek("acil ekranı açılmadı");
+    } catch (e) { ek(e.message.split("\n").slice(0, 2).join(" ")); } await c.close(); };
+  for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(L => dil(L, 390, 844)));
+  await dil("de", 360, 640); await dil("ru", 844, 390);
+  await b.close(); s.close(); console.log(hata.length ? "Sürüş ekranı testi: " + hata.length + " hata\n- " + hata.join("\n- ") : "Sürüş ekranı testi temiz (" + DILLER.length + " dil)"); process.exit(hata.length ? 1 : 0);
+})();

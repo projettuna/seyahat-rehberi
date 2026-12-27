@@ -74,7 +74,7 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad; import na_metin as NM; from kara_metin import kg as kara
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad; import na_metin as NM; import surus_metin as SUM; from kara_metin import kg as kara
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
@@ -91,6 +91,7 @@ for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
 T = tum(T)
 for l in D11: assert not T[l]['u'].keys() & BM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(BM.U[l])
 for l in D11: T[l]['u']['syok'] = SM.SYOK[l]
+for l in D11: assert not T[l]['u'].keys() & SUM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(SUM.U[l])
 import yol_eyalet as EY
 for l in D11: assert not T[l]['u'].keys() & EY.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(EY.U[l])
 for l in D11: assert not T[l]['u'].keys() & NM.U[l].keys(), 'aynı adlı ekran metni ' + str(T[l]['u'].keys() & NM.U[l].keys()); T[l]['u'].update(NM.U[l])
@@ -331,7 +332,7 @@ EY.yaz(R, D11)
 
 Y = f'{os.path.dirname(os.path.abspath(__file__))}/../yol/'
 JS = open(Y + 'rota.js', encoding='utf-8').read() + open(Y + 'sayfa.js', encoding='utf-8').read(); CSS2 = open(Y + 'sayfa.css', encoding='utf-8').read()
-JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__HARITA__', open(Y + 'harita.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read() + open(Y + 'canli.js', encoding='utf-8').read()).replace('__SOKAK__', open(Y + 'sokak.js', encoding='utf-8').read()).replace('__TRAFIK__', open(Y + 'trafik.js', encoding='utf-8').read() if TRF else '')
+JS = JS.replace('__GRUP__', open(Y + 'grup.js', encoding='utf-8').read()).replace('__UYARI__', open(Y + 'uyari.js', encoding='utf-8').read() if UYR else '').replace('__CALISMA__', open(Y + 'calisma.js', encoding='utf-8').read()).replace('__HARITA__', open(Y + 'harita.js', encoding='utf-8').read()).replace('__DURAK__', open(Y + 'durak.js', encoding='utf-8').read() + open(Y + 'canli.js', encoding='utf-8').read()).replace('__SOKAK__', open(Y + 'sokak.js', encoding='utf-8').read()).replace('__TRAFIK__', open(Y + 'trafik.js', encoding='utf-8').read() if TRF else '').replace('__SURUS__', open(Y + 'surus.js', encoding='utf-8').read())
 JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):

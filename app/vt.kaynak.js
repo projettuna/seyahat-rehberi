@@ -793,6 +793,13 @@ view.addEventListener("click", e=>{ const h = e.target.closest && e.target.close
 view.addEventListener("keydown", e=>{ const h = e.target.closest && e.target.closest(".cblock.kat>h2"); if (h && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); katAc(h.parentNode, !h.parentNode.classList.contains("acik")); } });
 view.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-jump]"); if(!b) return; const el = document.getElementById(b.dataset.jump); if (el && el.classList.contains("kat")) katAc(el, true); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
 let frames = {};
+// 27.12.2026 (birleşik tasarım): site tek görünümde, gece. Tema düğmesi gizli; koyu görünüme özel kurallar herkeste geçerli olsun diye kök hep "dark".
+// Yazdırırken (PDF) öznitelik kalkar, sayfa açık renklerle basılır.
+const temaVer = t => [document, ...Object.values(frames).map(f=>f.contentDocument)].forEach(d=>{ if (d && d.documentElement) d.documentElement.setAttribute("data-theme", t); });
+temaVer("dark"); window.addEventListener("beforeprint", ()=>temaVer("light")); window.addEventListener("afterprint", ()=>temaVer("dark"));
+// Modüller ayrı belgedir: sitenin renk ve yazı tiplerini tek kaynaktan (vt.css) okuyup onlara da verir.
+function geceStil(){ const c = getComputedStyle(document.documentElement), v = "bg surface surface-2 ink muted line head lede accent accent-ink accent-soft link brand navy sun sand mint sea ok ok-soft warn warn-soft risk risk-soft info info-soft plan plan-soft ring vurgu shadow f-display f-body serif".split(" ").map(k=>"--"+k+":"+c.getPropertyValue("--"+k).trim()).join(";");
+  return '<link rel="stylesheet" href="/font/fonts.css"><style>@media screen{:root:root:root{'+v+';color-scheme:dark}:root:root h1 em,:root:root h2 em{font-style:normal;color:#ffb84d}}</style>'; }
 function themeAttr(){ return document.documentElement.getAttribute("data-theme"); }
 function frameFor(id){
   if (frames[id]) return frames[id];
@@ -804,7 +811,7 @@ function frameFor(id){
   const t = themeAttr();
   // Dil seçimi rehberin üst çubuğunda; modül kendi dil seçicisini gizler, SITE_LANG ve postMessage ile dili alır.
   const pre = '<script>window.SITE_LANG='+JSON.stringify(L)+';window.addEventListener("message",function(e){if(e.data&&e.data.siteLang){window.SITE_LANG=e.data.siteLang;if(window.onSiteLang)window.onSiteLang(e.data.siteLang);}});<\/script><style>#lang,#langlbl,.modlang{display:none!important}</style>';
-  const doc = h => '<!doctype html><html class="vtm" lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+'</head><body style="margin:0">'+h+'</body></html>';
+  const doc = h => '<!doctype html><html class="vtm" lang="'+L+'"'+(t?' data-theme="'+t+'"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+geceStil()+'</head><body style="margin:0">'+h+'</body></html>';
   // Sitede modül HTML'i ayrı dosyadan, ilk açılışta yüklenir (m.src); artifact'te gömülüdür (m.html).
   if (m.html != null) f.srcdoc = doc(m.html); else fetch(m.src).then(r=>r.ok ? r : fetch(m.src+"?y="+Date.now())).then(r=>{ if (!r.ok) throw new Error("mod " + r.status); return r.text(); }).then(h=>{ m.html = h; f.srcdoc = doc(h); try { sessionStorage.removeItem("vt-mf"); } catch(e) {} }).catch(()=>{
     // Modül dosyası bulunamadı (çoğunlukla yeni yayından sonra eski sayfa açık kalmıştır): bir kez yenile, yine olmazsa boş alan yerine açık mesaj göster.

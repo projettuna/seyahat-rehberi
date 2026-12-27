@@ -1,0 +1,9 @@
+"""Yoldayız: sürüş ekranı metinleri. yol.py okur.
+TASLAK (27.12.2026): yalnız tr ve en; öbür 9 dil İngilizceyi görür. Tuna ekranı onaylayınca 11 dile çevrilir."""
+_A = ("su_bas", "su_alt", "su_sinir", "su_varis", "su_bekle", "su_hata", "su_uzak", "su_hiz", "su_e", "su_f", "su_d", "su_yok", "su_gm", "su_gm2", "su_takip", "su_giz", "su_dur", "su_kapat", "su_ayri")
+_U = {
+'tr': ("Sürüş ekranı", "Yolda takip: sınıra kalan yol, hız sınırı, sıradaki şarj, yakıt ve mola", "Sınıra", "Varışa", "Konum bekleniyor…", "Konum alınamadı. Telefonunuzun konum iznini kontrol edin.", "Yolun üstünde değilsiniz. Uzaklıklar kalkıştan sayılıyor.", "Hız sınırı: {u}", "Şarj", "Yakıt", "Mola", "Yolun devamında kayıt yok", "Google Haritalar’da yol tarifi", "Google Haritalar açıkken bu ekran güncellenmez.", "Beni takip et", "Konumunuz bu telefonda kalır.", "Sürerken telefona dokunmayın; yanınızdaki yapsın ya da durun.", "Sürüş ekranını kapat", "Yoldan ayrıldınız. Uzaklıklar yoldaki son yerinizden sayılıyor."),
+'en': ("Driving screen", "Follows you on the road: distance to the border, speed limits, next charging, fuel and rest stop", "To the border", "To arrival", "Waiting for your location…", "Location not available. Check the location permission on your phone.", "You are not on the route. Distances are counted from the start.", "Speed limits: {u}", "Charging", "Fuel", "Rest", "Nothing recorded further on this route", "Directions in Google Maps", "This screen does not update while Google Maps is open.", "Follow me", "Your location stays on this phone.", "Do not touch the phone while driving; ask a passenger or stop first.", "Close the driving screen", "You have left the route. Distances are counted from your last place on it."),
+}
+U = {l: dict(zip(_A, _U.get(l, _U['en']))) for l in ('tr', 'en', 'de', 'fr', 'nl', 'es', 'it', 'ru', 'ar', 'zh', 'ja')}
+assert all(len(v) == len(_A) for v in _U.values())

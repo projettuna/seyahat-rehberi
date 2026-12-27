@@ -151,7 +151,7 @@ async function ozellikler(b){
   // Tema (telefonda tema ve dil düğmeleri menü panelinde)
   const ac=async()=>{if(await p.isVisible('#hburger')&&!(await p.evaluate(()=>document.body.classList.contains('navopen')))){await p.click('#hburger');await bekle(200);}};
   await dene('Tema','Tasarım','Tema düğmesi koyu/açık arasında geçiyor ve tercih yenilemede korunuyor',async()=>{
-    await p.goto(BASE+'/tr/');const t0=await p.evaluate(()=>document.documentElement.dataset.theme||'');
+    await p.goto(BASE+'/tr/esim/');const t0=await p.evaluate(()=>document.documentElement.dataset.theme||'');   // ana sayfa hep gece; düğme öbür sayfalarda
     await ac();await p.click('#themebtn');await bekle(200);const t1=await p.evaluate(()=>document.documentElement.dataset.theme||'');
     if(t0===t1)return `Tema değişmedi (${t0})`;
     const bg1=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
@@ -195,7 +195,7 @@ async function ozellikler(b){
       await p.goto(BASE+'/'+l+'/');
       // 26.12 (Tuna, "A: Yolculuk"): ilk ekranda ülke + pasaport formu, "Gezimi planla" ve "Sitede ara"; altında yolculuk ve ülkeler; Yoldayız, cep rehberleri ve araçlar kart olarak durur
       const al=await p.evaluate(()=>{const g=e=>e&&e.offsetHeight>=44&&getComputedStyle(e).visibility!=='hidden',yol=[...document.querySelectorAll('#hyol .hkart a')].filter(g).map(a=>a.pathname.split('/')[2]),b=document.querySelector('.ylgo').getBoundingClientRect();
-        return {dugme:Math.round(b.bottom+scrollY),ek:[...document.querySelectorAll('.gdhero :is(a,button)')].filter(e=>e.offsetHeight&&!e.closest('.ylf,#gdpl,#gdtek,.yb')).map(e=>e.id).join(),bant:document.querySelectorAll('#view>.bandev').length,yok:['road-trip','rehberler','travel-tools'].filter(k=>!yol.includes(k)),sehir:document.querySelectorAll('#hcity a').length,h1:document.querySelectorAll('#view h1').length};});
+        return {dugme:Math.round(b.bottom+scrollY),ek:[...document.querySelectorAll('.gdhero :is(a,button)')].filter(e=>e.offsetHeight&&!e.closest('.ylf,#gdpl,#gdtek,.yb,.pvst,.pvsw,.pvsv,.pvans,.pvkn')).map(e=>e.id).join(),bant:document.querySelectorAll('#view>.bandev').length,yok:['road-trip','rehberler','travel-tools'].filter(k=>!yol.includes(k)),sehir:document.querySelectorAll('#hcity a').length,h1:document.querySelectorAll('#view h1').length};});
       if(al.dugme>720||al.ek!=='gdpb,gdul'||al.bant!==3||al.yok.length||al.sehir<9||al.h1!==1)kotu.push(`${l}: ana sayfa ${JSON.stringify(al)}`);
       await p.click('#hburger');
       const mn=await p.evaluate(()=>{const e=document.getElementById('menu');return {boy:e.scrollHeight,ilk:e.querySelector('a').dataset.s};});

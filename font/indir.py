@@ -1,6 +1,6 @@
 # Yazı tiplerini kendi sunucumuzdan sunmak için (Hukuk: ziyaretçi IP'si Google'a gitmesin; Tasarım: hız).
 # font/kaynak.txt'deki Google Fonts CSS'ini woff2 olarak indirir, font/*.woff2 ve font/fonts.css üretir.
-# Dört aile de SIL Open Font License 1.1 (Manrope, IBM Plex Sans, IBM Plex Sans Arabic, IBM Plex Mono).
+# Aileler SIL Open Font License 1.1 (Manrope, IBM Plex Sans, IBM Plex Sans Arabic, IBM Plex Mono, Bricolage Grotesque, Figtree).
 import os, re, hashlib, urllib.request
 D = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}

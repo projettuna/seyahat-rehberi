@@ -795,8 +795,8 @@ view.addEventListener("click", e=>{ const b = e.target.closest && e.target.close
 let frames = {};
 // 27.12.2026 (birleşik tasarım): site tek görünümde, gece. Tema düğmesi gizli; koyu görünüme özel kurallar herkeste geçerli olsun diye kök hep "dark".
 // Yazdırırken (PDF) öznitelik kalkar, sayfa açık renklerle basılır.
-const geceYap = () => document.documentElement.setAttribute("data-theme", "dark");
-geceYap(); window.addEventListener("beforeprint", ()=>document.documentElement.setAttribute("data-theme", "light")); window.addEventListener("afterprint", geceYap);
+const temaVer = t => [document, ...Object.values(frames).map(f=>f.contentDocument)].forEach(d=>{ if (d && d.documentElement) d.documentElement.setAttribute("data-theme", t); });
+temaVer("dark"); window.addEventListener("beforeprint", ()=>temaVer("light")); window.addEventListener("afterprint", ()=>temaVer("dark"));
 // Modüller ayrı belgedir: sitenin renk ve yazı tiplerini tek kaynaktan (vt.css) okuyup onlara da verir.
 function geceStil(){ const c = getComputedStyle(document.documentElement), v = "bg surface surface-2 ink muted line head lede accent accent-ink accent-soft link brand navy sun sand mint sea ok ok-soft warn warn-soft risk risk-soft info info-soft plan plan-soft ring vurgu shadow f-display f-body serif".split(" ").map(k=>"--"+k+":"+c.getPropertyValue("--"+k).trim()).join(";");
   return '<link rel="stylesheet" href="/font/fonts.css"><style>@media screen{:root:root:root{'+v+';color-scheme:dark}:root:root h1 em,:root:root h2 em{font-style:normal;color:#ffb84d}}</style>'; }

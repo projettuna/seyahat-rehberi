@@ -71,6 +71,7 @@ jobs:
           grep -h "^değişen\|bekçi" /tmp/vize.log /tmp/okuma.log | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$h" = "0" ] || { tail -20 /tmp/vize.log /tmp/okuma.log; exit 1; }
           node kaynak/nobetci/okuma-birlestir.js /tmp/vize /tmp/vize /tmp/vize-liste-dizin.json
+      - run: python3 kaynak/yol/durak/yerine-koy.py   # canlıdaki aylık durak listesinin tarihi denetlensin
       - name: Tara ve durumu kaydet
         id: t
         env:

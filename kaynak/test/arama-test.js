@@ -19,7 +19,7 @@ const yaz = (ok, ad, not) => { if (!ok) hata++; console.log((ok ? "✓ " : "✗ 
       await p.fill("#q", ""); await p.click("#q");
       const gorulen = new Set(), trli = new Set();
       for (const ch of q) { await p.keyboard.type(ch); await p.waitForTimeout(250);
-        const r = await p.evaluate(() => ({iso: document.getElementById("hbg").dataset.iso || "", li: [...document.querySelectorAll("#results li")].map(e => e.textContent.trim())}));
+        const r = await p.evaluate(() => ({iso: (document.getElementById("hbg") || {dataset:{}}).dataset.iso || "", li: [...document.querySelectorAll("#results li")].map(e => e.textContent.trim())}));
         gorulen.add(r.iso); r.li.filter(t => /Türk vatandaşları|Türk temsilcilikleri|\(Türkiye'de\)|resm[iî] vize başvuru adresi/.test(t)).forEach(t => trli.add(t)); }
       const baska = [...gorulen].filter(i => i !== iso0);
       yaz(!baska.length && !trli.size, pp + " pasaportu, \"" + q + "\" yazılırken", (baska.length ? "fotoğraf " + iso0 + " → " + baska.join(",") : "") + (trli.size ? " TR'ye özel: " + [...trli].join(" | ").slice(0, 160) : ""));

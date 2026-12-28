@@ -55,6 +55,11 @@ try{var q=new URLSearchParams(location.search),c=(q.get("c")||"").toUpperCase(),
 document.addEventListener("vt-pasaport",function(e){if(P.querySelector('option[value="'+e.detail+'"]')){P.value=e.detail;hes()}});hes();
 function s(x){return x.toLocaleLowerCase(LG).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i")}var q2=$("pg-ara"),tr=[].slice.call(document.querySelectorAll(".gecer-tablo tbody tr"));q2.addEventListener("input",function(){var a=s(q2.value.trim());tr.forEach(function(r){r.hidden=!!a&&s(r.cells[0].textContent).indexOf(a)<0})})})();</script>'''
 UL = [c for c in K if os.path.exists(f'{R}/en/ulke-{c.lower()}/index.html')]
+# Ana sayfanın yolculuk kartı (26.12.2026): kural cümlesi dil başına küçük dosya; kaynak bağlantısı pasaport-gecerlilik.json'da.
+os.makedirs(f'{R}/veri/araclar/pasaport-kural', exist_ok=True)
+for l in D11:
+    m = {'k': {c: kural(k, l) for c, k in K.items()}, 'o': {i: o['k'].get('nt', {}).get(l) or kural(o['k'], l) for i, o in O.items()}, 'ab': T[l]['ab']}
+    open(f'{R}/veri/araclar/pasaport-kural/{l}.json', 'w', encoding='utf-8').write(json.dumps(m, ensure_ascii=False, separators=(',', ':')) + '\n')
 ay6 = sum(1 for k in K.values() if (k.get('n'), k.get('u')) == (6, 'a'))
 for l in D11:
     f = {'{n}': str(len(K)), '{a}': str(ay6), '{k}': str(len(O['abd']['p']))}

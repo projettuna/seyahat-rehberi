@@ -95,6 +95,7 @@ function tarihBak(){
     for(const s of ['/','/ulke-it/','/passport-validity/','/seyahatim/','/havalimani/',...(L==='tr'?['/ulke-it/roma/','/schengen-90-180/','/trip-budget/','/world-events/']:[])]){const u=`/${L}${s}`;n++;
       await p.goto(BASE+u,{waitUntil:'load',timeout:30000}).catch(()=>null);
       if(s==='/seyahatim/'){const f=await p.waitForSelector('main iframe, body iframe',{timeout:10000}).then(x=>x.contentFrame()).catch(()=>null);if(f)await f.click('#addb',{timeout:8000}).catch(()=>{});}
+      if(s==='/')await p.evaluate(()=>{const g=document.getElementById('gdpl');if(g&&g.hidden)document.getElementById('gdpb').click();}).catch(()=>null);
       let say=0,x=[];for(let i=0;i<20&&!say;i++){await p.waitForTimeout(250);for(const f of p.frames()){const r=await f.evaluate(tarihBak).catch(()=>null);if(r){say+=r.n;x.push(...r.out);}}}
       if(!say)x.push('beklenen tarih kutusu görünmedi');
       for(const y of x){if(!bulgu.has(y))bulgu.set(y,[]);bulgu.get(y).push(`${u} @${w}`);}}

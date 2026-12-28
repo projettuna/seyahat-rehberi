@@ -58,8 +58,8 @@ main > *{min-width:0}
 .dot.risk{background:var(--risk)} .dot.warn{background:var(--warn)} .dot.ok{background:var(--ok)} .dot.info{background:var(--muted)}
 .kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px}
 .kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0}
-.src a{color:var(--accent)} :root[data-theme="dark"] .src a{color:#f0a9b9}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .src a{color:#f0a9b9}}
+.src a{color:var(--accent)} :root[data-theme="dark"] .src a{color:var(--link)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .src a{color:var(--link)}}
 .note{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
 .tips{font-size:14px;background:var(--accent-soft);border-radius:10px;padding:12px 14px}
 .tips ul{margin:6px 0 0;padding-left:18px}
@@ -75,6 +75,8 @@ td.d{font-family:var(--f-mono);white-space:nowrap}
 .st{font:500 12px var(--f-mono);padding:2px 7px;border-radius:5px;white-space:nowrap}
 .st.v{background:var(--ok-soft);color:var(--ok)} .st.r{background:var(--warn-soft);color:var(--warn)}
 tr:last-child td{border-bottom:0}
+/* Telefonda beş sütun sığmıyordu, satırların yarısı kesik görünüyordu: her kayıt alt alta yazılır */
+@media (max-width:640px){table{min-width:0}thead{display:none}tbody,tr,td{display:block}tr{padding:12px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}#rows tr td{padding:2px 0!important;border:0!important}td.d{white-space:normal;overflow-wrap:anywhere;font-weight:600}}
 .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .method div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
 .method h4{margin:0 0 4px;font-size:15px}

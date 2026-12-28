@@ -33,7 +33,7 @@ def sekil(c):
 ip = {}
 for f in sorted(glob.glob(f'{R}/veri/ulke-rehber/*.json')):
     c = os.path.basename(f)[:-5]; d = json.load(open(f, encoding='utf-8')); pr = d.get('zengin', {}).get('priz') or {}
-    no = list(dict.fromkeys(x['no'] for x in (d.get('acil') or {}).get('numaralar') or [] if x.get('no')))[:3]
+    no = list(dict.fromkeys(x['no'] for x in (d.get('acil') or {}).get('numaralar') or [] if x.get('no') and not x['metin'].get('en', '').startswith('Coastguard (at sea): ')))[:3]   # bölgeye göre değişen numara bilmecede ülke numarası gibi gösterilmez
     y = [[x['ad'], x.get('ad_en') or x['ad']] for x in d.get('gezilecek', []) if x.get('ad')][:3]
     v = [[p, vize(p, c)] for p in VP if p != c]; v = [x for x in v if x[1]][:4]
     if c in G and c in M and len(y) == 3 and no and len(v) >= 3:

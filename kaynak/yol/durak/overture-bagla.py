@@ -2,6 +2,7 @@
 """Yoldayız durakları, 5. adım: Overture kayıtlarını süzer, OpenStreetMap duraklarıyla karşılaştırır ve ayrı dosyalara yazar.
 Süzgeç: kaynağın kategorisi yetmez (çekici diye römork satıcısı, servis diye oto yıkama yazılabiliyor); yerin kendi adı ya da web adresi de işi söylemeli.
 "Markanın kendi listesinde": AllThePlaces, üreticilerin sitelerindeki servis listelerini toplar; yalnız bu kayıtlar o markanın servisi sayılır.
+Balkan ülkelerinde çekici: kategorisi ne olursa olsun adı açıkça çekici diyen ve telefonu olan yer alınır, güven sınırı 0,5'tir (küçük işletmeler kaynakta bu değeri alıyor); listede "Gitmeyin, arayın" yazar.
 Yazar: veri/yol/durak/o-<enlem>_<boylam>.json {m: adlar, s: [[tür, dx, dy, ad, ek]], e: {OSM durağının sırası: {n: telefon, c: çekici, yt: [markalar]}}} ve liste.json'a o, ot, osay.
 bagla.py'den SONRA çalışır (o bütün dosyaları silip yeniden yazar). Sayfadan çıkmak isteyen işletmenin Overture kimliği overture-cikar.json'a eklenir.
 Türkiye'nin şarj istasyonları EPDK'nın halka açık servisinden gelir (epdk-cek.py → <klasör>/epdk.json); dosya varsa Overture'ın Türkiye şarj kayıtları yazılmaz.
@@ -9,19 +10,25 @@ Kullanım: python3 kaynak/yol/durak/overture-bagla.py <depo> <klasör> [--ornek]
 import collections, difflib, glob, json, math, os, random, re, sys, unicodedata
 import numpy as np
 from scipy.spatial import cKDTree
-R, K = sys.argv[1:3]; H = f'{R}/veri/yol/durak'; B0 = os.path.dirname(os.path.abspath(__file__))
+R, K = sys.argv[1:3]; H = f'{R}/veri/yol/' + ('na/' if os.environ.get('BOLGE') == 'na' else '') + 'durak'; B0 = os.path.dirname(os.path.abspath(__file__))
 OZEL = str.maketrans({'ı': 'i', 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ς': 'σ', '’': "'"})
 def sade(s): return re.sub(r'\s+', ' ', ''.join(c for c in unicodedata.normalize('NFD', (s or '').replace('İ', 'i').lower()) if not unicodedata.combining(c)).translate(OZEL)).strip()
 def rx(s): return re.compile('|'.join(sade(x) for x in s.split('|')))
 T_KAT = {'towing_service', 'emergency_roadside_service', 'roadside_assistance'}; S_KAT = {'automotive_repair', 'automotive_service', 'hybrid_car_repair', 'motorcycle_repair', 'auto_electrical_repair', 'auto_body_shop'}; L_KAT = {'tire_dealer_and_repair', 'tire_shop'}
 # çekici: adında bu işi açıkça söyleyenler; KES tek başına yeter, ZAYIF yalnız kategorisi çekici olanda (vinç, "assistance", "recovery" başka işlerde de geçer)
-KES = rx(r'\bcekici|oto ?kurtar|arac kurtar|yol yardim|abschlepp|abshlepp|pannendienst|pannenhilfe|bergedienst|bergungsdienst|remorquage|remorqueur|soccorso ?stradale|autosoccorso|soccorso ?aci|carr?o ?attrezzi|pomoc drogowa|holowani|autoholowani|\blaweta|\blawety|odtahov|odtah\b|odtahy|odtahovk|automent|auto ?mentes|autovontat|tractari|пътна помощ|patna pomosht|репатрак|οδικη βοηθεια|odiki voi?theia|slep ?sluzb|\bslep\b|шлеп|vucna sluzb|pomoc na (?:putu|cesti)|avtovlek|помош на пат|karrotrec|karotrec|sleepdienst|takeldienst|takelbedrijf|takelwerken|autoberging|pechhulp|bargning|bilberging|bilbergning|autohjaelp|autohjalp|autoberg|hinaus|puksiir|treilerabi|evakuator|evakuacij|эвакуатор|евакуатор|\btowing\b|tow truck|towtruck|breakdown recovery|breakdown service|vehicle recovery|car recovery|auto recovery|roadside (?:assist|recovery|rescue)|road assistance|road rescue|reboques?\b|pronto.?socorro auto|asistencia en carretera|auxilio en carretera|asistenta rutiera')
+KES = rx(r'\bcekici|oto ?kurtar|arac kurtar|yol yardim|abschlepp|abshlepp|pannendienst|pannenhilfe|bergedienst|bergungsdienst|remorquage|remorqueur|soccorso ?stradale|autosoccorso|soccorso ?aci|carr?o ?attrezzi|pomoc drogowa|holowani|autoholowani|\blaweta|\blawety|odtahov|odtah\b|odtahy|odtahovk|automent|auto ?mentes|autovontat|tractari|пътна помощ|patna pomosht|репатрак|οδικη βοηθεια|odiki voi?theia|slep ?sluzb|\bslep\b|шлеп|vucna sluzb|pomoc na (?:putu|cesti)|avtovlek|помош на пат|karrotrec|karotrec|sleepdienst|takeldienst|takelbedrijf|takelwerken|autoberging|pechhulp|bargning|bilberging|bilbergning|autohjaelp|autohjalp|autoberg|hinaus|puksiir|treilerabi|evakuator|evakuacij|эвакуатор|евакуатор|\btowing\b|tow truck|towtruck|\bwrecker|servicio de gruas?|breakdown recovery|breakdown service|vehicle recovery|car recovery|auto recovery|roadside (?:assist|recovery|rescue)|road assistance|road rescue|reboques?\b|pronto.?socorro auto|asistencia en carretera|auxilio en carretera|asistenta rutiera')
 ZAYIF = rx(r'\bgruas?\b|recovery|breakdown|depann|assistance|asistencia|bergung|\bberging|redning|\bfalck\b|\bviking\b|γεραν|\bgerano|\bodtah|\bvontat|\btow\b|vejhj|24 ?h? auto help|\bsoccorso|kurtarma|\btralas|techpomoc|pomoc drog|\btakel|platform[ae]? auto')
+# Balkan ülkeleri: her kategoride aranan kesin çekici adları ve web adresleri ("slepih" körler demektir, "šlep" tek başına lokanta adı da olur)
+BALKAN = {'AL', 'BA', 'BG', 'CY', 'GR', 'HR', 'HU', 'MD', 'ME', 'MK', 'MT', 'RO', 'RS', 'SI', 'XK'}
+B_KES = rx(r'\b(?:auto|moto)? ?s?h?lep ?(?:sluzb|slluzhb)|\b(?:auto|moto) ?-?slep\b|\bslep (?:auto|sluzb)|\bshlep\b|шлеп|\bv(?:u[ck]|le[ck])n[ai] (?:slep )?sluzb|влечн\w* служб|autobartj|auto bartj|karr?oa?trec|\btractari\b(?!.*tractoare)|automent|auto ?mentes|avtovlek|pomo(?:c|k|s|sh|ch)? na (?:pat|put|cest)|помош на пат|пътна помощ|patna pomosht|репатрак|οδικη βοηθεια|odiki voi?theia|road(?:side)? assist|\btowing\b|tow truck|asistence rrugore|asistenta rutiera')
+B_SITE = re.compile(r'slepsluzb|vucnasluzb|vlecnasluzb|avtovlek|tractari|automent|patnapomo|putnapomo|odikivo|karrotrec|repatrak')
+B_DEGIL = rx(r'automent(?:o|ok)\b.*(?:berles|kolcson)|automentosok|centrum|accessor|aksesoar')
+B_KAT = re.compile(r'restaurant|cafe|\bbar\b|gym|library|insurance|community|sports|jet_ski|boat|hotel|lodging|museum|school')
 C_DEGIL = rx(r'arama kurtarma|ceki demiri|cekici parca|cekici aksesuar|towbar|tow bar|tow ?hitch|roof ?rack|anhanger(?!.*abschlepp)|scrap|epave|demoliz|verwertung|casse auto|data recovery|debt|ambulan|marine|\bboat|yacht|\bsea ?tow|deniz|\bstorage|remolques|attaches? remorque|attelage|parking|vinc kiral|asansor|\btir cekici|cekici(?:ler)? (?:satis|galeri|alim|dorse)|dorse|2\.? ?el|ikinci el|traktor|yedek parca|locksmith|cilingir|oto ?cam|reederei|bugsier|schiff|schlepper')
 # servis: adında tamir, servis, atölye anlamı geçenler (rota ülkelerinin dilleri)
 SER = rx(r'\bgarages?\b|(?:auto|car|motor|vehicle|van|bike|motorcycle|mechanical|engine)s? ?(?:repairs?|servic(?:e|es|ing)|centres?|center|mechanics?|workshop)\b|\bmechanics?\b|\bmot (?:&|and|test|cent|service|repair)|servicing|oto (?:ozel )?(?:servis|tamir|mekanik|bakim)|\btamir|ozel servis|yetkili servis|otomotiv (?:ozel )?servis|car servis|motor servis|mekanik|(?:volkswagen|renault|fiat|ford|opel|peugeot|citroen|toyota|hyundai|honda|nissan|kia|bmw|mercedes|audi|skoda|seat|volvo|dacia) (?:ozel )?servis|werkstatt|\bkfz|auto ?-?service|autotechnik|autoreparatur|autobedrijf|autoservis|auto ?servis|avto ?servis|autoopravn|garaget?\b|mecani(?:que|c|co|ca)\b|reparations? auto|auto ?officina|\bofficin|autoriparazion|riparazion|\btaller(?:es|s)?\b|\btallers\b|\boficina|reparac|warsztat|mechanik|autoserwis|auto ?-?serwis|\bserwis\b|auto ?szerviz|\bszerviz|autojavit|service auto|автосервиз|авто ?сервиз|автосервис|\bсервиз|\bсервис|\bсто\b|συνεργειο|synergeio|\bservis\b|bilverkst|\bverkstad|bilservice|bilverksted|\bverksted|autovaerksted|vaerksted|\bbilcenter|autokorjaamo|korjaamo|autohuolto|\bhuolto|serviss\b|autoserviss|autoservisas|\bservisas|autoremon|autoteenindus|oto ?elektrik|auto ?elektri[kc]|auto ?electric|elettrauto|auto ?elektryk|autoelettric|bosch car service|motrio|eurorepar|autofit|ad ?expert')
 ELEK = rx(r'oto ?elektrik|auto ?elektri|auto ?-?electric|elettrauto|autoelettric|elektromechanik|electricidad (?:del )?auto|авто ?електр'); AKU = rx(r'\baku\b|\bakuler|\baku ve\b|batterie|batteri(?:er)?\b|battery|batteries|bateria|akumulator|акумулатор|μπαταρι')
-LAS = rx(r'lastik|lastic|reifen|\btyres?\b|\btires?\b|pneu|gomm[ea]|gommist|\bband(?:en)?\b|bandencentrale|opony|opon\b|wulkaniz|gumi|gumarstvi|anvelop|vulcaniz|vulkaniz|гуми|\bгума|ελαστικ|elastik|вулканиз|neumatic|rengas|\bdack|\bdekk|\bdaek|rehv|riep|padang|guma\b|gumiserv|euromaster|kwik ?fit|vianor|first ?stop|point ?s\b|michelin|bridgestone|goodyear|pirelli|continental|vergolst|premio|driver center|norauto|feu vert|шин[аио]|\bgoma\b|balans')
+LAS = rx(r'llanta|llantera|vulcanizadora|lastik|lastic|reifen|\btyres?\b|\btires?\b|pneu|gomm[ea]|gommist|\bband(?:en)?\b|bandencentrale|opony|opon\b|wulkaniz|gumi|gumarstvi|anvelop|vulcaniz|vulkaniz|гуми|\bгума|ελαστικ|elastik|вулканиз|neumatic|rengas|\bdack|\bdekk|\bdaek|rehv|riep|padang|guma\b|gumiserv|euromaster|kwik ?fit|vianor|first ?stop|point ?s\b|michelin|bridgestone|goodyear|pirelli|continental|vergolst|premio|driver center|norauto|feu vert|шин[аио]|\bgoma\b|balans')
 DEGIL = rx(r'yikama|pilot garage|computest|oto ?rapor|dynobil|garantili arabam|\bwash|lavage|lavagg|\blavad|detail|kuafor|polish|polis\b|pasta cila|ekspertiz|expertiz|expertise|muayene|tuvturk|controle technique|kontrola pojazdow|stacja kontroli|traktor|tractor|landtechnik|landmaschin|agri|tarim|forklift|stapler|glass|scheibe|pare.?brise|oto ?cam|\bcamc[ii]|vidri|cristal|windscreen|windshield|window|tint|\bparts\b|parca|ersatzteil|ricambi|recambio|repuesto|pieces|czesci|sanayi sitesi|kaporta|karoser|kaross|carross|carrozz|chapa|lackier|\black|boyasiz|boya\b|paint|bodyshop|body shop|smart repair|dent\b|tuning|folier|wrap|\bfolia|plaka|\bplates?\b|anahtar|\bkeys?\b|locksmith|bisiklet|bicicl|bicycle|\bcycles?\b|\bvelos?\b|fahrrad|\brower|\bpolkupyor|sykkel|cykel|\bfiets|phone|computer|laptop|\bpc\b|\bit\b|informati|boat|marine|caravan|wohnmobil|camper|handy|pompa|boiler|caldai|chauffage|heizung|kombi servis|klima servis|beyaz esya|buzdolab|asansor|elevator|\blift|hydraul|hidrolik|rent|kiral|verleih|locat|mietw|\bhire\b|school|\bschul|\bskol|surucu|scrap|demoliz|hurda|\bcasse|verwert|insurance|sigorta|\bshoe|schuh|sewing|nah(?:erei|masch)|clock|watch|\buhr|jewel|furniture|mobel|schneider|gardin|\bdoors?\b|garage door|garagentor|\btore?\b|portail|parking|parkhaus|tiefgarage|storage|coffee|cafe|\bbar\b|restaurant|\bpub\b|hotel|music|records|church|\bpol(?:ice|izei)|driving|taxi|\bbus\b|otobus|kamyon|\btir\b|\btruck|\blkw\b|nutzfahrz|ciezarow|camion|academy|akadem|hospital|clinic|klinik|\bshop fitt|turbo ?(?:sarj|lader)|dpf|partikel|chiptuning|remap|autoradio|\bhifi|alarm|cleaning|reinig|temizlik|vending|toner|printer|prufstelle|padagog|behindert|lebenshilfe|kreativ|theater|kunst|трактор|\bstakl|стъкл|ντουλαπ|мебел')
 isim = lambda r: sade(r['ad'])
 site = lambda r: re.sub(r'[-_/.]', ' ', re.sub(r'^https?://(www\.)?', '', sade(r['w']))).split(' ')[0]
@@ -33,7 +40,7 @@ def temiz(ad, u):
         d = lambda w: w[:1] + w[1:].replace('İ', 'i').replace('I', 'ı').lower()
         a = ' '.join(d(w) if re.search(r'[a-zçğıöşü][A-ZÇĞİÖŞÜ]', w) and not re.fullmatch(r'(?:Mc|Mac)?[A-Z][a-zçğıöşü]+(?:[A-Z][a-zçğıöşü]+)+', w) or re.search(r'[A-ZÇĞİÖŞÜ]{2,}[a-zçğıöşü]+[A-ZÇĞİÖŞÜ]|İ[a-z]+İ|^[A-ZÇĞİÖŞÜ]{2,}[a-zçğıöşü]{2,}$', w) else w for w in a.split(' '))
     return a if len(a) <= 60 else a[:58].rsplit(' ', 1)[0]+'…'
-KOD = dict(TR='90', GR='30', NL='31', BE='32', FR='33', ES='34', HU='36', IT='39', RO='40', CH='41', AT='43', GB='44', DK='45', SE='46', NO='47', PL='48', DE='49', PT='351', LU='352', IE='353', AL='355', MT='356', CY='357', FI='358', BG='359', LT='370', LV='371', EE='372', MD='373', AD='376', MC='377', UA='380', RS='381', ME='382', XK='383', HR='385', SI='386', BA='387', MK='389', CZ='420', SK='421', LI='423', SM='378', IS='354')
+KOD = dict(US='1', CA='1', MX='52', TR='90', GR='30', NL='31', BE='32', FR='33', ES='34', HU='36', IT='39', RO='40', CH='41', AT='43', GB='44', DK='45', SE='46', NO='47', PL='48', DE='49', PT='351', LU='352', IE='353', AL='355', MT='356', CY='357', FI='358', BG='359', LT='370', LV='371', EE='372', MD='373', AD='376', MC='377', UA='380', RS='381', ME='382', XK='383', HR='385', SI='386', BA='387', MK='389', CZ='420', SK='421', LI='423', SM='378', IS='354')
 def tel(r):
     """Yalnız ülkesinin koduyla başlayan numara; yurt dışı kodlu ya da eksik numara yazılmaz"""
     for t in r['t']:
@@ -55,6 +62,9 @@ def sinif(r):
         if 'motorcycle_repair' in kt or k == 'motorcycle_dealer' or x['yt'][0] == 'BMW Motorrad': x['m'] = 1
         return 's', x
     t = tel(r)
+    if t and r['u'] in BALKAN and not B_KAT.search(k) and not B_DEGIL.search(n) and not C_DEGIL.search(n) and not (ks <= {'BrightQuery'} and r['c'] < .95) and (r['c'] >= .5 and B_KES.search(n) or r['c'] >= .6 and k in T_KAT | S_KAT and B_SITE.search(w.replace(' ', ''))):
+        return ('s', dict(n=t, c=1)) if k in S_KAT and SER.search(n) and not DEGIL.search(n) else ('c', dict(n=t))
+    if r['c'] < .6: return None
     if not t: return None  # aramadan gidilecek kadar kesin değil: telefonsuz kayıt yazılmaz
     sicil = ks <= {'BrightQuery'} and r['c'] < .95  # yalnız şirket sicili: adres ev ya da muhasebeci olabilir; adı açıkça çekici diyorsa telefonu yine işe yarar
     if sicil and not (KES.search(n) and r['c'] >= .6): return None
@@ -98,7 +108,7 @@ if __name__ == '__main__':
     EP = epdk() if os.path.exists(f'{K}/epdk.json') else []; A = [r for r in EP if kare(r['y'], r['x']) in KARE]; ele = collections.Counter(); at = collections.defaultdict(list)
     for l in open(f'{K}/ov.jsonl', encoding='utf-8'):
         r = json.loads(l)
-        if r['c'] < .6: continue
+        if r['c'] < (.5 if r['u'] in BALKAN else .6): continue
         if kare(r['y'], r['x']) not in KARE: continue
         if EP and r['u'] == 'TR' and r['k'] == 'ev_charging_station': continue
         s = sinif(r)
@@ -153,9 +163,14 @@ if __name__ == '__main__':
                     elif k_ != 'm': r['x_'].setdefault(k_, w)
                 if q['tur'] == 'c' and r['tur'] != 'c': r['x_']['c'] = 1
     print('Overture içinde aynı yer', len(at_), 'EPDK tekrarı', len(say_ep), say_ep[:5]); A = [r for i, r in enumerate(A) if i not in at_]
+    # Kuzey Amerika'da aynı telefonla onlarca şehirde çekici kaydı açan ilan siteleri var (ör. tek numara 53 yerde): 8'den çok kayıtlı numara çekici sayılmaz
+    if os.environ.get('BOLGE') == 'na':
+        n_ = collections.Counter(son9(r['x_']['n']) for i, r in enumerate(A) if r['tur'] == 'c' and r['x_'].get('n'))
+        s_ = len(A); A = [r for r in A if not (r['tur'] == 'c' and r['x_'].get('n') and n_[son9(r['x_']['n'])] > 8)]; print('ilan çekici kaydı atıldı', s_ - len(A))
     O = []
+    DG = {}  # d dosyalarının liste damgası (bagla.py), aynen o dosyalarına geçer
     for k_ in L['d']:
-        d = json.load(open(f'{H}/d-{k_}.json', encoding='utf-8')); a, b = map(int, k_.split('_'))
+        d = json.load(open(f'{H}/d-{k_}.json', encoding='utf-8')); DG[k_] = {'g': d['g']} if 'g' in d else {}; a, b = map(int, k_.split('_'))
         for i, s in enumerate(d['s']):
             if s[0] in 'slce': O.append((k_, i, s[0], d['m'][s[3]] if s[3] >= 0 else '', a+s[2]/1e5, b+s[1]/1e5, s[4] if len(s) > 4 else {}))
     KO = cKDTree(ara([o[4] for o in O], [o[5] for o in O])); P = ara([r['y'] for r in A], [r['x'] for r in A]); E = collections.defaultdict(dict); Y = []; say = collections.Counter(); kul = set()
@@ -182,7 +197,7 @@ if __name__ == '__main__':
     for k_ in sorted(set(g) | set(E)):
         a, b = map(int, k_.split('_')); m = {}; s = []
         for r in sorted(g[k_], key=lambda r: (r['tur'], r['y'], r['x'], r['i'])): s.append([r['tur'], round((r['x']-b)*1e5), round((r['y']-a)*1e5), m.setdefault(r['g'], len(m))] + ([r['x_']] if r['x_'] else []))
-        json.dump(dict(m=list(m), s=s, e={str(i): z for i, z in sorted(E[k_].items())}), open(f'{H}/o-{k_}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(dict(**DG[k_], m=list(m), s=s, e={str(i): z for i, z in sorted(E[k_].items())}), open(f'{H}/o-{k_}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     L['o'] = sorted(set(g) | set(E)); L['ot'] = json.load(open(f'{K}/ov.meta.json'))['surum'].split('.')[0]; L['osay'] = {**collections.Counter(r['tur'] for r in Y), 'yt': sum('yt' in r['x_'] for r in Y) + say['eklenen yt'], 'c2': sum(r['tur'] != 'c' and 'c' in r['x_'] for r in Y)}
     L.pop('et', None); L.pop('esay', None)
     if EP: L['et'] = json.load(open(f'{K}/epdk.meta.json'))['gun']; L['esay'] = sum('ep' in r for r in Y) + say['EPDK ile tamamlanan OSM']

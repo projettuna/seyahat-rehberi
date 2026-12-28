@@ -1,0 +1,14 @@
+// Araba feribotu hatlarının iki ucundaki en yakın yerler arası: iki sürümün km ve feribot km'si. node kaynak/yol/yan/olc_iskele.js <eski depo> <yeni depo>   (çiftler yeni depodan)
+const fs = require("fs"), path = require("path"), {fork} = require("child_process"), oku = (K, f) => JSON.parse(fs.readFileSync(path.join(K, "veri/yol", f), "utf8")), uz = (a, b) => Math.hypot((a[0] - b[0]) * Math.cos(a[1] * Math.PI / 18000), a[1] - b[1]) * 1.112;
+function ciftler(K) { const A = oku(K, "ag.json"), X = oku(K, "ada.json"), Y = oku(K, "yer.json").u, d = A.d.concat(X.d), P = [], S = new Map(); for (const u in Y) for (const z of Y[u]) P.push([u, z]);
+  const yakin = n => { let k = 25, r = null; for (const q of P) { const m = uz([d[2 * n], d[2 * n + 1]], [q[1][1], q[1][2]]); if (m < k) { k = m; r = q; } } return r; };
+  for (const e of A.e.concat(X.e)) if (e[4] === 2) { const a = yakin(e[0]), b = yakin(e[1]); if (a && b && a !== b) S.set(a[0] + " " + a[1][0] + " – " + b[0] + " " + b[1][0], [a, b]); } return [...S]; }
+function olc(K, L) { const kr = fs.existsSync(path.join(K, "veri/yol/yan")), F = new Function(fs.readFileSync(path.join(K, "kaynak/yol/rota.js"), "utf8") + ";return{agHazir,adaEkle,yolBul,bagla" + (kr ? ",karoEkle" : "") + "}")(), X = oku(K, "ada.json"), T = {}, kare = new Set(kr ? fs.readdirSync(path.join(K, "veri/yol/yan")) : []), o = {};
+  for (const [ad, [x, y]] of L) { const A = F.agHazir(F.adaEkle(oku(K, "ag.json"), X)), a = x[1].slice(1, 3), b = y[1].slice(1, 3), m = uz(a, b), n = m < 150 ? Math.ceil(m / 20) || 1 : 1, s = new Set();
+    for (let i = 0; i <= n; i++) for (const v of [-25, 25]) for (const w of [-35, 35]) s.add(Math.floor((a[1] + (b[1] - a[1]) * i / n + v) / 100) + "_" + Math.floor((a[0] + (b[0] - a[0]) * i / n + w) / 100)); if (m > 90) s.add("ana");
+    for (const k of s) if (kare.has(k + ".json")) F.karoEkle(A, T[k] = T[k] || oku(K, "yan/" + k + ".json"));
+    const no = q => F.bagla(A, q[1][1], q[1][2], q[0], q[1].length > 6 ? [q[1][6], q[1][7]] : null), r = F.yolBul(A, no(x), no(y), []); o[ad] = r && [+r.km.toFixed(1), +r.feribot.reduce((t, q) => t + q.km, 0).toFixed(1)]; }
+  return o; }
+if (process.send) process.once("message", ([K, L]) => { process.send(olc(K, L)); process.disconnect(); });
+else (async () => { const [E, Y] = process.argv.slice(2), L = ciftler(Y), R = {[E]:{}, [Y]:{}}; for (const K of [E, Y]) await Promise.all([0, 1, 2, 3].map(i => new Promise(t => { const c = fork(__filename); c.on("message", o => Object.assign(R[K], o)); c.on("exit", t); c.send([K, L.filter((_, j) => j % 4 === i)]); })));
+  const yaz = v => v ? v[0] + " km + feribot " + v[1] : "yol yok", top = v => v[0] + v[1]; console.log(L.length + " hat"); for (const [ad] of L) { const e = R[E][ad], y = R[Y][ad], n = !y ? e && "YOL YOK" : e && e[1] && !y[1] ? "FERİBOTSUZ" : e && top(y) > top(e) * 1.1 + 4 ? "UZADI" : ""; if (n) console.log(n, ad + ":", yaz(e), "→", yaz(y)); } })();

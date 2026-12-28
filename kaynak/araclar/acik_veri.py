@@ -78,7 +78,7 @@ def koy(t, l):
 T = {'tr': T['tr'], **{l: koy(cev(l, T['en']), l) for l in ('en', *D9)}}
 U = 'https://verotrip.com/veri/acik/'
 for l, t in T.items():
-    g = CSS + '<style>.av-t{overflow-x:auto}.av-t table{border-collapse:collapse;font-size:15px}.av-t td{padding:6px 0;padding-inline-end:12px;vertical-align:top;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.arac code{overflow-wrap:anywhere}</style>'
+    g = CSS + '<style>.av-t{overflow-x:auto}.av-t table{border-collapse:collapse;font-size:15px}.av-t td{padding:6px 0;padding-inline-end:12px;vertical-align:top;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.arac code{overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}.av-t code{overflow-wrap:normal;white-space:nowrap}[dir=rtl] .arac p>code:only-child{display:block;text-align:right}[dir=rtl] .arac p.not[lang]:not([lang=ar]){direction:ltr;text-align:right}</style>'
     g += f'<p class="seo-lede">{t["lede"]}</p><div class="arac-kutu"><p><b>{t["oz"]}</b></p><h2>{t["ind"]}</h2><ul>' + ''.join(f'<li><a href="/veri/acik/{a}" download>{a}</a></li>' for a in ('visa-requirements.csv', 'sources.csv', 'visa-requirements.json')) + '</ul></div>'
     g += f'<h2>{t["alan"]}</h2><div class="av-t"><table>' + ''.join(f'<tr><td><code>{a}</code></td><td>{html.escape(b)}</td></tr>' for a, b in zip(ALAN, t['ac'])) + '</table></div>'
     g += '<p><code>status</code>: ' + ', '.join(f'<code>{x}</code>' for x in D.values()) + f'</p><h2>{t["eksik"]}</h2><p>{t["eks"]}</p><p>{t["hata"]}</p>'

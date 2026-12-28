@@ -148,17 +148,13 @@ async function ozellikler(b){
       const t=await p.evaluate(()=>document.body.innerText);if(!t.includes(q))return `Enter sonrası sayfada "${q}" yok (${p.url()})`;
     });
   }
-  // Tema (telefonda tema ve dil düğmeleri menü panelinde)
+  // Görünüm (27.12.2026 birleşik tasarım): site tek görünümde, gece; tema düğmesi yok (tema ve dil düğmeleri telefonda menü panelinde).
   const ac=async()=>{if(await p.isVisible('#hburger')&&!(await p.evaluate(()=>document.body.classList.contains('navopen')))){await p.click('#hburger');await bekle(200);}};
-  await dene('Tema','Tasarım','Tema düğmesi koyu/açık arasında geçiyor ve tercih yenilemede korunuyor',async()=>{
-    await p.goto(BASE+'/tr/');const t0=await p.evaluate(()=>document.documentElement.dataset.theme||'');
-    await ac();await p.click('#themebtn');await bekle(200);const t1=await p.evaluate(()=>document.documentElement.dataset.theme||'');
-    if(t0===t1)return `Tema değişmedi (${t0})`;
-    const bg1=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-    await p.reload();await bekle(300);const t2=await p.evaluate(()=>document.documentElement.dataset.theme||'');
-    if(t2!==t1)return `Yenileyince tema geri döndü (${t1} → ${t2})`;
-    await ac();await p.click('#themebtn');await bekle(200);const bg2=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-    if(bg1===bg2)return `Arka plan rengi değişmedi (${bg1})`;
+  await dene('Tema','Tasarım','Site açık sistem temasında da gece görünümünde, modül de aynı zeminde, tema düğmesi gizli',async()=>{
+    await p.emulateMedia({colorScheme:'light'});await p.goto(BASE+'/tr/esim/');await bekle(600);await ac();
+    if(await p.isVisible('#themebtn'))return 'Tema düğmesi görünüyor';
+    const r=await p.evaluate(()=>{const f=document.querySelector('iframe'),d=f&&f.contentDocument;return [getComputedStyle(document.body).backgroundColor,d&&d.body?getComputedStyle(d.body).backgroundColor:'modül yok']});
+    if(r[0]!=='rgb(10, 16, 28)'||r[1]!==r[0])return `Zemin: sayfa ${r[0]}, modül ${r[1]}`;
   });
   // Dil seçici
   await dene('Dil seçici','Tasarım','Dil seçici aynı sayfanın diğer diline gidiyor (tr → en, ar sağdan sola)',async()=>{
@@ -189,18 +185,17 @@ async function ozellikler(b){
     await p.setViewportSize(vp);
     return kotu.length?kotu.join('\n'):true;
   });
-  await dene('Menü','Tasarım','Telefon menüsü kapalı başlıklarla tek ekrana sığıyor ve her özellik içinde (başlığa, sonra ada dokununca açılıyor); Yoldayız menünün en üstünde, ana sayfanın ilk ekranında ve kendi bölümünde; araç listesi kısa ve eksiksiz',async()=>{
+  await dene('Menü','Tasarım','Telefon menüsü kapalı başlıklarla tek ekrana sığıyor ve her özellik içinde (başlığa, sonra ada dokununca açılıyor); menünün ilk satırı ana iş (Gezimi kontrol et); ana sayfanın ilk ekranında tek iş, altında iki bölüm',async()=>{
     const kotu=[];const vp=p.viewportSize();await p.setViewportSize({width:390,height:844});
     for(const l of ALL){
       await p.goto(BASE+'/'+l+'/');
-      const y=await p.evaluate(()=>{const a=document.querySelector('.gdyol a');return a?Math.round(a.getBoundingClientRect().bottom+scrollY):9999;});
-      if(y>844)kotu.push(`${l}: Yoldayız düğmesi ilk ekranda değil (${y} px)`);
-      const al=await p.evaluate(()=>{const s=document.getElementById('harac'),v=new Set([...s.querySelectorAll('.agr a')].filter(a=>a.offsetHeight>=44).map(a=>a.pathname.split('/')[2]));
-        return {boy:Math.round(s.getBoundingClientRect().height),yok:ARAC3.map(a=>a[0]).filter(k=>k!=='road-trip'&&!v.has(k)),cift:v.has('road-trip'),yol:!!document.querySelector('#hyol h2')};});
-      if(al.boy>1300||al.yok.length||al.cift||!al.yol)kotu.push(`${l}: ana sayfa araç listesi ${al.boy} px, eksik: ${al.yok.join(', ')||'yok'}${al.cift?' · Yoldayız listede yineleniyor':''}${al.yol?'':' · Yoldayız bölümü yok'}`);
+      // 26.12 (Tuna, "A: Yolculuk"): ilk ekranda ülke + pasaport formu, "Gezimi planla" ve "Sitede ara"; altında yolculuk ve ülkeler; Yoldayız, cep rehberleri ve araçlar kart olarak durur
+      const al=await p.evaluate(()=>{const g=e=>e&&e.offsetHeight>=44&&getComputedStyle(e).visibility!=='hidden',yol=[...document.querySelectorAll('#hyol .hkart a')].filter(g).map(a=>a.pathname.split('/')[2]),b=document.querySelector('.ylgo').getBoundingClientRect();
+        return {dugme:Math.round(b.bottom+scrollY),ek:[...document.querySelectorAll('.gdhero :is(a,button)')].filter(e=>e.offsetHeight&&!e.closest('.ylf,#gdpl,#gdtek,.yb,.pvst,.pvsw,.pvsv,.pvans,.pvkn')).map(e=>e.id).join(),bant:document.querySelectorAll('#view>.bandev').length,yok:['road-trip','rehberler','travel-tools'].filter(k=>!yol.includes(k)),sehir:document.querySelectorAll('#hcity a').length,h1:document.querySelectorAll('#view h1').length};});
+      if(al.dugme>720||al.ek!=='gdpb,gdul'||al.bant!==3||al.yok.length||al.sehir<9||al.h1!==1)kotu.push(`${l}: ana sayfa ${JSON.stringify(al)}`);
       await p.click('#hburger');
       const mn=await p.evaluate(()=>{const e=document.getElementById('menu');return {boy:e.scrollHeight,ilk:e.querySelector('a').dataset.s};});
-      if(mn.boy>846||mn.ilk!=='road-trip')kotu.push(`${l}: kapalı menü ${mn.boy} px, ilk satır ${mn.ilk}`);
+      if(mn.boy>846||mn.ilk!=='gezi')kotu.push(`${l}: kapalı menü ${mn.boy} px, ilk satır ${mn.ilk}`);
       for(let i=0;i<await p.locator('#mtum details').count();i++){const d=p.locator('#mtum details').nth(i);await d.locator('summary').click();if(!await d.locator('a').first().isVisible())kotu.push(`${l}: menüde ${i+1}. başlık açılmıyor`);}
       await p.evaluate(()=>document.querySelectorAll('#mtum details').forEach(d=>{d.removeAttribute('name');d.open=true}));
       const x=await p.evaluate(()=>{const m=new Set([...document.querySelectorAll('#menu a')].filter(a=>a.offsetWidth).map(a=>a.pathname.split('/')[2]));
@@ -342,20 +337,22 @@ async function vizeTutarlilik(b){
     let S={},TR={},U={};try{S=uu('st')||{};TR=(ULKEUI.tr||{});U=ULKEUI[L]||{};}catch(e){}
     const kod=el=>{if(!el)return null;const t=el.textContent.trim().replace(/\u2011/g,'-');  // rozetlerde bölünmez tire (U+2011)
     return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
-    const umuma=document.querySelector('.ppt .pplist li .st');const kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
+    const umuma=document.querySelector('.ppt .pplist li .st');let kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
+    // Dışişleri listesi yerine doğrulanmış rota verisi gösterilen ülkelerde (vt[3]: RW, KN) üst kartın yerinde #ppvz kutusu durur; eTA'lı kutuda belge adı yazar.
+    let kpiKod=null;if(!kpi){kpi=document.querySelector('#ppvz .st');const [on,son]=String(U.onIzinB||'').split('{b}').map(x=>x.replace(/-/g,'\u2011').trim()),m=kpi&&kpi.textContent.trim();if(son!==undefined&&m&&m!==String((S||{}).on_izin||'').replace(/-/g,'\u2011')&&m.startsWith(on)&&m.endsWith(son))kpiKod='on_izin';}
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
     const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}
     for(const [k,v] of Object.entries(TR.st||{}))if(v!==(U.st||{})[k])trDeg.add(v.trim());
     const etiket=[...document.querySelectorAll('.chero .kl,.chero .st,.kpis .kl,.kpis .st,.chero .eyebrow,.ppt h3,.ppt .muted,.ppt .pn,.ppt .st,section.cblock>h2,.where h3,.wiz b')].map(e=>e.textContent.trim()).filter(Boolean);
     const sizinti=L==='tr'?[]:etiket.filter(t=>/[ğıİş]/.test(t.replace(/Türkiye/g,''))||trDeg.has(t));
-    return {umuma:kod(umuma),kpi:kod(kpi),metin,sizinti:[...new Set(sizinti)]};});
+    return {umuma:kod(umuma),kpi:kpiKod||kod(kpi),metin,sizinti:[...new Set(sizinti)]};});
   const kotu=[];let sayi=0;
   for(const iso of vizeUlkeleri()){
     const s={};
     for(const L of ['tr',...LANGS.filter(x=>x!=='tr')]){
       const r=`/${L}/ulke-${iso}/`;p._cur=r;sayi++;
-      try{const res=await p.goto(BASE+r,{waitUntil:'load',timeout:30000});if(!res||res.status()>=400){kotu.push(`${r}: açılmadı`);continue;}await p.waitForSelector('.chero',{timeout:8000}).catch(()=>{});await bekle(250);}
+      try{const res=await p.goto(BASE+r,{waitUntil:'load',timeout:30000});if(!res||res.status()>=400){kotu.push(`${r}: açılmadı`);continue;}await p.waitForSelector('.chero',{timeout:8000}).catch(()=>{});await bekle(250);if(await p.$('#ppvz'))await p.waitForSelector('#ppvz .st',{timeout:8000}).catch(()=>{});}
       catch(e){kotu.push(`${r}: açılmadı`);continue;}
       let d;try{d=await oku();}catch(e){kotu.push(`${r}: okunamadı ${String(e).split('\n')[0].slice(0,80)}`);continue;}
       s[L]=d;const tr=s.tr||{};

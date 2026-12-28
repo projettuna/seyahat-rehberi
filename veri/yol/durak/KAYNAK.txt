@@ -13,6 +13,16 @@ o-*.json: Overture Maps Foundation, Places theme (overturemaps.org), filtered, s
 - Charging stations in France: Base nationale consolidée des IRVE, transport.data.gouv.fr, Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Shortened by VeroTrip.
 - Charging stations in the Netherlands: NDW, DOT-NL, CC0 1.0 (https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden/). Shortened by VeroTrip.
 Retrieval dates: liste.json, field "rt".
+
+Live charging information ("Check now" button), fetched only on request, shortened by VeroTrip, not stored in these files. Reports older than 24 hours are shown as unknown:
+- Germany: MobiData BW (NVBW - Nahverkehrsgesellschaft Baden-Württemberg mbH), charging station dataset, Data licence Germany - attribution - version 2.0 (https://www.govdata.de/dl-de/by-2-0), dataset: https://mobidata-bw.de/dataset/e-ladesaulen. Data of Eco-Movement and EnBW under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- Netherlands: NDW, DOT-NL, CC0 1.0 (https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden/).
+- Finland: Fintraffic / digitraffic.fi, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The station list /veri/yol/sarj-fi.json has the same source and licence, shortened by VeroTrip.
+- Lithuania: Via Lietuva (ev.vialietuva.lt), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- France: Base nationale consolidée des IRVE (dynamique and statique), transport.data.gouv.fr, Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/). The lists in /veri/yol/sarj-fr/ have the same source and licence, shortened by VeroTrip.
+- Latvia: Eco-Movement, National Access Point transportdata.gov.lv, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). The station list /veri/yol/sarj-lv.json has the same source and licence, shortened by VeroTrip.
+- Luxembourg: Chargy, data.public.lu, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
 Overture attribution page: https://docs.overturemaps.org/attribution/
 
 To have a business removed from the o-*.json files: hello@verotrip.com

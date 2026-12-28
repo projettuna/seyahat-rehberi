@@ -1,0 +1,176 @@
+{
+ "iso": "MX",
+ "kontrol": "2026-12-25",
+ "hiz": {
+  "birim": "km/h",
+  "araba": {
+   "sehir": 30,
+   "kirsal": 80,
+   "ekspres": 80,
+   "otoyol": 110
+  },
+  "moto": {
+   "sehir": 30,
+   "kirsal": 80,
+   "ekspres": 80,
+   "otoyol": 110
+  },
+  "not": {
+   "tr": "Ulusal yasanın tavan hızlarıdır; levha daha düşük olabilir. Şehirde ara sokaklarda 30, kontrolsüz girişli ana caddelerde 50; okul ve hastane çevresinde 20–30. Şehir dışındaki eyalet yolunda 80; federal yol ve otoyolda otomobil için 110. Federal yol yönetmeliğine göre levhasız kırsal federal yolda otomobil için gündüz 100, gece 90.",
+   "en": "These are the ceilings in national law; signs may set less. In towns 30 on side streets and 50 on main avenues without access control; 20–30 near schools and hospitals. 80 on state highways outside towns; 110 for cars on federal roads and motorways. Under the federal road regulation, on a rural federal road without signs a car may do 100 by day and 90 at night."
+  },
+  "kaynak": {
+   "ad": "Ley General de Movilidad y Seguridad Vial (Cámara de Diputados)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGMSV.pdf"
+  }
+ },
+ "ucret": {
+  "tip": "karma",
+  "vinyet": false,
+  "metin": {
+   "tr": "Numarasında D harfi olan \"cuota\" yolları ücretli, \"libre\" yollar ücretsiz. Ücretli yollarda polis devriyesi daha sıktır.",
+   "en": "Toll (\"cuota\") roads are numbered with a D; \"libre\" roads are free. Toll roads are patrolled by police more often."
+  },
+  "kaynak": {
+   "ad": "U.S. Department of State: Mexico travel advisory",
+   "url": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+  },
+  "kontrol": "2026-12-25"
+ },
+ "malzeme": {
+  "araba": [
+   {
+    "id": "stepne",
+    "ad": {
+     "tr": "Stepne",
+     "en": "Spare wheel"
+    },
+    "zorunlu": true
+   }
+  ],
+  "moto": [
+   {
+    "id": "kask",
+    "ad": {
+     "tr": "Kask (sürücü ve yolcu)",
+     "en": "Helmet (rider and passenger)"
+    },
+    "zorunlu": true
+   }
+  ],
+  "yabanci": true,
+  "metin": {
+   "tr": "Federal yollarda otomobilde iyi durumda ve şişirilmiş stepne bulunmalı.",
+   "en": "On federal roads a car must carry a sound, inflated spare wheel."
+  },
+  "kaynak": {
+   "ad": "Reglamento de Tránsito en Carreteras y Puentes de Jurisdicción Federal",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regla/n354.pdf"
+  },
+  "kontrol": "2026-12-26"
+ },
+ "alkol": {
+  "birim": "g/l",
+  "genel": 0.5,
+  "moto": 0.2,
+  "metin": {
+   "tr": "Motosikletliler için 0,2 g/L. Yolcu ve yük taşıyan araçlarda sıfır.",
+   "en": "0.2 g/L for motorcyclists. Zero for passenger and goods transport."
+  },
+  "kaynak": {
+   "ad": "Ley General de Movilidad y Seguridad Vial (Cámara de Diputados)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGMSV.pdf"
+  },
+  "kontrol": "2026-12-26"
+ },
+ "tuzak": [
+  {
+   "id": "sigorta-federal",
+   "tur": "diger",
+   "metin": {
+    "tr": "Federal yol ve köprülerde dolaşan her araçta üçüncü kişilere karşı sorumluluk sigortası olmalı.",
+    "en": "Every vehicle on federal roads and bridges must have third-party liability insurance."
+   },
+   "yabanci": true,
+   "kaynak": {
+    "ad": "Ley de Caminos, Puentes y Autotransporte Federal, md. 63 Bis",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LCPAF.pdf"
+   },
+   "kontrol": "2026-12-26"
+  },
+  {
+   "id": "kemer-cocuk",
+   "tur": "diger",
+   "metin": {
+    "tr": "Bütün yolcular emniyet kemeri takar. 12 yaşından küçükler arka koltukta, çocuk koltuğunda oturur.",
+    "en": "All passengers must wear seat belts. Children under 12 ride in the back in a child restraint."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Ley General de Movilidad y Seguridad Vial (Cámara de Diputados)",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGMSV.pdf"
+   },
+   "kontrol": "2026-12-26"
+  },
+  {
+   "id": "telefon",
+   "tur": "diger",
+   "metin": {
+    "tr": "Araç sürerken telefonu elde kullanmak ve mesaj yazmak yasak; yalnız eller serbest.",
+    "en": "Using a phone or texting while driving is banned; hands-free only."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "Ley General de Movilidad y Seguridad Vial (Cámara de Diputados)",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGMSV.pdf"
+   },
+   "kontrol": "2026-12-26"
+  },
+  {
+   "id": "gece-yolu",
+   "tur": "diger",
+   "metin": {
+    "tr": "Şehirler arasında yalnız gündüz yol yapın.",
+    "en": "Drive between cities only during the day."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "U.S. Department of State: Mexico travel advisory",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+   },
+   "kontrol": "2026-12-26"
+  },
+  {
+   "id": "sahte-polis",
+   "tur": "diger",
+   "metin": {
+    "tr": "Kendini polis gibi tanıtan dolandırıcılar sebepsiz ceza kesmeye ya da gözaltına almaya kalkabiliyor; kiralık araçlar hedef alınmış. Gerçek polislerden de haraç isteyen olmuş: para ya da pasaport vermeyin, sonradan ödenecek ceza makbuzunu ve kimlik isteyin; görevlinin adını, sicil ve devriye aracı numarasını not etmeye çalışın.",
+    "en": "Criminals posing as police may try to fine or arrest you for no reason and have targeted rental cars. Some real officers have also extorted tourists: do not hand over money or your passport, ask for a copy of the fine (payable later) and for ID, and try to note the officer's name, badge number and patrol car number."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "GOV.UK: Mexico travel advice",
+    "url": "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
+   },
+   "kontrol": "2026-12-26"
+  },
+  {
+   "id": "mexico-city-kisit",
+   "tur": "cevre",
+   "metin": {
+    "tr": "Hava kirliliğine karşı Meksiko'nun bazı kesimlerine ve başka bazı yerlere, plakaya göre haftanın belirli günlerinde araçla girmek yasak (Hoy No Circula). Meksiko ya da Estado de México plakası olmayan araçlar ayrıca hafta içi 05.00–11.00, cumartesi 05.00–22.00 arasında Meksiko'ya giremez.",
+    "en": "To cut pollution, cars are banned from parts of Mexico City and some other places on certain weekdays, based on the number plate (Hoy No Circula). Vehicles without Mexico City or State of Mexico plates also may not enter Mexico City Monday to Friday 5am–11am or Saturday 5am–10pm."
+   },
+   "yabanci": null,
+   "kaynak": {
+    "ad": "GOV.UK: Mexico travel advice",
+    "url": "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
+   },
+   "kontrol": "2026-12-26",
+   "sehir": {
+    "tr": "Meksiko",
+    "en": "Mexico City"
+   }
+  }
+ ]
+}

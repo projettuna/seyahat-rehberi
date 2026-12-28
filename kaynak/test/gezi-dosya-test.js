@@ -23,9 +23,9 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       const yaz = async (sel, iso) => { const sira = await sirasi(), [yy, mm, dd] = iso.split("-"); await p.focus(sel);
         for (const t of sira) await p.keyboard.type(t==="year" ? yy : t==="month" ? mm : dd, {delay:40}); await p.waitForTimeout(300); const v = await p.inputValue(sel).catch(() => "?"); if (v !== iso) ek("klavyeyle yazılan tarih tutmuyor (" + sel + "): " + iso + " yazıldı, alan " + (v || "boş")); };
 
-      const bulut = () => p.evaluate(() => { const h = document.querySelector(".gdhero"), k = h.querySelector(".gdlk"); return Math.round(h.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(h, "::after").height)); });
+      const bulut = () => p.evaluate(() => { const h = document.querySelector(".gdhero"), k = h.querySelector(".gdlk"); if (h.classList.contains("ylhero") && !h.classList.contains("yb-on")) return 0; /* noktalı harita zemindir */ return Math.round(h.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(h, "::after").height)); });
       if (await bulut() < 0) ek("bulut ana sayfadaki bağlantının arkasına giriyor");
-      await p.click(".gdgo"); if (!(await p.innerText("#gdh")).trim()) ek("boş form uyarı vermiyor"); if (/seyahatim/.test(p.url())) ek("boş form gönderildi");
+      await p.evaluate(() => { const s = document.getElementById('gdpl'); if (s && s.hidden) document.getElementById('gdpb').click(); }); await p.click(".gdgo"); if (!(await p.innerText("#gdh")).trim()) ek("boş form uyarı vermiyor"); if (/seyahatim/.test(p.url())) ek("boş form gönderildi");
       // İki yolcu, üç durak: Schengen → Birleşik Krallık → Schengen
       await p.selectOption(".gdp", "PH"); await p.click('[data-gdek="y"]'); await p.selectOption(".gdy:nth-child(2) .gdp", "BR");
       const dur = [["Paris", 200, 203], [adR.of("GB"), 203, 206], [adR.of("IT"), 206, 212]];
@@ -63,7 +63,7 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       // Bundan sonrası dile bağlı değil: tr, en ve ar (sağdan sola) yeter; DILLER ile tek dil verilirse o da koşar
       if (DILLER.length > 3 && !["tr","en","ar"].includes(L)) return await c.close();
       // Yarım bırakılan form yenilemede ve başka sayfadan dönünce kalır, kaydedilince kalkar
-      await p.evaluate(() => localStorage.removeItem("vt-gezi")); await p.goto(BASE + "/" + L + "/"); await p.selectOption(".gdp", "BR"); await p.click('[data-gdek="d"]'); await p.fill(".gdd:nth-child(2) .gds", adR.of("JP")); await p.waitForSelector('.gdd:nth-child(2) [role="option"]', {timeout:8000}); await p.press(".gdd:nth-child(2) .gds", "Enter"); await p.fill(".gdd:nth-child(2) .gdb", gun(50));
+      await p.evaluate(() => localStorage.removeItem("vt-gezi")); await p.goto(BASE + "/" + L + "/"); await p.evaluate(() => { const s = document.getElementById('gdpl'); if (s && s.hidden) document.getElementById('gdpb').click(); }); await p.selectOption(".gdp", "BR"); await p.click('[data-gdek="d"]'); await p.fill(".gdd:nth-child(2) .gds", adR.of("JP")); await p.waitForSelector('.gdd:nth-child(2) [role="option"]', {timeout:8000}); await p.press(".gdd:nth-child(2) .gds", "Enter"); await p.fill(".gdd:nth-child(2) .gdb", gun(50));
       const yarim = () => p.evaluate(() => [document.querySelector(".gdp").value, document.querySelectorAll(".gdd").length, ...[...document.querySelectorAll(".gdd")].map(r => r.dataset.i + r.querySelector(".gdb").value)].join()), bek = ["BR", 2, "", "JP" + gun(50)].join();
       await p.reload({waitUntil:"load"}); if (await yarim() !== bek) ek("yarım form yenilemede silindi: " + await yarim());
       await p.goto(BASE + "/" + L + "/ulke-fr/", {waitUntil:"load"}); await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); if (await yarim() !== bek) ek("yarım form başka sayfadan dönünce silindi: " + await yarim());
@@ -72,7 +72,7 @@ const gun = n => new Date(Date.now() + n*864e5).toISOString().slice(0, 10);
       await p.goto(BASE + "/" + L + "/"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.goto(BASE + "/" + L + "/", {waitUntil:"load"}); const hazir = await p.evaluate(() => document.getElementById("view").innerHTML), ana = BASE + "/" + L + "/";
       await p.route(ana, async r => { const y = await r.fetch(), h = await y.text(); await r.fulfill({response:y, body:h.replace(/(<main id="view" tabindex="-1">)(<\/main>)/, (_, x, z) => x + hazir + z)}); });
       await p.route(/\/app\/(d\/)?vt\./, async r => { await new Promise(t => setTimeout(t, 3000)); await r.continue().catch(() => {}); });
-      const doldur = async () => { await p.goto(ana, {waitUntil:"commit"}); await p.waitForSelector("#gdf"); await p.selectOption(".gdp", "PH"); await p.fill(".gds", "Paris"); await p.fill(".gdb", gun(200)); await p.fill(".gde", gun(204)); };
+      const doldur = async () => { await p.goto(ana, {waitUntil:"commit"}); await p.waitForSelector("#gdf", {state:"attached"}); await p.evaluate(() => { const s = document.getElementById('gdpl'); if (s && s.hidden) document.getElementById('gdpb').click(); }); await p.selectOption(".gdp", "PH"); await p.fill(".gds", "Paris"); await p.fill(".gdb", gun(200)); await p.fill(".gde", gun(204)); };
       await doldur(); await p.click('[data-gdek="d"]'); await p.click('[data-gdek="y"]'); await p.click("#gdul"); await p.fill("#q", adR.of("JP"), {timeout:2000}).catch(() => ek("vt.js inmeden basılan arama düğmesi boşa gidiyor"));
       if (await p.evaluate(() => !!window.vtHz || typeof show === "function")) ek("geciktirme çalışmadı, vt.js erken indi");
       await p.waitForLoadState("load"); await p.waitForTimeout(700);

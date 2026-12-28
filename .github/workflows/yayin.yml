@@ -58,9 +58,32 @@ jobs:
         run: |
           set -o pipefail
           python3 kaynak/yol/calisma-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yol çalışması listelerinden biri yenilenemedi"
+      - name: Finlandiya şarj yerleri   # anlık doluluk düğmesi numarayı buradan bulur; okunamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 kaynak/yol/durak/canli-fi.py . 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Finlandiya şarj listesi yenilenemedi"
+      - name: Fransa şarj noktaları   # aynı düğme; ~140 MB okunur, okunamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 kaynak/yol/durak/canli-fr.py . 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Fransa şarj listesi yenilenemedi"
+      - name: Letonya şarj yerleri   # aynı düğme; anahtar yoksa ya da okunamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 3
+        continue-on-error: true
+        env: { YOL_LV_SARJ_YER_KEY: "${{ secrets.YOL_LV_SARJ_YER_KEY }}" }
+        run: |
+          set -o pipefail
+          python3 kaynak/yol/durak/canli-lv.py . 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Letonya şarj listesi yenilenemedi"
       - name: Yarım kalan yol çalışması dosyalarını sil
         if: always()
-        run: rm -f veri/yol/calisma/*.yeni
+        run: rm -rf veri/yol/calisma/*.yeni veri/yol/*.yeni
+      - name: Yol durakları   # aylık liste (yol-durak.yml, sürüm dosyası); kullanılamazsa depodaki liste kalır, yayın durmaz
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python3 kaynak/yol/durak/yerine-koy.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Sürümü yaz
         id: surum
         run: |
@@ -116,6 +139,12 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         run: NODE_PATH=/tmp/sharp/node_modules node kaynak/yayin/foto-kucult.js /tmp/foto-onbellek | tee -a "$GITHUB_STEP_SUMMARY"; [ "${PIPESTATUS[0]}" = 0 ]
+      # Yol durağı ve kasaba yolu dosyaları yayın kopyasında gzip'lenir (~190 MB → ~60 MB, 26.12.2026); sayfa kendisi açar (kaynak/yayin/sikistir.js).
+      - name: Yol verisini sıkıştır
+        run: |
+          set -o pipefail
+          node kaynak/yayin/sikistir.js . | tee -a "$GITHUB_STEP_SUMMARY"
+      # Sıkıştırmadan SONRA: onceki.js 980 MB sınırını paketin o anki boyutundan hesaplar; önce koşunca yer kalmadı sanıp eski dosyaları eklemiyordu (26.12).
       # Eski HTML ~10 dk daha saklı kalır ve eski dosya adlarını ister: canlıdaki sürümün betik, stil ve modülleri bir yayın daha pakette durur.
       - name: Önceki sürümün dosyaları
         timeout-minutes: 3

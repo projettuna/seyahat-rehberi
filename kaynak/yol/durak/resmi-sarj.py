@@ -132,9 +132,9 @@ for l, f, genel in listeler:
         Y.append(dict(y=q['y'], x=q['x'], b=q['b'], ad=kis(ad), e=x))
     print(f, len(l), 'istasyon,', sum(q['sk'] for q in l), 'nokta; yazılmayan', dict(at)); assert len(l) > 20000, f'{f} listesi eksik geldi'
 # ---------- önceki koşunun izi silinir; OSM ve Overture ile karşılaştırılır ----------
-RK = ('s', 'sk', 'g', 'u', 'h', 'm', 'f'); O = []; D = {}
+RK = ('s', 'sk', 'g', 'u', 'h', 'm', 'f'); O = []; D = {}; DG = {}  # DG: d dosyasının liste damgası
 for k in L['d']:
-    d = json.load(open(f'{H}/d-{k}.json', encoding='utf-8')); a, b = map(int, k.split('_')); p = f'{H}/o-{k}.json'; o = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else dict(m=[], s=[], e={})
+    d = json.load(open(f'{H}/d-{k}.json', encoding='utf-8')); DG[k] = {'g': d['g']} if 'g' in d else {}; a, b = map(int, k.split('_')); p = f'{H}/o-{k}.json'; o = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else dict(m=[], s=[], e={})
     o['s'] = [s for s in o['s'] if not (len(s) > 4 and 'f' in s[4])]; o['e'] = {i: z for i, z in ((i, {q: w for q, w in z.items() if q not in RK} if 'f' in z else z) for i, z in o['e'].items()) if z}; D[k] = o
     O += [(k, i, 0, d['m'][s[3]] if s[3] >= 0 else '', a+s[2]/1e5, b+s[1]/1e5, s[4] if len(s) > 4 else {}) for i, s in enumerate(d['s']) if s[0] == 'e'] + [(k, i, 1, o['m'][s[3]], a+s[2]/1e5, b+s[1]/1e5, {}) for i, s in enumerate(o['s']) if s[0] == 'e']
 ara = lambda l, y, x: np.array([(x(q)*math.cos(math.radians(y(q))), y(q)) for q in l])*111200
@@ -164,7 +164,7 @@ for k, o in D.items():
     a, b = map(int, k.split('_')); s = [[*s[:3], o['m'][s[3]], *s[4:]] for i, s in enumerate(o['s']) if i not in sil[k]]
     s += [['e', round((r['x']-b)*1e5), round((r['y']-a)*1e5), r['ad'], r['e']] for r in yeni[k]]; s.sort(key=lambda s: (s[0], s[2], s[1], s[3])); m = {}
     for q in s: q[3] = m.setdefault(q[3], len(m))
-    if s or o['e']: kal.append(k); json.dump(dict(m=list(m), s=s, e={i: o['e'][i] for i in sorted(o['e'], key=int)}), open(f'{H}/o-{k}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if s or o['e']: kal.append(k); json.dump(dict(**DG[k], m=list(m), s=s, e={i: o['e'][i] for i in sorted(o['e'], key=int)}), open(f'{H}/o-{k}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 L['o'] = sorted(kal); L['osay']['e'] = sum(s[0] == 'e' for k in kal for s in json.load(open(f'{H}/o-{k}.json', encoding='utf-8'))['s'])
 L['rt'] = open(f'{K}/resmi.gun').read().strip(); L['rsay'] = {f: sum(r['e']['f'] == f for r in Y) for f in 'DFN'}
 json.dump(L, open(f'{H}/liste.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -1,5 +1,5 @@
 // Yoldayız sürüş ekranı (27.12.2026): 11 dil, sahte konumla İstanbul–Dedeağaç; sınıra kalan yol, hız sınırları, sıradaki duraklar, yoldan ayrılma, kapanış, internetsiz.
-// node kaynak/test/yol-surus-test.js   DILLER=tr,ar ile bölünür. OpenStreetMap'e istek gitmez.
+// node kaynak/test/yol-surus-test.js   DILLER=tr,ar ile bölünür; canlı: BASE=https://verotrip.com. OpenStreetMap'e istek gitmez.
 const {chromium} = require("playwright"), {karo} = require("./yol-ortak.js"), http = require("http"), fs = require("fs"), path = require("path");
 const KOK = path.resolve(__dirname, "../.."), DILLER = (process.env.DILLER || "tr,en,de,fr,nl,es,it,ru,ar,zh,ja").split(","), hata = [];
 const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json"};
@@ -9,8 +9,10 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"});
     // sahte konum için yolun gerçek noktaları sayfadan okunur
     if (f.endsWith(".html")) a.end(fs.readFileSync(f, "utf8").replace(/;? *upgrade-insecure-requests;?/g, "").replace("function suYer(){", "window.__dk=()=>DK&&{p:DK.p,km:DK.km};function suYer(){")); else fs.createReadStream(f).pipe(a); });
-  await new Promise(r => s.listen(0, r)); const BASE = "http://localhost:" + s.address().port, b = await karo(await chromium.launch(), PNG);
+  await new Promise(r => s.listen(0, r)); const BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await karo(await chromium.launch(), PNG);
+  const kanca = h => h.replace("function suYer(){", "window.__dk=()=>DK&&{p:DK.p,km:DK.km};function suYer(){");
   const dil = async (L, w, h) => { const ek = m => hata.push(L + " " + w + "x" + h + ": " + m), c = await b.newContext({viewport:{width:w, height:h}, isMobile:true, hasTouch:true, locale:L, serviceWorkers:"block", permissions:["geolocation"], geolocation:{latitude:0, longitude:0, accuracy:5000}}), p = await c.newPage(), kr = [];
+    if (process.env.BASE) await c.route(BASE + "/*/road-trip/", async r => { const y = await r.fetch(); await r.fulfill({response:y, body:kanca(await y.text())}); });
     p.on("pageerror", e => ek("JS hatası " + e.message)); p.on("console", m => { if (/Content Security Policy/.test(m.text())) ek("CSP: " + m.text().slice(0, 150)); }); p.on("request", r => { if (/openstreetmap\.org/.test(r.url())) kr.push(r.url()); });
     await c.addInitScript(() => { localStorage.setItem("vt-cerez", "0"); if (!localStorage.getItem("vt-yol")) localStorage.setItem("vt-yol", JSON.stringify({a:"TR|Istanbul", b:"GR|Alexandroupoli", pas:"TR", git:1})); });
     const yazi = q => p.evaluate(q => (document.querySelector("#y-sur " + q) || {}).innerText || "", q);

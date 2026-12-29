@@ -49,6 +49,8 @@ DGM = 'https://migracion.gob.do/en/dgm-announces-extension-simplifying-entry-for
 # BB: göç idaresi "at least six (6) months" yazıyor (başlangıcı yazmıyor, varış alındı); GOV.UK ve turizm kurumu kalış süresi diyor, sıkı olan yazıldı.
 ELLE = {'DO': [dict(r='v', n=6, u='a'), DGM, '2026-12-23'], 'BB': [dict(r='v', n=6, u='a'), 'https://immigration.gov.bb/pages/visitor.aspx', '2026-12-23'], 'GB': [dict(r='s'), 'https://www.gov.uk/uk-border-control', '2026-12-23'], 'IE': [dict(r='s'), 'https://www.ireland.com/en-us/help-and-advice/practical-information/visas-and-passports/', '2026-12-22'],
         'US': [dict(r='c', n=6, u='a'), FAM, '2026-12-13'], 'MP': [dict(r='c', n=6, u='a'), FAM, '2026-12-13'], 'VA': [SCH, YE, '2026-12-13']}
+# KI: turizm kurumu "varıştan sonra" değil, çıkış gününden 6 ay istiyor (GOV.UK varış diyor; sıkı olan yazıldı); 2 boş sayfa GOV.UK'den.
+ELLE['KI'] = [dict(r='c', n=6, u='a', p=2), 'https://kiribatitourism.gov.ki/entry-requirements-visa-info', '2026-12-29']
 # ABD "altı ay kulübü" (9 FAM 403.9-3(B)(2)(f) tablosu): bu pasaportlarda kalış süresince geçerlilik yeter
 KULUP = 'AL AD AO AG AR AM AW AU AT BS BB BE BZ BM BO BA BR BG MM CA CL CO CR CI HR CY CZ DK DM DO EG SV EE ET FM FJ FI FR GA GE DE GR GD GT GN GY HT VA HK HU IS ID IE IN IT JM IL XK LV JP LY LI LB LU MO LT MG MY MK MT MR MV MX MC MU ME MZ MN NL NZ NP NG NO NI PW PA PK PY PE PG PL PT PH RO RU QA SA RS SM SG SK SC ZA KR SI LK KN ES VC SR LC CH TW SE TT TN TH TV UA TR GB UY AE VE ZW UZ'.split()
 AB = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH'.split()

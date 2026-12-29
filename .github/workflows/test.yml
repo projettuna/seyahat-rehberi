@@ -26,7 +26,7 @@ jobs:
   tam-tur:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -53,38 +53,40 @@ jobs:
           node kaynak/nobetci/eslesme-test.js || k5=1
           node kaynak/test/ustmenu-test.js || k5=1
           node kaynak/test/arama-test.js || k5=1
-          node kaynak/test/arac-sayfa-test.js || k5=1
-          DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja node kaynak/test/hiza-test.js || k5=1   # geniş ekran hizası (25.12): kapalı bölümler açılarak 1024/1366/1920 px
-          node kaynak/test/arayuz-dil-test.js || k5=1
+          # düşen ek testin adı ve son satırları issue'ya da yazılır (28.12: raporda yalnız "kırmızı" görünüyordu)
+          kos() { local k=0; "$@" > son.log 2>&1 || k=$?; cat son.log; [ $k -eq 0 ] || { k5=1; { printf '**%s** (%s)\n\n```\n' "${*: -1}" "${MOTOR:-chromium}"; tail -n 15 son.log | cut -c1-300; printf '```\n\n'; } >> ek-sonuc.md; }; }
+          kos node kaynak/test/arac-sayfa-test.js
+          DILLER=tr,en,de,fr,nl,es,it,ru,ar,zh,ja kos node kaynak/test/hiza-test.js   # geniş ekran hizası (25.12): kapalı bölümler açılarak 1024/1366/1920 px
+          kos node kaynak/test/arayuz-dil-test.js
           node kaynak/test/denetim-test.js | tee denetim-sonuc.md; [ ${PIPESTATUS[0]} -eq 0 ] || k5=1
-          node kaynak/test/metin-test.js || k5=1
-          node kaynak/test/gezi-dosya-test.js || k5=1
-          node kaynak/test/gezi-harita-test.js || k5=1
-          node kaynak/test/yol-test.js || k5=1
-          node kaynak/test/yol-surus-test.js || k5=1
-          node kaynak/test/yol-arama-test.js || k5=1
-          node kaynak/test/yol-mesafe-test.js || k5=1
-          node kaynak/test/yol-gecit-test.js || k5=1
-          node kaynak/test/yol-gecit-na-test.js || k5=1
-          node kaynak/test/yol-dil-test.js || k5=1
-          python3 kaynak/test/eyalet-ceviri-test.py || k5=1
-          node kaynak/test/yol-durak-test.js || k5=1
-          node kaynak/test/yol-sikisik-test.js || k5=1
-          MOTOR=webkit node kaynak/test/yol-sikisik-test.js || k5=1
-          node kaynak/test/yol-calisma-test.js || k5=1
-          node kaynak/test/yol-harita-test.js || k5=1
-          MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js || k5=1   # aynı harita iPhone (Safari motoru) ile
-          node kaynak/test/yol-sunucu-test.js || k5=1
-          node kaynak/test/yol-sarj-test.js || k5=1
-          node kaynak/test/yol-grup-test.js || k5=1
-          node kaynak/test/yol-sokak-test.js || k5=1
-          node kaynak/test/yol-trafik-test.js || k5=1
-          node kaynak/test/ziyaretci-form-test.js || k5=1
-          MOTOR=webkit DILLER=tr,ar node kaynak/test/ziyaretci-form-test.js || k5=1   # aynı formlar iPhone (Safari motoru) ile
-          node kaynak/test/yilbasi-test.js || k5=1
-          TAM=1 node kaynak/test/varis-test.js || k5=1
-          node kaynak/test/okunur-test.js || k5=1   # okunurluk (24.12): PR'daki örneklemin aynısı, seçim güne göre kayar
-          TAM=1 node kaynak/test/tarihli-vize-test.js || k5=1
+          kos node kaynak/test/metin-test.js
+          kos node kaynak/test/gezi-dosya-test.js
+          kos node kaynak/test/gezi-harita-test.js
+          kos node kaynak/test/yol-test.js
+          kos node kaynak/test/yol-surus-test.js
+          kos node kaynak/test/yol-arama-test.js
+          kos node kaynak/test/yol-mesafe-test.js
+          kos node kaynak/test/yol-gecit-test.js
+          kos node kaynak/test/yol-gecit-na-test.js
+          kos node kaynak/test/yol-dil-test.js
+          kos python3 kaynak/test/eyalet-ceviri-test.py
+          kos node kaynak/test/yol-durak-test.js
+          kos node kaynak/test/yol-sikisik-test.js
+          MOTOR=webkit kos node kaynak/test/yol-sikisik-test.js
+          kos node kaynak/test/yol-calisma-test.js
+          kos node kaynak/test/yol-harita-test.js
+          MOTOR=webkit DILLER=tr,ar kos node kaynak/test/yol-harita-test.js   # aynı harita iPhone (Safari motoru) ile
+          kos node kaynak/test/yol-sunucu-test.js
+          kos node kaynak/test/yol-sarj-test.js
+          kos node kaynak/test/yol-grup-test.js
+          kos node kaynak/test/yol-sokak-test.js
+          kos node kaynak/test/yol-trafik-test.js
+          kos node kaynak/test/ziyaretci-form-test.js
+          MOTOR=webkit DILLER=tr,ar kos node kaynak/test/ziyaretci-form-test.js   # aynı formlar iPhone (Safari motoru) ile
+          kos node kaynak/test/yilbasi-test.js
+          TAM=1 kos node kaynak/test/varis-test.js
+          kos node kaynak/test/okunur-test.js   # okunurluk (24.12): PR'daki örneklemin aynısı, seçim güne göre kayar
+          TAM=1 kos node kaynak/test/tarihli-vize-test.js
           cat test-sonuc.md duzen-sonuc.md denetim-sonuc.md >> "$GITHUB_STEP_SUMMARY"
           exit $(( k1 || k2 || k3 || k5 ))
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -189,6 +191,7 @@ jobs:
           ek=""
           [ -f test-sonuc.md ] && ek="$ek"$'\n\n'"$(sed -n '1,/## Tüm testler/p' test-sonuc.md | head -c 30000)"
           [ -f duzen-sonuc.md ] && ek="$ek"$'\n\n'"$(head -c 12000 duzen-sonuc.md)"
+          [ -f ek-sonuc.md ] && ek="$ek"$'\n\n'"### Düşen ek testler"$'\n\n'"$(head -c 8000 ek-sonuc.md)"
           for i in 1 2 3; do f="capraz-sonuc-$i.md"
             [ -f "$f" ] && ek="$ek"$'\n\n'"**Çapraz parça $i/3**"$'\n\n'"$(sed -n '3,/^### Uyar/p' "$f" | head -c 12000)" || ek="$ek"$'\n\n'"Çapraz parça $i/3: sonuç yok (koşmadı ya da yarıda kaldı)."
           done

@@ -328,7 +328,7 @@ const secSure=m=>m<60?birim(m,"minute"):birim(Math.floor(m/60),"hour")+(m%60?" "
 function secKutu(){const acik=SEC&&SEC.k===secKim(),sv=S.sec&&S.sec.b===S.b?S.sec.v:"";
  if(!acik)return`<button type="button" class="y-btn" data-a="sec">${e(U.rs_btn)}</button>`;
  const su=sBul(S.a).u,ad_=q=>q.v===""?U.rs_hizli:q.v==="kisa"?U.rs_kisa:q.v==="alt"?U.rs_alt:"";
- return`<div class="y-box y-secim"><b>${e(U.rs_bas)}</b>${SEC.l.length<2?`<p>${e(U.rs_yok)}</p>`:""}${SEC.l.map(q=>`<button type="button" data-sec="${e(q.v)}" aria-pressed="${q.v===sv}"><span><b>${e([ad_(q),q.kapi.join(", ")].filter(Boolean).join(VR))}</b><small>${e(suKm(q.km,su)+VR+d(U.rs_sure,{t:secSure(q.dk)}))}</small>${secTrf(q)}</span></button>`).join("")}${secTrfKutu()}<p class="y-kuc" id="y-secm" role="status"></p><p class="y-kuc">${e(U.rs_not)}</p></div>`}
+ return`<div class="y-box y-secim"><b>${e(U.rs_bas)}</b>${SEC.l.length<2?`<p>${e(U.rs_yok)}</p>`:""}${SEC.l.map(q=>`<button type="button" data-sec="${e(q.v)}" aria-pressed="${q.v===sv}"><span><b>${e([ad_(q),q.kapi.join(", ")].filter(Boolean).join(VR))}</b><small>${e(suKm(q.km,su)+(q.t?"":VR+d(U.rs_sure,{t:secSure(q.dk)})))}</small>${secTrf(q)}</span></button>`).join("")}${secTrfKutu()}<p class="y-kuc" id="y-secm" role="status"></p><p class="y-kuc">${e(U.rs_not)}</p></div>`}
 const E={
 o(){const q=liste().l,n=q.filter(okMi).length,v=R.ulke.slice(1,-1).map(x=>x.i).filter((c,i,a)=>a.indexOf(c)===i&&c!==R.a.u&&c!==R.b.u);
  const ic=R.a.u===R.b.u?v.map(c=>{const z=vize(c);return`<div class="y-box${z&&z[0]==="w"?" w":""} y-ic"><b>${e(d(U.ic_bas,{u:ad(c)}))}</b>${z&&z[0]==="w"?`<p><strong>${e(z[1])}</strong></p>`:""}<p>${e(d(U.ic_2,{u:ad(c)}))}</p>${S.kac.indexOf(c)<0?`<button type="button" class="y-btn" data-kac="${c}" aria-pressed="false">${e(d(U.ic_btn,{u:ad(c)}))}</button>`:""}</div>`}).join(""):"";
@@ -411,7 +411,8 @@ function ciz(){if(!R)return;S.i=Math.min(S.i,R.ulke.length-1);$("y-bas").textCon
 function okYenile(){const k=yolKim();if(S.okk!==k){S.ok={};S.okk=k}}
 const ust=()=>{$("y-kay").scrollTop=0};
 const ozet=()=>{S.t="o";acil=0;kMsj=null;ciz();ust()};
-function ac(){R=rotaKur();if(!R)return false;skTaze();durakYukle();clYukle();if(S.i>=R.ulke.length)S.i=0;acil=0;okYenile();ciz();if(!yd.open){yd.showModal();if(SRV)setTimeout(()=>grupTur(1),0);if(!acikMi())try{history.pushState({vtYol:1},"")}catch(x){}}ust();devam();return true}
+// oto: sayfa açılırken. O anda yalnız listeden daha önce seçilmiş sokak yeniden sorulur; yalnız yazılmış sokak ziyaretçi bir şey yapınca gider
+function ac(oto){R=rotaKur();if(!R)return false;if(oto!==1||S.ah||S.bh)skTaze();durakYukle();clYukle();if(S.i>=R.ulke.length)S.i=0;acil=0;okYenile();ciz();if(!yd.open){yd.showModal();if(SRV)setTimeout(()=>grupTur(1),0);if(!acikMi())try{history.pushState({vtYol:1},"")}catch(x){}}ust();devam();return true}
 // kayıtlı yol yeniden açılınca sokak bellekte yoktur: ekran merkezden hesapla açılır, adres bulununca bir kez düzeltilir (ülke sırası değişiyorsa ilk ekrana dönmeden dokunulmaz)
 function skTaze(){if(!skIzin)return;const k=yolKim();skGeri().then(skAdres).then(c=>{if(!c||!R||yolKim()!==k)return;const y=rotaKur();if(!y||S.i&&y.ulke.map(x=>x.i).join()!==R.ulke.map(x=>x.i).join())return;R=y;if(S.i>=R.ulke.length)S.i=0;durakYukle();clYukle();if(yd.open&&!acil)ciz()})}
 const acikMi=()=>!!(history.state&&history.state.vtYol);
@@ -473,7 +474,7 @@ Promise.all(DOSYA.map((x,i)=>{const y=jAl(x);return i>3?y.catch(()=>null):y})).t
  {const q=oku("vt-rota"),g=oku("vt-gezi"),p=q&&q.sel?q.from:!S.pas&&g&&g.y&&g.y[0]&&g.y[0].p||"";if(p&&V.pl.indexOf(p)>=0&&p!==S.pas)S.pas=p;if(S.pas&&!(q&&q.sel))document.dispatchEvent(new CustomEvent("vt-pasaport-sec",{detail:S.pas}))}
  // kayıtlı yol ya da davet Kuzey Amerika'dan ise o bölge de şimdi iner
  if(bolgeNo(S.a)||bolgeNo(S.b)||/[#&][ab]=(US|CA|MX)(%40|%7C|@|\|)/i.test(String(window.vtDavet||""))){$("ym-yuk").hidden=false;await bolgeYukle(1).catch(()=>0)}
- const dv=grupBasla();if(bolgeNo(S.a)&&bolgeNo(S.b)&&BL[1].A)bolgeSec(1);form();$("ym-git").disabled=false;$("ym-yuk").hidden=true;Promise.resolve(karoYukle()).then(netBak).then(()=>{netYaz();if(dv)ac();else if(acikMi()&&!(S.git&&ac()))history.replaceState(null,"");
+ const dv=grupBasla();if(bolgeNo(S.a)&&bolgeNo(S.b)&&BL[1].A)bolgeSec(1);form();$("ym-git").disabled=false;$("ym-yuk").hidden=true;Promise.resolve(karoYukle()).then(netBak).then(()=>{netYaz();if(dv)ac(1);else if(acikMi()&&!(S.git&&ac(1)))history.replaceState(null,"");
   // çevrimiçiyken kayıtlı yolun dosyalarını tazele (günde bir)
   let g="";try{g=localStorage.getItem("vt-yol-net")||""}catch(x){}if(S.git&&hazir===2&&navigator.onLine!==false&&g!==yerelGun()){R=R||rotaKur();kaydet()}})
 }).catch(()=>{$("ym-yuk").textContent=U.hata});

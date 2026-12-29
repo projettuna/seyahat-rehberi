@@ -61,7 +61,7 @@ function suDurak(t){let en=null,ek=1e9;DK.c.forEach(s=>{delete s.g;if(!dkUy(s,t,
 function suEyalet(x){const l=eyaletler(x);if(!l.length)return null;const k=SU.p&&!SU.uz&&l.find(c=>EYS[c].h.some(h=>icinde(SU.p[0],SU.p[1],h)))||(SU.p&&!SU.uz?null:l[0]),q=k&&(EYM[k]||{});return q&&q.hiz?[EYS[k].ad,q.hiz]:null}
 const suYol=p=>"https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+p[1].toFixed(5)+"%2C"+p[0].toFixed(5);
 function suKoy(s,h){const n=SU.el.querySelector(s);if(n&&n.innerHTML!==h)n.innerHTML=h}
-function suYaz(){if(!SU||!R)return;suYer();
+function suYaz(){if(!SU||!R)return;suYer();suIzinGor();
  const bk=DK?suSinir():[],i=Math.min(R.ulke.length-1,bk.filter(k=>k<=SU.k+.05).length),c=R.ulke[i].i,sonU=i>=R.ulke.length-1,nx=sonU?null:R.ulke[i+1].i,q=u(c),m=moto();
  if(!DK&&!DKh&&navigator.onLine!==false)durakYukle();
  if(TRF&&trIzin)trTur();suTrfYaz();
@@ -91,6 +91,8 @@ function suHarita(){if(!SU||SU.m)return;const G=window.L,h=SU.el.querySelector("
  let bas=null;h.addEventListener("pointerdown",x=>{bas=x.isPrimary?[x.clientX,x.clientY]:null});h.addEventListener("pointermove",x=>{if(bas&&x.isPrimary&&SU&&SU.takip&&Math.hypot(x.clientX-bas[0],x.clientY-bas[1])>14){bas=null;SU.takip=0;SU.el.querySelector("[data-su=takip]").hidden=false;suOrta()}});
  h.addEventListener("pointerup",()=>{bas=null});
  if(window.ResizeObserver){SU.ro=new ResizeObserver(()=>{if(SU)suOrta()});SU.ro.observe(h)}if(KRT&&DS.hk)suKaro();suCiz();suOrta()}
+// internet yokken izin kutusu çizgiyi örtmez
+function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false}
 function suKaro(){if(!KRT||!SU||!SU.m||SU.karo)return;SU.karo=karoKat(suGece(),{tileSize:512,zoomOffset:-1}).addTo(SU.m);const kr=SU.el.querySelector(".su-kr");SU.karo.on("tileload",()=>{kr.hidden=false;SU&&SU.el.classList.remove("su-yokh")});SU.karo.on("tileerror",()=>{if(SU&&kr.hidden)SU.el.classList.add("su-yokh")});SU.el.classList.toggle("su-gunduz",!suGece())}
 // takipte harita gidiş yönüne döner, araba alttan üçte birdedir; döndürülen kare ekranın köşelerini de örtecek büyüklüktedir
 function suOrta(){if(!SU||!SU.m)return;const h=SU.el.querySelector(".su-h"),q=h.firstChild,w=h.clientWidth,y=h.clientHeight;if(!w||!y)return;const b=suBen(),izle=SU.takip&&SU.p&&!(SU.uz&&!DK),don=izle&&!SU.kuzey&&b&&b.a!==null&&b.a!==undefined;

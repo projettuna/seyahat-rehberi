@@ -64,6 +64,7 @@ jobs:
           kos node kaynak/test/gezi-harita-test.js
           kos node kaynak/test/yol-test.js
           kos node kaynak/test/yol-surus-test.js
+          MOTOR=webkit DILLER=tr,ar kos node kaynak/test/yol-surus-test.js   # sürüş ekranı iPhone (Safari motoru) ile
           kos node kaynak/test/yol-arama-test.js
           kos node kaynak/test/yol-mesafe-test.js
           kos node kaynak/test/yol-gecit-test.js

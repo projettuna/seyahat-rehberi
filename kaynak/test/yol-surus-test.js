@@ -1,6 +1,6 @@
 // Yoldayız sürüş ekranı (27.12.2026): 11 dil, sahte konumla İstanbul–Dedeağaç; sınıra kalan yol, hız sınırları, sıradaki duraklar, yoldan ayrılma, kapanış, internetsiz.
-// node kaynak/test/yol-surus-test.js   DILLER=tr,ar ile bölünür; canlı: BASE=https://verotrip.com. Harita karosu istekleri dışarı çıkmaz.
-const {chromium} = require("playwright"), {karo} = require("./yol-ortak.js"), http = require("http"), fs = require("fs"), path = require("path");
+// node kaynak/test/yol-surus-test.js   (iPhone motoru: MOTOR=webkit) DILLER=tr,ar ile bölünür; canlı: BASE=https://verotrip.com. Harita karosu istekleri dışarı çıkmaz.
+const pw = require("playwright"), {karo} = require("./yol-ortak.js"), http = require("http"), fs = require("fs"), path = require("path");
 const KOK = path.resolve(__dirname, "../.."), DILLER = (process.env.DILLER || "tr,en,de,fr,nl,es,it,ru,ar,zh,ja").split(","), hata = [];
 const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json"};
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
@@ -9,7 +9,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     a.writeHead(200, {"content-type":TUR[f.split(".").pop()] || "application/octet-stream", "cache-control":"no-store"});
     // sahte konum için yolun gerçek noktaları sayfadan okunur
     if (f.endsWith(".html")) a.end(fs.readFileSync(f, "utf8").replace(/;? *upgrade-insecure-requests;?/g, "").replace("function suYer(){", "window.__dk=()=>DK&&{p:DK.p,km:DK.km};function suYer(){")); else fs.createReadStream(f).pipe(a); });
-  await new Promise(r => s.listen(0, r)); const BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await karo(await chromium.launch(), PNG);
+  await new Promise(r => s.listen(0, r)); const BASE = process.env.BASE || "http://localhost:" + s.address().port, b = await karo(await pw[process.env.MOTOR || "chromium"].launch(), PNG);
   const kanca = h => h.replace("function suYer(){", "window.__dk=()=>DK&&{p:DK.p,km:DK.km};function suYer(){");
   const dil = async (L, w, h) => { const ek = m => hata.push(L + " " + w + "x" + h + ": " + m), c = await b.newContext({viewport:{width:w, height:h}, isMobile:true, hasTouch:true, locale:L, serviceWorkers:"block", permissions:["geolocation"], geolocation:{latitude:0, longitude:0, accuracy:5000}}), p = await c.newPage(), kr = [];
     if (process.env.BASE) await c.route(BASE + "/*/road-trip/", async r => { const y = await r.fetch(); await r.fulfill({response:y, body:kanca(await y.text())}); });
@@ -24,7 +24,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await git(238); await bekle(() => !document.querySelector("#y-sur .su-d").textContent && /11/.test(document.querySelector("#y-sur .su-buyuk b").textContent.replace(/[١]/g, "1")) || document.documentElement.lang === "ar" && !document.querySelector("#y-sur .su-d").textContent);
       const hiz = await p.$$eval("#y-sur .su-hiz i", l => l.length); if (hiz !== 4) ek("Türkiye'de " + hiz + " hız levhası"); if ((await p.$$("#y-sur .su-dur>a")).length !== 3) ek("sıradaki üç durak yok " + await yazi(".su-dur"));
       if (await p.locator("#y-sur .leaflet-tile").count()) ek("izinsiz sürüş haritası görseli"); if (await p.locator("#y-sur .su-h path").count() < 2) ek("yol çizgisi yok"); if (!(await p.$("#y-sur .su-ben"))) ek("konum işareti yok");
-      const t = await p.evaluate(() => { const e = document.getElementById("y-sur"), o = [], g = e.querySelector(".su-bil"); if (e.scrollWidth > e.clientWidth || g.scrollWidth > g.clientWidth) o.push("yana taşıyor"); if (e.querySelector(".su-h").getBoundingClientRect().height < 160) o.push("harita çok küçük"); if (/undefined|NaN|\{\w+\}/.test(e.innerText)) o.push("bozuk metin " + e.innerText.slice(0, 200)); return o; }); t.forEach(ek);
+      const t = await p.evaluate(() => { const e = document.getElementById("y-sur"), o = [], g = e.querySelector(".su-bil"); if (e.scrollWidth > e.clientWidth || g.scrollWidth > g.clientWidth) o.push("yana taşıyor"); if (e.querySelector(".su-h").getBoundingClientRect().height < 160) o.push("harita çok küçük"); if (innerHeight > innerWidth && e.querySelector("[data-su=more]").getBoundingClientRect().bottom > innerHeight + 1) o.push("ayrıntılar düğmesi ekran dışında"); if (/undefined|NaN|\{\w+\}/.test(e.innerText)) o.push("bozuk metin " + e.innerText.slice(0, 200)); return o; }); t.forEach(ek);
       const once0 = kr.length; if (once0 && await p.$("#y-sur .su-izin")) ek("izin verilmeden harita istendi"); await p.click("[data-su=hk]"); await bekle(() => document.querySelector("#y-sur .leaflet-tile")); if (kr.length <= once0) ek("izinden sonra harita istenmedi");
       if (await p.$("#y-sur .su-izin") || !(await p.isVisible("#y-sur .su-kr"))) ek("izinden sonra kaynak yazısı yok");
       // gidiş yönü yukarı: harita döner; pusula kuzeyi yukarı alır
@@ -46,6 +46,6 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await p.click("[data-su=ac]"); await p.click("[data-su=acil]"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.$(".y-no"))) ek("acil ekranı açılmadı");
     } catch (e) { ek(e.message.split("\n").slice(0, 2).join(" ")); } await c.close(); };
   for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(L => dil(L, 390, 844)));
-  await dil("de", 360, 640); await dil("ru", 844, 390);
+  await dil("de", 360, 640); await dil("ru", 844, 390); await dil("tr", 390, 664);
   await b.close(); s.close(); console.log(hata.length ? "Sürüş ekranı testi: " + hata.length + " hata\n- " + hata.join("\n- ") : "Sürüş ekranı testi temiz (" + DILLER.length + " dil)"); process.exit(hata.length ? 1 : 0);
 })();

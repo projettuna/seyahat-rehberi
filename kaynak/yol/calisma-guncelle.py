@@ -9,6 +9,7 @@ Hesap isteyenler (anahtar GitHub gizli değerinde; dosyaları depoda durmaz, yay
 AT  ASFINAG, content.asfinag.at (CC BY 4.0 + ek şartlar: kaynak yazılır, sınır ve yasak metni değiştirilemez, bu yüzden hız sınırı yazılmaz; yalnız otoyol ve hızlı yol)   YOL_AT_ADRES
 SE  Trafikverket, api.trafikinfo.trafikverket.se (CC0; "Suspended" = etkin değil, alınmaz)   YOL_SE_KEY
 LV  Latvijas Valsts ceļi, transportdata.gov.lv (CC0; yol numarası vermez)   YOL_LV_CALISMA_KEY, YOL_LV_KAPANIS_KEY (sıraları önemsiz, ikisi de okunur)
+SI  NAP SI, b2b.nap.si (CC BY-SA 4.0: SI.json de aynı lisansla sunulur; kullanıcı adı aşağıda, şifre gizli değerde)   YOL_SI_SIFRE
 Yazılan kayıt: [yol, yer, tür, süreler, orta nokta, kenarlar, ek]
   tür 1 çalışma (yol açık), 2 yol kapalı, 3 bir gidiş yönü kapalı
   süreler [[başlangıç, bitiş]] ülkenin yerel saatiyle; bitiş "" = bildirilmemiş; haftalık tekrar [ilk gün, son gün, saat, saat, "35"] (1 = pazartesi)
@@ -17,18 +18,19 @@ Yazılan kayıt: [yol, yer, tür, süreler, orta nokta, kenarlar, ek]
 Yalnız yol ağımızın (veri/yol/durak/y-*.json) üstündeki kayıtlar yazılır; rampa ve yalnız kamyonu ilgilendiren kayıtlar atlanır.
 Kaynak okunamazsa ya da kayıt sayısı birden çok düşerse o ülkenin eski dosyası kalır (dosyadaki tarih ekranda görünür), çıkış 1 olur.
 Kullanım: python3 kaynak/yol/calisma-guncelle.py [ISO …] [--ham klasör]   (--ham: inen dosyaları saklar, varsa oradan okur)"""
-import concurrent.futures, datetime as Z, glob, gzip, json, math, os, re, sys, time, urllib.request, zoneinfo
+import concurrent.futures, datetime as Z, glob, gzip, json, math, os, re, sys, time, urllib.parse, urllib.request, zoneinfo
 import xml.etree.ElementTree as ET
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."); H = KOK + "/veri/yol/calisma"; SIMDI = Z.datetime.now(Z.timezone.utc)
 A = sys.argv[1:]; HAM = A[A.index("--ham") + 1] if "--ham" in A else None; IST = [x for x in A if re.fullmatch("[A-Z]{2}", x)]
 UFUK = 400  # gün: daha ilerisi yazılmaz
 YER_TUTUCU = str(SIMDI.year + 10)
-SAAT = {"DE": "Europe/Berlin", "FR": "Europe/Paris", "NL": "Europe/Amsterdam", "LU": "Europe/Luxembourg", "FI": "Europe/Helsinki", "ES": "Europe/Madrid", "AT": "Europe/Vienna", "SE": "Europe/Stockholm", "LV": "Europe/Riga"}
+SAAT = {"DE": "Europe/Berlin", "FR": "Europe/Paris", "NL": "Europe/Amsterdam", "LU": "Europe/Luxembourg", "FI": "Europe/Helsinki", "ES": "Europe/Madrid", "AT": "Europe/Vienna", "SE": "Europe/Stockholm", "LV": "Europe/Riga", "SI": "Europe/Ljubljana"}
 KAYNAK = {"DE": ["Autobahn GmbH des Bundes", "https://www.autobahn.de/"], "FR": ["Bison Futé, DIR (Licence Ouverte 2.0)", "https://www.bison-fute.gouv.fr/"],
           "NL": ["NDW (CC0)", "https://opendata.ndw.nu/"], "LU": ["CITA (CC0)", "https://www.cita.lu/"],
           "FI": ["Fintraffic / digitraffic.fi (CC BY 4.0)", "https://www.digitraffic.fi/en/road-traffic/"], "ES": ["DGT", "https://nap.dgt.es/"],
-          "AT": ["ASFINAG (CC BY 4.0)", "https://www.asfinag.at/"], "SE": ["Trafikverket (CC0)", "https://www.trafikverket.se/"], "LV": ["Latvijas Valsts ceļi (CC0)", "https://lvceli.lv/"]}
-ANAHTAR = {"AT": ["YOL_AT_ADRES"], "SE": ["YOL_SE_KEY"], "LV": ["YOL_LV_CALISMA_KEY", "YOL_LV_KAPANIS_KEY"]}
+          "AT": ["ASFINAG (CC BY 4.0)", "https://www.asfinag.at/"], "SE": ["Trafikverket (CC0)", "https://www.trafikverket.se/"], "LV": ["Latvijas Valsts ceļi (CC0)", "https://lvceli.lv/"],
+          "SI": ["NAP SI, nap.si (CC BY-SA 4.0)", "https://nap.si/"]}
+ANAHTAR = {"AT": ["YOL_AT_ADRES"], "SE": ["YOL_SE_KEY"], "LV": ["YOL_LV_CALISMA_KEY", "YOL_LV_KAPANIS_KEY"], "SI": ["YOL_SI_SIFRE"]}
 anahtar = lambda ad: os.environ.get(ad, "").strip()
 
 
@@ -239,10 +241,34 @@ def lv():
     return o
 
 
-OKU = {"DE": de, "AT": at, "SE": se, "LV": lv, "FI": fi, "FR": lambda: datex(al("https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml"), "FR"),
+# ---------- Slovenya: DATEX II v3; kayıtların çoğu tek noktadır. Kullanıcı adı gizli değildir (kayıtlı adres), şifre gizli değerde ----------
+SI_KULLANICI = "hello@verotrip.com"
+def si_al(kume):
+    y = HAM and f"{HAM}/si-{kume}"
+    if y and os.path.exists(y): return open(y, "rb").read()
+    v = urllib.parse.urlencode({"grant_type": "password", "username": SI_KULLANICI, "password": anahtar("YOL_SI_SIFRE")}).encode()
+    t = json.loads(al("https://b2b.nap.si/uc/user/token", {"Content-Type": "application/x-www-form-urlencoded"}, v, "si-token", 3))["access_token"]
+    if HAM and os.path.exists(f"{HAM}/si-token"): os.remove(f"{HAM}/si-token")
+    return al("https://b2b.nap.si/data/" + kume, {"Authorization": "bearer " + t}, ad="si-" + kume, dene=3)
+def si():
+    o = []
+    for r in hepsi(ET.fromstring(si_al("b2b.roadworks.datexii33")), "situationRecord"):
+        t = tipi(r); y = ilk(r, "roadOrCarriagewayOrLaneManagementType"); tur = KAPA.get(y) or (1 if t in ("MaintenanceWorks", "ConstructionWorks") or y in CALIS else 0)
+        if not tur or ilk(r, "validityStatus") == "suspended" or any(x.text == "slipRoad" for x in hepsi(r, "openlrFormOfWay")): continue  # rampa kaydı yazılmaz
+        if ilk(r, "capacityRemaining") == "0": tur = 2
+        n = noktalar(r) if hepsi(r, "posList") else [(float(ilk(x, "latitude")), float(ilk(x, "longitude"))) for x in hepsi(r, "coordinatesForDisplay")[:1]]
+        if not n or not ilk(r, "overallStartTime"): continue
+        if not all(45 < p[0] < 47.1 and 13 < p[1] < 16.8 for p in n): raise ValueError("konum Slovenya dışında")
+        yol = next((v.text for x in hepsi(r, "roadName") for v in hepsi(x, "value") if v.text and re.fullmatch(r"[AH]\d+|[GR]\d-\d+", v.text.strip())), "")  # "R2", "G1" yol sınıfıdır, numara değil
+        yer = next((v.text for x in hepsi(r, "locationDescription") for v in hepsi(x, "value") if v.get("lang", "sl") == "sl" and v.text), "")
+        o.append((yol.strip(), yer, tur, sureler(r, "SI"), n, {}))
+    return o
+
+
+OKU = {"DE": de, "AT": at, "SE": se, "LV": lv, "SI": si, "FI": fi, "FR": lambda: datex(al("https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml"), "FR"),
        "NL": lambda: datex(al("https://opendata.ndw.nu/planningsfeed_wegwerkzaamheden_en_evenementen.xml.gz"), "NL"), "LU": lambda: datex(al("https://cita.lu/info_trafic/datex/situationrecord36"), "LU"),
        "ES": lambda: datex(al("https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml"), "ES")}
-EN_AZ = {"DE": 400, "FR": 15, "NL": 100, "LU": 1, "FI": 40, "ES": 60, "AT": 50, "SE": 200, "LV": 3}
+EN_AZ = {"DE": 400, "FR": 15, "NL": 100, "LU": 1, "FI": 40, "ES": 60, "AT": 50, "SE": 200, "LV": 3, "SI": 30}
 # ---------- yol ağının gerçek çizgileri: 0,01 derecelik karelerde parçalar (kenar sırası ve kenardaki yeriyle) ----------
 # kasaba yollarının (veri/yol/yan) çizgileri n-*.json'dadır, sırası "kare:sıra" yazılır; çok yer tuttuğu için yalnız kayıtların geçtiği kareleri okunur
 AG = {}; BOY = {}; KASABA = {}
@@ -286,7 +312,7 @@ def ornek(n, k):
         h = m[-1] * q / (k - 1); i = next((i for i in range(1, len(m)) if m[i] >= h - 1e-9), len(m) - 1); t = (h - m[i - 1]) / (m[i] - m[i - 1] or 1); o.append(tuple(n[i - 1][z] + (n[i][z] - n[i - 1][z]) * t for z in (0, 1)))
     return o
 def agda(n, iso):  # kesimin üstünde olduğu kenarlar [sıra, baş, son, …] ya da []
-    esik = {"NL": 45, "SE": 45, "LV": 45}.get(iso, 120)
+    esik = {"NL": 45, "SE": 45, "LV": 45, "SI": 45}.get(iso, 120)
     if iso == "NL" and boy(n) < 200: return []  # kısa sokak kapanışı kavşakta ana yola değer
     s = [yakin(p) for p in ornek(n, 9)]; var = [q for q in s if q and min(m for m, _ in q.values()) <= esik]
     if len(var) < math.ceil(len(s) * .85): return []

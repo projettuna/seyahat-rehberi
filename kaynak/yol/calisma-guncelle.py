@@ -259,9 +259,10 @@ def si():
         n = noktalar(r) if hepsi(r, "posList") else [(float(ilk(x, "latitude")), float(ilk(x, "longitude"))) for x in hepsi(r, "coordinatesForDisplay")[:1]]
         if not n or not ilk(r, "overallStartTime"): continue
         if not all(45 < p[0] < 47.1 and 13 < p[1] < 16.8 for p in n): raise ValueError("konum Slovenya dışında")
-        yol = next((v.text for x in hepsi(r, "roadName") for v in hepsi(x, "value") if v.text and re.fullmatch(r"[AH]\d+|[GR]\d-\d+", v.text.strip())), "")  # "R2", "G1" yol sınıfıdır, numara değil
-        yer = next((v.text for x in hepsi(r, "locationDescription") for v in hepsi(x, "value") if v.get("lang", "sl") == "sl" and v.text), "")
-        o.append((yol.strip(), yer, tur, sureler(r, "SI"), n, {}))
+        yer = next((v.text.strip() for x in hepsi(r, "locationDescription") for v in hepsi(x, "value") if v.get("lang") == "sl" and v.text), ""); yol = ""
+        # tam yol numarası yer adının başında gelir ("R1-201, …", "A1-E61, E70, …"); roadName çoğunlukla yalnız yol sınıfıdır ("R1") ve yazılmaz
+        if m := re.match(r"(?:([AH]\d+)(?:-E\d+)?(?:, E\d+)*|([GR]\d-\d+)), *(.+)$", yer): yol, yer = m[1] or m[2], m[3]
+        o.append((yol, yer, tur, sureler(r, "SI"), n, {}))
     return o
 
 

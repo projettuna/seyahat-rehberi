@@ -1,7 +1,7 @@
 /* Sokak önerisi ve sokaktan başlayan mesafe (sayfa.js'in içine gömülür; SOK kapalıysa hiçbiri görünmez, hiçbir istek gitmez).
-   İstek yalnız ziyaretçi açtıysa gider: yazılan sokak ve seçilen yerin merkezi sunucumuza, oradan TomTom'a. TomTom şartı (11.4) yanıtı saklamayı
+   Öneriler açık gelir (Tuna, 29.12.2026); "Kapat" diyenin seçimi "0" olarak durur. İstek yalnız ziyaretçi yazınca ya da yolu kendi açınca gider, sayfa açılınca değil: yazılan sokak ve seçilen yerin merkezi sunucumuza, oradan TomTom'a. TomTom şartı (11.4) yanıtı saklamayı
    yasaklar: bulunan ad ve koordinat yalnız bellekte durur, kayıtlı yola (vt-yol) ziyaretçinin kendi yazdığı metin geçer. */
-let skIzin=0,skHata=0;try{skIzin=SOK&&localStorage.getItem("vt-yol-sokak")==="1"?1:0}catch(x){}
+let skIzin=0,skHata=0;try{skIzin=SOK&&localStorage.getItem("vt-yol-sokak")!=="0"?1:0}catch(x){skIzin=SOK?1:0}
 const skSec={a:null,b:null},skYer={};
 // ekranda görünen sokak: öneriden seçildiyse seçilen ad, değilse yazılan
 const skSecili=al=>{const s=skSec[al];return skIzin&&s&&s.y===S[al]&&s.t===S[al+"s"]?s:null},sokAd=al=>{const s=skSecili(al);return s?s.ad:S[al+"s"]};
@@ -25,10 +25,12 @@ function skBag(s,g){if(bolgeNo(s.anahtar)!==bNo)return{ad:String(g.ad||""),t:g.t
 const skN=(al,s)=>{const y=skBul(al,s);return y&&y.n>=0?y.n:s.n};
 const skNot=(al,s)=>{const y=skBul(al,s);return y?`<dd class="y-sk">${e(y.yok?d(y.cok?U.s_cok:U.s_yok,{a:sokAd(al),y:s.ad}):d(y.t||!/\d/.test(sokAd(al))?U.s_bul:U.s_sok,{a:y.ad}))}</dd>`:""};
 const skKredi=()=>skBul("a",R.a)||skBul("b",R.b)?`<p class="y-lead y-kuc" dir="ltr">©TomTom, ©OpenStreetMap</p>`:"";
-function skKutu(){const y=$("ym-sk");if(!y)return;y.hidden=!S.a&&!S.b&&!skGor;$("ym-ska").hidden=!!skIzin;$("ym-skk").hidden=!skIzin;$("ym-son").textContent=skIzin?U.s_son:y.dataset.son;skDur()}
+function skKutu(){const y=$("ym-sk");if(!y)return;$("ym-ska").hidden=!!skIzin;$("ym-skk").hidden=!skIzin;$("ym-son").textContent=skIzin?U.s_son:y.dataset.son;skDur()}
 function skBasla(){const y=$("ym-sk");if(!y)return;y.dataset.son=$("ym-son").textContent;
+ $("ym-skko").onclick=function(){const k=$("ym-skm");k.hidden=!k.hidden;this.setAttribute("aria-expanded",String(!k.hidden))};
  $("ym-skac").onclick=()=>{skIzin=1;skHata=0;try{localStorage.setItem("vt-yol-sokak","1")}catch(x){}skKutu();const g=skGor||$(S.a?"ym-a":"ym-b"),v=g.value;g.focus();g.value=v;if(skGor)g.dispatchEvent(new Event("input"))};
- $("ym-skkap").onclick=()=>{skIzin=0;skSec.a=skSec.b=null;["a","b"].forEach(skUnut);sakla();Object.keys(skYer).forEach(k=>delete skYer[k]);try{localStorage.removeItem("vt-yol-sokak")}catch(x){}["a","b"].forEach(k=>{if(S[k])$("ym-"+k)._yaz()});skKutu();$("ym-skac").focus()}}
+ $("ym-skkap").onclick=()=>{skIzin=0;skSec.a=skSec.b=null;["a","b"].forEach(skUnut);sakla();Object.keys(skYer).forEach(k=>delete skYer[k]);try{localStorage.setItem("vt-yol-sokak","0")}catch(x){}["a","b"].forEach(k=>{if(S[k])$("ym-"+k)._yaz()});skKutu();$("ym-skac").focus()};
+ skKutu()}
 // kutudaki yazıdan TomTom'a gidecek sorgu: içinde ilçe ya da şehir geçiyorsa sokak o yerin çevresinde aranır, geçmiyorsa yazılanın tamamı sorulur
 let skGor=null;const skBek={a:null,b:null};
 function skSorgu(v){const q=v.replace(/\s+/g," ").trim().slice(0,160),x=yerAra(q).find(x=>x.so.length>2&&x.c>18&&(x.p.s||x.p.b>2||x.c>90)),s=x&&(x.p.s||sBul(x.a));return s&&/^[A-Z]{2}$/.test(s.u)?{q:x.so,s:s}:{q:q,s:null}}

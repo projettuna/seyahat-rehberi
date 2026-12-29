@@ -17,10 +17,10 @@ assert all(len(v) == len(_K) for v in _M.values()), {l: len(v) for l, v in _M.it
 U = {l: dict(zip(_K, v)) for l, v in _M.items()}
 
 # İlk ekrandaki "sunucumuza ne zaman veri gider" cümlesine eklenen parça: eski → yeni (sokak_metin.GIZ üstünde)
-_G = {"tr": ("ya da sokak önerilerini açarsanız", "sokak önerilerini açarsanız ya da şarjda boş yere bakarsanız"), "en": (" or turn on street suggestions", ", turn on street suggestions or check for free chargers"), "de": (" oder Straßenvorschläge einschalten", ", Straßenvorschläge einschalten oder nach freien Ladepunkten sehen"),
- "fr": (" ou activez les suggestions de rues", ", activez les suggestions de rues ou vérifiez les bornes libres"), "nl": (" of straatsuggesties aanzet", ", straatsuggesties aanzet of naar vrije laadpunten kijkt"), "es": (" o activa las sugerencias de calles", ", activa las sugerencias de calles o mira si hay cargadores libres"),
- "it": (" o attivate i suggerimenti per le vie", ", attivate i suggerimenti per le vie o controllate i punti di ricarica liberi"), "ru": (" или включаете подсказки улиц", ", включаете подсказки улиц или проверяете свободные зарядки"), "ar": ("أو شغّلت اقتراحات الشوارع", "أو شغّلت اقتراحات الشوارع أو تحققت من أماكن الشحن الشاغرة"),
- "zh": ("或开启街道建议时", "、开启街道建议或查看空闲充电桩时"), "ja": ("通りの候補をオンにする場合", "通りの候補をオンにする、充電の空きを確認する場合")}
+_G = {"tr": ("ya da sokak önerisi kullanırsanız", "sokak önerisi kullanırsanız ya da şarjda boş yere bakarsanız"), "en": (" or use street suggestions", ", use street suggestions or check for free chargers"), "de": (" oder Straßenvorschläge nutzen", ", Straßenvorschläge nutzen oder nach freien Ladepunkten sehen"),
+ "fr": (" ou utilisez les suggestions de rues", ", utilisez les suggestions de rues ou vérifiez les bornes libres"), "nl": (" of straatsuggesties gebruikt", ", straatsuggesties gebruikt of naar vrije laadpunten kijkt"), "es": (" o usa las sugerencias de calles", ", usa las sugerencias de calles o mira si hay cargadores libres"),
+ "it": (" o usate i suggerimenti per le vie", ", usate i suggerimenti per le vie o controllate i punti di ricarica liberi"), "ru": (" или пользуетесь подсказками улиц", ", пользуетесь подсказками улиц или проверяете свободные зарядки"), "ar": ("أو استخدمت اقتراحات الشوارع", "أو استخدمت اقتراحات الشوارع أو تحققت من أماكن الشحن الشاغرة"),
+ "zh": ("或使用街道建议时", "、使用街道建议或查看空闲充电桩时"), "ja": ("通りの候補を使う場合", "通りの候補を使う、充電の空きを確認する場合")}
 def giz(l, m):
     a, b = _G[l]; assert m.count(a) == 1, (l, a)
     return m.replace(', kendi sürenizi ölçerseniz ' + a, ', kendi sürenizi ölçerseniz, ' + b) if l == 'tr' else m.replace(a, b)
@@ -56,17 +56,17 @@ IKI = {"tr": ("Bu iki özellik", "Arkadaş grubu ve sınırda bekleme ölçümü
 
 # Canlı trafik de açıkken (trafik_metin.py) aynı üç cümlede sokak önerilerinden sonra o da sayılır: 9. bölüm başlığı, 5. bölüm cümlesi, ilk ekran satırı
 _T = {
-  'tr': (('sokak önerileri ve', 'sokak önerileri, canlı trafik ve'), ('sokak önerileri ve', 'sokak önerileri, canlı trafik ve'), ('sokak önerilerini açarsanız', 'sokak önerilerini veya canlı trafiği açarsanız')),
-  'en': (('street suggestions and', 'street suggestions, live traffic and'), ('street suggestions and', 'street suggestions, live traffic and'), ('turn on street suggestions or', 'turn on street suggestions or live traffic, or')),
-  'de': (('Straßenvorschläge und', 'Straßenvorschläge, Live-Verkehr und'), ('die Straßenvorschläge und', 'die Straßenvorschläge, der Live-Verkehr und'), ('Straßenvorschläge einschalten', 'Straßenvorschläge oder den Live-Verkehr einschalten')),
-  'fr': (('suggestions de rues et', 'suggestions de rues, trafic en direct et'), ('les suggestions de rues et', 'les suggestions de rues, le trafic en direct et'), ('activez les suggestions de rues ou', 'activez les suggestions de rues ou le trafic en direct, ou')),
-  'nl': (('straatsuggesties en', 'straatsuggesties, live verkeer en'), ('de straatsuggesties en', 'de straatsuggesties, het live verkeer en'), ('straatsuggesties aanzet', 'straatsuggesties of live verkeer aanzet')),
-  'es': (('sugerencias de calles y', 'sugerencias de calles, tráfico en directo y'), ('las sugerencias de calles y', 'las sugerencias de calles, el tráfico en directo y'), ('activa las sugerencias de calles o', 'activa las sugerencias de calles o el tráfico en directo, o')),
-  'it': (('suggerimenti per le vie e', 'suggerimenti per le vie, traffico in tempo reale e'), ('i suggerimenti per le vie e', 'i suggerimenti per le vie, il traffico in tempo reale e'), ('attivate i suggerimenti per le vie o', 'attivate i suggerimenti per le vie o il traffico in tempo reale, o')),
-  'ru': (('подсказки улиц и', 'подсказки улиц, пробки и'), ('подсказки улиц и', 'подсказки улиц, показ пробок и'), ('включаете подсказки улиц или', 'включаете подсказки улиц либо показ пробок, или')),
-  'ar': (('واقتراحات الشوارع', 'واقتراحات الشوارع وحركة المرور'), ('واقتراحات الشوارع', 'واقتراحات الشوارع وحركة المرور'), ('شغّلت اقتراحات الشوارع', 'شغّلت اقتراحات الشوارع أو حركة المرور')),
-  'zh': (('街道建议与', '街道建议、实时路况与'), ('街道建议和', '街道建议、实时路况和'), ('开启街道建议或', '开启街道建议或实时路况，或')),
-  'ja': (('通りの候補、', '通りの候補、交通状況、'), ('通りの候補、', '通りの候補、交通状況、'), ('通りの候補をオンにする', '通りの候補や交通状況をオンにする')),
+  'tr': (('sokak önerileri ve', 'sokak önerileri, canlı trafik ve'), ('sokak önerileri ve', 'sokak önerileri, canlı trafik ve'), ('sokak önerisi kullanırsanız', 'sokak önerisi kullanırsanız, canlı trafiği açarsanız')),
+  'en': (('street suggestions and', 'street suggestions, live traffic and'), ('street suggestions and', 'street suggestions, live traffic and'), ('use street suggestions or', 'use street suggestions, turn on live traffic or')),
+  'de': (('Straßenvorschläge und', 'Straßenvorschläge, Live-Verkehr und'), ('die Straßenvorschläge und', 'die Straßenvorschläge, der Live-Verkehr und'), ('Straßenvorschläge nutzen', 'Straßenvorschläge nutzen, den Live-Verkehr einschalten')),
+  'fr': (('suggestions de rues et', 'suggestions de rues, trafic en direct et'), ('les suggestions de rues et', 'les suggestions de rues, le trafic en direct et'), ('utilisez les suggestions de rues ou', 'utilisez les suggestions de rues, activez le trafic en direct ou')),
+  'nl': (('straatsuggesties en', 'straatsuggesties, live verkeer en'), ('de straatsuggesties en', 'de straatsuggesties, het live verkeer en'), ('straatsuggesties gebruikt', 'straatsuggesties gebruikt, live verkeer aanzet')),
+  'es': (('sugerencias de calles y', 'sugerencias de calles, tráfico en directo y'), ('las sugerencias de calles y', 'las sugerencias de calles, el tráfico en directo y'), ('usa las sugerencias de calles o', 'usa las sugerencias de calles, activa el tráfico en directo o')),
+  'it': (('suggerimenti per le vie e', 'suggerimenti per le vie, traffico in tempo reale e'), ('i suggerimenti per le vie e', 'i suggerimenti per le vie, il traffico in tempo reale e'), ('usate i suggerimenti per le vie o', 'usate i suggerimenti per le vie, attivate il traffico in tempo reale o')),
+  'ru': (('подсказки улиц и', 'подсказки улиц, пробки и'), ('подсказки улиц и', 'подсказки улиц, показ пробок и'), ('пользуетесь подсказками улиц или', 'пользуетесь подсказками улиц, включаете показ пробок или')),
+  'ar': (('واقتراحات الشوارع', 'واقتراحات الشوارع وحركة المرور'), ('واقتراحات الشوارع', 'واقتراحات الشوارع وحركة المرور'), ('استخدمت اقتراحات الشوارع', 'استخدمت اقتراحات الشوارع أو شغّلت حركة المرور')),
+  'zh': (('街道建议与', '街道建议、实时路况与'), ('街道建议和', '街道建议、实时路况和'), ('使用街道建议或', '使用街道建议、开启实时路况或')),
+  'ja': (('通りの候補、', '通りの候補、交通状況、'), ('通りの候補、', '通りの候補、交通状況、'), ('通りの候補を使う', '通りの候補を使う、交通状況をオンにする')),
 }
 def trafikli(l, i, m):
     a, b = _T[l][i]; assert m.count(a) == 1, (l, i, a)

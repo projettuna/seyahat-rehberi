@@ -29,7 +29,9 @@ const yilSon=()=>{const t=yerelGun();return(+t.slice(0,4)+1)+t.slice(4)};
 const tarihOk=t=>/^\d{4}-\d\d-\d\d$/.test(t||"")&&t>=yerelGun()&&t<=yilSon();
 if(!tarihOk(S.tarih))S.tarih=yerelGun();
 let acil=0,yer=null,yerHata="",kayitYok=0,hazir=0;
-const sakla=()=>{try{localStorage.setItem("vt-yol",JSON.stringify(S))}catch(x){kayitYok=1}};
+// sürüş ekranında "Konumumdan yol çiz" ile başlangıç bulunulan nokta olur; bu nokta cihaza yazılmaz, davet bağlantısına da girmez: ikisinde de girilen başlangıç kalır
+let suAsil=null;const sAsil=()=>suAsil&&S.a===suAsil.yeni?Object.assign({},S,suAsil.eski):S;
+const sakla=()=>{try{localStorage.setItem("vt-yol",JSON.stringify(sAsil()))}catch(x){kayitYok=1}};
 const moto=()=>S.arac==="m",tuk=()=>moto()?S.tukM:S.tuk,plaka=()=>S.pl||S.pas,ehl=()=>S.eh||S.pas;
 const bay=(c,k)=>c==="KKTC"||!c?"":`<img class="${k||"y-by"}" src="/bayrak/${c.toLowerCase()}.svg" alt="">`;
 const u=c=>ATL&&c==="PT"?ptAda():V.u[c]||{};

@@ -44,6 +44,12 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       // geri tuşu ve Esc yalnız sürüş ekranını kapatır
       await p.goBack(); await p.waitForTimeout(300); if (await p.$("#y-sur") || !(await p.$("#y-tb"))) ek("geri tuşu yol ekranına dönmedi"); await p.click("[data-su=ac]"); await p.keyboard.press("Escape"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.evaluate(() => document.getElementById("yd").open))) ek("Esc yalnız sürüş ekranını kapatmadı");
       await p.click("[data-su=ac]"); await p.click("[data-su=acil]"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.$(".y-no"))) ek("acil ekranı açılmadı");
+      // yoldan uzaktayken "Konumumdan yol çiz": başlangıç bulunulan yer olur, cihaza girilen başlangıç yazılı kalır
+      await c.setGeolocation({latitude:41.25, longitude:28.75, accuracy:10}); await p.click('[data-a="kapa"]'); await p.click("[data-su=ac]"); await p.waitForSelector("#y-sur .su-sec:not([hidden]) [data-su=buradan]", {timeout:30000});
+      const bas = await yazi("header small"); await p.click("[data-su=buradan]"); await p.waitForFunction(x => { const n = document.querySelector("#y-sur header small"), d = window.__dk(); return n.textContent !== x && d && document.querySelector("#y-sur .su-hiz>div>div") && document.querySelector("#y-sur .su-sec").hidden; }, bas, {timeout:30000});
+      if ((await p.evaluate(() => JSON.parse(localStorage.getItem("vt-yol")).a)) !== "TR|Istanbul") ek("bulunulan yer cihaza başlangıç diye yazıldı");
+      // uzaklaşınca yine sorulur; yolda kalmak seçilince düğmeler kapanır ve yol değişmez
+      const yeni = await yazi("header small"); await c.setGeolocation({latitude:41.7, longitude:27.0, accuracy:10}); await p.click("#y-sur .su-sec:not([hidden]) [data-su=kalsin]"); if (await p.isVisible("#y-sur .su-sec")) ek("kalınca seçim düğmeleri kapanmadı"); if ((await yazi("header small")) !== yeni) ek("kalınca yol değişti");
     } catch (e) { ek(e.message.split("\n").slice(0, 2).join(" ")); } await c.close(); };
   for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(L => dil(L, 390, 844)));
   await dil("de", 360, 640); await dil("ru", 844, 390); await dil("tr", 390, 664);

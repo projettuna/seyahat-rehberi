@@ -326,13 +326,16 @@ function secTrfKutu(){if(!SURE||!SEC.l.length)return"";if(!sureIzin())return`<di
  return`<p class="y-kuc" role="status">${SEC.l.every(q=>q.yok)?e(U.sr_yok):SEC.l.some(q=>!q.t&&!q.yok)?e(U.sr_bek):""}</p><p class="y-kuc" dir="ltr">${TTKR}</p><button type="button" class="y-btn" data-a="sure-kap">${e(U.sr_kap)}</button>`}
 const secSure=m=>m<60?birim(m,"minute"):birim(Math.floor(m/60),"hour")+(m%60?" "+birim(m%60,"minute"):"");
 function secKutu(){const acik=SEC&&SEC.k===secKim(),sv=S.sec&&S.sec.b===S.b?S.sec.v:"";
- if(!acik)return`<button type="button" class="y-btn" data-a="sec">${e(U.rs_btn)}</button>`;
+ if(!acik){secIste();return`<div class="y-box y-secim"><b>${e(U.rs_bas)}</b><p role="status">${e(U.rs_hesap)}</p></div>`}
  const su=sBul(S.a).u,ad_=q=>q.v===""?U.rs_hizli:q.v==="kisa"?U.rs_kisa:q.v==="alt"?U.rs_alt:"";
  return`<div class="y-box y-secim"><b>${e(U.rs_bas)}</b>${SEC.l.length<2?`<p>${e(U.rs_yok)}</p>`:""}${SEC.l.map(q=>`<button type="button" data-sec="${e(q.v)}" aria-pressed="${q.v===sv}"><span><b>${e([ad_(q),q.kapi.join(", ")].filter(Boolean).join(VR))}</b><small>${e(suKm(q.km,su)+(q.t?"":VR+d(U.rs_sure,{t:secSure(q.dk)})))}</small>${secTrf(q)}</span></button>`).join("")}${secTrfKutu()}<p class="y-kuc" id="y-secm" role="status"></p><p class="y-kuc">${e(U.rs_not)}</p></div>`}
+// seçenekler yol çizilince kendiliğinden hesaplanır (29.12.2026: düğmenin arkasında görülmüyordu)
+let secBek="";
+function secIste(){const k=secKim();if(secBek===k)return;secBek=k;setTimeout(()=>{secBek="";if(secKim()!==k||!R)return;let l=[];try{l=secHesap()}catch(x){}SEC={k:k,l:l};secYaz();sureSor()},400)}
 const E={
 o(){const q=liste().l,n=q.filter(okMi).length,v=R.ulke.slice(1,-1).map(x=>x.i).filter((c,i,a)=>a.indexOf(c)===i&&c!==R.a.u&&c!==R.b.u);
  const ic=R.a.u===R.b.u?v.map(c=>{const z=vize(c);return`<div class="y-box${z&&z[0]==="w"?" w":""} y-ic"><b>${e(d(U.ic_bas,{u:ad(c)}))}</b>${z&&z[0]==="w"?`<p><strong>${e(z[1])}</strong></p>`:""}<p>${e(d(U.ic_2,{u:ad(c)}))}</p>${S.kac.indexOf(c)<0?`<button type="button" class="y-btn" data-kac="${c}" aria-pressed="false">${e(d(U.ic_btn,{u:ad(c)}))}</button>`:""}</div>`}).join(""):"";
- return harita(S.i)+`<div class="y-p"><div class="y-iki"><button type="button" class="y-btn go su-ac" data-su="ac">${e(U.su_basla)}</button>${secKutu()}<p class="y-lead y-kuc">${e(U.su_alt)}</p></div>${ic}<p class="y-oz">${e(d(U.ozet,{k:yuv(R.km*olcek()),n:nf(R.ulke.length)}))}${feri().some(f=>f.tren)?" "+e(U.tunv):""}${gemi().length?" "+e(U.ferv):""}</p>${gecK()}${ferK()}
+ return harita(S.i)+`<div class="y-p">${secKutu()}<button type="button" class="y-btn go su-ac" data-su="ac">${e(U.su_basla)}</button><p class="y-lead y-kuc">${e(U.su_alt)}</p>${ic}<p class="y-oz">${e(d(U.ozet,{k:yuv(R.km*olcek()),n:nf(R.ulke.length)}))}${feri().some(f=>f.tren)?" "+e(U.tunv):""}${gemi().length?" "+e(U.ferv):""}</p>${gecK()}${ferK()}
  <div class="y-seritler">${R.ulke.map((x,i)=>`<button type="button" data-i="${i}">${bay(x.i,"y-mb")}${e(ad(x.i))}</button>`).join("")}</div>
  <div id="y-clo">${clOzet()}</div>${TRF&&(!bNo||NAS)?trKutu():""}
  <nav id="y-tb">${SRV?git1("g",U.g_bas,gSat(),gBekle()):""}${git1("h",U.t_h,S.pas?d(U.hz,{n:nf(n),m:nf(q.length)}):U.passec)}${git1("y",U.o_y,U.o_y2)}${git1("r",U.t_r,DTUR.map(k=>U["r_"+k]).join(VR))}${git1("m",U.t_m,mOz())}</nav>

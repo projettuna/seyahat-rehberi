@@ -15,7 +15,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     p.on("pageerror", e => ek("JS hatası " + e.message)); p.on("console", m => { if (/Content Security Policy/.test(m.text())) ek("CSP: " + m.text().slice(0, 150)); });
     await c.addInitScript(() => { localStorage.setItem("vt-cerez", "0"); if (!localStorage.getItem("vt-yol")) localStorage.setItem("vt-yol", JSON.stringify({a:"TR|Istanbul", b:"GR|Alexandroupoli", pas:"TR", git:1})); });
     const liste = () => p.$$eval(".y-secim [data-sec]", l => l.map(x => ({v:x.dataset.sec, t:x.innerText, on:x.getAttribute("aria-pressed") === "true"})));
-    const ac = async () => { await p.waitForSelector("#ym-git:not([disabled])", {timeout:30000}); await p.waitForTimeout(800); if (!(await p.evaluate(() => document.getElementById("yd").open))) await p.click("#ym-devam:not([hidden]) button", {timeout:30000}); await p.click('[data-a="sec"]'); await p.waitForSelector(".y-secim [data-sec]", {timeout:60000}); };
+    const ac = async () => { await p.waitForSelector("#ym-git:not([disabled])", {timeout:30000}); await p.waitForTimeout(800); if (!(await p.evaluate(() => document.getElementById("yd").open))) await p.click("#ym-devam:not([hidden]) button", {timeout:30000}); /* seçenekler kendiliğinden listelenir */ await p.waitForSelector(".y-secim [data-sec]", {timeout:60000}); };
     try { await p.goto(BASE + "/" + L + "/road-trip/"); await ac();
       const l = await liste(), ad = l.map(x => x.t).join(" / "); for (const k of ["İpsala", "Pazarkule", "Kapıkule"]) if (!ad.includes(k)) ek(k + " seçeneği yok: " + ad.slice(0, 300));
       if (/undefined|NaN|\{\w+\}/.test(await p.innerText(".y-secim"))) ek("bozuk metin"); if (!l[0].on || l[0].v !== "") ek("en hızlı yol seçili değil");

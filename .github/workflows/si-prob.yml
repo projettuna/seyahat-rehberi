@@ -4,9 +4,10 @@ permissions: { contents: read }
 jobs:
   prob:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - env: { YOL_SI_SIFRE: "${{ secrets.YOL_SI_SIFRE }}" }
+      - run: pip install -q numpy==2.5.3 scipy==1.18.1
+      - env: { YOL_SI_SIFRE: "${{ secrets.YOL_SI_SIFRE }}", GH_TOKEN: "${{ github.token }}" }
         run: python3 gecici/si-prob.py

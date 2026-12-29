@@ -3,11 +3,14 @@
 DE: Bundesnetzagentur Ladesäulenregister, CC BY 4.0, ad olarak "Bundesnetzagentur.de" istenir (sayfasında yazılı). Dosya adresi her ay değişir, sayfadan bulunur.
 FR: transport.data.gouv.fr, Base nationale consolidée IRVE, Licence Ouverte 2.0 (eski base-nationale-irve veri seti 1 Ocak 2027'den sonra yenilenmez).
 NL: NDW DOT-NL, CC0 (docs.ndw.nu/algemeen/data-gebruiksvoorwaarden).
-Yazar: o-*.json içine tür "e" kayıtları; ek.f = "D" | "F" | "N" (kaynak). liste.json: rt (indirme günü), rsay {D, F, N}.
+SI: NAP SI (b2b.nap.si), CC BY-SA 4.0; şifre YOL_SI_SIFRE ortam değişkeninde. Lisansı ODbL ile karıştırılamaz: yalnız OSM'de olmayan istasyon ayrı kayıt olarak eklenir,
+OSM kaydına SI listesinden bilgi yazılmaz.
+Yazar: o-*.json içine tür "e" kayıtları; ek.f = "D" | "F" | "N" | "S" (kaynak). liste.json: rt (indirme günü), rsay {D, F, N, S}.
 OSM'de aynı istasyon varsa yalnız soket, güç ve ücret bilgisi eklenir. 60 m içindeki kaynağı belirsiz Overture şarj kaydı resmî kayıtla değişir.
 Fiyat ve anlık doluluk yazılmaz: internetsiz dosyada bayatlar.
 Kullanım: python3 kaynak/yol/durak/resmi-sarj.py <depo> <klasör> [--indir]     (gerekir: numpy, scipy)"""
-import collections, csv, difflib, glob, gzip, io, json, math, os, re, sys, time, unicodedata, urllib.request
+import collections, csv, difflib, glob, gzip, io, json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial import cKDTree
 R, K = sys.argv[1:3]; H = f'{R}/veri/yol/durak'; csv.field_size_limit(10**9)
@@ -15,6 +18,13 @@ DE_SAYFA = 'https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E
 DE_KOK = 'https://data.bundesnetzagentur.de/Bundesnetzagentur/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenregister_BNetzA_'
 FR = 'https://proxy.transport.data.gouv.fr/resource/consolidation-transport-irve-statique'; NL = 'https://opendata.ndw.nu/charging_point_locations.geojson.gz'
 al = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (compatible; data-check/1.0)'}), timeout=300).read()
+def si_indir():
+    s = os.environ.get('YOL_SI_SIFRE', '').strip()
+    if not s: print('YOL_SI_SIFRE yok: Slovenya listesi indirilmedi'); return
+    v = urllib.parse.urlencode(dict(grant_type='password', username='hello@verotrip.com', password=s)).encode()
+    t = json.load(urllib.request.urlopen(urllib.request.Request('https://b2b.nap.si/uc/user/token', data=v, headers={'Content-Type': 'application/x-www-form-urlencoded'}), timeout=90))['access_token']
+    b = urllib.request.urlopen(urllib.request.Request('https://b2b.nap.si/data/b2b.prometej.energyInfrastructureTablePublication', headers={'Authorization': 'bearer ' + t}), timeout=600).read()
+    open(f'{K}/si_sarj.xml', 'wb').write(b); print('si_sarj.xml', len(b))
 def indir():
     try: de = re.search(r'https://data\.bundesnetzagentur\.de/[^"\s]+Ladesaeulenregister_BNetzA_[\d-]+\.csv', al(DE_SAYFA).decode('utf-8', 'replace'))[0]
     except Exception:  # sayfa açılmıyorsa son 60 günün dosya adı denenir
@@ -24,6 +34,7 @@ def indir():
             except Exception: de = None
         assert de, 'Almanya dosyası bulunamadı'
     for ad, u in (('de_sarj.csv', de), ('fr_irve.csv', FR), ('nl_sarj.geojson.gz', NL)): open(f'{K}/{ad}', 'wb').write(al(u)); print(ad, u)
+    si_indir()
     open(f'{K}/resmi.gun', 'w').write(time.strftime('%Y-%m-%d'))
 if '--indir' in sys.argv: indir()
 OZEL = str.maketrans({'ı': 'i', 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', '’': "'"})
@@ -106,7 +117,34 @@ def oku_nl():
             for z, k in (('IEC_62196_T2_COMBO', 'c'), ('IEC_62196_T2', 't'), ('CHADEMO', 'd')):
                 if t == z: q['s'].add(k)
     return list(g.values()), 'N', 'Laadpaal'
+ad_x = lambda e: e.tag.rsplit('}', 1)[-1]
+def alt(e, *yol):  # doğrudan alt öğeler boyunca
+    l = [e]
+    for n in yol: l = [c for x in l for c in x if ad_x(c) == n]
+    return l
+hepsi = lambda e, n: [x for x in e.iter() if ad_x(x) == n]
+metin = lambda l: next((x.text.strip() for e in l for x in e.iter() if ad_x(x) == 'value' and x.text and x.text.strip()), '')
+def oku_si():
+    l = []
+    for q in hepsi(ET.parse(f'{K}/si_sarj.xml').getroot(), 'energyInfrastructureSite'):
+        arac = {x.text for a in alt(q, 'applicableForVehicles') for x in alt(a, 'vehicleType')}
+        if arac and arac <= {'bicycle'}: continue
+        k = hepsi(q, 'coordinatesForDisplay')
+        if not k: continue
+        y, x = (sayi(alt(k[0], n)[0].text) for n in ('latitude', 'longitude'))
+        if not (45.3 < y < 47 and 13.3 < x < 16.7): continue
+        # "Elektro Ljubljana d.d.", "Allego, električne polnilnice, d.o.o." → marka
+        b = duz(re.sub(r'(?i)[ ,]+(?:d\.?o\.?o|d\.?d|k\.?d|gmbh|s\.?r\.?l)\.?(?=$|[ ,-]).*', '', metin(alt(q, 'operator', 'legalName'))).split(',')[0])
+        nk = hepsi(q, 'refillPoint'); s = set(); g = 0
+        for c in (c for n in nk for c in alt(n, 'connector')):
+            s.add({'iec62196T2COMBO': 'c', 'iec62196T2': 't', 'chademo': 'd'}.get(''.join(t.text or '' for t in alt(c, 'connectorType')), ''))
+            g = max([g] + [sayi(w.text)/1000 for w in alt(c, 'maxPowerAtSocket')])
+        saat = [(metin(alt(p, 'periodName')), ''.join(t.text[:5] for t in hepsi(p, 'startTimeOfPeriod')), ''.join(t.text[:5] for t in hepsi(p, 'endTimeOfPeriod'))) for p in hepsi(q, 'validPeriod')]
+        h = len({a for a, u, v in saat if u == '00:00' and v in ('23:59', '24:00', '00:00')}) == 7
+        l.append(dict(y=y, x=x, b=b, yer='', s=s - {''}, sk=len(nk), g=g, k=duz(metin(hepsi(q, 'city'))), h=int(h), m=0))
+    return l, 'S', 'Polnilnica'
 listeler = (oku_de(), oku_fr(), oku_nl())
+if os.path.exists(f'{K}/si_sarj.xml'): listeler += (oku_si(),)
 for q in listeler[0][0]: q['b'] = temiz(q['b'])
 for a in {q['b'] for q in listeler[0][0]}:  # kişi adı gibi duran adların ilk sözcüğü ön ad sayılır
     w = soz(a)
@@ -130,7 +168,7 @@ for l, f, genel in listeler:
         if q['m']: x['m'] = 1
         if q.get('n'): x['n'] = q['n']
         Y.append(dict(y=q['y'], x=q['x'], b=q['b'], ad=kis(ad), e=x))
-    print(f, len(l), 'istasyon,', sum(q['sk'] for q in l), 'nokta; yazılmayan', dict(at)); assert len(l) > 20000, f'{f} listesi eksik geldi'
+    print(f, len(l), 'istasyon,', sum(q['sk'] for q in l), 'nokta; yazılmayan', dict(at)); assert len(l) > (1000 if f == 'S' else 20000), f'{f} listesi eksik geldi'
 # ---------- önceki koşunun izi silinir; OSM ve Overture ile karşılaştırılır ----------
 RK = ('s', 'sk', 'g', 'u', 'h', 'm', 'f'); O = []; D = {}; DG = {}  # DG: d dosyasının liste damgası
 for k in L['d']:
@@ -154,6 +192,7 @@ for z, j, i in ad_:  # en yakın eşten başlayarak bire bir eşleme
     if z <= 35 or benzer(r['b'], o[3]) or not o[3]: esl[j] = i; kul[i] = j
 for j, r in enumerate(Y):
     if j not in esl: yeni[kare(r['y'], r['x'])].append(r); say[r['e']['f'] + ' yeni'] += 1; continue
+    if r['e']['f'] == 'S': say['S OSM\'de var'] += 1; continue  # CC BY-SA bilgisi ODbL kaydına karıştırılmaz
     o = O[esl[j]]; ayni = not o[3] or benzer(r['b'], o[3]); z = {k: v for k, v in r['e'].items() if k in RK and (ayni or k in ('s', 'sk', 'g', 'f') and k not in o[6]) and not (k in ('u', 'h', 'm') and k in o[6])}
     if r['e'].get('n') and ayni and not o[6].get('n'): z['n'] = r['e']['n']
     if set(z) - {'f'}: q = D[o[0]]['e'].setdefault(str(o[1]), {}); q.update({k: v for k, v in z.items() if k != 'n' or 'n' not in q})
@@ -166,6 +205,6 @@ for k, o in D.items():
     for q in s: q[3] = m.setdefault(q[3], len(m))
     if s or o['e']: kal.append(k); json.dump(dict(**DG[k], m=list(m), s=s, e={i: o['e'][i] for i in sorted(o['e'], key=int)}), open(f'{H}/o-{k}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 L['o'] = sorted(kal); L['osay']['e'] = sum(s[0] == 'e' for k in kal for s in json.load(open(f'{H}/o-{k}.json', encoding='utf-8'))['s'])
-L['rt'] = open(f'{K}/resmi.gun').read().strip(); L['rsay'] = {f: sum(r['e']['f'] == f for r in Y) for f in 'DFN'}
+L['rt'] = open(f'{K}/resmi.gun').read().strip(); L['rsay'] = {f: sum(r['e']['f'] == f and (f != 'S' or j not in esl) for j, r in enumerate(Y)) for f in 'DFNS' if any(r['e']['f'] == f for r in Y)}
 json.dump(L, open(f'{H}/liste.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 b = sorted((os.path.getsize(f), f[-14:], len(gzip.compress(open(f, 'rb').read()))) for f in glob.glob(f'{H}/o-*.json')); print(dict(say), 'yerine geçen Overture', sum(map(len, sil.values())), 'MB', round(sum(q[0] for q in b)/1e6, 1), 'en büyükler', b[-4:])

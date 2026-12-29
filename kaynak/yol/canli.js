@@ -6,7 +6,7 @@ const CB={},CBK={DE:"NVBW · MobiData BW (dl-de/by-2-0), Eco-Movement, EnBW (CC 
 let cbIs=0,cbNot="",cbFi=null,cbGor=[];
 const cbA=s=>s.p[0].toFixed(5)+","+s.p[1].toFixed(5);
 // istasyonun ülkesi: resmî listeden geldiyse kesin; değilse kaba sınırdan, sınıra 3 km'den yakınsa iki ülkeye de sorulur
-const cbU=s=>s.cu||(s.cu=s.x.f?s.x.f==="D"?["DE"]:s.x.f==="N"?["NL"]:["FR"]:(u=>u.c?[u.c].concat(u.y):[])(ulkeBul(s.p)).filter(c=>CBK[c]));
+const cbU=s=>s.cu||(s.cu=s.x.f?s.x.f==="D"?["DE"]:s.x.f==="N"?["NL"]:s.x.f==="F"?["FR"]:[]:(u=>u.c?[u.c].concat(u.y):[])(ulkeBul(s.p)).filter(c=>CBK[c]));
 const cbDrm=t=>/^AVAILABLE$/.test(t)?"b":/^(CHARGING|BLOCKED|RESERVED|OCCUPIED|PREPARING|FINISHING|SUSPENDED_EVS?E?)$/.test(t)?"d":/^(OUTOFORDER|INOPERATIVE|FAULT|FAULTED|UNAVAILABLE)$/.test(t)?"k":/^(REMOVED|PLANNED)$/.test(t)?"":"x";
 const cbZam=t=>{const z=Date.parse(t||"");return z>0&&z<Date.now()+9e5?z:0};
 // Litvanya saat dilimini yazmaz, yerel saattir (kaynağın kendi UTC damgasıyla karşılaştırıldı)

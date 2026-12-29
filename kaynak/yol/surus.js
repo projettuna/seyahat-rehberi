@@ -10,7 +10,7 @@ const suKm=(k,c)=>{const mi=mill()||c==="US"||c==="GB"||u(c).hz&&u(c).hz.mil;if(
 const suGece=()=>{const h=new Date().getHours();return h<7||h>=18};
 function suAc(){if(!R||SU)return;durakYukle();const el=document.createElement("div");el.id="y-sur";el.setAttribute("role","group");el.setAttribute("aria-label",U.su_bas);
  el.innerHTML=`<header><button type="button" data-su="kapa" aria-label="${e(U.su_kapat)}">×</button><div><b>${e(U.su_bas)}</b><small>${e(R.a.ad+" – "+R.b.ad)}</small></div><button type="button" class="su-acil" data-su="acil">${e(U.acil)}</button></header>
- <div class="su-hr"><div class="su-h"><div class="su-don"></div></div>${KRT&&!DS.hk?`<div class="su-izin">${hIzin("su")}</div>`:""}<div class="su-uyari" hidden></div><button type="button" class="su-yon" data-su="yon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 11H7z" fill="#e5484d"/><path d="M12 22l-5-11h10z" fill="#c9d1e0"/></svg></button><button type="button" class="su-tk" data-su="takip" hidden>${e(U.su_takip)}</button><small class="su-kr" dir="ltr" hidden>©TomTom, ©OpenStreetMap</small></div>
+ <div class="su-hr"><div class="su-h"><div class="su-don"></div></div>${KRT&&!DS.hk?`<div class="su-izin">${hIzin("su")}</div>`:""}<div class="su-uyari" hidden></div><div class="su-sec" hidden></div><button type="button" class="su-yon" data-su="yon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 11H7z" fill="#e5484d"/><path d="M12 22l-5-11h10z" fill="#c9d1e0"/></svg></button><button type="button" class="su-tk" data-su="takip" hidden>${e(U.su_takip)}</button><small class="su-kr" dir="ltr" hidden>©TomTom, ©OpenStreetMap</small></div>
  <div class="su-bil"><p class="su-d" role="status"></p><p class="su-trf" role="status"></p><div class="su-buyuk"></div><div class="su-hiz"></div><div class="su-dur"></div><button type="button" class="su-more" data-su="more" aria-expanded="false">${e(U.su_more)}</button><div class="su-ek">${suEk()}</div></div>`;
  yd.appendChild(el);SU={el:el,p:null,k:0,uz:1,hata:0,takip:1,m:null,ic:"",kat:null,an:"",kuzey:0,aci:0,zk:0,rota:null,oneri:null,rt:0,sap:0,rh:0};
  el.addEventListener("click",suTik);suKonum();suKilit();SU.t=setInterval(suYaz,4000);suYaz();
@@ -30,6 +30,7 @@ yd.addEventListener("cancel",x=>{if(SU){x.preventDefault();suKapa()}});
 function suTik(x){const b=x.target.closest("[data-su]");if(!b)return;x.stopPropagation();const q=b.dataset.su;
  if(q==="kapa")suKapa();else if(q==="acil"){suKapa();acil=1;ciz();ust()}else if(q==="takip"){SU.takip=1;b.hidden=true;suOrta()}else if(q==="yon"){SU.kuzey=SU.kuzey?0:1;SU.takip=1;SU.el.querySelector("[data-su=takip]").hidden=true;suOrta()}
  else if(q==="more"){const a=!SU.el.classList.contains("su-acik");SU.el.classList.toggle("su-acik",a);b.textContent=a?U.su_less:U.su_more;b.setAttribute("aria-expanded",String(a));SU.el.querySelector(".su-bil").scrollTop=0;suOrta()}
+ else if(q==="buradan")suBuradan();else if(q==="kalsin"){SU.birak=1;SU.cz=0;suYaz();suOrta()}
  else if(q==="hk"){DS.hk=1;dkSak();SU.el.querySelector(".su-izin").remove();suKaro();suOrta()}
  else if(q==="trf"){trIzin=1;trH=0;try{localStorage.setItem("vt-yol-trafik","1")}catch(z){}yerYukle();trTur(1);suEkYaz()}
  else if(q==="rac"||q==="rkap"){try{if(q==="rac")localStorage.setItem("vt-yol-rota","1");else localStorage.removeItem("vt-yol-rota")}catch(z){}SU.rz=q==="rac";SU.rota=SU.oneri=null;SU.rt=0;SU.rh=0;suEkYaz();suOneriYaz();SU.an="";suYaz();suRota()}
@@ -53,8 +54,11 @@ function suOneriYaz(){const n=SU.el.querySelector(".su-uyari"),o=SU.oneri;n.hidd
 const trSure=s=>sureY(Math.max(1,Math.round(s/60)));
 // sınırların yol üzerindeki km'si; bulunamayan sınır ülke km'lerinin toplamından
 function suSinir(){let t=0;const o=DK.km/(R.km||1);return R.sinir.map((p,i)=>{t+=R.ulke[i].km;const z=DK.iz(p);return z&&z.m<12?z.k:t*o})}
-// yoldan ayrılınca (mola, yakıt) son bilinen yer korunur; hiç yola girilmediyse kalkıştan sayılır. Yol yeniden hesaplanınca (DK.an) sıfırlanır
-function suYer(){SU.uz=1;if(!DK)return;if(SU.yan!==DK.an){SU.yan=DK.an;SU.k=0;SU.vardi=0}if(!SU.p)return;const z=DK.iz(SU.p);if(z&&z.m<=2){SU.uz=0;SU.k=z.k;SU.vardi=1}}
+// yolun konuma en yakın noktası (DK.iz yalnız yakın çevreye bakar; bu bütün yola bakar): {k: yol km'si, m: uzaklık km}
+function suEnYakin(q){let k=0,m=1e9;const c=Math.cos(q[1]*Math.PI/180),p=DK.p;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];if(!b[3])continue;const x=(b[0]-a[0])*c,y=b[1]-a[1],u=(q[0]-a[0])*c,v=q[1]-a[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),h=Math.hypot(u-t*x,v-t*y)*111.2;if(h<m){m=h;k=a[2]+t*(b[2]-a[2])}}return{k:k,m:m}}
+// Yola 2 km'den yakınsa yolun üstündedir. Daha uzak ama 15 km içindeyse (başka yoldan gidiş) uzaklıklar en yakın noktadan sayılır; çok uzaksa son bilinen yer korunur, hiç yola girilmediyse kalkıştan. Yol yeniden hesaplanınca (DK.an) sıfırlanır
+function suYer(){SU.uz=1;SU.yakin=null;if(!DK)return;if(SU.yan!==DK.an){SU.yan=DK.an;SU.k=0;SU.vardi=0}if(!SU.p)return;const z=DK.iz(SU.p);if(z&&z.m<=2){SU.uz=0;SU.k=z.k;SU.vardi=1;if(z.m>.25)SU.yakin={m:z.m,p:suNok(z.k)};return}
+ const y=suEnYakin(SU.p);if(y.m<=40)SU.yakin={m:y.m,p:suNok(y.k)};if(y.m<=15){SU.k=y.k;SU.say=1}else SU.say=0}
 // yolun devamındaki ilk durak: karşı taraftakiler sayılmaz; yola bağlanmamış yer en çok 500 m uzaktaysa
 function suDurak(t){let en=null,ek=1e9;DK.c.forEach(s=>{delete s.g;if(!dkUy(s,t,1))return;const z=dkIz(s);if(!z)return;if(s.k===null?z.m>.5:s.f===2||s.f===4)return;if(z.k>SU.k+.3&&z.k<ek){ek=z.k;en=s}});return en?[en,ek-SU.k]:null}
 // konumun (yoksa yolun ülkedeki ilk noktasının) eyaleti ve hız kuralı; kayıt yoksa null
@@ -65,7 +69,8 @@ function suYaz(){if(!SU||!R)return;suYer();suIzinGor();
  const bk=DK?suSinir():[],i=Math.min(R.ulke.length-1,bk.filter(k=>k<=SU.k+.05).length),c=R.ulke[i].i,sonU=i>=R.ulke.length-1,nx=sonU?null:R.ulke[i+1].i,q=u(c),m=moto();
  if(!DK&&!DKh&&navigator.onLine!==false)durakYukle();
  if(TRF&&trIzin)trTur();suTrfYaz();
- suKoy(".su-d",e(SU.hata?U.su_hata:!SU.p?U.su_bekle:!DK?U.r_yukl:SU.uz?(SU.vardi?U.su_ayri:U.su_uzak):ROTA&&SU.rh?U.r_yok:""));
+ suKoy(".su-d",e(SU.hata?U.su_hata:!SU.p?U.su_bekle:!DK?U.r_yukl:SU.cz?U.su_cizilemedi:SU.uz?(SU.say?d(U.su_yakin,{d:suKm(SU.yakin.m,c)}):SU.vardi?U.su_ayri:U.su_uzak):ROTA&&SU.rh?U.r_yok:""));
+ const sor=!!(DK&&SU.p&&SU.uz&&!SU.birak&&!SU.bek2),sc=SU.el.querySelector(".su-sec");if(!SU.uz&&SU.p&&DK)SU.birak=SU.cz=0;sc.hidden=!sor;suIzinGor();suKoy(".su-sec",sor?`<button type="button" data-su="buradan">${e(U.su_buradan)}</button><button type="button" data-su="kalsin">${e(suAsil&&S.a===suAsil.yeni?U.su_kal:d(U.su_adresten,{a:R.a.ad}))}</button>`:"");
  if(!DK){suKoy(".su-buyuk",DKh===1||DKm?"":`<p>${e(U.r_yuky)}</p>`);return}
  const kal=Math.max(0,(sonU?DK.km:bk[i])-SU.k);let ek="";
  if(sonU)ek=`<small>${bay(c,"su-by")}${e(ad(c)+" · "+R.b.ad)}</small>`;
@@ -78,6 +83,12 @@ function suYaz(){if(!SU||!R)return;suYer();suIzinGor();
  const durak=["e","f","d"].map(t=>[t,suDurak(t)]);SU.dur=durak;
  suKoy(".su-dur",durak.map(([t,v])=>{const bas=`<svg viewBox="0 0 24 24" aria-hidden="true">${SUIK[t]}</svg>`;return v?`<a href="${e(suYol(v[0].p))}" target="_blank" rel="noopener noreferrer">${bas}<span><em>${e(U["su_"+t])}</em><bdi>${e(v[0].ad||U.r_adsiz)}</bdi></span><b>${e(suKm(v[1],c))}</b></a>`:`<div>${bas}<span><em>${e(U["su_"+t])}</em>${e(U.su_yok)}</span></div>`}).join(""));
  suCiz()}
+// yoldan uzaktayken "Konumumdan yol çiz": başlangıç bulunulan nokta olur, yol kendi yol ağımızdan bu cihazda hesaplanır; yol çıkmazsa eski yol kalır
+function suBuradan(){const s=SU,p=s.p;if(!p||s.bek2)return;const c=ulkeBul(p).c,an=c&&c+"@"+(p[0]*100).toFixed(1)+","+(p[1]*100).toFixed(1)+","+U.su_konumum+",",olmadi=()=>{s.cz=1;suYaz()};if(!an||bolgeNo(an)!==bolgeNo(S.b)){olmadi();return}
+ const as_=sAsil(),eski={a:S.a,as:S.as,aq:S.aq,ah:S.ah,an:S.an,kac:S.kac},ilk={a:as_.a,as:as_.as,aq:as_.aq,ah:as_.ah,an:as_.an,kac:as_.kac},ek=skSec.a,onc=suAsil,geri=()=>{Object.assign(S,eski);skSec.a=ek;suAsil=onc};
+ suAsil={yeni:an,eski:ilk};Object.assign(S,{a:an,as:"",aq:"",ah:"",an:"",kac:[]});skSec.a=null;s.bek2=1;s.cz=0;suYaz();
+ Promise.resolve(karoYukle()).then(()=>{s.bek2=0;const y=SU===s&&S.a===an&&rotaKur();if(!y){if(S.a===an)geri();if(SU===s)olmadi();return}
+  R=y;S.i=0;S.km=0;sakla();okYenile();durakYukle();clYukle();$("ym-a")._yaz();devam();if(!acil)ciz();s.el.querySelector("header small").textContent=R.a.ad+" – "+R.b.ad;s.an="";s.takip=1;suYaz();suOrta()}).catch(()=>{s.bek2=0;geri();if(SU===s)olmadi()})}
 // yoldaki sıradaki sıkışıklık (canlı trafik açıksa)
 function suTrfYaz(){const v=TRF?trVar():null,x=v&&DK&&!SU.uz?v.l.filter(x=>x.b>SU.k+.05).sort((a,b)=>a.a-b.a)[0]:null;let t="";if(x){const c=R.ulke[0].i,o={k:suKm(Math.max(.1,x.a-SU.k),c),d:x.s?trSure(x.s):""};t=x.a<=SU.k+.05?x.s?d(U.su_ici,o):"":d(x.s?U.su_jam:U.su_jam0,o)}suKoy(".su-trf",e(t))}
 // yol üzerinde km'deki nokta ve gidiş yönü (kuzeyden saat yönünde derece)
@@ -91,19 +102,22 @@ function suHarita(){if(!SU||SU.m)return;const G=window.L,h=SU.el.querySelector("
  let bas=null;h.addEventListener("pointerdown",x=>{bas=x.isPrimary?[x.clientX,x.clientY]:null});h.addEventListener("pointermove",x=>{if(bas&&x.isPrimary&&SU&&SU.takip&&Math.hypot(x.clientX-bas[0],x.clientY-bas[1])>14){bas=null;SU.takip=0;SU.el.querySelector("[data-su=takip]").hidden=false;suOrta()}});
  h.addEventListener("pointerup",()=>{bas=null});
  if(window.ResizeObserver){SU.ro=new ResizeObserver(()=>{if(SU)suOrta()});SU.ro.observe(h)}if(KRT&&DS.hk)suKaro();suCiz();suOrta()}
-// internet yokken izin kutusu çizgiyi örtmez
-function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false}
+// internet yokken izin kutusu çizgiyi örtmez; başlangıç sorulurken düğmelerin üstüne binmez, seçimden sonra görünür
+function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false||!SU.el.querySelector(".su-sec").hidden}
 // kaynak yazısı görseller istenir istenmez görünür (görsel geç inse de yazısız harita olmaz)
 function suKaro(){if(!KRT||!SU||!SU.m||SU.karo)return;SU.karo=karoKat(suGece(),{tileSize:512,zoomOffset:-1}).addTo(SU.m);SU.el.querySelector(".su-kr").hidden=false;SU.el.classList.toggle("su-gunduz",!suGece())}
 // takipte harita gidiş yönüne döner, araba alttan üçte birdedir; döndürülen kare ekranın köşelerini de örtecek büyüklüktedir
-function suOrta(){if(!SU||!SU.m)return;const h=SU.el.querySelector(".su-h"),q=h.firstChild,w=h.clientWidth,y=h.clientHeight;if(!w||!y)return;const b=suBen(),izle=SU.takip&&SU.p&&!(SU.uz&&!DK),don=izle&&!SU.kuzey&&b&&b.a!==null&&b.a!==undefined;
- let g=[0,0,w,y];if(izle){const ax=w/2,ay=Math.round(y*.66),r=Math.ceil(don?Math.hypot(ax,ay):0);g=don?[ax-r,ay-r,2*r,2*r]:[0,2*ay-y,w,y]}
+function suOrta(){if(!SU||!SU.m)return;const h=SU.el.querySelector(".su-h"),q=h.firstChild,w=h.clientWidth,y=h.clientHeight;if(!w||!y)return;const b=suBen(),izle=SU.takip&&SU.p&&!(SU.uz&&!DK),tum=!!(SU.uz&&SU.birak&&DK&&SU.p),don=izle&&!tum&&!SU.yakin&&!SU.kuzey&&b&&b.a!==null&&b.a!==undefined;
+ let g=[0,0,w,y];if(izle&&!SU.yakin&&!tum){const ax=w/2,ay=Math.round(y*.66),r=Math.ceil(don?Math.hypot(ax,ay):0);g=don?[ax-r,ay-r,2*r,2*r]:[0,2*ay-y,w,y]}
  const olc=g.join();if(SU.olc!==olc){SU.olc=olc;q.style.cssText=`left:${g[0]}px;top:${g[1]}px;width:${g[2]}px;height:${g[3]}px`;SU.m.invalidateSize({animate:false,pan:false})}
  const h_=don?-b.a:0;SU.aci+=((h_-SU.aci)%360+540)%360-180;q.style.transform=`rotate(${SU.aci.toFixed(1)}deg)`;h.style.setProperty("--don",`${(-SU.aci).toFixed(1)}deg`);
  SU.m.dragging[don?"disable":"enable"]();SU.m.options.touchZoom=don?"center":true;
  const yon=SU.el.querySelector("[data-su=yon]");yon.hidden=!SU.p;yon.firstChild.style.transform=`rotate(${SU.aci.toFixed(1)}deg)`;yon.setAttribute("aria-label",SU.kuzey?U.su_yonum:U.su_kuzey);
- if(!SU.takip)return;const z=!SU.p?12:SU.hiz!==null&&SU.hiz!==undefined&&SU.hiz<35?16:SU.hiz<75?15:14;SU.m.setView(lt_(izle?b.p:SU.p&&!(SU.uz&&!DK)?SU.p:R.ulke[0].yol[0]),z,{animate:false})}
-function suCiz(){if(!SU||!SU.m)return;const G=window.L,K=SU.kat,b=suBen(),rt=ROTA&&suRotaIzin()&&SU.rota,tr=TRF&&trVar(),im=[DK?DK.an:"",b&&b.p,b&&b.a,rt?rt.t:"",SU.oneri?SU.oneri.r.t:"",tr?tr.t:"",(SU.dur||[]).map(x=>x[1]&&x[1][0].p.join())].join("|");if(im===SU.an)return;SU.an=im;K.clearLayers();
+ if(!SU.takip)return;
+ // yoldan uzakta: girilen yol korunduysa bütün yol ve bulunulan yer, değilse bulunulan yer ile yolun en yakın noktası gösterilir; seçim düğmeleri yeri örtmez
+ if(tum){SU.m.fitBounds(window.L.latLngBounds(hYol().y).extend(lt_(SU.p)),{padding:[30,30],animate:false});return}
+ if(SU.yakin){SU.m.fitBounds([lt_(SU.p),lt_(SU.yakin.p)],{paddingTopLeft:[50,SU.el.querySelector(".su-sec").hidden?60:170],paddingBottomRight:[50,50],maxZoom:15,animate:false});return}const z=!SU.p?12:SU.hiz!==null&&SU.hiz!==undefined&&SU.hiz<35?16:SU.hiz<75?15:14;SU.m.setView(lt_(izle?b.p:SU.p&&!(SU.uz&&!DK)?SU.p:R.ulke[0].yol[0]),z,{animate:false})}
+function suCiz(){if(!SU||!SU.m)return;const G=window.L,K=SU.kat,b=suBen(),rt=ROTA&&suRotaIzin()&&SU.rota,tr=TRF&&trVar(),im=[DK?DK.an:"",b&&b.p,b&&b.a,rt?rt.t:"",SU.oneri?SU.oneri.r.t:"",tr?tr.t:"",(SU.dur||[]).map(x=>x[1]&&x[1][0].p.join()),SU.yakin&&SU.yakin.p.join()].join("|");if(im===SU.an)return;SU.an=im;K.clearLayers();
  const cz=(y,o)=>G.polyline(y,Object.assign({interactive:false},o)).addTo(K),yol=(y,renk,w)=>{cz(y,{color:"#fff",weight:w+5,opacity:.95});cz(y,{color:renk,weight:w})},q=hYol();
  if(rt){cz(q.y,{color:"#8a93a6",weight:4,dashArray:"6 8"});if(SU.oneri)yol(SU.oneri.r.y.map(lt_),"#0b7550",6);yol(rt.y.map(lt_),"#1668e3",9)}else{yol(q.y,"#1668e3",9);
   // geçilen kısım gri
@@ -113,4 +127,5 @@ function suCiz(){if(!SU||!SU.m)return;const G=window.L,K=SU.kat,b=suBen(),rt=ROT
  const im_=(p,cls,html,n,z)=>G.marker(lt_(p),{keyboard:false,interactive:false,zIndexOffset:z||0,icon:G.divIcon({className:cls,html:html,iconSize:[n,n]})}).addTo(K);
  (SU.dur||[]).forEach(([t,v])=>{if(v)im_(v[0].p,"su-im",`<span><svg viewBox="0 0 24 24">${SUIK[t]}</svg></span>`,30)});
  konlu().forEach((x,i)=>im_(x.p,"su-im su-ark",`<span>${e(x.a?x.a.charAt(0).toLocaleUpperCase(LG):nf(i+1))}</span>`,30));
+ if(SU.yakin&&SU.p){cz([lt_(SU.p),lt_(SU.yakin.p)],{color:"#e0773a",weight:4,dashArray:"4 8"});im_(SU.yakin.p,"su-im su-yk","<span></span>",18,500)}
  if(b)im_(b.p,"su-ben",`<span${b.a===null||b.a===undefined?' class="yonsuz"':` style="transform:rotate(${Math.round(b.a)}deg)"`}></span>`,40,999)}

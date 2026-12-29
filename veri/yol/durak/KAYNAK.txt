@@ -12,6 +12,7 @@ o-*.json: Overture Maps Foundation, Places theme (overturemaps.org), filtered, s
 - Charging stations in Germany: Ladesäulenregister of the Bundesnetzagentur, source: Bundesnetzagentur.de, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Shortened by VeroTrip; operators that look like private persons are shown without a name.
 - Charging stations in France: Base nationale consolidée des IRVE, transport.data.gouv.fr, Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Shortened by VeroTrip.
 - Charging stations in the Netherlands: NDW, DOT-NL, CC0 1.0 (https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden/). Shortened by VeroTrip.
+- Charging stations in Slovenia (records marked "S" in o-*.json): National Access Point Slovenia (NAP SI), https://nap.si, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Shortened by VeroTrip. These records are kept separate: no data from this source is written into OpenStreetMap records, and the "S" records remain under CC BY-SA 4.0, not ODbL.
 Retrieval dates: liste.json, field "rt".
 
 Live charging information ("Check now" button), fetched only on request, shortened by VeroTrip, not stored in these files. Reports older than 24 hours are shown as unknown:

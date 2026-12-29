@@ -159,9 +159,9 @@ write('ig/index.html', patch(src, '/ig/', 'en', 'VeroTrip on Instagram: latest p
 # pasaport yoksa herkes içindir; bitis=1 kuralın son günü demektir. "elle" kayıtlara (kitle alanı olanlar) dokunulmaz.
 SCH = 'AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH'.split()
 ESKI = (datetime.date.today() - datetime.timedelta(90)).isoformat()
-A = json.load(open('uyarilar.json', encoding='utf-8')); A['kayitlar'] = [k for k in A['kayitlar'] if 'kitle' in k]
+A = json.load(open('uyarilar.json', encoding='utf-8')); A['kayitlar'] = [k for k in A['kayitlar'] if 'kitle' in k or k.get('elle')]  # elle: acil uyarı (kayitlar.json'da yok)
 for k in A['kayitlar']:
-    if k['kitle'] == 'tr': k['pasaport'] = ['TR']
+    if k.get('kitle') == 'tr': k['pasaport'] = ['TR']
 for k in KY:
     if k.get('belirsiz') or k['tarih'] < ESKI: continue
     r = dict(id=k['id'], tarih=k['tarih'], eklendi=ek[k['id']], ulke=SCH if k['ulke'] == 'EU' else [k['ulke']], onem='orta', modul=k['tur'],

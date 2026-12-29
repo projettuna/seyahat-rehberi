@@ -111,8 +111,9 @@ function suBuradan(){const s=SU,p=s.p;if(!p||s.bek2)return;const c=ulkeBul(p).c,
  Promise.resolve(karoYukle()).then(()=>{s.bek2=0;const y=SU===s&&S.a===an&&rotaKur();if(!y){if(S.a===an)geri();if(SU===s)olmadi();return}
   R=y;S.i=0;S.km=0;sakla();okYenile();durakYukle();clYukle();$("ym-a")._yaz();devam();if(!acil)ciz();s.el.querySelector("header small").textContent=R.a.ad+" – "+R.b.ad;s.an="";s.takip=1;suYaz();suOrta()}).catch(()=>{s.bek2=0;geri();if(SU===s)olmadi()})}
 // yoldaki sıradaki sıkışıklık (canlı trafik açıksa)
-// "Yolculuğa başla" ile sürerken yoldan 2 km'den fazla ayrılınca yol kendiliğinden yeniden çizilir: 20 saniye boyunca, araç hareket hâlinde ve konum kesinken; "yolda kal" seçildiyse çizilmez
-function suOto(){const t=Date.now();if(!SU.oto||!SU.uz||SU.birak||SU.bek2||!SU.yakin||SU.yakin.m>30||!(SU.acc<=50)||!(SU.hiz>=30)){SU.uzT=0;return}if(!SU.uzT)SU.uzT=t;else if(t-SU.uzT>=20000&&t-(SU.otoT||0)>=60000){SU.otoT=t;SU.uzT=0;suBuradan()}}
+// "Yolculuğa başla" ile sürerken yoldan 300 m'den fazla ayrılınca yol kendiliğinden yeniden çizilir: 10 saniye boyunca, araç hareket hâlinde ve konum kesinken; "yolda kal" seçildiyse çizilmez.
+// Yeni çizgi de yakından geçmiyorsa (yol verisinde olmayan yol) aralık her seferinde uzar, sürekli yeniden hesaplanmaz
+function suOto(){const t=Date.now();if(SU.p&&!SU.yakin&&!SU.uz)SU.otoN=0;if(!SU.oto||!SU.yakin||SU.yakin.m<=.3||SU.yakin.m>30||SU.birak||SU.bek2||!(SU.acc<=40)||!(SU.hiz>=15)){SU.uzT=0;return}if(!SU.uzT)SU.uzT=t;else if(t-SU.uzT>=10000&&t-(SU.otoT||0)>=30000*Math.min(SU.otoN||0,10)){SU.otoT=t;SU.otoN=(SU.otoN||0)+1;SU.uzT=0;suBuradan()}}
 function suTrfYaz(){const v=TRF?trVar():null,x=v&&DK&&!SU.uz?v.l.filter(x=>x.b>SU.k+.05).sort((a,b)=>a.a-b.a)[0]:null;let t="";if(x){const c=R.ulke[0].i,o={k:suKm(Math.max(.1,x.a-SU.k),c),d:x.s?trSure(x.s):""};t=x.a<=SU.k+.05?x.s?d(U.su_ici,o):"":d(x.s?U.su_jam:U.su_jam0,o)}suKoy(".su-trf",e(t))}
 // yol üzerinde km'deki nokta ve gidiş yönü (kuzeyden saat yönünde derece)
 function suNok(k){const p=DK.p;let i=p.findIndex(q=>q[2]>=k);if(i<1)i=1;const a=p[i-1],b=p[i],t=b[2]>a[2]?Math.max(0,Math.min(1,(k-a[2])/(b[2]-a[2]))):0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}

@@ -90,6 +90,7 @@ for l in ('tr', 'en'):
 # TomTom sokak haritası (sunucu üzerinden karo) ve trafiğe göre rota: sunucu güncellenmeden açılmaz (sunucu.json "karo", "rota").
 # Rota TomTom'un yazılı izni olmadan açılmaz (ücretsiz koşullar anlık yönlendirmeyi kapsamıyor).
 KRT = SOK and bool(os.environ['YOL_KARO'] == '1' if 'YOL_KARO' in os.environ else oku('kaynak/yol/sunucu.json').get('karo'))
+SURE = KRT and bool(oku('kaynak/yol/sunucu.json').get('sure'))
 ROTA = KRT and bool(os.environ['YOL_ROTA'] == '1' if 'YOL_ROTA' in os.environ else oku('kaynak/yol/sunucu.json').get('rota'))
 T = tum(T)
 for l in D11: assert not T[l]['u'].keys() & BM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(BM.U[l])
@@ -343,7 +344,7 @@ JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):
     t = T[l]; f = t['f']; j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    b = JS.replace('__SRV__', j(SRV)).replace('__UYR__', j(UYR)).replace('__SOK__', j(SOK)).replace('__TRF__', j(TRF)).replace('__NAS__', j(NAS)).replace('__KRT__', j(KRT)).replace('__ROTA__', j(ROTA)).replace('__KAPI__', KPI).replace('__UI__', j({**t['u'], 'nrd': f['a'], 'nry': f['b']})).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
+    b = JS.replace('__SRV__', j(SRV)).replace('__UYR__', j(UYR)).replace('__SOK__', j(SOK)).replace('__TRF__', j(TRF)).replace('__NAS__', j(NAS)).replace('__KRT__', j(KRT)).replace('__ROTA__', j(ROTA)).replace('__SURE__', j(SURE)).replace('__KAPI__', KPI).replace('__UI__', j({**t['u'], 'nrd': f['a'], 'nry': f['b']})).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
     izin = '' if not SOK else (lambda q: f'<div id="ym-sk" hidden><div id="ym-ska"><p>{e(q["s_ac2"])}</p><details><summary>{e(q["s_kos"])}</summary><p>{e(q["s_kos1"])}</p><ul>{"".join(f"<li>{e(m)}</li>" for m in q["s_kos2"])}</ul><p><a href="/{l}/gizlilik/">{e(q["s_giz"])}</a></p></details><button type="button" id="ym-skac">{e(q["s_ac"])}</button></div><div id="ym-skk" hidden><p>{e(q["s_acik"])}</p><button type="button" id="ym-skkap">{e(q["s_kap"])}</button></div><p id="ym-skh" class="kotu" role="status"></p></div>')(SM.U[l])
     grs = '' if not SRV else f'<div class="ym-sek"><a href="#ym" aria-current="true">{e(t["rota"])}</a><button type="button" id="ym-grup">{e(t["u"]["g_bas"])}</button></div><p id="ym-gs" role="status"></p>\n'
     sehir = lambda k, ad: f'<div class="ym-s"><label for="ym-{k}">{e(ad)}</label><input id="ym-{k}" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ym-{k}-l" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="{e(f["ip"])}"><ul id="ym-{k}-l" role="listbox" aria-label="{e(ad)}" hidden></ul></div>'

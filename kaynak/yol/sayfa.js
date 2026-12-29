@@ -30,9 +30,9 @@ const tarihOk=t=>/^\d{4}-\d\d-\d\d$/.test(t||"")&&t>=yerelGun()&&t<=yilSon();
 if(!tarihOk(S.tarih))S.tarih=yerelGun();
 let acil=0,yer=null,yerHata="",kayitYok=0,hazir=0;
 // sürüş ekranında "Konumumdan yol çiz" ile başlangıç bulunulan nokta olur; bu nokta cihaza yazılmaz, davet bağlantısına da girmez: ikisinde de girilen başlangıç kalır
-let suAsil=null;const sAsil=()=>suAsil&&S.a===suAsil.yeni?Object.assign({},S,suAsil.eski):S;
+let suAsil=null;const suKler=new Set(),sAsil=()=>suAsil&&S.a===suAsil.yeni?Object.assign({},S,suAsil.eski):S;
 // bulunulan nokta kaydın hiçbir alanında kalmaz (yol kimliği okk dahil): yazmadan önce girilen başlangıçla değiştirilir
-const sMetin=()=>{const t=JSON.stringify(sAsil()),j=x=>JSON.stringify(x).slice(1,-1);return suAsil?t.split(j(suAsil.yeni)).join(j(suAsil.eski.a)):t};
+const sMetin=()=>{const t=JSON.stringify(sAsil()),j=x=>JSON.stringify(x).slice(1,-1);return[...suKler].reduce((m,k)=>m.split(j(k)).join(j(suAsil?suAsil.eski.a:S.a)),t)};
 const sakla=()=>{try{localStorage.setItem("vt-yol",sMetin())}catch(x){kayitYok=1}};
 const moto=()=>S.arac==="m",tuk=()=>moto()?S.tukM:S.tuk,plaka=()=>S.pl||S.pas,ehl=()=>S.eh||S.pas;
 const bay=(c,k)=>c==="KKTC"||!c?"":`<img class="${k||"y-by"}" src="/bayrak/${c.toLowerCase()}.svg" alt="">`;
@@ -460,7 +460,7 @@ $("ym-ters").onclick=()=>{if(suAsil&&S.a===suAsil.yeni)Object.assign(S,suAsil.es
 $("ym-konum").onclick=function(){const n=$("ym-kh"),dg=this,yaz=m=>{n.textContent=m};if(!A||!H)return;if(!navigator.geolocation){yaz(U.su_hata);return}dg.disabled=true;yaz(U.su_bekle);
  const son=m=>{dg.disabled=false;yaz(m||"")};
  suEnIyiKonum(q=>{if(q.coords.accuracy>500){son(d(U.su_kaba,{d:suKm(q.coords.accuracy/1000,"")}));return}const p=[q.coords.longitude,q.coords.latitude],c=ulkeBul(p).c,an=c&&c+"@"+(p[0]*100).toFixed(1)+","+(p[1]*100).toFixed(1)+","+U.su_konumum+",";if(!an){son(U.su_cizilemedi);return}
-  const sur=()=>{const as_=sAsil(),ilk={a:as_.a,as:as_.as,aq:as_.aq,ah:as_.ah,an:as_.an,kac:as_.kac};const eski={a:S.a,as:S.as,aq:S.aq,ah:S.ah,an:S.an,kac:S.kac},ek=skSec.a,onc=suAsil;skBek.a=null;skUnut("a");suAsil={yeni:an,eski:ilk};Object.assign(S,{a:an,as:"",aq:"",ah:"",an:"",kac:[]});skSec.a=null;
+  const sur=()=>{const as_=sAsil(),ilk={a:as_.a,as:as_.as,aq:as_.aq,ah:as_.ah,an:as_.an,kac:as_.kac};const eski={a:S.a,as:S.as,aq:S.aq,ah:S.ah,an:S.an,kac:S.kac},ek=skSec.a,onc=suAsil;skBek.a=null;skUnut("a");suAsil={yeni:an,eski:ilk};suKler.add(an);Object.assign(S,{a:an,as:"",aq:"",ah:"",an:"",kac:[]});skSec.a=null;
    Promise.resolve(karoYukle()).then(()=>{if(S.a!==an){son();return}if(!sBul(an)){Object.assign(S,eski);skSec.a=ek;suAsil=onc;$("ym-a")._yaz();son(U.su_cizilemedi);return}$("ym-a")._yaz();$("ym-a").removeAttribute("aria-invalid");sakla();durum("");son()},()=>{Object.assign(S,eski);skSec.a=ek;suAsil=onc;son(U.hata)})};
   const no=bolgeNo(an);if(no&&!BL[no].A)bolgeYukle(no).then(()=>{bolgeSec(no);sur()},()=>son(U.hata));else{if(no!==bNo)bolgeSec(no);sur()}},()=>son(U.su_hata))};
 $("ym-pas").onchange=function(){S.pas=this.value;if(sch(S.pas))S.otur=0;oturG();sakla();document.dispatchEvent(new CustomEvent("vt-pasaport-sec",{detail:S.pas}))};$("ym-pl").onchange=function(){S.pl=this.value;sakla()};$("ym-eh").onchange=function(){S.eh=this.value;sakla()};$("ym-otur").onchange=function(){S.otur=this.checked?1:0;sakla()};

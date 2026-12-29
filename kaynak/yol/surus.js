@@ -93,7 +93,8 @@ function suHarita(){if(!SU||SU.m)return;const G=window.L,h=SU.el.querySelector("
  if(window.ResizeObserver){SU.ro=new ResizeObserver(()=>{if(SU)suOrta()});SU.ro.observe(h)}if(KRT&&DS.hk)suKaro();suCiz();suOrta()}
 // internet yokken izin kutusu çizgiyi örtmez
 function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false}
-function suKaro(){if(!KRT||!SU||!SU.m||SU.karo)return;SU.karo=karoKat(suGece(),{tileSize:512,zoomOffset:-1}).addTo(SU.m);const kr=SU.el.querySelector(".su-kr");SU.karo.on("tileload",()=>{kr.hidden=false;SU&&SU.el.classList.remove("su-yokh")});SU.karo.on("tileerror",()=>{if(SU&&kr.hidden)SU.el.classList.add("su-yokh")});SU.el.classList.toggle("su-gunduz",!suGece())}
+// kaynak yazısı görseller istenir istenmez görünür (görsel geç inse de yazısız harita olmaz)
+function suKaro(){if(!KRT||!SU||!SU.m||SU.karo)return;SU.karo=karoKat(suGece(),{tileSize:512,zoomOffset:-1}).addTo(SU.m);SU.el.querySelector(".su-kr").hidden=false;SU.el.classList.toggle("su-gunduz",!suGece())}
 // takipte harita gidiş yönüne döner, araba alttan üçte birdedir; döndürülen kare ekranın köşelerini de örtecek büyüklüktedir
 function suOrta(){if(!SU||!SU.m)return;const h=SU.el.querySelector(".su-h"),q=h.firstChild,w=h.clientWidth,y=h.clientHeight;if(!w||!y)return;const b=suBen(),izle=SU.takip&&SU.p&&!(SU.uz&&!DK),don=izle&&!SU.kuzey&&b&&b.a!==null&&b.a!==undefined;
  let g=[0,0,w,y];if(izle){const ax=w/2,ay=Math.round(y*.66),r=Math.ceil(don?Math.hypot(ax,ay):0);g=don?[ax-r,ay-r,2*r,2*r]:[0,2*ay-y,w,y]}

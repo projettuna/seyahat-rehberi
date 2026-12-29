@@ -10,6 +10,8 @@ KOKEN = "https://verotrip.com"
 UYARI = ""
 # "1" trafiğe göre rotayı açar (/v1/rota). TomTom'un ücretsiz şartı 2.1 anlık yönlendirmeyi yazılı anlaşmaya bağlar: izin gelmeden ve Tuna onaylamadan açılmaz (kaynak/yol/sunucu.json "rota" ile birlikte)
 ROTA = ""
+# "1" yola çıkmadan önce rota seçeneklerinin trafikli süresini açar (/v1/sure; Tuna, 29.12.2026). Aynı gün kapatmak: iş akışı "Yoldayız sunucusu", sure: kapat
+SURE = "1"
 [triggers]
 crons = ["*/15 * * * *"]
 [observability]

@@ -34,6 +34,8 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       cevap = 404; await p.reload(); await ac(); await p.waitForTimeout(1500);
       if ((await p.$$(".y-secim em")).length) ek("kapalıyken trafikli süre gösterildi"); if ((await liste()).length < 3) ek("kapalıyken seçenekler yok");
       // kapatınca yeni istek gitmez
+      // trafikli süre bir kez açılmış olsa da yeni açılışta düğmeye basmadan TomTom’a sorulmaz
+      { const n0 = sorulan.length; await p.reload(); await ac(); await p.waitForTimeout(900); if (sorulan.length !== n0 || !(await p.$('[data-a="sure"]'))) ek("düğmeye basmadan trafikli süre soruldu"); await p.click('[data-a="sure"]'); await p.waitForTimeout(500); }
       await p.click('[data-a="sure-kap"]'); const n = sorulan.length; await p.waitForTimeout(700); if (sorulan.length !== n || !(await p.$('[data-a="sure"]'))) ek("trafikli süre kapanmadı");
     } catch (e) { ek(e.message.split("\n").slice(0, 6).join(" ")); } await c.close(); };
   for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(dil));

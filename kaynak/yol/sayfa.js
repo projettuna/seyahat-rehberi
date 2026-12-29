@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const VR=__L__==="ar"?"، ":["ja","zh"].includes(__L__)?"、":", ";// sayılan şeylerin arası
-const SRV=__SRV__,UYR=SRV&&__UYR__,SOK=SRV&&__SOK__,TRF=SRV&&__TRF__,NAS=SRV&&__NAS__,U=__UI__,L=__L__,LG=__LG__,KK=__KK__,DI=__DI__,C=__SOZ__,SCH="AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH MC SM VA".split(" ");
+const SRV=__SRV__,UYR=SRV&&__UYR__,SOK=SRV&&__SOK__,TRF=SRV&&__TRF__,NAS=SRV&&__NAS__,KRT=SRV&&__KRT__,ROTA=SRV&&__ROTA__,U=__UI__,L=__L__,LG=__LG__,KK=__KK__,DI=__DI__,C=__SOZ__,SCH="AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH MC SM VA".split(" ");
 let A,H,V,Y,P=null,R=null;
 const $=i=>document.getElementById(i),yd=$("yd");document.body.appendChild(yd);
 const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -254,7 +254,7 @@ function harita(i,leg){const K=R.ulke.map(x=>x.yol).concat(feri().map(f=>f.yol))
  const da=(p,r,c)=>{p=P(p);return`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`};
  const ilk=R.ulke[0].yol[0],sn=R.ulke[R.ulke.length-1].yol.slice(-1)[0],et=(p,t)=>{p=P(p);const s=p[0]>W/2;if(t.length*6.3>(s?p[0]:W-p[0])-12)t=t.replace(/ \(.*/,"");return`<text x="${f1(p[0]+(s?-10:10))}" y="${f1(p[1]<26?p[1]+20:p[1]-10)}" text-anchor="${s?"end":"start"}">${e(t)}</text>`};
  const ark=SRV&&S.t==="g"?konlu():[]; // yoldan uzaktaki arkadaş da ilk bakışta haritada kalsın
- return hKutu(`<svg class="y-map" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${e(d(U.hrt,{a:R.a.ad,b:R.b.ad,u:R.ulke.map(x=>ad(x.i)).join(VR)}))}">${Object.keys(HZ.u).map(c=>`<path d="${HZ.u[c]}" class="${c===ak?"ak":""}"/>`).join("")}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${feri().map(f=>`<path d="${yl(f.yol)}" stroke="#0b5cad" stroke-width="3" stroke-dasharray="2 7"/>`).join("")}${R.ulke.map((x,j)=>`<path d="${yl(x.yol)}" stroke="${j<=i?"#e0773a":"#0b5cad"}" stroke-width="${j===i?6:3.5}"/>`).join("")}</g>${R.sinir.map((p,j)=>da(p,sch(R.ulke[j].i)&&sch(R.ulke[j+1].i)?3.5:5,sch(R.ulke[j].i)&&sch(R.ulke[j+1].i)?"#55565e":"#b3261e")).join("")}${da(ilk,6,"#0b5cad")}${da(sn,6,"#0b5cad")}${yer&&yer.p?da(yer.p,7,"#0b7550"):""}<g class="y-et">${et(ilk,R.a.ad)}${et(sn,R.b.ad)}</g>${SRV?haritaEk(P,W,Hh):""}</svg>`,{an:S.t+(leg?i:"")+hAn()+ark.map(x=>x.u),sinir:leg?R.ulke[i].yol:pts.concat(ark.map(x=>x.p)),sb:R.sinir,yer:yer&&DS.osm?yer.p:null,ki:ark,gz:!acil&&ark.length>0})}
+ return hKutu(`<svg class="y-map" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${e(d(U.hrt,{a:R.a.ad,b:R.b.ad,u:R.ulke.map(x=>ad(x.i)).join(VR)}))}">${Object.keys(HZ.u).map(c=>`<path d="${HZ.u[c]}" class="${c===ak?"ak":""}"/>`).join("")}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${feri().map(f=>`<path d="${yl(f.yol)}" stroke="#0b5cad" stroke-width="3" stroke-dasharray="2 7"/>`).join("")}${R.ulke.map((x,j)=>`<path d="${yl(x.yol)}" stroke="${j<=i?"#e0773a":"#0b5cad"}" stroke-width="${j===i?6:3.5}"/>`).join("")}</g>${R.sinir.map((p,j)=>da(p,sch(R.ulke[j].i)&&sch(R.ulke[j+1].i)?3.5:5,sch(R.ulke[j].i)&&sch(R.ulke[j+1].i)?"#55565e":"#b3261e")).join("")}${da(ilk,6,"#0b5cad")}${da(sn,6,"#0b5cad")}${yer&&yer.p?da(yer.p,7,"#0b7550"):""}<g class="y-et">${et(ilk,R.a.ad)}${et(sn,R.b.ad)}</g>${SRV?haritaEk(P,W,Hh):""}</svg>`,{an:S.t+(leg?i:"")+hAn()+ark.map(x=>x.u),sinir:leg?R.ulke[i].yol:pts.concat(ark.map(x=>x.p)),sb:R.sinir,yer:yer&&DS.hk?yer.p:null,ki:ark})}
 __GRUP__
 __UYARI__
 __CALISMA__

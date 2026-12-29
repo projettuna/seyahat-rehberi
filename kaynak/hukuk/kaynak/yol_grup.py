@@ -5,7 +5,7 @@ import json, os, sys
 _YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../yol"); sys.path.insert(0, _YOL); import sokak_metin as SM, canli_metin as BM, trafik_metin as TM
 SOKAK = bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("sokak"))
 TRAFIK = SOKAK and bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("trafik"))
-GUNCEL = "2026-12-27"  # yayın günü yazılır
+GUNCEL = "2026-12-29"  # yayın günü yazılır
 
 # Eski cümleden yenisine: "tek istisna", "veri tabanımız yok" ve sağlayıcı listesi artık doğru olmadığı için
 DEGIS = {

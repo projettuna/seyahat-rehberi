@@ -50,6 +50,11 @@ function yolBir(A,s,t,kac){var a=yolHes(A,s,t,kac,1),b,f=function(o){return o.fe
 // yolBul: en hızlı yol; süresi ona çok yakın ama belirgin kısa bir yol varsa o. Kısa yol en çok %5 ve 15 dakika uzun sürebilir, en az %8 kısa olmalı ve kaybettirdiği her dakikaya karşılık en az 3 km kazandırmalı (İzmir–Edirne: İstanbul üzerinden 160 km uzun yol yalnız birkaç dakika kazandırıyordu)
 // A.lam: aramada her kilometreye eklenen pay; w saatte 95 km ile kilometre cinsinden süredir
 function yolBul(A,s,t,kac){var a=yolBir(A,s,t,kac),i=a,top=function(o){return o.feribot.reduce(function(m,q){return m+q.km},o.km)};if(!a)return a;var ka=top(a);[.3,.8].forEach(function(l){A.lam=l;var b=yolBir(A,s,t,kac);A.lam=0;if(!b)return;var kb=top(b),dk=((b.w-=l*kb)-a.w)*60/95;if(dk<=Math.min(15,a.w*.05*60/95)&&ka-kb>=.08*ka&&ka-kb>=3*dk&&(i===a||kb<top(i)))i=b});return i}
+// kapiYani: kenarın herhangi bir noktası kapıya (boylam, enlem) 6 km'den yakın mı
+var KAPIDISI=1e6;
+function kapiYani(A,e,k){var x=A.d[2*e[0]],y=A.d[2*e[0]+1],c=Math.cos(k.y*Math.PI/180),i=0;for(;;){if(Math.hypot((x/100-k.x)*c,y/100-k.y)*111.2<6)return true;if(i>=e[5].length)break;x+=e[5][i];y+=e[5][i+1];i+=2}return Math.hypot((A.d[2*e[1]]/100-k.x)*c,A.d[2*e[1]+1]/100-k.y)*111.2<6}
+// yolSaat: yolun trafiksiz süresi, dakika (otoyol saatte 95, öteki yol 70 km sayılır; arama cezaları süreye girmez)
+function yolSaat(A,o){var t=0;o.kenar.forEach(function(q){var e=A.e[q[0]];t+=e[4]>=2?(e[4]===2&&A.h&&A.h[q[0]]?e[2]*A.h[q[0]]:e[2]*2+40):e[2]*(A.h&&A.h[e[6]?e[6][0]:q[0]]||(e[4]?1.35:1))});return Math.round(t*60/95)}
 // ulkeS: yolun ülkesi; ana ağdaki yolun ucunu karodaki kavşağa bağlayan boysuz parça (bolKenar) hiçbir ülkeye sayılmaz, yoksa sınır yanındaki kavşakta sınır geçilmiş görünür
 function ulkeS(e){return e[6]&&e[6][1]===e[6][2]?0:e[3]}
 function yolHes(A,s,t,kac,ana){
@@ -63,7 +68,9 @@ function yolHes(A,s,t,kac,ana){
       // otoyol 1, öteki yol 1,35, hızı bilinen yol ve geçiş süresi bilinen kısa feribot (A.h) süresine göre; öteki feribot pahalı, iki ada arasındaki 25 km üstü hat daha da pahalı (seyrek işler: art arda dört feribot yerine Pire'den tek feribot), yalnız yazın işleyen (6) yıl boyu işleyenden sonra, araba aldığı bilinmeyen (5) en son çare; ülke değiştirmek 15 km sayılır
       var w=e[4]===2&&A.h&&A.h[j]?e[2]*A.h[j]:e[4]===2?e[2]*2+(A.ada&&e[2]>25&&A.ada[e[0]]&&A.ada[e[1]]?360:90):e[4]===6?e[2]*2+300:e[4]===5?e[2]*2+3e3:e[4]===3?e[2]+40:e[2]*(A.h&&A.h[e[6]?e[6][0]:j]||(e[4]?1.35:1));if(c&&ul[u]&&c!==ul[u])w+=15;if(A.sz&&A.sz[j]&&sezonDisi(A.sz[j],A.gun))w+=600;if(A.gkap&&A.ga[e[6]?e[6][0]:j])gecitler(A,j).forEach(function(i){if(gecitDurum(A.gp[i],A.gun)===2)w+=600});
       // ana ağdan kasaba yoluna geçiş 0,3 km sayılır: aynı uzunluktaki yan kol ya da kavşak yolu için otoyoldan çıkılmaz
-      if(A.bd&&A.kz[e[6]?e[6][0]:j])w+=.3*((A.bd[u]||0)+(A.bd[v]||0));if(A.lam)w+=e[2]*A.lam;if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
+      if(A.bd&&A.kz[e[6]?e[6][0]:j])w+=.3*((A.bd[u]||0)+(A.bd[v]||0));if(A.lam)w+=e[2]*A.lam;if(A.kisa)w+=e[2]*A.kisa;if(A.ceza&&A.ceza[e[6]?e[6][0]:j])w+=w*.6;
+      // seçilen sınır kapısı: o ülkeden yalnız bu kapının yanından çıkılır
+      if(A.kp&&c&&ul[u]===A.kp.c&&c!==ul[u]&&!kapiYani(A,e,A.kp))w+=KAPIDISI;if(D[u]+w<D[v]){D[v]=D[u]+w;pr[v]=j;ul[v]=c||ul[u];it([D[v],v])}})}
   if(D[t]>=1e9)return null;
   var z=[],x=t;while(x!==s){var j=pr[x],e=A.e[j];z.push([e,e[1]===x,j]);x=e[0]===x?e[1]:e[0]}z.reverse();
   var o={w:D[t],km:0,feribot:[],ulke:[],sinir:[],kenar:z.map(function(q){return[q[2],q[1]]})},su=null,kop=0,bek=[],bir=function(a,b){return a.concat(b[0][2]?b:b.slice(1))};

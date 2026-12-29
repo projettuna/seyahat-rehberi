@@ -50,6 +50,8 @@ Bir ülkeyi kapatmak: `../canli.js` içindeki `CBK` listesinden çıkarılır, s
 
 `/v1/rota` (trafiğe göre rota, "daha kısa yol var") kodda hazır ama KAPALI: `wrangler.toml` `ROTA` ve `../sunucu.json` `"rota"`. TomTom ücretsiz koşulları 2.1 anlık yönlendirmeyi ayrı yazılı anlaşma olmadan kapsamaz; TomTom yazılı izin vermeden ve Tuna onaylamadan açılmaz. Açılırsa gizlilik metnine rota paragrafı eklenir (konum ve varış TomTom'a gider).
 
+`/v1/sure` (yola çıkmadan önce rota seçeneklerinin şu anki trafikle süresi) AÇIK: `wrangler.toml` `SURE` ve `../sunucu.json` `"sure"`. Yeni rota önermez; kalkış, varış ve en çok üç ara nokta TomTom'a gider. Karar: Tuna, 29.12.2026; TomTom'un Türkiye distribütörü "trafik verisine dayalı rota önerisi" için yazılı anlaşma istediğini yazdı, soru yanıt bekliyor. **İtiraz gelirse aynı gün kapatma:** `Yoldayız sunucusu` iş akışı, `sure: kapat` (siteyi yayımlamak gerekmez, sonraki kurulumlarda da kapalı kalır; sayfa trafiksiz süreyi gösterir). Ayda 20 bin sorgu ücretsiz.
+
 ## Sınırlar
 
 - Ücretsiz plan günde 100.000 istek, D1 günde 5 milyon satır okuma ve 100.000 satır yazma verir. Aşılınca 00:00 UTC'ye kadar hata döner; sayfa internetsizmiş gibi davranır.

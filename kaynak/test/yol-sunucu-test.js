@@ -89,6 +89,11 @@ const de = (ad, ok) => { say++; if (!ok) hata.push(ad); };
     for (const [a, b] of [[500, 502], [429, 429], [403, 404]]) { kod = a; de("karo, TomTom " + a, (await karo("a/10/594/384")).status === b); } kod = 200;
     const n = giden.length; s.env.ROTA = ""; de("rota kapalıyken istek gitmez", (await rota(G)).s === 404 && giden.length === n);
     s.env.ROTA = "1"; let y = await rota(G); de("rota döner", y.s === 200 && y.g.r[0].km === 359.8 && y.g.r[0].sn === 14700 && y.g.r[0].p === "abc" && y.g.r[0].h === 7); de("bozuk yer reddedilir", (await rota({o: [99999, 1], v: G.v})).s === 400 && (await rota({...G, y: Array(201).fill(G.o)})).s === 400);
+    // yola çıkmadan önceki trafikli süre: yalnız süre döner, kalkış, ara nokta ve varış gider; SURE açık değilken ya da SURE_KAPALI konunca istek gitmez
+    const sure = g => cag("sure", g, {ip: "14.1.1.3"}), H = {o: G.o, v: G.v, a: [[40.95, 26.31]]}; let m = giden.length; s.env.SURE = ""; de("süre kapalıyken istek gitmez", (await sure(H)).s === 404 && giden.length === m);
+    s.env.SURE = "1"; let z = await sure(H); de("süre döner", z.s === 200 && z.g.km === 359.8 && z.g.sn === 14700 && z.g.gec === 180 && !z.g.p); de("süre sorgusunda yalnız üç nokta", /calculateRoute\/40\.93,29\.15:40\.95,26\.31:40\.84,25\.87\/json\?traffic=live/.test(giden[giden.length - 1].u) && !giden[giden.length - 1].b);
+    de("fazla ara nokta reddedilir", (await sure({...H, a: Array(6).fill(G.o)})).s === 400 && (await sure({o: [99999, 1], v: G.v})).s === 400);
+    m = giden.length; s.env.SURE_KAPALI = "1"; de("kapatma anahtarı süreyi kapatır", (await sure(H)).s === 404 && giden.length === m); delete s.env.SURE_KAPALI; delete s.env.SURE;
     delete s.env.TOMTOM; delete s.env.ROTA; globalThis.fetch = asil; }
   // canlı trafik: yalnız kare numarası gider, yanıt ikili ve sıralıdır, alınamayan kare işaretlenir, kota kare sayar, hiçbir şey yazılmaz
   if (s.db) { const asil = globalThis.fetch, giden = []; let kod = () => 200; globalThis.fetch = async (u, o) => { if (!String(u).startsWith("https://api.tomtom.com/")) return asil(u, o); giden.push({u: String(u), h: o.headers, b: o.body}); const k = kod(String(u)); return new Response(k === 204 ? null : "K" + String(u).split("/tile/")[1], {status: k}); };

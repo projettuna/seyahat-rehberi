@@ -25,6 +25,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const hiz = await p.$$eval("#y-sur .su-hiz i", l => l.length); if (hiz !== 4) ek("Türkiye'de " + hiz + " hız levhası"); if ((await p.$$("#y-sur .su-dur>a")).length !== 3) ek("sıradaki üç durak yok " + await yazi(".su-dur"));
       if (await p.locator("#y-sur .leaflet-tile").count()) ek("izinsiz sürüş haritası görseli"); if (await p.locator("#y-sur .su-h path").count() < 2) ek("yol çizgisi yok"); if (!(await p.$("#y-sur .su-ben"))) ek("konum işareti yok");
       const t = await p.evaluate(() => { const e = document.getElementById("y-sur"), o = [], g = e.querySelector(".su-bil"); if (e.scrollWidth > e.clientWidth || g.scrollWidth > g.clientWidth) o.push("yana taşıyor"); if (e.querySelector(".su-h").getBoundingClientRect().height < 160) o.push("harita çok küçük"); if (innerHeight > innerWidth && e.querySelector("[data-su=more]").getBoundingClientRect().bottom > innerHeight + 1) o.push("ayrıntılar düğmesi ekran dışında"); if (/undefined|NaN|\{\w+\}/.test(e.innerText)) o.push("bozuk metin " + e.innerText.slice(0, 200)); return o; }); t.forEach(ek);
+      await c.setGeolocation({latitude:41.25, longitude:28.75, accuracy:10}); await p.waitForSelector("#y-sur .su-sec:not([hidden])"); if (await p.isVisible("#y-sur .su-izin")) ek("izin kutusu seçim düğmelerinin üstünde"); await p.click("[data-su=kalsin]"); await git(238); await bekle(() => !document.querySelector("#y-sur .su-d").textContent);
       const once0 = kr.length; if (once0 && await p.$("#y-sur .su-izin")) ek("izin verilmeden harita istendi"); await p.click("[data-su=hk]"); await bekle(() => document.querySelector("#y-sur .leaflet-tile")); if (kr.length <= once0) ek("izinden sonra harita istenmedi");
       if (await p.$("#y-sur .su-izin") || !(await p.isVisible("#y-sur .su-kr"))) ek("izinden sonra kaynak yazısı yok");
       // gidiş yönü yukarı: harita döner; pusula kuzeyi yukarı alır
@@ -44,6 +45,16 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       // geri tuşu ve Esc yalnız sürüş ekranını kapatır
       await p.goBack(); await p.waitForTimeout(300); if (await p.$("#y-sur") || !(await p.$("#y-tb"))) ek("geri tuşu yol ekranına dönmedi"); await p.click("[data-su=ac]"); await p.keyboard.press("Escape"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.evaluate(() => document.getElementById("yd").open))) ek("Esc yalnız sürüş ekranını kapatmadı");
       await p.click("[data-su=ac]"); await p.click("[data-su=acil]"); await p.waitForTimeout(200); if (await p.$("#y-sur") || !(await p.$(".y-no"))) ek("acil ekranı açılmadı");
+      // yoldan uzaktayken "Konumumdan yol çiz": başlangıç bulunulan yer olur, cihaza girilen başlangıç yazılı kalır
+      await c.setGeolocation({latitude:41.25, longitude:28.75, accuracy:10}); await p.click('[data-a="kapa"]'); await p.click("[data-su=ac]"); await p.waitForSelector("#y-sur .su-sec:not([hidden]) [data-su=buradan]", {timeout:30000});
+      const bas = await yazi("header small"); await p.click("[data-su=buradan]"); await p.waitForFunction(x => { const n = document.querySelector("#y-sur header small"), d = window.__dk(); return n.textContent !== x && d && document.querySelector("#y-sur .su-hiz>div>div") && document.querySelector("#y-sur .su-sec").hidden; }, bas, {timeout:30000});
+      const yazildi = () => p.evaluate(() => { const t = localStorage.getItem("vt-yol"); return JSON.parse(t).a !== "TR|Istanbul" || /@2875(\.0)?,4125/.test(t); });
+      if (await yazildi()) ek("bulunulan yer cihaza yazıldı");
+      // uzaklaşınca yine sorulur; yolda kalmak seçilince düğmeler kapanır ve yol değişmez
+      const yeni = await yazi("header small"); await c.setGeolocation({latitude:41.7, longitude:27.0, accuracy:10}); await p.click("#y-sur .su-sec:not([hidden]) [data-su=kalsin]"); if (await p.isVisible("#y-sur .su-sec")) ek("kalınca seçim düğmeleri kapanmadı"); if ((await yazi("header small")) !== yeni) ek("kalınca yol değişti");
+      // yol değiştirme düğmesi (⇅) de bulunulan yeri cihaza ya da varış kutusuna taşımaz
+      await p.click("[data-su=kapa]"); await p.evaluate(() => { document.getElementById("yd").close(); document.getElementById("ym-ters").click(); });
+      if (await p.evaluate(() => /@2875(\.0)?,4125/.test(localStorage.getItem("vt-yol")) || JSON.parse(localStorage.getItem("vt-yol")).b !== "TR|Istanbul")) ek("⇅ sonrası bulunulan yer cihaza yazıldı");
     } catch (e) { ek(e.message.split("\n").slice(0, 2).join(" ")); } await c.close(); };
   for (let i = 0; i < DILLER.length; i += 3) await Promise.all(DILLER.slice(i, i + 3).map(L => dil(L, 390, 844)));
   await dil("de", 360, 640); await dil("ru", 844, 390); await dil("tr", 390, 664);

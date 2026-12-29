@@ -14,7 +14,7 @@ const gun = (t, n) => { const z = new Date(t + "T00:00:00Z"); z.setUTCDate(z.get
 const KS = {}, kasaba = a => { const [k, i] = a.split(":"); if (!(k in KS)) { const e = JSON.parse(fs.readFileSync(path.join(KOK, "veri/yol/yan/" + k + ".json"), "utf8")).e; let n = 0; for (let q = 0; q < e.length; q += 6 + 2 * e[q + 5]) n++; KS[k] = n; } return +i >= 0 && +i < KS[k]; };
 (async () => {
   // 0) Depodaki dosyalar: sayfanın beklediği ülkeler (anahtarlıların dosyası depoda durmaz, yayında yazılır), ağla aynı kenar sayısı, geçerli kayıtlar
-  const ANAHTARLI = ["AT", "LV", "SE"]; const cl = oku("veri/yol/v-tr.json").cl, var_ = fs.readdirSync(path.join(KOK, D)).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5)).sort(); if (cl.join() !== [...new Set([...var_, ...ANAHTARLI])].sort().join() || cl.length < 9) hata.push("ülke listesi dosyalarla uyuşmuyor: " + cl + " / " + var_);
+  const ANAHTARLI = ["AT", "LV", "SE", "SI"]; const cl = oku("veri/yol/v-tr.json").cl, var_ = fs.readdirSync(path.join(KOK, D)).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5)).sort(); if (cl.join() !== [...new Set([...var_, ...ANAHTARLI])].sort().join() || cl.length < 9) hata.push("ülke listesi dosyalarla uyuşmuyor: " + cl + " / " + var_);
   if (!fs.existsSync(path.join(KOK, D + "KAYNAK.txt"))) hata.push("KAYNAK.txt yok");
   const S = /^20\d\d-\d\d-\d\d$/, Z = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/;
   for (const c of var_) { const j = oku(D + c + ".json"), ek = m => hata.push(D + c + ".json: " + m); if (j.n !== N) ek("yol ağı değişmiş, calisma-guncelle.py yeniden koşulmalı"); if (!/^20.*Z$/.test(j.t) || !j.k[0] || !/^https:/.test(j.k[1]) || !j.l.length) ek("başlık eksik");

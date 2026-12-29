@@ -2,7 +2,8 @@
 Yalnız kaynak/yol/sunucu.json içinde sunucu adresi varken metne girer (yap.py). Tuna metni ve kalan riski görüp 25.12.2026'da açmayı onayladı.
 Bağlayıcı metin Türkçedir. Süreler kaynak/yol/sunucu/sunucu.mjs ile aynı olmalıdır; biri değişince öbürü de değişir."""
 import json, os, sys
-_YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../yol"); sys.path.insert(0, _YOL); import sokak_metin as SM, canli_metin as BM, trafik_metin as TM
+_YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../yol"); sys.path.insert(0, _YOL); import sokak_metin as SM, canli_metin as BM, trafik_metin as TM, karo_metin as KM
+SURE = bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("sure"))
 SOKAK = bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("sokak"))
 TRAFIK = SOKAK and bool(json.load(open(_YOL + "/sunucu.json", encoding="utf-8")).get("trafik"))
 GUNCEL = "2026-12-29"  # yayın günü yazılır
@@ -131,4 +132,5 @@ def uygula(l, d):
         # canlı trafik (TomTom, kaynak/yol/trafik_metin.py) sokak önerisi paragraflarından, şarjda boş yer sorgusu (kaynak/yol/canli_metin.py) ondan sonra
         n = 4 + len(p); bas2, yeni2, p2 = BM.HUKUK[l]
         if TRAFIK: b[-1][1].insert(n, TM.HUKUK[l][4]); n += 1; bas2, yeni2 = BM.trafikli(l, 0, bas2), BM.trafikli(l, 1, yeni2)
+        if SURE: b[-1][1].insert(n, KM.HUKUK_SURE[l]); n += 1
         b[-1][0] = bas2; degis(4, yeni, yeni2); b[-1][1].insert(n, p2); degis(len(b)-1, *BM.IKI[l])

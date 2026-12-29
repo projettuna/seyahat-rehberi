@@ -3,7 +3,7 @@
 // Takma ad, durum ve konum telefonda şifrelenir; bu kod onları okuyamaz. Kurulum: OKU.md. Test: kaynak/test/yol-sunucu-test.js
 import KAPILAR from "../kapilar.json" with {type: "json"};
 import POSTA from "./posta.json" with {type: "json"};
-const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40, sarj: 80, trafik: 3000, karo: 6000, rota: 300}, UYARI = 2 * 36e5;
+const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40, sarj: 80, trafik: 3000, karo: 6000, rota: 300, sure: 120}, UYARI = 2 * 36e5;
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const rast = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const ozet = async s => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))));
@@ -176,6 +176,12 @@ async function karo(env, istek, b, koyu, z, x, y) {
 const nokta = p => { if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) || Math.abs(p[0]) > 80 || Math.abs(p[1]) > 180) throw new Red(400, "yer"); return p.map(v => Math.round(v * 1e5) / 1e5); };
 
 const IS = {
+  // Yola çıkmadan önce bir rota seçeneğinin şu anki trafikle süresi (TomTom Orbis Routing v2). o: kalkış, v: varış, a: aradan geçilen en çok 5 nokta (sınır geçişi ya da yolun ortası; TomTom'un yolu seçeneğe benzesin). Yeni rota önerilmez, yalnız süre döner; hiçbir yere yazılmaz.
+  // SURE "1" değilse ya da SURE_KAPALI konmuşsa kapalıdır (iş akışı "Yoldayız sunucusu", sure: kapat; siteyi yayımlamak gerekmez)
+  async sure(q, env, istek) { if (!env.TOMTOM || env.SURE !== "1" || env.SURE_KAPALI) throw new Red(404, "kapali"); const o = nokta(q.o), v = nokta(q.v), a = q.a === undefined ? [] : q.a; if (!Array.isArray(a) || a.length > 5) throw new Red(400, "a"); const l = [o, ...a.map(nokta), v]; await kota(env, istek, "sure"); let r;
+    try { r = await fetch(`https://api.tomtom.com/maps/orbis/routing/calculateRoute/${l.join(":")}/json?traffic=live&routeRepresentation=encodedPolyline`, {signal: AbortSignal.timeout(12000), headers: {"TomTom-Api-Key": env.TOMTOM, "TomTom-Api-Version": "2"}}); } catch (e) { throw new Red(502, "servis"); }
+    if (!r.ok) throw r.status === 401 || r.status === 403 ? new Red(404, "kapali") : r.status === 429 ? new Red(429, "dolu") : r.status === 400 ? new Red(422, "yol") : new Red(502, "servis");
+    try { const s = (await r.json()).routes[0].summary; if (!Number.isFinite(s.travelTimeInSeconds)) throw 0; return {km: Math.round(s.lengthInMeters / 100) / 10, sn: s.travelTimeInSeconds, gec: s.trafficDelayInSeconds || 0}; } catch (e) { throw new Red(502, "servis"); } },
   // Trafiğe göre rota (TomTom Orbis Routing v2; ayda 20 bin sorgu ücretsiz). o: bulunulan yer, v: varış, y: şu an izlenen yolun en çok 200 noktası (varsa daha hızlısı bunun yanında sorulur).
   // Bulunulan yer TomTom'a gider (IP adresi gitmez), hiçbir yere yazılmaz. Cevap: {r: [{km, sn, gec, p, h, ay}]}; y varsa ilki izlenen yol, ikincisi (varsa) daha iyisi. p: kodlanmış çizgi, h: hassasiyeti, ay: ayrıldığı yer [enlem, boylam]
   async rota(q, env, istek) { if (!env.TOMTOM || env.ROTA !== "1") throw new Red(404, "kapali"); const o = nokta(q.o), v = nokta(q.v); let y = null;

@@ -9,6 +9,11 @@ on:
         type: choice
         options: ["değiştirme", "aç", "kapat"]
         default: "değiştirme"
+      sure:
+        description: "Trafikli süre (TomTom, yola çıkmadan önce)"
+        type: choice
+        options: ["değiştirme", "aç", "kapat"]
+        default: "değiştirme"
 permissions:
   contents: read
 concurrency:
@@ -40,6 +45,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 7e64290fa52d6fc2177ba6c862aed5f7
           TOMTOM_KEY: ${{ secrets.TOMTOM_KEY }}
           SOKAK: ${{ inputs.sokak }}
+          SURE: ${{ inputs.sure }}
           LV_KEY: ${{ secrets.YOL_LV_SARJ_DURUM_KEY }}
         run: |
           set -euo pipefail
@@ -56,6 +62,9 @@ jobs:
           # Anahtar Cloudflare'de gizli değerdir, sonraki kurulumlarda kalır. Silinince sokak önerisi o anda durur, sayfanın geri kalanı çalışır
           if [ "$SOKAK" = "aç" ]; then printf %s "$TOMTOM_KEY" | $W secret put TOMTOM; fi
           if [ "$SOKAK" = "kapat" ]; then GIZLI=$($W secret list); case "$GIZLI" in *'"TOMTOM"'*) $W secret delete TOMTOM ;; esac; fi
+          # Trafikli süre kapatma anahtarı: gizli değer sonraki kurulumlarda kalır
+          if [ "$SURE" = "kapat" ]; then printf 1 | $W secret put SURE_KAPALI; fi
+          if [ "$SURE" = "aç" ]; then GIZLI=$($W secret list); case "$GIZLI" in *'"SURE_KAPALI"'*) $W secret delete SURE_KAPALI ;; esac; fi
           # Letonya şarj durumu; anahtar yoksa ya da konamazsa yalnız o ülke "şu an alınamadı" der
           if [ -n "$LV_KEY" ]; then printf %s "$LV_KEY" | $W secret put LV_SARJ || echo "::warning::Letonya şarj anahtarı konamadı"; else echo "::warning::YOL_LV_SARJ_DURUM_KEY yok, Letonya şarj durumu kapalı"; fi
           ADRES=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' yayin.log | head -1)

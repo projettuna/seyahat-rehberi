@@ -6,7 +6,8 @@
 let HV=null,HM=null,LFY=null,hTam=0,hUst=0;
 const lt_=p=>[p[1],p[0]];
 const lfYukle=()=>window.L?Promise.resolve():LFY||(LFY=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="/app/leaflet/leaflet.css";const s=document.createElement("script");s.src="/app/leaflet/leaflet.js";s.onload=()=>ok();s.onerror=()=>{LFY=null;no()};document.head.append(c,s)}));
-const karoKat=(koyu,o)=>window.L.tileLayer(SRV+"/v1/karo/"+(koyu?"k":"a")+"/{z}/{x}/{y}",Object.assign({maxZoom:19,maxNativeZoom:18,crossOrigin:"anonymous",referrerPolicy:"no-referrer",attribution:'©TomTom, ©<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},o));
+const TTKR='© <a href="https://www.tomtom.com" target="_blank" rel="noopener">TomTom</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>';
+const karoKat=(koyu,o)=>window.L.tileLayer(SRV+"/v1/karo/"+(koyu?"k":"a")+"/{z}/{x}/{y}",Object.assign({maxZoom:19,maxNativeZoom:18,crossOrigin:"anonymous",referrerPolicy:"no-referrer",attribution:TTKR},o));
 const hKoyu=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches};
 // açma düğmesi, neyin gittiği ve koşullar; n: düğmenin ait olduğu ekran ("su" sürüş)
 const hIzin=n=>`<button type="button" class="y-btn" data-${n||"h"}="hk">${e(U.h_ac)}</button><p class="y-lead y-kuc">${e(U.h_ac2)}</p><details class="y-kos"><summary>${e(U.s_kos)}</summary>${U.kosul.map(m=>`<p class="y-lead y-kuc">${e(m)}</p>`).join("")}<p><a href="/${L}/gizlilik/">${e(U.s_giz)}</a></p></details>`;

@@ -12,19 +12,30 @@ HARITA = {
  "ja": "ルートマップは、OpenStreetMap Foundation（英国）のサーバーから地図画像を読み込みます。地図セクションに到達すると、これらの画像を表示する目的に限り、IPアドレスとブラウザ情報がOSMFに送信されます。Cookieは使用しません。詳細： https://osmfoundation.org/wiki/Privacy_Policy （OSMFプライバシーポリシー）。",
  "zh": "路线地图从 OpenStreetMap 基金会（英国）的服务器加载地图图像。当您浏览到地图部分时，您的 IP 地址和浏览器信息会发送给 OSMF，仅用于显示这些图像；不使用 Cookie。详情： https://osmfoundation.org/wiki/Privacy_Policy （OSMF 隐私政策）。"
 }
-# Yoldayız haritaları aynı görselleri kullanır (Tuna onayladı, 25.12.2026). Davranış kaynak/yol/harita.js ile aynı olmalı: kişinin yerini gösteren harita izinsiz istenmez
-YOL = {
- "tr": "Yoldayız haritaları da bu görselleri kullanır; konumunuzu gösteren harita ancak siz açarsanız yüklenir.",
- "en": "The \"On the road\" maps also use these images; a map that shows your location loads only if you open it.",
- "de": "Auch die Karten von „Unterwegs“ verwenden diese Bilder; eine Karte, die Ihren Standort zeigt, wird nur geladen, wenn Sie sie öffnen.",
- "fr": "Les cartes de « Sur la route » utilisent aussi ces images ; une carte qui montre votre position ne se charge que si vous l'ouvrez.",
- "nl": "Ook de kaarten van 'Onderweg' gebruiken deze afbeeldingen; een kaart die uw locatie toont, wordt alleen geladen als u die opent.",
- "es": "Los mapas de «En ruta» también usan estas imágenes; un mapa que muestra su ubicación solo se carga si usted lo abre.",
- "it": "Anche le mappe di «In viaggio» usano queste immagini; una mappa che mostra la vostra posizione si carica solo se la aprite voi.",
- "ru": "Карты раздела «В дороге» также используют эти изображения; карта, показывающая ваше местоположение, загружается, только если вы сами её откроете.",
- "ar": "تستخدم خرائط «على الطريق» هذه الصور أيضًا، ولا تُحمَّل الخريطة التي تُظهر موقعك إلا إذا فتحتها بنفسك.",
- "zh": "“在路上”的地图也使用这些图像；显示您位置的地图只有在您主动打开时才会加载。",
- "ja": "「旅の道中」の地図も同じ画像を使用します。現在地を示す地図は、ご自身で開いた場合にのみ読み込まれます。"
-}
-for _l, _m in YOL.items():
+# Yoldayız haritaları (29.12.2026'dan beri TomTom, sunucu.json "karo"). Davranış kaynak/yol/harita.js ve sunucu.mjs karo() ile aynı olmalı
+import json as _json, os as _os
+_KARO = bool(_json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../yol/sunucu.json"), encoding="utf-8")).get("karo"))
+YOL_OSM = {'tr': 'Yoldayız haritaları da bu görselleri kullanır; konumunuzu gösteren harita ancak siz açarsanız yüklenir.',
+ 'en': 'The "On the road" maps also use these images; a map that shows your location loads only if you open it.',
+ 'de': 'Auch die Karten von „Unterwegs“ verwenden diese Bilder; eine Karte, die Ihren Standort zeigt, wird nur geladen, wenn Sie sie öffnen.',
+ 'fr': "Les cartes de « Sur la route » utilisent aussi ces images ; une carte qui montre votre position ne se charge que si vous l'ouvrez.",
+ 'nl': "Ook de kaarten van 'Onderweg' gebruiken deze afbeeldingen; een kaart die uw locatie toont, wordt alleen geladen als u die opent.",
+ 'es': 'Los mapas de «En ruta» también usan estas imágenes; un mapa que muestra su ubicación solo se carga si usted lo abre.',
+ 'it': 'Anche le mappe di «In viaggio» usano queste immagini; una mappa che mostra la vostra posizione si carica solo se la aprite voi.',
+ 'ru': 'Карты раздела «В дороге» также используют эти изображения; карта, показывающая ваше местоположение, загружается, только если вы сами её откроете.',
+ 'ar': 'تستخدم خرائط «على الطريق» هذه الصور أيضًا، ولا تُحمَّل الخريطة التي تُظهر موقعك إلا إذا فتحتها بنفسك.',
+ 'zh': '“在路上”的地图也使用这些图像；显示您位置的地图只有在您主动打开时才会加载。',
+ 'ja': '「旅の道中」の地図も同じ画像を使用します。現在地を示す地図は、ご自身で開いた場合にのみ読み込まれます。'}
+YOL_TT = {'tr': 'Yoldayız haritaları ise TomTom\'un harita görsellerini kullanır ve yalnız "Haritayı aç"a basıp koşulları kabul ederseniz yüklenir. Görseller sunucumuz üzerinden istenir: TomTom\'a haritanın hangi karesinin gerektiği gider; IP adresiniz ve tarayıcı bilginiz TomTom\'a gitmez. Konumunuzun çevresindeki kareler istendiğinde bu kare numaraları yaklaşık olarak nerede olduğunuzu gösterebilir.',
+ 'en': 'The "On the road" maps use TomTom map images instead, and they load only if you tap "Open the map" and accept the terms. The images are requested through our server: TomTom receives which map tile is needed; your IP address and browser information are not sent to TomTom. When tiles around your position are requested, the tile numbers can show roughly where you are.',
+ 'de': 'Die Karten von „Unterwegs“ verwenden dagegen Kartenbilder von TomTom und werden nur geladen, wenn Sie auf „Karte öffnen“ tippen und die Bedingungen annehmen. Die Bilder werden über unseren Server angefordert: TomTom erfährt, welche Kartenkachel benötigt wird; Ihre IP-Adresse und Browserinformationen werden nicht an TomTom gesendet. Werden Kacheln rund um Ihren Standort angefordert, lässt sich daraus ungefähr ablesen, wo Sie sind.',
+ 'fr': "Les cartes de « Sur la route » utilisent en revanche les images cartographiques de TomTom et ne se chargent que si vous touchez « Ouvrir la carte » et acceptez les conditions. Les images sont demandées par l'intermédiaire de notre serveur : TomTom reçoit le numéro de la tuile nécessaire ; votre adresse IP et les informations de votre navigateur ne lui sont pas transmises. Lorsque des tuiles autour de votre position sont demandées, leurs numéros peuvent indiquer approximativement où vous êtes.",
+ 'nl': "De kaarten van 'Onderweg' gebruiken daarentegen kaartafbeeldingen van TomTom en worden alleen geladen als u op 'Kaart openen' tikt en de voorwaarden aanvaardt. De afbeeldingen worden via onze server opgevraagd: TomTom ontvangt welke kaarttegel nodig is; uw IP-adres en browsergegevens gaan niet naar TomTom. Als tegels rond uw positie worden opgevraagd, kunnen de tegelnummers ongeveer laten zien waar u bent.",
+ 'es': 'Los mapas de «En ruta» usan en cambio imágenes de mapa de TomTom y solo se cargan si pulsa «Abrir el mapa» y acepta las condiciones. Las imágenes se piden a través de nuestro servidor: TomTom recibe qué tesela del mapa hace falta; su dirección IP y la información de su navegador no se envían a TomTom. Cuando se piden teselas alrededor de su posición, sus números pueden mostrar aproximadamente dónde está.',
+ 'it': "Le mappe di «In viaggio» usano invece le immagini cartografiche di TomTom e si caricano solo se toccate «Apri la mappa» e accettate le condizioni. Le immagini sono richieste tramite il nostro server: TomTom riceve quale riquadro della mappa serve; il vostro indirizzo IP e le informazioni del browser non vengono inviati a TomTom. Quando si richiedono i riquadri intorno alla vostra posizione, i loro numeri possono indicare all'incirca dove vi trovate.",
+ 'ru': 'Карты раздела «В дороге» используют картографические изображения TomTom и загружаются, только если вы нажмёте «Открыть карту» и примете условия. Изображения запрашиваются через наш сервер: TomTom получает номер нужного фрагмента карты; ваш IP-адрес и данные браузера в TomTom не передаются. Когда запрашиваются фрагменты вокруг вашего местоположения, по их номерам можно примерно понять, где вы находитесь.',
+ 'ar': 'أما خرائط «على الطريق» فتستخدم صور خرائط TomTom، ولا تُحمَّل إلا إذا ضغطت على «فتح الخريطة» وقبلت الشروط. تُطلب الصور عبر خادمنا: يتلقى TomTom رقم مربع الخريطة المطلوب فقط، ولا يُرسَل إليه عنوان IP الخاص بك ولا معلومات متصفحك. وعند طلب المربعات المحيطة بموقعك قد تدل أرقامها على مكانك التقريبي.',
+ 'zh': '“在路上”的地图则使用 TomTom 的地图图像，只有当您点击“打开地图”并接受条款后才会加载。图像通过我们的服务器请求：TomTom 收到所需地图图块的编号；您的 IP 地址和浏览器信息不会发送给 TomTom。当请求您位置周围的图块时，这些编号可能大致显示您所在的位置。',
+ 'ja': '一方、「旅の道中」の地図はTomTomの地図画像を使用し、「地図を開く」を押して条件に同意した場合にのみ読み込まれます。画像は当サイトのサーバー経由で取得します。TomTomに送られるのは必要な地図タイルの番号だけで、IPアドレスやブラウザ情報は送られません。現在地周辺のタイルを取得する場合、その番号からおおよその現在地が分かることがあります。'}
+for _l, _m in (YOL_TT if _KARO else YOL_OSM).items():
     HARITA[_l] += ("" if _l in ("zh", "ja") else " ") + _m

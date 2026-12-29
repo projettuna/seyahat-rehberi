@@ -1,23 +1,29 @@
-/* ---- sokak haritası: internet varken Leaflet (/app/leaflet/) + OpenStreetMap görselleri, yokken altındaki çizim ----
-   Görseller yalnız ekrandaki harita için istenir ve kaydedilmez (OSM kuralı: önceden indirme yok).
-   Kişinin yerini gösteren haritada (gz) görseller ancak "Sokak haritasını aç"a basılınca istenir; seçim DS.osm'de kalır.
-   HV: ekrandaki haritanın verisi {an: görünüm kimliği, sinir: sığdırılacak noktalar, no: numaralı yerler, cok: öbür yerler, sb: sınırlar, ki: arkadaşlar, yer, gz}
+/* ---- sokak haritası: internet varken Leaflet (/app/leaflet/) + TomTom görselleri (sunucumuz üzerinden, /v1/karo), yokken altındaki çizim ----
+   Görseller yalnız ekrandaki harita için istenir ve kaydedilmez (TomTom şartı 11.4: önceden indirme yok).
+   Görseller ancak ziyaretçi "Haritayı aç"a basıp koşulları kabul edince istenir (TomTom şartı 12); seçim DS.hk'de kalır. KRT kapalıysa yalnız çizim vardır.
+   HV: ekrandaki haritanın verisi {an: görünüm kimliği, sinir: sığdırılacak noktalar, no: numaralı yerler, cok: öbür yerler, sb: sınırlar, ki: arkadaşlar, yer}
    HM: tek Leaflet haritası; ekran yeniden yazılınca yeni kutuya taşınır, bakılan yer korunur. */
 let HV=null,HM=null,LFY=null,hTam=0,hUst=0;
 const lt_=p=>[p[1],p[0]];
 const lfYukle=()=>window.L?Promise.resolve():LFY||(LFY=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="/app/leaflet/leaflet.css";const s=document.createElement("script");s.src="/app/leaflet/leaflet.js";s.onload=()=>ok();s.onerror=()=>{LFY=null;no()};document.head.append(c,s)}));
-function hKutu(svg,v){HV=v;const gz=v.gz&&!DS.osm;return`<div class="y-hk${hTam?" tam":""}">${svg}<p class="y-hn" hidden>${e(U.h_net)}</p></div>${gz?`<button type="button" class="y-btn" data-h="osm">${e(U.h_ac)}</button><p class="y-lead y-kuc">${e(U.h_ac2)}</p>`:""}`}
+const karoKat=(koyu,o)=>window.L.tileLayer(SRV+"/v1/karo/"+(koyu?"k":"a")+"/{z}/{x}/{y}",Object.assign({maxZoom:19,maxNativeZoom:18,crossOrigin:"anonymous",referrerPolicy:"no-referrer",attribution:'©TomTom, ©<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},o));
+const hKoyu=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches};
+// açma düğmesi, neyin gittiği ve koşullar; n: düğmenin ait olduğu ekran ("su" sürüş)
+const hIzin=n=>`<button type="button" class="y-btn" data-${n||"h"}="hk">${e(U.h_ac)}</button><p class="y-lead y-kuc">${e(U.h_ac2)}</p><details class="y-kos"><summary>${e(U.s_kos)}</summary><ul>${U.kosul.map(m=>`<li>${e(m)}</li>`).join("")}</ul><p><a href="/${L}/gizlilik/">${e(U.s_giz)}</a></p></details>`;
+function hKutu(svg,v){HV=v;return`<div class="y-hk${hTam?" tam":""}">${svg}<p class="y-hn" hidden>${e(U.h_net)}</p></div>${KRT&&!DS.hk?hIzin():""}`}
 // yolun gerçek çizgisi: yol dosyaları indiyse sokaklara oturan noktalar, yoksa kaba ağ. k: kasabadan yola kuş uçuşu bağlantı, kesik çizilir
 function hYol(){if(DK&&DK.an===dkAn(R)){const o=[],k=[];let on=null;DK.p.forEach(p=>{const h=p[5]?k:o;if(!p[3]||!on)h.push([]);else if(!!p[5]!==!!on[5]||!h.length)h.push([lt_(on)]);h[h.length-1].push(lt_(p));on=p});return{y:o,k:k}}const y=[];R.ulke.forEach(x=>x.yol.forEach((p,i)=>{if(!i||p[2])y.push([]);/* p[2]: feribottan inilen nokta, çizgi denizden geçmez */y[y.length-1].push(lt_(p))}));return{y:y,k:[]}}
 // geniş ekranda harita hep yandadır: bölümün kendi haritası yoksa yolun haritası konur
 const GNS=matchMedia("(min-width:900px)");GNS.addEventListener("change",()=>{if(yd.open){hTam=0;if(HM)HM.an=0;hKur()}});
 function hGen(){const g=$("y-gen"),v=[].some.call(yd.querySelectorAll(".y-hk"),x=>!g||!g.contains(x));if(v||!GNS.matches){if(g)g.remove()}else if(!g&&R)$("y-m").insertAdjacentHTML("beforeend",`<div id="y-gen">${harita(S.i)}</div>`)}
-function hKur(){hGen();const k=yd.querySelector(".y-hk");if(!k||!HV)return;if(HV.gz&&!DS.osm){hTam=0;k.classList.remove("tam");return}
+function hKur(){hGen();const k=yd.querySelector(".y-hk");if(!k||!HV)return;if(!KRT||!DS.hk){hTam=0;k.classList.remove("tam");return}
  const n=k.querySelector(".y-hn"),yok=()=>{if(HM)HM.ok=0;hKucult();k.classList.remove("ac");n.hidden=false};if(navigator.onLine===false){yok();return}
  lfYukle().then(()=>{if(!k.isConnected||!yd.open)return;const G=window.L;
-  if(!HM){const el=document.createElement("div");el.className="y-hl";k.appendChild(el);const m=G.map(el,{zoomControl:false,scrollWheelZoom:false,zoomSnap:.5,maxZoom:19,dragging:matchMedia("(pointer:fine)").matches}),t=G.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
-   m.attributionControl.setPrefix(false);m.createPane("y-ad").style.zIndex=590;/* yer adları numaraların altında: şehre yaklaşan arkadaş adın arkasında kalıyordu */HM={el:el,m:m,t:t,ok:0,kat:G.layerGroup(),r:G.canvas({padding:.3,tolerance:10})};m.setView([48,15],4);HM.kat.addTo(m);
+  if(!HM){const el=document.createElement("div");el.className="y-hl";k.appendChild(el);const m=G.map(el,{zoomControl:false,scrollWheelZoom:false,zoomSnap:.5,maxZoom:19,dragging:matchMedia("(pointer:fine)").matches}),t=karoKat(hKoyu());
+   m.attributionControl.setPrefix(false);m.createPane("y-ad").style.zIndex=590;/* yer adları numaraların altında: şehre yaklaşan arkadaş adın arkasında kalıyordu */HM={el:el,m:m,t:t,koyu:hKoyu(),ok:0,kat:G.layerGroup(),r:G.canvas({padding:.3,tolerance:10})};m.setView([48,15],4);HM.kat.addTo(m);
    t.on("tileload",()=>{HM.ok=1;hGor()});t.on("tileerror",()=>{if(!HM.ok)hGor()});m.on("zoomend resize",hAd);t.addTo(m)}
+  // açık/koyu görünüm değişince öbür görsel takımı
+  if(HM.koyu!==hKoyu()){HM.koyu=hKoyu();HM.t.setUrl(SRV+"/v1/karo/"+(HM.koyu?"k":"a")+"/{z}/{x}/{y}")}
   k.appendChild(HM.el);if(!k.querySelector(".y-hd"))k.insertAdjacentHTML("beforeend",`<div class="y-hd"><button type="button" data-h="tam"></button><button type="button" data-h="art" aria-label="${e(U.h_yak)}">+</button><button type="button" data-h="eks" aria-label="${e(U.h_uz)}">−</button></div>`);
   if(!HM.ok&&HM.an){HM.t.remove();HM.t.addTo(HM.m)}/* redraw() yarım yakınlaştırmayı yuvarlamaz, "6.5" adresli görsel ister */if(HM.ok)k.classList.add("ac");hBoy();hKat();if(HM.an!==HV.an){HM.an=HV.an;HM.m.closePopup();hSig()}hGor()}).catch(yok)}
 const hSig=()=>(HM.m.fitBounds(window.L.latLngBounds(HV.sinir.map(lt_)),Object.assign({maxZoom:16,animate:false},GNS.matches?{paddingTopLeft:[70,60],paddingBottomRight:[100,60]}:{paddingTopLeft:[26,26],paddingBottomRight:[66,40]}/* sağ altta kaynak yazısı var */)),hAd());
@@ -43,6 +49,6 @@ function hKat(){const G=window.L,K=HM.kat,yz=c=>`<div class="y-hp" dir="${L==="a
  if(UYR)uyYol().forEach(x=>G.marker([x.y,x.x],{icon:ik("!","#8a4a00"),title:U["w_"+x.t]}).addTo(K));
  if(HV.yer)G.circleMarker(lt_(HV.yer),{radius:8,color:"#fff",weight:3,fillColor:"#111",fillOpacity:1}).addTo(K).bindTooltip(e(U.r_siz),{permanent:true,direction:"right",pane:"y-ad",className:"y-ht0",offset:[8,0]});hAd()}
 const G_=()=>G;
-yd.addEventListener("click",x=>{const b=x.target.closest("[data-h]");if(!b)return;const q=b.dataset.h;if(q==="osm"){DS.osm=1;dkSak();const y=$("y-kay").scrollTop;ciz();$("y-kay").scrollTop=y}else if(!HM)return;else if(q==="art")HM.m.zoomIn();else if(q==="eks")HM.m.zoomOut();else if(hTam)hKucult();else{hUst=$("y-kay").scrollTop;hTam=1;hBoy();hSig()}});
+yd.addEventListener("click",x=>{const b=x.target.closest("[data-h]");if(!b)return;const q=b.dataset.h;if(q==="hk"){DS.hk=1;dkSak();const y=$("y-kay").scrollTop;ciz();$("y-kay").scrollTop=y}else if(!HM)return;else if(q==="art")HM.m.zoomIn();else if(q==="eks")HM.m.zoomOut();else if(hTam)hKucult();else{hUst=$("y-kay").scrollTop;hTam=1;hBoy();hSig()}});
 yd.addEventListener("cancel",x=>{if(hTam){x.preventDefault();hKucult()}});
 window.addEventListener("online",()=>{if(yd.open)hKur()});window.addEventListener("offline",()=>{if(yd.open)hKur()});

@@ -1,5 +1,5 @@
 // Yoldayız sürüş ekranı (27.12.2026): 11 dil, sahte konumla İstanbul–Dedeağaç; sınıra kalan yol, hız sınırları, sıradaki duraklar, yoldan ayrılma, kapanış, internetsiz.
-// node kaynak/test/yol-surus-test.js   DILLER=tr,ar ile bölünür; canlı: BASE=https://verotrip.com. OpenStreetMap'e istek gitmez.
+// node kaynak/test/yol-surus-test.js   DILLER=tr,ar ile bölünür; canlı: BASE=https://verotrip.com. Harita karosu istekleri dışarı çıkmaz.
 const {chromium} = require("playwright"), {karo} = require("./yol-ortak.js"), http = require("http"), fs = require("fs"), path = require("path");
 const KOK = path.resolve(__dirname, "../.."), DILLER = (process.env.DILLER || "tr,en,de,fr,nl,es,it,ru,ar,zh,ja").split(","), hata = [];
 const TUR = {html:"text/html", js:"text/javascript", css:"text/css", json:"application/json", svg:"image/svg+xml", webp:"image/webp", png:"image/png", woff2:"font/woff2", webmanifest:"application/manifest+json"};
@@ -13,7 +13,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   const kanca = h => h.replace("function suYer(){", "window.__dk=()=>DK&&{p:DK.p,km:DK.km};function suYer(){");
   const dil = async (L, w, h) => { const ek = m => hata.push(L + " " + w + "x" + h + ": " + m), c = await b.newContext({viewport:{width:w, height:h}, isMobile:true, hasTouch:true, locale:L, serviceWorkers:"block", permissions:["geolocation"], geolocation:{latitude:0, longitude:0, accuracy:5000}}), p = await c.newPage(), kr = [];
     if (process.env.BASE) await c.route(BASE + "/*/road-trip/", async r => { const y = await r.fetch(); await r.fulfill({response:y, body:kanca(await y.text())}); });
-    p.on("pageerror", e => ek("JS hatası " + e.message)); p.on("console", m => { if (/Content Security Policy/.test(m.text())) ek("CSP: " + m.text().slice(0, 150)); }); p.on("request", r => { if (/openstreetmap\.org/.test(r.url())) kr.push(r.url()); });
+    p.on("pageerror", e => ek("JS hatası " + e.message)); p.on("console", m => { if (/Content Security Policy/.test(m.text())) ek("CSP: " + m.text().slice(0, 150)); }); p.on("request", r => { if (/\/v1\/karo\/|openstreetmap\.org/.test(r.url())) kr.push(r.url()); });
     await c.addInitScript(() => { localStorage.setItem("vt-cerez", "0"); if (!localStorage.getItem("vt-yol")) localStorage.setItem("vt-yol", JSON.stringify({a:"TR|Istanbul", b:"GR|Alexandroupoli", pas:"TR", git:1})); });
     const yazi = q => p.evaluate(q => (document.querySelector("#y-sur " + q) || {}).innerText || "", q);
     const git = async k => { const g = await p.evaluate(k => { const d = window.__dk(), q = d.p.find(x => x[2] >= k); return {latitude:q[1], longitude:q[0], accuracy:10}; }, k); await c.setGeolocation(g); };
@@ -25,7 +25,14 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const hiz = await p.$$eval("#y-sur .su-hiz i", l => l.length); if (hiz !== 4) ek("Türkiye'de " + hiz + " hız levhası"); if ((await p.$$("#y-sur .su-dur>a")).length !== 3) ek("sıradaki üç durak yok " + await yazi(".su-dur"));
       if (await p.locator("#y-sur .leaflet-tile").count()) ek("izinsiz sürüş haritası görseli"); if (await p.locator("#y-sur .su-h path").count() < 2) ek("yol çizgisi yok"); if (!(await p.$("#y-sur .su-ben"))) ek("konum işareti yok");
       const t = await p.evaluate(() => { const e = document.getElementById("y-sur"), o = [], g = e.querySelector(".su-bil"); if (e.scrollWidth > e.clientWidth || g.scrollWidth > g.clientWidth) o.push("yana taşıyor"); if (e.querySelector(".su-h").getBoundingClientRect().height < 160) o.push("harita çok küçük"); if (/undefined|NaN|\{\w+\}/.test(e.innerText)) o.push("bozuk metin " + e.innerText.slice(0, 200)); return o; }); t.forEach(ek);
-      const once0 = kr.length; await p.click("[data-su=osm]"); await bekle(() => document.querySelector("#y-sur .leaflet-tile")); if (kr.length <= once0) ek("izinden sonra harita istenmedi");
+      const once0 = kr.length; if (once0 && await p.$("#y-sur .su-izin")) ek("izin verilmeden harita istendi"); await p.click("[data-su=hk]"); await bekle(() => document.querySelector("#y-sur .leaflet-tile")); if (kr.length <= once0) ek("izinden sonra harita istenmedi");
+      if (await p.$("#y-sur .su-izin") || !(await p.isVisible("#y-sur .su-kr"))) ek("izinden sonra kaynak yazısı yok");
+      // gidiş yönü yukarı: harita döner; pusula kuzeyi yukarı alır
+      const don = () => p.evaluate(() => getComputedStyle(document.querySelector("#y-sur .su-don")).transform);
+      await p.waitForTimeout(700); if ((await don()) === "none" || (await don()) === "matrix(1, 0, 0, 1, 0, 0)") ek("harita gidiş yönüne dönmedi"); await p.click("[data-su=yon]"); await p.waitForTimeout(700); if (!/^matrix\(1, 0, 0, 1,|^none/.test(await don())) ek("pusula kuzeyi yukarı almadı " + await don()); await p.click("[data-su=yon]");
+      // parmakla kaydırınca takip biter, düğmeyle döner
+      const k = await p.locator("#y-sur .su-h").boundingBox(); await p.mouse.move(k.x + k.width / 2, k.y + k.height / 3); await p.mouse.down(); await p.mouse.move(k.x + k.width / 2 + 90, k.y + k.height / 3 + 60, {steps:6}); await p.mouse.up(); await p.click("[data-su=takip]"); if (await p.isVisible("[data-su=takip]")) ek("takibe dönülmedi");
+      await p.click("[data-su=more]"); if (!(await p.isVisible("#y-sur .su-gm"))) ek("ayrıntılar açılmadı"); const tas = await p.evaluate(() => { const g = document.querySelector("#y-sur .su-bil"); return g.scrollWidth > g.clientWidth; }); if (tas) ek("ayrıntılar yana taşıyor"); await p.click("[data-su=more]");
       // yoldan ayrılınca son yer korunur
       const once = await yazi(".su-buyuk b"); await c.setGeolocation({latitude:41.5, longitude:26.6, accuracy:10}); await bekle(() => document.querySelector("#y-sur .su-d").textContent); if ((await yazi(".su-buyuk b")) !== once) ek("yoldan ayrılınca uzaklık değişti " + once + " → " + await yazi(".su-buyuk b"));
       // Yunanistan: varışa kalan ve ülkenin sınırları

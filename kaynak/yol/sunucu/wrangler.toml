@@ -8,6 +8,8 @@ preview_urls = false
 KOKEN = "https://verotrip.com"
 # "1" isimsiz yol uyarılarını açar; hukuk sonucu ve Tuna'nın onayı olmadan açılmaz (kaynak/yol/sunucu.json "uyari" ile birlikte)
 UYARI = ""
+# "1" trafiğe göre rotayı açar (/v1/rota). TomTom'un ücretsiz şartı 2.1 anlık yönlendirmeyi yazılı anlaşmaya bağlar: izin gelmeden ve Tuna onaylamadan açılmaz (kaynak/yol/sunucu.json "rota" ile birlikte)
+ROTA = ""
 [triggers]
 crons = ["*/15 * * * *"]
 [observability]

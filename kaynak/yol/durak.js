@@ -2,9 +2,9 @@
    İndirilen dosyalar yalnız seçilen yola göredir; konum hiçbir isteğe girmez, uzaklık ve taraf telefonda hesaplanır.
    DK: yolun durakları {p: gerçek yol noktaları [boylam, enlem, km], c: duraklar, ...}; DS: bu ekranın seçimleri (localStorage vt-yol-durak). */
 let DK=null,DKh=0,DKm=null;
-const DS={osm:0,mod:"u",tur:"e",mr:"",hiz:0,lpg:0,ucz:0,yon:0,cev:"eslc",n:8,bas:0};
-{const x=oku("vt-yol-durak");if(x)for(const k of["osm","mod","tur","mr","hiz","lpg","ucz","yon","cev"])if(typeof x[k]===typeof DS[k])DS[k]=x[k]}
-const dkSak=()=>{try{localStorage.setItem("vt-yol-durak",JSON.stringify({osm:DS.osm,mod:DS.mod,tur:DS.tur,mr:DS.mr,hiz:DS.hiz,lpg:DS.lpg,ucz:DS.ucz,yon:DS.yon,cev:DS.cev}))}catch(x){}};
+const DS={hk:0,mod:"u",tur:"e",mr:"",hiz:0,lpg:0,ucz:0,yon:0,cev:"eslc",n:8,bas:0};
+{const x=oku("vt-yol-durak");if(x)for(const k of["hk","mod","tur","mr","hiz","lpg","ucz","yon","cev"])if(typeof x[k]===typeof DS[k])DS[k]=x[k]}
+const dkSak=()=>{try{localStorage.setItem("vt-yol-durak",JSON.stringify({hk:DS.hk,mod:DS.mod,tur:DS.tur,mr:DS.mr,hiz:DS.hiz,lpg:DS.lpg,ucz:DS.ucz,yon:DS.yon,cev:DS.cev}))}catch(x){}};
 let DY="/veri/yol/durak/";const flr=Math.floor;
 // Yayında durak ve kasaba yolu dosyaları yalnız .gz olarak durur (site paketi sınırı; kaynak/yayin/sikistir.js dosyaları sıkıştırır ve VGZ'yi 1 yapar).
 // Depoda ve yerelde VGZ=0: .json okunur. Önbellek anahtarı ("vt-yol") her iki durumda da .json adıdır, içeriği açılmış hâlidir: eski internetsiz kayıtlar geçerli kalır.

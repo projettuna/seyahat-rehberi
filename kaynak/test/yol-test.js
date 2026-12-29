@@ -91,7 +91,7 @@ const metin = async p => { await p.evaluate(() => document.querySelectorAll("#y-
       if (pas !== "TR" && /çıkış harcı/i.test(t)) ek(ad + ": Türk pasaportuna özgü çıkış harcı görünüyor"); if (!r.u.includes("TR") && pas !== "TR" && /HGS|Türkiye/.test(t)) ek(ad + ": Türkiye'ye özgü içerik görünüyor"); if (/undefined|NaN|\{[a-z]\}/.test(t)) ek(ad + ": bozuk metin");
     } catch (e) { ek(ad + " " + e.message.split("\n")[0]); } await c.close(); }
   // 2b) İlçe, sokak ve kapı numarası: tuş tuş yazılır, yer listeden bulunur, sokak yerin önünde aynı kutuda kalır, dışarıya istek gitmez; yenileyince ve yön değişince korunur
-  { const {c, p, ek} = await sayfa("tr", 390), dis = []; p.on("request", r => { if (!r.url().startsWith(BASE) && !/googletagmanager|google-analytics|tile\.openstreetmap\.org/.test(r.url())) dis.push(r.url()); });
+  { const {c, p, ek} = await sayfa("tr", 390), dis = []; p.on("request", r => { if (!r.url().startsWith(BASE) && !/googletagmanager|google-analytics|\/v1\/karo\//.test(r.url())) dis.push(r.url()); });
     try { await hazirla(p, BASE, "tr"); await p.focus("#ym-a"); await p.keyboard.type("Bağdat Caddesi 300 Maltepe", {delay:5}); await p.waitForSelector("#ym-a-l b", {timeout:20000}); await p.keyboard.press("Enter");
       const d = () => p.evaluate(() => ["ym-a", "ym-b"].map(i => document.getElementById(i).value)); let v = await d(); if (v[0] !== "Bağdat Caddesi 300, Maltepe, İstanbul, Türkiye") ek("Maltepe adresi yanlış: " + v);
       await p.focus("#ym-b"); await p.keyboard.type("Leoforos Dimokratias 200, Alexandroupoli", {delay:5}); await p.keyboard.press("Enter"); v = await d(); if (v[1] !== "Leoforos Dimokratias 200, Dedeağaç, Yunanistan") ek("Dedeağaç adresi yanlış: " + v);

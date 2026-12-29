@@ -38,6 +38,7 @@ const hepsi = async p => { for (let i = 0; i < 60 && await p.$("[data-r=cok]"); 
     let bak = 0; const kotu = new Set(); for (const k of l.o) { const o = JSON.parse(fs.readFileSync(path.join(KOK, Y + "durak/o-" + k + ".json"), "utf8")); for (const s of o.s) if (s[4] && s[4].f) { bak++; const a = o.m[s[3]].split(" – ")[0]; if (!uygun(a, s[4].f)) kotu.add(s[4].f + " " + k); } }
     if (bak < 100000 || kotu.size) hata.push("resmî şarj listesinde kurum olduğu belli olmayan ad: " + kotu.size + " karede (" + [...kotu].slice(0, 5).join(", ") + "); bakılan " + bak);
     if (!/^\d{4}-\d\d-\d\d$/.test(l.rt) || !(l.rsay.D > 50000 && l.rsay.F > 25000 && l.rsay.N > 50000)) hata.push("DE/FR/NL resmî şarj listesi eksik");
+    if (l.nt && !(/^\d{4}-\d\d-\d\d$/.test(l.nt) && l.rsay.O > 9000)) hata.push("NOBIL (Norveç, İsveç) şarj listesi eksik");   // NOBIL yalnız yayında eklenir: yoksa bakılmaz
     if (!(os.c > 3000 && os.l > 10000 && os.s > 30000)) hata.push("Overture kayıt sayısı düşük: " + JSON.stringify(os));
     for (const t of "fepdsl") if (!(l.say[t] > 5000)) hata.push("durak sayısı düşük: " + t + " " + l.say[t]);
     } else if (!(os.c > 12000 && os.l > 25000 && os.s > 30000 && l.say.f > 90000 && l.say.p > 30000 && l.say.s > 40000 && l.say.e > 12000)) hata.push("Kuzey Amerika kayıt sayısı düşük: " + JSON.stringify([os, l.say]));

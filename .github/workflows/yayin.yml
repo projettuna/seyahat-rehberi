@@ -85,6 +85,14 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: python3 kaynak/yol/durak/yerine-koy.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Norveç ve İsveç şarj yerleri (NOBIL)   # aylık listenin üstüne eklenir; anahtar yoksa ya da okunamazsa liste NOBIL'siz çıkar, yayın durmaz
+        timeout-minutes: 6
+        continue-on-error: true
+        env: { NOBIL_KEY: "${{ secrets.NOBIL_KEY }}" }
+        run: |
+          set -o pipefail
+          pip install -q numpy==2.5.3 scipy==1.18.1
+          python3 kaynak/yol/durak/nobil-ekle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::NOBIL listesi eklenemedi"
       - name: Sürümü yaz
         id: surum
         run: |

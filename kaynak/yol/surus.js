@@ -19,7 +19,7 @@ function suAc(basla){if(!R||SU)return;durakYukle();const el=document.createEleme
  <div class="su-cub"><button type="button" class="su-kapa" data-su="kapa" aria-label="${e(U.su_kapat)}">×</button><button type="button" class="su-more" data-su="more" aria-expanded="false"><span class="su-cv"><b class="su-ck"></b><b class="su-cs"></b><b class="su-cz"></b></span><small></small><em>${e(U.su_more)} ▴</em></button></div></div>
  <div class="su-bil"><button type="button" class="su-in" data-su="more">${e(U.su_less)} ▾</button><header><b>${e(U.su_bas)}</b><small>${e(R.a.ad+" – "+R.b.ad)}</small></header><div class="su-hiz"></div><div class="su-dur">${["e","f","d"].map(t=>`<a class="yok" data-t="${t}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true">${SUIK[t]}</svg><span><em>${e(U["su_"+t])}</em><bdi></bdi></span><b></b></a>`).join("")}</div><div class="su-ek">${suEk()}</div></div>`;
  yd.appendChild(el);SU={el:el,p:null,k:0,uz:1,hata:0,takip:1,m:null,ic:"",kat:null,an:"",kuzey:0,aci:0,zk:0,rota:null,oneri:null,rt:0,sap:0,rh:0};
- el.addEventListener("click",suTik);suCek(el);SU.basla=basla?1:0;suKonum();suKilit();SU.t=setInterval(suYaz,4000);SU.th=setInterval(suGps,1000);suYaz();
+ el.addEventListener("click",suTik);suCek(el);SU.basla=SU.oto=basla?1:0;suKonum();suKilit();SU.t=setInterval(suYaz,4000);SU.th=setInterval(suGps,1000);suYaz();
  lfYukle().then(suHarita).catch(()=>{});const x=el.querySelector("[data-su=kapa]");x.focus({preventScroll:true})}
 // ayrıntı bölümü: Google Haritalar, canlı trafik ve trafiğe göre rota için açma düğmeleri, notlar
 function suEk(){const kos=()=>`<details><summary>${e(U.s_kos)}</summary><ul>${U.kosul.map(m=>`<li>${e(m)}</li>`).join("")}</ul><p><a href="/${L}/gizlilik/">${e(U.s_giz)}</a></p></details>`;
@@ -96,7 +96,7 @@ function suYaz(){if(!SU||!R)return;suTakipDon();suYer();suIzinGor();
  suKoy(".su-hiz",`${not?`<p class="su-u">${e(not)}</p>`:""}<p>${e(d(U.su_hiz,{u:ad(c)}))}${z?" · "+e(h.mil?U.mph:U.kmh):""}</p>${z?`<div>${lv(z[0],U.hs)}${lv(z[1],U.hd)}${lv(z[2],U.he)}${lv(z[3]||h.tav,z[3]?U.ho:U.hot)}</div>${h.n?`<details class="su-hn"><summary>${e(U.y_hizn)}</summary><p>${e(h.n)}</p></details>`:""}`:ey?`<p class="su-ey"><b>${e(ey[0])}:</b> <bdi${ey[1][2]?` lang="en" dir="ltr"`:""}>${e(ey[1][0])}</bdi></p>`:`<p>${e(m?U.hyokm:U.hyok)}. ${e(U.tabela)}</p>`}`);
  const durak=["e","f","d"].map(t=>[t,suDurak(t)]);SU.dur=durak;
  durak.forEach(([t,v])=>{const n=SU.el.querySelector(`.su-dur [data-t="${t}"]`),yol=v?suYol(v[0].p):null;n.classList.toggle("yok",!v);if(yol){if(n.getAttribute("href")!==yol)n.href=yol}else n.removeAttribute("href");suMetin(n.querySelector("bdi"),v?v[0].ad||U.r_adsiz:U.su_yok);suMetin(n.querySelector("b"),v?suKm(v[1],c):"")});
- suCiz();suBasla()}
+ suCiz();suBasla();suOto()}
 // "Yolculuğa başla" ile açıldıysa ilk sağlam konumda yol bulunulan yerden çizilir (30 km'den uzaktaysa sorulur)
 function suBasla(){if(!SU||!SU.basla||!DK||!SU.p||!(SU.acc<=100))return;const z=DK.iz(SU.p),m=z&&z.m<=2?z.m:SU.yakin?SU.yakin.m:99;SU.basla=0;if(m>.06&&m<=30)suBuradan()}
 // alt şerit: varışa kalan yol, süre ve varış saati. Süre yol ağımızın trafiksiz tahminidir (trafiğe göre rota açıksa onun süresi)
@@ -107,17 +107,19 @@ function suSerit(){const toplam=DK?DK.km:R.km,kalan=Math.max(0,toplam-(DK?SU.k:0
 // yoldan uzaktayken "Konumumdan yol çiz": başlangıç bulunulan nokta olur, yol kendi yol ağımızdan bu cihazda hesaplanır; yol çıkmazsa eski yol kalır
 function suBuradan(){const s=SU,p=s.p;if(!p||s.bek2)return;const c=ulkeBul(p).c,an=c&&c+"@"+(p[0]*100).toFixed(1)+","+(p[1]*100).toFixed(1)+","+U.su_konumum+",",olmadi=()=>{s.cz=1;suYaz()};if(!an||bolgeNo(an)!==bolgeNo(S.b)){olmadi();return}
  const as_=sAsil(),eski={a:S.a,as:S.as,aq:S.aq,ah:S.ah,an:S.an,kac:S.kac},ilk={a:as_.a,as:as_.as,aq:as_.aq,ah:as_.ah,an:as_.an,kac:as_.kac},ek=skSec.a,onc=suAsil,geri=()=>{Object.assign(S,eski);skSec.a=ek;suAsil=onc};
- suAsil={yeni:an,eski:ilk};Object.assign(S,{a:an,as:"",aq:"",ah:"",an:"",kac:[]});skSec.a=null;s.bek2=1;s.cz=0;suYaz();
+ suAsil={yeni:an,eski:ilk};suKler.add(an);Object.assign(S,{a:an,as:"",aq:"",ah:"",an:"",kac:[]});skSec.a=null;s.bek2=1;s.cz=0;suYaz();
  Promise.resolve(karoYukle()).then(()=>{s.bek2=0;const y=SU===s&&S.a===an&&rotaKur();if(!y){if(S.a===an)geri();if(SU===s)olmadi();return}
   R=y;S.i=0;S.km=0;sakla();okYenile();durakYukle();clYukle();$("ym-a")._yaz();devam();if(!acil)ciz();s.el.querySelector("header small").textContent=R.a.ad+" – "+R.b.ad;s.an="";s.takip=1;suYaz();suOrta()}).catch(()=>{s.bek2=0;geri();if(SU===s)olmadi()})}
 // yoldaki sıradaki sıkışıklık (canlı trafik açıksa)
+// "Yolculuğa başla" ile sürerken yoldan 2 km'den fazla ayrılınca yol kendiliğinden yeniden çizilir: 20 saniye boyunca, araç hareket hâlinde ve konum kesinken; "yolda kal" seçildiyse çizilmez
+function suOto(){const t=Date.now();if(!SU.oto||!SU.uz||SU.birak||SU.bek2||!SU.yakin||SU.yakin.m>30||!(SU.acc<=50)||!(SU.hiz>=30)){SU.uzT=0;return}if(!SU.uzT)SU.uzT=t;else if(t-SU.uzT>=20000&&t-(SU.otoT||0)>=60000){SU.otoT=t;SU.uzT=0;suBuradan()}}
 function suTrfYaz(){const v=TRF?trVar():null,x=v&&DK&&!SU.uz?v.l.filter(x=>x.b>SU.k+.05).sort((a,b)=>a.a-b.a)[0]:null;let t="";if(x){const c=R.ulke[0].i,o={k:suKm(Math.max(.1,x.a-SU.k),c),d:x.s?trSure(x.s):""};t=x.a<=SU.k+.05?x.s?d(U.su_ici,o):"":d(x.s?U.su_jam:U.su_jam0,o)}suKoy(".su-trf",e(t))}
 // yol üzerinde km'deki nokta ve gidiş yönü (kuzeyden saat yönünde derece)
 function suNok(k){const p=DK.p;let i=p.findIndex(q=>q[2]>=k);if(i<1)i=1;const a=p[i-1],b=p[i],t=b[2]>a[2]?Math.max(0,Math.min(1,(k-a[2])/(b[2]-a[2]))):0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 const suAci=(a,b)=>(Math.atan2((b[0]-a[0])*Math.cos(a[1]*Math.PI/180),b[1]-a[1])*180/Math.PI+360)%360;
 // arabanın gösterildiği yer (yola 150 m'den yakınsa yolun üstünde) ve gidiş yönü
 function suBen(){if(!SU.p)return null;const rt=ROTA&&suRotaIzin()&&SU.rota;if(rt){const z=suYakin(rt.y,SU.p);if(z.m<.15){const n=rt.y[z.i],s=rt.y.slice(z.i+1).find(q=>Math.hypot((q[0]-n[0])*Math.cos(n[1]*Math.PI/180),q[1]-n[1])>.0006);return{p:n,a:s?suAci(n,s):SU.yon}}}
- if(DK&&!SU.uz){const z=DK.iz(SU.p);if(z&&z.m<.15){const n=suNok(SU.k);return{p:n,a:SU.k+.08<DK.km?suAci(n,suNok(SU.k+.08)):SU.yon}}}return{p:SU.p,a:SU.yon}}
+ if(DK&&!SU.uz){const z=DK.iz(SU.p);if(z&&z.m<.15&&!(SU.k<.3&&!(SU.hiz>=10))){/* başlangıçta dururken nokta gerçek yerinde kalır */const n=suNok(SU.k);return{p:n,a:SU.k+.08<DK.km?suAci(n,suNok(SU.k+.08)):SU.yon}}}return{p:SU.p,a:SU.yon}}
 // haritaya bakıp bırakınca 15 sn sonra takip kendiliğinden döner
 // telefonun konumla verdiği hız (cihazda kalır, hiçbir yere gitmez); 5 sn'den eskiyse ya da verilmiyorsa rakam yerine tire yazılır
 function suGps(mil){if(!SU)return;if(mil!==undefined)SU.mil=!!mil;const c=R.ulke[0].i,mi=SU.mil||mill()||c==="US"||c==="GB",n=SU.el.querySelector(".su-gps"),taze=typeof SU.hiz==="number"&&Date.now()-SU.hizT<5000,v=taze?nf(Math.round(mi?SU.hiz/MILKM:SU.hiz)):"–",b=suBirim(mi);suMetin(n.firstChild,v);suMetin(n.lastChild,b);n.setAttribute("aria-label",v+" "+b)}
@@ -165,7 +167,14 @@ function suCiz(){if(!SU||!SU.m)return;const G=window.L,K=SU.kat,b=suBen(),rt=ROT
  if(SU.yakin&&SU.p){cz([lt_(SU.p),lt_(SU.yakin.p)],{color:"#e0773a",weight:4,dashArray:"4 8"});im_(SU.yakin.p,"su-im su-yk","<span></span>",18,500)}
  // yolun başı ve sonu: uzaktan da seçilen iki ayrı işaret, yer adıyla (harita dönse de dik durur)
  const uc=(ll,cls,a)=>G.marker(ll,{keyboard:false,interactive:false,zIndexOffset:cls==="son"?1500:1400,icon:G.divIcon({className:"su-uc su-"+cls,html:`<span><b>${e(a)}</b><i></i></span>`,iconSize:[0,0]})}).addTo(K);
- if(q.y.length){const son=q.y[q.y.length-1];uc(q.y[0][0],"bas",R.a.ad);uc(son[son.length-1],"son",R.b.ad)}
+ if(q.y.length){const son=q.y[q.y.length-1],bas=q.y[0][0];
+  // yol verisinde ara sokaklar yok: yol en yakın ana yoldan başlar. Bulunulan yerden yolun başına kesik çizgi çekilir; başlangıç "Konumum" ise işareti gerçek yerde durur
+  const km=(p,w)=>Math.hypot((p[0]-w[0])*111.2,(p[1]-w[1])*111.2*Math.cos(w[0]*Math.PI/180)),k=suAsil&&S.a===suAsil.yeni&&String(S.a).match(/@(-?[\d.]+),(-?[\d.]+)/),kp=k&&[+k[2]/100,+k[1]/100];
+  if(kp&&SU.p&&!SU.basK&&km(lt_(SU.p),kp)<.15)SU.basK=lt_(SU.p);
+  const yer=kp?SU.basK&&km(SU.basK,kp)<.15?SU.basK:kp:bas,z=DK&&SU.p&&DK.iz(SU.p);
+  if(SU.p&&!SU.yakin&&SU.k<.3&&!(SU.hiz>=10)&&(!z||z.m>.03)&&km(lt_(SU.p),bas)<1.5&&km(lt_(SU.p),bas)>.03)cz([lt_(SU.p),bas],{color:"#1668e3",weight:5,dashArray:"2 10"});
+  else if(kp&&km(yer,bas)>.03&&SU.k<.3)cz([yer,bas],{color:"#1668e3",weight:5,dashArray:"2 10"});
+  uc(yer,"bas",R.a.ad);uc(son[son.length-1],"son",R.b.ad)}
  // konumun doğruluk çemberi: nokta kesin değilse ne kadar yanılabileceği görünür
  if(SU.p&&SU.acc>25)G.circle(lt_(SU.p),{radius:SU.acc,interactive:false,color:"#1668e3",weight:1,fillOpacity:.14}).addTo(K);
  if(b)im_(b.p,"su-ben",`<span${b.a===null||b.a===undefined?' class="yonsuz"':` style="transform:rotate(${Math.round(b.a)}deg)"`}></span>`,56,3000)}

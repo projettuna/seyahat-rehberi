@@ -296,7 +296,8 @@ const tarihOk=t=>/^\d{4}-\d\d-\d\d$/.test(t||"")&&t>=yerelGun()&&t<=yilSon();
 if(!tarihOk(S.tarih))S.tarih=yerelGun();
 let acil=0,yer=null,yerHata="",kayitYok=0,hazir=0;
 let suAsil=null;const sAsil=()=>suAsil&&S.a===suAsil.yeni?Object.assign({},S,suAsil.eski):S;
-const sakla=()=>{try{localStorage.setItem("vt-yol",JSON.stringify(sAsil()))}catch(x){kayitYok=1}};
+const sMetin=()=>{const t=JSON.stringify(sAsil()),j=x=>JSON.stringify(x).slice(1,-1);return suAsil?t.split(j(suAsil.yeni)).join(j(suAsil.eski.a)):t};
+const sakla=()=>{try{localStorage.setItem("vt-yol",sMetin())}catch(x){kayitYok=1}};
 const moto=()=>S.arac==="m",tuk=()=>moto()?S.tukM:S.tuk,plaka=()=>S.pl||S.pas,ehl=()=>S.eh||S.pas;
 const bay=(c,k)=>c==="KKTC"||!c?"":`<img class="${k||"y-by"}" src="/bayrak/${c.toLowerCase()}.svg" alt="">`;
 const u=c=>ATL&&c==="PT"?ptAda():V.u[c]||{};
@@ -1117,7 +1118,7 @@ function suYaz(){if(!SU||!R)return;suYer();suIzinGor();
  if(!DK&&!DKh&&navigator.onLine!==false)durakYukle();
  if(TRF&&trIzin)trTur();suTrfYaz();
  suKoy(".su-d",e(SU.hata?U.su_hata:!SU.p?U.su_bekle:!DK?U.r_yukl:SU.cz?U.su_cizilemedi:SU.uz?(SU.say?d(U.su_yakin,{d:suKm(SU.yakin.m,c)}):SU.vardi?U.su_ayri:U.su_uzak):ROTA&&SU.rh?U.r_yok:""));
- const sor=!!(DK&&SU.p&&SU.uz&&!SU.birak&&!SU.bek2),sc=SU.el.querySelector(".su-sec");if(!SU.uz&&SU.p&&DK)SU.birak=SU.cz=0;sc.hidden=!sor;suKoy(".su-sec",sor?`<button type="button" data-su="buradan">${e(U.su_buradan)}</button><button type="button" data-su="kalsin">${e(suAsil&&S.a===suAsil.yeni?U.su_kal:d(U.su_adresten,{a:R.a.ad}))}</button>`:"");
+ const sor=!!(DK&&SU.p&&SU.uz&&!SU.birak&&!SU.bek2),sc=SU.el.querySelector(".su-sec");if(!SU.uz&&SU.p&&DK)SU.birak=SU.cz=0;sc.hidden=!sor;suIzinGor();suKoy(".su-sec",sor?`<button type="button" data-su="buradan">${e(U.su_buradan)}</button><button type="button" data-su="kalsin">${e(suAsil&&S.a===suAsil.yeni?U.su_kal:d(U.su_adresten,{a:R.a.ad}))}</button>`:"");
  if(!DK){suKoy(".su-buyuk",DKh===1||DKm?"":`<p>${e(U.r_yuky)}</p>`);return}
  const kal=Math.max(0,(sonU?DK.km:bk[i])-SU.k);let ek="";
  if(sonU)ek=`<small>${bay(c,"su-by")}${e(ad(c)+" · "+R.b.ad)}</small>`;
@@ -1144,7 +1145,7 @@ function suHarita(){if(!SU||SU.m)return;const G=window.L,h=SU.el.querySelector("
  let bas=null;h.addEventListener("pointerdown",x=>{bas=x.isPrimary?[x.clientX,x.clientY]:null});h.addEventListener("pointermove",x=>{if(bas&&x.isPrimary&&SU&&SU.takip&&Math.hypot(x.clientX-bas[0],x.clientY-bas[1])>14){bas=null;SU.takip=0;SU.el.querySelector("[data-su=takip]").hidden=false;suOrta()}});
  h.addEventListener("pointerup",()=>{bas=null});
  if(window.ResizeObserver){SU.ro=new ResizeObserver(()=>{if(SU)suOrta()});SU.ro.observe(h)}if(KRT&&DS.hk)suKaro();suCiz();suOrta()}
-function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false}
+function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false||!SU.el.querySelector(".su-sec").hidden}
 function suKaro(){if(!KRT||!SU||!SU.m||SU.karo)return;SU.karo=karoKat(suGece(),{tileSize:512,zoomOffset:-1}).addTo(SU.m);SU.el.querySelector(".su-kr").hidden=false;SU.el.classList.toggle("su-gunduz",!suGece())}
 function suOrta(){if(!SU||!SU.m)return;const h=SU.el.querySelector(".su-h"),q=h.firstChild,w=h.clientWidth,y=h.clientHeight;if(!w||!y)return;const b=suBen(),izle=SU.takip&&SU.p&&!(SU.uz&&!DK),tum=!!(SU.uz&&SU.birak&&DK&&SU.p),don=izle&&!tum&&!SU.yakin&&!SU.kuzey&&b&&b.a!==null&&b.a!==undefined;
  let g=[0,0,w,y];if(izle&&!SU.yakin&&!tum){const ax=w/2,ay=Math.round(y*.66),r=Math.ceil(don?Math.hypot(ax,ay):0);g=don?[ax-r,ay-r,2*r,2*r]:[0,2*ay-y,w,y]}
@@ -1221,7 +1222,7 @@ const arac=()=>document.querySelectorAll("#ym [data-arac]").forEach(b=>b.setAttr
 const oturG=()=>{const z=S.pas&&vz(S.pas,"DE");$("ym-ok").hidden=!S.pas||sch(S.pas)||!!(z&&z.d==="s")};
 skBasla();kutu("ym-a","a");kutu("ym-b","b");
 document.querySelectorAll("#ym [data-arac]").forEach(b=>b.onclick=()=>{S.arac=b.dataset.arac;arac();sakla()});
-$("ym-ters").onclick=()=>{const x=S.a;S.a=S.b;S.b=x;const y=S.as;S.as=S.bs;S.bs=y;const z=skSec.a;skSec.a=skSec.b;skSec.b=z;["q","h","n"].forEach(k=>{const v=S["a"+k];S["a"+k]=S["b"+k];S["b"+k]=v});S.kac=[];$("ym-a")._yaz();$("ym-b")._yaz();sakla();devam()};
+$("ym-ters").onclick=()=>{if(suAsil&&S.a===suAsil.yeni)Object.assign(S,suAsil.eski);const x=S.a;S.a=S.b;S.b=x;const y=S.as;S.as=S.bs;S.bs=y;const z=skSec.a;skSec.a=skSec.b;skSec.b=z;["q","h","n"].forEach(k=>{const v=S["a"+k];S["a"+k]=S["b"+k];S["b"+k]=v});S.kac=[];$("ym-a")._yaz();$("ym-b")._yaz();sakla();devam()};
 $("ym-pas").onchange=function(){S.pas=this.value;if(sch(S.pas))S.otur=0;oturG();sakla();document.dispatchEvent(new CustomEvent("vt-pasaport-sec",{detail:S.pas}))};$("ym-pl").onchange=function(){S.pl=this.value;sakla()};$("ym-eh").onchange=function(){S.eh=this.value;sakla()};$("ym-otur").onchange=function(){S.otur=this.checked?1:0;sakla()};
 const tarihBak=()=>{const t=$("ym-tar"),ok=tarihOk(t.value);t.setAttribute("aria-invalid",String(!ok));$("ym-tarh").textContent=ok?"":U.tarh;return ok};
 $("ym-tar").onchange=function(){if(tarihOk(this.value)){S.tarih=this.value;sakla();tarihBak()}};$("ym-tar").addEventListener("blur",tarihBak);

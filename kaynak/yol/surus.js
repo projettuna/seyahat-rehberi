@@ -70,7 +70,7 @@ function suYaz(){if(!SU||!R)return;suYer();suIzinGor();
  if(!DK&&!DKh&&navigator.onLine!==false)durakYukle();
  if(TRF&&trIzin)trTur();suTrfYaz();
  suKoy(".su-d",e(SU.hata?U.su_hata:!SU.p?U.su_bekle:!DK?U.r_yukl:SU.cz?U.su_cizilemedi:SU.uz?(SU.say?d(U.su_yakin,{d:suKm(SU.yakin.m,c)}):SU.vardi?U.su_ayri:U.su_uzak):ROTA&&SU.rh?U.r_yok:""));
- const sor=!!(DK&&SU.p&&SU.uz&&!SU.birak&&!SU.bek2),sc=SU.el.querySelector(".su-sec");if(!SU.uz&&SU.p&&DK)SU.birak=SU.cz=0;sc.hidden=!sor;suKoy(".su-sec",sor?`<button type="button" data-su="buradan">${e(U.su_buradan)}</button><button type="button" data-su="kalsin">${e(suAsil&&S.a===suAsil.yeni?U.su_kal:d(U.su_adresten,{a:R.a.ad}))}</button>`:"");
+ const sor=!!(DK&&SU.p&&SU.uz&&!SU.birak&&!SU.bek2),sc=SU.el.querySelector(".su-sec");if(!SU.uz&&SU.p&&DK)SU.birak=SU.cz=0;sc.hidden=!sor;suIzinGor();suKoy(".su-sec",sor?`<button type="button" data-su="buradan">${e(U.su_buradan)}</button><button type="button" data-su="kalsin">${e(suAsil&&S.a===suAsil.yeni?U.su_kal:d(U.su_adresten,{a:R.a.ad}))}</button>`:"");
  if(!DK){suKoy(".su-buyuk",DKh===1||DKm?"":`<p>${e(U.r_yuky)}</p>`);return}
  const kal=Math.max(0,(sonU?DK.km:bk[i])-SU.k);let ek="";
  if(sonU)ek=`<small>${bay(c,"su-by")}${e(ad(c)+" · "+R.b.ad)}</small>`;
@@ -102,8 +102,8 @@ function suHarita(){if(!SU||SU.m)return;const G=window.L,h=SU.el.querySelector("
  let bas=null;h.addEventListener("pointerdown",x=>{bas=x.isPrimary?[x.clientX,x.clientY]:null});h.addEventListener("pointermove",x=>{if(bas&&x.isPrimary&&SU&&SU.takip&&Math.hypot(x.clientX-bas[0],x.clientY-bas[1])>14){bas=null;SU.takip=0;SU.el.querySelector("[data-su=takip]").hidden=false;suOrta()}});
  h.addEventListener("pointerup",()=>{bas=null});
  if(window.ResizeObserver){SU.ro=new ResizeObserver(()=>{if(SU)suOrta()});SU.ro.observe(h)}if(KRT&&DS.hk)suKaro();suCiz();suOrta()}
-// internet yokken izin kutusu çizgiyi örtmez
-function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false}
+// internet yokken izin kutusu çizgiyi örtmez; başlangıç sorulurken düğmelerin üstüne binmez, seçimden sonra görünür
+function suIzinGor(){const n=SU&&SU.el.querySelector(".su-izin");if(n)n.hidden=navigator.onLine===false||!SU.el.querySelector(".su-sec").hidden}
 // kaynak yazısı görseller istenir istenmez görünür (görsel geç inse de yazısız harita olmaz)
 function suKaro(){if(!KRT||!SU||!SU.m||SU.karo)return;SU.karo=karoKat(suGece(),{tileSize:512,zoomOffset:-1}).addTo(SU.m);SU.el.querySelector(".su-kr").hidden=false;SU.el.classList.toggle("su-gunduz",!suGece())}
 // takipte harita gidiş yönüne döner, araba alttan üçte birdedir; döndürülen kare ekranın köşelerini de örtecek büyüklüktedir

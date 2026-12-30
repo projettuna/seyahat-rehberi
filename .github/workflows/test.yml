@@ -34,4 +34,4 @@ jobs:
           node kaynak/yayin/ad-hash.js
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
-          MOTOR=webkit DILLER=tr node kaynak/test/yol-surus-test.js
+          MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-surus-test.js

@@ -39,7 +39,7 @@ for slug,ad,st,d in uk['c']:
     elif s: lv='P'
     else: lv=''
     g(iso)['uk']=[lv,d,slug]+([ukp[slug]] if ukp.get(slug) else [])
-out={'son_kontrol':'2026-12-29','kaynaklar':{
+out={'son_kontrol':'2026-12-30','kaynaklar':{
  'ca':{'ad':'Government of Canada, Travel Advice and Advisories','url':'https://travel.gc.ca/travelling/advisories','veri':'https://data.international.gc.ca/travel-voyage/index-updated.json','uretim':ca['g']},
  'de':{'ad':'Auswärtiges Amt, Reise- und Sicherheitshinweise','url':'https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/reise-und-sicherheitshinweise','veri':'https://www.auswaertiges-amt.de/opendata/travelwarning'},
  'us':{'ad':'U.S. Department of State, Travel Advisories','url':'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html','veri':'https://travel.state.gov/_res/rss/TAsTWs.xml'},

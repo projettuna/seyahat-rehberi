@@ -63,7 +63,7 @@ const bitS=z=>{const t=new Date(z);if(t.toDateString()===new Date().toDateString
 const gEk=()=>ekVar?`<label class="y-onay"><input type="checkbox" id="y-gek"${G.ekk?"":' checked=""'}><span>${e(U.g_ek)}</span></label><p class="y-kuc">${e(U.g_ek2)}</p>${eH&&!G.ekk?`<p class="y-ht" role="alert">${e(U.g_ekh)}</p>`:""}`:"";
 const gKon=()=>`<div class="y-box" id="y-gk"><b>${e(U.g_kon)}</b>${G.kon?`<p>${e(G.p?d(U.g_kond,{t:bitS(G.kon)}):kH||U.ariyor)}</p>${gEk()}${gDug("konk",U.g_konk)}`:`<p>${e(U.g_kon2)}</p>${kH?`<p class="y-ht" role="alert">${e(kH)}</p>`:""}<div class="y-iki y-uc">${[2,8,24].map(h=>gDug("konac",d(U.g_kona,{d:sureY(h*60)}),"",`data-k="${h}"`)).join("")}</div>`}</div>`;
 function durumYap(d,k){if(!G.g)return;G.d={d:d,k:k||"",z:Date.now()};G.gon=1;const b=(G.uye||[]).find(x=>x.u===G.u);if(b)Object.assign(b,ben());if(d==="v"&&G.kon)konBit();gSakla();gCiz();gonder().then(gCiz)}
-const davetUrl=()=>location.origin+"/"+L+"/road-trip/#g="+G.g+"."+G.k+"&a="+encodeURIComponent(S.a)+"&b="+encodeURIComponent(S.b)+"&k="+encodeURIComponent(G.ad)+"&v=1";
+const davetUrl=()=>location.origin+"/"+L+"/road-trip/#g="+G.g+"."+G.k+"&a="+encodeURIComponent(sAsil().a)+"&b="+encodeURIComponent(S.b)+"&k="+encodeURIComponent(G.ad)+"&v=1";
 function paylas(){const m=d(U.g_paym,{a:R.a.ad,b:R.b.ad}),l=davetUrl(),kop=()=>(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{gMsj=U.g_kop},()=>{const y=$("y-glink");if(y){y.hidden=false;y.value=l;y.focus();y.select()}}).then(()=>gYaz());
  if(navigator.share)navigator.share({text:m,url:l}).catch(x=>{if(x&&x.name!=="AbortError")return kop()});else kop()}
 // davet bağlantısı: sayfanın başındaki küçük betik # bölümünü adresten siler ve window.vtDavet'e koyar

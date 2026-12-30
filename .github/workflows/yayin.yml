@@ -50,11 +50,12 @@ jobs:
       - name: Yol çalışmaları   # yol sayfası; okunamayan ülkenin depodaki dosyası kalır, yayın durmaz
         timeout-minutes: 8
         continue-on-error: true
-        env:   # hesap isteyen ülkeler (AT, SE, LV); anahtar yoksa sitedeki son liste kalır
+        env:   # hesap isteyen ülkeler (AT, SE, LV, SI); anahtar yoksa sitedeki son liste kalır
           YOL_AT_ADRES: "${{ secrets.YOL_AT_ADRES }}"
           YOL_SE_KEY: "${{ secrets.YOL_SE_KEY }}"
           YOL_LV_CALISMA_KEY: "${{ secrets.YOL_LV_CALISMA_KEY }}"
           YOL_LV_KAPANIS_KEY: "${{ secrets.YOL_LV_KAPANIS_KEY }}"
+          YOL_SI_SIFRE: "${{ secrets.YOL_SI_SIFRE }}"
         run: |
           set -o pipefail
           python3 kaynak/yol/calisma-guncelle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::yol çalışması listelerinden biri yenilenemedi"
@@ -84,6 +85,14 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: python3 kaynak/yol/durak/yerine-koy.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Norveç ve İsveç şarj yerleri (NOBIL)   # aylık listenin üstüne eklenir; anahtar yoksa ya da okunamazsa liste NOBIL'siz çıkar, yayın durmaz
+        timeout-minutes: 6
+        continue-on-error: true
+        env: { NOBIL_KEY: "${{ secrets.NOBIL_KEY }}" }
+        run: |
+          set -o pipefail
+          pip install -q numpy==2.5.3 scipy==1.18.1
+          python3 kaynak/yol/durak/nobil-ekle.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::NOBIL listesi eklenemedi"
       - name: Sürümü yaz
         id: surum
         run: |

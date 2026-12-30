@@ -44,6 +44,14 @@ Letonya anahtar ister: GitHub'daki `YOL_LV_SARJ_DURUM_KEY`, `Yoldayız sunucusu`
 
 Bir ülkeyi kapatmak: `../canli.js` içindeki `CBK` listesinden çıkarılır, sayfalar yeniden üretilir. Hemen kapatmak: `SARJ` satırı silinip `Yoldayız sunucusu` iş akışı başlatılır; sayfa "şu an alınamadı" der.
 
+## Harita ve trafiğe göre rota (TomTom, 29.12.2026)
+
+`GET /v1/karo/<a|k>/<z>/<x>/<y>` Yoldayız'ın harita karosunu verir (aynı `TOMTOM` anahtarı, yalnız Avrupa, Türkiye çevresi ve Kuzey Amerika, karo saklanmaz). Ücretsiz sınır ayda 200 bin raster karo (hesap geneli), bitince 429 döner ve sayfa çizime döner; ön ödeme yüklenmediği sürece ücret çıkmaz. **Sunucu sayfadan önce yayınlanır**, yoksa harita yerine yalnız çizim görünür. `sokak: kapat` haritayı da kapatır. Sayfada kapatmak için `../sunucu.json` `"karo": false`.
+
+`/v1/rota` (trafiğe göre rota, "daha kısa yol var") kodda hazır ama KAPALI: `wrangler.toml` `ROTA` ve `../sunucu.json` `"rota"`. TomTom ücretsiz koşulları 2.1 anlık yönlendirmeyi ayrı yazılı anlaşma olmadan kapsamaz; TomTom yazılı izin vermeden ve Tuna onaylamadan açılmaz. Açılırsa gizlilik metnine rota paragrafı eklenir (konum ve varış TomTom'a gider).
+
+`/v1/sure` (yola çıkmadan önce rota seçeneklerinin şu anki trafikle süresi) AÇIK: `wrangler.toml` `SURE` ve `../sunucu.json` `"sure"`. Yeni rota önermez; kalkış, varış ve en çok üç ara nokta TomTom'a gider. Karar: Tuna, 29.12.2026; TomTom'un Türkiye distribütörü "trafik verisine dayalı rota önerisi" için yazılı anlaşma istediğini yazdı, soru yanıt bekliyor. **İtiraz gelirse aynı gün kapatma:** `Yoldayız sunucusu` iş akışı, `sure: kapat` (siteyi yayımlamak gerekmez, sonraki kurulumlarda da kapalı kalır; sayfa trafiksiz süreyi gösterir). Ayda 20 bin sorgu ücretsiz.
+
 ## Sınırlar
 
 - Ücretsiz plan günde 100.000 istek, D1 günde 5 milyon satır okuma ve 100.000 satır yazma verir. Aşılınca 00:00 UTC'ye kadar hata döner; sayfa internetsizmiş gibi davranır.

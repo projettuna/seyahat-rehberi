@@ -3,7 +3,7 @@
 // Takma ad, durum ve konum telefonda şifrelenir; bu kod onları okuyamaz. Kurulum: OKU.md. Test: kaynak/test/yol-sunucu-test.js
 import KAPILAR from "../kapilar.json" with {type: "json"};
 import POSTA from "./posta.json" with {type: "json"};
-const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40, sarj: 80, trafik: 3000}, UYARI = 2 * 36e5;
+const GUN = 864e5, UYE_UST = 12, PENCERE = 2 * 36e5, EN_AZ = 5, EN_AZ_AG = 3, ESIK = 2, SINIR = {kur: 30, katil: 60, olcum: 60, uyari: 10, oy: 60, sokak: 150, adres: 40, sarj: 80, trafik: 3000, karo: 6000, rota: 300, sure: 120}, UYARI = 2 * 36e5;
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const rast = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const ozet = async s => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))));
@@ -163,7 +163,34 @@ async function sarjLv(env) {
 // Harita karesi: büyüklük 9-12, Avrupa ve Türkiye çevresi (boylam -32..46, enlem 27..72) ya da Kuzey Amerika (boylam -170..-50, enlem 14..72)
 const kareUyar = k => { const m = typeof k === "string" && k.match(/^(9|1[0-2])\/(\d{1,4})\/(\d{1,4})$/); if (!m) return false; const n = 2 ** m[1], x = m[2] / n * 360 - 180, y = Math.atan(Math.sinh(Math.PI * (1 - 2 * m[3] / n))) * 180 / Math.PI; return String(+m[2]) === m[2] && String(+m[3]) === m[3] && (x >= -33 && x <= 46 && y >= 27 && y <= 73 || x >= -170 && x <= -50 && y >= 14 && y <= 73); };
 
+// Harita görseli: GET /v1/karo/<a|k>/<z>/<x>/<y>, a açık, k koyu. TomTom Orbis raster karo v1; yalnız Avrupa, Türkiye çevresi ve Kuzey Amerika. TomTom'a yalnız karonun numarası gider, ziyaretçinin IP adresi gitmez.
+// Karo saklanmaz (TomTom şartı 11.4); yalnız tarayıcıya TomTom'un verdiği süre kadar saklama izni geçer. Ayda 200 bin karo ücretsiz, aşılırsa 429 döner, sayfa çizime döner
+const karoUyar = (z, x, y) => { if (z > 18) return false; const n = 2 ** z; if (x >= n || y >= n) return false; if (z < 4) return true; const bati = x / n * 360 - 180, dogu = (x + 1) / n * 360 - 180, en = v => Math.atan(Math.sinh(Math.PI * (1 - 2 * v / n))) * 180 / Math.PI, kuzey = en(y), guney = en(y + 1); return guney <= 75 && kuzey >= 10 && (dogu >= -35 && bati <= 50 && kuzey >= 25 || dogu >= -172 && bati <= -48); };
+async function karo(env, istek, b, koyu, z, x, y) {
+  if (!env.TOMTOM) throw new Red(404, "kapali"); if (!karoUyar(z, x, y)) throw new Red(400, "karo"); await kota(env, istek, "karo");
+  let r; try { r = await fetch(`https://api.tomtom.com/maps/orbis/map-display/tile/${z}/${x}/${y}.png?style=street-${koyu ? "dark" : "light"}&tileSize=512`, {signal: AbortSignal.timeout(8000), headers: {"TomTom-Api-Key": env.TOMTOM, "TomTom-Api-Version": "1"}}); } catch (e) { throw new Red(502, "servis"); }
+  if (!r.ok) { if (r.body) await r.body.cancel(); throw r.status === 401 || r.status === 403 ? new Red(404, "kapali") : r.status === 429 ? new Red(429, "dolu") : new Red(502, "servis"); }
+  return new Response(r.body, {headers: {...b, "content-type": "image/png", "cache-control": r.headers.get("cache-control") || "no-store"}});
+}
+// Rota noktası: [enlem, boylam], 5 ondalık
+const nokta = p => { if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) || Math.abs(p[0]) > 80 || Math.abs(p[1]) > 180) throw new Red(400, "yer"); return p.map(v => Math.round(v * 1e5) / 1e5); };
+
 const IS = {
+  // Yola çıkmadan önce bir rota seçeneğinin şu anki trafikle süresi (TomTom Orbis Routing v2). o: kalkış, v: varış, a: aradan geçilen en çok 5 nokta (sınır geçişi ya da yolun ortası; TomTom'un yolu seçeneğe benzesin). Yeni rota önerilmez, yalnız süre döner; hiçbir yere yazılmaz.
+  // SURE "1" değilse ya da SURE_KAPALI konmuşsa kapalıdır (iş akışı "Yoldayız sunucusu", sure: kapat; siteyi yayımlamak gerekmez)
+  async sure(q, env, istek) { if (!env.TOMTOM || env.SURE !== "1" || env.SURE_KAPALI) throw new Red(404, "kapali"); const o = nokta(q.o), v = nokta(q.v), a = q.a === undefined ? [] : q.a; if (!Array.isArray(a) || a.length > 5) throw new Red(400, "a"); const l = [o, ...a.map(nokta), v]; await kota(env, istek, "sure"); let r;
+    try { r = await fetch(`https://api.tomtom.com/maps/orbis/routing/calculateRoute/${l.join(":")}/json?traffic=live&routeRepresentation=encodedPolyline`, {signal: AbortSignal.timeout(12000), headers: {"TomTom-Api-Key": env.TOMTOM, "TomTom-Api-Version": "2"}}); } catch (e) { throw new Red(502, "servis"); }
+    if (!r.ok) throw r.status === 401 || r.status === 403 ? new Red(404, "kapali") : r.status === 429 ? new Red(429, "dolu") : r.status === 400 ? new Red(422, "yol") : new Red(502, "servis");
+    try { const s = (await r.json()).routes[0].summary; if (!Number.isFinite(s.travelTimeInSeconds)) throw 0; return {km: Math.round(s.lengthInMeters / 100) / 10, sn: s.travelTimeInSeconds, gec: s.trafficDelayInSeconds || 0}; } catch (e) { throw new Red(502, "servis"); } },
+  // Trafiğe göre rota (TomTom Orbis Routing v2; ayda 20 bin sorgu ücretsiz). o: bulunulan yer, v: varış, y: şu an izlenen yolun en çok 200 noktası (varsa daha hızlısı bunun yanında sorulur).
+  // Bulunulan yer TomTom'a gider (IP adresi gitmez), hiçbir yere yazılmaz. Cevap: {r: [{km, sn, gec, p, h, ay}]}; y varsa ilki izlenen yol, ikincisi (varsa) daha iyisi. p: kodlanmış çizgi, h: hassasiyeti, ay: ayrıldığı yer [enlem, boylam]
+  async rota(q, env, istek) { if (!env.TOMTOM || env.ROTA !== "1") throw new Red(404, "kapali"); const o = nokta(q.o), v = nokta(q.v); let y = null;
+    if (q.y !== undefined) { if (!Array.isArray(q.y) || q.y.length < 2 || q.y.length > 200) throw new Red(400, "y"); y = q.y.map(nokta); }
+    await kota(env, istek, "rota"); let r;
+    try { r = await fetch(`https://api.tomtom.com/maps/orbis/routing/calculateRoute/${o}:${v}/json?traffic=live&routeRepresentation=encodedPolyline${y ? "&alternativeType=betterRoute&maxAlternatives=1" : ""}`, {method: y ? "POST" : "GET", signal: AbortSignal.timeout(12000), headers: {"TomTom-Api-Key": env.TOMTOM, "TomTom-Api-Version": "2", ...(y ? {"content-type": "application/json"} : {})}, ...(y ? {body: JSON.stringify({supportingPoints: y.map(p => ({latitude: p[0], longitude: p[1]}))})} : {})}); } catch (e) { throw new Red(502, "servis"); }
+    if (!r.ok) throw r.status === 401 || r.status === 403 ? new Red(404, "kapali") : r.status === 429 ? new Red(429, "dolu") : r.status === 400 ? new Red(422, "yol") : new Red(502, "servis");
+    let l; try { l = (await r.json()).routes.map(t => { const s = t.summary, g = t.legs[0], d = s.deviationPoint; return {km: Math.round(s.lengthInMeters / 100) / 10, sn: s.travelTimeInSeconds, gec: s.trafficDelayInSeconds, p: g.encodedPolyline, h: g.encodedPolylinePrecision, ay: d ? [d.latitude, d.longitude] : null}; }); } catch (e) { throw new Red(502, "servis"); }
+    if (!l.length || l.some(t => typeof t.p !== "string")) throw new Red(502, "servis"); return {r: l}; },
   // u: ülke; DE ve NL'de p: en çok 8 istasyonun [enlem, boylam]'ı, FI'de i: en çok 8 resmî istasyon numarası. LT, LU, FR ve LV tek dosyadır, hangi istasyona bakıldığı hiç gelmez. Cevap: DE, NL, FI'de sırayla ham cevapların dizisi (alınamayan null), LT, LU, FR ve LV'de dosyanın kendisi
   async sarj(q, env, istek) {
     if (typeof q.u !== "string" || !Object.hasOwn(SARJ, q.u)) throw new Red(400, "u"); const k = SARJ[q.u]; let l = null;
@@ -251,7 +278,9 @@ export default {
       const yol = new URL(istek.url).pathname;
       if (istek.method === "GET" && yol === "/v1/sinir") return cevap(await sinir(env));
       if (istek.method === "GET" && yol === "/v1/uyari" && env.UYARI) return cevap(await uyarilar(env));
-      if (!izin) throw new Red(403, "koken"); if (istek.method !== "POST") throw new Red(405, "yontem");
+      if (!izin) throw new Red(403, "koken");
+      const k = istek.method === "GET" && yol.match(/^\/v1\/karo\/([ak])\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})$/); if (k) return await karo(env, istek, b, k[1] === "k", +k[2], +k[3], +k[4]);
+      if (istek.method !== "POST") throw new Red(405, "yontem");
       const ad = yol.replace(/^\/v1\//, ""); if (!Object.hasOwn(IS, ad)) throw new Red(404, "yol");
       const h = await istek.text(); if (h.length > 9000) throw new Red(413, "uzun"); let q; try { q = JSON.parse(h); } catch (x) { throw new Red(400, "json"); } if (!q || typeof q !== "object" || Array.isArray(q)) throw new Red(400, "json");
       const o = await IS[ad](q, env, istek); return o instanceof Uint8Array ? new Response(o, {headers: {...b, "content-type": "application/vnd.mapbox-vector-tile"}}) : cevap(o);

@@ -18,7 +18,7 @@ export function dinle(env, kapi, ipBul) {
   s.requestTimeout = 15000; s.headersTimeout = 10000; return new Promise(r => s.listen(kapi, "127.0.0.1", () => r(s)));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
-  const {KOKEN = "https://verotrip.com", VERI = "yol.db", KAPI = "8787"} = process.env, DB = veriAc(VERI), env = {DB, KOKEN, UYARI: process.env.UYARI === "1"};
+  const {KOKEN = "https://verotrip.com", VERI = "yol.db", KAPI = "8787"} = process.env, DB = veriAc(VERI), env = {DB, KOKEN, UYARI: process.env.UYARI === "1", TOMTOM: process.env.TOMTOM, ROTA: process.env.ROTA};
   // Caddy başlığı kendisi yazar: ziyaretçinin gönderdiği x-forwarded-for'a güvenilmez, son değer alınır
   const s = await dinle(env, +KAPI, q => String(q.headers["x-forwarded-for"] || "yok").split(",").pop().trim());
   const sil = () => temizle(env).catch(e => console.error("temizlik", e.message)); await sil(); setInterval(sil, 15 * 6e4);

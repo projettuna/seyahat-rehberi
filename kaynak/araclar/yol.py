@@ -74,7 +74,7 @@ T['en'] = dict(baslik="On the road: your companion for driving abroad", title="D
     ("Which countries are covered?", ""),
     ("Where does the information come from?", "From government bodies, the EU’s Your Europe pages and road operators. You can see the source and check date at the bottom of each screen.")])
 # Arkadaş grubu ve sınır bekleme (kaynak/yol/grup.js). Sunucu adresi boşken bölümler görünmez, sayfa metinleri de eski hâlinde kalır
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad; import na_metin as NM; import surus_metin as SUM; from kara_metin import kg as kara
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../yol')); import grup_metin as GM, durak_metin as DM, calisma_metin as CM, sokak_metin as SM, ada_metin as AM, gecit_metin as GCM, harita_metin as HM, canli_metin as BM, trafik_metin as TM; from kaynak_adi import kad; import na_metin as NM; import surus_metin as SUM; import karo_metin as KM; from kara_metin import kg as kara
 SRV = os.environ.get('YOL_SUNUCU', oku('kaynak/yol/sunucu.json')['adres']).rstrip('/')
 # İsimsiz yol uyarıları ayrı anahtardır: kapalıyken kodu ve metni sayfaya hiç girmez (sunucuda da UYARI kapalı olmalı)
 UYR = bool(SRV) and bool(os.environ['YOL_UYARI'] == '1' if 'YOL_UYARI' in os.environ else oku('kaynak/yol/sunucu.json')['uyari'])
@@ -87,12 +87,19 @@ NAS = SOK and bool(os.environ['YOL_NA'] == '1' if 'YOL_NA' in os.environ else ok
 for l in ('tr', 'en'):
     T[l]['u'].update({k: v for k, v in GM.U[l].items() if UYR or not k.startswith('w_')}); T[l]['liste'] = GM.LISTE[l]; T[l]['u'].update(DM.U[l]); T[l]['u'].update(CM.U[l]); T[l]['u'].update(HM.U[l]); T[l]['u'].update(AM.U[l]); assert not set(GCM.U[l]) & set(T[l]['u']); T[l]['u'].update(GCM.U[l]); T[l]['sss'][2] = (T[l]['sss'][2][0], AM.ULKE[l]); T[l]['sss'].insert(3, AM.SSS[l]); T[l]['sss'].append(DM.SSS[l])
     if SRV: T[l]['f']['giz'] = GM.GIZ[l]; T[l]['sss'][1] = (T[l]['sss'][1][0], GM.NAV[l]); T[l]['sss'].append(GM.SSS[l])
-for l in ('tr', 'en'): T[l]['f']['hrt'] = HM.GIZ[l]
+# TomTom sokak haritası (sunucu üzerinden karo) ve trafiğe göre rota: sunucu güncellenmeden açılmaz (sunucu.json "karo", "rota").
+# Rota TomTom'un yazılı izni olmadan açılmaz (ücretsiz koşullar anlık yönlendirmeyi kapsamıyor).
+KRT = SOK and bool(os.environ['YOL_KARO'] == '1' if 'YOL_KARO' in os.environ else oku('kaynak/yol/sunucu.json').get('karo'))
+SURE = KRT and bool(oku('kaynak/yol/sunucu.json').get('sure'))
+ROTA = KRT and bool(os.environ['YOL_ROTA'] == '1' if 'YOL_ROTA' in os.environ else oku('kaynak/yol/sunucu.json').get('rota'))
 T = tum(T)
 for l in D11: assert not T[l]['u'].keys() & BM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(BM.U[l])
 for l in D11: T[l]['u']['syok'] = SM.SYOK[l]
 for l in D11: assert not T[l]['u'].keys() & SUM.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(SUM.U[l])
 import yol_eyalet as EY
+for l in D11:
+    ek_ = {**KM.U[l], 'kosul': KM.KOSUL[l], **(KM.R[l] if ROTA else {})}; assert not T[l]['u'].keys() & ek_.keys(), 'aynı adlı ekran metni ' + str(T[l]['u'].keys() & ek_.keys())
+    T[l]['u'].update(ek_); T[l]['f']['hrt'] = KM.U[l]['f_hrt'] if KRT else ''
 for l in D11: assert not T[l]['u'].keys() & EY.U[l].keys(), 'aynı adlı ekran metni'; T[l]['u'].update(EY.U[l])
 for l in D11: assert not T[l]['u'].keys() & NM.U[l].keys(), 'aynı adlı ekran metni ' + str(T[l]['u'].keys() & NM.U[l].keys()); T[l]['u'].update(NM.U[l])
 if SOK:
@@ -323,7 +330,7 @@ for l in D11:
              gr=dict(s=B['plaka_grup']['serbest'], k=B['plaka_grup']['kartli'], ky=kk(l, B['plaka_grup']['kaynak'], B['plaka_grup']['kontrol']), eh=iki(l, B['ortak']['ehliyet']), ek=kk(l, B['ortak']['ehliyet']['kaynak'], B['ortak']['ehliyet']['kontrol'])),
              u={c: ulke(l, c) for c in AG},
              dk=dict(k=DURAK, o=DURAKO, yok=durak_yok(), m={k: v['url'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('url')}, mu={k: v['ul'] for k, v in oku('kaynak/yol/durak/marka.json')['liste'].items() if v.get('ul')}, sol=['GB', 'IE', 'MT', 'CY', 'IM', 'JE', 'GG']),
-             cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE anahtarlıdır, dosyaları yayında yazılır
+             cl=sorted({f[:-5] for f in os.listdir(f'{R}/veri/yol/calisma') if f.endswith('.json')} | {'AT', 'LV', 'SE', 'SI'}))  # resmî yol çalışması listesi olan ülkeler (calisma-guncelle.py); AT, LV, SE, SI anahtarlıdır, dosyaları yayında yazılır
     kv = V.pop('kv'); V = {**kaynaklar(l, V), 'kv': kv, 'kn': {a: kad(l, a) for a in ANLIK if kad(l, a) != a}}
     json.dump(V, open(f'{R}/veri/yol/v-{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if l == 'tr': print('v-tr.json', os.path.getsize(f'{R}/veri/yol/v-{l}.json') // 1024, 'KB')
@@ -337,13 +344,13 @@ JS = re.sub(r'^\s*//.*\n', '', JS, flags=re.M)
 KPI = json.dumps({k: v for k, v in oku('kaynak/yol/kapilar.json').items() if k != '_not'}, ensure_ascii=False, separators=(',', ':'))
 for i, l in enumerate(D11):
     t = T[l]; f = t['f']; j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    b = JS.replace('__SRV__', j(SRV)).replace('__UYR__', j(UYR)).replace('__SOK__', j(SOK)).replace('__TRF__', j(TRF)).replace('__NAS__', j(NAS)).replace('__KAPI__', KPI).replace('__UI__', j({**t['u'], 'nrd': f['a'], 'nry': f['b']})).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
-    izin = '' if not SOK else (lambda q: f'<div id="ym-sk" hidden><div id="ym-ska"><p>{e(q["s_ac2"])}</p><details><summary>{e(q["s_kos"])}</summary><p>{e(q["s_kos1"])}</p><ul>{"".join(f"<li>{e(m)}</li>" for m in q["s_kos2"])}</ul><p><a href="/{l}/gizlilik/">{e(q["s_giz"])}</a></p></details><button type="button" id="ym-skac">{e(q["s_ac"])}</button></div><div id="ym-skk" hidden><p>{e(q["s_acik"])}</p><button type="button" id="ym-skkap">{e(q["s_kap"])}</button></div><p id="ym-skh" class="kotu" role="status"></p></div>')(SM.U[l])
+    b = JS.replace('__SRV__', j(SRV)).replace('__UYR__', j(UYR)).replace('__SOK__', j(SOK)).replace('__TRF__', j(TRF)).replace('__NAS__', j(NAS)).replace('__KRT__', j(KRT)).replace('__ROTA__', j(ROTA)).replace('__SURE__', j(SURE)).replace('__KAPI__', KPI).replace('__UI__', j({**t['u'], 'nrd': f['a'], 'nry': f['b']})).replace('__LG__', j(LOC[l])).replace('__L__', j(l)).replace('__KK__', j(KKTC[l])).replace('__DI__', str(D11.index(l))).replace('__SOZ__', j({'u': {c: s.split() for c, s in DILI.items()}, 'd': CUMLE}))
+    izin = '' if not SOK else (lambda q: f'<div id="ym-sk"><p class="ym-skl"><span id="ym-ska" hidden>{e(q["s_ac2"])} <button type="button" id="ym-skac">{e(q["s_ac"])}</button></span><span id="ym-skk">{e(q["s_acik"])} <button type="button" id="ym-skkap">{e(q["s_kap"])}</button></span> <button type="button" id="ym-skko" aria-expanded="false" aria-controls="ym-skm">{e(q["s_kos"])}</button></p><div id="ym-skm" hidden><p>{e(q["s_kos1"])}</p><ul>{"".join(f"<li>{e(m)}</li>" for m in q["s_kos2"])}</ul><p><a href="/{l}/gizlilik/">{e(q["s_giz"])}</a></p></div><p id="ym-skh" class="kotu" role="status"></p></div>')(SM.U[l])
     grs = '' if not SRV else f'<div class="ym-sek"><a href="#ym" aria-current="true">{e(t["rota"])}</a><button type="button" id="ym-grup">{e(t["u"]["g_bas"])}</button></div><p id="ym-gs" role="status"></p>\n'
     sehir = lambda k, ad: f'<div class="ym-s"><label for="ym-{k}">{e(ad)}</label><input id="ym-{k}" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ym-{k}-l" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="{e(f["ip"])}"><ul id="ym-{k}-l" role="listbox" aria-label="{e(ad)}" hidden></ul></div>'
     govde = f'''{CSS}<style>{CSS2}</style><script>if(/^#g=/.test(location.hash)){{window.vtDavet=location.hash;history.replaceState(null,"",location.pathname+location.search)}}</script><p class="arac-lede">{e(t["lede"])}</p>
 <div id="ym-devam" hidden><button type="button" class="ana"></button></div>
-{grs}<form id="ym" class="arac-kutu" novalidate>{sehir("a", f["a"])}<button type="button" id="ym-ters" aria-label="{e(f["ters"])}" title="{e(f["ters"])}">⇅</button>{sehir("b", f["b"])}<p id="ym-son" class="not" hidden>{e(f["son"])}</p>{izin}
+{grs}<form id="ym" class="arac-kutu" novalidate>{sehir("a", f["a"])}<button type="button" id="ym-konum"><span aria-hidden="true">◎</span> {e(KM.U[l]["su_konumum"])}</button><p id="ym-kh" class="not" role="status"></p><button type="button" id="ym-ters" aria-label="{e(f["ters"])}" title="{e(f["ters"])}">⇅</button>{sehir("b", f["b"])}<p id="ym-son" class="not" hidden>{e(f["son"])}</p>{izin}
 <div><label for="ym-pas">{e(f["pas"])}</label><select id="ym-pas"></select></div>
 <div><span class="ym-et" id="ym-ar">{e(f["arac"])}</span><div class="ym-iki" role="group" aria-labelledby="ym-ar"><button type="button" data-arac="a" aria-pressed="true">{e(f["oto"])}</button><button type="button" data-arac="m" aria-pressed="false">{e(f["mot"])}</button></div></div>
 <div><label for="ym-tar">{e(f["tar"])}</label><input type="date" id="ym-tar" aria-describedby="ym-tarh"><p id="ym-tarh" class="kotu" role="alert"></p></div>
@@ -356,7 +363,7 @@ for i, l in enumerate(D11):
     sayfa(R, l, SLUG, t, govde, [faq_ld(t['sss'])])
     if SRV:  # CSP: sunucu adresi yalnız bu sayfada açılır, sitenin geri kalanı ona istek gönderemez. Konum görünen bu sayfada Google Analytics hiç yüklenmez
         yer = f'{R}/{l}/{SLUG}/index.html'; h = open(yer, encoding='utf-8').read(); assert h.count("connect-src 'self' ") == 1, yer
-        h = h.replace("connect-src 'self' ", f"connect-src 'self' {SRV} "); c = re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>', h)[0]
+        h = h.replace("connect-src 'self' ", f"connect-src 'self' {SRV} ").replace('https://tile.openstreetmap.org', SRV); c = re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>', h)[0]
         h = h.replace(c, re.sub(r' https://(www\.googletagmanager|\*\.google-analytics|\*\.analytics\.google|\*\.googletagmanager)\.com', '', c) + '<script>window.vtAnaliz0=1</script>'); assert 'google' not in h[:h.index('window.vtAnaliz0')], yer
         open(yer, 'w', encoding='utf-8').write(h)
 sitemap(R, SLUG)

@@ -63,10 +63,11 @@ jobs:
           free -g; df -h /
       - name: Durakları yollara bağla, listeleri birleştir
         if: steps.bak.outputs.gerek == '1'
+        env: { YOL_SI_SIFRE: "${{ secrets.YOL_SI_SIFRE }}" }
         run: |
           set -eo pipefail
           { python3 kaynak/yol/durak/bagla.py . "$K" --yeni; python3 kaynak/yol/durak/overture-bagla.py . "$K"
-            if [ -z "$BOLGE" ]; then python3 kaynak/yol/durak/resmi-sarj.py . "$K" --indir; fi   # DE, FR, NL resmî listeleri
+            if [ -z "$BOLGE" ]; then python3 kaynak/yol/durak/resmi-sarj.py . "$K" --indir; fi   # DE, FR, NL, SI resmî listeleri
             python3 kaynak/yol/durak/bagla.py . "$K" --yan; } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Denetle ve paketle
         if: steps.bak.outputs.gerek == '1'

@@ -227,7 +227,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parca: [ozellik, ek, yol, denetim-1/2, denetim-2/2, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        parca: [ozellik, ek, yol, yol-grup, denetim-1/2, denetim-2/2, capraz-1/3, capraz-2/3, capraz-3/3, pdf-1/3, pdf-2/3, pdf-3/3, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
     name: parça ${{ matrix.parca }}
     # Tarayıcı ve sistem bağımlılıkları hazır imaj: apt kurulumu (bazen 3 dk) yok. Sürüm npm'deki playwright ile aynı olmalı.
     container: { image: "mcr.microsoft.com/playwright:v1.63.0-noble" }
@@ -338,9 +338,12 @@ jobs:
             # 25.12: yol testleri "ek" parçasındaydı, o parça 28 dakikaya çıkıp 30 dakikalık sınıra takıldı. Aynı testler ayrı parçada, yan yana koşar.
             # Yoldayız (25.12): 11 dil, bilinen yolların uzunluğu, kışın kapanan geçitler, gidiş yönünün tarafı, konumun telefonda kalması, yavaş ağ ve internetsiz
             { python3 kaynak/test/eyalet-ceviri-test.py && node kaynak/test/yol-dil-test.js && node kaynak/test/yol-test.js && node kaynak/test/yol-surus-test.js && node kaynak/test/yol-secenek-test.js && node kaynak/test/yol-arama-test.js && node kaynak/test/yol-mesafe-test.js && node kaynak/test/yol-gecit-test.js && node kaynak/test/yol-gecit-na-test.js && node kaynak/test/yol-durak-test.js && node kaynak/test/yol-sikisik-test.js && MOTOR=webkit node kaynak/test/yol-sikisik-test.js && node kaynak/test/yol-calisma-test.js && node kaynak/test/yol-harita-test.js && MOTOR=webkit DILLER=tr,ar node kaynak/test/yol-harita-test.js; } > yol.log 2>&1; k21=$?; cat yol.log; cat yol.log >> "$GITHUB_STEP_SUMMARY"
+            k=$k21 ;;
+          yol-grup)
+            # 31.12: "yol" parçası 30 dakikalık sınıra takıldı (#650); sunucu ve grup testleri ayrı parçada, aynı testler koşar.
             # Yoldayız sunucusu ve arkadaş grubu (25.12): yerel sunucuyla iki telefon, 11 dil; canlıya istek gitmez
             { node kaynak/test/yol-sunucu-test.js && node kaynak/test/yol-sarj-test.js && node kaynak/test/yol-grup-test.js && node kaynak/test/yol-sokak-test.js && node kaynak/test/yol-trafik-test.js; } > grup.log 2>&1; k22=$?; cat grup.log; cat grup.log >> "$GITHUB_STEP_SUMMARY"
-            k=$(( k21 || k22 )) ;;
+            k=$k22 ;;
           denetim-*)
             # Denetim kapısı (22.12.2026): ziyaretçi denetiminin P0 bulguları geri gelmesin; örneklem yok, tüm eski sayfalar ve rehberli ülkeler
             DENETIM_PARCA="${PARCA#denetim-}" node kaynak/test/denetim-test.js > denetim.log 2>&1; k=$?; cat denetim.log; cat denetim.log >> "$GITHUB_STEP_SUMMARY" ;;

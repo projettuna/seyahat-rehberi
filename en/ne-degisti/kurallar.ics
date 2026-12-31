@@ -194,29 +194,18 @@ DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Mongolia: visa-free entry until 31 December 2026
-DESCRIPTION:Temporary tourism waiver valid until 31 December 2026\; no ex
- tension for 2027 had been announced by 22 December 2026. Stays of up to 3
- 0 days.\nPassports affected: Australia\, Austria\, Belgium\, Bulgaria\, C
- roatia\, Cyprus\, Czechia\, Denmark\, Estonia\, Finland\, France\, Greece
- \, Hungary\, Iceland\, Ireland\, Italy\, Latvia\, Liechtenstein\, Lithuan
- ia\, Luxembourg\, Malta\, Monaco\, Netherlands\, New Zealand\, Norway\, P
- oland\, Portugal\, Romania\, Slovakia\, Slovenia\, Spain\, Sweden\, Switz
- erland\, United Kingdom\nOfficial source: https://www.immigration.gov.mn/
- articles/537\nLast checked: 23 December 2026
+DESCRIPTION:Temporary tourism waiver valid until 31 December 2026. On 30 
+ December 2026 the UK government reported an extension to 31 December 2027
+  for British citizens\; we have not yet found official confirmation for t
+ his passport\, so check with a Mongolian embassy before you travel. Stays
+  of up to 30 days.\nPassports affected: Australia\, Austria\, Belgium\, B
+ ulgaria\, Croatia\, Cyprus\, Czechia\, Denmark\, Estonia\, Finland\, Fran
+ ce\, Greece\, Hungary\, Iceland\, Ireland\, Italy\, Latvia\, Liechtenstei
+ n\, Lithuania\, Luxembourg\, Malta\, Monaco\, Netherlands\, New Zealand\,
+  Norway\, Poland\, Portugal\, Romania\, Slovakia\, Slovenia\, Spain\, Swe
+ den\, Switzerland\nOfficial source: https://www.immigration.gov.mn/articl
+ es/537\nLast checked: 23 December 2026
 URL:https://verotrip.com/en/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mn-2026-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Mongolia: visa-free entry until 31 December 2026 (South Korea)
-DESCRIPTION:Temporary tourism waiver valid until 31 December 2026\; no ex
- tension for 2027 had been announced by 22 December 2026. Stays of up to 9
- 0 days.\nPassports affected: South Korea\nOfficial source: https://en.con
- sul.mn/visa/c/83\nLast checked: 23 December 2026
-URL:https://verotrip.com/en/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -545,6 +534,32 @@ DESCRIPTION:No visa needed. K-ETA is not required until 31 December 2027
  nOfficial source: https://www.k-eta.go.kr/portal/board/viewboarddetail.do
  ?bbsSn=332884\nLast checked: 23 December 2026
 URL:https://verotrip.com/en/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-gb@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Mongolia: visa-free entry until 31 December 2027 (United Kingdom)
+DESCRIPTION:Visa-free tourism for up to 30 days\; the waiver has been ext
+ ended to 31 December 2027 (GOV.UK\, 30 December 2026).\nPassports affecte
+ d: United Kingdom\nOfficial source: https://www.gov.uk/foreign-travel-adv
+ ice/mongolia/entry-requirements\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#mn-2027-12-31-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-kr@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Mongolia: visa-free entry until 31 December 2027 (South Korea)
+DESCRIPTION:Visa-free tourism for up to 90 days\; the waiver has been ext
+ ended to 31 December 2027 (announced by the Korean Embassy\, December 202
+ 6).\nPassports affected: South Korea\nOfficial source: https://ikon.mn/n/
+ 3sh9\nLast checked: 23 December 2026
+URL:https://verotrip.com/en/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

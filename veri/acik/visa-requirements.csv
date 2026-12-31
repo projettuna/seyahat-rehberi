@@ -83,7 +83,7 @@ AD,IS,visa_free,90,180,,,schengen,2026-12-24
 AD,IT,visa_free,90,180,,,schengen,2026-12-24
 AD,JM,visa_on_arrival,,,,,JM,2026-12-06
 AD,JO,visa_on_arrival,,,,,JO,2026-12-22
-AD,JP,visa_free,90,,,,JP,2026-11-29
+AD,JP,visa_free,90,,,,JP,2026-12-30
 AD,KE,electronic_authorisation,,,,,KE,2026-12-06
 AD,KG,visa_free,30,,,,KG,2026-12-25
 AD,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -274,7 +274,7 @@ AE,IR,visa_free,15,,,,IR,2026-12-23
 AE,IS,visa_free,90,180,,,schengen,2026-12-24
 AE,IT,visa_free,90,180,,,schengen,2026-12-24
 AE,JM,visa_on_arrival,,,,,JM,2026-12-06
-AE,JP,visa_free,90,,,,JP,2026-11-29
+AE,JP,visa_free,90,,,,JP,2026-12-30
 AE,KE,electronic_authorisation,,,,,KE,2026-12-06
 AE,KG,visa_free,180,,,,KG,2026-12-25
 AE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -469,7 +469,7 @@ AF,IS,visa_required,,,,,schengen,2026-12-24
 AF,IT,visa_required,,,,,schengen,2026-12-24
 AF,JM,visa_required,,,,,JM,2026-12-06
 AF,JO,visa_required,,,,,JO,2026-12-22
-AF,JP,visa_required,,,,,JP,2026-11-29
+AF,JP,visa_required,,,,,JP,2026-12-30
 AF,KE,electronic_authorisation,,,,,KE,2026-12-06
 AF,KG,e_visa,,,,,KG,2026-12-25
 AF,KI,visa_required,,,,,KI,2026-12-25
@@ -663,7 +663,7 @@ AG,IS,visa_free,90,180,,,schengen,2026-12-24
 AG,IT,visa_free,90,180,,,schengen,2026-12-24
 AG,JM,visa_free,,,,,JM,2026-12-06
 AG,JO,visa_on_arrival,,,,,JO,2026-12-22
-AG,JP,visa_required,,,,,JP,2026-11-29
+AG,JP,visa_required,,,,,JP,2026-12-30
 AG,KE,electronic_authorisation,,,,,KE,2026-12-06
 AG,KG,e_visa,,,,,KG,2026-12-25
 AG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -934,7 +934,7 @@ AL,IS,visa_free,90,180,,,schengen,2026-12-24
 AL,IT,visa_free,90,180,,,schengen,2026-12-24
 AL,JM,visa_free,30,,,,JM,2026-12-06
 AL,JO,visa_on_arrival,,,,,JO,2026-12-22
-AL,JP,visa_required,,,,,JP,2026-11-29
+AL,JP,visa_required,,,,,JP,2026-12-30
 AL,KE,electronic_authorisation,,,,,KE,2026-12-06
 AL,KG,visa_free,30,,,,KG,2026-12-25
 AL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -1133,7 +1133,7 @@ AM,IS,visa_required,,,,,schengen,2026-12-24
 AM,IT,visa_required,,,,,schengen,2026-12-24
 AM,JM,visa_on_arrival,,,,,JM,2026-12-06
 AM,JO,visa_on_arrival,,,,,JO,2026-12-22
-AM,JP,visa_required,,,,,JP,2026-11-29
+AM,JP,visa_required,,,,,JP,2026-12-30
 AM,KE,electronic_authorisation,,,,,KE,2026-12-06
 AM,KG,visa_free,90,,,,KG,2026-12-25
 AM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -1332,7 +1332,7 @@ AO,IS,visa_required,,,,,schengen,2026-12-24
 AO,IT,visa_required,,,,,schengen,2026-12-24
 AO,JM,visa_required,,,,,JM,2026-12-06
 AO,JO,visa_required,,,,,JO,2026-12-22
-AO,JP,visa_required,,,,,JP,2026-11-29
+AO,JP,visa_required,,,,,JP,2026-12-30
 AO,KE,visa_free,60,,,,KE,2026-12-06
 AO,KG,e_visa,,,,,KG,2026-12-25
 AO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -1532,7 +1532,7 @@ AR,IS,visa_free,90,180,,,schengen,2026-12-24
 AR,IT,visa_free,90,180,,,schengen,2026-12-24
 AR,JM,visa_free,30,,,,JM,2026-12-06
 AR,JO,visa_on_arrival,,,,,JO,2026-12-22
-AR,JP,visa_free,90,,,,JP,2026-11-29
+AR,JP,visa_free,90,,,,JP,2026-12-30
 AR,KE,electronic_authorisation,,,,,KE,2026-12-06
 AR,KG,visa_free,30,,,,KG,2026-12-25
 AR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -1732,7 +1732,7 @@ AT,IS,free_movement,,,,,schengen,2026-12-24
 AT,IT,free_movement,,,,,schengen,2026-12-24
 AT,JM,visa_free,30,,,,JM,2026-12-06
 AT,JO,visa_on_arrival,,,,,JO,2026-12-22
-AT,JP,visa_free,90,,,,JP,2026-11-29
+AT,JP,visa_free,90,,,,JP,2026-12-30
 AT,KE,electronic_authorisation,,,,,KE,2026-12-06
 AT,KG,visa_free,30,,,,KG,2026-12-25
 AT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -1931,7 +1931,7 @@ AU,IS,visa_free,90,180,,,schengen,2026-12-24
 AU,IT,visa_free,90,180,,,schengen,2026-12-24
 AU,JM,visa_free,,,,,JM,2026-12-06
 AU,JO,visa_on_arrival,,,,,JO,2026-12-22
-AU,JP,visa_free,90,,,,JP,2026-11-29
+AU,JP,visa_free,90,,,,JP,2026-12-30
 AU,KE,electronic_authorisation,,,,,KE,2026-12-06
 AU,KG,visa_free,30,,,,KG,2026-12-25
 AU,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -2132,7 +2132,7 @@ AZ,IS,visa_required,,,,,schengen,2026-12-24
 AZ,IT,visa_required,,,,,schengen,2026-12-24
 AZ,JM,visa_on_arrival,,,,,JM,2026-12-06
 AZ,JO,visa_on_arrival,,,,,JO,2026-12-22
-AZ,JP,visa_required,,,,,JP,2026-11-29
+AZ,JP,visa_required,,,,,JP,2026-12-30
 AZ,KE,electronic_authorisation,,,,,KE,2026-12-06
 AZ,KG,visa_free,90,,,,KG,2026-12-25
 AZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -2331,7 +2331,7 @@ BA,IS,visa_free,90,180,,,schengen,2026-12-24
 BA,IT,visa_free,90,180,,,schengen,2026-12-24
 BA,JM,visa_free,30,,,,JM,2026-12-06
 BA,JO,visa_on_arrival,,,,,JO,2026-12-22
-BA,JP,visa_required,,,,,JP,2026-11-29
+BA,JP,visa_required,,,,,JP,2026-12-30
 BA,KE,electronic_authorisation,,,,,KE,2026-12-06
 BA,KG,visa_free,30,,,,KG,2026-12-25
 BA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -2523,7 +2523,7 @@ BB,IS,visa_free,90,180,,,schengen,2026-12-24
 BB,IT,visa_free,90,180,,,schengen,2026-12-24
 BB,JM,visa_free,,,,,JM,2026-12-06
 BB,JO,visa_on_arrival,,,,,JO,2026-12-22
-BB,JP,visa_free,90,,,,JP,2026-11-29
+BB,JP,visa_free,90,,,,JP,2026-12-30
 BB,KE,visa_free,90,,,,KE,2026-12-06
 BB,KG,e_visa,,,,,KG,2026-12-25
 BB,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -2722,7 +2722,7 @@ BD,IS,visa_required,,,,,schengen,2026-12-24
 BD,IT,visa_required,,,,,schengen,2026-12-24
 BD,JM,visa_free,,,,,JM,2026-12-06
 BD,JO,visa_required,,,,,JO,2026-12-22
-BD,JP,visa_required,,,,,JP,2026-11-29
+BD,JP,visa_required,,,,,JP,2026-12-30
 BD,KE,electronic_authorisation,,,,,KE,2026-12-06
 BD,KG,e_visa,,,,,KG,2026-12-25
 BD,KI,visa_free,90,,,,KI,2026-12-25
@@ -2919,7 +2919,7 @@ BE,IS,free_movement,,,,,schengen,2026-12-24
 BE,IT,free_movement,,,,,schengen,2026-12-24
 BE,JM,visa_free,90,,,,JM,2026-12-06
 BE,JO,visa_on_arrival,,,,,JO,2026-12-22
-BE,JP,visa_free,90,,,,JP,2026-11-29
+BE,JP,visa_free,90,,,,JP,2026-12-30
 BE,KE,electronic_authorisation,,,,,KE,2026-12-06
 BE,KG,visa_free,30,,,,KG,2026-12-25
 BE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -3116,7 +3116,7 @@ BF,IS,visa_required,,,,,schengen,2026-12-24
 BF,IT,visa_required,,,,,schengen,2026-12-24
 BF,JM,visa_required,,,,,JM,2026-12-06
 BF,JO,visa_required,,,,,JO,2026-12-22
-BF,JP,visa_required,,,,,JP,2026-11-29
+BF,JP,visa_required,,,,,JP,2026-12-30
 BF,KE,visa_free,60,,,,KE,2026-12-06
 BF,KG,e_visa,,,,,KG,2026-12-25
 BF,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -3314,7 +3314,7 @@ BG,IS,free_movement,,,,,schengen,2026-12-24
 BG,IT,free_movement,,,,,schengen,2026-12-24
 BG,JM,visa_free,30,,,,JM,2026-12-06
 BG,JO,visa_on_arrival,,,,,JO,2026-12-22
-BG,JP,visa_free,90,,,,JP,2026-11-29
+BG,JP,visa_free,90,,,,JP,2026-12-30
 BG,KE,electronic_authorisation,,,,,KE,2026-12-06
 BG,KG,visa_free,30,,,,KG,2026-12-25
 BG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -3516,7 +3516,7 @@ BH,IR,visa_free,15,,,,IR,2026-12-23
 BH,IS,visa_required,,,,,schengen,2026-12-24
 BH,IT,visa_required,,,,,schengen,2026-12-24
 BH,JM,visa_required,,,,,JM,2026-12-06
-BH,JP,visa_required,,,,,JP,2026-11-29
+BH,JP,visa_required,,,,,JP,2026-12-30
 BH,KE,electronic_authorisation,,,,,KE,2026-12-06
 BH,KG,visa_free,180,,,,KG,2026-12-25
 BH,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -3715,7 +3715,7 @@ BI,IS,visa_required,,,,,schengen,2026-12-24
 BI,IT,visa_required,,,,,schengen,2026-12-24
 BI,JM,visa_required,,,,,JM,2026-12-06
 BI,JO,visa_required,,,,,JO,2026-12-22
-BI,JP,visa_required,,,,,JP,2026-11-29
+BI,JP,visa_required,,,,,JP,2026-12-30
 BI,KE,visa_free,180,,,,KE,2026-12-06
 BI,KG,e_visa,,,,,KG,2026-12-25
 BI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -3908,7 +3908,7 @@ BJ,IS,visa_required,,,,,schengen,2026-12-24
 BJ,IT,visa_required,,,,,schengen,2026-12-24
 BJ,JM,visa_required,,,,,JM,2026-12-06
 BJ,JO,visa_required,,,,,JO,2026-12-22
-BJ,JP,visa_required,,,,,JP,2026-11-29
+BJ,JP,visa_required,,,,,JP,2026-12-30
 BJ,KE,visa_free,60,,,,KE,2026-12-06
 BJ,KG,e_visa,,,,,KG,2026-12-25
 BJ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -4183,7 +4183,7 @@ BN,IS,visa_free,90,180,,,schengen,2026-12-24
 BN,IT,visa_free,90,180,,,schengen,2026-12-24
 BN,JM,visa_free,,,,,JM,2026-12-06
 BN,JO,visa_on_arrival,,,,,JO,2026-12-22
-BN,JP,visa_free,30,,,,JP,2026-11-29
+BN,JP,visa_free,30,,,,JP,2026-12-30
 BN,KE,visa_free,90,,,,KE,2026-12-06
 BN,KG,visa_free,30,,,,KG,2026-12-25
 BN,KH,visa_free,14,,,,KH,2026-12-22
@@ -4382,7 +4382,7 @@ BO,IS,visa_required,,,,,schengen,2026-12-24
 BO,IT,visa_required,,,,,schengen,2026-12-24
 BO,JM,visa_free,30,,,,JM,2026-12-06
 BO,JO,visa_on_arrival,,,,,JO,2026-12-22
-BO,JP,visa_required,,,,,JP,2026-11-29
+BO,JP,visa_required,,,,,JP,2026-12-30
 BO,KE,electronic_authorisation,,,,,KE,2026-12-06
 BO,KG,e_visa,,,,,KG,2026-12-25
 BO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -4583,7 +4583,7 @@ BR,IS,visa_free,90,180,,,schengen,2026-12-24
 BR,IT,visa_free,90,180,,,schengen,2026-12-24
 BR,JM,visa_free,90,,,,JM,2026-12-06
 BR,JO,visa_on_arrival,,,,,JO,2026-12-22
-BR,JP,visa_free,90,,,,JP,2026-11-29
+BR,JP,visa_free,90,,,,JP,2026-12-30
 BR,KE,electronic_authorisation,,,,,KE,2026-12-06
 BR,KG,visa_free,30,,,,KG,2026-12-25
 BR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -4780,7 +4780,7 @@ BS,IS,visa_free,90,180,,,schengen,2026-12-24
 BS,IT,visa_free,90,180,,,schengen,2026-12-24
 BS,JM,visa_free,,,,,JM,2026-12-06
 BS,JO,visa_on_arrival,,,,,JO,2026-12-22
-BS,JP,visa_free,90,,,,JP,2026-11-29
+BS,JP,visa_free,90,,,,JP,2026-12-30
 BS,KE,visa_free,90,,,,KE,2026-12-06
 BS,KG,e_visa,,,,,KG,2026-12-25
 BS,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -4979,7 +4979,7 @@ BT,IS,visa_required,,,,,schengen,2026-12-24
 BT,IT,visa_required,,,,,schengen,2026-12-24
 BT,JM,visa_required,,,,,JM,2026-12-06
 BT,JO,visa_on_arrival,,,,,JO,2026-12-22
-BT,JP,visa_required,,,,,JP,2026-11-29
+BT,JP,visa_required,,,,,JP,2026-12-30
 BT,KE,electronic_authorisation,,,,,KE,2026-12-06
 BT,KG,e_visa,,,,,KG,2026-12-25
 BT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -5177,7 +5177,7 @@ BW,IS,visa_required,,,,,schengen,2026-12-24
 BW,IT,visa_required,,,,,schengen,2026-12-24
 BW,JM,visa_free,,,,,JM,2026-12-06
 BW,JO,visa_required,,,,,JO,2026-12-22
-BW,JP,visa_required,,,,,JP,2026-11-29
+BW,JP,visa_required,,,,,JP,2026-12-30
 BW,KE,visa_free,90,,,,KE,2026-12-06
 BW,KG,e_visa,,,,,KG,2026-12-25
 BW,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -5378,7 +5378,7 @@ BY,IS,visa_required,,,,,schengen,2026-12-24
 BY,IT,visa_required,,,,,schengen,2026-12-24
 BY,JM,visa_free,30,,,,JM,2026-12-06
 BY,JO,visa_on_arrival,,,,,JO,2026-12-22
-BY,JP,visa_required,,,,,JP,2026-11-29
+BY,JP,visa_required,,,,,JP,2026-12-30
 BY,KE,electronic_authorisation,,,,,KE,2026-12-06
 BY,KG,visa_free,90,,,,KG,2026-12-25
 BY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -5574,7 +5574,7 @@ BZ,IS,visa_required,,,,,schengen,2026-12-24
 BZ,IT,visa_required,,,,,schengen,2026-12-24
 BZ,JM,visa_free,,,,,JM,2026-12-06
 BZ,JO,visa_required,,,,,JO,2026-12-22
-BZ,JP,visa_required,,,,,JP,2026-11-29
+BZ,JP,visa_required,,,,,JP,2026-12-30
 BZ,KE,visa_free,90,,,,KE,2026-12-06
 BZ,KG,e_visa,,,,,KG,2026-12-25
 BZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -5778,7 +5778,7 @@ CA,IS,visa_free,90,180,,,schengen,2026-12-24
 CA,IT,visa_free,90,180,,,schengen,2026-12-24
 CA,JM,visa_free,,,,,JM,2026-12-06
 CA,JO,visa_on_arrival,,,,,JO,2026-12-22
-CA,JP,visa_free,90,,,,JP,2026-11-29
+CA,JP,visa_free,90,,,,JP,2026-12-30
 CA,KE,electronic_authorisation,,,,,KE,2026-12-06
 CA,KG,visa_free,30,,,,KG,2026-12-25
 CA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -5985,7 +5985,7 @@ CD,IS,visa_required,,,,,schengen,2026-12-24
 CD,IT,visa_required,,,,,schengen,2026-12-24
 CD,JM,visa_required,,,,,JM,2026-12-06
 CD,JO,visa_required,,,,,JO,2026-12-22
-CD,JP,visa_required,,,,,JP,2026-11-29
+CD,JP,visa_required,,,,,JP,2026-12-30
 CD,KE,visa_free,180,,,,KE,2026-12-06
 CD,KG,e_visa,,,,,KG,2026-12-25
 CD,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -6181,7 +6181,7 @@ CF,IS,visa_required,,,,,schengen,2026-12-24
 CF,IT,visa_required,,,,,schengen,2026-12-24
 CF,JM,visa_required,,,,,JM,2026-12-06
 CF,JO,visa_required,,,,,JO,2026-12-22
-CF,JP,visa_required,,,,,JP,2026-11-29
+CF,JP,visa_required,,,,,JP,2026-12-30
 CF,KE,visa_free,60,,,,KE,2026-12-06
 CF,KG,e_visa,,,,,KG,2026-12-25
 CF,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -6377,7 +6377,7 @@ CG,IR,visa_required,,,,,IR,2026-12-23
 CG,IS,visa_required,,,,,schengen,2026-12-24
 CG,IT,visa_required,,,,,schengen,2026-12-24
 CG,JO,visa_required,,,,,JO,2026-12-22
-CG,JP,visa_required,,,,,JP,2026-11-29
+CG,JP,visa_required,,,,,JP,2026-12-30
 CG,KE,visa_free,90,,,,KE,2026-12-06
 CG,KG,e_visa,,,,,KG,2026-12-25
 CG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -6574,7 +6574,7 @@ CH,IS,free_movement,,,,,schengen,2026-12-24
 CH,IT,free_movement,,,,,schengen,2026-12-24
 CH,JM,visa_free,90,,,,JM,2026-12-06
 CH,JO,visa_on_arrival,,,,,JO,2026-12-22
-CH,JP,visa_free,90,,,,JP,2026-11-29
+CH,JP,visa_free,90,,,,JP,2026-12-30
 CH,KE,electronic_authorisation,,,,,KE,2026-12-06
 CH,KG,visa_free,30,,,,KG,2026-12-25
 CH,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -6773,7 +6773,7 @@ CI,IS,visa_required,,,,,schengen,2026-12-24
 CI,IT,visa_required,,,,,schengen,2026-12-24
 CI,JM,visa_required,,,,,JM,2026-12-06
 CI,JO,visa_required,,,,,JO,2026-12-22
-CI,JP,visa_required,,,,,JP,2026-11-29
+CI,JP,visa_required,,,,,JP,2026-12-30
 CI,KE,visa_free,60,,,,KE,2026-12-06
 CI,KG,e_visa,,,,,KG,2026-12-25
 CI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -6971,7 +6971,7 @@ CL,IS,visa_free,90,180,,,schengen,2026-12-24
 CL,IT,visa_free,90,180,,,schengen,2026-12-24
 CL,JM,visa_free,90,,,,JM,2026-12-06
 CL,JO,visa_on_arrival,,,,,JO,2026-12-22
-CL,JP,visa_free,90,,,,JP,2026-11-29
+CL,JP,visa_free,90,,,,JP,2026-12-30
 CL,KE,electronic_authorisation,,,,,KE,2026-12-06
 CL,KG,visa_free,30,,,,KG,2026-12-25
 CL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -7167,7 +7167,7 @@ CM,IS,visa_required,,,,,schengen,2026-12-24
 CM,IT,visa_required,,,,,schengen,2026-12-24
 CM,JM,visa_required,,,,,JM,2026-12-06
 CM,JO,visa_required,,,,,JO,2026-12-22
-CM,JP,visa_required,,,,,JP,2026-11-29
+CM,JP,visa_required,,,,,JP,2026-12-30
 CM,KE,visa_free,60,,,,KE,2026-12-06
 CM,KG,e_visa,,,,,KG,2026-12-25
 CM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -7361,7 +7361,7 @@ CN,IS,visa_required,,,,,schengen,2026-12-24
 CN,IT,visa_required,,,,,schengen,2026-12-24
 CN,JM,visa_free,30,,,,JM,2026-12-06
 CN,JO,visa_on_arrival,,,,,JO,2026-12-22
-CN,JP,visa_required,,,,,JP,2026-11-29
+CN,JP,visa_required,,,,,JP,2026-12-30
 CN,KE,electronic_authorisation,,,,,KE,2026-12-06
 CN,KG,visa_required,,,,,KG,2026-12-25
 CN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -7560,7 +7560,7 @@ CO,IS,visa_free,90,180,,,schengen,2026-12-24
 CO,IT,visa_free,90,180,,,schengen,2026-12-24
 CO,JM,visa_free,30,,,,JM,2026-12-06
 CO,JO,visa_on_arrival,,,,,JO,2026-12-22
-CO,JP,visa_required,,,,,JP,2026-11-29
+CO,JP,visa_required,,,,,JP,2026-12-30
 CO,KE,electronic_authorisation,,,,,KE,2026-12-06
 CO,KG,e_visa,,,,,KG,2026-12-25
 CO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -7760,7 +7760,7 @@ CR,IS,visa_free,90,180,,,schengen,2026-12-24
 CR,IT,visa_free,90,180,,,schengen,2026-12-24
 CR,JM,visa_free,30,,,,JM,2026-12-06
 CR,JO,visa_on_arrival,,,,,JO,2026-12-22
-CR,JP,visa_free,90,,,,JP,2026-11-29
+CR,JP,visa_free,90,,,,JP,2026-12-30
 CR,KE,electronic_authorisation,,,,,KE,2026-12-06
 CR,KG,e_visa,,,,,KG,2026-12-25
 CR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -7957,7 +7957,7 @@ CU,IS,visa_required,,,,,schengen,2026-12-24
 CU,IT,visa_required,,,,,schengen,2026-12-24
 CU,JM,visa_required,,,,,JM,2026-12-06
 CU,JO,visa_required,,,,,JO,2026-12-22
-CU,JP,visa_required,,,,,JP,2026-11-29
+CU,JP,visa_required,,,,,JP,2026-12-30
 CU,KE,electronic_authorisation,,,,,KE,2026-12-06
 CU,KH,visa_on_arrival,30,,,,KH,2026-12-22
 CU,KI,visa_free,90,,,,KI,2026-12-25
@@ -8154,7 +8154,7 @@ CV,IS,visa_required,,,,,schengen,2026-12-24
 CV,IT,visa_required,,,,,schengen,2026-12-24
 CV,JM,visa_required,,,,,JM,2026-12-06
 CV,JO,visa_on_arrival,,,,,JO,2026-12-22
-CV,JP,visa_required,,,,,JP,2026-11-29
+CV,JP,visa_required,,,,,JP,2026-12-30
 CV,KE,visa_free,60,,,,KE,2026-12-06
 CV,KG,e_visa,,,,,KG,2026-12-25
 CV,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -8354,7 +8354,7 @@ CY,IS,free_movement,,,,,schengen,2026-12-24
 CY,IT,free_movement,,,,,schengen,2026-12-24
 CY,JM,visa_free,,,,,JM,2026-12-06
 CY,JO,visa_on_arrival,,,,,JO,2026-12-22
-CY,JP,visa_free,90,,,,JP,2026-11-29
+CY,JP,visa_free,90,,,,JP,2026-12-30
 CY,KE,visa_free,90,,,,KE,2026-12-06
 CY,KG,visa_free,30,,,,KG,2026-12-25
 CY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -8556,7 +8556,7 @@ CZ,IS,free_movement,,,,,schengen,2026-12-24
 CZ,IT,free_movement,,,,,schengen,2026-12-24
 CZ,JM,visa_free,30,,,,JM,2026-12-06
 CZ,JO,visa_on_arrival,,,,,JO,2026-12-22
-CZ,JP,visa_free,90,,,,JP,2026-11-29
+CZ,JP,visa_free,90,,,,JP,2026-12-30
 CZ,KE,electronic_authorisation,,,,,KE,2026-12-06
 CZ,KG,visa_free,30,,,,KG,2026-12-25
 CZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -8764,7 +8764,7 @@ DE,IS,free_movement,,,,,schengen,2026-12-24
 DE,IT,free_movement,,,,,schengen,2026-12-24
 DE,JM,visa_free,90,,,,JM,2026-12-06
 DE,JO,visa_on_arrival,,,,,JO,2026-12-22
-DE,JP,visa_free,90,,,,JP,2026-11-29
+DE,JP,visa_free,90,,,,JP,2026-12-30
 DE,KE,electronic_authorisation,,,,,KE,2026-12-06
 DE,KG,visa_free,30,,,,KG,2026-12-25
 DE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -8965,7 +8965,7 @@ DJ,IS,visa_required,,,,,schengen,2026-12-24
 DJ,IT,visa_required,,,,,schengen,2026-12-24
 DJ,JM,visa_required,,,,,JM,2026-12-06
 DJ,JO,visa_required,,,,,JO,2026-12-22
-DJ,JP,visa_required,,,,,JP,2026-11-29
+DJ,JP,visa_required,,,,,JP,2026-12-30
 DJ,KE,visa_free,60,,,,KE,2026-12-06
 DJ,KG,e_visa,,,,,KG,2026-12-25
 DJ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -9168,7 +9168,7 @@ DK,IS,free_movement,,,,,schengen,2026-12-24
 DK,IT,free_movement,,,,,schengen,2026-12-24
 DK,JM,visa_free,90,,,,JM,2026-12-06
 DK,JO,visa_on_arrival,,,,,JO,2026-12-22
-DK,JP,visa_free,90,,,,JP,2026-11-29
+DK,JP,visa_free,90,,,,JP,2026-12-30
 DK,KE,electronic_authorisation,,,,,KE,2026-12-06
 DK,KG,visa_free,30,,,,KG,2026-12-25
 DK,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -9370,7 +9370,7 @@ DM,IS,visa_free,90,180,,,schengen,2026-12-24
 DM,IT,visa_free,90,180,,,schengen,2026-12-24
 DM,JM,visa_free,,,,,JM,2026-12-06
 DM,JO,visa_on_arrival,,,,,JO,2026-12-22
-DM,JP,visa_required,,,,,JP,2026-11-29
+DM,JP,visa_required,,,,,JP,2026-12-30
 DM,KE,visa_free,90,,,,KE,2026-12-06
 DM,KG,e_visa,,,,,KG,2026-12-25
 DM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -9568,7 +9568,7 @@ DO,IS,visa_required,,,,,schengen,2026-12-24
 DO,IT,visa_required,,,,,schengen,2026-12-24
 DO,JM,visa_free,180,,,,JM,2026-12-06
 DO,JO,visa_on_arrival,,,,,JO,2026-12-22
-DO,JP,visa_free,90,,,,JP,2026-11-29
+DO,JP,visa_free,90,,,,JP,2026-12-30
 DO,KE,electronic_authorisation,,,,,KE,2026-12-06
 DO,KG,e_visa,,,,,KG,2026-12-25
 DO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -9763,7 +9763,7 @@ DZ,IR,visa_required,,,,,IR,2026-12-23
 DZ,IS,visa_required,,,,,schengen,2026-12-24
 DZ,IT,visa_required,,,,,schengen,2026-12-24
 DZ,JM,visa_required,,,,,JM,2026-12-06
-DZ,JP,visa_required,,,,,JP,2026-11-29
+DZ,JP,visa_required,,,,,JP,2026-12-30
 DZ,KE,visa_free,60,,,,KE,2026-12-06
 DZ,KG,e_visa,,,,,KG,2026-12-25
 DZ,KI,visa_required,,,,,KI,2026-12-25
@@ -9959,7 +9959,7 @@ EC,IS,visa_required,,,,,schengen,2026-12-24
 EC,IT,visa_required,,,,,schengen,2026-12-24
 EC,JM,visa_free,30,,,,JM,2026-12-06
 EC,JO,visa_on_arrival,,,,,JO,2026-12-22
-EC,JP,visa_required,,,,,JP,2026-11-29
+EC,JP,visa_required,,,,,JP,2026-12-30
 EC,KE,electronic_authorisation,,,,,KE,2026-12-06
 EC,KG,e_visa,,,,,KG,2026-12-25
 EC,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -10163,7 +10163,7 @@ EE,IS,free_movement,,,,,schengen,2026-12-24
 EE,IT,free_movement,,,,,schengen,2026-12-24
 EE,JM,visa_free,30,,,,JM,2026-12-06
 EE,JO,visa_on_arrival,,,,,JO,2026-12-22
-EE,JP,visa_free,90,,,,JP,2026-11-29
+EE,JP,visa_free,90,,,,JP,2026-12-30
 EE,KE,electronic_authorisation,,,,,KE,2026-12-06
 EE,KG,visa_free,30,,,,KG,2026-12-25
 EE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -10364,7 +10364,7 @@ EG,IR,visa_free,,,,,IR,2026-12-23
 EG,IS,visa_required,,,,,schengen,2026-12-24
 EG,IT,visa_required,,,,,schengen,2026-12-24
 EG,JM,visa_required,,,,,JM,2026-12-06
-EG,JP,visa_required,,,,,JP,2026-11-29
+EG,JP,visa_required,,,,,JP,2026-12-30
 EG,KE,visa_free,60,,,,KE,2026-12-06
 EG,KG,e_visa,,,,,KG,2026-12-25
 EG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -10560,7 +10560,7 @@ ER,IS,visa_required,,,,,schengen,2026-12-24
 ER,IT,visa_required,,,,,schengen,2026-12-24
 ER,JM,visa_required,,,,,JM,2026-12-06
 ER,JO,visa_required,,,,,JO,2026-12-22
-ER,JP,visa_required,,,,,JP,2026-11-29
+ER,JP,visa_required,,,,,JP,2026-12-30
 ER,KE,visa_free,90,,,,KE,2026-12-06
 ER,KG,e_visa,,,,,KG,2026-12-25
 ER,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -10764,7 +10764,7 @@ ES,IS,free_movement,,,,,schengen,2026-12-24
 ES,IT,free_movement,,,,,schengen,2026-12-24
 ES,JM,visa_free,90,,,,JM,2026-12-06
 ES,JO,visa_on_arrival,,,,,JO,2026-12-22
-ES,JP,visa_free,90,,,,JP,2026-11-29
+ES,JP,visa_free,90,,,,JP,2026-12-30
 ES,KE,electronic_authorisation,,,,,KE,2026-12-06
 ES,KG,visa_free,30,,,,KG,2026-12-25
 ES,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -10966,7 +10966,7 @@ ET,IS,visa_required,,,,,schengen,2026-12-24
 ET,IT,visa_required,,,,,schengen,2026-12-24
 ET,JM,visa_required,,,,,JM,2026-12-06
 ET,JO,visa_required,,,,,JO,2026-12-22
-ET,JP,visa_required,,,,,JP,2026-11-29
+ET,JP,visa_required,,,,,JP,2026-12-30
 ET,KE,visa_free,90,,,,KE,2026-12-06
 ET,KG,e_visa,,,,,KG,2026-12-25
 ET,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -11166,7 +11166,7 @@ FI,IS,free_movement,,,,,schengen,2026-12-24
 FI,IT,free_movement,,,,,schengen,2026-12-24
 FI,JM,visa_free,90,,,,JM,2026-12-06
 FI,JO,visa_on_arrival,,,,,JO,2026-12-22
-FI,JP,visa_free,90,,,,JP,2026-11-29
+FI,JP,visa_free,90,,,,JP,2026-12-30
 FI,KE,electronic_authorisation,,,,,KE,2026-12-06
 FI,KG,visa_free,30,,,,KG,2026-12-25
 FI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -11362,7 +11362,7 @@ FJ,IS,visa_required,,,,,schengen,2026-12-24
 FJ,IT,visa_required,,,,,schengen,2026-12-24
 FJ,JM,visa_free,,,,,JM,2026-12-06
 FJ,JO,visa_on_arrival,,,,,JO,2026-12-22
-FJ,JP,visa_required,,,,,JP,2026-11-29
+FJ,JP,visa_required,,,,,JP,2026-12-30
 FJ,KE,visa_free,90,,,,KE,2026-12-06
 FJ,KG,e_visa,,,,,KG,2026-12-25
 FJ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -11627,7 +11627,7 @@ FM,IS,visa_free,90,180,,,schengen,2026-12-24
 FM,IT,visa_free,90,180,,,schengen,2026-12-24
 FM,JM,visa_required,,,,,JM,2026-12-06
 FM,JO,visa_on_arrival,,,,,JO,2026-12-22
-FM,JP,visa_required,,,,,JP,2026-11-29
+FM,JP,visa_required,,,,,JP,2026-12-30
 FM,KE,electronic_authorisation,,,,,KE,2026-12-06
 FM,KG,e_visa,,,,,KG,2026-12-25
 FM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -11831,7 +11831,7 @@ FR,IS,free_movement,,,,,schengen,2026-12-24
 FR,IT,free_movement,,,,,schengen,2026-12-24
 FR,JM,visa_free,30,,,,JM,2026-12-06
 FR,JO,visa_on_arrival,,,,,JO,2026-12-22
-FR,JP,visa_free,90,,,,JP,2026-11-29
+FR,JP,visa_free,90,,,,JP,2026-12-30
 FR,KE,electronic_authorisation,,,,,KE,2026-12-06
 FR,KG,visa_free,30,,,,KG,2026-12-25
 FR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -12032,7 +12032,7 @@ GA,IS,visa_required,,,,,schengen,2026-12-24
 GA,IT,visa_required,,,,,schengen,2026-12-24
 GA,JM,visa_required,,,,,JM,2026-12-06
 GA,JO,visa_required,,,,,JO,2026-12-22
-GA,JP,visa_required,,,,,JP,2026-11-29
+GA,JP,visa_required,,,,,JP,2026-12-30
 GA,KE,visa_free,60,,,,KE,2026-12-06
 GA,KG,e_visa,,,,,KG,2026-12-25
 GA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -12233,7 +12233,7 @@ GB,IS,visa_free,90,180,,,schengen,2026-12-24
 GB,IT,visa_free,90,180,,,schengen,2026-12-24
 GB,JM,visa_free,,,,,JM,2026-12-06
 GB,JO,visa_on_arrival,,,,,JO,2026-12-22
-GB,JP,visa_free,90,,,,JP,2026-11-29
+GB,JP,visa_free,90,,,,JP,2026-12-30
 GB,KE,electronic_authorisation,,,,,KE,2026-12-06
 GB,KG,visa_free,30,,,,KG,2026-12-25
 GB,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -12265,7 +12265,7 @@ GB,MH,visa_free,90,,,,MH,2026-12-23
 GB,MK,visa_free,90,180,,,MK,2026-12-11
 GB,ML,e_visa,,,,,ML,2026-12-24
 GB,MM,e_visa,28,,,,MM,2026-12-22
-GB,MN,visa_free,30,,,2026-12-31,MN,2026-12-23
+GB,MN,visa_free,30,,,2027-12-31,MN,2026-12-23
 GB,MO,visa_free,180,,,,MO,2026-12-22
 GB,MP,electronic_authorisation,90,,,,MP,2026-12-23
 GB,MR,e_visa,,,,,MR,2026-12-22
@@ -12434,7 +12434,7 @@ GD,IS,visa_free,90,180,,,schengen,2026-12-24
 GD,IT,visa_free,90,180,,,schengen,2026-12-24
 GD,JM,visa_free,,,,,JM,2026-12-06
 GD,JO,visa_on_arrival,,,,,JO,2026-12-22
-GD,JP,visa_required,,,,,JP,2026-11-29
+GD,JP,visa_required,,,,,JP,2026-12-30
 GD,KE,visa_free,90,,,,KE,2026-12-06
 GD,KG,e_visa,,,,,KG,2026-12-25
 GD,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -12634,7 +12634,7 @@ GE,IS,visa_free,90,180,,,schengen,2026-12-24
 GE,IT,visa_free,90,180,,,schengen,2026-12-24
 GE,JM,visa_on_arrival,,,,,JM,2026-12-06
 GE,JO,visa_on_arrival,,,,,JO,2026-12-22
-GE,JP,visa_required,,,,,JP,2026-11-29
+GE,JP,visa_required,,,,,JP,2026-12-30
 GE,KE,electronic_authorisation,,,,,KE,2026-12-06
 GE,KH,visa_on_arrival,30,,,,KH,2026-12-22
 GE,KI,visa_required,,,,,KI,2026-12-25
@@ -12828,7 +12828,7 @@ GH,IS,visa_required,,,,,schengen,2026-12-24
 GH,IT,visa_required,,,,,schengen,2026-12-24
 GH,JM,visa_free,,,,,JM,2026-12-06
 GH,JO,visa_required,,,,,JO,2026-12-22
-GH,JP,visa_required,,,,,JP,2026-11-29
+GH,JP,visa_required,,,,,JP,2026-12-30
 GH,KE,visa_free,90,,,,KE,2026-12-06
 GH,KG,e_visa,,,,,KG,2026-12-25
 GH,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -13092,7 +13092,7 @@ GM,IS,visa_required,,,,,schengen,2026-12-24
 GM,IT,visa_required,,,,,schengen,2026-12-24
 GM,JM,visa_free,,,,,JM,2026-12-06
 GM,JO,visa_required,,,,,JO,2026-12-22
-GM,JP,visa_required,,,,,JP,2026-11-29
+GM,JP,visa_required,,,,,JP,2026-12-30
 GM,KE,visa_free,90,,,,KE,2026-12-06
 GM,KG,e_visa,,,,,KG,2026-12-25
 GM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -13289,7 +13289,7 @@ GN,IS,visa_required,,,,,schengen,2026-12-24
 GN,IT,visa_required,,,,,schengen,2026-12-24
 GN,JM,visa_required,,,,,JM,2026-12-06
 GN,JO,visa_required,,,,,JO,2026-12-22
-GN,JP,visa_required,,,,,JP,2026-11-29
+GN,JP,visa_required,,,,,JP,2026-12-30
 GN,KE,visa_free,60,,,,KE,2026-12-06
 GN,KG,e_visa,,,,,KG,2026-12-25
 GN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -13485,7 +13485,7 @@ GQ,IS,visa_required,,,,,schengen,2026-12-24
 GQ,IT,visa_required,,,,,schengen,2026-12-24
 GQ,JM,visa_required,,,,,JM,2026-12-06
 GQ,JO,visa_required,,,,,JO,2026-12-22
-GQ,JP,visa_required,,,,,JP,2026-11-29
+GQ,JP,visa_required,,,,,JP,2026-12-30
 GQ,KE,visa_free,60,,,,KE,2026-12-06
 GQ,KG,e_visa,,,,,KG,2026-12-25
 GQ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -13685,7 +13685,7 @@ GR,IS,free_movement,,,,,schengen,2026-12-24
 GR,IT,free_movement,,,,,schengen,2026-12-24
 GR,JM,visa_free,30,,,,JM,2026-12-06
 GR,JO,visa_on_arrival,,,,,JO,2026-12-22
-GR,JP,visa_free,90,,,,JP,2026-11-29
+GR,JP,visa_free,90,,,,JP,2026-12-30
 GR,KE,electronic_authorisation,,,,,KE,2026-12-06
 GR,KG,visa_free,30,,,,KG,2026-12-25
 GR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -13882,7 +13882,7 @@ GT,IS,visa_free,90,180,,,schengen,2026-12-24
 GT,IT,visa_free,90,180,,,schengen,2026-12-24
 GT,JM,visa_free,30,,,,JM,2026-12-06
 GT,JO,visa_on_arrival,,,,,JO,2026-12-22
-GT,JP,visa_free,90,,,,JP,2026-11-29
+GT,JP,visa_free,90,,,,JP,2026-12-30
 GT,KE,electronic_authorisation,,,,,KE,2026-12-06
 GT,KG,e_visa,,,,,KG,2026-12-25
 GT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -14080,7 +14080,7 @@ GW,IS,visa_required,,,,,schengen,2026-12-24
 GW,IT,visa_required,,,,,schengen,2026-12-24
 GW,JM,visa_required,,,,,JM,2026-12-06
 GW,JO,visa_required,,,,,JO,2026-12-22
-GW,JP,visa_required,,,,,JP,2026-11-29
+GW,JP,visa_required,,,,,JP,2026-12-30
 GW,KE,visa_free,60,,,,KE,2026-12-06
 GW,KG,e_visa,,,,,KG,2026-12-25
 GW,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -14276,7 +14276,7 @@ GY,IS,visa_required,,,,,schengen,2026-12-24
 GY,IT,visa_required,,,,,schengen,2026-12-24
 GY,JM,visa_free,,,,,JM,2026-12-06
 GY,JO,visa_on_arrival,,,,,JO,2026-12-22
-GY,JP,visa_required,,,,,JP,2026-11-29
+GY,JP,visa_required,,,,,JP,2026-12-30
 GY,KE,visa_free,90,,,,KE,2026-12-06
 GY,KG,e_visa,,,,,KG,2026-12-25
 GY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -14439,7 +14439,7 @@ HK,IS,visa_free,90,180,,,schengen,2026-12-06
 HK,IT,visa_free,90,180,,,schengen,2026-12-06
 HK,JM,visa_free,30,,,,JM,2026-12-06
 HK,JO,visa_on_arrival,,,,,JO,2026-12-22
-HK,JP,visa_free,90,,,,JP,2026-11-29
+HK,JP,visa_free,90,,,,JP,2026-12-30
 HK,KE,electronic_authorisation,,,,,KE,2026-12-06
 HK,KG,visa_free,30,,,,KG,2026-12-25
 HK,KI,visa_free,90,,,,KI,2026-12-25
@@ -14605,7 +14605,7 @@ HN,IS,visa_free,90,180,,,schengen,2026-12-24
 HN,IT,visa_free,90,180,,,schengen,2026-12-24
 HN,JM,visa_free,30,,,,JM,2026-12-06
 HN,JO,visa_on_arrival,,,,,JO,2026-12-22
-HN,JP,visa_free,90,,,,JP,2026-11-29
+HN,JP,visa_free,90,,,,JP,2026-12-30
 HN,KE,electronic_authorisation,,,,,KE,2026-12-06
 HN,KG,e_visa,,,,,KG,2026-12-25
 HN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -14802,7 +14802,7 @@ HR,IS,free_movement,,,,,schengen,2026-12-24
 HR,IT,free_movement,,,,,schengen,2026-12-24
 HR,JM,visa_free,30,,,,JM,2026-12-06
 HR,JO,visa_on_arrival,,,,,JO,2026-12-22
-HR,JP,visa_free,90,,,,JP,2026-11-29
+HR,JP,visa_free,90,,,,JP,2026-12-30
 HR,KE,electronic_authorisation,,,,,KE,2026-12-06
 HR,KG,visa_free,30,,,,KG,2026-12-25
 HR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -14994,7 +14994,7 @@ HT,IS,visa_required,,,,,schengen,2026-12-24
 HT,IT,visa_required,,,,,schengen,2026-12-24
 HT,JM,visa_required,,,,,JM,2026-12-06
 HT,JO,visa_on_arrival,,,,,JO,2026-12-22
-HT,JP,visa_required,,,,,JP,2026-11-29
+HT,JP,visa_required,,,,,JP,2026-12-30
 HT,KE,electronic_authorisation,,,,,KE,2026-12-06
 HT,KG,e_visa,,,,,KG,2026-12-25
 HT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -15191,7 +15191,7 @@ HU,IS,free_movement,,,,,schengen,2026-12-24
 HU,IT,free_movement,,,,,schengen,2026-12-24
 HU,JM,visa_free,30,,,,JM,2026-12-06
 HU,JO,visa_on_arrival,,,,,JO,2026-12-22
-HU,JP,visa_free,90,,,,JP,2026-11-29
+HU,JP,visa_free,90,,,,JP,2026-12-30
 HU,KE,electronic_authorisation,,,,,KE,2026-12-06
 HU,KG,visa_free,30,,,,KG,2026-12-25
 HU,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -15389,7 +15389,7 @@ ID,IS,visa_required,,,,,schengen,2026-12-24
 ID,IT,visa_required,,,,,schengen,2026-12-24
 ID,JM,visa_required,,,,,JM,2026-12-06
 ID,JO,visa_on_arrival,,,,,JO,2026-12-22
-ID,JP,electronic_authorisation,15,,,,JP,2026-11-29
+ID,JP,electronic_authorisation,15,,,,JP,2026-12-30
 ID,KE,electronic_authorisation,,,,,KE,2026-12-06
 ID,KH,visa_free,30,,,,KH,2026-12-22
 ID,KI,visa_free,90,,,,KI,2026-12-25
@@ -15585,7 +15585,7 @@ IE,IS,free_movement,,,,,schengen,2026-12-24
 IE,IT,free_movement,,,,,schengen,2026-12-24
 IE,JM,visa_free,90,,,,JM,2026-12-06
 IE,JO,visa_on_arrival,,,,,JO,2026-12-22
-IE,JP,visa_free,90,,,,JP,2026-11-29
+IE,JP,visa_free,90,,,,JP,2026-12-30
 IE,KE,electronic_authorisation,,,,,KE,2026-12-06
 IE,KG,visa_free,30,,,,KG,2026-12-25
 IE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -15777,7 +15777,7 @@ IL,IN,e_visa,,,,,IN,2026-12-22
 IL,IS,visa_free,90,180,,,schengen,2026-12-24
 IL,IT,visa_free,90,180,,,schengen,2026-12-24
 IL,JM,visa_free,90,,,,JM,2026-12-06
-IL,JP,visa_free,90,,,,JP,2026-11-29
+IL,JP,visa_free,90,,,,JP,2026-12-30
 IL,KE,electronic_authorisation,,,,,KE,2026-12-06
 IL,KG,visa_free,30,,,,KG,2026-12-25
 IL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -15970,7 +15970,7 @@ IN,IS,visa_required,,,,,schengen,2026-12-24
 IN,IT,visa_required,,,,,schengen,2026-12-24
 IN,JM,visa_free,,,,,JM,2026-12-06
 IN,JO,visa_on_arrival,,,,,JO,2026-12-22
-IN,JP,visa_required,,,,,JP,2026-11-29
+IN,JP,visa_required,,,,,JP,2026-12-30
 IN,KE,electronic_authorisation,,,,,KE,2026-12-06
 IN,KG,e_visa,30,,,,KG,2026-12-25
 IN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -16169,7 +16169,7 @@ IQ,IS,visa_required,,,,,schengen,2026-12-24
 IQ,IT,visa_required,,,,,schengen,2026-12-24
 IQ,JM,visa_required,,,,,JM,2026-12-06
 IQ,JO,visa_required,,,,,JO,2026-12-22
-IQ,JP,visa_required,,,,,JP,2026-11-29
+IQ,JP,visa_required,,,,,JP,2026-12-30
 IQ,KE,electronic_authorisation,,,,,KE,2026-12-06
 IQ,KG,e_visa,,,,,KG,2026-12-25
 IQ,KI,visa_required,,,,,KI,2026-12-25
@@ -16363,7 +16363,7 @@ IR,IS,visa_required,,,,,schengen,2026-12-24
 IR,IT,visa_required,,,,,schengen,2026-12-24
 IR,JM,visa_required,,,,,JM,2026-12-06
 IR,JO,visa_required,,,,,JO,2026-12-22
-IR,JP,visa_required,,,,,JP,2026-11-29
+IR,JP,visa_required,,,,,JP,2026-12-30
 IR,KE,electronic_authorisation,,,,,KE,2026-12-06
 IR,KG,e_visa,,,,,KG,2026-12-25
 IR,KI,visa_required,,,,,KI,2026-12-25
@@ -16558,7 +16558,7 @@ IS,IR,visa_required,,,,,IR,2026-12-23
 IS,IT,free_movement,,,,,schengen,2026-12-24
 IS,JM,visa_free,90,,,,JM,2026-12-06
 IS,JO,visa_on_arrival,,,,,JO,2026-12-22
-IS,JP,visa_free,90,,,,JP,2026-11-29
+IS,JP,visa_free,90,,,,JP,2026-12-30
 IS,KE,electronic_authorisation,,,,,KE,2026-12-06
 IS,KG,visa_free,30,,,,KG,2026-12-25
 IS,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -16760,7 +16760,7 @@ IT,IR,visa_required,,,,,IR,2026-12-23
 IT,IS,free_movement,,,,,schengen,2026-12-24
 IT,JM,visa_free,90,,,,JM,2026-12-06
 IT,JO,visa_on_arrival,,,,,JO,2026-12-22
-IT,JP,visa_free,90,,,,JP,2026-11-29
+IT,JP,visa_free,90,,,,JP,2026-12-30
 IT,KE,electronic_authorisation,,,,,KE,2026-12-06
 IT,KG,visa_free,30,,,,KG,2026-12-25
 IT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -16960,7 +16960,7 @@ JM,IR,visa_required,,,,,IR,2026-12-23
 JM,IS,visa_required,,,,,schengen,2026-12-24
 JM,IT,visa_required,,,,,schengen,2026-12-24
 JM,JO,visa_on_arrival,,,,,JO,2026-12-22
-JM,JP,visa_required,,,,,JP,2026-11-29
+JM,JP,visa_required,,,,,JP,2026-12-30
 JM,KE,visa_free,90,,,,KE,2026-12-06
 JM,KG,e_visa,,,,,KG,2026-12-25
 JM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -17160,7 +17160,7 @@ JO,IR,visa_required,,,,,IR,2026-12-23
 JO,IS,visa_required,,,,,schengen,2026-12-24
 JO,IT,visa_required,,,,,schengen,2026-12-24
 JO,JM,visa_required,,,,,JM,2026-12-06
-JO,JP,visa_required,,,,,JP,2026-11-29
+JO,JP,visa_required,,,,,JP,2026-12-30
 JO,KE,electronic_authorisation,,,,,KE,2026-12-06
 JO,KG,e_visa,,,,,KG,2026-12-25
 JO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -17562,7 +17562,7 @@ KE,IS,visa_required,,,,,schengen,2026-12-24
 KE,IT,visa_required,,,,,schengen,2026-12-24
 KE,JM,visa_free,,,,,JM,2026-12-06
 KE,JO,visa_on_arrival,,,,,JO,2026-12-22
-KE,JP,visa_required,,,,,JP,2026-11-29
+KE,JP,visa_required,,,,,JP,2026-12-30
 KE,KG,e_visa,,,,,KG,2026-12-25
 KE,KH,visa_on_arrival,30,,,,KH,2026-12-22
 KE,KI,visa_free,90,,,,KI,2026-12-25
@@ -17762,7 +17762,7 @@ KG,IS,visa_required,,,,,schengen,2026-12-24
 KG,IT,visa_required,,,,,schengen,2026-12-24
 KG,JM,visa_on_arrival,,,,,JM,2026-12-06
 KG,JO,visa_on_arrival,,,,,JO,2026-12-22
-KG,JP,visa_required,,,,,JP,2026-11-29
+KG,JP,visa_required,,,,,JP,2026-12-30
 KG,KE,electronic_authorisation,,,,,KE,2026-12-06
 KG,KH,visa_on_arrival,30,,,,KH,2026-12-22
 KG,KI,visa_required,,,,,KI,2026-12-25
@@ -17959,7 +17959,7 @@ KH,IS,visa_required,,,,,schengen,2026-12-24
 KH,IT,visa_required,,,,,schengen,2026-12-24
 KH,JM,visa_required,,,,,JM,2026-12-06
 KH,JO,visa_required,,,,,JO,2026-12-22
-KH,JP,visa_required,,,,,JP,2026-11-29
+KH,JP,visa_required,,,,,JP,2026-12-30
 KH,KE,electronic_authorisation,,,,,KE,2026-12-06
 KH,KG,e_visa,,,,,KG,2026-12-25
 KH,KI,visa_required,,,,,KI,2026-12-25
@@ -18158,7 +18158,7 @@ KI,IS,visa_free,90,180,,,schengen,2026-12-24
 KI,IT,visa_free,90,180,,,schengen,2026-12-24
 KI,JM,visa_free,,,,,JM,2026-12-06
 KI,JO,visa_on_arrival,,,,,JO,2026-12-22
-KI,JP,visa_required,,,,,JP,2026-11-29
+KI,JP,visa_required,,,,,JP,2026-12-30
 KI,KE,visa_free,90,,,,KE,2026-12-06
 KI,KG,e_visa,,,,,KG,2026-12-25
 KI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -18361,7 +18361,7 @@ KM,IS,visa_required,,,,,schengen,2026-12-24
 KM,IT,visa_required,,,,,schengen,2026-12-24
 KM,JM,visa_required,,,,,JM,2026-12-06
 KM,JO,visa_required,,,,,JO,2026-12-22
-KM,JP,visa_required,,,,,JP,2026-11-29
+KM,JP,visa_required,,,,,JP,2026-12-30
 KM,KE,visa_free,90,,,,KE,2026-12-06
 KM,KG,e_visa,,,,,KG,2026-12-25
 KM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -18555,7 +18555,7 @@ KN,IS,visa_free,90,180,,,schengen,2026-12-24
 KN,IT,visa_free,90,180,,,schengen,2026-12-24
 KN,JM,visa_free,,,,,JM,2026-12-06
 KN,JO,visa_on_arrival,,,,,JO,2026-12-22
-KN,JP,visa_required,,,,,JP,2026-11-29
+KN,JP,visa_required,,,,,JP,2026-12-30
 KN,KE,visa_free,90,,,,KE,2026-12-06
 KN,KG,e_visa,,,,,KG,2026-12-25
 KN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -18754,7 +18754,7 @@ KP,IS,visa_required,,,,,schengen,2026-12-24
 KP,IT,visa_required,,,,,schengen,2026-12-24
 KP,JM,visa_required,,,,,JM,2026-12-06
 KP,JO,e_visa,,,,,JO,2026-12-22
-KP,JP,visa_required,,,,,JP,2026-11-29
+KP,JP,visa_required,,,,,JP,2026-12-30
 KP,KE,electronic_authorisation,,,,,KE,2026-12-06
 KP,KI,visa_required,,,,,KI,2026-12-25
 KP,KN,e_visa,,,,,KN,2026-12-22
@@ -18945,7 +18945,7 @@ KR,IS,visa_free,90,180,,,schengen,2026-12-24
 KR,IT,visa_free,90,180,,,schengen,2026-12-24
 KR,JM,visa_free,90,,,,JM,2026-12-06
 KR,JO,visa_on_arrival,,,,,JO,2026-12-22
-KR,JP,visa_free,90,,,,JP,2026-11-29
+KR,JP,visa_free,90,,,,JP,2026-12-30
 KR,KE,electronic_authorisation,,,,,KE,2026-12-06
 KR,KG,visa_free,30,,,,KG,2026-12-25
 KR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -18974,7 +18974,7 @@ KR,MH,visa_on_arrival,90,,,,MH,2026-12-23
 KR,MK,visa_free,90,180,,,MK,2026-12-11
 KR,ML,visa_required,,,,,ML,2026-12-24
 KR,MM,e_visa,28,,,,MM,2026-12-22
-KR,MN,visa_free,90,,,2026-12-31,MN,2026-12-23
+KR,MN,visa_free,90,,,2027-12-31,MN,2026-12-23
 KR,MO,visa_free,90,,,,MO,2026-12-22
 KR,MP,electronic_authorisation,90,,,,MP,2026-12-23
 KR,MR,e_visa,,,,,MR,2026-12-22
@@ -19143,7 +19143,7 @@ KW,IR,visa_free,15,,,,IR,2026-12-23
 KW,IS,visa_required,,,,,schengen,2026-12-24
 KW,IT,visa_required,,,,,schengen,2026-12-24
 KW,JM,visa_required,,,,,JM,2026-12-06
-KW,JP,visa_required,,,,,JP,2026-11-29
+KW,JP,visa_required,,,,,JP,2026-12-30
 KW,KE,electronic_authorisation,,,,,KE,2026-12-06
 KW,KG,visa_free,180,,,,KG,2026-12-25
 KW,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -19416,7 +19416,7 @@ KZ,IS,visa_required,,,,,schengen,2026-12-24
 KZ,IT,visa_required,,,,,schengen,2026-12-24
 KZ,JM,visa_free,30,,,,JM,2026-12-06
 KZ,JO,visa_on_arrival,,,,,JO,2026-12-22
-KZ,JP,visa_required,,,,,JP,2026-11-29
+KZ,JP,visa_required,,,,,JP,2026-12-30
 KZ,KE,electronic_authorisation,,,,,KE,2026-12-06
 KZ,KG,visa_free,90,,,,KG,2026-12-25
 KZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -19615,7 +19615,7 @@ LA,IS,visa_required,,,,,schengen,2026-12-24
 LA,IT,visa_required,,,,,schengen,2026-12-24
 LA,JM,visa_required,,,,,JM,2026-12-06
 LA,JO,visa_required,,,,,JO,2026-12-22
-LA,JP,visa_required,,,,,JP,2026-11-29
+LA,JP,visa_required,,,,,JP,2026-12-30
 LA,KE,electronic_authorisation,,,,,KE,2026-12-06
 LA,KG,e_visa,,,,,KG,2026-12-25
 LA,KH,visa_free,30,,,,KH,2026-12-22
@@ -19813,7 +19813,7 @@ LB,IR,visa_free,,,,,IR,2026-12-23
 LB,IS,visa_required,,,,,schengen,2026-12-24
 LB,IT,visa_required,,,,,schengen,2026-12-24
 LB,JM,visa_required,,,,,JM,2026-12-06
-LB,JP,visa_required,,,,,JP,2026-11-29
+LB,JP,visa_required,,,,,JP,2026-12-30
 LB,KE,electronic_authorisation,,,,,KE,2026-12-06
 LB,KG,e_visa,,,,,KG,2026-12-25
 LB,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -20009,7 +20009,7 @@ LC,IS,visa_free,90,180,,,schengen,2026-12-24
 LC,IT,visa_free,90,180,,,schengen,2026-12-24
 LC,JM,visa_free,,,,,JM,2026-12-06
 LC,JO,visa_on_arrival,,,,,JO,2026-12-22
-LC,JP,visa_required,,,,,JP,2026-11-29
+LC,JP,visa_required,,,,,JP,2026-12-30
 LC,KE,visa_free,90,,,,KE,2026-12-06
 LC,KG,e_visa,,,,,KG,2026-12-25
 LC,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -20207,7 +20207,7 @@ LI,IS,free_movement,,,,,schengen,2026-12-24
 LI,IT,free_movement,,,,,schengen,2026-12-24
 LI,JM,visa_free,90,,,,JM,2026-12-06
 LI,JO,visa_on_arrival,,,,,JO,2026-12-22
-LI,JP,visa_free,90,,,,JP,2026-11-29
+LI,JP,visa_free,90,,,,JP,2026-12-30
 LI,KE,electronic_authorisation,,,,,KE,2026-12-06
 LI,KG,visa_free,30,,,,KG,2026-12-25
 LI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -20405,7 +20405,7 @@ LK,IS,visa_required,,,,,schengen,2026-12-24
 LK,IT,visa_required,,,,,schengen,2026-12-24
 LK,JM,visa_required,,,,,JM,2026-12-06
 LK,JO,visa_required,,,,,JO,2026-12-22
-LK,JP,visa_required,,,,,JP,2026-11-29
+LK,JP,visa_required,,,,,JP,2026-12-30
 LK,KE,electronic_authorisation,,,,,KE,2026-12-06
 LK,KG,e_visa,,,,,KG,2026-12-25
 LK,KI,visa_free,90,,,,KI,2026-12-25
@@ -20603,7 +20603,7 @@ LR,IS,visa_required,,,,,schengen,2026-12-24
 LR,IT,visa_required,,,,,schengen,2026-12-24
 LR,JM,visa_required,,,,,JM,2026-12-06
 LR,JO,visa_required,,,,,JO,2026-12-22
-LR,JP,visa_required,,,,,JP,2026-11-29
+LR,JP,visa_required,,,,,JP,2026-12-30
 LR,KE,visa_free,60,,,,KE,2026-12-06
 LR,KG,e_visa,,,,,KG,2026-12-25
 LR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -20801,7 +20801,7 @@ LS,IS,visa_required,,,,,schengen,2026-12-24
 LS,IT,visa_required,,,,,schengen,2026-12-24
 LS,JM,visa_free,,,,,JM,2026-12-06
 LS,JO,visa_on_arrival,,,,,JO,2026-12-22
-LS,JP,visa_free,90,,,,JP,2026-11-29
+LS,JP,visa_free,90,,,,JP,2026-12-30
 LS,KE,visa_free,90,,,,KE,2026-12-06
 LS,KG,e_visa,,,,,KG,2026-12-25
 LS,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -20999,7 +20999,7 @@ LT,IS,free_movement,,,,,schengen,2026-12-24
 LT,IT,free_movement,,,,,schengen,2026-12-24
 LT,JM,visa_free,30,,,,JM,2026-12-06
 LT,JO,visa_on_arrival,,,,,JO,2026-12-22
-LT,JP,visa_free,90,,,,JP,2026-11-29
+LT,JP,visa_free,90,,,,JP,2026-12-30
 LT,KE,electronic_authorisation,,,,,KE,2026-12-06
 LT,KG,visa_free,30,,,,KG,2026-12-25
 LT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -21199,7 +21199,7 @@ LU,IS,free_movement,,,,,schengen,2026-12-24
 LU,IT,free_movement,,,,,schengen,2026-12-24
 LU,JM,visa_free,90,,,,JM,2026-12-06
 LU,JO,visa_on_arrival,,,,,JO,2026-12-22
-LU,JP,visa_free,90,,,,JP,2026-11-29
+LU,JP,visa_free,90,,,,JP,2026-12-30
 LU,KE,electronic_authorisation,,,,,KE,2026-12-06
 LU,KG,visa_free,30,,,,KG,2026-12-25
 LU,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -21398,7 +21398,7 @@ LV,IS,free_movement,,,,,schengen,2026-12-24
 LV,IT,free_movement,,,,,schengen,2026-12-24
 LV,JM,visa_free,30,,,,JM,2026-12-06
 LV,JO,visa_on_arrival,,,,,JO,2026-12-22
-LV,JP,visa_free,90,,,,JP,2026-11-29
+LV,JP,visa_free,90,,,,JP,2026-12-30
 LV,KE,electronic_authorisation,,,,,KE,2026-12-06
 LV,KG,visa_free,30,,,,KG,2026-12-25
 LV,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -21594,7 +21594,7 @@ LY,IR,visa_required,,,,,IR,2026-12-23
 LY,IS,visa_required,,,,,schengen,2026-12-24
 LY,IT,visa_required,,,,,schengen,2026-12-24
 LY,JM,visa_required,,,,,JM,2026-12-06
-LY,JP,visa_required,,,,,JP,2026-11-29
+LY,JP,visa_required,,,,,JP,2026-12-30
 LY,KE,electronic_authorisation,,,,,KE,2026-12-06
 LY,KG,e_visa,,,,,KG,2026-12-25
 LY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -21782,7 +21782,7 @@ MA,IR,visa_required,,,,,IR,2026-12-23
 MA,IS,visa_required,,,,,schengen,2026-12-24
 MA,IT,visa_required,,,,,schengen,2026-12-24
 MA,JM,visa_required,,,,,JM,2026-12-06
-MA,JP,visa_required,,,,,JP,2026-11-29
+MA,JP,visa_required,,,,,JP,2026-12-30
 MA,KE,visa_free,60,,,,KE,2026-12-06
 MA,KG,e_visa,,,,,KG,2026-12-25
 MA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -21981,7 +21981,7 @@ MC,IS,visa_free,90,180,,,schengen,2026-12-24
 MC,IT,visa_free,90,180,,,schengen,2026-12-24
 MC,JM,visa_free,30,,,,JM,2026-12-06
 MC,JO,visa_on_arrival,,,,,JO,2026-12-22
-MC,JP,visa_free,90,,,,JP,2026-11-29
+MC,JP,visa_free,90,,,,JP,2026-12-30
 MC,KE,electronic_authorisation,,,,,KE,2026-12-06
 MC,KG,visa_free,30,,,,KG,2026-12-25
 MC,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -22178,7 +22178,7 @@ MD,IS,visa_free,90,180,,,schengen,2026-12-24
 MD,IT,visa_free,90,180,,,schengen,2026-12-24
 MD,JM,visa_free,30,,,,JM,2026-12-06
 MD,JO,visa_on_arrival,,,,,JO,2026-12-22
-MD,JP,visa_required,,,,,JP,2026-11-29
+MD,JP,visa_required,,,,,JP,2026-12-30
 MD,KE,electronic_authorisation,,,,,KE,2026-12-06
 MD,KG,visa_free,90,,,,KG,2026-12-25
 MD,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -22372,7 +22372,7 @@ ME,IS,visa_free,90,180,,,schengen,2026-12-24
 ME,IT,visa_free,90,180,,,schengen,2026-12-24
 ME,JM,visa_free,30,,,,JM,2026-12-06
 ME,JO,visa_on_arrival,,,,,JO,2026-12-22
-ME,JP,visa_free,90,,,,JP,2026-11-29
+ME,JP,visa_free,90,,,,JP,2026-12-30
 ME,KE,electronic_authorisation,,,,,KE,2026-12-06
 ME,KG,visa_free,30,,,,KG,2026-12-25
 ME,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -22571,7 +22571,7 @@ MG,IS,visa_required,,,,,schengen,2026-12-24
 MG,IT,visa_required,,,,,schengen,2026-12-24
 MG,JM,visa_required,,,,,JM,2026-12-06
 MG,JO,visa_required,,,,,JO,2026-12-22
-MG,JP,visa_required,,,,,JP,2026-11-29
+MG,JP,visa_required,,,,,JP,2026-12-30
 MG,KE,visa_free,60,,,,KE,2026-12-06
 MG,KG,e_visa,,,,,KG,2026-12-25
 MG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -22768,7 +22768,7 @@ MH,IS,visa_free,90,180,,,schengen,2026-12-24
 MH,IT,visa_free,90,180,,,schengen,2026-12-24
 MH,JM,visa_required,,,,,JM,2026-12-06
 MH,JO,visa_on_arrival,,,,,JO,2026-12-22
-MH,JP,visa_required,,,,,JP,2026-11-29
+MH,JP,visa_required,,,,,JP,2026-12-30
 MH,KE,electronic_authorisation,,,,,KE,2026-12-06
 MH,KG,e_visa,,,,,KG,2026-12-25
 MH,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -22967,7 +22967,7 @@ MK,IS,visa_free,90,180,,,schengen,2026-12-24
 MK,IT,visa_free,90,180,,,schengen,2026-12-24
 MK,JM,visa_free,30,,,,JM,2026-12-06
 MK,JO,visa_on_arrival,,,,,JO,2026-12-22
-MK,JP,visa_free,90,,,,JP,2026-11-29
+MK,JP,visa_free,90,,,,JP,2026-12-30
 MK,KE,electronic_authorisation,,,,,KE,2026-12-06
 MK,KG,visa_free,30,,,,KG,2026-12-25
 MK,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -23161,7 +23161,7 @@ ML,IS,visa_required,,,,,schengen,2026-12-24
 ML,IT,visa_required,,,,,schengen,2026-12-24
 ML,JM,visa_required,,,,,JM,2026-12-06
 ML,JO,visa_required,,,,,JO,2026-12-22
-ML,JP,visa_required,,,,,JP,2026-11-29
+ML,JP,visa_required,,,,,JP,2026-12-30
 ML,KE,visa_free,60,,,,KE,2026-12-06
 ML,KG,e_visa,,,,,KG,2026-12-25
 ML,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -23358,7 +23358,7 @@ MM,IS,visa_required,,,,,schengen,2026-12-24
 MM,IT,visa_required,,,,,schengen,2026-12-24
 MM,JM,visa_required,,,,,JM,2026-12-06
 MM,JO,visa_required,,,,,JO,2026-12-22
-MM,JP,visa_required,,,,,JP,2026-11-29
+MM,JP,visa_required,,,,,JP,2026-12-30
 MM,KE,electronic_authorisation,,,,,KE,2026-12-06
 MM,KG,e_visa,,,,,KG,2026-12-25
 MM,KH,visa_free,14,,,,KH,2026-12-22
@@ -23557,7 +23557,7 @@ MN,IS,visa_required,,,,,schengen,2026-12-24
 MN,IT,visa_required,,,,,schengen,2026-12-24
 MN,JM,visa_required,,,,,JM,2026-12-06
 MN,JO,visa_required,,,,,JO,2026-12-22
-MN,JP,visa_required,,,,,JP,2026-11-29
+MN,JP,visa_required,,,,,JP,2026-12-30
 MN,KE,electronic_authorisation,,,,,KE,2026-12-06
 MN,KG,visa_free,90,,,,KG,2026-12-25
 MN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -23711,7 +23711,7 @@ MO,IL,electronic_authorisation,90,,,,IL,2026-12-22
 MO,IS,visa_free,90,180,,,schengen,2026-12-24
 MO,IT,visa_free,90,180,,,schengen,2026-12-24
 MO,JM,visa_free,30,,,,JM,2026-12-06
-MO,JP,visa_free,90,,,,JP,2026-11-29
+MO,JP,visa_free,90,,,,JP,2026-12-30
 MO,KG,visa_free,30,,,,KG,2026-12-25
 MO,KI,visa_free,90,,,,KI,2026-12-25
 MO,KN,electronic_authorisation,,,,,KN,2026-12-22
@@ -23847,7 +23847,7 @@ MP,IR,visa_required,,,,,IR,2026-12-23
 MP,IS,visa_free,90,180,,,schengen,2026-12-06
 MP,IT,visa_free,90,180,,,schengen,2026-12-06
 MP,JM,visa_free,,,,,JM,2026-12-06
-MP,JP,visa_free,90,,,,JP,2026-11-29
+MP,JP,visa_free,90,,,,JP,2026-12-30
 MP,KE,electronic_authorisation,,,,,KE,2026-12-06
 MP,KH,visa_on_arrival,30,,,,KH,2026-12-22
 MP,KI,visa_free,90,,,,KI,2026-12-25
@@ -24029,7 +24029,7 @@ MR,IS,visa_required,,,,,schengen,2026-12-24
 MR,IT,visa_required,,,,,schengen,2026-12-24
 MR,JM,visa_required,,,,,JM,2026-12-06
 MR,JO,visa_required,,,,,JO,2026-12-22
-MR,JP,visa_required,,,,,JP,2026-11-29
+MR,JP,visa_required,,,,,JP,2026-12-30
 MR,KE,visa_free,60,,,,KE,2026-12-06
 MR,KG,e_visa,,,,,KG,2026-12-25
 MR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -24299,7 +24299,7 @@ MT,IS,free_movement,,,,,schengen,2026-12-24
 MT,IT,free_movement,,,,,schengen,2026-12-24
 MT,JM,visa_free,,,,,JM,2026-12-06
 MT,JO,visa_on_arrival,,,,,JO,2026-12-22
-MT,JP,visa_free,90,,,,JP,2026-11-29
+MT,JP,visa_free,90,,,,JP,2026-12-30
 MT,KE,electronic_authorisation,,,,,KE,2026-12-06
 MT,KG,visa_free,30,,,,KG,2026-12-25
 MT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -24495,7 +24495,7 @@ MU,IS,visa_free,90,180,,,schengen,2026-12-24
 MU,IT,visa_free,90,180,,,schengen,2026-12-24
 MU,JM,visa_free,,,,,JM,2026-12-06
 MU,JO,visa_on_arrival,,,,,JO,2026-12-22
-MU,JP,visa_free,90,,,,JP,2026-11-29
+MU,JP,visa_free,90,,,,JP,2026-12-30
 MU,KE,visa_free,90,,,,KE,2026-12-06
 MU,KG,e_visa,,,,,KG,2026-12-25
 MU,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -24688,7 +24688,7 @@ MV,IS,visa_required,,,,,schengen,2026-12-24
 MV,IT,visa_required,,,,,schengen,2026-12-24
 MV,JM,visa_required,,,,,JM,2026-12-06
 MV,JO,visa_on_arrival,,,,,JO,2026-12-22
-MV,JP,visa_required,,,,,JP,2026-11-29
+MV,JP,visa_required,,,,,JP,2026-12-30
 MV,KE,visa_free,90,,,,KE,2026-12-06
 MV,KG,visa_free,30,,,,KG,2026-12-25
 MV,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -24885,7 +24885,7 @@ MW,IS,visa_required,,,,,schengen,2026-12-24
 MW,IT,visa_required,,,,,schengen,2026-12-24
 MW,JM,visa_free,,,,,JM,2026-12-06
 MW,JO,visa_on_arrival,,,,,JO,2026-12-22
-MW,JP,visa_required,,,,,JP,2026-11-29
+MW,JP,visa_required,,,,,JP,2026-12-30
 MW,KE,visa_free,90,,,,KE,2026-12-06
 MW,KG,e_visa,,,,,KG,2026-12-25
 MW,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -25087,7 +25087,7 @@ MX,IS,visa_free,90,180,,,schengen,2026-12-24
 MX,IT,visa_free,90,180,,,schengen,2026-12-24
 MX,JM,visa_free,90,,,,JM,2026-12-06
 MX,JO,visa_on_arrival,,,,,JO,2026-12-22
-MX,JP,visa_free,90,,,,JP,2026-11-29
+MX,JP,visa_free,90,,,,JP,2026-12-30
 MX,KE,electronic_authorisation,,,,,KE,2026-12-06
 MX,KG,visa_free,30,,,,KG,2026-12-25
 MX,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -25283,7 +25283,7 @@ MY,IS,visa_free,90,180,,,schengen,2026-12-24
 MY,IT,visa_free,90,180,,,schengen,2026-12-24
 MY,JM,visa_free,,,,,JM,2026-12-06
 MY,JO,visa_on_arrival,,,,,JO,2026-12-22
-MY,JP,visa_free,90,,,,JP,2026-11-29
+MY,JP,visa_free,90,,,,JP,2026-12-30
 MY,KE,visa_free,90,,,,KE,2026-12-06
 MY,KH,visa_free,30,,,,KH,2026-12-22
 MY,KI,visa_free,90,,,,KI,2026-12-25
@@ -25477,7 +25477,7 @@ MZ,IS,visa_required,,,,,schengen,2026-12-24
 MZ,IT,visa_required,,,,,schengen,2026-12-24
 MZ,JM,visa_free,,,,,JM,2026-12-06
 MZ,JO,visa_required,,,,,JO,2026-12-22
-MZ,JP,visa_required,,,,,JP,2026-11-29
+MZ,JP,visa_required,,,,,JP,2026-12-30
 MZ,KE,visa_free,90,,,,KE,2026-12-06
 MZ,KG,e_visa,,,,,KG,2026-12-25
 MZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -25674,7 +25674,7 @@ NA,IS,visa_required,,,,,schengen,2026-12-24
 NA,IT,visa_required,,,,,schengen,2026-12-24
 NA,JM,visa_free,,,,,JM,2026-12-06
 NA,JO,visa_required,,,,,JO,2026-12-22
-NA,JP,visa_required,,,,,JP,2026-11-29
+NA,JP,visa_required,,,,,JP,2026-12-30
 NA,KE,visa_free,90,,,,KE,2026-12-06
 NA,KG,e_visa,,,,,KG,2026-12-25
 NA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -25871,7 +25871,7 @@ NE,IS,visa_required,,,,,schengen,2026-12-24
 NE,IT,visa_required,,,,,schengen,2026-12-24
 NE,JM,visa_required,,,,,JM,2026-12-06
 NE,JO,visa_required,,,,,JO,2026-12-22
-NE,JP,visa_required,,,,,JP,2026-11-29
+NE,JP,visa_required,,,,,JP,2026-12-30
 NE,KE,visa_free,60,,,,KE,2026-12-06
 NE,KG,e_visa,,,,,KG,2026-12-25
 NE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -26065,7 +26065,7 @@ NG,IS,visa_required,,,,,schengen,2026-12-24
 NG,IT,visa_required,,,,,schengen,2026-12-24
 NG,JM,visa_required,,,,,JM,2026-12-06
 NG,JO,visa_required,,,,,JO,2026-12-22
-NG,JP,visa_required,,,,,JP,2026-11-29
+NG,JP,visa_required,,,,,JP,2026-12-30
 NG,KE,visa_free,60,,,,KE,2026-12-06
 NG,KG,e_visa,,,,,KG,2026-12-25
 NG,KI,visa_free,90,,,,KI,2026-12-25
@@ -26259,7 +26259,7 @@ NI,IS,visa_free,90,180,,,schengen,2026-12-24
 NI,IT,visa_free,90,180,,,schengen,2026-12-24
 NI,JM,visa_required,,,,,JM,2026-12-06
 NI,JO,visa_on_arrival,,,,,JO,2026-12-22
-NI,JP,visa_required,,,,,JP,2026-11-29
+NI,JP,visa_required,,,,,JP,2026-12-30
 NI,KE,electronic_authorisation,,,,,KE,2026-12-06
 NI,KG,e_visa,,,,,KG,2026-12-25
 NI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -26462,7 +26462,7 @@ NL,IS,free_movement,,,,,schengen,2026-12-24
 NL,IT,free_movement,,,,,schengen,2026-12-24
 NL,JM,visa_free,90,,,,JM,2026-12-06
 NL,JO,visa_on_arrival,,,,,JO,2026-12-22
-NL,JP,visa_free,90,,,,JP,2026-11-29
+NL,JP,visa_free,90,,,,JP,2026-12-30
 NL,KE,electronic_authorisation,,,,,KE,2026-12-06
 NL,KG,visa_free,30,,,,KG,2026-12-25
 NL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -26665,7 +26665,7 @@ NO,IS,free_movement,,,,,schengen,2026-12-24
 NO,IT,free_movement,,,,,schengen,2026-12-24
 NO,JM,visa_free,90,,,,JM,2026-12-06
 NO,JO,visa_on_arrival,,,,,JO,2026-12-22
-NO,JP,visa_free,90,,,,JP,2026-11-29
+NO,JP,visa_free,90,,,,JP,2026-12-30
 NO,KE,electronic_authorisation,,,,,KE,2026-12-06
 NO,KG,visa_free,30,,,,KG,2026-12-25
 NO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -26865,7 +26865,7 @@ NP,IS,visa_required,,,,,schengen,2026-12-24
 NP,IT,visa_required,,,,,schengen,2026-12-24
 NP,JM,visa_required,,,,,JM,2026-12-06
 NP,JO,visa_required,,,,,JO,2026-12-22
-NP,JP,visa_required,,,,,JP,2026-11-29
+NP,JP,visa_required,,,,,JP,2026-12-30
 NP,KE,electronic_authorisation,,,,,KE,2026-12-06
 NP,KG,e_visa,,,,,KG,2026-12-25
 NP,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -27062,7 +27062,7 @@ NR,IS,visa_required,,,,,schengen,2026-12-24
 NR,IT,visa_required,,,,,schengen,2026-12-24
 NR,JM,visa_free,,,,,JM,2026-12-06
 NR,JO,visa_on_arrival,,,,,JO,2026-12-22
-NR,JP,visa_required,,,,,JP,2026-11-29
+NR,JP,visa_required,,,,,JP,2026-12-30
 NR,KE,visa_free,90,,,,KE,2026-12-06
 NR,KG,e_visa,,,,,KG,2026-12-25
 NR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -27260,7 +27260,7 @@ NZ,IS,visa_free,90,180,,,schengen,2026-12-24
 NZ,IT,visa_free,90,180,,,schengen,2026-12-24
 NZ,JM,visa_free,,,,,JM,2026-12-06
 NZ,JO,visa_on_arrival,,,,,JO,2026-12-22
-NZ,JP,visa_free,90,,,,JP,2026-11-29
+NZ,JP,visa_free,90,,,,JP,2026-12-30
 NZ,KE,electronic_authorisation,,,,,KE,2026-12-06
 NZ,KG,visa_free,30,,,,KG,2026-12-25
 NZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -27460,7 +27460,7 @@ OM,IQ,e_visa,30,,,,IQ,2026-12-25
 OM,IS,visa_required,,,,,schengen,2026-12-24
 OM,IT,visa_required,,,,,schengen,2026-12-24
 OM,JM,visa_required,,,,,JM,2026-12-06
-OM,JP,visa_required,,,,,JP,2026-11-29
+OM,JP,visa_required,,,,,JP,2026-12-30
 OM,KE,electronic_authorisation,,,,,KE,2026-12-06
 OM,KG,visa_free,180,,,,KG,2026-12-25
 OM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -27659,7 +27659,7 @@ PA,IS,visa_free,90,180,,,schengen,2026-12-24
 PA,IT,visa_free,90,180,,,schengen,2026-12-24
 PA,JM,visa_free,30,,,,JM,2026-12-06
 PA,JO,visa_on_arrival,,,,,JO,2026-12-22
-PA,JP,visa_free,90,,,,JP,2026-11-29
+PA,JP,visa_free,90,,,,JP,2026-12-30
 PA,KE,electronic_authorisation,,,,,KE,2026-12-06
 PA,KG,e_visa,,,,,KG,2026-12-25
 PA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -27857,7 +27857,7 @@ PE,IS,visa_free,90,180,,,schengen,2026-12-24
 PE,IT,visa_free,90,180,,,schengen,2026-12-24
 PE,JM,visa_free,30,,,,JM,2026-12-06
 PE,JO,visa_on_arrival,,,,,JO,2026-12-22
-PE,JP,visa_free,90,,,,JP,2026-11-29
+PE,JP,visa_free,90,,,,JP,2026-12-30
 PE,KE,electronic_authorisation,,,,,KE,2026-12-06
 PE,KG,e_visa,,,,,KG,2026-12-25
 PE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -28054,7 +28054,7 @@ PG,IS,visa_required,,,,,schengen,2026-12-24
 PG,IT,visa_required,,,,,schengen,2026-12-24
 PG,JM,visa_free,,,,,JM,2026-12-06
 PG,JO,visa_required,,,,,JO,2026-12-22
-PG,JP,visa_required,,,,,JP,2026-11-29
+PG,JP,visa_required,,,,,JP,2026-12-30
 PG,KE,visa_free,90,,,,KE,2026-12-06
 PG,KG,e_visa,,,,,KG,2026-12-25
 PG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -28255,7 +28255,7 @@ PH,IS,visa_required,,,,,schengen,2026-12-24
 PH,IT,visa_required,,,,,schengen,2026-12-24
 PH,JM,visa_required,,,,,JM,2026-12-06
 PH,JO,visa_required,,,,,JO,2026-12-22
-PH,JP,visa_required,,,,,JP,2026-11-29
+PH,JP,visa_required,,,,,JP,2026-12-30
 PH,KE,electronic_authorisation,,,,,KE,2026-12-06
 PH,KG,e_visa,,,,,KG,2026-12-25
 PH,KH,visa_free,30,,,,KH,2026-12-22
@@ -28454,7 +28454,7 @@ PK,IS,visa_required,,,,,schengen,2026-12-24
 PK,IT,visa_required,,,,,schengen,2026-12-24
 PK,JM,visa_required,,,,,JM,2026-12-06
 PK,JO,visa_required,,,,,JO,2026-12-22
-PK,JP,visa_required,,,,,JP,2026-11-29
+PK,JP,visa_required,,,,,JP,2026-12-30
 PK,KE,electronic_authorisation,,,,,KE,2026-12-06
 PK,KG,e_visa,,,,,KG,2026-12-25
 PK,KI,visa_required,,,,,KI,2026-12-25
@@ -28656,7 +28656,7 @@ PL,IS,free_movement,,,,,schengen,2026-12-24
 PL,IT,free_movement,,,,,schengen,2026-12-24
 PL,JM,visa_free,30,,,,JM,2026-12-06
 PL,JO,visa_on_arrival,,,,,JO,2026-12-22
-PL,JP,visa_free,90,,,,JP,2026-11-29
+PL,JP,visa_free,90,,,,JP,2026-12-30
 PL,KE,electronic_authorisation,,,,,KE,2026-12-06
 PL,KG,visa_free,30,,,,KG,2026-12-25
 PL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -28901,7 +28901,7 @@ PS,IN,e_visa,,,,,IN,2026-12-22
 PS,IS,visa_required,,,,,schengen,2026-12-24
 PS,IT,visa_required,,,,,schengen,2026-12-24
 PS,JM,visa_on_arrival,,,,,JM,2026-12-06
-PS,JP,visa_required,,,,,JP,2026-11-29
+PS,JP,visa_required,,,,,JP,2026-12-30
 PS,KN,e_visa,,,,,KN,2026-12-22
 PS,KP,visa_required,,,,,KP,2026-12-22
 PS,KW,visa_required,,,,,KW,2026-12-22
@@ -29059,7 +29059,7 @@ PT,IS,free_movement,,,,,schengen,2026-12-24
 PT,IT,free_movement,,,,,schengen,2026-12-24
 PT,JM,visa_free,30,,,,JM,2026-12-06
 PT,JO,visa_on_arrival,,,,,JO,2026-12-22
-PT,JP,visa_free,90,,,,JP,2026-11-29
+PT,JP,visa_free,90,,,,JP,2026-12-30
 PT,KE,electronic_authorisation,,,,,KE,2026-12-06
 PT,KG,visa_free,30,,,,KG,2026-12-25
 PT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -29257,7 +29257,7 @@ PW,IS,visa_free,90,180,,,schengen,2026-12-24
 PW,IT,visa_free,90,180,,,schengen,2026-12-24
 PW,JM,visa_required,,,,,JM,2026-12-06
 PW,JO,visa_on_arrival,,,,,JO,2026-12-22
-PW,JP,visa_required,,,,,JP,2026-11-29
+PW,JP,visa_required,,,,,JP,2026-12-30
 PW,KE,electronic_authorisation,,,,,KE,2026-12-06
 PW,KG,e_visa,,,,,KG,2026-12-25
 PW,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -29456,7 +29456,7 @@ PY,IS,visa_free,90,180,,,schengen,2026-12-24
 PY,IT,visa_free,90,180,,,schengen,2026-12-24
 PY,JM,visa_free,30,,,,JM,2026-12-06
 PY,JO,visa_on_arrival,,,,,JO,2026-12-22
-PY,JP,visa_free,90,,,,JP,2026-11-29
+PY,JP,visa_free,90,,,,JP,2026-12-30
 PY,KE,electronic_authorisation,,,,,KE,2026-12-06
 PY,KG,e_visa,,,,,KG,2026-12-25
 PY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -29655,7 +29655,7 @@ QA,IR,visa_free,15,,,,IR,2026-12-23
 QA,IS,visa_required,,,,,schengen,2026-12-24
 QA,IT,visa_required,,,,,schengen,2026-12-24
 QA,JM,visa_required,,,,,JM,2026-12-06
-QA,JP,electronic_authorisation,30,,,,JP,2026-11-29
+QA,JP,electronic_authorisation,30,,,,JP,2026-12-30
 QA,KE,electronic_authorisation,,,,,KE,2026-12-06
 QA,KG,visa_free,180,,,,KG,2026-12-25
 QA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -29852,7 +29852,7 @@ RO,IS,free_movement,,,,,schengen,2026-12-24
 RO,IT,free_movement,,,,,schengen,2026-12-24
 RO,JM,visa_free,30,,,,JM,2026-12-06
 RO,JO,visa_on_arrival,,,,,JO,2026-12-22
-RO,JP,visa_free,90,,,,JP,2026-11-29
+RO,JP,visa_free,90,,,,JP,2026-12-30
 RO,KE,electronic_authorisation,,,,,KE,2026-12-06
 RO,KG,visa_free,30,,,,KG,2026-12-25
 RO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -30055,7 +30055,7 @@ RS,IS,visa_free,90,180,,,schengen,2026-12-24
 RS,IT,visa_free,90,180,,,schengen,2026-12-24
 RS,JM,visa_free,30,,,,JM,2026-12-06
 RS,JO,visa_on_arrival,,,,,JO,2026-12-22
-RS,JP,visa_free,90,,,,JP,2026-11-29
+RS,JP,visa_free,90,,,,JP,2026-12-30
 RS,KE,electronic_authorisation,,,,,KE,2026-12-06
 RS,KG,visa_free,90,,,,KG,2026-12-25
 RS,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -30261,7 +30261,7 @@ RU,IS,visa_required,,,,,schengen,2026-12-24
 RU,IT,visa_required,,,,,schengen,2026-12-24
 RU,JM,visa_free,90,,,,JM,2026-12-06
 RU,JO,visa_on_arrival,,,,,JO,2026-12-22
-RU,JP,visa_required,,,,,JP,2026-11-29
+RU,JP,visa_required,,,,,JP,2026-12-30
 RU,KE,electronic_authorisation,,,,,KE,2026-12-06
 RU,KG,visa_free,90,,,,KG,2026-12-25
 RU,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -30460,7 +30460,7 @@ RW,IS,visa_required,,,,,schengen,2026-12-24
 RW,IT,visa_required,,,,,schengen,2026-12-24
 RW,JM,visa_required,,,,,JM,2026-12-06
 RW,JO,visa_on_arrival,,,,,JO,2026-12-22
-RW,JP,visa_required,,,,,JP,2026-11-29
+RW,JP,visa_required,,,,,JP,2026-12-30
 RW,KE,visa_free,180,,,,KE,2026-12-06
 RW,KG,e_visa,,,,,KG,2026-12-25
 RW,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -30655,7 +30655,7 @@ SA,IR,visa_free,15,,,,IR,2026-12-23
 SA,IS,visa_required,,,,,schengen,2026-12-06
 SA,IT,visa_required,,,,,schengen,2026-12-06
 SA,JM,visa_required,,,,,JM,2026-12-06
-SA,JP,visa_required,,,,,JP,2026-11-29
+SA,JP,visa_required,,,,,JP,2026-12-30
 SA,KE,electronic_authorisation,,,,,KE,2026-12-06
 SA,KG,visa_free,180,,,,KG,2026-12-25
 SA,KI,visa_free,90,,,,KI,2026-12-25
@@ -30852,7 +30852,7 @@ SB,IS,visa_free,90,180,,,schengen,2026-12-24
 SB,IT,visa_free,90,180,,,schengen,2026-12-24
 SB,JM,visa_free,,,,,JM,2026-12-06
 SB,JO,visa_on_arrival,,,,,JO,2026-12-22
-SB,JP,visa_required,,,,,JP,2026-11-29
+SB,JP,visa_required,,,,,JP,2026-12-30
 SB,KE,visa_free,90,,,,KE,2026-12-06
 SB,KG,e_visa,,,,,KG,2026-12-25
 SB,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -31047,7 +31047,7 @@ SC,IS,visa_free,90,180,,,schengen,2026-12-24
 SC,IT,visa_free,90,180,,,schengen,2026-12-24
 SC,JM,visa_free,,,,,JM,2026-12-06
 SC,JO,visa_on_arrival,,,,,JO,2026-12-22
-SC,JP,visa_required,,,,,JP,2026-11-29
+SC,JP,visa_required,,,,,JP,2026-12-30
 SC,KE,visa_free,60,,,,KE,2026-12-06
 SC,KG,e_visa,,,,,KG,2026-12-25
 SC,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -31245,7 +31245,7 @@ SD,IS,visa_required,,,,,schengen,2026-12-24
 SD,IT,visa_required,,,,,schengen,2026-12-24
 SD,JM,visa_required,,,,,JM,2026-12-06
 SD,JO,visa_required,,,,,JO,2026-12-22
-SD,JP,visa_required,,,,,JP,2026-11-29
+SD,JP,visa_required,,,,,JP,2026-12-30
 SD,KE,visa_free,60,,,,KE,2026-12-06
 SD,KG,e_visa,,,,,KG,2026-12-25
 SD,KI,visa_required,,,,,KI,2026-12-25
@@ -31443,7 +31443,7 @@ SE,IS,free_movement,,,,,schengen,2026-12-24
 SE,IT,free_movement,,,,,schengen,2026-12-24
 SE,JM,visa_free,90,,,,JM,2026-12-06
 SE,JO,visa_on_arrival,,,,,JO,2026-12-22
-SE,JP,visa_free,90,,,,JP,2026-11-29
+SE,JP,visa_free,90,,,,JP,2026-12-30
 SE,KE,electronic_authorisation,,,,,KE,2026-12-06
 SE,KG,visa_free,30,,,,KG,2026-12-25
 SE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -31638,7 +31638,7 @@ SG,IS,visa_free,90,180,,,schengen,2026-12-24
 SG,IT,visa_free,90,180,,,schengen,2026-12-24
 SG,JM,visa_free,,,,,JM,2026-12-06
 SG,JO,visa_on_arrival,,,,,JO,2026-12-22
-SG,JP,visa_free,90,,,,JP,2026-11-29
+SG,JP,visa_free,90,,,,JP,2026-12-30
 SG,KE,visa_free,90,,,,KE,2026-12-06
 SG,KG,visa_free,30,,,,KG,2026-12-25
 SG,KH,visa_free,30,,,,KH,2026-12-22
@@ -31905,7 +31905,7 @@ SI,IS,free_movement,,,,,schengen,2026-12-24
 SI,IT,free_movement,,,,,schengen,2026-12-24
 SI,JM,visa_free,30,,,,JM,2026-12-06
 SI,JO,visa_on_arrival,,,,,JO,2026-12-22
-SI,JP,visa_free,90,,,,JP,2026-11-29
+SI,JP,visa_free,90,,,,JP,2026-12-30
 SI,KE,electronic_authorisation,,,,,KE,2026-12-06
 SI,KG,visa_free,30,,,,KG,2026-12-25
 SI,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -32106,7 +32106,7 @@ SK,IS,free_movement,,,,,schengen,2026-12-24
 SK,IT,free_movement,,,,,schengen,2026-12-24
 SK,JM,visa_free,30,,,,JM,2026-12-06
 SK,JO,visa_on_arrival,,,,,JO,2026-12-22
-SK,JP,visa_free,90,,,,JP,2026-11-29
+SK,JP,visa_free,90,,,,JP,2026-12-30
 SK,KE,electronic_authorisation,,,,,KE,2026-12-06
 SK,KG,visa_free,30,,,,KG,2026-12-25
 SK,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -32302,7 +32302,7 @@ SL,IS,visa_required,,,,,schengen,2026-12-24
 SL,IT,visa_required,,,,,schengen,2026-12-24
 SL,JM,visa_free,,,,,JM,2026-12-06
 SL,JO,visa_required,,,,,JO,2026-12-22
-SL,JP,visa_required,,,,,JP,2026-11-29
+SL,JP,visa_required,,,,,JP,2026-12-30
 SL,KE,visa_free,90,,,,KE,2026-12-06
 SL,KG,e_visa,,,,,KG,2026-12-25
 SL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -32500,7 +32500,7 @@ SM,IS,visa_free,90,180,,,schengen,2026-12-24
 SM,IT,visa_free,90,180,,,schengen,2026-12-24
 SM,JM,visa_free,90,,,,JM,2026-12-06
 SM,JO,visa_on_arrival,,,,,JO,2026-12-22
-SM,JP,visa_free,90,,,,JP,2026-11-29
+SM,JP,visa_free,90,,,,JP,2026-12-30
 SM,KE,visa_free,90,,,,KE,2026-12-06
 SM,KG,visa_free,30,,,,KG,2026-12-25
 SM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -32697,7 +32697,7 @@ SN,IS,visa_required,,,,,schengen,2026-12-24
 SN,IT,visa_required,,,,,schengen,2026-12-24
 SN,JM,visa_required,,,,,JM,2026-12-06
 SN,JO,visa_required,,,,,JO,2026-12-22
-SN,JP,visa_required,,,,,JP,2026-11-29
+SN,JP,visa_required,,,,,JP,2026-12-30
 SN,KE,visa_free,60,,,,KE,2026-12-06
 SN,KG,e_visa,,,,,KG,2026-12-25
 SN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -32893,7 +32893,7 @@ SO,IS,visa_required,,,,,schengen,2026-12-24
 SO,IT,visa_required,,,,,schengen,2026-12-24
 SO,JM,visa_required,,,,,JM,2026-12-06
 SO,JO,visa_required,,,,,JO,2026-12-22
-SO,JP,visa_required,,,,,JP,2026-11-29
+SO,JP,visa_required,,,,,JP,2026-12-30
 SO,KE,electronic_authorisation,,,,,KE,2026-12-06
 SO,KG,e_visa,,,,,KG,2026-12-25
 SO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -33084,7 +33084,7 @@ SR,IS,visa_required,,,,,schengen,2026-12-24
 SR,IT,visa_required,,,,,schengen,2026-12-24
 SR,JM,visa_free,,,,,JM,2026-12-06
 SR,JO,visa_on_arrival,,,,,JO,2026-12-22
-SR,JP,visa_free,90,,,,JP,2026-11-29
+SR,JP,visa_free,90,,,,JP,2026-12-30
 SR,KE,electronic_authorisation,,,,,KE,2026-12-06
 SR,KG,e_visa,,,,,KG,2026-12-25
 SR,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -33274,7 +33274,7 @@ SS,IR,visa_required,,,,,IR,2026-12-23
 SS,IS,visa_required,,,,,schengen,2026-12-24
 SS,IT,visa_required,,,,,schengen,2026-12-24
 SS,JM,visa_required,,,,,JM,2026-12-06
-SS,JP,visa_required,,,,,JP,2026-11-29
+SS,JP,visa_required,,,,,JP,2026-12-30
 SS,KE,visa_free,180,,,,KE,2026-12-06
 SS,KG,e_visa,,,,,KG,2026-12-25
 SS,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -33460,7 +33460,7 @@ ST,IS,visa_required,,,,,schengen,2026-12-24
 ST,IT,visa_required,,,,,schengen,2026-12-24
 ST,JM,visa_required,,,,,JM,2026-12-06
 ST,JO,visa_on_arrival,,,,,JO,2026-12-22
-ST,JP,visa_required,,,,,JP,2026-11-29
+ST,JP,visa_required,,,,,JP,2026-12-30
 ST,KE,visa_free,60,,,,KE,2026-12-06
 ST,KG,e_visa,,,,,KG,2026-12-25
 ST,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -33660,7 +33660,7 @@ SV,IS,visa_free,90,180,,,schengen,2026-12-24
 SV,IT,visa_free,90,180,,,schengen,2026-12-24
 SV,JM,visa_free,30,,,,JM,2026-12-06
 SV,JO,visa_on_arrival,,,,,JO,2026-12-22
-SV,JP,visa_free,90,,,,JP,2026-11-29
+SV,JP,visa_free,90,,,,JP,2026-12-30
 SV,KE,electronic_authorisation,,,,,KE,2026-12-06
 SV,KG,e_visa,,,,,KG,2026-12-25
 SV,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -33856,7 +33856,7 @@ SY,IR,visa_free,,,,,IR,2026-12-23
 SY,IS,visa_required,,,,,schengen,2026-12-24
 SY,IT,visa_required,,,,,schengen,2026-12-24
 SY,JM,visa_required,,,,,JM,2026-12-06
-SY,JP,visa_required,,,,,JP,2026-11-29
+SY,JP,visa_required,,,,,JP,2026-12-30
 SY,KE,electronic_authorisation,,,,,KE,2026-12-06
 SY,KG,e_visa,,,,,KG,2026-12-25
 SY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -34050,7 +34050,7 @@ SZ,IS,visa_required,,,,,schengen,2026-12-24
 SZ,IT,visa_required,,,,,schengen,2026-12-24
 SZ,JM,visa_free,,,,,JM,2026-12-06
 SZ,JO,visa_on_arrival,,,,,JO,2026-12-22
-SZ,JP,visa_required,,,,,JP,2026-11-29
+SZ,JP,visa_required,,,,,JP,2026-12-30
 SZ,KE,visa_free,90,,,,KE,2026-12-06
 SZ,KG,e_visa,,,,,KG,2026-12-25
 SZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -34320,7 +34320,7 @@ TD,IS,visa_required,,,,,schengen,2026-12-24
 TD,IT,visa_required,,,,,schengen,2026-12-24
 TD,JM,visa_required,,,,,JM,2026-12-06
 TD,JO,visa_required,,,,,JO,2026-12-22
-TD,JP,visa_required,,,,,JP,2026-11-29
+TD,JP,visa_required,,,,,JP,2026-12-30
 TD,KE,visa_free,60,,,,KE,2026-12-06
 TD,KG,e_visa,,,,,KG,2026-12-25
 TD,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -34516,7 +34516,7 @@ TG,IS,visa_required,,,,,schengen,2026-12-24
 TG,IT,visa_required,,,,,schengen,2026-12-24
 TG,JM,visa_required,,,,,JM,2026-12-06
 TG,JO,visa_required,,,,,JO,2026-12-22
-TG,JP,visa_required,,,,,JP,2026-11-29
+TG,JP,visa_required,,,,,JP,2026-12-30
 TG,KE,visa_free,60,,,,KE,2026-12-06
 TG,KG,e_visa,,,,,KG,2026-12-25
 TG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -34713,7 +34713,7 @@ TH,IS,visa_required,,,,,schengen,2026-12-24
 TH,IT,visa_required,,,,,schengen,2026-12-24
 TH,JM,visa_required,,,,,JM,2026-12-06
 TH,JO,visa_on_arrival,,,,,JO,2026-12-22
-TH,JP,visa_free,15,,,,JP,2026-11-29
+TH,JP,visa_free,15,,,,JP,2026-12-30
 TH,KE,electronic_authorisation,,,,,KE,2026-12-06
 TH,KG,visa_free,30,,,,KG,2026-12-25
 TH,KH,visa_free,14,,,,KH,2026-12-22
@@ -34914,7 +34914,7 @@ TJ,IS,visa_required,,,,,schengen,2026-12-24
 TJ,IT,visa_required,,,,,schengen,2026-12-24
 TJ,JM,visa_on_arrival,,,,,JM,2026-12-06
 TJ,JO,visa_on_arrival,,,,,JO,2026-12-22
-TJ,JP,visa_required,,,,,JP,2026-11-29
+TJ,JP,visa_required,,,,,JP,2026-12-30
 TJ,KE,electronic_authorisation,,,,,KE,2026-12-06
 TJ,KG,visa_free,,,,,KG,2026-12-25
 TJ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -35109,7 +35109,7 @@ TL,IS,visa_free,90,180,,,schengen,2026-12-24
 TL,IT,visa_free,90,180,,,schengen,2026-12-24
 TL,JM,visa_required,,,,,JM,2026-12-06
 TL,JO,visa_on_arrival,,,,,JO,2026-12-22
-TL,JP,visa_required,,,,,JP,2026-11-29
+TL,JP,visa_required,,,,,JP,2026-12-30
 TL,KE,electronic_authorisation,,,,,KE,2026-12-06
 TL,KG,e_visa,,,,,KG,2026-12-25
 TL,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -35305,7 +35305,7 @@ TM,IS,visa_required,,,,,schengen,2026-12-24
 TM,IT,visa_required,,,,,schengen,2026-12-24
 TM,JM,visa_on_arrival,,,,,JM,2026-12-06
 TM,JO,visa_on_arrival,,,,,JO,2026-12-22
-TM,JP,visa_required,,,,,JP,2026-11-29
+TM,JP,visa_required,,,,,JP,2026-12-30
 TM,KE,electronic_authorisation,,,,,KE,2026-12-06
 TM,KH,visa_on_arrival,30,,,,KH,2026-12-22
 TM,KI,visa_required,,,,,KI,2026-12-25
@@ -35500,7 +35500,7 @@ TN,IR,visa_free,15,,,,IR,2026-12-23
 TN,IS,visa_required,,,,,schengen,2026-12-24
 TN,IT,visa_required,,,,,schengen,2026-12-24
 TN,JM,visa_required,,,,,JM,2026-12-06
-TN,JP,visa_free,90,,,,JP,2026-11-29
+TN,JP,visa_free,90,,,,JP,2026-12-30
 TN,KE,visa_free,60,,,,KE,2026-12-06
 TN,KG,e_visa,,,,,KG,2026-12-25
 TN,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -35696,7 +35696,7 @@ TO,IS,visa_free,90,180,,,schengen,2026-12-24
 TO,IT,visa_free,90,180,,,schengen,2026-12-24
 TO,JM,visa_free,,,,,JM,2026-12-06
 TO,JO,visa_on_arrival,,,,,JO,2026-12-22
-TO,JP,visa_required,,,,,JP,2026-11-29
+TO,JP,visa_required,,,,,JP,2026-12-30
 TO,KE,visa_free,90,,,,KE,2026-12-06
 TO,KG,e_visa,,,,,KG,2026-12-25
 TO,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -35894,7 +35894,7 @@ TR,IS,visa_required,,,,,turk-vatandaslari,2026-12-06
 TR,IT,visa_required,,,,,turk-vatandaslari,2026-12-06
 TR,JM,visa_free,90,,,,turk-vatandaslari,2026-12-06
 TR,JO,visa_free,90,180,,,turk-vatandaslari,2026-12-22
-TR,JP,visa_free,90,,,,turk-vatandaslari,2026-11-29
+TR,JP,visa_free,90,,,,turk-vatandaslari,2026-12-30
 TR,KE,electronic_authorisation,,,,,turk-vatandaslari,2026-12-06
 TR,KG,visa_free,90,180,,,turk-vatandaslari,2026-12-25
 TR,KH,visa_on_arrival,30,,,,turk-vatandaslari,2026-12-22
@@ -36093,7 +36093,7 @@ TT,IS,visa_free,90,180,,,schengen,2026-12-24
 TT,IT,visa_free,90,180,,,schengen,2026-12-24
 TT,JM,visa_free,,,,,JM,2026-12-06
 TT,JO,visa_on_arrival,,,,,JO,2026-12-22
-TT,JP,visa_required,,,,,JP,2026-11-29
+TT,JP,visa_required,,,,,JP,2026-12-30
 TT,KE,visa_free,90,,,,KE,2026-12-06
 TT,KG,e_visa,,,,,KG,2026-12-25
 TT,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -36292,7 +36292,7 @@ TV,IS,visa_free,90,180,,,schengen,2026-12-24
 TV,IT,visa_free,90,180,,,schengen,2026-12-24
 TV,JM,visa_free,,,,,JM,2026-12-06
 TV,JO,visa_on_arrival,,,,,JO,2026-12-22
-TV,JP,visa_required,,,,,JP,2026-11-29
+TV,JP,visa_required,,,,,JP,2026-12-30
 TV,KE,visa_free,90,,,,KE,2026-12-06
 TV,KG,e_visa,,,,,KG,2026-12-25
 TV,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -36487,7 +36487,7 @@ TW,IS,visa_free,90,180,,,schengen,2026-12-06
 TW,IT,visa_free,90,180,,,schengen,2026-12-06
 TW,JM,visa_on_arrival,,,,,JM,2026-12-06
 TW,JO,visa_on_arrival,30,,,,JO,2026-12-22
-TW,JP,visa_free,90,,,,JP,2026-11-29
+TW,JP,visa_free,90,,,,JP,2026-12-30
 TW,KE,electronic_authorisation,90,,,,KE,2026-12-06
 TW,KH,visa_on_arrival,30,,,,KH,2026-12-22
 TW,KM,visa_on_arrival,45,,,,KM,2026-12-22
@@ -36671,7 +36671,7 @@ TZ,IS,visa_required,,,,,schengen,2026-12-24
 TZ,IT,visa_required,,,,,schengen,2026-12-24
 TZ,JM,visa_free,,,,,JM,2026-12-06
 TZ,JO,visa_required,,,,,JO,2026-12-22
-TZ,JP,visa_required,,,,,JP,2026-11-29
+TZ,JP,visa_required,,,,,JP,2026-12-30
 TZ,KE,visa_free,180,,,,KE,2026-12-06
 TZ,KG,e_visa,,,,,KG,2026-12-25
 TZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -36870,7 +36870,7 @@ UA,IS,visa_free,90,180,,,schengen,2026-12-24
 UA,IT,visa_free,90,180,,,schengen,2026-12-24
 UA,JM,visa_free,30,,,,JM,2026-12-06
 UA,JO,visa_on_arrival,,,,,JO,2026-12-22
-UA,JP,visa_required,,,,,JP,2026-11-29
+UA,JP,visa_required,,,,,JP,2026-12-30
 UA,KE,electronic_authorisation,,,,,KE,2026-12-06
 UA,KG,visa_free,90,,,,KG,2026-12-25
 UA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -37068,7 +37068,7 @@ UG,IS,visa_required,,,,,schengen,2026-12-24
 UG,IT,visa_required,,,,,schengen,2026-12-24
 UG,JM,visa_free,,,,,JM,2026-12-06
 UG,JO,visa_required,,,,,JO,2026-12-22
-UG,JP,visa_required,,,,,JP,2026-11-29
+UG,JP,visa_required,,,,,JP,2026-12-30
 UG,KE,visa_free,180,,,,KE,2026-12-06
 UG,KG,e_visa,,,,,KG,2026-12-25
 UG,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -37269,7 +37269,7 @@ US,IS,visa_free,90,180,,,schengen,2026-12-24
 US,IT,visa_free,90,180,,,schengen,2026-12-24
 US,JM,visa_free,,,,,JM,2026-12-06
 US,JO,visa_on_arrival,,,,,JO,2026-12-22
-US,JP,visa_free,90,,,,JP,2026-11-29
+US,JP,visa_free,90,,,,JP,2026-12-30
 US,KE,electronic_authorisation,,,,,KE,2026-12-06
 US,KG,visa_free,30,,,,KG,2026-12-25
 US,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -37474,7 +37474,7 @@ UY,IS,visa_free,90,180,,,schengen,2026-12-24
 UY,IT,visa_free,90,180,,,schengen,2026-12-24
 UY,JM,visa_free,30,,,,JM,2026-12-06
 UY,JO,visa_on_arrival,,,,,JO,2026-12-22
-UY,JP,visa_free,90,,,,JP,2026-11-29
+UY,JP,visa_free,90,,,,JP,2026-12-30
 UY,KE,electronic_authorisation,,,,,KE,2026-12-06
 UY,KG,e_visa,,,,,KG,2026-12-25
 UY,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -37674,7 +37674,7 @@ UZ,IS,visa_required,,,,,schengen,2026-12-24
 UZ,IT,visa_required,,,,,schengen,2026-12-24
 UZ,JM,visa_on_arrival,,,,,JM,2026-12-06
 UZ,JO,visa_on_arrival,,,,,JO,2026-12-22
-UZ,JP,visa_required,,,,,JP,2026-11-29
+UZ,JP,visa_required,,,,,JP,2026-12-30
 UZ,KE,electronic_authorisation,,,,,KE,2026-12-06
 UZ,KG,visa_free,60,,,,KG,2026-12-25
 UZ,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -37862,7 +37862,7 @@ VA,IR,visa_required,,,,,IR,2026-12-23
 VA,IS,visa_free,90,180,,,schengen,2026-12-24
 VA,IT,visa_free,90,180,,,schengen,2026-12-24
 VA,JO,visa_on_arrival,,,,,JO,2026-12-22
-VA,JP,visa_required,,,,,JP,2026-11-29
+VA,JP,visa_required,,,,,JP,2026-12-30
 VA,KG,visa_free,30,,,,KG,2026-12-25
 VA,KN,electronic_authorisation,,,,,KN,2026-12-22
 VA,KP,visa_required,,,,,KP,2026-12-22
@@ -38031,7 +38031,7 @@ VC,IS,visa_free,90,180,,,schengen,2026-12-24
 VC,IT,visa_free,90,180,,,schengen,2026-12-24
 VC,JM,visa_free,,,,,JM,2026-12-06
 VC,JO,visa_on_arrival,,,,,JO,2026-12-22
-VC,JP,visa_required,,,,,JP,2026-11-29
+VC,JP,visa_required,,,,,JP,2026-12-30
 VC,KE,visa_free,90,,,,KE,2026-12-06
 VC,KG,e_visa,,,,,KG,2026-12-25
 VC,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -38229,7 +38229,7 @@ VE,IS,visa_free,90,180,,,schengen,2026-12-24
 VE,IT,visa_free,90,180,,,schengen,2026-12-24
 VE,JM,visa_free,30,,,,JM,2026-12-06
 VE,JO,visa_on_arrival,,,,,JO,2026-12-22
-VE,JP,visa_required,,,,,JP,2026-11-29
+VE,JP,visa_required,,,,,JP,2026-12-30
 VE,KE,electronic_authorisation,,,,,KE,2026-12-06
 VE,KG,e_visa,,,,,KG,2026-12-25
 VE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -38497,7 +38497,7 @@ VN,IS,visa_required,,,,,schengen,2026-12-24
 VN,IT,visa_required,,,,,schengen,2026-12-24
 VN,JM,visa_required,,,,,JM,2026-12-06
 VN,JO,visa_on_arrival,,,,,JO,2026-12-22
-VN,JP,visa_required,,,,,JP,2026-11-29
+VN,JP,visa_required,,,,,JP,2026-12-30
 VN,KE,electronic_authorisation,,,,,KE,2026-12-06
 VN,KG,visa_free,30,,,,KG,2026-12-25
 VN,KH,visa_free,30,,,,KH,2026-12-22
@@ -38696,7 +38696,7 @@ VU,IS,visa_required,,,,,schengen,2026-12-24
 VU,IT,visa_required,,,,,schengen,2026-12-24
 VU,JM,visa_free,,,,,JM,2026-12-06
 VU,JO,visa_on_arrival,,,,,JO,2026-12-22
-VU,JP,visa_required,,,,,JP,2026-11-29
+VU,JP,visa_required,,,,,JP,2026-12-30
 VU,KE,visa_free,90,,,,KE,2026-12-06
 VU,KG,e_visa,,,,,KG,2026-12-25
 VU,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -38891,7 +38891,7 @@ WS,IR,visa_required,,,,,IR,2026-12-23
 WS,IS,visa_free,90,180,,,schengen,2026-12-24
 WS,IT,visa_free,90,180,,,schengen,2026-12-24
 WS,JO,visa_on_arrival,,,,,JO,2026-12-22
-WS,JP,visa_required,,,,,JP,2026-11-29
+WS,JP,visa_required,,,,,JP,2026-12-30
 WS,KE,visa_free,90,,,,KE,2026-12-06
 WS,KG,e_visa,,,,,KG,2026-12-25
 WS,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -39057,7 +39057,7 @@ XK,IS,visa_free,90,180,,,schengen,2026-12-06
 XK,IT,visa_free,90,180,,,schengen,2026-12-06
 XK,JM,visa_on_arrival,,,,,JM,2026-12-06
 XK,JO,e_visa,,,,,JO,2026-12-22
-XK,JP,visa_required,,,,,JP,2026-11-29
+XK,JP,visa_required,,,,,JP,2026-12-30
 XK,KY,visa_required,,,,,KY,2026-12-22
 XK,LA,e_visa,,,,,LA,2026-12-22
 XK,LC,visa_required,,,,,LC,2026-12-22
@@ -39193,7 +39193,7 @@ YE,IS,visa_required,,,,,schengen,2026-12-24
 YE,IT,visa_required,,,,,schengen,2026-12-24
 YE,JM,visa_required,,,,,JM,2026-12-06
 YE,JO,visa_required,,,,,JO,2026-12-22
-YE,JP,visa_required,,,,,JP,2026-11-29
+YE,JP,visa_required,,,,,JP,2026-12-30
 YE,KE,electronic_authorisation,,,,,KE,2026-12-06
 YE,KG,e_visa,,,,,KG,2026-12-25
 YE,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -39389,7 +39389,7 @@ ZA,IS,visa_required,,,,,schengen,2026-12-24
 ZA,IT,visa_required,,,,,schengen,2026-12-24
 ZA,JM,visa_free,,,,,JM,2026-12-06
 ZA,JO,visa_on_arrival,,,,,JO,2026-12-22
-ZA,JP,visa_required,,,,,JP,2026-11-29
+ZA,JP,visa_required,,,,,JP,2026-12-30
 ZA,KE,visa_free,90,,,,KE,2026-12-06
 ZA,KG,e_visa,,,,,KG,2026-12-25
 ZA,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -39585,7 +39585,7 @@ ZM,IS,visa_required,,,,,schengen,2026-12-24
 ZM,IT,visa_required,,,,,schengen,2026-12-24
 ZM,JM,visa_free,,,,,JM,2026-12-06
 ZM,JO,visa_required,,,,,JO,2026-12-22
-ZM,JP,visa_required,,,,,JP,2026-11-29
+ZM,JP,visa_required,,,,,JP,2026-12-30
 ZM,KE,visa_free,90,,,,KE,2026-12-06
 ZM,KG,e_visa,,,,,KG,2026-12-25
 ZM,KH,visa_on_arrival,30,,,,KH,2026-12-22
@@ -39784,7 +39784,7 @@ ZW,IS,visa_required,,,,,schengen,2026-12-24
 ZW,IT,visa_required,,,,,schengen,2026-12-24
 ZW,JM,visa_required,,,,,JM,2026-12-06
 ZW,JO,visa_on_arrival,,,,,JO,2026-12-22
-ZW,JP,visa_required,,,,,JP,2026-11-29
+ZW,JP,visa_required,,,,,JP,2026-12-30
 ZW,KE,visa_free,90,,,,KE,2026-12-06
 ZW,KG,e_visa,,,,,KG,2026-12-25
 ZW,KH,visa_on_arrival,30,,,,KH,2026-12-22

@@ -209,34 +209,21 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:モンゴル：ビザなし入国は2026年12月31日まで
 DESCRIPTION:観光目的の一時的な免除は2026年12月31日まで
- 。2026年12月22日時点で2027年の延長は発表されていませ
- ん。滞在は最長30日です。\n対象のパスポート: アイス
- ランド\, アイルランド\, イギリス\, イタリア\, エスト
- ニア\, オランダ\, オーストラリア\, オーストリア\, キ
- プロス\, ギリシャ\, クロアチア\, スイス\, スウェーデ
- ン\, スペイン\, スロバキア\, スロベニア\, チェコ\, デ
- ンマーク\, ニュージーランド\, ノルウェー\, ハンガリ
- ー\, フィンランド\, フランス\, ブルガリア\, ベルギー\
- , ポルトガル\, ポーランド\, マルタ\, モナコ\, ラトビ
- ア\, リトアニア\, リヒテンシュタイン\, ルクセンブル
- ク\, ルーマニア\n公式情報: https://www.immigration.gov.mn/artic
- les/537\n最終確認: 2026年12月23日
+ 。英国政府は2026年12月30日、英国国民については2027年1
+ 2月31日まで延長と公表しました。この旅券についての
+ 公式確認はまだ見つかっていないため、渡航前にモン
+ ゴル大使館に確認してください。滞在は最長30日です
+ 。\n対象のパスポート: アイスランド\, アイルランド\, 
+ イタリア\, エストニア\, オランダ\, オーストラリア\, 
+ オーストリア\, キプロス\, ギリシャ\, クロアチア\, ス
+ イス\, スウェーデン\, スペイン\, スロバキア\, スロベ
+ ニア\, チェコ\, デンマーク\, ニュージーランド\, ノル
+ ウェー\, ハンガリー\, フィンランド\, フランス\, ブル
+ ガリア\, ベルギー\, ポルトガル\, ポーランド\, マルタ\
+ , モナコ\, ラトビア\, リトアニア\, リヒテンシュタイ
+ ン\, ルクセンブルク\, ルーマニア\n公式情報: https://www.
+ immigration.gov.mn/articles/537\n最終確認: 2026年12月23日
 URL:https://verotrip.com/ja/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mn-2026-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:モンゴル：ビザなし入国は2026年12月31日まで（韓
- 国）
-DESCRIPTION:観光目的の一時的な免除は2026年12月31日まで
- 。2026年12月22日時点で2027年の延長は発表されていませ
- ん。滞在は最長90日です。\n対象のパスポート: 韓国\n
- 公式情報: https://en.consul.mn/visa/c/83\n最終確認: 2026年12月2
- 3日
-URL:https://verotrip.com/ja/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -600,6 +587,35 @@ DESCRIPTION:ビザは不要です。2027年12月31日までK-ETAは不要
  ート: カナダ\n公式情報: https://www.k-eta.go.kr/portal/board/vie
  wboarddetail.do?bbsSn=332884\n最終確認: 2026年12月23日
 URL:https://verotrip.com/ja/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-gb@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:モンゴル：ビザなし入国は2027年12月31日まで（イ
+ ギリス）
+DESCRIPTION:観光目的は30日以内ビザ免除。免除措置は2027
+ 年12月31日まで延長されました（GOV.UK、2026年12月30日）
+ 。\n対象のパスポート: イギリス\n公式情報: https://www.go
+ v.uk/foreign-travel-advice/mongolia/entry-requirements\n最終確認: 202
+ 6年12月23日
+URL:https://verotrip.com/ja/ne-degisti/#mn-2027-12-31-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-kr@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:モンゴル：ビザなし入国は2027年12月31日まで（韓
+ 国）
+DESCRIPTION:観光目的は90日以内ビザ免除。免除措置は2027
+ 年12月31日まで延長されました（韓国大使館の発表、202
+ 6年12月）。\n対象のパスポート: 韓国\n公式情報: https://
+ ikon.mn/n/3sh9\n最終確認: 2026年12月23日
+URL:https://verotrip.com/ja/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

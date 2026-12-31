@@ -189,29 +189,18 @@ DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:蒙古：免签入境至2026年12月31日
-DESCRIPTION:旅游临时免签有效期至2026年12月31日；截至2026
- 年12月22日尚未公布2027年延长。最长停留30天。\n适用护
- 照: 丹麦\, 保加利亚\, 克罗地亚\, 冰岛\, 列支敦士登\, 
- 匈牙利\, 卢森堡\, 塞浦路斯\, 奥地利\, 希腊\, 意大利\, 
- 拉脱维亚\, 挪威\, 捷克\, 摩纳哥\, 斯洛伐克\, 斯洛文尼
- 亚\, 新西兰\, 比利时\, 法国\, 波兰\, 澳大利亚\, 爱尔兰\
- , 爱沙尼亚\, 瑞典\, 瑞士\, 立陶宛\, 罗马尼亚\, 芬兰\, 
- 英国\, 荷兰\, 葡萄牙\, 西班牙\, 马耳他\n官方来源: https:
- //www.immigration.gov.mn/articles/537\n最近核对: 2026年12月23日
+DESCRIPTION:临时旅游免签有效期至2026年12月31日。英国政
+ 府2026年12月30日称，对英国公民已延长至2027年12月31日；
+ 本护照尚未找到官方确认，出行前请向蒙古使馆核实。
+ 最长停留30天。\n适用护照: 丹麦\, 保加利亚\, 克罗地亚\
+ , 冰岛\, 列支敦士登\, 匈牙利\, 卢森堡\, 塞浦路斯\, 奥
+ 地利\, 希腊\, 意大利\, 拉脱维亚\, 挪威\, 捷克\, 摩纳哥\
+ , 斯洛伐克\, 斯洛文尼亚\, 新西兰\, 比利时\, 法国\, 波
+ 兰\, 澳大利亚\, 爱尔兰\, 爱沙尼亚\, 瑞典\, 瑞士\, 立陶
+ 宛\, 罗马尼亚\, 芬兰\, 荷兰\, 葡萄牙\, 西班牙\, 马耳他\
+ n官方来源: https://www.immigration.gov.mn/articles/537\n最近核对:
+  2026年12月23日
 URL:https://verotrip.com/zh/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mn-2026-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:蒙古：免签入境至2026年12月31日（韩国）
-DESCRIPTION:旅游临时免签有效期至2026年12月31日；截至2026
- 年12月22日尚未公布2027年延长。最长停留90天。\n适用护
- 照: 韩国\n官方来源: https://en.consul.mn/visa/c/83\n最近核对: 
- 2026年12月23日
-URL:https://verotrip.com/zh/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -535,6 +524,32 @@ DESCRIPTION:无需签证。2027年12月31日前无需K-ETA（临时豁免
  ttps://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884\n最
  近核对: 2026年12月23日
 URL:https://verotrip.com/zh/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-gb@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:蒙古：免签入境至2027年12月31日（英国）
+DESCRIPTION:旅游免签停留最长30天；免签政策已延长至2027
+ 年12月31日（GOV.UK，2026年12月30日）。\n适用护照: 英国\n
+ 官方来源: https://www.gov.uk/foreign-travel-advice/mongolia/entry-req
+ uirements\n最近核对: 2026年12月23日
+URL:https://verotrip.com/zh/ne-degisti/#mn-2027-12-31-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-kr@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:蒙古：免签入境至2027年12月31日（韩国）
+DESCRIPTION:旅游免签停留最长90天；免签政策已延长至2027
+ 年12月31日（韩国大使馆公告，2026年12月）。\n适用护照:
+  韩国\n官方来源: https://ikon.mn/n/3sh9\n最近核对: 2026年12月
+ 23日
+URL:https://verotrip.com/zh/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

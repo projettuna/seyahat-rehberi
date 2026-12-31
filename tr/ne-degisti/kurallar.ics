@@ -202,31 +202,19 @@ DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2026 tarihine kadar
-DESCRIPTION:Turistik geçici muafiyet 31 Aralık 2026'ya kadar geçerli\;
-  2027 için uzatma 22 Aralık 2026 itibarıyla açıklanmadı. Kalış s
- üresi en çok 30 gün.\nEtkilenen pasaportlar: Avustralya\, Avusturya\, 
- Belçika\, Birleşik Krallık\, Bulgaristan\, Danimarka\, Estonya\, Finla
- ndiya\, Fransa\, Hollanda\, Hırvatistan\, Kıbrıs\, Letonya\, Liechtens
- tein\, Litvanya\, Lüksemburg\, Macaristan\, Malta\, Monako\, Norveç\, P
- olonya\, Portekiz\, Romanya\, Slovakya\, Slovenya\, Yeni Zelanda\, Yunani
- stan\, Çekya\, İrlanda\, İspanya\, İsveç\, İsviçre\, İtalya\, İz
- landa\nResmî kaynak: https://www.immigration.gov.mn/articles/537\nSon ko
- ntrol: 23 Aralık 2026
+DESCRIPTION:Geçici turist muafiyeti 31 Aralık 2026'ya kadar geçerli. 
+ İngiltere hükümeti 30 Aralık 2026'da İngiliz vatandaşları için 31
+  Aralık 2027'ye uzatıldığını yazdı\; bu pasaport için henüz resm
+ î teyit bulamadık\, yola çıkmadan Moğolistan temsilciliğine sorun. 
+ Kalış süresi en çok 30 gün.\nEtkilenen pasaportlar: Avustralya\, Avu
+ sturya\, Belçika\, Bulgaristan\, Danimarka\, Estonya\, Finlandiya\, Fran
+ sa\, Hollanda\, Hırvatistan\, Kıbrıs\, Letonya\, Liechtenstein\, Litva
+ nya\, Lüksemburg\, Macaristan\, Malta\, Monako\, Norveç\, Polonya\, Por
+ tekiz\, Romanya\, Slovakya\, Slovenya\, Yeni Zelanda\, Yunanistan\, Çeky
+ a\, İrlanda\, İspanya\, İsveç\, İsviçre\, İtalya\, İzlanda\nResm
+ î kaynak: https://www.immigration.gov.mn/articles/537\nSon kontrol: 23 A
+ ralık 2026
 URL:https://verotrip.com/tr/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mn-2026-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2026 tarihine kadar (Güne
- y Kore)
-DESCRIPTION:Turistik geçici muafiyet 31 Aralık 2026'ya kadar geçerli\;
-  2027 için uzatma 22 Aralık 2026 itibarıyla açıklanmadı. Kalış s
- üresi en çok 90 gün.\nEtkilenen pasaportlar: Güney Kore\nResmî kayna
- k: https://en.consul.mn/visa/c/83\nSon kontrol: 23 Aralık 2026
-URL:https://verotrip.com/tr/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -565,6 +553,34 @@ DESCRIPTION:Vize gerekmez. K-ETA 31 Aralık 2027'ye kadar gerekmez (geçi
   kaynak: https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=33
  2884\nSon kontrol: 23 Aralık 2026
 URL:https://verotrip.com/tr/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-gb@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2027 tarihine kadar (Birle
+ şik Krallık)
+DESCRIPTION:Turistik girişte 30 güne kadar vizesiz\; muafiyet 31 Aralı
+ k 2027'ye uzatıldı (GOV.UK\, 30 Aralık 2026).\nEtkilenen pasaportlar: 
+ Birleşik Krallık\nResmî kaynak: https://www.gov.uk/foreign-travel-advi
+ ce/mongolia/entry-requirements\nSon kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#mn-2027-12-31-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-kr@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2027 tarihine kadar (Güne
+ y Kore)
+DESCRIPTION:Turistik girişte 90 güne kadar vizesiz\; muafiyet 31 Aralı
+ k 2027'ye uzatıldı (Güney Kore Büyükelçiliği duyurusu\, Aralık 20
+ 26).\nEtkilenen pasaportlar: Güney Kore\nResmî kaynak: https://ikon.mn/
+ n/3sh9\nSon kontrol: 23 Aralık 2026
+URL:https://verotrip.com/tr/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

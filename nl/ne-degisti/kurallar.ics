@@ -201,31 +201,19 @@ DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Mongolië: visumvrije toegang tot en met 31 december 2026
-DESCRIPTION:Tijdelijke vrijstelling voor toerisme tot 31 december 2026\; 
- op 22 december 2026 was geen verlenging voor 2027 aangekondigd. Verblijf 
- van maximaal 30 dagen.\nBetrokken paspoorten: Australië\, België\, Bulg
- arije\, Cyprus\, Denemarken\, Estland\, Finland\, Frankrijk\, Griekenland
- \, Hongarije\, IJsland\, Ierland\, Italië\, Kroatië\, Letland\, Liechte
- nstein\, Litouwen\, Luxemburg\, Malta\, Monaco\, Nederland\, Nieuw-Zeelan
- d\, Noorwegen\, Oostenrijk\, Polen\, Portugal\, Roemenië\, Slovenië\, S
- lowakije\, Spanje\, Tsjechië\, Verenigd Koninkrijk\, Zweden\, Zwitserlan
- d\nOfficiële bron: https://www.immigration.gov.mn/articles/537\nLaatst g
- econtroleerd: 23 december 2026
+DESCRIPTION:Tijdelijke vrijstelling voor toerisme tot 31 december 2026. D
+ e Britse regering meldde op 30 december 2026 een verlenging tot 31 decemb
+ er 2027 voor Britten\; voor dit paspoort hebben we nog geen officiële be
+ vestiging gevonden. Vraag het vóór vertrek na bij een Mongoolse ambassa
+ de. Verblijf van maximaal 30 dagen.\nBetrokken paspoorten: Australië\, B
+ elgië\, Bulgarije\, Cyprus\, Denemarken\, Estland\, Finland\, Frankrijk\
+ , Griekenland\, Hongarije\, IJsland\, Ierland\, Italië\, Kroatië\, Letl
+ and\, Liechtenstein\, Litouwen\, Luxemburg\, Malta\, Monaco\, Nederland\,
+  Nieuw-Zeeland\, Noorwegen\, Oostenrijk\, Polen\, Portugal\, Roemenië\, 
+ Slovenië\, Slowakije\, Spanje\, Tsjechië\, Zweden\, Zwitserland\nOffici
+ ële bron: https://www.immigration.gov.mn/articles/537\nLaatst gecontrole
+ erd: 23 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mn-2026-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Mongolië: visumvrije toegang tot en met 31 december 2026 (Zuid-K
- orea)
-DESCRIPTION:Tijdelijke vrijstelling voor toerisme tot 31 december 2026\; 
- op 22 december 2026 was geen verlenging voor 2027 aangekondigd. Verblijf 
- van maximaal 90 dagen.\nBetrokken paspoorten: Zuid-Korea\nOfficiële bron
- : https://en.consul.mn/visa/c/83\nLaatst gecontroleerd: 23 december 2026
-URL:https://verotrip.com/nl/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -572,6 +560,35 @@ DESCRIPTION:Geen visum nodig. Tot en met 31 december 2027 is geen K-ETA v
  oorten: Canada\nOfficiële bron: https://www.k-eta.go.kr/portal/board/vie
  wboarddetail.do?bbsSn=332884\nLaatst gecontroleerd: 23 december 2026
 URL:https://verotrip.com/nl/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-gb@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Mongolië: visumvrije toegang tot en met 31 december 2027 (Vereni
+ gd Koninkrijk)
+DESCRIPTION:Visumvrij voor toerisme tot 30 dagen\; de vrijstelling is ver
+ lengd tot 31 december 2027 (GOV.UK\, 30 december 2026).\nBetrokken paspoo
+ rten: Verenigd Koninkrijk\nOfficiële bron: https://www.gov.uk/foreign-tr
+ avel-advice/mongolia/entry-requirements\nLaatst gecontroleerd: 23 decembe
+ r 2026
+URL:https://verotrip.com/nl/ne-degisti/#mn-2027-12-31-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-kr@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Mongolië: visumvrije toegang tot en met 31 december 2027 (Zuid-K
+ orea)
+DESCRIPTION:Visumvrij voor toerisme tot 90 dagen\; de vrijstelling is ver
+ lengd tot 31 december 2027 (bekendmaking van de Koreaanse ambassade\, dec
+ ember 2026).\nBetrokken paspoorten: Zuid-Korea\nOfficiële bron: https://
+ ikon.mn/n/3sh9\nLaatst gecontroleerd: 23 december 2026
+URL:https://verotrip.com/nl/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

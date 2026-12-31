@@ -207,31 +207,19 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2026
 DESCRIPTION:Exemption touristique temporaire jusqu’au 31 décembre 2026
-  \; aucune prolongation pour 2027 n’était annoncée au 22 décembre 20
- 26. Séjour de 30 jours maximum.\nPasseports concernés: Australie\, Autr
- iche\, Belgique\, Bulgarie\, Chypre\, Croatie\, Danemark\, Espagne\, Esto
- nie\, Finlande\, France\, Grèce\, Hongrie\, Irlande\, Islande\, Italie\,
-  Lettonie\, Liechtenstein\, Lituanie\, Luxembourg\, Malte\, Monaco\, Norv
- ège\, Nouvelle-Zélande\, Pays-Bas\, Pologne\, Portugal\, Roumanie\, Roy
- aume-Uni\, Slovaquie\, Slovénie\, Suisse\, Suède\, Tchéquie\nSource of
- ficielle: https://www.immigration.gov.mn/articles/537\nDernière vérific
- ation: 23 décembre 2026
+ . Le 30 décembre 2026\, le gouvernement britannique a signalé une prolo
+ ngation jusqu’au 31 décembre 2027 pour les Britanniques \; nous n’av
+ ons pas encore trouvé de confirmation officielle pour ce passeport : ren
+ seignez-vous auprès d’une ambassade de Mongolie avant de partir. Séjo
+ ur de 30 jours maximum.\nPasseports concernés: Australie\, Autriche\, Be
+ lgique\, Bulgarie\, Chypre\, Croatie\, Danemark\, Espagne\, Estonie\, Fin
+ lande\, France\, Grèce\, Hongrie\, Irlande\, Islande\, Italie\, Lettonie
+ \, Liechtenstein\, Lituanie\, Luxembourg\, Malte\, Monaco\, Norvège\, No
+ uvelle-Zélande\, Pays-Bas\, Pologne\, Portugal\, Roumanie\, Slovaquie\, 
+ Slovénie\, Suisse\, Suède\, Tchéquie\nSource officielle: https://www.i
+ mmigration.gov.mn/articles/537\nDernière vérification: 23 décembre 202
+ 6
 URL:https://verotrip.com/fr/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mn-2026-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2026 (Corée 
- du Sud)
-DESCRIPTION:Exemption touristique temporaire jusqu’au 31 décembre 2026
-  \; aucune prolongation pour 2027 n’était annoncée au 22 décembre 20
- 26. Séjour de 90 jours maximum.\nPasseports concernés: Corée du Sud\nS
- ource officielle: https://en.consul.mn/visa/c/83\nDernière vérification
- : 23 décembre 2026
-URL:https://verotrip.com/fr/ne-degisti/#mn-2026-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -582,6 +570,36 @@ DESCRIPTION:Pas de visa. La K-ETA n'est pas exigée jusqu'au 31 décembre
  és: Canada\nSource officielle: https://www.k-eta.go.kr/portal/board/view
  boarddetail.do?bbsSn=332884\nDernière vérification: 23 décembre 2026
 URL:https://verotrip.com/fr/ne-degisti/#kr-2027-12-31-k-ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-gb@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2027 (Royaume
+ -Uni)
+DESCRIPTION:Sans visa pour le tourisme jusqu’à 30 jours \; l’exempti
+ on est prolongée jusqu’au 31 décembre 2027 (GOV.UK\, 30 décembre 202
+ 6).\nPasseports concernés: Royaume-Uni\nSource officielle: https://www.g
+ ov.uk/foreign-travel-advice/mongolia/entry-requirements\nDernière vérif
+ ication: 23 décembre 2026
+URL:https://verotrip.com/fr/ne-degisti/#mn-2027-12-31-v-gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mn-2027-12-31-v-kr@verotrip.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2027 (Corée 
+ du Sud)
+DESCRIPTION:Sans visa pour le tourisme jusqu’à 90 jours \; l’exempti
+ on est prolongée jusqu’au 31 décembre 2027 (annonce de l’ambassade 
+ de Corée\, décembre 2026).\nPasseports concernés: Corée du Sud\nSourc
+ e officielle: https://ikon.mn/n/3sh9\nDernière vérification: 23 décemb
+ re 2026
+URL:https://verotrip.com/fr/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

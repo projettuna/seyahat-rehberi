@@ -59,6 +59,26 @@
    "kontrol": "2026-12-25"
   },
   {
+   "id": "kmo-kinali-fatih-2027",
+   "tur": "gise",
+   "ad": {
+    "tr": "Kuzey Marmara Otoyolu, Kınalı–Fatih",
+    "en": "Northern Marmara Motorway, Kınalı–Fatih"
+   },
+   "arac": {
+    "araba": 320,
+    "moto": 240
+   },
+   "birim": "TRY",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "kaynak": {
+    "ad": "KGM, 2027 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/14-KMOAvrupaKinali-Odayeri.pdf"
+   },
+   "kontrol": "2027-01-01"
+  },
+  {
    "id": "o3-mahmutbey-kinali",
    "tur": "gise",
    "ad": {
@@ -79,6 +99,26 @@
    "kontrol": "2026-12-25"
   },
   {
+   "id": "o3-mahmutbey-kinali-2027",
+   "tur": "gise",
+   "ad": {
+    "tr": "Avrupa Otoyolu (O-3), Mahmutbey–Kınalı",
+    "en": "European Motorway (O-3), Mahmutbey–Kınalı"
+   },
+   "arac": {
+    "araba": 93,
+    "moto": 42
+   },
+   "birim": "TRY",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "kaynak": {
+    "ad": "KGM, 2027 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
+   },
+   "kontrol": "2027-01-01"
+  },
+  {
    "id": "o3-mahmutbey-edirne",
    "tur": "gise",
    "ad": {
@@ -97,6 +137,26 @@
     "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
    },
    "kontrol": "2026-12-25"
+  },
+  {
+   "id": "o3-mahmutbey-edirne-2027",
+   "tur": "gise",
+   "ad": {
+    "tr": "Avrupa Otoyolu (O-3), Mahmutbey–Edirne",
+    "en": "European Motorway (O-3), Mahmutbey–Edirne"
+   },
+   "arac": {
+    "araba": 215,
+    "moto": 88
+   },
+   "birim": "TRY",
+   "bas": "2027-01-01",
+   "bit": "2027-12-31",
+   "kaynak": {
+    "ad": "KGM, 2027 tarifesi",
+    "url": "https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Otoyollar/OtoyolKopruUcret/2026Gecis_Ucret/11-AvrupaOtoyoluMahmutbey-Edirne.pdf"
+   },
+   "kontrol": "2027-01-01"
   }
  ],
  "malzeme": {

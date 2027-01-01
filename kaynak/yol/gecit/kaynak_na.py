@@ -36,7 +36,7 @@ K = {
  'chi': ("Ontario Ferries", "https://www.ontarioferries.com/"),
  'stq': ("Société des traversiers du Québec", "https://www.traversiers.com/en/our-ferries/riviere-du-loup-saint-simeon-ferry"),
  'bib': ("Beaver Island Boat Company", "https://www.bibco.com/?p=283"),
- 'cdotS': ("Colorado DOT", "https://www.codot.gov/travel/winter-driving/seasonalclosures"),
+ 'cdotS': ("Chaffee County", "https://www.chaffeecounty.org/departments/road_bridge/index.php"),
  'iag': ("Société des traversiers du Québec", "https://www.traversiers.com/fr/nos-traverses/traverse-lisle-aux-grues-montmagny/accueil"),
  'bcn': ("Société des traversiers du Québec", "https://www.traversiers.com/en/our-ferries/maritime-service-to-anticosti-island-and-the-lower-north-shore"),
  'nh': ("New Hampshire DOT", "https://dot.nh.gov/news-and-media/hurricane-mountain-road-seasonal-closing"),

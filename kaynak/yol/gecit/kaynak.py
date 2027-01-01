@@ -21,7 +21,7 @@ K = {
  'ct': ("Département du Cantal", "https://www.cantal.fr/vivre-dans-le-cantal/partager-se-divertir/routes-touristiques/"),
  'me': ("Kulturni centar", "https://kacg.me/durmitorski-prsten/"),
  'ro': ("Romania Insider / CNAIR", "https://www.romania-insider.com/romania-closes-transfagarasan-transalpina-oct-2025"),
- 'cz': ("Jizerské hory", "https://www.jizerky.cz/en/aktuality/closure-of-the-smedavska-road"),
+ 'cz': ("Město Desná", "https://mesto-desna.cz/oznameni/silnice-mezi-smedavou-a-sousi-se-v-sobotu-uzavre"),
  **{'no-' + k: ("Nasjonale turistveger", "https://www.nasjonaleturistveger.no/en/routes/" + k) for k in ('sognefjellet', 'valdresflye', 'gaularfjellet', 'geiranger--trollstigen')},
 }
 V = ((11, 11), (4, 6), 0)  # ayı kaynakta yazmayan: aralık–mart kapalı beklenir

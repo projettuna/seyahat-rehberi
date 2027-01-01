@@ -53526,7 +53526,7 @@
  },
  "x-16bc6ac": {
   "durum": "okunamadi",
-  "son_deneme": "2027-01-01T16:56:52.744Z",
+  "son_deneme": "2027-01-01T16:59:42.254Z",
   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://istanbul.mfa.gov.ct.tr/"
  },
  "x-1n3fp8c": {
@@ -53568,5 +53568,12 @@
   "son_okuma": "2027-01-01T16:56:52.744Z",
   "durum": "okundu",
   "uzunluk": 4538
+ },
+ "x-1g0vfkv": {
+  "hash": "7a1535e62e60292aeb8d54adc3c1bbaa7ae1b83edbb2184ec964013f43693e3b",
+  "tarih": "2027-01-01T16:59:42.254Z",
+  "son_okuma": "2027-01-01T16:59:42.254Z",
+  "durum": "okundu",
+  "uzunluk": 5584
  }
 }

@@ -120,7 +120,7 @@ YER = {'DK/storebaelt-2026': dict(p=[[11.0, 55.34]]), 'DK/storebaelt-2027': dict
        'TR/o3-mahmutbey-kinali': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.5, 40.98]], r=.15, tam=300), 'TR/o3-mahmutbey-edirne': dict(p=[[28.75, 41.06], [27.95, 41.09], [27.0, 41.45]], r=.2, tam=300),
        # Egnatia (A2) ana hat gişeleri: hangi iki çıkış arasında oldukları okundu. Selanik gişesi kuzey çevre yolunda, yalnız şehri baştan başa geçen öder
        'GR/mesti': dict(p=[[25.65, 40.98]]), 'GR/iasmos': dict(p=[[25.183, 41.133]]), 'GR/kavala': dict(p=[[24.56, 40.96]], r=.08), 'GR/moustheni': dict(p=[[24.13, 40.85]]), 'GR/asprovalta': dict(p=[[23.7, 40.717]]), 'GR/analipsi': dict(p=[[23.1733, 40.7208]]),
-       'GR/selanik': dict(p=[[22.66, 40.6], [23.17, 40.72]]), 'GR/malgara': dict(p=[[22.66, 40.6]]), 'GR/polymylos': dict(p=[[22.12, 40.4]]), 'GR/siatista': dict(p=[[21.67, 40.27]]), 'GR/malakasi': dict(p=[[21.28, 39.79]]), 'GR/pamvotida': dict(p=[[21.05, 39.72]], r=.08), 'GR/tyria': dict(p=[[20.62, 39.52]]),
+       'GR/selanik': dict(p=[[22.66, 40.6], [23.17, 40.72]]), 'GR/malgara': dict(p=[[22.66, 40.6]]), 'GR/polymylos': dict(p=[[22.12, 40.4]]), 'GR/platanos': dict(p=[[22.54, 40.58]], r=.03), 'GR/siatista': dict(p=[[21.67, 40.27]]), 'GR/malakasi': dict(p=[[21.28, 39.79]]), 'GR/pamvotida': dict(p=[[21.05, 39.72]], r=.08), 'GR/tyria': dict(p=[[20.62, 39.52]]),
        'GR/strymoniko': dict(p=[[23.32, 41.05]]), 'GR/ieropigi': dict(p=[[21.08, 40.6]]),
        'AT/a13-brenner': dict(p=[[11.47, 47.09]]), 'AT/a10-tauern': dict(p=[[13.43, 47.17]]), 'AT/a11-karawanken': dict(p=[[14.02, 46.48]]), 'AT/a9-gleinalm': dict(p=[[15.05, 47.22]]), 'AT/a9-bosruck': dict(p=[[14.33, 47.61]]), 'AT/s16-arlberg': dict(p=[[10.2, 47.13]]),
        # Sırbistan: uçtan uca güzergâh ücretleri; aynı gruptan en uzunu sayılır (sıra önemli)
@@ -155,7 +155,7 @@ VIN_EK = {'HU': dict(u=[[1, 5550], [10, 6900], [30, 11170], [365, 61760]], y=VN[
           'CH': dict(m=[[365, 40]], mk=['ch.ch', 'https://www.ch.ch/en/vehicles-and-traffic/how-to-behave-in-road-traffic/motorway-vignette/', '2026-12-25']),
           'SI': dict(m=[[7, 8], [182, 32], [365, 58.7]], mk=['ADAC: Slovenia', 'https://www.adac.de/fahrzeugwelt/faq/faq-mautportal-en/faq-slovenia', '2026-12-25']),
           'BG': dict(mx=1), 'RO': dict(mx=1), 'CZ': dict(mx=1, mk=['portal.gov.cz', 'https://portal.gov.cz', '2026-12-25']), 'SK': dict(mx=1, mk=['eznamka.sk', 'https://eznamka.sk/en/evignettes/glossary', '2026-12-25'])}
-assert '5.550' in VN['HU']['not']['tr'] and '61.760' in VN['HU']['not']['tr'] and '3,80' in VN['AT']['not']['tr'] and '108,90' in VN['AT']['not']['tr'], 'vinyet.json değişti: VIN_EK yenilenmeli'
+assert VN['HU']['urun'] == [[1, 5630], [10, 6990], [30, 11320], [365, 62560]] and '3,90' in VN['AT']['not']['tr'] and '108,90' in VN['AT']['not']['tr'], 'vinyet.json değişti: VIN_EK yenilenmeli'
 
 # Ülke rehberi olmayan yerler: acil numara ve giriş kuralı burada durur (25.12.2026'da resmî sayfalarından okundu). Sayfa onlara ülke sayfası bağlantısı vermez.
 HEPSI = {'tr': 'Polis, ambulans, itfaiye', 'en': 'Police, ambulance, fire'}

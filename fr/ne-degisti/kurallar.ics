@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:bg-avro-2026-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
 SUMMARY:Bulgarie: la monnaie est désormais l’euro
@@ -21,7 +21,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tr-2026-01-02-bv-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260102
 DTEND;VALUE=DATE:20260103
 SUMMARY:Turquie: entrée sans visa depuis le 2 janvier 2026 (Chine)
@@ -34,7 +34,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:gb-eta-ucret-2026-04@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260408
 DTEND;VALUE=DATE:20260409
 SUMMARY:Royaume-Uni: l’ETA est passée de 16 à 20 livres
@@ -50,7 +50,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ees-2026-04@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260410
 DTEND;VALUE=DATE:20260411
 SUMMARY:Espace Schengen: l’enregistrement des empreintes et de la photo
@@ -66,7 +66,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:jp-vergi-2026-07@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260701
 DTEND;VALUE=DATE:20260702
 SUMMARY:Japon: la taxe de départ est passée de 1 000 à 3 000 yens
@@ -80,7 +80,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:th-30gun-2026-09@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260915
 DTEND;VALUE=DATE:20260916
 SUMMARY:Thaïlande: séjour sans visa ramené à 30 jours
@@ -94,7 +94,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:me-vize-2026-11@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Monténégro: visa désormais exigé pour les citoyens de cinq pa
@@ -113,7 +113,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:us-ebola-2026-11@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261104
 SUMMARY:États-Unis: déclaration de santé exigée avant l’embarquemen
@@ -129,7 +129,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tr-2026-12-07-bx-me@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Turquie: visa exigé depuis le 7 décembre 2026 (Monténégro)
@@ -142,7 +142,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-hainan-2026-12@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Chine: Hainan ouvre l’entrée sans visa à 20 pays de plus
@@ -160,7 +160,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:al-2026-12-31-v-kw@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Albanie: entrée sans visa jusqu’au 31 décembre 2026 (Koweït)
@@ -168,26 +168,26 @@ DESCRIPTION:Les ressortissants koweïtiens peuvent entrer sans visa seule
  ment jusqu'au 31 décembre 2026 \; un visa est exigé à partir du 1er ja
  nvier 2027.\nPasseports concernés: Koweït\nSource officielle: https://e
  n.ata.gov.al/2026/12/18/albania-to-end-visa-free-entry-for-kuwaiti-citize
- ns-from-jan-1-2027/\nDernière vérification: 22 décembre 2026
+ ns-from-jan-1-2027/\nDernière vérification: 1 janvier 2027
 URL:https://verotrip.com/fr/ne-degisti/#al-2026-12-31-v-kw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:al-2026-12-31-v-qa@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Albanie: entrée sans visa jusqu’au 31 décembre 2026 (Qatar)
 DESCRIPTION:Les ressortissants qatariens peuvent entrer sans visa\, uniqu
  ement pour le tourisme\, du 15 avril 2026 au 31 décembre 2026.\nPassepor
  ts concernés: Qatar\nSource officielle: https://punetejashtme.gov.al/en/
- regjimi-i-vizave-per-te-huajt/\nDernière vérification: 6 décembre 2026
+ regjimi-i-vizave-per-te-huajt/\nDernière vérification: 1 janvier 2027
 URL:https://verotrip.com/fr/ne-degisti/#al-2026-12-31-v-qa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:al-2026-12-31-v-sa@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Albanie: entrée sans visa jusqu’au 31 décembre 2026 (Arabie s
@@ -195,36 +195,14 @@ SUMMARY:Albanie: entrée sans visa jusqu’au 31 décembre 2026 (Arabie s
 DESCRIPTION:Les ressortissants saoudiens peuvent entrer sans visa\, uniqu
  ement pour le tourisme\, du 15 avril 2026 au 31 décembre 2026.\nPassepor
  ts concernés: Arabie saoudite\nSource officielle: https://punetejashtme.
- gov.al/en/regjimi-i-vizave-per-te-huajt/\nDernière vérification: 6 déc
- embre 2026
+ gov.al/en/regjimi-i-vizave-per-te-huajt/\nDernière vérification: 1 janv
+ ier 2027
 URL:https://verotrip.com/fr/ne-degisti/#al-2026-12-31-v-sa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mn-2026-12-31-v-at@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2026
-DESCRIPTION:Exemption touristique temporaire jusqu’au 31 décembre 2026
- . Le 30 décembre 2026\, le gouvernement britannique a signalé une prolo
- ngation jusqu’au 31 décembre 2027 pour les Britanniques \; nous n’av
- ons pas encore trouvé de confirmation officielle pour ce passeport : ren
- seignez-vous auprès d’une ambassade de Mongolie avant de partir. Séjo
- ur de 30 jours maximum.\nPasseports concernés: Australie\, Autriche\, Be
- lgique\, Bulgarie\, Chypre\, Croatie\, Danemark\, Espagne\, Estonie\, Fin
- lande\, France\, Grèce\, Hongrie\, Irlande\, Islande\, Italie\, Lettonie
- \, Liechtenstein\, Lituanie\, Luxembourg\, Malte\, Monaco\, Norvège\, No
- uvelle-Zélande\, Pays-Bas\, Pologne\, Portugal\, Roumanie\, Slovaquie\, 
- Slovénie\, Suisse\, Suède\, Tchéquie\nSource officielle: https://www.i
- mmigration.gov.mn/articles/537\nDernière vérification: 23 décembre 202
- 6
-URL:https://verotrip.com/fr/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:my-2026-12-31-v-in@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Malaisie: entrée sans visa jusqu’au 31 décembre 2026 (Inde)
@@ -239,7 +217,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:aw-trip-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Aruba: l’ED Card disparaît\, TRIP Aruba la remplace
@@ -255,7 +233,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mg-ucret-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Madagascar: les frais de visa augmentent : 58 € jusqu’à 15 j
@@ -272,7 +250,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mx-ucret-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Mexique: le droit d’entrée des visiteurs passe à 1 158 pesos
@@ -286,7 +264,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:us-adres-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:États-Unis: les visiteurs restant 30 jours ou plus doivent signa
@@ -301,7 +279,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Ukraine: entrée sans visa jusqu’au 30 janvier 2027 (Royaume-Un
@@ -316,7 +294,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-guangzhou-2027-02@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Chine: les visiteurs sans visa pour Hainan pourront aussi entrer 
@@ -345,7 +323,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-02-02-v-hk@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Azerbaïdjan: entrée sans visa jusqu’au 2 février 2027 (R.A.S
@@ -360,7 +338,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-02-15-v-bh@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Azerbaïdjan: entrée sans visa jusqu’au 15 février 2027
@@ -374,7 +352,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ph-2027-06-30-v-tw@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:Philippines: entrée sans visa jusqu’au 30 juin 2027 (Taïwan)
@@ -387,7 +365,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-07-01-v-jp@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Azerbaïdjan: entrée sans visa jusqu’au 1 juillet 2027 (Corée
@@ -401,7 +379,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:kz-eta-2027-07@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Kazakhstan: l’autorisation de voyage électronique (ETA) devien
@@ -419,7 +397,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tw-2027-07-31-v-bn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:Taïwan: entrée sans visa jusqu’au 31 juillet 2027 (Brunei\, P
@@ -435,7 +413,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-08-01-v-ba@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:Azerbaïdjan: entrée sans visa jusqu’au 1 août 2027 (Bosnie-H
@@ -449,7 +427,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ru-2027-10-15-v-vn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Russie: entrée sans visa jusqu’au 15 octobre 2027 (Viêt Nam)
@@ -465,7 +443,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:by-2027-12-31-v-ad@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Biélorussie: entrée sans visa jusqu’au 31 décembre 2027
@@ -486,7 +464,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:by-2027-12-31-v-lt@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Biélorussie: entrée sans visa jusqu’au 31 décembre 2027 (Let
@@ -503,7 +481,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-parmak-2027-12@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Chine: pas d’empreintes pour les visas de court séjour jusqu
@@ -519,7 +497,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:do-pasaport-2027-12@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:République dominicaine: la règle assouplie sur la validité du 
@@ -542,7 +520,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:kr-2027-12-31-k-at@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Corée du Sud: exemption de K-ETA jusqu’au 31 décembre 2027
@@ -560,7 +538,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:kr-2027-12-31-k-ca@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Corée du Sud: exemption de K-ETA jusqu’au 31 décembre 2027 (C
@@ -574,7 +552,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mn-2027-12-31-v-gb@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2027 (Royaume
@@ -583,13 +561,13 @@ DESCRIPTION:Sans visa pour le tourisme jusqu’à 30 jours \; l’exempti
  on est prolongée jusqu’au 31 décembre 2027 (GOV.UK\, 30 décembre 202
  6).\nPasseports concernés: Royaume-Uni\nSource officielle: https://www.g
  ov.uk/foreign-travel-advice/mongolia/entry-requirements\nDernière vérif
- ication: 23 décembre 2026
+ ication: 1 janvier 2027
 URL:https://verotrip.com/fr/ne-degisti/#mn-2027-12-31-v-gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mn-2027-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2027 (Corée 
@@ -597,14 +575,14 @@ SUMMARY:Mongolie: entrée sans visa jusqu’au 31 décembre 2027 (Corée
 DESCRIPTION:Sans visa pour le tourisme jusqu’à 90 jours \; l’exempti
  on est prolongée jusqu’au 31 décembre 2027 (annonce de l’ambassade 
  de Corée\, décembre 2026).\nPasseports concernés: Corée du Sud\nSourc
- e officielle: https://ikon.mn/n/3sh9\nDernière vérification: 23 décemb
- re 2026
+ e officielle: https://ikon.mn/n/3sh9\nDernière vérification: 1 janvier 
+ 2027
 URL:https://verotrip.com/fr/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ru-2027-12-31-v-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Russie: entrée sans visa jusqu’au 31 décembre 2027 (Chine)
@@ -619,7 +597,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ph-2028-01-15-v-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20280115
 DTEND;VALUE=DATE:20280116
 SUMMARY:Philippines: entrée sans visa jusqu’au 15 janvier 2028 (Chine)
@@ -635,7 +613,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:vn-2028-03-14-v-de@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20280314
 DTEND;VALUE=DATE:20280315
 SUMMARY:Viêt Nam: entrée sans visa jusqu’au 14 mars 2028
@@ -650,7 +628,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:vn-2028-08-14-v-be@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20280814
 DTEND;VALUE=DATE:20280815
 SUMMARY:Viêt Nam: entrée sans visa jusqu’au 14 août 2028
@@ -665,7 +643,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:br-2028-12-31-v-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
 SUMMARY:Brésil: entrée sans visa jusqu’au 31 décembre 2028 (Chine)
@@ -682,7 +660,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-2028-12-31-v-ad@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
 SUMMARY:Chine: entrée sans visa jusqu’au 31 décembre 2028

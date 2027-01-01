@@ -11236,8 +11236,10 @@
   "hash": "54df5880365f44fbc61c52cbb42d1a6de0d22416321c56ef5012042f8ef594b4",
   "tarih": "2026-12-22T11:53:07.811Z",
   "son_okuma": "2026-12-22T11:53:07.811Z",
-  "durum": "okundu",
-  "uzunluk": 923
+  "durum": "okunamadi",
+  "uzunluk": 923,
+  "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://www.cbcg.me/en/public-relations/information/working-days",
+  "son_deneme": "2027-01-01T17:25:58.712Z"
  },
  "x-l2z17l": {
   "durum": "okunamadi",
@@ -37558,7 +37560,7 @@
   "durum": "okunamadi",
   "uzunluk": 7840,
   "neden": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://mosteirojeronimos.torrebelem.gov.pt/visitar",
-  "son_deneme": "2027-01-01T16:53:47.090Z"
+  "son_deneme": "2027-01-01T17:25:58.712Z"
  },
  "x-agn86g": {
   "hash": "95152d735adc9ae2574c65da762ae8aebbbe57751fc184b497efd0b8a427054e",
@@ -45461,11 +45463,11 @@
   "uzunluk": 3050
  },
  "x-1rh0fge": {
-  "hash": "5fc0f06590df6e0d6f7e95e4b5050d4c7f50767c4deac2ab7b401042a482eea4",
-  "tarih": "2027-01-01T04:20:15.417Z",
-  "son_okuma": "2027-01-01T04:20:15.417Z",
+  "hash": "531654d7183817169428d6061d731c67fae816a9622ce772d0ed96ae31e40e79",
+  "tarih": "2027-01-01T17:25:58.712Z",
+  "son_okuma": "2027-01-01T17:25:58.712Z",
   "durum": "okundu",
-  "uzunluk": 2258
+  "uzunluk": 2261
  },
  "x-1794hbv": {
   "hash": "81de413fc0fdc3ca4590a9870ef3bad285b6e553d033fc02dfdc9f906c63a336",
@@ -48140,7 +48142,7 @@
   "durum": "okunamadi",
   "uzunluk": 42354,
   "neden": "Error: page.goto: net::ERR_CONNECTION_RESET at https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yo",
-  "son_deneme": "2027-01-01T16:53:47.090Z"
+  "son_deneme": "2027-01-01T17:25:58.712Z"
  },
  "x-1r0kmjp": {
   "durum": "okunamadi",
@@ -53425,7 +53427,7 @@
  },
  "x-12237h2": {
   "durum": "okunamadi",
-  "son_deneme": "2027-01-01T16:53:47.090Z",
+  "son_deneme": "2027-01-01T17:25:58.712Z",
   "neden": "Error: page.goto: net::ERR_CONNECTION_RESET at https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/hudut-kapilari/k"
  },
  "x-1qppzns": {
@@ -53575,5 +53577,12 @@
   "son_okuma": "2027-01-01T16:59:42.254Z",
   "durum": "okundu",
   "uzunluk": 5584
+ },
+ "x-pqcptd": {
+  "hash": "19c5a67e2ee3f3883f837663ace8209489897e1c6a6182aeef5ab5c00ec5e095",
+  "tarih": "2027-01-01T17:25:58.712Z",
+  "son_okuma": "2027-01-01T17:25:58.712Z",
+  "durum": "okundu",
+  "uzunluk": 10689
  }
 }

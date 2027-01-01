@@ -1275,7 +1275,7 @@ AO,BW,visa_free,,,,,BW,2026-12-22
 AO,BY,visa_required,,,,,BY,2026-12-22
 AO,BZ,visa_required,,,,,BZ,2026-12-22
 AO,CA,visa_required,,,,,CA,2026-11-29
-AO,CG,electronic_authorisation,,,,,CG,2027-01-01
+AO,CG,visa_required,,,,,CG,2027-01-01
 AO,CH,visa_required,,,,,schengen,2026-12-24
 AO,CI,e_visa,,,,,CI,2026-12-22
 AO,CK,visa_free,31,,,,CK,2026-12-23
@@ -3061,7 +3061,6 @@ BF,BW,e_visa,,,,,BW,2026-12-22
 BF,BY,visa_required,,,,,BY,2026-12-22
 BF,BZ,visa_required,,,,,BZ,2026-12-22
 BF,CA,visa_required,,,,,CA,2026-11-29
-BF,CG,electronic_authorisation,,,,,CG,2027-01-01
 BF,CH,visa_required,,,,,schengen,2026-12-24
 BF,CI,visa_free,,,,,CI,2026-12-22
 BF,CK,visa_free,31,,,,CK,2026-12-23
@@ -3658,7 +3657,7 @@ BI,BW,e_visa,,,,,BW,2026-12-22
 BI,BY,visa_required,,,,,BY,2026-12-22
 BI,BZ,visa_required,,,,,BZ,2026-12-22
 BI,CA,visa_required,,,,,CA,2026-11-29
-BI,CG,electronic_authorisation,,,,,CG,2027-01-01
+BI,CG,visa_required,,,,,CG,2027-01-01
 BI,CH,visa_required,,,,,schengen,2026-12-24
 BI,CI,e_visa,,,,,CI,2026-12-22
 BI,CK,visa_free,31,,,,CK,2026-12-23
@@ -3855,7 +3854,6 @@ BJ,BW,e_visa,,,,,BW,2026-12-22
 BJ,BY,visa_required,,,,,BY,2026-12-22
 BJ,BZ,visa_required,,,,,BZ,2026-12-22
 BJ,CA,visa_required,,,,,CA,2026-11-29
-BJ,CG,electronic_authorisation,,,,,CG,2027-01-01
 BJ,CH,visa_required,,,,,schengen,2026-12-24
 BJ,CI,visa_free,,,,,CI,2026-12-22
 BJ,CK,visa_free,31,,,,CK,2026-12-23
@@ -5122,7 +5120,7 @@ BW,BT,e_visa,,,,,BT,2026-12-22
 BW,BY,visa_required,,,,,BY,2026-12-22
 BW,BZ,visa_free,,,,,BZ,2026-12-22
 BW,CA,visa_required,,,,,CA,2026-11-29
-BW,CG,electronic_authorisation,,,,,CG,2027-01-01
+BW,CG,visa_required,,,,,CG,2027-01-01
 BW,CH,visa_required,,,,,schengen,2026-12-24
 BW,CI,e_visa,,,,,CI,2026-12-22
 BW,CK,visa_free,31,,,,CK,2026-12-23
@@ -5929,7 +5927,7 @@ CD,BW,e_visa,,,,,BW,2026-12-22
 CD,BY,visa_required,,,,,BY,2026-12-22
 CD,BZ,visa_required,,,,,BZ,2026-12-22
 CD,CA,visa_required,,,,,CA,2026-11-29
-CD,CG,electronic_authorisation,,,,,CG,2027-01-01
+CD,CG,visa_required,,,,,CG,2027-01-01
 CD,CH,visa_required,,,,,schengen,2026-12-24
 CD,CI,e_visa,,,,,CI,2026-12-22
 CD,CK,visa_free,31,,,,CK,2026-12-23
@@ -6720,7 +6718,6 @@ CI,BW,e_visa,,,,,BW,2026-12-22
 CI,BY,visa_required,,,,,BY,2026-12-22
 CI,BZ,visa_required,,,,,BZ,2026-12-22
 CI,CA,visa_required,,,,,CA,2026-11-29
-CI,CG,electronic_authorisation,,,,,CG,2027-01-01
 CI,CH,visa_required,,,,,schengen,2026-12-24
 CI,CK,visa_free,31,,,,CK,2026-12-23
 CI,CL,visa_required,,,,,CL,2026-12-22
@@ -8101,7 +8098,7 @@ CV,BW,e_visa,,,,,BW,2026-12-22
 CV,BY,visa_required,,,,,BY,2026-12-22
 CV,BZ,visa_required,,,,,BZ,2026-12-22
 CV,CA,visa_required,,,,,CA,2026-11-29
-CV,CG,electronic_authorisation,,,,,CG,2027-01-01
+CV,CG,visa_required,,,,,CG,2027-01-01
 CV,CH,visa_required,,,,,schengen,2026-12-24
 CV,CI,visa_free,,,,,CI,2026-12-22
 CV,CK,visa_free,31,,,,CK,2026-12-23
@@ -8912,7 +8909,7 @@ DJ,BW,e_visa,,,,,BW,2026-12-22
 DJ,BY,visa_required,,,,,BY,2026-12-22
 DJ,BZ,visa_required,,,,,BZ,2026-12-22
 DJ,CA,visa_required,,,,,CA,2026-11-29
-DJ,CG,electronic_authorisation,,,,,CG,2027-01-01
+DJ,CG,visa_required,,,,,CG,2027-01-01
 DJ,CH,visa_required,,,,,schengen,2026-12-24
 DJ,CI,e_visa,,,,,CI,2026-12-22
 DJ,CK,visa_free,31,,,,CK,2026-12-23
@@ -9711,7 +9708,7 @@ DZ,BW,e_visa,,,,,BW,2026-12-22
 DZ,BY,visa_required,,,,,BY,2026-12-22
 DZ,BZ,visa_required,,,,,BZ,2026-12-22
 DZ,CA,visa_required,,,,,CA,2026-11-29
-DZ,CG,electronic_authorisation,,,,,CG,2027-01-01
+DZ,CG,visa_required,,,,,CG,2027-01-01
 DZ,CH,visa_required,,,,,schengen,2026-12-24
 DZ,CI,e_visa,,,,,CI,2026-12-22
 DZ,CK,visa_free,31,,,,CK,2026-12-23
@@ -10313,7 +10310,7 @@ EG,BW,e_visa,,,,,BW,2026-12-22
 EG,BY,visa_required,,,,,BY,2026-12-22
 EG,BZ,visa_required,,,,,BZ,2026-12-22
 EG,CA,visa_required,,,,,CA,2026-11-29
-EG,CG,electronic_authorisation,,,,,CG,2027-01-01
+EG,CG,visa_required,,,,,CG,2027-01-01
 EG,CH,visa_required,,,,,schengen,2026-12-24
 EG,CI,e_visa,,,,,CI,2026-12-22
 EG,CK,visa_free,31,,,,CK,2026-12-23
@@ -10508,7 +10505,7 @@ ER,BW,e_visa,,,,,BW,2026-12-22
 ER,BY,visa_required,,,,,BY,2026-12-22
 ER,BZ,visa_required,,,,,BZ,2026-12-22
 ER,CA,visa_required,,,,,CA,2026-11-29
-ER,CG,electronic_authorisation,,,,,CG,2027-01-01
+ER,CG,visa_required,,,,,CG,2027-01-01
 ER,CH,visa_required,,,,,schengen,2026-12-24
 ER,CI,e_visa,,,,,CI,2026-12-22
 ER,CK,visa_free,31,,,,CK,2026-12-23
@@ -10915,7 +10912,7 @@ ET,BW,e_visa,,,,,BW,2026-12-22
 ET,BY,visa_required,,,,,BY,2026-12-22
 ET,BZ,visa_required,,,,,BZ,2026-12-22
 ET,CA,visa_required,,,,,CA,2026-11-29
-ET,CG,electronic_authorisation,,,,,CG,2027-01-01
+ET,CG,visa_required,,,,,CG,2027-01-01
 ET,CH,visa_required,,,,,schengen,2026-12-24
 ET,CI,e_visa,,,,,CI,2026-12-22
 ET,CK,visa_free,31,,,,CK,2026-12-23
@@ -12776,7 +12773,7 @@ GH,BW,e_visa,,,,,BW,2026-12-22
 GH,BY,visa_required,,,,,BY,2026-12-22
 GH,BZ,visa_free,,,,,BZ,2026-12-22
 GH,CA,visa_required,,,,,CA,2026-11-29
-GH,CG,electronic_authorisation,,,,,CG,2027-01-01
+GH,CG,visa_required,,,,,CG,2027-01-01
 GH,CH,visa_required,,,,,schengen,2026-12-24
 GH,CI,visa_free,,,,,CI,2026-12-22
 GH,CK,visa_free,31,,,,CK,2026-12-23
@@ -13039,7 +13036,7 @@ GM,BW,visa_free,,,,,BW,2026-12-22
 GM,BY,visa_required,,,,,BY,2026-12-22
 GM,BZ,visa_free,,,,,BZ,2026-12-22
 GM,CA,visa_required,,,,,CA,2026-11-29
-GM,CG,electronic_authorisation,,,,,CG,2027-01-01
+GM,CG,visa_required,,,,,CG,2027-01-01
 GM,CH,visa_required,,,,,schengen,2026-12-24
 GM,CI,visa_free,,,,,CI,2026-12-22
 GM,CK,visa_free,31,,,,CK,2026-12-23
@@ -13238,7 +13235,7 @@ GN,BW,e_visa,,,,,BW,2026-12-22
 GN,BY,visa_required,,,,,BY,2026-12-22
 GN,BZ,visa_required,,,,,BZ,2026-12-22
 GN,CA,visa_required,,,,,CA,2026-11-29
-GN,CG,electronic_authorisation,,,,,CG,2027-01-01
+GN,CG,visa_required,,,,,CG,2027-01-01
 GN,CH,visa_required,,,,,schengen,2026-12-24
 GN,CK,visa_free,31,,,,CK,2026-12-23
 GN,CL,visa_required,,,,,CL,2026-12-22
@@ -14026,7 +14023,7 @@ GW,BW,e_visa,,,,,BW,2026-12-22
 GW,BY,visa_required,,,,,BY,2026-12-22
 GW,BZ,visa_required,,,,,BZ,2026-12-22
 GW,CA,visa_required,,,,,CA,2026-11-29
-GW,CG,electronic_authorisation,,,,,CG,2027-01-01
+GW,CG,visa_required,,,,,CG,2027-01-01
 GW,CH,visa_required,,,,,schengen,2026-12-24
 GW,CI,visa_free,,,,,CI,2026-12-22
 GW,CK,visa_free,31,,,,CK,2026-12-23
@@ -17512,7 +17509,7 @@ KE,BW,visa_free,,,,,BW,2026-12-22
 KE,BY,visa_required,,,,,BY,2026-12-22
 KE,BZ,visa_required,,,,,BZ,2026-12-22
 KE,CA,visa_required,,,,,CA,2026-11-29
-KE,CG,electronic_authorisation,,,,,CG,2027-01-01
+KE,CG,visa_required,,,,,CG,2027-01-01
 KE,CH,visa_required,,,,,schengen,2026-12-24
 KE,CI,e_visa,,,,,CI,2026-12-22
 KE,CK,visa_free,31,,,,CK,2026-12-23
@@ -18306,7 +18303,7 @@ KM,BW,e_visa,,,,,BW,2026-12-22
 KM,BY,visa_required,,,,,BY,2026-12-22
 KM,BZ,visa_required,,,,,BZ,2026-12-22
 KM,CA,visa_required,,,,,CA,2026-11-29
-KM,CG,electronic_authorisation,,,,,CG,2027-01-01
+KM,CG,visa_required,,,,,CG,2027-01-01
 KM,CH,visa_required,,,,,schengen,2026-12-24
 KM,CI,e_visa,,,,,CI,2026-12-22
 KM,CK,visa_free,31,,,,CK,2026-12-23
@@ -20549,7 +20546,7 @@ LR,BW,e_visa,,,,,BW,2026-12-22
 LR,BY,visa_required,,,,,BY,2026-12-22
 LR,BZ,visa_required,,,,,BZ,2026-12-22
 LR,CA,visa_required,,,,,CA,2026-11-29
-LR,CG,electronic_authorisation,,,,,CG,2027-01-01
+LR,CG,visa_required,,,,,CG,2027-01-01
 LR,CH,visa_required,,,,,schengen,2026-12-24
 LR,CI,visa_free,,,,,CI,2026-12-22
 LR,CK,visa_free,31,,,,CK,2026-12-23
@@ -20747,7 +20744,7 @@ LS,BW,visa_free,,,,,BW,2026-12-22
 LS,BY,visa_required,,,,,BY,2026-12-22
 LS,BZ,visa_free,,,,,BZ,2026-12-22
 LS,CA,visa_required,,,,,CA,2026-11-29
-LS,CG,electronic_authorisation,,,,,CG,2027-01-01
+LS,CG,visa_required,,,,,CG,2027-01-01
 LS,CH,visa_required,,,,,schengen,2026-12-24
 LS,CI,e_visa,,,,,CI,2026-12-22
 LS,CK,visa_free,31,,,,CK,2026-12-23
@@ -21543,7 +21540,7 @@ LY,BW,e_visa,,,,,BW,2026-12-22
 LY,BY,visa_required,,,,,BY,2026-12-22
 LY,BZ,visa_required,,,,,BZ,2026-12-22
 LY,CA,visa_required,,,,,CA,2026-11-29
-LY,CG,electronic_authorisation,,,,,CG,2027-01-01
+LY,CG,visa_required,,,,,CG,2027-01-01
 LY,CH,visa_required,,,,,schengen,2026-12-24
 LY,CI,e_visa,,,,,CI,2026-12-22
 LY,CK,visa_free,31,,,,CK,2026-12-23
@@ -21734,7 +21731,6 @@ MA,BW,e_visa,,,,,BW,2026-12-22
 MA,BY,visa_required,,,,,BY,2026-12-22
 MA,BZ,visa_free,30,,,,BZ,2026-12-22
 MA,CA,visa_required,,,,,CA,2026-11-29
-MA,CG,electronic_authorisation,,,,,CG,2027-01-01
 MA,CH,visa_required,,,,,schengen,2026-12-24
 MA,CI,visa_free,,,,,CI,2026-12-22
 MA,CK,visa_free,31,,,,CK,2026-12-23
@@ -22517,7 +22513,7 @@ MG,BW,e_visa,,,,,BW,2026-12-22
 MG,BY,visa_required,,,,,BY,2026-12-22
 MG,BZ,visa_required,,,,,BZ,2026-12-22
 MG,CA,visa_required,,,,,CA,2026-11-29
-MG,CG,electronic_authorisation,,,,,CG,2027-01-01
+MG,CG,visa_required,,,,,CG,2027-01-01
 MG,CH,visa_required,,,,,schengen,2026-12-24
 MG,CI,e_visa,,,,,CI,2026-12-22
 MG,CK,visa_free,31,,,,CK,2026-12-23
@@ -23110,7 +23106,7 @@ ML,BW,e_visa,,,,,BW,2026-12-22
 ML,BY,visa_required,,,,,BY,2026-12-22
 ML,BZ,visa_required,,,,,BZ,2026-12-22
 ML,CA,visa_required,,,,,CA,2026-11-29
-ML,CG,electronic_authorisation,,,,,CG,2027-01-01
+ML,CG,visa_required,,,,,CG,2027-01-01
 ML,CH,visa_required,,,,,schengen,2026-12-24
 ML,CI,visa_free,,,,,CI,2026-12-22
 ML,CK,visa_free,31,,,,CK,2026-12-23
@@ -23977,7 +23973,6 @@ MR,BW,e_visa,,,,,BW,2026-12-22
 MR,BY,visa_required,,,,,BY,2026-12-22
 MR,BZ,visa_required,,,,,BZ,2026-12-22
 MR,CA,visa_required,,,,,CA,2026-11-29
-MR,CG,electronic_authorisation,,,,,CG,2027-01-01
 MR,CH,visa_required,,,,,schengen,2026-12-24
 MR,CI,visa_free,,,,,CI,2026-12-22
 MR,CK,visa_free,31,,,,CK,2026-12-23
@@ -24445,7 +24440,7 @@ MU,BW,visa_free,,,,,BW,2026-12-22
 MU,BY,visa_required,,,,,BY,2026-12-22
 MU,BZ,visa_free,,,,,BZ,2026-12-22
 MU,CA,visa_required,,,,,CA,2026-11-29
-MU,CG,electronic_authorisation,,,,,CG,2027-01-01
+MU,CG,visa_required,,,,,CG,2027-01-01
 MU,CH,visa_free,90,180,,,schengen,2026-12-24
 MU,CI,e_visa,,,,,CI,2026-12-22
 MU,CK,visa_free,31,,,,CK,2026-12-23
@@ -24833,7 +24828,7 @@ MW,BW,visa_free,,,,,BW,2026-12-22
 MW,BY,visa_required,,,,,BY,2026-12-22
 MW,BZ,visa_free,,,,,BZ,2026-12-22
 MW,CA,visa_required,,,,,CA,2026-11-29
-MW,CG,electronic_authorisation,,,,,CG,2027-01-01
+MW,CG,visa_required,,,,,CG,2027-01-01
 MW,CH,visa_required,,,,,schengen,2026-12-24
 MW,CI,e_visa,,,,,CI,2026-12-22
 MW,CK,visa_free,31,,,,CK,2026-12-23
@@ -25427,7 +25422,7 @@ MZ,BW,visa_free,,,,,BW,2026-12-22
 MZ,BY,visa_required,,,,,BY,2026-12-22
 MZ,BZ,visa_required,,,,,BZ,2026-12-22
 MZ,CA,visa_required,,,,,CA,2026-11-29
-MZ,CG,electronic_authorisation,,,,,CG,2027-01-01
+MZ,CG,visa_required,,,,,CG,2027-01-01
 MZ,CH,visa_required,,,,,schengen,2026-12-24
 MZ,CI,e_visa,,,,,CI,2026-12-22
 MZ,CK,visa_free,31,,,,CK,2026-12-23
@@ -25624,7 +25619,7 @@ NA,BW,visa_free,,,,,BW,2026-12-22
 NA,BY,visa_required,,,,,BY,2026-12-22
 NA,BZ,visa_free,,,,,BZ,2026-12-22
 NA,CA,visa_required,,,,,CA,2026-11-29
-NA,CG,electronic_authorisation,,,,,CG,2027-01-01
+NA,CG,visa_required,,,,,CG,2027-01-01
 NA,CH,visa_required,,,,,schengen,2026-12-24
 NA,CI,e_visa,,,,,CI,2026-12-22
 NA,CK,visa_free,31,,,,CK,2026-12-23
@@ -25821,7 +25816,6 @@ NE,BW,e_visa,,,,,BW,2026-12-22
 NE,BY,visa_required,,,,,BY,2026-12-22
 NE,BZ,visa_required,,,,,BZ,2026-12-22
 NE,CA,visa_required,,,,,CA,2026-11-29
-NE,CG,electronic_authorisation,,,,,CG,2027-01-01
 NE,CH,visa_required,,,,,schengen,2026-12-24
 NE,CI,visa_free,,,,,CI,2026-12-22
 NE,CK,visa_free,31,,,,CK,2026-12-23
@@ -26015,7 +26009,7 @@ NG,BW,e_visa,,,,,BW,2026-12-22
 NG,BY,visa_required,,,,,BY,2026-12-22
 NG,BZ,visa_required,,,,,BZ,2026-12-22
 NG,CA,visa_required,,,,,CA,2026-11-29
-NG,CG,electronic_authorisation,,,,,CG,2027-01-01
+NG,CG,visa_required,,,,,CG,2027-01-01
 NG,CH,visa_required,,,,,schengen,2026-12-24
 NG,CI,visa_free,,,,,CI,2026-12-22
 NG,CK,visa_free,31,,,,CK,2026-12-23
@@ -30414,7 +30408,6 @@ RW,BW,e_visa,,,,,BW,2026-12-22
 RW,BY,visa_required,,,,,BY,2026-12-22
 RW,BZ,visa_required,,,,,BZ,2026-12-22
 RW,CA,visa_required,,,,,CA,2026-11-29
-RW,CG,electronic_authorisation,,,,,CG,2027-01-01
 RW,CH,visa_required,,,,,schengen,2026-12-24
 RW,CK,visa_free,31,,,,CK,2026-12-23
 RW,CL,visa_required,,,,,CL,2026-12-22
@@ -31000,7 +30993,7 @@ SC,BW,visa_free,,,,,BW,2026-12-22
 SC,BY,visa_free,30,,,,BY,2026-12-22
 SC,BZ,visa_free,,,,,BZ,2026-12-22
 SC,CA,visa_required,,,,,CA,2026-11-29
-SC,CG,electronic_authorisation,,,,,CG,2027-01-01
+SC,CG,visa_required,,,,,CG,2027-01-01
 SC,CH,visa_free,90,180,,,schengen,2026-12-24
 SC,CI,visa_free,,,,,CI,2026-12-22
 SC,CK,visa_free,31,,,,CK,2026-12-23
@@ -31195,7 +31188,7 @@ SD,BW,e_visa,,,,,BW,2026-12-22
 SD,BY,visa_required,,,,,BY,2026-12-22
 SD,BZ,visa_required,,,,,BZ,2026-12-22
 SD,CA,visa_required,,,,,CA,2026-11-29
-SD,CG,electronic_authorisation,,,,,CG,2027-01-01
+SD,CG,visa_required,,,,,CG,2027-01-01
 SD,CH,visa_required,,,,,schengen,2026-12-24
 SD,CI,e_visa,,,,,CI,2026-12-22
 SD,CK,visa_free,31,,,,CK,2026-12-23
@@ -32253,7 +32246,7 @@ SL,BW,visa_free,,,,,BW,2026-12-22
 SL,BY,visa_required,,,,,BY,2026-12-22
 SL,BZ,visa_free,,,,,BZ,2026-12-22
 SL,CA,visa_required,,,,,CA,2026-11-29
-SL,CG,electronic_authorisation,,,,,CG,2027-01-01
+SL,CG,visa_required,,,,,CG,2027-01-01
 SL,CH,visa_required,,,,,schengen,2026-12-24
 SL,CI,visa_free,,,,,CI,2026-12-22
 SL,CK,visa_free,31,,,,CK,2026-12-23
@@ -32648,7 +32641,6 @@ SN,BW,e_visa,,,,,BW,2026-12-22
 SN,BY,visa_required,,,,,BY,2026-12-22
 SN,BZ,visa_required,,,,,BZ,2026-12-22
 SN,CA,visa_required,,,,,CA,2026-11-29
-SN,CG,electronic_authorisation,,,,,CG,2027-01-01
 SN,CH,visa_required,,,,,schengen,2026-12-24
 SN,CI,visa_free,,,,,CI,2026-12-22
 SN,CK,visa_free,31,,,,CK,2026-12-23
@@ -32846,7 +32838,7 @@ SO,BW,e_visa,,,,,BW,2026-12-22
 SO,BY,visa_required,,,,,BY,2026-12-22
 SO,BZ,visa_required,,,,,BZ,2026-12-22
 SO,CA,visa_required,,,,,CA,2026-11-29
-SO,CG,electronic_authorisation,,,,,CG,2027-01-01
+SO,CG,visa_required,,,,,CG,2027-01-01
 SO,CH,visa_required,,,,,schengen,2026-12-24
 SO,CI,e_visa,,,,,CI,2026-12-22
 SO,CK,visa_free,31,,,,CK,2026-12-23
@@ -33229,7 +33221,7 @@ SS,BR,visa_required,,,,,BR,2026-12-06
 SS,BT,e_visa,,,,,BT,2026-12-22
 SS,BY,visa_required,,,,,BY,2026-12-22
 SS,CA,visa_required,,,,,CA,2026-11-29
-SS,CG,electronic_authorisation,,,,,CG,2027-01-01
+SS,CG,visa_required,,,,,CG,2027-01-01
 SS,CH,visa_required,,,,,schengen,2026-12-24
 SS,CI,e_visa,,,,,CI,2026-12-22
 SS,CK,visa_free,31,,,,CK,2026-12-23
@@ -33414,7 +33406,7 @@ ST,BW,e_visa,,,,,BW,2026-12-22
 ST,BY,visa_required,,,,,BY,2026-12-22
 ST,BZ,visa_required,,,,,BZ,2026-12-22
 ST,CA,visa_required,,,,,CA,2026-11-29
-ST,CG,electronic_authorisation,,,,,CG,2027-01-01
+ST,CG,visa_required,,,,,CG,2027-01-01
 ST,CH,visa_required,,,,,schengen,2026-12-24
 ST,CI,e_visa,,,,,CI,2026-12-22
 ST,CK,visa_free,31,,,,CK,2026-12-23
@@ -34001,7 +33993,7 @@ SZ,BT,e_visa,,,,,BT,2026-12-22
 SZ,BY,visa_required,,,,,BY,2026-12-22
 SZ,BZ,visa_free,,,,,BZ,2026-12-22
 SZ,CA,visa_required,,,,,CA,2026-11-29
-SZ,CG,electronic_authorisation,,,,,CG,2027-01-01
+SZ,CG,visa_required,,,,,CG,2027-01-01
 SZ,CH,visa_required,,,,,schengen,2026-12-24
 SZ,CI,e_visa,,,,,CI,2026-12-22
 SZ,CK,visa_free,31,,,,CK,2026-12-23
@@ -34468,7 +34460,6 @@ TG,BW,e_visa,,,,,BW,2026-12-22
 TG,BY,visa_required,,,,,BY,2026-12-22
 TG,BZ,visa_required,,,,,BZ,2026-12-22
 TG,CA,visa_required,,,,,CA,2026-11-29
-TG,CG,electronic_authorisation,,,,,CG,2027-01-01
 TG,CH,visa_required,,,,,schengen,2026-12-24
 TG,CI,visa_free,,,,,CI,2026-12-22
 TG,CK,visa_free,31,,,,CK,2026-12-23
@@ -35455,7 +35446,7 @@ TN,BW,e_visa,,,,,BW,2026-12-22
 TN,BY,visa_required,,,,,BY,2026-12-22
 TN,BZ,visa_free,,,,,BZ,2026-12-22
 TN,CA,visa_required,,,,,CA,2026-11-29
-TN,CG,electronic_authorisation,,,,,CG,2027-01-01
+TN,CG,visa_required,,,,,CG,2027-01-01
 TN,CH,visa_required,,,,,schengen,2026-12-24
 TN,CI,visa_free,,,,,CI,2026-12-22
 TN,CK,visa_free,31,,,,CK,2026-12-23
@@ -36623,7 +36614,7 @@ TZ,BW,visa_free,,,,,BW,2026-12-22
 TZ,BY,visa_required,,,,,BY,2026-12-22
 TZ,BZ,visa_free,,,,,BZ,2026-12-22
 TZ,CA,visa_required,,,,,CA,2026-11-29
-TZ,CG,electronic_authorisation,,,,,CG,2027-01-01
+TZ,CG,visa_required,,,,,CG,2027-01-01
 TZ,CH,visa_required,,,,,schengen,2026-12-24
 TZ,CI,e_visa,,,,,CI,2026-12-22
 TZ,CK,visa_free,31,,,,CK,2026-12-23
@@ -37021,7 +37012,7 @@ UG,BW,visa_free,,,,,BW,2026-12-22
 UG,BY,visa_required,,,,,BY,2026-12-22
 UG,BZ,visa_free,,,,,BZ,2026-12-22
 UG,CA,visa_required,,,,,CA,2026-11-29
-UG,CG,electronic_authorisation,,,,,CG,2027-01-01
+UG,CG,visa_required,,,,,CG,2027-01-01
 UG,CH,visa_required,,,,,schengen,2026-12-24
 UG,CI,e_visa,,,,,CI,2026-12-22
 UG,CK,visa_free,31,,,,CK,2026-12-23
@@ -39343,7 +39334,7 @@ ZA,BW,visa_free,,,,,BW,2026-12-22
 ZA,BY,visa_required,,,,,BY,2026-12-22
 ZA,BZ,visa_free,,,,,BZ,2026-12-22
 ZA,CA,visa_required,,,,,CA,2026-11-29
-ZA,CG,electronic_authorisation,,,,,CG,2027-01-01
+ZA,CG,visa_required,,,,,CG,2027-01-01
 ZA,CH,visa_required,,,,,schengen,2026-12-24
 ZA,CI,e_visa,,,,,CI,2026-12-22
 ZA,CK,visa_free,31,,,,CK,2026-12-23
@@ -39538,7 +39529,7 @@ ZM,BW,visa_free,,,,,BW,2026-12-22
 ZM,BY,visa_required,,,,,BY,2026-12-22
 ZM,BZ,visa_free,,,,,BZ,2026-12-22
 ZM,CA,visa_required,,,,,CA,2026-11-29
-ZM,CG,electronic_authorisation,,,,,CG,2027-01-01
+ZM,CG,visa_required,,,,,CG,2027-01-01
 ZM,CH,visa_required,,,,,schengen,2026-12-24
 ZM,CI,e_visa,,,,,CI,2026-12-22
 ZM,CK,visa_free,31,,,,CK,2026-12-23
@@ -39736,7 +39727,7 @@ ZW,BW,visa_free,,,,,BW,2026-12-22
 ZW,BY,visa_required,,,,,BY,2026-12-22
 ZW,BZ,visa_required,,,,,BZ,2026-12-22
 ZW,CA,visa_required,,,,,CA,2026-11-29
-ZW,CG,electronic_authorisation,,,,,CG,2027-01-01
+ZW,CG,visa_required,,,,,CG,2027-01-01
 ZW,CH,visa_required,,,,,schengen,2026-12-24
 ZW,CI,e_visa,,,,,CI,2026-12-22
 ZW,CK,visa_free,31,,,,CK,2026-12-23

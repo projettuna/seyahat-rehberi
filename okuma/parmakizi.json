@@ -17286,7 +17286,7 @@
   "durum": "okunamadi",
   "uzunluk": 16035,
   "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://goa-tourism.com/church/basilica-of-bom-jesus/",
-  "son_deneme": "2027-01-01T04:20:15.417Z"
+  "son_deneme": "2027-01-01T16:56:52.744Z"
  },
  "x-1sc8ocy": {
   "hash": "3ef895b373bbdd51dd6a8cd2e1c5556cff93dfdd461046d7c78daa717dee3733",
@@ -49708,7 +49708,7 @@
  },
  "x-unnw2i": {
   "durum": "okunamadi",
-  "son_deneme": "2027-01-01T04:20:15.417Z",
+  "son_deneme": "2027-01-01T16:56:52.744Z",
   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://astikoktel.gr/dromologia/"
  },
  "x-1vgpc5w": {
@@ -53523,5 +53523,50 @@
   "son_okuma": "2027-01-01T16:53:47.090Z",
   "durum": "okundu",
   "uzunluk": 10225
+ },
+ "x-16bc6ac": {
+  "durum": "okunamadi",
+  "son_deneme": "2027-01-01T16:56:52.744Z",
+  "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://istanbul.mfa.gov.ct.tr/"
+ },
+ "x-1n3fp8c": {
+  "hash": "e7cd69e7002e0d27a49f8a7b33099cb39d54f0f22e39cff5128188db8aabeda3",
+  "tarih": "2027-01-01T16:56:52.744Z",
+  "son_okuma": "2027-01-01T16:56:52.744Z",
+  "durum": "okundu",
+  "uzunluk": 6792
+ },
+ "x-1vobi8p": {
+  "durum": "okunamadi",
+  "son_deneme": "2027-01-01T16:56:52.744Z",
+  "neden": "HTTP 404"
+ },
+ "x-1eiw81p": {
+  "hash": "b4ecc8b39255b1efbbd8b0e51dbfac7cf3fa36535fd8fcc931972512d36e26c2",
+  "tarih": "2027-01-01T16:56:52.744Z",
+  "son_okuma": "2027-01-01T16:56:52.744Z",
+  "durum": "okundu",
+  "uzunluk": 1270
+ },
+ "x-1ufrfqg": {
+  "hash": "3a7c9dc0398f49c2a71bf4921ca42b166f69d78c2d6188a055ab8e6f77b35244",
+  "tarih": "2027-01-01T16:56:52.744Z",
+  "son_okuma": "2027-01-01T16:56:52.744Z",
+  "durum": "okundu",
+  "uzunluk": 5355
+ },
+ "x-slms7l": {
+  "hash": "30fa75a741e45a92ec1255afc05abef1cc366b483ab58ebc583dd3b04e0ccc8f",
+  "tarih": "2027-01-01T16:56:52.744Z",
+  "son_okuma": "2027-01-01T16:56:52.744Z",
+  "durum": "okundu",
+  "uzunluk": 8308
+ },
+ "x-r7zd78": {
+  "hash": "9790f5f89e74b6c9f00dd745e8f47d4a06e45696ac85e88fdd673ecad175abc2",
+  "tarih": "2027-01-01T16:56:52.744Z",
+  "son_okuma": "2027-01-01T16:56:52.744Z",
+  "durum": "okundu",
+  "uzunluk": 4538
  }
 }

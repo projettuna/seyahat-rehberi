@@ -1,0 +1,50 @@
+{
+ "tarih": "2027-01-01T16:56:52.744Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-1fc7ez5",
+   "url": "https://goa-tourism.com/church/basilica-of-bom-jesus/",
+   "neden": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://goa-tourism.com/church/basilica-of-bom-jesus/"
+  },
+  {
+   "id": "x-unnw2i",
+   "url": "https://astikoktel.gr/dromologia/",
+   "neden": "Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://astikoktel.gr/dromologia/"
+  },
+  {
+   "id": "x-16bc6ac",
+   "url": "https://istanbul.mfa.gov.ct.tr/",
+   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://istanbul.mfa.gov.ct.tr/"
+  },
+  {
+   "id": "x-1vobi8p",
+   "url": "https://www.codot.gov/travel/winter-driving/seasonalclosures",
+   "neden": "HTTP 404"
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-1n3fp8c",
+   "url": "https://codot.gov/travel/independencepass"
+  },
+  {
+   "id": "x-1eiw81p",
+   "url": "https://heartoftherockiesradio.com/?p=63265"
+  },
+  {
+   "id": "x-1ufrfqg",
+   "url": "https://mfa.gov.ct.tr/tr/yurt-disi-temsilciliklerimiz/"
+  },
+  {
+   "id": "x-slms7l",
+   "url": "https://www.incredibleindia.gov.in/en/goa/goa/fort-aguada"
+  },
+  {
+   "id": "x-r7zd78",
+   "url": "https://pemetaanbudaya.jkkn.gov.my/en/senibudaya/detail/996"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

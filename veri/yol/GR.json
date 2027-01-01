@@ -334,6 +334,30 @@
    "kontrol": "2026-12-25"
   },
   {
+   "id": "platanos",
+   "tur": "gise",
+   "ad": {
+    "tr": "Egnatia, Platanos gişesi",
+    "en": "Egnatia, Platanos toll station"
+   },
+   "arac": {
+    "araba": 1.75,
+    "moto": 1.2
+   },
+   "birim": "EUR",
+   "konum": [
+    40.58,
+    22.54
+   ],
+   "bas": "2027-01-01",
+   "kaynak": {
+    "ad": "Nea Egnatia Odos",
+    "url": "https://neodos.gr/stathmoi-diodion/",
+    "sayfa_tarihi": "2026-12-31"
+   },
+   "kontrol": "2027-01-01"
+  },
+  {
    "id": "malgara",
    "tur": "gise",
    "ad": {

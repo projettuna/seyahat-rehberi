@@ -1,5 +1,5 @@
 {
- "kontrol": "2026-12-22",
+ "kontrol": "2027-01-01",
  "havalimani": [
   {
    "kod": "LHR",
@@ -849,8 +849,8 @@
       "en": "35–50 min"
      },
      "fiyat": {
-      "tr": "14 €; 1 Ocak 2027'den 14,90 €",
-      "en": "€14; €14.90 from 1 January 2027"
+      "tr": "14,90 €",
+      "en": "€14.90"
      },
      "bilgi": {
       "tr": "10–20 dakikada bir. Gare du Nord, Châtelet ve Saint-Michel'de durur. Havalimanı bileti gerekir; normal metro bileti geçmez.",
@@ -872,8 +872,8 @@
       "en": "60–90 min"
      },
      "fiyat": {
-      "tr": "2,05 €; 1 Ocak 2027'den 2,10 €",
-      "en": "€2.05; €2.10 from 1 January 2027"
+      "tr": "2,10 €",
+      "en": "€2.10"
      },
      "bilgi": {
       "tr": "350 Porte de la Chapelle'e, 351 Nation'a gider. Ucuz ama yavaş.",
@@ -968,14 +968,6 @@
      "secenek": [
       2
      ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      0,
-      1
-     ]
     }
    ]
   },
@@ -1008,8 +1000,8 @@
       "en": "About 20 min"
      },
      "fiyat": {
-      "tr": "14 €; 1 Ocak 2027'den 14,90 €",
-      "en": "€14; €14.90 from 1 January 2027"
+      "tr": "14,90 €",
+      "en": "€14.90"
      },
      "bilgi": {
       "tr": "Gare de Lyon ve Châtelet'ye aktarmasız.",
@@ -1031,8 +1023,8 @@
       "en": "About 40 min"
      },
      "fiyat": {
-      "tr": "14 €; 1 Ocak 2027'den 14,90 €",
-      "en": "€14; €14.90 from 1 January 2027"
+      "tr": "14,90 €",
+      "en": "€14.90"
      },
      "bilgi": {
       "tr": "Aynı havalimanı bileti geçer.",
@@ -1054,8 +1046,8 @@
       "en": "35–40 min (Villejuif)"
      },
      "fiyat": {
-      "tr": "2,05 €; 1 Ocak 2027'den 2,10 €",
-      "en": "€2.05; €2.10 from 1 January 2027"
+      "tr": "2,10 €",
+      "en": "€2.10"
      },
      "bilgi": {
       "tr": "Villejuif-Louis Aragon'a gider; merkeze metro 7 ile ve ayrı biletle devam edilir.",
@@ -1122,15 +1114,6 @@
      "secenek": [
       3
      ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      0,
-      1,
-      2
-     ]
     }
    ]
   },
@@ -1160,16 +1143,16 @@
       "en": "17 min"
      },
      "fiyat": {
-      "tr": "4,90 € (2026)",
-      "en": "€4.90 (2026)"
+      "tr": "5,50 € (2026 fiyatı)",
+      "en": "€5.50 (2026 fare)"
      },
      "bilgi": {
-      "tr": "Saatte 8 tren. Temassız kartla girişte ve çıkışta okutun. NS bilet ücretleri 1 Ocak 2027'de ortalama %4,7 artıyor.",
-      "en": "8 trains an hour. Tap in and out with a contactless card. NS fares rise by 4.7% on average on 1 January 2027."
+      "tr": "Saatte 8 tren. Temassız kartla girişte ve çıkışta okutun. NS, 2026 fiyatlarını 1 Haziran 2027’ye kadar koruyor.",
+      "en": "8 trains an hour. Tap in and out with a contactless card. NS says 2026 fares apply until 1 June 2027."
      },
      "kaynak": [
-      0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -1219,7 +1202,8 @@
    ],
    "kaynak": [
     "https://www.iamsterdam.com/en/travel-stay/how-to-get-from-schiphol-airport-to-amsterdam",
-    "https://nieuws.ns.nl/ns-maakt-prijs-treinkaartje-2027-bekend/"
+    "https://www.amsterdamtips.com/schiphol-airport-to-amsterdam",
+    "https://nieuws.ns.nl/prijs-treinkaartje-blijft-tot-1-juni-gelijk/"
    ],
    "sss": [
     {
@@ -1250,13 +1234,6 @@
      "secenek": [
       1
      ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      0
-     ]
     }
    ]
   },
@@ -1286,8 +1263,8 @@
       "en": "12–20 min (Nuevos Ministerios)"
      },
      "fiyat": {
-      "tr": "4,50–5 €; 1 Ocak 2027'den 4,50 €",
-      "en": "€4.50–5; €4.50 from 1 January 2027"
+      "tr": "4,50 €",
+      "en": "€4.50"
      },
      "bilgi": {
       "tr": "Normal bilete 3 € havalimanı eki eklenir. 1 Ocak 2027'den itibaren A bölgesi tek bileti sabit 1,50 €, ekle birlikte 4,50 €. Metro 06.05–02.00 arası çalışır.",
@@ -1354,15 +1331,16 @@
       "en": ""
      },
      "fiyat": {
-      "tr": "33 €",
-      "en": "€33"
+      "tr": "34 €",
+      "en": "€34"
      },
      "bilgi": {
-      "tr": "M-30 çevre yolu içindeki merkez için.",
-      "en": "For the centre inside the M-30 ring road."
+      "tr": "M-30 çevre yolu içindeki merkez için. Belediyenin 2027 için açıkladığı tarife.",
+      "en": "For the centre inside the M-30 ring road. 2027 tariff announced by the city."
      },
      "kaynak": [
-      4
+      4,
+      5
      ]
     }
    ],
@@ -1371,7 +1349,8 @@
     "https://www.comunidad.madrid/noticias/2026/12/09/comunidad-madrid-fija-150-euros-billete-sencillo-metro-zona-mantiene-descuentos-transporte-publico-2027",
     "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html",
     "https://www.emtmadrid.es/Aeropuerto",
-    "https://www.madridcitytourism.com/en/editorial/getting-madrid-plane"
+    "https://www.madridcitytourism.com/en/editorial/getting-madrid-plane",
+    "https://diario.madrid.es/blog/notas-de-prensa/el-ayuntamiento-y-las-tres-asociaciones-del-taxi-acuerdan-actualizar-las-tarifas-un-483-para-2027/"
    ],
    "sss": [
     {
@@ -1400,13 +1379,6 @@
      "cevap": "evet",
      "secenek": [
       1
-     ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      0
      ]
     }
    ]
@@ -1460,8 +1432,8 @@
       "en": "About 32 min (Zona Universitària)"
      },
      "fiyat": {
-      "tr": "5,90 €; 1 Ocak 2027'den 6,15 €",
-      "en": "€5.90; €6.15 from 1 January 2027"
+      "tr": "6,15 €",
+      "en": "€6.15"
      },
      "bilgi": {
       "tr": "Havalimanı bileti gerekir; normal bilet ve T-casual geçmez.",
@@ -1554,13 +1526,6 @@
      "secenek": [
       0
      ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      1
-     ]
     }
    ]
   },
@@ -1613,22 +1578,24 @@
       "en": ""
      },
      "fiyat": {
-      "tr": "En az 16,95 €; 1 Ocak 2027'den 17,65 €",
-      "en": "€16.95 minimum; €17.65 from 1 January 2027"
+      "tr": "En az 17,65 €",
+      "en": "€17.65 minimum"
      },
      "bilgi": {
-      "tr": "4,65 € havalimanı eki ve ilk 7 km içinde. Sonrası km başına hafta içi gündüz 1,20 €, gece ve tatilde 1,35 €; 1 Ocak 2027'den 1,25 € ve 1,45 €.",
-      "en": "Includes the €4.65 airport supplement and the first 7 km. After that €1.20 per km on weekdays and €1.35 at night and on holidays; €1.25 and €1.45 from 1 January 2027."
+      "tr": "4,65 € havalimanı eki ve ilk 7 km içinde. Sonrası km başına hafta içi gündüz 1,25 €, gece ve tatilde 1,45 €. 2027 tutarları basına göre; belediyenin sayfasında hâlâ 2025 alt sınırı (16,95 €) yazıyor.",
+      "en": "Includes the €4.65 airport supplement and the first 7 km. After that €1.25 per km on weekdays and €1.45 at night and on holidays. These are 2027 rates as reported in the press; the city's page still shows the 2025 minimum of €16.95."
      },
      "kaynak": [
-      2
+      2,
+      3
      ]
     }
    ],
    "kaynak": [
     "https://www.emtpalma.cat/en/fares/fares",
     "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
-    "https://mobipalma.mobi/mobilitat/transport/taxi/usuaris-taxi/tarifas-taxi/"
+    "https://mobipalma.mobi/mobilitat/transport/taxi/usuaris-taxi/tarifas-taxi/",
+    "https://www.mallorcamagazin.com/nachrichten/lokales/2026/12/02/160603/flughafentransfers-gefahrene-kilometer-und-wartezeit-mallorcas-taxis-drehen-der-preisschraube.html"
    ],
    "sss": [
     {
@@ -1726,13 +1693,6 @@
     {
      "soru": "aktarma",
      "cevap": "evet",
-     "secenek": [
-      0
-     ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "hayir",
      "secenek": [
       0
      ]
@@ -1881,8 +1841,8 @@
       "en": "23 min (Hauptbahnhof)"
      },
      "fiyat": {
-      "tr": "5 €; 1 Ocak 2027'den 5,20 €",
-      "en": "€5; €5.20 from 1 January 2027"
+      "tr": "5,20 €",
+      "en": "€5.20"
      },
      "bilgi": {
       "tr": "15 dakikada bir Südkreuz ve Potsdamer Platz üzerinden Hauptbahnhof'a. ABC bölgeli tek bilet gerekir.",
@@ -1903,8 +1863,8 @@
       "en": "About 44 min (Alexanderplatz)"
      },
      "fiyat": {
-      "tr": "5 €; 1 Ocak 2027'den 5,20 €",
-      "en": "€5; €5.20 from 1 January 2027"
+      "tr": "5,20 €",
+      "en": "€5.20"
      },
      "bilgi": {
       "tr": "20 dakikada bir. Aynı ABC bileti.",
@@ -1925,8 +1885,8 @@
       "en": "16 min (U Rudow)"
      },
      "fiyat": {
-      "tr": "5 €; 1 Ocak 2027'den 5,20 €",
-      "en": "€5; €5.20 from 1 January 2027"
+      "tr": "5,20 €",
+      "en": "€5.20"
      },
      "bilgi": {
       "tr": "Rudow'da U7 metrosuna geçilir; aynı bilet devam eder.",
@@ -1986,15 +1946,6 @@
      "cevap": "metre",
      "secenek": [
       3
-     ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      0,
-      1,
-      2
      ]
     }
    ]
@@ -2217,8 +2168,8 @@
       "en": "25 min (Rossio); 31 min (Baixa-Chiado)"
      },
      "fiyat": {
-      "tr": "1,92 €; 1 Ocak 2027'den 1,99 €",
-      "en": "€1.92; €1.99 from 1 January 2027"
+      "tr": "1,99 €",
+      "en": "€1.99"
      },
      "bilgi": {
       "tr": "Rossio için Alameda'da aktarma yapılır. Turnikede temassız kartla geçilir; herkes için ayrı kart gerekir.",
@@ -2260,13 +2211,6 @@
     {
      "soru": "kart",
      "cevap": "temassiz",
-     "secenek": [
-      0
-     ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
      "secenek": [
       0
      ]
@@ -2467,8 +2411,8 @@
       "en": ""
      },
      "fiyat": {
-      "tr": "2,60 €; 1 Ocak 2027'den 3 €",
-      "en": "€2.60; €3 from 1 January 2027"
+      "tr": "3,00 €",
+      "en": "€3.00"
      },
      "bilgi": {
       "tr": "En ucuz seçenek. Nakit ödemede yalnız madenî para, para üstü yok; Leap kartı da geçer.",
@@ -2539,13 +2483,6 @@
      "secenek": [
       3
      ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
-     "secenek": [
-      2
-     ]
     }
    ]
   },
@@ -2575,12 +2512,12 @@
       "en": "15 min (Hauptbahnhof)"
      },
      "fiyat": {
-      "tr": "5,50 € (2026)",
-      "en": "€5.50 (2026)"
+      "tr": "5,40–5,60 €",
+      "en": "€5.40–5.60"
      },
      "bilgi": {
-      "tr": "Saatte iki tren. Ücret 3,20 € şehir içi + 2,30 € havalimanı parçasıdır; şehir içi parça 1 Ocak 2027'de değişiyor (dijital 3,10 €, kâğıt 3,30 €).",
-      "en": "Two trains an hour. The fare is €3.20 for the city plus €2.30 for the airport section; the city part changes on 1 January 2027 (€3.10 digital, €3.30 paper)."
+      "tr": "Saatte iki tren. Ücret, Viyana içi tek bilet (dijital 3,10 €, kâğıt 3,30 €) ile havalimanı parçasıdır (2,30 €, 2026 fiyatı).",
+      "en": "Two trains an hour. The fare is a Vienna single (€3.10 digital, €3.30 paper) plus the airport section (€2.30, 2026 price)."
      },
      "kaynak": [
       0,
@@ -2656,13 +2593,6 @@
     {
      "soru": "bilet",
      "cevap": "ayri",
-     "secenek": [
-      0
-     ]
-    },
-    {
-     "soru": "zam",
-     "cevap": "evet",
      "secenek": [
       0
      ]

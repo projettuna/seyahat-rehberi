@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:bg-avro-2026-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
 SUMMARY:Bulgaristan: para birimi avro oldu
@@ -21,7 +21,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tr-2026-01-02-bv-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260102
 DTEND;VALUE=DATE:20260103
 SUMMARY:Türkiye: vizesiz giriş 2 Ocak 2026 tarihinde başladı (Çin)
@@ -34,7 +34,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:gb-eta-ucret-2026-04@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260408
 DTEND;VALUE=DATE:20260409
 SUMMARY:Birleşik Krallık: ETA ücreti 16 sterlinden 20 sterline çıkt
@@ -50,7 +50,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ees-2026-04@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260410
 DTEND;VALUE=DATE:20260411
 SUMMARY:Schengen bölgesi: sınırda parmak izi ve yüz kaydı (EES) tam 
@@ -65,7 +65,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:jp-vergi-2026-07@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260701
 DTEND;VALUE=DATE:20260702
 SUMMARY:Japonya: çıkış vergisi 1.000 yenden 3.000 yene çıktı
@@ -79,7 +79,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:th-30gun-2026-09@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20260915
 DTEND;VALUE=DATE:20260916
 SUMMARY:Tayland: vizesiz kalış 30 güne indi
@@ -93,7 +93,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:me-vize-2026-11@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Karadağ: beş ülkenin vatandaşlarına vize zorunlu oldu
@@ -110,7 +110,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:us-ebola-2026-11@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261104
 SUMMARY:Amerika Birleşik Devletleri: uçağa binmeden sağlık beyanı i
@@ -125,7 +125,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tr-2026-12-07-bx-me@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Türkiye: vize zorunluluğu 7 Aralık 2026 tarihinde başladı (K
@@ -139,7 +139,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-hainan-2026-12@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Çin: Hainan adasına vizesiz giriş 20 ülkeye daha açıldı
@@ -156,7 +156,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:al-2026-12-31-v-kw@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Kuveyt
@@ -164,27 +164,27 @@ SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Kuveyt
 DESCRIPTION:Kuveyt vatandaşları yalnız 31 Aralık 2026'ya kadar vizesi
  z girebilir\; 1 Ocak 2027'den itibaren vize gerekir.\nEtkilenen pasaportl
  ar: Kuveyt\nResmî kaynak: https://en.ata.gov.al/2026/12/18/albania-to-en
- d-visa-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\nSon kontrol: 22 
- Aralık 2026
+ d-visa-free-entry-for-kuwaiti-citizens-from-jan-1-2027/\nSon kontrol: 1 O
+ cak 2027
 URL:https://verotrip.com/tr/ne-degisti/#al-2026-12-31-v-kw
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:al-2026-12-31-v-qa@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Katar)
 DESCRIPTION:Katar vatandaşları yalnız turizm amacıyla 15 Nisan 2026 i
  le 31 Aralık 2026 arasında vizesiz girebilir.\nEtkilenen pasaportlar: K
  atar\nResmî kaynak: https://punetejashtme.gov.al/en/regjimi-i-vizave-per
- -te-huajt/\nSon kontrol: 6 Aralık 2026
+ -te-huajt/\nSon kontrol: 1 Ocak 2027
 URL:https://verotrip.com/tr/ne-degisti/#al-2026-12-31-v-qa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:al-2026-12-31-v-sa@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Suudi 
@@ -192,34 +192,13 @@ SUMMARY:Arnavutluk: vizesiz giriş 31 Aralık 2026 tarihine kadar (Suudi
 DESCRIPTION:Suudi Arabistan vatandaşları 15.04.2026–31.12.2026 arası
  nda yalnız turizm amacıyla vizesiz girebilir.\nEtkilenen pasaportlar: S
  uudi Arabistan\nResmî kaynak: https://punetejashtme.gov.al/en/regjimi-i-
- vizave-per-te-huajt/\nSon kontrol: 6 Aralık 2026
+ vizave-per-te-huajt/\nSon kontrol: 1 Ocak 2027
 URL:https://verotrip.com/tr/ne-degisti/#al-2026-12-31-v-sa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mn-2026-12-31-v-at@verotrip.com
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2026 tarihine kadar
-DESCRIPTION:Geçici turist muafiyeti 31 Aralık 2026'ya kadar geçerli. 
- İngiltere hükümeti 30 Aralık 2026'da İngiliz vatandaşları için 31
-  Aralık 2027'ye uzatıldığını yazdı\; bu pasaport için henüz resm
- î teyit bulamadık\, yola çıkmadan Moğolistan temsilciliğine sorun. 
- Kalış süresi en çok 30 gün.\nEtkilenen pasaportlar: Avustralya\, Avu
- sturya\, Belçika\, Bulgaristan\, Danimarka\, Estonya\, Finlandiya\, Fran
- sa\, Hollanda\, Hırvatistan\, Kıbrıs\, Letonya\, Liechtenstein\, Litva
- nya\, Lüksemburg\, Macaristan\, Malta\, Monako\, Norveç\, Polonya\, Por
- tekiz\, Romanya\, Slovakya\, Slovenya\, Yeni Zelanda\, Yunanistan\, Çeky
- a\, İrlanda\, İspanya\, İsveç\, İsviçre\, İtalya\, İzlanda\nResm
- î kaynak: https://www.immigration.gov.mn/articles/537\nSon kontrol: 23 A
- ralık 2026
-URL:https://verotrip.com/tr/ne-degisti/#mn-2026-12-31-v-at
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:my-2026-12-31-v-in@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Malezya: vizesiz giriş 31 Aralık 2026 tarihine kadar (Hindistan
@@ -234,7 +213,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:aw-trip-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Aruba: ED Card kalkıyor\, TRIP Aruba izni geliyor
@@ -249,7 +228,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mg-ucret-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Madagaskar: vize ücreti artıyor: 15 güne kadar 58 avro
@@ -264,7 +243,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mx-ucret-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Meksika: ziyaretçi giriş harcı 1.158 pesoya çıkıyor
@@ -278,7 +257,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:us-adres-2027-01@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Amerika Birleşik Devletleri: 30 gün ve daha uzun kalan ziyaret
@@ -293,7 +272,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ua-2027-01-30-v-gb@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Ukrayna: vizesiz giriş 30 Ocak 2027 tarihine kadar (Birleşik Kr
@@ -307,7 +286,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-guangzhou-2027-02@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Çin: Hainan'a vizesiz gidenler Guangzhou üzerinden de girebilec
@@ -336,7 +315,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-02-02-v-hk@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Azerbaycan: vizesiz giriş 2 Şubat 2027 tarihine kadar (Çin Hon
@@ -351,7 +330,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-02-15-v-bh@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Azerbaycan: vizesiz giriş 15 Şubat 2027 tarihine kadar
@@ -365,7 +344,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ph-2027-06-30-v-tw@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:Filipinler: vizesiz giriş 30 Haziran 2027 tarihine kadar (Tayvan
@@ -378,7 +357,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-07-01-v-jp@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Azerbaycan: vizesiz giriş 1 Temmuz 2027 tarihine kadar (Güney K
@@ -392,7 +371,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:kz-eta-2027-07@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Kazakistan: vizesiz yolculara elektronik izin (ETA) zorunlu oluyo
@@ -408,7 +387,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tw-2027-07-31-v-bn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:Tayvan: vizesiz giriş 31 Temmuz 2027 tarihine kadar (Brunei\, Fi
@@ -423,7 +402,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:az-2027-08-01-v-ba@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:Azerbaycan: vizesiz giriş 1 Ağustos 2027 tarihine kadar (Bosna-
@@ -437,7 +416,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ru-2027-10-15-v-vn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Rusya: vizesiz giriş 15 Ekim 2027 tarihine kadar (Vietnam)
@@ -452,7 +431,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:by-2027-12-31-v-ad@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Belarus: vizesiz giriş 31 Aralık 2027 tarihine kadar
@@ -473,7 +452,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:by-2027-12-31-v-lt@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Belarus: vizesiz giriş 31 Aralık 2027 tarihine kadar (Letonya\,
@@ -489,7 +468,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-parmak-2027-12@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Çin: kısa süreli vizede parmak izi muafiyeti bu tarihe kadar
@@ -503,7 +482,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:do-pasaport-2027-12@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Dominik Cumhuriyeti: pasaport süresinde kolaylık bu tarihe kada
@@ -526,7 +505,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:kr-2027-12-31-k-at@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Güney Kore: K-ETA muafiyeti 31 Aralık 2027 tarihine kadar
@@ -543,7 +522,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:kr-2027-12-31-k-ca@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Güney Kore: K-ETA muafiyeti 31 Aralık 2027 tarihine kadar (Kana
@@ -557,7 +536,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mn-2027-12-31-v-gb@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2027 tarihine kadar (Birle
@@ -565,13 +544,13 @@ SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2027 tarihine kadar (Birle
 DESCRIPTION:Turistik girişte 30 güne kadar vizesiz\; muafiyet 31 Aralı
  k 2027'ye uzatıldı (GOV.UK\, 30 Aralık 2026).\nEtkilenen pasaportlar: 
  Birleşik Krallık\nResmî kaynak: https://www.gov.uk/foreign-travel-advi
- ce/mongolia/entry-requirements\nSon kontrol: 23 Aralık 2026
+ ce/mongolia/entry-requirements\nSon kontrol: 1 Ocak 2027
 URL:https://verotrip.com/tr/ne-degisti/#mn-2027-12-31-v-gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mn-2027-12-31-v-kr@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2027 tarihine kadar (Güne
@@ -579,13 +558,13 @@ SUMMARY:Moğolistan: vizesiz giriş 31 Aralık 2027 tarihine kadar (Güne
 DESCRIPTION:Turistik girişte 90 güne kadar vizesiz\; muafiyet 31 Aralı
  k 2027'ye uzatıldı (Güney Kore Büyükelçiliği duyurusu\, Aralık 20
  26).\nEtkilenen pasaportlar: Güney Kore\nResmî kaynak: https://ikon.mn/
- n/3sh9\nSon kontrol: 23 Aralık 2026
+ n/3sh9\nSon kontrol: 1 Ocak 2027
 URL:https://verotrip.com/tr/ne-degisti/#mn-2027-12-31-v-kr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ru-2027-12-31-v-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Rusya: vizesiz giriş 31 Aralık 2027 tarihine kadar (Çin)
@@ -599,7 +578,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ph-2028-01-15-v-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20280115
 DTEND;VALUE=DATE:20280116
 SUMMARY:Filipinler: vizesiz giriş 15 Ocak 2028 tarihine kadar (Çin)
@@ -614,7 +593,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:vn-2028-03-14-v-de@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20280314
 DTEND;VALUE=DATE:20280315
 SUMMARY:Vietnam: vizesiz giriş 14 Mart 2028 tarihine kadar
@@ -629,7 +608,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:vn-2028-08-14-v-be@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20280814
 DTEND;VALUE=DATE:20280815
 SUMMARY:Vietnam: vizesiz giriş 14 Ağustos 2028 tarihine kadar
@@ -644,7 +623,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:br-2028-12-31-v-cn@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
 SUMMARY:Brezilya: vizesiz giriş 31 Aralık 2028 tarihine kadar (Çin)
@@ -660,7 +639,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cn-2028-12-31-v-ad@verotrip.com
-DTSTAMP:20261225T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20281231
 DTEND;VALUE=DATE:20290101
 SUMMARY:Çin: vizesiz giriş 31 Aralık 2028 tarihine kadar

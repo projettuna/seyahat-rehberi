@@ -648,7 +648,9 @@ async function locate(){
   }, () => { $("loc").innerHTML = '<p class="muted small">'+esc(U("locFail"))+'</p>'; }, {enableHighAccuracy:false, timeout:15000, maximumAge:600000});
 }
 let permSon = null; // aynı içerik yeniden çizilmez: basılan düğme değişip tıklama kaybolmasın
-function renderPerm(){ const h = permHtml(); if (h !== permSon) { $("perm").innerHTML = h; permSon = h; } }
+// Açık onay penceresi yeniden çizilen bir bölümün içindeyse çizimle birlikte silinmesin (dil iletisi, geç gelen veri).
+function dlgKoru(){ const d = $("dlg"), k = d.closest("#perm, #formc, #trips, #notes"); if (k) k.after(d); }
+function renderPerm(){ const h = permHtml(); if (h !== permSon) { dlgKoru(); $("perm").innerHTML = h; permSon = h; } }
 
 // ---- Form ----
 function countryOptions(sel, excl){
@@ -669,6 +671,7 @@ ar:{"vat": "اختر جنسيتك.", "ulke": "اختر البلد الذي تس�
 zh:{"vat": "请选择您的国籍。", "ulke": "请选择目的地国家。", "bas": "请填写出发日期。", "ters": "返回日期不能早于出发日期。", "gec": "这些日期已过。", "yil": "该日期的年份有误或不完整，请检查。", "uzun": "行程超过一年，请检查日期中的年份。", "saat": "起飞时间不完整，请补全或清除。", "no": "请按 TK1234 的格式填写航班号。"},
 ja:{"vat": "国籍を選択してください。", "ulke": "行き先の国を選択してください。", "bas": "出発日を入力してください。", "ters": "帰国日を出発日より前にはできません。", "gec": "過去の日付です。", "yil": "この日付の年が正しくないか、入力途中です。確認してください。", "uzun": "旅行期間が1年を超えています。日付の年を確認してください。", "saat": "出発時刻が入力途中です。最後まで入力するか消去してください。", "no": "便名は TK1234 の形式で入力してください。"}};
 function renderForm(){
+  dlgKoru();
   const f = form;
   const chip = (k, v, lab) => '<button type="button" class="chip" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(f[k]===v)+'">'+esc(lab)+'</button>';
   $("formc").innerHTML = '<form class="trip-f" id="tf" lang="'+L+'" novalidate>'+
@@ -734,7 +737,7 @@ function render(){
   document.documentElement.lang = L; document.documentElement.dir = L==="ar" ? "rtl" : "ltr";
   try { DN = new Intl.DisplayNames([L], {type:"region"}); } catch(e) { DN = null; }
   $("eb").textContent = U("eb"); $("h1").textContent = U("h1"); $("lede").textContent = U("lede"); $("addb").textContent = U("add"); $("addb").hidden = !!form; // düğme betik hazır olunca görünür: önceki dokunuş kaybolmasın
-  renderPerm();
+  renderPerm(); dlgKoru();
   if (!D) { $("trips").innerHTML = '<p class="card">'+esc(U("err"))+'</p>'; return; }
   const up = trips.filter(t => daysTo(t.bit || t.bas) >= 0), past = trips.filter(t => daysTo(t.bit || t.bas) < 0);
   $("trips").innerHTML = trips.length ? up.concat(past).map((t,i) => tripCard(t, i===0)).join("") : '<p class="empty">'+esc(U("none"))+'</p>';

@@ -1,0 +1,33 @@
+{
+ "tarih": "2027-01-01T18:35:58.570Z",
+ "degisen": [],
+ "okunamayan": [
+  {
+   "id": "x-1kw1hmr",
+   "url": "https://www.mea.gov.in/vffin.htm",
+   "neden": "HTTP 403"
+  },
+  {
+   "id": "x-8dyflb",
+   "url": "https://www.evisa.sy/home-content",
+   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://www.evisa.sy/home-content"
+  },
+  {
+   "id": "x-1n7uq4n",
+   "url": "https://evisa.sy/",
+   "neden": "Error: page.goto: net::ERR_CERT_DATE_INVALID at https://evisa.sy/"
+  }
+ ],
+ "yeni": [
+  {
+   "id": "x-sb91xx",
+   "url": "https://www.boca.gov.tw/cp-37-220-9f130-1.html"
+  },
+  {
+   "id": "x-7po3a4",
+   "url": "https://www.gov.si/drzave/sirija/"
+  }
+ ],
+ "ayni": 0,
+ "atlanan": 0
+}

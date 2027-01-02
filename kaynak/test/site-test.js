@@ -341,7 +341,7 @@ async function vizeTutarlilik(b){
     return Object.keys(S).find(k=>S[k]===t)||('?'+t);};
     const umuma=document.querySelector('.ppt .pplist li .st');let kpi=document.querySelector('.chero a.kpi[href="#vize"] .st, .chero a.kpi[href$="/vize/"] .st, .kpis a.kpi[href$="/vize/"] .st, .kpis .kpi.kvz .st');  // ülke şablonu (1.12): KPI'lar Giriş ve vize bölümünde
     // Dışişleri listesi yerine doğrulanmış rota verisi gösterilen ülkelerde (vt[3]: RW, KN) üst kartın yerinde #ppvz kutusu durur; eTA'lı kutuda belge adı yazar.
-    let kpiKod=null;if(!kpi){kpi=document.querySelector('#ppvz .st');const [on,son]=String(U.onIzinB||'').split('{b}').map(x=>x.replace(/-/g,'\u2011').trim()),m=kpi&&kpi.textContent.trim();if(son!==undefined&&m&&m!==String((S||{}).on_izin||'').replace(/-/g,'\u2011')&&m.startsWith(on)&&m.endsWith(son))kpiKod='on_izin';}
+    let kpiKod=null;if(!kpi)kpi=document.querySelector('#ppvz .st');{const [on,son]=String(U.onIzinB||'').split('{b}').map(x=>x.replace(/-/g,'\u2011').trim()),m=kpi&&kpi.textContent.trim();if(son!==undefined&&m&&m!==String((S||{}).on_izin||'').replace(/-/g,'\u2011')&&m.startsWith(on)&&m.endsWith(son))kpiKod='on_izin';}
     const alinti=document.querySelector('blockquote.quote');const metin=alinti?(alinti.firstChild&&alinti.firstChild.nodeType===3?alinti.firstChild.textContent:alinti.innerText).trim():'';
     // Türkçe sızıntısı: TR sözlüğündeki etiketler (bu dilde farklıysa) ve Türkçeye özgü harfler
     const trDeg=new Set();for(const [k,v] of Object.entries(TR)){if(typeof v==='string'&&v!==U[k])trDeg.add(v.trim());}

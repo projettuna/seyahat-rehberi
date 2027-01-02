@@ -7,7 +7,7 @@ K = "2026-11-29"
 S = {
  "sbc": ["AB Schengen Sınırlar Kodu (2016/399) md. 6", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0399"],
  "vk": ["AB Vize Kodu (810/2009) md. 15", "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0810-20200202"],
- "harc26": ["Resmî Gazete 31.12.2025 (33124, 5. Mük.)", "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-17.pdf"],
+ "harc26": ["Resmî Gazete 31.12.2026 (33477, 5. Mük.)", "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-9.pdf"],
  "harcteb": ["Yurt Dışına Çıkış Harcı Uygulama Genel Tebliği (RG 28.12.2024)", "https://www.resmigazete.gov.tr/eskiler/2024/12/20241228-24.htm"],
  "nakittr": ["32 Sayılı Karara İlişkin Tebliğ md. 3 ve 4 (Hazine ve Maliye Bakanlığı)", "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf"],
  "nakittr2": ["Resmî Gazete 28.03.2025 (25.000 TL → 185.000 TL)", "https://www.resmigazete.gov.tr/eskiler/2025/03/20250328-4.htm"],

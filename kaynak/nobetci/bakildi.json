@@ -12,8 +12,8 @@
   "not": "Yalnız satır bölünmesi değişti; vize türü, ücret ve belge metni aynı."
  },
  "https://evisa.immigration.gov.gh/": {
-  "gun": "2026-12-25",
-  "not": "Turist ve iş vizesi kartları (260 $) o okumada yüklenmedi; 90 gün içinde giriş, 60 güne kadar kalış ve e-vize düzeni aynı."
+  "gun": "2027-01-02",
+  "not": "Yalnız fotoğraf koşulu başlığı 'Passport Size Photograph' oldu; vize kuralı aynı."
  },
  "https://www.antaranews.com/berita/5651755/kemenimipas-terbitkan-regulasi-penambahan-enam-negara-penerima-bvk": {
   "gun": "2027-01-01",
@@ -52,8 +52,8 @@
   "not": "Yalnız ülke adı alanına başlık eklendi; giriş kuralı metni aynı."
  },
  "http://en.kremlin.ru/acts/news/80315": {
-  "gun": "2026-12-31",
-  "not": "Saklı metindeki fark okundu (31.12): yalnız menü, haber ya da liste satırı; vize kuralı aynı."
+  "gun": "2027-01-02",
+  "not": "Yalnız yan sütundaki haber başlıkları değişti; kararname metni aynı."
  },
  "https://www.auswaertiges-amt.de/opendata/travelwarning/222378": {
   "gun": "2026-12-28",
@@ -174,5 +174,13 @@
  "https://ikon.mn/n/3sh9": {
   "gun": "2027-01-01",
   "not": "Yalnız haber başlığı, menü ya da yıl satırı değişti; vize kuralı metni aynı."
+ },
+ "https://www.gibraltar.gov.gi/press-releases/technical-notice-reminder-concerning-visa-arrangements-5582026-12201": {
+  "gun": "2027-01-02",
+  "not": "Yalnız 'Gibraltar Fact Sheets' başlığı eklendi; vize kuralı metni aynı."
+ },
+ "https://www.auswaertiges-amt.de/opendata/travelwarning/219624": {
+  "gun": "2027-01-02",
+  "not": "Yalnız ülke adı alanı değişti (Libyen: Reise- und Sicherheitshinweise); giriş kuralı aynı."
  }
 }

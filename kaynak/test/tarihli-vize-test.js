@@ -63,7 +63,16 @@ orn.forEach(([p,c],i)=>{const v=(oku(`veri/pasaport/${p}.json`).hedefler||{})[c]
   // rozet sınıfları sayfanın kendi eşlemesinden okunur
   const kod=fs.readdirSync(path.join(KOK,'app')).filter(f=>/^vt\..*js$/.test(f)).map(f=>fs.readFileSync(path.join(KOK,'app',f),'utf8')).find(k=>/ST_CLS\s*=\s*\{/.test(k))||'';
   const cls=(new Function('return '+/ST_CLS\s*=\s*(\{[^}]*\})/.exec(kod)[1]))(),ST={vizesiz:'st '+cls.vizesiz,vize:'st '+cls.vize};
-  await Promise.all([...Array(+process.env.ISCI||4)].map(isci));await b.close();
+  await Promise.all([...Array(+process.env.ISCI||4)].map(isci));
+  // Bağlantı kopması (31.12 ve 2.01.2027 gece testleri): her veri dosyasının ilk isteği kopunca satır yine gelmeli; dosya hiç inmiyorsa kutu bunu söylemeli.
+  for(const kalici of [false,true]){const ctx=await b.newContext({serviceWorkers:'block'}),s=await ctx.newPage(),g=new Set(),yer='/en/ulke-jp/ GB ('+(kalici?'veri hiç inmiyor':'ilk istek kopuyor')+')';
+    await s.route(u=>!u.href.startsWith(BASE)||/\.(webp|jpe?g|png|woff2?|mp4)(\?|$)/.test(u.pathname),r=>r.abort());
+    await s.route(/\/(gezi-ozet\.json|pasaport\/GB\.json)(\?|$)/,r=>kalici||!g.has(r.request().url())?(g.add(r.request().url()),r.abort('connectionreset')):r.continue());
+    await s.goto(BASE+'/en/');await s.evaluate(([b,e])=>{localStorage.setItem('vt-cerez','0');localStorage.setItem('vt-rota',JSON.stringify({from:'GB',to:'',sel:1}));localStorage.setItem('vt-tarih',JSON.stringify({b,e}))},[ek(BUGUN,40),ek(BUGUN,44)]);
+    await s.goto(BASE+'/en/ulke-jp/',{waitUntil:'domcontentloaded'});
+    if(!await s.waitForSelector(kalici?'.gzo .gzu':'.gzo .gzl .st',{state:'attached',timeout:20000}).then(()=>1,()=>0))h(yer,kalici?'kutu boş, yükleme hatası yazmıyor':'gezi kutusunda vize satırı yok');
+    await ctx.close();}
+  await b.close();
   hata.forEach(x=>console.log('✗ '+x));
   console.log(`tarihli-vize-test: ${kayit} tarihli kayıt, ${n} deneme${atla.size?' (gezi kutusu olmayan: '+[...atla].sort().join(' ')+')':''}, ${hata.length?hata.length+' hata':'temiz'}`);process.exit(hata.length||!kayit&&BUGUN<'2028-08-14'?1:0);
 })();

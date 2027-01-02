@@ -318,9 +318,11 @@ async function ozellikler(b){
 //    ve TR sayfasındaki sonuç aynı olmalı. Ters yönden (o ülke vatandaşının Türkiye'ye girişi) gelen metin burada yakalanır.
 //    Etiketlerde Türkçe sızıntısı (ğ/ı/ş ya da TR sözlüğündeki etiketin aynısı) da hata.
 const SERBEST=/exempt|visa[- ]free(?! of charge)|without (a )?visa|no visa (is )?required|do not (need|require) (a )?visa|vizesiz|vizeden muaf|muaftır|visumfrei|ohne visum|befreit|exempt[ée]s? de visa|sans visa|dispens|exentos? de visado|sin visado|esent[ie] dal visto|senza visto|vrijgesteld|zonder visum|visumvrij|безвиз|без виз|освобожд|免签|免簽|ビザ免除|ビザ不要|معف[ىي]+ من التأشيرة|بدون تأشيرة/i;
-const GEREKLI=/visa (is )?required|required to (obtain|have) a visa|must (obtain|apply for|have) a visa|need a visa|require (a )?visa|subject to (a )?visa|vizeye tabi|vize alma(ları|sı) gerek|vize gerekli|visumpflicht|benötigen ein visum|visa (est )?obligatoire|soumis à (un )?visa|necesitan (un )?visado|sujetos? a visado|visto obbligatorio|soggett[io] (al|a) visto|visumplicht|нужна виза|требуется виза|需要签证|需要簽證|ビザが必要|تأشيرة مطلوبة|يحتاجون (إلى )?تأشيرة|e-?visa|e-?vize|electronic visa|visa on arrival|kapıda vize/i;
+const GEREKLI=/visa (is )?required|required to (obtain|have) a visa|must (obtain|apply for|have) a visa|need a visa|require (a )?visa|subject to (a )?visa|vizeye tabi|vize alma(ları|sı) gerek|vize gerekli|visumpflicht|benötigen ein visum|visa (est )?obligatoire|soumis à (un )?visa|soumis au visa|necesitan (un )?visado|sujetos? a visado|visto obbligatorio|soggett[io] (al|a) visto|visumplicht|нужна виза|требуется виза|需要签证|需要簽證|ビザが必要|تأشيرة مطلوبة|يحتاجون (إلى )?تأشيرة|e-?visa|e-?vize|electronic visa|visa on arrival|kapıda vize/i;
 const kategori=k=>!k?null:['vizesiz','on_izin','serbest_dolasim'].includes(k)?'serbest':['vize','evize','kosullu_evize','kapida'].includes(k)?'gerekli':null;
-const metinKategori=t=>{const a=SERBEST.test(t),g=GEREKLI.test(t);return a&&!g?'serbest':g&&!a?'gerekli':null;};
+// Havalimanı transit vizesi muafiyeti (gemi mürettebatı vb.) ülkeye giriş kuralı değildir: o cümle sınıflandırmaya girmez (2.01.2027, /fr/ulke-nl/ "exemptés du visa de transit" serbest okunuyordu).
+const TRANSIT_MUAF=/visa de transit|transit visa|transitvisum|visado de tránsito|visto di transito|transitvisum|транзитн\S* виз|تأشيرة (ال)?عبور|过境签证|通過ビザ/i;
+const metinKategori=t=>{const m=t.split(/(?<=\.\s|。)/).filter(c=>!(TRANSIT_MUAF.test(c)&&SERBEST.test(c))).join('');const a=SERBEST.test(m),g=GEREKLI.test(m);return a&&!g?'serbest':g&&!a?'gerekli':null;};
 function vizeUlkeleri(){
   const d=path.join(ROOT,'tr');if(!fs.existsSync(d))return[];
   const hepsi=fs.readdirSync(d).filter(x=>/^ulke-[a-z]{2}$/.test(x)).map(x=>x.slice(5)).sort();

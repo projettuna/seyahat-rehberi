@@ -920,7 +920,9 @@ const VPATH = location.protocol==="file:" ? "veri/" : "/veri/";
 const RT = {files:{}};
 // "sonra": tarihi belli gelecek kural (gecerli_baslangic ile). Günü gelince eski kuralın yerine geçer.
 const rtSonra = j => { const h = j && (j.hedefler || j.pasaportlar), b = new Date().toISOString().slice(0,10); if (h) for (const k in h) { const s = h[k] && h[k].sonra; if (s && s.gecerli_baslangic <= b) h[k] = {...h[k], gecerli_bitis:null, sonra:null, ...s}; } return j; };
-const rtGet = u => RT.files[u] || (RT.files[u] = fetch(VPATH+u).then(r=>r.ok?r.json():null).then(rtSonra).catch(()=>null));
+// Kopan bağlantı iki kez daha denenir ve boş sonuç saklanmaz: tek kopmada gezi kutusu sayfa yenilenene kadar boş kalıyordu (gece testi 31.12 ve 2.01.2027).
+const rtCek = (u, n) => fetch(VPATH+u).then(r=>{ if (r.status>=500) throw new Error(r.status); return r.ok?r.json():null; }).catch(x=>n<2 ? new Promise(c=>setTimeout(c, n?1500:300)).then(()=>rtCek(u, n+1)) : Promise.reject(x));
+const rtGet = u => RT.files[u] || (RT.files[u] = rtCek(u, 0).then(rtSonra).catch(()=>{ delete RT.files[u]; RT.hata = (RT.hata||0)+1; return null; }));
 let RS = {}; try { RS = JSON.parse(localStorage.getItem("vt-rota")||"{}") || {}; } catch(e) {}
 // Pasaport yalnız ziyaretçi seçtiyse tutulur ("sel":1). Eski sürümlerin dil/saat dilimi/konumdan tahmin edip kaydettiği pasaport silinir.
 const rtSave = () => { try { localStorage.setItem("vt-rota", JSON.stringify({from:RS.from||"", to:RS.to||"", sel:RS.from?1:0, tur:RS.tur||""})); } catch(e) {} };
@@ -1240,8 +1242,10 @@ async function gzCiz(bx){
   const t = tdGet(), o = bx.querySelector(".gzo"), iso = bx.dataset.iso, id = bx.dataset.id, pf = RS.from || "", b = t.b, e = t.e, an = [L,iso,id,pf,trTur(),b,e].join("|");
   if (bx.dataset.an===an) return; bx.dataset.an = an; const no = ++gzSira; bx.classList.toggle("dolu", !!(b && e && e>=b));
   if (!b || !e || e<b || e<gzI(new Date())){ o.innerHTML = ""; return; } // geçmiş tarihe hesap ve takvim yazılmaz; uyarı .tdh içinde
-  const [U0, Y0, PG, gv] = await Promise.all([rtGet("gezi-ozet.json"), rtGet("ziyaret.json"), rtGet("araclar/pasaport-gecerlilik.json"), geziVize(pf, iso, b, e)]);
-  if (no!==gzSira || !bx.isConnected || !U0) return; const u = U0[L] || U0.en, RH = urh(iso), Z = RH.zengin || {}, bugun = gzI(new Date()), r = gv && gv.r, n = Math.round((gzD(e)-gzD(b))/864e5)+1, li = [], ev = [];
+  const h0 = RT.hata||0, [U0, Y0, PG, gv] = await Promise.all([rtGet("gezi-ozet.json"), rtGet("ziyaret.json"), rtGet("araclar/pasaport-gecerlilik.json"), geziVize(pf, iso, b, e)]);
+  if (no!==gzSira || !bx.isConnected) return;
+  // Veri inmediyse kutu sessizce boş ya da vizesiz kalmaz; tarih değişince ve sayfa yenilenince yeniden denenir.
+  if (!U0 || (pf && pf!==iso && !gv && (RT.hata||0)>h0)){ o.innerHTML = '<p class="gzu">'+esc(gdf("ht"))+'</p>'; return; } const u = U0[L] || U0.en, RH = urh(iso), Z = RH.zengin || {}, bugun = gzI(new Date()), r = gv && gv.r, n = Math.round((gzD(e)-gzD(b))/864e5)+1, li = [], ev = [];
   const ek = (ik, bas, g) => li.push('<li>'+ico(ik)+'<div><h3>'+esc(bas)+'</h3>'+g+'</div></li>'), P = x => '<p>'+x+'</p>', kay = (url, ad) => '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(ad)+'</a>';
   if (!pf) ek("pasaport", uu("secVisa"), P(ppSec("ppmetin")));
   else if (gv){ const gk = r.src && r.src[1] ? '<p class="gzk">'+kay(r.src[1], r.src[0]||u.of)+'</p>' : ''; let g = r.yok ? '<p class="gzu">'+esc(u.yk)+'</p>'+P((r.gb && b<r.gb ? esc((GB_L[L]||GB_L.en)+" "+gzF(r.gb)) : esc((GE_L[L]||GE_L.en)+" "+gzF(r.ge)))+IK()+stPill(r.d, r.belge))+gk : P(stPill(r.d, r.belge)), sch = SCH29.includes(iso);
